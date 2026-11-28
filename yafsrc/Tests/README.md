@@ -81,7 +81,7 @@ $env:YAF_TEST_SCENARIOS = "SqlServer,MySql"
 dotnet test Tests/YAFNET.Tests.UITests/YAFNET.Tests.UITests.csproj
 ```
 
-Valid names are `SqlServer`, `MySql`, `PostgreSQL` and `Sqlite`. SQLite starts the fastest and is the best choice while working on a test.
+Valid names are `SqlServer`, `MySql`, `PostgreSQL`, `Sqlite` and `SqliteData`. SQLite starts the fastest and is the best choice while working on a test. `SqliteData` is SQLite with Microsoft.Data.Sqlite (`docker-compose-SqliteData-test.yml`), it only runs when `YAF_TEST_SCENARIOS` names it, not in a run of all providers.
 
 Only some tests, with an NUnit filter:
 

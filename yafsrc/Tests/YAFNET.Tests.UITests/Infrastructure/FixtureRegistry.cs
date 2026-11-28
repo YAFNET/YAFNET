@@ -57,6 +57,7 @@ public static class FixtureRegistry
                 "PostgreSQL" => new PostgreSQLFixture(),
                 "MySql" => new MySqlFixture(),
                 "Sqlite" => new SqliteFixture(),
+                "SqliteData" => new SqliteDataFixture(),
                 _ => throw new ArgumentOutOfRangeException(nameof(scenario))
             };
 

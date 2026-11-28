@@ -48,6 +48,15 @@ public class ComposeScenario
         composeFile: $"docker-compose-{nameof(Sqlite)}-test.yml",
         connectionProviderName: "System.Data.SQLite");
 
+    /// <summary>
+    /// SQLite with Microsoft.Data.Sqlite (YAF-SqliteData.csproj), only run when YAF_TEST_SCENARIOS names it.
+    /// </summary>
+    public static ComposeScenario SqliteData => new(
+        name: nameof(SqliteData),
+        baseUrl: "http://localhost:8001/Install/Install",
+        composeFile: $"docker-compose-{nameof(SqliteData)}-test.yml",
+        connectionProviderName: "Microsoft.Data.Sqlite");
+
     public static ComposeScenario SqlServer => new(
         name: nameof(SqlServer),
         baseUrl: "http://localhost:8001/Install/Install",

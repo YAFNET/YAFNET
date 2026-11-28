@@ -292,3 +292,8 @@ public class SqliteFixture : DatabaseFixture
 {
     public override ComposeScenario Scenario => ComposeScenario.Sqlite;
 }
+
+public class SqliteDataFixture : DatabaseFixture
+{
+    public override ComposeScenario Scenario => ComposeScenario.SqliteData;
+}
