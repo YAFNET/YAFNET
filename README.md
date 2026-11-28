@@ -39,7 +39,11 @@ YAF supports the following databases:
 - Microsoft SQL Server
 - MySQL / MariaDB
 - PostgreSQL
-- SQLite
+- SQLite, in YAF 4.x with one of two providers:
+  - System.Data.SQLite (`YAF.NET-Sqlite.slnx`, release package `YAF.Sqlite`)
+  - Microsoft.Data.Sqlite (`YAF.NET-SqliteData.slnx`, release package `YAF.SqliteData`), which also runs on ARM64 (e.g. Windows on ARM, Apple silicon, Raspberry Pi)
+
+  Both use the same database file format, so a forum can switch between them.
 
 YAF 3.x is also available as a module for these CMSs:
 

@@ -22,7 +22,8 @@ See a live YAF.NET forum in action at the [community support forum](https://yeta
 | [YAFNET.Data.SqlServer](https://www.nuget.org/packages/YAFNET.Data.SqlServer) | Data provider for Microsoft SQL Server |
 | [YAFNET.Data.MySql](https://www.nuget.org/packages/YAFNET.Data.MySql) | Data provider for MySQL / MariaDB |
 | [YAFNET.Data.PostgreSQL](https://www.nuget.org/packages/YAFNET.Data.PostgreSQL) | Data provider for PostgreSQL |
-| [YAFNET.Data.Sqlite](https://www.nuget.org/packages/YAFNET.Data.Sqlite) | Data provider for SQLite |
+| [YAFNET.Data.Sqlite](https://www.nuget.org/packages/YAFNET.Data.Sqlite) | Data provider for SQLite (System.Data.SQLite) |
+| [YAFNET.Data.Sqlite.Data](https://www.nuget.org/packages/YAFNET.Data.Sqlite.Data) | Data provider for SQLite with Microsoft.Data.Sqlite, also runs on ARM64 |
 
 ## Getting started
 

@@ -53,6 +53,14 @@
 > dotnet add package YAFNET.Data.Sqlite
 ```
 
+[**YAFNET.Data.Sqlite.Data**](https://www.nuget.org/packages/YAFNET.Data.Sqlite.Data/) Package via Nuget Browser or the console, SQLite with Microsoft.Data.Sqlite instead of System.Data.SQLite (also runs on ARM64, set `"ConnectionProviderName": "Microsoft.Data.Sqlite"`)
+
+[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.Sqlite.Data.svg)](https://nuget.org/packages/YAFNET.Data.Sqlite.Data)
+
+``` cmd
+> dotnet add package YAFNET.Data.Sqlite.Data
+```
+
 ## Getting Started
 
 ### Program.cs
