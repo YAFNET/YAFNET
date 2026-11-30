@@ -147,7 +147,7 @@ builder.Services.AddIdentity<AspNetUsers, AspNetRoles>()
 builder.Services.AddYafCore(builder.Configuration, "/Forums", useHostIdentity: true);
 ```
 
-If the application has its own middleware pipeline (e.g. a CMS), use `UseYafCoreForArea` instead of `UseYafCore`. It is called after the routing, authentication and authorization of the application, and the forum middlewares (security headers, session, install check, banned IPs, the forum languages, rate limiter...) only run for the forum requests: the pages of the area and the controllers, pages and hubs of the forum. The static files, forwarded headers and https redirection stay with the application.
+If the application has its own middleware pipeline (e.g. a CMS), use `UseYafCoreForArea` instead of `UseYafCore`. It is called after the routing, authentication and authorization of the application, and the forum middlewares (security headers, session, install check, banned IPs, the forum languages, rate limiter...) only run for the forum requests: the pages of the area and the controllers, pages and hubs of the forum. The static files, forwarded headers and https redirection stay with the application. Middlewares of the application for the forum requests (e.g. to create the forum user of a signed in account) are added with `configureForumRequests`: they run after the install check, with the session, before the forum loads the user of the page.
 
 ``` csharp
 app.UseStaticFiles();

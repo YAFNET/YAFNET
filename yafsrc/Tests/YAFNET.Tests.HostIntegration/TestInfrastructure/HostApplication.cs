@@ -143,6 +143,11 @@ public sealed class HostApplication : IAsyncDisposable
     public const string SitePage = "/site";
 
     /// <summary>
+    /// The header the middleware of the host adds to the forum requests.
+    /// </summary>
+    public const string ForumRequestHeader = "X-Host-Forum-Request";
+
+    /// <summary>
     /// Builds and starts the host application, without installing the forum.
     /// </summary>
     /// <param name="mode">Who sets up identity.</param>
@@ -257,7 +262,15 @@ public sealed class HostApplication : IAsyncDisposable
             app.UseYafCoreForArea(
                 BoardContext.Current.ServiceLocator,
                 context => YafRequestMatcher.IsYafRequest(context, null)
-                           || context.Request.Path.StartsWithSegments("/host"));
+                           || context.Request.Path.StartsWithSegments("/host"),
+                forum => forum.Use(
+                    (context, next) =>
+                    {
+                        // a middleware of the host for the forum requests, it has the session of the forum
+                        context.Response.Headers[ForumRequestHeader] = context.Session.IsAvailable.ToString();
+
+                        return next(context);
+                    }));
         }
         else
         {

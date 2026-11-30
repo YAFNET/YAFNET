@@ -44,6 +44,8 @@ public class AreaScopedPipelineTests() : HostIntegrationTests(HostIdentityMode.H
         await ShouldBeOkAsync(response);
 
         response.Headers.Contains("X-Frame-Options").Should().BeTrue("the forum adds its security headers");
+        response.Headers.GetValues(HostApplication.ForumRequestHeader).Should()
+            .Equal(["True"], "the middleware of the host runs for the forum requests, with the session");
     }
 
     [Test]
@@ -61,6 +63,7 @@ public class AreaScopedPipelineTests() : HostIntegrationTests(HostIdentityMode.H
 
         response.Headers.Contains("X-Frame-Options").Should().BeFalse("the security headers are only for the forum");
         response.Headers.Contains("Set-Cookie").Should().BeFalse("the forum session is only for the forum");
+        response.Headers.Contains(HostApplication.ForumRequestHeader).Should().BeFalse();
         culture.Should().NotBe("fr", "the languages of the forum are only for the forum");
     }
 

@@ -163,7 +163,14 @@ public static class IApplicationBuilderExtensions
         /// Returns true for a forum request, the default is <see cref="YafRequestMatcher.IsYafRequest"/>
         /// with the area of the board configuration.
         /// </param>
-        public void UseYafCoreForArea(IServiceLocator serviceLocator, Func<HttpContext, bool> isForumRequest = null)
+        /// <param name="configureForumRequests">
+        /// Adds middlewares of the application for the forum requests (e.g. to create the forum user of a signed in
+        /// account): they run after the install check, with the session, before the forum loads the user of the page.
+        /// </param>
+        public void UseYafCoreForArea(
+            IServiceLocator serviceLocator,
+            Func<HttpContext, bool> isForumRequest = null,
+            Action<IApplicationBuilder> configureForumRequests = null)
         {
             var boardConfiguration = serviceLocator.Get<BoardConfiguration>();
             var area = boardConfiguration.Area;
@@ -207,6 +214,8 @@ public static class IApplicationBuilderExtensions
                     forum.UseUserAgentClientHints(critical: false);
 
                     forum.UseMiddleware<InitializeDb>();
+
+                    configureForumRequests?.Invoke(forum);
 
                     forum.Use(
                         (httpContext, nextMiddleware) =>
