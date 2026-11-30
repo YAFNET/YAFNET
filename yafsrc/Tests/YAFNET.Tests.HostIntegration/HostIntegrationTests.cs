@@ -27,8 +27,12 @@ namespace YAF.Tests.HostIntegration;
 using System.Data.SQLite;
 using System.Net.Http.Json;
 
+using Microsoft.Extensions.DependencyInjection;
+
 using YAF.Core.Identity;
 using YAF.Tests.HostIntegration.TestInfrastructure;
+using YAF.Types.Constants;
+using YAF.Types.Interfaces;
 
 /// <summary>
 /// The forum inside of a web application, with the tests of every identity setup.
@@ -118,6 +122,28 @@ public abstract class HostIntegrationTests(HostIdentityMode mode, bool areaScope
 
         identity.Should().Be(
             new ForumIdentity(HostApplication.AdminName, HostApplication.AdminName, false, true, this.UserStoreName));
+    }
+
+    [Test]
+    public async Task Upgrade_Runs_With_The_First_Request()
+    {
+        const string VersionSql = "from yaf_Registry where Name = 'version' and BoardID is null";
+
+        var version = this.ScalarOfForumDatabase($"select Value {VersionSql}");
+
+        // a database of the previous version: the first request upgrades it (also the roles of the members)
+        this.ScalarOfForumDatabase($"update yaf_Registry set Value = '{version - 1}' where Name = 'version' and BoardID is null");
+
+        // like a start of the application with that database: the version is not cached yet
+        this.Host.App.Services.GetRequiredService<IDataCache>().Remove(Constants.Cache.Version);
+
+        using var browser = await this.SignInAsync(HostApplication.AdminName);
+
+        using var response = await browser.GetAsync("/");
+
+        (await ShouldBeOkAsync(response)).Should().Contain(HostApplication.ForumName);
+
+        this.ScalarOfForumDatabase($"select Value {VersionSql}").Should().Be(version);
     }
 
     [Test]

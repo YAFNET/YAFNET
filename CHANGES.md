@@ -1,6 +1,10 @@
 YetAnotherForum.NET Changelog
 ====================
 
+# YetAnotherForum.NET v4.1.1
+## 🐞 Bug fixes
+* Upgrade: the first request after updating a forum to 4.1.0 showed an error instead of upgrading the database ("No scope with a tag matching 'AutofacWebRequest' is visible"): the upgrade got the services of the application instead of those of the request, renaming the "Registered" role needs the role manager of the request
+
 # YetAnotherForum.NET v4.1.0
 ## 💫 New Features
 * Runs on .NET 10 or .NET 11: the application targets .NET 10 (LTS) and rolls forward to .NET 11 when only .NET 11 is installed (RollForward Major), the same release package works on both; the NuGet packages target net10.0 (also usable from .NET 11 projects)

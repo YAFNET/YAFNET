@@ -146,7 +146,9 @@ public class InitializeDb : IHaveServiceLocator
             {
                 case DbVersionType.Upgrade:
                     // Run Auto Upgrade
-                    await this.Get<UpgradeService>().UpgradeAsync();
+                    // from the scope of the request: the upgrade uses the identity services of the request
+                    // (e.g. the role manager), the middleware has the service locator of the application
+                    await BoardContext.Current.ServiceLocator.Get<UpgradeService>().UpgradeAsync();
                     break;
                 case DbVersionType.NewInstall:
                     // fake the board settings
