@@ -590,15 +590,14 @@
         gap: .375rem;
     }
 
+    // not dimmed: the white text was too light on the transparent colors (contrast 2.7 - 3.6)
     .announcement-type {
         min-width: 5.5rem;
         border: 2px solid transparent;
-        opacity: .7;
     }
 
     .btn-check:checked + .announcement-type {
         border-color: var(--bs-body-color);
-        opacity: 1;
     }
 
     .btn-check:focus-visible + .announcement-type {
@@ -1222,6 +1221,12 @@
         .nav-link {
             text-align: start;
             white-space: nowrap;
+        }
+
+        // the active kill & ban tab: red text on the blue background was not readable (contrast 1.3)
+        .nav-link.text-danger.active {
+            color: var(--bs-white) !important;
+            background-color: var(--bs-danger);
         }
 
         // the group names only on large screens (the tabs are a row there that scrolls)

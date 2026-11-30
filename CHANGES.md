@@ -307,6 +307,7 @@ YetAnotherForum.NET Changelog
 * Selects with a search (e.g. category image, theme, move topic): the placeholder (None, Choose a theme, ...) was too light to read (contrast 2.8, Lighthouse/axe: color-contrast), it has the color of the placeholders of the other fields
 * Admin > Boards: the text "No description" was too light to read (contrast 2.8, Lighthouse/axe: color-contrast)
 * Board statistics: the number of denied registrations was yellow on the light tile and hard to read (contrast 1.6, Lighthouse/axe: color-contrast), it is dark yellow
+* Admin > Board announcement and Edit user: the announcement types that are not selected were dimmed and their white text was hard to read (contrast 2.7 - 3.6), the selected one has a border; the active Kill & Ban tab of the edit user page showed red text on the blue tab (contrast 1.3), it is white on red (Lighthouse/axe: color-contrast)
 
 # YetAnotherForum.NET v4.0.11
 * Upgraded to .NET 11
