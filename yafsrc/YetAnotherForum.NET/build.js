@@ -67,6 +67,11 @@ const nuspecsWithDependencies = [
 ];
 
 /**
+ * The project of the sample application, in the repository YAF.SampleApp next to the YAF.NET repository.
+ */
+const sampleAppProject = '../../../YAF.SampleApp/YAF.SampleApp/YAF.SampleApp.csproj';
+
+/**
  * The patterns have no g flag on purpose: only the first match of each pattern is a YAF.NET version,
  * e.g. the first dependency with exclude in a nuspec is a YAF.NET package, the others are third party packages.
  */
@@ -108,6 +113,16 @@ const versionReplacements = [
 			[/id="YAFNET.Configuration" version="([\d.]+)"/, `id="YAFNET.Configuration" version="${pkg.version}"`],
 			[/id="YAFNET.Core" version="([\d.]+)"/, `id="YAFNET.Core" version="${pkg.version}"`],
 			[/id="YAFNET.Types" version="([\d.]+)"/, `id="YAFNET.Types" version="${pkg.version}"`]
+		]
+	},
+	{
+		// the sample application (repository YAF.SampleApp next to this one) builds against the YAF.NET packages:
+		// its version and all YAFNET package references (g flag, they are all YAF.NET packages)
+		files: [sampleAppProject],
+		optional: true,
+		patterns: [
+			[/Version>([\d.]+)<\//, `Version>${pkg.version}</`],
+			[/Include="(YAFNET\.[\w.]+)" Version="([\d.]+)"/g, `Include="$1" Version="${pkg.version}"`]
 		]
 	}
 ];
@@ -425,8 +440,13 @@ const tasks = {
 	},
 
 	updateVersionNumber() {
-		for (const { files, patterns } of versionReplacements) {
+		for (const { files, patterns, optional } of versionReplacements) {
 			for (const file of files) {
+				if (optional && !fs.existsSync(file)) {
+					console.log(`${file} not found, skipped`);
+					continue;
+				}
+
 				const content = fs.readFileSync(file, 'utf8');
 
 				fs.writeFileSync(file, patterns.reduce((text, [match, replacement]) => text.replace(match, replacement), content));
