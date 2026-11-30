@@ -37,6 +37,7 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Options;
 
 using OEmbed.Core.Extensions;
 
@@ -211,7 +212,7 @@ public static class ServiceCollectionExtensionsExtensions
 
             services.AddYafExtensions();
 
-            services.AddProgressiveWebApp(new PwaOptions
+            var pwaOptions = new PwaOptions
             {
                 CacheId = "YAF.NET",
                 BaseRoute =  "/",
@@ -220,7 +221,25 @@ public static class ServiceCollectionExtensionsExtensions
                 RegisterServiceWorker = true,
                 RegisterWebmanifest = true,
                 CustomServiceWorkerStrategyFileName = "/js/serviceWorker.min.js"
-            });
+            };
+
+            services.AddProgressiveWebApp(pwaOptions);
+
+            // inside of a host application that manages the accounts the forum is no app of its own: it does not
+            // register its service worker (its scope would be the whole site) and its web manifest. The service
+            // worker stays available for the push notifications. Read from the options, the host application can
+            // set HostManagesAccounts in code.
+            services.AddSingleton(
+                sp =>
+                {
+                    var hostManagesAccounts = sp.GetRequiredService<IOptions<BoardConfiguration>>().Value
+                        .HostManagesAccounts;
+
+                    pwaOptions.RegisterServiceWorker = !hostManagesAccounts;
+                    pwaOptions.RegisterWebmanifest = !hostManagesAccounts;
+
+                    return pwaOptions;
+                });
 
             // the host application sets up the identity options and the authentication cookie
             if (useHostIdentity)

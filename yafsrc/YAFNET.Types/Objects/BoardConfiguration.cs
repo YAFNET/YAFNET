@@ -42,7 +42,9 @@ public class BoardConfiguration
     /// Gets or sets a value indicating whether the host application (e.g. a CMS like Umbraco) manages the user accounts.
     /// The forum then has no own login box, password recovery, password change, two-factor authentication, email change,
     /// account deletion or user creation/import: the login and register links go to the Account/Login and Account/Register
-    /// pages (with the ReturnUrl), which the host application redirects to its own pages.
+    /// pages (with the ReturnUrl), which the host application redirects to its own pages. The forum does not register
+    /// its service worker (its scope would be the whole site) and its web manifest, the service worker stays available
+    /// for the push notifications.
     ///
     /// ** Defaults to: false
     /// </summary>

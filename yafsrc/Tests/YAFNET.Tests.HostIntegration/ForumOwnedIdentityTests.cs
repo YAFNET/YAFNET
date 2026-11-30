@@ -47,6 +47,19 @@ public class ForumOwnedIdentityTests() : HostIntegrationTests(HostIdentityMode.F
     }
 
     [Test]
+    public async Task Forum_Registers_Its_Service_Worker_And_Manifest()
+    {
+        using var browser = this.Host.CreateBrowser();
+
+        using var response = await browser.GetAsync("/");
+
+        var page = await ShouldBeOkAsync(response);
+
+        page.Should().Contain("serviceWorker.register");
+        page.Should().Contain("rel=\"manifest\"");
+    }
+
+    [Test]
     public async Task Signed_In_Admin_Opens_The_Password_Page_Of_The_Forum()
     {
         using var browser = await this.SignInAsync(HostApplication.AdminName);

@@ -53,6 +53,24 @@ public class HostOwnedIdentityTests(HostIdentityMode mode, bool areaScoped = fal
     }
 
     [Test]
+    public async Task Forum_Registers_No_Service_Worker_And_No_Manifest()
+    {
+        using var browser = this.Host.CreateBrowser();
+
+        using var response = await browser.GetAsync("/");
+
+        var page = await ShouldBeOkAsync(response);
+
+        page.Should().NotContain("serviceWorker.register", "the scope of the service worker would be the whole site");
+        page.Should().NotContain("rel=\"manifest\"");
+
+        // the push notifications register it themselves
+        using var serviceWorker = await browser.GetAsync("/serviceworker");
+
+        await ShouldBeOkAsync(serviceWorker);
+    }
+
+    [Test]
     public async Task Forum_Has_No_Login_Box()
     {
         using var browser = this.Host.CreateBrowser();
