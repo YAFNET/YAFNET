@@ -8,4 +8,14 @@
     border-radius: 0;
     background: #212327;
     color: #ecf0f1;
+
+    // the banner is dark in every theme, the link color of the theme is too dark on it
+    .btn-link {
+        color: #9ec5fe;
+
+        &:hover,
+        &:focus {
+            color: #cfe2ff;
+        }
+    }
 }

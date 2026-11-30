@@ -12,9 +12,10 @@
 </script>
 
 <div class="alert alert-dismissible text-center cookiealert" role="alert">
-    <h4 class="alert-heading">
+    @* not a heading: the banner is shown on top of every page and is not a part of its outline *@
+    <div class="alert-heading h4">
         @Html.LocalizedText("COMMON", "COOKIE_HEADER")
-    </h4>
+    </div>
    
     <form method="post">
         <p>
