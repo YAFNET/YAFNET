@@ -630,7 +630,7 @@ public class BBCodeService : IBBCodeService, IHaveServiceLocator
                         """(?<before>^|[ ]|\[[A-Za-z0-9]\]|\[\*\]|[A-Za-z0-9])(?<!href=")(?<!src=")(?<inner>(http://|https://)(www.)?youtube\.com\/watch\?v=(?<videoId>[A-Za-z0-9._%-]*)(\&\S+)?)""",
                         RegexOptions.Multiline | RegexOptions.Compiled,
                         Constants.RegexTimeout),
-                    "${before}<div data-oembed-url=\"//youtube.com/embed/${videoId}\" class=\"ratio ratio-16x9\"><iframe src=\"//youtube.com/embed/${videoId}?hd=1\"></iframe></div>",
+                    "${before}<div data-oembed-url=\"//youtube.com/embed/${videoId}\" class=\"ratio ratio-16x9\"><iframe title=\"YouTube\" src=\"//youtube.com/embed/${videoId}?hd=1\"></iframe></div>",
                     [
                         "before", "videoId"
                     ],
@@ -644,7 +644,7 @@ public class BBCodeService : IBBCodeService, IHaveServiceLocator
                         """(?<before>^|[ ]|\[[A-Za-z0-9]\]|\[\*\]|[A-Za-z0-9])(?<!href=")(?<!src=")(?<inner>(http://|https://)youtu\.be\/(?<videoId>[A-Za-z0-9._%-]*)(\&\S+)?)""",
                         RegexOptions.IgnoreCase | RegexOptions.Multiline | RegexOptions.Compiled,
                         Constants.RegexTimeout),
-                    "${before}<div data-oembed-url=\"//youtube.com/embed/${videoId}\" class=\"ratio ratio-16x9\"><iframe src=\"//youtube.com/embed/${videoId}?hd=1\"></iframe></div>",
+                    "${before}<div data-oembed-url=\"//youtube.com/embed/${videoId}\" class=\"ratio ratio-16x9\"><iframe title=\"YouTube\" src=\"//youtube.com/embed/${videoId}?hd=1\"></iframe></div>",
                     [
                         "before", "videoId"
                     ],

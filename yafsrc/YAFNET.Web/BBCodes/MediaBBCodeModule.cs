@@ -31,8 +31,14 @@ using OEmbed.Core.Interfaces;
 /// <summary>
 /// The media bbcode Module
 /// </summary>
-public class MediaBBCodeModule : BBCodeControl
+public partial class MediaBBCodeModule : BBCodeControl
 {
+    /// <summary>
+    /// An iframe tag without a title attribute.
+    /// </summary>
+    [GeneratedRegex(@"<iframe(?![^>]*\stitle=)", RegexOptions.IgnoreCase, 1000)]
+    private static partial Regex IframeWithoutTitle();
+
     /// <summary>
     /// The render.
     /// </summary>
@@ -58,7 +64,10 @@ public class MediaBBCodeModule : BBCodeControl
         stringBuilder.Append($"""
                               <div data-oembed-url="{url}" class="ratio ratio-16x9">
                               """);
-        stringBuilder.Append(result.Render());
+        // the embedded frames (e.g. twitch) have no title, screen readers need it to announce the frame
+        var title = System.Net.WebUtility.HtmlEncode(result.Title ?? result.ProviderName ?? url);
+
+        stringBuilder.Append(IframeWithoutTitle().Replace(result.Render(), $"<iframe title=\"{title}\""));
 
         stringBuilder.Append("</div>");
     }
