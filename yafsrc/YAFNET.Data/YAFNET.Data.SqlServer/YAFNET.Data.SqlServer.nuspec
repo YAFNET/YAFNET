@@ -26,11 +26,6 @@
 			<dependency id="System.ComponentModel.Composition" version="11.0.0" exclude="Build,Analyzers" />
 		</group>
     </dependencies>
-    <references>
-	    <reference file="ServiceStack.OrmLite.dll" />
-	    <reference file="ServiceStack.OrmLite.SqlServer.dll" />
-	    <reference file="YAF.Data.SqlServer.dll" />
-    </references>
     <frameworkReferences>
 	    <group targetFramework="net10.0">
 		    <frameworkReference name="Microsoft.AspNetCore.App" />

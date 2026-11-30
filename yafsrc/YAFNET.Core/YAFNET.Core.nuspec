@@ -46,11 +46,6 @@
 			<dependency id="UAParser.Core" version="4.0.7" exclude="Build,Analyzers" />
 		</group>
     </dependencies>
-    <references>
-	    <reference file="WebEssentials.AspNetCore.Pwa.dll" />
-	    <reference file="ServiceStack.OrmLite.dll" />
-	    <reference file="YAF.Core.dll" />
-    </references>
     <frameworkReferences>
 	    <group targetFramework="net10.0">
 		    <frameworkReference name="Microsoft.AspNetCore.App" />

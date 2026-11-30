@@ -4,6 +4,8 @@
 	  <RootNamespace>YAF.Core</RootNamespace>
 	  <AssemblyName>YAF.Core</AssemblyName>
 	  <NuspecFile>YAFNET.Core.nuspec</NuspecFile>
+	  <!-- Lucene.Net 4.8 is only available as beta: the stable package depends on a pre-release (NU5104) -->
+	  <NoWarn>$(NoWarn);NU5104</NoWarn>
   </PropertyGroup>
   <PropertyGroup>
     <PostBuildEvent />
