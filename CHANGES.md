@@ -305,6 +305,7 @@ YetAnotherForum.NET Changelog
 * Posts: embedded media (e.g. Twitch, YouTube links and the [media] BB code) had no frame title, screen readers announced an unnamed frame (Lighthouse/axe: frame-title); the frame is named after the media title or its url (YouTube for YouTube links)
 * Admin > Edit user: every tab showed a script error (Unexpected end of input) and the toolbar buttons of the signature editor did nothing: the page puts the editor script in one line and a // comment in it commented out the rest
 * Selects with a search (e.g. category image, theme, move topic): the placeholder (None, Choose a theme, ...) was too light to read (contrast 2.8, Lighthouse/axe: color-contrast), it has the color of the placeholders of the other fields
+* Admin > Boards: the text "No description" was too light to read (contrast 2.8, Lighthouse/axe: color-contrast)
 
 # YetAnotherForum.NET v4.0.11
 * Upgraded to .NET 11
