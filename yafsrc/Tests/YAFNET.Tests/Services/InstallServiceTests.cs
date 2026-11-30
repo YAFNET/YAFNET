@@ -263,7 +263,7 @@ public class InstallServiceTests
         newBoard.Description.Should().Be("From the configuration");
 
         var registry = this.board.Current.GetRepository<Registry>();
-        registry.GetSingle(r => r.Name == "baseurlmask" && r.BoardID == null).Value.Should().Be("https://first.example.com/");
+        (await registry.GetSingleAsync(r => r.Name == "baseurlmask" && r.BoardID == null)).Value.Should().Be("https://first.example.com/");
         (await registry.GetSingleAsync(r => r.Name == "culture" && r.BoardID == newBoard.ID)).Value.Should().Be("en-US");
 
         var admin = await this.board.Current.GetRepository<User>().GetSingleAsync(u => u.BoardID == newBoard.ID && u.Name == "host");
@@ -295,7 +295,7 @@ public class InstallServiceTests
         message.Should().StartWith(expected).And.Contain("BoardConfiguration:Install");
 
         // the database is not touched
-        this.board.Current.GetRepository<Registry>().TableExists().Should().BeFalse();
+        (await this.board.Current.GetRepository<Registry>().TableExistsAsync()).Should().BeFalse();
         await users.DidNotReceiveWithAnyArgs().CreateUserAsync(default, default);
     }
 

@@ -666,7 +666,7 @@ public class LuceneSearchTests
         var message = this.Message(1, 10, this.forumA, "Lucene rocks", "the quick brown fox");
 
         // like the index of the board (the utc time in the invariant culture), a day after the 12th
-        message.Posted = new DateTime(2026, 11, 28, 10, 38, 35).ToString(CultureInfo.InvariantCulture);
+        message.Posted = new DateTime(2026, 11, 28, 10, 38, 35, DateTimeKind.Utc).ToString(CultureInfo.InvariantCulture);
 
         var search = this.NewSearch();
         search.AddSearchIndexItem(message);
