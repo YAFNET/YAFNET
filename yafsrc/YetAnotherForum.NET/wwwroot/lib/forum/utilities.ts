@@ -141,6 +141,20 @@ export function copyToClipBoard(input: string): void {
 	navigator.clipboard.writeText(input);
 }
 
+/**
+ * Names the previous or next page link of a pager (it only shows an arrow icon) for screen readers and as tooltip,
+ * the layout renders the texts in the language of the user.
+ */
+export function setPagerArrowText(pageItem: HTMLElement, direction: 'prev' | 'next'): void {
+	const texts = document.querySelector<HTMLElement>('.yafnet')?.dataset;
+	const text = (direction === 'prev' ? texts?.textPrevPage : texts?.textNextPage)
+		|| (direction === 'prev' ? 'Prev Page' : 'Next Page');
+	const link = pageItem.querySelector('a');
+
+	link?.setAttribute('aria-label', text);
+	link?.setAttribute('title', text);
+}
+
 const _global = (window /* browser */ || global /* node */) as any;
 
 _global.errorLog = errorLog; 

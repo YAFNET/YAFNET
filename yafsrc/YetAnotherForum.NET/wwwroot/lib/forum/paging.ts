@@ -17,7 +17,9 @@ export function setPageNumber(pageSize: number, pageNumber: number, total: numbe
 
         page.classList.add('page-item');
 
-        page.innerHTML = `<a href="javascript:${javascriptFunction}(${pageSize},${pageNumber - 1},${total},true)" class="page-link"><i class="fas fa-angle-left"></i></a>`;
+        page.innerHTML = `<a href="javascript:${javascriptFunction}(${pageSize},${pageNumber - 1},${total},true)" class="page-link"><i class="fas fa-angle-left" aria-hidden="true"></i></a>`;
+
+        Utilities.setPagerArrowText(page, 'prev');
 
         pagination.appendChild(page);
     }
@@ -86,7 +88,9 @@ export function setPageNumber(pageSize: number, pageNumber: number, total: numbe
         const page = document.createElement('li');
 
         page.classList.add('page-item');
-        page.innerHTML = `<a href="javascript:${javascriptFunction}(${pageSize},${pageNumber + 1},${total},true)" class="page-link"><i class="fas fa-angle-right"></i></a>`;
+        page.innerHTML = `<a href="javascript:${javascriptFunction}(${pageSize},${pageNumber + 1},${total},true)" class="page-link"><i class="fas fa-angle-right" aria-hidden="true"></i></a>`;
+
+        Utilities.setPagerArrowText(page, 'next');
 
         pagination.appendChild(page);
     }

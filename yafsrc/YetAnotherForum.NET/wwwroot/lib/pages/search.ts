@@ -35,6 +35,8 @@ function setSearchPageNumber(pageSize: number, pageNumber: number, total: number
 				`<a href="javascript:getSearchResultsData(${pageNumber - 1
 				})" class="page-link"><i class="fas fas fa-angle-left" aria-hidden="true"></i></a>`;
 
+			Utilities.setPagerArrowText(page, 'prev');
+
 			pagination.appendChild(page);
 		}
 
@@ -119,6 +121,8 @@ function setSearchPageNumber(pageSize: number, pageNumber: number, total: number
 			page.innerHTML =
 				`<a href="javascript:getSearchResultsData(${pageNumber + 1
 				})" class="page-link"><i class="fas fas fa-angle-right" aria-hidden="true"></i></a>`;
+
+			Utilities.setPagerArrowText(page, 'next');
 
 			pagination.appendChild(page);
 		}
