@@ -581,7 +581,7 @@ public static class JavaScriptBlocks
                                         
                                         var modal = bootstrap.Modal.getInstance(document.getElementById('UploadDialog'));
                   
-                                        // a fast upload ends while the dialog is still opening (bootstrap ignores hide() then)
+                                        /* a fast upload ends while the dialog is still opening (bootstrap ignores hide() then); a block comment, because the admin edit user page puts the editor script in one line */
                                         if (modal && modal._isShown && modal._isTransitioning) {
                                             document.getElementById('UploadDialog').addEventListener('shown.bs.modal', () => modal.hide(), { once: true });
                                         } else if (modal && modal._isShown) {
@@ -640,7 +640,7 @@ public static class JavaScriptBlocks
                          
                          var modal = bootstrap.Modal.getInstance(document.getElementById('UploadDialog'));
                          
-                         // a fast upload ends while the dialog is still opening (bootstrap ignores hide() then)
+                         /* a fast upload ends while the dialog is still opening (bootstrap ignores hide() then); a block comment, because the admin edit user page puts the editor script in one line */
                          if (modal && modal._isShown && modal._isTransitioning) {
                              document.getElementById('UploadDialog').addEventListener('shown.bs.modal', () => modal.hide(), { once: true });
                          } else if (modal && modal._isShown) {

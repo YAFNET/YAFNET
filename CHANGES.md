@@ -303,6 +303,7 @@ YetAnotherForum.NET Changelog
 * Profile menu: on small screens the menu only shows icons, the links had no name for screen readers (the tooltip removes the title, Lighthouse/axe: link-name); they are named like on large screens
 * Profile > Subscriptions: the checkboxes to select a forum or topic were too small to tap on touch screens (16px, Lighthouse/axe: target-size), they are 24px
 * Posts: embedded media (e.g. Twitch, YouTube links and the [media] BB code) had no frame title, screen readers announced an unnamed frame (Lighthouse/axe: frame-title); the frame is named after the media title or its url (YouTube for YouTube links)
+* Admin > Edit user: every tab showed a script error (Unexpected end of input) and the toolbar buttons of the signature editor did nothing: the page puts the editor script in one line and a // comment in it commented out the rest
 
 # YetAnotherForum.NET v4.0.11
 * Upgraded to .NET 11
