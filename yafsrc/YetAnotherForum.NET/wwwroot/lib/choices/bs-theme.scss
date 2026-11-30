@@ -45,3 +45,10 @@
     overflow-x: hidden;
     text-overflow: ellipsis;
 }
+
+// the placeholder ("None", "Choose a theme", ...) in the color of the placeholders of the other fields,
+// the half transparent text color of choices was too light to read (contrast 2.8)
+.choices__placeholder {
+    opacity: 1;
+    color: $input-placeholder-color;
+}

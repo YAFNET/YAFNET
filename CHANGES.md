@@ -304,6 +304,7 @@ YetAnotherForum.NET Changelog
 * Profile > Subscriptions: the checkboxes to select a forum or topic were too small to tap on touch screens (16px, Lighthouse/axe: target-size), they are 24px
 * Posts: embedded media (e.g. Twitch, YouTube links and the [media] BB code) had no frame title, screen readers announced an unnamed frame (Lighthouse/axe: frame-title); the frame is named after the media title or its url (YouTube for YouTube links)
 * Admin > Edit user: every tab showed a script error (Unexpected end of input) and the toolbar buttons of the signature editor did nothing: the page puts the editor script in one line and a // comment in it commented out the rest
+* Selects with a search (e.g. category image, theme, move topic): the placeholder (None, Choose a theme, ...) was too light to read (contrast 2.8, Lighthouse/axe: color-contrast), it has the color of the placeholders of the other fields
 
 # YetAnotherForum.NET v4.0.11
 * Upgraded to .NET 11
