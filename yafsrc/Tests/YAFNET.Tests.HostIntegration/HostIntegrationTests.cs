@@ -33,7 +33,9 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 /// <summary>
 /// The forum inside of a web application, with the tests of every identity setup.
 /// </summary>
-public abstract class HostIntegrationTests(HostIdentityMode mode)
+/// <param name="mode">Who sets up identity.</param>
+/// <param name="areaScoped">True if the forum middlewares only run for the forum requests.</param>
+public abstract class HostIntegrationTests(HostIdentityMode mode, bool areaScoped = false)
 {
     /// <summary>
     /// Gets the running application with the installed forum.
@@ -49,7 +51,7 @@ public abstract class HostIntegrationTests(HostIdentityMode mode)
     [OneTimeSetUp]
     public async Task StartHost()
     {
-        this.Host = await HostApplication.StartAsync(mode);
+        this.Host = await HostApplication.StartAsync(mode, areaScoped);
 
         using var browser = this.Host.CreateBrowser();
 

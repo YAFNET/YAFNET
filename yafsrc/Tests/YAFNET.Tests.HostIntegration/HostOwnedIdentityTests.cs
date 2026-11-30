@@ -37,8 +37,10 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 /// </summary>
 [TestFixture(HostIdentityMode.HostWithForumTypes)]
 [TestFixture(HostIdentityMode.HostWithOwnTypes)]
+[TestFixture(HostIdentityMode.HostWithOwnTypes, true)]
 [NonParallelizable]
-public class HostOwnedIdentityTests(HostIdentityMode mode) : HostIntegrationTests(mode)
+public class HostOwnedIdentityTests(HostIdentityMode mode, bool areaScoped = false)
+    : HostIntegrationTests(mode, areaScoped)
 {
     [Test]
     public async Task Forum_Links_To_The_Login_Of_The_Host()

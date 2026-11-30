@@ -26,6 +26,7 @@ namespace YAF.Tests.HostIntegration.TestInfrastructure;
 
 using System.Data.Common;
 using System.Data.SQLite;
+using System.Globalization;
 using System.IO;
 
 using Autofac;
@@ -43,6 +44,7 @@ using Microsoft.Extensions.Hosting;
 using YAF.Configuration;
 using YAF.Core.Context;
 using YAF.Core.Extensions;
+using YAF.Core.Helpers;
 using YAF.Core.Identity;
 using YAF.Core.Services;
 using YAF.Types.Interfaces;
@@ -136,9 +138,19 @@ public sealed class HostApplication : IAsyncDisposable
     public IList<string> HostRoleNames => this.ReadHostDatabase(db => [.. db.Roles.Select(r => r.Name)]);
 
     /// <summary>
+    /// The page of the host application outside of the forum.
+    /// </summary>
+    public const string SitePage = "/site";
+
+    /// <summary>
     /// Builds and starts the host application, without installing the forum.
     /// </summary>
-    public async static Task<HostApplication> StartAsync(HostIdentityMode mode)
+    /// <param name="mode">Who sets up identity.</param>
+    /// <param name="areaScoped">
+    /// True if the application has its own pipeline (routing, authentication, static files) and the forum
+    /// middlewares only run for the forum requests (<c>UseYafCoreForArea</c>), false for <c>UseYafCore</c>.
+    /// </param>
+    public async static Task<HostApplication> StartAsync(HostIdentityMode mode, bool areaScoped = false)
     {
         var contentRoot = Directory.CreateTempSubdirectory("yaf-host-").FullName;
 
@@ -218,7 +230,7 @@ public sealed class HostApplication : IAsyncDisposable
 
         builder.Services.AddRazorPages(options => options.Conventions.AddPageRoute("/SiteMap", "Sitemap.xml"));
 
-        builder.Services.AddYafCore(builder.Configuration, "/");
+        builder.Services.AddYafCore(builder.Configuration, "/", useHostIdentity: mode != HostIdentityMode.Forum);
 
         var app = builder.Build();
 
@@ -233,7 +245,27 @@ public sealed class HostApplication : IAsyncDisposable
 
         app.RegisterAutofac();
 
-        app.UseYafCore(BoardContext.Current.ServiceLocator);
+        if (areaScoped)
+        {
+            // the pipeline of the host, the forum middlewares only for the forum requests and the test endpoints
+            // of the host, which use the forum services
+            app.UseStaticFiles();
+            app.UseRouting();
+            app.UseAuthentication();
+            app.UseAuthorization();
+
+            app.UseYafCoreForArea(
+                BoardContext.Current.ServiceLocator,
+                context => YafRequestMatcher.IsYafRequest(context, null)
+                           || context.Request.Path.StartsWithSegments("/host"));
+        }
+        else
+        {
+            app.UseYafCore(BoardContext.Current.ServiceLocator);
+        }
+
+        // a page of the host, the culture is the one of the host
+        app.MapGet(SitePage, () => Results.Text(CultureInfo.CurrentUICulture.Name));
 
         app.MapRazorPages();
 
@@ -365,6 +397,9 @@ public sealed class HostApplication : IAsyncDisposable
                         context.IsAdmin,
                         context.Get<IUserStore<AspNetUsers>>().GetType().Name));
             });
+
+        // the culture of a request with the forum middlewares
+        app.MapGet("/host/culture", () => Results.Text(CultureInfo.CurrentUICulture.Name));
 
         // what the host knows about the current user
         app.MapGet(

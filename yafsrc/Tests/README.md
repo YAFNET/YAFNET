@@ -35,7 +35,7 @@ dotnet test Tests/YAFNET.Tests/YAFNET.Tests.csproj --settings Tests/YAFNET.Tests
 dotnet test Tests/YAFNET.Tests.HostIntegration/YAFNET.Tests.HostIntegration.csproj
 ```
 
-The tests start a web application with the forum pages on the ASP.NET Core test server, install the forum into a temporary SQLite database and request pages as guest, user and admin. The application sets up identity itself (`HostManagesAccounts`) in two ways: for the identity models of the forum, with the accounts in the forum stores; and for its own user and role types in an EF Core database of its own, with adapter stores for the forum. A third fixture leaves identity to the forum.
+The tests start a web application with the forum pages on the ASP.NET Core test server, install the forum into a temporary SQLite database and request pages as guest, user and admin. The application manages the accounts (`HostManagesAccounts`) and sets up identity itself (`useHostIdentity`) in two ways: for the identity models of the forum, with the accounts in the forum stores; and for its own user and role types in an EF Core database of its own, with adapter stores for the forum. A third fixture leaves identity to the forum. The fixtures with an application pipeline of its own (`UseYafCoreForArea`) check that the forum middlewares only run for the forum requests.
 
 The project is part of `YAF.NET-SqlServer.slnx`, so the CI build runs it. It uses the pages of that forum application with the SQLite data provider. Building that application runs `node build.js`, so run `npm install` in `YetAnotherForum.NET` first.
 

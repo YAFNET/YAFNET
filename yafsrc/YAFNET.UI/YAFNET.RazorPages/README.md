@@ -129,14 +129,26 @@ If the application has its own login and account pages, set `HostManagesAccounts
 }
 ```
 
-`AddYafCore` then does not add the identity options and the authentication cookie of the forum. The identity options keep their defaults unless you set them. Add the `Identity.Application` cookie before calling `AddYafCore`, for example with `AddIdentity`, because the forum refreshes and ends sign-ins with it. To keep the accounts in your own tables, register your own `IUserStore<AspNetUsers>` and `IRoleStore<AspNetRoles>`; they replace the forum stores.
+If the application also sets up ASP.NET Core Identity itself, call `AddYafCore` with `useHostIdentity: true`. The forum then does not add the default identity, the identity options and its authentication cookie. The identity options keep their defaults unless you set them. Add the `Identity.Application` cookie before calling `AddYafCore`, for example with `AddIdentity`, because the forum refreshes and ends sign-ins with it. To keep the accounts in your own tables, register your own `IUserStore<AspNetUsers>` and `IRoleStore<AspNetRoles>`; they replace the forum stores.
 
 ``` csharp
 builder.Services.AddIdentity<AspNetUsers, AspNetRoles>()
     .AddUserStore<MyUserStore>()
     .AddRoleStore<MyRoleStore>();
 
-builder.Services.AddYafCore(builder.Configuration, "/Forums");
+builder.Services.AddYafCore(builder.Configuration, "/Forums", useHostIdentity: true);
+```
+
+If the application has its own middleware pipeline (e.g. a CMS), use `UseYafCoreForArea` instead of `UseYafCore`. It is called after the routing, authentication and authorization of the application, and the forum middlewares (security headers, session, install check, banned IPs, the forum languages, rate limiter...) only run for the forum requests: the pages of the area and the controllers, pages and hubs of the forum. The static files, forwarded headers and https redirection stay with the application.
+
+``` csharp
+app.UseStaticFiles();
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.RegisterAutofac();
+app.UseYafCoreForArea(BoardContext.Current.ServiceLocator);
 ```
 
 The login and register links of the forum go to the `Account/Login` and `Account/Register` pages of the forum area (with the `ReturnUrl`), redirect them to the pages of your application.
