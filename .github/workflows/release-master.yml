@@ -221,7 +221,7 @@ jobs:
           }
 
   create-release:
-    needs: [check-version, build-zips]
+    needs: [check-version, build-zips, publish-nuget]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout master
