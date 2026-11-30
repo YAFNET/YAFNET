@@ -104,6 +104,13 @@
     font-size: 2rem;
 }
 
+// Subscriptions: the checkboxes to select a forum or topic are large enough to tap (24px), they were 16px next to the link
+.subscription-select {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0;
+}
+
 // Forum mods popover
 .popover-body-scrollable {
     max-height: 200px;

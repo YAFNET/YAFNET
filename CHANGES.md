@@ -301,6 +301,7 @@ YetAnotherForum.NET Changelog
 * Achievements: the rarity names (e.g. Legendary, Common) were hard to read on the light cards (contrast 3.9, Lighthouse/axe: color-contrast), they are darker
 * Search results, albums and the attachments dialog: the previous and next page links of the pager only showed an arrow and had no name for screen readers (Lighthouse/axe: link-name); they are named Prev Page and Next Page (also as tooltip) like the pager of the other pages
 * Profile menu: on small screens the menu only shows icons, the links had no name for screen readers (the tooltip removes the title, Lighthouse/axe: link-name); they are named like on large screens
+* Profile > Subscriptions: the checkboxes to select a forum or topic were too small to tap on touch screens (16px, Lighthouse/axe: target-size), they are 24px
 
 # YetAnotherForum.NET v4.0.11
 * Upgraded to .NET 11

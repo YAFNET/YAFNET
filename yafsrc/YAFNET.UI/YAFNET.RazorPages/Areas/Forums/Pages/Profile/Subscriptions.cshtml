@@ -137,7 +137,7 @@
 											<li class="list-group-item list-group-item-action">
 												<input type="hidden" asp-for="@Model.Input.Forums[i].ID" />
 												<div class="form-check d-inline-block">
-													<input asp-for="@Model.Input.Forums[i].Selected" class="form-check-input" title="@Model.GetText("SELECT")" />
+													<input asp-for="@Model.Input.Forums[i].Selected" class="form-check-input subscription-select" title="@Model.GetText("SELECT")" />
 													<label class="form-check-label" asp-for="@Model.Input.Forums[i].Selected">
 														&nbsp;
 													</label>
@@ -203,7 +203,7 @@
 											<li class="list-group-item list-group-item-action">
 												<input type="hidden" asp-for="@Model.Input.Topics[i].ID" />
 												<div class="form-check d-inline-block">
-													<input asp-for="@Model.Input.Topics[i].Selected" class="form-check-input" title="@Model.GetText("SELECT")" />
+													<input asp-for="@Model.Input.Topics[i].Selected" class="form-check-input subscription-select" title="@Model.GetText("SELECT")" />
 													<label class="form-check-label" asp-for="@Model.Input.Topics[i].Selected">
 														&nbsp;
 													</label>
