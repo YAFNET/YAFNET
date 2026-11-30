@@ -106,10 +106,10 @@ $achievement-rarities: (
     }
 }
 
-// the rarity as text (in the color of the rarity, readable in both themes)
+// the rarity as text (in the color of the rarity, readable in both themes: at least 4.5:1 on the light cards)
 .achievement-rarity {
     font-weight: 600;
-    color: color-mix(in srgb, var(--trophy-dark) 75%, var(--bs-body-color));
+    color: color-mix(in srgb, var(--trophy-dark) 60%, var(--bs-body-color));
 
     [data-bs-theme="dark"] & {
         color: var(--trophy-light);
