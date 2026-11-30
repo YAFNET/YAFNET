@@ -9203,6 +9203,10 @@
             "#text": "Daha fazla BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Azalt"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Sil"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "Forum: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Artır"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

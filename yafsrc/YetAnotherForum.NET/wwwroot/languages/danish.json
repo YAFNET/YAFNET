@@ -9203,6 +9203,10 @@
             "#text": "Mere BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Formindsk"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Slet"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "i forum: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Forøg"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

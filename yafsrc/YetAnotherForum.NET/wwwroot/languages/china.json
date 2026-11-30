@@ -9203,6 +9203,10 @@
             "#text": "更多 BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "减少"
+          },
+          {
             "@tag": "DELETE",
             "#text": "删除"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "在论坛中：{0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "增加"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

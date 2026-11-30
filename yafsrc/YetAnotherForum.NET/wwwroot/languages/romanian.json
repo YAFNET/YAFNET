@@ -9203,6 +9203,10 @@
             "#text": "Mai multe coduri BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Micșorează"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Ștergeți"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "în forumul: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Mărește"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

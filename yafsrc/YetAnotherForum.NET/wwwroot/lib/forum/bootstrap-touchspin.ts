@@ -1,6 +1,11 @@
 ﻿import * as Utilities from '../forum/utilities';
 
 document.addEventListener('DOMContentLoaded', () => {
+	// the texts of the buttons (screen readers), the layout renders them in the language of the user
+	const texts = document.querySelector<HTMLElement>('.yafnet')?.dataset;
+	const decreaseText = texts?.textDecrease || 'Decrease';
+	const increaseText = texts?.textIncrease || 'Increase';
+
 	// Numeric Spinner Inputs
 	document.querySelectorAll<HTMLInputElement>("input[type='number']").forEach((input) => {
 		// create wrapper div if not exist
@@ -16,9 +21,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		minusButton.classList.add('btn', 'btn-secondary', 'bootstrap-touchspin-down');
 		minusButton.type = 'button';
+		minusButton.setAttribute('aria-label', decreaseText);
 		minusButton.addEventListener('click', touchSpinDown);
 
-		minusButton.innerHTML = '<i class="fa-solid fa-minus"></i>';
+		minusButton.innerHTML = '<i class="fa-solid fa-minus" aria-hidden="true"></i>';
 
 		input.parentNode?.insertBefore(minusButton, input);
 
@@ -27,9 +33,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 		plusButton.classList.add('btn', 'btn-secondary', 'bootstrap-touchspin-up');
 		plusButton.type = 'button';
+		plusButton.setAttribute('aria-label', increaseText);
 		plusButton.addEventListener('click', touchSpinUp);
 
-		plusButton.innerHTML = '<i class="fa-solid fa-plus"></i>';
+		plusButton.innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i>';
 
 		input.parentNode?.append(plusButton);
 	});

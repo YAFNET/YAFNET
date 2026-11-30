@@ -9203,6 +9203,10 @@
             "#text": "Lisää BBCode-koodeja"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Vähennä"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Poista"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "alueella: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Lisää"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

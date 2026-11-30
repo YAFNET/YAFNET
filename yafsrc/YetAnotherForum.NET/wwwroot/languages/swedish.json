@@ -9203,6 +9203,10 @@
             "#text": "Mer BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Minska"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Ta bort"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "i Forum: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Öka"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

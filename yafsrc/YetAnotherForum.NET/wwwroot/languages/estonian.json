@@ -9203,6 +9203,10 @@
             "#text": "Rohkem BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Vähenda"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Kustuta"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "foorumis: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Suurenda"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

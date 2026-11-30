@@ -9203,6 +9203,10 @@
             "#text": "Thêm BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Giảm"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Xóa"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "trong diễn đàn: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Tăng"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

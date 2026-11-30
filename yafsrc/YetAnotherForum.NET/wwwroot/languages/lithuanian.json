@@ -9203,6 +9203,10 @@
             "#text": "Daugiau BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Sumažinti"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Ištrinti"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "forume: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Padidinti"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

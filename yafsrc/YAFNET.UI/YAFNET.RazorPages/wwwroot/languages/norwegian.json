@@ -9203,6 +9203,10 @@
             "#text": "Mer BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Reduser"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Slett"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "i forumet: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Øk"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

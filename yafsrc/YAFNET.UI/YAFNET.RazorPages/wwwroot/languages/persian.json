@@ -9203,6 +9203,10 @@
             "#text": "BBCodeهای بیشتر"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "کاهش"
+          },
+          {
             "@tag": "DELETE",
             "#text": "حذف"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "در انجمن: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "افزایش"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

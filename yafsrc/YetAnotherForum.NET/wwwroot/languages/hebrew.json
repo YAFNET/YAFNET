@@ -9203,6 +9203,10 @@
             "#text": "עוד BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "הקטנה"
+          },
+          {
             "@tag": "DELETE",
             "#text": "מחק"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "בפורום: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "הגדלה"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

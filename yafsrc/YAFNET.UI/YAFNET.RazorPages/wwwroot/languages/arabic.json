@@ -9203,6 +9203,10 @@
             "#text": "المزيد من BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "إنقاص"
+          },
+          {
             "@tag": "DELETE",
             "#text": "حذف"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "في المنتدى: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "زيادة"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

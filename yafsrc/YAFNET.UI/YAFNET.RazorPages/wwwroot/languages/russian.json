@@ -9203,6 +9203,10 @@
             "#text": "Другие BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Уменьшить"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Удалить"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "в форуме: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Увеличить"
           },
           {
             "@tag": "LIVE_NEW_REPLY",

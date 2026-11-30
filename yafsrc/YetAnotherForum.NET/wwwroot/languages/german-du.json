@@ -9203,6 +9203,10 @@
             "#text": "Weitere BBCodes"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Verringern"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Löschen"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "im Forum: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Erhöhen"
           },
           {
             "@tag": "LOADING",

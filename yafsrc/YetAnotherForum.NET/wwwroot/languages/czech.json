@@ -9203,6 +9203,10 @@
             "#text": "Více BBCode"
           },
           {
+            "@tag": "DECREASE",
+            "#text": "Snížit"
+          },
+          {
             "@tag": "DELETE",
             "#text": "Smazat"
           },
@@ -9321,6 +9325,10 @@
           {
             "@tag": "IN_FORUM",
             "#text": "ve fóru: {0}"
+          },
+          {
+            "@tag": "INCREASE",
+            "#text": "Zvýšit"
           },
           {
             "@tag": "LIVE_NEW_REPLY",
