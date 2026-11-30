@@ -36,6 +36,7 @@ using Microsoft.AspNetCore.ResponseCompression;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 using OEmbed.Core.Extensions;
 
@@ -139,12 +140,54 @@ public static class ServiceCollectionExtensionsExtensions
         }
 
         /// <summary>
+        /// Adds the identity services for the YAF.NET identity models (managers, validators, password hasher),
+        /// without identity options, token providers and authentication schemes. Services that are registered
+        /// already are kept.
+        /// </summary>
+        /// <returns>IServiceCollection.</returns>
+        public IServiceCollection AddYafIdentityCore()
+        {
+            // with the role claims, before the default without them is added
+            services.TryAddScoped<IUserClaimsPrincipalFactory<AspNetUsers>,
+                UserClaimsPrincipalFactory<AspNetUsers, AspNetRoles>>();
+
+            services.AddIdentityCore<AspNetUsers>();
+
+            services.TryAddScoped<IRoleValidator<AspNetRoles>, RoleValidator<AspNetRoles>>();
+            services.TryAddScoped<RoleManager<AspNetRoles>>();
+            services.TryAddScoped<SignInManager<AspNetUsers>>();
+
+            return services;
+        }
+
+        /// <summary>
         ///  Adds YAF.NET core services to the specified services collection.
         /// </summary>
         /// <param name="configuration"></param>
         /// <param name="routesToPreCache">A comma separated list of routes to pre-cache when service worker installs in the browser.</param>
         /// <returns>IServiceCollection.</returns>
         public IServiceCollection AddYafCore(IConfiguration configuration, string routesToPreCache)
+        {
+            return services.AddYafCore(configuration, routesToPreCache, useHostIdentity: false);
+        }
+
+        /// <summary>
+        ///  Adds YAF.NET core services to the specified services collection.
+        /// </summary>
+        /// <param name="configuration"></param>
+        /// <param name="routesToPreCache">A comma separated list of routes to pre-cache when service worker installs in the browser.</param>
+        /// <param name="useHostIdentity">
+        /// True if the host application sets up ASP.NET Core Identity itself (usually together with
+        /// <see cref="BoardConfiguration.HostManagesAccounts"/>): the forum then does not add the default identity,
+        /// the identity options from the board settings and its authentication cookie, only the identity services
+        /// it needs (<see cref="AddYafIdentityCore"/>). The identity options keep their defaults unless the host
+        /// application sets them. The host application must add the
+        /// <see cref="IdentityConstants.ApplicationScheme"/> cookie, for example with <c>AddIdentity</c>, because
+        /// the forum refreshes and ends sign-ins with it. The IUserStore&lt;AspNetUsers&gt; and
+        /// IRoleStore&lt;AspNetRoles&gt; of the host application replace the forum stores.
+        /// </param>
+        /// <returns>IServiceCollection.</returns>
+        public IServiceCollection AddYafCore(IConfiguration configuration, string routesToPreCache, bool useHostIdentity)
         {
             var boardConfig = configuration.GetSection("BoardConfiguration").Get<BoardConfiguration>();
 
@@ -179,9 +222,17 @@ public static class ServiceCollectionExtensionsExtensions
                 CustomServiceWorkerStrategyFileName = "/js/serviceWorker.min.js"
             });
 
-            services.AddYafIdentityOptions();
+            // the host application sets up the identity options and the authentication cookie
+            if (useHostIdentity)
+            {
+                services.AddYafIdentityCore();
+            }
+            else
+            {
+                services.AddYafIdentityOptions();
 
-            services.AddYafAuthentication();
+                services.AddYafAuthentication();
+            }
 
             services.AddYafInstallLanguages();
 
@@ -264,41 +315,8 @@ public static class ServiceCollectionExtensionsExtensions
         /// <returns>IServiceCollection.</returns>
         public IServiceCollection AddYafInstallLanguages()
         {
-            services.Configure<RequestLocalizationOptions>(options =>
-            {
-                var supportedCultures = new[] {
-                    new CultureInfo("ar"),
-                    new CultureInfo("zh-CN"),
-                    new CultureInfo("zh-TW"),
-                    new CultureInfo("cs"),
-                    new CultureInfo("da"),
-                    new CultureInfo("nl"),
-                    new CultureInfo("en-US"),
-                    new CultureInfo("et"),
-                    new CultureInfo("fi"),
-                    new CultureInfo("fr"),
-                    new CultureInfo("de-DE"),
-                    new CultureInfo("he"),
-                    new CultureInfo("it"),
-                    new CultureInfo("lt"),
-                    new CultureInfo("no"),
-                    new CultureInfo("fa"),
-                    new CultureInfo("pl"),
-                    new CultureInfo("pt"),
-                    new CultureInfo("ro"),
-                    new CultureInfo("ru"),
-                    new CultureInfo("sk"),
-                    new CultureInfo("es"),
-                    new CultureInfo("sv"),
-                    new CultureInfo("tr"),
-                    new CultureInfo("vi")
-                };
-
-                options.DefaultRequestCulture = new RequestCulture("en-US");
-                options.SupportedCultures = supportedCultures;
-                options.SupportedUICultures = supportedCultures;
-            });
-
+            services.Configure<RequestLocalizationOptions>(
+                options => RequestLocalizationHelper.SetForumCultures(options));
 
             return services;
         }

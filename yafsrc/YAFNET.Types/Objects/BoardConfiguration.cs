@@ -46,6 +46,10 @@ public class BoardConfiguration
     ///
     /// ** Defaults to: false
     /// </summary>
+    /// <remarks>
+    /// A host application that also sets up ASP.NET Core Identity itself calls
+    /// <c>AddYafCore(configuration, routesToPreCache, useHostIdentity: true)</c>.
+    /// </remarks>
     public bool HostManagesAccounts { get; set; }
 
     /// <summary>

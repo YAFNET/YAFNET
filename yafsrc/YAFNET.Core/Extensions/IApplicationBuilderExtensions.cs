@@ -22,10 +22,13 @@
  * under the License.
  */
 
+using System;
+
 using Autofac.Extensions.DependencyInjection;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
@@ -33,6 +36,7 @@ using Microsoft.Extensions.Options;
 
 using UAParser.Extensions;
 
+using YAF.Core.Helpers;
 using YAF.Core.Middleware;
 using YAF.Types;
 using YAF.Types.Objects;
@@ -97,20 +101,7 @@ public static class IApplicationBuilderExtensions
             // the platform version is only needed for the (os) info of the active users.
             app.UseUserAgentClientHints(critical: false);
 
-            // Database Connection String
-            Config.DatabaseObjectQualifier = serviceLocator.Get<BoardConfiguration>().DatabaseObjectQualifier;
-            Config.SqlCommandTimeout = serviceLocator.Get<BoardConfiguration>().SqlCommandTimeout;
-            Config.DatabaseOwner = serviceLocator.Get<BoardConfiguration>().DatabaseOwner;
-            Config.BoardID = serviceLocator.Get<BoardConfiguration>().BoardID;
-            Config.CategoryID = serviceLocator.Get<BoardConfiguration>().CategoryID;
-            Config.UrlRewritingMode = serviceLocator.Get<BoardConfiguration>().UrlRewritingMode;
-
-            // Legacy Settings
-            Config.LegacyMembershipHashAlgorithmType =
-                serviceLocator.Get<BoardConfiguration>().LegacyMembershipHashAlgorithmType;
-            Config.LegacyMembershipHashCase = serviceLocator.Get<BoardConfiguration>().LegacyMembershipHashCase;
-            Config.LegacyMembershipHashHex = serviceLocator.Get<BoardConfiguration>().LegacyMembershipHashHex;
-            Config.UseRateLimiter = serviceLocator.Get<BoardConfiguration>().UseRateLimiter;
+            SetConfig(serviceLocator.Get<BoardConfiguration>());
 
             app.UseMiddleware<InitializeDb>();
 
@@ -157,6 +148,98 @@ public static class IApplicationBuilderExtensions
         }
 
         /// <summary>
+        /// Uses the yaf core inside of a host application with its own pipeline (e.g. a CMS like Umbraco): the
+        /// forum middlewares only run for the forum requests (see <see cref="YafRequestMatcher"/>), all other
+        /// requests of the host application are not changed.
+        /// </summary>
+        /// <remarks>
+        /// Call it after <c>UseRouting</c>, <c>UseAuthentication</c> and <c>UseAuthorization</c> of the host
+        /// application, which also adds the static files, the forwarded headers (the trusted proxies of the board
+        /// configuration are not used) and the https redirection. The forum languages are only used for the forum
+        /// requests, the request localization of the host application is kept.
+        /// </remarks>
+        /// <param name="serviceLocator">The service locator.</param>
+        /// <param name="isForumRequest">
+        /// Returns true for a forum request, the default is <see cref="YafRequestMatcher.IsYafRequest"/>
+        /// with the area of the board configuration.
+        /// </param>
+        public void UseYafCoreForArea(IServiceLocator serviceLocator, Func<HttpContext, bool> isForumRequest = null)
+        {
+            var boardConfiguration = serviceLocator.Get<BoardConfiguration>();
+            var area = boardConfiguration.Area;
+
+            SetConfig(boardConfiguration);
+
+            isForumRequest ??= context => YafRequestMatcher.IsYafRequest(context, area);
+
+            // Redirect the old urls to the short urls, and rewrite /category/{id}/{name} to /Index?c={id};
+            // after the routing of the host the rewriter routes the changed path again
+            var rewriteOptions = CategoryRouteHelper.AddCategoryRules(
+                new RewriteOptions().Add(new LegacyUrlRedirectRule(area)),
+                area,
+                serviceLocator.Get<IOptions<RouteOptions>>().Value);
+
+            if (area.IsSet())
+            {
+                app.UseWhen(
+                    context => YafRequestMatcher.IsForumPath(context.Request.Path, area),
+                    forum => forum.UseRewriter(rewriteOptions));
+            }
+            else
+            {
+                app.UseRewriter(rewriteOptions);
+            }
+
+            var localizationOptions = RequestLocalizationHelper.SetForumCultures(new RequestLocalizationOptions());
+
+            app.UseWhen(
+                isForumRequest,
+                forum =>
+                {
+                    forum.UseAntiXssMiddleware();
+
+                    forum.UseSecurityHeader(boardConfiguration);
+
+                    forum.UseResponseCompression();
+
+                    forum.UseSession();
+
+                    forum.UseUserAgentClientHints(critical: false);
+
+                    forum.UseMiddleware<InitializeDb>();
+
+                    forum.Use(
+                        (httpContext, nextMiddleware) =>
+                        {
+                            // app init notification...
+                            serviceLocator.Get<IRaiseEvent>().RaiseIsolated(new HttpContextInitEvent(httpContext), null);
+
+                            return nextMiddleware();
+                        });
+
+                    forum.UseMiddleware<CheckBannedIps>();
+                    forum.UseMiddleware<CheckBannedUserAgents>();
+                    forum.UseMiddleware<CheckBannedCountries>();
+
+                    forum.UseMiddleware<CrawlerSession>();
+
+                    forum.UseOutputCache();
+
+                    // the forum languages only for the forum
+                    forum.UseRequestLocalization(localizationOptions);
+
+                    forum.UseResponseCaching();
+
+                    forum.UseStatusCodePagesWithReExecute(area.IsSet() ? $"/{area}/error" : "/error");
+
+                    if (Config.UseRateLimiter)
+                    {
+                        forum.UseRateLimiter();
+                    }
+                });
+        }
+
+        /// <summary>
         /// Uses the robots text.
         /// </summary>
         /// <param name="env">The env.</param>
@@ -167,5 +250,27 @@ public static class IApplicationBuilderExtensions
             return app.MapWhen(ctx => ctx.Request.Path.StartsWithSegments("/robots.txt"), b =>
                 b.UseMiddleware<RobotsTxtMiddleware>(env.EnvironmentName));
         }
+    }
+
+    /// <summary>
+    /// Sets the static configuration of the forum.
+    /// </summary>
+    /// <param name="boardConfiguration">The board configuration.</param>
+    private static void SetConfig(BoardConfiguration boardConfiguration)
+    {
+        // Database Connection String
+        Config.DatabaseObjectQualifier = boardConfiguration.DatabaseObjectQualifier;
+        Config.SqlCommandTimeout = boardConfiguration.SqlCommandTimeout;
+        Config.DatabaseOwner = boardConfiguration.DatabaseOwner;
+        Config.BoardID = boardConfiguration.BoardID;
+        Config.CategoryID = boardConfiguration.CategoryID;
+        Config.UrlRewritingMode = boardConfiguration.UrlRewritingMode;
+
+        // Legacy Settings
+        Config.LegacyMembershipHashAlgorithmType =
+            boardConfiguration.LegacyMembershipHashAlgorithmType;
+        Config.LegacyMembershipHashCase = boardConfiguration.LegacyMembershipHashCase;
+        Config.LegacyMembershipHashHex = boardConfiguration.LegacyMembershipHashHex;
+        Config.UseRateLimiter = boardConfiguration.UseRateLimiter;
     }
 }
