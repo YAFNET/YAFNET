@@ -297,6 +297,7 @@ YetAnotherForum.NET Changelog
 * Install: the installer connected to the database with the plain connection string, without the connection settings of the database provider (for SQLite the busy timeout and connection pooling)
 * Number fields (e.g. admin settings, ranks, private message limits): the minus and plus buttons had no name, screen readers announced only "button" (Lighthouse/axe: button-name); they are named Decrease and Increase (new texts COMMON DECREASE and INCREASE)
 * Cookie notice: the "More Details" link was hard to read on the dark notice (contrast 2.57, Lighthouse/axe: color-contrast), and its title was a heading that broke the heading order of the page (heading-order)
+* Admin > Edit achievement: the icons to choose had no name, screen readers announced only "radio button" (Lighthouse/axe: label); each icon is named after the icon (like its tooltip)
 
 # YetAnotherForum.NET v4.0.11
 * Upgraded to .NET 11

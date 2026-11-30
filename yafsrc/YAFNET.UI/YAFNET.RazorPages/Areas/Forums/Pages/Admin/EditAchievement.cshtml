@@ -175,11 +175,11 @@
                         @foreach (var icon in AchievementIcons.All)
                         {
                             <input type="radio" class="btn-check" name="Input.Icon" value="@icon"
-                                   id="Icon_@icon" autocomplete="off"
+                                   id="Icon_@icon" autocomplete="off" aria-label="@icon"
                                    checked="@(icon == Model.Input.Icon)"
                                    data-preview-icon="#AchievementPreviewTrophy i" />
                             <label class="btn btn-outline-secondary" for="Icon_@icon" title="@icon">
-                                <i class="fas fa-@icon fa-fw"></i>
+                                <i class="fas fa-@icon fa-fw" aria-hidden="true"></i>
                             </label>
                         }
                     </div>
