@@ -111,6 +111,48 @@
     margin-top: 0;
 }
 
+// Search: small screens show the search field, the options and the results below each other (the results are loaded
+// after the page, below them they move nothing that is visible), large screens show the options on the right side
+.search-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    .search-layout-options {
+        margin-bottom: 1rem;
+    }
+
+    // the results area is a screen high, the footer below it is not visible when the results are shown
+    .search-layout-results {
+        min-height: 100vh;
+    }
+}
+
+@media (min-width: 992px) {
+    .search-layout {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+            "box options"
+            "results options";
+        column-gap: 1.5rem;
+        align-items: start;
+
+        .search-layout-box {
+            grid-area: box;
+        }
+
+        .search-layout-options {
+            grid-area: options;
+            margin-bottom: 0;
+        }
+
+        .search-layout-results {
+            grid-area: results;
+            min-height: 0;
+        }
+    }
+}
+
 // Forum mods popover
 .popover-body-scrollable {
     max-height: 200px;
