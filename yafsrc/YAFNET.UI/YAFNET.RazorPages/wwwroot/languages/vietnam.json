@@ -289,6 +289,10 @@
             "#text": "{0} điểm"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Tắt các cửa sổ này trong phần cài đặt"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Thành tựu hiếm nhất của bạn"
           },
@@ -11172,6 +11176,10 @@
             "#text": "Thông tin của bạn"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Hiển thị cửa sổ khi tôi mở khóa một thành tựu"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Bật luồng hoạt động (thông báo về lượt đề cập, trích dẫn và cảm xúc)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Thành tựu (cúp) được mở khóa tự động khi bạn đạt mục tiêu của chúng, ví dụ bài viết đầu tiên, 100 cảm xúc cho bài viết của bạn hoặc một năm là thành viên. Mỗi thành tựu mang lại cho bạn điểm thành tựu. Độ hiếm (phổ thông, ít gặp, hiếm, sử thi hoặc huyền thoại) là màu của chiếc cúp, và tỷ lệ thành viên sở hữu cho thấy thành tựu đó khó đạt đến mức nào.</p>\r\n<p>Khi bạn mở khóa một thành tựu, một hộp thoại sẽ hiển thị nó. Thành tựu của bạn nằm ở <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> trong menu người dùng, nơi bạn cũng thấy mình còn cách các thành tựu tiếp theo bao xa. Bật <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> cho tối đa ba thành tựu để hiển thị chúng trong hồ sơ và bên cạnh bài viết của bạn.</p>\r\n<p>Đây là các thành tựu của diễn đàn này:</p>"
+            "#text": "<p>Thành tựu (cúp) được mở khóa tự động khi bạn đạt mục tiêu của chúng, ví dụ bài viết đầu tiên, 100 cảm xúc cho bài viết của bạn hoặc một năm là thành viên. Mỗi thành tựu mang lại cho bạn điểm thành tựu. Độ hiếm (phổ thông, ít gặp, hiếm, sử thi hoặc huyền thoại) là màu của chiếc cúp, và tỷ lệ thành viên sở hữu cho thấy thành tựu đó khó đạt đến mức nào.</p>\r\n<p>Khi bạn mở khóa một thành tựu, một hộp thoại sẽ hiển thị nó. Thành tựu của bạn nằm ở <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> trong menu người dùng, nơi bạn cũng thấy mình còn cách các thành tựu tiếp theo bao xa. Bật <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> cho tối đa ba thành tựu để hiển thị chúng trong hồ sơ và bên cạnh bài viết của bạn.</p>\r\n<p>Bạn có thể tắt cửa sổ này: tắt <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> trong <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (cửa sổ cũng có liên kết đến đó).</p>\r\n<p>Đây là các thành tựu của diễn đàn này:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

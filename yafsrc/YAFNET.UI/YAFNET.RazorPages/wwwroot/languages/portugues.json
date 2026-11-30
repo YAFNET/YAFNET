@@ -289,6 +289,10 @@
             "#text": "{0} pontos"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Desativar estas janelas nas definições"
+          },
+          {
             "@tag": "RAREST",
             "#text": "A sua conquista mais rara"
           },
@@ -11172,6 +11176,10 @@
             "#text": "Sobre si"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Mostrar uma janela quando desbloqueio uma conquista"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Ativar o fluxo de atividade (notificações de menções, citações e reações)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>As conquistas (troféus) são desbloqueadas automaticamente quando alcança os seus objetivos, p. ex. a sua primeira mensagem, 100 reações às suas mensagens ou um ano como membro. Cada conquista dá-lhe pontos de conquistas. A sua raridade (comum, invulgar, rara, épica ou lendária) é a cor do troféu, e a percentagem de membros que a têm mostra quão difícil é obtê-la.</p>\r\n<p>Quando desbloqueia uma conquista, uma janela mostra-a. As suas conquistas estão em <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> no menu do utilizador, onde também vê quão perto está das próximas. Ative <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> para até três conquistas para as mostrar no seu perfil e junto às suas mensagens.</p>\r\n<p>Estas são as conquistas deste fórum:</p>"
+            "#text": "<p>As conquistas (troféus) são desbloqueadas automaticamente quando alcança os seus objetivos, p. ex. a sua primeira mensagem, 100 reações às suas mensagens ou um ano como membro. Cada conquista dá-lhe pontos de conquistas. A sua raridade (comum, invulgar, rara, épica ou lendária) é a cor do troféu, e a percentagem de membros que a têm mostra quão difícil é obtê-la.</p>\r\n<p>Quando desbloqueia uma conquista, uma janela mostra-a. As suas conquistas estão em <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> no menu do utilizador, onde também vê quão perto está das próximas. Ative <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> para até três conquistas para as mostrar no seu perfil e junto às suas mensagens.</p>\r\n<p>Pode desativar a janela: desative <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> em <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (a janela também tem uma ligação).</p>\r\n<p>Estas são as conquistas deste fórum:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

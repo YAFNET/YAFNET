@@ -131,10 +131,14 @@ public class UserFlags : FlagsBase
         /// <summary>
         /// The moderated flag.
         /// </summary>
-        Moderated = 128
+        Moderated = 128,
+
+        /// <summary>
+        /// The user turned off the "achievement unlocked" dialog (a setting of the user).
+        /// </summary>
+        AchievementPopupDisabled = 256
 
         /*  for future use
-         *   xxxxx = 256,
              xxxxx = 512
               */
     }
@@ -216,6 +220,18 @@ public class UserFlags : FlagsBase
         get => this[7];
 
         set => this[7] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the user turned off the "achievement unlocked" dialog,
+    /// the unlocked achievements are only shown on the achievements page then.
+    /// </summary>
+    public bool IsAchievementPopupDisabled
+    {
+        // int value 256
+        get => this[8];
+
+        set => this[8] = value;
     }
 
     /// <summary>

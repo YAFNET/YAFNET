@@ -42,6 +42,12 @@ public class UsersSettingsInputModel
     public bool Activity { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the "achievement unlocked" dialog is shown.
+    /// </summary>
+    /// <value><c>true</c> if the dialog is shown; otherwise, <c>false</c>.</value>
+    public bool AchievementPopup { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether hide me.
     /// </summary>
     /// <value><c>true</c> if [hide me]; otherwise, <c>false</c>.</value>

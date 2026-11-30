@@ -289,6 +289,10 @@
             "#text": "{0} 点"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "在设置中关闭这些弹窗"
+          },
+          {
             "@tag": "RAREST",
             "#text": "你最稀有的成就"
           },
@@ -11172,6 +11176,10 @@
             "#text": "关于你"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "解锁成就时显示弹窗"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "启用活动流（提及、引用和表情回应的通知）"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>当你达到成就（奖杯）的目标时，成就会自动解锁，例如你的第一个帖子、你的帖子收到 100 次回应或成为会员满一年。每个成就都会为你带来成就点数。成就的稀有度（普通、优秀、稀有、史诗或传说）就是奖杯的颜色，而拥有该成就的会员比例则显示了获得它的难度。</p>\r\n<p>解锁成就时，会弹出对话框进行展示。你的成就位于用户菜单中的<a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a>，你还可以在那里看到距离下一个成就还有多远。为最多三个成就开启<strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong>，即可在你的个人资料和帖子旁展示它们。</p>\r\n<p>以下是本论坛的成就：</p>"
+            "#text": "<p>当你达到成就（奖杯）的目标时，成就会自动解锁，例如你的第一个帖子、你的帖子收到 100 次回应或成为会员满一年。每个成就都会为你带来成就点数。成就的稀有度（普通、优秀、稀有、史诗或传说）就是奖杯的颜色，而拥有该成就的会员比例则显示了获得它的难度。</p>\r\n<p>解锁成就时，会弹出对话框进行展示。你的成就位于用户菜单中的<a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a>，你还可以在那里看到距离下一个成就还有多远。为最多三个成就开启<strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong>，即可在你的个人资料和帖子旁展示它们。</p>\r\n<p>你可以关闭此弹窗：在<a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a>中关闭<strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong>（弹窗中也有链接）。</p>\r\n<p>以下是本论坛的成就：</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

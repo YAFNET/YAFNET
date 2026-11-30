@@ -289,6 +289,10 @@
             "#text": "{0} tšk."
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Išjunkite šiuos langus nustatymuose"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Rečiausias Jūsų pasiekimas"
           },
@@ -11172,6 +11176,10 @@
             "#text": "Apie jus"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Rodyti iššokantį langą, kai atrakinu pasiekimą"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Įjungti veiklos srautą (pranešimai apie paminėjimus, citatas ir reakcijas)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Pasiekimai (trofėjai) atrakinami automatiškai, kai pasiekiate jų tikslus, pvz., pirmąjį pranešimą, 100 reakcijų į Jūsų pranešimus ar vienerius narystės metus. Kiekvienas pasiekimas suteikia pasiekimų taškų. Jo retumas (įprastas, neįprastas, retas, epinis ar legendinis) – tai trofėjaus spalva, o jį turinčių narių dalis parodo, kaip sunku jį gauti.</p>\r\n<p>Atrakinus pasiekimą, jis parodomas dialogo lange. Savo pasiekimus rasite naudotojo meniu puslapyje <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a>, kur taip pat matysite, kiek liko iki kitų. Įjunkite <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> daugiausia trims pasiekimams, kad jie būtų rodomi Jūsų profilyje ir prie Jūsų pranešimų.</p>\r\n<p>Štai šio forumo pasiekimai:</p>"
+            "#text": "<p>Pasiekimai (trofėjai) atrakinami automatiškai, kai pasiekiate jų tikslus, pvz., pirmąjį pranešimą, 100 reakcijų į Jūsų pranešimus ar vienerius narystės metus. Kiekvienas pasiekimas suteikia pasiekimų taškų. Jo retumas (įprastas, neįprastas, retas, epinis ar legendinis) – tai trofėjaus spalva, o jį turinčių narių dalis parodo, kaip sunku jį gauti.</p>\r\n<p>Atrakinus pasiekimą, jis parodomas dialogo lange. Savo pasiekimus rasite naudotojo meniu puslapyje <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a>, kur taip pat matysite, kiek liko iki kitų. Įjunkite <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> daugiausia trims pasiekimams, kad jie būtų rodomi Jūsų profilyje ir prie Jūsų pranešimų.</p>\r\n<p>Langą galite išjungti: išjunkite <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> skiltyje <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (lange taip pat yra nuoroda).</p>\r\n<p>Štai šio forumo pasiekimai:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

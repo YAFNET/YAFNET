@@ -184,6 +184,147 @@ public class AchievementTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// The member turns the dialog off with its link to the settings: the next achievement is unlocked without the
+    /// dialog (it is on my achievements), the dialog shows it when the member turns the dialog on again.
+    /// </summary>
+    [Test]
+    [Description("The setting to turn off the achievement unlocked dialog")]
+    public async Task AchievementPopupSettingTest()
+    {
+        await this.Fixture.Context.GotoPageAsync(
+            this.TestSettings.TestForumUrl,
+            async page =>
+                {
+                    var name = $"Popup {Random.Shared.Next()}";
+
+                    try
+                    {
+                        await page.SetAchievementsAsync(this.TestSettings, true);
+
+                        // an achievement for the second topic (unlocked when the dialog is off)
+                        await this.LoginAdminAsync(page);
+                        await this.CreateAchievementAsync(page, name, 2);
+                        Assert.That(await page.LogOutUserAsync(), Is.True, "Logout failed");
+
+                        var userName = await page.RegisterNewTestUserAsync(this.TestSettings, this.Fixture.SmtpServer);
+
+                        // the first topic: the dialog with the link to the settings
+                        Assert.That(await page.CreateNewTestTopicAsync(this.TestSettings), Is.True, "The topic was not created");
+
+                        var dialog = page.Locator("#AchievementUnlockedModal");
+
+                        await Assertions.Expect(dialog).ToBeVisibleAsync();
+
+                        var settingsLink = page.Locator("#AchievementUnlockedSettings");
+
+                        await Assertions.Expect(settingsLink).ToHaveTextAsync("Turn off these popups in the settings");
+
+                        await settingsLink.ClickAsync();
+                        await page.WaitForURLAsync(new Regex("Profile/EditSettings"));
+
+                        // the link dismissed the new achievements, the dialog is not shown on the settings page
+                        await page.WaitForTimeoutAsync(1500);
+                        Assert.That(await dialog.IsVisibleAsync(), Is.False, "The dialog was shown on the settings page");
+
+                        var setting = page.Locator("#AchievementPopup");
+
+                        await Assertions.Expect(setting).ToBeCheckedAsync();
+
+                        await setting.SetCheckedAsync(false);
+                        await page.SubmitAndWaitAsync(page.Locator("button[formaction*='EditSettings']:visible").First);
+
+                        await Assertions.Expect(page.Locator("#AchievementPopup")).Not.ToBeCheckedAsync();
+
+                        // the second topic unlocks the achievement without the dialog
+                        Assert.That(await page.CreateNewTestTopicAsync(this.TestSettings), Is.True, "The second topic was not created");
+
+                        await page.ReloadAsync();
+                        await page.WaitForTimeoutAsync(1500);
+                        await Assertions.Expect(dialog).ToHaveCountAsync(0);
+
+                        await page.GotoAsync($"{this.TestSettings.TestForumUrl}MyAchievements");
+
+                        await Assertions.Expect(page.Locator(".achievement-card.unlocked", new PageLocatorOptions { HasText = name }))
+                            .ToHaveCountAsync(1);
+
+                        // turned on again: the dialog shows the achievement that was not seen
+                        await page.GotoAsync($"{this.TestSettings.TestForumUrl}Profile/EditSettings");
+                        await page.Locator("#AchievementPopup").SetCheckedAsync(true);
+                        await page.SubmitAndWaitAsync(page.Locator("button[formaction*='EditSettings']:visible").First);
+
+                        await Assertions.Expect(dialog).ToBeVisibleAsync();
+
+                        for (var i = 0; i < 10 && await page.Locator("#AchievementUnlockedName").InnerTextAsync() != name; i++)
+                        {
+                            Assert.That(await page.Locator("#AchievementUnlockedNext").IsEnabledAsync(), Is.True, "The achievement is not in the dialog");
+                            await page.Locator("#AchievementUnlockedNext").ClickAsync();
+                        }
+
+                        await Assertions.Expect(page.Locator("#AchievementUnlockedName")).ToHaveTextAsync(name);
+
+                        await page.Locator("#AchievementUnlockedModal .btn-close").ClickAsync();
+                        await Assertions.Expect(dialog).ToBeHiddenAsync();
+
+                        // the admin sees and changes the setting of the user (Admin > Edit user > Settings)
+                        await this.LoginAdminAsync(page);
+
+                        var userId = await this.FindUserIdAsync(page, userName);
+
+                        var adminSetting = await this.OpenUserSettingsAsync(page, userId);
+
+                        await Assertions.Expect(adminSetting).ToBeCheckedAsync();
+
+                        await adminSetting.SetCheckedAsync(false);
+                        await page.SubmitAndWaitAsync(page.Locator("#View10 button[formaction*='UsersSettings']"));
+
+                        await Assertions.Expect(await this.OpenUserSettingsAsync(page, userId)).Not.ToBeCheckedAsync();
+                    }
+                    finally
+                    {
+                        // the other tests don't get the achievement and don't see the dialog
+                        await this.LoginAdminAsync(page);
+                        await this.DeleteAchievementAsync(page, name);
+
+                        await page.SetAchievementsAsync(this.TestSettings, false);
+                    }
+                });
+    }
+
+    /// <summary>
+    /// Finds the id of the user in Admin > Users.
+    /// </summary>
+    private async Task<string> FindUserIdAsync(IPage page, string userName)
+    {
+        await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/Users");
+
+        await page.OpenUserFilterAsync();
+
+        var searchNameInput = page.Locator("//input[contains(@id,'_Name')]");
+        await searchNameInput.FillAsync(userName);
+        await page.RunAndWaitForNextPageAsync(() => searchNameInput.PressAsync("Enter"));
+
+        var href = await page.Locator("//a[contains(@href,'EditUser')]", new PageLocatorOptions { HasText = userName })
+                       .First.GetAttributeAsync("href");
+
+        Assert.That(href, Is.Not.Null, $"{userName} not found");
+
+        return href[(href.LastIndexOf('/') + 1)..];
+    }
+
+    /// <summary>
+    /// Opens the settings tab of Admin > Edit user (loaded with ajax), returns the achievement dialog switch.
+    /// </summary>
+    private async Task<ILocator> OpenUserSettingsAsync(IPage page, string userId)
+    {
+        await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/EditUser/{userId}/View10");
+
+        var setting = page.Locator("#View10 #Input_AchievementPopup");
+        await setting.WaitForAsync();
+
+        return setting;
+    }
+
+    /// <summary>
     /// Logs the admin in (whoever is logged in), the achievements the admin has unlocked are dismissed (their dialog
     /// would cover the page).
     /// </summary>

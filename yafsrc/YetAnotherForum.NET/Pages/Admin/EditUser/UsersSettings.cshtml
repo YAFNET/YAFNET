@@ -40,6 +40,19 @@
         </div>
     </div>
 
+    @if (Model.PageBoardContext.BoardSettings.EnableAchievements)
+    {
+        <div class="mb-3">
+            <div class="form-check form-switch">
+                <input asp-for="Input.AchievementPopup" class="form-check-input" role="switch" switch/>
+                <label asp-for="Input.AchievementPopup" class="form-check-label"
+                       localized-page="EDIT_PROFILE"
+                       localized-tag="ACHIEVEMENT_POPUP">
+                </label>
+            </div>
+        </div>
+    }
+
 
     <div class="mb-3">
         <label asp-for="Input.TimeZone" localized-page="EDIT_PROFILE" localized-tag="TIMEZONE2" class="form-label">

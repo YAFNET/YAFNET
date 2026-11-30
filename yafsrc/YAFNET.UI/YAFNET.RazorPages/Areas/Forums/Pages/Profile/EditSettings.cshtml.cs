@@ -110,6 +110,12 @@ public class EditSettingsModel : ProfilePage
     public bool HideMe { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the "achievement unlocked" dialog is shown.
+    /// </summary>
+    [BindProperty]
+    public bool AchievementPopup { get; set; }
+
+    /// <summary>
     /// Gets or sets the time zone.
     /// </summary>
     [BindProperty]
@@ -270,10 +276,18 @@ public class EditSettingsModel : ProfilePage
                          ? this.HideMe
                          : user.UserFlags.IsActiveExcluded;
 
+        var flags = this.PageBoardContext.PageUser.UserFlags;
+
+        // the option is only shown when the achievements are enabled (the value is sent by the client)
+        if (this.PageBoardContext.BoardSettings.EnableAchievements)
+        {
+            flags.IsAchievementPopupDisabled = !this.AchievementPopup;
+        }
+
         // save remaining settings to the DB
         await this.GetRepository<User>().SaveAsync(
             this.PageBoardContext.PageUserID,
-            this.PageBoardContext.PageUser.UserFlags,
+            flags,
             timeZone,
             language,
             culture,
@@ -413,6 +427,8 @@ public class EditSettingsModel : ProfilePage
                       && (this.PageBoardContext.BoardSettings.AllowUserHideHimself || this.PageBoardContext.IsAdmin);
 
         this.Activity = this.PageBoardContext.PageUser.Activity;
+
+        this.AchievementPopup = !this.PageBoardContext.PageUser.UserFlags.IsAchievementPopupDisabled;
 
         this.RenderTwoFactor();
 

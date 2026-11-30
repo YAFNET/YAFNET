@@ -202,10 +202,18 @@ public class UsersSettingsModel : AdminPage
             }
         }
 
+        var flags = currentUser.UserFlags;
+
+        // the option is only shown when the achievements are enabled (the value is sent by the client)
+        if (this.PageBoardContext.BoardSettings.EnableAchievements)
+        {
+            flags.IsAchievementPopupDisabled = !this.Input.AchievementPopup;
+        }
+
         // save remaining settings to the DB
         await this.GetRepository<User>().SaveAsync(
             this.Input.UserId,
-            currentUser.Flags,
+            flags,
             this.Input.TimeZone,
             language,
             culture,
@@ -291,6 +299,8 @@ public class UsersSettingsModel : AdminPage
                             && (this.PageBoardContext.BoardSettings.AllowUserHideHimself || this.PageBoardContext.IsAdmin);
 
         this.Input.Activity = user.Item1.Activity;
+
+        this.Input.AchievementPopup = !user.Item1.UserFlags.IsAchievementPopupDisabled;
 
         this.Input.Size = user.Item1.PageSize;
 

@@ -289,6 +289,10 @@
             "#text": "{0} poäng"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Stäng av dessa popup-fönster i inställningarna"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Din mest sällsynta prestation"
           },
@@ -11172,6 +11176,10 @@
             "#text": "Om dig"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Visa ett popup-fönster när jag låser upp en prestation"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Aktivera aktivitetsflöde (aviseringar om omnämnanden, citat och reaktioner)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Prestationer (troféer) låses upp automatiskt när du når deras mål, t.ex. ditt första inlägg, 100 reaktioner på dina inlägg eller ett år som medlem. Varje prestation ger dig prestationspoäng. Dess sällsynthet (vanlig, ovanlig, sällsynt, episk eller legendarisk) är troféns färg, och andelen medlemmar som har den visar hur svår den är att få.</p>\r\n<p>När du låser upp en prestation visas den i en dialogruta. Dina prestationer finns under <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> i användarmenyn, där du också ser hur nära du är de nästa. Slå på <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> för upp till tre prestationer för att visa dem i din profil och vid dina inlägg.</p>\r\n<p>Det här är forumets prestationer:</p>"
+            "#text": "<p>Prestationer (troféer) låses upp automatiskt när du når deras mål, t.ex. ditt första inlägg, 100 reaktioner på dina inlägg eller ett år som medlem. Varje prestation ger dig prestationspoäng. Dess sällsynthet (vanlig, ovanlig, sällsynt, episk eller legendarisk) är troféns färg, och andelen medlemmar som har den visar hur svår den är att få.</p>\r\n<p>När du låser upp en prestation visas den i en dialogruta. Dina prestationer finns under <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> i användarmenyn, där du också ser hur nära du är de nästa. Slå på <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> för upp till tre prestationer för att visa dem i din profil och vid dina inlägg.</p>\r\n<p>Du kan stänga av fönstret: stäng av <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> i <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (fönstret har också en länk dit).</p>\r\n<p>Det här är forumets prestationer:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

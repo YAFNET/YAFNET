@@ -289,6 +289,10 @@
             "#text": "{0} pct."
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Dezactivează aceste ferestre în setări"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Cea mai rară realizare a dumneavoastră"
           },
@@ -11172,6 +11176,10 @@
             "#text": "Despre dumneavoastră"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Afișează o fereastră când deblochez o realizare"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Activați fluxul de activitate (notificări pentru mențiuni, citate și reacții)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Realizările (trofeele) se deblochează automat când le atingeți obiectivele, de ex. prima postare, 100 de reacții la postările dumneavoastră sau un an ca membru. Fiecare realizare vă aduce puncte de realizări. Raritatea ei (comună, neobișnuită, rară, epică sau legendară) este culoarea trofeului, iar procentul de membri care o au arată cât de greu se obține.</p>\r\n<p>Când deblocați o realizare, aceasta este afișată într-o fereastră de dialog. Realizările dumneavoastră se află în <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> din meniul utilizatorului, unde vedeți și cât de aproape sunteți de următoarele. Activați <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> pentru cel mult trei realizări ca să le afișați în profilul dumneavoastră și lângă postările dumneavoastră.</p>\r\n<p>Acestea sunt realizările acestui forum:</p>"
+            "#text": "<p>Realizările (trofeele) se deblochează automat când le atingeți obiectivele, de ex. prima postare, 100 de reacții la postările dumneavoastră sau un an ca membru. Fiecare realizare vă aduce puncte de realizări. Raritatea ei (comună, neobișnuită, rară, epică sau legendară) este culoarea trofeului, iar procentul de membri care o au arată cât de greu se obține.</p>\r\n<p>Când deblocați o realizare, aceasta este afișată într-o fereastră de dialog. Realizările dumneavoastră se află în <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> din meniul utilizatorului, unde vedeți și cât de aproape sunteți de următoarele. Activați <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> pentru cel mult trei realizări ca să le afișați în profilul dumneavoastră și lângă postările dumneavoastră.</p>\r\n<p>Puteți dezactiva fereastra: dezactivați <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> în <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (fereastra are și un link).</p>\r\n<p>Acestea sunt realizările acestui forum:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

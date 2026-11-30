@@ -289,6 +289,10 @@
             "#text": "{0} punten"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Zet deze pop-ups uit in de instellingen"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Je zeldzaamste prestatie"
           },
@@ -11172,6 +11176,10 @@
             "#text": "Over jezelf"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Een pop-up tonen wanneer ik een prestatie ontgrendel"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Activiteitenstroom inschakelen (meldingen voor vermeldingen, citaten en reacties)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Prestaties (trofeeën) worden automatisch ontgrendeld wanneer je hun doelen bereikt, bijv. je eerste bericht, 100 reacties op je berichten of een jaar lidmaatschap. Elke prestatie levert je prestatiepunten op. De zeldzaamheid (gewoon, ongewoon, zeldzaam, episch of legendarisch) is de kleur van de trofee, en het aandeel leden dat de prestatie heeft, laat zien hoe moeilijk die te behalen is.</p>\r\n<p>Wanneer je een prestatie ontgrendelt, wordt die in een venster getoond. Je prestaties staan onder <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> in het gebruikersmenu, waar je ook ziet hoe dicht je bij de volgende bent. Zet <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> aan voor maximaal drie prestaties om ze in je profiel en bij je berichten te tonen.</p>\r\n<p>Dit zijn de prestaties van dit forum:</p>"
+            "#text": "<p>Prestaties (trofeeën) worden automatisch ontgrendeld wanneer je hun doelen bereikt, bijv. je eerste bericht, 100 reacties op je berichten of een jaar lidmaatschap. Elke prestatie levert je prestatiepunten op. De zeldzaamheid (gewoon, ongewoon, zeldzaam, episch of legendarisch) is de kleur van de trofee, en het aandeel leden dat de prestatie heeft, laat zien hoe moeilijk die te behalen is.</p>\r\n<p>Wanneer je een prestatie ontgrendelt, wordt die in een venster getoond. Je prestaties staan onder <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> in het gebruikersmenu, waar je ook ziet hoe dicht je bij de volgende bent. Zet <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> aan voor maximaal drie prestaties om ze in je profiel en bij je berichten te tonen.</p>\r\n<p>Je kunt het venster uitzetten: zet <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> uit in <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (het venster heeft er ook een link naar).</p>\r\n<p>Dit zijn de prestaties van dit forum:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

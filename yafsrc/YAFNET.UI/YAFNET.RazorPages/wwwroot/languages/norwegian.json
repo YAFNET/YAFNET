@@ -289,6 +289,10 @@
             "#text": "{0} poeng"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Slå av disse sprettoppvinduene i innstillingene"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Din sjeldneste prestasjon"
           },
@@ -11172,6 +11176,10 @@
             "#text": "Om deg"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Vis et sprettoppvindu når jeg låser opp en prestasjon"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Aktiver aktivitetsstrøm (varsler om omtaler, sitater og reaksjoner)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Prestasjoner (trofeer) låses opp automatisk når du når målene deres, f.eks. ditt første innlegg, 100 reaksjoner på innleggene dine eller ett år som medlem. Hver prestasjon gir deg prestasjonspoeng. Sjeldenheten (vanlig, uvanlig, sjelden, episk eller legendarisk) er fargen på trofeet, og andelen medlemmer som har den, viser hvor vanskelig den er å få.</p>\r\n<p>Når du låser opp en prestasjon, vises den i en dialog. Prestasjonene dine finner du under <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> i brukermenyen, der du også ser hvor nær du er de neste. Slå på <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> for opptil tre prestasjoner for å vise dem i profilen din og ved innleggene dine.</p>\r\n<p>Dette er prestasjonene i dette forumet:</p>"
+            "#text": "<p>Prestasjoner (trofeer) låses opp automatisk når du når målene deres, f.eks. ditt første innlegg, 100 reaksjoner på innleggene dine eller ett år som medlem. Hver prestasjon gir deg prestasjonspoeng. Sjeldenheten (vanlig, uvanlig, sjelden, episk eller legendarisk) er fargen på trofeet, og andelen medlemmer som har den, viser hvor vanskelig den er å få.</p>\r\n<p>Når du låser opp en prestasjon, vises den i en dialog. Prestasjonene dine finner du under <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> i brukermenyen, der du også ser hvor nær du er de neste. Slå på <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> for opptil tre prestasjoner for å vise dem i profilen din og ved innleggene dine.</p>\r\n<p>Du kan slå av vinduet: slå av <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> i <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (vinduet har også en lenke dit).</p>\r\n<p>Dette er prestasjonene i dette forumet:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

@@ -75,6 +75,9 @@ class AchievementDialog {
 		// the achievements the user has not looked at are seen too, they are on the page of the achievements
 		this.element('AchievementUnlockedAll').addEventListener('click', () => this.markAllSeen());
 
+		// the link to the settings (turn off the dialog): the dialog would open again on the settings page
+		this.element('AchievementUnlockedSettings').addEventListener('click', () => this.markAllSeen());
+
 		// closing the dialog dismisses all new achievements (the counter tells there are more)
 		modal.addEventListener('hidden.bs.modal', () => {
 			this.markAllSeen();

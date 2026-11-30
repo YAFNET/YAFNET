@@ -289,6 +289,10 @@
             "#text": "{0} punti"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Disattiva questi popup nelle impostazioni"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Il tuo obiettivo più raro"
           },
@@ -11172,6 +11176,10 @@
             "#text": "Su di te"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Mostra un popup quando sblocco un obiettivo"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Abilita il flusso delle attività (notifiche per menzioni, citazioni e reazioni)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Gli obiettivi (trofei) vengono sbloccati automaticamente quando raggiungi i loro traguardi, ad es. il tuo primo messaggio, 100 reazioni ai tuoi messaggi o un anno di iscrizione. Ogni obiettivo ti dà punti obiettivo. La sua rarità (comune, non comune, raro, epico o leggendario) è il colore del trofeo, e la percentuale di membri che lo possiede mostra quanto è difficile ottenerlo.</p>\r\n<p>Quando sblocchi un obiettivo, una finestra te lo mostra. I tuoi obiettivi si trovano in <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> nel menu utente, dove vedi anche quanto sei vicino ai prossimi. Attiva <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> per un massimo di tre obiettivi per mostrarli nel tuo profilo e accanto ai tuoi messaggi.</p>\r\n<p>Questi sono gli obiettivi di questo forum:</p>"
+            "#text": "<p>Gli obiettivi (trofei) vengono sbloccati automaticamente quando raggiungi i loro traguardi, ad es. il tuo primo messaggio, 100 reazioni ai tuoi messaggi o un anno di iscrizione. Ogni obiettivo ti dà punti obiettivo. La sua rarità (comune, non comune, raro, epico o leggendario) è il colore del trofeo, e la percentuale di membri che lo possiede mostra quanto è difficile ottenerlo.</p>\r\n<p>Quando sblocchi un obiettivo, una finestra te lo mostra. I tuoi obiettivi si trovano in <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> nel menu utente, dove vedi anche quanto sei vicino ai prossimi. Attiva <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> per un massimo di tre obiettivi per mostrarli nel tuo profilo e accanto ai tuoi messaggi.</p>\r\n<p>Puoi disattivare la finestra: disattiva <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> in <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (anche la finestra ha un link).</p>\r\n<p>Questi sono gli obiettivi di questo forum:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

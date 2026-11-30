@@ -289,6 +289,10 @@
             "#text": "{0} punkti"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Lülita need hüpikaknad seadetes välja"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Sinu haruldaseim saavutus"
           },
@@ -11172,6 +11176,10 @@
             "#text": "Teist"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Näita hüpikakent, kui avan saavutuse"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Luba tegevuste voog (teavitused mainimiste, tsitaatide ja reaktsioonide kohta)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Saavutused (karikad) avanevad automaatselt, kui jõuad nende eesmärgini, nt sinu esimene postitus, 100 reaktsiooni sinu postitustele või üks aasta liikmena. Iga saavutus annab sulle saavutuspunkte. Selle haruldus (tavaline, ebatavaline, haruldane, eepiline või legendaarne) on karika värv ning selle omanike osakaal liikmete seas näitab, kui raske on seda saada.</p>\r\n<p>Kui avad saavutuse, näidatakse seda dialoogiaknas. Sinu saavutused on kasutajamenüüs lehel <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a>, kus näed ka, kui lähedal oled järgmistele. Lülita <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> sisse kuni kolmele saavutusele, et neid sinu profiilis ja postituste juures näidata.</p>\r\n<p>Selle foorumi saavutused:</p>"
+            "#text": "<p>Saavutused (karikad) avanevad automaatselt, kui jõuad nende eesmärgini, nt sinu esimene postitus, 100 reaktsiooni sinu postitustele või üks aasta liikmena. Iga saavutus annab sulle saavutuspunkte. Selle haruldus (tavaline, ebatavaline, haruldane, eepiline või legendaarne) on karika värv ning selle omanike osakaal liikmete seas näitab, kui raske on seda saada.</p>\r\n<p>Kui avad saavutuse, näidatakse seda dialoogiaknas. Sinu saavutused on kasutajamenüüs lehel <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a>, kus näed ka, kui lähedal oled järgmistele. Lülita <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> sisse kuni kolmele saavutusele, et neid sinu profiilis ja postituste juures näidata.</p>\r\n<p>Akna saad välja lülitada: lülita <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> välja jaotises <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (aknas on ka link).</p>\r\n<p>Selle foorumi saavutused:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

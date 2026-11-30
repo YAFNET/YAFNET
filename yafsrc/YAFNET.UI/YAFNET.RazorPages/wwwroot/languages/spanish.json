@@ -289,6 +289,10 @@
             "#text": "{0} puntos"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Desactivar estas ventanas en la configuración"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Su logro más raro"
           },
@@ -11172,6 +11176,10 @@
             "#text": "Acerca de usted"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Mostrar una ventana cuando desbloqueo un logro"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Habilitar el flujo de actividad (notificaciones de menciones, citas y reacciones)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Los logros (trofeos) se desbloquean automáticamente cuando alcanza sus objetivos, p. ej. su primer mensaje, 100 reacciones a sus mensajes o un año como miembro. Cada logro le da puntos de logro. Su rareza (común, poco común, raro, épico o legendario) es el color del trofeo, y el porcentaje de miembros que lo tienen muestra lo difícil que es conseguirlo.</p>\r\n<p>Cuando desbloquea un logro, se muestra en un cuadro de diálogo. Sus logros están en <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> en el menú de usuario, donde también ve lo cerca que está de los siguientes. Active <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> para hasta tres logros y se mostrarán en su perfil y junto a sus mensajes.</p>\r\n<p>Estos son los logros de este foro:</p>"
+            "#text": "<p>Los logros (trofeos) se desbloquean automáticamente cuando alcanza sus objetivos, p. ej. su primer mensaje, 100 reacciones a sus mensajes o un año como miembro. Cada logro le da puntos de logro. Su rareza (común, poco común, raro, épico o legendario) es el color del trofeo, y el porcentaje de miembros que lo tienen muestra lo difícil que es conseguirlo.</p>\r\n<p>Cuando desbloquea un logro, se muestra en un cuadro de diálogo. Sus logros están en <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> en el menú de usuario, donde también ve lo cerca que está de los siguientes. Active <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> para hasta tres logros y se mostrarán en su perfil y junto a sus mensajes.</p>\r\n<p>Puedes desactivar la ventana: desactiva <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> en <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (la ventana también tiene un enlace).</p>\r\n<p>Estos son los logros de este foro:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

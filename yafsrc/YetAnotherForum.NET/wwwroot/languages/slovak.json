@@ -289,6 +289,10 @@
             "#text": "Body: {0}"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Tieto okná vypnete v nastaveniach"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Váš najvzácnejší úspech"
           },
@@ -11172,6 +11176,10 @@
             "#text": "O vás"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Zobraziť okno pri odomknutí úspechu"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Zapnúť prúd aktivít (upozornenia na zmienky, citácie a reakcie)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Úspechy (trofeje) sa odomknú automaticky, keď dosiahnete ich ciele, napr. Váš prvý príspevok, 100 reakcií na Vaše príspevky alebo jeden rok členstva. Každý úspech Vám prinesie body za úspechy. Jeho vzácnosť (bežný, neobvyklý, vzácny, epický alebo legendárny) určuje farbu trofeje a podiel členov, ktorí ho majú, ukazuje, aké ťažké je ho získať.</p>\r\n<p>Keď odomknete úspech, zobrazí sa v dialógovom okne. Vaše úspechy nájdete na stránke <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> v používateľskom menu, kde tiež vidíte, ako blízko ste k ďalším. Zapnite <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> najviac pre tri úspechy, aby sa zobrazovali vo Vašom profile a pri Vašich príspevkoch.</p>\r\n<p>Toto sú úspechy tohto fóra:</p>"
+            "#text": "<p>Úspechy (trofeje) sa odomknú automaticky, keď dosiahnete ich ciele, napr. Váš prvý príspevok, 100 reakcií na Vaše príspevky alebo jeden rok členstva. Každý úspech Vám prinesie body za úspechy. Jeho vzácnosť (bežný, neobvyklý, vzácny, epický alebo legendárny) určuje farbu trofeje a podiel členov, ktorí ho majú, ukazuje, aké ťažké je ho získať.</p>\r\n<p>Keď odomknete úspech, zobrazí sa v dialógovom okne. Vaše úspechy nájdete na stránke <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> v používateľskom menu, kde tiež vidíte, ako blízko ste k ďalším. Zapnite <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> najviac pre tri úspechy, aby sa zobrazovali vo Vašom profile a pri Vašich príspevkoch.</p>\r\n<p>Okno môžete vypnúť: vypnite <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> v <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (okno naň má tiež odkaz).</p>\r\n<p>Toto sú úspechy tohto fóra:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

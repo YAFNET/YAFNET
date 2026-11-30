@@ -289,6 +289,10 @@
             "#text": "{0} pkt"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Wyłącz te okna w ustawieniach"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Twoje najrzadsze osiągnięcie"
           },
@@ -11172,6 +11176,10 @@
             "#text": "O tobie"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Pokaż okno po odblokowaniu osiągnięcia"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Włącz strumień aktywności (powiadomienia o wzmiankach, cytatach i reakcjach)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Osiągnięcia (trofea) odblokowują się automatycznie, gdy osiągniesz ich cele, np. pierwszy post, 100 reakcji na Twoje posty lub rok członkostwa. Każde osiągnięcie daje Ci punkty osiągnięć. Jego rzadkość (pospolite, niepospolite, rzadkie, epickie lub legendarne) to kolor trofeum, a odsetek członków, którzy je mają, pokazuje, jak trudno je zdobyć.</p>\r\n<p>Gdy odblokujesz osiągnięcie, pokaże je okno dialogowe. Twoje osiągnięcia znajdziesz na stronie <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> w menu użytkownika, gdzie widzisz też, jak blisko jesteś kolejnych. Włącz <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> dla maksymalnie trzech osiągnięć, aby pokazać je w swoim profilu i przy swoich postach.</p>\r\n<p>Oto osiągnięcia tego forum:</p>"
+            "#text": "<p>Osiągnięcia (trofea) odblokowują się automatycznie, gdy osiągniesz ich cele, np. pierwszy post, 100 reakcji na Twoje posty lub rok członkostwa. Każde osiągnięcie daje Ci punkty osiągnięć. Jego rzadkość (pospolite, niepospolite, rzadkie, epickie lub legendarne) to kolor trofeum, a odsetek członków, którzy je mają, pokazuje, jak trudno je zdobyć.</p>\r\n<p>Gdy odblokujesz osiągnięcie, pokaże je okno dialogowe. Twoje osiągnięcia znajdziesz na stronie <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> w menu użytkownika, gdzie widzisz też, jak blisko jesteś kolejnych. Włącz <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> dla maksymalnie trzech osiągnięć, aby pokazać je w swoim profilu i przy swoich postach.</p>\r\n<p>Możesz wyłączyć to okno: wyłącz <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> w <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (okno również zawiera link).</p>\r\n<p>Oto osiągnięcia tego forum:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",

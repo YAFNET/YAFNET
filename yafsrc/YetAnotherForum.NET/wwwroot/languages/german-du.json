@@ -289,6 +289,10 @@
             "#text": "{0} Punkte"
           },
           {
+            "@tag": "POPUP_TURN_OFF",
+            "#text": "Diese Fenster in den Einstellungen ausschalten"
+          },
+          {
             "@tag": "RAREST",
             "#text": "Dein seltenster Erfolg"
           },
@@ -11172,6 +11176,10 @@
             "#text": "Über dich"
           },
           {
+            "@tag": "ACHIEVEMENT_POPUP",
+            "#text": "Ein Fenster zeigen, wenn ich einen Erfolg freischalte"
+          },
+          {
             "@tag": "ACTIVITY",
             "#text": "Aktivitätsstrom aktivieren (Benachrichtigungen für Erwähnungen, Zitate und Reaktionen)"
           },
@@ -12061,7 +12069,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Erfolge (Trophäen) werden automatisch freigeschaltet, wenn du ihre Ziele erreichst, z. B. dein erster Beitrag, 100 Reaktionen auf deine Beiträge oder ein Jahr Mitgliedschaft. Jeder Erfolg bringt dir Erfolgspunkte. Seine Seltenheit (gewöhnlich, ungewöhnlich, selten, episch oder legendär) ist die Farbe der Trophäe, und der Anteil der Mitglieder, die ihn haben, zeigt, wie schwer er zu bekommen ist.</p>\r\n<p>Wenn du einen Erfolg freischaltest, zeigt ihn ein Dialog an. Deine Erfolge findest du unter <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> im Benutzermenü, wo du auch siehst, wie nah du den nächsten bist. Schalte <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> für bis zu drei Erfolge ein, um sie in deinem Profil und bei deinen Beiträgen zu zeigen.</p>\r\n<p>Das sind die Erfolge dieses Forums:</p>"
+            "#text": "<p>Erfolge (Trophäen) werden automatisch freigeschaltet, wenn du ihre Ziele erreichst, z. B. dein erster Beitrag, 100 Reaktionen auf deine Beiträge oder ein Jahr Mitgliedschaft. Jeder Erfolg bringt dir Erfolgspunkte. Seine Seltenheit (gewöhnlich, ungewöhnlich, selten, episch oder legendär) ist die Farbe der Trophäe, und der Anteil der Mitglieder, die ihn haben, zeigt, wie schwer er zu bekommen ist.</p>\r\n<p>Wenn du einen Erfolg freischaltest, zeigt ihn ein Dialog an. Deine Erfolge findest du unter <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a> im Benutzermenü, wo du auch siehst, wie nah du den nächsten bist. Schalte <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> für bis zu drei Erfolge ein, um sie in deinem Profil und bei deinen Beiträgen zu zeigen.</p>\r\n<p>Du kannst das Fenster ausschalten: Schalte <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> in <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> aus (das Fenster hat auch einen Link dorthin).</p>\r\n<p>Das sind die Erfolge dieses Forums:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",
