@@ -24,9 +24,6 @@
 
 using System.Collections.Generic;
 
-using LighthousePlaywright.Net;
-using LighthousePlaywright.Net.Objects;
-
 namespace YAF.Tests.LighthouseTests;
 
 /// <summary>
@@ -39,16 +36,6 @@ namespace YAF.Tests.LighthouseTests;
 [TestFixture]
 public class PageTests : Setup
 {
-    /// <summary>
-    /// The minimum score (0 - 1) of the accessibility, best practices and seo category.
-    /// </summary>
-    private const decimal MinScore = 0.9m;
-
-    /// <summary>
-    /// The minimum performance score (0 - 1), lighthouse simulates a slow mobile device and network.
-    /// </summary>
-    private const decimal MinPerformanceScore = 0.9m;
-
     /// <summary>
     /// Gets the pages to audit, as relative url, the placeholders {forumId} and {topicId}
     /// are replaced with the test forum and topic of the test settings.
@@ -80,42 +67,11 @@ public class PageTests : Setup
     /// <param name="path">The relative url of the page.</param>
     /// <param name="indexable">If the page can be indexed by search engines, only then the seo score is checked.</param>
     [TestCaseSource(nameof(Pages))]
-    public async Task PagePerformanceTest(string path, bool indexable)
+    public Task PagePerformanceTest(string path, bool indexable)
     {
-        path = path.Replace("{forumId}", this.TestSettings.TestForumId.ToString())
-            .Replace("{topicId}", this.TestSettings.TestTopicId.ToString());
-
-        var reportName = $"lighthouse-{(path.Length == 0 ? "Index" : path.Replace('/', '-').Replace('?', '-').Replace('=', '-'))}";
-
-        var lh = new Lighthouse(new Options
-        {
-            Reports = new Reports
-            {
-                Name = reportName,
-                Formats = new Formats
-                {
-                    Html = true
-                }
-            }
-        });
-
-        var res = await lh.RunAsync($"{this.TestSettings.TestForumUrl}{path}");
-
-        await TestContext.Progress.WriteLineAsync(
-            $"{reportName}: Performance {res.Performance}, Accessibility {res.Accessibility}, Best Practices {res.BestPractices}, SEO {res.Seo}");
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(res.Accessibility, Is.GreaterThanOrEqualTo(MinScore), $"Accessibility of /{path}");
-
-            Assert.That(res.BestPractices, Is.GreaterThanOrEqualTo(MinScore), $"Best Practices of /{path}");
-
-            if (indexable)
-            {
-                Assert.That(res.Seo, Is.GreaterThanOrEqualTo(MinScore), $"SEO of /{path}");
-            }
-
-            Assert.That(res.Performance, Is.GreaterThanOrEqualTo(MinPerformanceScore), $"Performance of /{path}");
-        }
+        return this.AuditAsync(
+            path.Replace("{forumId}", this.TestSettings.TestForumId.ToString())
+                .Replace("{topicId}", this.TestSettings.TestTopicId.ToString()),
+            indexable);
     }
 }

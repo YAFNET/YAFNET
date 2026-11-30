@@ -23,13 +23,17 @@
  */
 
 using System.IO;
+using System.Linq;
+
+using LighthousePlaywright.Net;
+using LighthousePlaywright.Net.Objects;
 
 using Microsoft.Extensions.Configuration;
 
 namespace YAF.Tests.LighthouseTests;
 
 /// <summary>
-/// Unit TestBase.
+/// The base of the lighthouse tests, starts the forum and runs the audits.
 /// </summary>
 public class Setup
 {
@@ -55,5 +59,60 @@ public class Setup
 
         // The host is shared by all fixtures and stopped in the AssemblySetup
         WebTestingHostFactoryUtils.EnsureHostStarted(this.TestSettings);
+    }
+
+    /// <summary>
+    /// The minimum score (0 - 1) of the accessibility, best practices and seo category.
+    /// </summary>
+    protected const decimal MinScore = 0.9m;
+
+    /// <summary>
+    /// The minimum performance score (0 - 1), lighthouse simulates a slow mobile device and network.
+    /// </summary>
+    protected const decimal MinPerformanceScore = 0.9m;
+
+    /// <summary>
+    /// Audits the page and checks the scores of all categories.
+    /// </summary>
+    /// <param name="path">The url of the page, relative to the forum url.</param>
+    /// <param name="indexable">If the page can be indexed by search engines, only then the seo score is checked.</param>
+    /// <param name="storageState">The playwright storage state file with the login cookies, or <c>null</c> for a guest.</param>
+    protected async Task AuditAsync(string path, bool indexable, string storageState = null)
+    {
+        path = path.TrimStart('/');
+
+        var reportName = $"lighthouse-{(storageState is null ? string.Empty : "user-")}{(path.Length == 0 ? "Index" : new string([.. path.Select(c => char.IsLetterOrDigit(c) ? c : '-')]))}";
+
+        var lh = new Lighthouse(new Options
+        {
+            Reports = new Reports
+            {
+                Name = reportName,
+                Formats = new Formats
+                {
+                    Html = true
+                }
+            }
+        });
+
+        var res = await lh.RunAsync(
+            new AuditRequest($"{this.TestSettings.TestForumUrl}{path}") { StorageState = storageState });
+
+        await TestContext.Progress.WriteLineAsync(
+            $"{reportName}: Performance {res.Performance}, Accessibility {res.Accessibility}, Best Practices {res.BestPractices}, SEO {res.Seo}");
+
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(res.Accessibility, Is.GreaterThanOrEqualTo(MinScore), $"Accessibility of /{path}");
+
+            Assert.That(res.BestPractices, Is.GreaterThanOrEqualTo(MinScore), $"Best Practices of /{path}");
+
+            if (indexable)
+            {
+                Assert.That(res.Seo, Is.GreaterThanOrEqualTo(MinScore), $"SEO of /{path}");
+            }
+
+            Assert.That(res.Performance, Is.GreaterThanOrEqualTo(MinPerformanceScore), $"Performance of /{path}");
+        }
     }
 }

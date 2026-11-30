@@ -164,3 +164,9 @@ Both projects start the forum in-process on `TestForumUrl` from their `appSettin
 dotnet test Tests/YAFNET.Tests.MiddlewareTests/YAFNET.Tests.MiddlewareTests.csproj
 dotnet test Tests/YAFNET.Tests.LighthouseTests/YAFNET.Tests.LighthouseTests.csproj
 ```
+
+The Lighthouse tests need Node.js with `npm install -g lighthouse playwright playwright-lighthouse`. `PageTests` audits the pages a guest can open; `LoggedInPageTests` logs in as `AdminUserName` once, saves the cookies as Playwright storage state and audits all other pages (profile, moderate, admin, host settings, edit user tabs) with it. Pages that need an id (message, user, album, language, ...) are opened by the first matching link on a list page, the test is ignored when there is no such link. The html reports are written to `bin/Debug/net10.0/lighthouse`. A full run takes about half an hour, one page:
+
+```bash
+dotnet test Tests/YAFNET.Tests.LighthouseTests/YAFNET.Tests.LighthouseTests.csproj --filter "Name=Lighthouse_User_MyAccount"
+```
