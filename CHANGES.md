@@ -24,7 +24,7 @@ YetAnotherForum.NET Changelog
 * Private messages: deleting a conversation has to be confirmed
 * Private messages: the height of the chat fits the screen (also on mobile devices in landscape mode), the conversation list is wider on the desktop
 * Private messages: the page no longer shows the profile menu (like the my topics page), the conversations and the chat have more space
-* Tests: the Lighthouse tests audit every page, also the pages that need a login (profile, moderate, admin and host settings, edit user tabs) as the admin user (LighthousePlaywright.Net 1.0.3 with a Playwright storage state), the pages that need an id are opened by a link on a list page
+* Tests: the Lighthouse tests audit every page, also the pages that need a login (profile, moderate, admin and host settings, edit user tabs) as the admin user (LighthousePlaywright.Net 1.0.4 with a Playwright storage state), the pages that need an id are opened by a link on a list page
 * Tests: the test mail server netDumbster (no longer maintained) is replaced by TestSmtpServer (YAFNET.Tests.Utils), an in-process server based on the SmtpServer library (the SMTP engine of Papercut SMTP); the received mails are MimeKit MimeMessages
 * Menu: the pages only the host admin can use (Languages, Database: ReIndex, Run SQL, Backup, Restart App, Test Generator) moved from the Admin menu to the Host menu
 * Admin > Dashboard: new layout: key figures as tiles, the charts and the lists side by side (registrations and background tasks, who is online and unverified users) with counts in the headers, the charts and tiles follow the light/dark theme
