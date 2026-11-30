@@ -309,6 +309,7 @@ YetAnotherForum.NET Changelog
 * Board statistics: the number of denied registrations was yellow on the light tile and hard to read (contrast 1.6, Lighthouse/axe: color-contrast), it is dark yellow
 * Admin > Board announcement and Edit user: the announcement types that are not selected were dimmed and their white text was hard to read (contrast 2.7 - 3.6), the selected one has a border; the active Kill & Ban tab of the edit user page showed red text on the blue tab (contrast 1.3), it is white on red (Lighthouse/axe: color-contrast)
 * Search on small screens: the results are loaded after the page and pushed the search options (shown below the results) out of view, the page jumped (Lighthouse: layout shift 0.59); the options are above the results and collapsed (button in the header), the results area is a screen high; large screens are unchanged
+* Profile > Subscriptions: on mobile devices the push notification hint was added by the script after the page was shown, the settings below it jumped down (Lighthouse: layout shift 0.16); the hint is part of the page, the install button is hidden until the browser offers the installation
 
 # YetAnotherForum.NET v4.0.11
 * Upgraded to .NET 11

@@ -24,13 +24,20 @@
 				<div class="col">
 					@if (Model.Get<VapidConfiguration>().IsPwaEnabled())
 					{
+						// the same check as the script, here the hint is shown with the page instead of moving the page after it is loaded
+						var isMobile = System.Text.RegularExpressions.Regex.IsMatch(
+							this.HttpContext.Request.Headers.UserAgent.ToString(),
+							"Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini",
+							System.Text.RegularExpressions.RegexOptions.IgnoreCase,
+							TimeSpan.FromMilliseconds(100));
+
 						<div class="card mb-3">
 							<div class="card-header">
 								@Html.Icon("bell")@Html.LocalizedText("SUBSCRIPTIONS", "PUSH_NOTIFICATIONS")
 							</div>
 							<div class="card-body">
 								<p id="enableText" class="card-text">@Html.LocalizedText("SUBSCRIPTIONS", "CLICK_ENABLE")</p>
-								<div id="mobileInstructions" class="alert alert-warning d-none">
+								<div id="mobileInstructions" class="@(isMobile ? "alert alert-warning" : "alert alert-warning d-none")">
 									@Html.LocalizedText("SUBSCRIPTIONS", "MOBILE_INSTRUCTIONS")
 								</div>
 								
@@ -59,7 +66,8 @@
 
 								<button id="enableBtn" type="button" button-style="Primary" text-localized-tag="ENABLE_NOTIFICATIONS"></button>
 								<button id="stopBtn" type="button" button-style="Danger" style="display: none;" text-localized-tag="STOP_NOTIFICATIONS"></button>
-								<button id="installBtn" type="button" button-style="Success" text-localized-tag="PWA_INSTALL" title-localized-tag="PWA_INSTALL_TITLE"></button>
+								@* hidden until the browser offers the installation (beforeinstallprompt) *@
+								<button id="installBtn" type="button" button-style="Success" style="display: none;" text-localized-tag="PWA_INSTALL" title-localized-tag="PWA_INSTALL_TITLE"></button>
 
 								@Html.HiddenFor(x => Model.ApplicationServerKey)
 
