@@ -226,7 +226,12 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         link.MergeAttribute("data-bs-toggle", "tooltip");
         link.MergeAttribute(HtmlAttribute.Title, getText);
 
+        // the text is hidden on small screens and the tooltip removes the title, the name for screen readers
+        link.MergeAttribute("aria-label", getText);
+
         var icon = new TagBuilder(HtmlTag.I);
+
+        icon.MergeAttribute("aria-hidden", "true");
 
         if (page == ForumPages.Profile_DeleteAccount)
         {
