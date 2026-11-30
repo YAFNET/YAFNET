@@ -1,9 +1,9 @@
 <Project>
 
   <PropertyGroup>
-	<Version>4.1.0</Version>
-	<AssemblyVersion>4.1.0</AssemblyVersion>
-	<FileVersion>4.1.0</FileVersion>
+	<Version>4.1.1</Version>
+	<AssemblyVersion>4.1.1</AssemblyVersion>
+	<FileVersion>4.1.1</FileVersion>
     <Authors>ServiceStack</Authors>
     <Company>ServiceStack, Inc.</Company>
     <Copyright>© 2008-2026 ServiceStack, Inc</Copyright>
