@@ -292,7 +292,7 @@ public class InstallModel : InstallPage
     }
 
     /// <summary>
-    /// Create forum as an asynchronous operation.
+    /// Creates the admin and the forum, the admin is logged out.
     /// </summary>
     /// <param name="forumName">Name of the forum.</param>
     /// <param name="forumDescription">Description of the board.</param>
@@ -313,70 +313,22 @@ public class InstallModel : InstallPage
         string adminEmail,
         string password)
     {
-        var applicationId = Guid.NewGuid();
+        var result = await this.InstallService.CreateForumAsync(
+                         forumName,
+                         forumDescription,
+                         cultures,
+                         forumEmailAddress,
+                         forumBaseUrlMask,
+                         userName,
+                         adminEmail,
+                         password);
 
-        // fake the board settings
-        BoardContext.Current.BoardSettings ??= new BoardSettings();
-
-        // create the admin user...
-        AspNetUsers user = new() {
-            Id = Guid.NewGuid().ToString(),
-            ApplicationId = applicationId,
-            UserName = userName,
-            LoweredUserName = userName.ToLower(),
-            Email = adminEmail,
-            LoweredEmail = adminEmail.ToLower(),
-            IsApproved = true
-        };
-
-        var result = await this.Get<IAspNetUsersHelper>().CreateUserAsync(user, password);
-
-        if (!result.Succeeded)
+        if (result.Result)
         {
-            return (false, result.Errors.FirstOrDefault()?.Description);
-        }
-
-        try
-        {
-            var prefix = string.Empty;
-
-            // add administrators and registered if they don't already exist...
-            if (!await this.Get<IAspNetRolesHelper>().RoleNameExistsAsync($"{prefix}Administrators"))
-            {
-                await this.Get<IAspNetRolesHelper>().CreateRoleAsync($"{prefix}Administrators");
-            }
-
-            if (!await this.Get<IAspNetRolesHelper>().RoleNameExistsAsync($"{prefix}Registered Users"))
-            {
-                await this.Get<IAspNetRolesHelper>().CreateRoleAsync($"{prefix}Registered Users");
-            }
-
-            if (!await this.Get<IAspNetUsersHelper>().IsUserInRoleAsync(user, $"{prefix}Administrators"))
-            {
-                this.Get<IAspNetRolesHelper>().AddUserToRole(user, $"{prefix}Administrators");
-            }
-
             // logout administrator...
             await this.Get<IAspNetUsersHelper>().SignOutAsync();
-
-            // init forum...
-            await this.InstallService.InitializeForumAsync(
-                applicationId,
-                forumName,
-                forumDescription,
-                cultures,
-                forumEmailAddress,
-                "YAFLogo.svg",
-                forumBaseUrlMask,
-                user.UserName,
-                user.Email,
-                user.Id);
-        }
-        catch (Exception x)
-        {
-            return (false, x.Message);
         }
 
-        return (true, string.Empty);
+        return result;
     }
 }

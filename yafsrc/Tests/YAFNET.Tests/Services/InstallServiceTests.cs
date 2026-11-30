@@ -30,6 +30,7 @@ using System.Threading.Tasks;
 using Autofac;
 
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Identity;
 
 using NSubstitute;
 
@@ -46,8 +47,10 @@ using YAF.Types.EventProxies;
 using YAF.Types.Extensions.Data;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
+using YAF.Types.Interfaces.Identity;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
+using YAF.Types.Models.Identity;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -215,6 +218,85 @@ public class InstallServiceTests
 
         (await this.board.Current.GetRepository<BBCode>().CountAsync(b => b.BoardID == newBoard.ID)).Should().BePositive();
         (await this.board.Current.GetRepository<SpamWords>().CountAsync(s => s.BoardID == newBoard.ID)).Should().BePositive();
+    }
+
+    [Test]
+    [Description("The configuration (BoardConfiguration:Install) installs the forum like the wizard: database, admin with the roles and the forum, the address of the request and en-US are the defaults")]
+    public async Task InstallFromConfiguration_Test()
+    {
+        var users = Substitute.For<IAspNetUsersHelper>();
+        users.CreateUserAsync(Arg.Any<AspNetUsers>(), Arg.Any<string>()).Returns(IdentityResult.Success);
+
+        var roles = Substitute.For<IAspNetRolesHelper>();
+
+        var install = this.CreateInstallService(
+            emptyDatabase: true,
+            b =>
+            {
+                b.RegisterInstance(users).As<IAspNetUsersHelper>();
+                b.RegisterInstance(roles).As<IAspNetRolesHelper>();
+            });
+
+        var (result, message) = await install.InstallFromConfigurationAsync(
+                                    new InstallConfiguration
+                                    {
+                                        ForumName = "Configured Forum",
+                                        ForumDescription = "From the configuration",
+                                        ForumEmail = "forum@example.com",
+                                        AdminUserName = "host",
+                                        AdminEmail = "host@example.com",
+                                        AdminPassword = "Secret1234!"
+                                    },
+                                    "https://first.example.com/");
+
+        result.Should().BeTrue(message);
+        install.IsForumInstalled.Should().BeTrue();
+
+        await users.Received(1).CreateUserAsync(
+            Arg.Is<AspNetUsers>(u => u.UserName == "host" && u.Email == "host@example.com" && u.IsApproved),
+            "Secret1234!");
+        await roles.Received(1).CreateRoleAsync("Administrators");
+        await roles.Received(1).CreateRoleAsync("Registered Users");
+        roles.Received(1).AddUserToRole(Arg.Is<AspNetUsers>(u => u.UserName == "host"), "Administrators");
+
+        var newBoard = await this.board.Current.GetRepository<Board>().GetSingleAsync(b => b.Name == "Configured Forum");
+        newBoard.Description.Should().Be("From the configuration");
+
+        var registry = this.board.Current.GetRepository<Registry>();
+        registry.GetSingle(r => r.Name == "baseurlmask" && r.BoardID == null).Value.Should().Be("https://first.example.com/");
+        (await registry.GetSingleAsync(r => r.Name == "culture" && r.BoardID == newBoard.ID)).Value.Should().Be("en-US");
+
+        var admin = await this.board.Current.GetRepository<User>().GetSingleAsync(u => u.BoardID == newBoard.ID && u.Name == "host");
+        admin.UserFlags.IsHostAdmin.Should().BeTrue();
+    }
+
+    [TestCase(null, "en-US", "A value is missing")]
+    [TestCase("Secret1234!", "xx-XX", "The culture xx-XX")]
+    [Description("A missing value or an unknown culture in the configuration installs nothing (the wizard is shown), the message names the section")]
+    public async Task InstallFromConfiguration_Invalid_Test(string password, string culture, string expected)
+    {
+        var users = Substitute.For<IAspNetUsersHelper>();
+
+        var install = this.CreateInstallService(emptyDatabase: true, b => b.RegisterInstance(users).As<IAspNetUsersHelper>());
+
+        var (result, message) = await install.InstallFromConfigurationAsync(
+                                    new InstallConfiguration
+                                    {
+                                        ForumName = "Configured Forum",
+                                        ForumEmail = "forum@example.com",
+                                        Culture = culture,
+                                        AdminUserName = "host",
+                                        AdminEmail = "host@example.com",
+                                        AdminPassword = password
+                                    },
+                                    "https://first.example.com/");
+
+        result.Should().BeFalse();
+        message.Should().StartWith(expected).And.Contain("BoardConfiguration:Install");
+
+        // the database is not touched
+        this.board.Current.GetRepository<Registry>().TableExists().Should().BeFalse();
+        await users.DidNotReceiveWithAnyArgs().CreateUserAsync(default, default);
     }
 
     [Test]

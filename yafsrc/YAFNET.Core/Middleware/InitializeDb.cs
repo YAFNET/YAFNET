@@ -22,10 +22,13 @@
  * under the License.
  */
 
+using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 
 namespace YAF.Core.Middleware;
 
+using System.Threading;
 using System.Threading.Tasks;
 
 using YAF.Core.Model;
@@ -47,6 +50,16 @@ public class InitializeDb : IHaveServiceLocator
     /// The middleware is created once for the app.
     /// </summary>
     private volatile bool boardExists;
+
+    /// <summary>
+    /// The install from the configuration (section BoardConfiguration:Install) was done or is not configured.
+    /// </summary>
+    private volatile bool configurationInstallChecked;
+
+    /// <summary>
+    /// Only one request installs the forum from the configuration.
+    /// </summary>
+    private readonly static SemaphoreSlim ConfigurationInstallLock = new(1, 1);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="InitializeDb"/> class.
@@ -86,6 +99,15 @@ public class InitializeDb : IHaveServiceLocator
         var response = context.Response;
 
         var path  = context.Request.Path.ToString();
+
+        // the forum is installed with the values of the configuration on the first request, before anyone could
+        // open the install wizard (also a request of the wizard installs it)
+        if (!this.boardExists && !this.configurationInstallChecked && await this.InstallFromConfigurationAsync(context))
+        {
+            // the request starts again with the installed forum (the settings of the new board)
+            response.Redirect(context.Request.GetEncodedPathAndQuery());
+            return;
+        }
 
         if (!path.Contains("/Install") && !path.Contains("/Error"))
         {
@@ -153,5 +175,83 @@ public class InitializeDb : IHaveServiceLocator
         }
 
         await this.requestDelegate(context);
+    }
+
+    /// <summary>
+    /// Installs the forum with the values of the configuration section <see cref="InstallConfiguration.SectionName"/>
+    /// (appsettings.json, user secrets or environment variables), when they are set and no forum is installed.
+    /// </summary>
+    /// <param name="context">The context.</param>
+    /// <returns>If the forum was installed.</returns>
+    private async Task<bool> InstallFromConfigurationAsync(HttpContext context)
+    {
+        var configuration = this.Get<IConfiguration>().GetSection(InstallConfiguration.SectionName)
+            .Get<InstallConfiguration>();
+
+        if (configuration is not { IsSet: true })
+        {
+            // the install wizard installs the forum
+            this.configurationInstallChecked = true;
+            return false;
+        }
+
+        // without a database the request shows the error (the next request tries again)
+        if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection") == null
+            || !this.Get<IDbAccess>().TestConnection(out _))
+        {
+            return false;
+        }
+
+        await ConfigurationInstallLock.WaitAsync(context.RequestAborted);
+
+        try
+        {
+            // installed by a request that waited for the lock before
+            if (this.configurationInstallChecked)
+            {
+                return false;
+            }
+
+            // from the scope of the request: the admin is created with the user manager of the request
+            var installService = BoardContext.Current.ServiceLocator.Get<InstallService>();
+
+            if (installService.IsForumInstalled)
+            {
+                this.configurationInstallChecked = true;
+                return false;
+            }
+
+            // fake the board settings
+            BoardContext.Current.BoardSettings = new BoardSettings();
+
+            var (result, message) =
+                await installService.InstallFromConfigurationAsync(configuration, context.Request.BaseUrl());
+
+            // the install is tried once, after an error the wizard is shown
+            this.configurationInstallChecked = true;
+
+            var logger = this.Get<ILogger<InitializeDb>>();
+
+            if (result)
+            {
+                logger.LogInformation(
+                    "The forum was installed with the values of the configuration section {Section}, the admin is {AdminUserName}.",
+                    InstallConfiguration.SectionName,
+                    configuration.AdminUserName);
+
+                return true;
+            }
+
+            logger.LogError(
+                "The forum could not be installed with the values of the configuration section {Section}: {Message} The install wizard is shown.",
+                InstallConfiguration.SectionName,
+                message);
+
+            return false;
+        }
+        finally
+        {
+            ConfigurationInstallLock.Release();
+        }
     }
 }

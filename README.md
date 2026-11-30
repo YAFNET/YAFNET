@@ -74,6 +74,33 @@ Compose files for MySQL, PostgreSQL and SQLite, configuration via environment va
 - [Upgrade from YAF.NET 3.x or older](https://github.com/YAFNET/YAFNET/wiki/Upgrade-to-YAF-v4)
 - [Troubleshooting](https://github.com/YAFNET/YAFNET/wiki/Troubleshooting)
 
+### Install without the wizard
+
+The values of the install wizard can come from the configuration (section `BoardConfiguration:Install`): when they are set, the forum installs itself on the first request (also a request of the install wizard), nobody can use the wizard before. Like every setting, they can be in the `appsettings.json`, in the user secrets (development) or in environment variables:
+
+| Key | |
+| --- | --- |
+| `ForumName`, `ForumEmail` | needed |
+| `AdminUserName`, `AdminEmail`, `AdminPassword` | needed, the host admin |
+| `ForumDescription` | optional |
+| `Culture` | optional, default `en-US` |
+| `ForumBaseUrlMask` | optional, default the address of the first request |
+
+```bash
+# environment variables (e.g. in the docker-compose file), "__" separates the sections
+BoardConfiguration__Install__ForumName="My Forum"
+BoardConfiguration__Install__ForumEmail=forum@example.com
+BoardConfiguration__Install__AdminUserName=Admin
+BoardConfiguration__Install__AdminEmail=admin@example.com
+BoardConfiguration__Install__AdminPassword=...
+
+# or user secrets (development)
+cd yafsrc/YetAnotherForum.NET
+dotnet user-secrets set "BoardConfiguration:Install:AdminPassword" "..." --project YAF-SqlServer.csproj
+```
+
+The values are only used while no forum is installed: remove the password after the first start. If a value is missing or the install fails, the error is logged and the install wizard is shown.
+
 More documentation can be found in the [GitHub wiki](https://github.com/YAFNET/YAFNET/wiki).
 
 ## Building from source

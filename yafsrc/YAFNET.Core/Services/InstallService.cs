@@ -32,6 +32,14 @@ using Microsoft.AspNetCore.Hosting;
 
 using System;
 using System.IO;
+using System.Linq;
+
+using YAF.Configuration;
+using YAF.Core.Context;
+using YAF.Core.Helpers;
+using YAF.Types.Interfaces.Identity;
+using YAF.Types.Models.Identity;
+using YAF.Types.Objects;
 
 using YAF.Core.Model;
 using YAF.Types.Models;
@@ -275,6 +283,141 @@ public class InstallService : IHaveServiceLocator
                 this.Get<IDataImporter>().SpamWordsImport(boardId, stream);
             }
         }
+    }
+
+    /// <summary>
+    /// Creates the admin user (with the roles) and the forum, the last step of the install wizard.
+    /// </summary>
+    /// <param name="forumName">Name of the forum.</param>
+    /// <param name="forumDescription">Description of the board.</param>
+    /// <param name="culture">The culture.</param>
+    /// <param name="forumEmail">The forum email address.</param>
+    /// <param name="forumBaseUrlMask">The forum base URL mask.</param>
+    /// <param name="userName">Name of the admin.</param>
+    /// <param name="adminEmail">The admin email.</param>
+    /// <param name="password">The password of the admin.</param>
+    /// <returns>If the forum was created, otherwise the message why not.</returns>
+    public async Task<(bool Result, string Message)> CreateForumAsync(
+        string forumName,
+        string forumDescription,
+        string culture,
+        string forumEmail,
+        string forumBaseUrlMask,
+        string userName,
+        string adminEmail,
+        string password)
+    {
+        var applicationId = Guid.NewGuid();
+
+        // fake the board settings
+        BoardContext.Current.BoardSettings ??= new BoardSettings();
+
+        // create the admin user...
+        AspNetUsers user = new() {
+            Id = Guid.NewGuid().ToString(),
+            ApplicationId = applicationId,
+            UserName = userName,
+            LoweredUserName = userName.ToLower(),
+            Email = adminEmail,
+            LoweredEmail = adminEmail.ToLower(),
+            IsApproved = true
+        };
+
+        var result = await this.Get<IAspNetUsersHelper>().CreateUserAsync(user, password);
+
+        if (!result.Succeeded)
+        {
+            return (false, result.Errors.FirstOrDefault()?.Description);
+        }
+
+        try
+        {
+            // add administrators and registered if they don't already exist...
+            if (!await this.Get<IAspNetRolesHelper>().RoleNameExistsAsync("Administrators"))
+            {
+                await this.Get<IAspNetRolesHelper>().CreateRoleAsync("Administrators");
+            }
+
+            if (!await this.Get<IAspNetRolesHelper>().RoleNameExistsAsync("Registered Users"))
+            {
+                await this.Get<IAspNetRolesHelper>().CreateRoleAsync("Registered Users");
+            }
+
+            if (!await this.Get<IAspNetUsersHelper>().IsUserInRoleAsync(user, "Administrators"))
+            {
+                this.Get<IAspNetRolesHelper>().AddUserToRole(user, "Administrators");
+            }
+
+            // init forum...
+            await this.InitializeForumAsync(
+                applicationId,
+                forumName,
+                forumDescription,
+                culture,
+                forumEmail,
+                "YAFLogo.svg",
+                forumBaseUrlMask,
+                user.UserName,
+                user.Email,
+                user.Id);
+        }
+        catch (Exception x)
+        {
+            return (false, x.Message);
+        }
+
+        return (true, string.Empty);
+    }
+
+    /// <summary>
+    /// Installs the forum with the values of the configuration (section <see cref="InstallConfiguration.SectionName"/>),
+    /// like the install wizard: the database is initialized, the admin and the forum are created.
+    /// </summary>
+    /// <param name="configuration">The values of the configuration.</param>
+    /// <param name="requestBaseUrl">The address of the request (the forum address when none is configured).</param>
+    /// <returns>If the forum was installed, otherwise the message why not.</returns>
+    public async Task<(bool Result, string Message)> InstallFromConfigurationAsync(
+        InstallConfiguration configuration,
+        string requestBaseUrl)
+    {
+        ArgumentNullException.ThrowIfNull(configuration);
+
+        var baseUrl = configuration.ForumBaseUrlMask.IsSet() ? configuration.ForumBaseUrlMask : requestBaseUrl;
+
+        // the same check as the wizard (the configuration has the password once)
+        var check = InstallHelper.CheckCreateForum(
+            configuration.ForumName,
+            configuration.ForumEmail,
+            baseUrl,
+            configuration.AdminUserName,
+            configuration.AdminEmail,
+            configuration.AdminPassword,
+            configuration.AdminPassword);
+
+        if (check is not null)
+        {
+            return (false,
+                       $"A value is missing in the configuration section {InstallConfiguration.SectionName} (ForumName, ForumEmail, AdminUserName, AdminEmail and AdminPassword are needed).");
+        }
+
+        var culture = configuration.Culture.IsSet() ? configuration.Culture : "en-US";
+
+        if (StaticDataHelper.Cultures().All(c => c.CultureTag != culture))
+        {
+            return (false, $"The culture {culture} of the configuration section {InstallConfiguration.SectionName} is unknown.");
+        }
+
+        this.InitializeDatabase();
+
+        return await this.CreateForumAsync(
+                   configuration.ForumName,
+                   configuration.ForumDescription,
+                   culture,
+                   configuration.ForumEmail,
+                   baseUrl,
+                   configuration.AdminUserName,
+                   configuration.AdminEmail,
+                   configuration.AdminPassword);
     }
 
     /// <summary>

@@ -3,6 +3,8 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <RollForward>Major</RollForward>
+    <!-- the same secrets for all database projects (dotnet user-secrets set "BoardConfiguration:Install:AdminPassword" "...") -->
+    <UserSecretsId>YetAnotherForum.NET</UserSecretsId>
 	<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 	<CopyRefAssembliesToPublishDirectory>true</CopyRefAssembliesToPublishDirectory>
     <RootNamespace>YAF</RootNamespace>
