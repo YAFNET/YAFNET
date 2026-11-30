@@ -45,6 +45,8 @@ YAF supports the following databases:
 
   Both use the same database file format, so a forum can switch between them.
 
+YAF 4.x can run inside an **Umbraco** 18 site: the [YAF.Umbraco.Plugins.Forums project](https://github.com/YAFNET/YAF.Umbraco.Plugins.Forums) (NuGet package [`YAFNET.Umbraco.Forums`](https://www.nuget.org/packages/YAFNET.Umbraco.Forums)) serves the forum under `/Forums`, with single sign-on through Umbraco Members.
+
 YAF 3.x is also available as a module for these CMSs:
 
 - **DNN** (DotNetNuke): see the [YAFNET-DNN project](https://github.com/YAFNET/YAFNET-DNN).
