@@ -79,7 +79,15 @@ public partial class CrawlTests
 
             foreach (var form in document.Forms.Where(f => f.Method.Equals("post", StringComparison.OrdinalIgnoreCase)))
             {
-                foreach (var button in HtmlForms.SubmitButtons(form))
+                var buttons = HtmlForms.SubmitButtons(form).ToList();
+
+                // a form of a dialog is sent by its script (the save button is outside of the form)
+                if (buttons.Count == 0 && HtmlForms.Action(form, null, url)?.StartsWith("/api/", StringComparison.OrdinalIgnoreCase) == true)
+                {
+                    buttons.Add(null);
+                }
+
+                foreach (var button in buttons)
                 {
                     var action = HtmlForms.Action(form, button, url);
 

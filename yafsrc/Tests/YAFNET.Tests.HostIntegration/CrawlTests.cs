@@ -255,13 +255,19 @@ public partial class CrawlTests : ForumHostTests
     }
 
     /// <summary>
-    /// The links of a page, and the parts of the page its script loads (the tabs of Admin > Edit user).
+    /// The links of a page, and the parts of the page its script loads (the dialogs of the buttons, the tabs of
+    /// Admin > Edit user).
     /// </summary>
     private static IEnumerable<string> Links(string url, string html)
     {
         foreach (Match match in LinkRegex().Matches(html))
         {
             yield return WebUtility.HtmlDecode(match.Groups["href"].Value);
+        }
+
+        foreach (Match match in DataUrlRegex().Matches(html))
+        {
+            yield return WebUtility.HtmlDecode(match.Groups["url"].Value);
         }
 
         var editUser = EditUserRegex().Match(url);
@@ -336,6 +342,9 @@ public partial class CrawlTests : ForumHostTests
 
     [GeneratedRegex("""<a\b[^>]*?\bhref="(?<href>[^"]*)""", RegexOptions.IgnoreCase)]
     private static partial Regex LinkRegex();
+
+    [GeneratedRegex("""\bdata-url="(?<url>[^"]+)""", RegexOptions.IgnoreCase)]
+    private static partial Regex DataUrlRegex();
 
     [GeneratedRegex("""^/Admin/EditUser/(?<id>\d+)""", RegexOptions.IgnoreCase)]
     private static partial Regex EditUserRegex();
