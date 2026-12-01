@@ -204,7 +204,8 @@ public class DeleteMessageModel : ForumPage
         var topic = await this.GetRepository<Topic>().GetByIdAsync(this.PageBoardContext.PageMessage.TopicID);
 
         // If topic has been deleted, redirect to topic list for active forum, else show remaining posts for topic
-        if (topic is null)
+        // (a topic without a post that is not deleted is not shown, e.g. after its only post was deleted)
+        if (topic is null || topic.NumPosts == 0)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Topics,
