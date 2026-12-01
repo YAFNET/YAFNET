@@ -568,11 +568,19 @@ public static class JavaScriptBlocks
             string typeTitle)
     {
         return $$"""
-                  document.addEventListener('DOMContentLoaded', function () {
-                  window.{{editorId}}=new yafEditor("{{editorId}}", "{{JsEncode(urlTitle)}}", "{{JsEncode(urlDescription)}}", "{{JsEncode(urlImageTitle)}}", "{{JsEncode(urlImageDescription)}}", "{{JsEncode(description)}}", 
-                                                   "{{JsEncode(mediaTitle)}}", "{{JsEncode(insertNote)}}", "{{JsEncode(typeTitle)}}");
-                                                   
-                  });
+                  (function () {
+                      const createEditor = function () {
+                          window.{{editorId}}=new yafEditor("{{editorId}}", "{{JsEncode(urlTitle)}}", "{{JsEncode(urlDescription)}}", "{{JsEncode(urlImageTitle)}}", "{{JsEncode(urlImageDescription)}}", "{{JsEncode(description)}}",
+                                                           "{{JsEncode(mediaTitle)}}", "{{JsEncode(insertNote)}}", "{{JsEncode(typeTitle)}}");
+                      };
+
+                      /* the script of an editor that is loaded after the page (the signature tab of the admin edit user page) runs after DOMContentLoaded; a block comment, the admin page puts the script in one line */
+                      if (document.readyState === "loading") {
+                          document.addEventListener("DOMContentLoaded", createEditor);
+                      } else {
+                          createEditor();
+                      }
+                  })();
                                     function setStyle(style,option) {
                                              {{editorId}}.FormatText(style,option);
                                     }

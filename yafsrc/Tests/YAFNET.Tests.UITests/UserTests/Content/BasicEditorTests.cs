@@ -138,6 +138,65 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// The signature tab of the admin user editor: the toolbar formats the text (it showed an error, the editor
+    /// script of the tab waited for the page load that was over), Ctrl+Enter saves the signature.
+    /// </summary>
+    [Test]
+    [Description("The toolbar of the admin signature tab works, Ctrl+Enter saves")]
+    public Task AdminSignatureTabTest()
+    {
+        return this.Fixture.Context.GotoPageAsync(
+            this.TestSettings.TestForumUrl,
+            async page =>
+            {
+                await this.LoginAdminAsync(page);
+
+                var userName = await page.RegisterNewTestUserAsync(this.TestSettings, this.Fixture.SmtpServer);
+
+                await this.LoginAdminAsync(page);
+
+                await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/Users");
+                await page.OpenUserFilterAsync();
+
+                var searchNameInput = page.Locator("//input[contains(@id,'_Name')]");
+                await searchNameInput.FillAsync(userName);
+                await page.RunAndWaitForNextPageAsync(() => searchNameInput.PressAsync("Enter"));
+
+                var editLink = await page.Locator("//a[contains(@href,'EditUser')]", new PageLocatorOptions { HasText = userName }).First
+                                   .GetAttributeAsync("href");
+                var userId = editLink![(editLink.LastIndexOf('/') + 1)..];
+
+                await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/EditUser/{userId}");
+
+                await page.Locator("[data-bs-target='#View5'], [href='#View5']").First.ClickAsync();
+
+                var editor = page.Locator("#View5 textarea.BBCodeEditor");
+
+                await Assertions.Expect(editor).ToBeVisibleAsync();
+
+                var errors = new System.Collections.Generic.List<string>();
+                page.PageError += (_, error) => errors.Add(error);
+
+                await editor.FillAsync("text");
+                await SelectAsync(editor, 0, 4);
+
+                await page.Locator("#View5 .card-header button[aria-label='Bold'], #View5 .card-header button[title='Bold']").First.ClickAsync();
+
+                Assert.That(await editor.InputValueAsync(), Is.EqualTo("[b]text[/b]"), $"The toolbar does not work: {string.Join(", ", errors)}");
+
+                var signature = $"Signature {Random.Shared.Next()}";
+
+                await editor.FillAsync(signature);
+
+                await page.RunAndWaitForNextPageAsync(() => editor.PressAsync("Control+Enter"));
+
+                await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/EditUser/UsersSignature?userId={userId}");
+
+                Assert.That(await page.Locator("#Signature").InputValueAsync(), Is.EqualTo(signature), "Not saved");
+            });
+    }
+
+    /// <summary>
     /// The toolbar changes are in the undo history of the browser: Undo, Redo and Ctrl+Z restore the text
     /// (a new value of the text field mixed up the text), the counter shows the characters left after a dialog.
     /// </summary>
