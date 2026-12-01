@@ -234,9 +234,9 @@ public partial class CrawlTests
 
             pages[url] = html;
 
-            foreach (Match match in LinkRegex().Matches(html))
+            foreach (var href in Links(url, html))
             {
-                var link = Normalize(WebUtility.HtmlDecode(match.Groups["href"].Value));
+                var link = Normalize(href);
 
                 if (link is null || !seen.Add(link))
                 {
@@ -267,6 +267,29 @@ public partial class CrawlTests
         opened.Should().BeGreaterThan(10, $"the {user} finds links on the board index");
 
         return pages;
+    }
+
+    /// <summary>
+    /// The links of a page, and the parts of the page its script loads (the tabs of Admin > Edit user).
+    /// </summary>
+    private static IEnumerable<string> Links(string url, string html)
+    {
+        foreach (Match match in LinkRegex().Matches(html))
+        {
+            yield return WebUtility.HtmlDecode(match.Groups["href"].Value);
+        }
+
+        var editUser = EditUserRegex().Match(url);
+
+        if (!editUser.Success)
+        {
+            yield break;
+        }
+
+        foreach (Match match in EditUserTabRegex().Matches(html))
+        {
+            yield return match.Groups["path"].Value + editUser.Groups["id"].Value;
+        }
     }
 
     /// <summary>
@@ -375,6 +398,12 @@ public partial class CrawlTests
 
     [GeneratedRegex("""<a\b[^>]*?\bhref="(?<href>[^"]*)""", RegexOptions.IgnoreCase)]
     private static partial Regex LinkRegex();
+
+    [GeneratedRegex("""^/Admin/EditUser/(?<id>\d+)""", RegexOptions.IgnoreCase)]
+    private static partial Regex EditUserRegex();
+
+    [GeneratedRegex("""fetch\(\s*"(?<path>[^"]+\?userId=)"\s*\+\s*editUserId""")]
+    private static partial Regex EditUserTabRegex();
 
     [GeneratedRegex("""name="__RequestVerificationToken"[^>]*?value="(?<token>[^"]+)""")]
     private static partial Regex TokenRegex();

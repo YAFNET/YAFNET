@@ -40,9 +40,15 @@ public partial class CrawlTests
     /// Forms and buttons with side effects that end the test session or remove its data.
     /// </summary>
     [GeneratedRegex(
-        "delete|remove|erase|logout|restart|kill|prune|ban|install|password|suspend|unsubscribe|lock|runsql|backup|restore|reset|login|register|leave",
+        "delete|remove|erase|logout|restart|kill|prune|ban|install|password|changepass|suspend|unsubscribe|lock|runsql|backup|restore|reset|login|register|leave",
         RegexOptions.IgnoreCase)]
     private static partial Regex SkippedFormRegex();
+
+    [GeneratedRegex(@"^/Admin/EditUser/Users\w+\?userId=(?<id>\d+)", RegexOptions.IgnoreCase)]
+    private static partial Regex EditUserTabUrlRegex();
+
+    [GeneratedRegex("handler=[^&]*", RegexOptions.IgnoreCase)]
+    private static partial Regex HandlerRegex();
 
     private int textNumber;
 
@@ -63,6 +69,15 @@ public partial class CrawlTests
         {
             var document = await parser.ParseDocumentAsync(html);
 
+            // a tab of Admin > Edit user is part of the edit user page, which an admin has open (the page decides
+            // which user the tabs edit, earlier forms can have cleared that)
+            var tab = EditUserTabUrlRegex().Match(url);
+
+            if (tab.Success)
+            {
+                using var editUser = await browser.GetAsync($"/Admin/EditUser/{tab.Groups["id"].Value}");
+            }
+
             foreach (var form in document.Forms.Where(f => f.Method.Equals("post", StringComparison.OrdinalIgnoreCase)))
             {
                 var buttons = form.QuerySelectorAll("button[type=submit], input[type=submit]").ToList();
@@ -81,10 +96,12 @@ public partial class CrawlTests
                     var description = $"{action} {button?.GetAttribute("name")} {button?.GetAttribute("value")}";
 
                     if (action is null || SkippedFormRegex().IsMatch(description) || SkippedFormRegex().IsMatch(form.ClassName ?? string.Empty)
-                        || !submitted.Add($"{Kind(action)} {button?.GetAttribute("name")}"))
+                        || !submitted.Add($"{Kind(action)} {HandlerRegex().Match(action).Value} {button?.GetAttribute("name")}"))
                     {
                         continue;
                     }
+
+                    TestContext.Out.WriteLine($"POST {description}");
 
                     using var content = this.FormContent(form, button);
 
