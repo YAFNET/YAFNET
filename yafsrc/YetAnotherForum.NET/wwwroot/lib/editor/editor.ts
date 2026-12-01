@@ -47,6 +47,16 @@ _global.yafEditor = class yafEditor {
         document.addEventListener('input', updateEditorCounter);
         document.addEventListener('change', updateEditorCounter);
 
+        // the items of the toolbar menus and of the mention list are links to "#": the address got a "#"
+        // (the back button stayed on the page)
+        document.addEventListener('click', (e: MouseEvent) => {
+            const item = (e.target as HTMLElement).closest?.('a[href="#"]');
+
+            if (item?.closest('.card')?.querySelector('.BBCodeEditor')) {
+                e.preventDefault();
+            }
+        });
+
         document.querySelectorAll<HTMLTextAreaElement>('.BBCodeEditor').forEach(editor => showCharactersLeft(editor));
 
         // the editor of a dialog (e.g. the quick reply dialog): the counter and the focus when it is shown

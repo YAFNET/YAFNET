@@ -282,6 +282,9 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
                 await page.Locator(".dropdown-menu.show a", new PageLocatorOptions { HasTextString = "Impact" }).ClickAsync();
 
                 Assert.That(await editor.InputValueAsync(), Is.EqualTo("[font=Impact]abc[/font]"), "Not the font of the item");
+
+                // the items are links to "#", the address got the "#"
+                Assert.That(page.Url, Does.Not.EndWith("#"), "The menu item changed the address");
             });
     }
 

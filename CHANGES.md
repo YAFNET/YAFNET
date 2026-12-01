@@ -12,6 +12,7 @@ YetAnotherForum.NET Changelog
 * BB code editor (when the WYSIWYG editor is off, and the quick reply): a link or note for a selected text replaced the text (it was lost), now the text is the description of the link (or its address when it is one) and the text of the note; the link, image and note dialogs inserted empty tags without an address or text; Enter in a field of the dialog did nothing, now it inserts
 * BB code editor (when the WYSIWYG editor is off): the list buttons made a list that the post did not show correctly: the last item was shown as text ("[*]one") and only the first selected line was an item; now each selected line is an item
 * BB code editor (when the WYSIWYG editor is off): the font menu had the items "Georgia,Impact" and "Times New Roman,Trebuchet MS" instead of one item for each font
+* BB code editor (when the WYSIWYG editor is off, and the quick reply): an item of a toolbar menu (font, size, color, code language, more BB codes) or of the mention list added a "#" to the address of the page, the back button then stayed on the page
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
