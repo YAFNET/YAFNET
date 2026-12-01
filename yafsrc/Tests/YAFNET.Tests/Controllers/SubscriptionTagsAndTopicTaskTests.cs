@@ -225,10 +225,13 @@ public class SubscriptionTagsAndTopicTaskTests
 
         var searched = Value(await controller.GetBoardTags(new SearchTopic { SearchTerm = "sharp" }));
         searched.Results.Select(r => r.text).Should().Equal("CSharp");
+        // the topic saves the value of a chosen tag as its name
+        searched.Results.Select(r => r.id).Should().Equal("CSharp");
 
         var first = Value(await controller.GetBoardTags(new SearchTopic { Page = 0 }));
         first.Results.Should().HaveCount(20);
         first.Total.Should().Be(26);
+        first.Results.Should().OnlyContain(r => r.id == r.text);
 
         var second = Value(await controller.GetBoardTags(new SearchTopic { Page = 1 }));
         second.Results.Should().HaveCount(6);

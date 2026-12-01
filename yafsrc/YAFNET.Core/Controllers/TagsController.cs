@@ -53,6 +53,7 @@ public class TagsController : ForumBaseController
     [HttpPost("GetBoardTags")]
     public async Task<ActionResult<SearchGridDataSet>> GetBoardTags([FromBody] SearchTopic searchTopic)
     {
+        // the value of a tag is its name: the topic saves the names (the id of a chosen tag was saved as its name)
         var tags = await this.Get<IDataCache>().GetOrSetAsync(
             $"Tags_{this.PageBoardContext.PageBoardID}",
             () => this.GetRepository<Tag>().GetByBoardIdAsync(),
@@ -61,7 +62,7 @@ public class TagsController : ForumBaseController
         if (searchTopic.SearchTerm.IsSet())
         {
             var tagsList = tags.Where(tag => tag.TagName.ToLower().Contains(searchTopic.SearchTerm.ToLower()))
-                .Select(tag => new SelectOptions {text = tag.TagName, id = tag.ID.ToString()}).ToList();
+                .Select(tag => new SelectOptions {text = tag.TagName, id = tag.TagName}).ToList();
 
             var pagedTags = new SelectPagedOptions {Total = 0, Results = tagsList};
 
@@ -73,7 +74,7 @@ public class TagsController : ForumBaseController
 
             var tagsPaged = tags.GetPaged(pager);
             var tagsList = (from Tag tag in tagsPaged
-                            select new SelectOptions {text = tag.TagName, id = tag.ID.ToString()}).ToList();
+                            select new SelectOptions {text = tag.TagName, id = tag.TagName}).ToList();
 
             var pagedTags = new SelectPagedOptions {Total = tagsList.HasItems() ? tags.Count : 0, Results = tagsList};
 

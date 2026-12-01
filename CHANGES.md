@@ -17,6 +17,7 @@ YetAnotherForum.NET Changelog
 * BB code editor (when the WYSIWYG editor is off): files dropped into the editor were not uploaded ("No File", the upload got the files under another name), now each file is uploaded and inserted as an attachment; a dragged text could not be dropped into the editor or another field of the post pages (the editor showed "No File" too)
 * BB code editor (when the WYSIWYG editor is off, and the quick reply): the typed tags [s], [url], [email], [font], [note] and tags in capitals (e.g. [B]) were not closed like the other tags
 * Admin > Edit user > Signature: the toolbar of the editor showed an error and did nothing, the keys (Ctrl+B, Ctrl+Enter...), mentions and the characters left did not work (the editor script of the tab waited for the page load that was already over)
+* Post topic / Edit message: an existing tag chosen from the list of the tags input was saved with its id as the name (e.g. the tag "1"), now with its name
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

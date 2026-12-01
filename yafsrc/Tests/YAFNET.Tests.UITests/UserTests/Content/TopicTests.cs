@@ -1513,6 +1513,62 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
     }
 
     /// <summary>
+    /// An existing tag chosen from the list of the tags input is saved with its name (the topic got the id of the
+    /// tag as a new tag).
+    /// </summary>
+    [Test]
+    public async Task ChosenExistingTagKeepsItsNameTest()
+    {
+        await this.Fixture.Context.GotoPageAsync(
+            this.TestSettings.TestForumUrl,
+            async page =>
+            {
+                Assert.That(
+                    await page.LoginUserAsync(this.TestSettings, this.TestSettings.AdminUserName, this.TestSettings.AdminPassword),
+                    Is.True,
+                    "Login failed");
+
+                var tagName = $"choosetag{Random.Shared.Next(100000, 999999)}";
+
+                // the first topic adds the tag (typed), the second one chooses it from the list
+                for (var topic = 0; topic < 2; topic++)
+                {
+                    await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+
+                    await page.Locator("input[id$='TopicSubject']").FillAsync($"Tag test {tagName} {topic}");
+
+                    var input = page.Locator(".choices:has(#Tags) input.choices__input--cloned");
+
+                    await input.ClickAsync();
+
+                    if (topic == 0)
+                    {
+                        await input.PressSequentiallyAsync(tagName);
+                        await input.PressAsync("Enter");
+                    }
+                    else
+                    {
+                        await input.PressSequentiallyAsync(tagName[..8]);
+
+                        var choice = page.Locator(".choices:has(#Tags) .choices__list--dropdown .choices__item--choice", new PageLocatorOptions { HasTextString = tagName });
+
+                        await choice.First.ClickAsync();
+                    }
+
+                    await Assertions.Expect(page.Locator("#Input_TagsValue")).ToHaveValueAsync(tagName);
+
+                    await page.FrameLocator(".sceditor-container >> iframe").Locator("body").FillAsync($"Topic with the tag {tagName}");
+
+                    await page.RunAndWaitForNextPageAsync(() => page.Locator("button[formaction*='PostReply']").ClickAsync());
+
+                    var tags = page.Locator(".badge a[href*='tag=']");
+
+                    await Assertions.Expect(tags).ToHaveTextAsync([tagName]);
+                }
+            });
+    }
+
+    /// <summary>
     /// The tags input of a new topic keeps the focus and the typed keys while the tags of the search are loaded
     /// (the third key loads the tags from the server, the input was disabled and lost the focus).
     /// </summary>
