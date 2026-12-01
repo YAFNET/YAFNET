@@ -49,8 +49,9 @@ export default function Mentions(opts: IMentionOptions = {}) {
         const getLength = (arr: RegExpMatchArray | null): number =>
             Array.isArray(arr) && arr.length > 0 ? arr[0].length : 0;
 
-        start = curr - getLength(text.slice(0, curr).match(/[\S]+$/g));
-        end = curr + getLength(text.slice(curr).match(/^[\S]+/g));
+        // the word ends at a tag too (e.g. [b]@name[/b], the closing tag is added when the opening one is typed)
+        start = curr - getLength(text.slice(0, curr).match(/[^\s\]]+$/g));
+        end = curr + getLength(text.slice(curr).match(/^[^\s[]+/g));
 
         const word = text.substring(start, end);
 

@@ -137,6 +137,34 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// A mention right after a tag shows the users (the tag was taken as part of the name, e.g. in bold text).
+    /// </summary>
+    [Test]
+    [Description("A mention right after a tag shows the users")]
+    public Task MentionAfterTagTest()
+    {
+        return this.WithBasicEditorAsync(
+            async page =>
+            {
+                var editor = await this.OpenPostTopicAsync(page);
+
+                var userName = this.TestSettings.AdminUserName;
+
+                // the closing tag is added after the cursor
+                await editor.PressSequentiallyAsync($"[b]@{userName[..3]}", new LocatorPressSequentiallyOptions { Delay = 50 });
+
+                await Assertions.Expect(page.Locator(".dropdown-mentions li").First).ToBeVisibleAsync();
+
+                await editor.PressAsync("Enter");
+
+                Assert.That(
+                    await editor.InputValueAsync(),
+                    Is.EqualTo($"[b][userlink]{userName}[/userlink][/b]"),
+                    "The user link is not in the bold text");
+            });
+    }
+
+    /// <summary>
     /// The editor of the quick reply dialog closes typed tags and shows the mention list (only the editors of the
     /// page had them, the dialog is loaded later).
     /// </summary>
