@@ -184,14 +184,19 @@ public static partial class HtmlForms
     /// <summary>
     /// The values a browser sends for the form and the button.
     /// </summary>
+    /// <param name="form">The form.</param>
+    /// <param name="button">The clicked button.</param>
+    /// <param name="values">The values the user enters.</param>
+    /// <param name="fillEmpty">Fill the empty text fields (the crawler: a required field would refuse the form).</param>
     public static MultipartFormDataContent Content(
         IHtmlFormElement form,
         IElement button,
-        IDictionary<string, string> values = null)
+        IDictionary<string, string> values = null,
+        bool fillEmpty = false)
     {
         var content = new MultipartFormDataContent();
 
-        Fields(form, button, values).ForEach(f => content.Add(new StringContent(f.Value ?? string.Empty), f.Key));
+        Fields(form, button, values, fillEmpty).ForEach(f => content.Add(new StringContent(f.Value ?? string.Empty), f.Key));
 
         return content;
     }
@@ -200,9 +205,13 @@ public static partial class HtmlForms
     /// The request the script of a dialog sends for its form: the fields as JSON and the antiforgery token in
     /// a header (modals.ts, the save button of an edit dialog).
     /// </summary>
-    public static HttpRequestMessage JsonRequest(IHtmlFormElement form, string page, IDictionary<string, string> values = null)
+    public static HttpRequestMessage JsonRequest(
+        IHtmlFormElement form,
+        string page,
+        IDictionary<string, string> values = null,
+        bool fillEmpty = false)
     {
-        var fields = Fields(form, null, values);
+        var fields = Fields(form, null, values, fillEmpty);
 
         var json = new System.Text.Json.Nodes.JsonObject();
 
@@ -259,7 +268,8 @@ public static partial class HtmlForms
     private static List<KeyValuePair<string, string>> Fields(
         IHtmlFormElement form,
         IElement button,
-        IDictionary<string, string> values)
+        IDictionary<string, string> values,
+        bool fillEmpty)
     {
         var fields = new List<KeyValuePair<string, string>>();
 
@@ -287,13 +297,13 @@ public static partial class HtmlForms
                         case "submit" or "button" or "image" or "reset" or "file":
                             break;
                         default:
-                            fields.Add(new(name, input.Value.Length > 0 ? input.Value : TextFor(input.Type, name)));
+                            fields.Add(new(name, input.Value.Length > 0 || !fillEmpty ? input.Value : TextFor(input.Type, name)));
                             break;
                     }
 
                     break;
                 case IHtmlTextAreaElement textArea:
-                    fields.Add(new(name, textArea.Value.Length > 0 ? textArea.Value : TextFor("text", name)));
+                    fields.Add(new(name, textArea.Value.Length > 0 || !fillEmpty ? textArea.Value : TextFor("text", name)));
                     break;
                 case IHtmlSelectElement select:
                     var selected = select.Options.Where(o => o.IsSelected).ToList();

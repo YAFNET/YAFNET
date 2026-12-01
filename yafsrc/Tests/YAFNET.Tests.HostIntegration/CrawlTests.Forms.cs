@@ -104,10 +104,10 @@ public partial class CrawlTests
                     var dialog = action.StartsWith("/api/", StringComparison.OrdinalIgnoreCase)
                                  && form.QuerySelector("input[type=file]") is null;
 
-                    using var content = HtmlForms.Content(form, button);
+                    using var content = HtmlForms.Content(form, button, fillEmpty: true);
 
                     using var request = dialog
-                        ? HtmlForms.JsonRequest(form, url)
+                        ? HtmlForms.JsonRequest(form, url, fillEmpty: true)
                         : new HttpRequestMessage(HttpMethod.Post, action) { Content = content };
 
                     using var response = await browser.SendAsync(request);
