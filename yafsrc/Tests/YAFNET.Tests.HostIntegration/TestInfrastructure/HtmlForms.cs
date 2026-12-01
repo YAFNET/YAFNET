@@ -50,6 +50,7 @@ public static partial class HtmlForms
     /// <param name="values">The values the user enters, they replace the values of the page.</param>
     /// <param name="button">Selects one of the buttons of the handler (e.g. the one of a row).</param>
     /// <param name="form">A CSS selector of the form, for a form that the script sends (it has no submit button).</param>
+    /// <param name="files">The files the user chooses, by the name of the file field.</param>
     /// <returns>The answer (redirects are followed) and its body.</returns>
     public async static Task<(HttpResponseMessage Response, string Body)> SubmitAsync(
         HttpClient browser,
@@ -57,13 +58,17 @@ public static partial class HtmlForms
         string handler = null,
         IDictionary<string, string> values = null,
         Func<IElement, bool> button = null,
-        string form = null)
+        string form = null,
+        IDictionary<string, FormFile> files = null)
     {
-        using var pageResponse = await browser.GetAsync(page);
+        using var pageResponse = await FollowRedirectsAsync(browser, await browser.GetAsync(page));
 
         var html = await pageResponse.Content.ReadAsStringAsync();
 
-        pageResponse.StatusCode.Should().Be(HttpStatusCode.OK, $"{page} is shown");
+        pageResponse.StatusCode.Should().Be(HttpStatusCode.OK, $"{page} is shown: {PageMessages(html)}");
+
+        // the address of the page after the redirects (e.g. with the name of the album)
+        page = pageResponse.RequestMessage!.RequestUri!.PathAndQuery;
 
         var document = await new HtmlParser().ParseDocumentAsync(html);
 
@@ -91,9 +96,33 @@ public static partial class HtmlForms
 
         using var content = Content(match.Form, match.Button, values);
 
+        foreach (var (name, file) in files ?? new Dictionary<string, FormFile>())
+        {
+            var fileContent = new ByteArrayContent(file.Data);
+
+            fileContent.Headers.ContentType = new System.Net.Http.Headers.MediaTypeHeaderValue(file.ContentType);
+
+            content.Add(fileContent, name, file.FileName);
+        }
+
+        if (Environment.GetEnvironmentVariable("YAF_FORMS_LOG") is not null)
+        {
+            TestContext.Out.WriteLine(
+                $"POST {Action(match.Form, match.Button, page)} of {page}, the buttons are: {string.Join(", ", candidates.Select(c => Action(c.Form, c.Button, page)))}");
+        }
+
         var response = await browser.PostAsync(Action(match.Form, match.Button, page), content);
 
-        // like a browser (the handler of the test server does not follow redirects)
+        response = await FollowRedirectsAsync(browser, response);
+
+        return (response, await response.Content.ReadAsStringAsync());
+    }
+
+    /// <summary>
+    /// Follows the redirects like a browser (the handler of the test server does not).
+    /// </summary>
+    private async static Task<HttpResponseMessage> FollowRedirectsAsync(HttpClient browser, HttpResponseMessage response)
+    {
         for (var redirects = 0; redirects < 5 && (int)response.StatusCode is >= 300 and < 400 && response.Headers.Location != null; redirects++)
         {
             var location = new Uri(response.RequestMessage!.RequestUri!, response.Headers.Location);
@@ -102,6 +131,18 @@ public static partial class HtmlForms
 
             response = await browser.GetAsync(location);
         }
+
+        return response;
+    }
+
+    /// <summary>
+    /// Opens a page and follows its redirects like a browser.
+    /// </summary>
+    public async static Task<(HttpResponseMessage Response, string Body)> GetAsync(HttpClient browser, string page)
+    {
+        var response = await browser.GetAsync(page);
+
+        response = await FollowRedirectsAsync(browser, response);
 
         return (response, await response.Content.ReadAsStringAsync());
     }
@@ -250,6 +291,35 @@ public static partial class HtmlForms
             _ => $"Crawl text {number}"
         };
     }
+
+    /// <summary>
+    /// The title of a page, its notifications (toasts) and its validation errors.
+    /// </summary>
+    public static string PageMessages(string body)
+    {
+        var title = TitleRegex().Match(body).Groups["title"].Value.Trim();
+
+        var messages = NotifyRegex().Matches(body).Select(m => m.Groups["message"].Value)
+            .Concat(ValidationRegex().Matches(body).Select(m => m.Groups["error"].Value))
+            .Where(m => m.Length > 0)
+            .Select(WebUtility.HtmlDecode);
+
+        return $"[{WebUtility.HtmlDecode(title)}] {string.Join(" | ", messages)}";
+    }
+
+    [GeneratedRegex("<title>(?<title>[^<]*)</title>", RegexOptions.IgnoreCase)]
+    private static partial Regex TitleRegex();
+
+    [GeneratedRegex("""message:\s*"(?<message>(?:[^"\\]|\\.)*)""")]
+    private static partial Regex NotifyRegex();
+
+    [GeneratedRegex("""class="[^"]*field-validation-error[^"]*"[^>]*>(?<error>[^<]*)<""")]
+    private static partial Regex ValidationRegex();
+
+    /// <summary>
+    /// A file chosen in a file field.
+    /// </summary>
+    public record FormFile(string FileName, byte[] Data, string ContentType);
 
     [GeneratedRegex("[?&]handler=(?<handler>[^&]*)", RegexOptions.IgnoreCase)]
     private static partial Regex HandlerRegex();

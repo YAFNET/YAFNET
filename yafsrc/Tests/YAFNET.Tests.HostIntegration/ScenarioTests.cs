@@ -34,7 +34,7 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 /// </summary>
 [TestFixture]
 [NonParallelizable]
-public class ScenarioTests : ForumHostTests
+public partial class ScenarioTests : ForumHostTests
 {
     private const string NewPassword = "New-Password-5678";
 
@@ -362,11 +362,11 @@ public class ScenarioTests : ForumHostTests
         response.StatusCode.Should().Be(HttpStatusCode.OK, $"{response.RequestMessage?.RequestUri}: {Shorten(body)}");
     }
 
+    /// <summary>
+    /// What a failing test needs of a page: its title, its notifications (toasts) and its validation errors.
+    /// </summary>
     private static string Shorten(string body)
     {
-        // the messages of the page (toasts) and the validation errors are what a failing test needs
-        var start = Math.Max(0, body.IndexOf("<main", StringComparison.OrdinalIgnoreCase));
-
-        return body.Substring(start, Math.Min(3000, body.Length - start));
+        return HtmlForms.PageMessages(body);
     }
 }

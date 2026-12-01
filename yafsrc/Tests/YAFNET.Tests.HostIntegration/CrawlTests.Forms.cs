@@ -38,10 +38,10 @@ public partial class CrawlTests
 {
     /// <summary>
     /// Forms and buttons with side effects that end the test session or remove its data
-    /// (<see cref="ScenarioTests"/> runs them).
+    /// (<see cref="ScenarioTests"/> runs them), and the language editor (it writes the language files of the web root).
     /// </summary>
     [GeneratedRegex(
-        "delete|remove|erase|logout|restart|kill|prune|ban|install|password|changepass|suspend|unsubscribe|lock|runsql|backup|restore|reset|login|register|leave",
+        "delete|remove|erase|logout|restart|kill|prune|ban|install|password|changepass|suspend|unsubscribe|lock|runsql|backup|restore|reset|login|register|leave|editlanguage",
         RegexOptions.IgnoreCase)]
     private static partial Regex SkippedFormRegex();
 

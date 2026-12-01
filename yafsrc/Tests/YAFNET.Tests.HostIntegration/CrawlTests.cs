@@ -67,6 +67,15 @@ public partial class CrawlTests : ForumHostTests
 
         await CreateTestDataAsync(admin);
 
+        // the albums are turned off in a new forum
+        var (response, _) = await HtmlForms.SubmitAsync(
+            admin,
+            "/Admin/HostSettings",
+            "Save",
+            new Dictionary<string, string> { ["Input.EnableAlbum"] = "true" });
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+
 #if DEBUG
         // the test data page is only there in debug builds
         this.Scalar("select count(*) from yaf_Topic").Should().BeGreaterThanOrEqualTo(6, "the test data has topics");
@@ -184,6 +193,11 @@ public partial class CrawlTests : ForumHostTests
 
             opened++;
 
+            if (Environment.GetEnvironmentVariable("YAF_CRAWL_LOG") is not null)
+            {
+                TestContext.Out.WriteLine($"{user} GET {url}");
+            }
+
             using var response = await browser.GetAsync(url);
 
             if ((int)response.StatusCode >= 500)
@@ -282,7 +296,8 @@ public partial class CrawlTests : ForumHostTests
         var path = uri.AbsolutePath;
 
         if (SkippedPaths.Any(p => path.StartsWith(p, StringComparison.OrdinalIgnoreCase))
-            || SkippedExtensions.Any(e => path.EndsWith(e, StringComparison.OrdinalIgnoreCase))
+            || (SkippedExtensions.Any(e => path.EndsWith(e, StringComparison.OrdinalIgnoreCase))
+                && !path.StartsWith("/Admin/EditLanguage/", StringComparison.OrdinalIgnoreCase))
             || uri.Query.Contains("handler=", StringComparison.OrdinalIgnoreCase))
         {
             return null;
