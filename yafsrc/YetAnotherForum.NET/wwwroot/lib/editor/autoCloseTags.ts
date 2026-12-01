@@ -5,6 +5,8 @@
  * @author itsmikita@gmail.com
  */
 
+import { editText } from './textEdit';
+
 export default class AutoCloseTags {
 	private readonly textarea: HTMLTextAreaElement;
 	private readonly autoClosingTags: string[];
@@ -30,7 +32,6 @@ export default class AutoCloseTags {
 			if (keyCode === ']') {
 				const position = this.textarea.selectionStart;
 				const before = this.textarea.value.substring(0, position);
-				const after = this.textarea.value.substring(this.textarea.selectionEnd);
 
 				let tagName: string | undefined;
 
@@ -46,10 +47,12 @@ export default class AutoCloseTags {
 					return;
 				}
 
-				const closeTag = `[/${tagName}]`;
-				this.textarea.value = before + closeTag + after;
-				this.textarea.selectionStart = this.textarea.selectionEnd = position;
-				this.textarea.focus();
+				// the typed ] and the closing tag in one step of the undo history, the cursor between the tags
+				event.preventDefault();
+
+				editText(this.textarea, position, this.textarea.selectionEnd, `][/${tagName}]`);
+
+				this.textarea.setSelectionRange(position + 1, position + 1);
 			}
 		});
 	}

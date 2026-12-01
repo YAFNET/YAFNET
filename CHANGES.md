@@ -4,6 +4,8 @@ YetAnotherForum.NET Changelog
 # YetAnotherForum.NET v4.1.2
 ## 🛠️ Improvements
 * Admin > Edit user > User Details: shows the number of failed logins of the user and whether the account is locked out (after 10 failed logins, with the time until the lockout ends); a locked account has an Unlock button that resets the failed logins and ends the lockout; new texts ADMIN_EDITUSER USERINFO_FAILED_LOGINS, USERINFO_LOCKED_OUT, USERINFO_LOCKED_UNTIL and USERINFO_UNLOCK in all languages
+## 🐞 Bug fixes
+* BB code editor (when the WYSIWYG editor is off, and the quick reply): Undo, Redo and Ctrl+Z mixed up the text after a toolbar button, a dialog (link, image, note...), an attachment, a mention or a closed tag (e.g. Undo after Bold left parts of the earlier text), and the characters left below the editor were not updated after a dialog, an attachment or a mention
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

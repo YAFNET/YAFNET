@@ -2,6 +2,7 @@
 import AutoCloseTags from './autoCloseTags';
 import * as bootbox from '@w8tcha/bootbox';
 import Mentions from './mentions';
+import { editText } from './textEdit';
 import IMentionOptions from './interfaces/IMentionOptions';
 
 const _global = (window /* browser */ || global /* node */) as any;
@@ -82,11 +83,14 @@ _global.yafEditor = class yafEditor {
         var textObj = this.Textarea();
         switch (command) {
             case 'undo':
-	            document.execCommand('undo');
+                // the undo history of the text field (the button has the focus after the click)
+                textObj.focus();
+                document.execCommand('undo');
                 break;
             case 'redo':
+                textObj.focus();
                 document.execCommand('redo');
-	            break;
+                break;
             case 'bold':
                 wrapSelection(textObj, '[b]', '[/b]');
                 break;
@@ -270,10 +274,10 @@ _global.yafEditor = class yafEditor {
                 wrapSelection(textObj, `[size=${option}]`, '[/size]');
                 break;
             case 'albumimg':
-                replaceSelection(textObj, `[albumimg]${option}[/albumimg]`);
+                replaceSelection(textObj, `[albumimg]${option}[/albumimg]`, true);
                 break;
             case 'attach':
-                replaceSelection(textObj, `[attach]${option}[/attach]`);
+                replaceSelection(textObj, `[attach]${option}[/attach]`, true);
                 break;
             case 'email':
                 bootbox.confirm({
@@ -303,18 +307,20 @@ _global.yafEditor = class yafEditor {
                 });
                 break;
             case 'userlink':
-                replaceSelection(textObj, `[userlink]${option}[/userlink]`);
+                replaceSelection(textObj, `[userlink]${option}[/userlink]`, true);
                 break;
             case 'selectAll':
                 textObj.select();
                 break;
             case 'cut':
                 if (getCurrentSelection(textObj)) {
+                    textObj.focus();
                     document.execCommand('cut');
                 }
                 break;
             case 'copy':
                 if (getCurrentSelection(textObj)) {
+                    textObj.focus();
                     document.execCommand('copy');
                 }
                 break;
@@ -333,107 +339,68 @@ _global.yafEditor = class yafEditor {
 };
 
 
-function removeFormat(input: HTMLInputElement | HTMLTextAreaElement): void {
-	if (input.setSelectionRange !== undefined) {
-		const selectionStart = input.selectionStart!;
-		const selectionEnd = input.selectionEnd!;
+function removeFormat(input: HTMLTextAreaElement): void {
+	const selectionStart = input.selectionStart;
+	const selectionEnd = input.selectionEnd;
 
-		const selectedText = input.value.substring(selectionStart, selectionEnd);
+	// only the selection is changed (the same text can be in the message before the selection)
+	const replacedText = input.value.substring(selectionStart, selectionEnd).replace(/\[.*?\]/g, '');
 
-		const regex = /\[.*?\]/g;
+	editText(input, selectionStart, selectionEnd, replacedText);
 
-		const replacedText = selectedText.replace(regex, '');
-
-		const replacedLength = selectedText.length - replacedText.length;
-
-		// only the selection is changed (the same text can be in the message before the selection)
-		input.value = input.value.substring(0, selectionStart) + replacedText + input.value.substring(selectionEnd);
-
-		setSelectionRange(input, selectionStart, selectionEnd - replacedLength);
-	}
+	input.setSelectionRange(selectionStart, selectionStart + replacedText.length);
 }
 
-function setSelectionRange(input: HTMLInputElement | HTMLTextAreaElement, selectionStart: number, selectionEnd: number): void {
-    if (input.setSelectionRange !== undefined) {
-		input.focus();
-		input.setSelectionRange(selectionStart, selectionEnd);
-	} else if ((input as any).createTextRange) {
-		const range = (input as any).createTextRange();
-		range.collapse(true);
-		range.moveEnd('character', selectionEnd);
-		range.moveStart('character', selectionStart);
-		range.select();
-	}
-}
+/**
+ * Replaces the selection with the text: the inserted text is selected when there was a selection, else the
+ * cursor is behind it (or always behind it with keepCursorBehind, e.g. for several attachments in a row).
+ */
+function replaceSelection(input: HTMLTextAreaElement, replaceString: string, keepCursorBehind = false): void {
+	const selectionStart = input.selectionStart;
+	const selectionEnd = input.selectionEnd;
 
-function setCaretToPos(input: HTMLInputElement | HTMLTextAreaElement, pos: number): void {
-	input.setSelectionRange(pos, pos);
-}
+	editText(input, selectionStart, selectionEnd, replaceString);
 
-function replaceSelection(input: HTMLInputElement | HTMLTextAreaElement, replaceString: string): void {
-    if (input.setSelectionRange !== undefined) {
-		const selectionStart = input.selectionStart!;
-		const selectionEnd = input.selectionEnd!;
-		input.value = input.value.substring(0, selectionStart)
-			+ replaceString
-			+ input.value.substring(selectionEnd);
-		if (selectionStart !== selectionEnd) { // has there been a selection
-			setSelectionRange(input, selectionStart, selectionStart + replaceString.length);
-		} else { // set caret
-			setCaretToPos(input, selectionStart + replaceString.length);
-		}
-	} else {
-		input.value += replaceString;
-		input.focus();
+	if (selectionStart !== selectionEnd && !keepCursorBehind) {
+		input.setSelectionRange(selectionStart, selectionStart + replaceString.length);
 	}
 }
 
 function removeFromSelection(input: HTMLTextAreaElement, preString: string, postString: string): void {
-    if (input.setSelectionRange !== undefined) {
-		const selectionStart = input.selectionStart!;
-		const selectionEnd = input.selectionEnd!;
+	const selectionStart = input.selectionStart;
+	const selectionEnd = input.selectionEnd;
 
-		const selectedText = input.value.substring(selectionStart, selectionEnd);
+	const selectedText = input.value.substring(selectionStart, selectionEnd);
 
-		// the first opening and the last closing tag of the selection are removed (the selection can start
-		// or end with other text)
-		const preIndex = selectedText.indexOf(preString),
-			postIndex = selectedText.lastIndexOf(postString);
+	// the first opening and the last closing tag of the selection are removed (the selection can start
+	// or end with other text)
+	const preIndex = selectedText.indexOf(preString),
+		postIndex = selectedText.lastIndexOf(postString);
 
-		if (preIndex !== -1 && postIndex >= preIndex + preString.length) {
-			const replacedText = selectedText.substring(0, preIndex)
-				+ selectedText.substring(preIndex + preString.length, postIndex)
-				+ selectedText.substring(postIndex + postString.length);
+	if (preIndex !== -1 && postIndex >= preIndex + preString.length) {
+		const replacedText = selectedText.substring(0, preIndex)
+			+ selectedText.substring(preIndex + preString.length, postIndex)
+			+ selectedText.substring(postIndex + postString.length);
 
-			input.value = input.value.substring(0, selectionStart)
-				+ replacedText
-				+ input.value.substring(selectionEnd);
+		editText(input, selectionStart, selectionEnd, replacedText);
 
-			setSelectionRange(input, selectionStart, selectionStart + replacedText.length);
-		}
+		input.setSelectionRange(selectionStart, selectionStart + replacedText.length);
 	}
 }
 
 function wrapSelection(input: HTMLTextAreaElement, preString: string, postString: string): void {
-    if (input.setSelectionRange !== undefined) {
-		const selectionStart = input.selectionStart!;
-		const selectionEnd = input.selectionEnd!;
-		input.value = input.value.substring(0, selectionStart)
-			+ preString
-			+ input.value.substring(selectionStart, selectionEnd)
-			+ postString
-			+ input.value.substring(selectionEnd);
-		if (selectionStart !== selectionEnd) {
-			// has there been a selection
-			setSelectionRange(input, selectionStart, preString.length + postString.length + selectionEnd);
-		} else {
-			// set caret
-			setCaretToPos(input, selectionStart + preString.length);
-		}
+	const selectionStart = input.selectionStart;
+	const selectionEnd = input.selectionEnd;
+
+	editText(input, selectionStart, selectionEnd,
+		preString + input.value.substring(selectionStart, selectionEnd) + postString);
+
+	if (selectionStart !== selectionEnd) {
+		// the formatted text is selected
+		input.setSelectionRange(selectionStart, preString.length + postString.length + selectionEnd);
 	} else {
-		input.value += preString;
-		input.focus();
-		input.value += postString;
+		// the cursor is between the tags
+		input.setSelectionRange(selectionStart + preString.length, selectionStart + preString.length);
 	}
 
 	input.dispatchEvent(new Event('change'));
@@ -441,12 +408,7 @@ function wrapSelection(input: HTMLTextAreaElement, preString: string, postString
 
 
 function getCurrentSelection(input: HTMLTextAreaElement): boolean {
-    if (input.setSelectionRange !== undefined) {
-		return input.selectionStart !== input.selectionEnd;
-	}
-	else {
-		return false;
-	}
+	return input.selectionStart !== input.selectionEnd;
 }
 
 /**
