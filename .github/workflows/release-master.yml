@@ -220,8 +220,48 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "dotnet nuget push failed for $($_.Name)" }
           }
 
+  publish-themekit:
+    needs: check-version
+    if: needs.check-version.outputs.should-release == 'true'
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - name: Use Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: latest
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install Node Packages
+        working-directory: ./yafsrc/YetAnotherForum.NET
+        run: npm install
+
+      - name: Create the theme kit
+        working-directory: ./yafsrc/YetAnotherForum.NET
+        run: npm run themeKit
+
+      - name: Publish @yafnet/theme-kit to npm
+        working-directory: ./yafsrc/YAFNET.ThemeKit
+        shell: pwsh
+        run: |
+          $version = "${{ needs.check-version.outputs.version }}"
+          $published = npm view "@yafnet/theme-kit@$version" version 2>$null
+          if ($published -eq $version) {
+            Write-Host "@yafnet/theme-kit $version is already published, skipping."
+            exit 0
+          }
+          npm publish --access public --provenance
+          if ($LASTEXITCODE -ne 0) { throw "npm publish failed" }
+
   create-release:
-    needs: [check-version, build-zips, publish-nuget]
+    needs: [check-version, build-zips, publish-nuget, publish-themekit]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout master
