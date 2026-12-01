@@ -75,12 +75,14 @@ public static partial class HtmlForms
         var candidates = form is null
             ? document.Forms
                 .Where(f => f.Method.Equals("post", StringComparison.OrdinalIgnoreCase))
-                .SelectMany(f => SubmitButtons(f).Select(b => (Form: f, Button: b)))
+                .SelectMany(
+                    f => SubmitButtons(f).DefaultIfEmpty().Select(b => (Form: f, Button: b)))
                 .ToList()
             : document.QuerySelectorAll(form).OfType<IHtmlFormElement>()
                 .Select(f => (Form: f, Button: SubmitButtons(f).FirstOrDefault()))
                 .ToList();
 
+        // (a form without a submit button is sent by its script, e.g. when a select changes)
         // the form with the fields the user enters
         var fieldNames = values?.Keys.ToList() ?? [];
 
