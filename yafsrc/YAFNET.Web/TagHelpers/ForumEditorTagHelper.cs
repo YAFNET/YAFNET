@@ -867,10 +867,12 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
             "Arial Black",
             "Comic Sans MS",
             "Courier New",
-            "Georgia,Impact",
+            "Georgia",
+            "Impact",
             "Sans-serif",
             "Serif",
-            "Times New Roman,Trebuchet MS",
+            "Times New Roman",
+            "Trebuchet MS",
             "Verdana"
         ];
 

@@ -258,6 +258,34 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// The font menu has one item for each font (two items were "Georgia,Impact" and
+    /// "Times New Roman,Trebuchet MS").
+    /// </summary>
+    [Test]
+    [Description("One item for each font in the font menu")]
+    public Task FontMenuTest()
+    {
+        return this.WithBasicEditorAsync(
+            async page =>
+            {
+                var editor = await this.OpenPostTopicAsync(page);
+
+                var fonts = await page.Locator(".card-header .dropdown-menu a[onclick^=\"setStyle('font'\"]").AllTextContentsAsync();
+
+                Assert.That(fonts, Does.Contain("Georgia").And.Contain("Impact").And.Contain("Trebuchet MS"), "A font is missing");
+                Assert.That(fonts, Has.None.Contains(","), "Two fonts in one item");
+
+                await editor.FillAsync("abc");
+                await SelectAsync(editor, 0, 3);
+
+                await page.Locator(".card-header button[title='Font Name']").ClickAsync();
+                await page.Locator(".dropdown-menu.show a", new PageLocatorOptions { HasTextString = "Impact" }).ClickAsync();
+
+                Assert.That(await editor.InputValueAsync(), Is.EqualTo("[font=Impact]abc[/font]"), "Not the font of the item");
+            });
+    }
+
+    /// <summary>
     /// A mention right after a tag shows the users (the tag was taken as part of the name, e.g. in bold text).
     /// </summary>
     [Test]
