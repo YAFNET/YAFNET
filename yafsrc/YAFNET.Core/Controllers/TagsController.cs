@@ -54,10 +54,8 @@ public class TagsController : ForumBaseController
     public async Task<ActionResult<SearchGridDataSet>> GetBoardTags([FromBody] SearchTopic searchTopic)
     {
         // the value of a tag is its name: the topic saves the names (the id of a chosen tag was saved as its name)
-        var tags = await this.Get<IDataCache>().GetOrSetAsync(
-            $"Tags_{this.PageBoardContext.PageBoardID}",
-            () => this.GetRepository<Tag>().GetByBoardIdAsync(),
-            TimeSpan.FromMinutes(5));
+        // not cached: a new tag was not found and a deleted one was still listed for 5 minutes
+        var tags = await this.GetRepository<Tag>().GetByBoardIdAsync();
 
         if (searchTopic.SearchTerm.IsSet())
         {
