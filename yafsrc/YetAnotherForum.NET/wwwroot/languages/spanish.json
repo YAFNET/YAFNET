@@ -4358,6 +4358,10 @@
             "#text": "El usuario no aparece en las listas de usuarios activos."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Inicios de sesión fallidos:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Es invitado:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Convierte al usuario en administrador del host: acceso completo a todas las páginas de administración y del host, p. ej. la configuración del host, el mantenimiento de la base de datos y los foros."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Bloqueado:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Sí, hasta {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Nombre de usuario:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "No se puede modificar."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Desbloquear"
           },
           {
             "@tag": "VIEW_ALL",

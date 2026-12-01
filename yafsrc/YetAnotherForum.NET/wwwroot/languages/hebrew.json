@@ -4358,6 +4358,10 @@
             "#text": "משתמש אינו מוצג ברשימות משתמשים פעילים."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "התחברויות שנכשלו:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "אורח:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "הופך את המשתמש למנהל מארח: גישה מלאה לכל דפי הניהול והמארח, למשל הגדרות המארח, תחזוקת מסד הנתונים והפורומים."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "נעול:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "כן, עד {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "שם משתמש:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "לא ניתן לשנות."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "שחרר נעילה"
           },
           {
             "@tag": "VIEW_ALL",

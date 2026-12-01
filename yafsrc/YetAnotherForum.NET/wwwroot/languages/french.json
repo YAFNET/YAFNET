@@ -4358,6 +4358,10 @@
             "#text": "L'utilisateur n'apparaît pas dans les listes d'utilisateurs actifs."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Échecs de connexion :"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Est invité :"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Fait de l'utilisateur un administrateur de l'hôte : accès complet à toutes les pages d'administration et de l'hôte, par ex. les paramètres de l'hôte, la maintenance de la base de données et les forums."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Verrouillé :"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Oui, jusqu'au {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Nom d'utilisateur :"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Ne peut être modifié."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Déverrouiller"
           },
           {
             "@tag": "VIEW_ALL",

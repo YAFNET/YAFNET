@@ -4358,6 +4358,10 @@
             "#text": "Användaren visas inte i listorna över aktiva användare."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Misslyckade inloggningar:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Är gäst:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Gör användaren till värdadministratör: full åtkomst till alla administratörs- och värdsidor, t.ex. värdinställningarna, databasunderhållet och forumen."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Utelåst:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Ja, till {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Användarnamn:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Kan inte ändras."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Lås upp"
           },
           {
             "@tag": "VIEW_ALL",

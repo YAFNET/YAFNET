@@ -4358,6 +4358,10 @@
             "#text": "Käyttäjä ei näy aktiivisten käyttäjien luetteloissa."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Epäonnistuneet kirjautumiset:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "On vieras:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Tekee käyttäjästä palvelimen ylläpitäjän: täysi pääsy kaikille ylläpito- ja palvelinsivuille, esim. palvelinasetuksiin, tietokannan ylläpitoon ja foorumeihin."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Lukittu:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Kyllä, {0} asti"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Käyttäjätunnus:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Ei voi muuttaa."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Avaa lukitus"
           },
           {
             "@tag": "VIEW_ALL",

@@ -4358,6 +4358,10 @@
             "#text": "Utilizatorul nu este afișat în listele de utilizatori activi."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Autentificări eșuate:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Este vizitator:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Face utilizatorul administrator al gazdei: acces complet la toate paginile de administrare și ale gazdei, de ex. setările gazdei, întreținerea bazei de date și forumurile."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Blocat:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Da, până la {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Nume de utilizator:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Nu poate fi modificat."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Deblochează"
           },
           {
             "@tag": "VIEW_ALL",

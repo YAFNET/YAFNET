@@ -4358,6 +4358,10 @@
             "#text": "Uživatel není zobrazen v seznamech aktivních uživatelů."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Neúspěšná přihlášení:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Je host:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Udělá z uživatele administrátora hostitele: plný přístup ke všem stránkám administrace a hostitele, např. k nastavení hostitele, údržbě databáze a fórům."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Uzamčen:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Ano, do {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Uživatelské jméno:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Nelze upravit."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Odemknout"
           },
           {
             "@tag": "VIEW_ALL",

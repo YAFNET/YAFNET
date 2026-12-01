@@ -4358,6 +4358,10 @@
             "#text": "Użytkownik nie jest widoczny na listach aktywnych użytkowników."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Nieudane logowania:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Jest gościem:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Czyni użytkownika administratorem hosta: pełny dostęp do wszystkich stron administracyjnych i hosta, np. ustawień hosta, konserwacji bazy danych i forów."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Zablokowany:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Tak, do {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Nazwa użytkownika:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Nie można zmienić."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Odblokuj"
           },
           {
             "@tag": "VIEW_ALL",

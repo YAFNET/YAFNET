@@ -4358,6 +4358,10 @@
             "#text": "O utilizador não é mostrado nas listas de utilizadores ativos."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Inícios de sessão falhados:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "É visitante:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Torna o utilizador administrador do anfitrião: acesso total a todas as páginas de administração e do anfitrião, p. ex. as definições do anfitrião, a manutenção da base de dados e os fóruns."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Bloqueado:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Sim, até {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Nome de utilizador:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Não pode ser modificado."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Desbloquear"
           },
           {
             "@tag": "VIEW_ALL",

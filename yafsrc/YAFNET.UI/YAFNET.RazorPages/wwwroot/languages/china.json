@@ -4358,6 +4358,10 @@
             "#text": "用户不会显示在活跃用户列表中。"
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "登录失败次数："
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "访客："
           },
@@ -4374,12 +4378,24 @@
             "#text": "使该用户成为主机管理员：可以完全访问所有管理和主机页面，例如主机设置、数据库维护和论坛。"
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "已锁定："
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "是，直到 {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "用户名："
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "无法修改。"
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "解锁"
           },
           {
             "@tag": "VIEW_ALL",

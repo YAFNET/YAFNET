@@ -4358,6 +4358,10 @@
             "#text": "De gebruiker wordt niet getoond in de lijsten met actieve gebruikers."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Mislukte aanmeldingen:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Is gast:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Maakt de gebruiker hostbeheerder: volledige toegang tot alle beheer- en hostpagina's, bijv. de hostinstellingen, het databaseonderhoud en de forums."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Geblokkeerd:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Ja, tot {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Gebruikersnaam:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Kan niet gewijzigd worden."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Deblokkeren"
           },
           {
             "@tag": "VIEW_ALL",

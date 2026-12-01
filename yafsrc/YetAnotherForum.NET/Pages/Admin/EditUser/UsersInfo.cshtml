@@ -13,6 +13,7 @@
     Layout = "_EditUserLayout";
 
     var user = Model.EditUser.Item1;
+    var aspNetUser = Model.EditUser.Item2;
     var dateTime = Model.Get<IDateTimeService>();
 
     // the labels of the fields end with a colon
@@ -36,6 +37,32 @@
         <dd class="col-sm-8">@dateTime.FormatDateTime(user.Joined)</dd>
         <dt class="col-sm-4">@label("PROFILE", "LASTVISIT")</dt>
         <dd class="col-sm-8">@dateTime.FormatDateTime(user.LastVisit)</dd>
+        @if (aspNetUser is not null)
+        {
+            <dt class="col-sm-4">@label("ADMIN_EDITUSER", "USERINFO_FAILED_LOGINS")</dt>
+            <dd class="col-sm-8">@aspNetUser.AccessFailedCount</dd>
+            <dt class="col-sm-4">@label("ADMIN_EDITUSER", "USERINFO_LOCKED_OUT")</dt>
+            <dd class="col-sm-8">
+                @if (aspNetUser.LockoutEndDateUtc > DateTime.UtcNow)
+                {
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <span class="text-danger">@Html.Icon("lock")@string.Format(Model.GetText("ADMIN_EDITUSER", "USERINFO_LOCKED_UNTIL"), dateTime.FormatDateTime(aspNetUser.LockoutEndDateUtc.Value))</span>
+                        @* resets the failed logins and ends the lockout *@
+                        <button button-style="OutlineSuccess"
+                                button-size="Small"
+                                Icon="lock-open"
+                                asp-page-handler="UnlockUser"
+                                asp-route-id="@user.ID"
+                                text-localized-tag="USERINFO_UNLOCK"
+                                text-localized-page="ADMIN_EDITUSER"></button>
+                    </div>
+                }
+                else
+                {
+                    @Model.GetText("COMMON", "NO")
+                }
+            </dd>
+        }
     </dl>
 
     @* the status *@

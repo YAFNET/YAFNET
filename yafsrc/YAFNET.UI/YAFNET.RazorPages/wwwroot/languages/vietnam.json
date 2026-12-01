@@ -4358,6 +4358,10 @@
             "#text": "Người dùng không được hiển thị trong danh sách người dùng đang hoạt động."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Đăng nhập thất bại:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Là khách:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Biến người dùng thành quản trị viên máy chủ: toàn quyền truy cập tất cả các trang quản trị và máy chủ, ví dụ cài đặt máy chủ, bảo trì cơ sở dữ liệu và các diễn đàn."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Bị khóa:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Có, đến {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Tên người dùng:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Không thể sửa đổi."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Mở khóa"
           },
           {
             "@tag": "VIEW_ALL",

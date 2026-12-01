@@ -4358,6 +4358,10 @@
             "#text": "Kullanıcı aktif kullanıcı listelerinde gösterilmez."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Başarısız girişler:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Misafir:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Kullanıcıyı sunucu yöneticisi yapar: tüm yönetim ve sunucu sayfalarına tam erişim, örn. sunucu ayarları, veritabanı bakımı ve forumlar."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Kilitli:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Evet, {0} tarihine kadar"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Kullanıcı adı:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Değiştirilemez."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Kilidi aç"
           },
           {
             "@tag": "VIEW_ALL",

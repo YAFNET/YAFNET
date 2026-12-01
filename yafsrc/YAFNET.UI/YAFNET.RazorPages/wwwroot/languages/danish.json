@@ -4358,6 +4358,10 @@
             "#text": "Brugeren vises ikke i lister over aktive brugere."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Mislykkede logins:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Er gæst:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Gør brugeren til værtsadministrator: fuld adgang til alle administrator- og værtssider, f.eks. værtsindstillingerne, databasevedligeholdelsen og boardene."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Låst ude:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Ja, indtil {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Brugernavn:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Kan ikke ændres."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Lås op"
           },
           {
             "@tag": "VIEW_ALL",

@@ -4358,6 +4358,10 @@
             "#text": "Naudotojas nerodomas aktyviųjų naudotojų sąrašuose."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Nesėkmingi prisijungimai:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Yra svečias:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Padaro naudotoją pagrindinio serverio administratoriumi: visiška prieiga prie visų administravimo ir pagrindinio serverio puslapių, pvz., pagrindinio serverio nustatymų, duomenų bazės priežiūros ir forumų."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Užrakinta:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Taip, iki {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Naudotojo vardas:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Negalima keisti."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Atrakinti"
           },
           {
             "@tag": "VIEW_ALL",

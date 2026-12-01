@@ -4358,6 +4358,10 @@
             "#text": "Der Benutzer wird nicht in den Listen der aktiven Benutzer angezeigt."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Fehlgeschlagene Anmeldungen:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Ist Gast:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Macht den Benutzer zum Host-Admin: voller Zugriff auf alle Admin- und Host-Seiten, z. B. die Host-Einstellungen, die Datenbankwartung und die Boards."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Gesperrt:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Ja, bis {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Benutzername:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Kann nicht geändert werden."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Entsperren"
           },
           {
             "@tag": "VIEW_ALL",

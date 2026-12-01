@@ -4358,6 +4358,10 @@
             "#text": "L'utente non viene visualizzato negli elenchi degli utenti attivi."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Accessi non riusciti:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "È ospite:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Rende l'utente un amministratore dell'host: accesso completo a tutte le pagine di amministrazione e dell'host, ad es. le impostazioni dell'host, la manutenzione del database e i forum."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Bloccato:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Sì, fino al {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Nome utente:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Non può essere modificato."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Sblocca"
           },
           {
             "@tag": "VIEW_ALL",

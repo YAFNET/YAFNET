@@ -161,6 +161,32 @@ public class UsersInfoModel : AdminPage
     }
 
     /// <summary>
+    /// Unlocks the User: resets the failed logins and ends the lockout
+    /// </summary>
+    public async Task<IActionResult> OnPostUnlockUserAsync(int id)
+    {
+        // only the user that is edited (checked by the edit user page) can be unlocked
+        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{id}-{this.PageBoardContext.PageUserID}")] is not
+            Tuple<User, AspNetUsers, Rank, VAccess> user || user.Item2 is null)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
+        }
+
+        // the cached account can be outdated, the current one is taken from the database
+        var aspNetUser = await this.Get<IAspNetUsersHelper>().GetUserAsync(user.Item2.Id);
+
+        if (aspNetUser is not null)
+        {
+            aspNetUser.AccessFailedCount = 0;
+            aspNetUser.LockoutEndDateUtc = null;
+
+            await this.Get<IAspNetUsersHelper>().UpdateUserAsync(aspNetUser);
+        }
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = id, tab = "View1" });
+    }
+
+    /// <summary>
     /// Binds the data.
     /// </summary>
     private IActionResult BindData(int userId)

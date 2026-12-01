@@ -1,6 +1,10 @@
 YetAnotherForum.NET Changelog
 ====================
 
+# YetAnotherForum.NET v4.1.2
+## 🛠️ Improvements
+* Admin > Edit user > User Details: shows the number of failed logins of the user and whether the account is locked out (after 10 failed logins, with the time until the lockout ends); a locked account has an Unlock button that resets the failed logins and ends the lockout; new texts ADMIN_EDITUSER USERINFO_FAILED_LOGINS, USERINFO_LOCKED_OUT, USERINFO_LOCKED_UNTIL and USERINFO_UNLOCK in all languages
+
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
 * Upgrade: the first request after updating a forum to 4.1.0 showed an error instead of upgrading the database ("No scope with a tag matching 'AutofacWebRequest' is visible"): the upgrade got the services of the application instead of those of the request, renaming the "Registered" role needs the role manager of the request

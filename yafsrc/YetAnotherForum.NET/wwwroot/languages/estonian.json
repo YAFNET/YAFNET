@@ -4358,6 +4358,10 @@
             "#text": "Kasutajat aktiivsete kasutajate loendites ei kuvata."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Ebaõnnestunud sisselogimised:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Kas külaline:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Teeb kasutajast hosti administraatori: täielik juurdepääs kõigile administreerimis- ja hostilehtedele, nt hosti seaded, andmebaasi hooldus ja foorumid."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Lukustatud:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Jah, kuni {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Kasutajanimi:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Ei saa muuta."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Ava lukust"
           },
           {
             "@tag": "VIEW_ALL",

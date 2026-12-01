@@ -4362,6 +4362,10 @@
                     "#text": "User is not shown in Active User lists."
                 },
                 {
+                    "@tag": "USERINFO_FAILED_LOGINS",
+                    "#text": "Failed Logins:"
+                },
+                {
                     "@tag": "USERINFO_GUEST",
                     "#text": "Is Guest:"
                 },
@@ -4374,12 +4378,24 @@
                     "#text": "Makes the user a host admin: full access to all admin and host pages, e.g. the host settings, the database maintenance and the boards."
                 },
                 {
+                    "@tag": "USERINFO_LOCKED_OUT",
+                    "#text": "Locked Out:"
+                },
+                {
+                    "@tag": "USERINFO_LOCKED_UNTIL",
+                    "#text": "Yes, until {0}"
+                },
+                {
                     "@tag": "USERINFO_NAME",
                     "#text": "Username:"
                 },
                 {
                     "@tag": "USERINFO_NAME_HELP",
                     "#text": "Cannot be modified."
+                },
+                {
+                    "@tag": "USERINFO_UNLOCK",
+                    "#text": "Unlock"
                 },
                 {
                     "@tag": "VIEW_ALL",

@@ -4358,6 +4358,10 @@
             "#text": "Brukeren vises ikke i listene over aktive brukere."
           },
           {
+            "@tag": "USERINFO_FAILED_LOGINS",
+            "#text": "Mislykkede pålogginger:"
+          },
+          {
             "@tag": "USERINFO_GUEST",
             "#text": "Er gjest:"
           },
@@ -4374,12 +4378,24 @@
             "#text": "Gjør brukeren til vertsadministrator: full tilgang til alle administrator- og vertssider, f.eks. vertsinnstillingene, databasevedlikeholdet og forumene."
           },
           {
+            "@tag": "USERINFO_LOCKED_OUT",
+            "#text": "Låst ute:"
+          },
+          {
+            "@tag": "USERINFO_LOCKED_UNTIL",
+            "#text": "Ja, til {0}"
+          },
+          {
             "@tag": "USERINFO_NAME",
             "#text": "Brukernavn:"
           },
           {
             "@tag": "USERINFO_NAME_HELP",
             "#text": "Kan ikke endres."
+          },
+          {
+            "@tag": "USERINFO_UNLOCK",
+            "#text": "Lås opp"
           },
           {
             "@tag": "VIEW_ALL",
