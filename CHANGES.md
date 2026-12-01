@@ -8,6 +8,7 @@ YetAnotherForum.NET Changelog
 * Signature editor (own signature and Admin > Edit user > Signature): Ctrl+Enter saves the signature, like it posts on the post pages
 
 ## 🐞 Bug fixes
+* Admin > Edit user > Profile: saving the profile deleted the values of the custom profile fields of the user (and a changed value was not saved), the fields were sent without their id
 * Admin > Import dialogs (banned e-mails, IPs, names, user agents, BB codes, replace words, spam words, users): Import without a chosen file failed with a server error and reloaded the page (users: the error was logged), now the dialog asks for a file
 * Delete post: after a user deleted the only post of a topic, the topic was opened again, which showed the "invalid" info page and logged the error "No posts were found for topic"; now the topics of the forum are shown
 * Cookie notice: "Accept" posted the current page back, which failed with a server error on pages that load their data only when opened (e.g. a user profile, the search, the poll editor, Admin > Settings, Admin > Mail); the button now only sets the cookie and closes the notice
