@@ -138,10 +138,9 @@ export default function Mentions(opts: IMentionOptions = {}) {
 
         const $parent = $lookup.parentNode?.querySelector('textarea') as HTMLTextAreaElement;
 
-        // the typed name after the @ is replaced by the selected user (the same text can be in the message
-        // before, e.g. in another word)
-        $parent.value = $parent.value.substring(0, start + 1) + $parent.value.substring(end);
-        $parent.setSelectionRange(start + 1, start + 1);
+        // the typed @name is replaced by the user link (the link shows the @, an @ before it was shown twice)
+        $parent.focus();
+        $parent.setSelectionRange(start, end);
 
         opts.onclick?.(el.dataset);
 

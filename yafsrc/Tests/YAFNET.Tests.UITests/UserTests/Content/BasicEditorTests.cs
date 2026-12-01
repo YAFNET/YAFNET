@@ -98,6 +98,45 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// A user of the mention list replaces the typed @name with the user link: the @ was kept before the link,
+    /// the post showed it twice (the link shows the @ too).
+    /// </summary>
+    [Test]
+    [Description("A mention replaces the typed @name, the preview shows the @ once")]
+    public Task MentionReplacesTheTypedNameTest()
+    {
+        return this.WithBasicEditorAsync(
+            async page =>
+            {
+                var editor = await this.OpenPostTopicAsync(page);
+
+                var userName = this.TestSettings.AdminUserName;
+
+                // the users are loaded after 3 letters
+                await editor.PressSequentiallyAsync($"hi @{userName[..3]}", new LocatorPressSequentiallyOptions { Delay = 50 });
+
+                await Assertions.Expect(page.Locator(".dropdown-mentions li").First).ToBeVisibleAsync();
+
+                await editor.PressAsync("Enter");
+
+                Assert.That(
+                    await editor.InputValueAsync(),
+                    Is.EqualTo($"hi [userlink]{userName}[/userlink]"),
+                    "The typed name was not replaced by the user link");
+
+                await page.Locator("input[id$='TopicSubject']").FillAsync("Mention test");
+
+                await page.RunAndWaitForNextPageAsync(() => page.Locator("button[formaction$='Preview']").ClickAsync());
+
+                var preview = page.Locator(".card:has(.fa-eye) .card-body");
+
+                await Assertions.Expect(preview).ToContainTextAsync($"@{userName}");
+
+                Assert.That(await preview.InnerTextAsync(), Does.Not.Contain("@@").And.Not.Contain("@ @"), "The @ is shown twice");
+            });
+    }
+
+    /// <summary>
     /// Runs the test as the admin with the WYSIWYG editor turned off, turns it on again after the test.
     /// </summary>
     private Task WithBasicEditorAsync(Func<IPage, Task> test)
