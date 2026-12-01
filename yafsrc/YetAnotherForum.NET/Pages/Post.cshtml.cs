@@ -30,7 +30,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 
-using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
@@ -176,18 +175,6 @@ public class PostModel : ForumPage
     }
 
     /// <summary>
-    /// Called when [get quick reply dialog].
-    /// </summary>
-    /// <returns>PartialViewResult.</returns>
-    public async Task<PartialViewResult> OnGetQuickReplyAsync()
-    {
-        return new PartialViewResult
-        {
-            ViewName = "Dialogs/QuickReply", ViewData = new ViewDataDictionary<QuickReplyModal>(this.ViewData, await this.CreateQuickReplyAsync())
-        };
-    }
-
-    /// <summary>
     /// Creates the quick reply dialog: the watch option is checked for a watched topic and with "topics I post to"
     /// (the option of the dialog decides, an unchecked option removed the watch of the topic).
     /// </summary>
@@ -202,109 +189,6 @@ public class PostModel : ForumPage
                                      this.PageBoardContext.PageUserID,
                                      this.PageBoardContext.PageTopicID)).HasValue)
         };
-    }
-
-    /// <summary>
-    /// The post reply link_ click.
-    /// </summary>
-    public IActionResult OnPostReplyLink()
-    {
-        if (this.PageBoardContext.PageTopic.TopicFlags.IsLocked && !this.PageBoardContext.ForumModeratorAccess)
-        {
-            return this.StayOnTopic(this.GetText("WARN_TOPIC_LOCKED"), MessageTypes.warning);
-        }
-
-        if (this.PageBoardContext.PageForum.ForumFlags.IsLocked && !this.PageBoardContext.ForumModeratorAccess)
-        {
-            return this.StayOnTopic(this.GetText("WARN_FORUM_LOCKED"), MessageTypes.warning);
-        }
-
-        return this.Get<ILinkBuilder>().Redirect(
-            ForumPages.PostMessage,
-            new {
-                    t = this.PageBoardContext.PageTopicID,
-                    f = this.PageBoardContext.PageForumID,
-                    name = this.PageBoardContext.PageTopic.TopicName
-                });
-    }
-
-    /// <summary>
-    /// The Previous topic click.
-    /// </summary>
-    public IActionResult OnPostPrevTopic()
-    {
-        var previousTopic = this.GetRepository<Topic>().FindPrevious(this.PageBoardContext.PageTopic);
-
-        if (previousTopic is null)
-        {
-            return this.StayOnTopic(this.GetText("INFO_NOMORETOPICS"), MessageTypes.info);
-        }
-
-        return this.Get<ILinkBuilder>().Redirect(
-            ForumPages.Posts,
-            new { t = previousTopic.ID, name = previousTopic.TopicName });
-    }
-
-    /// <summary>
-    /// Watch Topic
-    /// </summary>
-    public async Task<IActionResult> OnPostTrackTopicAsync()
-    {
-        // guests can't watch topics (the button is not shown to them)
-        if (this.PageBoardContext.IsGuest)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        // a topic is watched once (the page can be outdated, e.g. a second tab)
-        if (!await this.HandleWatchTopicAsync())
-        {
-            await this.GetRepository<WatchTopic>().AddAsync(this.PageBoardContext.PageUserID, this.PageBoardContext.PageTopicID);
-        }
-
-        this.PageBoardContext.SessionNotify(this.GetText("INFO_WATCH_TOPIC"), MessageTypes.warning);
-
-        return this.Get<ILinkBuilder>().Redirect(
-            ForumPages.Posts,
-            new { t = this.PageBoardContext.PageTopic.ID, name = this.PageBoardContext.PageTopic.TopicName });
-    }
-
-    /// <summary>
-    /// Un-Watch Topic
-    /// </summary>
-    public IActionResult OnPostUnTrackTopic()
-    {
-        this.GetRepository<WatchTopic>().Delete(
-            w => w.TopicID == this.PageBoardContext.PageTopicID && w.UserID == this.PageBoardContext.PageUserID);
-
-        this.PageBoardContext.SessionNotify(this.GetText("INFO_UNWATCH_TOPIC"), MessageTypes.info);
-
-        return this.Get<ILinkBuilder>().Redirect(
-            ForumPages.Posts,
-           new { t = this.PageBoardContext.PageTopic.ID, name = this.PageBoardContext.PageTopic.TopicName });
-    }
-
-    /// <summary>
-    /// The unlock topic click.
-    /// </summary>
-    public IActionResult OnPostUnlockTopic()
-    {
-        if (!this.PageBoardContext.ForumModeratorAccess)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        var flags = this.PageBoardContext.PageTopic.TopicFlags;
-
-        flags.IsLocked = false;
-
-        this.GetRepository<Topic>().Lock(this.PageBoardContext.PageTopicID, flags.BitValue);
-
-        this.PageBoardContext.SessionNotify(this.GetText("INFO_TOPIC_UNLOCKED"), MessageTypes.info);
-
-        return this.Get<ILinkBuilder>().Redirect(
-            ForumPages.Posts,
-            new { t = this.PageBoardContext.PageTopic.ID, name = this.PageBoardContext.PageTopic.TopicName });
     }
 
     /// <summary>
@@ -384,103 +268,6 @@ public class PostModel : ForumPage
         this.Get<ISessionService>().SetPageData(this.Messages);
 
         return this.Page();
-    }
-
-    /// <summary>
-    /// The delete topic.
-    /// </summary>
-    public async Task<IActionResult> OnPostDeleteTopicAsync()
-    {
-        if (!this.PageBoardContext.ForumModeratorAccess)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        await this.GetRepository<Topic>().DeleteAsync(this.PageBoardContext.PageForumID, this.PageBoardContext.PageTopicID, true);
-
-        return this.Get<ILinkBuilder>().Redirect(
-            ForumPages.Topics,
-           new { f = this.PageBoardContext.PageForumID, name = this.PageBoardContext.PageForum.Name });
-    }
-
-    /// <summary>
-    /// The email topic click.
-    /// </summary>
-    public IActionResult OnPostEmailTopic()
-    {
-        return this.PageBoardContext.IsGuest
-                   ? this.StayOnTopic(this.GetText("WARN_EMAILLOGIN"), MessageTypes.warning)
-                   : this.Get<ILinkBuilder>().Redirect(
-                       ForumPages.EmailTopic,
-                      new {t = this.PageBoardContext.PageTopicID});
-    }
-
-    /// <summary>
-    /// Share topic on Reddit.
-    /// </summary>
-    /// <returns>IActionResult.</returns>
-    public IActionResult OnPostReddit()
-    {
-        var topicUrl = this.Get<ILinkBuilder>().GetLink(
-            ForumPages.Posts,
-            new {t = this.PageBoardContext.PageTopicID, name = this.PageBoardContext.PageTopic.TopicName});
-
-        var redditUrl =
-            $"https://www.reddit.com/submit?url={HttpUtility.UrlEncode(topicUrl)}&title={HttpUtility.UrlEncode(this.PageBoardContext.PageTopic.TopicName)}";
-
-        return this.Redirect(redditUrl);
-    }
-
-    /// <summary>
-    /// The lock topic click.
-    /// </summary>
-    public IActionResult OnPostLockTopic()
-    {
-        if (!this.PageBoardContext.ForumModeratorAccess)
-        {
-            // "You are not a forum moderator.
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        var flags = this.PageBoardContext.PageTopic.TopicFlags;
-
-        flags.IsLocked = true;
-
-        this.GetRepository<Topic>().Lock(this.PageBoardContext.PageTopicID, flags.BitValue);
-
-        this.PageBoardContext.SessionNotify(this.GetText("INFO_TOPIC_LOCKED"), MessageTypes.info);
-
-        return this.Get<ILinkBuilder>().Redirect(
-            ForumPages.Posts,
-            new {t = this.PageBoardContext.PageTopic.ID, name = this.PageBoardContext.PageTopic.TopicName});    }
-
-    /// <summary>
-    /// The next topic click.
-    /// </summary>
-    public IActionResult OnPostNextTopic()
-    {
-        var nextTopic = this.GetRepository<Topic>().FindNext(this.PageBoardContext.PageTopic);
-
-        if (nextTopic is null)
-        {
-            return this.StayOnTopic(this.GetText("INFO_NOMORETOPICS"), MessageTypes.info);
-        }
-
-        return this.Get<ILinkBuilder>().Redirect(
-            ForumPages.Posts,
-            new { t = nextTopic.ID, name = nextTopic.TopicName });
-    }
-
-    /// <summary>
-    /// Called when [get move topic dialog].
-    /// </summary>
-    /// <returns>PartialViewResult.</returns>
-    public PartialViewResult OnGetMoveTopic()
-    {
-        return new PartialViewResult
-               {
-                   ViewName = "Dialogs/MoveTopic", ViewData = new ViewDataDictionary<MoveTopicModal>(this.ViewData, new MoveTopicModal())
-               };
     }
 
     /// <summary>
@@ -582,21 +369,5 @@ public class PostModel : ForumPage
 
         // check if this forum is being watched by this user
         return watchTopicId.HasValue;
-    }
-
-    /// <summary>
-    /// Shows the message on the topic: the topic is loaded again
-    /// (the page shown again by the post handler would have no posts).
-    /// </summary>
-    /// <param name="message">The message.</param>
-    /// <param name="messageType">The message type.</param>
-    /// <returns>IActionResult.</returns>
-    private IActionResult StayOnTopic(string message, MessageTypes messageType)
-    {
-        this.PageBoardContext.SessionNotify(message, messageType);
-
-        return this.Get<ILinkBuilder>().Redirect(
-            ForumPages.Posts,
-            new { t = this.PageBoardContext.PageTopicID, name = this.PageBoardContext.PageTopic.TopicName });
     }
 }
