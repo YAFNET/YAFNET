@@ -39,18 +39,7 @@ _global.yafEditor = class yafEditor {
         this.Description = description;
         this.MediaTitle = mediaTitle;
 
-        document.querySelectorAll<HTMLTextAreaElement>('.BBCodeEditor').forEach((editor) => {
-            const autoCloseTags = new AutoCloseTags(editor);
-
-            var mentionOptions = {} as IMentionOptions;
-
-            mentionOptions.id = editor.id,
-                mentionOptions.lookup = 'user',
-                mentionOptions.url = '/api/User/GetMentionUsers?users={q}',
-                mentionOptions.onclick = (data: any) => { this.FormatText('userlink', data.name) };
-
-            Mentions(mentionOptions);
-        });
+        document.querySelectorAll<HTMLTextAreaElement>('.BBCodeEditor').forEach(editor => this.InitEditor(editor));
 
         // the keys and the counter are handled for all editors of the page, also the ones of a dialog
         // (e.g. the quick reply dialog) that is loaded later
@@ -64,10 +53,36 @@ _global.yafEditor = class yafEditor {
         document.addEventListener('shown.bs.modal', (e: Event) => {
             const editors = (e.target as HTMLElement).querySelectorAll<HTMLTextAreaElement>('.BBCodeEditor');
 
-            editors.forEach(editor => showCharactersLeft(editor));
+            editors.forEach(editor => {
+                this.InitEditor(editor);
+                showCharactersLeft(editor);
+            });
 
             editors[0]?.focus();
         });
+    }
+
+    /**
+     * The closing of typed tags and the mentions of an editor (once, the editor of a dialog is loaded later).
+     */
+    InitEditor(editor: HTMLTextAreaElement): void {
+        if (editor.dataset.editorReady) {
+            return;
+        }
+
+        editor.dataset.editorReady = 'true';
+
+        new AutoCloseTags(editor);
+
+        const mentionOptions = {} as IMentionOptions;
+
+        // the element, not the id: the quick reply dialog uses the same id as the quick reply below the posts
+        mentionOptions.element = editor;
+        mentionOptions.lookup = 'user';
+        mentionOptions.url = '/api/User/GetMentionUsers?users={q}';
+        mentionOptions.onclick = (data: any) => { this.FormatText('userlink', data.name) };
+
+        Mentions(mentionOptions);
     }
 
     /**

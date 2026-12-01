@@ -137,6 +137,51 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// The editor of the quick reply dialog closes typed tags and shows the mention list (only the editors of the
+    /// page had them, the dialog is loaded later).
+    /// </summary>
+    [Test]
+    [Description("Closed tags and mentions in the quick reply dialog")]
+    public Task QuickReplyDialogClosesTagsAndMentionsTest()
+    {
+        return this.Fixture.Context.GotoPageAsync(
+            this.TestSettings.TestForumUrl,
+            async page =>
+            {
+                await this.LoginAdminAsync(page);
+
+                await page.GotoAsync($"{this.TestSettings.TestForumUrl}topic/{this.TestSettings.TestTopicId}/topic");
+
+                await page.Locator("a[data-bs-toggle='ajax-modal'][data-url*='QuickReply']:visible").First.ClickAsync();
+
+                var dialog = page.Locator("#QuickReplyDialog");
+
+                await Assertions.Expect(dialog).ToBeVisibleAsync();
+
+                var editor = dialog.Locator("textarea[name='QuickReplyEditor']");
+
+                await editor.FillAsync(string.Empty);
+                await editor.PressSequentiallyAsync("[i]x");
+
+                Assert.That(await editor.InputValueAsync(), Is.EqualTo("[i]x[/i]"), "The tag was not closed");
+
+                await editor.FillAsync(string.Empty);
+
+                var userName = this.TestSettings.AdminUserName;
+
+                await editor.PressSequentiallyAsync($"hi @{userName[..3]}", new LocatorPressSequentiallyOptions { Delay = 50 });
+
+                var user = dialog.Locator(".dropdown-mentions li").First;
+
+                await Assertions.Expect(user).ToBeVisibleAsync();
+
+                await user.ClickAsync();
+
+                Assert.That(await editor.InputValueAsync(), Is.EqualTo($"hi [userlink]{userName}[/userlink]"), "No user link");
+            });
+    }
+
+    /// <summary>
     /// Runs the test as the admin with the WYSIWYG editor turned off, turns it on again after the test.
     /// </summary>
     private Task WithBasicEditorAsync(Func<IPage, Task> test)

@@ -7,6 +7,7 @@ YetAnotherForum.NET Changelog
 ## 🐞 Bug fixes
 * BB code editor (when the WYSIWYG editor is off, and the quick reply): Undo, Redo and Ctrl+Z mixed up the text after a toolbar button, a dialog (link, image, note...), an attachment, a mention or a closed tag (e.g. Undo after Bold left parts of the earlier text), and the characters left below the editor were not updated after a dialog, an attachment or a mention
 * BB code editor (when the WYSIWYG editor is off, and the quick reply): a user chosen from the mention list after @ kept the typed @ before the user link, the post showed the @ twice
+* Quick reply dialog: typed tags were not closed and no users were shown after @ (only the editors of the page had it, the dialog is loaded later)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
