@@ -35,6 +35,109 @@ namespace YAF.Tests.UITests.UserTests.Content;
 public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 {
     /// <summary>
+    /// The toolbar buttons and menus and the keys format the selected text, Ctrl+Enter posts the topic and the
+    /// post shows the formatted text.
+    /// </summary>
+    [Test]
+    [Description("The toolbar and the keys format the text, Ctrl+Enter posts the topic")]
+    public Task ToolbarFormatsAndCtrlEnterPostsTest()
+    {
+        return this.WithBasicEditorAsync(
+            async page =>
+            {
+                var editor = await this.OpenPostTopicAsync(page);
+
+                (string Command, string Expected)[] buttons =
+                [
+                    ("bold", "[b]text[/b]"),
+                    ("italic", "[i]text[/i]"),
+                    ("underline", "[u]text[/u]"),
+                    ("strikethrough", "[s]text[/s]"),
+                    ("highlight", "[h]text[/h]"),
+                    ("quote", "[quote]text[/quote]"),
+                    ("justifycenter", "[center]text[/center]"),
+                    ("indent", "[indent]text[/indent]")
+                ];
+
+                foreach (var (command, expected) in buttons)
+                {
+                    await editor.FillAsync("text");
+                    await SelectAsync(editor, 0, 4);
+
+                    await ToolbarButton(page, command).ClickAsync();
+
+                    Assert.That(await editor.InputValueAsync(), Is.EqualTo(expected), command);
+                }
+
+                // the formatted text is selected: outdent and remove format
+                await editor.FillAsync("[indent][b]text[/b][/indent]");
+                await SelectAsync(editor, 0, 28);
+
+                await ToolbarButton(page, "outdent").ClickAsync();
+
+                Assert.That(await editor.InputValueAsync(), Is.EqualTo("[b]text[/b]"), "outdent");
+
+                await ToolbarButton(page, "removeFormat").ClickAsync();
+
+                Assert.That(await editor.InputValueAsync(), Is.EqualTo("text"), "removeFormat");
+
+                // the menus
+                (string Menu, string Item, string Expected)[] menus =
+                [
+                    ("Font Color", "Dark Blue", "[color=darkblue]text[/color]"),
+                    ("Font Size", "7", "[size=7]text[/size]"),
+                    ("Code", "C#", "[code=csharp]text[/code]")
+                ];
+
+                foreach (var (menu, item, expected) in menus)
+                {
+                    await editor.FillAsync("text");
+                    await SelectAsync(editor, 0, 4);
+
+                    await page.Locator($".card-header button[title='{menu}']").ClickAsync();
+                    await page.Locator(".dropdown-menu.show a", new PageLocatorOptions { HasTextRegex = new Regex($"^{Regex.Escape(item)}$") }).ClickAsync();
+
+                    Assert.That(await editor.InputValueAsync(), Is.EqualTo(expected), menu);
+                }
+
+                // the keys
+                (string Key, string Expected)[] keys =
+                [
+                    ("Control+b", "[b]text[/b]"),
+                    ("Control+i", "[i]text[/i]"),
+                    ("Control+u", "[u]text[/u]"),
+                    ("Control+q", "[quote]text[/quote]")
+                ];
+
+                foreach (var (key, expected) in keys)
+                {
+                    await editor.FillAsync("text");
+                    await SelectAsync(editor, 0, 4);
+
+                    await editor.PressAsync(key);
+
+                    Assert.That(await editor.InputValueAsync(), Is.EqualTo(expected), key);
+                }
+
+                // Ctrl+Enter posts the topic
+                var subject = $"Basic editor {Guid.NewGuid():N}"[..24];
+
+                await page.Locator("input[id$='TopicSubject']").FillAsync(subject);
+
+                await editor.FillAsync("posted with the ");
+                await editor.PressAsync("End");
+                await editor.PressAsync("Control+b");
+                await editor.PressSequentiallyAsync("basic editor");
+
+                Assert.That(await editor.InputValueAsync(), Is.EqualTo("posted with the [b]basic editor[/b]"), "Not bold");
+
+                await page.RunAndWaitForNextPageAsync(() => editor.PressAsync("Control+Enter"));
+
+                await Assertions.Expect(page.Locator("strong", new PageLocatorOptions { HasTextString = "basic editor" }).First).ToBeVisibleAsync();
+            });
+    }
+
+    /// <summary>
     /// The toolbar changes are in the undo history of the browser: Undo, Redo and Ctrl+Z restore the text
     /// (a new value of the text field mixed up the text), the counter shows the characters left after a dialog.
     /// </summary>
