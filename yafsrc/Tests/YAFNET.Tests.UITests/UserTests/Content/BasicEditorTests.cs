@@ -137,6 +137,87 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// The link, image and note dialogs: the selected text is the description of the link and the text of the note
+    /// (it was replaced and lost), nothing is inserted without an address or a text (it inserted empty tags),
+    /// Enter in a field inserts.
+    /// </summary>
+    [Test]
+    [Description("The dialogs keep the selected text and insert nothing when empty")]
+    public Task DialogsTest()
+    {
+        return this.WithBasicEditorAsync(
+            async page =>
+            {
+                var editor = await this.OpenPostTopicAsync(page);
+
+                // empty: nothing is inserted
+                foreach (var command in new[] { "createlink", "img", "createNote" })
+                {
+                    await editor.FillAsync("x");
+                    await SelectAsync(editor, 1, 1);
+
+                    await ToolbarButton(page, command).ClickAsync();
+                    var emptyDialog = await OpenedDialogAsync(page);
+                    await emptyDialog.Locator(".bootbox-accept").ClickAsync();
+                    await Assertions.Expect(emptyDialog).ToBeHiddenAsync();
+
+                    Assert.That(await editor.InputValueAsync(), Is.EqualTo("x"), $"{command} inserted empty tags");
+                }
+
+                // the selected text is the description, Enter inserts
+                await editor.FillAsync("see here please");
+                await SelectAsync(editor, 4, 8);
+
+                await ToolbarButton(page, "createlink").ClickAsync();
+                var dialog = await OpenedDialogAsync(page);
+
+                Assert.That(await dialog.Locator("#editorDescription").InputValueAsync(), Is.EqualTo("here"), "The selected text is not the description");
+
+                await dialog.Locator("#editorUrl").FillAsync("https://example.com");
+                await dialog.Locator("#editorUrl").PressAsync("Enter");
+
+                await Assertions.Expect(editor).ToHaveValueAsync("see [url=https://example.com]here[/url] please");
+
+                // a selected address is the address of the link
+                await editor.FillAsync("go https://example.com now");
+                await SelectAsync(editor, 3, 22);
+
+                await ToolbarButton(page, "createlink").ClickAsync();
+                dialog = await OpenedDialogAsync(page);
+
+                Assert.That(await dialog.Locator("#editorUrl").InputValueAsync(), Is.EqualTo("https://example.com"), "The selected address is not the address");
+
+                await dialog.Locator(".bootbox-accept").ClickAsync();
+
+                await Assertions.Expect(editor).ToHaveValueAsync("go [url]https://example.com[/url] now");
+
+                // the selected text is the text of the note
+                await editor.FillAsync("important text");
+                await SelectAsync(editor, 0, 9);
+
+                await ToolbarButton(page, "createNote").ClickAsync();
+                dialog = await OpenedDialogAsync(page);
+
+                await dialog.Locator("#editorNoteType").SelectOptionAsync("info");
+                await dialog.Locator(".bootbox-accept").ClickAsync();
+
+                await Assertions.Expect(editor).ToHaveValueAsync("[note=info]important[/note] text");
+
+                // an image with a description
+                await editor.FillAsync(string.Empty);
+
+                await ToolbarButton(page, "img").ClickAsync();
+                dialog = await OpenedDialogAsync(page);
+
+                await dialog.Locator("#editorUrl").FillAsync("https://example.com/a.png");
+                await dialog.Locator("#editorDescription").FillAsync("picture");
+                await dialog.Locator("#editorDescription").PressAsync("Enter");
+
+                await Assertions.Expect(editor).ToHaveValueAsync("[img=https://example.com/a.png]picture[/img]");
+            });
+    }
+
+    /// <summary>
     /// A mention right after a tag shows the users (the tag was taken as part of the name, e.g. in bold text).
     /// </summary>
     [Test]

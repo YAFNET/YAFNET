@@ -149,37 +149,10 @@ _global.yafEditor = class yafEditor {
 
                 break;
             case 'img':
-                {
-                    if (getCurrentSelection(textObj)) {
-                        wrapSelection(textObj, '[img]', '[/img]');
-                    }
-                    else {
-                        bootbox.confirm({
-                            title: this.UrlImageTitle,
-                            message: `<form><div class="mb-3">
-                                 <label for="url" class="form-label">${this.UrlImageTitle}</label> 
-                                 <input type="text" class="form-control" id="url" placeholder="https://" />
-                             </div>
-                             <div class="mb-3">
-                                 <label for="desc" class="form-label">${this.UrlImageDescription}</label>
-                                 <input type="text" class="form-control" id="desc" placeholder="${this.Description}" />
-                             </div></form>
-                                 `,
-                            callback: (result: any) => {
-	                            if (result) {
-		                            const url = (document.getElementById('url') as HTMLInputElement).value,
-                                        desc = (document.getElementById('desc') as HTMLInputElement).value;
-
-		                            if (desc !== '' && desc !== null) {
-			                            replaceSelection(textObj, `[img=${url}]${desc}[/img]`);
-		                            } else {
-			                            replaceSelection(textObj, `[img]${url}[/img]`);
-		                            }
-	                            }
-
-                            }
-                        });
-                    }
+                if (getCurrentSelection(textObj)) {
+                    wrapSelection(textObj, '[img]', '[/img]');
+                } else {
+                    this.LinkDialog(textObj, 'img', this.UrlImageTitle, this.UrlImageDescription);
                 }
 
                 break;
@@ -210,11 +183,14 @@ _global.yafEditor = class yafEditor {
                 break;
             case 'createNote':
                 {
-                    bootbox.confirm({
-                        title: this.InsertNote,
-                        message: `<form><div class="mb-3">
-                                 <label for="type" class="form-label">${this.TypeTitle}</label> 
-                                 <select class="form-select" id="type" aria-label="note type">
+                    // the selected text is the text of the note (it was replaced by the note)
+                    const selected = textObj.value.substring(textObj.selectionStart, textObj.selectionEnd);
+
+                    showDialog(
+                        this.InsertNote,
+                        `<form><div class="mb-3">
+                                 <label for="editorNoteType" class="form-label">${this.TypeTitle}</label>
+                                 <select class="form-select" id="editorNoteType">
                                      <option value="primary">primary</option>
                                      <option value="secondary">secondary</option>
                                      <option value="success">success</option>
@@ -226,51 +202,26 @@ _global.yafEditor = class yafEditor {
                                  </select>
                              </div>
                              <div class="mb-3">
-                                 <label for="txt" class="form-label">${this.InsertNote}</label>
-                                 <textarea cols="20" rows="7" id="txt" class="form-control textarea-input"></textarea>
-                             </div></form>
-                                 `,
-                        callback: (result: any) => {
-	                        if (result) {
-                                const type = (document.getElementById('type') as HTMLInputElement).value,
-                                    txt = (document.getElementById('txt') as HTMLInputElement).value;
+                                 <label for="editorNoteText" class="form-label">${this.InsertNote}</label>
+                                 <textarea cols="20" rows="7" id="editorNoteText" class="form-control textarea-input"></textarea>
+                             </div></form>`,
+                        dialog => {
+                            field(dialog, 'editorNoteText').value = selected;
+                        },
+                        dialog => {
+                            const type = field(dialog, 'editorNoteType').value,
+                                txt = field(dialog, 'editorNoteText').value;
 
-		                        replaceSelection(textObj, `[note=${type}]${txt}[/note]`);
-	                        }
-
-                        }
-                    });
+                            // nothing is inserted without a text
+                            if (txt.trim() !== '') {
+                                replaceSelection(textObj, `[note=${type}]${txt}[/note]`);
+                            }
+                        });
                 }
 
                 break;
             case 'createlink':
-                {
-                    bootbox.confirm({
-                        title: this.UrlTitle,
-                        message: `<form><div class="mb-3">
-                                 <label for="url" class="form-label">${this.UrlTitle}</label> 
-                                 <input type="text" class="form-control" id="url" placeholder="https://" />
-                             </div>
-                             <div class="mb-3">
-                                 <label for="desc" class="form-label">${this.UrlDescription}</label>
-                                 <input type="text" class="form-control" id="desc" placeholder="${this.Description}" />
-                             </div></form>
-                                 `,
-                        callback(result: any) {
-	                        if (result) {
-                                const url = (document.getElementById('url') as HTMLInputElement).value,
-                                    desc = (document.getElementById('desc') as HTMLInputElement).value;
-
-		                        if (desc !== '' && desc != null) {
-			                        replaceSelection(textObj, `[url=${url}]${desc}[/url]`);
-		                        } else {
-			                        replaceSelection(textObj, `[url]${url}[/url]`);
-		                        }
-	                        }
-
-                        }
-                    });
-                }
+                this.LinkDialog(textObj, 'url', this.UrlTitle, this.UrlDescription);
 
                 break;
             case 'unorderedlist':
@@ -295,31 +246,8 @@ _global.yafEditor = class yafEditor {
                 replaceSelection(textObj, `[attach]${option}[/attach]`, true);
                 break;
             case 'email':
-                bootbox.confirm({
-                    title: this.UrlTitle,
-                    message: `<form><div class="mb-3">
-                  <label for="url" class="form-label">${this.UrlTitle}</label> 
-                  <input type="text" class="form-control" id="url" placeholder="https://" />
-              </div>
-              <div class="mb-3">
-                  <label for="desc" class="form-label">${this.UrlDescription}</label>
-                  <input type="text" class="form-control" id="desc" placeholder="${this.Description}" />
-              </div></form>
-                  `,
-                    callback(result: any) {
-	                    if (result) {
-                            const url = (document.getElementById('url') as HTMLInputElement).value,
-                                desc = (document.getElementById('desc') as HTMLInputElement).value;
+                this.LinkDialog(textObj, 'email', this.UrlTitle, this.UrlDescription);
 
-		                    if (desc !== '' && desc != null) {
-			                    replaceSelection(textObj, `[email=${url}]${desc}[/email]`);
-		                    } else {
-			                    replaceSelection(textObj, `[email]${url}[/email]`);
-		                    }
-	                    }
-
-                    }
-                });
                 break;
             case 'userlink':
                 replaceSelection(textObj, `[userlink]${option}[/userlink]`, true);
@@ -351,7 +279,76 @@ _global.yafEditor = class yafEditor {
                 break;
         }
     }
+
+    /**
+     * The dialog of a link, an image or an email address: nothing is inserted without an address, a selected
+     * text is the description (it was replaced by the link) or the address when it is one.
+     */
+    LinkDialog(textObj: HTMLTextAreaElement, tag: string, urlLabel: string, descriptionLabel: string): void {
+        const selected = textObj.value.substring(textObj.selectionStart, textObj.selectionEnd).trim(),
+            selectedIsAddress = /^(https?:\/\/|www\.)\S+$/i.test(selected) || (tag === 'email' && /^\S+@\S+$/.test(selected));
+
+        showDialog(
+            urlLabel,
+            `<form><div class="mb-3">
+                     <label for="editorUrl" class="form-label">${urlLabel}</label>
+                     <input type="text" class="form-control" id="editorUrl" placeholder="https://" />
+                 </div>
+                 <div class="mb-3">
+                     <label for="editorDescription" class="form-label">${descriptionLabel}</label>
+                     <input type="text" class="form-control" id="editorDescription" placeholder="${this.Description}" />
+                 </div></form>`,
+            dialog => {
+                field(dialog, selectedIsAddress ? 'editorUrl' : 'editorDescription').value = selected;
+            },
+            dialog => {
+                const url = field(dialog, 'editorUrl').value.trim(),
+                    desc = field(dialog, 'editorDescription').value.trim();
+
+                if (url === '') {
+                    return;
+                }
+
+                replaceSelection(textObj, desc !== '' ? `[${tag}=${url}]${desc}[/${tag}]` : `[${tag}]${url}[/${tag}]`);
+            });
+    }
 };
+
+/**
+ * Shows a dialog of the toolbar: accept is called after OK (or Enter in a text field), init fills the fields.
+ */
+function showDialog(title: string, message: string, init: (dialog: HTMLElement) => void, accept: (dialog: HTMLElement) => void): void {
+    const box = bootbox.confirm({
+        title: title,
+        message: message,
+        callback: (result: boolean | null) => {
+            if (result) {
+                accept(box._element);
+            }
+        }
+    });
+
+    init(box._element);
+
+    // Enter in a text field inserts like the OK button (it did nothing)
+    box._element.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'Enter' && e.target instanceof HTMLInputElement) {
+            e.preventDefault();
+            box._element.querySelector<HTMLElement>('.bootbox-accept')?.click();
+        }
+    });
+
+    // the cursor is in the first empty field
+    box._element.addEventListener('shown.bs.modal', () => {
+        const fields = [...box._element.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+
+        (fields.find(f => f.value === '') ?? fields[0])?.focus();
+    }, { once: true });
+}
+
+function field(dialog: HTMLElement, id: string): HTMLInputElement {
+    return dialog.querySelector(`#${id}`) as HTMLInputElement;
+}
 
 
 function removeFormat(input: HTMLTextAreaElement): void {
