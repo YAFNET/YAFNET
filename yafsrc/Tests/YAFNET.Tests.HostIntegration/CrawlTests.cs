@@ -24,13 +24,9 @@
 
 namespace YAF.Tests.HostIntegration;
 
-using System.Data.SQLite;
 using System.Text.RegularExpressions;
 
-using Autofac;
-
 using YAF.Tests.HostIntegration.TestInfrastructure;
-using YAF.Types.Interfaces.Services;
 
 /// <summary>
 /// Follows every link of the forum (with test data) as a guest, a member and the admin: no page may fail
@@ -38,7 +34,7 @@ using YAF.Types.Interfaces.Services;
 /// </summary>
 [TestFixture]
 [NonParallelizable]
-public partial class CrawlTests
+public partial class CrawlTests : ForumHostTests
 {
     /// <summary>
     /// The pages of one kind (the same path with other ids) that are opened.
@@ -62,26 +58,10 @@ public partial class CrawlTests
     private static readonly string[] SkippedExtensions =
         [".css", ".js", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", ".json", ".xml", ".woff", ".woff2", ".map"];
 
-    private readonly RecordingMailService mails = new();
-
-    private HostApplication host;
-
     [OneTimeSetUp]
-    public async Task StartHost()
+    public async Task CreateTestData()
     {
-        this.host = await HostApplication.StartAsync(
-            HostIdentityMode.Forum,
-            configureContainer: builder => builder.RegisterInstance(this.mails).As<IMailService>());
-
-        using var browser = this.host.CreateBrowser();
-
-        using var install = await browser.PostAsync("/host/Install", null);
-
-        install.StatusCode.Should().Be(HttpStatusCode.OK);
-
-        using var register = await browser.PostAsync("/host/register?name=Member", null);
-
-        register.StatusCode.Should().Be(HttpStatusCode.OK);
+        await this.RegisterAsync("Member");
 
         using var admin = await this.SignInAsync(HostApplication.AdminName);
 
@@ -94,20 +74,11 @@ public partial class CrawlTests
 #endif
     }
 
-    [OneTimeTearDown]
-    public async Task StopHost()
-    {
-        if (this.host != null)
-        {
-            await this.host.DisposeAsync();
-        }
-    }
-
     [Test]
     [Order(1)]
     public async Task Guest_Opens_Every_Linked_Page()
     {
-        using var browser = this.host.CreateBrowser();
+        using var browser = this.Host.CreateBrowser();
 
         await this.CrawlAsync(browser, "guest");
     }
@@ -346,54 +317,6 @@ public partial class CrawlTests
         var title = TitleRegex().Match(body);
 
         return title.Success ? WebUtility.HtmlDecode(title.Groups["title"].Value).Trim() : body[..Math.Min(body.Length, 300)];
-    }
-
-    private long Scalar(string sql)
-    {
-        using var connection = new SQLiteConnection($"Data Source={this.host.DatabaseFile};Version=3;");
-
-        connection.Open();
-
-        using var command = connection.CreateCommand();
-
-        command.CommandText = sql;
-
-        return Convert.ToInt64(command.ExecuteScalar());
-    }
-
-    private List<string> EventLogErrors()
-    {
-        using var connection = new SQLiteConnection($"Data Source={this.host.DatabaseFile};Version=3;");
-
-        connection.Open();
-
-        using var command = connection.CreateCommand();
-
-        command.CommandText = "select EventLogID, Source, Description from yaf_EventLog where Type in (0, 3)";
-
-        using var reader = command.ExecuteReader();
-
-        var errors = new List<string>();
-
-        while (reader.Read())
-        {
-            var description = reader.GetValue(2)?.ToString() ?? string.Empty;
-
-            errors.Add($"#{reader.GetValue(0)} {reader.GetValue(1)}: {description[..Math.Min(description.Length, 500)]}");
-        }
-
-        return errors;
-    }
-
-    private async Task<HttpClient> SignInAsync(string name)
-    {
-        var browser = this.host.CreateBrowser();
-
-        using var response = await browser.PostAsync($"/host/login?name={name}", null);
-
-        response.StatusCode.Should().Be(HttpStatusCode.OK);
-
-        return browser;
     }
 
     [GeneratedRegex("""<a\b[^>]*?\bhref="(?<href>[^"]*)""", RegexOptions.IgnoreCase)]

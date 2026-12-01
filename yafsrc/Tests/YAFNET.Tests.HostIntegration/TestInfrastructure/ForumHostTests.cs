@@ -1,0 +1,160 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * http://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+namespace YAF.Tests.HostIntegration.TestInfrastructure;
+
+using System.Data.SQLite;
+
+using Autofac;
+
+using YAF.Types.Interfaces.Services;
+
+/// <summary>
+/// An installed forum (the forum manages the accounts) whose mails are recorded, with helpers to sign in, register
+/// and read its database.
+/// </summary>
+public abstract class ForumHostTests
+{
+    /// <summary>
+    /// Gets the mails the forum sent.
+    /// </summary>
+    protected RecordingMailService Mails { get; } = new();
+
+    /// <summary>
+    /// Gets the running application with the installed forum.
+    /// </summary>
+    protected HostApplication Host { get; private set; }
+
+    [OneTimeSetUp]
+    public async Task StartForumHost()
+    {
+        this.Host = await HostApplication.StartAsync(
+            HostIdentityMode.Forum,
+            configureContainer: builder => builder.RegisterInstance(this.Mails).As<IMailService>());
+
+        using var browser = this.Host.CreateBrowser();
+
+        using var install = await browser.PostAsync("/host/Install", null);
+
+        install.StatusCode.Should().Be(HttpStatusCode.OK);
+    }
+
+    [OneTimeTearDown]
+    public async Task StopForumHost()
+    {
+        if (this.Host != null)
+        {
+            await this.Host.DisposeAsync();
+        }
+    }
+
+    /// <summary>
+    /// Returns a browser that is signed in as the user (the host signs in without a password).
+    /// </summary>
+    protected async Task<HttpClient> SignInAsync(string name)
+    {
+        var browser = this.Host.CreateBrowser();
+
+        using var response = await browser.PostAsync($"/host/login?name={name}", null);
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        return browser;
+    }
+
+    /// <summary>
+    /// Registers an approved member with the password <see cref="HostApplication.Password"/> and returns its user id.
+    /// </summary>
+    protected async Task<int> RegisterAsync(string name)
+    {
+        using var browser = this.Host.CreateBrowser();
+
+        using var response = await browser.PostAsync($"/host/register?name={name}", null);
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+        return this.UserId(name);
+    }
+
+    /// <summary>
+    /// The user id of a user name, or 0.
+    /// </summary>
+    protected int UserId(string name)
+    {
+        return (int)this.Scalar($"select coalesce(max(UserID), 0) from yaf_User where Name = '{name}'");
+    }
+
+    /// <summary>
+    /// Runs a query in the database of the forum and returns the first value as a number (0 for null).
+    /// </summary>
+    protected long Scalar(string sql)
+    {
+        var value = this.Value(sql);
+
+        return value is null or DBNull ? 0 : Convert.ToInt64(value);
+    }
+
+    /// <summary>
+    /// Runs a query in the database of the forum and returns the first value.
+    /// </summary>
+    protected object Value(string sql)
+    {
+        using var connection = new SQLiteConnection($"Data Source={this.Host.DatabaseFile};Version=3;");
+
+        connection.Open();
+
+        using var command = connection.CreateCommand();
+
+        command.CommandText = sql;
+
+        return command.ExecuteScalar();
+    }
+
+    /// <summary>
+    /// The errors of the event log.
+    /// </summary>
+    protected List<string> EventLogErrors()
+    {
+        using var connection = new SQLiteConnection($"Data Source={this.Host.DatabaseFile};Version=3;");
+
+        connection.Open();
+
+        using var command = connection.CreateCommand();
+
+        command.CommandText = "select EventLogID, Source, Description from yaf_EventLog where Type in (0, 3)";
+
+        using var reader = command.ExecuteReader();
+
+        var errors = new List<string>();
+
+        while (reader.Read())
+        {
+            var description = reader.GetValue(2)?.ToString() ?? string.Empty;
+
+            errors.Add($"#{reader.GetValue(0)} {reader.GetValue(1)}: {description[..Math.Min(description.Length, 500)]}");
+        }
+
+        return errors;
+    }
+}
