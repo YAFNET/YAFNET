@@ -155,7 +155,11 @@ public sealed class HostApplication : IAsyncDisposable
     /// True if the application has its own pipeline (routing, authentication, static files) and the forum
     /// middlewares only run for the forum requests (<c>UseYafCoreForArea</c>), false for <c>UseYafCore</c>.
     /// </param>
-    public async static Task<HostApplication> StartAsync(HostIdentityMode mode, bool areaScoped = false)
+    /// <param name="configureContainer">Registrations of the test that replace forum services.</param>
+    public async static Task<HostApplication> StartAsync(
+        HostIdentityMode mode,
+        bool areaScoped = false,
+        Action<ContainerBuilder> configureContainer = null)
     {
         var contentRoot = Directory.CreateTempSubdirectory("yaf-host-").FullName;
 
@@ -202,6 +206,8 @@ public sealed class HostApplication : IAsyncDisposable
 
                 // the data provider of the forum application is loaded too and registers its own factory
                 containerBuilder.RegisterInstance<DbProviderFactory>(SQLiteFactory.Instance).ExternallyOwned();
+
+                configureContainer?.Invoke(containerBuilder);
             });
 
         switch (mode)

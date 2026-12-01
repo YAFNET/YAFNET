@@ -27,7 +27,10 @@ namespace YAF.Tests.HostIntegration;
 using System.Data.SQLite;
 using System.Text.RegularExpressions;
 
+using Autofac;
+
 using YAF.Tests.HostIntegration.TestInfrastructure;
+using YAF.Types.Interfaces.Services;
 
 /// <summary>
 /// Follows every link of the forum (with test data) as a guest, a member and the admin: no page may fail
@@ -59,12 +62,16 @@ public partial class CrawlTests
     private static readonly string[] SkippedExtensions =
         [".css", ".js", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", ".json", ".xml", ".woff", ".woff2", ".map"];
 
+    private readonly RecordingMailService mails = new();
+
     private HostApplication host;
 
     [OneTimeSetUp]
     public async Task StartHost()
     {
-        this.host = await HostApplication.StartAsync(HostIdentityMode.Forum);
+        this.host = await HostApplication.StartAsync(
+            HostIdentityMode.Forum,
+            configureContainer: builder => builder.RegisterInstance(this.mails).As<IMailService>());
 
         using var browser = this.host.CreateBrowser();
 
@@ -123,6 +130,24 @@ public partial class CrawlTests
         await this.CrawlAsync(browser, "admin");
     }
 
+    [Test]
+    [Order(4)]
+    public async Task Member_Submits_Every_Form()
+    {
+        using var browser = await this.SignInAsync("Member");
+
+        await this.SubmitFormsAsync(browser, "member");
+    }
+
+    [Test]
+    [Order(5)]
+    public async Task Admin_Submits_Every_Form()
+    {
+        using var browser = await this.SignInAsync(HostApplication.AdminName);
+
+        await this.SubmitFormsAsync(browser, "admin");
+    }
+
     /// <summary>
     /// Creates users, a category with forums, topics with posts and private messages with the test data page
     /// of the admin (only in debug builds).
@@ -170,8 +195,10 @@ public partial class CrawlTests
     /// <summary>
     /// Opens the board index and every page linked from the opened pages.
     /// </summary>
-    private async Task CrawlAsync(HttpClient browser, string user)
+    private async Task<Dictionary<string, string>> CrawlAsync(HttpClient browser, string user)
     {
+        var pages = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
         var errorsBefore = this.EventLogErrors();
 
         var queue = new Queue<string>(["/"]);
@@ -205,6 +232,8 @@ public partial class CrawlTests
 
             var html = await response.Content.ReadAsStringAsync();
 
+            pages[url] = html;
+
             foreach (Match match in LinkRegex().Matches(html))
             {
                 var link = Normalize(WebUtility.HtmlDecode(match.Groups["href"].Value));
@@ -236,6 +265,8 @@ public partial class CrawlTests
         failures.Should().BeEmpty($"the {user} gets no server error:{Environment.NewLine}{string.Join(Environment.NewLine, failures)}");
         newErrors.Should().BeEmpty($"the pages of the {user} log no error:{Environment.NewLine}{string.Join(Environment.NewLine, newErrors)}");
         opened.Should().BeGreaterThan(10, $"the {user} finds links on the board index");
+
+        return pages;
     }
 
     /// <summary>
