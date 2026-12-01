@@ -467,7 +467,7 @@ function getCurrentSelection(input: HTMLTextAreaElement): boolean {
 }
 
 /**
- * The shortcuts of the BB code editors: Ctrl+B, I, U and Q format the selection, Ctrl+Enter posts.
+ * The shortcuts of the BB code editors: Ctrl+B, I, U and Q format the selection, Ctrl+Enter posts (or saves).
  */
 function handleEditorKeys(e: KeyboardEvent): void {
     const textarea = e.target as HTMLTextAreaElement;
@@ -486,10 +486,12 @@ function handleEditorKeys(e: KeyboardEvent): void {
     } else if (e.key === 'q' || e.key === 'Q') {
         wrapSelection(textarea, '[quote]', '[/quote]');
     } else if (e.key === 'Enter') {
-        // the post button of the dialog, of the quick reply or of the post page
+        // the post button of the dialog, of the quick reply or of the post page, else the save button of the
+        // form (e.g. the signature)
         const button = textarea.closest('.modal')?.querySelector<HTMLElement>('[data-bs-save]')
             ?? (textarea.closest('#quickReply') ? document.querySelector<HTMLElement>('[data-bs-save="quickReply"]') : null)
-            ?? document.querySelector<HTMLElement>('[formaction*="PostReply"]');
+            ?? document.querySelector<HTMLElement>('[formaction*="PostReply"]')
+            ?? textarea.form?.querySelector<HTMLElement>('button[formaction*="Save"]:not(.visually-hidden)');
 
         button?.click();
     } else {

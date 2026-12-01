@@ -138,6 +138,46 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// Ctrl+Enter in the editor of the own signature saves it.
+    /// </summary>
+    [Test]
+    [Description("Ctrl+Enter saves the own signature")]
+    public Task CtrlEnterSavesTheSignatureTest()
+    {
+        return this.Fixture.Context.GotoPageAsync(
+            this.TestSettings.TestForumUrl,
+            async page =>
+            {
+                await this.LoginAdminAsync(page);
+
+                var url = $"{this.TestSettings.TestForumUrl}Profile/EditSignature";
+
+                await page.GotoAsync(url);
+
+                var editor = page.Locator("textarea.BBCodeEditor");
+                var oldSignature = await editor.InputValueAsync();
+                var signature = $"Signature {Random.Shared.Next()}";
+
+                try
+                {
+                    await editor.FillAsync(signature);
+
+                    await page.RunAndWaitForNextPageAsync(() => editor.PressAsync("Control+Enter"));
+
+                    await page.GotoAsync(url);
+
+                    Assert.That(await page.Locator("textarea.BBCodeEditor").InputValueAsync(), Is.EqualTo(signature), "Not saved");
+                }
+                finally
+                {
+                    await page.GotoAsync(url);
+                    await page.Locator("textarea.BBCodeEditor").FillAsync(oldSignature);
+                    await page.RunAndWaitForNextPageAsync(() => page.Locator("button[formaction$='Save']:not(.visually-hidden)").ClickAsync());
+                }
+            });
+    }
+
+    /// <summary>
     /// The signature tab of the admin user editor: the toolbar formats the text (it showed an error, the editor
     /// script of the tab waited for the page load that was over), Ctrl+Enter saves the signature.
     /// </summary>
