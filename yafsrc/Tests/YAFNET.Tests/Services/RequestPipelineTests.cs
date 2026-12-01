@@ -43,7 +43,6 @@ using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
 using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
 using YAF.Types.Objects;
 
 /// <summary>

@@ -24,7 +24,6 @@
 
 namespace YAF.Tests.Data;
 
-using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Interfaces;

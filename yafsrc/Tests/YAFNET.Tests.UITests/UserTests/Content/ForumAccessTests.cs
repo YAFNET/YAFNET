@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using System.Text.RegularExpressions;
-
 using YAF.Tests.UITests.Infrastructure;
 
 namespace YAF.Tests.UITests.UserTests.Content;

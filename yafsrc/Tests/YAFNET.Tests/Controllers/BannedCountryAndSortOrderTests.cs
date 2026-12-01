@@ -30,7 +30,6 @@ using YAF.Core.Controllers.Modals;
 using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
 using YAF.Types.Modals;

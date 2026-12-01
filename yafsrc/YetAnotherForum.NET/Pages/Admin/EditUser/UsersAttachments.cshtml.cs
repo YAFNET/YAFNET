@@ -32,7 +32,6 @@ using System.Collections.Generic;
 using System.Linq;
 
 using Microsoft.AspNetCore.Html;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -44,7 +43,6 @@ using YAF.Types.Extensions;
 using YAF.Types.Interfaces;
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
-using YAF.Types.Objects.Language;
 
 /// <summary>
 /// Class UsersAttachmentsModel.

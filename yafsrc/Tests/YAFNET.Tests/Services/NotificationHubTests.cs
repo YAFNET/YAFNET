@@ -46,7 +46,6 @@ using YAF.Types.Constants;
 using YAF.Types.EventProxies;
 using YAF.Types.Interfaces;
 using YAF.Types.Flags;
-using YAF.Types.Models;
 using YAF.Types.Models.Identity;
 using YAF.Types.Objects;
 

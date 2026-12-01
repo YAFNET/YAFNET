@@ -337,7 +337,8 @@ public class SearchTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 Assert.That(await author.InnerTextAsync(), Is.EqualTo(this.TestSettings.AdminUserName), "The author is not shown");
 
-                await page.RunAndWaitForNavigationAsync(() => author.ClickAsync());
+                await author.ClickAsync();
+                await page.WaitForURLAsync(url => url.Contains("/user/", StringComparison.OrdinalIgnoreCase));
 
                 Assert.That(page.Url, Does.Contain("/user/").IgnoreCase, "The author does not link to the profile");
             });

@@ -28,7 +28,6 @@ using ServiceStack.OrmLite;
 
 using YAF.Core.Migrations;
 using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
 using YAF.Types.Models;
 
 /// <summary>

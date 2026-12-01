@@ -35,9 +35,7 @@ using Microsoft.AspNetCore.Hosting;
 
 using NSubstitute;
 
-using YAF.Configuration;
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Core.Services;
 using YAF.Core.Tasks;
 using YAF.Data.Sqlite;

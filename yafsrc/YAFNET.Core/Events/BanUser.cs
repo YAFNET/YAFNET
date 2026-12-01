@@ -23,7 +23,6 @@
  */
 
 using System;
-using System.Text.RegularExpressions;
 
 namespace YAF.Core.Events;
 

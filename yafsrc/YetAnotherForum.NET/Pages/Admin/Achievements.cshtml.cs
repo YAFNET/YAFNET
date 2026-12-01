@@ -30,7 +30,6 @@ using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
-using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 

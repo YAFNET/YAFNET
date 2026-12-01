@@ -24,8 +24,6 @@
 
 namespace YAF.Tests.Services;
 
-using System.Text.RegularExpressions;
-
 using Autofac;
 
 using Microsoft.AspNetCore.Http;
@@ -39,7 +37,6 @@ using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
 using YAF.Types.Flags;
-using YAF.Types.Interfaces.Services;
 using YAF.Types.Interfaces;
 using YAF.Types.Models;
 using YAF.Types.Objects;

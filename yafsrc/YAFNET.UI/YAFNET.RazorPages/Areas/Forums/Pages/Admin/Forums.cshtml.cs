@@ -22,7 +22,6 @@
  * under the License.
  */
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -32,7 +31,6 @@ namespace YAF.Pages.Admin;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
-using YAF.Types.Extensions;
 using YAF.Types.Models;
 
 using Forum = YAF.Types.Models.Forum;

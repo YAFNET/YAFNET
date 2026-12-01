@@ -35,8 +35,6 @@ using Microsoft.Extensions.Logging;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
-
 using WebEssentials.AspNetCore.Pwa.WebPush;
 
 using YAF.Core.Extensions;

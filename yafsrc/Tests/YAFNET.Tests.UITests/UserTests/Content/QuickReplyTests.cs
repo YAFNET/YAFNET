@@ -78,7 +78,8 @@ public class QuickReplyTests(ComposeScenario scenario) : DatabaseTestBase(scenar
 
                 // the first reply is saved
                 await textarea.FillAsync("The first quick reply");
-                await page.RunAndWaitForNavigationAsync(() => button.ClickAsync());
+                await button.ClickAsync();
+                await page.WaitForURLAsync(new Regex(@"/post/\d+/", RegexOptions.IgnoreCase));
 
                 Assert.That(await page.ContentAsync(), Does.Contain("The first quick reply"), "The quick reply was not saved");
 
@@ -134,7 +135,8 @@ public class QuickReplyTests(ComposeScenario scenario) : DatabaseTestBase(scenar
                 Assert.That(await pageText.InputValueAsync(), Is.EqualTo("text of the page"), "The text of the page was changed");
 
                 // Ctrl+Enter posts the reply of the dialog
-                await page.RunAndWaitForNavigationAsync(() => dialogText.PressAsync("Control+Enter"));
+                await dialogText.PressAsync("Control+Enter");
+                await page.WaitForURLAsync(new Regex(@"/post/\d+/", RegexOptions.IgnoreCase));
 
                 Assert.That(await page.ContentAsync(), Does.Contain("<strong>dialog</strong> reply"), "The reply of the dialog was not posted");
             });

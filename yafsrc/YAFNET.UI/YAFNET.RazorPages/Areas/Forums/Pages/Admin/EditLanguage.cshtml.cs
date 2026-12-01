@@ -39,8 +39,6 @@ using YAF.Types.Objects;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Context;
-
 /// <summary>
 /// Administrative Page for the editing of forum properties.
 /// </summary>

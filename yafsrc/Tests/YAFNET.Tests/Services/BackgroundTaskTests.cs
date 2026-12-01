@@ -35,7 +35,6 @@ using YAF.Core.Tasks;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.EventProxies;
 using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Tasks;
 
 /// <summary>
 /// The background task base classes (start delay / run period, run once, errors, dispose) and the

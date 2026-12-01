@@ -28,7 +28,6 @@ using System.Net;
 
 using Autofac;
 
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
@@ -43,7 +42,6 @@ using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
 using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Services;
 
 /// <summary>

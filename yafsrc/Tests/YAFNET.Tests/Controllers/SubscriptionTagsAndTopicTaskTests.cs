@@ -42,7 +42,6 @@ using YAF.Tests.TestInfrastructure;
 using YAF.Types.EventProxies;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Tasks;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 

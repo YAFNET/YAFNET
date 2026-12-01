@@ -32,14 +32,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.AspNetCore.Mvc.RazorPages.Infrastructure;
 using Microsoft.AspNetCore.Routing;
 
 using NSubstitute;
 
 using YAF.Core.BasePages;
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Core.Handlers;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;

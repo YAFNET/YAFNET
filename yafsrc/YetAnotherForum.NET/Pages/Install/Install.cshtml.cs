@@ -24,7 +24,6 @@
 
 namespace YAF.Pages.Install;
 
-using System.Linq;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc;
@@ -38,7 +37,6 @@ using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Identity;
 using YAF.Types.Modals;
-using YAF.Types.Models.Identity;
 
 /// <summary>
 /// Class InstallModel.

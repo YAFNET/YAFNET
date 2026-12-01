@@ -28,8 +28,6 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
-
 using YAF.Core.Events;
 using YAF.Core.Events.Cache;
 using YAF.Core.Extensions;

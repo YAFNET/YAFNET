@@ -24,8 +24,6 @@
 
 namespace YAF.Web.BBCodes;
 
-using Microsoft.AspNetCore.Mvc;
-
 /// <summary>
 /// The Attachment BB Code Module.
 /// </summary>

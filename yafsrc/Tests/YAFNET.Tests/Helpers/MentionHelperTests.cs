@@ -29,7 +29,6 @@ using Autofac;
 using NSubstitute;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Flags;

@@ -25,7 +25,6 @@
 namespace YAF.Tests.Services;
 
 using System.IO;
-using System.Text;
 using System.Threading.Tasks;
 
 using Autofac;

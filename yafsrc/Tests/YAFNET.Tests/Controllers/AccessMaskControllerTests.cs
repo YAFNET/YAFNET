@@ -30,10 +30,8 @@ using Microsoft.AspNetCore.Mvc;
 
 using YAF.Core.Controllers;
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 

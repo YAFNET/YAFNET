@@ -32,8 +32,6 @@ using Autofac;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Routing;
 
-using MimeKit;
-
 using NSubstitute;
 
 using ServiceStack.OrmLite;

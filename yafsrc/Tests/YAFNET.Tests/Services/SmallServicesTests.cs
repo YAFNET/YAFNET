@@ -24,7 +24,6 @@
 
 namespace YAF.Tests.Services;
 
-using System.Threading;
 using System.Threading.Tasks;
 
 using Autofac;
@@ -41,7 +40,6 @@ using YAF.Types.EventProxies;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
-using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
 
 /// <summary>

@@ -32,10 +32,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using Microsoft.AspNetCore.Authorization;
-
 using YAF.Core.BasePages;
-using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Attributes;

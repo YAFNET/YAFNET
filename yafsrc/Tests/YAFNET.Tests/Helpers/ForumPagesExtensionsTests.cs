@@ -23,7 +23,6 @@
  */
 
 using YAF.Types.Constants;
-using YAF.Types.Extensions;
 
 namespace YAF.Tests.Helpers;
 

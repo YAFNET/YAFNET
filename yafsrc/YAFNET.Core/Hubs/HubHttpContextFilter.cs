@@ -25,11 +25,8 @@
 using System;
 using System.Threading.Tasks;
 
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.SignalR;
-
-using YAF.Core.Context;
 
 namespace YAF.Core.Hubs;
 

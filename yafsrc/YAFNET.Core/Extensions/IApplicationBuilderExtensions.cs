@@ -28,7 +28,6 @@ using Autofac.Extensions.DependencyInjection;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
@@ -36,7 +35,6 @@ using Microsoft.Extensions.Options;
 
 using UAParser.Extensions;
 
-using YAF.Core.Helpers;
 using YAF.Core.Middleware;
 using YAF.Types;
 using YAF.Types.Objects;
