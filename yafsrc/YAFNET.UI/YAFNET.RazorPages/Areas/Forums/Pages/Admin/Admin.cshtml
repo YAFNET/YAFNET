@@ -333,8 +333,8 @@
 
 						var isBanned = bannedIPs.Contains(ipAddress);
 
-						<li class="list-group-item list-group-item-action list-group-item-menu">
-							<div class="d-flex flex-wrap w-100 justify-content-between align-items-start gap-2 text-break">
+						<li class="list-group-item list-group-item-action list-group-item-menu active-user">
+							<div class="text-break">
 								<div>
 									<div class="fw-semibold">
 										@Html.UserLabel(
@@ -362,27 +362,33 @@
 										<span class="text-body-secondary">(@activeUser.Path)</span>
 									</div>
 								</div>
-								<div class="btn-group btn-group-sm flex-shrink-0">
-									<a href="@Html.Raw(string.Format(Model.PageBoardContext.BoardSettings.IPInfoPageURL, ipAddress))"
-									   button-style="OutlineInfo"
-									   button-size="Small"
-									   target="_blank" title-localized-tag="TT_IPDETAILS" title-localized-page="COMMON"
-									   rel="noopener">
-										@Html.Icon("computer")@Html.Raw(ipAddress) (@Model.CountRequests(activeUser.IP))
-									</a>
-									@if (!isBanned && Model.CanBanIps)
-									{
-										<button button-style="Danger"
-										        button-size="Small"
-										        asp-page-handler="BanIp"
-										        asp-route-mask="@Html.Raw(ipAddress)"
-										        asp-route-p="@Model.Request.RouteValues["p"]"
-										        asp-route-p2="@Model.Request.RouteValues["p2"]"
-										        text-localized-page="ADMIN_BANNEDIP_EDIT"
-										        text-localized-tag="TITLE"
-										        Icon="ban"></button>
-									}
-								</div>
+							</div>
+							@* the address on a line of its own (it was next to the name or below the location, on phones the
+							   ban button was cut off): the address wraps, the requests are a badge, the button text is
+							   hidden on phones *@
+							<div class="active-user-ip">
+								<a href="@Html.Raw(string.Format(Model.PageBoardContext.BoardSettings.IPInfoPageURL, ipAddress))"
+								   class="btn btn-outline-info btn-sm active-user-ip-link"
+								   target="_blank"
+								   rel="noopener"
+								   title="@Html.LocalizedText("COMMON", "TT_IPDETAILS")">
+									@Html.Icon("computer")<span class="active-user-ip-address">@ipAddress</span>
+									<span class="badge rounded-pill text-bg-info ms-1"
+									      title="@Model.CountRequests(activeUser.IP)">@Model.RequestCount(activeUser.IP)<span class="visually-hidden">@Model.GetText("ADMIN_ADMIN", "ACTIVE_REQUESTS")</span></span>
+								</a>
+								@if (!isBanned && Model.CanBanIps)
+								{
+									<button type="submit"
+									        class="btn btn-danger btn-sm"
+									        asp-page-handler="BanIp"
+									        asp-route-mask="@ipAddress"
+									        asp-route-p="@Model.Request.RouteValues["p"]"
+									        asp-route-p2="@Model.Request.RouteValues["p2"]"
+									        title="@Html.LocalizedText("ADMIN_BANNEDIP_EDIT", "TITLE")"
+									        aria-label="@Html.LocalizedText("ADMIN_BANNEDIP_EDIT", "TITLE")">
+										@Html.Icon("ban")<span class="d-none d-sm-inline">@Html.LocalizedText("ADMIN_BANNEDIP_EDIT", "TITLE")</span>
+									</button>
+								}
 							</div>
 							<div class="small text-body-secondary mt-1 text-break">
 								<div>

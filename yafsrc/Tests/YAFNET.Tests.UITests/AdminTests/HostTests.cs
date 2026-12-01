@@ -172,6 +172,50 @@ public class HostTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
     }
 
     /// <summary>
+    /// The who is online list of the dashboard fits on a phone with a long (IPv6) address: the address wraps and
+    /// the ban button stays in the row (the button group was cut off), the address is always below the location
+    /// (on large screens it was next to the name or below the location).
+    /// </summary>
+    [Test]
+    public async Task WhoIsOnlineFitsOnPhonesTest()
+    {
+        await this.Fixture.Context.GotoPageAsync(
+            this.TestSettings.TestForumUrl,
+            async page =>
+            {
+                Assert.That(await page.LoginUserAsync(this.TestSettings, this.TestSettings.AdminUserName, this.TestSettings.AdminPassword), Is.True, "Login failed");
+
+                foreach (var width in new[] { 360, 1300 })
+                {
+                    await page.SetViewportSizeAsync(width, 900);
+
+                    await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/Admin");
+
+                    var row = page.Locator("li.active-user").First;
+
+                    await Assertions.Expect(row).ToBeVisibleAsync();
+
+                    // the address of the test forum is short, an IPv6 address of a real forum is not
+                    await row.Locator(".active-user-ip-address").EvaluateAsync("e => e.textContent = '2003:e9:7705:2774:14e6:9592:d0fa:5be3'");
+
+                    var layout = await row.EvaluateAsync<string>(
+                        """
+                        li => {
+                            const right = li.getBoundingClientRect().right + 1;
+                            const outside = [...li.querySelectorAll('.active-user-ip *')].filter(e => e.getBoundingClientRect().right > right);
+                            const ip = li.querySelector('.active-user-ip').getBoundingClientRect();
+                            const location = li.querySelector('.small').getBoundingClientRect();
+                            return outside.length ? 'outside: ' + outside.map(e => e.className).join(', ')
+                                : ip.top < location.bottom ? 'address not below the location' : 'ok';
+                        }
+                        """);
+
+                    Assert.That(layout, Is.EqualTo("ok"), $"Width {width}");
+                }
+            });
+    }
+
+    /// <summary>
     /// A number of backups to keep that is too large keeps the setting: it was saved as 0 (all backups are kept).
     /// </summary>
     [Test]

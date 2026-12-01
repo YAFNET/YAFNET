@@ -360,7 +360,17 @@ public class AdminModel : AdminPage
     public string CountRequests(string ip)
     {
         return
-            $"{this.ActiveUserIpList.First(x => x.Label == ip).Data}{this.GetText("ADMIN_ADMIN", "ACTIVE_REQUESTS")}";
+            $"{this.RequestCount(ip)}{this.GetText("ADMIN_ADMIN", "ACTIVE_REQUESTS")}";
+    }
+
+    /// <summary>
+    /// The number of active requests of the IP address.
+    /// </summary>
+    /// <param name="ip">The IP address.</param>
+    /// <returns>The number of requests.</returns>
+    public int RequestCount(string ip)
+    {
+        return this.ActiveUserIpList.First(x => x.Label == ip).Data;
     }
 
     /// <summary>

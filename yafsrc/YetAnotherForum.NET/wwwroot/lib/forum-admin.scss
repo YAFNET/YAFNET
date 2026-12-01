@@ -129,6 +129,35 @@
         max-height: 340px;
         overflow-y: auto;
     }
+
+    // who is online: the address and the ban button on a line of their own below the location
+    .active-user-ip {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        margin-top: .5rem;
+        min-width: 0;
+    }
+
+    // a long (IPv6) address wraps inside the button instead of pushing the ban button out of the card
+    .active-user-ip-link {
+        display: inline-flex;
+        align-items: center;
+        max-width: 100%;
+        min-width: 0;
+        text-align: start;
+        white-space: normal;
+
+        & + .btn {
+            flex-shrink: 0;
+        }
+    }
+
+    .active-user-ip-address {
+        min-width: 0;
+        overflow-wrap: anywhere;
+        font-variant-numeric: tabular-nums;
+    }
 }
 
 // Admin boards
