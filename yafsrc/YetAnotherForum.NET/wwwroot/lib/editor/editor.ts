@@ -41,6 +41,13 @@ _global.yafEditor = class yafEditor {
 
         document.querySelectorAll<HTMLTextAreaElement>('.BBCodeEditor').forEach(editor => this.InitEditor(editor));
 
+        // an editor of a dialog that gets the focus before the dialog is shown (typed while it opens)
+        document.addEventListener('focusin', (e: FocusEvent) => {
+            if (e.target instanceof HTMLTextAreaElement && e.target.classList.contains('BBCodeEditor')) {
+                this.InitEditor(e.target);
+            }
+        });
+
         // the keys and the counter are handled for all editors of the page, also the ones of a dialog
         // (e.g. the quick reply dialog) that is loaded later
         document.addEventListener('keydown', handleEditorKeys);
