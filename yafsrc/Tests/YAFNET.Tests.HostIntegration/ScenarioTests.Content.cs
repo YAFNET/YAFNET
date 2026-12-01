@@ -39,6 +39,19 @@ public partial class ScenarioTests
     private static readonly byte[] Png = Convert.FromBase64String(
         "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==");
 
+    /// <summary>
+    /// The names of the uploaded album images (the uploads folder is in the web root of the repository).
+    /// </summary>
+    private readonly List<string> uploadedImages = [];
+
+    [TearDown]
+    public void DeleteUploadedImages()
+    {
+        // a failing test leaves its files
+        this.uploadedImages.SelectMany(this.AlbumFiles).ToList().ForEach(File.Delete);
+        this.uploadedImages.Clear();
+    }
+
     [Test]
     public async Task Admin_Creates_An_Album_And_Deletes_It()
     {
@@ -56,6 +69,8 @@ public partial class ScenarioTests
         OkPage(response, body);
 
         var fileName = $"beach-{Guid.NewGuid():N}.png";
+
+        this.uploadedImages.Add(fileName);
 
         (response, body) = await HtmlForms.SubmitAsync(
             admin,
@@ -104,6 +119,8 @@ public partial class ScenarioTests
 
         // a second album, deleted with its images by the delete button (the default handler of the page)
         var secondFile = $"mountain-{Guid.NewGuid():N}.png";
+
+        this.uploadedImages.Add(secondFile);
 
         (response, body) = await HtmlForms.SubmitAsync(
             admin,
