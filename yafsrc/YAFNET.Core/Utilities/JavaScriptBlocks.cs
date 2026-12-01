@@ -727,45 +727,57 @@ public static class JavaScriptBlocks
         return $$"""
                  (function () {
                      "use strict";
-                     const eventHandlers = zone => {
-                         ["dragenter", "dragover", "dragleave", "drop"].forEach(event => {
-                             zone.addEventListener(event, (e) => {
-                                 e.preventDefault();
-                                 e.stopPropagation();
-                             }, false);
-                             document.body.addEventListener(event, (e) => {
-                                 e.preventDefault();
-                                 e.stopPropagation();
-                             }, false);
-                         });
-                 
-                         zone.addEventListener("drop", (e) => {
-                             filesUpload(e.dataTransfer.files);
-                         }, false);
-                     }
-                 
+                     /* only drags with files are handled: a dragged text is dropped as usual (it was blocked and showed "No File") */
+                     const hasFiles = e => !!e.dataTransfer && Array.from(e.dataTransfer.types).includes("Files");
+
                      document.addEventListener("DOMContentLoaded",
                          function() {
                              const dropZone = document.querySelector(".{{editorHolderCssClass}}");
-                             eventHandlers(dropZone);
+
+                             if (!dropZone) return;
+
+                             ["dragenter", "dragover"].forEach(event => {
+                                 dropZone.addEventListener(event, e => {
+                                     if (hasFiles(e)) {
+                                         e.preventDefault();
+                                     }
+                                 });
+                             });
+
+                             dropZone.addEventListener("drop", e => {
+                                 if (hasFiles(e)) {
+                                     e.preventDefault();
+                                     e.stopPropagation();
+                                     filesUpload(e.dataTransfer.files);
+                                 }
+                             });
+
+                             /* a file dropped next to the editor does not open the file instead of the page */
+                             ["dragover", "drop"].forEach(event => {
+                                 document.body.addEventListener(event, e => {
+                                     if (hasFiles(e)) {
+                                         e.preventDefault();
+                                     }
+                                 });
+                             });
                          });
-                 
-                     const filesUpload = files => {
-                 
-                         if (!files) return;
-                 
-                         const url = "{{fileUploaderUrl}}";
-                 
-                         const formData = new FormData();
-                 
-                         for (let x = 0; x < files.length; x++) {
-                             formData.append('files', files[x]);
+
+                     /* each file is uploaded on its own (the upload takes one file, several files sent as "files" were not uploaded) */
+                     const filesUpload = async files => {
+                         for (const file of Array.from(files)) {
+                             await fileUpload(file);
                          }
-                 
-                         // the upload action validates the antiforgery token of the page
+                     };
+
+                     const fileUpload = file => {
+                         const formData = new FormData();
+
+                         formData.append("file", file);
+
+                         /* the upload action validates the antiforgery token of the page */
                          const token = document.querySelector('input[name="__RequestVerificationToken"]');
 
-                         fetch(url, {
+                         return fetch("{{fileUploaderUrl}}", {
                              method: "POST",
                              body: formData,
                              headers: token ? { "RequestVerificationToken": token.value } : {}
@@ -786,7 +798,7 @@ public static class JavaScriptBlocks
                                                  placement: { from: "top", align: "center" },
                                                  delay: {{BoardContext.Current.BoardSettings.MessageNotifcationDuration}} * 1000
                                              });
-                 
+
                                      } else {
                                          insertAttachment(data[0].fileID, data[0].fileID);
                                      }
@@ -797,7 +809,7 @@ public static class JavaScriptBlocks
                              .catch(error => {
                                  console.error("error: ", error);
                              });
-                     }
+                     };
                  })();
                  """;
     }

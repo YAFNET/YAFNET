@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.Text.RegularExpressions;
+
 using YAF.Tests.UITests.Infrastructure;
 
 namespace YAF.Tests.UITests.UserTests.Content;
@@ -285,6 +287,58 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
 
                 // the items are links to "#", the address got the "#"
                 Assert.That(page.Url, Does.Not.EndWith("#"), "The menu item changed the address");
+            });
+    }
+
+    /// <summary>
+    /// Files dropped into the editor are uploaded and inserted as attachments (the upload got no file and showed
+    /// "No File"), a dragged text can be dropped into the editor and the other fields of the page (it was blocked).
+    /// </summary>
+    [Test]
+    [Description("Dropped files are inserted as attachments, a dropped text is not blocked")]
+    public Task DropFilesAndTextTest()
+    {
+        return this.WithBasicEditorAsync(
+            async page =>
+            {
+                var editor = await this.OpenPostTopicAsync(page);
+
+                await editor.FillAsync("start ");
+                await SelectAsync(editor, 6, 6);
+
+                // two images of 1x1 pixel
+                await editor.EvaluateAsync(
+                    """
+                    t => {
+                        const png = atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+                        const bytes = Uint8Array.from(png, c => c.charCodeAt(0));
+                        const data = new DataTransfer();
+                        data.items.add(new File([bytes], 'drop1.png', { type: 'image/png' }));
+                        data.items.add(new File([bytes], 'drop2.png', { type: 'image/png' }));
+                        t.dispatchEvent(new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true }));
+                    }
+                    """);
+
+                await Assertions.Expect(editor).ToHaveValueAsync(
+                    new Regex(@"^start \[attach\]\d+\[/attach\]\[attach\]\d+\[/attach\]$"));
+
+                // a dropped text is not blocked (the browser inserts it)
+                const string dropText =
+                    """
+                    e => {
+                        const data = new DataTransfer();
+                        data.setData('text/plain', 'dropped');
+                        const drop = new DragEvent('drop', { dataTransfer: data, bubbles: true, cancelable: true });
+                        e.dispatchEvent(drop);
+                        return drop.defaultPrevented;
+                    }
+                    """;
+
+                Assert.That(await editor.EvaluateAsync<bool>(dropText), Is.False, "The text drop into the editor was blocked");
+                Assert.That(
+                    await page.Locator("input[id$='TopicSubject']").EvaluateAsync<bool>(dropText),
+                    Is.False,
+                    "The text drop into the subject was blocked");
             });
     }
 

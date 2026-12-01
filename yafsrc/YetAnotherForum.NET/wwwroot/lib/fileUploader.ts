@@ -43,10 +43,15 @@ class FileUploader {
         this.progressBar = document.getElementById('progress-bar');
         this.uploadProgress = [];
 
-        // Prevent default drag behaviors
+        // Prevent default drag behaviors: on the page only for files (a file dropped next to the drop zone
+        // would open the file instead of the page), a dragged text can be dropped into a field of the page
         ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
             this.dropArea.addEventListener(eventName, this.preventDefaults, false);
-            document.body.addEventListener(eventName, this.preventDefaults, false);
+            document.body.addEventListener(eventName, (e: Event) => {
+                if (Array.from((e as DragEvent).dataTransfer?.types ?? []).includes('Files')) {
+                    this.preventDefaults(e);
+                }
+            }, false);
         });
 
         const fileInput = document.getElementById('fileElem') as HTMLInputElement;
