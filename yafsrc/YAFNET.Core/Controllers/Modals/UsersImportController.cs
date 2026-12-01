@@ -61,6 +61,13 @@ public class UsersImportController : ForumBaseController
             return this.NotFound();
         }
 
+        // the dialog sends no file when none is chosen (it failed with a server error and reloaded the page)
+        if (file is null || file.Length == 0)
+        {
+            return this.Ok(
+                new MessageModalNotification(this.GetText("ATTACHMENTS", "SELECT_FILE"), MessageTypes.warning));
+        }
+
         try
         {
             int importedCount;

@@ -56,6 +56,13 @@ public class BBCodeController : ForumBaseController
     [HttpPost("Import")]
     public async Task<IActionResult> Import([FromForm] IFormFile file)
     {
+        // the dialog sends no file when none is chosen (it failed with a server error and reloaded the page)
+        if (file is null || file.Length == 0)
+        {
+            return this.Ok(
+                new MessageModalNotification(this.GetText("ATTACHMENTS", "SELECT_FILE"), MessageTypes.warning));
+        }
+
         // an xml file can also be sent as application/xml (it was rejected)
         if (!file.ContentType.StartsWith("text") && !file.ContentType.Contains("xml", StringComparison.OrdinalIgnoreCase))
         {

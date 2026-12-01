@@ -59,6 +59,13 @@ public class BannedEmailController : ForumBaseController
     [HttpPost("Import")]
     public async Task<IActionResult> Import([FromForm] IFormFile file)
     {
+        // the dialog sends no file when none is chosen (it failed with a server error and reloaded the page)
+        if (file is null || file.Length == 0)
+        {
+            return this.Ok(
+                new MessageModalNotification(this.GetText("ATTACHMENTS", "SELECT_FILE"), MessageTypes.warning));
+        }
+
          if (!file.ContentType.StartsWith("text"))
          {
              return this.Ok(
