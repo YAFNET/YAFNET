@@ -100,9 +100,17 @@ public partial class CrawlTests
                         continue;
                     }
 
+                    // a dialog without a file field sends its fields as JSON
+                    var dialog = action.StartsWith("/api/", StringComparison.OrdinalIgnoreCase)
+                                 && form.QuerySelector("input[type=file]") is null;
+
                     using var content = HtmlForms.Content(form, button);
 
-                    using var response = await browser.PostAsync(action, content);
+                    using var request = dialog
+                        ? HtmlForms.JsonRequest(form, url)
+                        : new HttpRequestMessage(HttpMethod.Post, action) { Content = content };
+
+                    using var response = await browser.SendAsync(request);
 
                     if ((int)response.StatusCode >= 500)
                     {

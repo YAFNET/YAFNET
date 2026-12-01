@@ -189,6 +189,78 @@ public static partial class HtmlForms
         IElement button,
         IDictionary<string, string> values = null)
     {
+        var content = new MultipartFormDataContent();
+
+        Fields(form, button, values).ForEach(f => content.Add(new StringContent(f.Value ?? string.Empty), f.Key));
+
+        return content;
+    }
+
+    /// <summary>
+    /// The request the script of a dialog sends for its form: the fields as JSON and the antiforgery token in
+    /// a header (modals.ts, the save button of an edit dialog).
+    /// </summary>
+    public static HttpRequestMessage JsonRequest(IHtmlFormElement form, string page, IDictionary<string, string> values = null)
+    {
+        var fields = Fields(form, null, values);
+
+        var json = new System.Text.Json.Nodes.JsonObject();
+
+        // like form-serialize: "true" / "false" are booleans, a checked check box and its hidden field are true
+        foreach (var group in fields.Where(f => f.Key != "__RequestVerificationToken").GroupBy(f => f.Key))
+        {
+            var groupValues = group.Select(f => f.Value).ToList();
+
+            json[group.Key] = groupValues.Contains("true") ? true
+                : groupValues[0] == "false" ? false
+                : System.Text.Json.Nodes.JsonValue.Create(groupValues[0]);
+        }
+
+        var request = new HttpRequestMessage(HttpMethod.Post, Action(form, null, page))
+        {
+            Content = new StringContent(json.ToJsonString(), System.Text.Encoding.UTF8, "application/json")
+        };
+
+        request.Headers.Add(
+            "RequestVerificationToken",
+            fields.FirstOrDefault(f => f.Key == "__RequestVerificationToken").Value ?? string.Empty);
+
+        return request;
+    }
+
+    /// <summary>
+    /// Opens a page and sends its dialog form like the script of the dialog.
+    /// </summary>
+    public async static Task<(HttpResponseMessage Response, string Body)> SubmitDialogAsync(
+        HttpClient browser,
+        string page,
+        IDictionary<string, string> values = null)
+    {
+        var (pageResponse, html) = await GetAsync(browser, page);
+
+        pageResponse.StatusCode.Should().Be(HttpStatusCode.OK, $"{page} is shown: {PageMessages(html)}");
+
+        var document = await new HtmlParser().ParseDocumentAsync(html);
+
+        var form = document.Forms.FirstOrDefault();
+
+        form.Should().NotBeNull($"{page} has a form");
+
+        using var request = JsonRequest(form!, page, values);
+
+        var response = await browser.SendAsync(request);
+
+        return (response, await response.Content.ReadAsStringAsync());
+    }
+
+    /// <summary>
+    /// The fields a browser sends for the form and the button (the values of the user replace those of the page).
+    /// </summary>
+    private static List<KeyValuePair<string, string>> Fields(
+        IHtmlFormElement form,
+        IElement button,
+        IDictionary<string, string> values)
+    {
         var fields = new List<KeyValuePair<string, string>>();
 
         foreach (var element in form.Elements)
@@ -250,11 +322,7 @@ public static partial class HtmlForms
             fields.AddRange(values.Where(v => v.Value != null));
         }
 
-        var content = new MultipartFormDataContent();
-
-        fields.ForEach(f => content.Add(new StringContent(f.Value ?? string.Empty), f.Key));
-
-        return content;
+        return fields;
     }
 
     /// <summary>
