@@ -7,6 +7,7 @@ YetAnotherForum.NET Changelog
 * Signature editor (own signature and Admin > Edit user > Signature): Ctrl+Enter saves the signature, like it posts on the post pages
 
 ## 🐞 Bug fixes
+* Cookie notice: "Accept" posted the current page back, which failed with a server error on pages that load their data only when opened (e.g. a user profile, the search, the poll editor, Admin > Settings, Admin > Mail); the button now only sets the cookie and closes the notice
 * BB code editor (when the WYSIWYG editor is off, and the quick reply): Undo, Redo and Ctrl+Z mixed up the text after a toolbar button, a dialog (link, image, note...), an attachment, a mention or a closed tag (e.g. Undo after Bold left parts of the earlier text), and the characters left below the editor were not updated after a dialog, an attachment or a mention
 * BB code editor (when the WYSIWYG editor is off, and the quick reply): a user chosen from the mention list after @ kept the typed @ before the user link, the post showed the @ twice
 * Quick reply dialog: typed tags were not closed and no users were shown after @ (only the editors of the page had it, the dialog is loaded later)

@@ -60,6 +60,23 @@ public class ForumOwnedIdentityTests() : HostIntegrationTests(HostIdentityMode.F
     }
 
     [Test]
+    public async Task Cookie_Notice_Is_Closed_Without_A_Post_Of_The_Page()
+    {
+        using var browser = this.Host.CreateBrowser();
+
+        // a post back of the page without a handler failed on pages that load their data only for a GET
+        // (profile, poll, search, admin settings...)
+        using var response = await browser.GetAsync("/");
+
+        var page = await ShouldBeOkAsync(response);
+
+        var button = System.Text.RegularExpressions.Regex.Match(page, "<button[^>]*addConsentCookie[^>]*>");
+
+        button.Success.Should().BeTrue("the guest sees the cookie notice");
+        button.Value.Should().Contain("type=\"button\"", "the button of the notice does not post the page");
+    }
+
+    [Test]
     public async Task Signed_In_Admin_Opens_The_Password_Page_Of_The_Forum()
     {
         using var browser = await this.SignInAsync(HostApplication.AdminName);
