@@ -202,7 +202,7 @@ public static class CategoryListHelpers
             else
             {
                 // no access to this forum
-                content.AppendHtml($"{htmlHelper.HtmlEncode(item.Forum)} {BoardContext.Current.Get<ILocalization>().GetText("NO_FORUM_ACCESS")}");
+                content.AppendHtml($"<span class=\"small\">{htmlHelper.HtmlEncode(item.Forum)} {BoardContext.Current.Get<ILocalization>().GetText("NO_FORUM_ACCESS")}</span>");
             }
 
             return content;
@@ -326,7 +326,7 @@ public static class CategoryListHelpers
             else
             {
                 // no access to this forum
-                content.AppendHtml($"{htmlHelper.HtmlEncode(item.Forum)} {BoardContext.Current.Get<ILocalization>().GetText("NO_FORUM_ACCESS")}");
+                content.AppendHtml($"<span class=\"small\">{htmlHelper.HtmlEncode(item.Forum)} {BoardContext.Current.Get<ILocalization>().GetText("NO_FORUM_ACCESS")}</span>");
             }
 
             return content;

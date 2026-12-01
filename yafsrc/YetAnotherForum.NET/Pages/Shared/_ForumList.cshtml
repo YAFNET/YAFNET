@@ -138,8 +138,8 @@
                 }
                 else
                 {
-                    @forum.Forum
-                    @Html.LocalizedText("NO_FORUM_ACCESS")
+	                @Html.Encode(forum.Forum)
+	                @Html.LocalizedText("NO_FORUM_ACCESS")
                 }
 
                 @if (forum.Viewing > 0)
