@@ -225,10 +225,10 @@ _global.yafEditor = class yafEditor {
 
                 break;
             case 'unorderedlist':
-                wrapSelection(textObj, '[list][*]', '[/list]');
+                insertList(textObj, '[list]');
                 break;
             case 'orderedlist':
-                wrapSelection(textObj, '[list=1][*]', '[/list]');
+                insertList(textObj, '[list=1]');
                 break;
             case 'color':
                 wrapSelection(textObj, `[color=${option}]`, '[/color]');
@@ -418,6 +418,32 @@ function wrapSelection(input: HTMLTextAreaElement, preString: string, postString
 	input.dispatchEvent(new Event('change'));
 }
 
+
+/**
+ * A list of the selected lines (one item for each line): an item ends with a line break, the last one was shown
+ * as text ("[*]one"), the other lines of the selection were not in the list.
+ */
+function insertList(input: HTMLTextAreaElement, listTag: string): void {
+	const selectionStart = input.selectionStart;
+	const selectionEnd = input.selectionEnd;
+
+	const lines = input.value.substring(selectionStart, selectionEnd).split(/\r?\n/).filter(line => line.trim() !== '');
+
+	const items = lines.length ? lines : [''];
+
+	const list = `${listTag}\n${items.map(item => `[*]${item}`).join('\n')}\n[/list]`;
+
+	editText(input, selectionStart, selectionEnd, list);
+
+	if (lines.length) {
+		input.setSelectionRange(selectionStart, selectionStart + list.length);
+	} else {
+		// the cursor is in the empty item
+		const itemStart = selectionStart + listTag.length + 4;
+
+		input.setSelectionRange(itemStart, itemStart);
+	}
+}
 
 function getCurrentSelection(input: HTMLTextAreaElement): boolean {
 	return input.selectionStart !== input.selectionEnd;

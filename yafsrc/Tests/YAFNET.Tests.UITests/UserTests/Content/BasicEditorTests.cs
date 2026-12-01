@@ -218,6 +218,46 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// The list buttons make an item of each selected line and the post shows the list: the last item was shown
+    /// as text ("[*]one") and the other lines were not in the list.
+    /// </summary>
+    [Test]
+    [Description("The list buttons make an item of each selected line")]
+    public Task ListButtonsTest()
+    {
+        return this.WithBasicEditorAsync(
+            async page =>
+            {
+                var editor = await this.OpenPostTopicAsync(page);
+
+                await editor.FillAsync("one\ntwo\nthree");
+                await SelectAsync(editor, 0, 13);
+
+                await ToolbarButton(page, "unorderedlist").ClickAsync();
+
+                Assert.That(await editor.InputValueAsync(), Is.EqualTo("[list]\n[*]one\n[*]two\n[*]three\n[/list]"), "Not one item for each line");
+
+                // without a selection the cursor is in the empty item
+                await editor.FillAsync(string.Empty);
+
+                await ToolbarButton(page, "orderedlist").ClickAsync();
+                await editor.PressSequentiallyAsync("typed");
+
+                Assert.That(await editor.InputValueAsync(), Is.EqualTo("[list=1]\n[*]typed\n[/list]"), "The typed text is not in the item");
+
+                await editor.FillAsync("[list]\n[*]one\n[*]two\n[/list]");
+
+                await page.Locator("input[id$='TopicSubject']").FillAsync("List test");
+
+                await page.RunAndWaitForNextPageAsync(() => page.Locator("button[formaction$='Preview']").ClickAsync());
+
+                var items = page.Locator(".card:has(.fa-eye) .card-body li");
+
+                await Assertions.Expect(items).ToHaveTextAsync(["one", "two"]);
+            });
+    }
+
+    /// <summary>
     /// A mention right after a tag shows the users (the tag was taken as part of the name, e.g. in bold text).
     /// </summary>
     [Test]
