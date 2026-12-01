@@ -343,6 +343,40 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
+    /// A typed tag is closed, also [s], [url], [note], [font] and a tag in capitals (they were not closed),
+    /// list items and closing tags get no closing tag.
+    /// </summary>
+    [Test]
+    [Description("Typed tags are closed")]
+    public Task TypedTagsAreClosedTest()
+    {
+        return this.WithBasicEditorAsync(
+            async page =>
+            {
+                var editor = await this.OpenPostTopicAsync(page);
+
+                (string Typed, string Expected)[] cases =
+                [
+                    ("[s]x", "[s]x[/s]"),
+                    ("[url=https://example.com]x", "[url=https://example.com]x[/url]"),
+                    ("[note=info]x", "[note=info]x[/note]"),
+                    ("[font=Times New Roman]x", "[font=Times New Roman]x[/font]"),
+                    ("[B]x", "[B]x[/B]"),
+                    ("[*]x", "[*]x"),
+                    ("[/b]x", "[/b]x")
+                ];
+
+                foreach (var (typed, expected) in cases)
+                {
+                    await editor.FillAsync(string.Empty);
+                    await editor.PressSequentiallyAsync(typed);
+
+                    Assert.That(await editor.InputValueAsync(), Is.EqualTo(expected), typed);
+                }
+            });
+    }
+
+    /// <summary>
     /// A mention right after a tag shows the users (the tag was taken as part of the name, e.g. in bold text).
     /// </summary>
     [Test]

@@ -15,7 +15,7 @@ export default class AutoCloseTags {
 		this.textarea = textarea;
 
 		this.autoClosingTags = [
-			'b', 'i', 'u', 'h', 'code', 'img', 'quote', 'left', 'center', 'right',
+			'b', 'i', 'u', 's', 'h', 'code', 'img', 'quote', 'left', 'center', 'right', 'url', 'email', 'font', 'note',
 			'indent', 'list', 'color', 'size', 'albumimg', 'attach', 'youtube', 'vimeo',
 			'instagram', 'twitter', 'facebook', 'googlewidget', 'spoiler', 'userlink', 'googlemaps',
 			'hide', 'group-hide', 'hide-thanks', 'hide-reply-thanks', 'hide-reply', 'hide-posts',
@@ -38,12 +38,13 @@ export default class AutoCloseTags {
 				try {
 					// the names can contain a "-" (e.g. hide-thanks, group-hide)
 					// @ts-ignore: Object is possibly 'null'.
-					tagName = before.match(/\[([^\]]+)$/)[1].match(/^([a-z1-6-]+)/)[1];
+					tagName = before.match(/\[([^\]]+)$/)[1].match(/^([a-z1-6-]+)/i)[1];
 				} catch(e) {
 					return;
 				}
 
-				if (!tagName || !this.autoClosingTags.includes(tagName)) {
+				// also a tag in capitals ([B] gets [/B])
+				if (!tagName || !this.autoClosingTags.includes(tagName.toLowerCase())) {
 					return;
 				}
 
