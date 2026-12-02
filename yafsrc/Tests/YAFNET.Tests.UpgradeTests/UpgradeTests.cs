@@ -48,6 +48,7 @@ public partial class UpgradeTests
     public async Task UpgradeAsync(string version, DatabaseType databaseType)
     {
         var release = ForumRelease.Get(version);
+        var seed = release.Seed;
 
         var newInstall = await GetNewInstallAsync(databaseType);
 
@@ -56,7 +57,29 @@ public partial class UpgradeTests
         var eventLogBefore = Convert.ToInt32(
             await database.ScalarAsync("select coalesce(max(EventLogID), 0) from yaf_EventLog"));
 
-        await using var host = await UpgradeHost.StartAsync(database);
+        // the files of the attachments of 1.x and 2.x (not in the database) were in the upload folder of the old forum
+        var attachments = await database.QueryAsync(
+            """
+            select a.AttachmentID, a.MessageID, a.FileName, m.UserID from yaf_Attachment a
+            join yaf_Message m on m.MessageID = a.MessageID
+            where a.FileData is null
+            """);
+
+        var uploads = string.Empty;
+
+        await using var host = await UpgradeHost.StartAsync(
+            database,
+            async webRoot =>
+            {
+                uploads = Path.Combine(webRoot, "uploads");
+
+                foreach (var attachment in attachments)
+                {
+                    await File.WriteAllTextAsync(
+                        Path.Combine(uploads, $"{attachment[1]}.{attachment[2]}.yafupload"),
+                        $"attachment {attachment[0]}");
+                }
+            });
 
         using (var browser = host.CreateBrowser())
         {
@@ -66,21 +89,28 @@ public partial class UpgradeTests
             var body = await response.Content.ReadAsStringAsync();
 
             response.StatusCode.Should().Be(HttpStatusCode.OK, body.Length > 3000 ? body[..3000] : body);
-            body.Should().Contain(SeedData.ForumName);
+            body.Should().Contain(seed.ForumName);
         }
 
         var state = await host.GetStateAsync(eventLogBefore);
 
         state.Errors.Should().BeEmpty("the upgrade writes no errors into the event log");
         state.DbVersion.Should().Be(state.AppVersion);
-        state.Boards.Should().Contain(SeedData.ForumName);
-        state.Users.Should().Contain([SeedData.AdminName, SeedData.UserName]);
-        state.Topics.Should().Contain(SeedData.TopicSubject);
-        state.Messages.Should().Contain([SeedData.TopicMessage, SeedData.ReplyMessage]);
+        state.Boards.Should().Contain(seed.ForumName);
+        state.Users.Should().Contain([seed.AdminName, seed.UserName]);
+        state.Topics.Should().Contain(seed.TopicSubject);
+        state.Messages.Should().Contain(seed.TopicMessages);
+
+        // the upgrade renames the files of the attachments (user and attachment id)
+        foreach (var attachment in attachments)
+        {
+            File.Exists(Path.Combine(uploads, $"u{attachment[3]}-{attachment[0]}.{attachment[2]}.yafupload"))
+                .Should().BeTrue($"the file of the attachment {attachment[2]} is renamed");
+        }
 
         // the forum works with the upgraded database
-        await AdminSignsInAndPostsAsync(host, database, state.Forums[0]);
-        await UserRepliesToOldTopicAsync(host, database, state.Forums[0]);
+        await AdminSignsInAndPostsAsync(host, database, seed, state.Forums[0]);
+        await UserRepliesToOldTopicAsync(host, database, seed);
         await GuestRegistersAsync(host);
 
         (await host.GetStateAsync(eventLogBefore)).Errors.Should().BeEmpty("the pages write no errors into the event log");
@@ -91,7 +121,7 @@ public partial class UpgradeTests
     /// <summary>
     /// The admin of the old version signs in with the old password (the login page), posts a topic and a reply.
     /// </summary>
-    private async static Task AdminSignsInAndPostsAsync(UpgradeHost host, TestDatabase database, int forumId)
+    private async static Task AdminSignsInAndPostsAsync(UpgradeHost host, TestDatabase database, ForumSeed seed, int forumId)
     {
         using var admin = host.CreateBrowser();
 
@@ -100,14 +130,14 @@ public partial class UpgradeTests
             "/Account/Login",
             values: new Dictionary<string, string>
             {
-                ["Input.UserName"] = SeedData.AdminName,
-                ["Input.Password"] = SeedData.Password
+                ["Input.UserName"] = seed.AdminName,
+                ["Input.Password"] = seed.Password
             });
 
         OkPage(response, body);
 
         (await UpgradeHost.WhoAmIAsync(admin)).Should().Be(
-            SeedData.AdminName,
+            seed.AdminName,
             $"the admin of the old version signs in with the old password: {HtmlForms.PageMessages(body)}");
 
         const string Subject = "Topic after the upgrade";
@@ -143,7 +173,7 @@ public partial class UpgradeTests
     /// <summary>
     /// The user of the old version signs in with the old password, opens the old topic and replies to it.
     /// </summary>
-    private async static Task UserRepliesToOldTopicAsync(UpgradeHost host, TestDatabase database, int forumId)
+    private async static Task UserRepliesToOldTopicAsync(UpgradeHost host, TestDatabase database, ForumSeed seed)
     {
         using var user = host.CreateBrowser();
 
@@ -152,24 +182,26 @@ public partial class UpgradeTests
             "/Account/Login",
             values: new Dictionary<string, string>
             {
-                ["Input.UserName"] = SeedData.UserName,
-                ["Input.Password"] = SeedData.Password
+                ["Input.UserName"] = seed.UserName,
+                ["Input.Password"] = seed.Password
             });
 
         OkPage(response, body);
 
         (await UpgradeHost.WhoAmIAsync(user)).Should().Be(
-            SeedData.UserName,
+            seed.UserName,
             $"the user of the old version signs in with the old password: {HtmlForms.PageMessages(body)}");
 
         var topicId = Convert.ToInt32(
-            await database.ScalarAsync($"select max(TopicID) from yaf_Topic where Topic = '{SeedData.TopicSubject}'"));
+            await database.ScalarAsync($"select max(TopicID) from yaf_Topic where Topic = '{seed.TopicSubject}'"));
+
+        var forumId = Convert.ToInt32(await database.ScalarAsync($"select ForumID from yaf_Topic where TopicID = {topicId}"));
 
         (response, body) = await HtmlForms.GetAsync(user, $"/topic/{topicId}/old-topic");
 
         OkPage(response, body);
 
-        body.Should().Contain("first message").And.Contain(SeedData.ReplyMessage, "the old posts are shown");
+        body.Should().ContainAll(seed.TopicPageTexts, "the old posts are shown");
 
         for (var attempt = 0; ; attempt++)
         {
@@ -193,7 +225,7 @@ public partial class UpgradeTests
         }
 
         Convert.ToInt32(await database.ScalarAsync($"select count(*) from yaf_Message where TopicID = {topicId}"))
-            .Should().Be(3, $"the reply is posted: {HtmlForms.PageMessages(body)}");
+            .Should().Be(seed.TopicMessages.Count + 1, $"the reply is posted: {HtmlForms.PageMessages(body)}");
     }
 
     /// <summary>

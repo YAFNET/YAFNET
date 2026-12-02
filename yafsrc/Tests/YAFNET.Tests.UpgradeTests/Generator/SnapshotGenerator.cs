@@ -71,7 +71,7 @@ public class SnapshotGenerator
     /// <summary>
     /// Creates the snapshot of a release for a database type.
     /// </summary>
-    [TestCaseSource(typeof(ForumRelease), nameof(ForumRelease.TestCases))]
+    [TestCaseSource(typeof(ForumRelease), nameof(ForumRelease.GeneratorCases))]
     public async Task GenerateAsync(string version, DatabaseType database)
     {
         var release = ForumRelease.Get(version);

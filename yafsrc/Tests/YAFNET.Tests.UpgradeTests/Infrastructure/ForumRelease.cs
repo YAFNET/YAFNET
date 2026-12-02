@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -54,6 +54,21 @@ public record ForumRelease(string Version, string Tag, IReadOnlyDictionary<Datab
     /// </summary>
     public static IReadOnlyList<ForumRelease> All { get; } =
     [
+        // not on GitHub: a forum installed and used by hand (the backup of SQL Server), its users have the
+        // passwords of the old YAF membership provider
+        new("1.9.6.1", null, new Dictionary<DatabaseType, string>())
+        {
+            Databases = [DatabaseType.SqlServer],
+            Seed = new ForumSeed(
+                "yaf 1.96",
+                "Watcher1234!",
+                "Watcher1234!",
+                "Watcher1234!",
+                "testopic b",
+                // the upgrade adds the attachments of the message as BB codes
+                ["sdfsdfsdfsd", "attach test [ATTACH]1[/Attach]  [ATTACH]2[/Attach] "],
+                ["sdfsdfsdfsd", "attach test"])
+        },
         new("2.2.4.15", "v2.2.4.15", new Dictionary<DatabaseType, string>
         {
             [DatabaseType.SqlServer] = "YAF-v2.2.4.15-Install.zip"
@@ -72,7 +87,32 @@ public record ForumRelease(string Version, string Tag, IReadOnlyDictionary<Datab
     /// <summary>
     /// All combinations of release and database type, the test cases.
     /// </summary>
+    /// <summary>
+    /// The database types of the snapshots (the install packages, if the snapshots are generated).
+    /// </summary>
+    public IReadOnlyList<DatabaseType> Databases
+    {
+        get => field ?? [.. this.Assets.Keys];
+        init;
+    }
+
+    /// <summary>
+    /// The data of the forum in the snapshots.
+    /// </summary>
+    public ForumSeed Seed { get; init; } = SeedData.Generated;
+
+    /// <summary>
+    /// The upgrade tests: each release with each database type.
+    /// </summary>
     public static IEnumerable<TestCaseData> TestCases =>
+        All.SelectMany(
+            release => release.Databases.Select(
+                database => new TestCaseData(release.Version, database).SetArgDisplayNames(release.Version, database.ToString())));
+
+    /// <summary>
+    /// The snapshots the generator makes: the releases with an install package.
+    /// </summary>
+    public static IEnumerable<TestCaseData> GeneratorCases =>
         All.SelectMany(
             release => release.Assets.Keys.Select(
                 database => new TestCaseData(release.Version, database).SetArgDisplayNames(release.Version, database.ToString())));

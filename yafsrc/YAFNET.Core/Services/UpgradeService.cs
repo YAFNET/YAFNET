@@ -27,6 +27,7 @@ using YAF.Core.Migrations;
 namespace YAF.Core.Services;
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using System.Web;
@@ -110,6 +111,10 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
                 this.Get<IHttpContextAccessor>().HttpContext?.Request.BaseUrl());
         }
 
+        // the errors of the upgrade steps, logged when the database is upgraded (the event log and the board
+        // settings of an old database can not be read or written before)
+        var errors = new List<Exception>();
+
         if (prevVersion < 80)
         {
             await this.Get<Migration80>().MigrateDatabaseAsync(this.DbAccess);
@@ -117,7 +122,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
             // Upgrade to ASPNET Identity
             this.DbAccess.Information.IdentityUpgradeScripts.ForEach(this.ExecuteScript);
 
-            this.MigrateAttachments();
+            this.MigrateAttachments(errors);
 
             // Delete old registry Settings
             this.GetRepository<Registry>().DeleteLegacy();
@@ -178,6 +183,8 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         this.GetRepository<Registry>().Save("version", this.Get<BoardInfo>().AppVersion.ToString());
 
         this.Get<ILogger<UpgradeService>>().Info($"YAF.NET Upgraded to Version {this.Get<BoardInfo>().AppVersionName}");
+
+        errors.ForEach(error => this.Get<ILogger<UpgradeService>>().Log(null, this, error));
 
         return true;
     }
@@ -497,7 +504,12 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<DeviceSubscription>());
     }
 
-    private void MigrateAttachments()
+    /// <summary>
+    /// Adds the attachments of the messages (of version 1.x and 2.x) as [attach] codes to the messages,
+    /// and renames their files.
+    /// </summary>
+    /// <param name="errors">The files that could not be renamed, e.g. missing files.</param>
+    private void MigrateAttachments(List<Exception> errors)
     {
         // attempt to run the migration code...
         var messages = this.GetRepository<Attachment>().GetMessageAttachments().DistinctBy(x => x.ID).ToList();
@@ -544,7 +556,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
                                     }
                                     catch (Exception ex)
                                     {
-                                        this.Get<ILogger<UpgradeService>>().Log(null, this, ex);
+                                        errors.Add(ex);
                                     }
                                 }
 

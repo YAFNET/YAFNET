@@ -144,6 +144,37 @@ public sealed class TestDatabase : IAsyncDisposable
         return value is DBNull ? null : value;
     }
 
+    /// <summary>
+    /// Runs a query and returns the values of its rows.
+    /// </summary>
+    public async Task<List<object[]>> QueryAsync(string sql)
+    {
+        await using var connection = this.Factory.CreateConnection()!;
+
+        connection.ConnectionString = this.ConnectionString;
+
+        await connection.OpenAsync();
+
+        await using var command = connection.CreateCommand();
+
+        command.CommandText = sql;
+
+        await using var reader = await command.ExecuteReaderAsync();
+
+        var rows = new List<object[]>();
+
+        while (await reader.ReadAsync())
+        {
+            var values = new object[reader.FieldCount];
+
+            reader.GetValues(values);
+
+            rows.Add(values);
+        }
+
+        return rows;
+    }
+
     /// <inheritdoc />
     public async ValueTask DisposeAsync()
     {

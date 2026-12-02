@@ -1,0 +1,184 @@
+# Only in the upgraded database (differences to the models)
+AddForeignKey: Foreign key FK_yaf_Attachment_yaf_User_UserID of yaf_Attachment isn't in the database: (UserID) REFERENCES yaf_User (UserID)
+AddForeignKey: Foreign key FK_yaf_ForumReadTracking_yaf_Forum_ForumID of yaf_ForumReadTracking isn't in the database: (ForumID) REFERENCES yaf_Forum (ForumID)
+AddForeignKey: Foreign key FK_yaf_ForumReadTracking_yaf_User_UserID of yaf_ForumReadTracking isn't in the database: (UserID) REFERENCES yaf_User (UserID)
+AddForeignKey: Foreign key FK_yaf_GroupMedal_yaf_Group_GroupID of yaf_GroupMedal isn't in the database: (GroupID) REFERENCES yaf_Group (GroupID)
+AddForeignKey: Foreign key FK_yaf_GroupMedal_yaf_Medal_MedalID of yaf_GroupMedal isn't in the database: (MedalID) REFERENCES yaf_Medal (MedalID)
+AddForeignKey: Foreign key FK_yaf_MessageReportedAudit_yaf_MessageReported_MessageID of yaf_MessageReportedAudit isn't in the database: (MessageID) REFERENCES yaf_MessageReported (MessageID)
+AddForeignKey: Foreign key FK_yaf_ReputationVote_yaf_User_ReputationFromUserID of yaf_ReputationVote isn't in the database: (ReputationFromUserID) REFERENCES yaf_User (UserID)
+AddForeignKey: Foreign key FK_yaf_ReputationVote_yaf_User_ReputationToUserID of yaf_ReputationVote isn't in the database: (ReputationToUserID) REFERENCES yaf_User (UserID)
+AddForeignKey: Foreign key FK_yaf_TopicReadTracking_yaf_Topic_TopicID of yaf_TopicReadTracking isn't in the database: (TopicID) REFERENCES yaf_Topic (TopicID)
+AddForeignKey: Foreign key FK_yaf_TopicReadTracking_yaf_User_UserID of yaf_TopicReadTracking isn't in the database: (UserID) REFERENCES yaf_User (UserID)
+AddForeignKey: Foreign key FK_yaf_UserMedal_yaf_Medal_MedalID of yaf_UserMedal isn't in the database: (MedalID) REFERENCES yaf_Medal (MedalID)
+AddForeignKey: Foreign key FK_yaf_UserMedal_yaf_User_UserID of yaf_UserMedal isn't in the database: (UserID) REFERENCES yaf_User (UserID)
+AlterColumn: Column yaf_Active.IP is VARCHAR(39) NOT NULL in the database, NVARCHAR(39) NOT NULL in Active
+AlterColumn: Column yaf_AspNetRoles.Id is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetRoles
+AlterColumn: Column yaf_AspNetRoles.Name is NVARCHAR(256) NOT NULL in the database, NVARCHAR(50) NOT NULL in AspNetRoles
+AlterColumn: Column yaf_AspNetUserClaims.UserId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserClaims
+AlterColumn: Column yaf_AspNetUserLogins.UserId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserLogins (can't be altered in this database)
+AlterColumn: Column yaf_AspNetUserRoles.RoleId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserRoles (can't be altered in this database)
+AlterColumn: Column yaf_AspNetUserRoles.UserId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserRoles (can't be altered in this database)
+AlterColumn: Column yaf_AspNetUsers.CreateDate is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.Email is NVARCHAR(256) NULL in the database, NVARCHAR(100) NOT NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.FailedPasswordAnswerAttemptWindowStart is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.FailedPasswordAttemptWindowStart is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.Id is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.LastActivityDate is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.LastLockoutDate is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.LastLoginDate is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.LastPasswordChangedDate is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.LoweredEmail is NVARCHAR(256) NULL in the database, NVARCHAR(4000) NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.LoweredUserName is NVARCHAR(256) NOT NULL in the database, NVARCHAR(4000) NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.MobileAlias is NVARCHAR(16) NULL in the database, NVARCHAR(4000) NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.MobilePIN is NVARCHAR(16) NULL in the database, NVARCHAR(4000) NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.Profile_Gender is INT NULL in the database, INT NOT NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.UserName is NVARCHAR(256) NOT NULL in the database, NVARCHAR(50) NOT NULL in AspNetUsers
+AlterColumn: Column yaf_Attachment.FileData is IMAGE(MAX) NULL in the database, VARBINARY(MAX) NULL in Attachment
+AlterColumn: Column yaf_CheckEmail.Email is NVARCHAR(255) NOT NULL in the database, NVARCHAR(255) NULL in CheckEmail
+AlterColumn: Column yaf_GroupMedal.SortOrder is TINYINT NOT NULL in the database, INT NOT NULL in GroupMedal
+AlterColumn: Column yaf_Message.IP is VARCHAR(39) NOT NULL in the database, NVARCHAR(39) NOT NULL in Message
+AlterColumn: Column yaf_MessageHistory.IP is VARCHAR(39) NOT NULL in the database, NVARCHAR(39) NOT NULL in MessageHistory
+AlterColumn: Column yaf_Registry.Name is NVARCHAR(50) NOT NULL in the database, NVARCHAR(100) NOT NULL in Registry
+AlterColumn: Column yaf_Thanks.ThanksDate is SMALLDATETIME NOT NULL in the database, DATETIME NOT NULL in Thanks
+AlterColumn: Column yaf_User.AvatarImage is IMAGE(MAX) NULL in the database, VARBINARY(MAX) NULL in User
+AlterColumn: Column yaf_User.Culture is VARCHAR(10) NULL in the database, NVARCHAR(10) NULL in User
+AlterColumn: Column yaf_User.IP is VARCHAR(39) NULL in the database, NVARCHAR(39) NULL in User
+AlterColumn: Column yaf_User.ProviderUserKey is NVARCHAR(64) NULL in the database, NVARCHAR(255) NULL in User
+AlterColumn: Column yaf_User.UserStyle is VARCHAR(510) NULL in the database, NVARCHAR(510) NULL in User
+AlterColumn: Column yaf_UserMedal.SortOrder is TINYINT NOT NULL in the database, INT NOT NULL in UserMedal
+AlterDefault: Default of yaf_ActiveAccess.IsGuestX is DEFAULT ((0)) in the database, DEFAULT ((1)) in ActiveAccess
+AlterDefault: Default of yaf_AspNetUsers.IsAnonymous is DEFAULT ((0)) in the database, no default in AspNetUsers
+AlterDefault: Default of yaf_AspNetUsers.MobileAlias is DEFAULT (NULL) in the database, no default in AspNetUsers
+AlterDefault: Default of yaf_EventLog.EventTime is DEFAULT (getutcdate()) in the database, no default in EventLog
+AlterDefault: Default of yaf_Poll.UserID is no default in the database, DEFAULT ((1)) in Poll
+AlterDefault: Default of yaf_Replace_Words.BoardId is no default in the database, DEFAULT ((1)) in ReplaceWords
+AlterDefault: Default of yaf_Topic.Flags is DEFAULT ((0)) in the database, no default in Topic
+AlterDefault: Default of yaf_User.AutoWatchTopics is DEFAULT ((0)) in the database, DEFAULT ((1)) in User
+AlterDefault: Default of yaf_User.Points is DEFAULT ((0)) in the database, DEFAULT ((1)) in User
+AlterForeignKey: Foreign key FK_yaf_PollVote_yaf_Poll of yaf_PollVote is (PollID) REFERENCES yaf_Poll (PollID) ON DELETE CASCADE in the database, (PollID) REFERENCES yaf_Poll (PollID) in PollVote
+AlterForeignKey: Foreign key FK_yaf_Registry_yaf_Board of yaf_Registry is (BoardID) REFERENCES yaf_Board (BoardID) ON DELETE CASCADE in the database, (BoardID) REFERENCES yaf_Board (BoardID) in Registry
+AlterForeignKey: Foreign key FK_yaf_Topic_yaf_Forum of yaf_Topic is (ForumID) REFERENCES yaf_Forum (ForumID) ON DELETE CASCADE in the database, (ForumID) REFERENCES yaf_Forum (ForumID) in Topic
+AlterPrimaryKey: Primary key of yaf_ActiveAccess is no primary key in the database, PRIMARY KEY (BoardID) in ActiveAccess
+AlterPrimaryKey: Primary key of yaf_AspNetUserClaims is PRIMARY KEY (Id) in the database, PRIMARY KEY (UserId) in AspNetUserClaims
+AlterPrimaryKey: Primary key of yaf_AspNetUserLogins is PRIMARY KEY (LoginProvider, ProviderKey, UserId) in the database, PRIMARY KEY (UserId) in AspNetUserLogins
+AlterPrimaryKey: Primary key of yaf_ForumReadTracking is no primary key in the database, PRIMARY KEY (UserID) in ForumReadTracking
+AlterPrimaryKey: Primary key of yaf_GroupMedal is no primary key in the database, PRIMARY KEY (GroupID) in GroupMedal
+AlterPrimaryKey: Primary key of yaf_MessageHistory is no primary key in the database, PRIMARY KEY (MessageID) in MessageHistory
+AlterPrimaryKey: Primary key of yaf_MessageReported is no primary key in the database, PRIMARY KEY (MessageID) in MessageReported
+AlterPrimaryKey: Primary key of yaf_ReputationVote is no primary key in the database, PRIMARY KEY (ReputationFromUserID) in ReputationVote
+AlterPrimaryKey: Primary key of yaf_TopicReadTracking is no primary key in the database, PRIMARY KEY (UserID) in TopicReadTracking
+AlterPrimaryKey: Primary key of yaf_UserMedal is no primary key in the database, PRIMARY KEY (UserID) in UserMedal
+CreateIndex: Index idx_buddy_fromuserid of yaf_Buddy isn't in the database
+CreateIndex: Index idx_buddy_touserid of yaf_Buddy isn't in the database
+CreateIndex: Index idx_category_boardid of yaf_Category isn't in the database
+CreateIndex: Index idx_category_name of yaf_Category isn't in the database
+CreateIndex: Index idx_checkemail_hash of yaf_CheckEmail isn't in the database
+CreateIndex: Index idx_forum_categoryid of yaf_Forum isn't in the database
+CreateIndex: Index idx_forum_flags of yaf_Forum isn't in the database
+CreateIndex: Index idx_forum_parentid of yaf_Forum isn't in the database
+CreateIndex: Index idx_forumaccess_forumid of yaf_ForumAccess isn't in the database
+CreateIndex: Index idx_group_sortorder of yaf_Group isn't in the database
+CreateIndex: Index idx_group_style of yaf_Group isn't in the database
+CreateIndex: Index idx_message_flags of yaf_Message isn't in the database
+CreateIndex: Index idx_message_topicid of yaf_Message isn't in the database
+CreateIndex: Index idx_message_userid of yaf_Message isn't in the database
+CreateIndex: Index idx_pollvote_pollid of yaf_PollVote isn't in the database
+CreateIndex: Index idx_pollvote_userid of yaf_PollVote isn't in the database
+CreateIndex: Index idx_registry_boardid of yaf_Registry isn't in the database
+CreateIndex: Index idx_registry_name of yaf_Registry isn't in the database
+CreateIndex: Index idx_thanks_messageid of yaf_Thanks isn't in the database
+CreateIndex: Index idx_thanks_thanksfromuserid of yaf_Thanks isn't in the database
+CreateIndex: Index idx_thanks_thankstouserid of yaf_Thanks isn't in the database
+CreateIndex: Index idx_topic_flags of yaf_Topic isn't in the database
+CreateIndex: Index idx_topic_lastposted of yaf_Topic isn't in the database
+CreateIndex: Index idx_topic_userid of yaf_Topic isn't in the database
+CreateIndex: Index idx_user_boardid of yaf_User isn't in the database
+CreateIndex: Index idx_user_displayname of yaf_User isn't in the database
+CreateIndex: Index idx_user_joined of yaf_User isn't in the database
+CreateIndex: Index idx_user_name of yaf_User isn't in the database
+CreateIndex: Index idx_user_userstyle of yaf_User isn't in the database
+DropColumn: Column yaf_AspNetUserClaims.Id isn't in AspNetUserClaims: INT NOT NULL
+DropColumn: Column yaf_AspNetUsers.LegacyPasswordHash isn't in AspNetUsers: NVARCHAR(MAX) NULL
+DropColumn: Column yaf_AspNetUsers.PasswordAnswer isn't in AspNetUsers: NVARCHAR(128) NULL
+DropColumn: Column yaf_AspNetUsers.PasswordQuestion isn't in AspNetUsers: NVARCHAR(256) NULL
+DropColumn: Column yaf_Forum.IsHidden isn't in Forum: BIT NULL
+DropColumn: Column yaf_Forum.IsLocked isn't in Forum: BIT NULL
+DropColumn: Column yaf_Forum.IsModerated isn't in Forum: BIT NULL
+DropColumn: Column yaf_Forum.IsNoCount isn't in Forum: BIT NULL
+DropColumn: Column yaf_Group.IsHidden isn't in Group: BIT NULL
+DropColumn: Column yaf_Group.IsUserGroup isn't in Group: BIT NULL
+DropColumn: Column yaf_Message.BlogPostID isn't in Message: NVARCHAR(50) NULL
+DropColumn: Column yaf_Message.IsApproved isn't in Message: BIT NULL
+DropColumn: Column yaf_Message.IsDeleted isn't in Message: BIT NULL
+DropColumn: Column yaf_Message.ReferenceMessageId isn't in Message: NVARCHAR(255) NULL
+DropColumn: Column yaf_Poll.AllowMultipleChoices isn't in Poll: BIT NULL
+DropColumn: Column yaf_Poll.AllowSkipVote isn't in Poll: BIT NULL
+DropColumn: Column yaf_Poll.IsClosedBound isn't in Poll: BIT NULL
+DropColumn: Column yaf_Poll.ShowVoters isn't in Poll: BIT NULL
+DropColumn: Column yaf_PollVote.RemoteIP isn't in PollVote: VARCHAR(57) NULL
+DropColumn: Column yaf_Topic.IsDeleted isn't in Topic: BIT NULL
+DropColumn: Column yaf_Topic.IsQuestion isn't in Topic: BIT NULL
+DropColumn: Column yaf_User.IsActiveExcluded isn't in User: BIT NULL
+DropColumn: Column yaf_User.IsApproved isn't in User: BIT NULL
+DropColumn: Column yaf_User.IsCaptchaExcluded isn't in User: BIT NULL
+DropColumn: Column yaf_User.IsDirty isn't in User: BIT NULL
+DropColumn: Column yaf_User.IsDST isn't in User: BIT NULL
+DropColumn: Column yaf_User.IsFacebookUser isn't in User: BIT NOT NULL
+DropColumn: Column yaf_User.IsGroupStyle isn't in User: BIT NULL
+DropColumn: Column yaf_User.IsGuest isn't in User: BIT NULL
+DropColumn: Column yaf_User.IsRankStyle isn't in User: BIT NULL
+DropColumn: Column yaf_User.IsTwitterUser isn't in User: BIT NOT NULL
+DropColumn: Column yaf_User.IsUserStyle isn't in User: BIT NULL
+DropColumn: Column yaf_User.OverrideDefaultThemes isn't in User: BIT NOT NULL
+DropColumn: Column yaf_User.StyleFlags isn't in User: INT NOT NULL
+DropColumn: Column yaf_User.TextEditor isn't in User: NVARCHAR(50) NULL
+DropColumn: Column yaf_User.UseSingleSignOn isn't in User: BIT NOT NULL
+DropColumn: Column yaf_WatchForum.LastMail isn't in WatchForum: DATETIME NULL
+DropColumn: Column yaf_WatchTopic.LastMail isn't in WatchTopic: DATETIME NULL
+DropConstraint: Constraint IX_yaf_ForumReadTracking of yaf_ForumReadTracking isn't in ForumReadTracking: UNIQUE (UserID, ForumID)
+DropConstraint: Constraint IX_yaf_ReputationVote of yaf_ReputationVote isn't in ReputationVote: UNIQUE (ReputationFromUserID, ReputationToUserID)
+DropConstraint: Constraint IX_yaf_TopicReadTracking of yaf_TopicReadTracking isn't in TopicReadTracking: UNIQUE (UserID, TopicID)
+DropForeignKey: Foreign key FK_yaf_EventLog_yaf_User of yaf_EventLog isn't in EventLog: (UserID) REFERENCES yaf_User (UserID) ON DELETE CASCADE
+DropForeignKey: Foreign key FK_yaf_Forum_yaf_Message of yaf_Forum isn't in Forum: (LastMessageID) REFERENCES yaf_Message (MessageID)
+DropForeignKey: Foreign key FK_yaf_Forum_yaf_Topic of yaf_Forum isn't in Forum: (LastTopicID) REFERENCES yaf_Topic (TopicID)
+DropForeignKey: Foreign key FK_yaf_Message_yaf_Message of yaf_Message isn't in Message: (ReplyTo) REFERENCES yaf_Message (MessageID)
+DropForeignKey: Foreign key FK_yaf_Topic_yaf_Message of yaf_Topic isn't in Topic: (LastMessageID) REFERENCES yaf_Message (MessageID)
+DropIndex: Index IX_yaf_PollVote_RemoteIP of yaf_PollVote isn't in PollVote: (RemoteIP)
+IndexNotInModel: Index IX_yaf_Buddy_UserID of yaf_Buddy isn't in Buddy: (FromUserID, ToUserID). It's kept, add [CompositeIndex("FromUserID", "ToUserID", Name = "IX_yaf_Buddy_UserID")] to Buddy so the model has it
+IndexNotInModel: Index IX_yaf_Category_BoardID of yaf_Category isn't in Category: (BoardID). It's kept, add [Index(Name = "IX_yaf_Category_BoardID")] to Category.BoardID so the model has it
+IndexNotInModel: Index IX_yaf_Category_Name of yaf_Category isn't in Category: (Name). It's kept, add [Index(Name = "IX_yaf_Category_Name")] to Category.Name so the model has it
+IndexNotInModel: Index IX_yaf_Forum_CategoryID of yaf_Forum isn't in Forum: (CategoryID). It's kept, add [Index(Name = "IX_yaf_Forum_CategoryID")] to Forum.CategoryID so the model has it
+IndexNotInModel: Index IX_yaf_Forum_Flags of yaf_Forum isn't in Forum: (Flags). It's kept, add [Index(Name = "IX_yaf_Forum_Flags")] to Forum.Flags so the model has it
+IndexNotInModel: Index IX_yaf_Forum_ParentID of yaf_Forum isn't in Forum: (ParentID). It's kept, add [Index(Name = "IX_yaf_Forum_ParentID")] to Forum.ParentID so the model has it
+IndexNotInModel: Index IX_yaf_ForumAccess_ForumID of yaf_ForumAccess isn't in ForumAccess: (ForumID). It's kept, add [Index(Name = "IX_yaf_ForumAccess_ForumID")] to ForumAccess.ForumID so the model has it
+IndexNotInModel: Index IX_yaf_Group_SortOrder of yaf_Group isn't in Group: (SortOrder). It's kept, add [Index(Name = "IX_yaf_Group_SortOrder")] to Group.SortOrder so the model has it
+IndexNotInModel: Index IX_yaf_Message_Flags of yaf_Message isn't in Message: (Flags). It's kept, add [Index(Name = "IX_yaf_Message_Flags")] to Message.Flags so the model has it
+IndexNotInModel: Index IX_yaf_Message_Posted_Desc of yaf_Message isn't in Message: (Posted). It's kept, add [Index(Name = "IX_yaf_Message_Posted_Desc")] to Message.Posted so the model has it
+IndexNotInModel: Index IX_yaf_Message_TopicID of yaf_Message isn't in Message: (TopicID). It's kept, add [Index(Name = "IX_yaf_Message_TopicID")] to Message.TopicID so the model has it
+IndexNotInModel: Index IX_yaf_Message_UserID of yaf_Message isn't in Message: (UserID). It's kept, add [Index(Name = "IX_yaf_Message_UserID")] to Message.UserID so the model has it
+IndexNotInModel: Index IX_yaf_PollVote_PollID of yaf_PollVote isn't in PollVote: (PollID). It's kept, add [Index(Name = "IX_yaf_PollVote_PollID")] to PollVote.PollID so the model has it
+IndexNotInModel: Index IX_yaf_PollVote_UserID of yaf_PollVote isn't in PollVote: (UserID). It's kept, add [Index(Name = "IX_yaf_PollVote_UserID")] to PollVote.UserID so the model has it
+IndexNotInModel: Index IX_yaf_Registry_Name of yaf_Registry isn't in Registry: (BoardID, Name). It's kept, add [CompositeIndex("BoardID", "Name", Name = "IX_yaf_Registry_Name")] to Registry so the model has it
+IndexNotInModel: Index IX_yaf_Thanks_MessageID of yaf_Thanks isn't in Thanks: (MessageID). It's kept, add [Index(Name = "IX_yaf_Thanks_MessageID")] to Thanks.MessageID so the model has it
+IndexNotInModel: Index IX_yaf_Thanks_ThanksFromUserID of yaf_Thanks isn't in Thanks: (ThanksFromUserID). It's kept, add [Index(Name = "IX_yaf_Thanks_ThanksFromUserID")] to Thanks.ThanksFromUserID so the model has it
+IndexNotInModel: Index IX_yaf_Thanks_ThanksToUserID of yaf_Thanks isn't in Thanks: (ThanksToUserID). It's kept, add [Index(Name = "IX_yaf_Thanks_ThanksToUserID")] to Thanks.ThanksToUserID so the model has it
+IndexNotInModel: Index IX_yaf_Topic_Flags of yaf_Topic isn't in Topic: (Flags). It's kept, add [Index(Name = "IX_yaf_Topic_Flags")] to Topic.Flags so the model has it
+IndexNotInModel: Index IX_yaf_Topic_ForumID of yaf_Topic isn't in Topic: (ForumID). It's kept, add [Index(Name = "IX_yaf_Topic_ForumID")] to Topic.ForumID so the model has it
+IndexNotInModel: Index IX_yaf_Topic_LastPosted_Desc of yaf_Topic isn't in Topic: (LastPosted). It's kept, add [Index(Name = "IX_yaf_Topic_LastPosted_Desc")] to Topic.LastPosted so the model has it
+IndexNotInModel: Index IX_yaf_Topic_UserID of yaf_Topic isn't in Topic: (UserID). It's kept, add [Index(Name = "IX_yaf_Topic_UserID")] to Topic.UserID so the model has it
+IndexNotInModel: Index IX_yaf_User_DisplayName of yaf_User isn't in User: (DisplayName). It's kept, add [Index(Name = "IX_yaf_User_DisplayName")] to User.DisplayName so the model has it
+IndexNotInModel: Index IX_yaf_User_Flags of yaf_User isn't in User: (Flags). It's kept, add [Index(Name = "IX_yaf_User_Flags")] to User.Flags so the model has it
+IndexNotInModel: Index IX_yaf_User_Joined of yaf_User isn't in User: (Joined). It's kept, add [Index(Name = "IX_yaf_User_Joined")] to User.Joined so the model has it
+IndexNotInModel: Index IX_yaf_User_Name of yaf_User isn't in User: (Name). It's kept, add [Index(Name = "IX_yaf_User_Name")] to User.Name so the model has it
+IndexNotInModel: Index IX_yaf_User_ProviderUserKey of yaf_User isn't in User: (ProviderUserKey). It's kept, add [Index(Name = "IX_yaf_User_ProviderUserKey")] to User.ProviderUserKey so the model has it
+IndexNotInModel: Index IX_yaf_UserAlbumImage_AlbumID of yaf_UserAlbumImage isn't in UserAlbumImage: (AlbumID). It's kept, add [Index(Name = "IX_yaf_UserAlbumImage_AlbumID")] to UserAlbumImage.AlbumID so the model has it
+IndexNotInModel: Index IX_yaf_UserGroup_UserID of yaf_UserGroup isn't in UserGroup: (UserID). It's kept, add [Index(Name = "IX_yaf_UserGroup_UserID")] to UserGroup.UserID so the model has it
+# Only in a new install (differences to the models)
+AlterPrimaryKey: Primary key of yaf_ActiveAccess is PRIMARY KEY (UserID, ForumID) in the database, PRIMARY KEY (BoardID) in ActiveAccess
+AlterPrimaryKey: Primary key of yaf_AspNetUserLogins is PRIMARY KEY (UserId, LoginProvider, ProviderKey) in the database, PRIMARY KEY (UserId) in AspNetUserLogins
+AlterPrimaryKey: Primary key of yaf_ForumReadTracking is PRIMARY KEY (UserID, ForumID) in the database, PRIMARY KEY (UserID) in ForumReadTracking
+AlterPrimaryKey: Primary key of yaf_GroupMedal is PRIMARY KEY (MedalID, GroupID) in the database, PRIMARY KEY (GroupID) in GroupMedal
+AlterPrimaryKey: Primary key of yaf_MessageHistory is PRIMARY KEY (MessageID, Edited) in the database, PRIMARY KEY (MessageID) in MessageHistory
+AlterPrimaryKey: Primary key of yaf_ReputationVote is PRIMARY KEY (ReputationFromUserID, ReputationToUserID) in the database, PRIMARY KEY (ReputationFromUserID) in ReputationVote
+AlterPrimaryKey: Primary key of yaf_TopicReadTracking is PRIMARY KEY (UserID, TopicID) in the database, PRIMARY KEY (UserID) in TopicReadTracking
+AlterPrimaryKey: Primary key of yaf_UserMedal is PRIMARY KEY (MedalID, UserID) in the database, PRIMARY KEY (UserID) in UserMedal

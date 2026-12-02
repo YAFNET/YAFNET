@@ -98,11 +98,20 @@ public sealed class UpgradeHost : IAsyncDisposable
     /// <summary>
     /// Builds and starts the forum for a database.
     /// </summary>
-    public async static Task<UpgradeHost> StartAsync(TestDatabase database)
+    /// <param name="database">The database.</param>
+    /// <param name="prepareWebRoot">Called with the web root before the forum starts, e.g. to add uploaded files.</param>
+    public async static Task<UpgradeHost> StartAsync(TestDatabase database, Func<string, Task> prepareWebRoot = null)
     {
         ClearProcessCache();
 
         var contentRoot = Directory.CreateTempSubdirectory("yaf-upgrade-").FullName;
+        var webRoot = CreateWebRoot(contentRoot);
+
+        if (prepareWebRoot != null)
+        {
+            await prepareWebRoot(webRoot);
+        }
+
         var mails = new RecordingMailService();
 
         var builder = WebApplication.CreateBuilder(
@@ -111,7 +120,7 @@ public sealed class UpgradeHost : IAsyncDisposable
                 // the forum pages, view components and controllers are application parts of the forum assembly
                 ApplicationName = "YAF",
                 ContentRootPath = contentRoot,
-                WebRootPath = FindWebRoot(),
+                WebRootPath = webRoot,
                 EnvironmentName = Environments.Development
             });
 
@@ -258,6 +267,18 @@ public sealed class UpgradeHost : IAsyncDisposable
 
         try
         {
+            // the links first: never the folders of the forum they link to
+            var webRoot = Path.Combine(this.contentRoot, "wwwroot");
+
+            if (Directory.Exists(webRoot))
+            {
+                foreach (var link in Directory.GetDirectories(webRoot)
+                             .Where(d => new DirectoryInfo(d).Attributes.HasFlag(FileAttributes.ReparsePoint)))
+                {
+                    Directory.Delete(link, false);
+                }
+            }
+
             Directory.Delete(this.contentRoot, true);
         }
         catch (IOException)
@@ -376,6 +397,67 @@ public sealed class UpgradeHost : IAsyncDisposable
             t => t is { IsClass: true, IsAbstract: false, IsGenericTypeDefinition: false }
                  && typeof(IEntity).IsAssignableFrom(t)
                  && t.Namespace is "YAF.Types.Models" or "YAF.Types.Models.Identity");
+
+    /// <summary>
+    /// The web root of the test: links to the folders of the wwwroot of the forum (languages, resources and static
+    /// files), and its own folders for the files the forum writes (uploads, search index), which must not end up in
+    /// the wwwroot of the forum.
+    /// </summary>
+    private static string CreateWebRoot(string contentRoot)
+    {
+        var source = FindWebRoot();
+        var webRoot = Path.Combine(contentRoot, "wwwroot");
+
+        Directory.CreateDirectory(webRoot);
+
+        foreach (var folder in Directory.GetDirectories(source))
+        {
+            var name = Path.GetFileName(folder);
+
+            if (name is "uploads" or "Search_Data")
+            {
+                Directory.CreateDirectory(Path.Combine(webRoot, name));
+                continue;
+            }
+
+            LinkFolder(Path.Combine(webRoot, name), folder);
+        }
+
+        foreach (var file in Directory.GetFiles(source))
+        {
+            File.Copy(file, Path.Combine(webRoot, Path.GetFileName(file)));
+        }
+
+        return webRoot;
+    }
+
+    /// <summary>
+    /// Links a folder: a junction on Windows (no admin rights needed), a symbolic link elsewhere.
+    /// Deleting the web root deletes the link, not the folder.
+    /// </summary>
+    private static void LinkFolder(string link, string target)
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            Directory.CreateSymbolicLink(link, target);
+            return;
+        }
+
+        using var process = System.Diagnostics.Process.Start(
+            new System.Diagnostics.ProcessStartInfo("cmd.exe", $"/c mklink /J \"{link}\" \"{target}\"")
+            {
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true
+            })!;
+
+        process.WaitForExit();
+
+        if (process.ExitCode != 0)
+        {
+            throw new IOException($"The junction {link} could not be created: {process.StandardError.ReadToEnd()}");
+        }
+    }
 
     /// <summary>
     /// Finds the wwwroot folder of the forum (languages, resources and static files).

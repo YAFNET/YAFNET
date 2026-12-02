@@ -53,11 +53,11 @@ dotnet test Tests/YAFNET.Tests.UpgradeTests/YAFNET.Tests.UpgradeTests.csproj
 Each test restores the database of an old release (a snapshot in `Tests/YAFNET.Tests.UpgradeTests/Snapshots`), starts the current forum on the ASP.NET Core test server with that database and lets the first request upgrade it, like a real update. Then it checks:
 
 - the database version is the one of the application, the upgrade and the pages write no errors into the event log
-- the data of the old release is still there (users, the topic and its posts)
+- the data of the old release is still there (users, the topic and its posts), the files of the attachments of 1.x and 2.x are renamed (the test puts a file for each attachment into the uploads folder of its own web root before the upgrade)
 - the admin and the user of the old release sign in with their old passwords (the login page), the user replies to the old topic, the admin posts a new topic, a guest registers
 - the differences between the models and the upgraded database (the ones a new install does not have) are the approved ones in `<snapshot>.schema.txt`. A change of the migrations that changes them fails the test, the new list is written to `<snapshot>.schema.received.txt`. If the change is expected, run the tests with `UPDATE_SCHEMA_BASELINE=1` and commit the new `.schema.txt`
 
-The releases are listed in `Infrastructure/ForumRelease.cs`: the oldest supported release (2.2.4.x) and the last release of each database version. Before 3.0 the forum only runs on SQL Server. The SQL Server databases are restored into the container `yaf-upgrade-mssql` (port `8012`), the tests start it if it does not run and leave it running for the next run. The SQLite snapshots need nothing. The tests run one after the other (the OrmLite dialect, the cache and the background tasks of the forum are kept by the process).
+The releases are listed in `Infrastructure/ForumRelease.cs`: 1.9.6.1 (a forum installed and used by hand, not on GitHub, with users of the old YAF membership provider), 2.2.4.x and the last release of each database version. `Seed` is the data the test expects of a snapshot (the generated data if not set). Before 3.0 the forum only runs on SQL Server. The SQL Server databases are restored into the container `yaf-upgrade-mssql` (port `8012`), the tests start it if it does not run and leave it running for the next run. The SQLite snapshots need nothing. The tests run one after the other (the OrmLite dialect, the cache and the background tasks of the forum are kept by the process).
 
 ### New snapshots
 
@@ -69,7 +69,7 @@ dotnet test Tests/YAFNET.Tests.UpgradeTests/YAFNET.Tests.UpgradeTests.csproj --f
 
 For each release and database type it downloads the install package from the GitHub release (kept in `%LOCALAPPDATA%\YAFNET.UpgradeTests\releases`), runs the old forum (.NET Framework) in IIS Express on port `8090`, installs it with the install wizard in Chromium (Playwright), signs in as the admin, registers a user, posts a topic, replies to it as the user, and writes the database into the Snapshots folder (a compressed SQL Server backup, a gzipped SQLite file). It needs Windows with IIS Express. Add `&Name~3.2.19` to the filter for one release, set `HEADED=1` to watch the browser. When a step fails, the screenshot of the page is in `%LOCALAPPDATA%\YAFNET.UpgradeTests`.
 
-To test another release, add it to `ForumRelease.All` (the tag and the install package of each database type), run the generator for it and the tests with `UPDATE_SCHEMA_BASELINE=1`.
+To test another release, add it to `ForumRelease.All` (the tag and the install package of each database type), run the generator for it and the tests with `UPDATE_SCHEMA_BASELINE=1`. A snapshot made by hand (e.g. the backup of a forum of a release that is not on GitHub) has no install package: give its `Databases` and its `Seed` (forum name, admin, password, a topic and its posts). Keep one backup set in the file (`BACKUP ... WITH INIT, COMPRESSION, COPY_ONLY`, the restore uses the first one) and remove private data (e.g. the event log, it has paths of the machine).
 
 ## UI tests
 

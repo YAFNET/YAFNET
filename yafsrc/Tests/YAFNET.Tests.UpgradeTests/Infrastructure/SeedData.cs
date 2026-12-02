@@ -73,4 +73,35 @@ public static class SeedData
     /// The reply of the user.
     /// </summary>
     public const string ReplyMessage = "A reply of the user before the upgrade.";
+
+    /// <summary>
+    /// The data of the snapshots made by the generator.
+    /// </summary>
+    public static ForumSeed Generated { get; } = new(
+        ForumName,
+        AdminName,
+        UserName,
+        Password,
+        TopicSubject,
+        [TopicMessage, ReplyMessage],
+        ["first message", ReplyMessage]);
 }
+
+/// <summary>
+/// The data of the forum in a snapshot, which the upgrade tests expect after the upgrade.
+/// </summary>
+/// <param name="ForumName">The name of the board.</param>
+/// <param name="AdminName">The admin.</param>
+/// <param name="UserName">A user that replies to the old topic (can be the admin).</param>
+/// <param name="Password">The password of the admin and the user.</param>
+/// <param name="TopicSubject">An old topic.</param>
+/// <param name="TopicMessages">The messages of the old topic (as saved).</param>
+/// <param name="TopicPageTexts">Texts that the page of the old topic shows.</param>
+public record ForumSeed(
+    string ForumName,
+    string AdminName,
+    string UserName,
+    string Password,
+    string TopicSubject,
+    IReadOnlyList<string> TopicMessages,
+    IReadOnlyList<string> TopicPageTexts);
