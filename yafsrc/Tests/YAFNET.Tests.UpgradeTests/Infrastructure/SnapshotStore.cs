@@ -29,7 +29,8 @@ using System.IO.Compression;
 
 /// <summary>
 /// The database snapshots of the releases, in the Snapshots folder of the project:
-/// a SQL Server backup (compressed by SQL Server) or a gzipped SQLite database file.
+/// a SQL Server backup (compressed by SQL Server), a gzipped SQLite database file or a gzipped SQL dump
+/// (MySQL, PostgreSQL).
 /// </summary>
 public static class SnapshotStore
 {
@@ -55,7 +56,7 @@ public static class SnapshotStore
             {
                 DatabaseType.SqlServer => $"{release.SnapshotName(database)}.bak",
                 DatabaseType.Sqlite => $"{release.SnapshotName(database)}.db.gz",
-                _ => throw new ArgumentOutOfRangeException(nameof(database))
+                _ => $"{release.SnapshotName(database)}.sql.gz"
             });
 
     /// <summary>

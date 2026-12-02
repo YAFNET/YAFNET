@@ -26,13 +26,14 @@ namespace YAF.Tests.UpgradeTests.Infrastructure;
 
 using System.Data.Common;
 using System.Data.SQLite;
+using System.Text.RegularExpressions;
 
 using Microsoft.Data.SqlClient;
 
 /// <summary>
 /// A database of a test for the current version: restored from a snapshot or empty (a new install).
 /// </summary>
-public sealed class TestDatabase : IAsyncDisposable
+public sealed partial class TestDatabase : IAsyncDisposable
 {
     private TestDatabase(DatabaseType type, string name)
     {
@@ -47,7 +48,7 @@ public sealed class TestDatabase : IAsyncDisposable
     public DatabaseType Type { get; }
 
     /// <summary>
-    /// Gets the name of the database (SQL Server) or of the file (SQLite).
+    /// Gets the name of the database (the file name for SQLite).
     /// </summary>
     public string Name { get; }
 
@@ -55,21 +56,46 @@ public sealed class TestDatabase : IAsyncDisposable
     /// Gets the connection string for the forum.
     /// </summary>
     public string ConnectionString =>
-        this.Type == DatabaseType.SqlServer
-            ? SqlServerContainer.ConnectionString(this.Name)
-            : $"Data Source={this.SqliteFile};Version=3;";
+        this.Type switch
+        {
+            DatabaseType.SqlServer => SqlServerContainer.ConnectionString(this.Name),
+            DatabaseType.Sqlite => $"Data Source={this.SqliteFile};Version=3;",
+            _ => DumpContainer.Of(this.Type).ConnectionString(this.Name)
+        };
+
+    /// <summary>
+    /// Gets the connection string for an old release (.NET Framework).
+    /// </summary>
+    public string LegacyConnectionString =>
+        this.Type == DatabaseType.SqlServer ? SqlServerContainer.LegacyConnectionString(this.Name) : this.ConnectionString;
 
     /// <summary>
     /// Gets the provider name of the forum configuration (BoardConfiguration:ConnectionProviderName).
     /// </summary>
     public string ProviderName =>
-        this.Type == DatabaseType.SqlServer ? "Microsoft.Data.SqlClient" : "System.Data.SQLite";
+        this.Type switch
+        {
+            DatabaseType.SqlServer => "Microsoft.Data.SqlClient",
+            DatabaseType.Sqlite => "System.Data.SQLite",
+            DatabaseType.MySql => "MySql.Data.MySqlClient",
+            _ => "Npgsql Data Provider"
+        };
 
     /// <summary>
     /// Gets the ADO.NET provider factory.
     /// </summary>
     public DbProviderFactory Factory =>
-        this.Type == DatabaseType.SqlServer ? SqlClientFactory.Instance : SQLiteFactory.Instance;
+        this.Type switch
+        {
+            DatabaseType.SqlServer => SqlClientFactory.Instance,
+            DatabaseType.Sqlite => SQLiteFactory.Instance,
+            _ => DumpContainer.Of(this.Type).Factory
+        };
+
+    /// <summary>
+    /// Gets the SQL literal of true (PostgreSQL has a boolean type).
+    /// </summary>
+    public string True => this.Type == DatabaseType.PostgreSQL ? "true" : "1";
 
     private string SqliteFile { get; }
 
@@ -97,17 +123,22 @@ public sealed class TestDatabase : IAsyncDisposable
                 Directory.CreateDirectory(Path.GetDirectoryName(database.SqliteFile)!);
                 await SnapshotStore.RestoreSqliteAsync(snapshot, database.SqliteFile);
                 break;
+            default:
+                await DumpContainer.Of(type).EnsureStartedAsync();
+                await DumpContainer.Of(type).RestoreAsync(snapshot, database.Name);
+                break;
         }
 
         return database;
     }
 
     /// <summary>
-    /// Creates an empty database, for a new install of the current version.
+    /// Creates an empty database: for a new install of the current version, or the one the snapshot generator
+    /// installs an old release into.
     /// </summary>
-    public static async Task<TestDatabase> CreateEmptyAsync(DatabaseType type)
+    public static async Task<TestDatabase> CreateEmptyAsync(DatabaseType type, string name = null)
     {
-        var database = new TestDatabase(type, $"yaf_new_install_{type}".ToLowerInvariant());
+        var database = new TestDatabase(type, name ?? $"yaf_new_install_{type}".ToLowerInvariant());
 
         switch (type)
         {
@@ -119,14 +150,51 @@ public sealed class TestDatabase : IAsyncDisposable
                 Directory.CreateDirectory(Path.GetDirectoryName(database.SqliteFile)!);
                 SnapshotStore.DeleteSqlite(database.SqliteFile);
                 break;
+            default:
+                await DumpContainer.Of(type).EnsureStartedAsync();
+                await DumpContainer.Of(type).CreateDatabaseAsync(database.Name);
+                break;
         }
 
         return database;
     }
 
     /// <summary>
+    /// Saves the database as the snapshot file.
+    /// </summary>
+    public async Task SaveSnapshotAsync(string snapshot)
+    {
+        switch (this.Type)
+        {
+            case DatabaseType.SqlServer:
+                await SqlServerContainer.BackupAsync(this.Name, snapshot);
+                break;
+            case DatabaseType.Sqlite:
+                SQLiteConnection.ClearAllPools();
+                await SnapshotStore.SaveSqliteAsync(this.SqliteFile, snapshot);
+                break;
+            default:
+                await DumpContainer.Of(this.Type).BackupAsync(this.Name, snapshot);
+                break;
+        }
+    }
+
+    /// <summary>
+    /// The SQL for the database type: the names in brackets ([yaf_Topic], [TopicID]) are quoted for the database
+    /// (PostgreSQL only finds the tables and columns of the forum by their quoted names).
+    /// </summary>
+    public string Sql(string sql) =>
+        this.Type switch
+        {
+            DatabaseType.MySql => BracketNameRegex().Replace(sql, "`$1`"),
+            DatabaseType.PostgreSQL => BracketNameRegex().Replace(sql, "\"$1\""),
+            _ => sql
+        };
+
+    /// <summary>
     /// Runs a query and returns the first column of the first row.
     /// </summary>
+    /// <remarks>The names in brackets are quoted for the database, see <see cref="Sql"/>.</remarks>
     public async Task<object> ScalarAsync(string sql)
     {
         await using var connection = this.Factory.CreateConnection()!;
@@ -137,7 +205,7 @@ public sealed class TestDatabase : IAsyncDisposable
 
         await using var command = connection.CreateCommand();
 
-        command.CommandText = sql;
+        command.CommandText = this.Sql(sql);
 
         var value = await command.ExecuteScalarAsync();
 
@@ -147,6 +215,7 @@ public sealed class TestDatabase : IAsyncDisposable
     /// <summary>
     /// Runs a query and returns the values of its rows.
     /// </summary>
+    /// <remarks>The names in brackets are quoted for the database, see <see cref="Sql"/>.</remarks>
     public async Task<List<object[]>> QueryAsync(string sql)
     {
         await using var connection = this.Factory.CreateConnection()!;
@@ -157,7 +226,7 @@ public sealed class TestDatabase : IAsyncDisposable
 
         await using var command = connection.CreateCommand();
 
-        command.CommandText = sql;
+        command.CommandText = this.Sql(sql);
 
         await using var reader = await command.ExecuteReaderAsync();
 
@@ -180,6 +249,7 @@ public sealed class TestDatabase : IAsyncDisposable
     {
         SqlConnection.ClearAllPools();
         SQLiteConnection.ClearAllPools();
+        DumpContainer.ClearPools();
 
         switch (this.Type)
         {
@@ -197,6 +267,12 @@ public sealed class TestDatabase : IAsyncDisposable
                 }
 
                 break;
+            default:
+                await DumpContainer.Of(this.Type).DropDatabaseAsync(this.Name);
+                break;
         }
     }
+
+    [GeneratedRegex(@"\[(\w+)\]")]
+    private static partial Regex BracketNameRegex();
 }

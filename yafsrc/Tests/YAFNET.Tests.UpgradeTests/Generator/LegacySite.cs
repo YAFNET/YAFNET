@@ -95,6 +95,19 @@ public sealed partial class LegacySite : IAsyncDisposable
 
         Configure(folder, database, connectionString);
 
+        if (release.MissingAssemblies.TryGetValue(database, out var packages))
+        {
+            foreach (var nugetPackage in packages)
+            {
+                AddBindingRedirect(folder, await AddAssemblyAsync(folder, nugetPackage));
+            }
+        }
+
+        if (release.NetStandardReference.Contains(database))
+        {
+            AddNetStandardReference(folder);
+        }
+
         return new LegacySite(folder, port, release.Clr);
     }
 
@@ -182,6 +195,102 @@ public sealed partial class LegacySite : IAsyncDisposable
     }
 
     /// <summary>
+    /// Copies the assembly (.NET Framework 4.6.2) of a NuGet package ("id/version") into the bin folder of the site,
+    /// the package is downloaded once into the work folder.
+    /// </summary>
+    /// <returns>The assembly file.</returns>
+    private static async Task<string> AddAssemblyAsync(string folder, string nugetPackage)
+    {
+        var (id, version) = (nugetPackage.Split('/')[0], nugetPackage.Split('/')[1]);
+        var lowerId = id.ToLowerInvariant();
+        var file = Path.Combine(SnapshotStore.WorkFolder, "releases", "nuget", $"{lowerId}.{version}.nupkg");
+
+        if (!File.Exists(file))
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+
+            var bytes = await Http.GetByteArrayAsync(
+                $"https://api.nuget.org/v3-flatcontainer/{lowerId}/{version}/{lowerId}.{version}.nupkg");
+
+            await File.WriteAllBytesAsync(file, bytes);
+        }
+
+        await using var nupkg = await ZipFile.OpenReadAsync(file);
+
+        var entry = nupkg.GetEntry($"lib/net462/{id}.dll")
+                    ?? throw new InvalidOperationException($"{nugetPackage} has no assembly for .NET Framework 4.6.2.");
+
+        var assembly = Path.Combine(folder, "Bin", $"{id}.dll");
+
+        await entry.ExtractToFileAsync(assembly, true);
+
+        return assembly;
+    }
+
+    /// <summary>
+    /// Adds the reference to netstandard to the compilation of the pages.
+    /// </summary>
+    private static void AddNetStandardReference(string folder)
+    {
+        var webConfig = Path.Combine(folder, "web.config");
+        var config = File.ReadAllText(webConfig);
+        var compilation = CompilationRegex().Match(config);
+
+        if (!compilation.Success)
+        {
+            throw new InvalidOperationException("The web.config has no empty compilation element.");
+        }
+
+        File.WriteAllText(
+            webConfig,
+            config.Replace(
+                compilation.Value,
+                $"""
+                 {compilation.Value[..^2].TrimEnd()}>
+                   <assemblies>
+                     <add assembly="netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51" />
+                   </assemblies>
+                 </compilation>
+                 """));
+    }
+
+    /// <summary>
+    /// Redirects all versions of an added assembly to its version (the assembly version of a NuGet package is not
+    /// always the one the other assemblies reference, e.g. 8.0.0.5 of System.Text.Json 8.0.5).
+    /// </summary>
+    private static void AddBindingRedirect(string folder, string assembly)
+    {
+        var name = System.Reflection.AssemblyName.GetAssemblyName(assembly);
+        var token = Convert.ToHexStringLower(name.GetPublicKeyToken()!);
+        var webConfig = Path.Combine(folder, "web.config");
+        var config = File.ReadAllText(webConfig);
+
+        if (config.Contains($"name=\"{name.Name}\""))
+        {
+            throw new InvalidOperationException($"The web.config already has a binding of {name.Name}.");
+        }
+
+        var binding =
+            $"""
+             <dependentAssembly>
+               <assemblyIdentity name="{name.Name}" publicKeyToken="{token}" />
+               <bindingRedirect oldVersion="0.0.0.0-{name.Version}" newVersion="{name.Version}" />
+             </dependentAssembly>
+             """;
+
+        var start = config.IndexOf("<assemblyBinding", StringComparison.Ordinal);
+
+        if (start < 0)
+        {
+            throw new InvalidOperationException("The web.config has no assembly bindings.");
+        }
+
+        var end = config.IndexOf('>', start) + 1;
+
+        File.WriteAllText(webConfig, config.Insert(end, Environment.NewLine + binding));
+    }
+
+    /// <summary>
     /// Writes the web.config: the connection string and the password of the install wizard.
     /// </summary>
     private static void Configure(string folder, DatabaseType database, string connectionString)
@@ -205,6 +314,8 @@ public sealed partial class LegacySite : IAsyncDisposable
         {
             DatabaseType.SqlServer => "System.Data.SqlClient",
             DatabaseType.Sqlite => "System.Data.SQLite",
+            DatabaseType.MySql => "MySql.Data.MySqlClient",
+            DatabaseType.PostgreSQL => "Npgsql Data Provider",
             _ => throw new ArgumentOutOfRangeException(nameof(database))
         };
 
@@ -249,6 +360,9 @@ public sealed partial class LegacySite : IAsyncDisposable
             }
         }
     }
+
+    [GeneratedRegex("<compilation [^>]*/>")]
+    private static partial Regex CompilationRegex();
 
     [GeneratedRegex("<connstr>.*?</connstr>", RegexOptions.Singleline)]
     private static partial Regex ConnstrRegex();

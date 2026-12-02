@@ -1,0 +1,6 @@
+# Only in the upgraded database (differences to the models)
+AlterColumn: Column yaf_Active.UserAgent is CHARACTER VARYING(500) NULL in the database, CHARACTER VARYING(300) NULL in Active
+DropColumn: Column yaf_AspNetUsers.Profile_Facebook isn't in AspNetUsers: CHARACTER VARYING(400) NULL
+DropColumn: Column yaf_AspNetUsers.Profile_XMPP isn't in AspNetUsers: CHARACTER VARYING(255) NULL
+DropColumn: Column yaf_Message.ReferenceMessageId isn't in Message: CHARACTER VARYING(255) NULL
+# Only in a new install (differences to the models)

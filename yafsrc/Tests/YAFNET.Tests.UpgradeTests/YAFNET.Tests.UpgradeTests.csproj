@@ -14,6 +14,8 @@
     <!-- the forum pages of the application, the tests switch the data provider -->
     <ProjectReference Include="..\..\YetAnotherForum.NET\YAF-SqlServer.csproj" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.MySql\YAFNET.Data.MySql.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.PostgreSQL\YAFNET.Data.PostgreSQL.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- the helpers of the host integration tests: sending the forms of the pages, the sent mails -->

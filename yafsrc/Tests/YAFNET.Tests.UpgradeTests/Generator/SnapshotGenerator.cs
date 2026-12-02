@@ -75,46 +75,12 @@ public class SnapshotGenerator
     public async Task GenerateAsync(string version, DatabaseType database)
     {
         var release = ForumRelease.Get(version);
-        var databaseName = "yaf_snapshot_" + version.Replace('.', '_');
-        var sqliteFile = Path.Combine(SnapshotStore.WorkFolder, "databases", $"{release.SnapshotName(database)}.db");
 
-        string connectionString;
+        await using var target = await TestDatabase.CreateEmptyAsync(database, "yaf_snapshot_" + version.Replace('.', '_'));
 
-        switch (database)
-        {
-            case DatabaseType.SqlServer:
-                await SqlServerContainer.EnsureStartedAsync();
-                await SqlServerContainer.CreateDatabaseAsync(databaseName);
-                connectionString = SqlServerContainer.LegacyConnectionString(databaseName);
-                break;
-            case DatabaseType.Sqlite:
-                Directory.CreateDirectory(Path.GetDirectoryName(sqliteFile)!);
-                SnapshotStore.DeleteSqlite(sqliteFile);
-                connectionString = $"Data Source={sqliteFile};Version=3;";
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(database));
-        }
+        async Task<int> ScalarAsync(string sql) => Convert.ToInt32(await target.ScalarAsync(sql));
 
-        async Task<int> ScalarAsync(string sql)
-        {
-            if (database == DatabaseType.SqlServer)
-            {
-                return Convert.ToInt32(await SqlServerContainer.ScalarAsync(databaseName, sql));
-            }
-
-            await using var connection = new System.Data.SQLite.SQLiteConnection(connectionString);
-
-            await connection.OpenAsync();
-
-            await using var command = connection.CreateCommand();
-
-            command.CommandText = sql;
-
-            return Convert.ToInt32(await command.ExecuteScalarAsync());
-        }
-
-        await using (var site = await LegacySite.CreateAsync(release, database, connectionString, 8090))
+        await using (var site = await LegacySite.CreateAsync(release, database, target.LegacyConnectionString, 8090))
         {
             await site.StartAsync();
 
@@ -129,7 +95,7 @@ public class SnapshotGenerator
                     await driver.SignInAsync(SeedData.AdminName, SeedData.Password);
                     await driver.RegisterUserAsync(SeedData.UserName, SeedData.UserEmail, SeedData.Password);
 
-                    var forumId = await ScalarAsync("select min(ForumID) from yaf_Forum");
+                    var forumId = await ScalarAsync("select min([ForumID]) from [yaf_Forum]");
 
                     await driver.PostTopicAsync(forumId, SeedData.TopicSubject, SeedData.TopicMessage);
                 });
@@ -139,14 +105,14 @@ public class SnapshotGenerator
                 // 3.x: the user registered by the admin verifies the e-mail address first (the link of the mail)
                 await ScalarAsync(
                     $"""
-                     update yaf_AspNetUsers set EmailConfirmed = 1, IsApproved = 1 where UserName = '{SeedData.UserName}';
-                     update yaf_User set Flags = Flags | 2 where Name = '{SeedData.UserName}';
+                     update [yaf_AspNetUsers] set [EmailConfirmed] = {target.True}, [IsApproved] = {target.True} where [UserName] = '{SeedData.UserName}';
+                     update [yaf_User] set [Flags] = [Flags] | 2 where [Name] = '{SeedData.UserName}';
                      select 0
                      """);
             }
 
-            var forumId = await ScalarAsync("select min(ForumID) from yaf_Forum");
-            var topicId = await ScalarAsync($"select max(TopicID) from yaf_Topic where Topic = '{SeedData.TopicSubject}'");
+            var forumId = await ScalarAsync("select min([ForumID]) from [yaf_Forum]");
+            var topicId = await ScalarAsync($"select max([TopicID]) from [yaf_Topic] where [Topic] = '{SeedData.TopicSubject}'");
 
             topicId.Should().BeGreaterThan(0, "the admin posted the topic");
 
@@ -160,25 +126,13 @@ public class SnapshotGenerator
                     await driver.PostReplyAsync(forumId, topicId, SeedData.ReplyMessage);
                 });
 
-            (await ScalarAsync($"select count(*) from yaf_Message where TopicID = {topicId}"))
+            (await ScalarAsync($"select count(*) from [yaf_Message] where [TopicID] = {topicId}"))
                 .Should().Be(2, "the user replied to the topic");
         }
 
-        // the connections of the old forum to the SQLite file
-        System.Data.SQLite.SQLiteConnection.ClearAllPools();
-
         var snapshot = SnapshotStore.GetFile(release, database);
 
-        switch (database)
-        {
-            case DatabaseType.SqlServer:
-                await SqlServerContainer.BackupAsync(databaseName, snapshot);
-                await SqlServerContainer.DropDatabaseAsync(databaseName);
-                break;
-            case DatabaseType.Sqlite:
-                await SnapshotStore.SaveSqliteAsync(sqliteFile, snapshot);
-                break;
-        }
+        await target.SaveSnapshotAsync(snapshot);
 
         TestContext.Progress.WriteLine($"Snapshot: {snapshot} ({new FileInfo(snapshot).Length / 1024} KB)");
     }

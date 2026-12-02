@@ -1,0 +1,6 @@
+# Only in the upgraded database (differences to the models)
+AlterColumn: Column yaf_Active.UserAgent is NVARCHAR(500) NULL in the database, NVARCHAR(300) NULL in Active
+DropColumn: Column yaf_AspNetUsers.Profile_Facebook isn't in AspNetUsers: NVARCHAR(400) NULL
+DropColumn: Column yaf_AspNetUsers.Profile_XMPP isn't in AspNetUsers: NVARCHAR(255) NULL
+DropColumn: Column yaf_Message.ReferenceMessageId isn't in Message: NVARCHAR(255) NULL
+# Only in a new install (differences to the models)

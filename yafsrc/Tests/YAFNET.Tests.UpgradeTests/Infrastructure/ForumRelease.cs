@@ -37,7 +37,17 @@ public enum DatabaseType
     /// <summary>
     /// SQLite (System.Data.SQLite).
     /// </summary>
-    Sqlite
+    Sqlite,
+
+    /// <summary>
+    /// MySQL (the tests use MariaDB).
+    /// </summary>
+    MySql,
+
+    /// <summary>
+    /// PostgreSQL.
+    /// </summary>
+    PostgreSQL
 }
 
 /// <summary>
@@ -50,7 +60,7 @@ public record ForumRelease(string Version, string Tag, IReadOnlyDictionary<Datab
 {
     /// <summary>
     /// The releases the upgrade is tested from: the oldest supported release (2.2.4.x) and the last release of
-    /// each database version. Before 3.0 the forum only runs on SQL Server.
+    /// each database version. Before 3.0 the forum only runs on SQL Server, 3.x on all four database types.
     /// </summary>
     public static IReadOnlyList<ForumRelease> All { get; } =
     [
@@ -89,8 +99,20 @@ public record ForumRelease(string Version, string Tag, IReadOnlyDictionary<Datab
         new("3.2.19", "v3.2.19", new Dictionary<DatabaseType, string>
         {
             [DatabaseType.SqlServer] = "YAF.SqlServer-v3.2.19-Install.zip",
-            [DatabaseType.Sqlite] = "YAF.Sqlite-v3.2.19-Install.zip"
+            [DatabaseType.Sqlite] = "YAF.Sqlite-v3.2.19-Install.zip",
+            [DatabaseType.MySql] = "YAF.MySql-v3.2.19-Install.zip",
+            [DatabaseType.PostgreSQL] = "YAF.PostgreSQL-v3.2.19-Install.zip"
         })
+        {
+            // the PostgreSQL package does not start without them (its build deletes them from the bin folder),
+            // Npgsql 8 needs them; and the pages using Npgsql (a .NET Standard library) only compile with a
+            // reference to netstandard
+            MissingAssemblies = new Dictionary<DatabaseType, string[]>
+            {
+                [DatabaseType.PostgreSQL] = ["System.Text.Json/8.0.5", "System.Text.Encodings.Web/8.0.0"]
+            },
+            NetStandardReference = [DatabaseType.PostgreSQL]
+        }
     ];
 
     /// <summary>
@@ -109,6 +131,19 @@ public record ForumRelease(string Version, string Tag, IReadOnlyDictionary<Datab
     /// The .NET runtime of the old forum in IIS Express (ASP.NET 2.0 for 1.x).
     /// </summary>
     public string Clr { get; init; } = "v4.0";
+
+    /// <summary>
+    /// The NuGet packages ("id/version") whose assemblies (.NET Framework 4.6.2) the install package of a
+    /// database type misses, the generator adds them to the bin folder.
+    /// </summary>
+    public IReadOnlyDictionary<DatabaseType, string[]> MissingAssemblies { get; init; } =
+        new Dictionary<DatabaseType, string[]>();
+
+    /// <summary>
+    /// The database types whose install package misses the reference to netstandard in the compilation of the
+    /// pages (the generator adds it to the web.config).
+    /// </summary>
+    public IReadOnlyList<DatabaseType> NetStandardReference { get; init; } = [];
 
     /// <summary>
     /// The data of the forum in the snapshots.
