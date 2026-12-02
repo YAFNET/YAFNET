@@ -208,22 +208,22 @@ public class Migration1008 : MigrationBase
     /// and drops a unique constraint on the same columns (the key of older versions).
     /// </summary>
     /// <param name="table">The table.</param>
-    /// <param name="columns">The columns of the key.</param>
+    /// <param name="keyColumns">The columns of the key.</param>
     /// <param name="deleteDuplicates">If rows with the same key are deleted (one is kept), or the key is not added.</param>
-    private void AddPrimaryKey(string table, string[] columns, bool deleteDuplicates)
+    private void AddPrimaryKey(string table, string[] keyColumns, bool deleteDuplicates)
     {
         if (this.HasPrimaryKey(table))
         {
             return;
         }
 
-        var columnList = string.Join(", ", columns.Select(c => $"[{c}]"));
+        var columnList = string.Join(", ", keyColumns.Select(c => $"[{c}]"));
 
         // the columns of a primary key can not be NULL
         var nullable = this.Db.Scalar<int>(
             $"""
              SELECT COUNT(*) FROM sys.columns
-             WHERE object_id = OBJECT_ID(N'[{table}]') AND is_nullable = 1 AND name IN ({string.Join(", ", columns.Select(c => $"'{c}'"))})
+             WHERE object_id = OBJECT_ID(N'[{table}]') AND is_nullable = 1 AND name IN ({string.Join(", ", keyColumns.Select(c => $"'{c}'"))})
              """);
 
         if (nullable > 0)
@@ -249,7 +249,7 @@ public class Migration1008 : MigrationBase
         }
 
         // the unique constraints and indexes on the same columns (any name), the primary key replaces them
-        var uniques = this.UniqueIndexes(table).Where(u => u.Columns == ColumnKey(columns)).ToList();
+        var uniques = this.UniqueIndexes(table).Where(u => u.Columns == ColumnKey(keyColumns)).ToList();
 
         this.Db.ExecuteSql($"ALTER TABLE [{table}] ADD CONSTRAINT [PK_{table}] PRIMARY KEY CLUSTERED ({columnList})");
 
