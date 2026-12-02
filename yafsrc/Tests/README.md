@@ -6,6 +6,7 @@ This folder contains the automated tests for YAF.NET 4.x. All projects use [NUni
 |----------------------------------|------------------------------------------------------------------------------------|------------------------------------------|
 | `YAFNET.Tests`                   | Unit and repository tests (services, helpers, data access, migrations)             | Nothing, uses an in-memory SQLite database |
 | `YAFNET.Tests.HostIntegration`  | The forum inside of a web application that manages the accounts and sets up ASP.NET Core Identity itself (options, cookie, and the forum stores or its own) | Nothing, runs in-process with SQLite database files |
+| `YAFNET.Tests.UpgradeTests`      | The upgrade of the databases of old releases (2.2.4 and later) to the current version | Docker (SQL Server), for new snapshots also Windows with IIS Express and Chromium |
 | `YAFNET.Tests.UITests`           | End-to-end browser tests with [Playwright](https://playwright.dev/dotnet/), run against every database provider | Docker, Chromium for Playwright |
 | `YAFNET.Tests.MiddlewareTests`   | HTTP level tests (security headers, banned IPs, sitemap)                           | An installed forum database              |
 | `YAFNET.Tests.LighthouseTests`   | [Lighthouse](https://developer.chrome.com/docs/lighthouse) audits of the forum pages | An installed forum database            |
@@ -42,6 +43,33 @@ dotnet test Tests/YAFNET.Tests.HostIntegration/YAFNET.Tests.HostIntegration.cspr
 The tests start a web application with the forum pages on the ASP.NET Core test server, install the forum into a temporary SQLite database and request pages as guest, user and admin. The application manages the accounts (`HostManagesAccounts`) and sets up identity itself (`useHostIdentity`) in two ways: for the identity models of the forum, with the accounts in the forum stores; and for its own user and role types in an EF Core database of its own, with adapter stores for the forum. A third fixture leaves identity to the forum. The fixtures with an application pipeline of its own (`UseYafCoreForArea`) check that the forum middlewares only run for the forum requests.
 
 The project is part of `YAF.NET-SqlServer.slnx`, so the CI build runs it. It uses the pages of that forum application with the SQLite data provider. Building that application runs `node build.js`, so run `npm install` in `YetAnotherForum.NET` first.
+
+## Upgrade tests
+
+```bash
+dotnet test Tests/YAFNET.Tests.UpgradeTests/YAFNET.Tests.UpgradeTests.csproj
+```
+
+Each test restores the database of an old release (a snapshot in `Tests/YAFNET.Tests.UpgradeTests/Snapshots`), starts the current forum on the ASP.NET Core test server with that database and lets the first request upgrade it, like a real update. Then it checks:
+
+- the database version is the one of the application, the upgrade and the pages write no errors into the event log
+- the data of the old release is still there (users, the topic and its posts)
+- the admin and the user of the old release sign in with their old passwords (the login page), the user replies to the old topic, the admin posts a new topic, a guest registers
+- the differences between the models and the upgraded database (the ones a new install does not have) are the approved ones in `<snapshot>.schema.txt`. A change of the migrations that changes them fails the test, the new list is written to `<snapshot>.schema.received.txt`. If the change is expected, run the tests with `UPDATE_SCHEMA_BASELINE=1` and commit the new `.schema.txt`
+
+The releases are listed in `Infrastructure/ForumRelease.cs`: the oldest supported release (2.2.4.x) and the last release of each database version. Before 3.0 the forum only runs on SQL Server. The SQL Server databases are restored into the container `yaf-upgrade-mssql` (port `8012`), the tests start it if it does not run and leave it running for the next run. The SQLite snapshots need nothing. The tests run one after the other (the OrmLite dialect, the cache and the background tasks of the forum are kept by the process).
+
+### New snapshots
+
+The snapshots are made once by the `SnapshotGenerator`, it is only run on demand:
+
+```bash
+dotnet test Tests/YAFNET.Tests.UpgradeTests/YAFNET.Tests.UpgradeTests.csproj --filter "FullyQualifiedName~SnapshotGenerator"
+```
+
+For each release and database type it downloads the install package from the GitHub release (kept in `%LOCALAPPDATA%\YAFNET.UpgradeTests\releases`), runs the old forum (.NET Framework) in IIS Express on port `8090`, installs it with the install wizard in Chromium (Playwright), signs in as the admin, registers a user, posts a topic, replies to it as the user, and writes the database into the Snapshots folder (a compressed SQL Server backup, a gzipped SQLite file). It needs Windows with IIS Express. Add `&Name~3.2.19` to the filter for one release, set `HEADED=1` to watch the browser. When a step fails, the screenshot of the page is in `%LOCALAPPDATA%\YAFNET.UpgradeTests`.
+
+To test another release, add it to `ForumRelease.All` (the tag and the install package of each database type), run the generator for it and the tests with `UPDATE_SCHEMA_BASELINE=1`.
 
 ## UI tests
 

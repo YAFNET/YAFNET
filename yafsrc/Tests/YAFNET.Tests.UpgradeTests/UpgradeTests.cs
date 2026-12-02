@@ -1,0 +1,300 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * http://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+namespace YAF.Tests.UpgradeTests;
+
+using System.Text.RegularExpressions;
+
+using YAF.Tests.HostIntegration.TestInfrastructure;
+using YAF.Tests.UpgradeTests.Infrastructure;
+
+/// <summary>
+/// Upgrades the database of an old release (a snapshot made by the <see cref="Generator.SnapshotGenerator"/>)
+/// with the current version, and compares it with a new install of the current version.
+/// The tests run one after the other: the database dialect of OrmLite is static.
+/// </summary>
+[TestFixture]
+[NonParallelizable]
+[Category("Upgrade")]
+public partial class UpgradeTests
+{
+    /// <summary>
+    /// The state of a new install of the current version, for each database type.
+    /// </summary>
+    private readonly static Dictionary<DatabaseType, ForumState> NewInstalls = [];
+
+    [TestCaseSource(typeof(ForumRelease), nameof(ForumRelease.TestCases))]
+    public async Task UpgradeAsync(string version, DatabaseType databaseType)
+    {
+        var release = ForumRelease.Get(version);
+
+        var newInstall = await GetNewInstallAsync(databaseType);
+
+        await using var database = await TestDatabase.RestoreAsync(release, databaseType);
+
+        var eventLogBefore = Convert.ToInt32(
+            await database.ScalarAsync("select coalesce(max(EventLogID), 0) from yaf_EventLog"));
+
+        await using var host = await UpgradeHost.StartAsync(database);
+
+        using (var browser = host.CreateBrowser())
+        {
+            // the first request upgrades the database
+            using var response = await browser.GetAsync("/");
+
+            var body = await response.Content.ReadAsStringAsync();
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body.Length > 3000 ? body[..3000] : body);
+            body.Should().Contain(SeedData.ForumName);
+        }
+
+        var state = await host.GetStateAsync(eventLogBefore);
+
+        state.Errors.Should().BeEmpty("the upgrade writes no errors into the event log");
+        state.DbVersion.Should().Be(state.AppVersion);
+        state.Boards.Should().Contain(SeedData.ForumName);
+        state.Users.Should().Contain([SeedData.AdminName, SeedData.UserName]);
+        state.Topics.Should().Contain(SeedData.TopicSubject);
+        state.Messages.Should().Contain([SeedData.TopicMessage, SeedData.ReplyMessage]);
+
+        // the forum works with the upgraded database
+        await AdminSignsInAndPostsAsync(host, database, state.Forums[0]);
+        await UserRepliesToOldTopicAsync(host, database, state.Forums[0]);
+        await GuestRegistersAsync(host);
+
+        (await host.GetStateAsync(eventLogBefore)).Errors.Should().BeEmpty("the pages write no errors into the event log");
+
+        await CompareSchemaAsync(release, databaseType, state, newInstall);
+    }
+
+    /// <summary>
+    /// The admin of the old version signs in with the old password (the login page), posts a topic and a reply.
+    /// </summary>
+    private async static Task AdminSignsInAndPostsAsync(UpgradeHost host, TestDatabase database, int forumId)
+    {
+        using var admin = host.CreateBrowser();
+
+        var (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            "/Account/Login",
+            values: new Dictionary<string, string>
+            {
+                ["Input.UserName"] = SeedData.AdminName,
+                ["Input.Password"] = SeedData.Password
+            });
+
+        OkPage(response, body);
+
+        (await UpgradeHost.WhoAmIAsync(admin)).Should().Be(
+            SeedData.AdminName,
+            $"the admin of the old version signs in with the old password: {HtmlForms.PageMessages(body)}");
+
+        const string Subject = "Topic after the upgrade";
+
+        (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            $"/PostTopic/{forumId}",
+            "PostReply",
+            new Dictionary<string, string>
+            {
+                ["Input.TopicSubject"] = Subject,
+                ["Input.Editor"] = "A [i]new[/i] topic in the upgraded forum."
+            });
+
+        OkPage(response, body);
+
+        var topicId = Convert.ToInt32(await database.ScalarAsync($"select max(TopicID) from yaf_Topic where Topic = '{Subject}'"));
+
+        topicId.Should().BeGreaterThan(0, $"the topic is posted: {HtmlForms.PageMessages(body)}");
+
+        (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            $"/PostMessage?t={topicId}&f={forumId}",
+            "PostReply",
+            new Dictionary<string, string> { ["Input.Editor"] = "A reply in the upgraded forum." });
+
+        OkPage(response, body);
+
+        Convert.ToInt32(await database.ScalarAsync($"select count(*) from yaf_Message where TopicID = {topicId}"))
+            .Should().Be(2, $"the reply is posted: {HtmlForms.PageMessages(body)}");
+    }
+
+    /// <summary>
+    /// The user of the old version signs in with the old password, opens the old topic and replies to it.
+    /// </summary>
+    private async static Task UserRepliesToOldTopicAsync(UpgradeHost host, TestDatabase database, int forumId)
+    {
+        using var user = host.CreateBrowser();
+
+        var (response, body) = await HtmlForms.SubmitAsync(
+            user,
+            "/Account/Login",
+            values: new Dictionary<string, string>
+            {
+                ["Input.UserName"] = SeedData.UserName,
+                ["Input.Password"] = SeedData.Password
+            });
+
+        OkPage(response, body);
+
+        (await UpgradeHost.WhoAmIAsync(user)).Should().Be(
+            SeedData.UserName,
+            $"the user of the old version signs in with the old password: {HtmlForms.PageMessages(body)}");
+
+        var topicId = Convert.ToInt32(
+            await database.ScalarAsync($"select max(TopicID) from yaf_Topic where Topic = '{SeedData.TopicSubject}'"));
+
+        (response, body) = await HtmlForms.GetAsync(user, $"/topic/{topicId}/old-topic");
+
+        OkPage(response, body);
+
+        body.Should().Contain("first message").And.Contain(SeedData.ReplyMessage, "the old posts are shown");
+
+        for (var attempt = 0; ; attempt++)
+        {
+            (response, body) = await HtmlForms.SubmitAsync(
+                user,
+                $"/PostMessage?t={topicId}&f={forumId}",
+                "PostReply",
+                new Dictionary<string, string> { ["Input.Editor"] = "A reply to the old topic after the upgrade." });
+
+            OkPage(response, body);
+
+            // a snapshot that was just made: the reply of the user in the old version is only seconds old
+            var wait = FloodDelayRegex().Match(HtmlForms.PageMessages(body));
+
+            if (!wait.Success || attempt > 0)
+            {
+                break;
+            }
+
+            await Task.Delay(TimeSpan.FromSeconds(int.Parse(wait.Groups[1].Value) + 1));
+        }
+
+        Convert.ToInt32(await database.ScalarAsync($"select count(*) from yaf_Message where TopicID = {topicId}"))
+            .Should().Be(3, $"the reply is posted: {HtmlForms.PageMessages(body)}");
+    }
+
+    /// <summary>
+    /// A guest registers a new account (new rows in the user tables of the upgraded database).
+    /// </summary>
+    private async static Task GuestRegistersAsync(UpgradeHost host)
+    {
+        using var guest = host.CreateBrowser();
+
+        var (response, body) = await HtmlForms.SubmitAsync(
+            guest,
+            "/Account/Register",
+            values: new Dictionary<string, string>
+            {
+                ["Input.UserName"] = "NewAfterUpgrade",
+                ["Input.DisplayName"] = "NewAfterUpgrade",
+                ["Input.Email"] = "newafterupgrade@example.com",
+                ["Input.Password"] = SeedData.Password,
+                ["Input.ConfirmPassword"] = SeedData.Password
+            });
+
+        OkPage(response, body);
+
+        (await host.GetStateAsync(int.MaxValue)).Users.Should().Contain(
+            "NewAfterUpgrade",
+            $"the guest registers: {HtmlForms.PageMessages(body)}");
+    }
+
+    /// <summary>
+    /// Compares the differences between the models and the upgraded database (that a new install does not have)
+    /// with the approved list of the snapshot: a change of the migrations that changes them fails the test.
+    /// Set UPDATE_SCHEMA_BASELINE=1 to write the list again.
+    /// </summary>
+    private async static Task CompareSchemaAsync(
+        ForumRelease release,
+        DatabaseType databaseType,
+        ForumState upgraded,
+        ForumState newInstall)
+    {
+        var lines = new List<string> { "# Only in the upgraded database (differences to the models)" };
+
+        lines.AddRange(upgraded.SchemaChanges.Except(newInstall.SchemaChanges).Order());
+        lines.Add("# Only in a new install (differences to the models)");
+        lines.AddRange(newInstall.SchemaChanges.Except(upgraded.SchemaChanges).Order());
+
+        var actual = string.Join(Environment.NewLine, lines) + Environment.NewLine;
+
+        var baseline = Path.Combine(SnapshotStore.Folder, $"{release.SnapshotName(databaseType)}.schema.txt");
+        var received = Path.ChangeExtension(baseline, ".received.txt");
+
+        TestContext.Out.WriteLine(actual);
+
+        if (Environment.GetEnvironmentVariable("UPDATE_SCHEMA_BASELINE") == "1")
+        {
+            await File.WriteAllTextAsync(baseline, actual);
+        }
+
+        var expected = File.Exists(baseline) ? await File.ReadAllTextAsync(baseline) : string.Empty;
+
+        if (expected.ReplaceLineEndings() == actual.ReplaceLineEndings())
+        {
+            File.Delete(received);
+            return;
+        }
+
+        await File.WriteAllTextAsync(received, actual);
+
+        Assert.Fail(
+            $"The schema differences of the upgraded database changed, compare {received} with {baseline}. "
+            + "If the change is expected, run the test with UPDATE_SCHEMA_BASELINE=1.");
+    }
+
+    [GeneratedRegex(@"post in the next (\d+) seconds")]
+    private static partial Regex FloodDelayRegex();
+
+    private static void OkPage(HttpResponseMessage response, string body)
+    {
+        response.StatusCode.Should().Be(
+            HttpStatusCode.OK,
+            $"{response.RequestMessage?.RequestUri}: {(body.Length > 3000 ? body[..3000] : body)}");
+    }
+
+    private async static Task<ForumState> GetNewInstallAsync(DatabaseType databaseType)
+    {
+        if (NewInstalls.TryGetValue(databaseType, out var state))
+        {
+            return state;
+        }
+
+        await using var database = await TestDatabase.CreateEmptyAsync(databaseType);
+        await using var host = await UpgradeHost.StartAsync(database);
+
+        await host.InstallAsync();
+
+        state = await host.GetStateAsync(0);
+
+        TestContext.Out.WriteLine(
+            $"Schema differences of a new install ({databaseType}): {string.Join(", ", state.SchemaChanges)}");
+
+        NewInstalls[databaseType] = state;
+
+        return state;
+    }
+}

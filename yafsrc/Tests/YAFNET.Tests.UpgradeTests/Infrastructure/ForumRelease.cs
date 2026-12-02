@@ -1,0 +1,92 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * http://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+namespace YAF.Tests.UpgradeTests.Infrastructure;
+
+/// <summary>
+/// The database types of the forum.
+/// </summary>
+public enum DatabaseType
+{
+    /// <summary>
+    /// Microsoft SQL Server, the only database before YAF.NET 3.0.
+    /// </summary>
+    SqlServer,
+
+    /// <summary>
+    /// SQLite (System.Data.SQLite).
+    /// </summary>
+    Sqlite
+}
+
+/// <summary>
+/// A released version of the forum that can be installed and upgraded to the current version.
+/// </summary>
+/// <param name="Version">The version, as it is written in the snapshot names.</param>
+/// <param name="Tag">The tag of the GitHub release.</param>
+/// <param name="Assets">The install package of the release for each database type.</param>
+public record ForumRelease(string Version, string Tag, IReadOnlyDictionary<DatabaseType, string> Assets)
+{
+    /// <summary>
+    /// The releases the upgrade is tested from: the oldest supported release (2.2.4.x) and the last release of
+    /// each database version. Before 3.0 the forum only runs on SQL Server.
+    /// </summary>
+    public static IReadOnlyList<ForumRelease> All { get; } =
+    [
+        new("2.2.4.15", "v2.2.4.15", new Dictionary<DatabaseType, string>
+        {
+            [DatabaseType.SqlServer] = "YAF-v2.2.4.15-Install.zip"
+        }),
+        new("2.3.1.16", "v2.31.16", new Dictionary<DatabaseType, string>
+        {
+            [DatabaseType.SqlServer] = "YAF-v2.3.1.16-Install.zip"
+        }),
+        new("3.2.19", "v3.2.19", new Dictionary<DatabaseType, string>
+        {
+            [DatabaseType.SqlServer] = "YAF.SqlServer-v3.2.19-Install.zip",
+            [DatabaseType.Sqlite] = "YAF.Sqlite-v3.2.19-Install.zip"
+        })
+    ];
+
+    /// <summary>
+    /// All combinations of release and database type, the test cases.
+    /// </summary>
+    public static IEnumerable<TestCaseData> TestCases =>
+        All.SelectMany(
+            release => release.Assets.Keys.Select(
+                database => new TestCaseData(release.Version, database).SetArgDisplayNames(release.Version, database.ToString())));
+
+    /// <summary>
+    /// Finds a release by its version.
+    /// </summary>
+    public static ForumRelease Get(string version) => All.Single(r => r.Version == version);
+
+    /// <summary>
+    /// The name of the snapshot of this release for a database type.
+    /// </summary>
+    public string SnapshotName(DatabaseType database) => $"{this.Version}-{database}";
+
+    /// <inheritdoc />
+    public override string ToString() => this.Version;
+}

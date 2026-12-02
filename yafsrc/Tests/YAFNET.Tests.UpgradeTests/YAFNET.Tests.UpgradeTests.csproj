@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>YAF.Tests.UpgradeTests</RootNamespace>
+    <AssemblyName>YAF.Tests.UpgradeTests</AssemblyName>
+    <!-- the coverage only instruments the forum assemblies -->
+    <RunSettingsFilePath>$(MSBuildProjectDirectory)\coverage.runsettings</RunSettingsFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the forum pages of the application, the tests switch the data provider -->
+    <ProjectReference Include="..\..\YetAnotherForum.NET\YAF-SqlServer.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the helpers of the host integration tests: sending the forms of the pages, the sent mails -->
+    <Compile Include="..\YAFNET.Tests.HostIntegration\TestInfrastructure\HtmlForms.cs" Link="Infrastructure\HtmlForms.cs" />
+    <Compile Include="..\YAFNET.Tests.HostIntegration\TestInfrastructure\RecordingMailService.cs" Link="Infrastructure\RecordingMailService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" Version="1.11.0" />
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageReference Include="coverlet.collector" Version="10.1.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.15" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <!-- drives the install wizard of the old releases (only the snapshot generator) -->
+    <PackageReference Include="Microsoft.Playwright" Version="1.65.1" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
+  </ItemGroup>
+</Project>

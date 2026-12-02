@@ -1,0 +1,2 @@
+# the schema differences of a failed run, compared with the approved *.schema.txt
+Snapshots/*.received.txt
