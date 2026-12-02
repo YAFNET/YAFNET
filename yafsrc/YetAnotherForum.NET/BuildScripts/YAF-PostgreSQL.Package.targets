@@ -19,7 +19,11 @@
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\ZstdSharp.dll" />
 	  
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Data.SQLite.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Text.Encodings.Web.dll" />
+
+	  <!-- Npgsql needs System.Text.Json and System.Text.Encodings.Web, the build does not copy them: Npgsql references
+	       System.Text.Json 8.0.0.0, the assembly of the package is 8.0.0.5 (the binding redirect is in the web.config) -->
+	  <Copy SourceFiles="$(MSBuildProjectDirectory)\..\YAF.Data\YAF.Data.PostgreSQL\bin\$(Configuration)\net481\System.Text.Json.dll;$(MSBuildProjectDirectory)\..\YAF.Data\YAF.Data.PostgreSQL\bin\$(Configuration)\net481\System.Text.Encodings.Web.dll"
+	        DestinationFolder="$(MSBuildProjectDirectory)\bin" />
 
       <RemoveDir Directories ="$(MSBuildProjectDirectory)\bin\bin\" ContinueOnError="True" />
   </Target>
