@@ -1,6 +1,9 @@
 YetAnotherForum.NET Changelog
 ====================
 
+# YetAnotherForum.NET v3.2.20
+* [FIXED] PostgreSQL: a new install did not start (server error "Could not load file or assembly System.Text.Json"): the package missed System.Text.Json and System.Text.Encodings.Web, which Npgsql needs, and the pages did not compile without the reference to netstandard; when you upgrade, take the binding redirect of System.Text.Json and the netstandard assembly of the compilation from recommended.web.config into your web.config
+
 # YetAnotherForum.NET v3.2.19
 * [NEW] BB code [img]: svg images are shown (the url must end with .svg), they were shown as bb code text
 * [CHANGES] Quotes redesigned: who wrote a quote is shown above the text instead of at the end (with a link to the quoted post), a bar on the side and alternating backgrounds instead of boxes in boxes with margins, so quotes in quotes stay readable on a phone; a quote in a quote in a quote is collapsed (click its title to show it); the quotes are blockquote elements (also better in feeds and e-mails)
