@@ -8,6 +8,7 @@ YetAnotherForum.NET Changelog
 * Signature editor (own signature and Admin > Edit user > Signature): Ctrl+Enter saves the signature, like it posts on the post pages
 
 ## 🐞 Bug fixes
+* Identity: the user store did not implement IUserLoginStore, so the UserManager and SignInManager of ASP.NET Core Identity could not use external logins: a host application with its own login (useHostIdentity, e.g. OpenID Connect single sign-on) failed with "Store does not implement IUserLoginStore<TUser>" (#1922)
 * Admin > Edit user > Profile: saving the profile deleted the values of the custom profile fields of the user (and a changed value was not saved), the fields were sent without their id
 * Admin > Import dialogs (banned e-mails, IPs, names, user agents, BB codes, replace words, spam words, users): Import without a chosen file failed with a server error and reloaded the page (users: the error was logged), now the dialog asks for a file
 * Delete post: after a user deleted the only post of a topic, the topic was opened again, which showed the "invalid" info page and logged the error "No posts were found for topic"; now the topics of the forum are shown

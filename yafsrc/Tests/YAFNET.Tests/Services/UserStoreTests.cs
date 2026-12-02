@@ -29,6 +29,8 @@ using System.Threading;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 
 using ServiceStack.OrmLite;
 
@@ -149,6 +151,43 @@ public class UserStoreTests
 
         (await this.store.GetLoginsAsync(user)).Should().BeEmpty();
         (await this.store.FindAsync(google)).Should().BeNull();
+    }
+
+    [Test]
+    [Description("The UserManager of ASP.NET Core Identity uses the external logins of the store (the SignInManager of a host application with an OpenID Connect login failed with 'Store does not implement IUserLoginStore')")]
+    public async Task Logins_Of_The_Identity_UserManager_Test()
+    {
+        var user = await this.CreateUserAsync("u1", "Alice");
+
+        using var userManager = new UserManager<AspNetUsers>(
+            this.store,
+            Options.Create(new IdentityOptions()),
+            null,
+            [],
+            [],
+            new UpperInvariantLookupNormalizer(),
+            new IdentityErrorDescriber(),
+            null,
+            NullLogger<UserManager<AspNetUsers>>.Instance);
+
+        userManager.SupportsUserLogin.Should().BeTrue();
+
+        var oidc = new UserLoginInfo("oidc", "sub-1", "Demo");
+
+        (await userManager.FindByLoginAsync("oidc", "sub-1")).Should().BeNull();
+        (await userManager.AddLoginAsync(user, oidc)).Succeeded.Should().BeTrue();
+
+        (await userManager.FindByLoginAsync("oidc", "sub-1")).Id.Should().Be("u1");
+        (await userManager.GetLoginsAsync(user)).Select(l => (l.LoginProvider, l.ProviderKey))
+            .Should().Equal(("oidc", "sub-1"));
+
+        // the same login can not be added twice
+        (await userManager.AddLoginAsync(user, oidc)).Succeeded.Should().BeFalse();
+
+        (await userManager.RemoveLoginAsync(user, "oidc", "sub-1")).Succeeded.Should().BeTrue();
+
+        (await userManager.GetLoginsAsync(user)).Should().BeEmpty();
+        (await userManager.FindByLoginAsync("oidc", "sub-1")).Should().BeNull();
     }
 
     [Test]

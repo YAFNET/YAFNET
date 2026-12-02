@@ -41,6 +41,7 @@ public class UserStore : IUserEmailStore<AspNetUsers>,
                          IUserPasswordStore<AspNetUsers>,
                          IUserSecurityStampStore<AspNetUsers>,
                          IUserRoleStore<AspNetUsers>,
+                         IUserLoginStore<AspNetUsers>,
                          IQueryableUserStore<AspNetUsers>,
                          IHaveServiceLocator
 {
@@ -144,6 +145,70 @@ public class UserStore : IUserEmailStore<AspNetUsers>,
         return this.GetRepository<AspNetUserLogins>().DeleteAsync(
             l => l.UserId == user.Id && l.ProviderKey == login.ProviderKey
                                      && l.LoginProvider == login.LoginProvider);
+    }
+
+    /// <summary>
+    /// Adds the external login to the user (for the UserManager and SignInManager of ASP.NET Core Identity,
+    /// e.g. a login with an OpenID Connect provider of a host application).
+    /// </summary>
+    /// <param name="user">The user.</param>
+    /// <param name="login">The login.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    public Task AddLoginAsync(AspNetUsers user, UserLoginInfo login, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        return this.AddLoginAsync(user, login);
+    }
+
+    /// <summary>
+    /// Removes the external login of the provider from the user.
+    /// </summary>
+    /// <param name="user">The user.</param>
+    /// <param name="loginProvider">The login provider.</param>
+    /// <param name="providerKey">The key of the user at the provider.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    public Task RemoveLoginAsync(
+        AspNetUsers user,
+        string loginProvider,
+        string providerKey,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        return this.RemoveLoginAsync(user, new UserLoginInfo(loginProvider, providerKey, null));
+    }
+
+    /// <summary>
+    /// Gets the external logins of the user.
+    /// </summary>
+    /// <param name="user">The user.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The logins of the user.</returns>
+    public Task<IList<UserLoginInfo>> GetLoginsAsync(AspNetUsers user, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        return this.GetLoginsAsync(user);
+    }
+
+    /// <summary>
+    /// Finds the user of the external login.
+    /// </summary>
+    /// <param name="loginProvider">The login provider.</param>
+    /// <param name="providerKey">The key of the user at the provider.</param>
+    /// <param name="cancellationToken">The cancellation token.</param>
+    /// <returns>The user, or null if no user has this login.</returns>
+    public Task<AspNetUsers> FindByLoginAsync(
+        string loginProvider,
+        string providerKey,
+        CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        return this.FindAsync(new UserLoginInfo(loginProvider, providerKey, null));
     }
 
     /// <summary>
