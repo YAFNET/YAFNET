@@ -55,69 +55,69 @@ CREATE TABLE [{databaseOwner}].[{objectQualifier}AspNetUsers](
 
 GO
 
--- Create missing profile columns first if not exist
+-- Create missing profile columns first if not exist (the profiles of the yaf.net provider, not in 1.x before 1.9.3)
 
-if not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Interests')
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') is not null and not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Interests')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Interests nvarchar(255)  Null
 end
 GO
 
-if not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Blog')
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') is not null and not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Blog')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Blog nvarchar(255)  Null
 end
 GO
 
-if not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Occupation')
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') is not null and not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Occupation')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Occupation nvarchar(255)  Null
 end
 GO
 
-if not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='RealName')
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') is not null and not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='RealName')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add RealName nvarchar(255)  Null
 end
 GO
 
-if not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Location')
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') is not null and not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Location')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add [Location] nvarchar(255)  Null
 end
 GO
 
-if not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Homepage')
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') is not null and not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Homepage')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Homepage nvarchar(255)  Null
 end
 GO
 
-if not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Gender')
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') is not null and not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Gender')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Gender int  Null
 end
 GO
 
-if not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Birthday')
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') is not null and not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Birthday')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Birthday datetime  Null
 end
 GO
 
-if not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Country')
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') is not null and not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Country')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Country nvarchar(255) Null
 end
 GO
 
-if not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Region')
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') is not null and not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='Region')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add Region nvarchar(255) Null
 end
 GO
 
-if not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='City')
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') is not null and not exists (select 1 from sys.columns where object_id=object_id('[{databaseOwner}].[{objectQualifier}prov_Profile]') and name='City')
 begin
     alter table [{databaseOwner}].[{objectQualifier}prov_Profile] add City nvarchar(255) Null
 end
@@ -195,6 +195,8 @@ GO
 
 
  -- Migrate users yaf.net provider
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Membership]') is not null
+begin
   INSERT INTO [{databaseOwner}].[{objectQualifier}AspNetUsers] (
        ApplicationId,
        Id,
@@ -279,6 +281,8 @@ GO
       LEFT OUTER JOIN [{databaseOwner}].[{objectQualifier}AspNetUsers] ON [{databaseOwner}].[{objectQualifier}prov_Membership].UserId = [{databaseOwner}].[{objectQualifier}AspNetUsers].Id
       LEFT OUTER JOIN [{databaseOwner}].[{objectQualifier}prov_Profile] p ON (p.UserID = [{databaseOwner}].[{objectQualifier}prov_Membership].UserId)
   WHERE [{databaseOwner}].[{objectQualifier}AspNetUsers].Id IS NULL
+end
+GO
 
 
 -- Create AspNetRoles Table
@@ -367,9 +371,12 @@ FROM [{databaseOwner}].[aspnet_Roles]
 end
 GO
 
+if object_id('[{databaseOwner}].[{objectQualifier}prov_Role]') is not null
+begin
 INSERT INTO [{databaseOwner}].[{objectQualifier}AspNetRoles](Id,Name)
 SELECT RoleId,RoleName
 FROM [{databaseOwner}].[{objectQualifier}prov_Role]
+end
 GO
 
 -- Create AspNetUserRoles Table
@@ -395,16 +402,20 @@ begin
 end
 GO
 
+if object_id('[{databaseOwner}].[{objectQualifier}prov_RoleMembership]') is not null
+begin
 INSERT INTO [{databaseOwner}].[{objectQualifier}AspNetUserRoles](UserId,RoleId)
 SELECT UserId,RoleId
 FROM [{databaseOwner}].[{objectQualifier}prov_RoleMembership]
+end
 GO
 
 
 declare @ApplicationID uniqueidentifier;
 
 
-set @ApplicationID = (select top 1 ApplicationId from [{databaseOwner}].[{objectQualifier}AspNetUsers])
+-- the application of the imported users, a new one if there are none (1.x before the membership provider)
+set @ApplicationID = coalesce((select top 1 ApplicationId from [{databaseOwner}].[{objectQualifier}AspNetUsers]), newid())
 
 -- Import Application Id
 insert into [{databaseOwner}].[{objectQualifier}Registry](Name,Value) values('applicationid',@ApplicationID)

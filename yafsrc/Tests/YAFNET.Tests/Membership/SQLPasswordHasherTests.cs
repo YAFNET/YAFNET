@@ -144,6 +144,18 @@ public class SQLPasswordHasherTests
     }
 
     [Test]
+    [Description("The passwords of YAF.NET 1.x before the membership provider (MD5 of the password, hex, no salt) can log in")]
+    public void Yaf1_Md5_Hash_Test()
+    {
+        // the hash 1.9.1 saved for "Upgrade-Pass-1234"
+        const string Stored = "4A44E1B148F43BDBB7213940D6A91A59";
+
+        this.Verify($"{Stored}|1|", "Upgrade-Pass-1234").Should().Be(PasswordVerificationResult.SuccessRehashNeeded);
+        this.Verify($"{Stored.ToLowerInvariant()}|1|", "Upgrade-Pass-1234").Should().Be(PasswordVerificationResult.SuccessRehashNeeded);
+        this.Verify($"{Stored}|1|", "upgrade-pass-1234").Should().Be(PasswordVerificationResult.Failed);
+    }
+
+    [Test]
     [Description("Hex hashes are compared ignoring the case of the hex digits")]
     public void Hex_Hash_Test()
     {

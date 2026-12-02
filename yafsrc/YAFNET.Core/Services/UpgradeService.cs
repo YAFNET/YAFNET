@@ -111,6 +111,13 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
                 this.Get<IHttpContextAccessor>().HttpContext?.Request.BaseUrl());
         }
 
+        // 1.x: the passwords of the users, Migration81 drops the column before Migration30 creates the identity users
+        var legacyPasswords = prevVersion < 30 && this.DbAccess.Execute(db => db.Connection.ColumnExists<User>("Password"))
+                                  ? this.DbAccess.Execute(
+                                      db => db.Connection.Dictionary<int, string>(
+                                          $"SELECT UserID, Password FROM {db.Connection.GetQuotedTableName<User>()}"))
+                                  : [];
+
         // the errors of the upgrade steps, logged when the database is upgraded (the event log and the board
         // settings of an old database can not be read or written before)
         var errors = new List<Exception>();
@@ -129,17 +136,6 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
             // update default points from 0 to 1
             await this.GetRepository<User>().UpdateOnlyAsync(() => new User { Points = 1 }, u => u.Points == 0);
-        }
-
-        if (prevVersion < 30)
-        {
-            await this.Get<Migration30>().MigrateDatabaseAsync(this.DbAccess);
-        }
-
-        if (prevVersion < 42)
-        {
-            // un-html encode all topic subject names...
-            this.GetRepository<Topic>().UnEncodeAllTopicsSubjects(HttpUtility.HtmlDecode);
         }
 
         if (prevVersion < 81)
@@ -175,6 +171,24 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         await this.MigratePre40Async(prevVersion);
 
         this.Migrate(prevVersion);
+
+        // 1.x: these steps use the models of the current version (the users and roles of ASP.NET Identity, the
+        // boards, the topics), so they run when the tables have all their columns
+        if (prevVersion < 30)
+        {
+            // the users of the forum tables (1.x before the membership provider) get an identity user
+            var migration30 = this.Get<Migration30>();
+
+            migration30.LegacyPasswords = legacyPasswords;
+
+            await migration30.MigrateDatabaseAsync(this.DbAccess);
+        }
+
+        if (prevVersion < 42)
+        {
+            // un-html encode all topic subject names...
+            this.GetRepository<Topic>().UnEncodeAllTopicsSubjects(HttpUtility.HtmlDecode);
+        }
 
         await this.AddOrUpdateExtensionsAsync();
 

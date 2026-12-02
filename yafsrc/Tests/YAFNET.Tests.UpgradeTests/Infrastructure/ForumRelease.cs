@@ -54,6 +54,15 @@ public record ForumRelease(string Version, string Tag, IReadOnlyDictionary<Datab
     /// </summary>
     public static IReadOnlyList<ForumRelease> All { get; } =
     [
+        // not on GitHub: the package has to be in the releases folder of the work folder (see the README),
+        // users of the YAF tables only (no membership provider), ASP.NET 2.0
+        new("1.9.1", null, new Dictionary<DatabaseType, string>
+        {
+            [DatabaseType.SqlServer] = "YAF-v1.9.1-FINAL-BIN.zip"
+        })
+        {
+            Clr = "v2.0"
+        },
         // not on GitHub: a forum installed and used by hand (the backup of SQL Server), its users have the
         // passwords of the old YAF membership provider
         new("1.9.6.1", null, new Dictionary<DatabaseType, string>())
@@ -95,6 +104,11 @@ public record ForumRelease(string Version, string Tag, IReadOnlyDictionary<Datab
         get => field ?? [.. this.Assets.Keys];
         init;
     }
+
+    /// <summary>
+    /// The .NET runtime of the old forum in IIS Express (ASP.NET 2.0 for 1.x).
+    /// </summary>
+    public string Clr { get; init; } = "v4.0";
 
     /// <summary>
     /// The data of the forum in the snapshots.

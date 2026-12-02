@@ -249,9 +249,11 @@ public partial class UpgradeTests
 
         OkPage(response, body);
 
-        (await host.GetStateAsync(int.MaxValue)).Users.Should().Contain(
+        var state = await host.GetStateAsync(0);
+
+        state.Users.Should().Contain(
             "NewAfterUpgrade",
-            $"the guest registers: {HtmlForms.PageMessages(body)}");
+            $"the guest registers: {HtmlForms.PageMessages(body)} {string.Join(" | ", state.Errors)}");
     }
 
     /// <summary>

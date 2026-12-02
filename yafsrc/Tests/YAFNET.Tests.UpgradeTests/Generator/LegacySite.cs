@@ -46,8 +46,11 @@ public sealed partial class LegacySite : IAsyncDisposable
 
     private Process process;
 
-    private LegacySite(string folder, int port)
+    private readonly string clr;
+
+    private LegacySite(string folder, int port, string clr)
     {
+        this.clr = clr;
         this.Folder = folder;
         this.BaseUrl = $"http://localhost:{port}/";
         this.Port = port;
@@ -92,7 +95,7 @@ public sealed partial class LegacySite : IAsyncDisposable
 
         Configure(folder, database, connectionString);
 
-        return new LegacySite(folder, port);
+        return new LegacySite(folder, port, release.Clr);
     }
 
     /// <summary>
@@ -106,7 +109,7 @@ public sealed partial class LegacySite : IAsyncDisposable
         }
 
         this.process = Process.Start(
-            new ProcessStartInfo(IisExpress, $"/path:\"{this.Folder}\" /port:{this.Port} /clr:v4.0 /systray:false")
+            new ProcessStartInfo(IisExpress, $"/path:\"{this.Folder}\" /port:{this.Port} /clr:{this.clr} /systray:false")
             {
                 UseShellExecute = false,
                 CreateNoWindow = true,
@@ -158,6 +161,11 @@ public sealed partial class LegacySite : IAsyncDisposable
             return file;
         }
 
+        if (release.Tag == null)
+        {
+            Assert.Ignore($"The package of {release.Version} is not on GitHub, copy it to {file}.");
+        }
+
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
 
         var url = $"https://github.com/YAFNET/YAFNET/releases/download/{release.Tag}/{asset}";
@@ -179,6 +187,17 @@ public sealed partial class LegacySite : IAsyncDisposable
     private static void Configure(string folder, DatabaseType database, string connectionString)
     {
         var webConfig = Path.Combine(folder, "web.config");
+        var yafnetConfig = Path.Combine(folder, "yafnet.config");
+
+        if (File.Exists(yafnetConfig))
+        {
+            // 1.x: the connection string is in yafnet.config, the web.config of the package is used
+            File.WriteAllText(
+                yafnetConfig,
+                ConnstrRegex().Replace(File.ReadAllText(yafnetConfig), $"<connstr>{connectionString}</connstr>"));
+
+            return;
+        }
 
         File.Copy(Path.Combine(folder, "recommended.web.config"), webConfig, true);
 
@@ -230,6 +249,9 @@ public sealed partial class LegacySite : IAsyncDisposable
             }
         }
     }
+
+    [GeneratedRegex("<connstr>.*?</connstr>", RegexOptions.Singleline)]
+    private static partial Regex ConnstrRegex();
 
     [GeneratedRegex("<connectionStrings>.*?</connectionStrings>", RegexOptions.Singleline)]
     private static partial Regex ConnectionStringsRegex();

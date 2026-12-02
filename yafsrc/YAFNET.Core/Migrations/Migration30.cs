@@ -73,6 +73,32 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
+    /// Drops the profile columns of the users of 1.x, copied to the profiles of the identity users: they are not
+    /// in the model (Gender does not allow NULL, a new user could not be saved).
+    /// </summary>
+    private static void DropLegacyProfileColumns(IDbAccess dbAccess)
+    {
+        dbAccess.Execute(
+            db =>
+            {
+                foreach (var column in new[] { "RealName", "Occupation", "Location", "HomePage", "Interests", "Weblog", "Gender" }
+                             .Where(column => db.Connection.ColumnExists<User>(column)))
+                {
+                    var constraint = db.Connection.GetConstraint<User>(column);
+
+                    if (constraint.IsSet())
+                    {
+                        db.Connection.DropConstraint<User>(constraint);
+                    }
+
+                    db.Connection.DropColumn<User>(column);
+                }
+
+                return true;
+            });
+    }
+
+    /// <summary>
     /// Migrate old Users to Identity.
     /// </summary>
     /// <param name="dbAccess">The database access.</param>
@@ -103,9 +129,11 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
                 });
         }
 
-        var boards = await this.GetRepository<Board>().GetAllAsync();
+        // only the ids: the board table of an old version does not have the columns of the model yet
+        var boardIds = dbAccess.Execute(
+            db => db.Connection.Column<int>(db.Connection.From<Board>().Select(board => board.ID)));
 
-        foreach (var boardId in boards.Select(board => board.ID))
+        foreach (var boardId in boardIds)
         {
             // Sync Roles
             await this.Get<IAspNetRolesHelper>().SyncRolesAsync(boardId);
@@ -115,6 +143,8 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
             // sync users...
             await this.MigrateUsersFromTableAsync(users);
         }
+
+        DropLegacyProfileColumns(dbAccess);
     }
 
     /// <summary>
@@ -175,6 +205,19 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
 
                         if (legacyUserProfile != null)
                         {
+                            // the password of 1.x (an MD5 hash without salt) is kept, it is verified like the other
+                            // legacy passwords ("hash|format|salt") and replaced at the first login
+                            if (this.LegacyPasswords.TryGetValue(row.ID, out var password)
+                                && password is { Length: 32 }
+                                && password.All(Uri.IsHexDigit))
+                            {
+                                aspNetUser.PasswordHash = $"{password}|1|";
+
+                                await this.GetRepository<AspNetUsers>().UpdateOnlyAsync(
+                                    () => new AspNetUsers { PasswordHash = aspNetUser.PasswordHash },
+                                    u => u.Id == aspNetUser.Id);
+                            }
+
                             if (legacyUserProfile.RealName.IsSet())
                             {
                                 aspNetUser.Profile_RealName = legacyUserProfile.RealName;
@@ -270,13 +313,20 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
     /// </summary>
     /// <value>The service locator.</value>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
+
+    /// <summary>
+    /// Gets or sets the passwords of the users of 1.x (the user id and the MD5 hash of the password), read before
+    /// the upgrade drops the column.
+    /// </summary>
+    public IReadOnlyDictionary<int, string> LegacyPasswords { get; set; } = new Dictionary<int, string>();
 }
 
 /// <summary>
 /// A class which represents the PageUser table.
 /// </summary>
 [Serializable]
-[Alias("PageUser")]
+// the profile columns of the users of 1.x (before the membership provider)
+[Alias("User")]
 public class LegacyUser : IEntity, IHaveBoardID, IHaveID
 {
     /// <summary>

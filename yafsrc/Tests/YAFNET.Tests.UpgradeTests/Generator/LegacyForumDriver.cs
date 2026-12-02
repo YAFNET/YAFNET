@@ -38,7 +38,11 @@ public sealed class LegacyForumDriver(IPage page, LegacySite site, ForumRelease 
     /// The buttons of the install wizard to the next step.
     /// </summary>
     private const string NavigationButtons =
-        "[id$='FinishButton']:visible, [id$='StartNextButton']:visible, [id$='StepNextButton']:visible";
+        "[id$='FinishButton']:visible, [id$='StartNextButton']:visible, [id$='StepNextButton']:visible, "
+        + "#next:enabled, #finish:enabled";
+
+    // (1.x: ForumLogin)
+    private const string LoginButtons = "[id$='LoginButton'], [id$='ForumLogin']";
 
     /// <summary>
     /// Runs the install wizard: fills the visible fields and clicks "Next" until the wizard is finished.
@@ -69,6 +73,7 @@ public sealed class LegacyForumDriver(IPage page, LegacySite site, ForumRelease 
             await this.FillIfVisibleAsync("txtCreatePassword2", LegacySite.ConfigPassword);
             await this.FillIfVisibleAsync("TheForumName", SeedData.ForumName);
             await this.FillIfVisibleAsync("ForumEmailAddress", "forum@example.com");
+            await this.FillIfVisibleAsync("SmptServerAddress", "localhost");
             await this.FillIfVisibleAsync("ForumBaseUrlMask", site.BaseUrl.TrimEnd('/'));
             await this.FillIfVisibleAsync("UserName", SeedData.AdminName);
             await this.FillIfVisibleAsync("AdminEmail", SeedData.AdminEmail);
@@ -77,10 +82,13 @@ public sealed class LegacyForumDriver(IPage page, LegacySite site, ForumRelease 
             await this.FillIfVisibleAsync("SecurityQuestion", "Upgrade question");
             await this.FillIfVisibleAsync("SecurityAnswer", "Upgrade answer");
 
+            // (1.x: the buttons of all steps are shown, the ones that can not be used are disabled)
             var next = await this.FirstVisibleAsync(
                 "[id$='FinishButton']",
                 "[id$='StartNextButton']",
-                "[id$='StepNextButton']");
+                "[id$='StepNextButton']",
+                "#finish:enabled",
+                "#next:enabled");
 
             if (next == null)
             {
@@ -101,7 +109,7 @@ public sealed class LegacyForumDriver(IPage page, LegacySite site, ForumRelease 
     /// </summary>
     public async Task SignInAsync(string name, string password)
     {
-        if (!await this.TryOpenAsync("[id$='LoginButton']", "g=Account_Login", "g=login"))
+        if (!await this.TryOpenAsync(LoginButtons, "g=Account_Login", "g=login"))
         {
             // 2.3: the login form is a dialog of the board page, opened by the link in the menu
             await this.OpenAsync("a:text-is('Login')", "g=forum");
@@ -112,12 +120,12 @@ public sealed class LegacyForumDriver(IPage page, LegacySite site, ForumRelease 
         await (await this.FirstVisibleAsync("input[id$='UserName']")).FillAsync(name);
         await (await this.FirstVisibleAsync("input[id$='Password']")).FillAsync(password);
 
-        await this.ClickAndWaitAsync("[id$='LoginButton']");
+        await this.ClickAndWaitAsync(LoginButtons);
 
         try
         {
             // (2.3: the dialog posts back in the background, then the page is loaded again)
-            await page.Locator("[id$='LoginButton']:visible").WaitForAsync(
+            await page.Locator("[id$='LoginButton']:visible, [id$='ForumLogin']:visible").WaitForAsync(
                 new LocatorWaitForOptions { State = WaitForSelectorState.Detached, Timeout = 30_000 });
         }
         catch (TimeoutException)
@@ -128,7 +136,7 @@ public sealed class LegacyForumDriver(IPage page, LegacySite site, ForumRelease 
         await this.ThrowOnErrorAsync();
 
         // the login page is shown again when the login failed
-        (await this.FirstVisibleAsync("[id$='LoginButton']"))
+        (await this.FirstVisibleAsync(LoginButtons))
             .Should().BeNull($"{name} signs in to the old forum: {await page.InnerTextAsync("body")}");
     }
 
@@ -158,7 +166,8 @@ public sealed class LegacyForumDriver(IPage page, LegacySite site, ForumRelease 
     {
         await this.OpenAsync("[id$='PostReply']", $"g=PostTopic&f={forumId}", $"g=postmessage&f={forumId}");
 
-        await page.Locator("input[id$='TopicSubjectTextBox']").First.FillAsync(subject);
+        // (1.x: Subject)
+        await page.Locator("input[id$='TopicSubjectTextBox'], input[id$='Subject']").First.FillAsync(subject);
         await this.SetEditorAsync(message);
 
         await this.ClickAndWaitAsync("[id$='PostReply']");

@@ -89,6 +89,12 @@ public class SQLPasswordHasher : PasswordHasher<AspNetUsers>
                 // passwords are case-sensitive
                 MembershipPasswordFormat.Clear => FixedTimeEquals(providedPassword, passwordHash, false),
 
+                // YAF.NET 1.x before the membership provider: the MD5 hash (hex) of the password, without salt
+                MembershipPasswordFormat.Hashed when salt.Length == 0 => FixedTimeEquals(
+                    Md5Hex(providedPassword),
+                    passwordHash,
+                    true),
+
                 // ASP.NET membership hashes (salt + password) and hashes of the old YAF provider (password + salt)
                 MembershipPasswordFormat.Hashed => FixedTimeEquals(Hash(providedPassword, salt, true), passwordHash, Config.LegacyMembershipHashHex)
                                                    || FixedTimeEquals(Hash(providedPassword, salt, false), passwordHash, Config.LegacyMembershipHashHex),
@@ -101,6 +107,13 @@ public class SQLPasswordHasher : PasswordHasher<AspNetUsers>
                    ? PasswordVerificationResult.SuccessRehashNeeded
                    : PasswordVerificationResult.Failed;
     }
+
+    /// <summary>
+    /// The MD5 hash (hex) of the password, the passwords of YAF.NET 1.x before the membership provider.
+    /// </summary>
+#pragma warning disable S4790 // only to verify the passwords of old versions, they are replaced at the login
+    private static string Md5Hex(string password) => Convert.ToHexString(MD5.HashData(Encoding.UTF8.GetBytes(password)));
+#pragma warning restore S4790
 
     /// <summary>
     /// Hashes the password like the legacy membership provider.
