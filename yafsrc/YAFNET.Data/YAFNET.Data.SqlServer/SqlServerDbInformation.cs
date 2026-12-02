@@ -36,11 +36,6 @@ namespace YAF.Data.SqlServer;
 public class SqlServerDbInformation : IDbInformation, IHaveServiceLocator
 {
     /// <summary>
-    /// The YAF Provider Upgrade script list
-    /// </summary>
-    private readonly static string[] IdentityUpgradeScriptList = ["upgrade.sql"];
-
-    /// <summary>
     /// Initializes a new instance of the <see cref="SqlServerDbInformation"/> class.
     /// </summary>
     public SqlServerDbInformation()
@@ -63,11 +58,6 @@ public class SqlServerDbInformation : IDbInformation, IHaveServiceLocator
     /// Gets or sets the DB Provider Name
     /// </summary>
     public string ProviderName { get; protected set; }
-
-    /// <summary>
-    /// Gets the YAF Provider Upgrade Script List.
-    /// </summary>
-    public IEnumerable<string> IdentityUpgradeScripts => IdentityUpgradeScriptList;
 
     /// <summary>
     /// Create Table Views

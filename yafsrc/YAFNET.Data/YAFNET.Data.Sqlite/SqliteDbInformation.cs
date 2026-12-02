@@ -35,11 +35,6 @@ namespace YAF.Data.Sqlite;
 public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
 {
     /// <summary>
-    /// The YAF Provider Upgrade script list
-    /// </summary>
-    private readonly static string[] IdentityUpgradeScriptList = [];
-
-    /// <summary>
     /// Initializes a new instance of the <see cref="SqliteDbInformation"/> class.
     /// </summary>
     public SqliteDbInformation()
@@ -138,11 +133,6 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
         // an in-memory database stays in its own mode ("memory")
         return string.Equals(command.ExecuteScalar()?.ToString(), "wal", StringComparison.OrdinalIgnoreCase);
     }
-
-    /// <summary>
-    /// Gets the YAF Provider Upgrade Script List.
-    /// </summary>
-    public IEnumerable<string> IdentityUpgradeScripts => IdentityUpgradeScriptList;
 
     /// <summary>
     /// Create Table Views

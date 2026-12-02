@@ -38,11 +38,6 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
 #pragma warning restore S101
 {
     /// <summary>
-    /// The YAF Provider Upgrade script list
-    /// </summary>
-    private readonly static string[] IdentityUpgradeScriptList = [];
-
-    /// <summary>
     /// Initializes a new instance of the <see cref="PostgreSQLDbInformation"/> class.
     /// </summary>
     public PostgreSQLDbInformation()
@@ -65,11 +60,6 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
     /// Gets or sets the DB Provider Name
     /// </summary>
     public string ProviderName { get; protected set; }
-
-    /// <summary>
-    /// Gets the YAF Provider Upgrade Script List.
-    /// </summary>
-    public IEnumerable<string> IdentityUpgradeScripts => IdentityUpgradeScriptList;
 
     /// <summary>
     /// Create Table Views

@@ -126,8 +126,8 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         {
             await this.Get<Migration80>().MigrateDatabaseAsync(this.DbAccess);
 
-            // Upgrade to ASPNET Identity
-            this.DbAccess.Information.IdentityUpgradeScripts.ForEach(this.ExecuteScript);
+            // Upgrade to ASP.NET Identity: the users and roles of the membership providers
+            await this.Get<MembershipMigration>().MigrateDatabaseAsync(this.DbAccess);
 
             this.MigrateAttachments(errors);
 
@@ -423,37 +423,6 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         var fullFile = Path.Combine(this.Get<BoardInfo>().WebRootPath, this.Get<BoardFolders>().Resources, file);
 
         return File.Exists(fullFile) ? File.OpenRead(fullFile) : null;
-    }
-
-    /// <summary>
-    /// The execute script.
-    /// </summary>
-    /// <param name="scriptFile">
-    /// The script file.
-    /// </param>
-    private void ExecuteScript(string scriptFile)
-    {
-        string script;
-
-        var fileName = Path.Combine(this.Get<BoardInfo>().WebRootPath, this.Get<BoardFolders>().Resources, scriptFile);
-
-        try
-        {
-            script = $"{File.ReadAllText(fileName)}\r\n";
-        }
-        catch (FileNotFoundException)
-        {
-            return;
-        }
-        catch (Exception x)
-        {
-            throw new IOException($"Failed to read {fileName}", x);
-        }
-
-        this.Get<IDbAccess>().SystemInitializeExecuteScripts(
-            CommandTextHelpers.GetCommandTextReplaced(script),
-            scriptFile,
-            Config.SqlCommandTimeout);
     }
 
     /// <summary>

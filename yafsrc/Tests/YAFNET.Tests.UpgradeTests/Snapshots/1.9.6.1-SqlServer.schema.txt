@@ -1,26 +1,5 @@
 # Only in the upgraded database (differences to the models)
 AlterColumn: Column yaf_Active.IP is VARCHAR(39) NOT NULL in the database, NVARCHAR(39) NOT NULL in Active
-AlterColumn: Column yaf_AspNetRoles.Id is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetRoles
-AlterColumn: Column yaf_AspNetRoles.Name is NVARCHAR(256) NOT NULL in the database, NVARCHAR(50) NOT NULL in AspNetRoles
-AlterColumn: Column yaf_AspNetUserClaims.UserId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserClaims
-AlterColumn: Column yaf_AspNetUserLogins.UserId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserLogins (can't be altered in this database)
-AlterColumn: Column yaf_AspNetUserRoles.RoleId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserRoles (can't be altered in this database)
-AlterColumn: Column yaf_AspNetUserRoles.UserId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserRoles (can't be altered in this database)
-AlterColumn: Column yaf_AspNetUsers.CreateDate is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.Email is NVARCHAR(256) NULL in the database, NVARCHAR(100) NOT NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.FailedPasswordAnswerAttemptWindowStart is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.FailedPasswordAttemptWindowStart is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.Id is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.LastActivityDate is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.LastLockoutDate is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.LastLoginDate is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.LastPasswordChangedDate is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.LoweredEmail is NVARCHAR(256) NULL in the database, NVARCHAR(4000) NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.LoweredUserName is NVARCHAR(256) NOT NULL in the database, NVARCHAR(4000) NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.MobileAlias is NVARCHAR(16) NULL in the database, NVARCHAR(4000) NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.MobilePIN is NVARCHAR(16) NULL in the database, NVARCHAR(4000) NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.Profile_Gender is INT NULL in the database, INT NOT NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.UserName is NVARCHAR(256) NOT NULL in the database, NVARCHAR(50) NOT NULL in AspNetUsers
 AlterColumn: Column yaf_Attachment.FileData is IMAGE(MAX) NULL in the database, VARBINARY(MAX) NULL in Attachment
 AlterColumn: Column yaf_CheckEmail.Email is NVARCHAR(255) NOT NULL in the database, NVARCHAR(255) NULL in CheckEmail
 AlterColumn: Column yaf_GroupMedal.SortOrder is TINYINT NOT NULL in the database, INT NOT NULL in GroupMedal
@@ -35,8 +14,6 @@ AlterColumn: Column yaf_User.ProviderUserKey is NVARCHAR(64) NULL in the databas
 AlterColumn: Column yaf_User.UserStyle is VARCHAR(510) NULL in the database, NVARCHAR(510) NULL in User
 AlterColumn: Column yaf_UserMedal.SortOrder is TINYINT NOT NULL in the database, INT NOT NULL in UserMedal
 AlterDefault: Default of yaf_ActiveAccess.IsGuestX is DEFAULT ((0)) in the database, DEFAULT ((1)) in ActiveAccess
-AlterDefault: Default of yaf_AspNetUsers.IsAnonymous is DEFAULT ((0)) in the database, no default in AspNetUsers
-AlterDefault: Default of yaf_AspNetUsers.MobileAlias is DEFAULT (NULL) in the database, no default in AspNetUsers
 AlterDefault: Default of yaf_EventLog.EventTime is DEFAULT (getutcdate()) in the database, no default in EventLog
 AlterDefault: Default of yaf_Poll.UserID is no default in the database, DEFAULT ((1)) in Poll
 AlterDefault: Default of yaf_Replace_Words.BoardId is no default in the database, DEFAULT ((1)) in ReplaceWords
@@ -46,8 +23,6 @@ AlterDefault: Default of yaf_User.Points is DEFAULT ((0)) in the database, DEFAU
 AlterForeignKey: Foreign key FK_yaf_PollVote_yaf_Poll of yaf_PollVote is (PollID) REFERENCES yaf_Poll (PollID) ON DELETE CASCADE in the database, (PollID) REFERENCES yaf_Poll (PollID) in PollVote
 AlterForeignKey: Foreign key FK_yaf_Registry_yaf_Board of yaf_Registry is (BoardID) REFERENCES yaf_Board (BoardID) ON DELETE CASCADE in the database, (BoardID) REFERENCES yaf_Board (BoardID) in Registry
 AlterForeignKey: Foreign key FK_yaf_Topic_yaf_Forum of yaf_Topic is (ForumID) REFERENCES yaf_Forum (ForumID) ON DELETE CASCADE in the database, (ForumID) REFERENCES yaf_Forum (ForumID) in Topic
-AlterPrimaryKey: Primary key of yaf_AspNetUserClaims is PRIMARY KEY (Id) in the database, PRIMARY KEY (UserId) in AspNetUserClaims
-AlterPrimaryKey: Primary key of yaf_AspNetUserLogins is PRIMARY KEY (LoginProvider, ProviderKey, UserId) in the database, PRIMARY KEY (UserId) in AspNetUserLogins
 CreateIndex: Index idx_buddy_fromuserid of yaf_Buddy isn't in the database
 CreateIndex: Index idx_buddy_touserid of yaf_Buddy isn't in the database
 CreateIndex: Index idx_category_boardid of yaf_Category isn't in the database
@@ -77,10 +52,6 @@ CreateIndex: Index idx_user_displayname of yaf_User isn't in the database
 CreateIndex: Index idx_user_joined of yaf_User isn't in the database
 CreateIndex: Index idx_user_name of yaf_User isn't in the database
 CreateIndex: Index idx_user_userstyle of yaf_User isn't in the database
-DropColumn: Column yaf_AspNetUserClaims.Id isn't in AspNetUserClaims: INT NOT NULL
-DropColumn: Column yaf_AspNetUsers.LegacyPasswordHash isn't in AspNetUsers: NVARCHAR(MAX) NULL
-DropColumn: Column yaf_AspNetUsers.PasswordAnswer isn't in AspNetUsers: NVARCHAR(128) NULL
-DropColumn: Column yaf_AspNetUsers.PasswordQuestion isn't in AspNetUsers: NVARCHAR(256) NULL
 DropColumn: Column yaf_Forum.IsHidden isn't in Forum: BIT NULL
 DropColumn: Column yaf_Forum.IsLocked isn't in Forum: BIT NULL
 DropColumn: Column yaf_Forum.IsModerated isn't in Forum: BIT NULL
@@ -151,4 +122,3 @@ IndexNotInModel: Index IX_yaf_User_ProviderUserKey of yaf_User isn't in User: (P
 IndexNotInModel: Index IX_yaf_UserAlbumImage_AlbumID of yaf_UserAlbumImage isn't in UserAlbumImage: (AlbumID). It's kept, add [Index(Name = "IX_yaf_UserAlbumImage_AlbumID")] to UserAlbumImage.AlbumID so the model has it
 IndexNotInModel: Index IX_yaf_UserGroup_UserID of yaf_UserGroup isn't in UserGroup: (UserID). It's kept, add [Index(Name = "IX_yaf_UserGroup_UserID")] to UserGroup.UserID so the model has it
 # Only in a new install (differences to the models)
-AlterPrimaryKey: Primary key of yaf_AspNetUserLogins is PRIMARY KEY (UserId, LoginProvider, ProviderKey) in the database, PRIMARY KEY (UserId) in AspNetUserLogins

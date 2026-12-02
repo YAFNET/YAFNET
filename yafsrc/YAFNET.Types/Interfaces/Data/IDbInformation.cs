@@ -49,11 +49,6 @@ public interface IDbInformation
     string ProviderName { get; }
 
     /// <summary>
-    ///     Gets the YAF Provider Upgrade script list
-    /// </summary>
-    IEnumerable<string> IdentityUpgradeScripts { get; }
-
-    /// <summary>
     /// Create Table Views
     /// </summary>
     /// <param name="dbAccess">
