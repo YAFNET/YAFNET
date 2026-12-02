@@ -617,7 +617,12 @@ public static class OrmLiteSchemaModifyApi
             var provider = dbConn.GetDialectProvider();
             var modelDef = ModelDefinition<T>.Definition;
 
-            var command = provider.GetDropIndexConstraint(modelDef, name);
+            // only SQL Server has the statement for an index of a model, the other databases drop the index by name
+            var command = provider.GetDropIndexConstraint(modelDef, name)
+                          ?? (name.IsNullOrEmpty()
+                                  ? throw new NotSupportedException(
+                                      $"{provider.GetType().Name} needs the name of the index to drop.")
+                                  : provider.ToDropIndexStatement<T>(name));
 
             dbConn.ExecuteSql(command);
         }
