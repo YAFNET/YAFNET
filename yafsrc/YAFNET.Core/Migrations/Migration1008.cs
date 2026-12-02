@@ -139,6 +139,7 @@ public class Migration1008 : MigrationBase
 
         this.AddUnique(checkEmail, $"UC_{checkEmail}_Hash", "Hash", false);
         this.AddUnique(forums, $"UC_{forums}_CategoryID_Name", "CategoryID, Name", false);
+        this.AddUnique(groups, $"UC_{groups}_BoardID_Name", "BoardID, Name", false);
 
         // 1.x: the read tracking, the active users, the medals, the edit history, the reports and the reputation
         // votes had no primary keys (the read tracking and the votes had unique constraints instead), and no
