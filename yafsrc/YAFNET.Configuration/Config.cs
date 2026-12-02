@@ -68,12 +68,12 @@ public static class Config
     /// <summary>
     /// Gets or sets the legacy membership hash algorithm type.
     /// </summary>
-    public static HashAlgorithmType LegacyMembershipHashAlgorithmType { get; set; }
+    public static HashAlgorithmType LegacyMembershipHashAlgorithmType { get; set; } = HashAlgorithmType.SHA1;
 
     /// <summary>
     /// Gets or sets the legacy membership hash case.
     /// </summary>
-    public static HashCaseType LegacyMembershipHashCase { get; set; }
+    public static HashCaseType LegacyMembershipHashCase { get; set; } = HashCaseType.None;
 
     /// <summary>
     /// Gets or sets a value indicating whether legacy membership hash hex.

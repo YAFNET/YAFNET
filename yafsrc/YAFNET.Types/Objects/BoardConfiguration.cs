@@ -149,9 +149,9 @@ public class BoardConfiguration
     /// NOTE: Legacy ASP.NET Membership Migration. This can be skipped on a New Install, only relevant if you upgrade from pre 3x
     /// More info here: https://github.com/YAFNET/YAFNET/wiki/Upgrade-an-Existing-YAF.NET-Installation
     /// 
-    /// ** Defaults to: Empty  **
+    /// ** Defaults to: SHA1 (the hashes of YAF.NET 2.x, the ASP.NET membership provider)  **
     /// </summary>
-    public HashAlgorithmType LegacyMembershipHashAlgorithmType { get; set; }
+    public HashAlgorithmType LegacyMembershipHashAlgorithmType { get; set; } = HashAlgorithmType.SHA1;
 
     /// <summary>
     /// Gets or sets the legacy membership hash case.
@@ -159,9 +159,9 @@ public class BoardConfiguration
     /// NOTE: Legacy ASP.NET Membership Migration. This can be skipped on a New Install, only relevant if you upgrade from pre 3x
     /// More info here: https://github.com/YAFNET/YAFNET/wiki/Upgrade-an-Existing-YAF.NET-Installation
     /// 
-    /// ** Defaults to: Empty  **
+    /// ** Defaults to: None (the hashes of YAF.NET 2.x are Base64)  **
     /// </summary>
-    public HashCaseType LegacyMembershipHashCase { get; set; }
+    public HashCaseType LegacyMembershipHashCase { get; set; } = HashCaseType.None;
 
     /// <summary>
     /// Gets or sets a value indicating whether legacy membership hash hex.
@@ -169,7 +169,7 @@ public class BoardConfiguration
     /// NOTE: Legacy ASP.NET Membership Migration. This can be skipped on a New Install, only relevant if you upgrade from pre 3x
     /// More info here: https://github.com/YAFNET/YAFNET/wiki/Upgrade-an-Existing-YAF.NET-Installation
     /// 
-    /// ** Defaults to: Empty  **
+    /// ** Defaults to: false (the hashes of YAF.NET 2.x are Base64)  **
     /// </summary>
     public bool LegacyMembershipHashHex { get; set; }
 

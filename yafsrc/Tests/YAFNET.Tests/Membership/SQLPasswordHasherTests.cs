@@ -34,6 +34,7 @@ using YAF.Core.Helpers;
 using YAF.Core.Membership;
 using YAF.Types.Constants;
 using YAF.Types.Models.Identity;
+using YAF.Types.Objects;
 
 /// <summary>
 /// <see cref="SQLPasswordHasher"/>: current identity hashes and the passwords migrated from the
@@ -114,6 +115,22 @@ public class SQLPasswordHasherTests
 
         this.Verify($"{stored}|1|{Salt}", "Secret1!").Should().Be(PasswordVerificationResult.SuccessRehashNeeded);
         this.Verify($"{stored}|1|{Salt}", "wrong").Should().Be(PasswordVerificationResult.Failed);
+    }
+
+    [Test]
+    [Description("Without settings (appsettings.json) the passwords of YAF.NET 2.x (ASP.NET membership) can log in")]
+    public void Default_Settings_Verify_AspNet_Membership_Hash_Test()
+    {
+        var defaults = new BoardConfiguration();
+
+        Config.LegacyMembershipHashAlgorithmType = defaults.LegacyMembershipHashAlgorithmType;
+        Config.LegacyMembershipHashCase = defaults.LegacyMembershipHashCase;
+        Config.LegacyMembershipHashHex = defaults.LegacyMembershipHashHex;
+
+        var stored = Convert.ToBase64String(
+            SHA1.HashData([.. Convert.FromBase64String(Salt), .. Encoding.Unicode.GetBytes("Secret1!")]));
+
+        this.Verify($"{stored}|1|{Salt}", "Secret1!").Should().Be(PasswordVerificationResult.SuccessRehashNeeded);
     }
 
     [Test]

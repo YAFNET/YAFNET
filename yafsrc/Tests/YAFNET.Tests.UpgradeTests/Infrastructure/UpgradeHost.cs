@@ -130,12 +130,8 @@ public sealed class UpgradeHost : IAsyncDisposable
                 ["BoardConfiguration:URLRewritingMode"] = "Unicode",
                 ["BoardConfiguration:AllowLoginAndLogoff"] = "true",
                 ["BoardConfiguration:UseHttpsRedirection"] = "false",
-                ["BoardConfiguration:UseRateLimiter"] = "false",
-                // the passwords of the membership provider of 2.x, the settings of the upgrade guide
-                // (https://github.com/YAFNET/YAFNET/wiki/Upgrade-an-Existing-YAF.NET-Installation)
-                ["BoardConfiguration:LegacyMembershipHashAlgorithmType"] = "SHA1",
-                ["BoardConfiguration:LegacyMembershipHashCase"] = "None",
-                ["BoardConfiguration:LegacyMembershipHashHex"] = "false"
+                // no LegacyMembershipHash settings: the default ones verify the passwords of 2.x
+                ["BoardConfiguration:UseRateLimiter"] = "false"
             });
 
         builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());

@@ -8,6 +8,7 @@ YetAnotherForum.NET Changelog
 * Signature editor (own signature and Admin > Edit user > Signature): Ctrl+Enter saves the signature, like it posts on the post pages
 
 ## 🐞 Bug fixes
+* Upgrade from YAF.NET 2.x: the users could not sign in with their old password (until they reset it) when the LegacyMembershipHash settings were not set in the appsettings.json, the defaults (MD5, upper case) never matched the passwords of 2.x; the defaults are now the ones of 2.x (SHA1, Base64)
 * Polls: in a forum upgraded from YAF.NET 3.x a user could vote for only one choice of a poll with multiple choices, the vote for another choice failed with a server error (the poll votes still had the unique constraint of 3.x on the poll and the user); the upgrade removes the constraint (new migration 1008)
 * Identity: the user store did not implement IUserLoginStore, so the UserManager and SignInManager of ASP.NET Core Identity could not use external logins: a host application with its own login (useHostIdentity, e.g. OpenID Connect single sign-on) failed with "Store does not implement IUserLoginStore<TUser>" (#1922)
 * Admin > Edit user > Profile: saving the profile deleted the values of the custom profile fields of the user (and a changed value was not saved), the fields were sent without their id
