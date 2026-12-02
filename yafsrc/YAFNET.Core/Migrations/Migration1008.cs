@@ -25,6 +25,7 @@
 namespace YAF.Core.Migrations;
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
@@ -36,7 +37,7 @@ using YAF.Types.Models.Identity;
 /// <summary>
 /// Version 1008 Migrations
 /// </summary>
-[Description("Removes the unique constraint of the poll votes (a user and a poll) of the databases of YAF.NET 3.x, a user votes for each choice of a poll with multiple choices. Adds the keys and unique indexes that the databases upgraded from YAF.NET 2.x (SQL Server) do not have.")]
+[Description("Removes the unique constraint of the poll votes (a user and a poll) of the databases of YAF.NET 3.x, a user votes for each choice of a poll with multiple choices. Adds the keys and unique indexes that the databases upgraded from YAF.NET 1.x and 2.x (SQL Server) do not have.")]
 public class Migration1008 : MigrationBase
 {
     /// <summary>
@@ -56,7 +57,7 @@ public class Migration1008 : MigrationBase
 
         if (this.Db.GetDialectProvider().Kind == DbKind.SqlServer)
         {
-            this.AddMissingKeysOfVersion2();
+            this.AddMissingKeysOfOldVersions();
         }
     }
 
@@ -93,69 +94,171 @@ public class Migration1008 : MigrationBase
     }
 
     /// <summary>
-    /// The tables of YAF.NET 2.x (SQL Server only) did not get the keys and unique indexes of a new install:
-    /// the role memberships had no primary and foreign keys (the memberships of a deleted user or role stayed),
-    /// the user and role names, the e-mail verification hashes and the forum names in a category were not unique,
-    /// the report history had no primary key. Each is only added when the data allows it.
+    /// The tables of YAF.NET 1.x and 2.x (SQL Server only) did not get the keys and unique indexes of a new install.
+    /// Each is only added when the data allows it: duplicates and rows of deleted users, forums or topics are only
+    /// removed from the tables without content (role memberships, read tracking, active users).
     /// </summary>
-    private void AddMissingKeysOfVersion2()
+    private void AddMissingKeysOfOldVersions()
     {
+        var users = this.Db.GetTableName<User>();
+        var forums = this.Db.GetTableName<Forum>();
+        var topics = this.Db.GetTableName<Topic>();
+        var medals = this.Db.GetTableName<Medal>();
+        var groups = this.Db.GetTableName<YAF.Types.Models.Group>();
+
+        // 2.x: the role memberships had no keys (the memberships of a deleted user or role stayed)
         var userRoles = this.Db.GetTableName<AspNetUserRoles>();
-        var users = this.Db.GetTableName<AspNetUsers>();
-        var roles = this.Db.GetTableName<AspNetRoles>();
+        var aspNetUsers = this.Db.GetTableName<AspNetUsers>();
+        var aspNetRoles = this.Db.GetTableName<AspNetRoles>();
 
-        if (!this.HasPrimaryKey(userRoles))
-        {
-            // the memberships of deleted users and roles, and the same membership twice
-            this.Db.ExecuteSql(
-                $"""
-                 DELETE FROM [{userRoles}]
-                 WHERE UserId NOT IN (SELECT Id FROM [{users}]) OR RoleId NOT IN (SELECT Id FROM [{roles}]);
-                 WITH Duplicates AS (
-                     SELECT ROW_NUMBER() OVER (PARTITION BY UserId, RoleId ORDER BY UserId) AS RowNumber
-                     FROM [{userRoles}])
-                 DELETE FROM Duplicates WHERE RowNumber > 1;
-                 ALTER TABLE [{userRoles}] ADD CONSTRAINT [PK_{userRoles}] PRIMARY KEY CLUSTERED (UserId, RoleId);
-                 """);
-        }
+        this.DeleteOrphans(userRoles, "UserId", aspNetUsers, "Id");
+        this.DeleteOrphans(userRoles, "RoleId", aspNetRoles, "Id");
+        this.AddPrimaryKey(userRoles, ["UserId", "RoleId"], true);
+        this.AddForeignKey(userRoles, "UserId", aspNetUsers, "Id", "CASCADE");
+        this.AddForeignKey(userRoles, "RoleId", aspNetRoles, "Id", "CASCADE");
 
-        this.AddForeignKey(userRoles, "UserId", users, "Id");
-        this.AddForeignKey(userRoles, "RoleId", roles, "Id");
-
-        // the user names of 2.x are NVARCHAR(MAX) NULL, which can not be indexed (2.x allowed 256 characters)
+        // 2.x: the user names are NVARCHAR(MAX) NULL, which can not be indexed (2.x allowed 256 characters)
         if (this.Db.Scalar<int>(
                 $"""
                  SELECT COUNT(*) FROM sys.columns
-                 WHERE object_id = OBJECT_ID(N'[{users}]') AND name = 'UserName' AND (max_length = -1 OR is_nullable = 1)
-                 AND NOT EXISTS (SELECT 1 FROM [{users}] WHERE UserName IS NULL OR LEN(UserName) > 256)
+                 WHERE object_id = OBJECT_ID(N'[{aspNetUsers}]') AND name = 'UserName' AND (max_length = -1 OR is_nullable = 1)
+                 AND NOT EXISTS (SELECT 1 FROM [{aspNetUsers}] WHERE UserName IS NULL OR LEN(UserName) > 256)
                  AND NOT EXISTS (
                      SELECT 1 FROM sys.index_columns ic
                      JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
-                     WHERE ic.object_id = OBJECT_ID(N'[{users}]') AND c.name = 'UserName')
+                     WHERE ic.object_id = OBJECT_ID(N'[{aspNetUsers}]') AND c.name = 'UserName')
                  """) > 0)
         {
-            this.Db.ExecuteSql($"ALTER TABLE [{users}] ALTER COLUMN UserName NVARCHAR(256) NOT NULL");
+            this.Db.ExecuteSql($"ALTER TABLE [{aspNetUsers}] ALTER COLUMN UserName NVARCHAR(256) NOT NULL");
         }
 
-        this.AddUnique(users, "uidx_aspnetusers_username", "UserName", true);
-        this.AddUnique(roles, "uidx_aspnetroles_name", "Name", true);
+        this.AddUnique(aspNetUsers, "uidx_aspnetusers_username", "UserName", true);
+        this.AddUnique(aspNetRoles, "uidx_aspnetroles_name", "Name", true);
 
         var checkEmail = this.Db.GetTableName<CheckEmail>();
-        var forum = this.Db.GetTableName<Forum>();
 
         this.AddUnique(checkEmail, $"UC_{checkEmail}_Hash", "Hash", false);
-        this.AddUnique(forum, $"UC_{forum}_CategoryID_Name", "CategoryID, Name", false);
+        this.AddUnique(forums, $"UC_{forums}_CategoryID_Name", "CategoryID, Name", false);
 
+        // 1.x: the read tracking, the active users, the medals, the edit history, the reports and the reputation
+        // votes had no primary keys (the read tracking and the votes had unique constraints instead), and no
+        // foreign keys
+        var forumRead = this.Db.GetTableName<ForumReadTracking>();
+        var topicRead = this.Db.GetTableName<TopicReadTracking>();
+
+        this.DeleteOrphans(forumRead, "UserID", users, "UserID");
+        this.DeleteOrphans(forumRead, "ForumID", forums, "ForumID");
+        this.AddPrimaryKey(forumRead, ["UserID", "ForumID"], true);
+        this.AddForeignKey(forumRead, "UserID", users, "UserID");
+        this.AddForeignKey(forumRead, "ForumID", forums, "ForumID");
+
+        this.DeleteOrphans(topicRead, "UserID", users, "UserID");
+        this.DeleteOrphans(topicRead, "TopicID", topics, "TopicID");
+        this.AddPrimaryKey(topicRead, ["UserID", "TopicID"], true);
+        this.AddForeignKey(topicRead, "UserID", users, "UserID");
+        this.AddForeignKey(topicRead, "TopicID", topics, "TopicID");
+
+        this.AddPrimaryKey(this.Db.GetTableName<ActiveAccess>(), ["UserID", "ForumID"], true);
+
+        var groupMedal = this.Db.GetTableName<GroupMedal>();
+        var userMedal = this.Db.GetTableName<UserMedal>();
+
+        this.AddPrimaryKey(groupMedal, ["MedalID", "GroupID"], false);
+        this.AddForeignKey(groupMedal, "GroupID", groups, "GroupID");
+        this.AddForeignKey(groupMedal, "MedalID", medals, "MedalID");
+
+        this.AddPrimaryKey(userMedal, ["MedalID", "UserID"], false);
+        this.AddForeignKey(userMedal, "UserID", users, "UserID");
+        this.AddForeignKey(userMedal, "MedalID", medals, "MedalID");
+
+        this.AddPrimaryKey(this.Db.GetTableName<MessageHistory>(), ["MessageID", "Edited"], false);
+
+        var reported = this.Db.GetTableName<MessageReported>();
         var audit = this.Db.GetTableName<MessageReportedAudit>();
 
-        if (!this.HasPrimaryKey(audit)
-            && this.Db.Scalar<int>($"SELECT COUNT(*) - COUNT(DISTINCT LogID) FROM [{audit}]") == 0)
+        this.AddPrimaryKey(reported, ["MessageID"], false);
+        this.AddPrimaryKey(audit, ["LogID"], false);
+        this.AddForeignKey(audit, "MessageID", reported, "MessageID");
+
+        var reputation = this.Db.GetTableName<ReputationVote>();
+
+        this.AddPrimaryKey(reputation, ["ReputationFromUserID", "ReputationToUserID"], false);
+        this.AddForeignKey(reputation, "ReputationFromUserID", users, "UserID");
+        this.AddForeignKey(reputation, "ReputationToUserID", users, "UserID");
+
+        this.AddForeignKey(this.Db.GetTableName<Attachment>(), "UserID", users, "UserID");
+    }
+
+    /// <summary>
+    /// Deletes the rows whose column has no row in the other table (e.g. of a deleted user).
+    /// </summary>
+    private void DeleteOrphans(string table, string column, string foreignTable, string foreignColumn)
+    {
+        if (this.HasForeignKey(table, column))
         {
+            return;
+        }
+
+        this.Db.ExecuteSql(
+            $"DELETE FROM [{table}] WHERE [{column}] IS NOT NULL AND [{column}] NOT IN (SELECT [{foreignColumn}] FROM [{foreignTable}])");
+    }
+
+    /// <summary>
+    /// Adds the primary key (with the name of a new install) when the table has none and the columns allow it,
+    /// and drops a unique constraint on the same columns (the key of older versions).
+    /// </summary>
+    /// <param name="table">The table.</param>
+    /// <param name="columns">The columns of the key.</param>
+    /// <param name="deleteDuplicates">If rows with the same key are deleted (one is kept), or the key is not added.</param>
+    private void AddPrimaryKey(string table, string[] columns, bool deleteDuplicates)
+    {
+        if (this.HasPrimaryKey(table))
+        {
+            return;
+        }
+
+        var columnList = string.Join(", ", columns.Select(c => $"[{c}]"));
+
+        // the columns of a primary key can not be NULL
+        var nullable = this.Db.Scalar<int>(
+            $"""
+             SELECT COUNT(*) FROM sys.columns
+             WHERE object_id = OBJECT_ID(N'[{table}]') AND is_nullable = 1 AND name IN ({string.Join(", ", columns.Select(c => $"'{c}'"))})
+             """);
+
+        if (nullable > 0)
+        {
+            return;
+        }
+
+        if (this.Db.Scalar<int>(
+                $"SELECT COUNT(*) FROM (SELECT 1 AS x FROM [{table}] GROUP BY {columnList} HAVING COUNT(*) > 1) d") > 0)
+        {
+            if (!deleteDuplicates)
+            {
+                return;
+            }
+
             this.Db.ExecuteSql(
                 $"""
-                 ALTER TABLE [{audit}] ALTER COLUMN LogID INT NOT NULL;
-                 ALTER TABLE [{audit}] ADD CONSTRAINT [PK_{audit}] PRIMARY KEY CLUSTERED (LogID);
+                 WITH Duplicates AS (
+                     SELECT ROW_NUMBER() OVER (PARTITION BY {columnList} ORDER BY {columnList}) AS RowNumber
+                     FROM [{table}])
+                 DELETE FROM Duplicates WHERE RowNumber > 1
                  """);
+        }
+
+        // the unique constraints and indexes on the same columns (any name), the primary key replaces them
+        var uniques = this.UniqueIndexes(table).Where(u => u.Columns == ColumnKey(columns)).ToList();
+
+        this.Db.ExecuteSql($"ALTER TABLE [{table}] ADD CONSTRAINT [PK_{table}] PRIMARY KEY CLUSTERED ({columnList})");
+
+        foreach (var (name, isConstraint, _) in uniques)
+        {
+            this.Db.ExecuteSql(
+                isConstraint
+                    ? $"ALTER TABLE [{table}] DROP CONSTRAINT [{name}]"
+                    : $"DROP INDEX [{name}] ON [{table}]");
         }
     }
 
@@ -170,18 +273,32 @@ public class Migration1008 : MigrationBase
     }
 
     /// <summary>
-    /// Adds the foreign key (with the name of a new install) when the column has none.
+    /// If the column has a foreign key (any name).
     /// </summary>
-    private void AddForeignKey(string table, string column, string foreignTable, string foreignColumn)
+    private bool HasForeignKey(string table, string column)
     {
-        var exists = this.Db.Scalar<int>(
-            $"""
-             SELECT COUNT(*) FROM sys.foreign_key_columns fk
-             JOIN sys.columns c ON c.object_id = fk.parent_object_id AND c.column_id = fk.parent_column_id
-             WHERE fk.parent_object_id = OBJECT_ID(N'[{table}]') AND c.name = '{column}'
-             """);
+        return this.Db.Scalar<int>(
+                   $"""
+                    SELECT COUNT(*) FROM sys.foreign_key_columns fk
+                    JOIN sys.columns c ON c.object_id = fk.parent_object_id AND c.column_id = fk.parent_column_id
+                    WHERE fk.parent_object_id = OBJECT_ID(N'[{table}]') AND c.name = '{column}'
+                    """)
+               > 0;
+    }
 
-        if (exists > 0)
+    /// <summary>
+    /// Adds the foreign key (with the name of a new install) when the column has none and all its values are in the
+    /// other table.
+    /// </summary>
+    private void AddForeignKey(string table, string column, string foreignTable, string foreignColumn, string onDelete = null)
+    {
+        if (this.HasForeignKey(table, column))
+        {
+            return;
+        }
+
+        if (this.Db.Scalar<int>(
+                $"SELECT COUNT(*) FROM [{table}] WHERE [{column}] IS NOT NULL AND [{column}] NOT IN (SELECT [{foreignColumn}] FROM [{foreignTable}])") > 0)
         {
             return;
         }
@@ -189,7 +306,7 @@ public class Migration1008 : MigrationBase
         this.Db.ExecuteSql(
             $"""
              ALTER TABLE [{table}] ADD CONSTRAINT [FK_{table}_{foreignTable}_{column}]
-             FOREIGN KEY ({column}) REFERENCES [{foreignTable}] ({foreignColumn}) ON DELETE CASCADE
+             FOREIGN KEY ([{column}]) REFERENCES [{foreignTable}] ([{foreignColumn}]){(onDelete != null ? $" ON DELETE {onDelete}" : string.Empty)}
              """);
     }
 
@@ -199,31 +316,47 @@ public class Migration1008 : MigrationBase
     /// </summary>
     private void AddUnique(string table, string name, string columns, bool index)
     {
-        var wanted = string.Join(",", columns.Split(',').Select(c => c.Trim()).Order(StringComparer.OrdinalIgnoreCase));
+        var columnNames = columns.Split(',').Select(c => c.Trim()).ToArray();
 
-        // a unique index or constraint on the same columns (whatever its name)
-        var uniqueIndexes = this.Db.Column<string>(
-            $"""
-             SELECT STRING_AGG(c.name, ',') WITHIN GROUP (ORDER BY c.name) FROM sys.indexes i
-             JOIN sys.index_columns ic ON ic.object_id = i.object_id AND ic.index_id = i.index_id AND ic.is_included_column = 0
-             JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
-             WHERE i.object_id = OBJECT_ID(N'[{table}]') AND i.is_unique = 1
-             GROUP BY i.index_id
-             """);
-
-        if (uniqueIndexes.Exists(x => string.Join(",", x.Split(',').Order(StringComparer.OrdinalIgnoreCase)) == wanted))
+        if (this.UniqueIndexes(table).Exists(u => u.Columns == ColumnKey(columnNames)))
         {
             return;
         }
 
-        if (this.Db.Scalar<int>($"SELECT COUNT(*) FROM (SELECT 1 AS x FROM [{table}] GROUP BY {columns} HAVING COUNT(*) > 1) d") > 0)
+        var columnList = string.Join(", ", columnNames.Select(c => $"[{c}]"));
+
+        if (this.Db.Scalar<int>(
+                $"SELECT COUNT(*) FROM (SELECT 1 AS x FROM [{table}] GROUP BY {columnList} HAVING COUNT(*) > 1) d") > 0)
         {
             return;
         }
 
         this.Db.ExecuteSql(
             index
-                ? $"CREATE UNIQUE INDEX [{name}] ON [{table}] ({columns})"
-                : $"ALTER TABLE [{table}] ADD CONSTRAINT [{name}] UNIQUE ({columns})");
+                ? $"CREATE UNIQUE INDEX [{name}] ON [{table}] ({columnList})"
+                : $"ALTER TABLE [{table}] ADD CONSTRAINT [{name}] UNIQUE ({columnList})");
+    }
+
+    /// <summary>
+    /// The unique indexes and constraints (not the primary key) of the table, with their columns.
+    /// </summary>
+    private List<(string Name, bool IsConstraint, string Columns)> UniqueIndexes(string table)
+    {
+        return this.Db.Select<(string Name, bool IsConstraint, string Columns)>(
+            $"""
+             SELECT i.name, i.is_unique_constraint, STRING_AGG(c.name, ',') WITHIN GROUP (ORDER BY c.name) FROM sys.indexes i
+             JOIN sys.index_columns ic ON ic.object_id = i.object_id AND ic.index_id = i.index_id AND ic.is_included_column = 0
+             JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
+             WHERE i.object_id = OBJECT_ID(N'[{table}]') AND i.is_unique = 1 AND i.is_primary_key = 0
+             GROUP BY i.name, i.is_unique_constraint
+             """).Select(u => (u.Name, u.IsConstraint, u.Columns.ToLowerInvariant())).ToList();
+    }
+
+    /// <summary>
+    /// The columns as <see cref="UniqueIndexes"/> lists them.
+    /// </summary>
+    private static string ColumnKey(IEnumerable<string> columns)
+    {
+        return string.Join(",", columns.Order(StringComparer.OrdinalIgnoreCase)).ToLowerInvariant();
     }
 }

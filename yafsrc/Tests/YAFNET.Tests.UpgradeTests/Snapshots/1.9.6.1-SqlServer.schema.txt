@@ -1,16 +1,4 @@
 # Only in the upgraded database (differences to the models)
-AddForeignKey: Foreign key FK_yaf_Attachment_yaf_User_UserID of yaf_Attachment isn't in the database: (UserID) REFERENCES yaf_User (UserID)
-AddForeignKey: Foreign key FK_yaf_ForumReadTracking_yaf_Forum_ForumID of yaf_ForumReadTracking isn't in the database: (ForumID) REFERENCES yaf_Forum (ForumID)
-AddForeignKey: Foreign key FK_yaf_ForumReadTracking_yaf_User_UserID of yaf_ForumReadTracking isn't in the database: (UserID) REFERENCES yaf_User (UserID)
-AddForeignKey: Foreign key FK_yaf_GroupMedal_yaf_Group_GroupID of yaf_GroupMedal isn't in the database: (GroupID) REFERENCES yaf_Group (GroupID)
-AddForeignKey: Foreign key FK_yaf_GroupMedal_yaf_Medal_MedalID of yaf_GroupMedal isn't in the database: (MedalID) REFERENCES yaf_Medal (MedalID)
-AddForeignKey: Foreign key FK_yaf_MessageReportedAudit_yaf_MessageReported_MessageID of yaf_MessageReportedAudit isn't in the database: (MessageID) REFERENCES yaf_MessageReported (MessageID)
-AddForeignKey: Foreign key FK_yaf_ReputationVote_yaf_User_ReputationFromUserID of yaf_ReputationVote isn't in the database: (ReputationFromUserID) REFERENCES yaf_User (UserID)
-AddForeignKey: Foreign key FK_yaf_ReputationVote_yaf_User_ReputationToUserID of yaf_ReputationVote isn't in the database: (ReputationToUserID) REFERENCES yaf_User (UserID)
-AddForeignKey: Foreign key FK_yaf_TopicReadTracking_yaf_Topic_TopicID of yaf_TopicReadTracking isn't in the database: (TopicID) REFERENCES yaf_Topic (TopicID)
-AddForeignKey: Foreign key FK_yaf_TopicReadTracking_yaf_User_UserID of yaf_TopicReadTracking isn't in the database: (UserID) REFERENCES yaf_User (UserID)
-AddForeignKey: Foreign key FK_yaf_UserMedal_yaf_Medal_MedalID of yaf_UserMedal isn't in the database: (MedalID) REFERENCES yaf_Medal (MedalID)
-AddForeignKey: Foreign key FK_yaf_UserMedal_yaf_User_UserID of yaf_UserMedal isn't in the database: (UserID) REFERENCES yaf_User (UserID)
 AlterColumn: Column yaf_Active.IP is VARCHAR(39) NOT NULL in the database, NVARCHAR(39) NOT NULL in Active
 AlterColumn: Column yaf_AspNetRoles.Id is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetRoles
 AlterColumn: Column yaf_AspNetRoles.Name is NVARCHAR(256) NOT NULL in the database, NVARCHAR(50) NOT NULL in AspNetRoles
@@ -58,16 +46,8 @@ AlterDefault: Default of yaf_User.Points is DEFAULT ((0)) in the database, DEFAU
 AlterForeignKey: Foreign key FK_yaf_PollVote_yaf_Poll of yaf_PollVote is (PollID) REFERENCES yaf_Poll (PollID) ON DELETE CASCADE in the database, (PollID) REFERENCES yaf_Poll (PollID) in PollVote
 AlterForeignKey: Foreign key FK_yaf_Registry_yaf_Board of yaf_Registry is (BoardID) REFERENCES yaf_Board (BoardID) ON DELETE CASCADE in the database, (BoardID) REFERENCES yaf_Board (BoardID) in Registry
 AlterForeignKey: Foreign key FK_yaf_Topic_yaf_Forum of yaf_Topic is (ForumID) REFERENCES yaf_Forum (ForumID) ON DELETE CASCADE in the database, (ForumID) REFERENCES yaf_Forum (ForumID) in Topic
-AlterPrimaryKey: Primary key of yaf_ActiveAccess is no primary key in the database, PRIMARY KEY (BoardID) in ActiveAccess
 AlterPrimaryKey: Primary key of yaf_AspNetUserClaims is PRIMARY KEY (Id) in the database, PRIMARY KEY (UserId) in AspNetUserClaims
 AlterPrimaryKey: Primary key of yaf_AspNetUserLogins is PRIMARY KEY (LoginProvider, ProviderKey, UserId) in the database, PRIMARY KEY (UserId) in AspNetUserLogins
-AlterPrimaryKey: Primary key of yaf_ForumReadTracking is no primary key in the database, PRIMARY KEY (UserID) in ForumReadTracking
-AlterPrimaryKey: Primary key of yaf_GroupMedal is no primary key in the database, PRIMARY KEY (GroupID) in GroupMedal
-AlterPrimaryKey: Primary key of yaf_MessageHistory is no primary key in the database, PRIMARY KEY (MessageID) in MessageHistory
-AlterPrimaryKey: Primary key of yaf_MessageReported is no primary key in the database, PRIMARY KEY (MessageID) in MessageReported
-AlterPrimaryKey: Primary key of yaf_ReputationVote is no primary key in the database, PRIMARY KEY (ReputationFromUserID) in ReputationVote
-AlterPrimaryKey: Primary key of yaf_TopicReadTracking is no primary key in the database, PRIMARY KEY (UserID) in TopicReadTracking
-AlterPrimaryKey: Primary key of yaf_UserMedal is no primary key in the database, PRIMARY KEY (UserID) in UserMedal
 CreateIndex: Index idx_buddy_fromuserid of yaf_Buddy isn't in the database
 CreateIndex: Index idx_buddy_touserid of yaf_Buddy isn't in the database
 CreateIndex: Index idx_category_boardid of yaf_Category isn't in the database
@@ -135,9 +115,6 @@ DropColumn: Column yaf_User.TextEditor isn't in User: NVARCHAR(50) NULL
 DropColumn: Column yaf_User.UseSingleSignOn isn't in User: BIT NOT NULL
 DropColumn: Column yaf_WatchForum.LastMail isn't in WatchForum: DATETIME NULL
 DropColumn: Column yaf_WatchTopic.LastMail isn't in WatchTopic: DATETIME NULL
-DropConstraint: Constraint IX_yaf_ForumReadTracking of yaf_ForumReadTracking isn't in ForumReadTracking: UNIQUE (UserID, ForumID)
-DropConstraint: Constraint IX_yaf_ReputationVote of yaf_ReputationVote isn't in ReputationVote: UNIQUE (ReputationFromUserID, ReputationToUserID)
-DropConstraint: Constraint IX_yaf_TopicReadTracking of yaf_TopicReadTracking isn't in TopicReadTracking: UNIQUE (UserID, TopicID)
 DropForeignKey: Foreign key FK_yaf_EventLog_yaf_User of yaf_EventLog isn't in EventLog: (UserID) REFERENCES yaf_User (UserID) ON DELETE CASCADE
 DropForeignKey: Foreign key FK_yaf_Forum_yaf_Message of yaf_Forum isn't in Forum: (LastMessageID) REFERENCES yaf_Message (MessageID)
 DropForeignKey: Foreign key FK_yaf_Forum_yaf_Topic of yaf_Forum isn't in Forum: (LastTopicID) REFERENCES yaf_Topic (TopicID)
@@ -174,11 +151,4 @@ IndexNotInModel: Index IX_yaf_User_ProviderUserKey of yaf_User isn't in User: (P
 IndexNotInModel: Index IX_yaf_UserAlbumImage_AlbumID of yaf_UserAlbumImage isn't in UserAlbumImage: (AlbumID). It's kept, add [Index(Name = "IX_yaf_UserAlbumImage_AlbumID")] to UserAlbumImage.AlbumID so the model has it
 IndexNotInModel: Index IX_yaf_UserGroup_UserID of yaf_UserGroup isn't in UserGroup: (UserID). It's kept, add [Index(Name = "IX_yaf_UserGroup_UserID")] to UserGroup.UserID so the model has it
 # Only in a new install (differences to the models)
-AlterPrimaryKey: Primary key of yaf_ActiveAccess is PRIMARY KEY (UserID, ForumID) in the database, PRIMARY KEY (BoardID) in ActiveAccess
 AlterPrimaryKey: Primary key of yaf_AspNetUserLogins is PRIMARY KEY (UserId, LoginProvider, ProviderKey) in the database, PRIMARY KEY (UserId) in AspNetUserLogins
-AlterPrimaryKey: Primary key of yaf_ForumReadTracking is PRIMARY KEY (UserID, ForumID) in the database, PRIMARY KEY (UserID) in ForumReadTracking
-AlterPrimaryKey: Primary key of yaf_GroupMedal is PRIMARY KEY (MedalID, GroupID) in the database, PRIMARY KEY (GroupID) in GroupMedal
-AlterPrimaryKey: Primary key of yaf_MessageHistory is PRIMARY KEY (MessageID, Edited) in the database, PRIMARY KEY (MessageID) in MessageHistory
-AlterPrimaryKey: Primary key of yaf_ReputationVote is PRIMARY KEY (ReputationFromUserID, ReputationToUserID) in the database, PRIMARY KEY (ReputationFromUserID) in ReputationVote
-AlterPrimaryKey: Primary key of yaf_TopicReadTracking is PRIMARY KEY (UserID, TopicID) in the database, PRIMARY KEY (UserID) in TopicReadTracking
-AlterPrimaryKey: Primary key of yaf_UserMedal is PRIMARY KEY (MedalID, UserID) in the database, PRIMARY KEY (UserID) in UserMedal
