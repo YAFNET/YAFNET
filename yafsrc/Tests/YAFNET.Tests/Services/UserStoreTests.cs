@@ -141,15 +141,15 @@ public class UserStoreTests
         var user = await this.CreateUserAsync("u1", "Alice");
         var google = new UserLoginInfo("Google", "g-123", "Google");
 
-        await this.store.AddLoginAsync(user, google);
+        await this.store.AddLoginAsync(user, google, this.none);
 
         (await this.store.FindAsync(google)).Id.Should().Be("u1");
-        (await this.store.GetLoginsAsync(user)).Select(l => (l.LoginProvider, l.ProviderKey))
+        (await this.store.GetLoginsAsync(user, this.none)).Select(l => (l.LoginProvider, l.ProviderKey))
             .Should().Equal(("Google", "g-123"));
 
         await this.store.RemoveLoginAsync(user, google);
 
-        (await this.store.GetLoginsAsync(user)).Should().BeEmpty();
+        (await this.store.GetLoginsAsync(user, this.none)).Should().BeEmpty();
         (await this.store.FindAsync(google)).Should().BeNull();
     }
 

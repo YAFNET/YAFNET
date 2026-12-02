@@ -84,7 +84,6 @@ public partial class CrawlTests : ForumHostTests
     }
 
     [Test]
-    [Order(1)]
     public async Task Guest_Opens_Every_Linked_Page()
     {
         using var browser = this.Host.CreateBrowser();
@@ -93,7 +92,7 @@ public partial class CrawlTests : ForumHostTests
     }
 
     [Test]
-    [Order(2)]
+    [DependsOnTest(nameof(Guest_Opens_Every_Linked_Page), AllowFailure = true)]
     public async Task Member_Opens_Every_Linked_Page()
     {
         using var browser = await this.SignInAsync("Member");
@@ -102,7 +101,7 @@ public partial class CrawlTests : ForumHostTests
     }
 
     [Test]
-    [Order(3)]
+    [DependsOnTest(nameof(Member_Opens_Every_Linked_Page), AllowFailure = true)]
     public async Task Admin_Opens_Every_Linked_Page()
     {
         using var browser = await this.SignInAsync(HostApplication.AdminName);
@@ -111,7 +110,7 @@ public partial class CrawlTests : ForumHostTests
     }
 
     [Test]
-    [Order(4)]
+    [DependsOnTest(nameof(Admin_Opens_Every_Linked_Page), AllowFailure = true)]
     public async Task Member_Submits_Every_Form()
     {
         using var browser = await this.SignInAsync("Member");
@@ -120,7 +119,7 @@ public partial class CrawlTests : ForumHostTests
     }
 
     [Test]
-    [Order(5)]
+    [DependsOnTest(nameof(Member_Submits_Every_Form), AllowFailure = true)]
     public async Task Admin_Submits_Every_Form()
     {
         using var browser = await this.SignInAsync(HostApplication.AdminName);

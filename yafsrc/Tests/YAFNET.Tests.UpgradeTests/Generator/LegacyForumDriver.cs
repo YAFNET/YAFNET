@@ -96,9 +96,7 @@ public sealed class LegacyForumDriver(IPage page, LegacySite site, ForumRelease 
             }
 
             // a post back of the page, the step that creates the database takes a while
-            await page.RunAndWaitForNavigationAsync(
-                () => next.ClickAsync(),
-                new PageRunAndWaitForNavigationOptions { Timeout = 600_000, WaitUntil = WaitUntilState.Load });
+            await this.RunAndWaitForPostBackAsync(() => next.ClickAsync(), 600_000);
         }
 
         throw new InvalidOperationException("The install wizard did not finish.");
@@ -263,9 +261,38 @@ public sealed class LegacyForumDriver(IPage page, LegacySite site, ForumRelease 
         var button = await this.FirstVisibleAsync(selector);
 
         // a post back of the page (2.3: the login dialog posts back in the background first)
-        await page.RunAndWaitForNavigationAsync(
-            () => button.ClickAsync(),
-            new PageRunAndWaitForNavigationOptions { WaitUntil = WaitUntilState.Load });
+        await this.RunAndWaitForPostBackAsync(() => button.ClickAsync(), 30_000);
+    }
+
+    /// <summary>
+    /// Runs the action and waits until the main frame has navigated to the next document (a post back keeps
+    /// the URL, so WaitForURLAsync can not be used) and that document is loaded.
+    /// </summary>
+    private async Task RunAndWaitForPostBackAsync(Func<Task> action, float timeout)
+    {
+        var navigated = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        void OnFrameNavigated(object sender, IFrame frame)
+        {
+            if (frame == page.MainFrame)
+            {
+                navigated.TrySetResult();
+            }
+        }
+
+        page.FrameNavigated += OnFrameNavigated;
+
+        try
+        {
+            await action();
+            await navigated.Task.WaitAsync(TimeSpan.FromMilliseconds(timeout));
+        }
+        finally
+        {
+            page.FrameNavigated -= OnFrameNavigated;
+        }
+
+        await page.WaitForLoadStateAsync(LoadState.Load, new PageWaitForLoadStateOptions { Timeout = timeout });
     }
 
     private async Task ThrowOnErrorAsync()
