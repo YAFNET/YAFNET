@@ -2,6 +2,4 @@
 DropColumn: Column yaf_AspNetUsers.Profile_Facebook isn't in AspNetUsers: NVARCHAR(400) NULL
 DropColumn: Column yaf_AspNetUsers.Profile_XMPP isn't in AspNetUsers: NVARCHAR(255) NULL
 DropColumn: Column yaf_Message.ReferenceMessageId isn't in Message: NVARCHAR(255) NULL
-DropConstraint: Constraint sqlite_autoindex_yaf_PollVote_1 of yaf_PollVote isn't in PollVote: UNIQUE (PollID, UserID) (by rebuilding the table)
-RebuildTable: Table yaf_PollVote is created again from PollVote and its rows are copied, to change constraint sqlite_autoindex_yaf_PollVote_1
 # Only in a new install (differences to the models)

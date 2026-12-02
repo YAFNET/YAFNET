@@ -3,5 +3,4 @@ AlterColumn: Column yaf_Active.UserAgent is NVARCHAR(500) NULL in the database, 
 DropColumn: Column yaf_AspNetUsers.Profile_Facebook isn't in AspNetUsers: NVARCHAR(400) NULL
 DropColumn: Column yaf_AspNetUsers.Profile_XMPP isn't in AspNetUsers: NVARCHAR(255) NULL
 DropColumn: Column yaf_Message.ReferenceMessageId isn't in Message: NVARCHAR(255) NULL
-DropConstraint: Constraint UC_yaf_PollVote_PollID_UserID of yaf_PollVote isn't in PollVote: UNIQUE (PollID, UserID)
 # Only in a new install (differences to the models)

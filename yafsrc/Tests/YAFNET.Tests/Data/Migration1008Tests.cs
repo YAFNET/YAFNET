@@ -1,0 +1,99 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * http://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+namespace YAF.Tests.Data;
+
+using ServiceStack.OrmLite;
+
+using YAF.Core.Migrations;
+using YAF.Tests.TestInfrastructure;
+using YAF.Types.Models;
+
+/// <summary>
+/// The upgrade removing the unique constraint of the poll votes (YAF.NET 3.x).
+/// </summary>
+[TestFixture]
+[NonParallelizable]
+public class Migration1008Tests
+{
+    private TestDatabase db;
+
+    [SetUp]
+    public void SetUp()
+    {
+        this.db = new TestDatabase();
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        this.db?.Dispose();
+    }
+
+    [Test]
+    [Description("A new database (no unique constraint) is not changed by the upgrade")]
+    public void New_Database_Test()
+    {
+        using var connection = this.db.Open();
+
+        connection.Insert(new PollVote { PollID = 1, UserID = 2, ChoiceID = 3 });
+
+        new Migration1008 { Db = connection }.Up();
+
+        connection.Select<PollVote>().Should().ContainSingle(v => v.ChoiceID == 3);
+    }
+
+    [Test]
+    [Description("The poll votes of YAF.NET 3.x (one vote of a user per poll) keep their votes and allow a vote for each choice")]
+    public void User_Votes_For_Two_Choices_After_The_Upgrade_Test()
+    {
+        using var connection = this.db.Open();
+
+        var table = connection.GetQuotedTableName<PollVote>();
+
+        // the table of YAF.NET 3.x
+        connection.DropTable<PollVote>();
+        connection.ExecuteSql(
+            $"""
+             CREATE TABLE {table} (
+                 "PollVoteID" INTEGER PRIMARY KEY AUTOINCREMENT,
+                 "PollID" INTEGER NOT NULL,
+                 "UserID" INTEGER NULL,
+                 "ChoiceID" INTEGER NULL,
+                 CONSTRAINT "UC_yaf_PollVote_PollID_UserID" UNIQUE ("PollID", "UserID"))
+             """);
+
+        connection.Insert(new PollVote { PollID = 1, UserID = 2, ChoiceID = 3 });
+
+        FluentActions.Invoking(() => connection.Insert(new PollVote { PollID = 1, UserID = 2, ChoiceID = 4 }))
+            .Should().Throw<Exception>("the constraint of YAF.NET 3.x allows one vote of a user in a poll");
+
+        new Migration1008 { Db = connection }.Up();
+
+        connection.Insert(new PollVote { PollID = 1, UserID = 2, ChoiceID = 4 });
+
+        connection.Select<PollVote>(v => v.PollID == 1 && v.UserID == 2).Select(v => v.ChoiceID)
+            .Should().BeEquivalentTo([3, 4]);
+    }
+}
