@@ -3,6 +3,7 @@ YetAnotherForum.NET Changelog
 
 # YetAnotherForum.NET v4.1.2
 ## 🛠️ Improvements
+* Upgrade from YAF.NET 2.x (SQL Server): the upgrade adds the keys and unique indexes that the tables of 2.x did not have and a new install has: the primary key and the foreign keys of the role memberships (memberships of deleted users or roles and duplicates are removed), unique user names (the column is changed from NVARCHAR(MAX) to NVARCHAR(256)), role names, e-mail verification hashes and forum names in a category, and the primary key of the report history; each is skipped when the data does not allow it (migration 1008)
 * Single post page (/post/...): removed the page handlers that nothing called (the buttons of the page send the topic page): reply, previous / next topic, watch, lock, delete, e-mail, Reddit, quick reply and move topic dialogs
 * Admin > Edit user > User Details: shows the number of failed logins of the user and whether the account is locked out (after 10 failed logins, with the time until the lockout ends); a locked account has an Unlock button that resets the failed logins and ends the lockout; new texts ADMIN_EDITUSER USERINFO_FAILED_LOGINS, USERINFO_LOCKED_OUT, USERINFO_LOCKED_UNTIL and USERINFO_UNLOCK in all languages
 * Signature editor (own signature and Admin > Edit user > Signature): Ctrl+Enter saves the signature, like it posts on the post pages

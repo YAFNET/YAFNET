@@ -1,15 +1,11 @@
 # Only in the upgraded database (differences to the models)
-AddConstraint: Constraint UC_yaf_CheckEmail_Hash of yaf_CheckEmail isn't in the database: UNIQUE (Hash)
-AddConstraint: Constraint UC_yaf_Forum_CategoryID_Name of yaf_Forum isn't in the database: UNIQUE (CategoryID, Name)
-AddForeignKey: Foreign key FK_yaf_AspNetUserRoles_yaf_AspNetRoles_RoleId of yaf_AspNetUserRoles isn't in the database: (RoleId) REFERENCES yaf_AspNetRoles (Id) ON DELETE CASCADE
-AddForeignKey: Foreign key FK_yaf_AspNetUserRoles_yaf_AspNetUsers_UserId of yaf_AspNetUserRoles isn't in the database: (UserId) REFERENCES yaf_AspNetUsers (Id) ON DELETE CASCADE
 AlterColumn: Column yaf_Active.IP is VARCHAR(39) NOT NULL in the database, NVARCHAR(39) NOT NULL in Active
 AlterColumn: Column yaf_AspNetRoles.Id is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetRoles
 AlterColumn: Column yaf_AspNetRoles.Name is NVARCHAR(256) NOT NULL in the database, NVARCHAR(50) NOT NULL in AspNetRoles
 AlterColumn: Column yaf_AspNetUserClaims.UserId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserClaims
 AlterColumn: Column yaf_AspNetUserLogins.UserId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserLogins (can't be altered in this database)
-AlterColumn: Column yaf_AspNetUserRoles.RoleId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserRoles
-AlterColumn: Column yaf_AspNetUserRoles.UserId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserRoles
+AlterColumn: Column yaf_AspNetUserRoles.RoleId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserRoles (can't be altered in this database)
+AlterColumn: Column yaf_AspNetUserRoles.UserId is NVARCHAR(128) NOT NULL in the database, NVARCHAR(56) NOT NULL in AspNetUserRoles (can't be altered in this database)
 AlterColumn: Column yaf_AspNetUsers.CreateDate is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
 AlterColumn: Column yaf_AspNetUsers.Email is NVARCHAR(256) NULL in the database, NVARCHAR(100) NOT NULL in AspNetUsers
 AlterColumn: Column yaf_AspNetUsers.FailedPasswordAnswerAttemptWindowStart is DATETIME2 NOT NULL in the database, DATETIME NULL in AspNetUsers
@@ -24,7 +20,7 @@ AlterColumn: Column yaf_AspNetUsers.LoweredUserName is NVARCHAR(256) NOT NULL in
 AlterColumn: Column yaf_AspNetUsers.MobileAlias is NVARCHAR(16) NULL in the database, NVARCHAR(4000) NULL in AspNetUsers
 AlterColumn: Column yaf_AspNetUsers.MobilePIN is NVARCHAR(16) NULL in the database, NVARCHAR(4000) NULL in AspNetUsers
 AlterColumn: Column yaf_AspNetUsers.Profile_Gender is INT NULL in the database, INT NOT NULL in AspNetUsers
-AlterColumn: Column yaf_AspNetUsers.UserName is NVARCHAR(MAX) NULL in the database, NVARCHAR(50) NOT NULL in AspNetUsers
+AlterColumn: Column yaf_AspNetUsers.UserName is NVARCHAR(256) NOT NULL in the database, NVARCHAR(50) NOT NULL in AspNetUsers
 AlterColumn: Column yaf_Attachment.FileData is IMAGE(MAX) NULL in the database, VARBINARY(MAX) NULL in Attachment
 AlterColumn: Column yaf_CheckEmail.Email is NVARCHAR(255) NOT NULL in the database, NVARCHAR(255) NULL in CheckEmail
 AlterColumn: Column yaf_EventLog.Description is NVARCHAR(MAX) NOT NULL in the database, NVARCHAR(MAX) NULL in EventLog
@@ -58,8 +54,6 @@ AlterForeignKey: Foreign key FK_yaf_UserMedal_yaf_Medal of yaf_UserMedal is (Med
 AlterForeignKey: Foreign key FK_yaf_UserMedal_yaf_User of yaf_UserMedal is (UserID) REFERENCES yaf_User (UserID) ON DELETE CASCADE in the database, (UserID) REFERENCES yaf_User (UserID) in UserMedal
 AlterPrimaryKey: Primary key of yaf_AspNetUserClaims is PRIMARY KEY (Id) in the database, PRIMARY KEY (UserId) in AspNetUserClaims
 AlterPrimaryKey: Primary key of yaf_AspNetUserLogins is PRIMARY KEY (LoginProvider, ProviderKey, UserId) in the database, PRIMARY KEY (UserId) in AspNetUserLogins
-AlterPrimaryKey: Primary key of yaf_AspNetUserRoles is no primary key in the database, PRIMARY KEY (RoleId) in AspNetUserRoles
-AlterPrimaryKey: Primary key of yaf_MessageReportedAudit is no primary key in the database, PRIMARY KEY (LogID) in MessageReportedAudit
 CreateIndex: Index idx_buddy_fromuserid of yaf_Buddy isn't in the database
 CreateIndex: Index idx_buddy_touserid of yaf_Buddy isn't in the database
 CreateIndex: Index idx_category_boardid of yaf_Category isn't in the database
@@ -90,8 +84,6 @@ CreateIndex: Index idx_user_displayname of yaf_User isn't in the database
 CreateIndex: Index idx_user_joined of yaf_User isn't in the database
 CreateIndex: Index idx_user_name of yaf_User isn't in the database
 CreateIndex: Index idx_user_userstyle of yaf_User isn't in the database
-CreateIndex: Index uidx_aspnetroles_name of yaf_AspNetRoles isn't in the database
-CreateIndex: Index uidx_aspnetusers_username of yaf_AspNetUsers isn't in the database
 DropColumn: Column yaf_Activity.CreatedReply isn't in Activity: BIT NULL
 DropColumn: Column yaf_Activity.CreatedTopic isn't in Activity: BIT NULL
 DropColumn: Column yaf_Activity.GivenThanks isn't in Activity: BIT NULL
@@ -177,4 +169,3 @@ IndexNotInModel: Index IX_yaf_UserAlbumImage_AlbumID of yaf_UserAlbumImage isn't
 IndexNotInModel: Index IX_yaf_UserGroup_UserID of yaf_UserGroup isn't in UserGroup: (UserID). It's kept, add [Index(Name = "IX_yaf_UserGroup_UserID")] to UserGroup.UserID so the model has it
 # Only in a new install (differences to the models)
 AlterPrimaryKey: Primary key of yaf_AspNetUserLogins is PRIMARY KEY (UserId, LoginProvider, ProviderKey) in the database, PRIMARY KEY (UserId) in AspNetUserLogins
-AlterPrimaryKey: Primary key of yaf_AspNetUserRoles is PRIMARY KEY (UserId, RoleId) in the database, PRIMARY KEY (RoleId) in AspNetUserRoles
