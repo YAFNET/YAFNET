@@ -37,7 +37,7 @@ using YAF.Types.Models.Identity;
 /// <summary>
 /// Version 1008 Migrations
 /// </summary>
-[Description("Removes the unique constraint of the poll votes (a user and a poll) of the databases of YAF.NET 3.x, a user votes for each choice of a poll with multiple choices. Adds the keys and unique indexes that the databases upgraded from YAF.NET 1.x and 2.x (SQL Server) do not have.")]
+[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have.")]
 public class Migration1008 : MigrationBase
 {
     /// <summary>
