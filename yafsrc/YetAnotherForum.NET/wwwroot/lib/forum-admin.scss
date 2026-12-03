@@ -1246,6 +1246,12 @@
         border-top: 1px solid var(--bs-border-color);
     }
 
+    // the shown tab is loaded after the page, until then the space keeps the footer out of the window,
+    // otherwise the footer moves when the tab is loaded (layout shift)
+    .tab-pane.active:empty {
+        min-height: 100vh;
+    }
+
     .edit-user-nav {
         .nav-link {
             text-align: start;

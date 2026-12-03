@@ -31,12 +31,13 @@
 
 	var dateTime = Model.Get<IDateTimeService>();
 
-	// a tab of the navigation (the tabs are loaded by the script)
+	// a tab of the navigation (the tabs are loaded by the script, the tab of the route is shown by the server,
+	// a tab that is shown by the script after the first paint moves the page)
 	async Task TabButton(string view, string page, string tag, string icon, string extraClass = "")
 	{
 		await Task.CompletedTask;
 
-		<button class="nav-link @extraClass" type="button" data-bs-target="#@view" data-bs-toggle="tab" role="tab">
+		<button class="nav-link @extraClass @(view == Model.LastTab ? "active" : null)" type="button" data-bs-target="#@view" data-bs-toggle="tab" role="tab">
 			@Html.Icon(icon)@Html.LocalizedText(page, tag)
 		</button>
 	}
@@ -151,20 +152,20 @@
 			<div class="card">
 				<div class="card-body">
 					<div class="tab-content">
-						<div class="tab-pane fade" id="View1" role="tabpanel"></div>
-						<div class="tab-pane fade" id="View2" role="tabpanel"></div>
-						<div class="tab-pane fade" id="View3" role="tabpanel"></div>
-						<div class="tab-pane fade" id="View10" role="tabpanel"></div>
-						<div class="tab-pane fade" id="View11" role="tabpanel"></div>
-						<div class="tab-pane fade" id="View4" role="tabpanel"></div>
-						<div class="tab-pane fade" id="View5" role="tabpanel"></div>
-						<div class="tab-pane fade" id="View6" role="tabpanel"></div>
+						<div class="tab-pane fade @(Model.LastTab == "View1" ? "show active" : null)" id="View1" role="tabpanel"></div>
+						<div class="tab-pane fade @(Model.LastTab == "View2" ? "show active" : null)" id="View2" role="tabpanel"></div>
+						<div class="tab-pane fade @(Model.LastTab == "View3" ? "show active" : null)" id="View3" role="tabpanel"></div>
+						<div class="tab-pane fade @(Model.LastTab == "View10" ? "show active" : null)" id="View10" role="tabpanel"></div>
+						<div class="tab-pane fade @(Model.LastTab == "View11" ? "show active" : null)" id="View11" role="tabpanel"></div>
+						<div class="tab-pane fade @(Model.LastTab == "View4" ? "show active" : null)" id="View4" role="tabpanel"></div>
+						<div class="tab-pane fade @(Model.LastTab == "View5" ? "show active" : null)" id="View5" role="tabpanel"></div>
+						<div class="tab-pane fade @(Model.LastTab == "View6" ? "show active" : null)" id="View6" role="tabpanel"></div>
 
 						@if (!flags.IsGuest)
 						{
-							<div class="tab-pane fade" id="View7" role="tabpanel"></div>
-							<div class="tab-pane fade" id="View8" role="tabpanel"></div>
-							<div class="tab-pane fade" id="View9" role="tabpanel"></div>
+							<div class="tab-pane fade @(Model.LastTab == "View7" ? "show active" : null)" id="View7" role="tabpanel"></div>
+							<div class="tab-pane fade @(Model.LastTab == "View8" ? "show active" : null)" id="View8" role="tabpanel"></div>
+							<div class="tab-pane fade @(Model.LastTab == "View9" ? "show active" : null)" id="View9" role="tabpanel"></div>
 						}
 					</div>
 				</div>

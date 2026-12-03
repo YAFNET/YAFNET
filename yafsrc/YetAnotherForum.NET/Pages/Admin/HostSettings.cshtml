@@ -6,6 +6,11 @@
 
 @model HostSettingsModel
 
+@{
+	// the tab of the route is shown by the server, a tab that is shown by the script after the first paint moves the page (layout shift)
+	string ActiveTab(string tab, string css) => string.Equals(Model.Input.LastTabId, tab, StringComparison.OrdinalIgnoreCase) ? css : null;
+}
+
 <form method="post" class="admin-edit-form admin-host-settings">
 
 	<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
@@ -31,43 +36,43 @@
 			</select>
 			<div class="card host-settings-nav d-none d-md-block">
 				<div class="nav nav-pills flex-column p-2" id="v-pills-tab" role="tablist" data-tab-input="#Input_LastTabId">
-					<button data-bs-target="#ServerInfo" data-tab="ServerInfo" class="nav-link" data-bs-toggle="pill" role="tab" icon="server"
+					<button data-bs-target="#ServerInfo" data-tab="ServerInfo" class="nav-link @ActiveTab("ServerInfo", "active")" data-bs-toggle="pill" role="tab" icon="server"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HEADER_SERVER_INFO"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HEADER_SERVER_INFO">
 					</button>
-					<button data-bs-target="#Setup" data-tab="Setup" class="nav-link" data-bs-toggle="pill" role="tab" icon="gears"
+					<button data-bs-target="#Setup" data-tab="Setup" class="nav-link @ActiveTab("Setup", "active")" data-bs-toggle="pill" role="tab" icon="gears"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HEADER_SETUP"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HEADER_SETUP">
 					</button>
-					<button data-bs-target="#Features" data-tab="Features" class="nav-link" data-bs-toggle="pill" role="tab" icon="wand-sparkles"
+					<button data-bs-target="#Features" data-tab="Features" class="nav-link @ActiveTab("Features", "active")" data-bs-toggle="pill" role="tab" icon="wand-sparkles"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_FEATURES"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_FEATURES">
 					</button>
-					<button data-bs-target="#Display" data-tab="Display" class="nav-link" data-bs-toggle="pill" role="tab" icon="display"
+					<button data-bs-target="#Display" data-tab="Display" class="nav-link @ActiveTab("Display", "active")" data-bs-toggle="pill" role="tab" icon="display"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_DISPLAY"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_DISPLAY">
 					</button>
-					<button data-bs-target="#Adverts" data-tab="Adverts" class="nav-link" data-bs-toggle="pill" role="tab" icon="rectangle-ad"
+					<button data-bs-target="#Adverts" data-tab="Adverts" class="nav-link @ActiveTab("Adverts", "active")" data-bs-toggle="pill" role="tab" icon="rectangle-ad"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_ADVERTS"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_ADVERTS">
 					</button>
-					<button data-bs-target="#Permission" data-tab="Permission" class="nav-link" data-bs-toggle="pill" role="tab" icon="user-lock"
+					<button data-bs-target="#Permission" data-tab="Permission" class="nav-link @ActiveTab("Permission", "active")" data-bs-toggle="pill" role="tab" icon="user-lock"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_PERMISSION"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_PERMISSION">
 					</button>
-					<button data-bs-target="#Avatars" data-tab="Avatars" class="nav-link" data-bs-toggle="pill" role="tab" icon="user-tie"
+					<button data-bs-target="#Avatars" data-tab="Avatars" class="nav-link @ActiveTab("Avatars", "active")" data-bs-toggle="pill" role="tab" icon="user-tie"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_AVATARS"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_AVATARS">
 					</button>
-					<button data-bs-target="#Cache" data-tab="Cache" class="nav-link" data-bs-toggle="pill" role="tab" icon="memory"
+					<button data-bs-target="#Cache" data-tab="Cache" class="nav-link @ActiveTab("Cache", "active")" data-bs-toggle="pill" role="tab" icon="memory"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_CACHE"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_CACHE">
 					</button>
-					<button data-bs-target="#Search" data-tab="Search" class="nav-link" data-bs-toggle="pill" role="tab" icon="magnifying-glass"
+					<button data-bs-target="#Search" data-tab="Search" class="nav-link @ActiveTab("Search", "active")" data-bs-toggle="pill" role="tab" icon="magnifying-glass"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_SEARCH"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_SEARCH">
 					</button>
-					<button data-bs-target="#Log" data-tab="Log" class="nav-link" data-bs-toggle="pill" role="tab" icon="book"
+					<button data-bs-target="#Log" data-tab="Log" class="nav-link @ActiveTab("Log", "active")" data-bs-toggle="pill" role="tab" icon="book"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_LOG"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_LOG">
 					</button>
@@ -83,7 +88,7 @@
 			</div>
 <div id="HostSettingsTabs" class="tab-content">
 
-<div class="tab-pane fade" id="ServerInfo" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("ServerInfo", "show active")" id="ServerInfo" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("server")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_SERVER_INFO")
@@ -134,7 +139,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Setup" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Setup", "show active")" id="Setup" role="tabpanel">
 	<div class="card mb-3 host-section" id="Section_setup">
 		<div class="card-header">
 			@Html.Icon("gears")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_SETUP")
@@ -529,7 +534,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Features" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Features", "show active")" id="Features" role="tabpanel">
 	<div class="card mb-3 host-section" id="Section_display">
 		<div class="card-header">
 			@Html.Icon("eye")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_FEATURES")
@@ -955,7 +960,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Display" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Display", "show active")" id="Display" role="tabpanel">
 <div class="card mb-3">
 <div class="card-header">
 	@Html.Icon("display")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_DISPLAY")
@@ -1245,7 +1250,7 @@
 </div>
 </div>
 </div>
-<div class="tab-pane fade" id="Adverts" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Adverts", "show active")" id="Adverts" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("rectangle-ad")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_ADVERTS")
@@ -1271,7 +1276,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Permission" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Permission", "show active")" id="Permission" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("user-lock")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_PERMISSION")
@@ -1382,7 +1387,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Avatars" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Avatars", "show active")" id="Avatars" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("user-tie")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_AVATARS")
@@ -1429,7 +1434,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Cache" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Cache", "show active")" id="Cache" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
 			<span>@Html.Icon("memory")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_CACHE")</span>
@@ -1559,7 +1564,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Search" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Search", "show active")" id="Search" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("magnifying-glass")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_SEARCH")
@@ -1613,7 +1618,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Log" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Log", "show active")" id="Log" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("book")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_LOG")
