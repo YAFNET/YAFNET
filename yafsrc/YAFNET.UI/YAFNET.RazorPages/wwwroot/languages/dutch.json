@@ -13873,12 +13873,32 @@
             "#text": "Bericht goedgekeurd."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} bericht(en) goedgekeurd."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Goedkeuren"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Dit bericht verwijderen?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "lid sinds {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} berichten"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Dit bericht van het topic {0} verwijderen?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "De geselecteerde berichten verwijderen?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Bericht verwijderd."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} bericht(en) verwijderd."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Verwijderen"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Geschiedenis"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Bericht is gewijzigd!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nieuw lid"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Je moet minstens één bericht selecteren."
           },
           {
             "@tag": "NUMBERREPORTED",

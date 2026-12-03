@@ -13873,12 +13873,32 @@
             "#text": "Pranešimas patvirtintas."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "Patvirtinta pranešimų: {0}."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Patvirtinti"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Ištrinti šį pranešimą?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "narys nuo {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} pranešimų"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Ištrinti šį temos {0} pranešimą?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Ištrinti pasirinktus pranešimus?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Pranešimas ištrintas."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "Ištrinta pranešimų: {0}."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Ištrinti"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Istorija"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Pranešimas buvo pakeistas!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Naujas narys"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Turite pasirinkti bent vieną pranešimą."
           },
           {
             "@tag": "NUMBERREPORTED",

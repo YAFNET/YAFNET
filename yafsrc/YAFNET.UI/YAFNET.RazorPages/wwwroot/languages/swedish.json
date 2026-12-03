@@ -13873,12 +13873,32 @@
             "#text": "Inlägget har godkänts."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} inlägg godkända."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Godkänn"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Ta bort detta inlägg?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "medlem sedan {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} inlägg"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Ta bort det här inlägget i ämnet {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Ta bort de valda inläggen?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Inlägget har tagits bort."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} inlägg borttagna."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Ta bort"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Historik"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Inlägget har ändrats!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Ny medlem"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Du måste välja minst ett inlägg."
           },
           {
             "@tag": "NUMBERREPORTED",

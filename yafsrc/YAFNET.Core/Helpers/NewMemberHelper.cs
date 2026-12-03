@@ -26,6 +26,7 @@ namespace YAF.Core.Helpers;
 using System;
 using System.Text.RegularExpressions;
 
+using YAF.Configuration;
 using YAF.Types.Models;
 
 /// <summary>
@@ -54,8 +55,21 @@ public static class NewMemberHelper
             return false;
         }
 
-        var settings = context.BoardSettings;
-        var user = context.PageUser;
+        return IsNewMember(context.PageUser, context.BoardSettings);
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether a user is new by the posts and the days (the moderation queue shows it).
+    /// </summary>
+    /// <param name="user">The user.</param>
+    /// <param name="settings">The board settings.</param>
+    /// <returns>Whether the user is new.</returns>
+    public static bool IsNewMember(User user, BoardSettings settings)
+    {
+        if (user is null || user.UserFlags.IsGuest)
+        {
+            return false;
+        }
 
         return settings.NewMemberPosts > 0 && user.NumPosts < settings.NewMemberPosts
                || settings.NewMemberDays > 0 && user.Joined > DateTime.UtcNow.AddDays(-settings.NewMemberDays);

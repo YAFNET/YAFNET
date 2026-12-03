@@ -25,6 +25,7 @@
 namespace YAF.Pages.Moderate;
 
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
@@ -112,14 +113,7 @@ public class UnapprovedPostsModel : ModerateForumPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        await this.GetRepository<Message>().DeleteAsync(
-            this.PageBoardContext.PageForumID,
-            message.TopicID,
-            message,
-            true,
-            string.Empty,
-            true,
-            true);
+        await this.DeleteMessageAsync(message);
 
         // tell user message was deleted
         this.PageBoardContext.SessionNotify(this.GetText("DELETED"), MessageTypes.info);
@@ -145,14 +139,93 @@ public class UnapprovedPostsModel : ModerateForumPage
 
         // approved once (by another moderator, the button sent twice): the post would be counted
         // and the users notified again
-        if (message.MessageFlags.IsApproved)
+        if (!await this.ApproveMessageAsync(message))
         {
             return await this.BindDataAsync(this.PageBoardContext.PageForumID);
         }
 
-        await this.GetRepository<Message>().ApproveAsync(
-            messageId,
-            this.PageBoardContext.PageForumID);
+        // tell user message was approved
+        this.PageBoardContext.SessionNotify(this.GetText("APPROVED"), MessageTypes.success);
+
+        // bind data
+        return await this.BindDataAsync(this.PageBoardContext.PageForumID);
+    }
+
+    /// <summary>
+    /// Approves the selected posts.
+    /// </summary>
+    /// <param name="selected">The ids of the selected posts.</param>
+    /// <returns>The page.</returns>
+    public async Task<IActionResult> OnPostApproveSelectedAsync(int[] selected)
+    {
+        var messages = await this.GetForumMessagesAsync(selected);
+
+        if (messages.Count == 0)
+        {
+            this.PageBoardContext.SessionNotify(this.GetText("NOTHING_SELECTED"), MessageTypes.warning);
+
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
+        }
+
+        var approved = 0;
+
+        foreach (var message in messages)
+        {
+            if (await this.ApproveMessageAsync(message))
+            {
+                approved++;
+            }
+        }
+
+        this.PageBoardContext.SessionNotify(this.GetTextFormatted("APPROVED_COUNT", approved), MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
+    }
+
+    /// <summary>
+    /// Deletes the selected posts.
+    /// </summary>
+    /// <param name="selected">The ids of the selected posts.</param>
+    /// <returns>The page.</returns>
+    public async Task<IActionResult> OnPostDeleteSelectedAsync(int[] selected)
+    {
+        var messages = await this.GetForumMessagesAsync(selected);
+
+        if (messages.Count == 0)
+        {
+            this.PageBoardContext.SessionNotify(this.GetText("NOTHING_SELECTED"), MessageTypes.warning);
+
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
+        }
+
+        foreach (var message in messages)
+        {
+            await this.DeleteMessageAsync(message);
+        }
+
+        this.PageBoardContext.SessionNotify(this.GetTextFormatted("DELETED_COUNT", messages.Count), MessageTypes.info);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the IP addresses of the posts are shown.
+    /// </summary>
+    public bool ShowIPs => this.PageBoardContext.IsAdmin || this.PageBoardContext.BoardSettings.AllowModeratorsViewIPs;
+
+    /// <summary>
+    /// Approves a post: it is counted, the mentioned users and the users who watch the topic are notified.
+    /// </summary>
+    /// <param name="message">The post.</param>
+    /// <returns>Whether it was approved now (false: it was approved before).</returns>
+    private async Task<bool> ApproveMessageAsync(Message message)
+    {
+        if (message.MessageFlags.IsApproved)
+        {
+            return false;
+        }
+
+        await this.GetRepository<Message>().ApproveAsync(message.ID, this.PageBoardContext.PageForumID);
 
         // the mentioned and quoted users are notified now (like for a post that doesn't need the approval)
         var author = await this.GetRepository<User>().GetByIdAsync(message.UserID);
@@ -167,14 +240,49 @@ public class UnapprovedPostsModel : ModerateForumPage
                 message.UserID);
         }
 
-        // tell user message was approved
-        this.PageBoardContext.SessionNotify(this.GetText("APPROVED"), MessageTypes.success);
-
         // send notification to watching users...
-        await this.Get<ISendNotification>().ToWatchingUsersAsync(messageId);
+        await this.Get<ISendNotification>().ToWatchingUsersAsync(message.ID);
 
-        // bind data
-        return await this.BindDataAsync(this.PageBoardContext.PageForumID);
+        return true;
+    }
+
+    /// <summary>
+    /// Deletes a post (with its topic when it is the first post).
+    /// </summary>
+    /// <param name="message">The post.</param>
+    /// <returns>A task.</returns>
+    private Task DeleteMessageAsync(Message message)
+    {
+        return this.GetRepository<Message>().DeleteAsync(
+            this.PageBoardContext.PageForumID,
+            message.TopicID,
+            message,
+            true,
+            string.Empty,
+            true,
+            true);
+    }
+
+    /// <summary>
+    /// Gets the unapproved posts of the moderated forum with the ids (sent by the client).
+    /// </summary>
+    /// <param name="ids">The ids.</param>
+    /// <returns>The posts.</returns>
+    private async Task<List<Message>> GetForumMessagesAsync(int[] ids)
+    {
+        var list = new List<Message>();
+
+        foreach (var id in (ids ?? []).Distinct().Take(500))
+        {
+            var message = await this.GetForumMessageAsync(id);
+
+            if (message is { MessageFlags.IsApproved: false })
+            {
+                list.Add(message);
+            }
+        }
+
+        return list;
     }
 
     /// <summary>

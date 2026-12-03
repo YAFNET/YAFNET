@@ -13873,12 +13873,32 @@
             "#text": "Postitus kinnitatud."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "Kinnitatud postitusi: {0}."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Kinnita"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Kas kustutada see postitus?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "liitus {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} postitust"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Kas kustutada see postitus teemas {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Kas kustutada valitud postitused?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Postitus kustutatud."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "Kustutatud postitusi: {0}."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Kustuta"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Ajalugu"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Postitus on muudetud!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Uus liige"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Pead valima vähemalt ühe postituse."
           },
           {
             "@tag": "NUMBERREPORTED",

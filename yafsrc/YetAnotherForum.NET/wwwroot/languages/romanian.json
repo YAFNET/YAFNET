@@ -13873,12 +13873,32 @@
             "#text": "Postare aprobată."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} mesaj(e) aprobat(e)."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Aprobă"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Ștergeți această postare?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "membru din {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} mesaje"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Ștergeți această postare din subiectul {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Ștergeți mesajele selectate?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Postare ștearsă."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} mesaj(e) șters(e)."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Șterge"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Istoric"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Postarea a fost modificată!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Membru nou"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Trebuie să selectați cel puțin un mesaj."
           },
           {
             "@tag": "NUMBERREPORTED",

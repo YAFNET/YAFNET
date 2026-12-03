@@ -13873,12 +13873,32 @@
             "#text": "Messaggio approvato."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} messaggio/i approvato/i."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Approva"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Eliminare questo messaggio?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "iscritto dal {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} messaggi"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Eliminare questo messaggio della discussione {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Eliminare i messaggi selezionati?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Messaggio eliminato."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} messaggio/i eliminato/i."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Elimina"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Cronologia"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Il messaggio è stato modificato!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nuovo membro"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Devi selezionare almeno un messaggio."
           },
           {
             "@tag": "NUMBERREPORTED",

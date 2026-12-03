@@ -1,0 +1,127 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+namespace YAF.Tests.HostIntegration;
+
+using AngleSharp.Html.Dom;
+using AngleSharp.Html.Parser;
+
+using YAF.Tests.HostIntegration.TestInfrastructure;
+
+/// <summary>
+/// The moderation queue: the selected posts are approved or deleted at once, the author info is shown.
+/// </summary>
+public partial class ScenarioTests
+{
+    [Test]
+    public async Task Moderator_Approves_And_Deletes_Selected_Posts()
+    {
+        await this.RegisterAsync("Queued1");
+        await this.RegisterAsync("Queued2");
+        await this.RegisterAsync("Queued3");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var firstForum = this.Scalar("select min(ForumID) from yaf_Forum");
+
+        var (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            $"/Admin/EditForum/true/{firstForum}",
+            "Save",
+            new Dictionary<string, string>
+            {
+                ["Input.Name"] = "Queue forum",
+                ["Input.Description"] = "Every post waits",
+                ["Input.Moderated"] = "true",
+                ["Input.ModerateAllPosts"] = "true"
+            });
+
+        OkPage(response, body);
+
+        var forumId = this.Scalar("select ForumID from yaf_Forum where Name = 'Queue forum'");
+
+        var first = await this.PostTopicInForumAsync("Queued1", forumId, "Queued one");
+        var second = await this.PostTopicInForumAsync("Queued2", forumId, "Queued two");
+        var third = await this.PostTopicInForumAsync("Queued3", forumId, "Queued three");
+
+        const string Approved = "select Flags & 16 from yaf_Message where MessageID = ";
+
+        // the queue shows the author info (the admin sees the IP) and a box for every post
+        var page = $"/Moderate/UnapprovedPosts/{forumId}";
+        var (queue, queueBody) = await HtmlForms.GetAsync(admin, page);
+
+        OkPage(queue, queueBody);
+        queueBody.Should().Contain("moderate-author-info").And.Contain("joined ").And.Contain("id=\"BulkBar\"");
+        queueBody.Should().Contain($"name=\"selected\" value=\"{first}\"");
+
+        // approve two at once
+        (response, body) = await SubmitSelectedAsync(admin, page, "ApproveSelected", first, second);
+
+        OkPage(response, body);
+        body.Should().Contain("2 post(s) approved.");
+        this.Scalar($"{Approved}{first}").Should().Be(16);
+        this.Scalar($"{Approved}{second}").Should().Be(16);
+        this.Scalar($"{Approved}{third}").Should().Be(0);
+
+        // an approved post is not deleted by the bulk delete (only posts of the queue)
+        (response, _) = await SubmitSelectedAsync(admin, page, "DeleteSelected", third, first);
+
+        OkPage(response, body);
+        this.Scalar($"select count(*) from yaf_Message where MessageID = {third} and (Flags & 8) = 0").Should().Be(0);
+        this.Scalar($"select count(*) from yaf_Message where MessageID = {first} and (Flags & 8) = 0").Should().Be(1);
+    }
+
+    /// <summary>
+    /// Sends the form of the moderation queue with the selected posts checked.
+    /// </summary>
+    private static async Task<(HttpResponseMessage Response, string Body)> SubmitSelectedAsync(
+        HttpClient browser,
+        string page,
+        string handler,
+        params long[] ids)
+    {
+        var (_, html) = await HtmlForms.GetAsync(browser, page);
+
+        var document = await new HtmlParser().ParseDocumentAsync(html);
+
+        var (form, button) = document.Forms.OfType<IHtmlFormElement>()
+            .SelectMany(f => HtmlForms.SubmitButtons(f).Select(b => (Form: f, Button: b)))
+            .First(c => c.Button?.GetAttribute("formaction")?.Contains(handler, StringComparison.OrdinalIgnoreCase) == true);
+
+        using var content = HtmlForms.Content(form, button);
+
+        foreach (var id in ids)
+        {
+            content.Add(new StringContent(id.ToString()), "selected");
+        }
+
+        var response = await browser.PostAsync(HtmlForms.Action(form, button, page), content);
+
+        for (var i = 0; i < 5 && (int)response.StatusCode is >= 300 and < 400; i++)
+        {
+            response = await browser.GetAsync(new Uri(response.RequestMessage!.RequestUri!, response.Headers.Location));
+        }
+
+        return (response, await response.Content.ReadAsStringAsync());
+    }
+}

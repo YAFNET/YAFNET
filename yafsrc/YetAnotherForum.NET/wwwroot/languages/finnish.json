@@ -13873,12 +13873,32 @@
             "#text": "Viesti hyväksytty."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} viestiä hyväksytty."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Hyväksy"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Poistetaanko tämä viesti?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "liittynyt {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} viestiä"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Poistetaanko tämä viesti aiheesta {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Poistetaanko valitut viestit?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Viesti poistettu."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} viestiä poistettu."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Poista"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Historia"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Viesti on muutettu!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Uusi jäsen"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Valitse vähintään yksi viesti."
           },
           {
             "@tag": "NUMBERREPORTED",

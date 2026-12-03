@@ -54,6 +54,7 @@
                             <div class="small text-body-secondary">
                                 @Html.Icon("clock")@Html.Raw(Model.Get<IDateTimeService>().FormatDateTimeTopic(report.Posted))
                             </div>
+                            @await Html.PartialAsync("_ModerateAuthorInfo", (Model.Authors.GetValueOrDefault(report.UserID), (string)null))
                         </div>
                         @if (Model.PageBoardContext.IsAdmin)
                         {

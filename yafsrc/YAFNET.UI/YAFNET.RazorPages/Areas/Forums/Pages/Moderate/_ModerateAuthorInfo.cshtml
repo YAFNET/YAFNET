@@ -1,0 +1,28 @@
+@using YAF.Core.Context
+@using YAF.Configuration
+@using YAF.Core.Helpers
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Types.Interfaces.Services
+@using YAF.Types.Models
+@using YAF.Web.HtmlHelpers
+@model (User User, string IP)
+@inject BoardContext Current
+
+@* what a moderator wants to know about the author of a post in the queue: posts, member since, new member, IP *@
+@if (Model.User is { } author && !author.UserFlags.IsGuest)
+{
+    <div class="small text-body-secondary moderate-author-info">
+        @Html.Icon("comment")@(string.Format(Current.Get<ILocalization>().GetText("MODERATE_FORUM", "AUTHOR_POSTS"), author.NumPosts))
+        &middot;
+        @Html.Icon("calendar")@(string.Format(Current.Get<ILocalization>().GetText("MODERATE_FORUM", "AUTHOR_JOINED"), Current.Get<IDateTimeService>().FormatDateShort(author.Joined)))
+        @if (Model.IP.IsSet())
+        {
+            <text>&middot; @Html.Icon("network-wired")@Model.IP</text>
+        }
+        @if (NewMemberHelper.IsNewMember(author, Current.Get<BoardSettings>()))
+        {
+            <span class="badge text-bg-info ms-1">@Html.LocalizedText("MODERATE_FORUM", "NEW_MEMBER")</span>
+        }
+    </div>
+}

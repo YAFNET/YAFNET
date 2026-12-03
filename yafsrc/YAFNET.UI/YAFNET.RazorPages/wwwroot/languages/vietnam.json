@@ -13873,12 +13873,32 @@
             "#text": "Đã duyệt bài viết."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "Đã duyệt {0} bài viết."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Duyệt"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Xóa bài viết này?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "tham gia {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} bài viết"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Xóa bài viết này của chủ đề {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Xóa các bài viết đã chọn?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Đã xóa bài viết."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "Đã xóa {0} bài viết."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Xóa"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Lịch sử"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Bài đã được thay đổi!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Thành viên mới"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Bạn cần chọn ít nhất một bài viết."
           },
           {
             "@tag": "NUMBERREPORTED",

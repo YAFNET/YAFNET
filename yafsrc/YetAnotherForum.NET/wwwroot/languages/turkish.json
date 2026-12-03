@@ -13873,12 +13873,32 @@
             "#text": "Mesaj onaylandı."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} ileti onaylandı."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Onayla"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Bu mesaj silinsin mi?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "{0} tarihinde katıldı"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} ileti"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "{0} konusundaki bu mesaj silinsin mi?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Seçili iletiler silinsin mi?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Mesaj silindi."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} ileti silindi."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Sil"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Geçmiş"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Mesaj değiştirildi!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Yeni üye"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "En az bir ileti seçmelisiniz."
           },
           {
             "@tag": "NUMBERREPORTED",

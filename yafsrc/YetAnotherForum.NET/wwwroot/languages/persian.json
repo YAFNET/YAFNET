@@ -13873,12 +13873,32 @@
             "#text": "پست تأیید شد."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} ارسال تأیید شد."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "تأیید"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "این پست حذف شود؟"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "عضو از {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} ارسال"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "این پست از موضوع {0} حذف شود؟"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "ارسال‌های انتخاب‌شده حذف شوند؟"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "پست حذف شد."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} ارسال حذف شد."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "حذف"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "تاریخچه"
           },
           {
             "@tag": "MODIFIED",
             "#text": "پست تغییر کرد!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "عضو جدید"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "باید دست‌کم یک ارسال را انتخاب کنید."
           },
           {
             "@tag": "NUMBERREPORTED",

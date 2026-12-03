@@ -13873,12 +13873,32 @@
             "#text": "Публикацията е одобрена."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} публикации са одобрени."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Одобри"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Изтриване на тази публикация?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "член от {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} публикации"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Изтриване на тази публикация от темата {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Да се изтрият ли избраните публикации?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Публикацията е изтрита."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} публикации са изтрити."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Изтрий"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "История"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Публикацията е променена!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Нов член"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Трябва да изберете поне една публикация."
           },
           {
             "@tag": "NUMBERREPORTED",

@@ -13873,12 +13873,32 @@
             "#text": "Сообщение одобрено."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "Одобрено сообщений: {0}."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Одобрить"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Удалить это сообщение?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "с {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} сообщений"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Удалить это сообщение темы {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Удалить выбранные сообщения?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Сообщение удалено."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "Удалено сообщений: {0}."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Удалить"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "История"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Сообщение было отредактировано!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Новый участник"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Нужно выбрать хотя бы одно сообщение."
           },
           {
             "@tag": "NUMBERREPORTED",

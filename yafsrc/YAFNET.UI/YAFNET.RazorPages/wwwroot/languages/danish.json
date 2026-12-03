@@ -13873,12 +13873,32 @@
             "#text": "Indlæg godkendt."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} indlæg godkendt."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Godkend"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Slet dette indlæg?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "medlem siden {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} indlæg"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Slet dette indlæg i emnet {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Slet de valgte indlæg?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Indlæg slettet."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} indlæg slettet."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Slet"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Historik"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Indlæg er blevet ændret!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nyt medlem"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Du skal vælge mindst ét indlæg."
           },
           {
             "@tag": "NUMBERREPORTED",

@@ -23,7 +23,18 @@
            text-localized-tag="TITLE"></a>
     </div>
 
-    <form method="post">
+    <form method="post" class="admin-edit-form">
+        <div class="card mb-3">
+            <div class="card-body py-2">
+                <div class="form-check mb-0">
+                    <input type="checkbox" class="form-check-input" id="BulkSelectAll" data-check-all=".moderate-post-select" />
+                    <label class="form-check-label" for="BulkSelectAll">
+                        @Html.LocalizedText("MODERATE", "SELECT_ALL")
+                    </label>
+                </div>
+            </div>
+        </div>
+
         @foreach (var message in Model.Messages)
         {
             var topicName = message.Item1.TopicName;
@@ -31,6 +42,10 @@
             <div class="card mb-3 moderate-post" data-message-id="@message.Item2.ID">
                 <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <span class="text-break">
+                        <input type="checkbox" name="selected" value="@message.Item2.ID"
+                               class="form-check-input moderate-post-select me-1"
+                               data-bulk-name="@topicName"
+                               aria-label="@topicName" />
                         @Html.Icon("comment")
                         @if (message.Item1.NumPosts > 0)
                         {
@@ -59,6 +74,7 @@
                             <div class="small text-body-secondary">
                                 @Html.Icon("clock")@Html.Raw(Model.Get<IDateTimeService>().FormatDateTimeTopic(message.Item2.Posted))
                             </div>
+                            @await Html.PartialAsync("_ModerateAuthorInfo", (message.Item3, Model.ShowIPs ? message.Item2.IP : null))
                         </div>
                         @if (Model.PageBoardContext.IsAdmin)
                         {
@@ -101,9 +117,39 @@
                 </div>
             </div>
         }
+
+        @* the actions of the selected posts, shown when a post is selected *@
+        <div class="admin-edit-actions bulk-bar" id="BulkBar" hidden
+             data-bulk-select=".moderate-post-select">
+            <span class="me-auto align-self-center">
+                <strong data-bulk-count data-template="@Model.GetText("MODERATE", "SELECTED")"></strong>
+                <button type="button" class="btn btn-link btn-sm" data-bulk-clear>@Html.LocalizedText("CLEAR")</button>
+            </span>
+            <button type="submit"
+                    button-style="None"
+                    class="btn btn-sm btn-outline-danger"
+                    asp-page-handler="DeleteSelected"
+                    asp-route-f="@Model.PageBoardContext.PageForumID"
+                    bs-toggle="confirm"
+                    data-title="@Model.GetText("MODERATE_FORUM", "CONFIRM_DELETE_SELECTED")"
+                    data-yes="@Html.LocalizedText("YES")"
+                    data-no="@Html.LocalizedText("NO")"
+                    icon="trash"
+                    text-localized-page="MODERATE_FORUM"
+                    text-localized-tag="DELETE_SELECTED"></button>
+            <button type="submit"
+                    button-style="Success"
+                    button-size="Small"
+                    asp-page-handler="ApproveSelected"
+                    asp-route-f="@Model.PageBoardContext.PageForumID"
+                    icon="check"
+                    text-localized-page="MODERATE_FORUM"
+                    text-localized-tag="APPROVE_SELECTED"></button>
+        </div>
     </form>
 </div>
 
 @section Scripts {
     @await Html.PartialAsync("_PostScriptsPartial")
+    <script src="~/js/admin-edit-form.min.js" asp-append-version="true"></script>
 }

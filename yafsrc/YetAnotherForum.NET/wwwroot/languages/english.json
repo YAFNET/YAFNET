@@ -13873,12 +13873,32 @@
                     "#text": "Post approved."
                 },
                 {
+                    "@tag": "APPROVED_COUNT",
+                    "#text": "{0} post(s) approved."
+                },
+                {
+                    "@tag": "APPROVE_SELECTED",
+                    "#text": "Approve"
+                },
+                {
                     "@tag": "ASK_DELETE",
                     "#text": "Delete this post?"
                 },
                 {
+                    "@tag": "AUTHOR_JOINED",
+                    "#text": "joined {0}"
+                },
+                {
+                    "@tag": "AUTHOR_POSTS",
+                    "#text": "{0} posts"
+                },
+                {
                     "@tag": "CONFIRM_DELETE_POST",
                     "#text": "Delete this post of the topic {0}?"
+                },
+                {
+                    "@tag": "CONFIRM_DELETE_SELECTED",
+                    "#text": "Delete the selected posts?"
                 },
                 {
                     "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
                     "#text": "Post deleted."
                 },
                 {
+                    "@tag": "DELETED_COUNT",
+                    "#text": "{0} post(s) deleted."
+                },
+                {
+                    "@tag": "DELETE_SELECTED",
+                    "#text": "Delete"
+                },
+                {
                     "@tag": "HISTORY",
                     "#text": "History"
                 },
                 {
                     "@tag": "MODIFIED",
                     "#text": "Post has been changed!"
+                },
+                {
+                    "@tag": "NEW_MEMBER",
+                    "#text": "New member"
+                },
+                {
+                    "@tag": "NOTHING_SELECTED",
+                    "#text": "You need to select at least one post."
                 },
                 {
                     "@tag": "NUMBERREPORTED",

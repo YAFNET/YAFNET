@@ -13873,12 +13873,32 @@
             "#text": "تم اعتماد المشاركة."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "تمت الموافقة على {0} مشاركة."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "موافقة"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "هل تريد حذف هذه المشاركة؟"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "انضم في {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} مشاركة"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "هل تريد حذف هذه المشاركة من الموضوع {0}؟"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "حذف المشاركات المحددة؟"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "تم حذف المشاركة."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "تم حذف {0} مشاركة."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "حذف"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "السجل"
           },
           {
             "@tag": "MODIFIED",
             "#text": "تم تعديل المشاركة!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "عضو جديد"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "يجب تحديد مشاركة واحدة على الأقل."
           },
           {
             "@tag": "NUMBERREPORTED",

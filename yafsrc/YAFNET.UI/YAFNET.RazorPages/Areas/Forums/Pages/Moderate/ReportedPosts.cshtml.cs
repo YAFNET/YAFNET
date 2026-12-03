@@ -25,6 +25,7 @@
 namespace YAF.Pages.Moderate;
 
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
@@ -49,6 +50,11 @@ public class ReportedPostsModel : ModerateForumPage
     /// Gets or sets the reported.
     /// </summary>
     public List<ReportedMessage> Reported { get; set; }
+
+    /// <summary>
+    /// Gets or sets the authors of the reported posts (by user id).
+    /// </summary>
+    public Dictionary<int, User> Authors { get; set; } = [];
 
     /// <summary>
     /// Only moderators of the forum and admins, and the forum must exist (the page failed without a forum).
@@ -229,6 +235,10 @@ public class ReportedPostsModel : ModerateForumPage
         }
 
         this.Reported = reported;
+
+        var userIds = reported.Select(r => r.UserID).Distinct().ToList();
+
+        this.Authors = (await this.GetRepository<User>().GetAsync(u => userIds.Contains(u.ID))).ToDictionary(u => u.ID);
 
         return this.Page();
     }

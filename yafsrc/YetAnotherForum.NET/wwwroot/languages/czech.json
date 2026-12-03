@@ -13873,12 +13873,32 @@
             "#text": "Příspěvek schválen."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "Schváleno příspěvků: {0}."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Schválit"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Smazat tento příspěvek?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "členem od {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} příspěvků"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Smazat tento příspěvek tématu {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Smazat vybrané příspěvky?"
           },
           {
             "@tag": "COPYOVER",
@@ -13893,12 +13913,28 @@
             "#text": "Příspěvek byl smazán."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "Smazáno příspěvků: {0}."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Smazat"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Historie"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Příspěvek byl změněn!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nový člen"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Musíte vybrat alespoň jeden příspěvek."
           },
           {
             "@tag": "NUMBERREPORTED",
