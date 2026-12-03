@@ -118,8 +118,8 @@ public class UnapprovedPostsModel : ModerateForumPage
         // tell user message was deleted
         this.PageBoardContext.SessionNotify(this.GetText("DELETED"), MessageTypes.info);
 
-        // bind data
-        return await this.BindDataAsync(this.PageBoardContext.PageForumID);
+        // redirect: the notice shows at once and a reload does not send the form again
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
     }
 
     /// <summary>
@@ -141,14 +141,14 @@ public class UnapprovedPostsModel : ModerateForumPage
         // and the users notified again
         if (!await this.ApproveMessageAsync(message))
         {
-            return await this.BindDataAsync(this.PageBoardContext.PageForumID);
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
         }
 
         // tell user message was approved
         this.PageBoardContext.SessionNotify(this.GetText("APPROVED"), MessageTypes.success);
 
-        // bind data
-        return await this.BindDataAsync(this.PageBoardContext.PageForumID);
+        // redirect: the notice shows at once and a reload does not send the form again
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
     }
 
     /// <summary>

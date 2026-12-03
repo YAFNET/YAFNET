@@ -152,6 +152,9 @@ public partial class ScenarioTests
 
         this.Scalar($"{Approved}{approve}").Should().Be(16, $"the post is approved: {Shorten(body)}");
 
+        // the page redirects after the post: the notice is shown at once
+        body.Should().Contain("Post approved.");
+
         (response, body) = await HtmlForms.SubmitAsync(
             admin,
             $"/Moderate/UnapprovedPosts/{forumId}",
@@ -162,6 +165,8 @@ public partial class ScenarioTests
 
         this.Scalar($"select count(*) from yaf_Message where MessageID = {delete} and (Flags & 8) = 0")
             .Should().Be(0, $"the post is deleted: {Shorten(body)}");
+
+        body.Should().Contain("Post deleted.");
     }
 
     [Test]
