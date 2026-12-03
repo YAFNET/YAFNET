@@ -19,7 +19,15 @@
 
 @await Html.PartialAsync("_PollList", Model)
 
-<form method="post" class="post-action-page post-editor-page" asp-page-handler="PostReply" asp-route-t="@Request.Query["t"]" asp-route-f="@Request.Query["f"]" asp-route-q="@Request.Query["q"]">
+@{
+    // the draft of the reply is saved while the user writes (not for guests)
+    var draftRoute = new { f = Model.PageBoardContext.PageForumID, t = Model.PageBoardContext.PageTopicID };
+    var draftSaveUrl = Model.PageBoardContext.IsGuest ? null : Url.Action("Save", "Draft", draftRoute);
+    var draftDeleteUrl = Model.PageBoardContext.IsGuest ? null : Url.Action("Delete", "Draft", draftRoute);
+}
+
+<form method="post" class="post-action-page post-editor-page" asp-page-handler="PostReply" asp-route-t="@Request.Query["t"]" asp-route-f="@Request.Query["f"]" asp-route-q="@Request.Query["q"]"
+      data-draft-save-url="@draftSaveUrl" data-draft-delete-url="@draftDeleteUrl">
     @* Enter in a field of the form saves (the form action, the first submit button of the form was "preview") *@
     <button type="submit" class="visually-hidden" tabindex="-1" aria-hidden="true"></button>
 
@@ -65,6 +73,7 @@
                           users-can-upload="@(Model.PageBoardContext.UploadAccess)"
                           maxlength="@Model.PageBoardContext.BoardSettings.MaxPostSize"
                           max-characters="@Model.PageBoardContext.BoardSettings.MaxPostSize"></textarea>
+                @await Html.PartialAsync("_DraftStatus", Model.DraftRestored)
             </div>
         </div>
     </div>

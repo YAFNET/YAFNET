@@ -1019,6 +1019,10 @@
             "#text": "Tittar på sina prestationer"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Tittar på sina utkast"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Visar sina aktiva ämnen"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ta bort det här utkastet?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Fortsätt skriva"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Ta bort"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Utkastet togs bort."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nytt ämne i"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Du har inga utkast. Ett nytt ämne eller ett svar sparas som utkast medan du skriver det, tills du publicerar det."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(ingen rubrik)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Svar på"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Sparat"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mina utkast"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Öppna det forum som ämnet hör hemma i och klicka på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Om du inte ser knappen får du inte starta ämnen i det här forumet (eller så är du inte inloggad).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - ämnets rubrik, den är obligatorisk. Medan du skriver visar forumet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, din fråga kanske redan har besvarats.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valfri kort beskrivning.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valfria nyckelord, andra medlemmar kan hitta ämnen via deras taggar.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - bara för medlemmar med den behörigheten, se <a href=\"[[help:anounce]]\">Tillkännagivanden och klistrade ämnen</a>.</li>\r\n<li>Själva meddelandet, i redigeraren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du lägga till en omröstning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Omröstningar</a>) och bevaka ämnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicka på <strong>[[POSTMESSAGE.PREVIEW]]</strong> för att kontrollera ditt inlägg och på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> för att publicera det.</p>\r\n<h3 class=\"h6 mt-3\">Redigeraren</h3>\r\n<p>Beroende på forumet visar redigeraren formateringen medan du skriver, eller BB-koderna (korta taggar som <code>[b]fet[/b]</code>). Knapparna i verktygsfältet formaterar texten: markera texten och klicka på knappen, t.ex. för fet text, en länk, ett citat eller en lista. Alla BB-koder och deras resultat listas i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> och ett namn för att nämna en medlem, se <a href=\"[[help:mentions]]\">Omnämnanden och taggar</a>.</li>\r\n<li>Filer och bilder läggs till med bifogningsknappen, se <a href=\"[[help:attachments]]\">Bilagor och bilder</a>.</li>\r\n<li>I BB-kodredigeraren formaterar Ctrl+B, Ctrl+I och Ctrl+U den markerade texten, och Ctrl+Enter skickar inlägget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bra att veta</h3>\r\n<ul>\r\n<li>Gäster (om de får skriva inlägg) anger ett namn i <strong>[[POSTMESSAGE.FROM]]</strong>, det får inte vara en medlems namn.</li>\r\n<li>För att förhindra spam måste du vänta några sekunder mellan två inlägg, och ett inlägg har en maximal längd.</li>\r\n<li>I vissa forum granskas inläggen först av en moderator. Ditt inlägg visas när det har godkänts.</li>\r\n</ul>"
+            "#text": "<p>Öppna det forum som ämnet hör hemma i och klicka på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Om du inte ser knappen får du inte starta ämnen i det här forumet (eller så är du inte inloggad).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - ämnets rubrik, den är obligatorisk. Medan du skriver visar forumet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, din fråga kanske redan har besvarats.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valfri kort beskrivning.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valfria nyckelord, andra medlemmar kan hitta ämnen via deras taggar.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - bara för medlemmar med den behörigheten, se <a href=\"[[help:anounce]]\">Tillkännagivanden och klistrade ämnen</a>.</li>\r\n<li>Själva meddelandet, i redigeraren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du lägga till en omröstning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Omröstningar</a>) och bevaka ämnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicka på <strong>[[POSTMESSAGE.PREVIEW]]</strong> för att kontrollera ditt inlägg och på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> för att publicera det.</p>\r\n<h3 class=\"h6 mt-3\">Redigeraren</h3>\r\n<p>Beroende på forumet visar redigeraren formateringen medan du skriver, eller BB-koderna (korta taggar som <code>[b]fet[/b]</code>). Knapparna i verktygsfältet formaterar texten: markera texten och klicka på knappen, t.ex. för fet text, en länk, ett citat eller en lista. Alla BB-koder och deras resultat listas i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> och ett namn för att nämna en medlem, se <a href=\"[[help:mentions]]\">Omnämnanden och taggar</a>.</li>\r\n<li>Filer och bilder läggs till med bifogningsknappen, se <a href=\"[[help:attachments]]\">Bilagor och bilder</a>.</li>\r\n<li>I BB-kodredigeraren formaterar Ctrl+B, Ctrl+I och Ctrl+U den markerade texten, och Ctrl+Enter skickar inlägget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bra att veta</h3>\r\n<ul><li>Medan du skriver ett ämne eller ett svar sparas det som utkast (inte för gäster). När du öppnar sidan igen återställs utkastet; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> under redigeraren tar bort det. <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din användarmeny visar alla dina utkast.</li>\r\n<li>Gäster (om de får skriva inlägg) anger ett namn i <strong>[[POSTMESSAGE.FROM]]</strong>, det får inte vara en medlems namn.</li>\r\n<li>För att förhindra spam måste du vänta några sekunder mellan två inlägg, och ett inlägg har en maximal längd.</li>\r\n<li>I vissa forum granskas inläggen först av en moderator. Ditt inlägg visas när det har godkänts.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Beskrivning:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Släng utkast"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Utkastet slängdes."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Ditt utkast från {0} återställdes."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Utkast sparat kl. {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Visar sidan Album som visar alla dina album."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Mina utkast"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "De nya ämnen och svar som du inte har publicerat än"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

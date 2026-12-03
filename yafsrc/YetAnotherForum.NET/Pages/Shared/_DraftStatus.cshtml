@@ -1,0 +1,25 @@
+@using YAF.Core.Context
+@using YAF.Types.Interfaces.Services
+@using YAF.Web.HtmlHelpers
+@model DateTime?
+
+@inject BoardContext Current
+
+@* the state of the draft below the editor: "draft restored" when the page showed a saved draft, "draft saved" after
+   the script saved it, with the button that discards the draft *@
+@if (!Current.IsGuest)
+{
+    var restored = Model.HasValue
+                       ? string.Format(
+                           Current.Get<ILocalization>().GetText("POSTMESSAGE", "DRAFT_RESTORED"),
+                           Current.Get<IDateTimeService>().FormatDateTimeShort(Model.Value))
+                       : string.Empty;
+
+    <div class="post-draft-status" data-draft-status data-draft-restored="@(Model.HasValue ? "true" : "false")" aria-live="polite">
+        @Html.Icon("floppy-disk", "text-secondary")
+        <span data-draft-text>@restored</span>
+        <button type="button" class="btn btn-link btn-sm p-0 align-baseline @(Model.HasValue ? string.Empty : "d-none")" data-draft-discard>
+            @Html.LocalizedText("POSTMESSAGE", "DRAFT_DISCARD")
+        </button>
+    </div>
+}

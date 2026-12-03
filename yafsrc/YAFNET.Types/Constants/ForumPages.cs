@@ -612,5 +612,10 @@ public enum ForumPages
     /// <summary>
     /// The Admin edit achievement page.
     /// </summary>
-    Admin_EditAchievement
+    Admin_EditAchievement,
+
+    /// <summary>
+    /// The My Drafts page.
+    /// </summary>
+    MyDrafts
 }

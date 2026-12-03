@@ -63,3 +63,25 @@
         overflow-wrap: anywhere;
     }
 }
+
+// The state of the draft below the editor ("draft saved", "draft restored" and the discard button); the line keeps
+// its space before the first save, so the page does not move
+.post-draft-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .25rem .5rem;
+    min-height: 1.5rem;
+    margin-top: .375rem;
+    font-size: .875rem;
+    color: var(--bs-secondary-color);
+
+    &:has([data-draft-text]:empty) {
+        visibility: hidden;
+    }
+
+    .fa-solid,
+    .fas {
+        margin-inline-end: 0 !important;
+    }
+}

@@ -1019,6 +1019,10 @@
             "#text": "Vê as suas conquistas"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Vê os seus rascunhos"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Vê os seus tópicos ativos"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Eliminar este rascunho?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Continuar a escrever"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Eliminar"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "O rascunho foi eliminado."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Novo tópico em"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Não tem rascunhos. Um novo tópico ou uma resposta é guardado como rascunho enquanto o escreve, até o publicar."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(sem assunto)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Resposta a"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Guardado"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Os meus rascunhos"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Abra o fórum a que o tópico pertence e clique em <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se não vir o botão, não tem permissão para criar tópicos neste fórum (ou não iniciou sessão).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - o título do tópico, é obrigatório. Enquanto escreve, o fórum mostra <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, talvez a sua pergunta já tenha sido respondida.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - uma descrição curta opcional.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - palavras-chave opcionais, outros membros podem encontrar tópicos pelas suas etiquetas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - apenas para membros com esta permissão, consulte <a href=\"[[help:anounce]]\">Anúncios e tópicos fixos</a>.</li>\r\n<li>A mensagem propriamente dita, no editor.</li>\r\n</ul>\r\n<p>Em <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> pode adicionar uma sondagem (<strong>[[POLLEDIT.POLLADD]]</strong>, consulte <a href=\"[[help:polls]]\">Sondagens</a>) e seguir o tópico (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clique em <strong>[[POSTMESSAGE.PREVIEW]]</strong> para verificar a sua mensagem, e em <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> para a publicar.</p>\r\n<h3 class=\"h6 mt-3\">O editor</h3>\r\n<p>Dependendo do fórum, o editor mostra a formatação enquanto escreve, ou os códigos BB (etiquetas curtas como <code>[b]negrito[/b]</code>). Os botões da barra de ferramentas formatam o texto: selecione o texto e clique no botão, por exemplo para texto a negrito, uma ligação, uma citação ou uma lista. Todos os códigos BB e o seu resultado estão listados em <a href=\"[[help:bbcodes]]\">Códigos BB</a>.</p>\r\n<ul>\r\n<li>Escreva <code>@</code> e um nome para mencionar um membro, consulte <a href=\"[[help:mentions]]\">Menções e etiquetas</a>.</li>\r\n<li>Os ficheiros e imagens são adicionados com o botão de anexos, consulte <a href=\"[[help:attachments]]\">Anexos e imagens</a>.</li>\r\n<li>No editor de códigos BB, Ctrl+B, Ctrl+I e Ctrl+U formatam o texto selecionado, Ctrl+Enter envia a mensagem.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bom saber</h3>\r\n<ul>\r\n<li>Os visitantes (se puderem publicar) introduzem um nome em <strong>[[POSTMESSAGE.FROM]]</strong>, que não pode ser o nome de um membro.</li>\r\n<li>Para evitar spam, tem de esperar alguns segundos entre duas mensagens, e uma mensagem tem um comprimento máximo.</li>\r\n<li>Em alguns fóruns, as mensagens são primeiro verificadas por um moderador. A sua mensagem é mostrada depois de ser aprovada.</li>\r\n</ul>"
+            "#text": "<p>Abra o fórum a que o tópico pertence e clique em <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se não vir o botão, não tem permissão para criar tópicos neste fórum (ou não iniciou sessão).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - o título do tópico, é obrigatório. Enquanto escreve, o fórum mostra <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, talvez a sua pergunta já tenha sido respondida.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - uma descrição curta opcional.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - palavras-chave opcionais, outros membros podem encontrar tópicos pelas suas etiquetas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - apenas para membros com esta permissão, consulte <a href=\"[[help:anounce]]\">Anúncios e tópicos fixos</a>.</li>\r\n<li>A mensagem propriamente dita, no editor.</li>\r\n</ul>\r\n<p>Em <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> pode adicionar uma sondagem (<strong>[[POLLEDIT.POLLADD]]</strong>, consulte <a href=\"[[help:polls]]\">Sondagens</a>) e seguir o tópico (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clique em <strong>[[POSTMESSAGE.PREVIEW]]</strong> para verificar a sua mensagem, e em <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> para a publicar.</p>\r\n<h3 class=\"h6 mt-3\">O editor</h3>\r\n<p>Dependendo do fórum, o editor mostra a formatação enquanto escreve, ou os códigos BB (etiquetas curtas como <code>[b]negrito[/b]</code>). Os botões da barra de ferramentas formatam o texto: selecione o texto e clique no botão, por exemplo para texto a negrito, uma ligação, uma citação ou uma lista. Todos os códigos BB e o seu resultado estão listados em <a href=\"[[help:bbcodes]]\">Códigos BB</a>.</p>\r\n<ul>\r\n<li>Escreva <code>@</code> e um nome para mencionar um membro, consulte <a href=\"[[help:mentions]]\">Menções e etiquetas</a>.</li>\r\n<li>Os ficheiros e imagens são adicionados com o botão de anexos, consulte <a href=\"[[help:attachments]]\">Anexos e imagens</a>.</li>\r\n<li>No editor de códigos BB, Ctrl+B, Ctrl+I e Ctrl+U formatam o texto selecionado, Ctrl+Enter envia a mensagem.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bom saber</h3>\r\n<ul><li>Enquanto escreve um tópico ou uma resposta, este é guardado como rascunho (não para visitantes). Quando voltar a abrir a página, o rascunho é restaurado; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> por baixo do editor remove-o. <strong>[[TOOLBAR.MYDRAFTS]]</strong> no seu menu de utilizador lista todos os seus rascunhos.</li>\r\n<li>Os visitantes (se puderem publicar) introduzem um nome em <strong>[[POSTMESSAGE.FROM]]</strong>, que não pode ser o nome de um membro.</li>\r\n<li>Para evitar spam, tem de esperar alguns segundos entre duas mensagens, e uma mensagem tem um comprimento máximo.</li>\r\n<li>Em alguns fóruns, as mensagens são primeiro verificadas por um moderador. A sua mensagem é mostrada depois de ser aprovada.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Descrição:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Descartar rascunho"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "O rascunho foi descartado."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "O seu rascunho de {0} foi restaurado."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Rascunho guardado às {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Mostra a página com todos os seus álbuns."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Os meus rascunhos"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Os novos tópicos e respostas que ainda não publicou"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

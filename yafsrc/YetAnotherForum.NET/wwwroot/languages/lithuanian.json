@@ -1019,6 +1019,10 @@
             "#text": "Peržiūri savo pasiekimus"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Peržiūri savo juodraščius"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Peržiūri savo aktyvias temas"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ištrinti šį juodraštį?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Tęsti rašymą"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Ištrinti"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Juodraštis ištrintas."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nauja tema forume"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Neturite juodraščių. Nauja tema ar atsakymas rašant išsaugomas kaip juodraštis, kol jį paskelbiate."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(be temos)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Atsakymas į"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Išsaugota"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mano juodraščiai"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Atidarykite forumą, kuriam priklauso tema, ir spustelėkite <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jei mygtuko nematote, šiame forume jums neleidžiama kurti temų (arba nesate prisijungę).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – temos pavadinimas, jis privalomas. Kol rašote, forumas rodo <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, galbūt į jūsų klausimą jau atsakyta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – neprivalomas trumpas aprašymas.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – neprivalomi raktažodžiai, pagal žymas kiti nariai gali rasti temas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – tik nariams, turintiems šią teisę, žr. <a href=\"[[help:anounce]]\">Skelbimai ir prisegtos temos</a>.</li>\r\n<li>Pati žinutė, redaktoriuje.</li>\r\n</ul>\r\n<p>Skiltyje <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> galite pridėti apklausą (<strong>[[POLLEDIT.POLLADD]]</strong>, žr. <a href=\"[[help:polls]]\">Apklausos</a>) ir stebėti temą (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Spustelėkite <strong>[[POSTMESSAGE.PREVIEW]]</strong>, kad patikrintumėte savo pranešimą, ir <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, kad jį paskelbtumėte.</p>\r\n<h3 class=\"h6 mt-3\">Redaktorius</h3>\r\n<p>Priklausomai nuo forumo, redaktorius rašant rodo formatavimą arba BB kodus (trumpas žymas, pvz., <code>[b]paryškinta[/b]</code>). Įrankių juostos mygtukai formatuoja tekstą: pažymėkite tekstą ir spustelėkite mygtuką, pvz., paryškintam tekstui, nuorodai, citatai ar sąrašui. Visi BB kodai ir jų rezultatas pateikti skyriuje <a href=\"[[help:bbcodes]]\">BB kodai</a>.</p>\r\n<ul>\r\n<li>Įveskite <code>@</code> ir vardą, kad paminėtumėte narį, žr. <a href=\"[[help:mentions]]\">Paminėjimai ir žymos</a>.</li>\r\n<li>Failai ir paveikslėliai pridedami priedų mygtuku, žr. <a href=\"[[help:attachments]]\">Priedai ir paveikslėliai</a>.</li>\r\n<li>BB kodų redaktoriuje Ctrl+B, Ctrl+I ir Ctrl+U formatuoja pažymėtą tekstą, Ctrl+Enter išsiunčia pranešimą.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Naudinga žinoti</h3>\r\n<ul>\r\n<li>Svečiai (jei jiems leidžiama rašyti) įveda vardą lauke <strong>[[POSTMESSAGE.FROM]]</strong>, tai negali būti nario vardas.</li>\r\n<li>Siekiant išvengti šlamšto, tarp dviejų pranešimų turite palaukti kelias sekundes, o pranešimas turi didžiausią ilgį.</li>\r\n<li>Kai kuriuose forumuose pranešimus pirmiausia patikrina moderatorius. Jūsų pranešimas parodomas, kai jis patvirtinamas.</li>\r\n</ul>"
+            "#text": "<p>Atidarykite forumą, kuriam priklauso tema, ir spustelėkite <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jei mygtuko nematote, šiame forume jums neleidžiama kurti temų (arba nesate prisijungę).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – temos pavadinimas, jis privalomas. Kol rašote, forumas rodo <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, galbūt į jūsų klausimą jau atsakyta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – neprivalomas trumpas aprašymas.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – neprivalomi raktažodžiai, pagal žymas kiti nariai gali rasti temas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – tik nariams, turintiems šią teisę, žr. <a href=\"[[help:anounce]]\">Skelbimai ir prisegtos temos</a>.</li>\r\n<li>Pati žinutė, redaktoriuje.</li>\r\n</ul>\r\n<p>Skiltyje <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> galite pridėti apklausą (<strong>[[POLLEDIT.POLLADD]]</strong>, žr. <a href=\"[[help:polls]]\">Apklausos</a>) ir stebėti temą (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Spustelėkite <strong>[[POSTMESSAGE.PREVIEW]]</strong>, kad patikrintumėte savo pranešimą, ir <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, kad jį paskelbtumėte.</p>\r\n<h3 class=\"h6 mt-3\">Redaktorius</h3>\r\n<p>Priklausomai nuo forumo, redaktorius rašant rodo formatavimą arba BB kodus (trumpas žymas, pvz., <code>[b]paryškinta[/b]</code>). Įrankių juostos mygtukai formatuoja tekstą: pažymėkite tekstą ir spustelėkite mygtuką, pvz., paryškintam tekstui, nuorodai, citatai ar sąrašui. Visi BB kodai ir jų rezultatas pateikti skyriuje <a href=\"[[help:bbcodes]]\">BB kodai</a>.</p>\r\n<ul>\r\n<li>Įveskite <code>@</code> ir vardą, kad paminėtumėte narį, žr. <a href=\"[[help:mentions]]\">Paminėjimai ir žymos</a>.</li>\r\n<li>Failai ir paveikslėliai pridedami priedų mygtuku, žr. <a href=\"[[help:attachments]]\">Priedai ir paveikslėliai</a>.</li>\r\n<li>BB kodų redaktoriuje Ctrl+B, Ctrl+I ir Ctrl+U formatuoja pažymėtą tekstą, Ctrl+Enter išsiunčia pranešimą.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Naudinga žinoti</h3>\r\n<ul><li>Kol rašote temą ar atsakymą, jis išsaugomas kaip juodraštis (ne svečiams). Kai vėl atidarote puslapį, juodraštis atkuriamas; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> po redaktoriumi jį pašalina. <strong>[[TOOLBAR.MYDRAFTS]]</strong> jūsų vartotojo meniu rodo visus jūsų juodraščius.</li>\r\n<li>Svečiai (jei jiems leidžiama rašyti) įveda vardą lauke <strong>[[POSTMESSAGE.FROM]]</strong>, tai negali būti nario vardas.</li>\r\n<li>Siekiant išvengti šlamšto, tarp dviejų pranešimų turite palaukti kelias sekundes, o pranešimas turi didžiausią ilgį.</li>\r\n<li>Kai kuriuose forumuose pranešimus pirmiausia patikrina moderatorius. Jūsų pranešimas parodomas, kai jis patvirtinamas.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Aprašymas:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Atmesti juodraštį"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Juodraštis atmestas."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Jūsų juodraštis iš {0} atkurtas."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Juodraštis išsaugotas {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Rodo albumų puslapį su visais jūsų albumais."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Mano juodraščiai"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Naujos temos ir atsakymai, kurių dar nepaskelbėte"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

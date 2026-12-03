@@ -1019,6 +1019,10 @@
             "#text": "يشاهد إنجازاته"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "يشاهد مسوداته"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "يعرض مواضيعه النشطة"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "حذف هذه المسودة؟"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "متابعة الكتابة"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "حذف"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "تم حذف المسودة."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "موضوع جديد في"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "ليس لديك مسودات. يُحفظ الموضوع الجديد أو الرد كمسودة أثناء كتابته حتى تنشره."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(بدون عنوان)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "رد على"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "حُفظت"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "مسوداتي"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>افتح المنتدى الذي ينتمي إليه الموضوع وانقر على <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. إذا لم ترَ الزر، فغير مسموح لك ببدء مواضيع في هذا المنتدى (أو أنك لم تسجّل الدخول).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - عنوان الموضوع، وهو مطلوب. أثناء الكتابة يعرض المنتدى <strong>[[POSTS.SIMILAR_TOPICS]]</strong>، فربما أُجيب عن سؤالك من قبل.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - وصف قصير اختياري.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - كلمات مفتاحية اختيارية، يستطيع الأعضاء الآخرون العثور على المواضيع من خلال وسومها.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - فقط للأعضاء الذين يملكون هذه الصلاحية، راجع <a href=\"[[help:anounce]]\">الإعلانات والمواضيع المثبتة</a>.</li>\r\n<li>نص الرسالة نفسه، في المحرر.</li>\r\n</ul>\r\n<p>في <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> يمكنك إضافة استطلاع (<strong>[[POLLEDIT.POLLADD]]</strong>، راجع <a href=\"[[help:polls]]\">الاستطلاعات</a>) ومتابعة الموضوع (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). انقر على <strong>[[POSTMESSAGE.PREVIEW]]</strong> لمراجعة مشاركتك، وعلى <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> لنشرها.</p>\r\n<h3 class=\"h6 mt-3\">المحرر</h3>\r\n<p>بحسب المنتدى، يعرض المحرر التنسيق أثناء الكتابة، أو رموز BB (وسوم قصيرة مثل <code>[b]غامق[/b]</code>). تُنسّق أزرار شريط الأدوات النص: حدّد النص وانقر على الزر، مثلًا للنص الغامق أو الرابط أو الاقتباس أو القائمة. جميع رموز BB ونتائجها مدرجة في <a href=\"[[help:bbcodes]]\">رموز BB</a>.</p>\r\n<ul>\r\n<li>اكتب <code>@</code> ثم اسمًا للإشارة إلى عضو، راجع <a href=\"[[help:mentions]]\">الإشارات والوسوم</a>.</li>\r\n<li>تُضاف الملفات والصور بزر المرفقات، راجع <a href=\"[[help:attachments]]\">المرفقات والصور</a>.</li>\r\n<li>في محرر رموز BB، تُنسّق Ctrl+B وCtrl+I وCtrl+U النص المحدد، وترسل Ctrl+Enter المشاركة.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">من المفيد أن تعرف</h3>\r\n<ul>\r\n<li>الزوار (إذا سُمح لهم بالنشر) يُدخلون اسمًا في <strong>[[POSTMESSAGE.FROM]]</strong>، ويجب ألا يكون اسم عضو مسجل.</li>\r\n<li>لمنع الرسائل المزعجة، عليك الانتظار بضع ثوانٍ بين مشاركتين، وللمشاركة حد أقصى للطول.</li>\r\n<li>في بعض المنتديات يراجع المشرف المشاركات أولًا. وتظهر مشاركتك بعد الموافقة عليها.</li>\r\n</ul>"
+            "#text": "<p>افتح المنتدى الذي ينتمي إليه الموضوع وانقر على <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. إذا لم ترَ الزر، فغير مسموح لك ببدء مواضيع في هذا المنتدى (أو أنك لم تسجّل الدخول).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - عنوان الموضوع، وهو مطلوب. أثناء الكتابة يعرض المنتدى <strong>[[POSTS.SIMILAR_TOPICS]]</strong>، فربما أُجيب عن سؤالك من قبل.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - وصف قصير اختياري.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - كلمات مفتاحية اختيارية، يستطيع الأعضاء الآخرون العثور على المواضيع من خلال وسومها.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - فقط للأعضاء الذين يملكون هذه الصلاحية، راجع <a href=\"[[help:anounce]]\">الإعلانات والمواضيع المثبتة</a>.</li>\r\n<li>نص الرسالة نفسه، في المحرر.</li>\r\n</ul>\r\n<p>في <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> يمكنك إضافة استطلاع (<strong>[[POLLEDIT.POLLADD]]</strong>، راجع <a href=\"[[help:polls]]\">الاستطلاعات</a>) ومتابعة الموضوع (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). انقر على <strong>[[POSTMESSAGE.PREVIEW]]</strong> لمراجعة مشاركتك، وعلى <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> لنشرها.</p>\r\n<h3 class=\"h6 mt-3\">المحرر</h3>\r\n<p>بحسب المنتدى، يعرض المحرر التنسيق أثناء الكتابة، أو رموز BB (وسوم قصيرة مثل <code>[b]غامق[/b]</code>). تُنسّق أزرار شريط الأدوات النص: حدّد النص وانقر على الزر، مثلًا للنص الغامق أو الرابط أو الاقتباس أو القائمة. جميع رموز BB ونتائجها مدرجة في <a href=\"[[help:bbcodes]]\">رموز BB</a>.</p>\r\n<ul>\r\n<li>اكتب <code>@</code> ثم اسمًا للإشارة إلى عضو، راجع <a href=\"[[help:mentions]]\">الإشارات والوسوم</a>.</li>\r\n<li>تُضاف الملفات والصور بزر المرفقات، راجع <a href=\"[[help:attachments]]\">المرفقات والصور</a>.</li>\r\n<li>في محرر رموز BB، تُنسّق Ctrl+B وCtrl+I وCtrl+U النص المحدد، وترسل Ctrl+Enter المشاركة.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">من المفيد أن تعرف</h3>\r\n<ul><li>أثناء كتابة موضوع أو رد، يُحفظ كمسودة (ليس للزوار). عند فتح الصفحة مرة أخرى تتم استعادة المسودة؛ ويحذفها <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> أسفل المحرر. تعرض <strong>[[TOOLBAR.MYDRAFTS]]</strong> في قائمة المستخدم جميع مسوداتك.</li>\r\n<li>الزوار (إذا سُمح لهم بالنشر) يُدخلون اسمًا في <strong>[[POSTMESSAGE.FROM]]</strong>، ويجب ألا يكون اسم عضو مسجل.</li>\r\n<li>لمنع الرسائل المزعجة، عليك الانتظار بضع ثوانٍ بين مشاركتين، وللمشاركة حد أقصى للطول.</li>\r\n<li>في بعض المنتديات يراجع المشرف المشاركات أولًا. وتظهر مشاركتك بعد الموافقة عليها.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "وصف:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "تجاهل المسودة"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "تم تجاهل المسودة."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "تمت استعادة مسودتك من {0}."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "تم حفظ المسودة في {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "يعرض صفحة الألبومات التي تعرض جميع ألبوماتك."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "مسوداتي"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "المواضيع والردود الجديدة التي لم تنشرها بعد"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

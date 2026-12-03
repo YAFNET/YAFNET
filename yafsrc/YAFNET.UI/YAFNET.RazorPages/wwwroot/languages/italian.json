@@ -1019,6 +1019,10 @@
             "#text": "Visualizza i suoi obiettivi"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Visualizza le sue bozze"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Visualizza le proprie discussioni attive"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Eliminare questa bozza?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Continua a scrivere"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Elimina"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "La bozza è stata eliminata."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nuova discussione in"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Non hai bozze. Una nuova discussione o una risposta viene salvata come bozza mentre la scrivi, finché non la pubblichi."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(senza oggetto)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Risposta a"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Salvata"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Le mie bozze"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Apri il forum a cui appartiene la discussione e clicca su <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se non vedi il pulsante, non hai il permesso di aprire discussioni in questo forum (oppure non hai effettuato l’accesso).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – il titolo della discussione, è obbligatorio. Mentre scrivi, il forum mostra le <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, forse la tua domanda ha già ricevuto una risposta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – una breve descrizione facoltativa.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – parole chiave facoltative, gli altri utenti possono trovare le discussioni tramite i loro tag.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – solo per gli utenti con questo permesso, vedi <a href=\"[[help:anounce]]\">Annunci e discussioni in evidenza</a>.</li>\r\n<li>Il messaggio vero e proprio, nell’editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puoi aggiungere un sondaggio (<strong>[[POLLEDIT.POLLADD]]</strong>, vedi <a href=\"[[help:polls]]\">Sondaggi</a>) e seguire la discussione (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clicca su <strong>[[POSTMESSAGE.PREVIEW]]</strong> per controllare il tuo messaggio e su <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> per pubblicarlo.</p>\r\n<h3 class=\"h6 mt-3\">L’editor</h3>\r\n<p>A seconda del forum, l’editor mostra la formattazione mentre scrivi, oppure i BB code (brevi tag come <code>[b]grassetto[/b]</code>). I pulsanti della barra degli strumenti formattano il testo: seleziona il testo e clicca sul pulsante, ad es. per il grassetto, un link, una citazione o un elenco. Tutti i BB code e il loro risultato sono elencati in <a href=\"[[help:bbcodes]]\">BB code</a>.</p>\r\n<ul>\r\n<li>Digita <code>@</code> e un nome per menzionare un utente, vedi <a href=\"[[help:mentions]]\">Menzioni e tag</a>.</li>\r\n<li>File e immagini si aggiungono con il pulsante degli allegati, vedi <a href=\"[[help:attachments]]\">Allegati e immagini</a>.</li>\r\n<li>Nell’editor BB code, Ctrl+B, Ctrl+I e Ctrl+U formattano il testo selezionato, Ctrl+Invio invia il messaggio.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Buono a sapersi</h3>\r\n<ul>\r\n<li>Gli ospiti (se possono scrivere) inseriscono un nome in <strong>[[POSTMESSAGE.FROM]]</strong>, che non deve essere il nome di un utente registrato.</li>\r\n<li>Per evitare lo spam, devi attendere alcuni secondi tra due messaggi, e un messaggio ha una lunghezza massima.</li>\r\n<li>In alcuni forum i messaggi vengono prima controllati da un moderatore. Il tuo messaggio viene mostrato dopo essere stato approvato.</li>\r\n</ul>"
+            "#text": "<p>Apri il forum a cui appartiene la discussione e clicca su <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se non vedi il pulsante, non hai il permesso di aprire discussioni in questo forum (oppure non hai effettuato l’accesso).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – il titolo della discussione, è obbligatorio. Mentre scrivi, il forum mostra le <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, forse la tua domanda ha già ricevuto una risposta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – una breve descrizione facoltativa.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – parole chiave facoltative, gli altri utenti possono trovare le discussioni tramite i loro tag.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – solo per gli utenti con questo permesso, vedi <a href=\"[[help:anounce]]\">Annunci e discussioni in evidenza</a>.</li>\r\n<li>Il messaggio vero e proprio, nell’editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puoi aggiungere un sondaggio (<strong>[[POLLEDIT.POLLADD]]</strong>, vedi <a href=\"[[help:polls]]\">Sondaggi</a>) e seguire la discussione (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clicca su <strong>[[POSTMESSAGE.PREVIEW]]</strong> per controllare il tuo messaggio e su <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> per pubblicarlo.</p>\r\n<h3 class=\"h6 mt-3\">L’editor</h3>\r\n<p>A seconda del forum, l’editor mostra la formattazione mentre scrivi, oppure i BB code (brevi tag come <code>[b]grassetto[/b]</code>). I pulsanti della barra degli strumenti formattano il testo: seleziona il testo e clicca sul pulsante, ad es. per il grassetto, un link, una citazione o un elenco. Tutti i BB code e il loro risultato sono elencati in <a href=\"[[help:bbcodes]]\">BB code</a>.</p>\r\n<ul>\r\n<li>Digita <code>@</code> e un nome per menzionare un utente, vedi <a href=\"[[help:mentions]]\">Menzioni e tag</a>.</li>\r\n<li>File e immagini si aggiungono con il pulsante degli allegati, vedi <a href=\"[[help:attachments]]\">Allegati e immagini</a>.</li>\r\n<li>Nell’editor BB code, Ctrl+B, Ctrl+I e Ctrl+U formattano il testo selezionato, Ctrl+Invio invia il messaggio.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Buono a sapersi</h3>\r\n<ul><li>Mentre scrivi una discussione o una risposta, viene salvata come bozza (non per gli ospiti). Quando riapri la pagina, la bozza viene ripristinata; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> sotto l’editor la rimuove. <strong>[[TOOLBAR.MYDRAFTS]]</strong> nel tuo menu utente elenca tutte le tue bozze.</li>\r\n<li>Gli ospiti (se possono scrivere) inseriscono un nome in <strong>[[POSTMESSAGE.FROM]]</strong>, che non deve essere il nome di un utente registrato.</li>\r\n<li>Per evitare lo spam, devi attendere alcuni secondi tra due messaggi, e un messaggio ha una lunghezza massima.</li>\r\n<li>In alcuni forum i messaggi vengono prima controllati da un moderatore. Il tuo messaggio viene mostrato dopo essere stato approvato.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Descrizione:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Scarta bozza"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "La bozza è stata scartata."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "La tua bozza del {0} è stata ripristinata."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Bozza salvata alle {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Mostra la pagina dei tuoi album."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Le mie bozze"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Le nuove discussioni e risposte che non hai ancora pubblicato"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

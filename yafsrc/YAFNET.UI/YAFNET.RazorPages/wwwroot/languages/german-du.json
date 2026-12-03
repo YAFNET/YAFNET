@@ -1019,6 +1019,10 @@
             "#text": "Sieht sich seine Erfolge an"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Sieht sich seine Entwürfe an"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Betrachtet seine aktiven Themen"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Diesen Entwurf löschen?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Weiterschreiben"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Löschen"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Der Entwurf wurde gelöscht."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Neues Thema in"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Du hast keine Entwürfe. Ein neues Thema oder eine Antwort wird beim Schreiben als Entwurf gespeichert, bis du es veröffentlichst."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(kein Betreff)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Antwort auf"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Gespeichert"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Meine Entwürfe"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Öffne das Forum, zu dem das Thema gehört, und klicke auf <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Wenn du die Schaltfläche nicht siehst, darfst du in diesem Forum keine Themen erstellen (oder du bist nicht angemeldet).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - der Titel des Themas, er ist erforderlich. Während du tippst, zeigt das Forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> an, vielleicht wurde deine Frage schon beantwortet.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - eine optionale kurze Beschreibung.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionale Stichwörter, über die andere Mitglieder Themen finden können.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - nur für Mitglieder mit diesem Recht, siehe <a href=\"[[help:anounce]]\">Ankündigungen und fixierte Themen</a>.</li>\r\n<li>Die eigentliche Nachricht, im Editor.</li>\r\n</ul>\r\n<p>Unter <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kannst du eine Umfrage hinzufügen (<strong>[[POLLEDIT.POLLADD]]</strong>, siehe <a href=\"[[help:polls]]\">Umfragen</a>) und das Thema abonnieren (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicke auf <strong>[[POSTMESSAGE.PREVIEW]]</strong>, um deinen Beitrag zu prüfen, und auf <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, um ihn zu veröffentlichen.</p>\r\n<h3 class=\"h6 mt-3\">Der Editor</h3>\r\n<p>Je nach Forum zeigt der Editor die Formatierung schon beim Tippen oder die BB-Codes (kurze Tags wie <code>[b]fett[/b]</code>). Die Schaltflächen der Werkzeugleiste formatieren den Text: Markiere den Text und klicke auf die Schaltfläche, z. B. für fetten Text, einen Link, ein Zitat oder eine Liste. Alle BB-Codes und ihr Ergebnis sind unter <a href=\"[[help:bbcodes]]\">BB-Codes</a> aufgelistet.</p>\r\n<ul>\r\n<li>Tippe <code>@</code> und einen Namen, um ein Mitglied zu erwähnen, siehe <a href=\"[[help:mentions]]\">Erwähnungen und Tags</a>.</li>\r\n<li>Dateien und Bilder fügst du mit der Anhang-Schaltfläche hinzu, siehe <a href=\"[[help:attachments]]\">Anhänge und Bilder</a>.</li>\r\n<li>Im BB-Code-Editor formatieren Strg+B, Strg+I und Strg+U den markierten Text, Strg+Enter sendet den Beitrag.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gut zu wissen</h3>\r\n<ul>\r\n<li>Gäste (wenn sie schreiben dürfen) geben unter <strong>[[POSTMESSAGE.FROM]]</strong> einen Namen ein, es darf nicht der Name eines Mitglieds sein.</li>\r\n<li>Um Spam zu verhindern, musst du zwischen zwei Beiträgen ein paar Sekunden warten, und ein Beitrag hat eine maximale Länge.</li>\r\n<li>In manchen Foren werden Beiträge zuerst von einem Moderator geprüft. Dein Beitrag wird angezeigt, nachdem er freigegeben wurde.</li>\r\n</ul>"
+            "#text": "<p>Öffne das Forum, zu dem das Thema gehört, und klicke auf <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Wenn du die Schaltfläche nicht siehst, darfst du in diesem Forum keine Themen erstellen (oder du bist nicht angemeldet).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - der Titel des Themas, er ist erforderlich. Während du tippst, zeigt das Forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> an, vielleicht wurde deine Frage schon beantwortet.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - eine optionale kurze Beschreibung.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionale Stichwörter, über die andere Mitglieder Themen finden können.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - nur für Mitglieder mit diesem Recht, siehe <a href=\"[[help:anounce]]\">Ankündigungen und fixierte Themen</a>.</li>\r\n<li>Die eigentliche Nachricht, im Editor.</li>\r\n</ul>\r\n<p>Unter <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kannst du eine Umfrage hinzufügen (<strong>[[POLLEDIT.POLLADD]]</strong>, siehe <a href=\"[[help:polls]]\">Umfragen</a>) und das Thema abonnieren (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicke auf <strong>[[POSTMESSAGE.PREVIEW]]</strong>, um deinen Beitrag zu prüfen, und auf <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, um ihn zu veröffentlichen.</p>\r\n<h3 class=\"h6 mt-3\">Der Editor</h3>\r\n<p>Je nach Forum zeigt der Editor die Formatierung schon beim Tippen oder die BB-Codes (kurze Tags wie <code>[b]fett[/b]</code>). Die Schaltflächen der Werkzeugleiste formatieren den Text: Markiere den Text und klicke auf die Schaltfläche, z. B. für fetten Text, einen Link, ein Zitat oder eine Liste. Alle BB-Codes und ihr Ergebnis sind unter <a href=\"[[help:bbcodes]]\">BB-Codes</a> aufgelistet.</p>\r\n<ul>\r\n<li>Tippe <code>@</code> und einen Namen, um ein Mitglied zu erwähnen, siehe <a href=\"[[help:mentions]]\">Erwähnungen und Tags</a>.</li>\r\n<li>Dateien und Bilder fügst du mit der Anhang-Schaltfläche hinzu, siehe <a href=\"[[help:attachments]]\">Anhänge und Bilder</a>.</li>\r\n<li>Im BB-Code-Editor formatieren Strg+B, Strg+I und Strg+U den markierten Text, Strg+Enter sendet den Beitrag.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gut zu wissen</h3>\r\n<ul><li>Während du ein Thema oder eine Antwort schreibst, wird es als Entwurf gespeichert (nicht für Gäste). Wenn du die Seite wieder öffnest, wird der Entwurf wiederhergestellt; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> unter dem Editor entfernt ihn. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in deinem Benutzermenü zeigt alle deine Entwürfe.</li>\r\n<li>Gäste (wenn sie schreiben dürfen) geben unter <strong>[[POSTMESSAGE.FROM]]</strong> einen Namen ein, es darf nicht der Name eines Mitglieds sein.</li>\r\n<li>Um Spam zu verhindern, musst du zwischen zwei Beiträgen ein paar Sekunden warten, und ein Beitrag hat eine maximale Länge.</li>\r\n<li>In manchen Foren werden Beiträge zuerst von einem Moderator geprüft. Dein Beitrag wird angezeigt, nachdem er freigegeben wurde.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Beschreibung:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Entwurf verwerfen"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Der Entwurf wurde verworfen."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Dein Entwurf vom {0} wurde wiederhergestellt."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Entwurf um {0} gespeichert"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Zeigt die Seite mit all deinen Alben."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Meine Entwürfe"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Die neuen Themen und Antworten, die du noch nicht veröffentlicht hast"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

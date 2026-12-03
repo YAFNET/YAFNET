@@ -1,0 +1,38 @@
+// My Drafts page: the saved new topics and replies, the buttons next to the text (below it on phones)
+.my-drafts {
+    .my-draft {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .75rem 1rem;
+    }
+
+    .my-draft-body {
+        flex: 1 1 20rem;
+        min-width: 0;
+    }
+
+    .my-draft-kind,
+    .my-draft-date {
+        font-size: .875rem;
+        color: var(--bs-secondary-color);
+    }
+
+    .my-draft-title {
+        display: block;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .my-draft-excerpt {
+        margin: .25rem 0;
+        overflow-wrap: anywhere;
+    }
+
+    .my-draft-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+    }
+}

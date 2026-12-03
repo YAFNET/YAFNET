@@ -98,6 +98,9 @@ function loadModal(modal: any, placeholderElement: HTMLDivElement) {
 
 	modal.show();
 
+	// the draft of a quick reply dialog (the script of the post pages)
+	_global.initDrafts?.(placeholderElement);
+
 	modal._element.addEventListener('shown.bs.modal', (event: Event) => {
 		const target = event.target as HTMLElement;
 

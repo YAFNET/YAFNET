@@ -41,4 +41,10 @@ public class QuickReplyModal
     /// </summary>
     /// <value><c>true</c> if [topic watch]; otherwise, <c>false</c>.</value>
     public bool TopicWatch { get; set; }
+
+    /// <summary>
+    /// Gets or sets the date of the draft that is shown in the editor (or null).
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public DateTime? DraftRestored { get; set; }
 }

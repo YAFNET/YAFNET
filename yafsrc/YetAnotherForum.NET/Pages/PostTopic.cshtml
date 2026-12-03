@@ -15,7 +15,14 @@
     }
 }
 
-<form method="post" class="post-action-page post-editor-page" asp-page-handler="PostReply" asp-route-f="@Model.PageBoardContext.PageForumID">
+@{
+    // the draft of the new topic is saved while the user writes (not for guests)
+    var draftSaveUrl = Model.PageBoardContext.IsGuest ? null : Url.Action("Save", "Draft", new { f = Model.PageBoardContext.PageForumID });
+    var draftDeleteUrl = Model.PageBoardContext.IsGuest ? null : Url.Action("Delete", "Draft", new { f = Model.PageBoardContext.PageForumID });
+}
+
+<form method="post" class="post-action-page post-editor-page" asp-page-handler="PostReply" asp-route-f="@Model.PageBoardContext.PageForumID"
+      data-draft-save-url="@draftSaveUrl" data-draft-delete-url="@draftDeleteUrl">
     @* Enter in a field of the form saves (the form action, the first submit button of the form was "preview") *@
     <button type="submit" class="visually-hidden" tabindex="-1" aria-hidden="true"></button>
 
@@ -122,6 +129,7 @@
                           users-can-upload="@(Model.PageBoardContext.UploadAccess)"
                           maxlength="@Model.PageBoardContext.BoardSettings.MaxPostSize"
                           max-characters="@Model.PageBoardContext.BoardSettings.MaxPostSize"></textarea>
+                @await Html.PartialAsync("_DraftStatus", Model.DraftRestored)
             </div>
         </div>
     </div>

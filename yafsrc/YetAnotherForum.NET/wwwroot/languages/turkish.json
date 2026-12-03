@@ -1019,6 +1019,10 @@
             "#text": "Başarımlarını görüntülüyor"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Taslaklarını görüntülüyor"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Aktif konularını görüntülüyor"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Bu taslak silinsin mi?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Yazmaya devam et"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Sil"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Taslak silindi."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Yeni konu:"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Taslağınız yok. Yeni bir konu veya cevap, siz yazarken gönderene kadar taslak olarak kaydedilir."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(konu yok)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Cevap:"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Kaydedildi"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Taslaklarım"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Konunun ait olduğu forumu açın ve <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong> düğmesine tıklayın. Düğmeyi görmüyorsanız, bu forumda konu açmanıza izin verilmiyordur (veya giriş yapmamışsınızdır).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - konunun başlığı, zorunludur. Siz yazarken forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> gösterir; belki sorunuz zaten cevaplanmıştır.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - isteğe bağlı kısa bir açıklama.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - isteğe bağlı anahtar kelimeler; diğer üyeler konuları etiketleriyle bulabilir.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - yalnızca bu yetkiye sahip üyeler için, bkz. <a href=\"[[help:anounce]]\">Duyurular ve Sabit Konular</a>.</li>\r\n<li>Düzenleyicide mesajın kendisi.</li>\r\n</ul>\r\n<p><strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> bölümünde bir anket ekleyebilir (<strong>[[POLLEDIT.POLLADD]]</strong>, bkz. <a href=\"[[help:polls]]\">Anketler</a>) ve konuyu izleyebilirsiniz (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Mesajınızı kontrol etmek için <strong>[[POSTMESSAGE.PREVIEW]]</strong>, yayınlamak için <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Düzenleyici</h3>\r\n<p>Foruma bağlı olarak düzenleyici, siz yazarken biçimlendirmeyi veya BB kodlarını (<code>[b]kalın[/b]</code> gibi kısa etiketler) gösterir. Araç çubuğunun düğmeleri metni biçimlendirir: metni seçin ve düğmeye tıklayın, ör. kalın metin, bağlantı, alıntı veya liste için. Tüm BB kodları ve sonuçları <a href=\"[[help:bbcodes]]\">BB Kodları</a> bölümünde listelenmiştir.</p>\r\n<ul>\r\n<li>Bir üyeden bahsetmek için <code>@</code> ve bir ad yazın, bkz. <a href=\"[[help:mentions]]\">Bahsetmeler ve Etiketler</a>.</li>\r\n<li>Dosyalar ve resimler ek düğmesiyle eklenir, bkz. <a href=\"[[help:attachments]]\">Ekler ve Resimler</a>.</li>\r\n<li>BB kodu düzenleyicisinde Ctrl+B, Ctrl+I ve Ctrl+U seçili metni biçimlendirir, Ctrl+Enter mesajı gönderir.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bilmekte fayda var</h3>\r\n<ul>\r\n<li>Ziyaretçiler (mesaj yazmalarına izin veriliyorsa) <strong>[[POSTMESSAGE.FROM]]</strong> alanına bir ad girer; bu ad bir üyenin adı olmamalıdır.</li>\r\n<li>İstenmeyen mesajları önlemek için iki mesaj arasında birkaç saniye beklemeniz gerekir ve bir mesajın azami bir uzunluğu vardır.</li>\r\n<li>Bazı forumlarda mesajlar önce bir moderatör tarafından kontrol edilir. Mesajınız onaylandıktan sonra gösterilir.</li>\r\n</ul>"
+            "#text": "<p>Konunun ait olduğu forumu açın ve <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong> düğmesine tıklayın. Düğmeyi görmüyorsanız, bu forumda konu açmanıza izin verilmiyordur (veya giriş yapmamışsınızdır).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - konunun başlığı, zorunludur. Siz yazarken forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> gösterir; belki sorunuz zaten cevaplanmıştır.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - isteğe bağlı kısa bir açıklama.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - isteğe bağlı anahtar kelimeler; diğer üyeler konuları etiketleriyle bulabilir.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - yalnızca bu yetkiye sahip üyeler için, bkz. <a href=\"[[help:anounce]]\">Duyurular ve Sabit Konular</a>.</li>\r\n<li>Düzenleyicide mesajın kendisi.</li>\r\n</ul>\r\n<p><strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> bölümünde bir anket ekleyebilir (<strong>[[POLLEDIT.POLLADD]]</strong>, bkz. <a href=\"[[help:polls]]\">Anketler</a>) ve konuyu izleyebilirsiniz (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Mesajınızı kontrol etmek için <strong>[[POSTMESSAGE.PREVIEW]]</strong>, yayınlamak için <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Düzenleyici</h3>\r\n<p>Foruma bağlı olarak düzenleyici, siz yazarken biçimlendirmeyi veya BB kodlarını (<code>[b]kalın[/b]</code> gibi kısa etiketler) gösterir. Araç çubuğunun düğmeleri metni biçimlendirir: metni seçin ve düğmeye tıklayın, ör. kalın metin, bağlantı, alıntı veya liste için. Tüm BB kodları ve sonuçları <a href=\"[[help:bbcodes]]\">BB Kodları</a> bölümünde listelenmiştir.</p>\r\n<ul>\r\n<li>Bir üyeden bahsetmek için <code>@</code> ve bir ad yazın, bkz. <a href=\"[[help:mentions]]\">Bahsetmeler ve Etiketler</a>.</li>\r\n<li>Dosyalar ve resimler ek düğmesiyle eklenir, bkz. <a href=\"[[help:attachments]]\">Ekler ve Resimler</a>.</li>\r\n<li>BB kodu düzenleyicisinde Ctrl+B, Ctrl+I ve Ctrl+U seçili metni biçimlendirir, Ctrl+Enter mesajı gönderir.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bilmekte fayda var</h3>\r\n<ul><li>Bir konu veya cevap yazarken metin taslak olarak kaydedilir (misafirler için değil). Sayfayı yeniden açtığınızda taslak geri yüklenir; düzenleyicinin altındaki <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> onu kaldırır. Kullanıcı menünüzdeki <strong>[[TOOLBAR.MYDRAFTS]]</strong> tüm taslaklarınızı listeler.</li>\r\n<li>Ziyaretçiler (mesaj yazmalarına izin veriliyorsa) <strong>[[POSTMESSAGE.FROM]]</strong> alanına bir ad girer; bu ad bir üyenin adı olmamalıdır.</li>\r\n<li>İstenmeyen mesajları önlemek için iki mesaj arasında birkaç saniye beklemeniz gerekir ve bir mesajın azami bir uzunluğu vardır.</li>\r\n<li>Bazı forumlarda mesajlar önce bir moderatör tarafından kontrol edilir. Mesajınız onaylandıktan sonra gösterilir.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Açıklama:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Taslağı at"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Taslak atıldı."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "{0} tarihli taslağınız geri yüklendi."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Taslak {0} saatinde kaydedildi"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Tüm albümlerinizi gösteren Albümler Sayfasını gösterir."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Taslaklarım"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Henüz göndermediğiniz yeni konular ve cevaplar"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

@@ -242,6 +242,14 @@ public class PostsModalController : ForumBaseController
 
             newMessage.Topic = this.PageBoardContext.PageTopic;
 
+            // the reply is posted, its draft is not needed any more
+            if (!this.PageBoardContext.IsGuest)
+            {
+                await this.GetRepository<Draft>().DeleteReplyDraftAsync(
+                    this.PageBoardContext.PageUserID,
+                    this.PageBoardContext.PageTopicID);
+            }
+
             if (messageFlags.IsApproved)
             {
                 // send new post notification to users watching this topic/forum

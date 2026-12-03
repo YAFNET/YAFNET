@@ -1,0 +1,80 @@
+@page "{handler?}"
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Web.HtmlHelpers
+@model MyDraftsModel
+
+<div class="my-drafts">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 my-3">
+        <h2 class="h4 mb-0">
+            @Html.Icon("floppy-disk")@Html.LocalizedText("DRAFTS", "TITLE")
+            <span class="badge text-bg-secondary align-middle ms-1" id="DraftCount">@Model.Drafts.Count</span>
+        </h2>
+    </div>
+
+    @if (Model.Drafts.Count == 0)
+    {
+        <div class="card mb-3">
+            <div class="card-body text-center text-body-secondary py-5">
+                @Html.Icon("floppy-disk", "fa-2x d-block mx-auto mb-3")
+                <p class="mb-0">@Html.LocalizedText("DRAFTS", "NO_DRAFTS")</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <form method="post">
+            <ul class="list-group mb-3 my-drafts-list">
+                @foreach (var item in Model.Drafts)
+                {
+                    <li class="list-group-item my-draft" id="@($"Draft{item.Draft.ID}")">
+                        <div class="my-draft-body">
+                            <div class="my-draft-kind">
+                                @if (item.IsReply)
+                                {
+                                    @Html.Icon("reply", "text-secondary")
+                                    @Html.LocalizedText("DRAFTS", "REPLY_TO")
+                                }
+                                else
+                                {
+                                    @Html.Icon("plus", "text-secondary")
+                                    @Html.LocalizedText("DRAFTS", "NEW_TOPIC_IN")
+                                }
+                                <a href="@Html.Raw(item.ContextLink)">@item.ContextName</a>
+                            </div>
+                            <a class="my-draft-title" href="@Html.Raw(item.ContinueLink)">
+                                @(item.Title.IsSet() ? item.Title : Model.GetText("DRAFTS", "NO_SUBJECT"))
+                            </a>
+                            @if (item.Excerpt.IsSet())
+                            {
+                                <p class="my-draft-excerpt">@item.Excerpt</p>
+                            }
+                            <div class="my-draft-date">
+                                @Html.Icon("clock", "text-secondary")
+                                @Html.LocalizedText("DRAFTS", "SAVED")
+                                @Html.DisplayDateTime(DateTimeFormat.BothTopic, item.Draft.Updated)
+                            </div>
+                        </div>
+                        <div class="my-draft-actions">
+                            <a role="button"
+                               button-style="Primary"
+                               button-size="Small"
+                               Icon="edit"
+                               text-localized-page="DRAFTS"
+                               text-localized-tag="CONTINUE"
+                               href="@Html.Raw(item.ContinueLink)"></a>
+                            <button asp-page-handler="Delete"
+                                    asp-route-id="@item.Draft.ID"
+                                    button-style="Danger"
+                                    button-size="Small"
+                                    Icon="trash"
+                                    text-localized-page="DRAFTS"
+                                    text-localized-tag="DELETE"
+                                    return-confirm-tag="CONFIRM_DELETE"></button>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </form>
+    }
+</div>

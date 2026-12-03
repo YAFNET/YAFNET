@@ -1019,6 +1019,10 @@
             "#text": "Își vizualizează realizările"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Își vizualizează ciornele"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Vizualizează subiectele sale active"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ștergeți această ciornă?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Continuați să scrieți"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Ștergeți"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Ciorna a fost ștearsă."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Subiect nou în"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Nu aveți ciorne. Un subiect nou sau un răspuns este salvat ca ciornă în timp ce îl scrieți, până îl publicați."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(fără subiect)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Răspuns la"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Salvată"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Ciornele mele"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Deschideți forumul căruia îi aparține subiectul și faceți clic pe <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Dacă nu vedeți butonul, nu aveți dreptul să deschideți subiecte în acest forum (sau nu sunteți autentificat).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - titlul subiectului, este obligatoriu. În timp ce scrieți, forumul afișează <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, poate că întrebarea dumneavoastră a primit deja răspuns.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - o descriere scurtă opțională.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - cuvinte-cheie opționale, ceilalți membri pot găsi subiectele după etichetele lor.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - doar pentru membrii care au acest drept, consultați <a href=\"[[help:anounce]]\">Anunțuri și subiecte fixate</a>.</li>\r\n<li>Mesajul propriu-zis, în editor.</li>\r\n</ul>\r\n<p>În <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puteți adăuga un sondaj (<strong>[[POLLEDIT.POLLADD]]</strong>, consultați <a href=\"[[help:polls]]\">Sondaje</a>) și puteți urmări subiectul (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Faceți clic pe <strong>[[POSTMESSAGE.PREVIEW]]</strong> pentru a verifica postarea și pe <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pentru a o publica.</p>\r\n<h3 class=\"h6 mt-3\">Editorul</h3>\r\n<p>În funcție de forum, editorul afișează formatarea în timp ce scrieți, sau codurile BB (etichete scurte precum <code>[b]aldin[/b]</code>). Butoanele barei de instrumente formatează textul: selectați textul și faceți clic pe buton, de ex. pentru text aldin, un link, un citat sau o listă. Toate codurile BB și rezultatul lor sunt enumerate în <a href=\"[[help:bbcodes]]\">Coduri BB</a>.</p>\r\n<ul>\r\n<li>Tastați <code>@</code> și un nume pentru a menționa un membru, consultați <a href=\"[[help:mentions]]\">Mențiuni și etichete</a>.</li>\r\n<li>Fișierele și imaginile se adaugă cu butonul de atașare, consultați <a href=\"[[help:attachments]]\">Atașamente și imagini</a>.</li>\r\n<li>În editorul de coduri BB, Ctrl+B, Ctrl+I și Ctrl+U formatează textul selectat, Ctrl+Enter trimite postarea.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bine de știut</h3>\r\n<ul>\r\n<li>Vizitatorii (dacă au voie să posteze) introduc un nume în <strong>[[POSTMESSAGE.FROM]]</strong>, care nu poate fi numele unui membru.</li>\r\n<li>Pentru a preveni spamul, trebuie să așteptați câteva secunde între două postări, iar o postare are o lungime maximă.</li>\r\n<li>În unele forumuri, postările sunt verificate mai întâi de un moderator. Postarea dumneavoastră este afișată după ce a fost aprobată.</li>\r\n</ul>"
+            "#text": "<p>Deschideți forumul căruia îi aparține subiectul și faceți clic pe <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Dacă nu vedeți butonul, nu aveți dreptul să deschideți subiecte în acest forum (sau nu sunteți autentificat).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - titlul subiectului, este obligatoriu. În timp ce scrieți, forumul afișează <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, poate că întrebarea dumneavoastră a primit deja răspuns.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - o descriere scurtă opțională.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - cuvinte-cheie opționale, ceilalți membri pot găsi subiectele după etichetele lor.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - doar pentru membrii care au acest drept, consultați <a href=\"[[help:anounce]]\">Anunțuri și subiecte fixate</a>.</li>\r\n<li>Mesajul propriu-zis, în editor.</li>\r\n</ul>\r\n<p>În <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puteți adăuga un sondaj (<strong>[[POLLEDIT.POLLADD]]</strong>, consultați <a href=\"[[help:polls]]\">Sondaje</a>) și puteți urmări subiectul (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Faceți clic pe <strong>[[POSTMESSAGE.PREVIEW]]</strong> pentru a verifica postarea și pe <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pentru a o publica.</p>\r\n<h3 class=\"h6 mt-3\">Editorul</h3>\r\n<p>În funcție de forum, editorul afișează formatarea în timp ce scrieți, sau codurile BB (etichete scurte precum <code>[b]aldin[/b]</code>). Butoanele barei de instrumente formatează textul: selectați textul și faceți clic pe buton, de ex. pentru text aldin, un link, un citat sau o listă. Toate codurile BB și rezultatul lor sunt enumerate în <a href=\"[[help:bbcodes]]\">Coduri BB</a>.</p>\r\n<ul>\r\n<li>Tastați <code>@</code> și un nume pentru a menționa un membru, consultați <a href=\"[[help:mentions]]\">Mențiuni și etichete</a>.</li>\r\n<li>Fișierele și imaginile se adaugă cu butonul de atașare, consultați <a href=\"[[help:attachments]]\">Atașamente și imagini</a>.</li>\r\n<li>În editorul de coduri BB, Ctrl+B, Ctrl+I și Ctrl+U formatează textul selectat, Ctrl+Enter trimite postarea.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bine de știut</h3>\r\n<ul><li>În timp ce scrieți un subiect sau un răspuns, acesta este salvat ca ciornă (nu pentru vizitatori). Când deschideți din nou pagina, ciorna este restaurată; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> de sub editor o elimină. <strong>[[TOOLBAR.MYDRAFTS]]</strong> din meniul de utilizator afișează toate ciornele dvs.</li>\r\n<li>Vizitatorii (dacă au voie să posteze) introduc un nume în <strong>[[POSTMESSAGE.FROM]]</strong>, care nu poate fi numele unui membru.</li>\r\n<li>Pentru a preveni spamul, trebuie să așteptați câteva secunde între două postări, iar o postare are o lungime maximă.</li>\r\n<li>În unele forumuri, postările sunt verificate mai întâi de un moderator. Postarea dumneavoastră este afișată după ce a fost aprobată.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Descriere:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Renunțați la ciornă"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "S-a renunțat la ciornă."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Ciorna dvs. din {0} a fost restaurată."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Ciornă salvată la {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Afișează pagina cu toate albumele dumneavoastră."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Ciornele mele"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Subiectele și răspunsurile noi pe care nu le-ați publicat încă"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

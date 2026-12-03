@@ -1019,6 +1019,10 @@
             "#text": "Ser på prestasjonene sine"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Ser på utkastene sine"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Viser sine aktive emner"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Slette dette utkastet?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Skriv videre"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Slett"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Utkastet ble slettet."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nytt emne i"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Du har ingen utkast. Et nytt emne eller et svar lagres som utkast mens du skriver det, til du publiserer det."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(intet emne)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Svar på"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Lagret"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mine utkast"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Åpne forumet emnet hører hjemme i, og klikk på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Hvis du ikke ser knappen, har du ikke tillatelse til å starte emner i dette forumet (eller du er ikke logget inn).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tittelen på emnet, den er påkrevd. Mens du skriver, viser forumet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, kanskje spørsmålet ditt allerede er besvart.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valgfri kort beskrivelse.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valgfrie stikkord, andre medlemmer kan finne emner via emneknaggene deres.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - bare for medlemmer med denne tillatelsen, se <a href=\"[[help:anounce]]\">Kunngjøringer og klistrede emner</a>.</li>\r\n<li>Selve meldingen, i redigeringsprogrammet.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du legge til en avstemning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Avstemninger</a>) og overvåke emnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klikk på <strong>[[POSTMESSAGE.PREVIEW]]</strong> for å kontrollere innlegget ditt og på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> for å publisere det.</p>\r\n<h3 class=\"h6 mt-3\">Redigeringsprogrammet</h3>\r\n<p>Avhengig av forumet viser redigeringsprogrammet formateringen mens du skriver, eller BB-kodene (korte koder som <code>[b]fet[/b]</code>). Knappene på verktøylinjen formaterer teksten: merk teksten og klikk på knappen, f.eks. for fet tekst, en lenke, et sitat eller en liste. Alle BB-koder og resultatet av dem er oppført i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> og et navn for å nevne et medlem, se <a href=\"[[help:mentions]]\">Omtaler og emneknagger</a>.</li>\r\n<li>Filer og bilder legges til med vedleggsknappen, se <a href=\"[[help:attachments]]\">Vedlegg og bilder</a>.</li>\r\n<li>I BB-kode-redigeringsprogrammet formaterer Ctrl+B, Ctrl+I og Ctrl+U den merkede teksten, og Ctrl+Enter sender innlegget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Greit å vite</h3>\r\n<ul>\r\n<li>Gjester (hvis de har lov til å skrive innlegg) skriver inn et navn i <strong>[[POSTMESSAGE.FROM]]</strong>, det kan ikke være navnet til et medlem.</li>\r\n<li>For å hindre spam må du vente noen sekunder mellom to innlegg, og et innlegg har en maksimal lengde.</li>\r\n<li>I noen forum blir innlegg først kontrollert av en moderator. Innlegget ditt vises når det er godkjent.</li>\r\n</ul>"
+            "#text": "<p>Åpne forumet emnet hører hjemme i, og klikk på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Hvis du ikke ser knappen, har du ikke tillatelse til å starte emner i dette forumet (eller du er ikke logget inn).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tittelen på emnet, den er påkrevd. Mens du skriver, viser forumet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, kanskje spørsmålet ditt allerede er besvart.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valgfri kort beskrivelse.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valgfrie stikkord, andre medlemmer kan finne emner via emneknaggene deres.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - bare for medlemmer med denne tillatelsen, se <a href=\"[[help:anounce]]\">Kunngjøringer og klistrede emner</a>.</li>\r\n<li>Selve meldingen, i redigeringsprogrammet.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du legge til en avstemning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Avstemninger</a>) og overvåke emnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klikk på <strong>[[POSTMESSAGE.PREVIEW]]</strong> for å kontrollere innlegget ditt og på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> for å publisere det.</p>\r\n<h3 class=\"h6 mt-3\">Redigeringsprogrammet</h3>\r\n<p>Avhengig av forumet viser redigeringsprogrammet formateringen mens du skriver, eller BB-kodene (korte koder som <code>[b]fet[/b]</code>). Knappene på verktøylinjen formaterer teksten: merk teksten og klikk på knappen, f.eks. for fet tekst, en lenke, et sitat eller en liste. Alle BB-koder og resultatet av dem er oppført i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> og et navn for å nevne et medlem, se <a href=\"[[help:mentions]]\">Omtaler og emneknagger</a>.</li>\r\n<li>Filer og bilder legges til med vedleggsknappen, se <a href=\"[[help:attachments]]\">Vedlegg og bilder</a>.</li>\r\n<li>I BB-kode-redigeringsprogrammet formaterer Ctrl+B, Ctrl+I og Ctrl+U den merkede teksten, og Ctrl+Enter sender innlegget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Greit å vite</h3>\r\n<ul><li>Mens du skriver et emne eller et svar, lagres det som utkast (ikke for gjester). Når du åpner siden igjen, gjenopprettes utkastet; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> under redigeringsverktøyet fjerner det. <strong>[[TOOLBAR.MYDRAFTS]]</strong> i brukermenyen din viser alle utkastene dine.</li>\r\n<li>Gjester (hvis de har lov til å skrive innlegg) skriver inn et navn i <strong>[[POSTMESSAGE.FROM]]</strong>, det kan ikke være navnet til et medlem.</li>\r\n<li>For å hindre spam må du vente noen sekunder mellom to innlegg, og et innlegg har en maksimal lengde.</li>\r\n<li>I noen forum blir innlegg først kontrollert av en moderator. Innlegget ditt vises når det er godkjent.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Beskrivelse:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Forkast utkast"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Utkastet ble forkastet."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Utkastet ditt fra {0} ble gjenopprettet."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Utkast lagret kl. {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Viser albumsiden med alle albumene dine."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Mine utkast"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "De nye emnene og svarene du ikke har publisert ennå"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

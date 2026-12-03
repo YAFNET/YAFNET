@@ -1019,6 +1019,10 @@
             "#text": "Prezerá si svoje úspechy"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Prezerá si svoje koncepty"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Prezerá svoje aktívne témy"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Odstrániť tento koncept?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Pokračovať v písaní"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Odstrániť"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Koncept bol odstránený."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nová téma v"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Nemáte žiadne koncepty. Nová téma alebo odpoveď sa pri písaní ukladá ako koncept, kým ju neodošlete."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(bez predmetu)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Odpoveď na"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Uložené"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moje koncepty"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Otvorte fórum, do ktorého téma patrí, a kliknite na <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Ak tlačidlo nevidíte, v tomto fóre nemáte oprávnenie zakladať témy (alebo nie ste prihlásení).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – názov témy, je povinný. Počas písania fórum zobrazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, možno už niekto na vašu otázku odpovedal.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – nepovinný krátky popis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – nepovinné kľúčové slová, podľa štítkov môžu ostatní členovia témy nájsť.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – iba pre členov s týmto oprávnením, pozrite <a href=\"[[help:anounce]]\">Oznámenia a pripnuté témy</a>.</li>\r\n<li>Samotná správa v editore.</li>\r\n</ul>\r\n<p>V <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> môžete pridať anketu (<strong>[[POLLEDIT.POLLADD]]</strong>, pozrite <a href=\"[[help:polls]]\">Ankety</a>) a sledovať tému (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Kliknutím na <strong>[[POSTMESSAGE.PREVIEW]]</strong> si príspevok skontrolujete a kliknutím na <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> ho zverejníte.</p>\r\n<h3 class=\"h6 mt-3\">Editor</h3>\r\n<p>Podľa fóra editor zobrazuje formátovanie už počas písania alebo BB kódy (krátke značky ako <code>[b]tučné[/b]</code>). Tlačidlá panela nástrojov formátujú text: označte text a kliknite na tlačidlo, napr. pre tučný text, odkaz, citát alebo zoznam. Všetky BB kódy a ich výsledok nájdete v časti <a href=\"[[help:bbcodes]]\">BB kódy</a>.</p>\r\n<ul>\r\n<li>Napíšte <code>@</code> a meno, ak chcete spomenúť člena, pozrite <a href=\"[[help:mentions]]\">Zmienky a štítky</a>.</li>\r\n<li>Súbory a obrázky pridáte tlačidlom príloh, pozrite <a href=\"[[help:attachments]]\">Prílohy a obrázky</a>.</li>\r\n<li>V editore BB kódov formátujú Ctrl+B, Ctrl+I a Ctrl+U označený text, Ctrl+Enter odošle príspevok.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dobré vedieť</h3>\r\n<ul>\r\n<li>Hostia (ak môžu prispievať) zadajú meno do <strong>[[POSTMESSAGE.FROM]]</strong>, nesmie to byť meno člena.</li>\r\n<li>Na ochranu pred spamom musíte medzi dvoma príspevkami počkať niekoľko sekúnd a príspevok má maximálnu dĺžku.</li>\r\n<li>V niektorých fórach príspevky najprv kontroluje moderátor. Váš príspevok sa zobrazí po jeho schválení.</li>\r\n</ul>"
+            "#text": "<p>Otvorte fórum, do ktorého téma patrí, a kliknite na <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Ak tlačidlo nevidíte, v tomto fóre nemáte oprávnenie zakladať témy (alebo nie ste prihlásení).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – názov témy, je povinný. Počas písania fórum zobrazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, možno už niekto na vašu otázku odpovedal.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – nepovinný krátky popis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – nepovinné kľúčové slová, podľa štítkov môžu ostatní členovia témy nájsť.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – iba pre členov s týmto oprávnením, pozrite <a href=\"[[help:anounce]]\">Oznámenia a pripnuté témy</a>.</li>\r\n<li>Samotná správa v editore.</li>\r\n</ul>\r\n<p>V <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> môžete pridať anketu (<strong>[[POLLEDIT.POLLADD]]</strong>, pozrite <a href=\"[[help:polls]]\">Ankety</a>) a sledovať tému (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Kliknutím na <strong>[[POSTMESSAGE.PREVIEW]]</strong> si príspevok skontrolujete a kliknutím na <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> ho zverejníte.</p>\r\n<h3 class=\"h6 mt-3\">Editor</h3>\r\n<p>Podľa fóra editor zobrazuje formátovanie už počas písania alebo BB kódy (krátke značky ako <code>[b]tučné[/b]</code>). Tlačidlá panela nástrojov formátujú text: označte text a kliknite na tlačidlo, napr. pre tučný text, odkaz, citát alebo zoznam. Všetky BB kódy a ich výsledok nájdete v časti <a href=\"[[help:bbcodes]]\">BB kódy</a>.</p>\r\n<ul>\r\n<li>Napíšte <code>@</code> a meno, ak chcete spomenúť člena, pozrite <a href=\"[[help:mentions]]\">Zmienky a štítky</a>.</li>\r\n<li>Súbory a obrázky pridáte tlačidlom príloh, pozrite <a href=\"[[help:attachments]]\">Prílohy a obrázky</a>.</li>\r\n<li>V editore BB kódov formátujú Ctrl+B, Ctrl+I a Ctrl+U označený text, Ctrl+Enter odošle príspevok.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dobré vedieť</h3>\r\n<ul><li>Počas písania témy alebo odpovede sa text ukladá ako koncept (nie pre hostí). Keď stránku znova otvoríte, koncept sa obnoví; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> pod editorom ho odstráni. <strong>[[TOOLBAR.MYDRAFTS]]</strong> v používateľskej ponuke zobrazí všetky vaše koncepty.</li>\r\n<li>Hostia (ak môžu prispievať) zadajú meno do <strong>[[POSTMESSAGE.FROM]]</strong>, nesmie to byť meno člena.</li>\r\n<li>Na ochranu pred spamom musíte medzi dvoma príspevkami počkať niekoľko sekúnd a príspevok má maximálnu dĺžku.</li>\r\n<li>V niektorých fórach príspevky najprv kontroluje moderátor. Váš príspevok sa zobrazí po jeho schválení.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Popis:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Zahodiť koncept"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Koncept bol zahodený."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Váš koncept z {0} bol obnovený."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Koncept uložený o {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Zobrazí stránku so všetkými vašimi albumami."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Moje koncepty"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Nové témy a odpovede, ktoré ste ešte neodoslali"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

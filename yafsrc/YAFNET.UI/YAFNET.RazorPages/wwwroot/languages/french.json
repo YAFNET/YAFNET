@@ -1019,6 +1019,10 @@
             "#text": "Consulte ses succès"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Consulte ses brouillons"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Consulte ses sujets actifs"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Supprimer ce brouillon ?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Continuer la rédaction"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Supprimer"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Le brouillon a été supprimé."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nouveau sujet dans"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Vous n’avez aucun brouillon. Un nouveau sujet ou une réponse est enregistré comme brouillon pendant que vous l’écrivez, jusqu’à sa publication."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(sans titre)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Réponse à"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Enregistré"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mes brouillons"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Ouvrez le forum auquel le sujet appartient et cliquez sur <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Si vous ne voyez pas le bouton, vous n’avez pas le droit de créer des sujets dans ce forum (ou vous n’êtes pas connecté).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – le titre du sujet, il est obligatoire. Pendant la saisie, le forum affiche des <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, votre question a peut-être déjà reçu une réponse.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – une courte description facultative.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – des mots-clés facultatifs, les autres membres peuvent trouver les sujets grâce à leurs mots-clés.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – uniquement pour les membres disposant de ce droit, voir <a href=\"[[help:anounce]]\">Annonces et sujets épinglés</a>.</li>\r\n<li>Le message lui-même, dans l’éditeur.</li>\r\n</ul>\r\n<p>Dans <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, vous pouvez ajouter un sondage (<strong>[[POLLEDIT.POLLADD]]</strong>, voir <a href=\"[[help:polls]]\">Sondages</a>) et suivre le sujet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Cliquez sur <strong>[[POSTMESSAGE.PREVIEW]]</strong> pour vérifier votre message, et sur <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pour le publier.</p>\r\n<h3 class=\"h6 mt-3\">L’éditeur</h3>\r\n<p>Selon le forum, l’éditeur affiche la mise en forme pendant la saisie, ou les BB codes (de courtes balises comme <code>[b]gras[/b]</code>). Les boutons de la barre d’outils mettent le texte en forme : sélectionnez le texte et cliquez sur le bouton, p. ex. pour du texte en gras, un lien, une citation ou une liste. Tous les BB codes et leur résultat sont listés dans <a href=\"[[help:bbcodes]]\">BB codes</a>.</p>\r\n<ul>\r\n<li>Tapez <code>@</code> suivi d’un nom pour mentionner un membre, voir <a href=\"[[help:mentions]]\">Mentions et mots-clés</a>.</li>\r\n<li>Les fichiers et les images s’ajoutent avec le bouton des pièces jointes, voir <a href=\"[[help:attachments]]\">Pièces jointes et images</a>.</li>\r\n<li>Dans l’éditeur BB code, Ctrl+B, Ctrl+I et Ctrl+U mettent en forme le texte sélectionné, Ctrl+Entrée envoie le message.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bon à savoir</h3>\r\n<ul>\r\n<li>Les invités (s’ils ont le droit d’écrire) saisissent un nom dans <strong>[[POSTMESSAGE.FROM]]</strong>, il ne doit pas être celui d’un membre.</li>\r\n<li>Pour éviter le spam, vous devez attendre quelques secondes entre deux messages, et un message a une longueur maximale.</li>\r\n<li>Dans certains forums, les messages sont d’abord vérifiés par un modérateur. Votre message est affiché une fois approuvé.</li>\r\n</ul>"
+            "#text": "<p>Ouvrez le forum auquel le sujet appartient et cliquez sur <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Si vous ne voyez pas le bouton, vous n’avez pas le droit de créer des sujets dans ce forum (ou vous n’êtes pas connecté).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – le titre du sujet, il est obligatoire. Pendant la saisie, le forum affiche des <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, votre question a peut-être déjà reçu une réponse.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – une courte description facultative.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – des mots-clés facultatifs, les autres membres peuvent trouver les sujets grâce à leurs mots-clés.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – uniquement pour les membres disposant de ce droit, voir <a href=\"[[help:anounce]]\">Annonces et sujets épinglés</a>.</li>\r\n<li>Le message lui-même, dans l’éditeur.</li>\r\n</ul>\r\n<p>Dans <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, vous pouvez ajouter un sondage (<strong>[[POLLEDIT.POLLADD]]</strong>, voir <a href=\"[[help:polls]]\">Sondages</a>) et suivre le sujet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Cliquez sur <strong>[[POSTMESSAGE.PREVIEW]]</strong> pour vérifier votre message, et sur <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pour le publier.</p>\r\n<h3 class=\"h6 mt-3\">L’éditeur</h3>\r\n<p>Selon le forum, l’éditeur affiche la mise en forme pendant la saisie, ou les BB codes (de courtes balises comme <code>[b]gras[/b]</code>). Les boutons de la barre d’outils mettent le texte en forme : sélectionnez le texte et cliquez sur le bouton, p. ex. pour du texte en gras, un lien, une citation ou une liste. Tous les BB codes et leur résultat sont listés dans <a href=\"[[help:bbcodes]]\">BB codes</a>.</p>\r\n<ul>\r\n<li>Tapez <code>@</code> suivi d’un nom pour mentionner un membre, voir <a href=\"[[help:mentions]]\">Mentions et mots-clés</a>.</li>\r\n<li>Les fichiers et les images s’ajoutent avec le bouton des pièces jointes, voir <a href=\"[[help:attachments]]\">Pièces jointes et images</a>.</li>\r\n<li>Dans l’éditeur BB code, Ctrl+B, Ctrl+I et Ctrl+U mettent en forme le texte sélectionné, Ctrl+Entrée envoie le message.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bon à savoir</h3>\r\n<ul><li>Pendant que vous écrivez un sujet ou une réponse, il est enregistré comme brouillon (pas pour les invités). Lorsque vous rouvrez la page, le brouillon est restauré ; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> sous l’éditeur le supprime. <strong>[[TOOLBAR.MYDRAFTS]]</strong> dans votre menu utilisateur liste tous vos brouillons.</li>\r\n<li>Les invités (s’ils ont le droit d’écrire) saisissent un nom dans <strong>[[POSTMESSAGE.FROM]]</strong>, il ne doit pas être celui d’un membre.</li>\r\n<li>Pour éviter le spam, vous devez attendre quelques secondes entre deux messages, et un message a une longueur maximale.</li>\r\n<li>Dans certains forums, les messages sont d’abord vérifiés par un modérateur. Votre message est affiché une fois approuvé.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Description :"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Abandonner le brouillon"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Le brouillon a été abandonné."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Votre brouillon du {0} a été restauré."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Brouillon enregistré à {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Affiche la page des albums qui présente tous vos albums."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Mes brouillons"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Les nouveaux sujets et réponses que vous n’avez pas encore publiés"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

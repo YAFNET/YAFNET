@@ -1019,6 +1019,10 @@
             "#text": "Đang xem thành tựu của mình"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Đang xem bản nháp của mình"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Xem các chủ đề đang hoạt động của mình"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Xóa bản nháp này?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Tiếp tục viết"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Xóa"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Đã xóa bản nháp."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Chủ đề mới trong"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Bạn không có bản nháp nào. Chủ đề hoặc trả lời mới được lưu thành bản nháp khi bạn viết, cho đến khi bạn đăng."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(không có tiêu đề)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Trả lời"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Đã lưu"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Bản nháp của tôi"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Mở diễn đàn mà chủ đề thuộc về và nhấp vào <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Nếu bạn không thấy nút này, bạn không được phép tạo chủ đề trong diễn đàn này (hoặc bạn chưa đăng nhập).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tiêu đề của chủ đề, bắt buộc phải có. Trong khi bạn gõ, diễn đàn hiển thị <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, có thể câu hỏi của bạn đã được trả lời.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - một mô tả ngắn không bắt buộc.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - từ khóa không bắt buộc, các thành viên khác có thể tìm chủ đề theo thẻ.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - chỉ dành cho thành viên có quyền này, xem <a href=\"[[help:anounce]]\">Chủ đề thông báo và chủ đề ghim</a>.</li>\r\n<li>Nội dung bài viết, trong trình soạn thảo.</li>\r\n</ul>\r\n<p>Trong <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, bạn có thể thêm một cuộc bình chọn (<strong>[[POLLEDIT.POLLADD]]</strong>, xem <a href=\"[[help:polls]]\">Bình chọn</a>) và theo dõi chủ đề (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Nhấp vào <strong>[[POSTMESSAGE.PREVIEW]]</strong> để kiểm tra bài viết, và <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> để đăng bài.</p>\r\n<h3 class=\"h6 mt-3\">Trình soạn thảo</h3>\r\n<p>Tùy theo diễn đàn, trình soạn thảo hiển thị định dạng trong khi bạn gõ, hoặc hiển thị mã BB (các thẻ ngắn như <code>[b]đậm[/b]</code>). Các nút trên thanh công cụ dùng để định dạng văn bản: chọn văn bản và nhấp vào nút, ví dụ để in đậm, chèn liên kết, trích dẫn hoặc danh sách. Tất cả mã BB và kết quả của chúng được liệt kê trong <a href=\"[[help:bbcodes]]\">Mã BB</a>.</p>\r\n<ul>\r\n<li>Gõ <code>@</code> và một tên để nhắc đến một thành viên, xem <a href=\"[[help:mentions]]\">Nhắc đến và thẻ</a>.</li>\r\n<li>Tệp và hình ảnh được thêm bằng nút đính kèm, xem <a href=\"[[help:attachments]]\">Tệp đính kèm và hình ảnh</a>.</li>\r\n<li>Trong trình soạn thảo mã BB, Ctrl+B, Ctrl+I và Ctrl+U định dạng văn bản đã chọn, Ctrl+Enter gửi bài viết.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Điều nên biết</h3>\r\n<ul>\r\n<li>Khách (nếu được phép viết bài) nhập tên vào <strong>[[POSTMESSAGE.FROM]]</strong>, tên này không được trùng với tên của một thành viên.</li>\r\n<li>Để ngăn thư rác, bạn phải chờ vài giây giữa hai bài viết, và một bài viết có độ dài tối đa.</li>\r\n<li>Ở một số diễn đàn, bài viết được người điều hành kiểm tra trước. Bài viết của bạn sẽ được hiển thị sau khi được phê duyệt.</li>\r\n</ul>"
+            "#text": "<p>Mở diễn đàn mà chủ đề thuộc về và nhấp vào <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Nếu bạn không thấy nút này, bạn không được phép tạo chủ đề trong diễn đàn này (hoặc bạn chưa đăng nhập).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tiêu đề của chủ đề, bắt buộc phải có. Trong khi bạn gõ, diễn đàn hiển thị <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, có thể câu hỏi của bạn đã được trả lời.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - một mô tả ngắn không bắt buộc.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - từ khóa không bắt buộc, các thành viên khác có thể tìm chủ đề theo thẻ.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - chỉ dành cho thành viên có quyền này, xem <a href=\"[[help:anounce]]\">Chủ đề thông báo và chủ đề ghim</a>.</li>\r\n<li>Nội dung bài viết, trong trình soạn thảo.</li>\r\n</ul>\r\n<p>Trong <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, bạn có thể thêm một cuộc bình chọn (<strong>[[POLLEDIT.POLLADD]]</strong>, xem <a href=\"[[help:polls]]\">Bình chọn</a>) và theo dõi chủ đề (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Nhấp vào <strong>[[POSTMESSAGE.PREVIEW]]</strong> để kiểm tra bài viết, và <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> để đăng bài.</p>\r\n<h3 class=\"h6 mt-3\">Trình soạn thảo</h3>\r\n<p>Tùy theo diễn đàn, trình soạn thảo hiển thị định dạng trong khi bạn gõ, hoặc hiển thị mã BB (các thẻ ngắn như <code>[b]đậm[/b]</code>). Các nút trên thanh công cụ dùng để định dạng văn bản: chọn văn bản và nhấp vào nút, ví dụ để in đậm, chèn liên kết, trích dẫn hoặc danh sách. Tất cả mã BB và kết quả của chúng được liệt kê trong <a href=\"[[help:bbcodes]]\">Mã BB</a>.</p>\r\n<ul>\r\n<li>Gõ <code>@</code> và một tên để nhắc đến một thành viên, xem <a href=\"[[help:mentions]]\">Nhắc đến và thẻ</a>.</li>\r\n<li>Tệp và hình ảnh được thêm bằng nút đính kèm, xem <a href=\"[[help:attachments]]\">Tệp đính kèm và hình ảnh</a>.</li>\r\n<li>Trong trình soạn thảo mã BB, Ctrl+B, Ctrl+I và Ctrl+U định dạng văn bản đã chọn, Ctrl+Enter gửi bài viết.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Điều nên biết</h3>\r\n<ul><li>Khi bạn viết chủ đề hoặc trả lời, nội dung được lưu thành bản nháp (không áp dụng cho khách). Khi bạn mở lại trang, bản nháp được khôi phục; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> bên dưới trình soạn thảo sẽ xóa nó. <strong>[[TOOLBAR.MYDRAFTS]]</strong> trong menu người dùng liệt kê tất cả bản nháp của bạn.</li>\r\n<li>Khách (nếu được phép viết bài) nhập tên vào <strong>[[POSTMESSAGE.FROM]]</strong>, tên này không được trùng với tên của một thành viên.</li>\r\n<li>Để ngăn thư rác, bạn phải chờ vài giây giữa hai bài viết, và một bài viết có độ dài tối đa.</li>\r\n<li>Ở một số diễn đàn, bài viết được người điều hành kiểm tra trước. Bài viết của bạn sẽ được hiển thị sau khi được phê duyệt.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Mô tả:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Hủy bản nháp"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Đã hủy bản nháp."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Đã khôi phục bản nháp của bạn lúc {0}."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Đã lưu bản nháp lúc {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Hiển thị trang album với tất cả album của bạn."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Bản nháp của tôi"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Các chủ đề và trả lời mới bạn chưa đăng"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

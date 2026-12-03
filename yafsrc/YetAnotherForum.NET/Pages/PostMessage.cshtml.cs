@@ -60,6 +60,11 @@ public class PostMessageModel : ForumPage
     private Message quotedMessage;
 
     /// <summary>
+    /// Gets or sets the date of the draft that was restored (or null).
+    /// </summary>
+    public DateTime? DraftRestored { get; set; }
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="PostMessageModel"/> class.
     /// </summary>
     public PostMessageModel()
@@ -271,6 +276,17 @@ public class PostMessageModel : ForumPage
                                     && (await this.GetRepository<WatchTopic>().CheckAsync(
                                             this.PageBoardContext.PageUserID,
                                             this.PageBoardContext.PageTopicID)).HasValue;
+
+            // the draft the user saved for this topic (a quote is added below it)
+            var draft = this.GetRepository<Draft>().GetReplyDraft(
+                this.PageBoardContext.PageUserID,
+                this.PageBoardContext.PageTopicID);
+
+            if (draft is not null)
+            {
+                this.Input.Editor = draft.MessageText.IsSet() ? $"{draft.MessageText.TrimEnd()}\r\n" : null;
+                this.DraftRestored = draft.Updated;
+            }
         }
 
         if (this.quotedMessage != null && q.HasValue)
@@ -356,6 +372,14 @@ public class PostMessageModel : ForumPage
             messageFlags);
 
         message.Topic = this.PageBoardContext.PageTopic;
+
+        // the reply is posted, its draft is not needed any more
+        if (!this.PageBoardContext.IsGuest)
+        {
+            await this.GetRepository<Draft>().DeleteReplyDraftAsync(
+                this.PageBoardContext.PageUserID,
+                this.PageBoardContext.PageTopicID);
+        }
 
         await this.UpdateWatchTopicAsync(this.PageBoardContext.PageUserID, this.PageBoardContext.PageTopicID);
 

@@ -1019,6 +1019,10 @@
             "#text": "Katselee saavutuksiaan"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Katselee luonnoksiaan"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Katselee aktiivisia aiheitaan"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Poistetaanko tämä luonnos?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Jatka kirjoittamista"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Poista"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Luonnos poistettiin."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Uusi aihe alueella"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Sinulla ei ole luonnoksia. Uusi aihe tai vastaus tallennetaan luonnokseksi kirjoittaessasi, kunnes lähetät sen."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(ei aihetta)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Vastaus aiheeseen"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Tallennettu"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Luonnokseni"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Avaa alue, johon aihe kuuluu, ja napsauta <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jos et näe painiketta, sinulla ei ole oikeutta aloittaa aiheita tällä alueella (tai et ole kirjautunut sisään).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - aiheen otsikko, se on pakollinen. Kirjoittaessasi foorumi näyttää kohdan <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, ehkä kysymykseesi on jo vastattu.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - vapaaehtoinen lyhyt kuvaus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - vapaaehtoiset avainsanat, joiden avulla muut jäsenet löytävät aiheita.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - vain jäsenille, joilla on tämä oikeus, katso <a href=\"[[help:anounce]]\">Tiedotteet ja kiinnitetyt aiheet</a>.</li>\r\n<li>Itse viesti editorissa.</li>\r\n</ul>\r\n<p>Kohdassa <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> voit lisätä kyselyn (<strong>[[POLLEDIT.POLLADD]]</strong>, katso <a href=\"[[help:polls]]\">Kyselyt</a>) ja ryhtyä seuraamaan aihetta (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Napsauta <strong>[[POSTMESSAGE.PREVIEW]]</strong> tarkistaaksesi viestisi ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> julkaistaksesi sen.</p>\r\n<h3 class=\"h6 mt-3\">Editori</h3>\r\n<p>Foorumista riippuen editori näyttää muotoilut jo kirjoittaessasi tai BB-koodit (lyhyet tunnisteet, kuten <code>[b]lihavoitu[/b]</code>). Työkalupalkin painikkeet muotoilevat tekstin: valitse teksti ja napsauta painiketta, esim. lihavointia, linkkiä, lainausta tai luetteloa varten. Kaikki BB-koodit ja niiden tulos on lueteltu ohjeessa <a href=\"[[help:bbcodes]]\">BB-koodit</a>.</p>\r\n<ul>\r\n<li>Kirjoita <code>@</code> ja nimi mainitaksesi jäsenen, katso <a href=\"[[help:mentions]]\">Maininnat ja tunnisteet</a>.</li>\r\n<li>Tiedostot ja kuvat lisätään liitepainikkeella, katso <a href=\"[[help:attachments]]\">Liitteet ja kuvat</a>.</li>\r\n<li>BB-koodieditorissa Ctrl+B, Ctrl+I ja Ctrl+U muotoilevat valitun tekstin, Ctrl+Enter lähettää viestin.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hyvä tietää</h3>\r\n<ul>\r\n<li>Vieraat (jos he saavat kirjoittaa) antavat nimen kenttään <strong>[[POSTMESSAGE.FROM]]</strong>, eikä se saa olla jonkin jäsenen nimi.</li>\r\n<li>Roskapostin estämiseksi kahden viestin välillä on odotettava muutama sekunti, ja viestillä on enimmäispituus.</li>\r\n<li>Joillakin alueilla moderaattori tarkistaa viestit ensin. Viestisi näytetään, kun se on hyväksytty.</li>\r\n</ul>"
+            "#text": "<p>Avaa alue, johon aihe kuuluu, ja napsauta <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jos et näe painiketta, sinulla ei ole oikeutta aloittaa aiheita tällä alueella (tai et ole kirjautunut sisään).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - aiheen otsikko, se on pakollinen. Kirjoittaessasi foorumi näyttää kohdan <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, ehkä kysymykseesi on jo vastattu.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - vapaaehtoinen lyhyt kuvaus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - vapaaehtoiset avainsanat, joiden avulla muut jäsenet löytävät aiheita.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - vain jäsenille, joilla on tämä oikeus, katso <a href=\"[[help:anounce]]\">Tiedotteet ja kiinnitetyt aiheet</a>.</li>\r\n<li>Itse viesti editorissa.</li>\r\n</ul>\r\n<p>Kohdassa <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> voit lisätä kyselyn (<strong>[[POLLEDIT.POLLADD]]</strong>, katso <a href=\"[[help:polls]]\">Kyselyt</a>) ja ryhtyä seuraamaan aihetta (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Napsauta <strong>[[POSTMESSAGE.PREVIEW]]</strong> tarkistaaksesi viestisi ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> julkaistaksesi sen.</p>\r\n<h3 class=\"h6 mt-3\">Editori</h3>\r\n<p>Foorumista riippuen editori näyttää muotoilut jo kirjoittaessasi tai BB-koodit (lyhyet tunnisteet, kuten <code>[b]lihavoitu[/b]</code>). Työkalupalkin painikkeet muotoilevat tekstin: valitse teksti ja napsauta painiketta, esim. lihavointia, linkkiä, lainausta tai luetteloa varten. Kaikki BB-koodit ja niiden tulos on lueteltu ohjeessa <a href=\"[[help:bbcodes]]\">BB-koodit</a>.</p>\r\n<ul>\r\n<li>Kirjoita <code>@</code> ja nimi mainitaksesi jäsenen, katso <a href=\"[[help:mentions]]\">Maininnat ja tunnisteet</a>.</li>\r\n<li>Tiedostot ja kuvat lisätään liitepainikkeella, katso <a href=\"[[help:attachments]]\">Liitteet ja kuvat</a>.</li>\r\n<li>BB-koodieditorissa Ctrl+B, Ctrl+I ja Ctrl+U muotoilevat valitun tekstin, Ctrl+Enter lähettää viestin.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hyvä tietää</h3>\r\n<ul><li>Kun kirjoitat aihetta tai vastausta, se tallennetaan luonnokseksi (ei vieraille). Kun avaat sivun uudelleen, luonnos palautetaan; editorin alla oleva <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> poistaa sen. Käyttäjävalikon <strong>[[TOOLBAR.MYDRAFTS]]</strong> näyttää kaikki luonnoksesi.</li>\r\n<li>Vieraat (jos he saavat kirjoittaa) antavat nimen kenttään <strong>[[POSTMESSAGE.FROM]]</strong>, eikä se saa olla jonkin jäsenen nimi.</li>\r\n<li>Roskapostin estämiseksi kahden viestin välillä on odotettava muutama sekunti, ja viestillä on enimmäispituus.</li>\r\n<li>Joillakin alueilla moderaattori tarkistaa viestit ensin. Viestisi näytetään, kun se on hyväksytty.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Kuvaus:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Hylkää luonnos"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Luonnos hylättiin."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Luonnoksesi ajalta {0} palautettiin."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Luonnos tallennettu {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Näyttää Albumit-sivun, jossa näkyvät kaikki albumisi."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Luonnokseni"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Uudet aiheet ja vastaukset, joita et ole vielä lähettänyt"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

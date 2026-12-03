@@ -1019,6 +1019,10 @@
             "#text": "Ser sine præstationer"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Ser sine kladder"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Viser sine aktive emner"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Slet denne kladde?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Skriv videre"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Slet"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Kladden blev slettet."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nyt emne i"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Du har ingen kladder. Et nyt emne eller et svar gemmes som kladde, mens du skriver det, indtil du sender det."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(intet emne)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Svar på"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Gemt"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mine kladder"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Åbn det forum, emnet hører til, og klik på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Hvis du ikke ser knappen, har du ikke lov til at oprette emner i dette forum (eller du er ikke logget ind).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - emnets titel, den er påkrævet. Mens du skriver, viser forummet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, måske er dit spørgsmål allerede besvaret.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valgfri kort beskrivelse.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valgfrie nøgleord, andre medlemmer kan finde emner via deres tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - kun for medlemmer med denne rettighed, se <a href=\"[[help:anounce]]\">Meddelelser og fastgjorte emner</a>.</li>\r\n<li>Selve beskeden, i editoren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du tilføje en afstemning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Afstemninger</a>) og holde øje med emnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik på <strong>[[POSTMESSAGE.PREVIEW]]</strong> for at kontrollere dit indlæg og på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> for at offentliggøre det.</p>\r\n<h3 class=\"h6 mt-3\">Editoren</h3>\r\n<p>Afhængigt af forummet viser editoren formateringen, mens du skriver, eller BB-koderne (korte tags som <code>[b]fed[/b]</code>). Knapperne på værktøjslinjen formaterer teksten: marker teksten, og klik på knappen, f.eks. for fed tekst, et link, et citat eller en liste. Alle BB-koder og deres resultat er vist i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> og et navn for at nævne et medlem, se <a href=\"[[help:mentions]]\">Omtaler og tags</a>.</li>\r\n<li>Filer og billeder tilføjes med knappen til vedhæftede filer, se <a href=\"[[help:attachments]]\">Vedhæftede filer og billeder</a>.</li>\r\n<li>I BB-kode-editoren formaterer Ctrl+B, Ctrl+I og Ctrl+U den markerede tekst, Ctrl+Enter sender indlægget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Godt at vide</h3>\r\n<ul>\r\n<li>Gæster (hvis de må skrive) indtaster et navn i <strong>[[POSTMESSAGE.FROM]]</strong>, det må ikke være et medlems navn.</li>\r\n<li>For at forhindre spam skal du vente nogle sekunder mellem to indlæg, og et indlæg har en maksimal længde.</li>\r\n<li>I nogle fora bliver indlæg først kontrolleret af en moderator. Dit indlæg vises, når det er godkendt.</li>\r\n</ul>"
+            "#text": "<p>Åbn det forum, emnet hører til, og klik på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Hvis du ikke ser knappen, har du ikke lov til at oprette emner i dette forum (eller du er ikke logget ind).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - emnets titel, den er påkrævet. Mens du skriver, viser forummet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, måske er dit spørgsmål allerede besvaret.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valgfri kort beskrivelse.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valgfrie nøgleord, andre medlemmer kan finde emner via deres tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - kun for medlemmer med denne rettighed, se <a href=\"[[help:anounce]]\">Meddelelser og fastgjorte emner</a>.</li>\r\n<li>Selve beskeden, i editoren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du tilføje en afstemning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Afstemninger</a>) og holde øje med emnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik på <strong>[[POSTMESSAGE.PREVIEW]]</strong> for at kontrollere dit indlæg og på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> for at offentliggøre det.</p>\r\n<h3 class=\"h6 mt-3\">Editoren</h3>\r\n<p>Afhængigt af forummet viser editoren formateringen, mens du skriver, eller BB-koderne (korte tags som <code>[b]fed[/b]</code>). Knapperne på værktøjslinjen formaterer teksten: marker teksten, og klik på knappen, f.eks. for fed tekst, et link, et citat eller en liste. Alle BB-koder og deres resultat er vist i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> og et navn for at nævne et medlem, se <a href=\"[[help:mentions]]\">Omtaler og tags</a>.</li>\r\n<li>Filer og billeder tilføjes med knappen til vedhæftede filer, se <a href=\"[[help:attachments]]\">Vedhæftede filer og billeder</a>.</li>\r\n<li>I BB-kode-editoren formaterer Ctrl+B, Ctrl+I og Ctrl+U den markerede tekst, Ctrl+Enter sender indlægget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Godt at vide</h3>\r\n<ul><li>Mens du skriver et emne eller et svar, gemmes det som kladde (ikke for gæster). Når du åbner siden igen, gendannes kladden; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> under editoren fjerner den. <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din brugermenu viser alle dine kladder.</li>\r\n<li>Gæster (hvis de må skrive) indtaster et navn i <strong>[[POSTMESSAGE.FROM]]</strong>, det må ikke være et medlems navn.</li>\r\n<li>For at forhindre spam skal du vente nogle sekunder mellem to indlæg, og et indlæg har en maksimal længde.</li>\r\n<li>I nogle fora bliver indlæg først kontrolleret af en moderator. Dit indlæg vises, når det er godkendt.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Beskrivelse:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Kassér kladde"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Kladden blev kasseret."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Din kladde fra {0} blev gendannet."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Kladde gemt kl. {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Viser albumsiden, som viser alle dine album."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Mine kladder"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "De nye emner og svar, du endnu ikke har sendt"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

@@ -1019,6 +1019,10 @@
             "#text": "Przegląda swoje osiągnięcia"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Przegląda swoje wersje robocze"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Przegląda swoje aktywne tematy"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Usunąć tę wersję roboczą?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Pisz dalej"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Usuń"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Wersja robocza została usunięta."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nowy temat w"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Nie masz wersji roboczych. Nowy temat lub odpowiedź jest zapisywana jako wersja robocza podczas pisania, aż do jej wysłania."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(bez tytułu)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Odpowiedź w temacie"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Zapisano"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moje wersje robocze"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Otwórz forum, do którego należy temat, i kliknij <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jeśli nie widzisz przycisku, nie możesz zakładać tematów na tym forum (lub nie jesteś zalogowany).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tytuł tematu, jest wymagany. Podczas pisania forum pokazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, być może ktoś już odpowiedział na twoje pytanie.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - opcjonalny krótki opis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - opcjonalne słowa kluczowe, inni użytkownicy mogą znajdować tematy po ich tagach.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - tylko dla użytkowników z tym uprawnieniem, zobacz <a href=\"[[help:anounce]]\">Ogłoszenia i tematy przyklejone</a>.</li>\r\n<li>Sama wiadomość, w edytorze.</li>\r\n</ul>\r\n<p>W <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> możesz dodać ankietę (<strong>[[POLLEDIT.POLLADD]]</strong>, zobacz <a href=\"[[help:polls]]\">Ankiety</a>) i obserwować temat (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Kliknij <strong>[[POSTMESSAGE.PREVIEW]]</strong>, aby sprawdzić swój post, i <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, aby go opublikować.</p>\r\n<h3 class=\"h6 mt-3\">Edytor</h3>\r\n<p>W zależności od forum edytor pokazuje formatowanie podczas pisania albo kody BB (krótkie znaczniki, np. <code>[b]pogrubienie[/b]</code>). Przyciski paska narzędzi formatują tekst: zaznacz tekst i kliknij przycisk, np. dla pogrubienia, linku, cytatu lub listy. Wszystkie kody BB i ich wynik są wymienione w <a href=\"[[help:bbcodes]]\">Kody BB</a>.</p>\r\n<ul>\r\n<li>Wpisz <code>@</code> i nazwę, aby wspomnieć użytkownika, zobacz <a href=\"[[help:mentions]]\">Wzmianki i tagi</a>.</li>\r\n<li>Pliki i obrazy dodajesz przyciskiem załączników, zobacz <a href=\"[[help:attachments]]\">Załączniki i obrazy</a>.</li>\r\n<li>W edytorze kodów BB Ctrl+B, Ctrl+I i Ctrl+U formatują zaznaczony tekst, Ctrl+Enter wysyła post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dobrze wiedzieć</h3>\r\n<ul>\r\n<li>Goście (jeśli mogą pisać) wpisują nazwę w <strong>[[POSTMESSAGE.FROM]]</strong>, nie może to być nazwa zarejestrowanego użytkownika.</li>\r\n<li>Aby zapobiec spamowi, między dwoma postami musisz odczekać kilka sekund, a post ma maksymalną długość.</li>\r\n<li>Na niektórych forach posty są najpierw sprawdzane przez moderatora. Twój post pojawi się po zatwierdzeniu.</li>\r\n</ul>"
+            "#text": "<p>Otwórz forum, do którego należy temat, i kliknij <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jeśli nie widzisz przycisku, nie możesz zakładać tematów na tym forum (lub nie jesteś zalogowany).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tytuł tematu, jest wymagany. Podczas pisania forum pokazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, być może ktoś już odpowiedział na twoje pytanie.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - opcjonalny krótki opis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - opcjonalne słowa kluczowe, inni użytkownicy mogą znajdować tematy po ich tagach.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - tylko dla użytkowników z tym uprawnieniem, zobacz <a href=\"[[help:anounce]]\">Ogłoszenia i tematy przyklejone</a>.</li>\r\n<li>Sama wiadomość, w edytorze.</li>\r\n</ul>\r\n<p>W <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> możesz dodać ankietę (<strong>[[POLLEDIT.POLLADD]]</strong>, zobacz <a href=\"[[help:polls]]\">Ankiety</a>) i obserwować temat (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Kliknij <strong>[[POSTMESSAGE.PREVIEW]]</strong>, aby sprawdzić swój post, i <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, aby go opublikować.</p>\r\n<h3 class=\"h6 mt-3\">Edytor</h3>\r\n<p>W zależności od forum edytor pokazuje formatowanie podczas pisania albo kody BB (krótkie znaczniki, np. <code>[b]pogrubienie[/b]</code>). Przyciski paska narzędzi formatują tekst: zaznacz tekst i kliknij przycisk, np. dla pogrubienia, linku, cytatu lub listy. Wszystkie kody BB i ich wynik są wymienione w <a href=\"[[help:bbcodes]]\">Kody BB</a>.</p>\r\n<ul>\r\n<li>Wpisz <code>@</code> i nazwę, aby wspomnieć użytkownika, zobacz <a href=\"[[help:mentions]]\">Wzmianki i tagi</a>.</li>\r\n<li>Pliki i obrazy dodajesz przyciskiem załączników, zobacz <a href=\"[[help:attachments]]\">Załączniki i obrazy</a>.</li>\r\n<li>W edytorze kodów BB Ctrl+B, Ctrl+I i Ctrl+U formatują zaznaczony tekst, Ctrl+Enter wysyła post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dobrze wiedzieć</h3>\r\n<ul><li>Podczas pisania tematu lub odpowiedzi tekst jest zapisywany jako wersja robocza (nie dla gości). Gdy ponownie otworzysz stronę, wersja robocza zostanie przywrócona; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> pod edytorem ją usuwa. <strong>[[TOOLBAR.MYDRAFTS]]</strong> w menu użytkownika pokazuje wszystkie Twoje wersje robocze.</li>\r\n<li>Goście (jeśli mogą pisać) wpisują nazwę w <strong>[[POSTMESSAGE.FROM]]</strong>, nie może to być nazwa zarejestrowanego użytkownika.</li>\r\n<li>Aby zapobiec spamowi, między dwoma postami musisz odczekać kilka sekund, a post ma maksymalną długość.</li>\r\n<li>Na niektórych forach posty są najpierw sprawdzane przez moderatora. Twój post pojawi się po zatwierdzeniu.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Opis:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Odrzuć wersję roboczą"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Wersja robocza została odrzucona."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Przywrócono Twoją wersję roboczą z {0}."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Wersja robocza zapisana o {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Pokazuje stronę ze wszystkimi twoimi albumami."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Moje wersje robocze"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Nowe tematy i odpowiedzi, których jeszcze nie wysłałeś"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

@@ -17,7 +17,9 @@
         <span>@Html.LocalizedText("QUICKREPLY")</span>
     </div>
     <div class="card-body" id="quickReply">
-        <form asp-controller="PostsModal" asp-action="Reply" asp-route-t="@Current.PageTopicID" asp-route-f="@Current.PageForumID">
+        <form asp-controller="PostsModal" asp-action="Reply" asp-route-t="@Current.PageTopicID" asp-route-f="@Current.PageForumID"
+                      data-draft-save-url="@(Current.IsGuest ? null : Url.Action("Save", "Draft", new { f = Current.PageForumID, t = Current.PageTopicID }))"
+                      data-draft-delete-url="@(Current.IsGuest ? null : Url.Action("Delete", "Draft", new { f = Current.PageForumID, t = Current.PageTopicID }))">
             <input name="IsValid" type="hidden" value="@ViewData.ModelState.IsValid.ToString()" />
             <div class="quick-reply-body">
                 @if (avatarUrl.IsSet())
@@ -34,6 +36,7 @@
                               users-can-upload="false"
                               maxlength="@Current.BoardSettings.MaxPostSize"
                               max-characters="@Current.BoardSettings.MaxPostSize" required></textarea>
+                    @await Html.PartialAsync("_DraftStatus", Model.DraftRestored)
                 </div>
             </div>
             <div class="quick-reply-actions">

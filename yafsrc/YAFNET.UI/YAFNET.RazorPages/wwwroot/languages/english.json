@@ -1019,6 +1019,10 @@
                     "#text": "Views his achievements"
                 },
                 {
+                    "@tag": "MYDRAFTS",
+                    "#text": "Views his drafts"
+                },
+                {
                     "@tag": "MYTOPICS",
                     "#text": "Views his active topics"
                 },
@@ -11035,6 +11039,51 @@
             ]
         },
         {
+            "@name": "DRAFTS",
+            "Resource": [
+                {
+                    "@tag": "CONFIRM_DELETE",
+                    "#text": "Delete this draft?"
+                },
+                {
+                    "@tag": "CONTINUE",
+                    "#text": "Continue writing"
+                },
+                {
+                    "@tag": "DELETE",
+                    "#text": "Delete"
+                },
+                {
+                    "@tag": "DELETED",
+                    "#text": "The draft was deleted."
+                },
+                {
+                    "@tag": "NEW_TOPIC_IN",
+                    "#text": "New topic in"
+                },
+                {
+                    "@tag": "NO_DRAFTS",
+                    "#text": "You have no drafts. A new topic or a reply is saved as a draft while you write it, until you post it."
+                },
+                {
+                    "@tag": "NO_SUBJECT",
+                    "#text": "(no subject)"
+                },
+                {
+                    "@tag": "REPLY_TO",
+                    "#text": "Reply to"
+                },
+                {
+                    "@tag": "SAVED",
+                    "#text": "Saved"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "My Drafts"
+                }
+            ]
+        },
+        {
             "@name": "EDIT_ALBUMIMAGES",
             "Resource": [
                 {
@@ -12341,7 +12390,7 @@
                 },
                 {
                     "@tag": "POSTINGCONTENT",
-                    "#text": "<p>Open the forum the topic belongs to and click <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. If you do not see the button, you are not allowed to start topics in this forum (or you are not logged in).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - the title of the topic, it is required. While you type, the forum shows <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, maybe your question was already answered.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - an optional short description.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optional keywords, other members can find topics by their tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - only for members with this right, see <a href=\"[[help:anounce]]\">Announcements and Sticky Topics</a>.</li>\r\n<li>The message itself, in the editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> you can add a poll (<strong>[[POLLEDIT.POLLADD]]</strong>, see <a href=\"[[help:polls]]\">Polls</a>) and watch the topic (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Click <strong>[[POSTMESSAGE.PREVIEW]]</strong> to check your post, and <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> to publish it.</p>\r\n<h3 class=\"h6 mt-3\">The editor</h3>\r\n<p>Depending on the forum, the editor shows the formatting while you type, or the BB codes (short tags like <code>[b]bold[/b]</code>). The buttons of the toolbar format the text: select the text and click the button, e.g. for bold text, a link, a quote or a list. All BB codes and their result are listed in <a href=\"[[help:bbcodes]]\">BB Codes</a>.</p>\r\n<ul>\r\n<li>Type <code>@</code> and a name to mention a member, see <a href=\"[[help:mentions]]\">Mentions and Tags</a>.</li>\r\n<li>Files and images are added with the attachment button, see <a href=\"[[help:attachments]]\">Attachments and Images</a>.</li>\r\n<li>In the BB code editor, Ctrl+B, Ctrl+I and Ctrl+U format the selected text, Ctrl+Enter sends the post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Good to know</h3>\r\n<ul>\r\n<li>Guests (if they are allowed to post) enter a name in <strong>[[POSTMESSAGE.FROM]]</strong>, it must not be the name of a member.</li>\r\n<li>To prevent spam, you have to wait a few seconds between two posts, and a post has a maximum length.</li>\r\n<li>In some forums, posts are checked by a moderator first. Your post is shown after it was approved.</li>\r\n</ul>"
+                    "#text": "<p>Open the forum the topic belongs to and click <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. If you do not see the button, you are not allowed to start topics in this forum (or you are not logged in).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - the title of the topic, it is required. While you type, the forum shows <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, maybe your question was already answered.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - an optional short description.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optional keywords, other members can find topics by their tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - only for members with this right, see <a href=\"[[help:anounce]]\">Announcements and Sticky Topics</a>.</li>\r\n<li>The message itself, in the editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> you can add a poll (<strong>[[POLLEDIT.POLLADD]]</strong>, see <a href=\"[[help:polls]]\">Polls</a>) and watch the topic (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Click <strong>[[POSTMESSAGE.PREVIEW]]</strong> to check your post, and <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> to publish it.</p>\r\n<h3 class=\"h6 mt-3\">The editor</h3>\r\n<p>Depending on the forum, the editor shows the formatting while you type, or the BB codes (short tags like <code>[b]bold[/b]</code>). The buttons of the toolbar format the text: select the text and click the button, e.g. for bold text, a link, a quote or a list. All BB codes and their result are listed in <a href=\"[[help:bbcodes]]\">BB Codes</a>.</p>\r\n<ul>\r\n<li>Type <code>@</code> and a name to mention a member, see <a href=\"[[help:mentions]]\">Mentions and Tags</a>.</li>\r\n<li>Files and images are added with the attachment button, see <a href=\"[[help:attachments]]\">Attachments and Images</a>.</li>\r\n<li>In the BB code editor, Ctrl+B, Ctrl+I and Ctrl+U format the selected text, Ctrl+Enter sends the post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Good to know</h3>\r\n<ul><li>While you write a topic or a reply, it is saved as a draft (not for guests). When you open the page again, the draft is restored; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> below the editor removes it. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in your user menu lists all your drafts.</li>\r\n<li>Guests (if they are allowed to post) enter a name in <strong>[[POSTMESSAGE.FROM]]</strong>, it must not be the name of a member.</li>\r\n<li>To prevent spam, you have to wait a few seconds between two posts, and a post has a maximum length.</li>\r\n<li>In some forums, posts are checked by a moderator first. Your post is shown after it was approved.</li>\r\n</ul>"
                 },
                 {
                     "@tag": "POSTINGTITLE",
@@ -13838,6 +13887,22 @@
                 {
                     "@tag": "DESCRIPTION",
                     "#text": "Description:"
+                },
+                {
+                    "@tag": "DRAFT_DISCARD",
+                    "#text": "Discard draft"
+                },
+                {
+                    "@tag": "DRAFT_DISCARDED",
+                    "#text": "The draft was discarded."
+                },
+                {
+                    "@tag": "DRAFT_RESTORED",
+                    "#text": "Your draft from {0} was restored."
+                },
+                {
+                    "@tag": "DRAFT_SAVED",
+                    "#text": "Draft saved at {0}"
                 },
                 {
                     "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
                 {
                     "@tag": "MYALBUMS_TITLE",
                     "#text": "Shows the Albums Page which shows all your albums."
+                },
+                {
+                    "@tag": "MYDRAFTS",
+                    "#text": "My Drafts"
+                },
+                {
+                    "@tag": "MYDRAFTS_TITLE",
+                    "#text": "The new topics and replies you have not posted yet"
                 },
                 {
                     "@tag": "MYNOTIFY_TITLE",

@@ -1019,6 +1019,10 @@
             "#text": "Ve sus logros"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "Ve sus borradores"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "Ver sus temas activos"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "¿Eliminar este borrador?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Seguir escribiendo"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Eliminar"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Se eliminó el borrador."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nuevo tema en"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "No tiene borradores. Un nuevo tema o una respuesta se guarda como borrador mientras lo escribe, hasta que lo publique."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(sin asunto)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Respuesta a"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Guardado"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mis borradores"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Abra el foro al que pertenece el tema y haga clic en <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Si no ve el botón, no tiene permiso para crear temas en este foro (o no ha iniciado sesión).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – el título del tema, es obligatorio. Mientras escribe, el foro muestra <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, quizá su pregunta ya tenga respuesta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – una breve descripción opcional.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – palabras clave opcionales, otros miembros pueden encontrar los temas por sus etiquetas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – solo para miembros con este permiso, vea <a href=\"[[help:anounce]]\">Anuncios y temas fijos</a>.</li>\r\n<li>El mensaje en sí, en el editor.</li>\r\n</ul>\r\n<p>En <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puede añadir una encuesta (<strong>[[POLLEDIT.POLLADD]]</strong>, vea <a href=\"[[help:polls]]\">Encuestas</a>) y seguir el tema (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Haga clic en <strong>[[POSTMESSAGE.PREVIEW]]</strong> para revisar su mensaje y en <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> para publicarlo.</p>\r\n<h3 class=\"h6 mt-3\">El editor</h3>\r\n<p>Según el foro, el editor muestra el formato mientras escribe, o los códigos BB (etiquetas cortas como <code>[b]negrita[/b]</code>). Los botones de la barra de herramientas dan formato al texto: seleccione el texto y haga clic en el botón, p. ej. para texto en negrita, un enlace, una cita o una lista. Todos los códigos BB y su resultado se enumeran en <a href=\"[[help:bbcodes]]\">Códigos BB</a>.</p>\r\n<ul>\r\n<li>Escriba <code>@</code> y un nombre para mencionar a un miembro, vea <a href=\"[[help:mentions]]\">Menciones y etiquetas</a>.</li>\r\n<li>Los archivos y las imágenes se añaden con el botón de adjuntos, vea <a href=\"[[help:attachments]]\">Adjuntos e imágenes</a>.</li>\r\n<li>En el editor de códigos BB, Ctrl+B, Ctrl+I y Ctrl+U dan formato al texto seleccionado, Ctrl+Intro envía el mensaje.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Conviene saber</h3>\r\n<ul>\r\n<li>Los invitados (si pueden escribir) introducen un nombre en <strong>[[POSTMESSAGE.FROM]]</strong>, que no puede ser el nombre de un miembro.</li>\r\n<li>Para evitar el spam, debe esperar unos segundos entre dos mensajes, y un mensaje tiene una longitud máxima.</li>\r\n<li>En algunos foros, los mensajes los revisa primero un moderador. Su mensaje se muestra después de ser aprobado.</li>\r\n</ul>"
+            "#text": "<p>Abra el foro al que pertenece el tema y haga clic en <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Si no ve el botón, no tiene permiso para crear temas en este foro (o no ha iniciado sesión).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – el título del tema, es obligatorio. Mientras escribe, el foro muestra <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, quizá su pregunta ya tenga respuesta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – una breve descripción opcional.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – palabras clave opcionales, otros miembros pueden encontrar los temas por sus etiquetas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – solo para miembros con este permiso, vea <a href=\"[[help:anounce]]\">Anuncios y temas fijos</a>.</li>\r\n<li>El mensaje en sí, en el editor.</li>\r\n</ul>\r\n<p>En <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puede añadir una encuesta (<strong>[[POLLEDIT.POLLADD]]</strong>, vea <a href=\"[[help:polls]]\">Encuestas</a>) y seguir el tema (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Haga clic en <strong>[[POSTMESSAGE.PREVIEW]]</strong> para revisar su mensaje y en <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> para publicarlo.</p>\r\n<h3 class=\"h6 mt-3\">El editor</h3>\r\n<p>Según el foro, el editor muestra el formato mientras escribe, o los códigos BB (etiquetas cortas como <code>[b]negrita[/b]</code>). Los botones de la barra de herramientas dan formato al texto: seleccione el texto y haga clic en el botón, p. ej. para texto en negrita, un enlace, una cita o una lista. Todos los códigos BB y su resultado se enumeran en <a href=\"[[help:bbcodes]]\">Códigos BB</a>.</p>\r\n<ul>\r\n<li>Escriba <code>@</code> y un nombre para mencionar a un miembro, vea <a href=\"[[help:mentions]]\">Menciones y etiquetas</a>.</li>\r\n<li>Los archivos y las imágenes se añaden con el botón de adjuntos, vea <a href=\"[[help:attachments]]\">Adjuntos e imágenes</a>.</li>\r\n<li>En el editor de códigos BB, Ctrl+B, Ctrl+I y Ctrl+U dan formato al texto seleccionado, Ctrl+Intro envía el mensaje.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Conviene saber</h3>\r\n<ul><li>Mientras escribe un tema o una respuesta, se guarda como borrador (no para invitados). Cuando vuelva a abrir la página, se restaura el borrador; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> debajo del editor lo elimina. <strong>[[TOOLBAR.MYDRAFTS]]</strong> en su menú de usuario muestra todos sus borradores.</li>\r\n<li>Los invitados (si pueden escribir) introducen un nombre en <strong>[[POSTMESSAGE.FROM]]</strong>, que no puede ser el nombre de un miembro.</li>\r\n<li>Para evitar el spam, debe esperar unos segundos entre dos mensajes, y un mensaje tiene una longitud máxima.</li>\r\n<li>En algunos foros, los mensajes los revisa primero un moderador. Su mensaje se muestra después de ser aprobado.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "Descripción:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Descartar borrador"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Se descartó el borrador."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Se restauró su borrador del {0}."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Borrador guardado a las {0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Muestra la página de álbumes con todos sus álbumes."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Mis borradores"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Los nuevos temas y respuestas que aún no ha publicado"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

@@ -1019,6 +1019,10 @@
             "#text": "צופה בהישגים שלו"
           },
           {
+            "@tag": "MYDRAFTS",
+            "#text": "צופה בטיוטות שלו"
+          },
+          {
             "@tag": "MYTOPICS",
             "#text": "צופה בדיונים הפעילים שלו"
           },
@@ -11035,6 +11039,51 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "למחוק את הטיוטה?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "המשך כתיבה"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "מחק"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "הטיוטה נמחקה."
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "דיון חדש בפורום"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "אין לכם טיוטות. דיון חדש או תגובה נשמרים כטיוטה בזמן הכתיבה, עד שתפרסמו אותם."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(ללא נושא)"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "תגובה לדיון"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "נשמר"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "הטיוטות שלי"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -12341,7 +12390,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>פתחו את הפורום שהדיון שייך אליו ולחצו על <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. אם אינכם רואים את הכפתור, אינכם מורשים לפתוח דיונים בפורום הזה (או שאינכם מחוברים).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - הכותרת של הדיון, שדה חובה. בזמן ההקלדה הפורום מציג <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, אולי כבר ענו על השאלה שלכם.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - תיאור קצר, לא חובה.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - מילות מפתח, לא חובה, חברים אחרים יכולים למצוא דיונים לפי התגיות שלהם.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - רק לחברים עם הרשאה לכך, ראו <a href=\"[[help:anounce]]\">הכרזות ודיונים נעוצים</a>.</li>\r\n<li>ההודעה עצמה, בעורך.</li>\r\n</ul>\r\n<p>ב<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> אפשר להוסיף סקר (<strong>[[POLLEDIT.POLLADD]]</strong>, ראו <a href=\"[[help:polls]]\">סקרים</a>) ולעקוב אחר הדיון (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). לחצו על <strong>[[POSTMESSAGE.PREVIEW]]</strong> כדי לבדוק את ההודעה שלכם, ועל <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> כדי לפרסם אותה.</p>\r\n<h3 class=\"h6 mt-3\">העורך</h3>\r\n<p>בהתאם לפורום, העורך מציג את העיצוב בזמן ההקלדה, או את קודי ה־BB (תגיות קצרות כמו <code>[b]מודגש[/b]</code>). הכפתורים של סרגל הכלים מעצבים את הטקסט: סמנו את הטקסט ולחצו על הכפתור, למשל לטקסט מודגש, לקישור, לציטוט או לרשימה. כל קודי ה־BB והתוצאה שלהם מפורטים ב<a href=\"[[help:bbcodes]]\">קודי BB</a>.</p>\r\n<ul>\r\n<li>הקלידו <code>@</code> ושם כדי לאזכר חבר, ראו <a href=\"[[help:mentions]]\">אזכורים ותגיות</a>.</li>\r\n<li>קבצים ותמונות מוסיפים בעזרת כפתור הקבצים המצורפים, ראו <a href=\"[[help:attachments]]\">קבצים מצורפים ותמונות</a>.</li>\r\n<li>בעורך קודי ה־BB, ‏Ctrl+B, ‏Ctrl+I ו־Ctrl+U מעצבים את הטקסט המסומן, ו־Ctrl+Enter שולח את ההודעה.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">כדאי לדעת</h3>\r\n<ul>\r\n<li>אורחים (אם מותר להם לכתוב) מזינים שם ב<strong>[[POSTMESSAGE.FROM]]</strong>, והוא לא יכול להיות שם של חבר.</li>\r\n<li>כדי למנוע ספאם, צריך להמתין כמה שניות בין שתי הודעות, ולהודעה יש אורך מרבי.</li>\r\n<li>בחלק מהפורומים הודעות נבדקות קודם על ידי מנחה. ההודעה שלכם תוצג אחרי שתאושר.</li>\r\n</ul>"
+            "#text": "<p>פתחו את הפורום שהדיון שייך אליו ולחצו על <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. אם אינכם רואים את הכפתור, אינכם מורשים לפתוח דיונים בפורום הזה (או שאינכם מחוברים).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - הכותרת של הדיון, שדה חובה. בזמן ההקלדה הפורום מציג <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, אולי כבר ענו על השאלה שלכם.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - תיאור קצר, לא חובה.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - מילות מפתח, לא חובה, חברים אחרים יכולים למצוא דיונים לפי התגיות שלהם.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - רק לחברים עם הרשאה לכך, ראו <a href=\"[[help:anounce]]\">הכרזות ודיונים נעוצים</a>.</li>\r\n<li>ההודעה עצמה, בעורך.</li>\r\n</ul>\r\n<p>ב<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> אפשר להוסיף סקר (<strong>[[POLLEDIT.POLLADD]]</strong>, ראו <a href=\"[[help:polls]]\">סקרים</a>) ולעקוב אחר הדיון (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). לחצו על <strong>[[POSTMESSAGE.PREVIEW]]</strong> כדי לבדוק את ההודעה שלכם, ועל <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> כדי לפרסם אותה.</p>\r\n<h3 class=\"h6 mt-3\">העורך</h3>\r\n<p>בהתאם לפורום, העורך מציג את העיצוב בזמן ההקלדה, או את קודי ה־BB (תגיות קצרות כמו <code>[b]מודגש[/b]</code>). הכפתורים של סרגל הכלים מעצבים את הטקסט: סמנו את הטקסט ולחצו על הכפתור, למשל לטקסט מודגש, לקישור, לציטוט או לרשימה. כל קודי ה־BB והתוצאה שלהם מפורטים ב<a href=\"[[help:bbcodes]]\">קודי BB</a>.</p>\r\n<ul>\r\n<li>הקלידו <code>@</code> ושם כדי לאזכר חבר, ראו <a href=\"[[help:mentions]]\">אזכורים ותגיות</a>.</li>\r\n<li>קבצים ותמונות מוסיפים בעזרת כפתור הקבצים המצורפים, ראו <a href=\"[[help:attachments]]\">קבצים מצורפים ותמונות</a>.</li>\r\n<li>בעורך קודי ה־BB, ‏Ctrl+B, ‏Ctrl+I ו־Ctrl+U מעצבים את הטקסט המסומן, ו־Ctrl+Enter שולח את ההודעה.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">כדאי לדעת</h3>\r\n<ul><li>בזמן שאתם כותבים דיון או תגובה, הם נשמרים כטיוטה (לא עבור אורחים). כשתפתחו את הדף שוב, הטיוטה תשוחזר; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> מתחת לעורך מסיר אותה. <strong>[[TOOLBAR.MYDRAFTS]]</strong> בתפריט המשתמש מציג את כל הטיוטות שלכם.</li>\r\n<li>אורחים (אם מותר להם לכתוב) מזינים שם ב<strong>[[POSTMESSAGE.FROM]]</strong>, והוא לא יכול להיות שם של חבר.</li>\r\n<li>כדי למנוע ספאם, צריך להמתין כמה שניות בין שתי הודעות, ולהודעה יש אורך מרבי.</li>\r\n<li>בחלק מהפורומים הודעות נבדקות קודם על ידי מנחה. ההודעה שלכם תוצג אחרי שתאושר.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13850,6 +13899,22 @@
           {
             "@tag": "DESCRIPTION",
             "#text": "תיאור:"
+          },
+          {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "מחק טיוטה"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "הטיוטה נמחקה."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "הטיוטה שלכם מ-{0} שוחזרה."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "הטיוטה נשמרה ב-{0}"
           },
           {
             "@tag": "EDIT",
@@ -15915,6 +15980,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "מציג את דף האלבומים עם כל האלבומים שלכם."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "הטיוטות שלי"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "הדיונים והתגובות החדשים שעדיין לא פרסמתם"
           },
           {
             "@tag": "MYNOTIFY_TITLE",

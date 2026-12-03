@@ -283,6 +283,17 @@
 					   icon="comment">
 					</a>
 
+					<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.MyDrafts ? "dropdown-item active" : "dropdown-item")"
+					   bs-toggle="tooltip"
+					   asp-page="@ForumPages.MyDrafts.GetPageName()"
+					   role="button"
+					   text-localized-page="TOOLBAR"
+					   text-localized-tag="MYDRAFTS"
+					   title-localized-page="TOOLBAR"
+					   title-localized-tag="MYDRAFTS_TITLE"
+					   icon="floppy-disk">
+					</a>
+
 					@if (Current.BoardSettings.EnableAchievements)
 					{
 						<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.MyAchievements ? "dropdown-item active" : "dropdown-item")"

@@ -55,6 +55,11 @@ public class PostTopicModel : ForumPage
     public IReadOnlyCollection<SelectListItem> Priorities => StaticDataHelper.TopicPriorities();
 
     /// <summary>
+    /// Gets or sets the date of the draft that was restored (or null).
+    /// </summary>
+    public DateTime? DraftRestored { get; set; }
+
+    /// <summary>
     ///   The Spam Approved Indicator
     /// </summary>
     private bool spamApproved = true;
@@ -262,6 +267,19 @@ public class PostTopicModel : ForumPage
             this.Input.TopicWatch = this.PageBoardContext.PageUser.AutoWatchTopics;
         }
 
+        // the draft the user saved in this forum
+        var draft = this.GetRepository<Draft>().GetTopicDraft(
+            this.PageBoardContext.PageUserID,
+            this.PageBoardContext.PageForumID);
+
+        if (draft is not null)
+        {
+            this.Input.TopicSubject = draft.Subject;
+            this.Input.TopicDescription = draft.Description;
+            this.Input.Editor = draft.MessageText;
+            this.DraftRestored = draft.Updated;
+        }
+
         return this.Page();
     }
 
@@ -320,6 +338,14 @@ public class PostTopicModel : ForumPage
             messageFlags);
 
         message.Topic = topic;
+
+        // the topic is posted, its draft is not needed any more
+        if (!this.PageBoardContext.IsGuest)
+        {
+            await this.GetRepository<Draft>().DeleteTopicDraftAsync(
+                this.PageBoardContext.PageUserID,
+                this.PageBoardContext.PageForumID);
+        }
 
         await this.UpdateWatchTopicAsync(this.PageBoardContext.PageUserID, topic.ID);
 
