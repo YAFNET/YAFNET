@@ -3433,6 +3433,26 @@
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
           {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Topics sluiten na dagen zonder bericht"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Topics zonder nieuw bericht gedurende dit aantal dagen worden automatisch gesloten (elk uur gecontroleerd). Vastgezette topics en mededelingen blijven open. Leeg of 0: nooit."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Nooit"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Opgeloste topics sluiten na dagen"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "Topics met een gemarkeerd antwoord worden automatisch gesloten dit aantal dagen na hun laatste bericht. Leeg of 0: nooit."
+          },
+          {
             "@tag": "CATEGORY",
             "#text": "Categorie:"
           },
@@ -12571,7 +12591,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Om op een topic te antwoorden, klik je boven of onder de berichten op <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong>, of onder een bericht op <strong>[[BUTTON.BUTTON_REPLY]]</strong>. De antwoordpagina toont onder de editor de <strong>[[POSTMESSAGE.LAST10]]</strong> van het topic, zodat je ze kunt lezen terwijl je schrijft.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Gebruik voor een kort antwoord het vak voor snel antwoorden onder de berichten, of de knop <strong>[[POSTS.QUICKREPLY]]</strong> van een bericht. Schrijf je tekst en klik op <strong>[[COMMON.POST]]</strong>. Voor de volledige editor (bijv. om bestanden toe te voegen) klik je op <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citeren</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> onder een bericht start een antwoord met de tekst van dit bericht als citaat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> verzamelt meerdere berichten, ook op andere pagina’s van het topic. Klik dan bij een van die berichten op <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, het antwoord citeert alle verzamelde berichten.</li>\r\n<li>Om maar een deel te citeren, selecteer je de tekst in het bericht, klik je er met de rechtermuisknop op en kies je <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Boven een citaat staat wie het geschreven heeft, het pictogram naast de naam opent het geciteerde bericht. Een citaat in een citaat in een citaat is ingeklapt: klik op de titel om het te tonen.</li>\r\n</ul>\r\n<p>Kort lange citaten in tot het deel waarop je antwoordt. Het geciteerde lid krijgt een melding.</p>\r\n<p>Je kunt alleen antwoorden als je dat in dit forum mag, en niet in een gesloten topic. Gasten kunnen alleen antwoorden als het forum het toestaat.</p>"
+            "#text": "<p>Om op een topic te antwoorden, klik je boven of onder de berichten op <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong>, of onder een bericht op <strong>[[BUTTON.BUTTON_REPLY]]</strong>. De antwoordpagina toont onder de editor de <strong>[[POSTMESSAGE.LAST10]]</strong> van het topic, zodat je ze kunt lezen terwijl je schrijft.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Gebruik voor een kort antwoord het vak voor snel antwoorden onder de berichten, of de knop <strong>[[POSTS.QUICKREPLY]]</strong> van een bericht. Schrijf je tekst en klik op <strong>[[COMMON.POST]]</strong>. Voor de volledige editor (bijv. om bestanden toe te voegen) klik je op <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citeren</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> onder een bericht start een antwoord met de tekst van dit bericht als citaat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> verzamelt meerdere berichten, ook op andere pagina’s van het topic. Klik dan bij een van die berichten op <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, het antwoord citeert alle verzamelde berichten.</li>\r\n<li>Om maar een deel te citeren, selecteer je de tekst in het bericht, klik je er met de rechtermuisknop op en kies je <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Boven een citaat staat wie het geschreven heeft, het pictogram naast de naam opent het geciteerde bericht. Een citaat in een citaat in een citaat is ingeklapt: klik op de titel om het te tonen.</li>\r\n</ul>\r\n<p>Kort lange citaten in tot het deel waarop je antwoordt. Het geciteerde lid krijgt een melding.</p>\r\n<p>Je kunt alleen antwoorden als je dat in dit forum mag, en niet in een gesloten topic. Gasten kunnen alleen antwoorden als het forum het toestaat. Sommige forums sluiten hun topics automatisch na enkele dagen zonder nieuw bericht, of enkele dagen nadat ze zijn opgelost.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

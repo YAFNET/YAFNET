@@ -290,6 +290,9 @@ public class EditForumModel : AdminPage
 
         this.Input.ModerateNewTopicOnly = forum.IsModeratedNewTopicOnly;
 
+        this.Input.AutoLockDays = forum.AutoLockDays;
+        this.Input.AutoLockSolvedDays = forum.AutoLockSolvedDays;
+
         this.Input.Styles = forum.Styles;
 
         this.Input.CategoryID = forum.CategoryID;
@@ -444,6 +447,14 @@ public class EditForumModel : AdminPage
             themeUrl,
             imageUrl,
             this.Input.Styles);
+
+        // the auto-lock of the topics (0: never)
+        int? autoLockDays = this.Input.AutoLockDays > 0 ? this.Input.AutoLockDays : null;
+        int? autoLockSolvedDays = this.Input.AutoLockSolvedDays > 0 ? this.Input.AutoLockSolvedDays : null;
+
+        await this.GetRepository<Forum>().UpdateOnlyAsync(
+            () => new Forum { AutoLockDays = autoLockDays, AutoLockSolvedDays = autoLockSolvedDays },
+            f => f.ID == newForumId);
 
         // Access
         if (forumId.HasValue)

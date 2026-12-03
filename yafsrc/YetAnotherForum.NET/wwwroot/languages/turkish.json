@@ -3433,6 +3433,26 @@
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
           {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Gönderisiz geçen günlerden sonra konuları kilitle"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Bu kadar gün boyunca yeni ileti almayan konular otomatik olarak kilitlenir (her saat kontrol edilir). Sabit konular ve duyurular açık kalır. Boş veya 0: asla."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Asla"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Çözülen konuları günler sonra kilitle"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "İşaretli bir cevabı olan konular, son iletilerinden bu kadar gün sonra otomatik olarak kilitlenir. Boş veya 0: asla."
+          },
+          {
             "@tag": "CATEGORY",
             "#text": "Kategori:"
           },
@@ -12571,7 +12591,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Bir konuya cevap vermek için mesajların üstündeki veya altındaki <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> düğmesine ya da bir mesajın altındaki <strong>[[BUTTON.BUTTON_REPLY]]</strong> düğmesine tıklayın. Cevap sayfası, yazarken okuyabilmeniz için düzenleyicinin altında konunun <strong>[[POSTMESSAGE.LAST10]]</strong> listesini gösterir.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Kısa bir cevap için mesajların altındaki hızlı cevap kutusunu veya bir mesajın <strong>[[POSTS.QUICKREPLY]]</strong> düğmesini kullanın. Metninizi yazın ve <strong>[[COMMON.POST]]</strong> düğmesine tıklayın. Tam düzenleyici için (ör. dosya eklemek için) <strong>[[COMMON.TT_EDITOR]]</strong> öğesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Alıntı yapma</h3>\r\n<ul>\r\n<li>Bir mesajın altındaki <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, bu mesajın metnini alıntı olarak içeren bir cevap başlatır.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> konunun diğer sayfalarındakiler de dahil olmak üzere birkaç mesajı toplar. Ardından bunlardan birinde <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> öğesine tıklayın; cevap toplanan tüm mesajlardan alıntı yapar.</li>\r\n<li>Yalnızca bir kısmından alıntı yapmak için mesajdaki metni seçin, üzerine sağ tıklayın ve <strong>[[COMMON.SELECTED_QUOTE]]</strong> seçin.</li>\r\n<li>Bir alıntının üstünde onu kimin yazdığı gösterilir, adın yanındaki simge alıntılanan mesajı açar. Alıntı içindeki bir alıntının içindeki alıntı daraltılmıştır: göstermek için başlığına tıklayın.</li>\r\n</ul>\r\n<p>Uzun alıntıları cevap verdiğiniz kısma kadar kısaltın. Alıntı yapılan üye bilgilendirilir.</p>\r\n<p>Yalnızca bu forumda izniniz varsa ve kilitli olmayan bir konuda cevap verebilirsiniz. Ziyaretçiler yalnızca forum izin veriyorsa cevap verebilir.</p>"
+            "#text": "<p>Bir konuya cevap vermek için mesajların üstündeki veya altındaki <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> düğmesine ya da bir mesajın altındaki <strong>[[BUTTON.BUTTON_REPLY]]</strong> düğmesine tıklayın. Cevap sayfası, yazarken okuyabilmeniz için düzenleyicinin altında konunun <strong>[[POSTMESSAGE.LAST10]]</strong> listesini gösterir.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Kısa bir cevap için mesajların altındaki hızlı cevap kutusunu veya bir mesajın <strong>[[POSTS.QUICKREPLY]]</strong> düğmesini kullanın. Metninizi yazın ve <strong>[[COMMON.POST]]</strong> düğmesine tıklayın. Tam düzenleyici için (ör. dosya eklemek için) <strong>[[COMMON.TT_EDITOR]]</strong> öğesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Alıntı yapma</h3>\r\n<ul>\r\n<li>Bir mesajın altındaki <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, bu mesajın metnini alıntı olarak içeren bir cevap başlatır.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> konunun diğer sayfalarındakiler de dahil olmak üzere birkaç mesajı toplar. Ardından bunlardan birinde <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> öğesine tıklayın; cevap toplanan tüm mesajlardan alıntı yapar.</li>\r\n<li>Yalnızca bir kısmından alıntı yapmak için mesajdaki metni seçin, üzerine sağ tıklayın ve <strong>[[COMMON.SELECTED_QUOTE]]</strong> seçin.</li>\r\n<li>Bir alıntının üstünde onu kimin yazdığı gösterilir, adın yanındaki simge alıntılanan mesajı açar. Alıntı içindeki bir alıntının içindeki alıntı daraltılmıştır: göstermek için başlığına tıklayın.</li>\r\n</ul>\r\n<p>Uzun alıntıları cevap verdiğiniz kısma kadar kısaltın. Alıntı yapılan üye bilgilendirilir.</p>\r\n<p>Yalnızca bu forumda izniniz varsa ve kilitli olmayan bir konuda cevap verebilirsiniz. Ziyaretçiler yalnızca forum izin veriyorsa cevap verebilir. Bazı forumlar konularını birkaç gün yeni ileti gelmediğinde veya çözüldükten birkaç gün sonra otomatik olarak kilitler.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

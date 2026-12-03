@@ -184,4 +184,15 @@ public class Forum : IEntity, IHaveID
     /// </summary>
     [Default(typeof(bool), "0")]
     public bool IsModeratedNewTopicOnly { get; set; }
+
+    /// <summary>
+    /// Gets or sets the days without a new post after which a topic of the forum is locked (null: never; not
+    /// sticky topics and announcements).
+    /// </summary>
+    public int? AutoLockDays { get; set; }
+
+    /// <summary>
+    /// Gets or sets the days after the last post after which a solved topic of the forum is locked (null: never).
+    /// </summary>
+    public int? AutoLockSolvedDays { get; set; }
 }

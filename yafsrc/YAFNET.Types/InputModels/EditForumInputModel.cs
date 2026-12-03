@@ -102,6 +102,18 @@ public class EditForumInputModel
     public int ModeratedPostCount { get; set; } = 5;
 
     /// <summary>
+    /// Gets or sets the days without a new post after which a topic is locked (empty or 0: never).
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 3650)]
+    public int? AutoLockDays { get; set; }
+
+    /// <summary>
+    /// Gets or sets the days after the last post after which a solved topic is locked (empty or 0: never).
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 3650)]
+    public int? AutoLockSolvedDays { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether [moderate all posts].
     /// </summary>
     /// <value><c>true</c> if [moderate all posts]; otherwise, <c>false</c>.</value>

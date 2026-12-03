@@ -3433,6 +3433,26 @@
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
           {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Lukitse aiheet päivien jälkeen ilman viestiä"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Aiheet, joihin ei ole tullut uutta viestiä näin moneen päivään, lukitaan automaattisesti (tarkistetaan tunneittain). Kiinnitetyt aiheet ja tiedotteet pysyvät avoimina. Tyhjä tai 0: ei koskaan."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Ei koskaan"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Lukitse ratkaistut aiheet päivien jälkeen"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "Aiheet, joissa on merkitty vastaus, lukitaan automaattisesti näin monen päivän kuluttua viimeisestä viestistä. Tyhjä tai 0: ei koskaan."
+          },
+          {
             "@tag": "CATEGORY",
             "#text": "Kategoria:"
           },
@@ -12571,7 +12591,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Vastataksesi aiheeseen napsauta viestien ylä- tai alapuolella olevaa painiketta <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> tai viestin alla olevaa painiketta <strong>[[BUTTON.BUTTON_REPLY]]</strong>. Vastaussivulla näkyvät editorin alla aiheen <strong>[[POSTMESSAGE.LAST10]]</strong>, joten voit lukea niitä kirjoittaessasi.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Lyhyeen vastaukseen käytä viestien alla olevaa pikavastausruutua tai viestin painiketta <strong>[[POSTS.QUICKREPLY]]</strong>. Kirjoita tekstisi ja napsauta <strong>[[COMMON.POST]]</strong>. Saat koko editorin (esim. tiedostojen liittämistä varten) napsauttamalla <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Lainaaminen</h3>\r\n<ul>\r\n<li>Viestin alla oleva <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> aloittaa vastauksen, jossa tämän viestin teksti on lainauksena.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> kerää useita viestejä, myös aiheen muilta sivuilta. Napsauta sitten jonkin niistä painiketta <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, niin vastaus lainaa kaikkia kerättyjä viestejä.</li>\r\n<li>Lainataksesi vain osan valitse teksti viestistä, napsauta sitä hiiren oikealla painikkeella ja valitse <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Lainauksen yläpuolella näkyy, kuka sen kirjoitti, ja nimen vieressä oleva kuvake avaa lainatun viestin. Lainauksen sisällä olevan lainauksen sisällä oleva lainaus on suljettu: näytä se napsauttamalla sen otsikkoa.</li>\r\n</ul>\r\n<p>Lyhennä pitkät lainaukset siihen osaan, johon vastaat. Lainattu jäsen saa ilmoituksen.</p>\r\n<p>Voit vastata vain, jos sinulla on siihen oikeus tällä alueella, etkä lukitussa aiheessa. Vieraat voivat vastata vain, jos alue sallii sen.</p>"
+            "#text": "<p>Vastataksesi aiheeseen napsauta viestien ylä- tai alapuolella olevaa painiketta <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> tai viestin alla olevaa painiketta <strong>[[BUTTON.BUTTON_REPLY]]</strong>. Vastaussivulla näkyvät editorin alla aiheen <strong>[[POSTMESSAGE.LAST10]]</strong>, joten voit lukea niitä kirjoittaessasi.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Lyhyeen vastaukseen käytä viestien alla olevaa pikavastausruutua tai viestin painiketta <strong>[[POSTS.QUICKREPLY]]</strong>. Kirjoita tekstisi ja napsauta <strong>[[COMMON.POST]]</strong>. Saat koko editorin (esim. tiedostojen liittämistä varten) napsauttamalla <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Lainaaminen</h3>\r\n<ul>\r\n<li>Viestin alla oleva <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> aloittaa vastauksen, jossa tämän viestin teksti on lainauksena.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> kerää useita viestejä, myös aiheen muilta sivuilta. Napsauta sitten jonkin niistä painiketta <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, niin vastaus lainaa kaikkia kerättyjä viestejä.</li>\r\n<li>Lainataksesi vain osan valitse teksti viestistä, napsauta sitä hiiren oikealla painikkeella ja valitse <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Lainauksen yläpuolella näkyy, kuka sen kirjoitti, ja nimen vieressä oleva kuvake avaa lainatun viestin. Lainauksen sisällä olevan lainauksen sisällä oleva lainaus on suljettu: näytä se napsauttamalla sen otsikkoa.</li>\r\n</ul>\r\n<p>Lyhennä pitkät lainaukset siihen osaan, johon vastaat. Lainattu jäsen saa ilmoituksen.</p>\r\n<p>Voit vastata vain, jos sinulla on siihen oikeus tällä alueella, etkä lukitussa aiheessa. Vieraat voivat vastata vain, jos alue sallii sen. Jotkin alueet lukitsevat aiheensa automaattisesti muutaman päivän jälkeen ilman uutta viestiä tai muutama päivä ratkaisemisen jälkeen.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

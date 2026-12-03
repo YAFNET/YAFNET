@@ -183,6 +183,22 @@
 							</div>
 						</div>
 					</div>
+					<div class="row mt-3 forum-auto-lock">
+						<div class="mb-3 mb-md-0 col-md-6">
+							<label class="form-label" info-button="true"
+							       asp-for="Input.AutoLockDays"
+							       localized-tag="AUTOLOCK_DAYS" localized-page="ADMIN_EDITFORUM"></label>
+							<input type="number" asp-for="Input.AutoLockDays" class="form-control" min="0" max="3650"
+							       placeholder="@Model.GetText("ADMIN_EDITFORUM", "AUTOLOCK_NEVER")"/>
+						</div>
+						<div class="mb-0 col-md-6">
+							<label class="form-label" info-button="true"
+							       asp-for="Input.AutoLockSolvedDays"
+							       localized-tag="AUTOLOCK_SOLVED_DAYS" localized-page="ADMIN_EDITFORUM"></label>
+							<input type="number" asp-for="Input.AutoLockSolvedDays" class="form-control" min="0" max="3650"
+							       placeholder="@Model.GetText("ADMIN_EDITFORUM", "AUTOLOCK_NEVER")"/>
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>

@@ -3433,6 +3433,26 @@
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
           {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Blokuj tematy po dniach bez postu"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Tematy bez nowego postu przez tę liczbę dni są blokowane automatycznie (sprawdzane co godzinę). Przypięte tematy i ogłoszenia pozostają otwarte. Puste lub 0: nigdy."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Nigdy"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Blokuj rozwiązane tematy po dniach"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "Tematy z oznaczoną odpowiedzią są blokowane automatycznie po tej liczbie dni od ostatniego postu. Puste lub 0: nigdy."
+          },
+          {
             "@tag": "CATEGORY",
             "#text": "Kategoria:"
           },
@@ -12571,7 +12591,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Aby odpowiedzieć w temacie, kliknij <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> nad lub pod postami albo <strong>[[BUTTON.BUTTON_REPLY]]</strong> pod postem. Strona odpowiedzi pokazuje pod edytorem <strong>[[POSTMESSAGE.LAST10]]</strong> tematu, dzięki czemu możesz je czytać podczas pisania.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Do krótkiej odpowiedzi użyj pola szybkiej odpowiedzi pod postami lub przycisku <strong>[[POSTS.QUICKREPLY]]</strong> przy poście. Napisz tekst i kliknij <strong>[[COMMON.POST]]</strong>. Aby otworzyć pełny edytor (np. aby załączyć pliki), kliknij <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Cytowanie</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> pod postem rozpoczyna odpowiedź z tekstem tego postu jako cytatem.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> zbiera kilka postów, także z innych stron tematu. Następnie kliknij <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> przy jednym z nich, a odpowiedź zacytuje wszystkie zebrane posty.</li>\r\n<li>Aby zacytować tylko fragment, zaznacz tekst w poście, kliknij go prawym przyciskiem myszy i wybierz <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Nad cytatem widać, kto go napisał, a ikona obok nazwy otwiera cytowany post. Cytat w cytacie w cytacie jest zwinięty: kliknij jego tytuł, aby go pokazać.</li>\r\n</ul>\r\n<p>Skracaj długie cytaty do fragmentu, na który odpowiadasz. Cytowany użytkownik dostaje powiadomienie.</p>\r\n<p>Możesz odpowiadać tylko wtedy, gdy masz do tego uprawnienia na tym forum, i nie w zamkniętym temacie. Goście mogą odpowiadać tylko wtedy, gdy forum na to pozwala.</p>"
+            "#text": "<p>Aby odpowiedzieć w temacie, kliknij <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> nad lub pod postami albo <strong>[[BUTTON.BUTTON_REPLY]]</strong> pod postem. Strona odpowiedzi pokazuje pod edytorem <strong>[[POSTMESSAGE.LAST10]]</strong> tematu, dzięki czemu możesz je czytać podczas pisania.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Do krótkiej odpowiedzi użyj pola szybkiej odpowiedzi pod postami lub przycisku <strong>[[POSTS.QUICKREPLY]]</strong> przy poście. Napisz tekst i kliknij <strong>[[COMMON.POST]]</strong>. Aby otworzyć pełny edytor (np. aby załączyć pliki), kliknij <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Cytowanie</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> pod postem rozpoczyna odpowiedź z tekstem tego postu jako cytatem.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> zbiera kilka postów, także z innych stron tematu. Następnie kliknij <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> przy jednym z nich, a odpowiedź zacytuje wszystkie zebrane posty.</li>\r\n<li>Aby zacytować tylko fragment, zaznacz tekst w poście, kliknij go prawym przyciskiem myszy i wybierz <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Nad cytatem widać, kto go napisał, a ikona obok nazwy otwiera cytowany post. Cytat w cytacie w cytacie jest zwinięty: kliknij jego tytuł, aby go pokazać.</li>\r\n</ul>\r\n<p>Skracaj długie cytaty do fragmentu, na który odpowiadasz. Cytowany użytkownik dostaje powiadomienie.</p>\r\n<p>Możesz odpowiadać tylko wtedy, gdy masz do tego uprawnienia na tym forum, i nie w zamkniętym temacie. Goście mogą odpowiadać tylko wtedy, gdy forum na to pozwala. Niektóre fora automatycznie blokują swoje tematy po kilku dniach bez nowego postu lub kilka dni po ich rozwiązaniu.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

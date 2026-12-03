@@ -37,7 +37,7 @@ using YAF.Types.Models.Identity;
 /// <summary>
 /// Version 1008 Migrations
 /// </summary>
-[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds drafts, bookmarks, warnings and scheduled topics.")]
+[Description("Removes the unique poll votes of YAF.NET 3.x (one vote per choice of a multiple choice poll), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds drafts, bookmarks, warnings, scheduled topics and auto-lock.")]
 public class Migration1008 : MigrationBase
 {
     /// <summary>
@@ -65,6 +65,16 @@ public class Migration1008 : MigrationBase
         if (!this.Db.ColumnExists<Topic>(x => x.PriorityEnd))
         {
             this.Db.AddColumn<Topic>(x => x.PriorityEnd);
+        }
+
+        if (!this.Db.ColumnExists<Forum>(x => x.AutoLockDays))
+        {
+            this.Db.AddColumn<Forum>(x => x.AutoLockDays);
+        }
+
+        if (!this.Db.ColumnExists<Forum>(x => x.AutoLockSolvedDays))
+        {
+            this.Db.AddColumn<Forum>(x => x.AutoLockSolvedDays);
         }
 
         if (this.Db.GetDialectProvider().Kind == DbKind.SqlServer)
