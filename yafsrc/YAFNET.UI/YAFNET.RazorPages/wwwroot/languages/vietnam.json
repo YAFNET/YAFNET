@@ -1499,6 +1499,14 @@
             "#text": "Chủ đề mỗi ngày:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Không có bài viết nào trong 30 ngày qua."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Diễn đàn sôi nổi nhất (30 ngày)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "Đã cập nhật"
           },

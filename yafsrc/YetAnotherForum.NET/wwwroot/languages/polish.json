@@ -1499,6 +1499,14 @@
             "#text": "Tematów na dzień:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Brak postów w ostatnich 30 dniach."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Najbardziej aktywne fora (30 dni)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "Aktualna"
           },

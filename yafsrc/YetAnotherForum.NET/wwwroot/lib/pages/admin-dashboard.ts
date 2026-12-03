@@ -8,6 +8,7 @@ const canvasPlatforms = document.getElementById('chart-platforms') as HTMLCanvas
 const canvasCountries = document.getElementById('chart-countries') as HTMLCanvasElement;
 const canvasRegistrations = document.getElementById('chart-registrations') as HTMLCanvasElement;
 const canvasActivity = document.getElementById('chart-activity') as HTMLCanvasElement;
+const canvasTopForums = document.getElementById('chart-top-forums') as HTMLCanvasElement;
 
 const style = getComputedStyle(document.body);
 
@@ -181,6 +182,50 @@ function activityChart(canvas: HTMLCanvasElement, posts: StatsData[], topics: St
 		});
 }
 
+// The forums with the most posts: horizontal bars, the long names of forums fit on the left.
+function topForumsChart(canvas: HTMLCanvasElement, stats: StatsData[]) {
+	if (stats.length === 0) {
+		const empty = document.createElement('p');
+
+		empty.className = 'text-body-secondary text-center mb-0 py-3';
+		empty.textContent = canvas.dataset.empty ?? '';
+		canvas.parentElement?.replaceWith(empty);
+
+		return;
+	}
+
+	whenVisible(canvas,
+		() => {
+			new Chart(canvas.getContext('2d') as any,
+				{
+					type: 'bar',
+					data: {
+						labels: stats.map(s => s.label),
+						datasets: [
+							{
+								label: canvas.dataset.label,
+								data: stats.map(s => s.data),
+								backgroundColor: colors[2],
+								borderRadius: 4,
+								maxBarThickness: 28
+							}
+						]
+					},
+					options: {
+						indexAxis: 'y',
+						animation: barAnimation,
+						scales: {
+							x: { beginAtZero: true, ticks: { precision: 0 } },
+							y: { grid: { display: false } }
+						},
+						plugins: {
+							legend: { display: false }
+						}
+					}
+				});
+		});
+}
+
 if (canvasBrowsers && canvasPlatforms && canvasRegistrations) {
 	fetch(canvasRegistrations.dataset.url!,
 		{
@@ -194,6 +239,10 @@ if (canvasBrowsers && canvasPlatforms && canvasRegistrations) {
 
 		if (canvasActivity && data.posts) {
 			activityChart(canvasActivity, data.posts, data.topics);
+		}
+
+		if (canvasTopForums && data.topForums) {
+			topForumsChart(canvasTopForums, data.topForums);
 		}
 		arcChart(canvasBrowsers, 'polarArea', data.browsers);
 		arcChart(canvasPlatforms, 'pie', data.platforms);

@@ -1499,6 +1499,14 @@
             "#text": "Teemasid päevas:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Viimase 30 päeva jooksul pole postitusi."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Kõige aktiivsemad foorumid (30 päeva)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "Ajakohane"
           },

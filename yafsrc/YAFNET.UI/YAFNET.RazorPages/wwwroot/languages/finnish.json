@@ -1499,6 +1499,14 @@
             "#text": "Aiheita päivässä:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Ei viestejä viimeisten 30 päivän aikana."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Aktiivisimmat foorumit (30 päivää)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "Ajan tasalla"
           },

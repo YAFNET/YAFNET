@@ -101,7 +101,8 @@ public class Stats : ForumBaseController
                     var messages = this.GetRepository<Message>();
 
                     return (await messages.GetPostTimesAsync(boardId, firstDay, false),
-                        await messages.GetPostTimesAsync(boardId, firstDay, true));
+                        await messages.GetPostTimesAsync(boardId, firstDay, true),
+                        await this.TopForumsAsync(await messages.GetPostForumsAsync(boardId, firstDay)));
                 },
                 TimeSpan.FromMinutes(10));
 
@@ -112,7 +113,8 @@ public class Stats : ForumBaseController
                 Countries = countries,
                 Registrations = registrations,
                 Posts = this.ByDay(posts.Item1, firstDay),
-                Topics = this.ByDay(posts.Item2, firstDay)
+                Topics = this.ByDay(posts.Item2, firstDay),
+                TopForums = posts.Item3
             };
 
             return this.Ok(results);
@@ -129,6 +131,29 @@ public class Stats : ForumBaseController
     /// The days of the activity chart.
     /// </summary>
     private const int ActivityDays = 30;
+
+    /// <summary>
+    /// The forums with the most posts (the ten first), by the forum ids of the posts.
+    /// </summary>
+    /// <param name="forumIds">The forum id of every post.</param>
+    /// <returns>The names of the forums and their posts.</returns>
+    private async Task<List<StatsData>> TopForumsAsync(List<int> forumIds)
+    {
+        var top = forumIds.GroupBy(id => id)
+            .Select(g => (ForumId: g.Key, Posts: g.Count()))
+            .OrderByDescending(f => f.Posts)
+            .Take(10)
+            .ToList();
+
+        var ids = top.Select(f => f.ForumId).ToList();
+
+        var names = ids.Count == 0
+            ? []
+            : (await this.GetRepository<Forum>().GetAsync(f => ids.Contains(f.ID))).ToDictionary(f => f.ID, f => f.Name);
+
+        return [.. top.Where(f => names.ContainsKey(f.ForumId))
+            .Select(f => new StatsData { Label = names[f.ForumId], Data = f.Posts })];
+    }
 
     /// <summary>
     /// Counts the times by day (UTC), every day of the chart has a value (also 0).

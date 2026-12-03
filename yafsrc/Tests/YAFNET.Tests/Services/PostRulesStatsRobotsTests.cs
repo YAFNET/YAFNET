@@ -274,6 +274,9 @@ public class PostRulesStatsRobotsTests
         stats.Posts.Sum(p => p.Data).Should().Be(3);
         stats.Topics.Last().Data.Should().Be(1, "the new topic of today");
         stats.Topics.Sum(p => p.Data).Should().Be(2);
+
+        // the forum with the posts of the last 30 days
+        stats.TopForums.Should().ContainSingle().Which.Data.Should().Be(3);
     }
 
     [Test]

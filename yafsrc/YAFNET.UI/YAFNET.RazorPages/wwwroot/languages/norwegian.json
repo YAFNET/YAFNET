@@ -1499,6 +1499,14 @@
             "#text": "Emner per dag:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Ingen innlegg de siste 30 dagene."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Mest aktive forum (30 dager)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "Oppdatert"
           },

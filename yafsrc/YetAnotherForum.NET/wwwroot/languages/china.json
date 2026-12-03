@@ -1499,6 +1499,14 @@
             "#text": "每日主题数："
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "最近 30 天没有帖子。"
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "最活跃的版块（30 天）"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "已是最新"
           },

@@ -1499,6 +1499,14 @@
             "#text": "Témat za den:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Za posledních 30 dní žádné příspěvky."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Nejaktivnější fóra (30 dní)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "Aktuální"
           },

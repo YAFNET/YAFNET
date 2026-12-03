@@ -1499,6 +1499,14 @@
             "#text": "Discussioni al giorno:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Nessun messaggio negli ultimi 30 giorni."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Forum più attivi (30 giorni)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "Aggiornato"
           },

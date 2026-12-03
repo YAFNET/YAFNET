@@ -1960,6 +1960,30 @@ public static class MessageRepositoryExtensions
                     return db.ColumnAsync<DateTime>(expression.Select(m => m.Posted));
                 });
         }
+
+        /// <summary>
+        /// Gets the forums of the approved posts of the board since a date, one id for every post (the most active
+        /// forums of the dashboard).
+        /// </summary>
+        /// <param name="boardId">The board id.</param>
+        /// <param name="since">The first time (UTC).</param>
+        /// <returns>The forum ids.</returns>
+        public Task<List<int>> GetPostForumsAsync(int boardId, DateTime since)
+        {
+            return repository.DbAccess.ExecuteAsync(
+                db =>
+                {
+                    var expression = db.From<Message>()
+                        .Join<Topic>((m, t) => t.ID == m.TopicID)
+                        .Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
+                        .Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
+                        .Where<Message, Category>(
+                            (m, c) => c.BoardID == boardId && m.Posted >= since && (m.Flags & 16) == 16 &&
+                                      (m.Flags & 8) != 8);
+
+                    return db.ColumnAsync<int>(expression.Select<Topic>(t => t.ForumID));
+                });
+        }
     }
 
     private static int GetMessageCount(

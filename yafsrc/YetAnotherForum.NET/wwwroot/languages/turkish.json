@@ -1499,6 +1499,14 @@
             "#text": "Günlük konu sayısı:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Son 30 günde ileti yok."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "En etkin forumlar (30 gün)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "Güncel"
           },

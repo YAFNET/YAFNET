@@ -1499,6 +1499,14 @@
             "#text": "Temų per dieną:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Per paskutines 30 dienų pranešimų nėra."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Aktyviausi forumai (30 dienų)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "Naujausia versija"
           },

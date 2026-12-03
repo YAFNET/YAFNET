@@ -1499,6 +1499,14 @@
             "#text": "Subiecte pe zi:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Niciun mesaj în ultimele 30 de zile."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Cele mai active forumuri (30 de zile)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "La zi"
           },

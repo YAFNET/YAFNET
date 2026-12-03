@@ -1499,6 +1499,14 @@
             "#text": "Topics per dag:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Geen berichten in de laatste 30 dagen."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Meest actieve forums (30 dagen)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "Up-to-date"
           },

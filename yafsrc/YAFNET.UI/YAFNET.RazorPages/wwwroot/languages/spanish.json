@@ -1499,6 +1499,14 @@
             "#text": "Temas por día:"
           },
           {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "No hay mensajes en los últimos 30 días."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Foros más activos (30 días)"
+          },
+          {
             "@tag": "UP_TO_DATE",
             "#text": "Actualizado"
           },
