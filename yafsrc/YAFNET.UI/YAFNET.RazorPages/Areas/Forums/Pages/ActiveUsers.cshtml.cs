@@ -92,17 +92,13 @@ public class ActiveUsersModel : ForumPage
     /// </param>
     private IActionResult BindData(int? v = null)
     {
-        int version;
-
-        if (v.HasValue && this.Get<IPermissions>()
-                .Check(this.PageBoardContext.BoardSettings.ActiveUsersViewPermissions))
-        {
-            version = v.Value;
-        }
-        else
+        if (!this.Get<IPermissions>().Check(this.PageBoardContext.BoardSettings.ActiveUsersViewPermissions))
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
+
+        // without a version (/ActiveUsers) all users are shown, like the link of the active users stats
+        var version = v ?? 0;
 
         List<ActiveUser> activeUsers;
 
