@@ -11139,6 +11139,14 @@
             "#text": "Diesen Entwurf löschen?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Dieses geplante Thema löschen?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Dieses Thema jetzt veröffentlichen?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Weiterschreiben"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Der Entwurf wurde gelöscht."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Bearbeiten"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Zurück zur Seite für ein neues Thema (als Entwurf des Forums): ändere das Thema und wähle den Zeitpunkt neu"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(kein Betreff)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Wird veröffentlicht am"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Das Thema konnte nicht veröffentlicht werden: du kannst in dem Forum nicht mehr schreiben."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Jetzt veröffentlichen"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Antwort auf"
           },
           {
             "@tag": "SAVED",
             "#text": "Gespeichert"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Das geplante Thema wurde gelöscht."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Geplante Themen"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Manche Themen sind wichtiger als andere:</p>\r\n<ul>\r\n<li><strong>Fixierte Themen</strong> bleiben oben in der Themenliste ihres Forums, z. B. die Regeln oder häufig gestellte Fragen des Forums.</li>\r\n<li><strong>Ankündigungen</strong> sind wichtige Informationen, sie werden ebenfalls oben in der Themenliste angezeigt und mit einem Abzeichen markiert.</li>\r\n</ul>\r\n<p>Wer sie erstellen darf, legt der Administrator fest (meistens die Moderatoren und Administratoren). Sie wählen das mit <strong>[[POSTMESSAGE.PRIORITY]]</strong>, wenn sie das Thema schreiben oder bearbeiten. Auf fixierte Themen und Ankündigungen kannst du wie auf jedes andere Thema antworten, es sei denn, das Thema ist geschlossen.</p>\r\n<h3 class=\"h6 mt-3\">Forenweite Ankündigungen</h3>\r\n<p>Der Administrator kann außerdem auf jeder Seite des Forums eine Ankündigung anzeigen, z. B. für geplante Wartungsarbeiten. Du kannst sie mit der Schaltfläche rechts daneben schließen.</p>"
+            "#text": "<p>Manche Themen sind wichtiger als andere:</p>\r\n<ul>\r\n<li><strong>Fixierte Themen</strong> bleiben oben in der Themenliste ihres Forums, z. B. die Regeln oder häufig gestellte Fragen des Forums.</li>\r\n<li><strong>Ankündigungen</strong> sind wichtige Informationen, sie werden ebenfalls oben in der Themenliste angezeigt und mit einem Abzeichen markiert.</li>\r\n</ul>\r\n<p>Wer sie erstellen darf, legt der Administrator fest (meistens die Moderatoren und Administratoren). Sie wählen das mit <strong>[[POSTMESSAGE.PRIORITY]]</strong>, wenn sie das Thema schreiben oder bearbeiten. Auf fixierte Themen und Ankündigungen kannst du wie auf jedes andere Thema antworten, es sei denn, das Thema ist geschlossen.</p><p>Mit <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> wird das Thema zu diesem Zeitpunkt wieder ein normales Thema. Mit <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (in den Optionen eines neuen Themas) schreiben sie das Thema jetzt und es wird zum gewählten Zeitpunkt veröffentlicht; bis dahin steht es unter <strong>[[TOOLBAR.MYDRAFTS]]</strong>, wo es sofort veröffentlicht, bearbeitet oder gelöscht werden kann.</p>\r\n<h3 class=\"h6 mt-3\">Forenweite Ankündigungen</h3>\r\n<p>Der Administrator kann außerdem auf jeder Seite des Forums eine Ankündigung anzeigen, z. B. für geplante Wartungsarbeiten. Du kannst sie mit der Schaltfläche rechts daneben schließen.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Priorität:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Angeheftet bis"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Optional (in deiner Zeitzone): danach ist das Thema wieder ein normales Thema."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Eine Antwort schreiben"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Beitrag:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Später veröffentlichen"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Optional (in deiner Zeitzone): das Thema wird zu diesem Zeitpunkt veröffentlicht, bis dahin steht es unter Meine Entwürfe."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Der Zeitpunkt der Veröffentlichung muss in der Zukunft liegen."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Das Thema wird am {0} veröffentlicht."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

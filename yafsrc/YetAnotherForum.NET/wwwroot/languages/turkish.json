@@ -11139,6 +11139,14 @@
             "#text": "Bu taslak silinsin mi?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Bu zamanlanmış konu silinsin mi?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Bu konu şimdi yayımlansın mı?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Yazmaya devam et"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Taslak silindi."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Düzenle"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Yeni konu sayfasına dön (forumun taslağı olarak): konuyu değiştirin ve zamanı yeniden seçin"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(konu yok)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Yayımlanacağı tarih"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Konu yayımlanamadı: artık bu forumda yazamazsınız."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Şimdi yayımla"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Cevap:"
           },
           {
             "@tag": "SAVED",
             "#text": "Kaydedildi"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Zamanlanmış konu silindi."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Zamanlanmış konular"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Bazı konular diğerlerinden daha önemlidir:</p>\r\n<ul>\r\n<li><strong>Sabit konular</strong> forumlarının konu listesinin en üstünde kalır, ör. forumun kuralları veya sıkça sorulan sorular.</li>\r\n<li><strong>Duyurular</strong> önemli bilgilerdir; bunlar da konu listesinin en üstünde gösterilir ve bir rozetle işaretlenir.</li>\r\n</ul>\r\n<p>Bunları kimin oluşturabileceğini yönetici belirler (genellikle moderatörler ve yöneticiler). Konuyu yazarken veya düzenlerken bunu <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile seçerler. Konu kilitli olmadığı sürece sabit konulara ve duyurulara diğer konular gibi cevap verebilirsiniz.</p>\r\n<h3 class=\"h6 mt-3\">Forum duyuruları</h3>\r\n<p>Yönetici ayrıca forumun her sayfasında bir duyuru gösterebilir, ör. planlı bir bakım için. Duyuruyu sağındaki düğmeyle kapatabilirsiniz.</p>"
+            "#text": "<p>Bazı konular diğerlerinden daha önemlidir:</p>\r\n<ul>\r\n<li><strong>Sabit konular</strong> forumlarının konu listesinin en üstünde kalır, ör. forumun kuralları veya sıkça sorulan sorular.</li>\r\n<li><strong>Duyurular</strong> önemli bilgilerdir; bunlar da konu listesinin en üstünde gösterilir ve bir rozetle işaretlenir.</li>\r\n</ul>\r\n<p>Bunları kimin oluşturabileceğini yönetici belirler (genellikle moderatörler ve yöneticiler). Konuyu yazarken veya düzenlerken bunu <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile seçerler. Konu kilitli olmadığı sürece sabit konulara ve duyurulara diğer konular gibi cevap verebilirsiniz.</p><p><strong>[[POSTMESSAGE.PRIORITY_END]]</strong> ile konu o saatte yeniden normal bir konu olur. <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> ile (yeni konunun seçeneklerinde) konuyu şimdi yazarlar ve seçilen saatte yayımlanır; o zamana kadar <strong>[[TOOLBAR.MYDRAFTS]]</strong> içinde listelenir, oradan hemen yayımlanabilir, düzenlenebilir veya silinebilir.</p>\r\n<h3 class=\"h6 mt-3\">Forum duyuruları</h3>\r\n<p>Yönetici ayrıca forumun her sayfasında bir duyuru gösterebilir, ör. planlı bir bakım için. Duyuruyu sağındaki düğmeyle kapatabilirsiniz.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Öncelik:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Şu tarihe kadar sabit"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "İsteğe bağlı (kendi saat diliminizde): ardından konu yeniden normal bir konu olur."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Cevapla"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Mesaj:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Daha sonra yayımla"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "İsteğe bağlı (kendi saat diliminizde): konu bu saatte yayımlanır, o zamana kadar Taslaklarım içinde listelenir."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Yayımlama zamanı gelecekte olmalıdır."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Konu {0} tarihinde yayımlanacak."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

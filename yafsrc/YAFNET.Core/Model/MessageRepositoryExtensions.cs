@@ -1059,15 +1059,16 @@ public static class MessageRepositoryExtensions
                 position = 0;
             }
 
-            // Add points to Users total reputation points
-            if (!BoardContext.Current.IsGuest)
+            // Add points to Users total reputation points (the user who posts: also a scheduled topic, the task has no
+            // page user)
+            if (!user.UserFlags.IsGuest)
             {
                 await BoardContext.Current.GetRepository<User>().UpdateAddAsync(
                     () => new User { Points = 3 },
                     u => u.ID == user.ID);
             }
 
-            var replaceName = BoardContext.Current.IsGuest ? guestUserName : BoardContext.Current.PageUser.DisplayName;
+            var replaceName = user.UserFlags.IsGuest ? guestUserName : user.DisplayName;
 
             var newMessage = new Message
             {

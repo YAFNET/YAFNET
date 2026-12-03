@@ -650,6 +650,7 @@ public static class ForumRepositoryExtensions
 
             await BoardContext.Current.GetRepository<WatchForum>().DeleteAsync(x => x.ForumID == forumId);
             await BoardContext.Current.GetRepository<Draft>().DeleteAsync(x => x.ForumID == forumId);
+            await BoardContext.Current.GetRepository<ScheduledTopic>().DeleteAsync(x => x.ForumID == forumId);
             await BoardContext.Current.GetRepository<ForumReadTracking>().DeleteAsync(x => x.ForumID == forumId);
 
             // --- Delete topics, messages and attachments
@@ -700,6 +701,9 @@ public static class ForumRepositoryExtensions
             // the drafts of new topics in the old forum are drafts of the new forum
             await BoardContext.Current.GetRepository<Draft>().UpdateOnlyAsync(
                 () => new Draft { ForumID = newForumId },
+                x => x.ForumID == oldForumId);
+            await BoardContext.Current.GetRepository<ScheduledTopic>().UpdateOnlyAsync(
+                () => new ScheduledTopic { ForumID = newForumId },
                 x => x.ForumID == oldForumId);
             await BoardContext.Current.GetRepository<ForumReadTracking>().DeleteAsync(x => x.ForumID == oldForumId);
 

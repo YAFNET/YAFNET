@@ -57,6 +57,11 @@ public class MyDraftsModel : ForumPageRegistered
     public List<DraftItem> Drafts { get; set; } = [];
 
     /// <summary>
+    /// Gets or sets the scheduled topics of the user with their forums.
+    /// </summary>
+    public List<Tuple<ScheduledTopic, Forum>> Scheduled { get; set; } = [];
+
+    /// <summary>
     /// Creates the page links.
     /// </summary>
     public override void CreatePageLinks()
@@ -99,9 +104,78 @@ public class MyDraftsModel : ForumPageRegistered
     /// <summary>
     /// Loads the drafts with their forums and topics.
     /// </summary>
+    /// <summary>
+    /// Publishes an own scheduled topic now.
+    /// </summary>
+    /// <param name="id">The scheduled topic id.</param>
+    /// <returns>The new topic.</returns>
+    public async Task<IActionResult> OnPostPublishAsync(int id)
+    {
+        var scheduled = await this.GetRepository<ScheduledTopic>().GetSingleAsync(
+            s => s.ID == id && s.UserID == this.PageBoardContext.PageUserID);
+
+        var message = scheduled is null ? null : await this.GetRepository<ScheduledTopic>().PublishAsync(scheduled);
+
+        if (message is null)
+        {
+            this.BindData();
+
+            return this.PageBoardContext.Notify(this.GetText("PUBLISH_FAILED"), MessageTypes.warning);
+        }
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Posts, new { t = message.TopicID, name = message.Topic.TopicName });
+    }
+
+    /// <summary>
+    /// Edits an own scheduled topic: it becomes the draft of its forum again (the new topic page shows it).
+    /// </summary>
+    /// <param name="id">The scheduled topic id.</param>
+    /// <returns>The new topic page.</returns>
+    public async Task<IActionResult> OnPostEditAsync(int id)
+    {
+        var scheduled = await this.GetRepository<ScheduledTopic>().GetSingleAsync(
+            s => s.ID == id && s.UserID == this.PageBoardContext.PageUserID);
+
+        if (scheduled is null)
+        {
+            this.BindData();
+
+            return this.Page();
+        }
+
+        await this.GetRepository<Draft>().SaveDraftAsync(
+            scheduled.UserID,
+            scheduled.ForumID,
+            null,
+            scheduled.Subject,
+            scheduled.Description,
+            BBCodeHelper.DecodeCodeBlocks(scheduled.MessageText));
+
+        await this.GetRepository<ScheduledTopic>().DeleteByIdAsync(scheduled.ID);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.PostTopic, new { f = scheduled.ForumID });
+    }
+
+    /// <summary>
+    /// Deletes an own scheduled topic.
+    /// </summary>
+    /// <param name="id">The scheduled topic id.</param>
+    /// <returns>The page.</returns>
+    public async Task<IActionResult> OnPostDeleteScheduledAsync(int id)
+    {
+        await this.GetRepository<ScheduledTopic>().DeleteAsync(
+            s => s.ID == id && s.UserID == this.PageBoardContext.PageUserID);
+
+        this.BindData();
+
+        return this.PageBoardContext.Notify(this.GetText("SCHEDULED_DELETED"), MessageTypes.success);
+    }
+
     private void BindData()
     {
         var linkBuilder = this.Get<ILinkBuilder>();
+
+        this.Scheduled = this.GetRepository<ScheduledTopic>().ListByUser(this.PageBoardContext.PageUserID);
 
         this.Drafts = [];
 

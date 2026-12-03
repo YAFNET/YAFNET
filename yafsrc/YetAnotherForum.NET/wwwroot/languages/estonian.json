@@ -11139,6 +11139,14 @@
             "#text": "Kas kustutada see mustand?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Kas kustutada see ajastatud teema?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Kas avaldada see teema kohe?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Jätka kirjutamist"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Mustand kustutati."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Muuda"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Tagasi uue teema lehele (foorumi mustandina): muuda teemat ja vali aeg uuesti"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(pealkirjata)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Avaldatakse"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Teemat ei saanud avaldada: sa ei saa foorumisse enam postitada."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Avalda kohe"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Vastus teemale"
           },
           {
             "@tag": "SAVED",
             "#text": "Salvestatud"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Ajastatud teema kustutati."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Ajastatud teemad"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Mõned teemad on teistest olulisemad:</p>\r\n<ul>\r\n<li><strong>Kleebitud teemad</strong> püsivad oma foorumi teemade loendi alguses, nt foorumi reeglid või korduma kippuvad küsimused.</li>\r\n<li><strong>Teadaanded</strong> on oluline teave, neid näidatakse samuti teemade loendi alguses ja need on märgitud märgiga.</li>\r\n</ul>\r\n<p>Kes neid luua saab, määrab administraator (tavaliselt moderaatorid ja administraatorid). Nad valivad selle teema kirjutamisel või muutmisel valikuga <strong>[[POSTMESSAGE.PRIORITY]]</strong>. Kleebitud teemadele ja teadaannetele saate vastata nagu igale teisele teemale, välja arvatud juhul, kui teema on lukustatud.</p>\r\n<h3 class=\"h6 mt-3\">Foorumi teadaanded</h3>\r\n<p>Administraator saab näidata teadaannet ka foorumi igal lehel, nt plaanitud hoolduse kohta. Saate selle sulgeda paremal oleva nupuga.</p>"
+            "#text": "<p>Mõned teemad on teistest olulisemad:</p>\r\n<ul>\r\n<li><strong>Kleebitud teemad</strong> püsivad oma foorumi teemade loendi alguses, nt foorumi reeglid või korduma kippuvad küsimused.</li>\r\n<li><strong>Teadaanded</strong> on oluline teave, neid näidatakse samuti teemade loendi alguses ja need on märgitud märgiga.</li>\r\n</ul>\r\n<p>Kes neid luua saab, määrab administraator (tavaliselt moderaatorid ja administraatorid). Nad valivad selle teema kirjutamisel või muutmisel valikuga <strong>[[POSTMESSAGE.PRIORITY]]</strong>. Kleebitud teemadele ja teadaannetele saate vastata nagu igale teisele teemale, välja arvatud juhul, kui teema on lukustatud.</p><p>Valikuga <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> muutub teema sel ajal taas tavaliseks teemaks. Valikuga <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (uue teema valikutes) kirjutavad nad teema kohe ja see avaldatakse valitud ajal; seni on see loendis <strong>[[TOOLBAR.MYDRAFTS]]</strong>, kus selle saab kohe avaldada, muuta või kustutada.</p>\r\n<h3 class=\"h6 mt-3\">Foorumi teadaanded</h3>\r\n<p>Administraator saab näidata teadaannet ka foorumi igal lehel, nt plaanitud hoolduse kohta. Saate selle sulgeda paremal oleva nupuga.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Prioriteet:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Kinnitatud kuni"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Valikuline (sinu ajavööndis): seejärel on teema taas tavaline teema."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Postita vastus"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Postitus:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Avalda hiljem"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Valikuline (sinu ajavööndis): teema avaldatakse sel ajal, seni on see Minu mustandites."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Avaldamise aeg peab olema tulevikus."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Teema avaldatakse {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

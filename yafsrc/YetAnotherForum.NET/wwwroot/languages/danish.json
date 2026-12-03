@@ -11139,6 +11139,14 @@
             "#text": "Slet denne kladde?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Slet dette planlagte emne?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Udgiv dette emne nu?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Skriv videre"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Kladden blev slettet."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Rediger"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Tilbage til siden for nyt emne (som forummets kladde): ret emnet og vælg tidspunktet igen"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(intet emne)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Udgives"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Emnet kunne ikke udgives: du kan ikke længere skrive i forummet."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Udgiv nu"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Svar på"
           },
           {
             "@tag": "SAVED",
             "#text": "Gemt"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Det planlagte emne blev slettet."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Planlagte emner"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Nogle emner er vigtigere end andre:</p>\r\n<ul>\r\n<li><strong>Fastgjorte emner</strong> bliver øverst i emnelisten i deres forum, f.eks. forummets regler eller ofte stillede spørgsmål.</li>\r\n<li><strong>Meddelelser</strong> er vigtig information, de vises også øverst i emnelisten og er markeret med et mærke.</li>\r\n</ul>\r\n<p>Hvem der må oprette dem, fastlægger administratoren (som regel moderatorerne og administratorerne). De vælger det med <strong>[[POSTMESSAGE.PRIORITY]]</strong>, når de skriver eller redigerer emnet. Du kan svare på fastgjorte emner og meddelelser som på ethvert andet emne, medmindre emnet er låst.</p>\r\n<h3 class=\"h6 mt-3\">Meddelelser for hele forummet</h3>\r\n<p>Administratoren kan også vise en meddelelse på hver side i forummet, f.eks. om planlagt vedligeholdelse. Du kan lukke den med knappen til højre for den.</p>"
+            "#text": "<p>Nogle emner er vigtigere end andre:</p>\r\n<ul>\r\n<li><strong>Fastgjorte emner</strong> bliver øverst i emnelisten i deres forum, f.eks. forummets regler eller ofte stillede spørgsmål.</li>\r\n<li><strong>Meddelelser</strong> er vigtig information, de vises også øverst i emnelisten og er markeret med et mærke.</li>\r\n</ul>\r\n<p>Hvem der må oprette dem, fastlægger administratoren (som regel moderatorerne og administratorerne). De vælger det med <strong>[[POSTMESSAGE.PRIORITY]]</strong>, når de skriver eller redigerer emnet. Du kan svare på fastgjorte emner og meddelelser som på ethvert andet emne, medmindre emnet er låst.</p><p>Med <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> bliver emnet et normalt emne igen på det tidspunkt. Med <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (i indstillingerne for et nyt emne) skriver de emnet nu, og det udgives på det valgte tidspunkt; indtil da står det i <strong>[[TOOLBAR.MYDRAFTS]]</strong>, hvor det kan udgives med det samme, redigeres eller slettes.</p>\r\n<h3 class=\"h6 mt-3\">Meddelelser for hele forummet</h3>\r\n<p>Administratoren kan også vise en meddelelse på hver side i forummet, f.eks. om planlagt vedligeholdelse. Du kan lukke den med knappen til højre for den.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Prioritet:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Fastgjort indtil"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Valgfrit (i din tidszone): derefter er emnet et normalt emne igen."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Skriv et svar"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Indlæg:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Udgiv senere"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Valgfrit (i din tidszone): emnet udgives på dette tidspunkt, indtil da står det i Mine kladder."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Tidspunktet for udgivelse skal ligge i fremtiden."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Emnet udgives {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

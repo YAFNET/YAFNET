@@ -60,6 +60,14 @@ public class PostTopicModel : ForumPage
     public DateTime? DraftRestored { get; set; }
 
     /// <summary>
+    /// Gets a value indicating whether the user can publish the topic later (admins, moderators and users who can
+    /// post sticky topics or announcements).
+    /// </summary>
+    public bool CanSchedule => !this.PageBoardContext.IsGuest && (this.PageBoardContext.IsAdmin
+                                                                   || this.PageBoardContext.ForumModeratorAccess
+                                                                   || this.PageBoardContext.ForumPriorityAccess);
+
+    /// <summary>
     ///   The Spam Approved Indicator
     /// </summary>
     private bool spamApproved = true;
@@ -339,6 +347,16 @@ public class PostTopicModel : ForumPage
 
         message.Topic = topic;
 
+        // the end of the priority (sticky or announcement)
+        var priorityEnd = this.GetPriorityEnd(topic.Priority);
+
+        if (priorityEnd.HasValue)
+        {
+            await this.GetRepository<Topic>().UpdateOnlyAsync(
+                () => new Topic { PriorityEnd = priorityEnd },
+                t => t.ID == topic.ID);
+        }
+
         // the topic is posted, its draft is not needed any more
         if (!this.PageBoardContext.IsGuest)
         {
@@ -360,6 +378,12 @@ public class PostTopicModel : ForumPage
         if (!this.IsPostReplyVerified())
         {
             return this.Page();
+        }
+
+        // a topic that is published later (the time between two posts does not apply)
+        if (this.CanSchedule && this.Input.PublishAt.HasValue)
+        {
+            return await this.ScheduleAsync();
         }
 
         if (this.IsPostReplyDelay())
@@ -565,5 +589,72 @@ public class PostTopicModel : ForumPage
         var moderatedPostCount = forumInfo.ModeratedPostCount;
 
         return !(this.PageBoardContext.PageUser.NumPosts >= moderatedPostCount);
+    }
+
+    /// <summary>
+    /// Gets the end of the priority the user entered (UTC), only for a sticky topic or an announcement.
+    /// </summary>
+    /// <param name="priority">The priority of the topic.</param>
+    /// <returns>The end of the priority, null: it stays.</returns>
+    private DateTime? GetPriorityEnd(short priority)
+    {
+        if (priority == 0 || !this.PageBoardContext.ForumPriorityAccess || !this.Input.PriorityEnd.HasValue)
+        {
+            return null;
+        }
+
+        return DateTimeHelper.UserTimeToUtc(this.Input.PriorityEnd.Value, this.PageBoardContext.PageUser.TimeZoneInfo);
+    }
+
+    /// <summary>
+    /// Saves the topic as a scheduled topic: the scheduled topics task publishes it at the time in the name of the
+    /// user (the draft is deleted, the topic is listed in My Drafts until then).
+    /// </summary>
+    /// <returns>My Drafts.</returns>
+    private async Task<IActionResult> ScheduleAsync()
+    {
+        var publishAt = DateTimeHelper.UserTimeToUtc(this.Input.PublishAt!.Value, this.PageBoardContext.PageUser.TimeZoneInfo);
+
+        if (publishAt <= DateTime.UtcNow.AddMinutes(1))
+        {
+            return this.PageBoardContext.Notify(this.GetText("POSTTOPIC", "PUBLISH_AT_PAST"), MessageTypes.warning);
+        }
+
+        var priority = this.PageBoardContext.ForumPriorityAccess ? (short)Math.Clamp(this.Input.Priority, 0, 2) : (short)0;
+
+        var subject = HtmlTagHelper.StripHtml(this.Input.TopicSubject).Trim();
+        var tags = this.Input.TagsValue;
+
+        await this.GetRepository<ScheduledTopic>().InsertAsync(
+            new ScheduledTopic
+            {
+                UserID = this.PageBoardContext.PageUserID,
+                ForumID = this.PageBoardContext.PageForumID,
+                Subject = subject.Length > 100 ? subject[..100] : subject,
+                Description = HtmlTagHelper.StripHtml(this.Input.TopicDescription).Truncate(255),
+                Styles = this.PageBoardContext.BoardSettings.UseStyledTopicTitles
+                         && (this.PageBoardContext.ForumModeratorAccess || this.PageBoardContext.IsAdmin)
+                             ? HtmlTagHelper.StripHtml(this.Input.TopicStyles).Truncate(255)
+                             : null,
+                MessageText = HtmlTagHelper.StripHtml(BBCodeHelper.EncodeCodeBlocks(this.Input.Editor)),
+                Priority = priority,
+                PriorityEnd = this.GetPriorityEnd(priority),
+                Tags = tags.IsSet() && tags.Length <= 255 ? tags : null,
+                Persistent = (this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess) && this.Input.Persistent,
+                Watch = this.Input.TopicWatch,
+                IP = this.HttpContext.GetUserRealIPAddress(),
+                PublishAt = publishAt,
+                Created = DateTime.UtcNow
+            });
+
+        await this.GetRepository<Draft>().DeleteTopicDraftAsync(
+            this.PageBoardContext.PageUserID,
+            this.PageBoardContext.PageForumID);
+
+        this.PageBoardContext.SessionNotify(
+            this.GetTextFormatted("SCHEDULED", this.Get<IDateTimeService>().FormatDateTime(publishAt)),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.MyDrafts);
     }
 }

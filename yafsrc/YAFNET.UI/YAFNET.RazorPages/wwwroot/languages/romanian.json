@@ -11139,6 +11139,14 @@
             "#text": "Ștergeți această ciornă?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Ștergeți acest subiect programat?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Publicați acest subiect acum?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Continuați să scrieți"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Ciorna a fost ștearsă."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Editare"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Înapoi la pagina de subiect nou (ca ciornă a forumului): modificați subiectul și alegeți din nou ora"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(fără subiect)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Va fi publicat pe"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Subiectul nu a putut fi publicat: nu mai puteți scrie în forum."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Publicați acum"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Răspuns la"
           },
           {
             "@tag": "SAVED",
             "#text": "Salvată"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Subiectul programat a fost șters."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Subiecte programate"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Unele subiecte sunt mai importante decât altele:</p>\r\n<ul>\r\n<li><strong>Subiectele fixate</strong> rămân în partea de sus a listei de subiecte a forumului lor, de ex. regulile sau întrebările frecvente ale forumului.</li>\r\n<li><strong>Anunțurile</strong> sunt informații importante, sunt afișate tot în partea de sus a listei de subiecte, marcate cu o insignă.</li>\r\n</ul>\r\n<p>Cine le poate crea stabilește administratorul (de obicei moderatorii și administratorii). Aceștia aleg acest lucru cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când scriu sau editează subiectul. Puteți răspunde la subiectele fixate și la anunțuri ca la orice alt subiect, cu excepția cazului în care subiectul este blocat.</p>\r\n<h3 class=\"h6 mt-3\">Anunțuri ale forumului</h3>\r\n<p>Administratorul poate afișa și un anunț pe fiecare pagină a forumului, de ex. pentru o lucrare de mentenanță planificată. Îl puteți închide cu butonul din dreapta lui.</p>"
+            "#text": "<p>Unele subiecte sunt mai importante decât altele:</p>\r\n<ul>\r\n<li><strong>Subiectele fixate</strong> rămân în partea de sus a listei de subiecte a forumului lor, de ex. regulile sau întrebările frecvente ale forumului.</li>\r\n<li><strong>Anunțurile</strong> sunt informații importante, sunt afișate tot în partea de sus a listei de subiecte, marcate cu o insignă.</li>\r\n</ul>\r\n<p>Cine le poate crea stabilește administratorul (de obicei moderatorii și administratorii). Aceștia aleg acest lucru cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când scriu sau editează subiectul. Puteți răspunde la subiectele fixate și la anunțuri ca la orice alt subiect, cu excepția cazului în care subiectul este blocat.</p><p>Cu <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> subiectul devine din nou un subiect normal la acea oră. Cu <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (în opțiunile unui subiect nou) scriu subiectul acum și acesta este publicat la ora aleasă; până atunci apare în <strong>[[TOOLBAR.MYDRAFTS]]</strong>, unde poate fi publicat imediat, editat sau șters.</p>\r\n<h3 class=\"h6 mt-3\">Anunțuri ale forumului</h3>\r\n<p>Administratorul poate afișa și un anunț pe fiecare pagină a forumului, de ex. pentru o lucrare de mentenanță planificată. Îl puteți închide cu butonul din dreapta lui.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Prioritate:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Fixat până la"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Opțional (în fusul dvs. orar): apoi subiectul devine din nou un subiect normal."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Publicați un răspuns"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Mesaj:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Publicare mai târziu"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Opțional (în fusul dvs. orar): subiectul este publicat la această oră, până atunci apare în Ciornele mele."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Ora publicării trebuie să fie în viitor."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Subiectul va fi publicat pe {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

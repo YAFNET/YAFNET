@@ -198,7 +198,7 @@ public class TopicMessageTests
     [Description("Guests don't earn points and keep the name they entered")]
     public async Task Guest_Post_Test()
     {
-        var guest = this.db.AddUser("Guest");
+        var guest = this.db.AddUser("Guest", u => u.Flags = (int)(UserFlags.Flags.IsGuest | UserFlags.Flags.IsApproved));
         var startPoints = (await this.Users.GetByIdAsync(guest)).Points;
         this.LoginAs(guest);
         this.board.User.IsGuest = true;

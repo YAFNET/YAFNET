@@ -11139,6 +11139,14 @@
                     "#text": "Delete this draft?"
                 },
                 {
+                    "@tag": "CONFIRM_DELETE_SCHEDULED",
+                    "#text": "Delete this scheduled topic?"
+                },
+                {
+                    "@tag": "CONFIRM_PUBLISH",
+                    "#text": "Publish this topic now?"
+                },
+                {
                     "@tag": "CONTINUE",
                     "#text": "Continue writing"
                 },
@@ -11149,6 +11157,14 @@
                 {
                     "@tag": "DELETED",
                     "#text": "The draft was deleted."
+                },
+                {
+                    "@tag": "EDIT_SCHEDULED",
+                    "#text": "Edit"
+                },
+                {
+                    "@tag": "EDIT_SCHEDULED_TITLE",
+                    "#text": "Back to the new topic page (as the draft of the forum): change the topic and choose the time again"
                 },
                 {
                     "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
                     "#text": "(no subject)"
                 },
                 {
+                    "@tag": "PUBLISHED_ON",
+                    "#text": "Will be published on"
+                },
+                {
+                    "@tag": "PUBLISH_FAILED",
+                    "#text": "The topic could not be published: you can no longer post in the forum."
+                },
+                {
+                    "@tag": "PUBLISH_NOW",
+                    "#text": "Publish now"
+                },
+                {
                     "@tag": "REPLY_TO",
                     "#text": "Reply to"
                 },
                 {
                     "@tag": "SAVED",
                     "#text": "Saved"
+                },
+                {
+                    "@tag": "SCHEDULED_DELETED",
+                    "#text": "The scheduled topic was deleted."
+                },
+                {
+                    "@tag": "SCHEDULED_TOPICS",
+                    "#text": "Scheduled Topics"
                 },
                 {
                     "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
                 },
                 {
                     "@tag": "ANOUNCECONTENT",
-                    "#text": "<p>Some topics are more important than others:</p>\r\n<ul>\r\n<li><strong>Sticky topics</strong> stay at the top of the topic list of their forum, e.g. the rules or frequently asked questions of the forum.</li>\r\n<li><strong>Announcements</strong> are important information, they are shown at the top of the topic list too, marked with a badge.</li>\r\n</ul>\r\n<p>Who can create them is set by the administrator (usually the moderators and administrators). They choose it with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when they write or edit the topic. You can reply to sticky topics and announcements like to any other topic, unless the topic is locked.</p>\r\n<h3 class=\"h6 mt-3\">Board announcements</h3>\r\n<p>The administrator can also show an announcement on every page of the forum, e.g. for a planned maintenance. You can close it with the button on its right.</p>"
+                    "#text": "<p>Some topics are more important than others:</p>\r\n<ul>\r\n<li><strong>Sticky topics</strong> stay at the top of the topic list of their forum, e.g. the rules or frequently asked questions of the forum.</li>\r\n<li><strong>Announcements</strong> are important information, they are shown at the top of the topic list too, marked with a badge.</li>\r\n</ul>\r\n<p>Who can create them is set by the administrator (usually the moderators and administrators). They choose it with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when they write or edit the topic. You can reply to sticky topics and announcements like to any other topic, unless the topic is locked.</p><p>With <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> the topic becomes a normal topic again at that time. With <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (in the options of a new topic) they write the topic now and it is published at the chosen time; until then it is listed in <strong>[[TOOLBAR.MYDRAFTS]]</strong>, where it can be published at once, edited or deleted.</p>\r\n<h3 class=\"h6 mt-3\">Board announcements</h3>\r\n<p>The administrator can also show an announcement on every page of the forum, e.g. for a planned maintenance. You can close it with the button on its right.</p>"
                 },
                 {
                     "@tag": "ANOUNCETITLE",
@@ -14212,6 +14248,14 @@
                     "#text": "Priority:"
                 },
                 {
+                    "@tag": "PRIORITY_END",
+                    "#text": "Pinned until"
+                },
+                {
+                    "@tag": "PRIORITY_END_HELP",
+                    "#text": "Optional (in your time zone): then the topic is a normal topic again."
+                },
+                {
                     "@tag": "REPLY",
                     "#text": "Post a reply"
                 },
@@ -14660,6 +14704,22 @@
                 {
                     "@tag": "MESSAGE",
                     "#text": "Message:"
+                },
+                {
+                    "@tag": "PUBLISH_AT",
+                    "#text": "Publish later"
+                },
+                {
+                    "@tag": "PUBLISH_AT_HELP",
+                    "#text": "Optional (in your time zone): the topic is published at this time, until then it is listed in My Drafts."
+                },
+                {
+                    "@tag": "PUBLISH_AT_PAST",
+                    "#text": "The time of publishing must be in the future."
+                },
+                {
+                    "@tag": "SCHEDULED",
+                    "#text": "The topic will be published on {0}."
                 },
                 {
                     "@tag": "TAGS",

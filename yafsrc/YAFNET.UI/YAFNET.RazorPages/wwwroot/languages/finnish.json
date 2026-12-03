@@ -11139,6 +11139,14 @@
             "#text": "Poistetaanko tämä luonnos?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Poistetaanko tämä ajastettu aihe?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Julkaistaanko tämä aihe nyt?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Jatka kirjoittamista"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Luonnos poistettiin."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Muokkaa"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Takaisin uuden aiheen sivulle (alueen luonnoksena): muokkaa aihetta ja valitse aika uudelleen"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(ei aihetta)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Julkaistaan"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Aihetta ei voitu julkaista: et voi enää kirjoittaa alueelle."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Julkaise nyt"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Vastaus aiheeseen"
           },
           {
             "@tag": "SAVED",
             "#text": "Tallennettu"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Ajastettu aihe poistettiin."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Ajastetut aiheet"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Jotkin aiheet ovat muita tärkeämpiä:</p>\r\n<ul>\r\n<li><strong>Kiinnitetyt aiheet</strong> pysyvät alueensa aiheluettelon kärjessä, esim. alueen säännöt tai usein kysytyt kysymykset.</li>\r\n<li><strong>Tiedotteet</strong> ovat tärkeää tietoa, ja nekin näytetään aiheluettelon kärjessä merkillä varustettuina.</li>\r\n</ul>\r\n<p>Ylläpitäjä määrää, kuka voi luoda niitä (yleensä moderaattorit ja ylläpitäjät). He valitsevat sen kohdasta <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun he kirjoittavat tai muokkaavat aihetta. Kiinnitettyihin aiheisiin ja tiedotteisiin voi vastata kuten mihin tahansa muuhun aiheeseen, ellei aihe ole lukittu.</p>\r\n<h3 class=\"h6 mt-3\">Foorumin tiedotteet</h3>\r\n<p>Ylläpitäjä voi myös näyttää tiedotteen foorumin jokaisella sivulla, esim. suunnitellusta huoltokatkosta. Voit sulkea sen sen oikealla puolella olevalla painikkeella.</p>"
+            "#text": "<p>Jotkin aiheet ovat muita tärkeämpiä:</p>\r\n<ul>\r\n<li><strong>Kiinnitetyt aiheet</strong> pysyvät alueensa aiheluettelon kärjessä, esim. alueen säännöt tai usein kysytyt kysymykset.</li>\r\n<li><strong>Tiedotteet</strong> ovat tärkeää tietoa, ja nekin näytetään aiheluettelon kärjessä merkillä varustettuina.</li>\r\n</ul>\r\n<p>Ylläpitäjä määrää, kuka voi luoda niitä (yleensä moderaattorit ja ylläpitäjät). He valitsevat sen kohdasta <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun he kirjoittavat tai muokkaavat aihetta. Kiinnitettyihin aiheisiin ja tiedotteisiin voi vastata kuten mihin tahansa muuhun aiheeseen, ellei aihe ole lukittu.</p><p>Kohdalla <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> aihe muuttuu tuolloin taas tavalliseksi aiheeksi. Kohdalla <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (uuden aiheen asetuksissa) he kirjoittavat aiheen nyt ja se julkaistaan valittuna aikana; siihen asti se on kohdassa <strong>[[TOOLBAR.MYDRAFTS]]</strong>, jossa sen voi julkaista heti, muokata tai poistaa.</p>\r\n<h3 class=\"h6 mt-3\">Foorumin tiedotteet</h3>\r\n<p>Ylläpitäjä voi myös näyttää tiedotteen foorumin jokaisella sivulla, esim. suunnitellusta huoltokatkosta. Voit sulkea sen sen oikealla puolella olevalla painikkeella.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Tärkeys:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Kiinnitetty asti"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Valinnainen (aikavyöhykkeelläsi): sen jälkeen aihe on taas tavallinen aihe."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Vastaa aiheeseen"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Viesti:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Julkaise myöhemmin"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Valinnainen (aikavyöhykkeelläsi): aihe julkaistaan tähän aikaan, siihen asti se on Omissa luonnoksissa."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Julkaisuajan on oltava tulevaisuudessa."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Aihe julkaistaan {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

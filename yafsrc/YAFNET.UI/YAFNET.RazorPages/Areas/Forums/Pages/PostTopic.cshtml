@@ -101,6 +101,11 @@
                             }
                         </select>
                     </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Input.PriorityEnd" class="form-label" localized-page="POSTMESSAGE" localized-tag="PRIORITY_END"></label>
+                        <input asp-for="Input.PriorityEnd" type="datetime-local" class="form-control" aria-describedby="PriorityEndHelp" />
+                        <div class="form-text" id="PriorityEndHelp">@Html.LocalizedText("POSTMESSAGE", "PRIORITY_END_HELP")</div>
+                    </div>
                 }
 
                 @if (Model.PageBoardContext.BoardSettings.UseStyledTopicTitles && (Model.PageBoardContext.ForumModeratorAccess || Model.PageBoardContext.IsAdmin))
@@ -165,6 +170,15 @@
                     <input class="form-check-input" type="checkbox" role="switch" asp-for="Input.TopicWatch">
                     <label class="form-check-label" asp-for="Input.TopicWatch" localized-tag="TOPICWATCH"></label>
                 </div>
+
+                @if (Model.CanSchedule)
+                {
+                    <div class="mt-3 post-publish-at">
+                        <label asp-for="Input.PublishAt" class="form-label" localized-page="POSTTOPIC" localized-tag="PUBLISH_AT"></label>
+                        <input asp-for="Input.PublishAt" type="datetime-local" class="form-control" aria-describedby="PublishAtHelp" />
+                        <div class="form-text" id="PublishAtHelp">@Html.LocalizedText("POSTTOPIC", "PUBLISH_AT_HELP")</div>
+                    </div>
+                }
             </div>
         </div>
     }

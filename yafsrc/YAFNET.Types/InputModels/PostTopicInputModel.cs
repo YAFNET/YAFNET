@@ -83,6 +83,16 @@ public class PostTopicInputModel
     public int Priority { get; set; }
 
     /// <summary>
+    /// Gets or sets the end of the priority (in the time zone of the user, empty: it stays).
+    /// </summary>
+    public DateTime? PriorityEnd { get; set; }
+
+    /// <summary>
+    /// Gets or sets the time the topic is published (in the time zone of the user, empty: now).
+    /// </summary>
+    public DateTime? PublishAt { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether [add poll].
     /// </summary>
     /// <value><c>true</c> if [add poll]; otherwise, <c>false</c>.</value>

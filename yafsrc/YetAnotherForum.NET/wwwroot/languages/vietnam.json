@@ -11139,6 +11139,14 @@
             "#text": "Xóa bản nháp này?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Xóa chủ đề đã lên lịch này?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Đăng chủ đề này ngay bây giờ?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Tiếp tục viết"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Đã xóa bản nháp."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Sửa"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Quay lại trang chủ đề mới (làm bản nháp của diễn đàn): sửa chủ đề và chọn lại thời điểm"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(không có tiêu đề)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Sẽ được đăng vào"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Không thể đăng chủ đề: bạn không còn được viết trong diễn đàn này."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Đăng ngay"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Trả lời"
           },
           {
             "@tag": "SAVED",
             "#text": "Đã lưu"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Đã xóa chủ đề đã lên lịch."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Chủ đề đã lên lịch"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Một số chủ đề quan trọng hơn những chủ đề khác:</p>\r\n<ul>\r\n<li><strong>Chủ đề ghim</strong> luôn nằm ở đầu danh sách chủ đề của diễn đàn, ví dụ nội quy hoặc các câu hỏi thường gặp của diễn đàn.</li>\r\n<li><strong>Chủ đề thông báo</strong> là những thông tin quan trọng, chúng cũng được hiển thị ở đầu danh sách chủ đề và được đánh dấu bằng một huy hiệu.</li>\r\n</ul>\r\n<p>Ai có thể tạo chúng là do quản trị viên quy định (thường là người điều hành và quản trị viên). Họ chọn điều này bằng <strong>[[POSTMESSAGE.PRIORITY]]</strong> khi viết hoặc sửa chủ đề. Bạn có thể trả lời chủ đề ghim và chủ đề thông báo như bất kỳ chủ đề nào khác, trừ khi chủ đề bị khóa.</p>\r\n<h3 class=\"h6 mt-3\">Thông báo của diễn đàn</h3>\r\n<p>Quản trị viên cũng có thể hiển thị một thông báo trên mọi trang của diễn đàn, ví dụ về một đợt bảo trì theo kế hoạch. Bạn có thể đóng nó bằng nút ở bên phải.</p>"
+            "#text": "<p>Một số chủ đề quan trọng hơn những chủ đề khác:</p>\r\n<ul>\r\n<li><strong>Chủ đề ghim</strong> luôn nằm ở đầu danh sách chủ đề của diễn đàn, ví dụ nội quy hoặc các câu hỏi thường gặp của diễn đàn.</li>\r\n<li><strong>Chủ đề thông báo</strong> là những thông tin quan trọng, chúng cũng được hiển thị ở đầu danh sách chủ đề và được đánh dấu bằng một huy hiệu.</li>\r\n</ul>\r\n<p>Ai có thể tạo chúng là do quản trị viên quy định (thường là người điều hành và quản trị viên). Họ chọn điều này bằng <strong>[[POSTMESSAGE.PRIORITY]]</strong> khi viết hoặc sửa chủ đề. Bạn có thể trả lời chủ đề ghim và chủ đề thông báo như bất kỳ chủ đề nào khác, trừ khi chủ đề bị khóa.</p><p>Với <strong>[[POSTMESSAGE.PRIORITY_END]]</strong>, chủ đề trở lại là chủ đề thường vào thời điểm đó. Với <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (trong tùy chọn của chủ đề mới), họ viết chủ đề ngay bây giờ và chủ đề được đăng vào thời điểm đã chọn; trước đó nó nằm trong <strong>[[TOOLBAR.MYDRAFTS]]</strong>, nơi có thể đăng ngay, sửa hoặc xóa.</p>\r\n<h3 class=\"h6 mt-3\">Thông báo của diễn đàn</h3>\r\n<p>Quản trị viên cũng có thể hiển thị một thông báo trên mọi trang của diễn đàn, ví dụ về một đợt bảo trì theo kế hoạch. Bạn có thể đóng nó bằng nút ở bên phải.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Mức ưu tiên:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Ghim đến"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Tùy chọn (theo múi giờ của bạn): sau đó chủ đề trở lại là chủ đề thường."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Trả lời"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Nội dung:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Đăng sau"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Tùy chọn (theo múi giờ của bạn): chủ đề được đăng vào thời điểm này, trước đó nó nằm trong Bản nháp của tôi."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Thời điểm đăng phải ở tương lai."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Chủ đề sẽ được đăng vào {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

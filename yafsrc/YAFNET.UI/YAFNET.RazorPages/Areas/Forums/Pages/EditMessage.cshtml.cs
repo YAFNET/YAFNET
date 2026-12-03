@@ -301,6 +301,20 @@ public class EditMessageModel : ForumPage
             this.PageBoardContext.PageUserID,
             isPossibleSpamMessage);
 
+        // the end of the priority (sticky or announcement), with the priority field
+        if (this.PageBoardContext.ForumPriorityAccess)
+        {
+            DateTime? priorityEnd = this.Input.Priority > 0 && this.Input.PriorityEnd.HasValue
+                                        ? DateTimeHelper.UserTimeToUtc(
+                                            this.Input.PriorityEnd.Value,
+                                            this.PageBoardContext.PageUser.TimeZoneInfo)
+                                        : null;
+
+            await this.GetRepository<Topic>().UpdateOnlyAsync(
+                () => new Topic { PriorityEnd = priorityEnd },
+                t => t.ID == this.PageBoardContext.PageTopicID);
+        }
+
         // Update Topic Tags, only when the tags are shown in the form (topic starter or moderator),
         // otherwise editing a reply would remove the tags of the topic
         if (this.PageBoardContext.PageTopic.UserID == this.PageBoardContext.PageMessage.UserID
@@ -477,6 +491,14 @@ public class EditMessageModel : ForumPage
         this.Input.TopicStyles = this.PageBoardContext.PageTopic.Styles;
 
         this.Input.Priority = this.PageBoardContext.PageTopic.Priority;
+
+        // the end of the priority in the time zone of the user (minutes, the field has no seconds)
+        if (this.PageBoardContext.PageTopic.PriorityEnd is { } priorityEnd)
+        {
+            var userTime = this.Get<IDateTimeService>().GetUserDateTime(priorityEnd, this.PageBoardContext.PageUser.TimeZoneInfo);
+
+            this.Input.PriorityEnd = userTime.AddSeconds(-userTime.Second).AddMilliseconds(-userTime.Millisecond);
+        }
 
         this.Input.ReasonEditor = HttpUtility.HtmlDecode(this.PageBoardContext.PageMessage.EditReason);
         this.Input.Persistent = this.PageBoardContext.PageMessage.MessageFlags.IsPersistent;

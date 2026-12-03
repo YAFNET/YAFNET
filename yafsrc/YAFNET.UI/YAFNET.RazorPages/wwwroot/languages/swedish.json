@@ -11139,6 +11139,14 @@
             "#text": "Ta bort det här utkastet?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Ta bort det här schemalagda ämnet?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Publicera det här ämnet nu?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Fortsätt skriva"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Utkastet togs bort."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Redigera"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Tillbaka till sidan för nytt ämne (som forumets utkast): ändra ämnet och välj tiden igen"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(ingen rubrik)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Publiceras"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Ämnet kunde inte publiceras: du kan inte längre skriva i forumet."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Publicera nu"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Svar på"
           },
           {
             "@tag": "SAVED",
             "#text": "Sparat"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Det schemalagda ämnet togs bort."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Schemalagda ämnen"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Vissa ämnen är viktigare än andra:</p>\r\n<ul>\r\n<li><strong>Klistrade ämnen</strong> ligger kvar överst i ämneslistan i sitt forum, t.ex. forumets regler eller vanliga frågor.</li>\r\n<li><strong>Tillkännagivanden</strong> är viktig information, de visas också överst i ämneslistan och är märkta med en etikett.</li>\r\n</ul>\r\n<p>Vem som får skapa dem bestäms av administratören (oftast moderatorerna och administratörerna). De väljer det under <strong>[[POSTMESSAGE.PRIORITY]]</strong> när de skriver eller redigerar ämnet. Du kan svara på klistrade ämnen och tillkännagivanden precis som på alla andra ämnen, om inte ämnet är låst.</p>\r\n<h3 class=\"h6 mt-3\">Forumtillkännagivanden</h3>\r\n<p>Administratören kan även visa ett tillkännagivande på varje sida i forumet, t.ex. om ett planerat underhåll. Du kan stänga det med knappen till höger om det.</p>"
+            "#text": "<p>Vissa ämnen är viktigare än andra:</p>\r\n<ul>\r\n<li><strong>Klistrade ämnen</strong> ligger kvar överst i ämneslistan i sitt forum, t.ex. forumets regler eller vanliga frågor.</li>\r\n<li><strong>Tillkännagivanden</strong> är viktig information, de visas också överst i ämneslistan och är märkta med en etikett.</li>\r\n</ul>\r\n<p>Vem som får skapa dem bestäms av administratören (oftast moderatorerna och administratörerna). De väljer det under <strong>[[POSTMESSAGE.PRIORITY]]</strong> när de skriver eller redigerar ämnet. Du kan svara på klistrade ämnen och tillkännagivanden precis som på alla andra ämnen, om inte ämnet är låst.</p><p>Med <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> blir ämnet ett vanligt ämne igen vid den tiden. Med <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (i alternativen för ett nytt ämne) skriver de ämnet nu och det publiceras vid vald tid; till dess finns det under <strong>[[TOOLBAR.MYDRAFTS]]</strong>, där det kan publiceras direkt, redigeras eller tas bort.</p>\r\n<h3 class=\"h6 mt-3\">Forumtillkännagivanden</h3>\r\n<p>Administratören kan även visa ett tillkännagivande på varje sida i forumet, t.ex. om ett planerat underhåll. Du kan stänga det med knappen till höger om det.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Prioritet:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Fäst till"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Valfritt (i din tidszon): därefter är ämnet ett vanligt ämne igen."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Skriv ett svar"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Inlägg:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Publicera senare"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Valfritt (i din tidszon): ämnet publiceras vid denna tid, till dess finns det under Mina utkast."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Tiden för publicering måste ligga i framtiden."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Ämnet publiceras {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

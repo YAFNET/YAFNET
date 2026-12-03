@@ -11139,6 +11139,14 @@
             "#text": "Eliminare questa bozza?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Eliminare questa discussione programmata?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Pubblicare questa discussione adesso?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Continua a scrivere"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "La bozza è stata eliminata."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Modifica"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Torna alla pagina della nuova discussione (come bozza del forum): modifica la discussione e scegli di nuovo l’ora"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(senza oggetto)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Verrà pubblicata il"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Non è stato possibile pubblicare la discussione: non puoi più scrivere nel forum."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Pubblica ora"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Risposta a"
           },
           {
             "@tag": "SAVED",
             "#text": "Salvata"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "La discussione programmata è stata eliminata."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Discussioni programmate"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Alcune discussioni sono più importanti di altre:</p>\r\n<ul>\r\n<li><strong>Le discussioni in evidenza</strong> restano in cima all’elenco delle discussioni del loro forum, ad es. le regole o le domande frequenti del forum.</li>\r\n<li><strong>Gli annunci</strong> sono informazioni importanti, anche loro sono mostrati in cima all’elenco delle discussioni, contrassegnati da un badge.</li>\r\n</ul>\r\n<p>Chi può crearli è stabilito dall’amministratore (di solito i moderatori e gli amministratori). Lo scelgono con <strong>[[POSTMESSAGE.PRIORITY]]</strong> quando scrivono o modificano la discussione. Puoi rispondere alle discussioni in evidenza e agli annunci come a qualsiasi altra discussione, a meno che la discussione non sia chiusa.</p>\r\n<h3 class=\"h6 mt-3\">Annunci del forum</h3>\r\n<p>L’amministratore può anche mostrare un annuncio su ogni pagina del forum, ad es. per una manutenzione programmata. Puoi chiuderlo con il pulsante alla sua destra.</p>"
+            "#text": "<p>Alcune discussioni sono più importanti di altre:</p>\r\n<ul>\r\n<li><strong>Le discussioni in evidenza</strong> restano in cima all’elenco delle discussioni del loro forum, ad es. le regole o le domande frequenti del forum.</li>\r\n<li><strong>Gli annunci</strong> sono informazioni importanti, anche loro sono mostrati in cima all’elenco delle discussioni, contrassegnati da un badge.</li>\r\n</ul>\r\n<p>Chi può crearli è stabilito dall’amministratore (di solito i moderatori e gli amministratori). Lo scelgono con <strong>[[POSTMESSAGE.PRIORITY]]</strong> quando scrivono o modificano la discussione. Puoi rispondere alle discussioni in evidenza e agli annunci come a qualsiasi altra discussione, a meno che la discussione non sia chiusa.</p><p>Con <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> la discussione torna normale a quell’ora. Con <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (nelle opzioni di una nuova discussione) scrivono la discussione ora e viene pubblicata all’ora scelta; fino ad allora è in <strong>[[TOOLBAR.MYDRAFTS]]</strong>, dove può essere pubblicata subito, modificata o eliminata.</p>\r\n<h3 class=\"h6 mt-3\">Annunci del forum</h3>\r\n<p>L’amministratore può anche mostrare un annuncio su ogni pagina del forum, ad es. per una manutenzione programmata. Puoi chiuderlo con il pulsante alla sua destra.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Priorità:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "In evidenza fino al"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Facoltativo (nel tuo fuso orario): poi la discussione torna a essere normale."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Pubblica una risposta"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Messaggio:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Pubblica più tardi"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Facoltativo (nel tuo fuso orario): la discussione viene pubblicata a quest’ora, fino ad allora è in Le mie bozze."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "L’ora di pubblicazione deve essere nel futuro."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "La discussione verrà pubblicata il {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

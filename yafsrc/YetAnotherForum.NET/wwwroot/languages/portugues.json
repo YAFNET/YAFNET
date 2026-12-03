@@ -11139,6 +11139,14 @@
             "#text": "Eliminar este rascunho?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Eliminar este tópico agendado?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Publicar este tópico agora?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Continuar a escrever"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "O rascunho foi eliminado."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Editar"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Voltar à página de novo tópico (como rascunho do fórum): altere o tópico e escolha de novo a hora"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(sem assunto)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Será publicado em"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Não foi possível publicar o tópico: já não pode publicar no fórum."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Publicar agora"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Resposta a"
           },
           {
             "@tag": "SAVED",
             "#text": "Guardado"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "O tópico agendado foi eliminado."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Tópicos agendados"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Alguns tópicos são mais importantes do que outros:</p>\r\n<ul>\r\n<li><strong>Tópicos fixos</strong> ficam no topo da lista de tópicos do seu fórum, por exemplo as regras ou as perguntas frequentes do fórum.</li>\r\n<li><strong>Anúncios</strong> são informações importantes, também são mostrados no topo da lista de tópicos, assinalados com um distintivo.</li>\r\n</ul>\r\n<p>Quem os pode criar é definido pelo administrador (normalmente os moderadores e administradores). Escolhem-no com <strong>[[POSTMESSAGE.PRIORITY]]</strong> ao escrever ou editar o tópico. Pode responder a tópicos fixos e anúncios como a qualquer outro tópico, a não ser que o tópico esteja bloqueado.</p>\r\n<h3 class=\"h6 mt-3\">Anúncios do fórum</h3>\r\n<p>O administrador também pode mostrar um anúncio em todas as páginas do fórum, por exemplo para uma manutenção planeada. Pode fechá-lo com o botão à direita.</p>"
+            "#text": "<p>Alguns tópicos são mais importantes do que outros:</p>\r\n<ul>\r\n<li><strong>Tópicos fixos</strong> ficam no topo da lista de tópicos do seu fórum, por exemplo as regras ou as perguntas frequentes do fórum.</li>\r\n<li><strong>Anúncios</strong> são informações importantes, também são mostrados no topo da lista de tópicos, assinalados com um distintivo.</li>\r\n</ul>\r\n<p>Quem os pode criar é definido pelo administrador (normalmente os moderadores e administradores). Escolhem-no com <strong>[[POSTMESSAGE.PRIORITY]]</strong> ao escrever ou editar o tópico. Pode responder a tópicos fixos e anúncios como a qualquer outro tópico, a não ser que o tópico esteja bloqueado.</p><p>Com <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> o tópico volta a ser um tópico normal a essa hora. Com <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (nas opções de um novo tópico) escrevem o tópico agora e ele é publicado à hora escolhida; até lá aparece em <strong>[[TOOLBAR.MYDRAFTS]]</strong>, onde pode ser publicado de imediato, editado ou eliminado.</p>\r\n<h3 class=\"h6 mt-3\">Anúncios do fórum</h3>\r\n<p>O administrador também pode mostrar um anúncio em todas as páginas do fórum, por exemplo para uma manutenção planeada. Pode fechá-lo com o botão à direita.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Prioridade:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Fixado até"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Opcional (no seu fuso horário): depois o tópico volta a ser um tópico normal."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Publicar uma resposta"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Mensagem:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Publicar mais tarde"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Opcional (no seu fuso horário): o tópico é publicado a esta hora, até lá aparece em Os meus rascunhos."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "A hora de publicação tem de ser no futuro."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "O tópico será publicado em {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

@@ -11139,6 +11139,14 @@
             "#text": "Dit concept verwijderen?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Dit geplande topic verwijderen?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Dit topic nu publiceren?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Verder schrijven"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Het concept is verwijderd."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Bewerken"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Terug naar de pagina voor een nieuw topic (als concept van het forum): pas het topic aan en kies opnieuw het tijdstip"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(geen onderwerp)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Wordt gepubliceerd op"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Het topic kon niet worden gepubliceerd: je kunt niet meer in het forum posten."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Nu publiceren"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Reactie op"
           },
           {
             "@tag": "SAVED",
             "#text": "Opgeslagen"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Het geplande topic is verwijderd."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Geplande topics"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Sommige topics zijn belangrijker dan andere:</p>\r\n<ul>\r\n<li><strong>Vastgezette topics</strong> blijven bovenaan de topiclijst van hun forum staan, bijv. de regels of veelgestelde vragen van het forum.</li>\r\n<li><strong>Mededelingen</strong> zijn belangrijke informatie, ze worden ook bovenaan de topiclijst getoond en met een badge gemarkeerd.</li>\r\n</ul>\r\n<p>Wie ze mag aanmaken, stelt de beheerder in (meestal de moderators en beheerders). Zij kiezen dit met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als ze het topic schrijven of bewerken. Je kunt op vastgezette topics en mededelingen antwoorden zoals op elk ander topic, tenzij het topic gesloten is.</p>\r\n<h3 class=\"h6 mt-3\">Forumbrede mededelingen</h3>\r\n<p>De beheerder kan ook op elke pagina van het forum een mededeling tonen, bijv. voor gepland onderhoud. Je kunt die sluiten met de knop rechts ervan.</p>"
+            "#text": "<p>Sommige topics zijn belangrijker dan andere:</p>\r\n<ul>\r\n<li><strong>Vastgezette topics</strong> blijven bovenaan de topiclijst van hun forum staan, bijv. de regels of veelgestelde vragen van het forum.</li>\r\n<li><strong>Mededelingen</strong> zijn belangrijke informatie, ze worden ook bovenaan de topiclijst getoond en met een badge gemarkeerd.</li>\r\n</ul>\r\n<p>Wie ze mag aanmaken, stelt de beheerder in (meestal de moderators en beheerders). Zij kiezen dit met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als ze het topic schrijven of bewerken. Je kunt op vastgezette topics en mededelingen antwoorden zoals op elk ander topic, tenzij het topic gesloten is.</p><p>Met <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> wordt het topic op dat tijdstip weer een normaal topic. Met <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (in de opties van een nieuw topic) schrijven ze het topic nu en wordt het op het gekozen tijdstip gepubliceerd; tot dan staat het bij <strong>[[TOOLBAR.MYDRAFTS]]</strong>, waar het meteen gepubliceerd, bewerkt of verwijderd kan worden.</p>\r\n<h3 class=\"h6 mt-3\">Forumbrede mededelingen</h3>\r\n<p>De beheerder kan ook op elke pagina van het forum een mededeling tonen, bijv. voor gepland onderhoud. Je kunt die sluiten met de knop rechts ervan.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Prioriteit:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Vastgezet tot"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Optioneel (in je tijdzone): daarna is het topic weer een normaal topic."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Een reactie plaatsen"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Bericht:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Later publiceren"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Optioneel (in je tijdzone): het topic wordt op dit tijdstip gepubliceerd, tot dan staat het bij Mijn concepten."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Het tijdstip van publiceren moet in de toekomst liggen."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Het topic wordt gepubliceerd op {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

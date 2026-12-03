@@ -11139,6 +11139,14 @@
             "#text": "Supprimer ce brouillon ?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Supprimer ce sujet programmé ?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Publier ce sujet maintenant ?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Continuer la rédaction"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Le brouillon a été supprimé."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Modifier"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Retour à la page de nouveau sujet (comme brouillon du forum) : modifiez le sujet et choisissez de nouveau la date"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(sans titre)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Sera publié le"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Le sujet n’a pas pu être publié : vous ne pouvez plus écrire dans ce forum."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Publier maintenant"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Réponse à"
           },
           {
             "@tag": "SAVED",
             "#text": "Enregistré"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Le sujet programmé a été supprimé."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Sujets programmés"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Certains sujets sont plus importants que d’autres :</p>\r\n<ul>\r\n<li><strong>Les sujets épinglés</strong> restent en haut de la liste des sujets de leur forum, p. ex. les règles ou les questions fréquentes du forum.</li>\r\n<li><strong>Les annonces</strong> sont des informations importantes, elles sont aussi affichées en haut de la liste des sujets, marquées d’un badge.</li>\r\n</ul>\r\n<p>Qui peut les créer est défini par l’administrateur (en général les modérateurs et les administrateurs). Ils les choisissent avec <strong>[[POSTMESSAGE.PRIORITY]]</strong> lorsqu’ils écrivent ou modifient le sujet. Vous pouvez répondre aux sujets épinglés et aux annonces comme à n’importe quel autre sujet, sauf si le sujet est verrouillé.</p>\r\n<h3 class=\"h6 mt-3\">Annonces du forum</h3>\r\n<p>L’administrateur peut aussi afficher une annonce sur chaque page du forum, p. ex. pour une maintenance prévue. Vous pouvez la fermer avec le bouton à sa droite.</p>"
+            "#text": "<p>Certains sujets sont plus importants que d’autres :</p>\r\n<ul>\r\n<li><strong>Les sujets épinglés</strong> restent en haut de la liste des sujets de leur forum, p. ex. les règles ou les questions fréquentes du forum.</li>\r\n<li><strong>Les annonces</strong> sont des informations importantes, elles sont aussi affichées en haut de la liste des sujets, marquées d’un badge.</li>\r\n</ul>\r\n<p>Qui peut les créer est défini par l’administrateur (en général les modérateurs et les administrateurs). Ils les choisissent avec <strong>[[POSTMESSAGE.PRIORITY]]</strong> lorsqu’ils écrivent ou modifient le sujet. Vous pouvez répondre aux sujets épinglés et aux annonces comme à n’importe quel autre sujet, sauf si le sujet est verrouillé.</p><p>Avec <strong>[[POSTMESSAGE.PRIORITY_END]]</strong>, le sujet redevient un sujet normal à cette date. Avec <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (dans les options d’un nouveau sujet), ils rédigent le sujet maintenant et il est publié à la date choisie ; d’ici là, il figure dans <strong>[[TOOLBAR.MYDRAFTS]]</strong>, où il peut être publié tout de suite, modifié ou supprimé.</p>\r\n<h3 class=\"h6 mt-3\">Annonces du forum</h3>\r\n<p>L’administrateur peut aussi afficher une annonce sur chaque page du forum, p. ex. pour une maintenance prévue. Vous pouvez la fermer avec le bouton à sa droite.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Priorité&nbsp;:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Épinglé jusqu’au"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Facultatif (dans votre fuseau horaire) : ensuite, le sujet redevient un sujet normal."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Publier une réponse"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Message :"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Publier plus tard"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Facultatif (dans votre fuseau horaire) : le sujet est publié à cette date, d’ici là il figure dans Mes brouillons."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "La date de publication doit être dans le futur."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Le sujet sera publié le {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

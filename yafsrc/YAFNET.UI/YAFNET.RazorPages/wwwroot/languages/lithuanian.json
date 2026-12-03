@@ -11139,6 +11139,14 @@
             "#text": "Ištrinti šį juodraštį?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Ištrinti šią suplanuotą temą?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Paskelbti šią temą dabar?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Tęsti rašymą"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Juodraštis ištrintas."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Redaguoti"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Atgal į naujos temos puslapį (kaip forumo juodraštis): pakeiskite temą ir vėl pasirinkite laiką"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(be temos)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Bus paskelbta"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Temos nepavyko paskelbti: nebegalite rašyti šiame forume."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Paskelbti dabar"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Atsakymas į"
           },
           {
             "@tag": "SAVED",
             "#text": "Išsaugota"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Suplanuota tema ištrinta."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Suplanuotos temos"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Kai kurios temos svarbesnės už kitas:</p>\r\n<ul>\r\n<li><strong>Prisegtos temos</strong> lieka savo forumo temų sąrašo viršuje, pvz., forumo taisyklės arba dažnai užduodami klausimai.</li>\r\n<li><strong>Skelbimai</strong> – tai svarbi informacija, jie taip pat rodomi temų sąrašo viršuje ir pažymėti ženkliuku.</li>\r\n</ul>\r\n<p>Kas gali juos kurti, nustato administratorius (paprastai moderatoriai ir administratoriai). Jie tai pasirenka su <strong>[[POSTMESSAGE.PRIORITY]]</strong> rašydami arba redaguodami temą. Į prisegtas temas ir skelbimus galite atsakyti kaip į bet kurią kitą temą, nebent tema užrakinta.</p>\r\n<h3 class=\"h6 mt-3\">Forumo skelbimai</h3>\r\n<p>Administratorius taip pat gali rodyti skelbimą kiekviename forumo puslapyje, pvz., apie planuojamus priežiūros darbus. Galite jį uždaryti mygtuku dešinėje.</p>"
+            "#text": "<p>Kai kurios temos svarbesnės už kitas:</p>\r\n<ul>\r\n<li><strong>Prisegtos temos</strong> lieka savo forumo temų sąrašo viršuje, pvz., forumo taisyklės arba dažnai užduodami klausimai.</li>\r\n<li><strong>Skelbimai</strong> – tai svarbi informacija, jie taip pat rodomi temų sąrašo viršuje ir pažymėti ženkliuku.</li>\r\n</ul>\r\n<p>Kas gali juos kurti, nustato administratorius (paprastai moderatoriai ir administratoriai). Jie tai pasirenka su <strong>[[POSTMESSAGE.PRIORITY]]</strong> rašydami arba redaguodami temą. Į prisegtas temas ir skelbimus galite atsakyti kaip į bet kurią kitą temą, nebent tema užrakinta.</p><p>Su <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> tema tuo metu vėl tampa įprasta tema. Su <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (naujos temos parinktyse) jie parašo temą dabar ir ji paskelbiama pasirinktu laiku; iki tol ji rodoma skiltyje <strong>[[TOOLBAR.MYDRAFTS]]</strong>, kur ją galima iš karto paskelbti, redaguoti ar ištrinti.</p>\r\n<h3 class=\"h6 mt-3\">Forumo skelbimai</h3>\r\n<p>Administratorius taip pat gali rodyti skelbimą kiekviename forumo puslapyje, pvz., apie planuojamus priežiūros darbus. Galite jį uždaryti mygtuku dešinėje.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Prioritetas:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Prisegta iki"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Neprivaloma (jūsų laiko juostoje): po to tema vėl tampa įprasta tema."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Rašyti atsakymą"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Pranešimas:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Paskelbti vėliau"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Neprivaloma (jūsų laiko juostoje): tema paskelbiama šiuo metu, iki tol ji rodoma Mano juodraščiuose."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Paskelbimo laikas turi būti ateityje."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Tema bus paskelbta {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

@@ -11139,6 +11139,14 @@
             "#text": "删除此草稿？"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "删除这个计划主题吗？"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "现在发布这个主题吗？"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "继续编写"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "草稿已删除。"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "编辑"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "返回新主题页面（作为该论坛的草稿）：修改主题并重新选择时间"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "（无标题）"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "将发布于"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "无法发布该主题：你已不能在该论坛发帖。"
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "立即发布"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "回复："
           },
           {
             "@tag": "SAVED",
             "#text": "保存于"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "计划主题已删除。"
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "计划主题"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>有些主题比其他主题更重要：</p>\r\n<ul>\r\n<li><strong>置顶主题</strong>始终位于所在论坛主题列表的顶部，例如论坛规则或常见问题。</li>\r\n<li><strong>公告</strong>是重要信息，它们同样显示在主题列表的顶部，并带有一个标记。</li>\r\n</ul>\r\n<p>谁可以创建它们由管理员设定（通常是版主和管理员）。他们在撰写或编辑主题时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>进行选择。你可以像回复其他主题一样回复置顶主题和公告，除非该主题已被锁定。</p>\r\n<h3 class=\"h6 mt-3\">论坛公告</h3>\r\n<p>管理员还可以在论坛的每个页面上显示一条公告，例如计划中的维护通知。你可以点击其右侧的按钮将其关闭。</p>"
+            "#text": "<p>有些主题比其他主题更重要：</p>\r\n<ul>\r\n<li><strong>置顶主题</strong>始终位于所在论坛主题列表的顶部，例如论坛规则或常见问题。</li>\r\n<li><strong>公告</strong>是重要信息，它们同样显示在主题列表的顶部，并带有一个标记。</li>\r\n</ul>\r\n<p>谁可以创建它们由管理员设定（通常是版主和管理员）。他们在撰写或编辑主题时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>进行选择。你可以像回复其他主题一样回复置顶主题和公告，除非该主题已被锁定。</p><p>使用 <strong>[[POSTMESSAGE.PRIORITY_END]]</strong>，主题会在该时间恢复为普通主题。使用 <strong>[[POSTTOPIC.PUBLISH_AT]]</strong>（在新主题的选项中），可以现在撰写主题并在所选时间发布；在此之前它列在 <strong>[[TOOLBAR.MYDRAFTS]]</strong> 中，可以在那里立即发布、编辑或删除。</p>\r\n<h3 class=\"h6 mt-3\">论坛公告</h3>\r\n<p>管理员还可以在论坛的每个页面上显示一条公告，例如计划中的维护通知。你可以点击其右侧的按钮将其关闭。</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "优先级:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "置顶截止"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "可选（按你的时区）：之后该主题将恢复为普通主题。"
+          },
+          {
             "@tag": "REPLY",
             "#text": "发表回复"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "内容："
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "稍后发布"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "可选（按你的时区）：主题将在此时间发布，在此之前它会列在“我的草稿”中。"
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "发布时间必须在将来。"
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "该主题将于 {0} 发布。"
           },
           {
             "@tag": "TAG_PLACEHOLDER",

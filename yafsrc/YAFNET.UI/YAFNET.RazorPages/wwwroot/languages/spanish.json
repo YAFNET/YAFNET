@@ -11139,6 +11139,14 @@
             "#text": "¿Eliminar este borrador?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "¿Eliminar este tema programado?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "¿Publicar este tema ahora?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Seguir escribiendo"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Se eliminó el borrador."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Editar"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Volver a la página de nuevo tema (como borrador del foro): cambie el tema y elija de nuevo la hora"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(sin asunto)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Se publicará el"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "No se pudo publicar el tema: ya no puede escribir en el foro."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Publicar ahora"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Respuesta a"
           },
           {
             "@tag": "SAVED",
             "#text": "Guardado"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Se eliminó el tema programado."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Temas programados"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Algunos temas son más importantes que otros:</p>\r\n<ul>\r\n<li><strong>Los temas fijos</strong> permanecen en la parte superior de la lista de temas de su foro, p. ej. las normas o las preguntas frecuentes del foro.</li>\r\n<li><strong>Los anuncios</strong> son información importante, también se muestran en la parte superior de la lista de temas, marcados con una insignia.</li>\r\n</ul>\r\n<p>Quién puede crearlos lo define el administrador (normalmente los moderadores y administradores). Lo eligen con <strong>[[POSTMESSAGE.PRIORITY]]</strong> al escribir o editar el tema. Puede responder a los temas fijos y a los anuncios como a cualquier otro tema, salvo que el tema esté cerrado.</p>\r\n<h3 class=\"h6 mt-3\">Anuncios del foro</h3>\r\n<p>El administrador también puede mostrar un anuncio en todas las páginas del foro, p. ej. por un mantenimiento previsto. Puede cerrarlo con el botón a su derecha.</p>"
+            "#text": "<p>Algunos temas son más importantes que otros:</p>\r\n<ul>\r\n<li><strong>Los temas fijos</strong> permanecen en la parte superior de la lista de temas de su foro, p. ej. las normas o las preguntas frecuentes del foro.</li>\r\n<li><strong>Los anuncios</strong> son información importante, también se muestran en la parte superior de la lista de temas, marcados con una insignia.</li>\r\n</ul>\r\n<p>Quién puede crearlos lo define el administrador (normalmente los moderadores y administradores). Lo eligen con <strong>[[POSTMESSAGE.PRIORITY]]</strong> al escribir o editar el tema. Puede responder a los temas fijos y a los anuncios como a cualquier otro tema, salvo que el tema esté cerrado.</p><p>Con <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> el tema vuelve a ser un tema normal a esa hora. Con <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (en las opciones de un tema nuevo) escriben el tema ahora y se publica a la hora elegida; hasta entonces aparece en <strong>[[TOOLBAR.MYDRAFTS]]</strong>, donde se puede publicar de inmediato, editar o eliminar.</p>\r\n<h3 class=\"h6 mt-3\">Anuncios del foro</h3>\r\n<p>El administrador también puede mostrar un anuncio en todas las páginas del foro, p. ej. por un mantenimiento previsto. Puede cerrarlo con el botón a su derecha.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Prioridad:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Fijado hasta"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Opcional (en su zona horaria): después el tema vuelve a ser un tema normal."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Publicar una respuesta"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Mensaje:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Publicar más tarde"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Opcional (en su zona horaria): el tema se publica a esta hora, hasta entonces aparece en Mis borradores."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "La hora de publicación debe estar en el futuro."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "El tema se publicará el {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

@@ -11139,6 +11139,14 @@
             "#text": "Smazat tento koncept?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Smazat toto naplánované téma?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Publikovat toto téma nyní?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Pokračovat v psaní"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Koncept byl smazán."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Upravit"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Zpět na stránku nového tématu (jako koncept fóra): upravte téma a znovu zvolte čas"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(bez předmětu)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Bude publikováno"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Téma nebylo možné publikovat: ve fóru už nemůžete přispívat."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Publikovat nyní"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Odpověď na"
           },
           {
             "@tag": "SAVED",
             "#text": "Uloženo"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Naplánované téma bylo smazáno."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Naplánovaná témata"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Některá témata jsou důležitější než jiná:</p>\r\n<ul>\r\n<li><strong>Připnutá témata</strong> zůstávají nahoře v seznamu témat svého fóra, např. pravidla nebo často kladené otázky fóra.</li>\r\n<li><strong>Oznámení</strong> jsou důležité informace, také se zobrazují nahoře v seznamu témat a jsou označena odznakem.</li>\r\n</ul>\r\n<p>Kdo je může vytvářet, nastavuje administrátor (obvykle moderátoři a administrátoři). Volí to pomocí <strong>[[POSTMESSAGE.PRIORITY]]</strong>, když téma píší nebo upravují. Na připnutá témata a oznámení můžete odpovídat jako na kterékoli jiné téma, pokud téma není zamčené.</p>\r\n<h3 class=\"h6 mt-3\">Oznámení fóra</h3>\r\n<p>Administrátor může také zobrazit oznámení na každé stránce fóra, např. o plánované údržbě. Zavřít ho můžete tlačítkem vpravo.</p>"
+            "#text": "<p>Některá témata jsou důležitější než jiná:</p>\r\n<ul>\r\n<li><strong>Připnutá témata</strong> zůstávají nahoře v seznamu témat svého fóra, např. pravidla nebo často kladené otázky fóra.</li>\r\n<li><strong>Oznámení</strong> jsou důležité informace, také se zobrazují nahoře v seznamu témat a jsou označena odznakem.</li>\r\n</ul>\r\n<p>Kdo je může vytvářet, nastavuje administrátor (obvykle moderátoři a administrátoři). Volí to pomocí <strong>[[POSTMESSAGE.PRIORITY]]</strong>, když téma píší nebo upravují. Na připnutá témata a oznámení můžete odpovídat jako na kterékoli jiné téma, pokud téma není zamčené.</p><p>Pomocí <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> se téma v daný čas opět stane běžným tématem. Pomocí <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (v možnostech nového tématu) napíšou téma hned a publikuje se ve zvolený čas; do té doby je uvedeno v <strong>[[TOOLBAR.MYDRAFTS]]</strong>, kde ho lze ihned publikovat, upravit nebo smazat.</p>\r\n<h3 class=\"h6 mt-3\">Oznámení fóra</h3>\r\n<p>Administrátor může také zobrazit oznámení na každé stránce fóra, např. o plánované údržbě. Zavřít ho můžete tlačítkem vpravo.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Priorita:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Připnuto do"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Volitelné (ve vašem časovém pásmu): poté je téma opět běžné téma."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Odpovědět"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Příspěvek:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Publikovat později"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Volitelné (ve vašem časovém pásmu): téma se publikuje v tento čas, do té doby je v Mých konceptech."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Čas publikování musí být v budoucnosti."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Téma bude publikováno {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",

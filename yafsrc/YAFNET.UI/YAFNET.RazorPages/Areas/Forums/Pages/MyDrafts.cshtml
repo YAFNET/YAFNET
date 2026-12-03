@@ -1,5 +1,7 @@
 @page "{handler?}"
+@using YAF.Core.Helpers
 @using YAF.Types.Constants
+@using YAF.Types.Interfaces
 @using YAF.Types.Extensions
 @using YAF.Web.HtmlHelpers
 @model MyDraftsModel
@@ -11,6 +13,66 @@
             <span class="badge text-bg-secondary align-middle ms-1" id="DraftCount">@Model.Drafts.Count</span>
         </h2>
     </div>
+
+    @if (Model.Scheduled.Count > 0)
+    {
+        <h3 class="h5 mb-2">@Html.Icon("calendar-day")@Html.LocalizedText("DRAFTS", "SCHEDULED_TOPICS")</h3>
+        <form method="post">
+            <ul class="list-group mb-4 my-drafts-list" id="ScheduledTopics">
+                @foreach (var (scheduled, forum) in Model.Scheduled)
+                {
+                    var excerpt = ExcerptHelper.GetExcerpt(scheduled.MessageText, 200, false);
+
+                    <li class="list-group-item my-draft" id="@($"Scheduled{scheduled.ID}")">
+                        <div class="my-draft-body">
+                            <div class="my-draft-kind">
+                                @Html.Icon("plus", "text-secondary")
+                                @Html.LocalizedText("DRAFTS", "NEW_TOPIC_IN")
+                                <a href="@Html.Raw(Model.Get<ILinkBuilder>().GetForumLink(forum))">@forum.Name</a>
+                            </div>
+                            <span class="my-draft-title">@scheduled.Subject</span>
+                            @if (excerpt.IsSet())
+                            {
+                                <p class="my-draft-excerpt">@excerpt</p>
+                            }
+                            <div class="my-draft-date">
+                                @Html.Icon("calendar-day", "text-secondary")
+                                @Html.LocalizedText("DRAFTS", "PUBLISHED_ON")
+                                @(Model.Get<IDateTimeService>().FormatDateTime(scheduled.PublishAt))
+                            </div>
+                        </div>
+                        <div class="my-draft-actions">
+                            <button asp-page-handler="Publish"
+                                    asp-route-id="@scheduled.ID"
+                                    button-style="Primary"
+                                    button-size="Small"
+                                    Icon="paper-plane"
+                                    text-localized-page="DRAFTS"
+                                    text-localized-tag="PUBLISH_NOW"
+                                    return-confirm-tag="CONFIRM_PUBLISH"></button>
+                            <button asp-page-handler="Edit"
+                                    asp-route-id="@scheduled.ID"
+                                    button-style="OutlineSecondary"
+                                    button-size="Small"
+                                    Icon="edit"
+                                    text-localized-page="DRAFTS"
+                                    text-localized-tag="EDIT_SCHEDULED"
+                                    title-localized-page="DRAFTS"
+                                    title-localized-tag="EDIT_SCHEDULED_TITLE"></button>
+                            <button asp-page-handler="DeleteScheduled"
+                                    asp-route-id="@scheduled.ID"
+                                    button-style="Danger"
+                                    button-size="Small"
+                                    Icon="trash"
+                                    text-localized-page="DRAFTS"
+                                    text-localized-tag="DELETE"
+                                    return-confirm-tag="CONFIRM_DELETE_SCHEDULED"></button>
+                        </div>
+                    </li>
+                }
+            </ul>
+        </form>
+    }
 
     @if (Model.Drafts.Count == 0)
     {

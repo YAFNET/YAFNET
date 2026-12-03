@@ -100,6 +100,11 @@
                             }
                         </select>
                     </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Input.PriorityEnd" class="form-label" localized-page="POSTMESSAGE" localized-tag="PRIORITY_END"></label>
+                        <input asp-for="Input.PriorityEnd" type="datetime-local" class="form-control" aria-describedby="PriorityEndHelp" />
+                        <div class="form-text" id="PriorityEndHelp">@Html.LocalizedText("POSTMESSAGE", "PRIORITY_END_HELP")</div>
+                    </div>
                 }
 
                 @if (Model.PageBoardContext.BoardSettings.UseStyledTopicTitles && (Model.PageBoardContext.ForumModeratorAccess || Model.PageBoardContext.IsAdmin))

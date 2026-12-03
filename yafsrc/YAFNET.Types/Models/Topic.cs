@@ -191,6 +191,12 @@ public class Topic : IEntity, IHaveID
     public DateTime? LinkDate { get; set; }
 
     /// <summary>
+    /// Gets or sets the end of the priority (sticky or announcement): then the topic is a normal topic again
+    /// (null: the priority stays).
+    /// </summary>
+    public DateTime? PriorityEnd { get; set; }
+
+    /// <summary>
     /// Gets or sets the user display name.
     /// </summary>
     [StringLength(255)]

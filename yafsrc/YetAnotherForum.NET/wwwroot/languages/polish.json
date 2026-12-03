@@ -11139,6 +11139,14 @@
             "#text": "Usunąć tę wersję roboczą?"
           },
           {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Usunąć ten zaplanowany temat?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Opublikować ten temat teraz?"
+          },
+          {
             "@tag": "CONTINUE",
             "#text": "Pisz dalej"
           },
@@ -11149,6 +11157,14 @@
           {
             "@tag": "DELETED",
             "#text": "Wersja robocza została usunięta."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Edytuj"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Powrót do strony nowego tematu (jako szkic forum): zmień temat i ponownie wybierz czas"
           },
           {
             "@tag": "NEW_TOPIC_IN",
@@ -11163,12 +11179,32 @@
             "#text": "(bez tytułu)"
           },
           {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Zostanie opublikowany"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Nie udało się opublikować tematu: nie możesz już pisać na tym forum."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Opublikuj teraz"
+          },
+          {
             "@tag": "REPLY_TO",
             "#text": "Odpowiedź w temacie"
           },
           {
             "@tag": "SAVED",
             "#text": "Zapisano"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Zaplanowany temat został usunięty."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Zaplanowane tematy"
           },
           {
             "@tag": "TITLE",
@@ -12235,7 +12271,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Niektóre tematy są ważniejsze od innych:</p>\r\n<ul>\r\n<li><strong>Tematy przyklejone</strong> pozostają na górze listy tematów swojego forum, np. regulamin lub najczęściej zadawane pytania forum.</li>\r\n<li><strong>Ogłoszenia</strong> to ważne informacje, są również pokazywane na górze listy tematów i oznaczone plakietką.</li>\r\n</ul>\r\n<p>Kto może je tworzyć, ustala administrator (zwykle moderatorzy i administratorzy). Wybierają to za pomocą <strong>[[POSTMESSAGE.PRIORITY]]</strong> podczas pisania lub edycji tematu. Na tematy przyklejone i ogłoszenia możesz odpowiadać tak jak na każdy inny temat, chyba że temat jest zamknięty.</p>\r\n<h3 class=\"h6 mt-3\">Ogłoszenia forum</h3>\r\n<p>Administrator może też wyświetlać ogłoszenie na każdej stronie forum, np. o planowanej przerwie technicznej. Możesz je zamknąć przyciskiem po jego prawej stronie.</p>"
+            "#text": "<p>Niektóre tematy są ważniejsze od innych:</p>\r\n<ul>\r\n<li><strong>Tematy przyklejone</strong> pozostają na górze listy tematów swojego forum, np. regulamin lub najczęściej zadawane pytania forum.</li>\r\n<li><strong>Ogłoszenia</strong> to ważne informacje, są również pokazywane na górze listy tematów i oznaczone plakietką.</li>\r\n</ul>\r\n<p>Kto może je tworzyć, ustala administrator (zwykle moderatorzy i administratorzy). Wybierają to za pomocą <strong>[[POSTMESSAGE.PRIORITY]]</strong> podczas pisania lub edycji tematu. Na tematy przyklejone i ogłoszenia możesz odpowiadać tak jak na każdy inny temat, chyba że temat jest zamknięty.</p><p>Dzięki <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> temat o tej porze znów staje się zwykłym tematem. Dzięki <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (w opcjach nowego tematu) piszą temat teraz, a zostanie on opublikowany o wybranej porze; do tego czasu jest w <strong>[[TOOLBAR.MYDRAFTS]]</strong>, gdzie można go od razu opublikować, edytować lub usunąć.</p>\r\n<h3 class=\"h6 mt-3\">Ogłoszenia forum</h3>\r\n<p>Administrator może też wyświetlać ogłoszenie na każdej stronie forum, np. o planowanej przerwie technicznej. Możesz je zamknąć przyciskiem po jego prawej stronie.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -14147,6 +14183,14 @@
             "#text": "Priorytet:"
           },
           {
+            "@tag": "PRIORITY_END",
+            "#text": "Przypięty do"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Opcjonalnie (w Twojej strefie czasowej): potem temat znów jest zwykłym tematem."
+          },
+          {
             "@tag": "REPLY",
             "#text": "Wyślij odpowiedź"
           },
@@ -14595,6 +14639,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Wiadomość:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Opublikuj później"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Opcjonalnie (w Twojej strefie czasowej): temat zostanie opublikowany o tej porze, do tego czasu jest w Moich szkicach."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Czas publikacji musi być w przyszłości."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Temat zostanie opublikowany {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",
