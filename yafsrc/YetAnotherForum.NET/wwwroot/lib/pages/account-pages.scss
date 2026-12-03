@@ -81,6 +81,27 @@
         }
     }
 
+    // "or" between the password and the passkey sign-in
+    .account-divider {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        margin: 1rem 0;
+        font-size: .875rem;
+        color: var(--bs-secondary-color);
+
+        &::before,
+        &::after {
+            content: "";
+            flex: 1 1 auto;
+            border-top: 1px solid var(--bs-border-color);
+        }
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
     // the links to the other account pages
     .account-footer {
         margin-top: 1.5rem;

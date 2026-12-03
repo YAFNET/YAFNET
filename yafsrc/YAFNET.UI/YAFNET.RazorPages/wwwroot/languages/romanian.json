@@ -11716,6 +11716,66 @@
             "#text": "<li>Deschideți aplicația de autentificare și adăugați un cont nou</li><li>Scanați codul QR sau introduceți manual codul de configurare</li><li>Introduceți codul de validare din aplicația de autentificare</li><li>Faceți clic pe <i>Porniți autentificarea cu doi factori</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Cheie de acces"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Chei de acces"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Autentificare fără parolă: cu amprenta, fața sau PIN-ul dispozitivului sau cu o cheie de securitate. Cheia de acces rămâne pe dispozitiv, forumul păstrează doar cheia sa publică."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Adăugați o cheie de acces"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Cheia de acces a fost adăugată. Acum vă puteți autentifica cu ea."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Adăugată:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Cheia de acces nu a putut fi adăugată. Încercați din nou."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Ultima utilizare:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Puteți avea cel mult {0} chei de acces. Eliminați mai întâi una."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Numele noii chei de acces"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "de ex. Telefonul meu"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "niciodată"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Eliminare"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Cheia de acces a fost eliminată."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Acest browser nu acceptă chei de acces."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Setările dumneavoastră au fost salvate."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Faceți clic pe <strong>[[TOOLBAR.LOGIN]]</strong> în antet și introduceți numele de utilizator sau adresa de e-mail și parola.</p>\r\n<p>Dacă bifați <strong>[[LOGIN.AUTO]]</strong>, rămâneți autentificat timp de o lună pe acest computer, chiar și după ce închideți browserul. Nu folosiți această opțiune pe un computer folosit și de alte persoane. Fără ea, sunteți deconectat când închideți browserul. Pentru a vă deconecta, deschideți meniul utilizatorului din dreapta sus și faceți clic pe <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Autentificarea cu doi factori</h3>\r\n<p>Autentificarea cu doi factori vă protejează contul chiar dacă cineva vă cunoaște parola: la autentificare, forumul cere și un cod dintr-o aplicație de autentificare de pe telefonul dumneavoastră.</p>\r\n<ol>\r\n<li>Deschideți <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (meniul utilizatorului, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Faceți clic pe <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Adăugați un cont nou în aplicația de autentificare (de ex. Microsoft Authenticator, Google Authenticator) scanând codul QR sau introducând <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Introduceți codul afișat de aplicație pentru confirmare.</li>\r\n</ol>\r\n<p>De acum înainte, autentificarea cere codul din aplicație după parolă (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). O puteți dezactiva pe aceeași pagină cu <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Siguranța contului</h3>\r\n<ul>\r\n<li>Folosiți o parolă pe care nu o folosiți în altă parte. O puteți schimba cu <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumul nu vă cere niciodată parola prin e-mail sau prin mesaj privat.</li>\r\n<li>Dacă v-ați uitat parola, consultați <a href=\"[[help:recover]]\">Recuperarea parolei pierdute</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">După mai multe parole greșite, contul este blocat pentru câteva minute.</p>"
+            "#text": "<p>Faceți clic pe <strong>[[TOOLBAR.LOGIN]]</strong> în antet și introduceți numele de utilizator sau adresa de e-mail și parola.</p>\r\n<p>Dacă bifați <strong>[[LOGIN.AUTO]]</strong>, rămâneți autentificat timp de o lună pe acest computer, chiar și după ce închideți browserul. Nu folosiți această opțiune pe un computer folosit și de alte persoane. Fără ea, sunteți deconectat când închideți browserul. Pentru a vă deconecta, deschideți meniul utilizatorului din dreapta sus și faceți clic pe <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Autentificarea cu doi factori</h3>\r\n<p>Autentificarea cu doi factori vă protejează contul chiar dacă cineva vă cunoaște parola: la autentificare, forumul cere și un cod dintr-o aplicație de autentificare de pe telefonul dumneavoastră.</p>\r\n<ol>\r\n<li>Deschideți <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (meniul utilizatorului, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Faceți clic pe <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Adăugați un cont nou în aplicația de autentificare (de ex. Microsoft Authenticator, Google Authenticator) scanând codul QR sau introducând <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Introduceți codul afișat de aplicație pentru confirmare.</li>\r\n</ol>\r\n<p>De acum înainte, autentificarea cere codul din aplicație după parolă (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). O puteți dezactiva pe aceeași pagină cu <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>O cheie de acces vă autentifică fără parolă: cu amprenta, fața sau PIN-ul telefonului sau calculatorului, ori cu o cheie de securitate. Adăugați una în <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> cu <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (parola este cerută o dată), apoi faceți clic pe <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> pe pagina de autentificare. O cheie de acces nu poate fi ghicită sau furată prin phishing, așa că forumul nu cere după ea un cod de autentificare în doi pași. Eliminați cheia de acces a unui dispozitiv pierdut pe aceeași pagină.</p>\n<h3 class=\"h6 mt-3\">Siguranța contului</h3>\r\n<ul>\r\n<li>Folosiți o parolă pe care nu o folosiți în altă parte. O puteți schimba cu <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumul nu vă cere niciodată parola prin e-mail sau prin mesaj privat.</li>\r\n<li>Dacă v-ați uitat parola, consultați <a href=\"[[help:recover]]\">Recuperarea parolei pierdute</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">După mai multe parole greșite, contul este blocat pentru câteva minute.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Nu aveți încă un cont?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "sau"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Autentificarea cu cheia de acces a eșuat. Încercați din nou sau folosiți parola."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Autentificare cu o cheie de acces"
           },
           {
             "@tag": "PASSWORD",

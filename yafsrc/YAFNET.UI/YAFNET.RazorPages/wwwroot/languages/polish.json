@@ -11716,6 +11716,66 @@
             "#text": "<li>Otwórz aplikację uwierzytelniającą i dodaj nowe konto</li><li>Zeskanuj kod QR lub ręcznie wpisz kod konfiguracji</li><li>Wpisz kod weryfikacyjny z aplikacji uwierzytelniającej</li><li>Kliknij <i>Włącz uwierzytelnianie dwuskładnikowe</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Klucz dostępu"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Klucze dostępu"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Logowanie bez hasła: odciskiem palca, twarzą lub kodem PIN urządzenia albo kluczem bezpieczeństwa. Klucz dostępu pozostaje na urządzeniu, forum przechowuje tylko jego klucz publiczny."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Dodaj klucz dostępu"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Klucz dostępu został dodany. Możesz się nim teraz logować."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Dodany:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Nie udało się dodać klucza dostępu. Spróbuj ponownie."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Ostatnio użyty:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Możesz mieć najwyżej {0} kluczy dostępu. Najpierw usuń jeden."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Nazwa nowego klucza dostępu"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "np. Mój telefon"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "nigdy"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Usuń"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Klucz dostępu został usunięty."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Ta przeglądarka nie obsługuje kluczy dostępu."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Twoje ustawienia zostały zapisane."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Kliknij <strong>[[TOOLBAR.LOGIN]]</strong> w nagłówku i wpisz swoją nazwę użytkownika lub adres e-mail oraz hasło.</p>\r\n<p>Jeśli zaznaczysz <strong>[[LOGIN.AUTO]]</strong>, pozostaniesz zalogowany na tym komputerze przez miesiąc, nawet po zamknięciu przeglądarki. Nie używaj tej opcji na komputerze, z którego korzystają inne osoby. Bez niej zostaniesz wylogowany po zamknięciu przeglądarki. Aby się wylogować, otwórz menu użytkownika w prawym górnym rogu i kliknij <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Uwierzytelnianie dwuskładnikowe</h3>\r\n<p>Uwierzytelnianie dwuskładnikowe chroni twoje konto, nawet jeśli ktoś zna twoje hasło: przy logowaniu forum prosi dodatkowo o kod z aplikacji uwierzytelniającej na twoim telefonie.</p>\r\n<ol>\r\n<li>Otwórz <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu użytkownika, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Kliknij <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Dodaj nowe konto w swojej aplikacji uwierzytelniającej (np. Microsoft Authenticator, Google Authenticator), skanując kod QR lub wpisując <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Wpisz kod wyświetlony przez aplikację, aby potwierdzić.</li>\r\n</ol>\r\n<p>Od tej pory logowanie prosi po haśle o kod z aplikacji (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Możesz je wyłączyć na tej samej stronie przyciskiem <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Bezpieczeństwo konta</h3>\r\n<ul>\r\n<li>Używaj hasła, którego nie używasz nigdzie indziej. Możesz je zmienić w <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forum nigdy nie prosi o twoje hasło e-mailem ani prywatną wiadomością.</li>\r\n<li>Jeśli nie pamiętasz hasła, zobacz <a href=\"[[help:recover]]\">Odzyskiwanie zapomnianego hasła</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po kilku błędnych hasłach konto zostaje zablokowane na kilka minut.</p>"
+            "#text": "<p>Kliknij <strong>[[TOOLBAR.LOGIN]]</strong> w nagłówku i wpisz swoją nazwę użytkownika lub adres e-mail oraz hasło.</p>\r\n<p>Jeśli zaznaczysz <strong>[[LOGIN.AUTO]]</strong>, pozostaniesz zalogowany na tym komputerze przez miesiąc, nawet po zamknięciu przeglądarki. Nie używaj tej opcji na komputerze, z którego korzystają inne osoby. Bez niej zostaniesz wylogowany po zamknięciu przeglądarki. Aby się wylogować, otwórz menu użytkownika w prawym górnym rogu i kliknij <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Uwierzytelnianie dwuskładnikowe</h3>\r\n<p>Uwierzytelnianie dwuskładnikowe chroni twoje konto, nawet jeśli ktoś zna twoje hasło: przy logowaniu forum prosi dodatkowo o kod z aplikacji uwierzytelniającej na twoim telefonie.</p>\r\n<ol>\r\n<li>Otwórz <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu użytkownika, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Kliknij <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Dodaj nowe konto w swojej aplikacji uwierzytelniającej (np. Microsoft Authenticator, Google Authenticator), skanując kod QR lub wpisując <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Wpisz kod wyświetlony przez aplikację, aby potwierdzić.</li>\r\n</ol>\r\n<p>Od tej pory logowanie prosi po haśle o kod z aplikacji (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Możesz je wyłączyć na tej samej stronie przyciskiem <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Klucz dostępu loguje cię bez hasła: odciskiem palca, twarzą lub kodem PIN telefonu albo komputera, lub kluczem bezpieczeństwa. Dodaj go w <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> przyciskiem <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (hasło jest wymagane raz), a następnie kliknij <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> na stronie logowania. Klucza dostępu nie da się odgadnąć ani wyłudzić, dlatego forum nie pyta potem o kod dwuskładnikowy. Klucz zgubionego urządzenia usuniesz na tej samej stronie.</p>\n<h3 class=\"h6 mt-3\">Bezpieczeństwo konta</h3>\r\n<ul>\r\n<li>Używaj hasła, którego nie używasz nigdzie indziej. Możesz je zmienić w <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forum nigdy nie prosi o twoje hasło e-mailem ani prywatną wiadomością.</li>\r\n<li>Jeśli nie pamiętasz hasła, zobacz <a href=\"[[help:recover]]\">Odzyskiwanie zapomnianego hasła</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po kilku błędnych hasłach konto zostaje zablokowane na kilka minut.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Nie masz jeszcze konta?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "lub"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Logowanie kluczem dostępu nie powiodło się. Spróbuj ponownie lub użyj hasła."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Zaloguj się kluczem dostępu"
           },
           {
             "@tag": "PASSWORD",

@@ -11716,6 +11716,66 @@
             "#text": "<li>Avage oma autentimisrakendus ja lisage uus konto</li><li>Skannige QR-kood või sisestage seadistuskood käsitsi</li><li>Sisestage autentimisrakendusest kinnituskood</li><li>Klõpsake <i>Lülita kaheastmeline autentimine sisse</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Pääsuvõti"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Pääsuvõtmed"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Logi sisse ilma paroolita: seadme sõrmejälje, näo või PIN-koodiga või turvavõtmega. Pääsuvõti jääb seadmesse, foorum hoiab ainult selle avalikku võtit."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Lisa pääsuvõti"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Pääsuvõti lisati. Nüüd saad sellega sisse logida."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Lisatud:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Pääsuvõtit ei õnnestunud lisada. Proovi uuesti."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Viimati kasutatud:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Sul võib olla kuni {0} pääsuvõtit. Eemalda kõigepealt üks."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Uue pääsuvõtme nimi"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "nt Minu telefon"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "mitte kunagi"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Eemalda"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Pääsuvõti eemaldati."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "See brauser ei toeta pääsuvõtmeid."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Teie seaded on salvestatud."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klõpsake päises nupul <strong>[[TOOLBAR.LOGIN]]</strong> ja sisestage oma kasutajanimi või e-posti aadress ning parool.</p>\r\n<p>Kui märgite valiku <strong>[[LOGIN.AUTO]]</strong>, jääte selles arvutis kuuks ajaks sisse logituks ka pärast brauseri sulgemist. Ärge kasutage seda arvutis, mida kasutavad ka teised inimesed. Ilma selleta logitakse teid brauseri sulgemisel välja. Väljalogimiseks avage paremal üleval kasutajamenüü ja klõpsake <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Kaheastmeline autentimine</h3>\r\n<p>Kaheastmeline autentimine kaitseb teie kontot ka siis, kui keegi teab teie parooli: sisselogimisel küsib foorum lisaks koodi teie telefonis olevast autentimisrakendusest.</p>\r\n<ol>\r\n<li>Avage <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (kasutajamenüü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klõpsake <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lisage oma autentimisrakendusse (nt Microsoft Authenticator, Google Authenticator) uus konto, skannides QR-koodi või sisestades <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Kinnitamiseks sisestage rakenduse näidatud kood.</li>\r\n</ol>\r\n<p>Edaspidi küsitakse sisselogimisel pärast parooli ka rakenduse koodi (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Saate selle samal lehel välja lülitada nupuga <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Konto turvalisena hoidmine</h3>\r\n<ul>\r\n<li>Kasutage parooli, mida te mujal ei kasuta. Saate seda muuta valikuga <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Foorum ei küsi kunagi teie parooli e-posti ega privaatsõnumi teel.</li>\r\n<li>Kui unustasite parooli, vt <a href=\"[[help:recover]]\">Unustatud parooli taastamine</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Pärast mitut valet parooli lukustatakse konto mõneks minutiks.</p>"
+            "#text": "<p>Klõpsake päises nupul <strong>[[TOOLBAR.LOGIN]]</strong> ja sisestage oma kasutajanimi või e-posti aadress ning parool.</p>\r\n<p>Kui märgite valiku <strong>[[LOGIN.AUTO]]</strong>, jääte selles arvutis kuuks ajaks sisse logituks ka pärast brauseri sulgemist. Ärge kasutage seda arvutis, mida kasutavad ka teised inimesed. Ilma selleta logitakse teid brauseri sulgemisel välja. Väljalogimiseks avage paremal üleval kasutajamenüü ja klõpsake <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Kaheastmeline autentimine</h3>\r\n<p>Kaheastmeline autentimine kaitseb teie kontot ka siis, kui keegi teab teie parooli: sisselogimisel küsib foorum lisaks koodi teie telefonis olevast autentimisrakendusest.</p>\r\n<ol>\r\n<li>Avage <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (kasutajamenüü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klõpsake <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lisage oma autentimisrakendusse (nt Microsoft Authenticator, Google Authenticator) uus konto, skannides QR-koodi või sisestades <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Kinnitamiseks sisestage rakenduse näidatud kood.</li>\r\n</ol>\r\n<p>Edaspidi küsitakse sisselogimisel pärast parooli ka rakenduse koodi (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Saate selle samal lehel välja lülitada nupuga <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Pääsuvõti logib sind sisse ilma paroolita: telefoni või arvuti sõrmejälje, näo või PIN-koodiga või turvavõtmega. Lisa see lehel <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> nupuga <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (parooli küsitakse üks kord) ja klõpsa siis sisselogimislehel <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>. Pääsuvõtit ei saa ära arvata ega õngitseda, seega ei küsi foorum pärast seda kaheastmelise kinnitamise koodi. Kadunud seadme pääsuvõtme eemaldad samal lehel.</p>\n<h3 class=\"h6 mt-3\">Konto turvalisena hoidmine</h3>\r\n<ul>\r\n<li>Kasutage parooli, mida te mujal ei kasuta. Saate seda muuta valikuga <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Foorum ei küsi kunagi teie parooli e-posti ega privaatsõnumi teel.</li>\r\n<li>Kui unustasite parooli, vt <a href=\"[[help:recover]]\">Unustatud parooli taastamine</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Pärast mitut valet parooli lukustatakse konto mõneks minutiks.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Teil pole veel kontot?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "või"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Pääsuvõtmega sisselogimine ebaõnnestus. Proovi uuesti või kasuta parooli."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Logi sisse pääsuvõtmega"
           },
           {
             "@tag": "PASSWORD",

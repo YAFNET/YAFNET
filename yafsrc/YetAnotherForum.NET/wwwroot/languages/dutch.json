@@ -11716,6 +11716,66 @@
             "#text": "<li>Open je authenticator-app en voeg een nieuw account toe</li><li>Scan de QR-code of voer de instelcode handmatig in</li><li>Voer de validatiecode uit je authenticator in</li><li>Klik op <i>Tweestapsverificatie inschakelen</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Passkey"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Passkeys"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Inloggen zonder wachtwoord: met de vingerafdruk, het gezicht of de pincode van je apparaat of met een beveiligingssleutel. De passkey blijft op het apparaat, het forum bewaart alleen de openbare sleutel."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Passkey toevoegen"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "De passkey is toegevoegd. Je kunt er nu mee inloggen."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Toegevoegd:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "De passkey kon niet worden toegevoegd. Probeer het opnieuw."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Laatst gebruikt:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Je kunt maximaal {0} passkeys hebben. Verwijder er eerst een."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Naam van de nieuwe passkey"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "bijv. Mijn telefoon"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "nooit"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Verwijderen"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "De passkey is verwijderd."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Deze browser ondersteunt geen passkeys."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Je instellingen zijn opgeslagen."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klik op <strong>[[TOOLBAR.LOGIN]]</strong> in de kopbalk en voer je gebruikersnaam of je e-mailadres en je wachtwoord in.</p>\r\n<p>Als je <strong>[[LOGIN.AUTO]]</strong> aanvinkt, blijf je op deze computer een maand ingelogd, ook nadat je de browser hebt gesloten. Gebruik dit niet op een computer die ook door anderen wordt gebruikt. Zonder deze optie word je uitgelogd als je de browser sluit. Om uit te loggen open je rechtsboven het gebruikersmenu en klik je op <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tweestapsverificatie</h3>\r\n<p>Tweestapsverificatie beschermt je account, zelfs als iemand je wachtwoord kent: bij het inloggen vraagt het forum ook om een code uit een authenticator-app op je telefoon.</p>\r\n<ol>\r\n<li>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (gebruikersmenu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klik op <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Voeg in je authenticator-app (bijv. Microsoft Authenticator, Google Authenticator) een nieuw account toe door de QR-code te scannen of de <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong> in te voeren.</li>\r\n<li>Voer ter bevestiging de code in die de app toont.</li>\r\n</ol>\r\n<p>Vanaf nu vraagt het inloggen na het wachtwoord om de code van de app (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Je kunt het op dezelfde pagina uitschakelen met <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Je account veilig houden</h3>\r\n<ul>\r\n<li>Gebruik een wachtwoord dat je nergens anders gebruikt. Je kunt het wijzigen met <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Het forum vraagt nooit per e-mail of privébericht om je wachtwoord.</li>\r\n<li>Ben je je wachtwoord vergeten, zie dan <a href=\"[[help:recover]]\">Een vergeten wachtwoord herstellen</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Na meerdere verkeerde wachtwoorden wordt het account een paar minuten geblokkeerd.</p>"
+            "#text": "<p>Klik op <strong>[[TOOLBAR.LOGIN]]</strong> in de kopbalk en voer je gebruikersnaam of je e-mailadres en je wachtwoord in.</p>\r\n<p>Als je <strong>[[LOGIN.AUTO]]</strong> aanvinkt, blijf je op deze computer een maand ingelogd, ook nadat je de browser hebt gesloten. Gebruik dit niet op een computer die ook door anderen wordt gebruikt. Zonder deze optie word je uitgelogd als je de browser sluit. Om uit te loggen open je rechtsboven het gebruikersmenu en klik je op <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tweestapsverificatie</h3>\r\n<p>Tweestapsverificatie beschermt je account, zelfs als iemand je wachtwoord kent: bij het inloggen vraagt het forum ook om een code uit een authenticator-app op je telefoon.</p>\r\n<ol>\r\n<li>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (gebruikersmenu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klik op <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Voeg in je authenticator-app (bijv. Microsoft Authenticator, Google Authenticator) een nieuw account toe door de QR-code te scannen of de <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong> in te voeren.</li>\r\n<li>Voer ter bevestiging de code in die de app toont.</li>\r\n</ol>\r\n<p>Vanaf nu vraagt het inloggen na het wachtwoord om de code van de app (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Je kunt het op dezelfde pagina uitschakelen met <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Een passkey logt je in zonder wachtwoord: met de vingerafdruk, het gezicht of de pincode van je telefoon of computer, of met een beveiligingssleutel. Voeg er een toe in <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> met <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (je wachtwoord wordt één keer gevraagd) en klik dan op <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> op de inlogpagina. Een passkey kan niet worden geraden of gephisht, daarom vraagt het forum daarna geen tweestapscode. Verwijder de passkey van een verloren apparaat op dezelfde pagina.</p>\n<h3 class=\"h6 mt-3\">Je account veilig houden</h3>\r\n<ul>\r\n<li>Gebruik een wachtwoord dat je nergens anders gebruikt. Je kunt het wijzigen met <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Het forum vraagt nooit per e-mail of privébericht om je wachtwoord.</li>\r\n<li>Ben je je wachtwoord vergeten, zie dan <a href=\"[[help:recover]]\">Een vergeten wachtwoord herstellen</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Na meerdere verkeerde wachtwoorden wordt het account een paar minuten geblokkeerd.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Heb je nog geen account?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "of"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Inloggen met de passkey is mislukt. Probeer het opnieuw of gebruik je wachtwoord."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Inloggen met een passkey"
           },
           {
             "@tag": "PASSWORD",

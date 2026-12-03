@@ -35,13 +35,14 @@ using Microsoft.AspNetCore.Identity;
 /// <summary>
 /// The user store.
 /// </summary>
-public class UserStore : IUserEmailStore<AspNetUsers>,
+public partial class UserStore : IUserEmailStore<AspNetUsers>,
                          IUserPhoneNumberStore<AspNetUsers>,
                          IUserTwoFactorStore<AspNetUsers>,
                          IUserPasswordStore<AspNetUsers>,
                          IUserSecurityStampStore<AspNetUsers>,
                          IUserRoleStore<AspNetUsers>,
                          IUserLoginStore<AspNetUsers>,
+                         IUserPasskeyStore<AspNetUsers>,
                          IQueryableUserStore<AspNetUsers>,
                          IHaveServiceLocator
 {
@@ -243,6 +244,9 @@ public class UserStore : IUserEmailStore<AspNetUsers>,
     public async Task<IdentityResult> DeleteAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
+
+        // the passkeys (the foreign key does not delete them on every database)
+        await this.GetRepository<AspNetUserPasskeys>().DeleteAsync(p => p.UserId == user.Id, token: cancellationToken);
 
         await this.GetRepository<AspNetUsers>().DeleteAsync(u => u.Id == user.Id, token: cancellationToken);
 

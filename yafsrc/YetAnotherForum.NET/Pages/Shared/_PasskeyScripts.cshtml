@@ -1,0 +1,112 @@
+@* the passkey (WebAuthn) calls of the browser: the options come as JSON from a page handler, the answer of the
+   browser goes back as JSON (the format of ASP.NET Core Identity) *@
+<script>
+    window.yafPasskeys = window.yafPasskeys || (function () {
+        function toBuffer(value) {
+            var text = value.replace(/-/g, '+').replace(/_/g, '/');
+
+            while (text.length % 4) {
+                text += '=';
+            }
+
+            var binary = atob(text);
+
+            return Uint8Array.from(binary, function (c) { return c.charCodeAt(0); }).buffer;
+        }
+
+        function toBase64Url(buffer) {
+            var bytes = new Uint8Array(buffer);
+            var binary = '';
+
+            for (var i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        }
+
+        function token() {
+            var input = document.querySelector('input[name="__RequestVerificationToken"]');
+
+            return input ? input.value : '';
+        }
+
+        async function fetchOptions(url) {
+            var response = await fetch(url, {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'RequestVerificationToken': token() }
+            });
+
+            if (!response.ok) {
+                throw new Error('options ' + response.status);
+            }
+
+            var json = await response.json();
+
+            return json.publicKey || json;
+        }
+
+        function credentialJson(credential) {
+            if (typeof credential.toJSON === 'function') {
+                return JSON.stringify(credential.toJSON());
+            }
+
+            var response = credential.response;
+            var result = {
+                id: credential.id,
+                rawId: toBase64Url(credential.rawId),
+                type: credential.type,
+                authenticatorAttachment: credential.authenticatorAttachment,
+                clientExtensionResults: credential.getClientExtensionResults(),
+                response: { clientDataJSON: toBase64Url(response.clientDataJSON) }
+            };
+
+            if (response.attestationObject) {
+                result.response.attestationObject = toBase64Url(response.attestationObject);
+                result.response.transports = typeof response.getTransports === 'function' ? response.getTransports() : [];
+            } else {
+                result.response.authenticatorData = toBase64Url(response.authenticatorData);
+                result.response.signature = toBase64Url(response.signature);
+
+                if (response.userHandle) {
+                    result.response.userHandle = toBase64Url(response.userHandle);
+                }
+            }
+
+            return JSON.stringify(result);
+        }
+
+        function withIds(list) {
+            return (list || []).map(function (item) { return Object.assign({}, item, { id: toBuffer(item.id) }); });
+        }
+
+        return {
+            supported: !!(window.PublicKeyCredential && navigator.credentials),
+
+            // signs in: the JSON of the answer of the browser
+            get: async function (url) {
+                var options = await fetchOptions(url);
+                var publicKey = typeof PublicKeyCredential.parseRequestOptionsFromJSON === 'function'
+                    ? PublicKeyCredential.parseRequestOptionsFromJSON(options)
+                    : Object.assign({}, options, { challenge: toBuffer(options.challenge), allowCredentials: withIds(options.allowCredentials) });
+
+                return credentialJson(await navigator.credentials.get({ publicKey: publicKey }));
+            },
+
+            // creates a passkey: the JSON of the answer of the browser
+            create: async function (url) {
+                var options = await fetchOptions(url);
+                var publicKey = typeof PublicKeyCredential.parseCreationOptionsFromJSON === 'function'
+                    ? PublicKeyCredential.parseCreationOptionsFromJSON(options)
+                    : Object.assign({}, options, {
+                        challenge: toBuffer(options.challenge),
+                        user: Object.assign({}, options.user, { id: toBuffer(options.user.id) }),
+                        excludeCredentials: withIds(options.excludeCredentials)
+                    });
+
+                return credentialJson(await navigator.credentials.create({ publicKey: publicKey }));
+            }
+        };
+    })();
+</script>

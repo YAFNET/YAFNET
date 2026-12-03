@@ -11716,6 +11716,66 @@
             "#text": "<li>Avaa todennussovellus ja lisää uusi tili</li><li>Skannaa QR-koodi tai anna määrityskoodi käsin</li><li>Anna todennussovelluksen vahvistuskoodi</li><li>Napsauta <i>Ota kaksivaiheinen tunnistautuminen käyttöön</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Pääsyavain"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Pääsyavaimet"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Kirjaudu ilman salasanaa: laitteesi sormenjäljellä, kasvoilla tai PIN-koodilla tai suojausavaimella. Pääsyavain pysyy laitteessa, foorumi tallentaa vain sen julkisen avaimen."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Lisää pääsyavain"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Pääsyavain lisättiin. Voit nyt kirjautua sillä."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Lisätty:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Pääsyavainta ei voitu lisätä. Yritä uudelleen."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Viimeksi käytetty:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Sinulla voi olla enintään {0} pääsyavainta. Poista ensin yksi."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Uuden pääsyavaimen nimi"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "esim. Puhelimeni"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "ei koskaan"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Poista"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Pääsyavain poistettiin."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Tämä selain ei tue pääsyavaimia."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Asetuksesi on tallennettu."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Napsauta otsakkeessa kohtaa <strong>[[TOOLBAR.LOGIN]]</strong> ja anna käyttäjänimesi tai sähköpostiosoitteesi sekä salasanasi.</p>\r\n<p>Jos valitset kohdan <strong>[[LOGIN.AUTO]]</strong>, pysyt kirjautuneena tällä tietokoneella kuukauden ajan, myös selaimen sulkemisen jälkeen. Älä käytä sitä tietokoneella, jota muutkin käyttävät. Ilman sitä sinut kirjataan ulos, kun suljet selaimen. Kirjautuaksesi ulos avaa käyttäjävalikko oikeasta yläkulmasta ja napsauta <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Kaksivaiheinen tunnistautuminen</h3>\r\n<p>Kaksivaiheinen tunnistautuminen suojaa tiliäsi, vaikka joku tietäisi salasanasi: kirjautuessasi foorumi kysyy lisäksi koodia puhelimesi todennussovelluksesta.</p>\r\n<ol>\r\n<li>Avaa sivu <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (käyttäjävalikko, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Napsauta <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lisää todennussovellukseesi (esim. Microsoft Authenticator, Google Authenticator) uusi tili skannaamalla QR-koodi tai syöttämällä <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Vahvista antamalla sovelluksen näyttämä koodi.</li>\r\n</ol>\r\n<p>Tästä lähtien kirjautuminen kysyy salasanan jälkeen sovelluksen koodia (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Voit poistaa sen käytöstä samalla sivulla valinnalla <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tilin pitäminen turvassa</h3>\r\n<ul>\r\n<li>Käytä salasanaa, jota et käytä missään muualla. Voit vaihtaa sen kohdassa <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Foorumi ei koskaan kysy salasanaasi sähköpostilla tai yksityisviestillä.</li>\r\n<li>Jos olet unohtanut salasanasi, katso <a href=\"[[help:recover]]\">Unohtuneen salasanan palauttaminen</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Useiden väärien salasanayritysten jälkeen tili lukitaan muutamaksi minuutiksi.</p>"
+            "#text": "<p>Napsauta otsakkeessa kohtaa <strong>[[TOOLBAR.LOGIN]]</strong> ja anna käyttäjänimesi tai sähköpostiosoitteesi sekä salasanasi.</p>\r\n<p>Jos valitset kohdan <strong>[[LOGIN.AUTO]]</strong>, pysyt kirjautuneena tällä tietokoneella kuukauden ajan, myös selaimen sulkemisen jälkeen. Älä käytä sitä tietokoneella, jota muutkin käyttävät. Ilman sitä sinut kirjataan ulos, kun suljet selaimen. Kirjautuaksesi ulos avaa käyttäjävalikko oikeasta yläkulmasta ja napsauta <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Kaksivaiheinen tunnistautuminen</h3>\r\n<p>Kaksivaiheinen tunnistautuminen suojaa tiliäsi, vaikka joku tietäisi salasanasi: kirjautuessasi foorumi kysyy lisäksi koodia puhelimesi todennussovelluksesta.</p>\r\n<ol>\r\n<li>Avaa sivu <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (käyttäjävalikko, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Napsauta <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lisää todennussovellukseesi (esim. Microsoft Authenticator, Google Authenticator) uusi tili skannaamalla QR-koodi tai syöttämällä <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Vahvista antamalla sovelluksen näyttämä koodi.</li>\r\n</ol>\r\n<p>Tästä lähtien kirjautuminen kysyy salasanan jälkeen sovelluksen koodia (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Voit poistaa sen käytöstä samalla sivulla valinnalla <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Pääsyavain kirjaa sinut sisään ilman salasanaa: puhelimesi tai tietokoneesi sormenjäljellä, kasvoilla tai PIN-koodilla tai suojausavaimella. Lisää avain sivulla <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> valinnalla <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (salasana kysytään kerran) ja napsauta sitten kirjautumissivulla <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>. Pääsyavainta ei voi arvata eikä kalastella, joten foorumi ei kysy sen jälkeen kaksivaiheisen tunnistautumisen koodia. Poista kadonneen laitteen pääsyavain samalla sivulla.</p>\n<h3 class=\"h6 mt-3\">Tilin pitäminen turvassa</h3>\r\n<ul>\r\n<li>Käytä salasanaa, jota et käytä missään muualla. Voit vaihtaa sen kohdassa <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Foorumi ei koskaan kysy salasanaasi sähköpostilla tai yksityisviestillä.</li>\r\n<li>Jos olet unohtanut salasanasi, katso <a href=\"[[help:recover]]\">Unohtuneen salasanan palauttaminen</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Useiden väärien salasanayritysten jälkeen tili lukitaan muutamaksi minuutiksi.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Eikö sinulla ole vielä tiliä?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "tai"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Kirjautuminen pääsyavaimella epäonnistui. Yritä uudelleen tai käytä salasanaa."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Kirjaudu sisään pääsyavaimella"
           },
           {
             "@tag": "PASSWORD",

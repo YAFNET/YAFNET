@@ -11716,6 +11716,66 @@
             "#text": "<li>Abra a sua aplicação de autenticação e adicione uma nova conta</li><li>Leia o código QR ou introduza manualmente o código de configuração</li><li>Introduza o código de validação da sua aplicação de autenticação</li><li>Clique em <i>Ativar a autenticação de dois fatores</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Chave de acesso"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Chaves de acesso"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Entre sem palavra-passe: com a impressão digital, o rosto ou o PIN do seu dispositivo ou com uma chave de segurança. A chave de acesso fica no dispositivo, o fórum guarda apenas a sua chave pública."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Adicionar uma chave de acesso"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "A chave de acesso foi adicionada. Já pode entrar com ela."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Adicionada:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Não foi possível adicionar a chave de acesso. Tente novamente."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Última utilização:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Pode ter no máximo {0} chaves de acesso. Remova uma primeiro."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Nome da nova chave de acesso"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "p. ex. O meu telemóvel"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "nunca"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Remover"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "A chave de acesso foi removida."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Este navegador não suporta chaves de acesso."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "As suas definições foram guardadas."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Clique em <strong>[[TOOLBAR.LOGIN]]</strong> no cabeçalho e introduza o seu nome de utilizador ou o seu endereço de e-mail e a sua palavra-passe.</p>\r\n<p>Se marcar <strong>[[LOGIN.AUTO]]</strong>, fica com a sessão iniciada durante um mês neste computador, mesmo depois de fechar o navegador. Não use esta opção num computador usado por outras pessoas. Sem ela, a sessão termina quando fecha o navegador. Para terminar a sessão, abra o menu do utilizador no canto superior direito e clique em <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Autenticação de dois fatores</h3>\r\n<p>A autenticação de dois fatores protege a sua conta mesmo que alguém conheça a sua palavra-passe: ao iniciar sessão, o fórum pede também um código de uma aplicação de autenticação no seu telemóvel.</p>\r\n<ol>\r\n<li>Abra <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu do utilizador, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Clique em <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Adicione uma nova conta na sua aplicação de autenticação (por exemplo, Microsoft Authenticator, Google Authenticator) lendo o código QR ou introduzindo o <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Introduza o código que a aplicação mostra para confirmar.</li>\r\n</ol>\r\n<p>A partir de agora, o início de sessão pede o código da aplicação depois da palavra-passe (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Pode desativá-la na mesma página com <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Manter a sua conta segura</h3>\r\n<ul>\r\n<li>Use uma palavra-passe que não use em mais nenhum lado. Pode alterá-la com <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>O fórum nunca pede a sua palavra-passe por e-mail ou mensagem privada.</li>\r\n<li>Se se esqueceu da sua palavra-passe, consulte <a href=\"[[help:recover]]\">Recuperar uma palavra-passe perdida</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Depois de várias palavras-passe erradas, a conta é bloqueada durante alguns minutos.</p>"
+            "#text": "<p>Clique em <strong>[[TOOLBAR.LOGIN]]</strong> no cabeçalho e introduza o seu nome de utilizador ou o seu endereço de e-mail e a sua palavra-passe.</p>\r\n<p>Se marcar <strong>[[LOGIN.AUTO]]</strong>, fica com a sessão iniciada durante um mês neste computador, mesmo depois de fechar o navegador. Não use esta opção num computador usado por outras pessoas. Sem ela, a sessão termina quando fecha o navegador. Para terminar a sessão, abra o menu do utilizador no canto superior direito e clique em <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Autenticação de dois fatores</h3>\r\n<p>A autenticação de dois fatores protege a sua conta mesmo que alguém conheça a sua palavra-passe: ao iniciar sessão, o fórum pede também um código de uma aplicação de autenticação no seu telemóvel.</p>\r\n<ol>\r\n<li>Abra <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu do utilizador, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Clique em <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Adicione uma nova conta na sua aplicação de autenticação (por exemplo, Microsoft Authenticator, Google Authenticator) lendo o código QR ou introduzindo o <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Introduza o código que a aplicação mostra para confirmar.</li>\r\n</ol>\r\n<p>A partir de agora, o início de sessão pede o código da aplicação depois da palavra-passe (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Pode desativá-la na mesma página com <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Uma chave de acesso permite entrar sem palavra-passe: com a impressão digital, o rosto ou o PIN do seu telemóvel ou computador, ou com uma chave de segurança. Adicione uma em <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> com <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (a palavra-passe é pedida uma vez) e depois clique em <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> na página de entrada. Uma chave de acesso não pode ser adivinhada nem roubada por phishing, por isso o fórum não pede depois um código de dois fatores. Remova a chave de acesso de um dispositivo perdido na mesma página.</p>\n<h3 class=\"h6 mt-3\">Manter a sua conta segura</h3>\r\n<ul>\r\n<li>Use uma palavra-passe que não use em mais nenhum lado. Pode alterá-la com <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>O fórum nunca pede a sua palavra-passe por e-mail ou mensagem privada.</li>\r\n<li>Se se esqueceu da sua palavra-passe, consulte <a href=\"[[help:recover]]\">Recuperar uma palavra-passe perdida</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Depois de várias palavras-passe erradas, a conta é bloqueada durante alguns minutos.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Ainda não tem uma conta?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "ou"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "A entrada com a chave de acesso falhou. Tente novamente ou use a sua palavra-passe."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Entrar com uma chave de acesso"
           },
           {
             "@tag": "PASSWORD",

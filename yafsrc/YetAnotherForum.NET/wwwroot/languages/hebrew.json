@@ -11716,6 +11716,66 @@
             "#text": "<li>פתחו את אפליקציית המאמת והוסיפו חשבון חדש</li><li>סרקו את קוד ה-QR או הזינו ידנית את קוד ההגדרה</li><li>הזינו את קוד האימות מהמאמת</li><li>לחצו על <i>הפעל אימות דו־שלבי</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "מפתח גישה"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "מפתחות גישה"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "כניסה ללא סיסמה: עם טביעת האצבע, הפנים או קוד ה-PIN של המכשיר שלך או עם מפתח אבטחה. מפתח הגישה נשאר במכשיר, הפורום שומר רק את המפתח הציבורי שלו."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "הוספת מפתח גישה"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "מפתח הגישה נוסף. כעת ניתן להיכנס איתו."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "נוסף:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "לא ניתן היה להוסיף את מפתח הגישה. נסה שוב."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "שימוש אחרון:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "ניתן להחזיק לכל היותר {0} מפתחות גישה. הסר אחד קודם."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "שם מפתח הגישה החדש"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "לדוגמה: הטלפון שלי"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "אף פעם"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "הסרה"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "מפתח הגישה הוסר."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "דפדפן זה אינו תומך במפתחות גישה."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "ההגדרות שלכם נשמרו."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>לחצו על <strong>[[TOOLBAR.LOGIN]]</strong> בסרגל העליון והזינו את שם המשתמש או את כתובת הדוא״ל שלכם ואת הסיסמה.</p>\r\n<p>אם תסמנו את <strong>[[LOGIN.AUTO]]</strong>, תישארו מחוברים במחשב הזה למשך חודש, גם אחרי שסגרתם את הדפדפן. אל תשתמשו באפשרות הזו במחשב שאנשים אחרים משתמשים בו. בלעדיה, תנותקו כשתסגרו את הדפדפן. כדי להתנתק, פתחו את תפריט המשתמש בפינה העליונה ולחצו על <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">אימות דו־שלבי</h3>\r\n<p>אימות דו־שלבי מגן על החשבון שלכם גם אם מישהו יודע את הסיסמה שלכם: בעת ההתחברות הפורום מבקש גם קוד מאפליקציית אימות בטלפון שלכם.</p>\r\n<ol>\r\n<li>פתחו את <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (תפריט המשתמש, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>לחצו על <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>הוסיפו חשבון חדש באפליקציית האימות שלכם (למשל Microsoft Authenticator או Google Authenticator) על ידי סריקת קוד ה־QR או הזנת <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>הזינו את הקוד שהאפליקציה מציגה כדי לאשר.</li>\r\n</ol>\r\n<p>מעכשיו ההתחברות מבקשת את הקוד מהאפליקציה אחרי הסיסמה (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). אפשר לכבות אותו באותו דף בעזרת <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">שמירה על אבטחת החשבון</h3>\r\n<ul>\r\n<li>השתמשו בסיסמה שאינכם משתמשים בה בשום מקום אחר. אפשר לשנות אותה בעזרת <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>הפורום לעולם לא מבקש את הסיסמה שלכם בדוא״ל או בהודעה פרטית.</li>\r\n<li>אם שכחתם את הסיסמה, ראו <a href=\"[[help:recover]]\">שחזור סיסמה שאבדה</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">אחרי כמה סיסמאות שגויות, החשבון ננעל לכמה דקות.</p>"
+            "#text": "<p>לחצו על <strong>[[TOOLBAR.LOGIN]]</strong> בסרגל העליון והזינו את שם המשתמש או את כתובת הדוא״ל שלכם ואת הסיסמה.</p>\r\n<p>אם תסמנו את <strong>[[LOGIN.AUTO]]</strong>, תישארו מחוברים במחשב הזה למשך חודש, גם אחרי שסגרתם את הדפדפן. אל תשתמשו באפשרות הזו במחשב שאנשים אחרים משתמשים בו. בלעדיה, תנותקו כשתסגרו את הדפדפן. כדי להתנתק, פתחו את תפריט המשתמש בפינה העליונה ולחצו על <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">אימות דו־שלבי</h3>\r\n<p>אימות דו־שלבי מגן על החשבון שלכם גם אם מישהו יודע את הסיסמה שלכם: בעת ההתחברות הפורום מבקש גם קוד מאפליקציית אימות בטלפון שלכם.</p>\r\n<ol>\r\n<li>פתחו את <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (תפריט המשתמש, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>לחצו על <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>הוסיפו חשבון חדש באפליקציית האימות שלכם (למשל Microsoft Authenticator או Google Authenticator) על ידי סריקת קוד ה־QR או הזנת <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>הזינו את הקוד שהאפליקציה מציגה כדי לאשר.</li>\r\n</ol>\r\n<p>מעכשיו ההתחברות מבקשת את הקוד מהאפליקציה אחרי הסיסמה (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). אפשר לכבות אותו באותו דף בעזרת <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>מפתח גישה מכניס אתכם ללא סיסמה: עם טביעת האצבע, הפנים או קוד ה-PIN של הטלפון או המחשב שלכם, או עם מפתח אבטחה. הוסיפו מפתח ב-<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> עם <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (הסיסמה נדרשת פעם אחת), ואז לחצו על <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> בדף הכניסה. אי אפשר לנחש מפתח גישה או לגנוב אותו בדיוג, ולכן הפורום לא מבקש אחריו קוד אימות דו-שלבי. הסירו את מפתח הגישה של מכשיר שאבד באותו דף.</p>\n<h3 class=\"h6 mt-3\">שמירה על אבטחת החשבון</h3>\r\n<ul>\r\n<li>השתמשו בסיסמה שאינכם משתמשים בה בשום מקום אחר. אפשר לשנות אותה בעזרת <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>הפורום לעולם לא מבקש את הסיסמה שלכם בדוא״ל או בהודעה פרטית.</li>\r\n<li>אם שכחתם את הסיסמה, ראו <a href=\"[[help:recover]]\">שחזור סיסמה שאבדה</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">אחרי כמה סיסמאות שגויות, החשבון ננעל לכמה דקות.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "עדיין אין לכם חשבון?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "או"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "הכניסה עם מפתח הגישה נכשלה. נסה שוב או השתמש בסיסמה שלך."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "כניסה עם מפתח גישה"
           },
           {
             "@tag": "PASSWORD",

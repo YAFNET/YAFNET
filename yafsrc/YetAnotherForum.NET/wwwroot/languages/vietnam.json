@@ -11716,6 +11716,66 @@
             "#text": "<li>Mở ứng dụng xác thực (Authenticator) và thêm tài khoản mới</li><li>Quét mã QR hoặc nhập mã thiết lập thủ công</li><li>Nhập mã xác thực từ ứng dụng xác thực</li><li>Nhấp vào <i>Bật xác thực hai yếu tố</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Khóa truy cập"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Khóa truy cập"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Đăng nhập không cần mật khẩu: bằng vân tay, khuôn mặt hoặc mã PIN của thiết bị hoặc bằng khóa bảo mật. Khóa truy cập ở lại trên thiết bị, diễn đàn chỉ lưu khóa công khai của nó."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Thêm khóa truy cập"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Đã thêm khóa truy cập. Bây giờ bạn có thể đăng nhập bằng nó."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Đã thêm:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Không thể thêm khóa truy cập. Vui lòng thử lại."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Lần dùng cuối:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Bạn có thể có tối đa {0} khóa truy cập. Hãy xóa một khóa trước."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Tên của khóa truy cập mới"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "ví dụ: Điện thoại của tôi"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "chưa bao giờ"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Xóa"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Đã xóa khóa truy cập."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Trình duyệt này không hỗ trợ khóa truy cập."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Cài đặt của bạn đã được lưu."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Nhấp vào <strong>[[TOOLBAR.LOGIN]]</strong> ở phần đầu trang và nhập tên người dùng hoặc địa chỉ email cùng mật khẩu của bạn.</p>\r\n<p>Nếu bạn chọn <strong>[[LOGIN.AUTO]]</strong>, bạn sẽ được duy trì đăng nhập trong một tháng trên máy tính này, kể cả sau khi đóng trình duyệt. Đừng dùng tùy chọn này trên máy tính mà người khác cũng sử dụng. Nếu không chọn, bạn sẽ bị đăng xuất khi đóng trình duyệt. Để đăng xuất, hãy mở menu người dùng ở góc trên bên phải và nhấp vào <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Xác thực hai yếu tố</h3>\r\n<p>Xác thực hai yếu tố bảo vệ tài khoản của bạn ngay cả khi ai đó biết mật khẩu của bạn: khi bạn đăng nhập, diễn đàn còn yêu cầu một mã từ ứng dụng xác thực trên điện thoại của bạn.</p>\r\n<ol>\r\n<li>Mở <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu người dùng, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Nhấp vào <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Thêm một tài khoản mới vào ứng dụng xác thực của bạn (ví dụ Microsoft Authenticator, Google Authenticator) bằng cách quét mã QR hoặc nhập <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Nhập mã mà ứng dụng hiển thị để xác nhận.</li>\r\n</ol>\r\n<p>Từ nay, sau mật khẩu, trang đăng nhập sẽ yêu cầu mã từ ứng dụng (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Bạn có thể tắt tính năng này trên cùng trang bằng <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Giữ an toàn cho tài khoản</h3>\r\n<ul>\r\n<li>Dùng một mật khẩu mà bạn không dùng ở bất kỳ nơi nào khác. Bạn có thể đổi mật khẩu bằng <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Diễn đàn không bao giờ hỏi mật khẩu của bạn qua email hoặc tin nhắn riêng.</li>\r\n<li>Nếu bạn quên mật khẩu, xem <a href=\"[[help:recover]]\">Khôi phục mật khẩu đã quên</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Sau nhiều lần nhập sai mật khẩu, tài khoản sẽ bị khóa trong vài phút.</p>"
+            "#text": "<p>Nhấp vào <strong>[[TOOLBAR.LOGIN]]</strong> ở phần đầu trang và nhập tên người dùng hoặc địa chỉ email cùng mật khẩu của bạn.</p>\r\n<p>Nếu bạn chọn <strong>[[LOGIN.AUTO]]</strong>, bạn sẽ được duy trì đăng nhập trong một tháng trên máy tính này, kể cả sau khi đóng trình duyệt. Đừng dùng tùy chọn này trên máy tính mà người khác cũng sử dụng. Nếu không chọn, bạn sẽ bị đăng xuất khi đóng trình duyệt. Để đăng xuất, hãy mở menu người dùng ở góc trên bên phải và nhấp vào <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Xác thực hai yếu tố</h3>\r\n<p>Xác thực hai yếu tố bảo vệ tài khoản của bạn ngay cả khi ai đó biết mật khẩu của bạn: khi bạn đăng nhập, diễn đàn còn yêu cầu một mã từ ứng dụng xác thực trên điện thoại của bạn.</p>\r\n<ol>\r\n<li>Mở <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu người dùng, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Nhấp vào <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Thêm một tài khoản mới vào ứng dụng xác thực của bạn (ví dụ Microsoft Authenticator, Google Authenticator) bằng cách quét mã QR hoặc nhập <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Nhập mã mà ứng dụng hiển thị để xác nhận.</li>\r\n</ol>\r\n<p>Từ nay, sau mật khẩu, trang đăng nhập sẽ yêu cầu mã từ ứng dụng (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Bạn có thể tắt tính năng này trên cùng trang bằng <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Khóa truy cập cho phép bạn đăng nhập không cần mật khẩu: bằng vân tay, khuôn mặt hoặc mã PIN của điện thoại hay máy tính, hoặc bằng khóa bảo mật. Thêm một khóa trong <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> bằng <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (mật khẩu được hỏi một lần), sau đó nhấp <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> trên trang đăng nhập. Khóa truy cập không thể bị đoán hay lừa đảo lấy cắp, vì vậy diễn đàn không hỏi mã xác thực hai yếu tố sau đó. Xóa khóa truy cập của thiết bị bị mất trên cùng trang.</p>\n<h3 class=\"h6 mt-3\">Giữ an toàn cho tài khoản</h3>\r\n<ul>\r\n<li>Dùng một mật khẩu mà bạn không dùng ở bất kỳ nơi nào khác. Bạn có thể đổi mật khẩu bằng <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Diễn đàn không bao giờ hỏi mật khẩu của bạn qua email hoặc tin nhắn riêng.</li>\r\n<li>Nếu bạn quên mật khẩu, xem <a href=\"[[help:recover]]\">Khôi phục mật khẩu đã quên</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Sau nhiều lần nhập sai mật khẩu, tài khoản sẽ bị khóa trong vài phút.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Bạn chưa có tài khoản?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "hoặc"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Đăng nhập bằng khóa truy cập không thành công. Vui lòng thử lại hoặc dùng mật khẩu."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Đăng nhập bằng khóa truy cập"
           },
           {
             "@tag": "PASSWORD",

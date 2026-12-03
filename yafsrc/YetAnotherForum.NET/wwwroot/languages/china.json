@@ -11716,6 +11716,66 @@
             "#text": "<li>打开你的身份验证器应用并添加新账户</li><li>扫描二维码或手动输入设置代码</li><li>输入身份验证器中的验证码</li><li>点击<i>启用双重身份验证</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "通行密钥"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "通行密钥"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "无需密码登录：使用设备的指纹、面容或 PIN，或使用安全密钥。通行密钥保留在设备上，论坛只保存其公钥。"
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "添加通行密钥"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "通行密钥已添加。现在可以用它登录了。"
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "添加于："
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "无法添加通行密钥。请重试。"
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "上次使用："
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "最多可以有 {0} 个通行密钥。请先删除一个。"
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "新通行密钥的名称"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "例如：我的手机"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "从未"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "删除"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "通行密钥已删除。"
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "此浏览器不支持通行密钥。"
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "你的设置已保存。"
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>点击页头中的<strong>[[TOOLBAR.LOGIN]]</strong>，然后输入你的用户名或电子邮件地址以及密码。</p>\r\n<p>如果你勾选<strong>[[LOGIN.AUTO]]</strong>，即使关闭浏览器，你在这台电脑上也会保持登录一个月。请不要在其他人也使用的电脑上使用此选项。不勾选时，关闭浏览器后你就会退出登录。要退出登录，请打开右上角的用户菜单并点击<strong>[[TOOLBAR.LOGOUT]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">双重身份验证</h3>\r\n<p>即使有人知道你的密码，双重身份验证也能保护你的账户：登录时，论坛还会要求输入你手机上身份验证器应用生成的验证码。</p>\r\n<ol>\r\n<li>打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（用户菜单，<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</li>\r\n<li>点击<strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>。</li>\r\n<li>在你的身份验证器应用（例如 Microsoft Authenticator、Google Authenticator）中添加一个新账户：扫描二维码或输入<strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>。</li>\r\n<li>输入应用显示的验证码以确认。</li>\r\n</ol>\r\n<p>从此以后，登录时在输入密码后还会要求输入应用中的验证码（<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>）。你可以在同一页面上通过<strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>将其关闭。</p>\r\n<h3 class=\"h6 mt-3\">保护你的账户安全</h3>\r\n<ul>\r\n<li>请使用一个在其他任何地方都没有用过的密码。你可以通过<strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>修改密码。</li>\r\n<li>论坛绝不会通过电子邮件或私信索要你的密码。</li>\r\n<li>如果你忘记了密码，请参阅<a href=\"[[help:recover]]\">找回丢失的密码</a>。</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">多次输入错误密码后，账户会被锁定几分钟。</p>"
+            "#text": "<p>点击页头中的<strong>[[TOOLBAR.LOGIN]]</strong>，然后输入你的用户名或电子邮件地址以及密码。</p>\r\n<p>如果你勾选<strong>[[LOGIN.AUTO]]</strong>，即使关闭浏览器，你在这台电脑上也会保持登录一个月。请不要在其他人也使用的电脑上使用此选项。不勾选时，关闭浏览器后你就会退出登录。要退出登录，请打开右上角的用户菜单并点击<strong>[[TOOLBAR.LOGOUT]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">双重身份验证</h3>\r\n<p>即使有人知道你的密码，双重身份验证也能保护你的账户：登录时，论坛还会要求输入你手机上身份验证器应用生成的验证码。</p>\r\n<ol>\r\n<li>打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（用户菜单，<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</li>\r\n<li>点击<strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>。</li>\r\n<li>在你的身份验证器应用（例如 Microsoft Authenticator、Google Authenticator）中添加一个新账户：扫描二维码或输入<strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>。</li>\r\n<li>输入应用显示的验证码以确认。</li>\r\n</ol>\r\n<p>从此以后，登录时在输入密码后还会要求输入应用中的验证码（<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>）。你可以在同一页面上通过<strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>将其关闭。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>通行密钥让您无需密码即可登录：使用手机或电脑的指纹、面容或 PIN，或使用安全密钥。在 <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> 中通过 <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> 添加一个（只需输入一次密码），然后在登录页面点击 <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>。通行密钥无法被猜测或钓鱼窃取，因此论坛在其后不再要求双重验证码。丢失设备的通行密钥可在同一页面删除。</p>\n<h3 class=\"h6 mt-3\">保护你的账户安全</h3>\r\n<ul>\r\n<li>请使用一个在其他任何地方都没有用过的密码。你可以通过<strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>修改密码。</li>\r\n<li>论坛绝不会通过电子邮件或私信索要你的密码。</li>\r\n<li>如果你忘记了密码，请参阅<a href=\"[[help:recover]]\">找回丢失的密码</a>。</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">多次输入错误密码后，账户会被锁定几分钟。</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "还没有账户？"
+          },
+          {
+            "@tag": "OR",
+            "#text": "或"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "使用通行密钥登录失败。请重试或使用密码。"
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "使用通行密钥登录"
           },
           {
             "@tag": "PASSWORD",

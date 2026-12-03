@@ -11704,6 +11704,66 @@
                     "#text": "Turn on Two Factor Authentication"
                 },
                 {
+                    "@tag": "PASSKEY",
+                    "#text": "Passkey"
+                },
+                {
+                    "@tag": "PASSKEYS",
+                    "#text": "Passkeys"
+                },
+                {
+                    "@tag": "PASSKEYS_HELP",
+                    "#text": "Sign in without a password: with the fingerprint, the face or the PIN of your device or with a security key. The passkey stays on the device, the forum keeps only its public key."
+                },
+                {
+                    "@tag": "PASSKEY_ADD",
+                    "#text": "Add a passkey"
+                },
+                {
+                    "@tag": "PASSKEY_ADDED",
+                    "#text": "The passkey was added. You can sign in with it now."
+                },
+                {
+                    "@tag": "PASSKEY_CREATED",
+                    "#text": "Added:"
+                },
+                {
+                    "@tag": "PASSKEY_FAILED",
+                    "#text": "The passkey could not be added. Please try again."
+                },
+                {
+                    "@tag": "PASSKEY_LAST_USED",
+                    "#text": "Last used:"
+                },
+                {
+                    "@tag": "PASSKEY_LIMIT",
+                    "#text": "You can have at most {0} passkeys. Remove one first."
+                },
+                {
+                    "@tag": "PASSKEY_NAME",
+                    "#text": "Name of the new passkey"
+                },
+                {
+                    "@tag": "PASSKEY_NAME_PLACEHOLDER",
+                    "#text": "e.g. My phone"
+                },
+                {
+                    "@tag": "PASSKEY_NEVER_USED",
+                    "#text": "never"
+                },
+                {
+                    "@tag": "PASSKEY_REMOVE",
+                    "#text": "Remove"
+                },
+                {
+                    "@tag": "PASSKEY_REMOVED",
+                    "#text": "The passkey was removed."
+                },
+                {
+                    "@tag": "PASSKEY_UNSUPPORTED",
+                    "#text": "This browser does not support passkeys."
+                },
+                {
                     "@tag": "SETTINGS_SAVED",
                     "#text": "Your settings were saved."
                 },
@@ -12528,7 +12588,7 @@
                 },
                 {
                     "@tag": "LOGINCONTENT",
-                    "#text": "<p>Click <strong>[[TOOLBAR.LOGIN]]</strong> in the header and enter your user name or your e-mail address and your password.</p>\r\n<p>If you check <strong>[[LOGIN.AUTO]]</strong>, you stay logged in for a month on this computer, even after you closed the browser. Do not use it on a computer other people use. Without it, you are logged out when you close the browser. To log out, open the user menu at the top right and click <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication</h3>\r\n<p>Two-factor authentication protects your account even if someone knows your password: when you log in, the forum also asks for a code from an authenticator app on your phone.</p>\r\n<ol>\r\n<li>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (user menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Click <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Add a new account in your authenticator app (e.g. Microsoft Authenticator, Google Authenticator) by scanning the QR code or entering the <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Enter the code the app shows to confirm.</li>\r\n</ol>\r\n<p>From now on the login asks for the code of the app after the password (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). You can turn it off on the same page with <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Keeping your account safe</h3>\r\n<ul>\r\n<li>Use a password you do not use anywhere else. You can change it with <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>The forum never asks for your password by e-mail or private message.</li>\r\n<li>If you forgot your password, see <a href=\"[[help:recover]]\">Recover a Lost Password</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">After several wrong passwords, the account is locked for a few minutes.</p>"
+                    "#text": "<p>Click <strong>[[TOOLBAR.LOGIN]]</strong> in the header and enter your user name or your e-mail address and your password.</p>\r\n<p>If you check <strong>[[LOGIN.AUTO]]</strong>, you stay logged in for a month on this computer, even after you closed the browser. Do not use it on a computer other people use. Without it, you are logged out when you close the browser. To log out, open the user menu at the top right and click <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication</h3>\r\n<p>Two-factor authentication protects your account even if someone knows your password: when you log in, the forum also asks for a code from an authenticator app on your phone.</p>\r\n<ol>\r\n<li>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (user menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Click <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Add a new account in your authenticator app (e.g. Microsoft Authenticator, Google Authenticator) by scanning the QR code or entering the <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Enter the code the app shows to confirm.</li>\r\n</ol>\r\n<p>From now on the login asks for the code of the app after the password (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). You can turn it off on the same page with <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>A passkey signs you in without a password: with the fingerprint, the face or the PIN of your phone or computer, or with a security key. Add one in <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> with <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (your password is asked once), then click <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> on the login page. A passkey can not be guessed or phished, so the forum asks for no two-factor code after it. Remove the passkey of a lost device on the same page.</p>\n<h3 class=\"h6 mt-3\">Keeping your account safe</h3>\r\n<ul>\r\n<li>Use a password you do not use anywhere else. You can change it with <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>The forum never asks for your password by e-mail or private message.</li>\r\n<li>If you forgot your password, see <a href=\"[[help:recover]]\">Recover a Lost Password</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">After several wrong passwords, the account is locked for a few minutes.</p>"
                 },
                 {
                     "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
                 {
                     "@tag": "NO_ACCOUNT",
                     "#text": "Don't have an account yet?"
+                },
+                {
+                    "@tag": "OR",
+                    "#text": "or"
+                },
+                {
+                    "@tag": "PASSKEY_FAILED",
+                    "#text": "The sign-in with the passkey failed. Please try again or use your password."
+                },
+                {
+                    "@tag": "PASSKEY_SIGNIN",
+                    "#text": "Sign in with a passkey"
                 },
                 {
                     "@tag": "PASSWORD",

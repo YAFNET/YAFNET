@@ -28,6 +28,7 @@ using System;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
@@ -201,6 +202,90 @@ public class LoginModel : AccountPage
                 return this.PageBoardContext.Notify(this.GetText("PASSWORD_ERROR"), MessageTypes.danger);
             }
         }
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the page offers the sign-in with a passkey.
+    /// </summary>
+    public bool PasskeysAvailable => PasskeyHelper.IsAvailable(this.PageBoardContext);
+
+    /// <summary>
+    /// The options of the browser for the sign-in with a passkey (JSON, the browser asks for any passkey of the forum).
+    /// </summary>
+    /// <returns>The options.</returns>
+    public async Task<IActionResult> OnPostPasskeyOptionsAsync()
+    {
+        if (!this.PasskeysAvailable)
+        {
+            return this.NotFound();
+        }
+
+        var options = await this.Get<SignInManager<AspNetUsers>>().MakePasskeyRequestOptionsAsync(null);
+
+        return this.Content(options, "application/json");
+    }
+
+    /// <summary>
+    /// Signs in with a passkey: the answer of the browser is checked, then the member is signed in like with the
+    /// password (no two factor code is asked when the device verified the member).
+    /// </summary>
+    /// <param name="passkeyCredential">The answer of the browser (JSON).</param>
+    /// <param name="passkeyRememberMe">Whether the sign-in is remembered.</param>
+    /// <returns>The start page or the login page with the error.</returns>
+    public async Task<IActionResult> OnPostPasskeyAsync(string passkeyCredential, bool passkeyRememberMe)
+    {
+        this.Input ??= new LoginInputModel();
+
+        if (!this.PasskeysAvailable || passkeyCredential.IsNotSet())
+        {
+            return this.PageBoardContext.Notify(this.GetText("LOGIN", "PASSKEY_FAILED"), MessageTypes.danger);
+        }
+
+        var result = await this.Get<SignInManager<AspNetUsers>>().PerformPasskeyAssertionAsync(passkeyCredential);
+
+        if (!result.Succeeded)
+        {
+            this.Get<ILogger<LoginModel>>().Log(
+                null,
+                "Login Failure: passkey",
+                $"Login Failure with a passkey ({result.Failure?.Message}) from the IP Address: {this.Request.GetUserRealIPAddress()}",
+                EventLogTypes.LoginFailure);
+
+            return this.PageBoardContext.Notify(this.GetText("LOGIN", "PASSKEY_FAILED"), MessageTypes.danger);
+        }
+
+        var user = result.User;
+        var yafUser = await this.Get<IAspNetUsersHelper>().GetUserFromProviderUserKeyAsync(user.Id);
+
+        if (yafUser is null || yafUser.UserFlags.IsDeleted)
+        {
+            return this.PageBoardContext.Notify(this.GetText("LOGIN", "PASSKEY_FAILED"), MessageTypes.danger);
+        }
+
+        if (!user.IsApproved)
+        {
+            this.Email = user.Email;
+            this.ShowNotApproved = true;
+
+            return this.PageBoardContext.Notify(this.GetText("LOGIN", "ACCOUNT_NOT_APPROVED"), MessageTypes.warning);
+        }
+
+        if (user.LockoutEndDateUtc > DateTime.UtcNow)
+        {
+            return this.PageBoardContext.Notify(this.GetText("LOGIN", "ERROR_LOCKEDOUT"), MessageTypes.danger);
+        }
+
+        // the new sign count of the passkey
+        await this.Get<UserManager<AspNetUsers>>().AddOrUpdatePasskeyAsync(user, result.Passkey);
+        await PasskeyHelper.MarkUsedAsync(result.Passkey.CredentialId);
+
+        this.Input.RememberMe = passkeyRememberMe;
+
+        // a passkey with the PIN or the biometrics of the device is two factors itself, a security key without them
+        // is one: then the two factor code is asked like after the password
+        return result.Passkey.IsUserVerified
+                   ? await this.Get<IAspNetUsersHelper>().SignInAsync(user, passkeyRememberMe)
+                   : await this.SignInAsync(user);
     }
 
     /// <summary>

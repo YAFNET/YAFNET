@@ -107,6 +107,7 @@ public class Migration01 : MigrationBase
         this.Db.CreateTable<AspNetUserClaims>();
         this.Db.CreateTable<AspNetUserLogins>();
         this.Db.CreateTable<AspNetUserRoles>();
+        this.Db.CreateTable<AspNetUserPasskeys>();
 
         // define COLLATION for mysql
         if (OrmLiteConfig.DialectProvider.SQLServerName() != "MySQL")

@@ -11716,6 +11716,66 @@
             "#text": "<li>Åbn din Authenticator-app, og tilføj en ny konto</li><li>Scan QR-koden, eller indtast opsætningskoden manuelt</li><li>Indtast valideringskoden fra din Authenticator</li><li>Klik for at <i>Slå totrinsgodkendelse til</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Adgangsnøgle"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Adgangsnøgler"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Log ind uden adgangskode: med fingeraftryk, ansigt eller PIN-kode på din enhed eller med en sikkerhedsnøgle. Adgangsnøglen bliver på enheden, forummet gemmer kun dens offentlige nøgle."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Tilføj en adgangsnøgle"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Adgangsnøglen er tilføjet. Du kan nu logge ind med den."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Tilføjet:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Adgangsnøglen kunne ikke tilføjes. Prøv igen."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Sidst brugt:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Du kan højst have {0} adgangsnøgler. Fjern en først."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Navn på den nye adgangsnøgle"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "f.eks. Min telefon"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "aldrig"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Fjern"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Adgangsnøglen er fjernet."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Denne browser understøtter ikke adgangsnøgler."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Dine indstillinger er gemt."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klik på <strong>[[TOOLBAR.LOGIN]]</strong> i sidehovedet, og indtast dit brugernavn eller din e-mailadresse og din adgangskode.</p>\r\n<p>Hvis du sætter flueben ved <strong>[[LOGIN.AUTO]]</strong>, forbliver du logget ind i en måned på denne computer, også efter at du har lukket browseren. Brug det ikke på en computer, som andre også bruger. Uden det bliver du logget ud, når du lukker browseren. For at logge ud skal du åbne brugermenuen øverst til højre og klikke på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Totrinsgodkendelse</h3>\r\n<p>Totrinsgodkendelse beskytter din konto, selv hvis nogen kender din adgangskode: når du logger ind, beder forummet også om en kode fra en godkendelsesapp på din telefon.</p>\r\n<ol>\r\n<li>Åbn <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (brugermenuen, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klik på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Tilføj en ny konto i din godkendelsesapp (f.eks. Microsoft Authenticator, Google Authenticator) ved at scanne QR-koden eller indtaste <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Indtast den kode, appen viser, for at bekræfte.</li>\r\n</ol>\r\n<p>Fremover beder login om appens kode efter adgangskoden (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan slå det fra på samme side med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hold din konto sikker</h3>\r\n<ul>\r\n<li>Brug en adgangskode, som du ikke bruger andre steder. Du kan ændre den med <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forummet beder aldrig om din adgangskode pr. e-mail eller privat besked.</li>\r\n<li>Hvis du har glemt din adgangskode, se <a href=\"[[help:recover]]\">Gendan en glemt adgangskode</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Efter flere forkerte adgangskoder bliver kontoen låst i nogle minutter.</p>"
+            "#text": "<p>Klik på <strong>[[TOOLBAR.LOGIN]]</strong> i sidehovedet, og indtast dit brugernavn eller din e-mailadresse og din adgangskode.</p>\r\n<p>Hvis du sætter flueben ved <strong>[[LOGIN.AUTO]]</strong>, forbliver du logget ind i en måned på denne computer, også efter at du har lukket browseren. Brug det ikke på en computer, som andre også bruger. Uden det bliver du logget ud, når du lukker browseren. For at logge ud skal du åbne brugermenuen øverst til højre og klikke på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Totrinsgodkendelse</h3>\r\n<p>Totrinsgodkendelse beskytter din konto, selv hvis nogen kender din adgangskode: når du logger ind, beder forummet også om en kode fra en godkendelsesapp på din telefon.</p>\r\n<ol>\r\n<li>Åbn <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (brugermenuen, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klik på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Tilføj en ny konto i din godkendelsesapp (f.eks. Microsoft Authenticator, Google Authenticator) ved at scanne QR-koden eller indtaste <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Indtast den kode, appen viser, for at bekræfte.</li>\r\n</ol>\r\n<p>Fremover beder login om appens kode efter adgangskoden (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan slå det fra på samme side med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>En adgangsnøgle logger dig ind uden adgangskode: med fingeraftryk, ansigt eller PIN-kode på din telefon eller computer eller med en sikkerhedsnøgle. Tilføj en i <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> med <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (din adgangskode bliver spurgt om én gang), og klik derefter på <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> på login-siden. En adgangsnøgle kan ikke gættes eller phishes, så forummet spørger ikke efter en tofaktorkode bagefter. Fjern adgangsnøglen fra en mistet enhed på samme side.</p>\n<h3 class=\"h6 mt-3\">Hold din konto sikker</h3>\r\n<ul>\r\n<li>Brug en adgangskode, som du ikke bruger andre steder. Du kan ændre den med <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forummet beder aldrig om din adgangskode pr. e-mail eller privat besked.</li>\r\n<li>Hvis du har glemt din adgangskode, se <a href=\"[[help:recover]]\">Gendan en glemt adgangskode</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Efter flere forkerte adgangskoder bliver kontoen låst i nogle minutter.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Har du ikke en konto endnu?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "eller"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Login med adgangsnøglen mislykkedes. Prøv igen, eller brug din adgangskode."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Log ind med en adgangsnøgle"
           },
           {
             "@tag": "PASSWORD",

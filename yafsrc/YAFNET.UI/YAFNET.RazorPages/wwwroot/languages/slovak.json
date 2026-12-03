@@ -11716,6 +11716,66 @@
             "#text": "<li>Otvorte aplikáciu Authenticator a pridajte nový účet</li><li>Naskenujte QR kód alebo ručne zadajte kód na nastavenie</li><li>Zadajte overovací kód z aplikácie Authenticator</li><li>Kliknite na <i>Zapnúť dvojfaktorové overenie</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Prístupový kľúč"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Prístupové kľúče"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Prihlásenie bez hesla: odtlačkom prsta, tvárou alebo PIN kódom vášho zariadenia alebo bezpečnostným kľúčom. Prístupový kľúč zostáva v zariadení, fórum uchováva len jeho verejný kľúč."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Pridať prístupový kľúč"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Prístupový kľúč bol pridaný. Teraz sa ním môžete prihlásiť."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Pridaný:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Prístupový kľúč sa nepodarilo pridať. Skúste to znova."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Naposledy použitý:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Môžete mať najviac {0} prístupových kľúčov. Najprv jeden odstráňte."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Názov nového prístupového kľúča"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "napr. Môj telefón"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "nikdy"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Odstrániť"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Prístupový kľúč bol odstránený."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Tento prehliadač nepodporuje prístupové kľúče."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Vaše nastavenia boli uložené."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Kliknite v hlavičke na <strong>[[TOOLBAR.LOGIN]]</strong> a zadajte svoje používateľské meno alebo e-mailovú adresu a heslo.</p>\r\n<p>Ak zaškrtnete <strong>[[LOGIN.AUTO]]</strong>, zostanete na tomto počítači prihlásení mesiac, aj keď zatvoríte prehliadač. Nepoužívajte to na počítači, ktorý používajú aj iní ľudia. Bez tejto voľby budete po zatvorení prehliadača odhlásení. Ak sa chcete odhlásiť, otvorte používateľské menu vpravo hore a kliknite na <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Dvojfaktorové overenie</h3>\r\n<p>Dvojfaktorové overenie chráni váš účet, aj keď niekto pozná vaše heslo: pri prihlásení si fórum vyžiada aj kód z overovacej aplikácie vo vašom telefóne.</p>\r\n<ol>\r\n<li>Otvorte <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (používateľské menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Kliknite na <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Pridajte nový účet do overovacej aplikácie (napr. Microsoft Authenticator, Google Authenticator) naskenovaním QR kódu alebo zadaním <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Na potvrdenie zadajte kód, ktorý zobrazí aplikácia.</li>\r\n</ol>\r\n<p>Odteraz si prihlásenie po hesle vyžiada aj kód z aplikácie (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Vypnúť ho môžete na tej istej stránke pomocou <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Ochrana účtu</h3>\r\n<ul>\r\n<li>Používajte heslo, ktoré nepoužívate nikde inde. Zmeniť ho môžete pomocou <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Fórum od vás nikdy nežiada heslo e-mailom ani súkromnou správou.</li>\r\n<li>Ak ste zabudli heslo, pozrite <a href=\"[[help:recover]]\">Obnovenie zabudnutého hesla</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po niekoľkých nesprávnych heslách sa účet na niekoľko minút zablokuje.</p>"
+            "#text": "<p>Kliknite v hlavičke na <strong>[[TOOLBAR.LOGIN]]</strong> a zadajte svoje používateľské meno alebo e-mailovú adresu a heslo.</p>\r\n<p>Ak zaškrtnete <strong>[[LOGIN.AUTO]]</strong>, zostanete na tomto počítači prihlásení mesiac, aj keď zatvoríte prehliadač. Nepoužívajte to na počítači, ktorý používajú aj iní ľudia. Bez tejto voľby budete po zatvorení prehliadača odhlásení. Ak sa chcete odhlásiť, otvorte používateľské menu vpravo hore a kliknite na <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Dvojfaktorové overenie</h3>\r\n<p>Dvojfaktorové overenie chráni váš účet, aj keď niekto pozná vaše heslo: pri prihlásení si fórum vyžiada aj kód z overovacej aplikácie vo vašom telefóne.</p>\r\n<ol>\r\n<li>Otvorte <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (používateľské menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Kliknite na <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Pridajte nový účet do overovacej aplikácie (napr. Microsoft Authenticator, Google Authenticator) naskenovaním QR kódu alebo zadaním <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Na potvrdenie zadajte kód, ktorý zobrazí aplikácia.</li>\r\n</ol>\r\n<p>Odteraz si prihlásenie po hesle vyžiada aj kód z aplikácie (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Vypnúť ho môžete na tej istej stránke pomocou <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Prístupový kľúč vás prihlási bez hesla: odtlačkom prsta, tvárou alebo PIN kódom telefónu či počítača, alebo bezpečnostným kľúčom. Pridajte ho v <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> pomocou <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (heslo sa zadáva raz) a potom na prihlasovacej stránke kliknite na <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>. Prístupový kľúč nemožno uhádnuť ani vylákať phishingom, preto fórum po ňom nežiada dvojfaktorový kód. Kľúč strateného zariadenia odstránite na tej istej stránke.</p>\n<h3 class=\"h6 mt-3\">Ochrana účtu</h3>\r\n<ul>\r\n<li>Používajte heslo, ktoré nepoužívate nikde inde. Zmeniť ho môžete pomocou <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Fórum od vás nikdy nežiada heslo e-mailom ani súkromnou správou.</li>\r\n<li>Ak ste zabudli heslo, pozrite <a href=\"[[help:recover]]\">Obnovenie zabudnutého hesla</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po niekoľkých nesprávnych heslách sa účet na niekoľko minút zablokuje.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Ešte nemáte účet?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "alebo"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Prihlásenie prístupovým kľúčom zlyhalo. Skúste to znova alebo použite heslo."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Prihlásiť sa prístupovým kľúčom"
           },
           {
             "@tag": "PASSWORD",

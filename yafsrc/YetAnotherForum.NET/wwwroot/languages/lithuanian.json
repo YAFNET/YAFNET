@@ -11716,6 +11716,66 @@
             "#text": "<li>Atidarykite autentifikavimo programą ir pridėkite naują paskyrą</li><li>Nuskaitykite QR kodą arba rankiniu būdu įveskite sąrankos kodą</li><li>Įveskite patvirtinimo kodą iš autentifikavimo programos</li><li>Spustelėkite <i>Įjungti dviejų faktorių autentifikavimą</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Prieigos raktas"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Prieigos raktai"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Prisijunkite be slaptažodžio: įrenginio piršto atspaudu, veidu ar PIN kodu arba saugos raktu. Prieigos raktas lieka įrenginyje, forumas saugo tik jo viešąjį raktą."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Pridėti prieigos raktą"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Prieigos raktas pridėtas. Dabar galite su juo prisijungti."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Pridėtas:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Nepavyko pridėti prieigos rakto. Bandykite dar kartą."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Paskutinį kartą naudotas:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Galite turėti daugiausia {0} prieigos raktų. Pirmiausia pašalinkite vieną."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Naujo prieigos rakto pavadinimas"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "pvz. Mano telefonas"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "niekada"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Pašalinti"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Prieigos raktas pašalintas."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Ši naršyklė nepalaiko prieigos raktų."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Jūsų nustatymai išsaugoti."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Antraštėje spustelėkite <strong>[[TOOLBAR.LOGIN]]</strong> ir įveskite savo naudotojo vardą arba el. pašto adresą ir slaptažodį.</p>\r\n<p>Jei pažymėsite <strong>[[LOGIN.AUTO]]</strong>, šiame kompiuteryje liksite prisijungę mėnesį, net ir uždarę naršyklę. Nenaudokite to kompiuteryje, kuriuo naudojasi kiti žmonės. Be šios parinkties, uždarius naršyklę būsite atjungti. Norėdami atsijungti, atidarykite naudotojo meniu viršuje dešinėje ir spustelėkite <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Dviejų veiksnių autentifikavimas</h3>\r\n<p>Dviejų veiksnių autentifikavimas apsaugo jūsų paskyrą net tada, kai kas nors žino jūsų slaptažodį: prisijungiant forumas taip pat paprašo kodo iš autentifikavimo programėlės jūsų telefone.</p>\r\n<ol>\r\n<li>Atidarykite <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (naudotojo meniu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Spustelėkite <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Pridėkite naują paskyrą savo autentifikavimo programėlėje (pvz., Microsoft Authenticator, Google Authenticator) nuskaitydami QR kodą arba įvesdami <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Patvirtinkite įvesdami programėlės rodomą kodą.</li>\r\n</ol>\r\n<p>Nuo šiol prisijungiant po slaptažodžio bus prašoma programėlės kodo (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Išjungti jį galite tame pačiame puslapyje su <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Kaip apsaugoti paskyrą</h3>\r\n<ul>\r\n<li>Naudokite slaptažodį, kurio nenaudojate niekur kitur. Pakeisti jį galite su <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumas niekada neprašo jūsų slaptažodžio el. paštu ar privačia žinute.</li>\r\n<li>Jei pamiršote slaptažodį, žr. <a href=\"[[help:recover]]\">Pamiršto slaptažodžio atkūrimas</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po kelių neteisingų slaptažodžių paskyra kelioms minutėms užrakinama.</p>"
+            "#text": "<p>Antraštėje spustelėkite <strong>[[TOOLBAR.LOGIN]]</strong> ir įveskite savo naudotojo vardą arba el. pašto adresą ir slaptažodį.</p>\r\n<p>Jei pažymėsite <strong>[[LOGIN.AUTO]]</strong>, šiame kompiuteryje liksite prisijungę mėnesį, net ir uždarę naršyklę. Nenaudokite to kompiuteryje, kuriuo naudojasi kiti žmonės. Be šios parinkties, uždarius naršyklę būsite atjungti. Norėdami atsijungti, atidarykite naudotojo meniu viršuje dešinėje ir spustelėkite <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Dviejų veiksnių autentifikavimas</h3>\r\n<p>Dviejų veiksnių autentifikavimas apsaugo jūsų paskyrą net tada, kai kas nors žino jūsų slaptažodį: prisijungiant forumas taip pat paprašo kodo iš autentifikavimo programėlės jūsų telefone.</p>\r\n<ol>\r\n<li>Atidarykite <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (naudotojo meniu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Spustelėkite <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Pridėkite naują paskyrą savo autentifikavimo programėlėje (pvz., Microsoft Authenticator, Google Authenticator) nuskaitydami QR kodą arba įvesdami <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Patvirtinkite įvesdami programėlės rodomą kodą.</li>\r\n</ol>\r\n<p>Nuo šiol prisijungiant po slaptažodžio bus prašoma programėlės kodo (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Išjungti jį galite tame pačiame puslapyje su <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Prieigos raktas prijungia jus be slaptažodžio: telefono ar kompiuterio piršto atspaudu, veidu ar PIN kodu arba saugos raktu. Pridėkite jį skiltyje <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> su <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (slaptažodis klausiamas vieną kartą), tada prisijungimo puslapyje spustelėkite <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>. Prieigos rakto negalima atspėti ar išvilioti, todėl forumas po jo neprašo dviejų veiksnių kodo. Pamesto įrenginio prieigos raktą pašalinkite tame pačiame puslapyje.</p>\n<h3 class=\"h6 mt-3\">Kaip apsaugoti paskyrą</h3>\r\n<ul>\r\n<li>Naudokite slaptažodį, kurio nenaudojate niekur kitur. Pakeisti jį galite su <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumas niekada neprašo jūsų slaptažodžio el. paštu ar privačia žinute.</li>\r\n<li>Jei pamiršote slaptažodį, žr. <a href=\"[[help:recover]]\">Pamiršto slaptažodžio atkūrimas</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po kelių neteisingų slaptažodžių paskyra kelioms minutėms užrakinama.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Dar neturite paskyros?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "arba"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Prisijungti su prieigos raktu nepavyko. Bandykite dar kartą arba naudokite slaptažodį."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Prisijungti su prieigos raktu"
           },
           {
             "@tag": "PASSWORD",

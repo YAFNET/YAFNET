@@ -11716,6 +11716,66 @@
             "#text": "<li>Apri l'app Authenticator e aggiungi un nuovo account</li><li>Scansiona il codice QR o inserisci manualmente il codice di configurazione</li><li>Inserisci il codice di convalida dal tuo Authenticator</li><li>Fai clic per <i>Attivare l'autenticazione a due fattori</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Passkey"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Passkey"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Accedi senza password: con l'impronta digitale, il volto o il PIN del tuo dispositivo o con una chiave di sicurezza. La passkey resta sul dispositivo, il forum conserva solo la sua chiave pubblica."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Aggiungi una passkey"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "La passkey è stata aggiunta. Ora puoi accedere con essa."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Aggiunta:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Non è stato possibile aggiungere la passkey. Riprova."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Ultimo utilizzo:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Puoi avere al massimo {0} passkey. Rimuovine prima una."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Nome della nuova passkey"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "es. Il mio telefono"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "mai"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Rimuovi"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "La passkey è stata rimossa."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Questo browser non supporta le passkey."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Le tue impostazioni sono state salvate."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Clicca su <strong>[[TOOLBAR.LOGIN]]</strong> nell’intestazione e inserisci il tuo nome utente o il tuo indirizzo e-mail e la tua password.</p>\r\n<p>Se selezioni <strong>[[LOGIN.AUTO]]</strong>, rimani connesso per un mese su questo computer, anche dopo aver chiuso il browser. Non usarlo su un computer utilizzato da altre persone. Senza questa opzione, vieni disconnesso quando chiudi il browser. Per uscire, apri il menu utente in alto a destra e clicca su <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Autenticazione a due fattori</h3>\r\n<p>L’autenticazione a due fattori protegge il tuo account anche se qualcuno conosce la tua password: quando accedi, il forum chiede anche un codice di un’app di autenticazione sul tuo telefono.</p>\r\n<ol>\r\n<li>Apri <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu utente, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Clicca su <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Aggiungi un nuovo account nella tua app di autenticazione (ad es. Microsoft Authenticator, Google Authenticator) scansionando il codice QR o inserendo il <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Inserisci il codice mostrato dall’app per confermare.</li>\r\n</ol>\r\n<p>D’ora in poi l’accesso chiede il codice dell’app dopo la password (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Puoi disattivarla nella stessa pagina con <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Proteggere il tuo account</h3>\r\n<ul>\r\n<li>Usa una password che non usi da nessun’altra parte. Puoi cambiarla con <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Il forum non ti chiede mai la password via e-mail o messaggio privato.</li>\r\n<li>Se hai dimenticato la password, vedi <a href=\"[[help:recover]]\">Recuperare una password dimenticata</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Dopo diverse password errate, l’account viene bloccato per alcuni minuti.</p>"
+            "#text": "<p>Clicca su <strong>[[TOOLBAR.LOGIN]]</strong> nell’intestazione e inserisci il tuo nome utente o il tuo indirizzo e-mail e la tua password.</p>\r\n<p>Se selezioni <strong>[[LOGIN.AUTO]]</strong>, rimani connesso per un mese su questo computer, anche dopo aver chiuso il browser. Non usarlo su un computer utilizzato da altre persone. Senza questa opzione, vieni disconnesso quando chiudi il browser. Per uscire, apri il menu utente in alto a destra e clicca su <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Autenticazione a due fattori</h3>\r\n<p>L’autenticazione a due fattori protegge il tuo account anche se qualcuno conosce la tua password: quando accedi, il forum chiede anche un codice di un’app di autenticazione sul tuo telefono.</p>\r\n<ol>\r\n<li>Apri <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu utente, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Clicca su <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Aggiungi un nuovo account nella tua app di autenticazione (ad es. Microsoft Authenticator, Google Authenticator) scansionando il codice QR o inserendo il <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Inserisci il codice mostrato dall’app per confermare.</li>\r\n</ol>\r\n<p>D’ora in poi l’accesso chiede il codice dell’app dopo la password (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Puoi disattivarla nella stessa pagina con <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Una passkey ti fa accedere senza password: con l’impronta digitale, il volto o il PIN del tuo telefono o computer, oppure con una chiave di sicurezza. Aggiungine una in <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> con <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (la password viene chiesta una volta), poi fai clic su <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> nella pagina di accesso. Una passkey non può essere indovinata né rubata con il phishing, quindi dopo di essa il forum non chiede un codice a due fattori. Rimuovi la passkey di un dispositivo perso nella stessa pagina.</p>\n<h3 class=\"h6 mt-3\">Proteggere il tuo account</h3>\r\n<ul>\r\n<li>Usa una password che non usi da nessun’altra parte. Puoi cambiarla con <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Il forum non ti chiede mai la password via e-mail o messaggio privato.</li>\r\n<li>Se hai dimenticato la password, vedi <a href=\"[[help:recover]]\">Recuperare una password dimenticata</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Dopo diverse password errate, l’account viene bloccato per alcuni minuti.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Non hai ancora un account?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "oppure"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "L'accesso con la passkey non è riuscito. Riprova o usa la tua password."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Accedi con una passkey"
           },
           {
             "@tag": "PASSWORD",

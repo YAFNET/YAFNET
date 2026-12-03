@@ -32,6 +32,7 @@ using System.Web;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.Extensions.Logging;
 
 using MimeKit;
 
@@ -96,6 +97,28 @@ public class EditSettingsModel : ProfilePage
     /// <value><c>true</c> if [two factor enabled]; otherwise, <c>false</c>.</value>
     [BindProperty]
     public bool TwoFactorEnabled { get; set; }
+
+    /// <summary>
+    /// Gets a value indicating whether the member can sign in with passkeys.
+    /// </summary>
+    public bool PasskeysAvailable => PasskeyHelper.IsAvailable(this.PageBoardContext);
+
+    /// <summary>
+    /// Gets or sets the passkeys of the member.
+    /// </summary>
+    public List<AspNetUserPasskeys> Passkeys { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the name of a new passkey.
+    /// </summary>
+    [BindProperty]
+    public string PasskeyName { get; set; }
+
+    /// <summary>
+    /// Gets or sets the answer of the browser for a new passkey (JSON).
+    /// </summary>
+    [BindProperty]
+    public string PasskeyCredential { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether activity.
@@ -378,6 +401,113 @@ public class EditSettingsModel : ProfilePage
     }
 
     /// <summary>
+    /// The options of the browser to create a passkey (JSON).
+    /// </summary>
+    /// <returns>The options.</returns>
+    public async Task<IActionResult> OnPostPasskeyOptionsAsync()
+    {
+        if (!this.PasskeysAvailable)
+        {
+            return this.NotFound();
+        }
+
+        var user = this.PageBoardContext.MembershipUser;
+
+        var options = await this.Get<SignInManager<AspNetUsers>>().MakePasskeyCreationOptionsAsync(
+                          new PasskeyUserEntity
+                              {
+                                  Id = user.Id,
+                                  Name = user.UserName,
+                                  DisplayName = this.PageBoardContext.PageUser.DisplayOrUserName()
+                              });
+
+        return this.Content(options, "application/json");
+    }
+
+    /// <summary>
+    /// Adds a passkey: the answer of the browser is checked and stored (the password is needed like for the two
+    /// factor authentication, a session alone can not add a way to sign in).
+    /// </summary>
+    /// <returns>The page.</returns>
+    public async Task<IActionResult> OnPostAddPasskeyAsync()
+    {
+        var user = this.PageBoardContext.MembershipUser;
+
+        if (!this.PasskeysAvailable)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Profile_EditSettings);
+        }
+
+        if (!this.IsCurrentPassword(user))
+        {
+            this.BindData();
+
+            return this.PageBoardContext.Notify(this.GetText("EDIT_PROFILE", "WRONG_PASSWORD"), MessageTypes.warning);
+        }
+
+        var userManager = this.Get<UserManager<AspNetUsers>>();
+
+        if ((await userManager.GetPasskeysAsync(user)).Count >= PasskeyHelper.MaxPasskeys)
+        {
+            this.BindData();
+
+            return this.PageBoardContext.Notify(
+                this.GetTextFormatted("PASSKEY_LIMIT", PasskeyHelper.MaxPasskeys),
+                MessageTypes.warning);
+        }
+
+        var result = this.PasskeyCredential.IsSet()
+                         ? await this.Get<SignInManager<AspNetUsers>>().PerformPasskeyAttestationAsync(this.PasskeyCredential)
+                         : null;
+
+        if (result is not { Succeeded: true })
+        {
+            this.Get<ILogger<EditSettingsModel>>().Log(
+                this.PageBoardContext.PageUserID,
+                "Passkey",
+                $"A passkey was not added: {result?.Failure?.Message}",
+                EventLogTypes.Warning);
+
+            this.BindData();
+
+            return this.PageBoardContext.Notify(this.GetText("PASSKEY_FAILED"), MessageTypes.danger);
+        }
+
+        var name = HtmlTagHelper.StripHtml(this.PasskeyName ?? string.Empty).Trim();
+
+        result.Passkey.Name = name.IsSet() ? name.Truncate(255) : this.GetText("PASSKEY");
+
+        await userManager.AddOrUpdatePasskeyAsync(user, result.Passkey);
+
+        this.PageBoardContext.Notify(this.GetText("PASSKEY_ADDED"), MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Profile_EditSettings);
+    }
+
+    /// <summary>
+    /// Removes a passkey of the member.
+    /// </summary>
+    /// <param name="passkeyId">The id of the passkey.</param>
+    /// <returns>The page.</returns>
+    public async Task<IActionResult> OnPostRemovePasskeyAsync(int passkeyId)
+    {
+        var user = this.PageBoardContext.MembershipUser;
+        var passkey = await this.GetRepository<AspNetUserPasskeys>()
+                          .GetSingleAsync(p => p.ID == passkeyId && p.UserId == user.Id);
+
+        if (passkey is not null)
+        {
+            await this.Get<UserManager<AspNetUsers>>().RemovePasskeyAsync(
+                user,
+                System.Buffers.Text.Base64Url.DecodeFromChars(passkey.CredentialId));
+
+            this.PageBoardContext.Notify(this.GetText("PASSKEY_REMOVED"), MessageTypes.success);
+        }
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Profile_EditSettings);
+    }
+
+    /// <summary>
     /// Binds the data.
     /// </summary>
     private void BindData()
@@ -431,6 +561,12 @@ public class EditSettingsModel : ProfilePage
         this.AchievementPopup = !this.PageBoardContext.PageUser.UserFlags.IsAchievementPopupDisabled;
 
         this.RenderTwoFactor();
+
+        if (this.PasskeysAvailable)
+        {
+            this.Passkeys = [.. this.GetRepository<AspNetUserPasskeys>()
+                .Get(p => p.UserId == this.PageBoardContext.MembershipUser.Id).OrderBy(p => p.Created)];
+        }
 
         if (!this.PageBoardContext.BoardSettings.AllowUserLanguage || this.Languages.Count == 0)
         {

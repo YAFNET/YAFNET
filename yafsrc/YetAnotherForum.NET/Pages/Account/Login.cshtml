@@ -83,6 +83,16 @@
                     </button>
                 </div>
 
+                @if (Model.PasskeysAvailable)
+                {
+                    <div class="account-divider" id="PasskeyDivider" hidden><span>@Html.LocalizedText("LOGIN", "OR")</span></div>
+                    <div class="d-grid">
+                        <button type="button" class="btn btn-outline-secondary" id="PasskeySignIn" hidden>
+                            @Html.Icon("fingerprint")@Html.LocalizedText("LOGIN", "PASSKEY_SIGNIN")
+                        </button>
+                    </div>
+                }
+
                 @if (!Model.PageBoardContext.BoardSettings.DisableRegistrations)
                 {
                     <div class="account-footer">
@@ -99,6 +109,14 @@
                     </div>
                 }
             </form>
+
+            @if (Model.PasskeysAvailable)
+            {
+                <form method="post" asp-page-handler="Passkey" id="PasskeyForm" hidden>
+                    <input type="hidden" name="passkeyCredential" id="PasskeyCredential" />
+                    <input type="hidden" name="passkeyRememberMe" id="PasskeyRememberMe" value="false" />
+                </form>
+            }
         </div>
     </div>
 </div>
@@ -107,4 +125,37 @@
     @await Html.PartialAsync("_ValidationScriptPartial")
 
     <script>togglePassword(); </script>
+
+    @if (Model.PasskeysAvailable)
+    {
+        @await Html.PartialAsync("_PasskeyScripts")
+        <script>
+            (function () {
+                var button = document.getElementById('PasskeySignIn');
+
+                if (!window.yafPasskeys.supported) {
+                    return;
+                }
+
+                button.hidden = false;
+                document.getElementById('PasskeyDivider').hidden = false;
+
+                button.addEventListener('click', async function () {
+                    button.disabled = true;
+
+                    try {
+                        var credential = await window.yafPasskeys.get('@Html.Raw(Url.Page(ForumPages.Account_Login.GetPageName(), "PasskeyOptions"))');
+
+                        document.getElementById('PasskeyCredential').value = credential;
+                        document.getElementById('PasskeyRememberMe').value = document.getElementById('Input_RememberMe').checked;
+                        document.getElementById('PasskeyForm').submit();
+                    } catch (error) {
+                        // canceled by the member (or no passkey on this device): nothing to do
+                        console.log(error);
+                        button.disabled = false;
+                    }
+                });
+            })();
+        </script>
+    }
 }

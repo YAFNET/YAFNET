@@ -11716,6 +11716,66 @@
             "#text": "<li>Ouvrez votre application Authenticator et ajoutez un nouveau compte</li><li>Scannez le code QR ou saisissez manuellement le code de configuration</li><li>Saisissez le code de validation de votre Authenticator</li><li>Cliquez pour <i>Activer l'authentification à deux facteurs</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Clé d'accès"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Clés d'accès"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Connectez-vous sans mot de passe : avec l'empreinte digitale, le visage ou le code PIN de votre appareil ou avec une clé de sécurité. La clé d'accès reste sur l'appareil, le forum ne conserve que sa clé publique."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Ajouter une clé d'accès"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "La clé d'accès a été ajoutée. Vous pouvez maintenant vous connecter avec elle."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Ajoutée :"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "La clé d'accès n'a pas pu être ajoutée. Veuillez réessayer."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Dernière utilisation :"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Vous pouvez avoir au plus {0} clés d'accès. Supprimez-en une d'abord."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Nom de la nouvelle clé d'accès"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "p. ex. Mon téléphone"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "jamais"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Supprimer"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "La clé d'accès a été supprimée."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Ce navigateur ne prend pas en charge les clés d'accès."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Vos paramètres ont été enregistrés."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Cliquez sur <strong>[[TOOLBAR.LOGIN]]</strong> dans l’en-tête et saisissez votre nom d’utilisateur ou votre adresse e-mail ainsi que votre mot de passe.</p>\r\n<p>Si vous cochez <strong>[[LOGIN.AUTO]]</strong>, vous restez connecté pendant un mois sur cet ordinateur, même après avoir fermé le navigateur. Ne l’utilisez pas sur un ordinateur partagé avec d’autres personnes. Sans cette option, vous êtes déconnecté à la fermeture du navigateur. Pour vous déconnecter, ouvrez le menu utilisateur en haut à droite et cliquez sur <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Authentification à deux facteurs</h3>\r\n<p>L’authentification à deux facteurs protège votre compte même si quelqu’un connaît votre mot de passe : lors de la connexion, le forum demande aussi un code provenant d’une application d’authentification sur votre téléphone.</p>\r\n<ol>\r\n<li>Ouvrez <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu utilisateur, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Cliquez sur <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Ajoutez un nouveau compte dans votre application d’authentification (p. ex. Microsoft Authenticator, Google Authenticator) en scannant le code QR ou en saisissant le <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Saisissez le code affiché par l’application pour confirmer.</li>\r\n</ol>\r\n<p>Désormais, la connexion demande le code de l’application après le mot de passe (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Vous pouvez la désactiver sur la même page avec <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Protéger votre compte</h3>\r\n<ul>\r\n<li>Utilisez un mot de passe que vous n’utilisez nulle part ailleurs. Vous pouvez le changer avec <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Le forum ne vous demande jamais votre mot de passe par e-mail ou par message privé.</li>\r\n<li>Si vous avez oublié votre mot de passe, voir <a href=\"[[help:recover]]\">Récupérer un mot de passe perdu</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Après plusieurs mots de passe erronés, le compte est bloqué pendant quelques minutes.</p>"
+            "#text": "<p>Cliquez sur <strong>[[TOOLBAR.LOGIN]]</strong> dans l’en-tête et saisissez votre nom d’utilisateur ou votre adresse e-mail ainsi que votre mot de passe.</p>\r\n<p>Si vous cochez <strong>[[LOGIN.AUTO]]</strong>, vous restez connecté pendant un mois sur cet ordinateur, même après avoir fermé le navigateur. Ne l’utilisez pas sur un ordinateur partagé avec d’autres personnes. Sans cette option, vous êtes déconnecté à la fermeture du navigateur. Pour vous déconnecter, ouvrez le menu utilisateur en haut à droite et cliquez sur <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Authentification à deux facteurs</h3>\r\n<p>L’authentification à deux facteurs protège votre compte même si quelqu’un connaît votre mot de passe : lors de la connexion, le forum demande aussi un code provenant d’une application d’authentification sur votre téléphone.</p>\r\n<ol>\r\n<li>Ouvrez <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu utilisateur, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Cliquez sur <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Ajoutez un nouveau compte dans votre application d’authentification (p. ex. Microsoft Authenticator, Google Authenticator) en scannant le code QR ou en saisissant le <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Saisissez le code affiché par l’application pour confirmer.</li>\r\n</ol>\r\n<p>Désormais, la connexion demande le code de l’application après le mot de passe (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Vous pouvez la désactiver sur la même page avec <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Une clé d’accès vous connecte sans mot de passe : avec l’empreinte digitale, le visage ou le code PIN de votre téléphone ou ordinateur, ou avec une clé de sécurité. Ajoutez-en une dans <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> avec <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (votre mot de passe est demandé une fois), puis cliquez sur <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> sur la page de connexion. Une clé d’accès ne peut pas être devinée ni hameçonnée, le forum ne demande donc pas de code à deux facteurs ensuite. Supprimez la clé d’accès d’un appareil perdu sur la même page.</p>\n<h3 class=\"h6 mt-3\">Protéger votre compte</h3>\r\n<ul>\r\n<li>Utilisez un mot de passe que vous n’utilisez nulle part ailleurs. Vous pouvez le changer avec <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Le forum ne vous demande jamais votre mot de passe par e-mail ou par message privé.</li>\r\n<li>Si vous avez oublié votre mot de passe, voir <a href=\"[[help:recover]]\">Récupérer un mot de passe perdu</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Après plusieurs mots de passe erronés, le compte est bloqué pendant quelques minutes.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Vous n’avez pas encore de compte ?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "ou"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "La connexion avec la clé d'accès a échoué. Veuillez réessayer ou utiliser votre mot de passe."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Se connecter avec une clé d'accès"
           },
           {
             "@tag": "PASSWORD",

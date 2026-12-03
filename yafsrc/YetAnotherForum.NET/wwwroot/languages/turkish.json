@@ -11716,6 +11716,66 @@
             "#text": "<li>Kimlik doğrulama (Authenticator) uygulamanızı açın ve yeni bir hesap ekleyin</li><li>QR kodunu tarayın veya kurulum kodunu elle girin</li><li>Kimlik doğrulama uygulamanızdaki doğrulama kodunu girin</li><li><i>İki faktörlü kimlik doğrulamayı aç</i> düğmesine tıklayın</li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Geçiş anahtarı"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Geçiş anahtarları"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Şifresiz giriş: cihazınızın parmak izi, yüzü veya PIN kodu ile ya da bir güvenlik anahtarıyla. Geçiş anahtarı cihazda kalır, forum yalnızca ortak anahtarını saklar."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Geçiş anahtarı ekle"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Geçiş anahtarı eklendi. Artık onunla giriş yapabilirsiniz."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Eklendi:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Geçiş anahtarı eklenemedi. Lütfen tekrar deneyin."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Son kullanım:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "En fazla {0} geçiş anahtarınız olabilir. Önce birini kaldırın."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Yeni geçiş anahtarının adı"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "ör. Telefonum"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "hiç"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Kaldır"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Geçiş anahtarı kaldırıldı."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Bu tarayıcı geçiş anahtarlarını desteklemiyor."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Ayarlarınız kaydedildi."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Başlıktaki <strong>[[TOOLBAR.LOGIN]]</strong> öğesine tıklayın ve kullanıcı adınızı veya e-posta adresinizi ve parolanızı girin.</p>\r\n<p><strong>[[LOGIN.AUTO]]</strong> seçeneğini işaretlerseniz, tarayıcıyı kapattıktan sonra bile bu bilgisayarda bir ay boyunca oturumunuz açık kalır. Başka kişilerin kullandığı bir bilgisayarda bunu kullanmayın. Bu seçenek olmadan tarayıcıyı kapattığınızda oturumunuz kapanır. Çıkış yapmak için sağ üstteki kullanıcı menüsünü açın ve <strong>[[TOOLBAR.LOGOUT]]</strong> öğesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">İki faktörlü kimlik doğrulama</h3>\r\n<p>İki faktörlü kimlik doğrulama, biri parolanızı bilse bile hesabınızı korur: giriş yaptığınızda forum ayrıca telefonunuzdaki bir doğrulama uygulamasından bir kod ister.</p>\r\n<ol>\r\n<li><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> sayfasını açın (kullanıcı menüsü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li><strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong> öğesine tıklayın.</li>\r\n<li>QR kodunu tarayarak veya <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong> girerek doğrulama uygulamanıza (ör. Microsoft Authenticator, Google Authenticator) yeni bir hesap ekleyin.</li>\r\n<li>Onaylamak için uygulamanın gösterdiği kodu girin.</li>\r\n</ol>\r\n<p>Bundan sonra giriş, paroladan sonra uygulamanın kodunu ister (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Aynı sayfada <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong> ile kapatabilirsiniz.</p>\r\n<h3 class=\"h6 mt-3\">Hesabınızı güvende tutma</h3>\r\n<ul>\r\n<li>Başka hiçbir yerde kullanmadığınız bir parola kullanın. Parolanızı <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> ile değiştirebilirsiniz.</li>\r\n<li>Forum parolanızı asla e-postayla veya özel mesajla istemez.</li>\r\n<li>Parolanızı unuttuysanız bkz. <a href=\"[[help:recover]]\">Kayıp Parolayı Kurtarma</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Birkaç yanlış paroladan sonra hesap birkaç dakikalığına kilitlenir.</p>"
+            "#text": "<p>Başlıktaki <strong>[[TOOLBAR.LOGIN]]</strong> öğesine tıklayın ve kullanıcı adınızı veya e-posta adresinizi ve parolanızı girin.</p>\r\n<p><strong>[[LOGIN.AUTO]]</strong> seçeneğini işaretlerseniz, tarayıcıyı kapattıktan sonra bile bu bilgisayarda bir ay boyunca oturumunuz açık kalır. Başka kişilerin kullandığı bir bilgisayarda bunu kullanmayın. Bu seçenek olmadan tarayıcıyı kapattığınızda oturumunuz kapanır. Çıkış yapmak için sağ üstteki kullanıcı menüsünü açın ve <strong>[[TOOLBAR.LOGOUT]]</strong> öğesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">İki faktörlü kimlik doğrulama</h3>\r\n<p>İki faktörlü kimlik doğrulama, biri parolanızı bilse bile hesabınızı korur: giriş yaptığınızda forum ayrıca telefonunuzdaki bir doğrulama uygulamasından bir kod ister.</p>\r\n<ol>\r\n<li><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> sayfasını açın (kullanıcı menüsü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li><strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong> öğesine tıklayın.</li>\r\n<li>QR kodunu tarayarak veya <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong> girerek doğrulama uygulamanıza (ör. Microsoft Authenticator, Google Authenticator) yeni bir hesap ekleyin.</li>\r\n<li>Onaylamak için uygulamanın gösterdiği kodu girin.</li>\r\n</ol>\r\n<p>Bundan sonra giriş, paroladan sonra uygulamanın kodunu ister (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Aynı sayfada <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong> ile kapatabilirsiniz.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Geçiş anahtarı sizi şifresiz giriş yaptırır: telefonunuzun veya bilgisayarınızın parmak izi, yüzü veya PIN kodu ile ya da bir güvenlik anahtarıyla. <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> sayfasında <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> ile bir tane ekleyin (şifreniz bir kez sorulur), ardından giriş sayfasında <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> öğesine tıklayın. Geçiş anahtarı tahmin edilemez veya oltalama ile çalınamaz, bu yüzden forum ondan sonra iki faktörlü kod istemez. Kaybolan bir cihazın geçiş anahtarını aynı sayfada kaldırın.</p>\n<h3 class=\"h6 mt-3\">Hesabınızı güvende tutma</h3>\r\n<ul>\r\n<li>Başka hiçbir yerde kullanmadığınız bir parola kullanın. Parolanızı <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> ile değiştirebilirsiniz.</li>\r\n<li>Forum parolanızı asla e-postayla veya özel mesajla istemez.</li>\r\n<li>Parolanızı unuttuysanız bkz. <a href=\"[[help:recover]]\">Kayıp Parolayı Kurtarma</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Birkaç yanlış paroladan sonra hesap birkaç dakikalığına kilitlenir.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Henüz bir hesabınız yok mu?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "veya"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Geçiş anahtarıyla giriş başarısız oldu. Lütfen tekrar deneyin veya şifrenizi kullanın."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Geçiş anahtarıyla giriş yap"
           },
           {
             "@tag": "PASSWORD",

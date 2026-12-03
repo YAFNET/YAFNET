@@ -242,9 +242,122 @@
 				</div>
 			</div>
 		}
+
+		@if (Model.PasskeysAvailable)
+		{
+			<div class="card mb-3" id="Passkeys">
+				<div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+					<span>
+						@Html.Icon("fingerprint")@Html.LocalizedText("EDIT_SETTINGS", "PASSKEYS")
+					</span>
+					<span class="badge @(Model.Passkeys.Count > 0 ? "text-bg-success" : "text-bg-secondary")" id="PasskeyCount">
+						@Model.Passkeys.Count
+					</span>
+				</div>
+				<div class="card-body">
+					<p class="small text-body-secondary">@Html.LocalizedText("EDIT_SETTINGS", "PASSKEYS_HELP")</p>
+
+					@if (Model.Passkeys.Count > 0)
+					{
+						<ul class="list-group mb-3" id="PasskeyList">
+							@foreach (var passkey in Model.Passkeys)
+							{
+								<li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-2">
+									<div>
+										<div class="fw-semibold">@Html.Icon("key", "text-secondary")@passkey.Name</div>
+										<div class="small text-body-secondary">
+											@Html.LocalizedText("EDIT_SETTINGS", "PASSKEY_CREATED")
+											@(Model.Get<IDateTimeService>().FormatDateTime(passkey.Created))
+											&middot;
+											@Html.LocalizedText("EDIT_SETTINGS", "PASSKEY_LAST_USED")
+											@(passkey.LastUsed.HasValue
+												  ? Model.Get<IDateTimeService>().FormatDateTime(passkey.LastUsed.Value)
+												  : Model.GetText("EDIT_SETTINGS", "PASSKEY_NEVER_USED"))
+										</div>
+									</div>
+									<form method="post">
+										<button type="submit"
+										        button-style="None"
+										        class="btn btn-sm btn-outline-danger"
+										        icon="trash"
+										        asp-page-handler="RemovePasskey"
+										        asp-route-passkeyId="@passkey.ID"
+										        text-localized-page="EDIT_SETTINGS"
+										        text-localized-tag="PASSKEY_REMOVE"></button>
+									</form>
+								</li>
+							}
+						</ul>
+					}
+
+					<form method="post" asp-page-handler="AddPasskey" id="PasskeyAddForm">
+						<input type="hidden" asp-for="PasskeyCredential" />
+						<div class="row align-items-end">
+							<div class="mb-3 col-md">
+								<label asp-for="PasskeyName" class="form-label" localized-page="EDIT_SETTINGS" localized-tag="PASSKEY_NAME"></label>
+								<input type="text" class="form-control" asp-for="PasskeyName" maxlength="255" placeholder="@Html.LocalizedText("EDIT_SETTINGS", "PASSKEY_NAME_PLACEHOLDER")">
+							</div>
+							@if (Model.PageBoardContext.MembershipUser.PasswordHash.IsSet())
+							{
+								<div class="mb-3 col-md">
+									<label for="PasskeyPassword" class="form-label" localized-page="EDIT_PROFILE" localized-tag="CURRENT_PASSWORD"></label>
+									<input asp-for="CurrentPassword" id="PasskeyPassword" type="password" class="form-control" autocomplete="current-password" required />
+								</div>
+							}
+							<div class="mb-3 col-md-auto">
+								<button type="button" class="btn btn-primary" id="PasskeyAdd">
+									@Html.Icon("plus")@Html.LocalizedText("EDIT_SETTINGS", "PASSKEY_ADD")
+								</button>
+							</div>
+						</div>
+						<div class="alert alert-warning mb-0" id="PasskeyUnsupported" hidden>
+							@Html.LocalizedText("EDIT_SETTINGS", "PASSKEY_UNSUPPORTED")
+						</div>
+					</form>
+				</div>
+			</div>
+		}
 	</div>
 </div>
 
 @section Scripts {
 	@await Html.PartialAsync("_ChoicesScriptsPartial")
+
+	@if (Model.PasskeysAvailable)
+	{
+		@await Html.PartialAsync("_PasskeyScripts")
+		<script>
+			(function () {
+				var button = document.getElementById('PasskeyAdd');
+				var form = document.getElementById('PasskeyAddForm');
+
+				if (!window.yafPasskeys.supported) {
+					button.disabled = true;
+					document.getElementById('PasskeyUnsupported').hidden = false;
+					return;
+				}
+
+				button.addEventListener('click', async function () {
+					var password = document.getElementById('PasskeyPassword');
+
+					// the password first, before the browser asks for the passkey
+					if (password && !password.reportValidity()) {
+						return;
+					}
+
+					button.disabled = true;
+
+					try {
+						document.getElementById('PasskeyCredential').value =
+							await window.yafPasskeys.create('@Html.Raw(Url.Page(ForumPages.Profile_EditSettings.GetPageName(), "PasskeyOptions"))');
+						form.submit();
+					} catch (error) {
+						// canceled by the member: nothing to do
+						console.log(error);
+						button.disabled = false;
+					}
+				});
+			})();
+		</script>
+	}
 }

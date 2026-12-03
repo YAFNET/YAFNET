@@ -11716,6 +11716,66 @@
             "#text": "<li>Öppna din autentiseringsapp och lägg till ett nytt konto</li><li>Skanna QR-koden eller ange konfigurationskoden manuellt</li><li>Ange verifieringskoden från din autentiseringsapp</li><li>Klicka på <i>Aktivera tvåfaktorsautentisering</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Nyckel"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Nycklar (passkeys)"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Logga in utan lösenord: med fingeravtryck, ansikte eller PIN-kod på din enhet eller med en säkerhetsnyckel. Nyckeln stannar på enheten, forumet sparar bara dess offentliga nyckel."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Lägg till en nyckel"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Nyckeln har lagts till. Du kan nu logga in med den."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Tillagd:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Nyckeln kunde inte läggas till. Försök igen."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Senast använd:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Du kan ha högst {0} nycklar. Ta bort en först."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Namn på den nya nyckeln"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "t.ex. Min telefon"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "aldrig"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Ta bort"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Nyckeln har tagits bort."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Den här webbläsaren stöder inte nycklar (passkeys)."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Dina inställningar har sparats."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klicka på <strong>[[TOOLBAR.LOGIN]]</strong> i sidhuvudet och ange ditt användarnamn eller din e-postadress samt ditt lösenord.</p>\r\n<p>Om du markerar <strong>[[LOGIN.AUTO]]</strong> förblir du inloggad i en månad på den här datorn, även efter att du har stängt webbläsaren. Använd det inte på en dator som andra också använder. Utan det loggas du ut när du stänger webbläsaren. För att logga ut öppnar du användarmenyn uppe till höger och klickar på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering</h3>\r\n<p>Tvåfaktorsautentisering skyddar ditt konto även om någon känner till ditt lösenord: när du loggar in frågar forumet även efter en kod från en autentiseringsapp i din telefon.</p>\r\n<ol>\r\n<li>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (användarmenyn, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klicka på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lägg till ett nytt konto i din autentiseringsapp (t.ex. Microsoft Authenticator, Google Authenticator) genom att skanna QR-koden eller ange <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Ange koden som appen visar för att bekräfta.</li>\r\n</ol>\r\n<p>Från och med nu frågar inloggningen efter appens kod efter lösenordet (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan stänga av det på samma sida med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Håll ditt konto säkert</h3>\r\n<ul>\r\n<li>Använd ett lösenord som du inte använder någon annanstans. Du kan ändra det under <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumet ber aldrig om ditt lösenord via e-post eller privat meddelande.</li>\r\n<li>Om du har glömt ditt lösenord, se <a href=\"[[help:recover]]\">Återställ ett glömt lösenord</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Efter flera felaktiga lösenord låses kontot i några minuter.</p>"
+            "#text": "<p>Klicka på <strong>[[TOOLBAR.LOGIN]]</strong> i sidhuvudet och ange ditt användarnamn eller din e-postadress samt ditt lösenord.</p>\r\n<p>Om du markerar <strong>[[LOGIN.AUTO]]</strong> förblir du inloggad i en månad på den här datorn, även efter att du har stängt webbläsaren. Använd det inte på en dator som andra också använder. Utan det loggas du ut när du stänger webbläsaren. För att logga ut öppnar du användarmenyn uppe till höger och klickar på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering</h3>\r\n<p>Tvåfaktorsautentisering skyddar ditt konto även om någon känner till ditt lösenord: när du loggar in frågar forumet även efter en kod från en autentiseringsapp i din telefon.</p>\r\n<ol>\r\n<li>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (användarmenyn, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klicka på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lägg till ett nytt konto i din autentiseringsapp (t.ex. Microsoft Authenticator, Google Authenticator) genom att skanna QR-koden eller ange <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Ange koden som appen visar för att bekräfta.</li>\r\n</ol>\r\n<p>Från och med nu frågar inloggningen efter appens kod efter lösenordet (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan stänga av det på samma sida med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>En nyckel (passkey) loggar in dig utan lösenord: med fingeravtryck, ansikte eller PIN-kod på din telefon eller dator, eller med en säkerhetsnyckel. Lägg till en i <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> med <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (ditt lösenord efterfrågas en gång) och klicka sedan på <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> på inloggningssidan. En nyckel kan inte gissas eller nätfiskas, därför frågar forumet inte efter en tvåfaktorskod efteråt. Ta bort nyckeln för en förlorad enhet på samma sida.</p>\n<h3 class=\"h6 mt-3\">Håll ditt konto säkert</h3>\r\n<ul>\r\n<li>Använd ett lösenord som du inte använder någon annanstans. Du kan ändra det under <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumet ber aldrig om ditt lösenord via e-post eller privat meddelande.</li>\r\n<li>Om du har glömt ditt lösenord, se <a href=\"[[help:recover]]\">Återställ ett glömt lösenord</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Efter flera felaktiga lösenord låses kontot i några minuter.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Har du inget konto än?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "eller"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Inloggningen med nyckeln misslyckades. Försök igen eller använd ditt lösenord."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Logga in med en nyckel"
           },
           {
             "@tag": "PASSWORD",

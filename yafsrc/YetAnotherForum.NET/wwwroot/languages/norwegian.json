@@ -11716,6 +11716,66 @@
             "#text": "<li>Åpne autentiseringsappen og legg til en ny konto</li><li>Skann QR-koden eller skriv inn oppsettkoden manuelt</li><li>Skriv inn bekreftelseskoden fra autentiseringsappen</li><li>Klikk på <i>Slå på tofaktorautentisering</i></li>"
           },
           {
+            "@tag": "PASSKEY",
+            "#text": "Passnøkkel"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Passnøkler"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Logg inn uten passord: med fingeravtrykk, ansikt eller PIN-kode på enheten din eller med en sikkerhetsnøkkel. Passnøkkelen blir på enheten, forumet lagrer bare den offentlige nøkkelen."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Legg til en passnøkkel"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Passnøkkelen ble lagt til. Du kan nå logge inn med den."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Lagt til:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Passnøkkelen kunne ikke legges til. Prøv igjen."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Sist brukt:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Du kan ha maks {0} passnøkler. Fjern en først."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Navn på den nye passnøkkelen"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "f.eks. Telefonen min"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "aldri"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Fjern"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Passnøkkelen ble fjernet."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Denne nettleseren støtter ikke passnøkler."
+          },
+          {
             "@tag": "SETTINGS_SAVED",
             "#text": "Innstillingene dine er lagret."
           },
@@ -12528,7 +12588,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klikk på <strong>[[TOOLBAR.LOGIN]]</strong> i toppteksten og skriv inn brukernavnet eller e-postadressen din og passordet ditt.</p>\r\n<p>Hvis du krysser av for <strong>[[LOGIN.AUTO]]</strong>, forblir du innlogget i en måned på denne datamaskinen, også etter at du har lukket nettleseren. Ikke bruk det på en datamaskin som andre også bruker. Uten det blir du logget ut når du lukker nettleseren. For å logge ut åpner du brukermenyen øverst til høyre og klikker på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tofaktorautentisering</h3>\r\n<p>Tofaktorautentisering beskytter kontoen din selv om noen kjenner passordet ditt: når du logger inn, ber forumet i tillegg om en kode fra en autentiseringsapp på telefonen din.</p>\r\n<ol>\r\n<li>Åpne <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (brukermenyen, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klikk på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Legg til en ny konto i autentiseringsappen din (f.eks. Microsoft Authenticator, Google Authenticator) ved å skanne QR-koden eller skrive inn <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Skriv inn koden appen viser, for å bekrefte.</li>\r\n</ol>\r\n<p>Fra nå av ber innloggingen om koden fra appen etter passordet (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan slå det av på samme side med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hold kontoen din trygg</h3>\r\n<ul>\r\n<li>Bruk et passord du ikke bruker noe annet sted. Du kan endre det under <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumet ber aldri om passordet ditt via e-post eller privat melding.</li>\r\n<li>Hvis du har glemt passordet ditt, se <a href=\"[[help:recover]]\">Gjenopprette et glemt passord</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Etter flere feil passord blir kontoen låst i noen minutter.</p>"
+            "#text": "<p>Klikk på <strong>[[TOOLBAR.LOGIN]]</strong> i toppteksten og skriv inn brukernavnet eller e-postadressen din og passordet ditt.</p>\r\n<p>Hvis du krysser av for <strong>[[LOGIN.AUTO]]</strong>, forblir du innlogget i en måned på denne datamaskinen, også etter at du har lukket nettleseren. Ikke bruk det på en datamaskin som andre også bruker. Uten det blir du logget ut når du lukker nettleseren. For å logge ut åpner du brukermenyen øverst til høyre og klikker på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tofaktorautentisering</h3>\r\n<p>Tofaktorautentisering beskytter kontoen din selv om noen kjenner passordet ditt: når du logger inn, ber forumet i tillegg om en kode fra en autentiseringsapp på telefonen din.</p>\r\n<ol>\r\n<li>Åpne <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (brukermenyen, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klikk på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Legg til en ny konto i autentiseringsappen din (f.eks. Microsoft Authenticator, Google Authenticator) ved å skanne QR-koden eller skrive inn <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Skriv inn koden appen viser, for å bekrefte.</li>\r\n</ol>\r\n<p>Fra nå av ber innloggingen om koden fra appen etter passordet (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan slå det av på samme side med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>En passnøkkel logger deg inn uten passord: med fingeravtrykk, ansikt eller PIN-kode på telefonen eller datamaskinen din, eller med en sikkerhetsnøkkel. Legg til en i <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> med <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (passordet ditt spørres om én gang), og klikk deretter <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> på innloggingssiden. En passnøkkel kan ikke gjettes eller fiskes, så forumet ber ikke om en tofaktorkode etterpå. Fjern passnøkkelen til en mistet enhet på samme side.</p>\n<h3 class=\"h6 mt-3\">Hold kontoen din trygg</h3>\r\n<ul>\r\n<li>Bruk et passord du ikke bruker noe annet sted. Du kan endre det under <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumet ber aldri om passordet ditt via e-post eller privat melding.</li>\r\n<li>Hvis du har glemt passordet ditt, se <a href=\"[[help:recover]]\">Gjenopprette et glemt passord</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Etter flere feil passord blir kontoen låst i noen minutter.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13219,6 +13279,18 @@
           {
             "@tag": "NO_ACCOUNT",
             "#text": "Har du ikke en konto ennå?"
+          },
+          {
+            "@tag": "OR",
+            "#text": "eller"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Innloggingen med passnøkkelen mislyktes. Prøv igjen eller bruk passordet ditt."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Logg inn med en passnøkkel"
           },
           {
             "@tag": "PASSWORD",
