@@ -1019,6 +1019,10 @@
             "#text": "Tittar på sina prestationer"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Tittar på sina bokmärken"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Tittar på sina utkast"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Bokmärk det här inlägget"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Inlägget bokmärktes."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Bokmärkt"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Du har inga bokmärken. Klicka på bokmärkesikonen bredvid ett inläggs nummer för att spara inlägget här."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Anteckning"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Lägg till en anteckning (valfritt)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Anteckningen sparades."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Ta bort bokmärke"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Bokmärket togs bort."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Spara anteckning"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mina bokmärken"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Fältet under ett ämnes rubrik innehåller ämnets verktyg:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - skickar en länk till ämnet till någon via e-post (bara för medlemmar).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierar ämnets adress, t.ex. för att länka till det från en annan webbplats.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du får en avisering om nya svar, se <a href=\"[[help:subscriptions]]\">Bevaka ämnen och forum</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - visar ämnet i en utskriftsvänlig version.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - ämnets flöde, om forumet erbjuder flöden, se <a href=\"[[help:rss]]\">Flöden</a>.</li>\r\n</ul>\r\n<p>Moderatorer ser även <strong>[[POSTS.MANAGE_TOPIC]]</strong> för att flytta, låsa eller radera ämnet, se <a href=\"[[help:moderating]]\">Moderatorguide</a>.</p>"
+            "#text": "<p>Fältet under ett ämnes rubrik innehåller ämnets verktyg:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - skickar en länk till ämnet till någon via e-post (bara för medlemmar).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierar ämnets adress, t.ex. för att länka till det från en annan webbplats.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du får en avisering om nya svar, se <a href=\"[[help:subscriptions]]\">Bevaka ämnen och forum</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - visar ämnet i en utskriftsvänlig version.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - ämnets flöde, om forumet erbjuder flöden, se <a href=\"[[help:rss]]\">Flöden</a>.</li>\r\n</ul><p>För att spara ett enskilt inlägg till senare klickar du på bokmärkesikonen bredvid inläggets nummer (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> i din användarmeny visar de bokmärkta inläggen; där kan du lägga till en anteckning till vart och ett eller ta bort det.</p>\r\n<p>Moderatorer ser även <strong>[[POSTS.MANAGE_TOPIC]]</strong> för att flytta, låsa eller radera ämnet, se <a href=\"[[help:moderating]]\">Moderatorguide</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Visar sidan Album som visar alla dina album."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Mina bokmärken"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Inläggen som du har sparat till senare"
           },
           {
             "@tag": "MYDRAFTS",

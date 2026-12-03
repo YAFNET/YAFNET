@@ -1019,6 +1019,10 @@
             "#text": "Katselee saavutuksiaan"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Katselee kirjanmerkkejään"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Katselee luonnoksiaan"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Lisää viesti kirjanmerkkeihin"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Viesti lisättiin kirjanmerkkeihin."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Lisätty kirjanmerkkeihin"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Sinulla ei ole kirjanmerkkejä. Tallenna viesti tänne napsauttamalla viestin numeron vieressä olevaa kirjanmerkkikuvaketta."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Muistiinpano"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Lisää muistiinpano (valinnainen)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Muistiinpano tallennettiin."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Poista kirjanmerkki"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Kirjanmerkki poistettiin."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Tallenna muistiinpano"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kirjanmerkkini"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Aiheen otsikon alla olevassa palkissa ovat aiheen työkalut:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - lähettää linkin aiheeseen jollekulle sähköpostilla (vain jäsenille).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopioi aiheen osoitteen, esim. linkittämistä varten toisella verkkosivustolla.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - saat ilmoituksen uusista vastauksista, katso <a href=\"[[help:subscriptions]]\">Aiheiden ja alueiden seuraaminen</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - näyttää aiheen tulostettavana versiona.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - aiheen syöte, jos foorumi tarjoaa syötteitä, katso <a href=\"[[help:rss]]\">Syötteet</a>.</li>\r\n</ul>\r\n<p>Moderaattorit näkevät lisäksi valikon <strong>[[POSTS.MANAGE_TOPIC]]</strong>, josta aiheen voi siirtää, lukita tai poistaa, katso <a href=\"[[help:moderating]]\">Moderaattorin opas</a>.</p>"
+            "#text": "<p>Aiheen otsikon alla olevassa palkissa ovat aiheen työkalut:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - lähettää linkin aiheeseen jollekulle sähköpostilla (vain jäsenille).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopioi aiheen osoitteen, esim. linkittämistä varten toisella verkkosivustolla.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - saat ilmoituksen uusista vastauksista, katso <a href=\"[[help:subscriptions]]\">Aiheiden ja alueiden seuraaminen</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - näyttää aiheen tulostettavana versiona.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - aiheen syöte, jos foorumi tarjoaa syötteitä, katso <a href=\"[[help:rss]]\">Syötteet</a>.</li>\r\n</ul><p>Voit tallentaa yksittäisen viestin myöhempää varten napsauttamalla viestin numeron vieressä olevaa kirjanmerkkikuvaketta (<strong>[[BOOKMARKS.ADD]]</strong>). Käyttäjävalikon <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> näyttää kirjanmerkityt viestit; siellä voit lisätä kuhunkin muistiinpanon tai poistaa sen.</p>\r\n<p>Moderaattorit näkevät lisäksi valikon <strong>[[POSTS.MANAGE_TOPIC]]</strong>, josta aiheen voi siirtää, lukita tai poistaa, katso <a href=\"[[help:moderating]]\">Moderaattorin opas</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Näyttää Albumit-sivun, jossa näkyvät kaikki albumisi."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Kirjanmerkkini"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Viestit, jotka tallensit myöhempää varten"
           },
           {
             "@tag": "MYDRAFTS",

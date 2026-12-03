@@ -1609,6 +1609,7 @@ public static class MessageRepositoryExtensions
                 await BoardContext.Current.GetRepository<MessageReportedAudit>().DeleteAsync(x => x.MessageID == message.ID);
                 await BoardContext.Current.GetRepository<MessageReported>().DeleteAsync(x => x.ID == message.ID);
                 await BoardContext.Current.GetRepository<Thanks>().DeleteAsync(x => x.MessageID == message.ID);
+                await BoardContext.Current.GetRepository<Bookmark>().DeleteAsync(x => x.MessageID == message.ID);
                 await BoardContext.Current.GetRepository<MessageHistory>().DeleteAsync(x => x.MessageID == message.ID);
 
                 // -- update message positions inside the topic

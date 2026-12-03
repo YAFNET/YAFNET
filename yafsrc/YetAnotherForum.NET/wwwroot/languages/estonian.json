@@ -1019,6 +1019,10 @@
             "#text": "Vaatab oma saavutusi"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Vaatab oma järjehoidjaid"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Vaatab oma mustandeid"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Lisa postitus järjehoidjatesse"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Postitus lisati järjehoidjatesse."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Lisatud järjehoidjatesse"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Sul pole järjehoidjaid. Klõpsa postituse numbri kõrval olevat järjehoidja ikooni, et postitus siia salvestada."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Märkus"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Lisa märkus (valikuline)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Märkus salvestati."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Eemalda järjehoidja"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Järjehoidja eemaldati."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Salvesta märkus"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Minu järjehoidjad"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Teema pealkirja all olev riba sisaldab teema tööriistu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – saadab kellelegi e-postiga lingi teemale (ainult liikmetele).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – kopeerib teema aadressi, nt et sellele teisel veebisaidil viidata.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – teid teavitatakse uutest vastustest, vt <a href=\"[[help:subscriptions]]\">Teemade ja foorumite jälgimine</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – näitab teemat printimiseks sobival kujul.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – teema voog, kui foorum pakub vooge, vt <a href=\"[[help:rss]]\">Vood</a>.</li>\r\n</ul>\r\n<p>Moderaatorid näevad ka valikut <strong>[[POSTS.MANAGE_TOPIC]]</strong> teema teisaldamiseks, lukustamiseks või kustutamiseks, vt <a href=\"[[help:moderating]]\">Moderaatori juhend</a>.</p>"
+            "#text": "<p>Teema pealkirja all olev riba sisaldab teema tööriistu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – saadab kellelegi e-postiga lingi teemale (ainult liikmetele).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – kopeerib teema aadressi, nt et sellele teisel veebisaidil viidata.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – teid teavitatakse uutest vastustest, vt <a href=\"[[help:subscriptions]]\">Teemade ja foorumite jälgimine</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – näitab teemat printimiseks sobival kujul.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – teema voog, kui foorum pakub vooge, vt <a href=\"[[help:rss]]\">Vood</a>.</li>\r\n</ul><p>Üksiku postituse hilisemaks salvestamiseks klõpsa postituse numbri kõrval olevat järjehoidja ikooni (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> sinu kasutajamenüüs näitab järjehoidjatesse lisatud postitusi; seal saad igale lisada märkuse või selle eemaldada.</p>\r\n<p>Moderaatorid näevad ka valikut <strong>[[POSTS.MANAGE_TOPIC]]</strong> teema teisaldamiseks, lukustamiseks või kustutamiseks, vt <a href=\"[[help:moderating]]\">Moderaatori juhend</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Kuvab albumite lehe, mis näitab kõiki teie albumeid."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Minu järjehoidjad"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Postitused, mille salvestasid hilisemaks"
           },
           {
             "@tag": "MYDRAFTS",

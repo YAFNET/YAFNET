@@ -139,6 +139,23 @@
     }
 }
 
+// the bookmark of the post (filled when the post is bookmarked)
+.post-bookmark {
+    padding: .125rem .375rem;
+    line-height: 1;
+    color: var(--bs-secondary-color);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--bs-link-hover-color);
+    }
+
+    &.active,
+    &.active:hover {
+        color: var(--bs-warning-text-emphasis);
+    }
+}
+
 .post-number {
     padding: .05rem .45rem;
     border: 1px solid var(--bs-border-color);

@@ -1019,6 +1019,10 @@
             "#text": "Își vizualizează realizările"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Își vizualizează marcajele"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Își vizualizează ciornele"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Adăugați mesajul la marcaje"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Mesajul a fost adăugat la marcaje."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Adăugat la marcaje"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Nu aveți marcaje. Faceți clic pe pictograma de marcaj de lângă numărul unui mesaj pentru a-l salva aici."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Notă"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Adăugați o notă (opțional)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Nota a fost salvată."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Eliminați marcajul"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Marcajul a fost eliminat."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Salvați nota"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Marcajele mele"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Bara de sub titlul unui subiect conține instrumentele subiectului:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - trimite cuiva prin e-mail un link către subiect (doar membrii).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copiază adresa subiectului, de ex. pentru a pune un link către el pe alt site.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - sunteți notificat despre răspunsurile noi, consultați <a href=\"[[help:subscriptions]]\">Urmărirea subiectelor și forumurilor</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - afișează subiectul într-o versiune pentru imprimare.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - fluxul subiectului, dacă forumul oferă fluxuri, consultați <a href=\"[[help:rss]]\">Fluxuri</a>.</li>\r\n</ul>\r\n<p>Moderatorii văd și <strong>[[POSTS.MANAGE_TOPIC]]</strong> pentru a muta, bloca sau șterge subiectul, consultați <a href=\"[[help:moderating]]\">Ghidul moderatorului</a>.</p>"
+            "#text": "<p>Bara de sub titlul unui subiect conține instrumentele subiectului:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - trimite cuiva prin e-mail un link către subiect (doar membrii).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copiază adresa subiectului, de ex. pentru a pune un link către el pe alt site.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - sunteți notificat despre răspunsurile noi, consultați <a href=\"[[help:subscriptions]]\">Urmărirea subiectelor și forumurilor</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - afișează subiectul într-o versiune pentru imprimare.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - fluxul subiectului, dacă forumul oferă fluxuri, consultați <a href=\"[[help:rss]]\">Fluxuri</a>.</li>\r\n</ul><p>Pentru a salva un singur mesaj pentru mai târziu, faceți clic pe pictograma de marcaj de lângă numărul mesajului (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> din meniul de utilizator afișează mesajele marcate; acolo puteți adăuga o notă fiecăruia sau îl puteți elimina.</p>\r\n<p>Moderatorii văd și <strong>[[POSTS.MANAGE_TOPIC]]</strong> pentru a muta, bloca sau șterge subiectul, consultați <a href=\"[[help:moderating]]\">Ghidul moderatorului</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Afișează pagina cu toate albumele dumneavoastră."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Marcajele mele"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Mesajele pe care le-ați salvat pentru mai târziu"
           },
           {
             "@tag": "MYDRAFTS",

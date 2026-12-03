@@ -1,0 +1,88 @@
+@page "{p:int=1}/{handler?}"
+@using YAF.Core.Extensions
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Web.HtmlHelpers
+@model MyBookmarksModel
+
+<div class="my-bookmarks">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 my-3">
+        <h2 class="h4 mb-0">
+            @Html.Icon("bookmark")@Html.LocalizedText("BOOKMARKS", "TITLE")
+            <span class="badge text-bg-secondary align-middle ms-1" id="BookmarkCount">@Model.Count</span>
+        </h2>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="card mb-3">
+            <div class="card-body text-center text-body-secondary py-5">
+                @Html.Icon("bookmark", "fa-2x d-block mx-auto mb-3", "far")
+                <p class="mb-0">@Html.LocalizedText("BOOKMARKS", "NO_BOOKMARKS")</p>
+            </div>
+        </div>
+    }
+    else
+    {
+        <ul class="list-group mb-3 my-bookmarks-list">
+            @foreach (var item in Model.Bookmarks)
+            {
+                <li class="list-group-item my-bookmark" id="@($"Bookmark{item.Bookmark.ID}")">
+                    <div class="my-bookmark-head">
+                        <a class="my-bookmark-title" href="@Html.Raw(item.MessageLink)">@item.Topic.TopicName</a>
+                        <span class="my-bookmark-meta">
+                            @Html.Icon("comments", "text-secondary")@item.ForumName
+                            <span class="mx-1">·</span>
+                            @Html.UserLink(item.Author)
+                            <span class="mx-1">·</span>
+                            @Html.DisplayDateTime(DateTimeFormat.BothTopic, item.Message.Posted)
+                        </span>
+                    </div>
+                    @if (item.Excerpt.IsSet())
+                    {
+                        <p class="my-bookmark-excerpt">@item.Excerpt</p>
+                    }
+                    <form method="post" class="my-bookmark-actions">
+                        <div class="input-group input-group-sm my-bookmark-note">
+                            <span class="input-group-text">@Html.Icon("note-sticky", "text-secondary", "far", marginEnd: false)</span>
+                            <input type="text"
+                                   name="note"
+                                   class="form-control"
+                                   maxlength="255"
+                                   value="@item.Bookmark.Note"
+                                   placeholder="@Model.GetText("BOOKMARKS", "NOTE_PLACEHOLDER")"
+                                   aria-label="@Model.GetText("BOOKMARKS", "NOTE")" />
+                            <button asp-page-handler="Note"
+                                    asp-route-id="@item.Bookmark.ID"
+                                    asp-route-p="@(Model.PageBoardContext.PageIndex + 1)"
+                                    button-style="OutlineSecondary"
+                                    Icon="check"
+                                    text-localized-page="BOOKMARKS"
+                                    text-localized-tag="SAVE_NOTE"></button>
+                        </div>
+                        <button asp-page-handler="Delete"
+                                asp-route-id="@item.Bookmark.ID"
+                                asp-route-p="@(Model.PageBoardContext.PageIndex + 1)"
+                                button-style="Danger"
+                                button-size="Small"
+                                Icon="trash"
+                                text-localized-page="BOOKMARKS"
+                                text-localized-tag="REMOVE"></button>
+                    </form>
+                    <div class="my-bookmark-date">
+                        @Html.Icon("bookmark", "text-secondary", "far")
+                        @Html.LocalizedText("BOOKMARKS", "BOOKMARKED")
+                        @Html.DisplayDateTime(DateTimeFormat.BothTopic, item.Bookmark.Created)
+                    </div>
+                </li>
+            }
+        </ul>
+
+        @if (Model.Count > MyBookmarksModel.PageSize)
+        {
+            <div class="d-flex justify-content-end mb-3">
+                <pager page-size="@MyBookmarksModel.PageSize" use-submit="false" count="@Model.Count"></pager>
+            </div>
+        }
+    }
+</div>

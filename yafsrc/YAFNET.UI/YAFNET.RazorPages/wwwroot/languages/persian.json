@@ -1019,6 +1019,10 @@
             "#text": "در حال مشاهده دستاوردهای خود"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "در حال مشاهده نشانک‌های خود"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "در حال مشاهده پیش‌نویس‌های خود"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "نشانک‌گذاری این پست"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "پست نشانک‌گذاری شد."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "نشانک‌گذاری شده"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "شما نشانکی ندارید. برای ذخیره یک پست در اینجا، روی نماد نشانک کنار شماره پست کلیک کنید."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "یادداشت"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "افزودن یادداشت (اختیاری)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "یادداشت ذخیره شد."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "حذف نشانک"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "نشانک حذف شد."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "ذخیره یادداشت"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "نشانک‌های من"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>نوار زیر عنوان یک موضوع، ابزارهای موضوع را در بر دارد:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - پیوند موضوع را با ایمیل برای کسی می‌فرستد (فقط برای اعضا).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - نشانی موضوع را کپی می‌کند، مثلاً برای پیوند دادن به آن در وب‌سایتی دیگر.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - از پاسخ‌های جدید باخبر می‌شوید، ببینید <a href=\"[[help:subscriptions]]\">پیگیری موضوع‌ها و انجمن‌ها</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - موضوع را در نسخه‌ای مناسب چاپ نشان می‌دهد.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - خوراک موضوع، اگر انجمن خوراک ارائه دهد، ببینید <a href=\"[[help:rss]]\">خوراک‌ها</a>.</li>\r\n</ul>\r\n<p>ناظران <strong>[[POSTS.MANAGE_TOPIC]]</strong> را هم می‌بینند تا موضوع را منتقل، قفل یا حذف کنند، ببینید <a href=\"[[help:moderating]]\">راهنمای ناظران</a>.</p>"
+            "#text": "<p>نوار زیر عنوان یک موضوع، ابزارهای موضوع را در بر دارد:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - پیوند موضوع را با ایمیل برای کسی می‌فرستد (فقط برای اعضا).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - نشانی موضوع را کپی می‌کند، مثلاً برای پیوند دادن به آن در وب‌سایتی دیگر.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - از پاسخ‌های جدید باخبر می‌شوید، ببینید <a href=\"[[help:subscriptions]]\">پیگیری موضوع‌ها و انجمن‌ها</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - موضوع را در نسخه‌ای مناسب چاپ نشان می‌دهد.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - خوراک موضوع، اگر انجمن خوراک ارائه دهد، ببینید <a href=\"[[help:rss]]\">خوراک‌ها</a>.</li>\r\n</ul><p>برای ذخیره یک پست برای بعد، روی نماد نشانک کنار شماره پست کلیک کنید (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> در منوی کاربری شما پست‌های نشانک‌گذاری‌شده را نشان می‌دهد؛ در آنجا می‌توانید برای هر کدام یادداشت بگذارید یا آن را حذف کنید.</p>\r\n<p>ناظران <strong>[[POSTS.MANAGE_TOPIC]]</strong> را هم می‌بینند تا موضوع را منتقل، قفل یا حذف کنند، ببینید <a href=\"[[help:moderating]]\">راهنمای ناظران</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "صفحه آلبوم‌ها را با همه آلبوم‌های شما نشان می‌دهد."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "نشانک‌های من"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "پست‌هایی که برای بعد ذخیره کرده‌اید"
           },
           {
             "@tag": "MYDRAFTS",

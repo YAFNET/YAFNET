@@ -1019,6 +1019,10 @@
             "#text": "查看自己的成就"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "查看自己的收藏"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "查看自己的草稿"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "收藏此帖子"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "帖子已收藏。"
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "收藏于"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "你没有收藏。点击帖子编号旁的书签图标即可将帖子保存到这里。"
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "备注"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "添加备注（可选）"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "备注已保存。"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "取消收藏"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "已取消收藏。"
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "保存备注"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "我的收藏"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>主题标题下方的工具栏包含该主题的工具：</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong>：通过电子邮件将主题链接发送给他人（仅限会员）。</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong>：复制主题的地址，例如用于在其他网站上添加链接。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong>：有新回复时你会收到通知，请参阅<a href=\"[[help:subscriptions]]\">订阅主题和论坛</a>。</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong>：以适合打印的版式显示主题。</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong>：主题的 Feed 源（如果论坛提供），请参阅<a href=\"[[help:rss]]\">Feed 源</a>。</li>\r\n</ul>\r\n<p>版主还会看到<strong>[[POSTS.MANAGE_TOPIC]]</strong>，用于移动、锁定或删除主题，请参阅<a href=\"[[help:moderating]]\">版主指南</a>。</p>"
+            "#text": "<p>主题标题下方的工具栏包含该主题的工具：</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong>：通过电子邮件将主题链接发送给他人（仅限会员）。</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong>：复制主题的地址，例如用于在其他网站上添加链接。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong>：有新回复时你会收到通知，请参阅<a href=\"[[help:subscriptions]]\">订阅主题和论坛</a>。</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong>：以适合打印的版式显示主题。</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong>：主题的 Feed 源（如果论坛提供），请参阅<a href=\"[[help:rss]]\">Feed 源</a>。</li>\r\n</ul><p>要将单个帖子保存以便稍后阅读，请点击帖子编号旁的书签图标（<strong>[[BOOKMARKS.ADD]]</strong>）。用户菜单中的 <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> 列出已收藏的帖子；你可以在那里为每个帖子添加备注或将其移除。</p>\r\n<p>版主还会看到<strong>[[POSTS.MANAGE_TOPIC]]</strong>，用于移动、锁定或删除主题，请参阅<a href=\"[[help:moderating]]\">版主指南</a>。</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "显示相册页面，其中列出你的所有相册。"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "我的收藏"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "你保存以便稍后阅读的帖子"
           },
           {
             "@tag": "MYDRAFTS",

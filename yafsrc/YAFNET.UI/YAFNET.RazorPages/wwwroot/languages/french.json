@@ -1019,6 +1019,10 @@
             "#text": "Consulte ses succès"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Consulte ses favoris"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Consulte ses brouillons"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Ajouter ce message aux favoris"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Le message a été ajouté aux favoris."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Ajouté aux favoris"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Vous n’avez aucun favori. Cliquez sur l’icône de favori à côté du numéro d’un message pour l’enregistrer ici."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Note"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Ajouter une note (facultatif)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "La note a été enregistrée."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Retirer des favoris"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Le favori a été retiré."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Enregistrer la note"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mes favoris"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>La barre sous le titre d’un sujet contient les outils du sujet :</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – envoie un lien vers le sujet à quelqu’un par e-mail (membres uniquement).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copie l’adresse du sujet, p. ex. pour la mettre en lien sur un autre site web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – vous êtes informé des nouvelles réponses, voir <a href=\"[[help:subscriptions]]\">Suivre des sujets et des forums</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – affiche le sujet dans une version imprimable.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – le flux du sujet, si le forum propose des flux, voir <a href=\"[[help:rss]]\">Flux</a>.</li>\r\n</ul>\r\n<p>Les modérateurs voient aussi <strong>[[POSTS.MANAGE_TOPIC]]</strong> pour déplacer, verrouiller ou supprimer le sujet, voir <a href=\"[[help:moderating]]\">Guide du modérateur</a>.</p>"
+            "#text": "<p>La barre sous le titre d’un sujet contient les outils du sujet :</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – envoie un lien vers le sujet à quelqu’un par e-mail (membres uniquement).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copie l’adresse du sujet, p. ex. pour la mettre en lien sur un autre site web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – vous êtes informé des nouvelles réponses, voir <a href=\"[[help:subscriptions]]\">Suivre des sujets et des forums</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – affiche le sujet dans une version imprimable.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – le flux du sujet, si le forum propose des flux, voir <a href=\"[[help:rss]]\">Flux</a>.</li>\r\n</ul><p>Pour enregistrer un message pour plus tard, cliquez sur l’icône de favori à côté du numéro du message (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> dans votre menu utilisateur liste les messages enregistrés ; vous pouvez y ajouter une note à chacun ou le retirer.</p>\r\n<p>Les modérateurs voient aussi <strong>[[POSTS.MANAGE_TOPIC]]</strong> pour déplacer, verrouiller ou supprimer le sujet, voir <a href=\"[[help:moderating]]\">Guide du modérateur</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Affiche la page des albums qui présente tous vos albums."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Mes favoris"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Les messages que vous avez enregistrés pour plus tard"
           },
           {
             "@tag": "MYDRAFTS",

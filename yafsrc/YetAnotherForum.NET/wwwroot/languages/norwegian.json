@@ -1019,6 +1019,10 @@
             "#text": "Ser på prestasjonene sine"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Ser på bokmerkene sine"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Ser på utkastene sine"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Bokmerk dette innlegget"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Innlegget ble bokmerket."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Bokmerket"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Du har ingen bokmerker. Klikk på bokmerkeikonet ved siden av nummeret til et innlegg for å lagre det her."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Notat"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Legg til et notat (valgfritt)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Notatet ble lagret."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Fjern bokmerke"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Bokmerket ble fjernet."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Lagre notat"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mine bokmerker"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Linjen under tittelen på et emne inneholder emnets verktøy:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sender en lenke til emnet til noen via e-post (bare for medlemmer).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierer adressen til emnet, f.eks. for å lenke til det fra et annet nettsted.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du blir varslet om nye svar, se <a href=\"[[help:subscriptions]]\">Overvåke emner og forum</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - viser emnet i en utskriftsvennlig versjon.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - emnets feed, hvis forumet tilbyr feeder, se <a href=\"[[help:rss]]\">Feeder</a>.</li>\r\n</ul>\r\n<p>Moderatorer ser også <strong>[[POSTS.MANAGE_TOPIC]]</strong> for å flytte, låse eller slette emnet, se <a href=\"[[help:moderating]]\">Moderatorveiledning</a>.</p>"
+            "#text": "<p>Linjen under tittelen på et emne inneholder emnets verktøy:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sender en lenke til emnet til noen via e-post (bare for medlemmer).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierer adressen til emnet, f.eks. for å lenke til det fra et annet nettsted.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du blir varslet om nye svar, se <a href=\"[[help:subscriptions]]\">Overvåke emner og forum</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - viser emnet i en utskriftsvennlig versjon.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - emnets feed, hvis forumet tilbyr feeder, se <a href=\"[[help:rss]]\">Feeder</a>.</li>\r\n</ul><p>For å lagre et enkelt innlegg til senere klikker du på bokmerkeikonet ved siden av nummeret til innlegget (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> i brukermenyen din viser de bokmerkede innleggene; der kan du legge til et notat på hvert av dem eller fjerne dem.</p>\r\n<p>Moderatorer ser også <strong>[[POSTS.MANAGE_TOPIC]]</strong> for å flytte, låse eller slette emnet, se <a href=\"[[help:moderating]]\">Moderatorveiledning</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Viser albumsiden med alle albumene dine."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Mine bokmerker"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Innleggene du har lagret til senere"
           },
           {
             "@tag": "MYDRAFTS",

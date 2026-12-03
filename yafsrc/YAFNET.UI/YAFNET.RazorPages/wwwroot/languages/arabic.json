@@ -1019,6 +1019,10 @@
             "#text": "يشاهد إنجازاته"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "يشاهد إشاراته المرجعية"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "يشاهد مسوداته"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "إضافة هذه المشاركة إلى الإشارات المرجعية"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "تمت إضافة المشاركة إلى الإشارات المرجعية."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "أُضيفت"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "ليس لديك إشارات مرجعية. انقر على أيقونة الإشارة المرجعية بجانب رقم المشاركة لحفظها هنا."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "ملاحظة"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "أضف ملاحظة (اختياري)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "تم حفظ الملاحظة."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "إزالة الإشارة المرجعية"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "تمت إزالة الإشارة المرجعية."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "حفظ الملاحظة"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "إشاراتي المرجعية"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>يحتوي الشريط أسفل عنوان الموضوع على أدوات الموضوع:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - يرسل رابط الموضوع إلى شخص ما بالبريد الإلكتروني (للأعضاء فقط).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - ينسخ عنوان الموضوع، مثلًا لوضع رابط له في موقع آخر.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - تُبلَّغ بالردود الجديدة، راجع <a href=\"[[help:subscriptions]]\">متابعة المواضيع والمنتديات</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - يعرض الموضوع بنسخة مناسبة للطباعة.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - خلاصة الموضوع، إذا كان المنتدى يوفر الخلاصات، راجع <a href=\"[[help:rss]]\">الخلاصات</a>.</li>\r\n</ul>\r\n<p>يرى المشرفون أيضًا <strong>[[POSTS.MANAGE_TOPIC]]</strong> لنقل الموضوع أو قفله أو حذفه، راجع <a href=\"[[help:moderating]]\">دليل المشرف</a>.</p>"
+            "#text": "<p>يحتوي الشريط أسفل عنوان الموضوع على أدوات الموضوع:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - يرسل رابط الموضوع إلى شخص ما بالبريد الإلكتروني (للأعضاء فقط).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - ينسخ عنوان الموضوع، مثلًا لوضع رابط له في موقع آخر.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - تُبلَّغ بالردود الجديدة، راجع <a href=\"[[help:subscriptions]]\">متابعة المواضيع والمنتديات</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - يعرض الموضوع بنسخة مناسبة للطباعة.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - خلاصة الموضوع، إذا كان المنتدى يوفر الخلاصات، راجع <a href=\"[[help:rss]]\">الخلاصات</a>.</li>\r\n</ul><p>لحفظ مشاركة واحدة لوقت لاحق، انقر على أيقونة الإشارة المرجعية بجانب رقم المشاركة (<strong>[[BOOKMARKS.ADD]]</strong>). تعرض <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> في قائمة المستخدم المشاركات المحفوظة؛ ويمكنك هناك إضافة ملاحظة لكل منها أو إزالتها.</p>\r\n<p>يرى المشرفون أيضًا <strong>[[POSTS.MANAGE_TOPIC]]</strong> لنقل الموضوع أو قفله أو حذفه، راجع <a href=\"[[help:moderating]]\">دليل المشرف</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "يعرض صفحة الألبومات التي تعرض جميع ألبوماتك."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "إشاراتي المرجعية"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "المشاركات التي حفظتها لوقت لاحق"
           },
           {
             "@tag": "MYDRAFTS",

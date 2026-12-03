@@ -1019,6 +1019,10 @@
             "#text": "Prezerá si svoje úspechy"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Prezerá si svoje záložky"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Prezerá si svoje koncepty"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Pridať príspevok do záložiek"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Príspevok bol pridaný do záložiek."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Pridané do záložiek"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Nemáte žiadne záložky. Kliknite na ikonu záložky vedľa čísla príspevku a príspevok sa uloží sem."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Poznámka"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Pridať poznámku (voliteľné)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Poznámka bola uložená."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Odstrániť záložku"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Záložka bola odstránená."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Uložiť poznámku"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moje záložky"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Lišta pod názvom témy obsahuje nástroje témy:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – pošle niekomu e-mailom odkaz na tému (iba pre členov).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – skopíruje adresu témy, napr. na prepojenie z inej webovej stránky.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – budete upozornení na nové odpovede, pozrite <a href=\"[[help:subscriptions]]\">Sledovanie tém a fór</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – zobrazí tému vo verzii na tlač.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – kanál témy, ak fórum ponúka kanály, pozrite <a href=\"[[help:rss]]\">Kanály</a>.</li>\r\n</ul>\r\n<p>Moderátori vidia aj <strong>[[POSTS.MANAGE_TOPIC]]</strong> na presunutie, zamknutie alebo vymazanie témy, pozrite <a href=\"[[help:moderating]]\">Príručka moderátora</a>.</p>"
+            "#text": "<p>Lišta pod názvom témy obsahuje nástroje témy:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – pošle niekomu e-mailom odkaz na tému (iba pre členov).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – skopíruje adresu témy, napr. na prepojenie z inej webovej stránky.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – budete upozornení na nové odpovede, pozrite <a href=\"[[help:subscriptions]]\">Sledovanie tém a fór</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – zobrazí tému vo verzii na tlač.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – kanál témy, ak fórum ponúka kanály, pozrite <a href=\"[[help:rss]]\">Kanály</a>.</li>\r\n</ul><p>Ak si chcete jednotlivý príspevok uložiť na neskôr, kliknite na ikonu záložky vedľa čísla príspevku (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> v používateľskej ponuke zobrazí príspevky v záložkách; môžete k nim tam pridať poznámku alebo ich odstrániť.</p>\r\n<p>Moderátori vidia aj <strong>[[POSTS.MANAGE_TOPIC]]</strong> na presunutie, zamknutie alebo vymazanie témy, pozrite <a href=\"[[help:moderating]]\">Príručka moderátora</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Zobrazí stránku so všetkými vašimi albumami."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Moje záložky"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Príspevky, ktoré ste si uložili na neskôr"
           },
           {
             "@tag": "MYDRAFTS",

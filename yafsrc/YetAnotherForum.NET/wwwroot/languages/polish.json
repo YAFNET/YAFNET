@@ -1019,6 +1019,10 @@
             "#text": "Przegląda swoje osiągnięcia"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Przegląda swoje zakładki"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Przegląda swoje wersje robocze"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Dodaj post do zakładek"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Post został dodany do zakładek."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Dodano do zakładek"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Nie masz zakładek. Kliknij ikonę zakładki obok numeru posta, aby zapisać go tutaj."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Notatka"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Dodaj notatkę (opcjonalnie)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Notatka została zapisana."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Usuń zakładkę"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Zakładka została usunięta."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Zapisz notatkę"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moje zakładki"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Pasek pod tytułem tematu zawiera narzędzia tematu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - wysyła komuś e-mailem link do tematu (tylko użytkownicy).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopiuje adres tematu, np. aby umieścić link do niego na innej stronie.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - otrzymujesz powiadomienia o nowych odpowiedziach, zobacz <a href=\"[[help:subscriptions]]\">Obserwowanie tematów i forów</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - pokazuje temat w wersji do druku.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - kanał tematu, jeśli forum udostępnia kanały, zobacz <a href=\"[[help:rss]]\">Kanały</a>.</li>\r\n</ul>\r\n<p>Moderatorzy widzą też <strong>[[POSTS.MANAGE_TOPIC]]</strong>, aby przenieść, zamknąć lub usunąć temat, zobacz <a href=\"[[help:moderating]]\">Poradnik moderatora</a>.</p>"
+            "#text": "<p>Pasek pod tytułem tematu zawiera narzędzia tematu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - wysyła komuś e-mailem link do tematu (tylko użytkownicy).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopiuje adres tematu, np. aby umieścić link do niego na innej stronie.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - otrzymujesz powiadomienia o nowych odpowiedziach, zobacz <a href=\"[[help:subscriptions]]\">Obserwowanie tematów i forów</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - pokazuje temat w wersji do druku.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - kanał tematu, jeśli forum udostępnia kanały, zobacz <a href=\"[[help:rss]]\">Kanały</a>.</li>\r\n</ul><p>Aby zapisać pojedynczy post na później, kliknij ikonę zakładki obok numeru posta (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> w menu użytkownika pokazuje posty w zakładkach; możesz tam dodać do każdego notatkę lub go usunąć.</p>\r\n<p>Moderatorzy widzą też <strong>[[POSTS.MANAGE_TOPIC]]</strong>, aby przenieść, zamknąć lub usunąć temat, zobacz <a href=\"[[help:moderating]]\">Poradnik moderatora</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Pokazuje stronę ze wszystkimi twoimi albumami."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Moje zakładki"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Posty zapisane przez Ciebie na później"
           },
           {
             "@tag": "MYDRAFTS",

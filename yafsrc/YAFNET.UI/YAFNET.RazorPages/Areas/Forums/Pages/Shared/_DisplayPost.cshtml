@@ -105,6 +105,23 @@
     // the items about the author: their posts, edit user, ignore and friend
     var searchUserVisible = !postData.IsGuest && Current.Get<IPermissions>().Check(Current.BoardSettings.SearchPermissions);
     var ignoreVisible = !postData.IsGuest && !Current.IsGuest && Current.PageUserID != postData.UserId;
+
+    // the bookmarks of the user in this topic (loaded once for all posts of the page)
+    var bookmarkVisible = !Current.IsGuest && Model.MessageID > 0;
+    var isBookmarked = false;
+
+    if (bookmarkVisible)
+    {
+        if (Context.Items["TopicBookmarks"] is not HashSet<int> topicBookmarks)
+        {
+            topicBookmarks = Current.GetRepository<Bookmark>().GetTopicBookmarks(Current.PageUserID, Model.TopicID);
+            Context.Items["TopicBookmarks"] = topicBookmarks;
+        }
+
+        isBookmarked = topicBookmarks.Contains(Model.MessageID);
+    }
+
+    var bookmarkText = Current.Get<ILocalization>().GetText("BOOKMARKS", isBookmarked ? "REMOVE" : "ADD");
     var buddyVisible = ignoreVisible && Current.BoardSettings.EnableBuddyList && !new UserBlockFlags(Model.BlockFlags).BlockFriendRequests;
     var editUserVisible = Current.IsAdmin && !postData.IsGuest;
     var userItemsVisible = searchUserVisible || ignoreVisible || editUserVisible;
@@ -490,6 +507,17 @@
                         @Html.Icon("clock", "", "far")
                         @Html.DisplayDateTime(DateTimeFormat.Both, Model.Posted)
                     </span>
+                    @if (bookmarkVisible)
+                    {
+                        <button type="button"
+                                class="btn btn-link post-bookmark@(isBookmarked ? " active" : string.Empty)"
+                                data-bookmark-url="@Url.Action("Toggle", "Bookmark", new { messageId = Model.MessageID })"
+                                aria-pressed="@(isBookmarked ? "true" : "false")"
+                                aria-label="@bookmarkText"
+                                title="@bookmarkText">
+                            @Html.Icon("bookmark", string.Empty, isBookmarked ? "fas" : "far", marginEnd: false)
+                        </button>
+                    }
                     <a id="@($"post{Model.MessageID}")"
                        class="post-number"
                        title="@(Current.Get<ILocalization>().GetText("POSTS", "POST_LINK"))"

@@ -1019,6 +1019,10 @@
             "#text": "Visualizza i suoi obiettivi"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Visualizza i suoi segnalibri"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Visualizza le sue bozze"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Aggiungi il messaggio ai segnalibri"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Il messaggio è stato aggiunto ai segnalibri."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Aggiunto ai segnalibri"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Non hai segnalibri. Fai clic sull’icona del segnalibro accanto al numero di un messaggio per salvarlo qui."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Nota"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Aggiungi una nota (facoltativa)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "La nota è stata salvata."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Rimuovi segnalibro"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Il segnalibro è stato rimosso."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Salva nota"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "I miei segnalibri"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>La barra sotto il titolo di una discussione contiene gli strumenti della discussione:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – invia a qualcuno un link alla discussione via e-mail (solo utenti registrati).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copia l’indirizzo della discussione, ad es. per inserirne il link in un altro sito web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – vieni avvisato delle nuove risposte, vedi <a href=\"[[help:subscriptions]]\">Seguire discussioni e forum</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – mostra la discussione in una versione per la stampa.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – il feed della discussione, se il forum offre i feed, vedi <a href=\"[[help:rss]]\">Feed</a>.</li>\r\n</ul>\r\n<p>I moderatori vedono anche <strong>[[POSTS.MANAGE_TOPIC]]</strong> per spostare, chiudere o eliminare la discussione, vedi <a href=\"[[help:moderating]]\">Guida per i moderatori</a>.</p>"
+            "#text": "<p>La barra sotto il titolo di una discussione contiene gli strumenti della discussione:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – invia a qualcuno un link alla discussione via e-mail (solo utenti registrati).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copia l’indirizzo della discussione, ad es. per inserirne il link in un altro sito web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – vieni avvisato delle nuove risposte, vedi <a href=\"[[help:subscriptions]]\">Seguire discussioni e forum</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – mostra la discussione in una versione per la stampa.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – il feed della discussione, se il forum offre i feed, vedi <a href=\"[[help:rss]]\">Feed</a>.</li>\r\n</ul><p>Per salvare un singolo messaggio per dopo, fai clic sull’icona del segnalibro accanto al numero del messaggio (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> nel tuo menu utente elenca i messaggi salvati; lì puoi aggiungere una nota a ciascuno o rimuoverlo.</p>\r\n<p>I moderatori vedono anche <strong>[[POSTS.MANAGE_TOPIC]]</strong> per spostare, chiudere o eliminare la discussione, vedi <a href=\"[[help:moderating]]\">Guida per i moderatori</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Mostra la pagina dei tuoi album."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "I miei segnalibri"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "I messaggi che hai salvato per dopo"
           },
           {
             "@tag": "MYDRAFTS",

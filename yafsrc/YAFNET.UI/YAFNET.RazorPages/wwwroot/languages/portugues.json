@@ -1019,6 +1019,10 @@
             "#text": "Vê as suas conquistas"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Vê os seus marcadores"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Vê os seus rascunhos"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Marcar esta mensagem"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "A mensagem foi marcada."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Marcada"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Não tem marcadores. Clique no ícone de marcador ao lado do número de uma mensagem para a guardar aqui."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Nota"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Adicionar uma nota (opcional)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "A nota foi guardada."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Remover marcador"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "O marcador foi removido."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Guardar nota"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Os meus marcadores"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>A barra por baixo do título de um tópico contém as ferramentas do tópico:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - envia a alguém uma ligação para o tópico por e-mail (apenas membros).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copia o endereço do tópico, por exemplo para colocar uma ligação noutro site.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - é notificado sobre novas respostas, consulte <a href=\"[[help:subscriptions]]\">Seguir tópicos e fóruns</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - mostra o tópico numa versão para imprimir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - o feed do tópico, se o fórum oferecer feeds, consulte <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul>\r\n<p>Os moderadores veem também <strong>[[POSTS.MANAGE_TOPIC]]</strong> para mover, bloquear ou eliminar o tópico, consulte <a href=\"[[help:moderating]]\">Guia do moderador</a>.</p>"
+            "#text": "<p>A barra por baixo do título de um tópico contém as ferramentas do tópico:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - envia a alguém uma ligação para o tópico por e-mail (apenas membros).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copia o endereço do tópico, por exemplo para colocar uma ligação noutro site.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - é notificado sobre novas respostas, consulte <a href=\"[[help:subscriptions]]\">Seguir tópicos e fóruns</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - mostra o tópico numa versão para imprimir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - o feed do tópico, se o fórum oferecer feeds, consulte <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Para guardar uma única mensagem para mais tarde, clique no ícone de marcador ao lado do número da mensagem (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> no seu menu de utilizador lista as mensagens marcadas; aí pode adicionar uma nota a cada uma ou removê-la.</p>\r\n<p>Os moderadores veem também <strong>[[POSTS.MANAGE_TOPIC]]</strong> para mover, bloquear ou eliminar o tópico, consulte <a href=\"[[help:moderating]]\">Guia do moderador</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Mostra a página com todos os seus álbuns."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Os meus marcadores"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "As mensagens que guardou para mais tarde"
           },
           {
             "@tag": "MYDRAFTS",

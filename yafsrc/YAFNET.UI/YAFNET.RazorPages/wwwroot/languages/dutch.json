@@ -1019,6 +1019,10 @@
             "#text": "Bekijkt zijn prestaties"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Bekijkt zijn bladwijzers"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Bekijkt zijn concepten"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Dit bericht als bladwijzer opslaan"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Het bericht is als bladwijzer opgeslagen."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Bladwijzer sinds"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Je hebt geen bladwijzers. Klik op het bladwijzerpictogram naast het nummer van een bericht om het hier op te slaan."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Notitie"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Voeg een notitie toe (optioneel)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "De notitie is opgeslagen."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Bladwijzer verwijderen"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "De bladwijzer is verwijderd."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Notitie opslaan"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mijn bladwijzers"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>De balk onder de titel van een topic bevat de hulpmiddelen van het topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - stuurt iemand per e-mail een link naar het topic (alleen voor leden).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopieert het adres van het topic, bijv. om ernaar te linken op een andere website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - je krijgt een melding bij nieuwe antwoorden, zie <a href=\"[[help:subscriptions]]\">Topics en forums volgen</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - toont het topic in een afdrukversie.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - de feed van het topic, als het forum feeds aanbiedt, zie <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul>\r\n<p>Moderators zien ook <strong>[[POSTS.MANAGE_TOPIC]]</strong> om het topic te verplaatsen, te sluiten of te verwijderen, zie <a href=\"[[help:moderating]]\">Handleiding voor moderators</a>.</p>"
+            "#text": "<p>De balk onder de titel van een topic bevat de hulpmiddelen van het topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - stuurt iemand per e-mail een link naar het topic (alleen voor leden).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopieert het adres van het topic, bijv. om ernaar te linken op een andere website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - je krijgt een melding bij nieuwe antwoorden, zie <a href=\"[[help:subscriptions]]\">Topics en forums volgen</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - toont het topic in een afdrukversie.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - de feed van het topic, als het forum feeds aanbiedt, zie <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Om één bericht voor later te bewaren, klik je op het bladwijzerpictogram naast het nummer van het bericht (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> in je gebruikersmenu toont de bewaarde berichten; daar kun je bij elk bericht een notitie toevoegen of het verwijderen.</p>\r\n<p>Moderators zien ook <strong>[[POSTS.MANAGE_TOPIC]]</strong> om het topic te verplaatsen, te sluiten of te verwijderen, zie <a href=\"[[help:moderating]]\">Handleiding voor moderators</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Toont de albumpagina met al je albums."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Mijn bladwijzers"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "De berichten die je voor later hebt bewaard"
           },
           {
             "@tag": "MYDRAFTS",

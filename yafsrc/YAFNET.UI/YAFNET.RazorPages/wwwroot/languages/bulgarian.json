@@ -1019,6 +1019,10 @@
             "#text": "Разглежда постиженията си"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Разглежда отметките си"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Разглежда черновите си"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Добавяне на публикацията в отметки"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Публикацията е добавена в отметките."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Добавено в отметки"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Нямате отметки. Щракнете върху иконата за отметка до номера на публикацията, за да я запазите тук."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Бележка"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Добавете бележка (по избор)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Бележката е запазена."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Премахване на отметката"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Отметката е премахната."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Запазване на бележката"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Моите отметки"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Лентата под заглавието на темата съдържа инструментите на темата:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – изпраща връзка към темата на някого по имейл (само за членове).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – копира адреса на темата, напр. за да поставите връзка към нея на друг уебсайт.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – получавате известия за нови отговори, вижте <a href=\"[[help:subscriptions]]\">Следене на теми и форуми</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – показва темата във версия за печат.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – емисията на темата, ако форумът предлага емисии, вижте <a href=\"[[help:rss]]\">Емисии</a>.</li>\r\n</ul>\r\n<p>Модераторите виждат и <strong>[[POSTS.MANAGE_TOPIC]]</strong>, за да преместят, заключат или изтрият темата, вижте <a href=\"[[help:moderating]]\">Ръководство за модератори</a>.</p>"
+            "#text": "<p>Лентата под заглавието на темата съдържа инструментите на темата:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – изпраща връзка към темата на някого по имейл (само за членове).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – копира адреса на темата, напр. за да поставите връзка към нея на друг уебсайт.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – получавате известия за нови отговори, вижте <a href=\"[[help:subscriptions]]\">Следене на теми и форуми</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – показва темата във версия за печат.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – емисията на темата, ако форумът предлага емисии, вижте <a href=\"[[help:rss]]\">Емисии</a>.</li>\r\n</ul><p>За да запазите отделна публикация за по-късно, щракнете върху иконата за отметка до номера на публикацията (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> в потребителското ви меню показва публикациите с отметки; там можете да добавите бележка към всяка от тях или да я премахнете.</p>\r\n<p>Модераторите виждат и <strong>[[POSTS.MANAGE_TOPIC]]</strong>, за да преместят, заключат или изтрият темата, вижте <a href=\"[[help:moderating]]\">Ръководство за модератори</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Показва страницата с всичките ви албуми."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Моите отметки"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Публикациите, които сте запазили за по-късно"
           },
           {
             "@tag": "MYDRAFTS",

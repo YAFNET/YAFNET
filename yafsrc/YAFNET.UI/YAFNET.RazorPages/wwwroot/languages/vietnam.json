@@ -1019,6 +1019,10 @@
             "#text": "Đang xem thành tựu của mình"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Đang xem dấu trang của mình"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Đang xem bản nháp của mình"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Đánh dấu bài viết này"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Đã đánh dấu bài viết."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Đã đánh dấu"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Bạn chưa có dấu trang nào. Nhấp vào biểu tượng dấu trang bên cạnh số của bài viết để lưu bài viết vào đây."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Ghi chú"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Thêm ghi chú (không bắt buộc)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Đã lưu ghi chú."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Bỏ dấu trang"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Đã bỏ dấu trang."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Lưu ghi chú"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Dấu trang của tôi"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Thanh bên dưới tiêu đề của một chủ đề chứa các công cụ của chủ đề:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - gửi liên kết đến chủ đề cho ai đó qua email (chỉ dành cho thành viên).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - sao chép địa chỉ của chủ đề, ví dụ để đặt liên kết trên một trang web khác.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - bạn được thông báo về các câu trả lời mới, xem <a href=\"[[help:subscriptions]]\">Theo dõi chủ đề và diễn đàn</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - hiển thị chủ đề ở dạng phù hợp để in.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - nguồn cấp dữ liệu của chủ đề, nếu diễn đàn có cung cấp, xem <a href=\"[[help:rss]]\">Nguồn cấp dữ liệu</a>.</li>\r\n</ul>\r\n<p>Người điều hành còn thấy <strong>[[POSTS.MANAGE_TOPIC]]</strong> để di chuyển, khóa hoặc xóa chủ đề, xem <a href=\"[[help:moderating]]\">Hướng dẫn cho người điều hành</a>.</p>"
+            "#text": "<p>Thanh bên dưới tiêu đề của một chủ đề chứa các công cụ của chủ đề:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - gửi liên kết đến chủ đề cho ai đó qua email (chỉ dành cho thành viên).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - sao chép địa chỉ của chủ đề, ví dụ để đặt liên kết trên một trang web khác.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - bạn được thông báo về các câu trả lời mới, xem <a href=\"[[help:subscriptions]]\">Theo dõi chủ đề và diễn đàn</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - hiển thị chủ đề ở dạng phù hợp để in.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - nguồn cấp dữ liệu của chủ đề, nếu diễn đàn có cung cấp, xem <a href=\"[[help:rss]]\">Nguồn cấp dữ liệu</a>.</li>\r\n</ul><p>Để lưu một bài viết để đọc sau, hãy nhấp vào biểu tượng dấu trang bên cạnh số của bài viết (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> trong menu người dùng liệt kê các bài viết đã đánh dấu; tại đó bạn có thể thêm ghi chú cho từng bài hoặc bỏ đánh dấu.</p>\r\n<p>Người điều hành còn thấy <strong>[[POSTS.MANAGE_TOPIC]]</strong> để di chuyển, khóa hoặc xóa chủ đề, xem <a href=\"[[help:moderating]]\">Hướng dẫn cho người điều hành</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Hiển thị trang album với tất cả album của bạn."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Dấu trang của tôi"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Các bài viết bạn đã lưu để đọc sau"
           },
           {
             "@tag": "MYDRAFTS",

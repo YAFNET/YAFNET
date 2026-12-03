@@ -1019,6 +1019,10 @@
             "#text": "Başarımlarını görüntülüyor"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Yer imlerini görüntülüyor"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Taslaklarını görüntülüyor"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Bu iletiyi yer imlerine ekle"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "İleti yer imlerine eklendi."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Yer imlerine eklendi"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Yer iminiz yok. Bir iletiyi buraya kaydetmek için ileti numarasının yanındaki yer imi simgesine tıklayın."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Not"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Not ekleyin (isteğe bağlı)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Not kaydedildi."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Yer imini kaldır"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Yer imi kaldırıldı."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Notu kaydet"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Yer imlerim"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Bir konunun başlığının altındaki çubuk konunun araçlarını içerir:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - konunun bağlantısını birine e-postayla gönderir (yalnızca üyeler).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - konunun adresini kopyalar, ör. başka bir web sitesinde bağlantı vermek için.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - yeni cevaplardan haberdar edilirsiniz, bkz. <a href=\"[[help:subscriptions]]\">Konuları ve Forumları İzleme</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - konuyu yazdırmaya uygun bir sürümde gösterir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - forum besleme sunuyorsa konunun beslemesi, bkz. <a href=\"[[help:rss]]\">Beslemeler</a>.</li>\r\n</ul>\r\n<p>Moderatörler ayrıca konuyu taşımak, kilitlemek veya silmek için <strong>[[POSTS.MANAGE_TOPIC]]</strong> öğesini görür, bkz. <a href=\"[[help:moderating]]\">Moderatör Rehberi</a>.</p>"
+            "#text": "<p>Bir konunun başlığının altındaki çubuk konunun araçlarını içerir:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - konunun bağlantısını birine e-postayla gönderir (yalnızca üyeler).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - konunun adresini kopyalar, ör. başka bir web sitesinde bağlantı vermek için.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - yeni cevaplardan haberdar edilirsiniz, bkz. <a href=\"[[help:subscriptions]]\">Konuları ve Forumları İzleme</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - konuyu yazdırmaya uygun bir sürümde gösterir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - forum besleme sunuyorsa konunun beslemesi, bkz. <a href=\"[[help:rss]]\">Beslemeler</a>.</li>\r\n</ul><p>Tek bir iletiyi daha sonrası için kaydetmek için ileti numarasının yanındaki yer imi simgesine tıklayın (<strong>[[BOOKMARKS.ADD]]</strong>). Kullanıcı menünüzdeki <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> yer imlerine eklenen iletileri listeler; orada her birine not ekleyebilir veya kaldırabilirsiniz.</p>\r\n<p>Moderatörler ayrıca konuyu taşımak, kilitlemek veya silmek için <strong>[[POSTS.MANAGE_TOPIC]]</strong> öğesini görür, bkz. <a href=\"[[help:moderating]]\">Moderatör Rehberi</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Tüm albümlerinizi gösteren Albümler Sayfasını gösterir."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Yer imlerim"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Daha sonra okumak için kaydettiğiniz iletiler"
           },
           {
             "@tag": "MYDRAFTS",

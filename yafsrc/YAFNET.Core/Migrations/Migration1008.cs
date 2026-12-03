@@ -37,7 +37,7 @@ using YAF.Types.Models.Identity;
 /// <summary>
 /// Version 1008 Migrations
 /// </summary>
-[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts.")]
+[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts and the bookmarks.")]
 public class Migration1008 : MigrationBase
 {
     /// <summary>
@@ -55,8 +55,9 @@ public class Migration1008 : MigrationBase
     {
         this.DropPollVoteUnique();
 
-        // the saved drafts of new topics and replies
+        // the saved drafts of new topics and replies, the bookmarked posts
         this.Db.CreateTableIfNotExists<Draft>();
+        this.Db.CreateTableIfNotExists<Bookmark>();
 
         if (this.Db.GetDialectProvider().Kind == DbKind.SqlServer)
         {

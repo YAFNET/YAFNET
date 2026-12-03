@@ -1,0 +1,39 @@
+// My Bookmarks page: the bookmarked posts with their topic, author and note
+.my-bookmarks {
+    .my-bookmark-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: .25rem 1rem;
+    }
+
+    .my-bookmark-title {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .my-bookmark-meta,
+    .my-bookmark-date {
+        font-size: .875rem;
+        color: var(--bs-secondary-color);
+    }
+
+    .my-bookmark-excerpt {
+        margin: .375rem 0;
+        overflow-wrap: anywhere;
+    }
+
+    .my-bookmark-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .5rem;
+        margin: .5rem 0 .25rem;
+    }
+
+    .my-bookmark-note {
+        flex: 1 1 18rem;
+        max-width: 36rem;
+    }
+}

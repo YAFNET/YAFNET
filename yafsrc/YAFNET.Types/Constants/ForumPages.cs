@@ -617,5 +617,10 @@ public enum ForumPages
     /// <summary>
     /// The My Drafts page.
     /// </summary>
-    MyDrafts
+    MyDrafts,
+
+    /// <summary>
+    /// The My Bookmarks page.
+    /// </summary>
+    MyBookmarks
 }

@@ -1019,6 +1019,10 @@
             "#text": "Sieht sich seine Erfolge an"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Sieht sich seine Lesezeichen an"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Sieht sich seine Entwürfe an"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Diesen Beitrag merken"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Der Beitrag wurde gemerkt."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Gemerkt"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Du hast keine Lesezeichen. Klicke auf das Lesezeichen-Symbol neben der Nummer eines Beitrags, um ihn hier zu speichern."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Notiz"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Notiz hinzufügen (optional)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Die Notiz wurde gespeichert."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Lesezeichen entfernen"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Das Lesezeichen wurde entfernt."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Notiz speichern"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Meine Lesezeichen"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Die Leiste unter dem Titel eines Themas enthält die Werkzeuge des Themas:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - schickt jemandem einen Link zum Thema per E-Mail (nur für Mitglieder).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopiert die Adresse des Themas, z. B. um es auf einer anderen Website zu verlinken.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du wirst über neue Antworten benachrichtigt, siehe <a href=\"[[help:subscriptions]]\">Themen und Foren abonnieren</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - zeigt das Thema in einer Druckversion.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - der Feed des Themas, wenn das Forum Feeds anbietet, siehe <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul>\r\n<p>Moderatoren sehen außerdem <strong>[[POSTS.MANAGE_TOPIC]]</strong>, um das Thema zu verschieben, zu schließen oder zu löschen, siehe <a href=\"[[help:moderating]]\">Leitfaden für Moderatoren</a>.</p>"
+            "#text": "<p>Die Leiste unter dem Titel eines Themas enthält die Werkzeuge des Themas:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - schickt jemandem einen Link zum Thema per E-Mail (nur für Mitglieder).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopiert die Adresse des Themas, z. B. um es auf einer anderen Website zu verlinken.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du wirst über neue Antworten benachrichtigt, siehe <a href=\"[[help:subscriptions]]\">Themen und Foren abonnieren</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - zeigt das Thema in einer Druckversion.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - der Feed des Themas, wenn das Forum Feeds anbietet, siehe <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Um einen einzelnen Beitrag für später zu speichern, klicke auf das Lesezeichen-Symbol neben der Nummer des Beitrags (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> in deinem Benutzermenü zeigt die gemerkten Beiträge; dort kannst du zu jedem eine Notiz hinzufügen oder ihn entfernen.</p>\r\n<p>Moderatoren sehen außerdem <strong>[[POSTS.MANAGE_TOPIC]]</strong>, um das Thema zu verschieben, zu schließen oder zu löschen, siehe <a href=\"[[help:moderating]]\">Leitfaden für Moderatoren</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Zeigt die Seite mit all deinen Alben."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Meine Lesezeichen"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Die Beiträge, die du dir für später gemerkt hast"
           },
           {
             "@tag": "MYDRAFTS",

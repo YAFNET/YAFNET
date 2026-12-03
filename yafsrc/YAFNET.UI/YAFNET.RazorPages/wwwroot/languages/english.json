@@ -1019,6 +1019,10 @@
                     "#text": "Views his achievements"
                 },
                 {
+                    "@tag": "MYBOOKMARKS",
+                    "#text": "Views his bookmarks"
+                },
+                {
                     "@tag": "MYDRAFTS",
                     "#text": "Views his drafts"
                 },
@@ -8750,6 +8754,55 @@
             ]
         },
         {
+            "@name": "BOOKMARKS",
+            "Resource": [
+                {
+                    "@tag": "ADD",
+                    "#text": "Bookmark this post"
+                },
+                {
+                    "@tag": "ADDED",
+                    "#text": "The post was bookmarked."
+                },
+                {
+                    "@tag": "BOOKMARKED",
+                    "#text": "Bookmarked"
+                },
+                {
+                    "@tag": "NO_BOOKMARKS",
+                    "#text": "You have no bookmarks. Click the bookmark icon next to the number of a post to save the post here."
+                },
+                {
+                    "@tag": "NOTE",
+                    "#text": "Note"
+                },
+                {
+                    "@tag": "NOTE_PLACEHOLDER",
+                    "#text": "Add a note (optional)"
+                },
+                {
+                    "@tag": "NOTE_SAVED",
+                    "#text": "The note was saved."
+                },
+                {
+                    "@tag": "REMOVE",
+                    "#text": "Remove bookmark"
+                },
+                {
+                    "@tag": "REMOVED",
+                    "#text": "The bookmark was removed."
+                },
+                {
+                    "@tag": "SAVE_NOTE",
+                    "#text": "Save note"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "My Bookmarks"
+                }
+            ]
+        },
+        {
             "@name": "BUDDY",
             "Resource": [
                 {
@@ -12510,7 +12563,7 @@
                 },
                 {
                     "@tag": "THREADOPTCONTENT",
-                    "#text": "<p>The bar below the title of a topic contains the tools of the topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sends a link to the topic to someone by e-mail (members only).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copies the address of the topic, e.g. to link it on another website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - you are notified about new replies, see <a href=\"[[help:subscriptions]]\">Watching Topics and Forums</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - shows the topic in a version for printing.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - the feed of the topic, if the forum offers feeds, see <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul>\r\n<p>Moderators also see <strong>[[POSTS.MANAGE_TOPIC]]</strong> to move, lock or delete the topic, see <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>"
+                    "#text": "<p>The bar below the title of a topic contains the tools of the topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sends a link to the topic to someone by e-mail (members only).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copies the address of the topic, e.g. to link it on another website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - you are notified about new replies, see <a href=\"[[help:subscriptions]]\">Watching Topics and Forums</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - shows the topic in a version for printing.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - the feed of the topic, if the forum offers feeds, see <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>To save a single post for later, click the bookmark icon next to the number of the post (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> in your user menu lists the bookmarked posts; you can add a note to each one or remove it there.</p>\r\n<p>Moderators also see <strong>[[POSTS.MANAGE_TOPIC]]</strong> to move, lock or delete the topic, see <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>"
                 },
                 {
                     "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
                 {
                     "@tag": "MYALBUMS_TITLE",
                     "#text": "Shows the Albums Page which shows all your albums."
+                },
+                {
+                    "@tag": "MYBOOKMARKS",
+                    "#text": "My Bookmarks"
+                },
+                {
+                    "@tag": "MYBOOKMARKS_TITLE",
+                    "#text": "The posts you saved for later"
                 },
                 {
                     "@tag": "MYDRAFTS",

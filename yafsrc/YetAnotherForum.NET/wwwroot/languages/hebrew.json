@@ -1019,6 +1019,10 @@
             "#text": "צופה בהישגים שלו"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "צופה בסימניות שלו"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "צופה בטיוטות שלו"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "הוסף את ההודעה לסימניות"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "ההודעה נוספה לסימניות."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "נוסף לסימניות"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "אין לכם סימניות. לחצו על סמל הסימנייה ליד מספר ההודעה כדי לשמור אותה כאן."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "הערה"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "הוסיפו הערה (אופציונלי)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "ההערה נשמרה."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "הסר סימנייה"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "הסימנייה הוסרה."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "שמור הערה"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "הסימניות שלי"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>הסרגל שמתחת לכותרת הדיון מכיל את הכלים של הדיון:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - שולח למישהו קישור לדיון בדוא״ל (לחברים בלבד).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - מעתיק את הכתובת של הדיון, למשל כדי לקשר אליו מאתר אחר.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - תקבלו התראה על תגובות חדשות, ראו <a href=\"[[help:subscriptions]]\">מעקב אחר דיונים ופורומים</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - מציג את הדיון בגרסה להדפסה.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - הפיד של הדיון, אם הפורום מציע פידים, ראו <a href=\"[[help:rss]]\">פידים</a>.</li>\r\n</ul>\r\n<p>מנחים רואים גם את <strong>[[POSTS.MANAGE_TOPIC]]</strong> כדי להעביר, לנעול או למחוק את הדיון, ראו <a href=\"[[help:moderating]]\">מדריך למנחים</a>.</p>"
+            "#text": "<p>הסרגל שמתחת לכותרת הדיון מכיל את הכלים של הדיון:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - שולח למישהו קישור לדיון בדוא״ל (לחברים בלבד).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - מעתיק את הכתובת של הדיון, למשל כדי לקשר אליו מאתר אחר.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - תקבלו התראה על תגובות חדשות, ראו <a href=\"[[help:subscriptions]]\">מעקב אחר דיונים ופורומים</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - מציג את הדיון בגרסה להדפסה.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - הפיד של הדיון, אם הפורום מציע פידים, ראו <a href=\"[[help:rss]]\">פידים</a>.</li>\r\n</ul><p>כדי לשמור הודעה בודדת למועד מאוחר יותר, לחצו על סמל הסימנייה ליד מספר ההודעה (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> בתפריט המשתמש מציג את ההודעות שסומנו; שם תוכלו להוסיף הערה לכל אחת או להסיר אותה.</p>\r\n<p>מנחים רואים גם את <strong>[[POSTS.MANAGE_TOPIC]]</strong> כדי להעביר, לנעול או למחוק את הדיון, ראו <a href=\"[[help:moderating]]\">מדריך למנחים</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "מציג את דף האלבומים עם כל האלבומים שלכם."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "הסימניות שלי"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "ההודעות ששמרתם למועד מאוחר יותר"
           },
           {
             "@tag": "MYDRAFTS",

@@ -1019,6 +1019,10 @@
             "#text": "Peržiūri savo pasiekimus"
           },
           {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Peržiūri savo žymes"
+          },
+          {
             "@tag": "MYDRAFTS",
             "#text": "Peržiūri savo juodraščius"
           },
@@ -8750,6 +8754,55 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Pažymėti šį pranešimą"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Pranešimas pažymėtas."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Pažymėta"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Neturite žymių. Spustelėkite žymės piktogramą šalia pranešimo numerio, kad išsaugotumėte jį čia."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Pastaba"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Pridėkite pastabą (neprivaloma)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Pastaba išsaugota."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Pašalinti žymę"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Žymė pašalinta."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Išsaugoti pastabą"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mano žymės"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -12510,7 +12563,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Juostoje po temos pavadinimu yra temos įrankiai:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – išsiunčia kam nors nuorodą į temą el. paštu (tik nariams).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – nukopijuoja temos adresą, pvz., norint į ją nurodyti kitoje svetainėje.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – gausite pranešimus apie naujus atsakymus, žr. <a href=\"[[help:subscriptions]]\">Temų ir forumų stebėjimas</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – parodo temą spausdinimui skirta versija.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – temos sklaidos kanalas, jei forumas siūlo kanalus, žr. <a href=\"[[help:rss]]\">Sklaidos kanalai</a>.</li>\r\n</ul>\r\n<p>Moderatoriai taip pat mato <strong>[[POSTS.MANAGE_TOPIC]]</strong> temai perkelti, užrakinti ar ištrinti, žr. <a href=\"[[help:moderating]]\">Moderatoriaus vadovas</a>.</p>"
+            "#text": "<p>Juostoje po temos pavadinimu yra temos įrankiai:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – išsiunčia kam nors nuorodą į temą el. paštu (tik nariams).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – nukopijuoja temos adresą, pvz., norint į ją nurodyti kitoje svetainėje.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – gausite pranešimus apie naujus atsakymus, žr. <a href=\"[[help:subscriptions]]\">Temų ir forumų stebėjimas</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – parodo temą spausdinimui skirta versija.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – temos sklaidos kanalas, jei forumas siūlo kanalus, žr. <a href=\"[[help:rss]]\">Sklaidos kanalai</a>.</li>\r\n</ul><p>Norėdami išsaugoti atskirą pranešimą vėlesniam laikui, spustelėkite žymės piktogramą šalia pranešimo numerio (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> jūsų vartotojo meniu rodo pažymėtus pranešimus; ten galite prie kiekvieno pridėti pastabą arba jį pašalinti.</p>\r\n<p>Moderatoriai taip pat mato <strong>[[POSTS.MANAGE_TOPIC]]</strong> temai perkelti, užrakinti ar ištrinti, žr. <a href=\"[[help:moderating]]\">Moderatoriaus vadovas</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -15980,6 +16033,14 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Rodo albumų puslapį su visais jūsų albumais."
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Mano žymės"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Pranešimai, kuriuos išsaugojote vėlesniam laikui"
           },
           {
             "@tag": "MYDRAFTS",
