@@ -75,7 +75,9 @@ public class Migration1005 : MigrationBase
     /// <param name="db">The database connection.</param>
     private static void HideExistingForums(IDbConnection db)
     {
-        var forums = db.Select<Forum>(f => (f.Flags & 2) != 2);
+        // only the columns this migration needs: columns of later migrations (e.g. AutoLockDays of 1008) do not
+        // exist yet
+        var forums = db.Select(db.From<Forum>().Where(f => (f.Flags & 2) != 2).Select(f => new { f.ID, f.Flags }));
 
         forums.ForEach(
             forum =>
