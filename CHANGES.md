@@ -8,6 +8,7 @@ YetAnotherForum.NET Changelog
 * Single post page (/post/...): removed the page handlers that nothing called (the buttons of the page send the topic page): reply, previous / next topic, watch, lock, delete, e-mail, Reddit, quick reply and move topic dialogs
 * Admin > Edit user > User Details: shows the number of failed logins of the user and whether the account is locked out (after 10 failed logins, with the time until the lockout ends); a locked account has an Unlock button that resets the failed logins and ends the lockout; new texts ADMIN_EDITUSER USERINFO_FAILED_LOGINS, USERINFO_LOCKED_OUT, USERINFO_LOCKED_UNTIL and USERINFO_UNLOCK in all languages
 * Signature editor (own signature and Admin > Edit user > Signature): Ctrl+Enter saves the signature, like it posts on the post pages
+* Removed the package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation (obsolete in .NET 10) and its hosting startup in the launch settings; while debugging, Hot Reload applies changed Razor views
 
 ## 🐞 Bug fixes
 * Upgrade from YAF.NET 1.x before the membership provider (e.g. 1.9.1): the upgrade stopped with a server error and the forum could not be opened (the upgrade script expected the tables of the membership provider, the users were created before the tables had their new columns, and a new user could not be saved because of the old Gender column); now the users get their accounts with their old passwords (replaced at the first login) and their profile (real name, occupation, location, home page, interests, blog, gender), and the old profile columns are removed
