@@ -101,7 +101,12 @@
             else
             {
                 var filtered = Model.Input.SinceValue != 9999;
-                var emptyTag = mode == TopicListMode.Unread ? "EMPTY_UNREAD" : filtered ? "EMPTY_FILTERED" : "EMPTY_ALL";
+                var emptyTag = filtered ? "EMPTY_FILTERED" : "EMPTY_ALL";
+
+                if (mode == TopicListMode.Unread)
+                {
+                    emptyTag = "EMPTY_UNREAD";
+                }
 
                 <div class="my-topics-empty text-center">
                     <empty icon="comment"

@@ -5,8 +5,8 @@
 @using YAF.Web.HtmlHelpers
 
 @{
-    var rarities = Model.Rarities;
-    var types = Model.Types;
+    var rarities = Model.GetRarities();
+    var types = Model.GetTypes();
     var rarity = rarities.Find(r => r.Value == Model.Input.Rarity);
     var nameFallback = Model.GetText("ADMIN_EDITACHIEVEMENT", "NAME").TrimEnd(':');
 }

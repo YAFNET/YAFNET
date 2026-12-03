@@ -108,8 +108,8 @@ public class CalendarModel : ForumPage
         this.Today = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, timeZone).Date;
 
         this.Month = y is >= 1900 and <= 2200 && m is >= 1 and <= 12
-                         ? new DateTime(y.Value, m.Value, 1)
-                         : new DateTime(this.Today.Year, this.Today.Month, 1);
+                         ? new DateTime(y.Value, m.Value, 1, 0, 0, 0, DateTimeKind.Unspecified)
+                         : new DateTime(this.Today.Year, this.Today.Month, 1, 0, 0, 0, DateTimeKind.Unspecified);
 
         var firstDayOfWeek = (int)this.Culture.DateTimeFormat.FirstDayOfWeek;
         var gridStart = this.Month.AddDays(-(((int)this.Month.DayOfWeek - firstDayOfWeek + 7) % 7));

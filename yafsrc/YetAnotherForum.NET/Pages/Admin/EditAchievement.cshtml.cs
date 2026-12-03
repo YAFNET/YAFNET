@@ -67,7 +67,7 @@ public class EditAchievementModel : AdminPage
     /// <summary>
     /// Gets the types (value, name).
     /// </summary>
-    public List<(int Value, string Name)> Types =>
+    public List<(int Value, string Name)> GetTypes() =>
     [
         .. Enum.GetValues<AchievementType>().Select(
             t => ((int)t, this.Get<IAchievementService>().GetTypeName(t)))
@@ -76,7 +76,7 @@ public class EditAchievementModel : AdminPage
     /// <summary>
     /// Gets the rarities (value, name, class).
     /// </summary>
-    public List<(int Value, string Name, string Class)> Rarities =>
+    public List<(int Value, string Name, string Class)> GetRarities() =>
     [
         .. Enum.GetValues<AchievementRarity>().Select(
             r => ((int)r, this.Get<IAchievementService>().GetRarityName(r), $"rarity-{r.ToString().ToLowerInvariant()}"))

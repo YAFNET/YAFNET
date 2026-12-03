@@ -5,7 +5,7 @@
 @model MyAchievementsModel
 
 @{
-    var unlocked = Model.Unlocked;
+    var unlocked = Model.GetUnlocked();
     var total = Model.Achievements.Count;
     var percent = total == 0 ? 0 : unlocked.Count * 100 / total;
     var rarest = Model.Rarest;

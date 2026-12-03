@@ -53,12 +53,12 @@ public class MyAchievementsModel : ForumPageRegistered
     /// <summary>
     /// Gets the unlocked achievements.
     /// </summary>
-    public List<AchievementInfo> Unlocked => [.. this.Achievements.Where(a => a.Unlocked)];
+    public List<AchievementInfo> GetUnlocked() => [.. this.Achievements.Where(a => a.Unlocked)];
 
     /// <summary>
     /// Gets the achievement points of the user.
     /// </summary>
-    public int Points => this.Unlocked.Sum(a => a.Points);
+    public int Points => this.GetUnlocked().Sum(a => a.Points);
 
     /// <summary>
     /// Gets the most points the user can get.
@@ -69,7 +69,7 @@ public class MyAchievementsModel : ForumPageRegistered
     /// Gets the rarest unlocked achievement (or null).
     /// </summary>
     public AchievementInfo Rarest =>
-        this.Unlocked.OrderByDescending(a => a.Rarity).ThenByDescending(a => a.Points).FirstOrDefault();
+        this.GetUnlocked().OrderByDescending(a => a.Rarity).ThenByDescending(a => a.Points).FirstOrDefault();
 
     /// <summary>
     /// Gets the locked achievement the user is closest to (or null).
