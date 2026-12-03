@@ -1,0 +1,88 @@
+@using YAF.Core.Extensions
+@using YAF.Core.Helpers
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Types.Interfaces.Services
+@using YAF.Web.HtmlHelpers
+@model YAF.Pages.UserProfileModel
+
+@* the notes of the moderators about the member: only admins and moderators see them, not the member *@
+@{
+    var user = Model.CombinedUser.Item1;
+    var name = user.DisplayOrUserName();
+}
+
+<div class="card profile-content-card border-warning-subtle mt-3" id="UserNotes">
+    <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <span>
+            @Html.Icon("note-sticky", "text-warning")@Html.LocalizedText("PROFILE", "NOTES_TITLE")
+            <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis ms-1">@Model.Notes.Count</span>
+        </span>
+        <span class="small text-body-secondary">
+            @Html.Icon("eye-slash")@Html.LocalizedText("PROFILE", "NOTES_INFO")
+        </span>
+    </div>
+    @if (Model.Notes.Count > 0)
+    {
+        <ul class="list-group list-group-flush">
+            @foreach (var (note, author) in Model.Notes)
+            {
+                <li class="list-group-item d-flex gap-2 align-items-start user-note">
+                    <div class="flex-grow-1 text-break">
+                        <div class="user-note-text">@note.Note</div>
+                        <div class="small text-body-secondary mt-1">
+                            @if (author is not null)
+                            {
+                                @Html.UserLink(author.ID, author.DisplayOrUserName(), author.Suspended, author.UserStyle)
+                            }
+                            else
+                            {
+                                @Html.LocalizedText("PROFILE", "NOTE_UNKNOWN_AUTHOR")
+                            }
+                            &middot;
+                            @Html.Icon("clock")@Html.Raw(Model.Get<IDateTimeService>().FormatDateTimeTopic(note.Created))
+                        </div>
+                    </div>
+                    @if (UserNoteHelper.CanDelete(Model.PageBoardContext, note))
+                    {
+                        <form method="post" class="flex-shrink-0">
+                            <button type="submit"
+                                    button-style="None"
+                                    class="btn btn-sm btn-outline-danger"
+                                    asp-page-handler="DeleteNote"
+                                    asp-route-u="@user.ID"
+                                    asp-route-name="@name"
+                                    asp-route-noteId="@note.ID"
+                                    bs-toggle="confirm"
+                                    data-title="@Model.GetText("PROFILE", "NOTE_DELETE_CONFIRM")"
+                                    data-yes="@Html.LocalizedText("YES")"
+                                    data-no="@Html.LocalizedText("NO")"
+                                    title="@Model.GetText("DELETE")"
+                                    aria-label="@Model.GetText("DELETE")"
+                                    icon="trash"></button>
+                        </form>
+                    }
+                </li>
+            }
+        </ul>
+    }
+    <div class="card-body">
+        <form method="post">
+            <label class="form-label visually-hidden" for="NewNote">@Html.LocalizedText("PROFILE", "NOTE_ADD")</label>
+            <textarea class="form-control mb-2" id="NewNote" name="NewNote" rows="2"
+                      maxlength="@UserNoteHelper.MaxLength" required
+                      placeholder="@Model.GetText("PROFILE", "NOTE_PLACEHOLDER")"></textarea>
+            <div class="d-flex justify-content-end">
+                <button type="submit"
+                        asp-page-handler="AddNote"
+                        asp-route-u="@user.ID"
+                        asp-route-name="@name"
+                        button-style="Primary"
+                        button-size="Small"
+                        icon="plus"
+                        text-localized-page="PROFILE"
+                        text-localized-tag="NOTE_ADD"></button>
+            </div>
+        </form>
+    </div>
+</div>

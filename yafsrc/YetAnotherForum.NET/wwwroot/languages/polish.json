@@ -13945,6 +13945,10 @@
             "#text": "Nowy członek"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "Notatki: {0}"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "Musisz wybrać co najmniej jeden post."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "miesiąc"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Tylko moderatorzy i administratorzy widzą te notatki, członek ich nie widzi."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Notatki moderatorów"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Dodaj notatkę"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Notatka dodana."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Notatka usunięta."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Usunąć tę notatkę?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Notatka o tym członku dla innych moderatorów"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Usunięty użytkownik"
           },
           {
             "@tag": "NUMPOSTS",

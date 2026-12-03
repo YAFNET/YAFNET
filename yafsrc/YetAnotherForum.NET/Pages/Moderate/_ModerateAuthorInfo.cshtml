@@ -1,6 +1,8 @@
 @using YAF.Core.Context
 @using YAF.Configuration
+@using YAF.Core.Extensions
 @using YAF.Core.Helpers
+@using YAF.Types.Constants
 @using YAF.Types.Extensions
 @using YAF.Types.Interfaces
 @using YAF.Types.Interfaces.Services
@@ -23,6 +25,16 @@
         @if (NewMemberHelper.IsNewMember(author, Current.Get<BoardSettings>()))
         {
             <span class="badge text-bg-info ms-1">@Html.LocalizedText("MODERATE_FORUM", "NEW_MEMBER")</span>
+        }
+        @{
+            var notes = UserNoteHelper.Count(author.ID);
+        }
+        @if (notes > 0)
+        {
+            <a class="badge text-bg-warning ms-1 text-decoration-none"
+               href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.UserProfile, new { u = author.ID, name = author.DisplayOrUserName() }))#UserNotes">
+                @Html.Icon("note-sticky")@(string.Format(Current.Get<ILocalization>().GetText("MODERATE_FORUM", "NOTES_COUNT"), notes))
+            </a>
         }
     </div>
 }

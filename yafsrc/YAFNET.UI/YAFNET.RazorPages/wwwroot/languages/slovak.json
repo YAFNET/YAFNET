@@ -13945,6 +13945,10 @@
             "#text": "Nový člen"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "Poznámky: {0}"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "Musíte vybrať aspoň jeden príspevok."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "mesiac"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Tieto poznámky vidia len moderátori a správcovia, člen ich nevidí."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Poznámky moderátorov"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Pridať poznámku"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Poznámka pridaná."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Poznámka odstránená."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Odstrániť túto poznámku?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Poznámka o tomto členovi pre ostatných moderátorov"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Odstránený používateľ"
           },
           {
             "@tag": "NUMPOSTS",

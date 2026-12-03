@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 using YAF.Core.Extensions;
+using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Identity;
@@ -167,6 +168,88 @@ public class UserProfileModel : ForumPage
     public List<UserAlbum> Albums { get; set; }
 
     /// <summary>
+    /// Gets or sets the notes of the moderators about the user (null: the current user can not see them).
+    /// </summary>
+    public List<(UserNote Note, User Author)> Notes { get; set; }
+
+    /// <summary>
+    /// Gets or sets the new note.
+    /// </summary>
+    [BindProperty]
+    public string NewNote { get; set; }
+
+    /// <summary>
+    /// Adds a note of the moderator about the user.
+    /// </summary>
+    /// <param name="u">The user id.</param>
+    /// <returns>The profile.</returns>
+    public async Task<IActionResult> OnPostAddNoteAsync(int u)
+    {
+        if (!UserNoteHelper.CanUse(this.PageBoardContext))
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        var user = await this.GetRepository<User>().GetByIdAsync(u);
+
+        if (user is null || user.BoardID != this.PageBoardContext.PageBoardID)
+        {
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
+
+        var note = this.NewNote?.Trim();
+
+        if (note.IsSet())
+        {
+            await this.GetRepository<UserNote>().InsertAsync(
+                new UserNote
+                {
+                    UserID = user.ID,
+                    AuthorID = this.PageBoardContext.PageUserID,
+                    Note = note.Truncate(UserNoteHelper.MaxLength),
+                    Created = DateTime.UtcNow
+                });
+
+            this.PageBoardContext.SessionNotify(this.GetText("PROFILE", "NOTE_ADDED"), MessageTypes.success);
+        }
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.UserProfile,
+            new { u = user.ID, name = user.DisplayOrUserName() });
+    }
+
+    /// <summary>
+    /// Deletes a note (the own note, an admin every note).
+    /// </summary>
+    /// <param name="u">The user id.</param>
+    /// <param name="noteId">The note id.</param>
+    /// <returns>The profile.</returns>
+    public async Task<IActionResult> OnPostDeleteNoteAsync(int u, int noteId)
+    {
+        if (!UserNoteHelper.CanUse(this.PageBoardContext))
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        var note = await this.GetRepository<UserNote>().GetByIdAsync(noteId);
+
+        if (note is null || note.UserID != u || !UserNoteHelper.CanDelete(this.PageBoardContext, note))
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        await this.GetRepository<UserNote>().DeleteByIdAsync(note.ID);
+
+        this.PageBoardContext.SessionNotify(this.GetText("PROFILE", "NOTE_DELETED"), MessageTypes.info);
+
+        var user = await this.GetRepository<User>().GetByIdAsync(u);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.UserProfile,
+            new { u, name = user?.DisplayOrUserName() ?? string.Empty });
+    }
+
+    /// <summary>
     /// Gets the suspend units.
     /// </summary>
     /// <value>The suspend units.</value>
@@ -223,6 +306,12 @@ public class UserProfileModel : ForumPage
         if (slugRedirect is not null)
         {
             return slugRedirect;
+        }
+
+        // the notes of the moderators
+        if (UserNoteHelper.CanUse(this.PageBoardContext))
+        {
+            this.Notes = await UserNoteHelper.ListAsync(userId);
         }
 
         // populate user information controls...

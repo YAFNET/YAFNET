@@ -13945,6 +13945,10 @@
             "#text": "Uus liige"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "Märkmeid: {0}"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "Pead valima vähemalt ühe postituse."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "kuu"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Neid märkmeid näevad ainult moderaatorid ja administraatorid, liige mitte."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderaatorite märkmed"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Lisa märge"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Märge lisatud."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Märge kustutatud."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Kas kustutada see märge?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Märge selle liikme kohta teistele moderaatoritele"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Kustutatud kasutaja"
           },
           {
             "@tag": "NUMPOSTS",

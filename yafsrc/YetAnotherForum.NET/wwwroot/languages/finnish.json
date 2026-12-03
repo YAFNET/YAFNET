@@ -13945,6 +13945,10 @@
             "#text": "Uusi jäsen"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} muistiinpanoa"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "Valitse vähintään yksi viesti."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "kuukausi"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Vain valvojat ja ylläpitäjät näkevät nämä muistiinpanot, jäsen ei näe niitä."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Valvojien muistiinpanot"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Lisää muistiinpano"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Muistiinpano lisätty."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Muistiinpano poistettu."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Poistetaanko tämä muistiinpano?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Muistiinpano tästä jäsenestä muille valvojille"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Poistettu käyttäjä"
           },
           {
             "@tag": "NUMPOSTS",

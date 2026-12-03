@@ -13945,6 +13945,10 @@
             "#text": "Nieuw lid"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} notitie(s)"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "Je moet minstens één bericht selecteren."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "maand"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Alleen moderators en beheerders zien deze notities, het lid niet."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderatornotities"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Notitie toevoegen"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Notitie toegevoegd."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Notitie verwijderd."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Deze notitie verwijderen?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Een notitie over dit lid voor de andere moderators"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Verwijderde gebruiker"
           },
           {
             "@tag": "NUMPOSTS",

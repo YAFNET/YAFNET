@@ -13945,6 +13945,10 @@
             "#text": "Naujas narys"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "Pastabų: {0}"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "Turite pasirinkti bent vieną pranešimą."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "mėnuo"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Šias pastabas mato tik moderatoriai ir administratoriai, narys jų nemato."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderatorių pastabos"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Pridėti pastabą"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Pastaba pridėta."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Pastaba ištrinta."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Ištrinti šią pastabą?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Pastaba apie šį narį kitiems moderatoriams"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Ištrintas vartotojas"
           },
           {
             "@tag": "NUMPOSTS",

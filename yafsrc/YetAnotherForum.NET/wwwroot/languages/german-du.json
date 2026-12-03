@@ -13945,6 +13945,10 @@
             "#text": "Neues Mitglied"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} Notiz(en)"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "Du musst mindestens einen Beitrag auswählen."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "Monat"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Nur Moderatoren und Administratoren sehen diese Notizen, das Mitglied nicht."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderatorennotizen"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Notiz hinzufügen"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Notiz hinzugefügt."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Notiz gelöscht."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Diese Notiz löschen?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Eine Notiz zu diesem Mitglied für die anderen Moderatoren"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Gelöschter Benutzer"
           },
           {
             "@tag": "NUMPOSTS",

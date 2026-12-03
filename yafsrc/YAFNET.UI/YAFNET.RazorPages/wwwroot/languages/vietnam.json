@@ -13945,6 +13945,10 @@
             "#text": "Thành viên mới"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} ghi chú"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "Bạn cần chọn ít nhất một bài viết."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "tháng"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Chỉ điều hành viên và quản trị viên thấy các ghi chú này, thành viên không thấy."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Ghi chú của điều hành viên"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Thêm ghi chú"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Đã thêm ghi chú."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Đã xóa ghi chú."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Xóa ghi chú này?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Ghi chú về thành viên này cho các điều hành viên khác"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Người dùng đã bị xóa"
           },
           {
             "@tag": "NUMPOSTS",

@@ -13945,6 +13945,10 @@
             "#text": "חבר חדש"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} הערות"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "עליך לבחור הודעה אחת לפחות."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "חודש"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "רק מנהלים ומנהלי מערכת רואים הערות אלה, החבר אינו רואה אותן."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "הערות מנהלים"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "הוספת הערה"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "ההערה נוספה."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "ההערה נמחקה."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "למחוק הערה זו?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "הערה על חבר זה למנהלים האחרים"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "משתמש שנמחק"
           },
           {
             "@tag": "NUMPOSTS",

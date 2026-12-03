@@ -13945,6 +13945,10 @@
             "#text": "Yeni üye"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} not"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "En az bir ileti seçmelisiniz."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "ay"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Bu notları yalnızca moderatörler ve yöneticiler görür, üye görmez."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderatör notları"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Not ekle"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Not eklendi."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Not silindi."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Bu not silinsin mi?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Diğer moderatörler için bu üye hakkında bir not"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Silinmiş kullanıcı"
           },
           {
             "@tag": "NUMPOSTS",

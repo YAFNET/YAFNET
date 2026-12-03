@@ -13945,6 +13945,10 @@
             "#text": "Nytt medlem"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} notat(er)"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "Du må velge minst ett innlegg."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "måned"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Bare moderatorer og administratorer ser disse notatene, medlemmet gjør ikke det."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderatornotater"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Legg til notat"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Notat lagt til."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Notat slettet."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Slette dette notatet?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Et notat om dette medlemmet til de andre moderatorene"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Slettet bruker"
           },
           {
             "@tag": "NUMPOSTS",

@@ -172,3 +172,8 @@
         }
     }
 }
+
+// the notes of the moderators about the member: the line breaks of a note are kept
+.user-note-text {
+    white-space: pre-line;
+}

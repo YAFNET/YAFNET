@@ -13945,6 +13945,10 @@
             "#text": "新会员"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} 条备注"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "请至少选择一个帖子。"
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "月"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "只有版主和管理员能看到这些备注，会员本人看不到。"
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "版主备注"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "添加备注"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "备注已添加。"
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "备注已删除。"
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "删除此备注？"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "给其他版主的关于该会员的备注"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "已删除的用户"
           },
           {
             "@tag": "NUMPOSTS",

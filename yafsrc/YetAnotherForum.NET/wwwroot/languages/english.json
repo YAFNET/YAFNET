@@ -13945,6 +13945,10 @@
                     "#text": "New member"
                 },
                 {
+                    "@tag": "NOTES_COUNT",
+                    "#text": "{0} note(s)"
+                },
+                {
                     "@tag": "NOTHING_SELECTED",
                     "#text": "You need to select at least one post."
                 },
@@ -15236,6 +15240,38 @@
                 {
                     "@tag": "MONTH",
                     "#text": "month"
+                },
+                {
+                    "@tag": "NOTES_INFO",
+                    "#text": "Only moderators and admins see these notes, the member does not."
+                },
+                {
+                    "@tag": "NOTES_TITLE",
+                    "#text": "Moderator notes"
+                },
+                {
+                    "@tag": "NOTE_ADD",
+                    "#text": "Add note"
+                },
+                {
+                    "@tag": "NOTE_ADDED",
+                    "#text": "Note added."
+                },
+                {
+                    "@tag": "NOTE_DELETED",
+                    "#text": "Note deleted."
+                },
+                {
+                    "@tag": "NOTE_DELETE_CONFIRM",
+                    "#text": "Delete this note?"
+                },
+                {
+                    "@tag": "NOTE_PLACEHOLDER",
+                    "#text": "A note about this member for the other moderators"
+                },
+                {
+                    "@tag": "NOTE_UNKNOWN_AUTHOR",
+                    "#text": "Deleted user"
                 },
                 {
                     "@tag": "NUMPOSTS",

@@ -13945,6 +13945,10 @@
             "#text": "Nouveau membre"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} note(s)"
+          },
+          {
             "@tag": "NOTHING_SELECTED",
             "#text": "Vous devez sélectionner au moins un message."
           },
@@ -15171,6 +15175,38 @@
           {
             "@tag": "MONTH",
             "#text": "mois"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Seuls les modérateurs et les administrateurs voient ces notes, pas le membre."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Notes des modérateurs"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Ajouter une note"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Note ajoutée."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Note supprimée."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Supprimer cette note ?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Une note sur ce membre pour les autres modérateurs"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Utilisateur supprimé"
           },
           {
             "@tag": "NUMPOSTS",

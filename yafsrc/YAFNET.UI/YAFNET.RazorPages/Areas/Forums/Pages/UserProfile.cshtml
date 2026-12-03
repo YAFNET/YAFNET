@@ -318,6 +318,11 @@
 		var hasSide = !Model.Albums.NullOrEmpty() || !Model.Friends.NullOrEmpty();
 	}
 
+	@if (Model.Notes is not null)
+	{
+		@await Html.PartialAsync("_UserNotes", Model)
+	}
+
 	<div class="row g-3 mt-0 mb-3 profile-lower">
 		@if (hasPosts)
 		{
