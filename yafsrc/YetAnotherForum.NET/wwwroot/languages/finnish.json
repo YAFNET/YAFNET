@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Tietosi"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Lataa tietoni"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Lataa kopio tiedoista, joita foorumi säilyttää sinusta: tilisi ja profiilisi, aiheesi ja viestisi, yksityisviestit, kirjanmerkit, luonnokset, tilaukset, ystävät ja lataamasi tiedostot. Saat ZIP-tiedoston, jossa on tiedot JSON-muodossa ja tiedostosi."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Poista kaksivaiheinen tunnistautuminen käytöstä"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Avaa käyttäjävalikosta (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) sivu <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Anna uusi osoite ja <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Foorumi lähettää linkin uuteen osoitteeseen, ja osoite vaihtuu, kun napsautat linkkiä. Sähköpostiosoitettasi ei koskaan näytetä muille jäsenille.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - sinua ei näytetä paikalla olevien jäsenten luettelossa (jos foorumi sallii sen).</li>\r\n<li>Toimintavirta - ilmoituksesi maininnoista, lainauksista ja reaktioista, katso <a href=\"[[help:popups]]\">Ilmoitukset</a>.</li>\r\n<li>Aikavyöhykkeesi, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> sekä (jos foorumi sallii sen) teema ja kieli, katso <a href=\"[[help:appearance]]\">Ulkoasu ja kieli</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kaksivaiheinen tunnistautuminen</h3>\r\n<p>Ota kaksivaiheinen tunnistautuminen käyttöön tai poista se käytöstä, katso <a href=\"[[help:login]]\">Kirjautuminen ja tilin turvallisuus</a>.</p>"
+            "#text": "<p>Avaa käyttäjävalikosta (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) sivu <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Anna uusi osoite ja <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Foorumi lähettää linkin uuteen osoitteeseen, ja osoite vaihtuu, kun napsautat linkkiä. Sähköpostiosoitettasi ei koskaan näytetä muille jäsenille.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - sinua ei näytetä paikalla olevien jäsenten luettelossa (jos foorumi sallii sen).</li>\r\n<li>Toimintavirta - ilmoituksesi maininnoista, lainauksista ja reaktioista, katso <a href=\"[[help:popups]]\">Ilmoitukset</a>.</li>\r\n<li>Aikavyöhykkeesi, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> sekä (jos foorumi sallii sen) teema ja kieli, katso <a href=\"[[help:appearance]]\">Ulkoasu ja kieli</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kaksivaiheinen tunnistautuminen</h3>\r\n<p>Ota kaksivaiheinen tunnistautuminen käyttöön tai poista se käytöstä, katso <a href=\"[[help:login]]\">Kirjautuminen ja tilin turvallisuus</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> antaa sinulle kopion kaikista tiedoista, joita foorumi säilyttää sinusta, esim. säilytettäväksi tai siirrettäväksi toiseen palveluun. ZIP-tiedosto sisältää data.json-tiedoston tilistäsi, profiilistasi, aiheistasi, viesteistäsi, yksityisviesteistäsi ja asetuksistasi sekä lataamasi tiedostot.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

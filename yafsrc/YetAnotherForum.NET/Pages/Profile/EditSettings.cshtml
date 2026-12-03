@@ -317,6 +317,23 @@
 				</div>
 			</div>
 		}
+
+		<div class="card mb-3" id="DataExport">
+			<div class="card-header">
+				@Html.Icon("download")@Html.LocalizedText("EDIT_SETTINGS", "DATA_EXPORT")
+			</div>
+			<div class="card-body">
+				<p class="small text-body-secondary">@Html.LocalizedText("EDIT_SETTINGS", "DATA_EXPORT_HELP")</p>
+				<form method="post">
+					<button type="submit"
+					        button-style="OutlineSecondary"
+					        icon="download"
+					        asp-page-handler="ExportData"
+					        text-localized-page="EDIT_SETTINGS"
+					        text-localized-tag="DATA_EXPORT_BUTTON"></button>
+				</form>
+			</div>
+		</div>
 	</div>
 </div>
 

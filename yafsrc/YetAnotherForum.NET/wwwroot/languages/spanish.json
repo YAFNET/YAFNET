@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Tus datos"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Descargar mis datos"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Descarga una copia de los datos que el foro guarda sobre ti: tu cuenta y perfil, tus temas y mensajes, mensajes privados, marcadores, borradores, suscripciones, amigos y los archivos que subiste. Recibes un archivo ZIP con los datos en JSON y tus archivos."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Deshabilitar la autenticación de dos factores"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Abra <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> en el menú de usuario (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Introduzca la nueva dirección y su <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. El foro envía un enlace a la nueva dirección, la dirección se cambia cuando hace clic en él. Su dirección de correo electrónico nunca se muestra a otros miembros.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – no aparece en la lista de miembros conectados (si el foro lo permite).</li>\r\n<li>El flujo de actividad – sus notificaciones sobre menciones, citas y reacciones, vea <a href=\"[[help:popups]]\">Notificaciones</a>.</li>\r\n<li>Su zona horaria, el ajuste <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> y (si el foro lo permite) el tema visual y el idioma, vea <a href=\"[[help:appearance]]\">Apariencia e idioma</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autenticación en dos pasos</h3>\r\n<p>Active o desactive la autenticación en dos pasos, vea <a href=\"[[help:login]]\">Inicio de sesión y seguridad de la cuenta</a>.</p>"
+            "#text": "<p>Abra <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> en el menú de usuario (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Introduzca la nueva dirección y su <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. El foro envía un enlace a la nueva dirección, la dirección se cambia cuando hace clic en él. Su dirección de correo electrónico nunca se muestra a otros miembros.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – no aparece en la lista de miembros conectados (si el foro lo permite).</li>\r\n<li>El flujo de actividad – sus notificaciones sobre menciones, citas y reacciones, vea <a href=\"[[help:popups]]\">Notificaciones</a>.</li>\r\n<li>Su zona horaria, el ajuste <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> y (si el foro lo permite) el tema visual y el idioma, vea <a href=\"[[help:appearance]]\">Apariencia e idioma</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autenticación en dos pasos</h3>\r\n<p>Active o desactive la autenticación en dos pasos, vea <a href=\"[[help:login]]\">Inicio de sesión y seguridad de la cuenta</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> te da una copia de todos los datos que el foro guarda sobre ti, p. ej. para conservarlos o llevarlos a otro servicio. El archivo ZIP contiene data.json con tu cuenta, perfil, temas, mensajes, mensajes privados y ajustes, y los archivos que subiste.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Вашите данни"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Изтегли моите данни"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Изтеглете копие на данните, които форумът пази за вас: акаунт и профил, теми и публикации, лични съобщения, отметки, чернови, абонаменти, приятели и качените от вас файлове. Получавате ZIP файл с данните във формат JSON и вашите файлове."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Изключване на двуфакторното удостоверяване"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Отворете <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> в потребителското меню (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Въведете новия адрес и <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Форумът изпраща връзка на новия адрес, адресът се променя, когато щракнете върху нея. Имейл адресът ви никога не се показва на другите членове.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – не се показвате в списъка с членове онлайн (ако форумът го позволява).</li>\r\n<li>Потокът от дейности – известията ви за споменавания, цитати и реакции, вижте <a href=\"[[help:popups]]\">Известия</a>.</li>\r\n<li>Часовата ви зона, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> и (ако форумът го позволява) темата на оформлението и езикът, вижте <a href=\"[[help:appearance]]\">Външен вид и език</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Двуфакторно удостоверяване</h3>\r\n<p>Включете или изключете двуфакторното удостоверяване, вижте <a href=\"[[help:login]]\">Вход и сигурност на акаунта</a>.</p>"
+            "#text": "<p>Отворете <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> в потребителското меню (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Въведете новия адрес и <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Форумът изпраща връзка на новия адрес, адресът се променя, когато щракнете върху нея. Имейл адресът ви никога не се показва на другите членове.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – не се показвате в списъка с членове онлайн (ако форумът го позволява).</li>\r\n<li>Потокът от дейности – известията ви за споменавания, цитати и реакции, вижте <a href=\"[[help:popups]]\">Известия</a>.</li>\r\n<li>Часовата ви зона, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> и (ако форумът го позволява) темата на оформлението и езикът, вижте <a href=\"[[help:appearance]]\">Външен вид и език</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Двуфакторно удостоверяване</h3>\r\n<p>Включете или изключете двуфакторното удостоверяване, вижте <a href=\"[[help:login]]\">Вход и сигурност на акаунта</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> ви дава копие на всички данни, които форумът пази за вас, напр. за да ги запазите или пренесете в друга услуга. ZIP файлът съдържа data.json с вашия акаунт, профил, теми, публикации, лични съобщения и настройки, както и качените от вас файлове.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

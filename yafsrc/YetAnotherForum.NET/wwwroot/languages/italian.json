@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "I tuoi dati"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Scarica i miei dati"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Scarica una copia dei dati che il forum conserva su di te: il tuo account e profilo, le tue discussioni e i tuoi messaggi, i messaggi privati, i segnalibri, le bozze, le iscrizioni, gli amici e i file che hai caricato. Ricevi un file ZIP con i dati in formato JSON e i tuoi file."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Disabilita l'autenticazione a due fattori"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Apri <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> nel menu utente (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Inserisci il nuovo indirizzo e la tua <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Il forum invia un link al nuovo indirizzo, l’indirizzo viene cambiato quando ci clicchi sopra. Il tuo indirizzo e-mail non viene mai mostrato agli altri utenti.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – non compari nell’elenco degli utenti online (se il forum lo consente).</li>\r\n<li>Il flusso di attività – le tue notifiche su menzioni, citazioni e reazioni, vedi <a href=\"[[help:popups]]\">Notifiche</a>.</li>\r\n<li>Il tuo fuso orario, l’impostazione <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> e (se il forum lo consente) il tema e la lingua, vedi <a href=\"[[help:appearance]]\">Aspetto e lingua</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autenticazione a due fattori</h3>\r\n<p>Attiva o disattiva l’autenticazione a due fattori, vedi <a href=\"[[help:login]]\">Accesso e sicurezza dell’account</a>.</p>"
+            "#text": "<p>Apri <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> nel menu utente (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Inserisci il nuovo indirizzo e la tua <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Il forum invia un link al nuovo indirizzo, l’indirizzo viene cambiato quando ci clicchi sopra. Il tuo indirizzo e-mail non viene mai mostrato agli altri utenti.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – non compari nell’elenco degli utenti online (se il forum lo consente).</li>\r\n<li>Il flusso di attività – le tue notifiche su menzioni, citazioni e reazioni, vedi <a href=\"[[help:popups]]\">Notifiche</a>.</li>\r\n<li>Il tuo fuso orario, l’impostazione <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> e (se il forum lo consente) il tema e la lingua, vedi <a href=\"[[help:appearance]]\">Aspetto e lingua</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autenticazione a due fattori</h3>\r\n<p>Attiva o disattiva l’autenticazione a due fattori, vedi <a href=\"[[help:login]]\">Accesso e sicurezza dell’account</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> ti dà una copia di tutti i dati che il forum conserva su di te, ad es. per conservarli o portarli a un altro servizio. Il file ZIP contiene data.json con il tuo account, profilo, discussioni, messaggi, messaggi privati e impostazioni, e i file che hai caricato.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

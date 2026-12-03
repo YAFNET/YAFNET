@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Jūsų duomenys"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Atsisiųsti mano duomenis"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Atsisiųskite duomenų, kuriuos forumas saugo apie jus, kopiją: paskyrą ir profilį, temas ir pranešimus, asmenines žinutes, žymes, juodraščius, prenumeratas, draugus ir įkeltus failus. Gausite ZIP failą su duomenimis JSON formatu ir jūsų failais."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Išjungti dviejų faktorių autentifikavimą"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Naudotojo meniu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) atidarykite <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Įveskite naują adresą ir savo <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumas išsiunčia nuorodą naujuoju adresu, adresas pakeičiamas, kai ją spustelite. Jūsų el. pašto adresas niekada nerodomas kitiems nariams.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nebūsite rodomi prisijungusių narių sąraše (jei forumas tai leidžia).</li>\r\n<li>Veiklos srautas – jūsų pranešimai apie paminėjimus, citatas ir reakcijas, žr. <a href=\"[[help:popups]]\">Pranešimai apie įvykius</a>.</li>\r\n<li>Jūsų laiko juosta, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> ir (jei forumas leidžia) išvaizdos tema bei kalba, žr. <a href=\"[[help:appearance]]\">Išvaizda ir kalba</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dviejų veiksnių autentifikavimas</h3>\r\n<p>Įjunkite arba išjunkite dviejų veiksnių autentifikavimą, žr. <a href=\"[[help:login]]\">Prisijungimas ir paskyros saugumas</a>.</p>"
+            "#text": "<p>Naudotojo meniu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) atidarykite <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Įveskite naują adresą ir savo <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumas išsiunčia nuorodą naujuoju adresu, adresas pakeičiamas, kai ją spustelite. Jūsų el. pašto adresas niekada nerodomas kitiems nariams.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nebūsite rodomi prisijungusių narių sąraše (jei forumas tai leidžia).</li>\r\n<li>Veiklos srautas – jūsų pranešimai apie paminėjimus, citatas ir reakcijas, žr. <a href=\"[[help:popups]]\">Pranešimai apie įvykius</a>.</li>\r\n<li>Jūsų laiko juosta, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> ir (jei forumas leidžia) išvaizdos tema bei kalba, žr. <a href=\"[[help:appearance]]\">Išvaizda ir kalba</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dviejų veiksnių autentifikavimas</h3>\r\n<p>Įjunkite arba išjunkite dviejų veiksnių autentifikavimą, žr. <a href=\"[[help:login]]\">Prisijungimas ir paskyros saugumas</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> pateikia visų duomenų, kuriuos forumas saugo apie jus, kopiją, pvz., kad juos išsaugotumėte ar perkeltumėte į kitą paslaugą. ZIP faile yra data.json su jūsų paskyra, profiliu, temomis, pranešimais, asmeninėmis žinutėmis ir nustatymais bei jūsų įkelti failai.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Vos données"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Télécharger mes données"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Téléchargez une copie des données que le forum conserve sur vous : votre compte et votre profil, vos sujets et messages, vos messages privés, signets, brouillons, abonnements, amis et les fichiers que vous avez envoyés. Vous obtenez un fichier ZIP avec les données au format JSON et vos fichiers."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Désactiver l'authentification à deux facteurs"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Ouvrez <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> dans le menu utilisateur (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Saisissez la nouvelle adresse et votre <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Le forum envoie un lien à la nouvelle adresse, l’adresse est changée lorsque vous cliquez dessus. Votre adresse e-mail n’est jamais montrée aux autres membres.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – vous n’apparaissez pas dans la liste des membres en ligne (si le forum le permet).</li>\r\n<li>Le flux d’activité – vos notifications concernant les mentions, les citations et les réactions, voir <a href=\"[[help:popups]]\">Notifications</a>.</li>\r\n<li>Votre fuseau horaire, le réglage <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> et (si le forum le permet) le thème et la langue, voir <a href=\"[[help:appearance]]\">Apparence et langue</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Authentification à deux facteurs</h3>\r\n<p>Activez ou désactivez l’authentification à deux facteurs, voir <a href=\"[[help:login]]\">Connexion et sécurité du compte</a>.</p>"
+            "#text": "<p>Ouvrez <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> dans le menu utilisateur (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Saisissez la nouvelle adresse et votre <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Le forum envoie un lien à la nouvelle adresse, l’adresse est changée lorsque vous cliquez dessus. Votre adresse e-mail n’est jamais montrée aux autres membres.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – vous n’apparaissez pas dans la liste des membres en ligne (si le forum le permet).</li>\r\n<li>Le flux d’activité – vos notifications concernant les mentions, les citations et les réactions, voir <a href=\"[[help:popups]]\">Notifications</a>.</li>\r\n<li>Votre fuseau horaire, le réglage <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> et (si le forum le permet) le thème et la langue, voir <a href=\"[[help:appearance]]\">Apparence et langue</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Authentification à deux facteurs</h3>\r\n<p>Activez ou désactivez l’authentification à deux facteurs, voir <a href=\"[[help:login]]\">Connexion et sécurité du compte</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> vous donne une copie de toutes les données que le forum conserve sur vous, p. ex. pour les garder ou les transférer vers un autre service. Le fichier ZIP contient data.json avec votre compte, profil, sujets, messages, messages privés et paramètres, ainsi que les fichiers que vous avez envoyés.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

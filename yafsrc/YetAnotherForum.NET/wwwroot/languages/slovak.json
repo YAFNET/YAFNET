@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Vaše údaje"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Stiahnuť moje údaje"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Stiahnite si kópiu údajov, ktoré o vás fórum uchováva: účet a profil, témy a príspevky, súkromné správy, záložky, koncepty, odbery, priateľov a súbory, ktoré ste nahrali. Dostanete súbor ZIP s údajmi vo formáte JSON a vašimi súbormi."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Vypnúť dvojfaktorové overenie"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Otvorte <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> v používateľskom menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Zadajte novú adresu a svoje <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Fórum pošle odkaz na novú adresu, adresa sa zmení, keď naň kliknete. Vaša e-mailová adresa sa iným členom nikdy nezobrazuje.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nebudete sa zobrazovať v zozname členov online (ak to fórum povoľuje).</li>\r\n<li>Prehľad aktivity – vaše upozornenia na zmienky, citácie a reakcie, pozrite <a href=\"[[help:popups]]\">Upozornenia</a>.</li>\r\n<li>Vaše časové pásmo, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> a (ak to fórum povoľuje) motív a jazyk, pozrite <a href=\"[[help:appearance]]\">Vzhľad a jazyk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dvojfaktorové overenie</h3>\r\n<p>Zapnite alebo vypnite dvojfaktorové overenie, pozrite <a href=\"[[help:login]]\">Prihlásenie a bezpečnosť účtu</a>.</p>"
+            "#text": "<p>Otvorte <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> v používateľskom menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Zadajte novú adresu a svoje <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Fórum pošle odkaz na novú adresu, adresa sa zmení, keď naň kliknete. Vaša e-mailová adresa sa iným členom nikdy nezobrazuje.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nebudete sa zobrazovať v zozname členov online (ak to fórum povoľuje).</li>\r\n<li>Prehľad aktivity – vaše upozornenia na zmienky, citácie a reakcie, pozrite <a href=\"[[help:popups]]\">Upozornenia</a>.</li>\r\n<li>Vaše časové pásmo, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> a (ak to fórum povoľuje) motív a jazyk, pozrite <a href=\"[[help:appearance]]\">Vzhľad a jazyk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dvojfaktorové overenie</h3>\r\n<p>Zapnite alebo vypnite dvojfaktorové overenie, pozrite <a href=\"[[help:login]]\">Prihlásenie a bezpečnosť účtu</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> vám dá kópiu všetkých údajov, ktoré o vás fórum uchováva, napr. na archiváciu alebo prenos do inej služby. Súbor ZIP obsahuje data.json s vaším účtom, profilom, témami, príspevkami, súkromnými správami a nastaveniami a súbory, ktoré ste nahrali.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

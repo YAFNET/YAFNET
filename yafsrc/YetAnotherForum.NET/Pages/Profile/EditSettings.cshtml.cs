@@ -401,6 +401,26 @@ public class EditSettingsModel : ProfilePage
     }
 
     /// <summary>
+    /// Downloads the data the forum keeps about the member (a ZIP file with the data as JSON and the uploaded files).
+    /// </summary>
+    /// <returns>The ZIP file.</returns>
+    public async Task<IActionResult> OnPostExportDataAsync()
+    {
+        var now = DateTime.UtcNow;
+        var user = this.PageBoardContext.PageUser;
+
+        var archive = await PersonalDataHelper.CreateArchiveAsync(user, this.PageBoardContext.MembershipUser, now);
+
+        this.Get<ILogger<EditSettingsModel>>().Log(
+            this.PageBoardContext.PageUserID,
+            "Data export",
+            $"{user.Name} downloaded the own data ({archive.Length} bytes).",
+            EventLogTypes.Information);
+
+        return this.File(archive, "application/zip", PersonalDataHelper.FileName(user, now));
+    }
+
+    /// <summary>
     /// The options of the browser to create a passkey (JSON).
     /// </summary>
     /// <returns>The options.</returns>

@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "您的数据"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "下载我的数据"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "下载论坛保存的关于您的数据副本：您的账户和个人资料、主题和帖子、私信、书签、草稿、订阅、好友以及您上传的文件。您将得到一个 ZIP 文件，其中包含 JSON 格式的数据和您的文件。"
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "停用双重身份验证"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>在用户菜单中打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>输入新地址和你的<strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>。论坛会向新地址发送一个链接，点击该链接后地址即被更改。你的电子邮件地址绝不会向其他会员显示。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong>：你不会出现在在线会员列表中（如果论坛允许）。</li>\r\n<li>动态流：你收到的关于提及、引用和表情回应的通知，请参阅<a href=\"[[help:popups]]\">通知</a>。</li>\r\n<li>你的时区、<strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>，以及（如果论坛允许）主题样式和语言，请参阅<a href=\"[[help:appearance]]\">外观与语言</a>。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">双重身份验证</h3>\r\n<p>开启或关闭双重身份验证，请参阅<a href=\"[[help:login]]\">登录与账户安全</a>。</p>"
+            "#text": "<p>在用户菜单中打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>输入新地址和你的<strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>。论坛会向新地址发送一个链接，点击该链接后地址即被更改。你的电子邮件地址绝不会向其他会员显示。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong>：你不会出现在在线会员列表中（如果论坛允许）。</li>\r\n<li>动态流：你收到的关于提及、引用和表情回应的通知，请参阅<a href=\"[[help:popups]]\">通知</a>。</li>\r\n<li>你的时区、<strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>，以及（如果论坛允许）主题样式和语言，请参阅<a href=\"[[help:appearance]]\">外观与语言</a>。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">双重身份验证</h3>\r\n<p>开启或关闭双重身份验证，请参阅<a href=\"[[help:login]]\">登录与账户安全</a>。</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> 为您提供论坛保存的关于您的所有数据的副本，例如用于保存或迁移到其他服务。ZIP 文件包含 data.json（您的账户、个人资料、主题、帖子、私信和设置）以及您上传的文件。</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

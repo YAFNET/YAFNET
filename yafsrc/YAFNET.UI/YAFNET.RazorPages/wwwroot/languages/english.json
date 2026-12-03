@@ -11696,6 +11696,18 @@
             "@name": "EDIT_SETTINGS",
             "Resource": [
                 {
+                    "@tag": "DATA_EXPORT",
+                    "#text": "Your data"
+                },
+                {
+                    "@tag": "DATA_EXPORT_BUTTON",
+                    "#text": "Download my data"
+                },
+                {
+                    "@tag": "DATA_EXPORT_HELP",
+                    "#text": "Download a copy of the data the forum keeps about you: your account and profile, your topics and posts, private messages, bookmarks, drafts, subscriptions, friends and the files you uploaded. You get a ZIP file with the data as JSON and your files."
+                },
+                {
                     "@tag": "EMAIL_INFO",
                     "#text": "A confirmation link is sent to the new address, the address is changed after it is confirmed."
                 },
@@ -12556,7 +12568,7 @@
                 },
                 {
                     "@tag": "EDITSETTINGSCONTENT",
-                    "#text": "<p>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> in the user menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Enter the new address and your <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. The forum sends a link to the new address, the address is changed when you click it. Your e-mail address is never shown to other members.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - you are not shown in the list of online members (if the forum allows it).</li>\r\n<li>The activity stream - your notifications about mentions, quotes and reactions, see <a href=\"[[help:popups]]\">Notifications</a>.</li>\r\n<li>Your time zone, the <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, and (if the forum allows it) the theme and the language, see <a href=\"[[help:appearance]]\">Appearance and Language</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication</h3>\r\n<p>Turn two-factor authentication on or off, see <a href=\"[[help:login]]\">Logging In and Account Security</a>.</p>"
+                    "#text": "<p>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> in the user menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Enter the new address and your <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. The forum sends a link to the new address, the address is changed when you click it. Your e-mail address is never shown to other members.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - you are not shown in the list of online members (if the forum allows it).</li>\r\n<li>The activity stream - your notifications about mentions, quotes and reactions, see <a href=\"[[help:popups]]\">Notifications</a>.</li>\r\n<li>Your time zone, the <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, and (if the forum allows it) the theme and the language, see <a href=\"[[help:appearance]]\">Appearance and Language</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication</h3>\r\n<p>Turn two-factor authentication on or off, see <a href=\"[[help:login]]\">Logging In and Account Security</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> gives you a copy of all data the forum keeps about you, e.g. to keep it or to take it to another service. The ZIP file contains data.json with your account, profile, topics, posts, private messages and settings, and the files you uploaded.</p>"
                 },
                 {
                     "@tag": "EDITSETTINGSTITLE",

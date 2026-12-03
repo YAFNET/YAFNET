@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Dine data"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Hent mine data"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Hent en kopi af de data, forummet gemmer om dig: din konto og profil, dine emner og indlæg, private beskeder, bogmærker, kladder, abonnementer, venner og de filer, du har uploadet. Du får en ZIP-fil med dataene som JSON og dine filer."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Deaktiver totrinsgodkendelse"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Åbn <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i brugermenuen (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Indtast den nye adresse og din <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forummet sender et link til den nye adresse, adressen ændres, når du klikker på det. Din e-mailadresse vises aldrig for andre medlemmer.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du vises ikke på listen over medlemmer, der er online (hvis forummet tillader det).</li>\r\n<li>Aktivitetsstrømmen - dine notifikationer om omtaler, citater og reaktioner, se <a href=\"[[help:popups]]\">Notifikationer</a>.</li>\r\n<li>Din tidszone, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> og (hvis forummet tillader det) temaet og sproget, se <a href=\"[[help:appearance]]\">Udseende og sprog</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Totrinsgodkendelse</h3>\r\n<p>Slå totrinsgodkendelse til eller fra, se <a href=\"[[help:login]]\">Login og kontosikkerhed</a>.</p>"
+            "#text": "<p>Åbn <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i brugermenuen (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Indtast den nye adresse og din <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forummet sender et link til den nye adresse, adressen ændres, når du klikker på det. Din e-mailadresse vises aldrig for andre medlemmer.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du vises ikke på listen over medlemmer, der er online (hvis forummet tillader det).</li>\r\n<li>Aktivitetsstrømmen - dine notifikationer om omtaler, citater og reaktioner, se <a href=\"[[help:popups]]\">Notifikationer</a>.</li>\r\n<li>Din tidszone, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> og (hvis forummet tillader det) temaet og sproget, se <a href=\"[[help:appearance]]\">Udseende og sprog</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Totrinsgodkendelse</h3>\r\n<p>Slå totrinsgodkendelse til eller fra, se <a href=\"[[help:login]]\">Login og kontosikkerhed</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> giver dig en kopi af alle data, forummet gemmer om dig, f.eks. for at gemme dem eller tage dem med til en anden tjeneste. ZIP-filen indeholder data.json med din konto, profil, emner, indlæg, private beskeder og indstillinger samt de filer, du har uploadet.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Verileriniz"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Verilerimi indir"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Forumun sizinle ilgili sakladığı verilerin bir kopyasını indirin: hesabınız ve profiliniz, konularınız ve iletileriniz, özel mesajlar, yer imleri, taslaklar, abonelikler, arkadaşlar ve yüklediğiniz dosyalar. Verilerin JSON olarak ve dosyalarınızın bulunduğu bir ZIP dosyası alırsınız."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "İki faktörlü kimlik doğrulamayı kapat"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Kullanıcı menüsünde <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> sayfasını açın (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Yeni adresi ve <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> bilgisini girin. Forum yeni adrese bir bağlantı gönderir; bağlantıya tıkladığınızda adres değiştirilir. E-posta adresiniz diğer üyelere asla gösterilmez.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - çevrimiçi üyeler listesinde gösterilmezsiniz (forum izin veriyorsa).</li>\r\n<li>Etkinlik akışı - bahsetmeler, alıntılar ve tepkiler hakkındaki bildirimleriniz, bkz. <a href=\"[[help:popups]]\">Bildirimler</a>.</li>\r\n<li>Saat diliminiz, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> ve (forum izin veriyorsa) tema ve dil, bkz. <a href=\"[[help:appearance]]\">Görünüm ve Dil</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">İki faktörlü kimlik doğrulama</h3>\r\n<p>İki faktörlü kimlik doğrulamayı açın veya kapatın, bkz. <a href=\"[[help:login]]\">Giriş ve Hesap Güvenliği</a>.</p>"
+            "#text": "<p>Kullanıcı menüsünde <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> sayfasını açın (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Yeni adresi ve <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> bilgisini girin. Forum yeni adrese bir bağlantı gönderir; bağlantıya tıkladığınızda adres değiştirilir. E-posta adresiniz diğer üyelere asla gösterilmez.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - çevrimiçi üyeler listesinde gösterilmezsiniz (forum izin veriyorsa).</li>\r\n<li>Etkinlik akışı - bahsetmeler, alıntılar ve tepkiler hakkındaki bildirimleriniz, bkz. <a href=\"[[help:popups]]\">Bildirimler</a>.</li>\r\n<li>Saat diliminiz, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> ve (forum izin veriyorsa) tema ve dil, bkz. <a href=\"[[help:appearance]]\">Görünüm ve Dil</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">İki faktörlü kimlik doğrulama</h3>\r\n<p>İki faktörlü kimlik doğrulamayı açın veya kapatın, bkz. <a href=\"[[help:login]]\">Giriş ve Hesap Güvenliği</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong>, forumun sizinle ilgili sakladığı tüm verilerin bir kopyasını verir; örneğin saklamak veya başka bir hizmete taşımak için. ZIP dosyası hesabınız, profiliniz, konularınız, iletileriniz, özel mesajlarınız ve ayarlarınızla data.json dosyasını ve yüklediğiniz dosyaları içerir.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

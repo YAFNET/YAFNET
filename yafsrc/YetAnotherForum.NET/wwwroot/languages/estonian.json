@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Sinu andmed"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Laadi minu andmed alla"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Laadi alla koopia andmetest, mida foorum sinu kohta hoiab: konto ja profiil, teemad ja postitused, privaatsõnumid, järjehoidjad, mustandid, tellimused, sõbrad ja üleslaaditud failid. Saad ZIP-faili, milles on andmed JSON-vormingus ja sinu failid."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Lülita kaheastmeline autentimine välja"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Avage kasutajamenüüs (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Sisestage uus aadress ja oma <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Foorum saadab uuele aadressile lingi, aadress muudetakse, kui sellel klõpsate. Teie e-posti aadressi ei näidata kunagi teistele liikmetele.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – teid ei näidata võrgus olevate liikmete loendis (kui foorum seda lubab).</li>\r\n<li>Tegevusvoog – teie teavitused mainimiste, tsitaatide ja reaktsioonide kohta, vt <a href=\"[[help:popups]]\">Teavitused</a>.</li>\r\n<li>Teie ajavöönd, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> ja (kui foorum lubab) kujundus ning keel, vt <a href=\"[[help:appearance]]\">Välimus ja keel</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kaheastmeline autentimine</h3>\r\n<p>Lülitage kaheastmeline autentimine sisse või välja, vt <a href=\"[[help:login]]\">Sisselogimine ja konto turvalisus</a>.</p>"
+            "#text": "<p>Avage kasutajamenüüs (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Sisestage uus aadress ja oma <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Foorum saadab uuele aadressile lingi, aadress muudetakse, kui sellel klõpsate. Teie e-posti aadressi ei näidata kunagi teistele liikmetele.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – teid ei näidata võrgus olevate liikmete loendis (kui foorum seda lubab).</li>\r\n<li>Tegevusvoog – teie teavitused mainimiste, tsitaatide ja reaktsioonide kohta, vt <a href=\"[[help:popups]]\">Teavitused</a>.</li>\r\n<li>Teie ajavöönd, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> ja (kui foorum lubab) kujundus ning keel, vt <a href=\"[[help:appearance]]\">Välimus ja keel</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kaheastmeline autentimine</h3>\r\n<p>Lülitage kaheastmeline autentimine sisse või välja, vt <a href=\"[[help:login]]\">Sisselogimine ja konto turvalisus</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> annab sulle koopia kõigist andmetest, mida foorum sinu kohta hoiab, nt säilitamiseks või teise teenusesse viimiseks. ZIP-fail sisaldab faili data.json sinu konto, profiili, teemade, postituste, privaatsõnumite ja seadetega ning sinu üleslaaditud faile.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

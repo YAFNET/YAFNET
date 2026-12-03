@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Dina data"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Ladda ner mina data"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Ladda ner en kopia av de data forumet sparar om dig: ditt konto och din profil, dina ämnen och inlägg, privata meddelanden, bokmärken, utkast, prenumerationer, vänner och filerna du har laddat upp. Du får en ZIP-fil med data som JSON och dina filer."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Inaktivera tvåfaktorsautentisering"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i användarmenyn (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Ange den nya adressen och <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumet skickar en länk till den nya adressen, och adressen ändras när du klickar på den. Din e-postadress visas aldrig för andra medlemmar.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du visas inte i listan över medlemmar som är online (om forumet tillåter det).</li>\r\n<li>Aktivitetsflödet - dina aviseringar om omnämnanden, citat och reaktioner, se <a href=\"[[help:popups]]\">Aviseringar</a>.</li>\r\n<li>Din tidszon, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> och (om forumet tillåter det) tema och språk, se <a href=\"[[help:appearance]]\">Utseende och språk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering</h3>\r\n<p>Slå på eller av tvåfaktorsautentisering, se <a href=\"[[help:login]]\">Inloggning och kontosäkerhet</a>.</p>"
+            "#text": "<p>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i användarmenyn (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Ange den nya adressen och <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumet skickar en länk till den nya adressen, och adressen ändras när du klickar på den. Din e-postadress visas aldrig för andra medlemmar.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du visas inte i listan över medlemmar som är online (om forumet tillåter det).</li>\r\n<li>Aktivitetsflödet - dina aviseringar om omnämnanden, citat och reaktioner, se <a href=\"[[help:popups]]\">Aviseringar</a>.</li>\r\n<li>Din tidszon, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> och (om forumet tillåter det) tema och språk, se <a href=\"[[help:appearance]]\">Utseende och språk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering</h3>\r\n<p>Slå på eller av tvåfaktorsautentisering, se <a href=\"[[help:login]]\">Inloggning och kontosäkerhet</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> ger dig en kopia av alla data forumet sparar om dig, t.ex. för att spara dem eller ta dem till en annan tjänst. ZIP-filen innehåller data.json med ditt konto, din profil, dina ämnen, inlägg, privata meddelanden och inställningar samt filerna du har laddat upp.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

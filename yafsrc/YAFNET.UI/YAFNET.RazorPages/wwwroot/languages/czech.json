@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Vaše data"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Stáhnout moje data"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Stáhněte si kopii dat, která o vás fórum uchovává: účet a profil, témata a příspěvky, soukromé zprávy, záložky, koncepty, odběry, přátele a soubory, které jste nahráli. Získáte soubor ZIP s daty ve formátu JSON a vašimi soubory."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Vypnout dvoufaktorové ověřování"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Otevřete <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> v uživatelské nabídce (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Zadejte novou adresu a <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Fórum pošle odkaz na novou adresu, adresa se změní, když na něj kliknete. Vaše e-mailová adresa se ostatním uživatelům nikdy nezobrazuje.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nezobrazujete se v seznamu uživatelů online (pokud to fórum povoluje).</li>\r\n<li>Stream aktivit – vaše upozornění na zmínky, citace a reakce, viz <a href=\"[[help:popups]]\">Upozornění</a>.</li>\r\n<li>Vaše časové pásmo, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> a (pokud to fórum povoluje) motiv a jazyk, viz <a href=\"[[help:appearance]]\">Vzhled a jazyk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dvoufázové ověření</h3>\r\n<p>Zapněte nebo vypněte dvoufázové ověření, viz <a href=\"[[help:login]]\">Přihlášení a zabezpečení účtu</a>.</p>"
+            "#text": "<p>Otevřete <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> v uživatelské nabídce (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Zadejte novou adresu a <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Fórum pošle odkaz na novou adresu, adresa se změní, když na něj kliknete. Vaše e-mailová adresa se ostatním uživatelům nikdy nezobrazuje.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nezobrazujete se v seznamu uživatelů online (pokud to fórum povoluje).</li>\r\n<li>Stream aktivit – vaše upozornění na zmínky, citace a reakce, viz <a href=\"[[help:popups]]\">Upozornění</a>.</li>\r\n<li>Vaše časové pásmo, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> a (pokud to fórum povoluje) motiv a jazyk, viz <a href=\"[[help:appearance]]\">Vzhled a jazyk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dvoufázové ověření</h3>\r\n<p>Zapněte nebo vypněte dvoufázové ověření, viz <a href=\"[[help:login]]\">Přihlášení a zabezpečení účtu</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> vám dá kopii všech dat, která o vás fórum uchovává, např. pro archivaci nebo přenos do jiné služby. Soubor ZIP obsahuje data.json s vaším účtem, profilem, tématy, příspěvky, soukromými zprávami a nastavením a soubory, které jste nahráli.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

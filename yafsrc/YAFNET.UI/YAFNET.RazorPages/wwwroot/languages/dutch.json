@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Je gegevens"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Mijn gegevens downloaden"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Download een kopie van de gegevens die het forum over je bewaart: je account en profiel, je onderwerpen en berichten, privéberichten, bladwijzers, concepten, abonnementen, vrienden en de bestanden die je hebt geüpload. Je krijgt een ZIP-bestand met de gegevens als JSON en je bestanden."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Tweestapsverificatie uitschakelen"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> in het gebruikersmenu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Voer het nieuwe adres en je <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> in. Het forum stuurt een link naar het nieuwe adres, het adres wordt gewijzigd als je erop klikt. Je e-mailadres wordt nooit aan andere leden getoond.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - je wordt niet getoond in de lijst van leden die online zijn (als het forum het toestaat).</li>\r\n<li>De activiteitenstroom - je meldingen over vermeldingen, citaten en reacties, zie <a href=\"[[help:popups]]\">Meldingen</a>.</li>\r\n<li>Je tijdzone, de <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> en (als het forum het toestaat) het thema en de taal, zie <a href=\"[[help:appearance]]\">Weergave en taal</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tweestapsverificatie</h3>\r\n<p>Zet tweestapsverificatie aan of uit, zie <a href=\"[[help:login]]\">Inloggen en accountbeveiliging</a>.</p>"
+            "#text": "<p>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> in het gebruikersmenu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Voer het nieuwe adres en je <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> in. Het forum stuurt een link naar het nieuwe adres, het adres wordt gewijzigd als je erop klikt. Je e-mailadres wordt nooit aan andere leden getoond.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - je wordt niet getoond in de lijst van leden die online zijn (als het forum het toestaat).</li>\r\n<li>De activiteitenstroom - je meldingen over vermeldingen, citaten en reacties, zie <a href=\"[[help:popups]]\">Meldingen</a>.</li>\r\n<li>Je tijdzone, de <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> en (als het forum het toestaat) het thema en de taal, zie <a href=\"[[help:appearance]]\">Weergave en taal</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tweestapsverificatie</h3>\r\n<p>Zet tweestapsverificatie aan of uit, zie <a href=\"[[help:login]]\">Inloggen en accountbeveiliging</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> geeft je een kopie van alle gegevens die het forum over je bewaart, bijv. om te bewaren of mee te nemen naar een andere dienst. Het ZIP-bestand bevat data.json met je account, profiel, onderwerpen, berichten, privéberichten en instellingen, en de bestanden die je hebt geüpload.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

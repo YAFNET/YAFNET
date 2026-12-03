@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "بياناتك"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "تنزيل بياناتي"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "نزّل نسخة من البيانات التي يحتفظ بها المنتدى عنك: حسابك وملفك الشخصي ومواضيعك ومشاركاتك والرسائل الخاصة والإشارات المرجعية والمسودات والاشتراكات والأصدقاء والملفات التي رفعتها. تحصل على ملف ZIP يحتوي على البيانات بصيغة JSON وعلى ملفاتك."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "تعطيل المصادقة الثنائية"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>افتح <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> في قائمة المستخدم (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>أدخل العنوان الجديد و<strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. يرسل المنتدى رابطًا إلى العنوان الجديد، ويتغير العنوان عند النقر عليه. لا يُعرض عنوان بريدك الإلكتروني أبدًا للأعضاء الآخرين.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - لا تظهر في قائمة الأعضاء المتصلين (إذا سمح المنتدى بذلك).</li>\r\n<li>سجل النشاط - إشعاراتك عن الإشارات والاقتباسات والتفاعلات، راجع <a href=\"[[help:popups]]\">الإشعارات</a>.</li>\r\n<li>منطقتك الزمنية، و<strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>، و(إذا سمح المنتدى بذلك) السمة واللغة، راجع <a href=\"[[help:appearance]]\">المظهر واللغة</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">المصادقة الثنائية</h3>\r\n<p>شغّل المصادقة الثنائية أو أوقفها، راجع <a href=\"[[help:login]]\">تسجيل الدخول وأمان الحساب</a>.</p>"
+            "#text": "<p>افتح <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> في قائمة المستخدم (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>أدخل العنوان الجديد و<strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. يرسل المنتدى رابطًا إلى العنوان الجديد، ويتغير العنوان عند النقر عليه. لا يُعرض عنوان بريدك الإلكتروني أبدًا للأعضاء الآخرين.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - لا تظهر في قائمة الأعضاء المتصلين (إذا سمح المنتدى بذلك).</li>\r\n<li>سجل النشاط - إشعاراتك عن الإشارات والاقتباسات والتفاعلات، راجع <a href=\"[[help:popups]]\">الإشعارات</a>.</li>\r\n<li>منطقتك الزمنية، و<strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>، و(إذا سمح المنتدى بذلك) السمة واللغة، راجع <a href=\"[[help:appearance]]\">المظهر واللغة</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">المصادقة الثنائية</h3>\r\n<p>شغّل المصادقة الثنائية أو أوقفها، راجع <a href=\"[[help:login]]\">تسجيل الدخول وأمان الحساب</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p>يمنحك <strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> نسخة من كل البيانات التي يحتفظ بها المنتدى عنك، مثلًا للاحتفاظ بها أو لنقلها إلى خدمة أخرى. يحتوي ملف ZIP على data.json مع حسابك وملفك الشخصي ومواضيعك ومشاركاتك ورسائلك الخاصة وإعداداتك، وعلى الملفات التي رفعتها.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

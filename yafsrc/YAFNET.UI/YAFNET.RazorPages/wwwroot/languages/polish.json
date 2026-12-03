@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Twoje dane"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Pobierz moje dane"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Pobierz kopię danych, które forum przechowuje o tobie: konto i profil, tematy i posty, prywatne wiadomości, zakładki, szkice, subskrypcje, znajomych i przesłane pliki. Otrzymasz plik ZIP z danymi w formacie JSON i twoimi plikami."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Wyłącz uwierzytelnianie dwuskładnikowe"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Otwórz <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> w menu użytkownika (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Wpisz nowy adres i <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forum wyśle link na nowy adres, adres zostanie zmieniony, gdy go klikniesz. Twój adres e-mail nigdy nie jest pokazywany innym użytkownikom.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - nie jesteś pokazywany na liście użytkowników online (jeśli forum na to pozwala).</li>\r\n<li>Strumień aktywności - twoje powiadomienia o wzmiankach, cytatach i reakcjach, zobacz <a href=\"[[help:popups]]\">Powiadomienia</a>.</li>\r\n<li>Twoja strefa czasowa, opcja <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> oraz (jeśli forum na to pozwala) motyw i język, zobacz <a href=\"[[help:appearance]]\">Wygląd i język</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Uwierzytelnianie dwuskładnikowe</h3>\r\n<p>Włącz lub wyłącz uwierzytelnianie dwuskładnikowe, zobacz <a href=\"[[help:login]]\">Logowanie i bezpieczeństwo konta</a>.</p>"
+            "#text": "<p>Otwórz <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> w menu użytkownika (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Wpisz nowy adres i <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forum wyśle link na nowy adres, adres zostanie zmieniony, gdy go klikniesz. Twój adres e-mail nigdy nie jest pokazywany innym użytkownikom.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - nie jesteś pokazywany na liście użytkowników online (jeśli forum na to pozwala).</li>\r\n<li>Strumień aktywności - twoje powiadomienia o wzmiankach, cytatach i reakcjach, zobacz <a href=\"[[help:popups]]\">Powiadomienia</a>.</li>\r\n<li>Twoja strefa czasowa, opcja <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> oraz (jeśli forum na to pozwala) motyw i język, zobacz <a href=\"[[help:appearance]]\">Wygląd i język</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Uwierzytelnianie dwuskładnikowe</h3>\r\n<p>Włącz lub wyłącz uwierzytelnianie dwuskładnikowe, zobacz <a href=\"[[help:login]]\">Logowanie i bezpieczeństwo konta</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> daje ci kopię wszystkich danych, które forum o tobie przechowuje, np. aby je zachować lub przenieść do innej usługi. Plik ZIP zawiera data.json z twoim kontem, profilem, tematami, postami, prywatnymi wiadomościami i ustawieniami oraz przesłane przez ciebie pliki.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

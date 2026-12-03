@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Os seus dados"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Transferir os meus dados"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Transfira uma cópia dos dados que o fórum guarda sobre si: a sua conta e perfil, os seus tópicos e mensagens, mensagens privadas, marcadores, rascunhos, subscrições, amigos e os ficheiros que carregou. Recebe um ficheiro ZIP com os dados em JSON e os seus ficheiros."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Desativar a autenticação de dois fatores"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Abra <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> no menu do utilizador (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Introduza o novo endereço e a sua <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. O fórum envia uma ligação para o novo endereço, o endereço é alterado quando clicar nela. O seu endereço de e-mail nunca é mostrado a outros membros.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - não aparece na lista de membros online (se o fórum o permitir).</li>\r\n<li>O fluxo de atividade - as suas notificações sobre menções, citações e reações, consulte <a href=\"[[help:popups]]\">Notificações</a>.</li>\r\n<li>O seu fuso horário, a opção <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> e (se o fórum o permitir) o tema e o idioma, consulte <a href=\"[[help:appearance]]\">Aspeto e idioma</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autenticação de dois fatores</h3>\r\n<p>Ative ou desative a autenticação de dois fatores, consulte <a href=\"[[help:login]]\">Início de sessão e segurança da conta</a>.</p>"
+            "#text": "<p>Abra <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> no menu do utilizador (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Introduza o novo endereço e a sua <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. O fórum envia uma ligação para o novo endereço, o endereço é alterado quando clicar nela. O seu endereço de e-mail nunca é mostrado a outros membros.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - não aparece na lista de membros online (se o fórum o permitir).</li>\r\n<li>O fluxo de atividade - as suas notificações sobre menções, citações e reações, consulte <a href=\"[[help:popups]]\">Notificações</a>.</li>\r\n<li>O seu fuso horário, a opção <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> e (se o fórum o permitir) o tema e o idioma, consulte <a href=\"[[help:appearance]]\">Aspeto e idioma</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autenticação de dois fatores</h3>\r\n<p>Ative ou desative a autenticação de dois fatores, consulte <a href=\"[[help:login]]\">Início de sessão e segurança da conta</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> dá-lhe uma cópia de todos os dados que o fórum guarda sobre si, p. ex. para os guardar ou levar para outro serviço. O ficheiro ZIP contém data.json com a sua conta, perfil, tópicos, mensagens, mensagens privadas e definições, e os ficheiros que carregou.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

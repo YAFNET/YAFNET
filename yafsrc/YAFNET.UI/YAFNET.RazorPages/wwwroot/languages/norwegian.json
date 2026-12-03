@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Dine data"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Last ned dataene mine"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Last ned en kopi av dataene forumet lagrer om deg: kontoen og profilen din, emnene og innleggene dine, private meldinger, bokmerker, utkast, abonnementer, venner og filene du har lastet opp. Du får en ZIP-fil med dataene som JSON og filene dine."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Deaktiver tofaktorautentisering"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Åpne <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i brukermenyen (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Skriv inn den nye adressen og <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumet sender en lenke til den nye adressen, og adressen endres når du klikker på den. E-postadressen din vises aldri for andre medlemmer.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du vises ikke i listen over påloggede medlemmer (hvis forumet tillater det).</li>\r\n<li>Aktivitetsstrømmen - varslene dine om omtaler, sitater og reaksjoner, se <a href=\"[[help:popups]]\">Varsler</a>.</li>\r\n<li>Tidssonen din, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> og (hvis forumet tillater det) tema og språk, se <a href=\"[[help:appearance]]\">Utseende og språk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tofaktorautentisering</h3>\r\n<p>Slå tofaktorautentisering på eller av, se <a href=\"[[help:login]]\">Innlogging og kontosikkerhet</a>.</p>"
+            "#text": "<p>Åpne <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i brukermenyen (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Skriv inn den nye adressen og <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumet sender en lenke til den nye adressen, og adressen endres når du klikker på den. E-postadressen din vises aldri for andre medlemmer.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du vises ikke i listen over påloggede medlemmer (hvis forumet tillater det).</li>\r\n<li>Aktivitetsstrømmen - varslene dine om omtaler, sitater og reaksjoner, se <a href=\"[[help:popups]]\">Varsler</a>.</li>\r\n<li>Tidssonen din, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> og (hvis forumet tillater det) tema og språk, se <a href=\"[[help:appearance]]\">Utseende og språk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tofaktorautentisering</h3>\r\n<p>Slå tofaktorautentisering på eller av, se <a href=\"[[help:login]]\">Innlogging og kontosikkerhet</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> gir deg en kopi av alle dataene forumet lagrer om deg, f.eks. for å ta vare på dem eller ta dem med til en annen tjeneste. ZIP-filen inneholder data.json med kontoen, profilen, emnene, innleggene, de private meldingene og innstillingene dine, og filene du har lastet opp.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

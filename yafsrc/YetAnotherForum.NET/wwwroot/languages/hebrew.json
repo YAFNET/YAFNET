@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "הנתונים שלך"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "הורדת הנתונים שלי"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "הורד עותק של הנתונים שהפורום שומר עליך: החשבון והפרופיל, הנושאים וההודעות, הודעות פרטיות, סימניות, טיוטות, מינויים, חברים והקבצים שהעלית. תקבל קובץ ZIP עם הנתונים בפורמט JSON ועם הקבצים שלך."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "השבת אימות דו־שלבי"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>פתחו את <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> בתפריט המשתמש (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>הזינו את הכתובת החדשה ואת <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. הפורום שולח קישור לכתובת החדשה, והכתובת משתנה כשאתם לוחצים עליו. כתובת הדוא״ל שלכם לעולם אינה מוצגת לחברים אחרים.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - לא תוצגו ברשימת החברים המחוברים (אם הפורום מאפשר זאת).</li>\r\n<li>זרם הפעילות - ההתראות שלכם על אזכורים, ציטוטים ותגובות רגשיות, ראו <a href=\"[[help:popups]]\">התראות</a>.</li>\r\n<li>אזור הזמן שלכם, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, ו(אם הפורום מאפשר זאת) ערכת העיצוב והשפה, ראו <a href=\"[[help:appearance]]\">מראה ושפה</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">אימות דו־שלבי</h3>\r\n<p>הפעילו או כבו את האימות הדו־שלבי, ראו <a href=\"[[help:login]]\">התחברות ואבטחת החשבון</a>.</p>"
+            "#text": "<p>פתחו את <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> בתפריט המשתמש (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>הזינו את הכתובת החדשה ואת <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. הפורום שולח קישור לכתובת החדשה, והכתובת משתנה כשאתם לוחצים עליו. כתובת הדוא״ל שלכם לעולם אינה מוצגת לחברים אחרים.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - לא תוצגו ברשימת החברים המחוברים (אם הפורום מאפשר זאת).</li>\r\n<li>זרם הפעילות - ההתראות שלכם על אזכורים, ציטוטים ותגובות רגשיות, ראו <a href=\"[[help:popups]]\">התראות</a>.</li>\r\n<li>אזור הזמן שלכם, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, ו(אם הפורום מאפשר זאת) ערכת העיצוב והשפה, ראו <a href=\"[[help:appearance]]\">מראה ושפה</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">אימות דו־שלבי</h3>\r\n<p>הפעילו או כבו את האימות הדו־שלבי, ראו <a href=\"[[help:login]]\">התחברות ואבטחת החשבון</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> נותן לך עותק של כל הנתונים שהפורום שומר עליך, למשל כדי לשמור אותם או להעביר אותם לשירות אחר. קובץ ה-ZIP מכיל את data.json עם החשבון, הפרופיל, הנושאים, ההודעות, ההודעות הפרטיות וההגדרות שלך, ואת הקבצים שהעלית.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

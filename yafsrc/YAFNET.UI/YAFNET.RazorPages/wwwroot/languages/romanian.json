@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Datele dumneavoastră"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Descarcă datele mele"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Descărcați o copie a datelor pe care forumul le păstrează despre dumneavoastră: contul și profilul, subiectele și mesajele, mesajele private, marcajele, ciornele, abonamentele, prietenii și fișierele încărcate. Primiți un fișier ZIP cu datele în format JSON și fișierele dumneavoastră."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Dezactivați autentificarea cu doi factori"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Deschideți <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> din meniul utilizatorului (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Introduceți noua adresă și <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumul trimite un link la noua adresă, iar adresa este schimbată când faceți clic pe el. Adresa dumneavoastră de e-mail nu este niciodată afișată altor membri.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - nu apăreți în lista membrilor online (dacă forumul permite).</li>\r\n<li>Fluxul de activitate - notificările dumneavoastră despre mențiuni, citate și reacții, consultați <a href=\"[[help:popups]]\">Notificări</a>.</li>\r\n<li>Fusul orar, opțiunea <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> și (dacă forumul permite) tema și limba, consultați <a href=\"[[help:appearance]]\">Aspect și limbă</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autentificarea cu doi factori</h3>\r\n<p>Activați sau dezactivați autentificarea cu doi factori, consultați <a href=\"[[help:login]]\">Autentificare și securitatea contului</a>.</p>"
+            "#text": "<p>Deschideți <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> din meniul utilizatorului (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Introduceți noua adresă și <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumul trimite un link la noua adresă, iar adresa este schimbată când faceți clic pe el. Adresa dumneavoastră de e-mail nu este niciodată afișată altor membri.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - nu apăreți în lista membrilor online (dacă forumul permite).</li>\r\n<li>Fluxul de activitate - notificările dumneavoastră despre mențiuni, citate și reacții, consultați <a href=\"[[help:popups]]\">Notificări</a>.</li>\r\n<li>Fusul orar, opțiunea <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> și (dacă forumul permite) tema și limba, consultați <a href=\"[[help:appearance]]\">Aspect și limbă</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autentificarea cu doi factori</h3>\r\n<p>Activați sau dezactivați autentificarea cu doi factori, consultați <a href=\"[[help:login]]\">Autentificare și securitatea contului</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> vă oferă o copie a tuturor datelor pe care forumul le păstrează despre dumneavoastră, de ex. pentru a le păstra sau a le muta la alt serviciu. Fișierul ZIP conține data.json cu contul, profilul, subiectele, mesajele, mesajele private și setările dumneavoastră, precum și fișierele încărcate.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",

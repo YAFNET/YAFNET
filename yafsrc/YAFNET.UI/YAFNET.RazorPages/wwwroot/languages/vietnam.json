@@ -11696,6 +11696,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Dữ liệu của bạn"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Tải xuống dữ liệu của tôi"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Tải xuống bản sao dữ liệu mà diễn đàn lưu về bạn: tài khoản và hồ sơ, chủ đề và bài viết, tin nhắn riêng, dấu trang, bản nháp, đăng ký theo dõi, bạn bè và các tệp bạn đã tải lên. Bạn nhận được một tệp ZIP chứa dữ liệu dạng JSON và các tệp của bạn."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Tắt xác thực hai yếu tố"
           },
@@ -12556,7 +12568,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Mở <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> trong menu người dùng (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Nhập địa chỉ mới và <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> của bạn. Diễn đàn gửi một liên kết đến địa chỉ mới, địa chỉ sẽ được thay đổi khi bạn nhấp vào liên kết đó. Địa chỉ email của bạn không bao giờ được hiển thị cho các thành viên khác.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - bạn không được hiển thị trong danh sách thành viên trực tuyến (nếu diễn đàn cho phép).</li>\r\n<li>Luồng hoạt động - các thông báo của bạn về việc được nhắc đến, được trích dẫn và cảm xúc, xem <a href=\"[[help:popups]]\">Thông báo</a>.</li>\r\n<li>Múi giờ của bạn, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, và (nếu diễn đàn cho phép) giao diện và ngôn ngữ, xem <a href=\"[[help:appearance]]\">Giao diện và ngôn ngữ</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Xác thực hai yếu tố</h3>\r\n<p>Bật hoặc tắt xác thực hai yếu tố, xem <a href=\"[[help:login]]\">Đăng nhập và bảo mật tài khoản</a>.</p>"
+            "#text": "<p>Mở <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> trong menu người dùng (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Nhập địa chỉ mới và <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> của bạn. Diễn đàn gửi một liên kết đến địa chỉ mới, địa chỉ sẽ được thay đổi khi bạn nhấp vào liên kết đó. Địa chỉ email của bạn không bao giờ được hiển thị cho các thành viên khác.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - bạn không được hiển thị trong danh sách thành viên trực tuyến (nếu diễn đàn cho phép).</li>\r\n<li>Luồng hoạt động - các thông báo của bạn về việc được nhắc đến, được trích dẫn và cảm xúc, xem <a href=\"[[help:popups]]\">Thông báo</a>.</li>\r\n<li>Múi giờ của bạn, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, và (nếu diễn đàn cho phép) giao diện và ngôn ngữ, xem <a href=\"[[help:appearance]]\">Giao diện và ngôn ngữ</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Xác thực hai yếu tố</h3>\r\n<p>Bật hoặc tắt xác thực hai yếu tố, xem <a href=\"[[help:login]]\">Đăng nhập và bảo mật tài khoản</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> cung cấp cho bạn bản sao toàn bộ dữ liệu diễn đàn lưu về bạn, ví dụ để lưu giữ hoặc chuyển sang dịch vụ khác. Tệp ZIP chứa data.json với tài khoản, hồ sơ, chủ đề, bài viết, tin nhắn riêng và cài đặt của bạn, cùng các tệp bạn đã tải lên.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
