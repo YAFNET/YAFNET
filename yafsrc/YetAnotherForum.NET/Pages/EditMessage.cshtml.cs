@@ -380,6 +380,13 @@ public class EditMessageModel : ForumPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
+        // a new member can not add links by editing (the post is no new post)
+        if (NewMemberHelper.CheckPost(this.PageBoardContext, this.Input.Editor, false) is { } newMemberError)
+        {
+            this.PageBoardContext.Notify(newMemberError, MessageTypes.warning);
+            return this.Page();
+        }
+
         var isPossibleSpamMessage = false;
 
         // Check for SPAM

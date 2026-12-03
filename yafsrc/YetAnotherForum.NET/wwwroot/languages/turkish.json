@@ -5598,6 +5598,10 @@
             "#text": "Mesaj Bildirim Ayarları"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Yeni üyeler"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Parola Gücü Ayarları"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Kullanıcı adı veya görünen ad için izin verilen maksimum uzunluk."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Spam botlarına ve spam gönderenlere karşı yeni üyeler için sınırlar. Yöneticiler ve moderatörler hiçbir zaman yeni değildir. İletiler ve günler için 0 olduğunda kimse yeni değildir ve sınırlar kapalıdır."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Gün boyunca yeni:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Bir üye kayıttan sonra bu kadar gün yenidir (0: günler sayılmaz)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Bağlantı yok:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Yeni üyeler başka sitelerden bağlantı veya resim paylaşamaz (iletilerde ve imzada)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Özel mesaj yok:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Yeni üyeler özel mesaj gönderemez."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Yükleme yok:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Yeni üyeler ek yükleyemez."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "İleti sayısına kadar yeni:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Bir üye bu sayıdan az iletisi olduğu sürece yenidir (0: iletiler sayılmaz)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Günlük ileti:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Yeni bir üyenin 24 saatte yazabileceği en fazla konu ve yanıt sayısı (0: sınır yok)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "İzlenen Konular"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Yeni bir üye olarak henüz başka sitelerden bağlantı veya resim paylaşamazsınız. Lütfen bunları kaldırın."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Yeni bir üye olarak 24 saatte {0} ileti yazabilirsiniz. Lütfen daha sonra tekrar deneyin."
           }
         ]
       },

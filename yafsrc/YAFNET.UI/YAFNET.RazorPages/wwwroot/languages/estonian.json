@@ -5598,6 +5598,10 @@
             "#text": "Sõnumiteavituste seaded"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Uued liikmed"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Parooli tugevuse seaded"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Kasutajanime või kuvatava nime maksimaalne lubatud pikkus."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Piirangud uutele liikmetele rämpsposti robotite ja saatjate vastu. Administraatorid ja moderaatorid ei ole kunagi uued. Kui postitusi ja päevi on 0, pole keegi uus ja piirangud on välja lülitatud."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Uus päevi:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Liige on uus nii mitu päeva pärast registreerumist (0: päevi ei arvestata)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Linke ei tohi:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Uued liikmed ei saa postitada linke ega pilte teistelt saitidelt (postitustes ja allkirjas)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Privaatsõnumeid ei tohi:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Uued liikmed ei saa saata privaatsõnumeid."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Üleslaadimist ei tohi:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Uued liikmed ei saa manuseid üles laadida."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Uus kuni postitusi:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Liige on uus, kuni tal on sellest vähem postitusi (0: postitusi ei arvestata)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Postitusi päevas:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Kõige rohkem teemasid ja vastuseid, mida uus liige saab 24 tunni jooksul kirjutada (0: piiranguta)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Jälgitavad teemad"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Uue liikmena ei saa sa veel postitada linke ega pilte teistelt saitidelt. Palun eemalda need."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Uue liikmena saad 24 tunni jooksul kirjutada {0} postitust. Palun proovi hiljem uuesti."
           }
         ]
       },

@@ -928,6 +928,39 @@ public class HostSettingsInputModel
     public int ReputationMinDownVoting { get; set; }
 
     /// <summary>
+    /// Gets or sets the posts a member needs to be no longer new (0: the post count does not make a member new).
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 100000)]
+    public int NewMemberPosts { get; set; }
+
+    /// <summary>
+    /// Gets or sets the days a member is new after the registration (0: the age of the account does not make a member new).
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 100000)]
+    public int NewMemberDays { get; set; }
+
+    /// <summary>
+    /// Gets or sets the most posts (topics and replies) of a new member in 24 hours (0: no limit).
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 100000)]
+    public int NewMemberPostsPerDay { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not post links (in posts and the signature).
+    /// </summary>
+    public bool NewMemberNoLinks { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not send private messages.
+    /// </summary>
+    public bool NewMemberNoPrivateMessages { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not upload attachments.
+    /// </summary>
+    public bool NewMemberNoUploads { get; set; }
+
+    /// <summary>
     /// Gets or sets the warning points that suspend a user.
     /// </summary>
     [System.ComponentModel.DataAnnotations.Range(0, 1000)]

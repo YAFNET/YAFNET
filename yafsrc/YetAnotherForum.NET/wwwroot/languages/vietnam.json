@@ -5598,6 +5598,10 @@
             "#text": "Cài đặt thông báo bài viết"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Thành viên mới"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Cài đặt độ mạnh mật khẩu"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Độ dài tối đa được phép của tên người dùng hoặc tên hiển thị."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Giới hạn cho thành viên mới để chống bot và kẻ gửi thư rác. Quản trị viên và người điều hành không bao giờ là thành viên mới. Với 0 cho bài viết và số ngày thì không ai là thành viên mới và các giới hạn bị tắt."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Mới trong số ngày:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Thành viên là mới trong số ngày này sau khi đăng ký (0: không tính số ngày)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Không liên kết:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Thành viên mới không thể đăng liên kết hoặc hình ảnh từ trang khác (trong bài viết và chữ ký)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Không tin nhắn riêng:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Thành viên mới không thể gửi tin nhắn riêng."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Không tải lên:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Thành viên mới không thể tải lên tệp đính kèm."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Mới cho đến số bài viết:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Thành viên là mới khi có ít bài viết hơn số này (0: không tính bài viết)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Bài viết mỗi ngày:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Số chủ đề và trả lời nhiều nhất mà thành viên mới có thể viết trong 24 giờ (0: không giới hạn)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Chủ đề đang theo dõi"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Là thành viên mới, bạn chưa thể đăng liên kết hoặc hình ảnh từ trang khác. Vui lòng xóa chúng."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Là thành viên mới, bạn có thể viết {0} bài viết trong 24 giờ. Vui lòng thử lại sau."
           }
         ]
       },

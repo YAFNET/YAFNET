@@ -5598,6 +5598,10 @@
             "#text": "Nastavenia upozornení na príspevky"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Noví členovia"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Nastavenia sily hesla"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Maximálna povolená dĺžka používateľského alebo zobrazovaného mena."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Obmedzenia pre nových členov proti spamovým botom a spamerom. Administrátori a moderátori nikdy nie sú noví. S 0 pre príspevky aj dni nie je nikto nový a obmedzenia sú vypnuté."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Nový počas dní:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Člen je nový toľko dní po registrácii (0: dni sa nepočítajú)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Bez odkazov:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Noví členovia nemôžu uverejňovať odkazy ani obrázky z iných webov (v príspevkoch a podpise)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Bez súkromných správ:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Noví členovia nemôžu posielať súkromné správy."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Bez nahrávania:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Noví členovia nemôžu nahrávať prílohy."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Nový do počtu príspevkov:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Člen je nový, kým má menej príspevkov ako tento počet (0: príspevky sa nepočítajú)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Príspevkov za deň:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Najvyšší počet tém a odpovedí, ktoré nový člen môže napísať za 24 hodín (0: bez obmedzenia)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Sledované témy"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Ako nový člen zatiaľ nemôžete uverejňovať odkazy ani obrázky z iných webov. Odstráňte ich, prosím."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Ako nový člen môžete za 24 hodín napísať {0} príspevkov. Skúste to prosím neskôr."
           }
         ]
       },

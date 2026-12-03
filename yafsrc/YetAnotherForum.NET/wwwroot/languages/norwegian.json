@@ -5598,6 +5598,10 @@
             "#text": "Innstillinger for varsler"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Nye medlemmer"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Innstillinger for passordstyrke"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Maks tillatt lengde på brukernavn eller visningsnavn."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Begrensninger for nye medlemmer mot spamroboter og spammere. Administratorer og moderatorer er aldri nye. Med 0 for innlegg og dager er ingen nye, og begrensningene er av."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Ny i antall dager:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Et medlem er nytt så mange dager etter registreringen (0: dager teller ikke)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Ingen lenker:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Nye medlemmer kan ikke legge ut lenker eller bilder fra andre nettsteder (i innlegg og signaturen)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Ingen private meldinger:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Nye medlemmer kan ikke sende private meldinger."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Ingen opplasting:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Nye medlemmer kan ikke laste opp vedlegg."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Ny til antall innlegg:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Et medlem er nytt så lenge det har færre innlegg enn dette (0: innlegg teller ikke)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Innlegg per dag:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Det høyeste antallet emner og svar et nytt medlem kan skrive på 24 timer (0: ingen grense)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Overvåkede emner"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Som nytt medlem kan du ennå ikke legge ut lenker eller bilder fra andre nettsteder. Fjern dem."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Som nytt medlem kan du skrive {0} innlegg på 24 timer. Prøv igjen senere."
           }
         ]
       },

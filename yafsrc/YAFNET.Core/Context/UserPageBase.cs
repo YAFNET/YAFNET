@@ -43,6 +43,15 @@ public abstract class UserPageBase
     public bool UserPageDataLoaded { get; set; }
 
     /// <summary>
+    /// Gets a value indicating whether the uploads of the user are blocked (a new member).
+    /// </summary>
+    /// <returns>Whether the user can not upload.</returns>
+    protected virtual bool IsUploadBlocked()
+    {
+        return false;
+    }
+
+    /// <summary>
     ///   Gets a value indicating whether the current user can delete own messages in the current forum (True).
     /// </summary>
     public bool ForumDeleteAccess => this.PageData.Item2.Item1.DeleteAccess;
@@ -88,9 +97,10 @@ public abstract class UserPageBase
     public bool ForumReplyAccess => this.PageData.Item2.Item1.ReplyAccess;
 
     /// <summary>
-    ///   Gets a value indicating whether the current user can upload attachments (True).
+    ///   Gets a value indicating whether the current user can upload attachments (True): not a new member when
+    ///   new members can not upload.
     /// </summary>
-    public bool UploadAccess => this.PageData.Item2.Item1.UploadAccess;
+    public bool UploadAccess => this.PageData.Item2.Item1.UploadAccess && !this.IsUploadBlocked();
 
     /// <summary>
     ///   Gets a value indicating whether the current user has access to vote on polls in the current forum (True).

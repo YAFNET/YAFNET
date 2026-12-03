@@ -1867,6 +1867,66 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets the posts a member needs to be no longer new (0: the post count does not make a member new).
+    /// </summary>
+    public int NewMemberPosts
+    {
+        get => this.Registry.GetValue("NewMemberPosts", 0);
+
+        set => this.Registry.SetValue("NewMemberPosts", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the days a member is new after the registration (0: the age of the account does not make a member new).
+    /// </summary>
+    public int NewMemberDays
+    {
+        get => this.Registry.GetValue("NewMemberDays", 0);
+
+        set => this.Registry.SetValue("NewMemberDays", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the most posts (topics and replies) of a new member in 24 hours (0: no limit).
+    /// </summary>
+    public int NewMemberPostsPerDay
+    {
+        get => this.Registry.GetValue("NewMemberPostsPerDay", 0);
+
+        set => this.Registry.SetValue("NewMemberPostsPerDay", value);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not post links (in posts and the signature).
+    /// </summary>
+    public bool NewMemberNoLinks
+    {
+        get => this.Registry.GetValue("NewMemberNoLinks", false);
+
+        set => this.Registry.SetValue("NewMemberNoLinks", value);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not send private messages.
+    /// </summary>
+    public bool NewMemberNoPrivateMessages
+    {
+        get => this.Registry.GetValue("NewMemberNoPrivateMessages", false);
+
+        set => this.Registry.SetValue("NewMemberNoPrivateMessages", value);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not upload attachments.
+    /// </summary>
+    public bool NewMemberNoUploads
+    {
+        get => this.Registry.GetValue("NewMemberNoUploads", false);
+
+        set => this.Registry.SetValue("NewMemberNoUploads", value);
+    }
+
+    /// <summary>
     /// Gets or sets the warning points that suspend a user (0: warnings never suspend).
     /// </summary>
     public int WarningSuspendPoints

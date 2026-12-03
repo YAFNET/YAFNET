@@ -240,6 +240,13 @@ public class EditSignatureModel : ProfilePage
             }
         }
 
+        // a new member can not add links to the signature
+        if (NewMemberHelper.CheckPost(this.PageBoardContext, this.Signature, false) is { } newMemberError)
+        {
+            this.PageBoardContext.Notify(newMemberError, MessageTypes.warning);
+            return false;
+        }
+
         if (this.Signature.Length <= this.AllowedNumberOfCharacters)
         {
             this.Signature = this.Get<IBadWordReplace>().Replace(body);

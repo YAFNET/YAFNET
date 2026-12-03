@@ -5598,6 +5598,10 @@
             "#text": "消息通知设置"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "新会员"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "密码强度设置"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "用户名或显示名称允许的最大长度。"
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "针对垃圾机器人和垃圾发布者的新会员限制。管理员和版主从不算新会员。帖子数和天数都为 0 时没有人是新会员，限制关闭。"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "注册天数少于："
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "会员在注册后的这些天内为新会员（0：不计天数）。"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "禁止链接："
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "新会员不能发布链接或其他网站的图片（帖子和签名中）。"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "禁止私信："
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "新会员不能发送私信。"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "禁止上传："
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "新会员不能上传附件。"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "帖子数少于："
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "会员的帖子数少于此值时为新会员（0：不计帖子数）。"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "每日帖子数："
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "新会员在 24 小时内最多可发表的主题和回复数（0：无限制）。"
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "订阅的主题"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "作为新会员，您暂时不能发布链接或其他网站的图片。请将其删除。"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "作为新会员，您在 24 小时内可以发表 {0} 个帖子。请稍后再试。"
           }
         ]
       },

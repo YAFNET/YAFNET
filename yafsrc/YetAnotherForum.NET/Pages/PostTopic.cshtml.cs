@@ -386,6 +386,13 @@ public class PostTopicModel : ForumPage
             return this.Page();
         }
 
+        // the limits of a new member (posts a day, links)
+        if (NewMemberHelper.CheckPost(this.PageBoardContext, this.Input.Editor, true) is { } newMemberError)
+        {
+            this.PageBoardContext.Notify(newMemberError, MessageTypes.warning);
+            return this.Page();
+        }
+
         // a topic that is published later (the time between two posts does not apply)
         if (this.CanSchedule && this.Input.PublishAt.HasValue)
         {

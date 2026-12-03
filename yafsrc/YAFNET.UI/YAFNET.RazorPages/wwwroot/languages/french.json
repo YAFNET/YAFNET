@@ -5598,6 +5598,10 @@
             "#text": "Paramètres de notification des messages"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Nouveaux membres"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Paramètres de robustesse du mot de passe"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Longueur maximale autorisée du nom d'utilisateur ou du nom affiché."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Limites pour les nouveaux membres contre les robots et les spammeurs. Les administrateurs et les modérateurs ne sont jamais nouveaux. Avec 0 pour les messages et les jours, personne n'est nouveau et les limites sont désactivées."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Nouveau pendant jours :"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Un membre est nouveau pendant ce nombre de jours après l'inscription (0 : les jours ne comptent pas)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Pas de liens :"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Les nouveaux membres ne peuvent pas publier de liens ni d'images d'autres sites (dans les messages et la signature)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Pas de messages privés :"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Les nouveaux membres ne peuvent pas envoyer de messages privés."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Pas d'envoi de fichiers :"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Les nouveaux membres ne peuvent pas envoyer de pièces jointes."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Nouveau jusqu'à messages :"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Un membre est nouveau tant qu'il a moins de messages que ce nombre (0 : les messages ne comptent pas)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Messages par jour :"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Le nombre maximal de sujets et de réponses qu'un nouveau membre peut écrire en 24 heures (0 : sans limite)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Sujets surveillés"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "En tant que nouveau membre, vous ne pouvez pas encore publier de liens ni d'images d'autres sites. Veuillez les supprimer."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "En tant que nouveau membre, vous pouvez écrire {0} messages en 24 heures. Veuillez réessayer plus tard."
           }
         ]
       },

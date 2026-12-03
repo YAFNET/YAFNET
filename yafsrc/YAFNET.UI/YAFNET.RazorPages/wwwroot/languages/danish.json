@@ -5598,6 +5598,10 @@
             "#text": "Indstillinger for beskednotifikationer"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Nye medlemmer"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Indstillinger for adgangskodestyrke"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Maks. tilladt længde for brugernavn eller visningsnavn."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Begrænsninger for nye medlemmer mod spambots og spammere. Administratorer og moderatorer er aldrig nye. Med 0 for indlæg og dage er ingen nye, og begrænsningerne er slået fra."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Ny i antal dage:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Et medlem er nyt i så mange dage efter registreringen (0: dage tæller ikke)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Ingen links:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Nye medlemmer kan ikke poste links eller billeder fra andre sider (i indlæg og signaturen)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Ingen private beskeder:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Nye medlemmer kan ikke sende private beskeder."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Ingen upload:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Nye medlemmer kan ikke uploade vedhæftede filer."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Ny indtil antal indlæg:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Et medlem er nyt, så længe det har færre indlæg end dette (0: indlæg tæller ikke)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Indlæg pr. dag:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Det højeste antal emner og svar, et nyt medlem kan skrive på 24 timer (0: ingen grænse)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Overvågede emner"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Som nyt medlem kan du endnu ikke poste links eller billeder fra andre sider. Fjern dem venligst."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Som nyt medlem kan du skrive {0} indlæg på 24 timer. Prøv igen senere."
           }
         ]
       },

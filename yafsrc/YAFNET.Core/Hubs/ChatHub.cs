@@ -283,6 +283,12 @@ public class ChatHub : Hub, IHaveServiceLocator
             return true;
         }
 
+        // a new member can not send private messages (when the forum says so)
+        if (NewMemberHelper.PrivateMessagesBlocked(BoardContext.Current))
+        {
+            return false;
+        }
+
         if (toUser.Block.BlockPMs
             && !await this.GetRepository<Buddy>().ExistsAsync(
                 b => b.FromUserID == toUserId && b.ToUserID == fromUserId && b.Approved))

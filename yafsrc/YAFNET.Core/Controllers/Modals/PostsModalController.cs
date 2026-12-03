@@ -144,6 +144,12 @@ public class PostsModalController : ForumBaseController
                         MessageTypes.warning));
             }
 
+            // the limits of a new member (posts a day, links)
+            if (NewMemberHelper.CheckPost(this.PageBoardContext, model.QuickReplyEditor, true) is { } newMemberError)
+            {
+                return this.Ok(new MessageModalNotification(newMemberError, MessageTypes.warning));
+            }
+
             // post message... (prepared like the other post forms, the content of code blocks is encoded)
             var message = HtmlTagHelper.StripHtml(BBCodeHelper.EncodeCodeBlocks(model.QuickReplyEditor));
 

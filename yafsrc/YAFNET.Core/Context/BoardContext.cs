@@ -137,6 +137,15 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     public User PageUser => this.PageData.Item2.Item2;
 
     /// <summary>
+    /// Gets a value indicating whether the uploads of the user are blocked (a new member).
+    /// </summary>
+    /// <returns>Whether the user can not upload.</returns>
+    protected override bool IsUploadBlocked()
+    {
+        return NewMemberHelper.UploadsBlocked(this);
+    }
+
+    /// <summary>
     /// Returns if user is Host PageUser or an Admin of one or more forums.
     /// </summary>
     public bool IsAdmin => this.PageUser.UserFlags.IsHostAdmin || Current.IsForumAdmin;

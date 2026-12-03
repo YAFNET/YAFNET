@@ -5598,6 +5598,10 @@
             "#text": "Ustawienia powiadomień systemowych"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Nowi członkowie"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Ustawienia siły hasła"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Maksymalna dozwolona długość nazwy użytkownika lub nazwy wyświetlanej."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Ograniczenia dla nowych członków przeciw botom i spamerom. Administratorzy i moderatorzy nigdy nie są nowi. Przy 0 dla postów i dni nikt nie jest nowy, a ograniczenia są wyłączone."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Nowy przez dni:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Członek jest nowy przez tyle dni po rejestracji (0: dni się nie liczą)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Bez linków:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Nowi członkowie nie mogą publikować linków ani obrazów z innych stron (w postach i podpisie)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Bez prywatnych wiadomości:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Nowi członkowie nie mogą wysyłać prywatnych wiadomości."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Bez przesyłania plików:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Nowi członkowie nie mogą przesyłać załączników."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Nowy do liczby postów:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Członek jest nowy, dopóki ma mniej postów niż ta liczba (0: posty się nie liczą)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Postów dziennie:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Największa liczba tematów i odpowiedzi, jaką nowy członek może napisać w ciągu 24 godzin (0: bez limitu)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Obserwowane tematy"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Jako nowy członek nie możesz jeszcze publikować linków ani obrazów z innych stron. Usuń je."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Jako nowy członek możesz napisać {0} postów w ciągu 24 godzin. Spróbuj ponownie później."
           }
         ]
       },

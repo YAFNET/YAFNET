@@ -401,6 +401,13 @@ public class PostMessageModel : ForumPage
             return this.Page();
         }
 
+        // the limits of a new member (posts a day, links)
+        if (NewMemberHelper.CheckPost(this.PageBoardContext, this.Input.Editor, true) is { } newMemberError)
+        {
+            this.PageBoardContext.Notify(newMemberError, MessageTypes.warning);
+            return this.Page();
+        }
+
         var isPossibleSpamMessage = false;
 
         var message = HtmlTagHelper.StripHtml(this.Input.Editor);

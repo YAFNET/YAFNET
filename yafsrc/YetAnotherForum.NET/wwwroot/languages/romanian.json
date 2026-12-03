@@ -5598,6 +5598,10 @@
             "#text": "Setări pentru notificările de sistem"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Membri noi"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Setări privind complexitatea parolei"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Lungimea maximă permisă a numelui de utilizator sau a numelui afișat."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Limite pentru membrii noi împotriva roboților și a spammerilor. Administratorii și moderatorii nu sunt niciodată noi. Cu 0 pentru mesaje și zile nimeni nu este nou și limitele sunt oprite."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Nou timp de zile:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Un membru este nou atâtea zile după înregistrare (0: zilele nu contează)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Fără linkuri:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Membrii noi nu pot publica linkuri sau imagini de pe alte site-uri (în mesaje și semnătură)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Fără mesaje private:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Membrii noi nu pot trimite mesaje private."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Fără încărcări:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Membrii noi nu pot încărca atașamente."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Nou până la mesaje:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Un membru este nou cât timp are mai puține mesaje decât acest număr (0: mesajele nu contează)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Mesaje pe zi:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Cele mai multe subiecte și răspunsuri pe care un membru nou le poate scrie în 24 de ore (0: fără limită)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Subiecte urmărite"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Ca membru nou nu puteți încă publica linkuri sau imagini de pe alte site-uri. Vă rugăm să le eliminați."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Ca membru nou puteți scrie {0} mesaje în 24 de ore. Încercați din nou mai târziu."
           }
         ]
       },

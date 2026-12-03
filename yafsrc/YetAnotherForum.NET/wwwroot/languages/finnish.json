@@ -5598,6 +5598,10 @@
             "#text": "Ilmoitusasetukset"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Uudet jäsenet"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Salasanan vahvuusasetukset"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Käyttäjänimen tai näyttönimen suurin sallittu pituus."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Rajoitukset uusille jäsenille roskapostibotteja ja -lähettäjiä vastaan. Ylläpitäjät ja valvojat eivät ole koskaan uusia. Kun viestien ja päivien arvo on 0, kukaan ei ole uusi ja rajoitukset ovat pois päältä."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Uusi päivien ajan:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Jäsen on uusi näin monta päivää rekisteröitymisen jälkeen (0: päiviä ei lasketa)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Ei linkkejä:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Uudet jäsenet eivät voi lähettää linkkejä tai muiden sivustojen kuvia (viesteissä ja allekirjoituksessa)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Ei yksityisviestejä:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Uudet jäsenet eivät voi lähettää yksityisviestejä."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Ei latauksia:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Uudet jäsenet eivät voi ladata liitteitä."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Uusi kunnes viestejä:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Jäsen on uusi niin kauan kuin hänellä on vähemmän viestejä kuin tämä (0: viestejä ei lasketa)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Viestejä päivässä:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Enimmäismäärä aiheita ja vastauksia, jotka uusi jäsen voi kirjoittaa 24 tunnissa (0: ei rajaa)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Seuratut aiheet"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Uutena jäsenenä et voi vielä lähettää linkkejä tai muiden sivustojen kuvia. Poista ne."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Uutena jäsenenä voit kirjoittaa {0} viestiä 24 tunnissa. Yritä myöhemmin uudelleen."
           }
         ]
       },

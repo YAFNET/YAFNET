@@ -5598,6 +5598,10 @@
             "#text": "Inställningar för meddelandeaviseringar"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Nya medlemmar"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Inställningar för lösenordsstyrka"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Max tillåten längd för användarnamn eller visningsnamn."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Begränsningar för nya medlemmar mot spamrobotar och spammare. Administratörer och moderatorer är aldrig nya. Med 0 för inlägg och dagar är ingen ny och begränsningarna är avstängda."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Ny i antal dagar:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "En medlem är ny så många dagar efter registreringen (0: dagar räknas inte)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Inga länkar:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Nya medlemmar kan inte lägga upp länkar eller bilder från andra webbplatser (i inlägg och signaturen)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Inga privata meddelanden:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Nya medlemmar kan inte skicka privata meddelanden."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Inga uppladdningar:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Nya medlemmar kan inte ladda upp bilagor."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Ny till antal inlägg:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "En medlem är ny så länge den har färre inlägg än detta (0: inlägg räknas inte)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Inlägg per dag:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Det högsta antalet ämnen och svar en ny medlem kan skriva på 24 timmar (0: ingen gräns)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Bevakade ämnen"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Som ny medlem kan du ännu inte lägga upp länkar eller bilder från andra webbplatser. Ta bort dem."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Som ny medlem kan du skriva {0} inlägg på 24 timmar. Försök igen senare."
           }
         ]
       },

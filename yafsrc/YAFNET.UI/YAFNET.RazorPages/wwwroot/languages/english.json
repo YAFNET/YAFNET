@@ -5582,6 +5582,10 @@
                     "#text": "Message Notification Settings"
                 },
                 {
+                    "@tag": "HEADER_NEW_MEMBERS",
+                    "#text": "New Members"
+                },
+                {
                     "@tag": "HEADER_PASSWORD",
                     "#text": "Password Strength Settings"
                 },
@@ -5960,6 +5964,58 @@
                 {
                     "@tag": "NAME_LENGTH_HELP",
                     "#text": "Max Allowed User Name or User Display Name Max Length."
+                },
+                {
+                    "@tag": "NEW_MEMBERS_INFO",
+                    "#text": "Limits for new members against spam bots and spammers. Admins and moderators are never new. With 0 for the posts and the days nobody is new and the limits are off."
+                },
+                {
+                    "@tag": "NEW_MEMBER_DAYS",
+                    "#text": "New for days:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_DAYS_HELP",
+                    "#text": "A member is new for this many days after the registration (0: the days do not count)."
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_LINKS",
+                    "#text": "No links:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+                    "#text": "New members can not post links or images from other sites (in posts and the signature)."
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_PM",
+                    "#text": "No private messages:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_PM_HELP",
+                    "#text": "New members can not send private messages."
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_UPLOADS",
+                    "#text": "No uploads:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+                    "#text": "New members can not upload attachments."
+                },
+                {
+                    "@tag": "NEW_MEMBER_POSTS",
+                    "#text": "New until posts:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_POSTS_HELP",
+                    "#text": "A member is new while having fewer posts than this (0: the posts do not count)."
+                },
+                {
+                    "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+                    "#text": "Posts per day:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+                    "#text": "The most topics and replies a new member can write in 24 hours (0: no limit)."
                 },
                 {
                     "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
                 {
                     "@tag": "WATCHTOPICS",
                     "#text": "Watch Topics"
+                }
+            ]
+        },
+        {
+            "@name": "NEW_MEMBER",
+            "Resource": [
+                {
+                    "@tag": "NO_LINKS",
+                    "#text": "As a new member you can not post links or images from other sites yet. Please remove them."
+                },
+                {
+                    "@tag": "POSTS_PER_DAY",
+                    "#text": "As a new member you can write {0} posts in 24 hours. Please try again later."
                 }
             ]
         },

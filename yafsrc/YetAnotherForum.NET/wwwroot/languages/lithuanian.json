@@ -5598,6 +5598,10 @@
             "#text": "Pranešimų apie žinutes nustatymai"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Nauji nariai"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Slaptažodžio stiprumo nustatymai"
           },
@@ -5968,6 +5972,58 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Didžiausias leistinas naudotojo vardo arba rodomo vardo ilgis."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Apribojimai naujiems nariams prieš šlamšto robotus ir siuntėjus. Administratoriai ir moderatoriai niekada nėra nauji. Kai pranešimų ir dienų reikšmė 0, niekas nėra naujas ir apribojimai išjungti."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Naujas dienų:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Narys yra naujas tiek dienų po registracijos (0: dienos neskaičiuojamos)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Be nuorodų:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Nauji nariai negali skelbti nuorodų ar paveikslėlių iš kitų svetainių (pranešimuose ir parašuose)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Be asmeninių žinučių:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Nauji nariai negali siųsti asmeninių žinučių."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Be įkėlimų:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Nauji nariai negali įkelti priedų."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Naujas iki pranešimų:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Narys yra naujas, kol turi mažiau pranešimų nei šis skaičius (0: pranešimai neskaičiuojami)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Pranešimų per dieną:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Daugiausia temų ir atsakymų, kuriuos naujas narys gali parašyti per 24 valandas (0: be apribojimo)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -14102,6 +14158,19 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Stebimos temos"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Kaip naujas narys dar negalite skelbti nuorodų ar paveikslėlių iš kitų svetainių. Prašome juos pašalinti."
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Kaip naujas narys per 24 valandas galite parašyti {0} pranešimų. Bandykite vėliau."
           }
         ]
       },
