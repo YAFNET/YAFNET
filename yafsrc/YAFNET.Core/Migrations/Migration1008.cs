@@ -37,7 +37,7 @@ using YAF.Types.Models.Identity;
 /// <summary>
 /// Version 1008 Migrations
 /// </summary>
-[Description("Removes the unique poll votes of YAF.NET 3.x (one vote per choice of a multiple choice poll), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds drafts, bookmarks, warnings, scheduled topics and auto-lock.")]
+[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics and the auto-lock of topics (forum settings).")]
 public class Migration1008 : MigrationBase
 {
     /// <summary>

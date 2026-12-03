@@ -215,6 +215,9 @@ public class InstallService : IHaveServiceLocator
     /// </returns>
     public bool InitializeDatabase()
     {
+        // the descriptions of the migrations fit into the migration table (MySQL)
+        this.DbAccess.Execute(dbCommand => MigrationLogTable.Prepare(dbCommand.Connection));
+
         var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration01));
 
         migrator.Run();

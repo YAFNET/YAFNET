@@ -24,12 +24,14 @@
 
 namespace YAF.Tests.Data;
 
+using System;
 using System.Linq;
 
 using ServiceStack;
 using ServiceStack.OrmLite;
 
 using YAF.Core.Migrations;
+using YAF.Tests.TestInfrastructure;
 
 /// <summary>
 /// The descriptions of the migrations, the migrator saves them in the migration table.
@@ -38,8 +40,8 @@ using YAF.Core.Migrations;
 public class MigrationDescriptionTests
 {
     [Test]
-    [Description("The description of each migration fits into the Description column of the migration table on MySQL (VARCHAR(255)), a longer one stops the install and the upgrade")]
-    public void Descriptions_Fit_Into_The_Migration_Table_Of_MySql_Test()
+    [Description("The description of each migration fits into the Description column of the migration table (TEXT on MySQL since MigrationLogTable.Prepare widens it, a sanity limit)")]
+    public void Descriptions_Fit_Into_The_Migration_Table_Test()
     {
         var migrations = typeof(Migration1008).Assembly.GetTypes()
             .Where(type => type.IsSubclassOf(typeof(MigrationBase)) && !type.IsAbstract)
@@ -47,8 +49,29 @@ public class MigrationDescriptionTests
 
         migrations.Should().NotBeEmpty();
 
-        migrations.Where(type => AppTasks.GetDesc(type)?.Length > 255)
+        migrations.Where(type => AppTasks.GetDesc(type)?.Length > 4000)
             .Select(type => $"{type.Name} ({AppTasks.GetDesc(type)!.Length})")
-            .Should().BeEmpty("the migration table of MySQL has a VARCHAR(255) Description column");
+            .Should().BeEmpty("the descriptions are a short summary of the migration");
+    }
+
+    [Test]
+    [Description("Prepare creates the migration table, a long description can be stored (the column is only widened on MySQL)")]
+    public void Prepare_Creates_The_Migration_Table_Test()
+    {
+        using var board = new TestBoardContext(useDatabase: true);
+        using var db = board.Database.Open();
+
+        db.DropTable<Migration>();
+
+        MigrationLogTable.Prepare(db).Should().BeFalse("SQLite has no length limit");
+        MigrationLogTable.Prepare(db).Should().BeFalse("a second call changes nothing");
+
+        db.TableExists<Migration>().Should().BeTrue();
+
+        var description = new string('x', 1000);
+
+        db.Insert(new Migration { Name = "Long", Description = description, CreatedDate = DateTime.UtcNow });
+
+        db.Single<Migration>(m => m.Name == "Long").Description.Should().Be(description);
     }
 }

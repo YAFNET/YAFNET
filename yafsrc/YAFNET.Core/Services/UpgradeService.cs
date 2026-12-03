@@ -211,6 +211,9 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     /// <exception cref="NotImplementedException"></exception>
     private void Migrate(int prevVersion)
     {
+        // the descriptions of the migrations fit into the migration table (MySQL)
+        this.DbAccess.Execute(dbCommand => MigrationLogTable.Prepare(dbCommand.Connection));
+
         if (prevVersion < 1000)
         {
             var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration1000));
