@@ -37,9 +37,9 @@ public interface ITaskModuleManager
     int TaskCount { get; }
 
     /// <summary>
-    ///   All the names of tasks running.
+    ///   Gets the names of all running tasks.
     /// </summary>
-    IList<string> TaskManagerInstances { get; }
+    IList<string> GetTaskManagerInstances();
 
     /// <summary>
     ///   Gets TaskManagerSnapshot.

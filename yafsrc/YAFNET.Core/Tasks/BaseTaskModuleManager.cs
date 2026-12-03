@@ -44,9 +44,12 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     public virtual int TaskCount => TaskManager.Count;
 
     /// <summary>
-    ///     All the names of tasks running.
+    ///     Gets the names of all running tasks.
     /// </summary>
-    public virtual IList<string> TaskManagerInstances => [.. TaskManager.Keys];
+    public virtual IList<string> GetTaskManagerInstances()
+    {
+        return [.. TaskManager.Keys];
+    }
 
     /// <summary>
     ///     Gets TaskManagerSnapshot.

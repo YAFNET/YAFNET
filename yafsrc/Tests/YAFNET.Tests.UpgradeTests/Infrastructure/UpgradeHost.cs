@@ -255,7 +255,7 @@ public sealed class UpgradeHost : IAsyncDisposable
         // the background tasks are kept by the process, they would run with the database of the next test
         var tasks = BoardContext.Current.Get<ITaskModuleManager>();
 
-        foreach (var name in tasks.TaskManagerInstances)
+        foreach (var name in tasks.GetTaskManagerInstances())
         {
             if (tasks.TryGetTask(name, out var task))
             {

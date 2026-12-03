@@ -289,7 +289,7 @@ public class BannedIpAndAlbumImagesTests
         var finished = Substitute.For<IBackgroundTask>();
 
         var manager = Substitute.For<ITaskModuleManager>();
-        manager.TaskManagerInstances.Returns(["running", "finished", "missing"]);
+        manager.GetTaskManagerInstances().Returns(["running", "finished", "missing"]);
         manager.TryGetTask("running", out Arg.Any<IBackgroundTask>()).Returns(
             c =>
             {

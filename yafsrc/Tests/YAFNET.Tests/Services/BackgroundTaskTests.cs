@@ -62,7 +62,7 @@ public class BackgroundTaskTests
 
         var manager = this.NewManager();
 
-        foreach (var name in manager.TaskManagerInstances.Where(n => n.StartsWith("test-") || n == nameof(CleanUpTask)))
+        foreach (var name in manager.GetTaskManagerInstances().Where(n => n.StartsWith("test-") || n == nameof(CleanUpTask)))
         {
             if (manager.TryGetTask(name, out var task))
             {
@@ -193,7 +193,7 @@ public class BackgroundTaskTests
         manager.IsTaskRunning("test-long").Should().BeTrue();
         manager.AreTasksRunning(["test-unknown", "test-long"]).Should().BeTrue();
         manager.AreTasksRunning(["test-unknown"]).Should().BeFalse();
-        manager.TaskManagerInstances.Should().Contain("test-long");
+        manager.GetTaskManagerInstances().Should().Contain("test-long");
         manager.TaskManagerSnapshot.Should().ContainKey("test-long");
         manager.TaskCount.Should().BeGreaterThanOrEqualTo(2);
 

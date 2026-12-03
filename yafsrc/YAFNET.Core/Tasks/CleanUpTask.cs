@@ -74,7 +74,7 @@ public class CleanUpTask : IntermittentBackgroundTask, ICriticalBackgroundTask
         }
 
         // make collection local...
-        var taskListKeys = this.TaskManager.TaskManagerInstances;
+        var taskListKeys = this.TaskManager.GetTaskManagerInstances();
 
         taskListKeys.ForEach(
             instanceName =>
