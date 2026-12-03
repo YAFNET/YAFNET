@@ -1,0 +1,65 @@
+@using YAF.Web.HtmlHelpers
+@model YAF.Types.InputModels.TopicEventInputModel
+
+@* the event of the topic in the new topic and the edit page (the field prefix is Input.Event) *@
+@{
+    var fieldsId = Html.IdFor(m => m.AddEvent) + "_Fields";
+}
+
+<div class="topic-event-editor">
+    <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" role="switch" asp-for="AddEvent" aria-controls="@fieldsId">
+        <label class="form-check-label" asp-for="AddEvent">
+            @Html.LocalizedText("CALENDAR", "ADD_EVENT")
+            <span class="form-text d-block mt-0">@Html.LocalizedText("CALENDAR", "ADD_EVENT_HELP")</span>
+        </label>
+    </div>
+    <div class="row mt-2 topic-event-fields" id="@fieldsId" hidden="@(!Model.AddEvent)">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Start" class="form-label" localized-page="CALENDAR" localized-tag="START"></label>
+            <input asp-for="Start" type="@(Model.AllDay ? "date" : "datetime-local")" class="form-control topic-event-date" />
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="End" class="form-label" localized-page="CALENDAR" localized-tag="END"></label>
+            <input asp-for="End" type="@(Model.AllDay ? "date" : "datetime-local")" class="form-control topic-event-date" aria-describedby="@(Html.IdFor(m => m.End))Help" />
+            <div class="form-text" id="@(Html.IdFor(m => m.End))Help">@Html.LocalizedText("CALENDAR", "END_HELP")</div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Location" class="form-label" localized-page="CALENDAR" localized-tag="LOCATION"></label>
+            <input asp-for="Location" class="form-control" maxlength="255" aria-describedby="@(Html.IdFor(m => m.Location))Help" />
+            <div class="form-text" id="@(Html.IdFor(m => m.Location))Help">@Html.LocalizedText("CALENDAR", "LOCATION_HELP")</div>
+        </div>
+        <div class="col-md-6 mb-3 d-flex align-items-center">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" role="switch" asp-for="AllDay">
+                <label class="form-check-label" asp-for="AllDay" localized-page="CALENDAR" localized-tag="ALL_DAY"></label>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var add = document.getElementById('@Html.IdFor(m => m.AddEvent)');
+        var allDay = document.getElementById('@Html.IdFor(m => m.AllDay)');
+        var fields = document.getElementById('@fieldsId');
+
+        add.addEventListener('change', function () { fields.hidden = !add.checked; });
+
+        // all day: only the dates (the time of the fields is kept as far as possible)
+        allDay.addEventListener('change', function () {
+            fields.querySelectorAll('.topic-event-date').forEach(function (input) {
+                var value = input.value;
+
+                input.type = allDay.checked ? 'date' : 'datetime-local';
+
+                if (allDay.checked) {
+                    input.dataset.time = value.length > 10 ? value.substring(10) : '';
+                    input.value = value.substring(0, 10);
+                } else if (value) {
+                    input.value = value.substring(0, 10) + (input.dataset.time || 'T00:00');
+                }
+            });
+        });
+    })();
+</script>

@@ -357,6 +357,12 @@ public class PostTopicModel : ForumPage
                 t => t.ID == topic.ID);
         }
 
+        // the event of the topic (members only, the fields are not shown to guests)
+        if (!this.PageBoardContext.IsGuest && this.Input.Event is { AddEvent: true })
+        {
+            await TopicEventHelper.SaveAsync(topic.ID, this.Input.Event, this.PageBoardContext.PageUser.TimeZoneInfo);
+        }
+
         // the topic is posted, its draft is not needed any more
         if (!this.PageBoardContext.IsGuest)
         {
@@ -375,7 +381,7 @@ public class PostTopicModel : ForumPage
     /// </summary>
     public async Task<IActionResult> OnPostPostReplyAsync()
     {
-        if (!this.IsPostReplyVerified())
+        if (!this.IsPostReplyVerified() || !this.IsEventVerified())
         {
             return this.Page();
         }
@@ -589,6 +595,32 @@ public class PostTopicModel : ForumPage
         var moderatedPostCount = forumInfo.ModeratedPostCount;
 
         return !(this.PageBoardContext.PageUser.NumPosts >= moderatedPostCount);
+    }
+
+    /// <summary>
+    /// Checks the event of the topic (a message shows the error).
+    /// </summary>
+    /// <returns>Whether the event can be saved.</returns>
+    private bool IsEventVerified()
+    {
+        if (this.PageBoardContext.IsGuest || this.Input.Event is not { AddEvent: true })
+        {
+            return true;
+        }
+
+        // a scheduled topic gets its event when it is published (edit the first post)
+        var error = this.CanSchedule && this.Input.PublishAt.HasValue
+                        ? "SCHEDULED_EVENT"
+                        : TopicEventHelper.Validate(this.Input.Event);
+
+        if (error is null)
+        {
+            return true;
+        }
+
+        this.PageBoardContext.Notify(this.GetText("CALENDAR", error), MessageTypes.warning);
+
+        return false;
     }
 
     /// <summary>

@@ -1,0 +1,112 @@
+@using System.Globalization
+@using YAF.Core.Context
+@using YAF.Core.Controllers
+@using YAF.Core.Helpers
+@using YAF.Core.Model
+@using YAF.Web.HtmlHelpers
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Types.Models
+@using YAF.Types.Constants
+
+@inject BoardContext Current
+
+@* the event of the topic: when and where, who goes, the iCalendar file *@
+@{
+    var topicEvent = Current.GetRepository<TopicEvent>().GetByTopic(Current.PageTopicID);
+}
+
+@if (topicEvent is not null)
+{
+    var now = DateTime.UtcNow;
+    var ended = TopicEventHelper.GetEnd(topicEvent) <= now;
+    var days = TopicEventHelper.GetUserDays(topicEvent, Current.TimeZoneInfoUser);
+    var culture = Current.Get<ILocalization>().Culture;
+    var attendees = Current.GetRepository<TopicEvent>().ListAttendees(topicEvent.ID);
+    var goes = attendees.Exists(u => u.ID == Current.PageUserID);
+    var canAttend = !ended && EventController.CanAttend(Current, topicEvent, now);
+    var location = topicEvent.Location;
+    var isLink = location.IsSet() && (location.StartsWith("https://", StringComparison.OrdinalIgnoreCase) || location.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+                 && Uri.TryCreate(location, UriKind.Absolute, out _);
+    const int shownAttendees = 30;
+
+    <div class="card mb-3 topic-event@(ended ? " topic-event-ended" : string.Empty)">
+        <div class="card-body">
+            <div class="topic-event-body">
+                <div class="topic-event-sheet" aria-hidden="true">
+                    <span class="topic-event-month">@days.First.ToString("MMM", culture)</span>
+                    <span class="topic-event-day">@days.First.Day</span>
+                </div>
+                <div class="topic-event-info">
+                    <div class="topic-event-title">
+                        @Html.Icon("calendar-days")<span>@Html.LocalizedText("CALENDAR", "EVENT")</span>
+                        @if (ended)
+                        {
+                            <span class="badge text-bg-secondary ms-1">@Html.LocalizedText("CALENDAR", "ENDED")</span>
+                        }
+                    </div>
+                    <div class="topic-event-when">@TopicEventHelper.FormatWhen(topicEvent)</div>
+                    @if (location.IsSet())
+                    {
+                        <div class="topic-event-where">
+                            @Html.Icon("location-dot")
+                            @if (isLink)
+                            {
+                                <a href="@location" target="_blank" rel="nofollow noopener noreferrer">@(Current.Get<IBadWordReplace>().Replace(location))</a>
+                            }
+                            else
+                            {
+                                <span>@(Current.Get<IBadWordReplace>().Replace(location))</span>
+                            }
+                        </div>
+                    }
+                    <div class="topic-event-attendees">
+                        @Html.Icon("users")
+                        @if (attendees.Count == 0)
+                        {
+                            <span>@Html.LocalizedText("CALENDAR", ended ? "NOBODY_WENT" : "NOBODY_GOING")</span>
+                        }
+                        else
+                        {
+                            <span>@string.Format(Current.Get<ILocalization>().GetText("CALENDAR", ended ? "WENT" : "GOING"), attendees.Count)</span>
+                            <ul class="list-inline mb-0 d-inline">
+                                @foreach (var user in attendees.Take(shownAttendees))
+                                {
+                                    <li class="list-inline-item">@Html.UserLink(user)</li>
+                                }
+                                @if (attendees.Count > shownAttendees)
+                                {
+                                    <li class="list-inline-item">@string.Format(Current.Get<ILocalization>().GetText("CALENDAR", "AND_MORE"), attendees.Count - shownAttendees)</li>
+                                }
+                            </ul>
+                        }
+                    </div>
+                </div>
+                <div class="topic-event-actions">
+                    @if (canAttend)
+                    {
+                        <form method="post">
+                            <button asp-controller="Event"
+                                    asp-action="Attend"
+                                    asp-route-t="@Current.PageTopicID"
+                                    button-style="@(goes ? ButtonStyle.OutlineSecondary : ButtonStyle.Primary)"
+                                    button-size="Small"
+                                    icon="@(goes ? "xmark" : "check")"
+                                    class="topic-event-attend"
+                                    text-localized-page="CALENDAR"
+                                    text-localized-tag="@(goes ? "NOT_GOING" : "IM_GOING")"></button>
+                        </form>
+                    }
+                    @if (!ended)
+                    {
+                        <a class="btn btn-outline-secondary btn-sm topic-event-ics"
+                           href="@Url.Action("Ics", "Event", new { t = Current.PageTopicID })"
+                           rel="nofollow">
+                            @Html.Icon("calendar-plus")@Html.LocalizedText("CALENDAR", "ADD_TO_CALENDAR")
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}

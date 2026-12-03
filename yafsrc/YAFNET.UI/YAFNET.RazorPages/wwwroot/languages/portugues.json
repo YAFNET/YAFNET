@@ -879,6 +879,10 @@
             "#text": "Edita os seus utilizadores ignorados e opção de bloqueio"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Está a ver o calendário"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Altera a palavra-passe"
           },
@@ -6274,6 +6278,14 @@
             "#text": "Introduza um valor positivo ou negativo em minutos entre -720 e 720 se a hora UTC do servidor estiver incorreta:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Mostrar calendário:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Quem vê a ligação Calendário no cabeçalho e o calendário com os eventos dos tópicos."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Mostrar discussões ativas:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Uau"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Adicionar evento"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "A data do tópico (uma reunião, um lançamento, ...): é mostrada acima das mensagens e no calendário, os membros podem indicar que vão."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Adicionar ao calendário"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Dia inteiro (só as datas)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "e mais {0}"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Está na lista dos membros que vão."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Já não está na lista dos membros que vão."
+          },
+          {
+            "@tag": "END",
+            "#text": "Fim (opcional)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "O fim do evento é anterior ao seu início."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Vazio: o evento só tem início."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Terminado"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Evento"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Eventos deste mês"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} vão:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Eu vou"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Local (opcional)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Uma morada ou uma ligação (p. ex. uma reunião online)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Introduza o início do evento."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Mês seguinte"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Não há eventos neste mês."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Ainda ninguém vai."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Ninguém foi."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Não vou"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Mês anterior"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Um tópico agendado recebe o seu evento depois de publicado: edite então a primeira mensagem."
+          },
+          {
+            "@tag": "START",
+            "#text": "Início"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Calendário"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Hoje"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} foram:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Abra o fórum a que o tópico pertence e clique em <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se não vir o botão, não tem permissão para criar tópicos neste fórum (ou não iniciou sessão).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - o título do tópico, é obrigatório. Enquanto escreve, o fórum mostra <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, talvez a sua pergunta já tenha sido respondida.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - uma descrição curta opcional.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - palavras-chave opcionais, outros membros podem encontrar tópicos pelas suas etiquetas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - apenas para membros com esta permissão, consulte <a href=\"[[help:anounce]]\">Anúncios e tópicos fixos</a>.</li>\r\n<li>A mensagem propriamente dita, no editor.</li>\r\n</ul>\r\n<p>Em <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> pode adicionar uma sondagem (<strong>[[POLLEDIT.POLLADD]]</strong>, consulte <a href=\"[[help:polls]]\">Sondagens</a>) e seguir o tópico (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clique em <strong>[[POSTMESSAGE.PREVIEW]]</strong> para verificar a sua mensagem, e em <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> para a publicar.</p>\r\n<h3 class=\"h6 mt-3\">O editor</h3>\r\n<p>Dependendo do fórum, o editor mostra a formatação enquanto escreve, ou os códigos BB (etiquetas curtas como <code>[b]negrito[/b]</code>). Os botões da barra de ferramentas formatam o texto: selecione o texto e clique no botão, por exemplo para texto a negrito, uma ligação, uma citação ou uma lista. Todos os códigos BB e o seu resultado estão listados em <a href=\"[[help:bbcodes]]\">Códigos BB</a>.</p>\r\n<ul>\r\n<li>Escreva <code>@</code> e um nome para mencionar um membro, consulte <a href=\"[[help:mentions]]\">Menções e etiquetas</a>.</li>\r\n<li>Os ficheiros e imagens são adicionados com o botão de anexos, consulte <a href=\"[[help:attachments]]\">Anexos e imagens</a>.</li>\r\n<li>No editor de códigos BB, Ctrl+B, Ctrl+I e Ctrl+U formatam o texto selecionado, Ctrl+Enter envia a mensagem.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bom saber</h3>\r\n<ul><li>Enquanto escreve um tópico ou uma resposta, este é guardado como rascunho (não para visitantes). Quando voltar a abrir a página, o rascunho é restaurado; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> por baixo do editor remove-o. <strong>[[TOOLBAR.MYDRAFTS]]</strong> no seu menu de utilizador lista todos os seus rascunhos.</li>\r\n<li>Os visitantes (se puderem publicar) introduzem um nome em <strong>[[POSTMESSAGE.FROM]]</strong>, que não pode ser o nome de um membro.</li>\r\n<li>Para evitar spam, tem de esperar alguns segundos entre duas mensagens, e uma mensagem tem um comprimento máximo.</li>\r\n<li>Em alguns fóruns, as mensagens são primeiro verificadas por um moderador. A sua mensagem é mostrada depois de ser aprovada.</li>\r\n</ul>"
+            "#text": "<p>Abra o fórum a que o tópico pertence e clique em <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se não vir o botão, não tem permissão para criar tópicos neste fórum (ou não iniciou sessão).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - o título do tópico, é obrigatório. Enquanto escreve, o fórum mostra <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, talvez a sua pergunta já tenha sido respondida.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - uma descrição curta opcional.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - palavras-chave opcionais, outros membros podem encontrar tópicos pelas suas etiquetas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - apenas para membros com esta permissão, consulte <a href=\"[[help:anounce]]\">Anúncios e tópicos fixos</a>.</li>\r\n<li>A mensagem propriamente dita, no editor.</li>\r\n</ul>\r\n<p>Em <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> pode adicionar uma sondagem (<strong>[[POLLEDIT.POLLADD]]</strong>, consulte <a href=\"[[help:polls]]\">Sondagens</a>) e seguir o tópico (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clique em <strong>[[POSTMESSAGE.PREVIEW]]</strong> para verificar a sua mensagem, e em <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> para a publicar.</p>\r\n<h3 class=\"h6 mt-3\">O editor</h3>\r\n<p>Dependendo do fórum, o editor mostra a formatação enquanto escreve, ou os códigos BB (etiquetas curtas como <code>[b]negrito[/b]</code>). Os botões da barra de ferramentas formatam o texto: selecione o texto e clique no botão, por exemplo para texto a negrito, uma ligação, uma citação ou uma lista. Todos os códigos BB e o seu resultado estão listados em <a href=\"[[help:bbcodes]]\">Códigos BB</a>.</p>\r\n<ul>\r\n<li>Escreva <code>@</code> e um nome para mencionar um membro, consulte <a href=\"[[help:mentions]]\">Menções e etiquetas</a>.</li>\r\n<li>Os ficheiros e imagens são adicionados com o botão de anexos, consulte <a href=\"[[help:attachments]]\">Anexos e imagens</a>.</li>\r\n<li>No editor de códigos BB, Ctrl+B, Ctrl+I e Ctrl+U formatam o texto selecionado, Ctrl+Enter envia a mensagem.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Eventos e o calendário</h3>\n<p>Com <strong>[[CALENDAR.ADD_EVENT]]</strong> nas opções abaixo do editor um novo tópico recebe uma data, p. ex. uma reunião ou um lançamento: o início, um fim opcional, <strong>[[CALENDAR.ALL_DAY]]</strong> e um local (uma morada ou uma ligação). O evento é mostrado acima das mensagens no seu fuso horário; os membros indicam que vão com <strong>[[CALENDAR.IM_GOING]]</strong>, e <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> descarrega-o para a sua aplicação de calendário. <strong>[[TOOLBAR.CALENDAR]]</strong> no cabeçalho mostra por mês os eventos de todos os fóruns que pode ler. O autor do tópico e os moderadores alteram ou removem o evento ao editar a primeira mensagem.</p>\n<h3 class=\"h6 mt-3\">Bom saber</h3>\r\n<ul><li>Enquanto escreve um tópico ou uma resposta, este é guardado como rascunho (não para visitantes). Quando voltar a abrir a página, o rascunho é restaurado; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> por baixo do editor remove-o. <strong>[[TOOLBAR.MYDRAFTS]]</strong> no seu menu de utilizador lista todos os seus rascunhos.</li>\r\n<li>Os visitantes (se puderem publicar) introduzem um nome em <strong>[[POSTMESSAGE.FROM]]</strong>, que não pode ser o nome de um membro.</li>\r\n<li>Para evitar spam, tem de esperar alguns segundos entre duas mensagens, e uma mensagem tem um comprimento máximo.</li>\r\n<li>Em alguns fóruns, as mensagens são primeiro verificadas por um moderador. A sua mensagem é mostrada depois de ser aprovada.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} pendentes)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Calendário"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Mostra os eventos dos tópicos num calendário."
           },
           {
             "@tag": "DISABLED_REGISTER",

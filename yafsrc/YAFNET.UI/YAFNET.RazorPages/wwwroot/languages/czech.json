@@ -879,6 +879,10 @@
             "#text": "Upravuje ignorované uživatele a možnosti blokování"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Prohlíží kalendář"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Změní heslo"
           },
@@ -6274,6 +6278,14 @@
             "#text": "Pokud je hodnota času UTC serveru nesprávná, zadejte kladnou nebo zápornou hodnotu v minutách mezi -720 a 720:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Zobrazit kalendář:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Kdo vidí odkaz na kalendář v záhlaví a kalendář s událostmi témat."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Zobrazit aktivní diskuse:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Páni"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Přidat událost"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Datum tématu (schůzka, vydání, ...): zobrazí se nad příspěvky a v kalendáři, členové mohou oznámit, že přijdou."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Přidat do kalendáře"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Celý den (jen data)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "a {0} další"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Jste na seznamu členů, kteří přijdou."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Už nejste na seznamu členů, kteří přijdou."
+          },
+          {
+            "@tag": "END",
+            "#text": "Konec (volitelné)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Konec události je před jejím začátkem."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Prázdné: událost má jen začátek."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Skončilo"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Událost"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Události tohoto měsíce"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} přijde:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Přijdu"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Místo (volitelné)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Adresa nebo odkaz (např. online schůzka)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Zadejte prosím začátek události."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Další měsíc"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "V tomto měsíci nejsou žádné události."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Zatím nikdo nepřijde."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Nikdo nepřišel."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Nepřijdu"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Předchozí měsíc"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Naplánované téma dostane svou událost až po zveřejnění: pak upravte první příspěvek."
+          },
+          {
+            "@tag": "START",
+            "#text": "Začátek"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalendář"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Dnes"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} přišlo:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Otevřete fórum, do kterého téma patří, a klikněte na <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Pokud tlačítko nevidíte, nesmíte v tomto fóru zakládat témata (nebo nejste přihlášeni).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – název tématu, je povinný. Během psaní fórum zobrazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, na vaši otázku už možná někdo odpověděl.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – nepovinný krátký popis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – nepovinná klíčová slova, podle štítků mohou ostatní uživatelé témata najít.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – jen pro uživatele s tímto oprávněním, viz <a href=\"[[help:anounce]]\">Oznámení a připnutá témata</a>.</li>\r\n<li>Samotná zpráva, v editoru.</li>\r\n</ul>\r\n<p>V části <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> můžete přidat anketu (<strong>[[POLLEDIT.POLLADD]]</strong>, viz <a href=\"[[help:polls]]\">Ankety</a>) a sledovat téma (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klikněte na <strong>[[POSTMESSAGE.PREVIEW]]</strong> pro kontrolu příspěvku a na <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pro jeho zveřejnění.</p>\r\n<h3 class=\"h6 mt-3\">Editor</h3>\r\n<p>V závislosti na fóru editor zobrazuje formátování přímo při psaní, nebo BB kódy (krátké značky jako <code>[b]tučně[/b]</code>). Tlačítka panelu nástrojů formátují text: označte text a klikněte na tlačítko, např. pro tučný text, odkaz, citaci nebo seznam. Všechny BB kódy a jejich výsledek najdete v <a href=\"[[help:bbcodes]]\">BB kódy</a>.</p>\r\n<ul>\r\n<li>Napište <code>@</code> a jméno, abyste zmínili uživatele, viz <a href=\"[[help:mentions]]\">Zmínky a štítky</a>.</li>\r\n<li>Soubory a obrázky se přidávají tlačítkem příloh, viz <a href=\"[[help:attachments]]\">Přílohy a obrázky</a>.</li>\r\n<li>V editoru BB kódů formátují Ctrl+B, Ctrl+I a Ctrl+U označený text, Ctrl+Enter příspěvek odešle.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dobré vědět</h3>\r\n<ul><li>Během psaní tématu nebo odpovědi se text ukládá jako koncept (ne pro hosty). Když stránku znovu otevřete, koncept se obnoví; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> pod editorem jej odstraní. <strong>[[TOOLBAR.MYDRAFTS]]</strong> v uživatelské nabídce zobrazí všechny vaše koncepty.</li>\r\n<li>Hosté (pokud smějí psát) zadávají jméno do pole <strong>[[POSTMESSAGE.FROM]]</strong>, nesmí to být jméno registrovaného uživatele.</li>\r\n<li>Kvůli ochraně proti spamu musíte mezi dvěma příspěvky několik sekund počkat a příspěvek má maximální délku.</li>\r\n<li>V některých fórech příspěvky nejprve kontroluje moderátor. Váš příspěvek se zobrazí po schválení.</li>\r\n</ul>"
+            "#text": "<p>Otevřete fórum, do kterého téma patří, a klikněte na <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Pokud tlačítko nevidíte, nesmíte v tomto fóru zakládat témata (nebo nejste přihlášeni).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – název tématu, je povinný. Během psaní fórum zobrazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, na vaši otázku už možná někdo odpověděl.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – nepovinný krátký popis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – nepovinná klíčová slova, podle štítků mohou ostatní uživatelé témata najít.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – jen pro uživatele s tímto oprávněním, viz <a href=\"[[help:anounce]]\">Oznámení a připnutá témata</a>.</li>\r\n<li>Samotná zpráva, v editoru.</li>\r\n</ul>\r\n<p>V části <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> můžete přidat anketu (<strong>[[POLLEDIT.POLLADD]]</strong>, viz <a href=\"[[help:polls]]\">Ankety</a>) a sledovat téma (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klikněte na <strong>[[POSTMESSAGE.PREVIEW]]</strong> pro kontrolu příspěvku a na <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pro jeho zveřejnění.</p>\r\n<h3 class=\"h6 mt-3\">Editor</h3>\r\n<p>V závislosti na fóru editor zobrazuje formátování přímo při psaní, nebo BB kódy (krátké značky jako <code>[b]tučně[/b]</code>). Tlačítka panelu nástrojů formátují text: označte text a klikněte na tlačítko, např. pro tučný text, odkaz, citaci nebo seznam. Všechny BB kódy a jejich výsledek najdete v <a href=\"[[help:bbcodes]]\">BB kódy</a>.</p>\r\n<ul>\r\n<li>Napište <code>@</code> a jméno, abyste zmínili uživatele, viz <a href=\"[[help:mentions]]\">Zmínky a štítky</a>.</li>\r\n<li>Soubory a obrázky se přidávají tlačítkem příloh, viz <a href=\"[[help:attachments]]\">Přílohy a obrázky</a>.</li>\r\n<li>V editoru BB kódů formátují Ctrl+B, Ctrl+I a Ctrl+U označený text, Ctrl+Enter příspěvek odešle.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Události a kalendář</h3>\n<p>Pomocí <strong>[[CALENDAR.ADD_EVENT]]</strong> v možnostech pod editorem dostane nové téma datum, např. schůzku nebo vydání: začátek, volitelný konec, <strong>[[CALENDAR.ALL_DAY]]</strong> a místo (adresu nebo odkaz). Událost se zobrazuje nad příspěvky ve vašem časovém pásmu; členové oznámí účast pomocí <strong>[[CALENDAR.IM_GOING]]</strong> a <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> ji stáhne do vaší kalendářové aplikace. <strong>[[TOOLBAR.CALENDAR]]</strong> v záhlaví zobrazuje události všech fór, která můžete číst, po měsících. Autor tématu a moderátoři událost změní nebo odstraní při úpravě prvního příspěvku.</p>\n<h3 class=\"h6 mt-3\">Dobré vědět</h3>\r\n<ul><li>Během psaní tématu nebo odpovědi se text ukládá jako koncept (ne pro hosty). Když stránku znovu otevřete, koncept se obnoví; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> pod editorem jej odstraní. <strong>[[TOOLBAR.MYDRAFTS]]</strong> v uživatelské nabídce zobrazí všechny vaše koncepty.</li>\r\n<li>Hosté (pokud smějí psát) zadávají jméno do pole <strong>[[POSTMESSAGE.FROM]]</strong>, nesmí to být jméno registrovaného uživatele.</li>\r\n<li>Kvůli ochraně proti spamu musíte mezi dvěma příspěvky několik sekund počkat a příspěvek má maximální délku.</li>\r\n<li>V některých fórech příspěvky nejprve kontroluje moderátor. Váš příspěvek se zobrazí po schválení.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "(nevyřízeno: {0})"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Kalendář"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Zobrazí události témat v kalendáři."
           },
           {
             "@tag": "DISABLED_REGISTER",

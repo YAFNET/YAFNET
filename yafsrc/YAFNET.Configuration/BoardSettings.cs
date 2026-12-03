@@ -650,6 +650,16 @@ public class BoardSettings
     }
 
     /// <summary>
+    ///  Gets or sets who sees the calendar of the events (a ViewPermissions value, default: everyone).
+    /// </summary>
+    public int ShowCalendarTo
+    {
+        get => this.Registry.GetValue("ShowCalendarTo", 2);
+
+        set => this.Registry.SetValue("ShowCalendarTo", value);
+    }
+
+    /// <summary>
     ///  Gets or sets a value indicating whether Show Team Page To or not.
     /// </summary>
     public int ShowTeamTo

@@ -637,5 +637,10 @@ public enum ForumPages
     /// <summary>
     /// The Warn User page.
     /// </summary>
-    WarnUser
+    WarnUser,
+
+    /// <summary>
+    /// The Calendar page (the events of the topics).
+    /// </summary>
+    Calendar
 }

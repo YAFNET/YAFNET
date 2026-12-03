@@ -1217,6 +1217,15 @@
 <div class="row">
 	<div class="mb-3 col-md-6">
 		<label class="form-label" info-button="true"
+		       asp-for="Input.ShowCalendarTo"
+		       localized-tag="SHOWCALENDAR"></label>
+		<select class="form-select" asp-for="Input.ShowCalendarTo" asp-items="Model.ShowCalendarToList">
+		</select>
+	</div>
+</div>
+<div class="row">
+	<div class="mb-3 col-md-6">
+		<label class="form-label" info-button="true"
 		       asp-for="Input.PostsPerPage"
 		       localized-tag="POSTS_PER_PAGE"></label>
 		<input type="number" class="form-control" asp-for="Input.PostsPerPage"/>

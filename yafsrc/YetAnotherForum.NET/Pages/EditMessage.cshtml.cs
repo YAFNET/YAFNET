@@ -125,6 +125,13 @@ public class EditMessageModel : ForumPage
             return false;
         }
 
+        // the event of the topic
+        if (this.CanEditEvent && TopicEventHelper.Validate(this.Input.Event) is { } eventError)
+        {
+            this.PageBoardContext.Notify(this.GetText("CALENDAR", eventError), MessageTypes.warning);
+            return false;
+        }
+
         // the subject field is only shown (and saved) when the user can edit the topic
         if (this.CanEditTopic)
         {
@@ -226,6 +233,13 @@ public class EditMessageModel : ForumPage
         || this.PageBoardContext.ForumModeratorAccess;
 
     /// <summary>
+    /// Gets a value indicating whether the user can change the event of the topic: in the first post, like the
+    /// subject.
+    /// </summary>
+    public bool CanEditEvent =>
+        !this.PageBoardContext.IsGuest && this.PageBoardContext.PageMessage.Position == 0 && this.CanEditTopic;
+
+    /// <summary>
     /// The create page links.
     /// </summary>
     public override void CreatePageLinks()
@@ -323,6 +337,15 @@ public class EditMessageModel : ForumPage
             await this.GetRepository<Topic>().UpdateOnlyAsync(
                 () => new Topic { PriorityEnd = priorityEnd },
                 t => t.ID == this.PageBoardContext.PageTopicID);
+        }
+
+        // the event of the topic (the fields are only shown in the first post)
+        if (this.CanEditEvent)
+        {
+            await TopicEventHelper.SaveAsync(
+                this.PageBoardContext.PageTopicID,
+                this.Input.Event,
+                this.PageBoardContext.PageUser.TimeZoneInfo);
         }
 
         // Update Topic Tags, only when the tags are shown in the form (topic starter or moderator),
@@ -512,6 +535,13 @@ public class EditMessageModel : ForumPage
             var userTime = this.Get<IDateTimeService>().GetUserDateTime(priorityEnd, this.PageBoardContext.PageUser.TimeZoneInfo);
 
             this.Input.PriorityEnd = userTime.AddSeconds(-userTime.Second).AddMilliseconds(-userTime.Millisecond);
+        }
+
+        if (this.CanEditEvent)
+        {
+            this.Input.Event = TopicEventHelper.ToInput(
+                this.GetRepository<TopicEvent>().GetByTopic(this.PageBoardContext.PageTopicID),
+                this.PageBoardContext.PageUser.TimeZoneInfo);
         }
 
         this.Input.ReasonEditor = HttpUtility.HtmlDecode(this.PageBoardContext.PageMessage.EditReason);

@@ -168,6 +168,13 @@
                     <input class="form-check-input" type="checkbox" role="switch" asp-for="Input.TopicWatch">
                     <label class="form-check-label" asp-for="Input.TopicWatch" localized-tag="TOPICWATCH"></label>
                 </div>
+
+                @if (Model.CanEditEvent)
+                {
+                    <div class="mt-3">
+                        @await Html.PartialAsync("_TopicEventEditor", Model.Input.Event, new ViewDataDictionary(ViewData) { TemplateInfo = { HtmlFieldPrefix = "Input.Event" } })
+                    </div>
+                }
             </div>
         </div>
     }

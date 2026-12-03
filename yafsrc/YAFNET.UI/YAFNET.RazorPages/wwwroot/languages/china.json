@@ -879,6 +879,10 @@
             "#text": "编辑忽略的用户和屏蔽选项"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "正在查看日历"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "更改密码"
           },
@@ -6274,6 +6278,14 @@
             "#text": "如果服务器的 UTC 时间不正确，请输入一个介于 -720 和 720 之间的正值或负值（分钟）： "
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "显示日历："
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "谁可以看到页眉中的日历链接以及包含主题活动的日历。"
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "显示活跃讨论："
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "哇"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "添加活动"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "主题的日期（会议、发布等）：显示在帖子上方和日历中，会员可以表示将参加。"
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "添加到日历"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "全天（仅日期）"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "还有 {0} 人"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "您已在参加者名单中。"
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "您已不在参加者名单中。"
+          },
+          {
+            "@tag": "END",
+            "#text": "结束（可选）"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "活动的结束时间早于开始时间。"
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "留空：活动只有开始时间。"
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "已结束"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "活动"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "本月活动"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} 人参加："
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "我要参加"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "地点（可选）"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "地址或链接（例如在线会议）。"
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "请输入活动的开始时间。"
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "下个月"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "本月没有活动。"
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "还没有人参加。"
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "没有人参加。"
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "我不参加了"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "上个月"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "定时主题在发布后才能添加活动：届时请编辑第一个帖子。"
+          },
+          {
+            "@tag": "START",
+            "#text": "开始"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "日历"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "今天"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} 人参加了："
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>打开主题所属的论坛，然后点击<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>。如果你看不到这个按钮，说明你无权在此论坛发表主题（或者你尚未登录）。</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong>：主题的标题，必须填写。在你输入时，论坛会显示<strong>[[POSTS.SIMILAR_TOPICS]]</strong>，也许你的问题已经有人回答过了。</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong>：可选的简短描述。</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong>：可选的关键词，其他会员可以通过标签找到主题。</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong>：仅限拥有此权限的会员，请参阅<a href=\"[[help:anounce]]\">公告与置顶主题</a>。</li>\r\n<li>编辑器中的帖子正文。</li>\r\n</ul>\r\n<p>在<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>中，你可以添加投票（<strong>[[POLLEDIT.POLLADD]]</strong>，请参阅<a href=\"[[help:polls]]\">投票</a>）并订阅该主题（<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>）。点击<strong>[[POSTMESSAGE.PREVIEW]]</strong>检查你的帖子，点击<strong>[[POSTMESSAGE.NEWTOPIC]]</strong>将其发布。</p>\r\n<h3 class=\"h6 mt-3\">编辑器</h3>\r\n<p>根据论坛的设置，编辑器会在你输入时直接显示格式效果，或者显示 BB 代码（类似 <code>[b]粗体[/b]</code> 这样的简短标签）。工具栏上的按钮用于设置文本格式：选中文本后点击按钮，例如设置粗体、插入链接、引用或列表。所有 BB 代码及其效果都列在<a href=\"[[help:bbcodes]]\">BB 代码</a>中。</p>\r\n<ul>\r\n<li>输入 <code>@</code> 和名字即可提及某位会员，请参阅<a href=\"[[help:mentions]]\">提及与标签</a>。</li>\r\n<li>文件和图片通过附件按钮添加，请参阅<a href=\"[[help:attachments]]\">附件与图片</a>。</li>\r\n<li>在 BB 代码编辑器中，Ctrl+B、Ctrl+I 和 Ctrl+U 可设置所选文本的格式，Ctrl+Enter 可发送帖子。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">须知</h3>\r\n<ul><li>在你编写主题或回复时，它会被保存为草稿（访客除外）。再次打开该页面时，草稿会被恢复；编辑器下方的 <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> 可将其删除。用户菜单中的 <strong>[[TOOLBAR.MYDRAFTS]]</strong> 列出你的所有草稿。</li>\r\n<li>游客（如果允许发帖）需要在<strong>[[POSTMESSAGE.FROM]]</strong>中输入一个名字，该名字不能是某位会员的名字。</li>\r\n<li>为防止垃圾信息，两次发帖之间需要等待几秒钟，并且帖子有最大长度限制。</li>\r\n<li>在某些论坛中，帖子需要先经过版主审核。你的帖子在获得批准后才会显示。</li>\r\n</ul>"
+            "#text": "<p>打开主题所属的论坛，然后点击<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>。如果你看不到这个按钮，说明你无权在此论坛发表主题（或者你尚未登录）。</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong>：主题的标题，必须填写。在你输入时，论坛会显示<strong>[[POSTS.SIMILAR_TOPICS]]</strong>，也许你的问题已经有人回答过了。</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong>：可选的简短描述。</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong>：可选的关键词，其他会员可以通过标签找到主题。</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong>：仅限拥有此权限的会员，请参阅<a href=\"[[help:anounce]]\">公告与置顶主题</a>。</li>\r\n<li>编辑器中的帖子正文。</li>\r\n</ul>\r\n<p>在<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>中，你可以添加投票（<strong>[[POLLEDIT.POLLADD]]</strong>，请参阅<a href=\"[[help:polls]]\">投票</a>）并订阅该主题（<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>）。点击<strong>[[POSTMESSAGE.PREVIEW]]</strong>检查你的帖子，点击<strong>[[POSTMESSAGE.NEWTOPIC]]</strong>将其发布。</p>\r\n<h3 class=\"h6 mt-3\">编辑器</h3>\r\n<p>根据论坛的设置，编辑器会在你输入时直接显示格式效果，或者显示 BB 代码（类似 <code>[b]粗体[/b]</code> 这样的简短标签）。工具栏上的按钮用于设置文本格式：选中文本后点击按钮，例如设置粗体、插入链接、引用或列表。所有 BB 代码及其效果都列在<a href=\"[[help:bbcodes]]\">BB 代码</a>中。</p>\r\n<ul>\r\n<li>输入 <code>@</code> 和名字即可提及某位会员，请参阅<a href=\"[[help:mentions]]\">提及与标签</a>。</li>\r\n<li>文件和图片通过附件按钮添加，请参阅<a href=\"[[help:attachments]]\">附件与图片</a>。</li>\r\n<li>在 BB 代码编辑器中，Ctrl+B、Ctrl+I 和 Ctrl+U 可设置所选文本的格式，Ctrl+Enter 可发送帖子。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">活动和日历</h3>\n<p>使用编辑器下方选项中的 <strong>[[CALENDAR.ADD_EVENT]]</strong>，新主题可以有一个日期，例如会议或发布：开始时间、可选的结束时间、<strong>[[CALENDAR.ALL_DAY]]</strong> 和地点（地址或链接）。活动按您的时区显示在帖子上方；会员通过 <strong>[[CALENDAR.IM_GOING]]</strong> 表示参加，<strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> 可将其下载到您的日历应用。页眉中的 <strong>[[TOOLBAR.CALENDAR]]</strong> 按月显示您可阅读的所有论坛的活动。主题发起人和版主在编辑第一个帖子时可以更改或删除活动。</p>\n<h3 class=\"h6 mt-3\">须知</h3>\r\n<ul><li>在你编写主题或回复时，它会被保存为草稿（访客除外）。再次打开该页面时，草稿会被恢复；编辑器下方的 <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> 可将其删除。用户菜单中的 <strong>[[TOOLBAR.MYDRAFTS]]</strong> 列出你的所有草稿。</li>\r\n<li>游客（如果允许发帖）需要在<strong>[[POSTMESSAGE.FROM]]</strong>中输入一个名字，该名字不能是某位会员的名字。</li>\r\n<li>为防止垃圾信息，两次发帖之间需要等待几秒钟，并且帖子有最大长度限制。</li>\r\n<li>在某些论坛中，帖子需要先经过版主审核。你的帖子在获得批准后才会显示。</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "（{0} 个待处理）"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "日历"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "在日历中显示主题的活动。"
           },
           {
             "@tag": "DISABLED_REGISTER",

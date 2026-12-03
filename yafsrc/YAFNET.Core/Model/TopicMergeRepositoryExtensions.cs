@@ -126,6 +126,7 @@ public static class TopicMergeRepositoryExtensions
             await MoveWatchesAsync(source.ID, target.ID);
             await MoveTagsAsync(source.ID, target.ID);
             await MoveDraftsAsync(source.ID, target.ID);
+            await BoardContext.Current.GetRepository<TopicEvent>().MoveEventAsync(source.ID, target.ID);
 
             await BoardContext.Current.GetRepository<Activity>().UpdateOnlyAsync(
                 () => new Activity { TopicID = target.ID },

@@ -1350,6 +1350,7 @@ public static class TopicRepositoryExtensions
                 }
 
                 await BoardContext.Current.GetRepository<TopicTag>().DeleteAsync(x => x.TopicID == topicId);
+                await BoardContext.Current.GetRepository<TopicEvent>().DeleteEventAsync(topicId);
                 await BoardContext.Current.GetRepository<Activity>().DeleteAsync(x => x.TopicID == topicId);
                 await BoardContext.Current.GetRepository<Draft>().DeleteAsync(x => x.TopicID == topicId);
                 await BoardContext.Current.GetRepository<WatchTopic>().DeleteAsync(x => x.TopicID == topicId);

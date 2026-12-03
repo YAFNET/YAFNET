@@ -1,0 +1,127 @@
+@page "{handler?}"
+@using YAF.Core.Helpers
+@using YAF.Types.Constants
+@using YAF.Types.Interfaces
+@using YAF.Types.Interfaces.Services
+@using YAF.Types.Extensions
+@using YAF.Web.HtmlHelpers
+@model CalendarModel
+
+@{
+    var culture = Model.Culture;
+    var previous = Model.Month.AddMonths(-1);
+    var next = Model.Month.AddMonths(1);
+    var linkBuilder = Model.Get<ILinkBuilder>();
+    var badWords = Model.Get<IBadWordReplace>();
+    var monthTitle = culture.TextInfo.ToTitleCase(Model.Month.ToString("MMMM yyyy", culture));
+    var monthEvents = Model.Events.Where(e => e.Last >= Model.Month && e.First < next).ToList();
+    var firstDayOfWeek = (int)culture.DateTimeFormat.FirstDayOfWeek;
+}
+
+<div class="calendar-page">
+    <div class="calendar-header">
+        <h2 class="h4 mb-0">@Html.Icon("calendar-days")@monthTitle</h2>
+        <nav class="calendar-nav" aria-label="@Html.LocalizedText("CALENDAR", "TITLE")">
+            <a class="btn btn-outline-secondary btn-sm" id="CalendarPrevious"
+               href="@linkBuilder.GetLink(ForumPages.Calendar, new { y = previous.Year, m = previous.Month })"
+               title="@Model.GetText("CALENDAR", "PREVIOUS_MONTH")" aria-label="@Model.GetText("CALENDAR", "PREVIOUS_MONTH")">
+                @Html.Icon("chevron-left", marginEnd: false)
+            </a>
+            <a class="btn btn-outline-secondary btn-sm" id="CalendarToday"
+               href="@linkBuilder.GetLink(ForumPages.Calendar)">@Html.LocalizedText("CALENDAR", "TODAY")</a>
+            <a class="btn btn-outline-secondary btn-sm" id="CalendarNext"
+               href="@linkBuilder.GetLink(ForumPages.Calendar, new { y = next.Year, m = next.Month })"
+               title="@Model.GetText("CALENDAR", "NEXT_MONTH")" aria-label="@Model.GetText("CALENDAR", "NEXT_MONTH")">
+                @Html.Icon("chevron-right", marginEnd: false)
+            </a>
+        </nav>
+    </div>
+
+    @* the month (larger screens), the list below shows the same events on all screens *@
+    <div class="card mb-3 d-none d-md-block">
+        <table class="table table-bordered mb-0 calendar-grid">
+            <thead>
+            <tr>
+                @for (var i = 0; i < 7; i++)
+                {
+                    var dayOfWeek = (firstDayOfWeek + i) % 7;
+
+                    <th scope="col" abbr="@culture.DateTimeFormat.DayNames[dayOfWeek]">@culture.DateTimeFormat.AbbreviatedDayNames[dayOfWeek]</th>
+                }
+            </tr>
+            </thead>
+            <tbody>
+            @for (var week = 0; week < Model.Days.Count / 7; week++)
+            {
+                <tr>
+                    @foreach (var day in Model.Days.Skip(week * 7).Take(7))
+                    {
+                        var cssClass = "calendar-day";
+
+                        if (day.Month != Model.Month.Month)
+                        {
+                            cssClass += " calendar-day-other";
+                        }
+
+                        if (day == Model.Today)
+                        {
+                            cssClass += " calendar-day-today";
+                        }
+
+                        <td class="@cssClass">
+                            <span class="calendar-day-number" aria-current="@(day == Model.Today ? "date" : null)">@day.Day</span>
+                            @foreach (var item in Model.EventsOn(day))
+                            {
+                                var showTime = !item.Event.AllDay && item.First == day;
+
+                                <a class="calendar-event@(item.First < day ? " calendar-event-continued" : string.Empty)"
+                                   href="@Html.Raw(linkBuilder.GetTopicLink(item.Topic))"
+                                   title="@badWords.Replace(item.Topic.TopicName) – @TopicEventHelper.FormatWhen(item.Event)">
+                                    @if (showTime)
+                                    {
+                                        <span class="calendar-event-time">@TopicEventHelper.FormatTime(item.Event.StartDate)</span>
+                                    }
+                                    @badWords.Replace(item.Topic.TopicName)
+                                </a>
+                            }
+                        </td>
+                    }
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+
+    <h3 class="h5 mb-2">@Html.LocalizedText("CALENDAR", "EVENTS_OF_MONTH")</h3>
+    @if (monthEvents.Count == 0)
+    {
+        <div class="alert alert-info calendar-empty" role="status">
+            @Html.Icon("info-circle")@Html.LocalizedText("CALENDAR", "NO_EVENTS")
+        </div>
+    }
+    else
+    {
+        <ul class="list-group mb-3 calendar-list" id="CalendarEvents">
+            @foreach (var item in monthEvents)
+            {
+                <li class="list-group-item calendar-list-item@(item.Last < Model.Today ? " calendar-list-item-ended" : string.Empty)">
+                    <div class="topic-event-sheet" aria-hidden="true">
+                        <span class="topic-event-month">@item.First.ToString("MMM", culture)</span>
+                        <span class="topic-event-day">@item.First.Day</span>
+                    </div>
+                    <div class="calendar-list-body">
+                        <a class="calendar-list-title" href="@Html.Raw(linkBuilder.GetTopicLink(item.Topic))">@badWords.Replace(item.Topic.TopicName)</a>
+                        <div class="calendar-list-when">@TopicEventHelper.FormatWhen(item.Event)</div>
+                        <div class="calendar-list-meta">
+                            @Html.Icon("comments", "text-secondary")<a href="@Html.Raw(linkBuilder.GetForumLink(item.Forum))">@item.Forum.Name</a>
+                            @if (item.Event.Location.IsSet())
+                            {
+                                <span class="ms-2">@Html.Icon("location-dot", "text-secondary")@badWords.Replace(item.Event.Location)</span>
+                            }
+                        </div>
+                    </div>
+                </li>
+            }
+        </ul>
+    }
+</div>

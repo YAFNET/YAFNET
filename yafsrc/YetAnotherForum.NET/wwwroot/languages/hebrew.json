@@ -879,6 +879,10 @@
             "#text": "עורך את המשתמשים שהוא מתעלם מהם ואת אפשרויות החסימה"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "צופה בלוח השנה"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "משנה סיסמה"
           },
@@ -6274,6 +6278,14 @@
             "#text": "הזינו ערך חיובי או שלילי בדקות בין -720 ל-720, אם ערך זמן ה-UTC של השרת שגוי:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "הצג לוח שנה:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "מי רואה את הקישור ללוח השנה בכותרת ואת לוח השנה עם אירועי הנושאים."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "הצג דיונים פעילים:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "וואו"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "הוסף אירוע"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "התאריך של הנושא (פגישה, השקה, ...): מוצג מעל ההודעות ובלוח השנה, חברים יכולים לציין שהם מגיעים."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "הוסף ללוח השנה"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "כל היום (תאריכים בלבד)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "ועוד {0}"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "אתה ברשימת החברים שמגיעים."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "אתה כבר לא ברשימת החברים שמגיעים."
+          },
+          {
+            "@tag": "END",
+            "#text": "סיום (רשות)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "סיום האירוע לפני תחילתו."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "ריק: לאירוע יש רק התחלה."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "הסתיים"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "אירוע"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "אירועים החודש"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} מגיעים:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "אני מגיע"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "מיקום (רשות)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "כתובת או קישור (למשל פגישה מקוונת)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "נא להזין את תחילת האירוע."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "החודש הבא"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "אין אירועים בחודש זה."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "עדיין אף אחד לא מגיע."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "אף אחד לא הגיע."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "אני לא מגיע"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "החודש הקודם"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "נושא מתוזמן מקבל את האירוע שלו לאחר פרסומו: ערוך אז את ההודעה הראשונה."
+          },
+          {
+            "@tag": "START",
+            "#text": "התחלה"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "לוח שנה"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "היום"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} הגיעו:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>פתחו את הפורום שהדיון שייך אליו ולחצו על <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. אם אינכם רואים את הכפתור, אינכם מורשים לפתוח דיונים בפורום הזה (או שאינכם מחוברים).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - הכותרת של הדיון, שדה חובה. בזמן ההקלדה הפורום מציג <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, אולי כבר ענו על השאלה שלכם.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - תיאור קצר, לא חובה.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - מילות מפתח, לא חובה, חברים אחרים יכולים למצוא דיונים לפי התגיות שלהם.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - רק לחברים עם הרשאה לכך, ראו <a href=\"[[help:anounce]]\">הכרזות ודיונים נעוצים</a>.</li>\r\n<li>ההודעה עצמה, בעורך.</li>\r\n</ul>\r\n<p>ב<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> אפשר להוסיף סקר (<strong>[[POLLEDIT.POLLADD]]</strong>, ראו <a href=\"[[help:polls]]\">סקרים</a>) ולעקוב אחר הדיון (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). לחצו על <strong>[[POSTMESSAGE.PREVIEW]]</strong> כדי לבדוק את ההודעה שלכם, ועל <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> כדי לפרסם אותה.</p>\r\n<h3 class=\"h6 mt-3\">העורך</h3>\r\n<p>בהתאם לפורום, העורך מציג את העיצוב בזמן ההקלדה, או את קודי ה־BB (תגיות קצרות כמו <code>[b]מודגש[/b]</code>). הכפתורים של סרגל הכלים מעצבים את הטקסט: סמנו את הטקסט ולחצו על הכפתור, למשל לטקסט מודגש, לקישור, לציטוט או לרשימה. כל קודי ה־BB והתוצאה שלהם מפורטים ב<a href=\"[[help:bbcodes]]\">קודי BB</a>.</p>\r\n<ul>\r\n<li>הקלידו <code>@</code> ושם כדי לאזכר חבר, ראו <a href=\"[[help:mentions]]\">אזכורים ותגיות</a>.</li>\r\n<li>קבצים ותמונות מוסיפים בעזרת כפתור הקבצים המצורפים, ראו <a href=\"[[help:attachments]]\">קבצים מצורפים ותמונות</a>.</li>\r\n<li>בעורך קודי ה־BB, ‏Ctrl+B, ‏Ctrl+I ו־Ctrl+U מעצבים את הטקסט המסומן, ו־Ctrl+Enter שולח את ההודעה.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">כדאי לדעת</h3>\r\n<ul><li>בזמן שאתם כותבים דיון או תגובה, הם נשמרים כטיוטה (לא עבור אורחים). כשתפתחו את הדף שוב, הטיוטה תשוחזר; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> מתחת לעורך מסיר אותה. <strong>[[TOOLBAR.MYDRAFTS]]</strong> בתפריט המשתמש מציג את כל הטיוטות שלכם.</li>\r\n<li>אורחים (אם מותר להם לכתוב) מזינים שם ב<strong>[[POSTMESSAGE.FROM]]</strong>, והוא לא יכול להיות שם של חבר.</li>\r\n<li>כדי למנוע ספאם, צריך להמתין כמה שניות בין שתי הודעות, ולהודעה יש אורך מרבי.</li>\r\n<li>בחלק מהפורומים הודעות נבדקות קודם על ידי מנחה. ההודעה שלכם תוצג אחרי שתאושר.</li>\r\n</ul>"
+            "#text": "<p>פתחו את הפורום שהדיון שייך אליו ולחצו על <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. אם אינכם רואים את הכפתור, אינכם מורשים לפתוח דיונים בפורום הזה (או שאינכם מחוברים).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - הכותרת של הדיון, שדה חובה. בזמן ההקלדה הפורום מציג <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, אולי כבר ענו על השאלה שלכם.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - תיאור קצר, לא חובה.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - מילות מפתח, לא חובה, חברים אחרים יכולים למצוא דיונים לפי התגיות שלהם.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - רק לחברים עם הרשאה לכך, ראו <a href=\"[[help:anounce]]\">הכרזות ודיונים נעוצים</a>.</li>\r\n<li>ההודעה עצמה, בעורך.</li>\r\n</ul>\r\n<p>ב<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> אפשר להוסיף סקר (<strong>[[POLLEDIT.POLLADD]]</strong>, ראו <a href=\"[[help:polls]]\">סקרים</a>) ולעקוב אחר הדיון (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). לחצו על <strong>[[POSTMESSAGE.PREVIEW]]</strong> כדי לבדוק את ההודעה שלכם, ועל <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> כדי לפרסם אותה.</p>\r\n<h3 class=\"h6 mt-3\">העורך</h3>\r\n<p>בהתאם לפורום, העורך מציג את העיצוב בזמן ההקלדה, או את קודי ה־BB (תגיות קצרות כמו <code>[b]מודגש[/b]</code>). הכפתורים של סרגל הכלים מעצבים את הטקסט: סמנו את הטקסט ולחצו על הכפתור, למשל לטקסט מודגש, לקישור, לציטוט או לרשימה. כל קודי ה־BB והתוצאה שלהם מפורטים ב<a href=\"[[help:bbcodes]]\">קודי BB</a>.</p>\r\n<ul>\r\n<li>הקלידו <code>@</code> ושם כדי לאזכר חבר, ראו <a href=\"[[help:mentions]]\">אזכורים ותגיות</a>.</li>\r\n<li>קבצים ותמונות מוסיפים בעזרת כפתור הקבצים המצורפים, ראו <a href=\"[[help:attachments]]\">קבצים מצורפים ותמונות</a>.</li>\r\n<li>בעורך קודי ה־BB, ‏Ctrl+B, ‏Ctrl+I ו־Ctrl+U מעצבים את הטקסט המסומן, ו־Ctrl+Enter שולח את ההודעה.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">אירועים ולוח השנה</h3>\n<p>בעזרת <strong>[[CALENDAR.ADD_EVENT]]</strong> באפשרויות שמתחת לעורך נושא חדש מקבל תאריך, למשל פגישה או השקה: התחלה, סיום אופציונלי, <strong>[[CALENDAR.ALL_DAY]]</strong> ומיקום (כתובת או קישור). האירוע מוצג מעל ההודעות באזור הזמן שלכם; חברים מציינים שהם מגיעים עם <strong>[[CALENDAR.IM_GOING]]</strong>, ו-<strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> מוריד אותו לאפליקציית לוח השנה שלכם. <strong>[[TOOLBAR.CALENDAR]]</strong> בכותרת מציג לפי חודשים את האירועים של כל הפורומים שאתם יכולים לקרוא. פותח הנושא והמנהלים משנים או מסירים את האירוע כשהם עורכים את ההודעה הראשונה.</p>\n<h3 class=\"h6 mt-3\">כדאי לדעת</h3>\r\n<ul><li>בזמן שאתם כותבים דיון או תגובה, הם נשמרים כטיוטה (לא עבור אורחים). כשתפתחו את הדף שוב, הטיוטה תשוחזר; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> מתחת לעורך מסיר אותה. <strong>[[TOOLBAR.MYDRAFTS]]</strong> בתפריט המשתמש מציג את כל הטיוטות שלכם.</li>\r\n<li>אורחים (אם מותר להם לכתוב) מזינים שם ב<strong>[[POSTMESSAGE.FROM]]</strong>, והוא לא יכול להיות שם של חבר.</li>\r\n<li>כדי למנוע ספאם, צריך להמתין כמה שניות בין שתי הודעות, ולהודעה יש אורך מרבי.</li>\r\n<li>בחלק מהפורומים הודעות נבדקות קודם על ידי מנחה. ההודעה שלכם תוצג אחרי שתאושר.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} בהמתנה)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "לוח שנה"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "מציג את אירועי הנושאים בלוח שנה."
           },
           {
             "@tag": "DISABLED_REGISTER",

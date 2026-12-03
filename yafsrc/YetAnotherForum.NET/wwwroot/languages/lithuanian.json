@@ -879,6 +879,10 @@
             "#text": "Redaguoja ignoruojamus naudotojus ir blokavimo parinktis"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Žiūri kalendorių"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Keičia slaptažodį"
           },
@@ -6274,6 +6278,14 @@
             "#text": "Jei serverio UTC laikas neteisingas, įveskite teigiamą arba neigiamą reikšmę minutėmis nuo -720 iki 720: "
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Rodyti kalendorių:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Kas mato kalendoriaus nuorodą antraštėje ir kalendorių su temų renginiais."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Rodyti aktyvias diskusijas:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Oho"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Pridėti renginį"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Temos data (susitikimas, išleidimas, ...): rodoma virš pranešimų ir kalendoriuje, nariai gali pažymėti, kad dalyvaus."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Pridėti į kalendorių"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Visą dieną (tik datos)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "ir dar {0}"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Esate dalyvaujančių narių sąraše."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Nebesate dalyvaujančių narių sąraše."
+          },
+          {
+            "@tag": "END",
+            "#text": "Pabaiga (neprivaloma)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Renginio pabaiga yra prieš jo pradžią."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Tuščia: renginys turi tik pradžią."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Pasibaigė"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Renginys"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Šio mėnesio renginiai"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "Dalyvauja {0}:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Dalyvausiu"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Vieta (neprivaloma)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Adresas arba nuoroda (pvz., internetinis susitikimas)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Įveskite renginio pradžią."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Kitas mėnuo"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Šį mėnesį renginių nėra."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Kol kas niekas nedalyvauja."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Niekas nedalyvavo."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Nedalyvausiu"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Ankstesnis mėnuo"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Suplanuota tema gauna renginį po paskelbimo: tada redaguokite pirmąjį pranešimą."
+          },
+          {
+            "@tag": "START",
+            "#text": "Pradžia"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalendorius"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Šiandien"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "Dalyvavo {0}:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Atidarykite forumą, kuriam priklauso tema, ir spustelėkite <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jei mygtuko nematote, šiame forume jums neleidžiama kurti temų (arba nesate prisijungę).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – temos pavadinimas, jis privalomas. Kol rašote, forumas rodo <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, galbūt į jūsų klausimą jau atsakyta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – neprivalomas trumpas aprašymas.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – neprivalomi raktažodžiai, pagal žymas kiti nariai gali rasti temas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – tik nariams, turintiems šią teisę, žr. <a href=\"[[help:anounce]]\">Skelbimai ir prisegtos temos</a>.</li>\r\n<li>Pati žinutė, redaktoriuje.</li>\r\n</ul>\r\n<p>Skiltyje <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> galite pridėti apklausą (<strong>[[POLLEDIT.POLLADD]]</strong>, žr. <a href=\"[[help:polls]]\">Apklausos</a>) ir stebėti temą (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Spustelėkite <strong>[[POSTMESSAGE.PREVIEW]]</strong>, kad patikrintumėte savo pranešimą, ir <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, kad jį paskelbtumėte.</p>\r\n<h3 class=\"h6 mt-3\">Redaktorius</h3>\r\n<p>Priklausomai nuo forumo, redaktorius rašant rodo formatavimą arba BB kodus (trumpas žymas, pvz., <code>[b]paryškinta[/b]</code>). Įrankių juostos mygtukai formatuoja tekstą: pažymėkite tekstą ir spustelėkite mygtuką, pvz., paryškintam tekstui, nuorodai, citatai ar sąrašui. Visi BB kodai ir jų rezultatas pateikti skyriuje <a href=\"[[help:bbcodes]]\">BB kodai</a>.</p>\r\n<ul>\r\n<li>Įveskite <code>@</code> ir vardą, kad paminėtumėte narį, žr. <a href=\"[[help:mentions]]\">Paminėjimai ir žymos</a>.</li>\r\n<li>Failai ir paveikslėliai pridedami priedų mygtuku, žr. <a href=\"[[help:attachments]]\">Priedai ir paveikslėliai</a>.</li>\r\n<li>BB kodų redaktoriuje Ctrl+B, Ctrl+I ir Ctrl+U formatuoja pažymėtą tekstą, Ctrl+Enter išsiunčia pranešimą.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Naudinga žinoti</h3>\r\n<ul><li>Kol rašote temą ar atsakymą, jis išsaugomas kaip juodraštis (ne svečiams). Kai vėl atidarote puslapį, juodraštis atkuriamas; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> po redaktoriumi jį pašalina. <strong>[[TOOLBAR.MYDRAFTS]]</strong> jūsų vartotojo meniu rodo visus jūsų juodraščius.</li>\r\n<li>Svečiai (jei jiems leidžiama rašyti) įveda vardą lauke <strong>[[POSTMESSAGE.FROM]]</strong>, tai negali būti nario vardas.</li>\r\n<li>Siekiant išvengti šlamšto, tarp dviejų pranešimų turite palaukti kelias sekundes, o pranešimas turi didžiausią ilgį.</li>\r\n<li>Kai kuriuose forumuose pranešimus pirmiausia patikrina moderatorius. Jūsų pranešimas parodomas, kai jis patvirtinamas.</li>\r\n</ul>"
+            "#text": "<p>Atidarykite forumą, kuriam priklauso tema, ir spustelėkite <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jei mygtuko nematote, šiame forume jums neleidžiama kurti temų (arba nesate prisijungę).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – temos pavadinimas, jis privalomas. Kol rašote, forumas rodo <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, galbūt į jūsų klausimą jau atsakyta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – neprivalomas trumpas aprašymas.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – neprivalomi raktažodžiai, pagal žymas kiti nariai gali rasti temas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – tik nariams, turintiems šią teisę, žr. <a href=\"[[help:anounce]]\">Skelbimai ir prisegtos temos</a>.</li>\r\n<li>Pati žinutė, redaktoriuje.</li>\r\n</ul>\r\n<p>Skiltyje <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> galite pridėti apklausą (<strong>[[POLLEDIT.POLLADD]]</strong>, žr. <a href=\"[[help:polls]]\">Apklausos</a>) ir stebėti temą (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Spustelėkite <strong>[[POSTMESSAGE.PREVIEW]]</strong>, kad patikrintumėte savo pranešimą, ir <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, kad jį paskelbtumėte.</p>\r\n<h3 class=\"h6 mt-3\">Redaktorius</h3>\r\n<p>Priklausomai nuo forumo, redaktorius rašant rodo formatavimą arba BB kodus (trumpas žymas, pvz., <code>[b]paryškinta[/b]</code>). Įrankių juostos mygtukai formatuoja tekstą: pažymėkite tekstą ir spustelėkite mygtuką, pvz., paryškintam tekstui, nuorodai, citatai ar sąrašui. Visi BB kodai ir jų rezultatas pateikti skyriuje <a href=\"[[help:bbcodes]]\">BB kodai</a>.</p>\r\n<ul>\r\n<li>Įveskite <code>@</code> ir vardą, kad paminėtumėte narį, žr. <a href=\"[[help:mentions]]\">Paminėjimai ir žymos</a>.</li>\r\n<li>Failai ir paveikslėliai pridedami priedų mygtuku, žr. <a href=\"[[help:attachments]]\">Priedai ir paveikslėliai</a>.</li>\r\n<li>BB kodų redaktoriuje Ctrl+B, Ctrl+I ir Ctrl+U formatuoja pažymėtą tekstą, Ctrl+Enter išsiunčia pranešimą.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Renginiai ir kalendorius</h3>\n<p>Su <strong>[[CALENDAR.ADD_EVENT]]</strong> parinktyse po redaktoriumi nauja tema gauna datą, pvz., susitikimą ar išleidimą: pradžią, neprivalomą pabaigą, <strong>[[CALENDAR.ALL_DAY]]</strong> ir vietą (adresą arba nuorodą). Renginys rodomas virš pranešimų jūsų laiko juostoje; nariai pažymi dalyvavimą su <strong>[[CALENDAR.IM_GOING]]</strong>, o <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> atsisiunčia jį jūsų kalendoriaus programai. <strong>[[TOOLBAR.CALENDAR]]</strong> antraštėje rodo visų forumų, kuriuos galite skaityti, renginius pagal mėnesius. Temos autorius ir moderatoriai pakeičia arba pašalina renginį redaguodami pirmąjį pranešimą.</p>\n<h3 class=\"h6 mt-3\">Naudinga žinoti</h3>\r\n<ul><li>Kol rašote temą ar atsakymą, jis išsaugomas kaip juodraštis (ne svečiams). Kai vėl atidarote puslapį, juodraštis atkuriamas; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> po redaktoriumi jį pašalina. <strong>[[TOOLBAR.MYDRAFTS]]</strong> jūsų vartotojo meniu rodo visus jūsų juodraščius.</li>\r\n<li>Svečiai (jei jiems leidžiama rašyti) įveda vardą lauke <strong>[[POSTMESSAGE.FROM]]</strong>, tai negali būti nario vardas.</li>\r\n<li>Siekiant išvengti šlamšto, tarp dviejų pranešimų turite palaukti kelias sekundes, o pranešimas turi didžiausią ilgį.</li>\r\n<li>Kai kuriuose forumuose pranešimus pirmiausia patikrina moderatorius. Jūsų pranešimas parodomas, kai jis patvirtinamas.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} laukiama)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Kalendorius"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Rodo temų renginius kalendoriuje."
           },
           {
             "@tag": "DISABLED_REGISTER",

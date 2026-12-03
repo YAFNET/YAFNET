@@ -879,6 +879,10 @@
             "#text": "Redigerar sina ignorerade användare och blockeringsalternativ"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Tittar på kalendern"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Ändrar lösenordet"
           },
@@ -6274,6 +6278,14 @@
             "#text": "Ange ett positivt eller negativt värde i minuter mellan -720 och 720, om serverns UTC-tidsvärde är felaktigt:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Visa kalender:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Vem som ser kalenderlänken i sidhuvudet och kalendern med ämnenas evenemang."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Visa aktiva diskussioner:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Wow"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Lägg till evenemang"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Ämnets datum (ett möte, en release, ...): det visas ovanför inläggen och i kalendern, medlemmar kan meddela att de kommer."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Lägg till i kalender"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Hela dagen (bara datumen)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "och {0} till"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Du står på listan över medlemmar som kommer."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Du står inte längre på listan över medlemmar som kommer."
+          },
+          {
+            "@tag": "END",
+            "#text": "Slut (valfritt)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Evenemangets slut är före dess start."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Tomt: evenemanget har bara en start."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Avslutat"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Evenemang"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Evenemang denna månad"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} kommer:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Jag kommer"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Plats (valfritt)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "En adress eller en länk (t.ex. ett onlinemöte)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Ange evenemangets start."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Nästa månad"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Det finns inga evenemang denna månad."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Ingen kommer ännu."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Ingen kom."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Jag kommer inte"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Föregående månad"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Ett schemalagt ämne får sitt evenemang när det har publicerats: redigera då det första inlägget."
+          },
+          {
+            "@tag": "START",
+            "#text": "Start"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Idag"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} kom:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Öppna det forum som ämnet hör hemma i och klicka på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Om du inte ser knappen får du inte starta ämnen i det här forumet (eller så är du inte inloggad).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - ämnets rubrik, den är obligatorisk. Medan du skriver visar forumet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, din fråga kanske redan har besvarats.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valfri kort beskrivning.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valfria nyckelord, andra medlemmar kan hitta ämnen via deras taggar.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - bara för medlemmar med den behörigheten, se <a href=\"[[help:anounce]]\">Tillkännagivanden och klistrade ämnen</a>.</li>\r\n<li>Själva meddelandet, i redigeraren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du lägga till en omröstning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Omröstningar</a>) och bevaka ämnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicka på <strong>[[POSTMESSAGE.PREVIEW]]</strong> för att kontrollera ditt inlägg och på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> för att publicera det.</p>\r\n<h3 class=\"h6 mt-3\">Redigeraren</h3>\r\n<p>Beroende på forumet visar redigeraren formateringen medan du skriver, eller BB-koderna (korta taggar som <code>[b]fet[/b]</code>). Knapparna i verktygsfältet formaterar texten: markera texten och klicka på knappen, t.ex. för fet text, en länk, ett citat eller en lista. Alla BB-koder och deras resultat listas i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> och ett namn för att nämna en medlem, se <a href=\"[[help:mentions]]\">Omnämnanden och taggar</a>.</li>\r\n<li>Filer och bilder läggs till med bifogningsknappen, se <a href=\"[[help:attachments]]\">Bilagor och bilder</a>.</li>\r\n<li>I BB-kodredigeraren formaterar Ctrl+B, Ctrl+I och Ctrl+U den markerade texten, och Ctrl+Enter skickar inlägget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bra att veta</h3>\r\n<ul><li>Medan du skriver ett ämne eller ett svar sparas det som utkast (inte för gäster). När du öppnar sidan igen återställs utkastet; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> under redigeraren tar bort det. <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din användarmeny visar alla dina utkast.</li>\r\n<li>Gäster (om de får skriva inlägg) anger ett namn i <strong>[[POSTMESSAGE.FROM]]</strong>, det får inte vara en medlems namn.</li>\r\n<li>För att förhindra spam måste du vänta några sekunder mellan två inlägg, och ett inlägg har en maximal längd.</li>\r\n<li>I vissa forum granskas inläggen först av en moderator. Ditt inlägg visas när det har godkänts.</li>\r\n</ul>"
+            "#text": "<p>Öppna det forum som ämnet hör hemma i och klicka på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Om du inte ser knappen får du inte starta ämnen i det här forumet (eller så är du inte inloggad).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - ämnets rubrik, den är obligatorisk. Medan du skriver visar forumet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, din fråga kanske redan har besvarats.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valfri kort beskrivning.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valfria nyckelord, andra medlemmar kan hitta ämnen via deras taggar.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - bara för medlemmar med den behörigheten, se <a href=\"[[help:anounce]]\">Tillkännagivanden och klistrade ämnen</a>.</li>\r\n<li>Själva meddelandet, i redigeraren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du lägga till en omröstning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Omröstningar</a>) och bevaka ämnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicka på <strong>[[POSTMESSAGE.PREVIEW]]</strong> för att kontrollera ditt inlägg och på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> för att publicera det.</p>\r\n<h3 class=\"h6 mt-3\">Redigeraren</h3>\r\n<p>Beroende på forumet visar redigeraren formateringen medan du skriver, eller BB-koderna (korta taggar som <code>[b]fet[/b]</code>). Knapparna i verktygsfältet formaterar texten: markera texten och klicka på knappen, t.ex. för fet text, en länk, ett citat eller en lista. Alla BB-koder och deras resultat listas i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> och ett namn för att nämna en medlem, se <a href=\"[[help:mentions]]\">Omnämnanden och taggar</a>.</li>\r\n<li>Filer och bilder läggs till med bifogningsknappen, se <a href=\"[[help:attachments]]\">Bilagor och bilder</a>.</li>\r\n<li>I BB-kodredigeraren formaterar Ctrl+B, Ctrl+I och Ctrl+U den markerade texten, och Ctrl+Enter skickar inlägget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Evenemang och kalendern</h3>\n<p>Med <strong>[[CALENDAR.ADD_EVENT]]</strong> i alternativen under redigeraren får ett nytt ämne ett datum, t.ex. ett möte eller en release: start, ett valfritt slut, <strong>[[CALENDAR.ALL_DAY]]</strong> och en plats (en adress eller en länk). Evenemanget visas ovanför inläggen i din tidszon; medlemmar meddelar att de kommer med <strong>[[CALENDAR.IM_GOING]]</strong>, och <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> laddar ner det till din kalenderapp. <strong>[[TOOLBAR.CALENDAR]]</strong> i sidhuvudet visar per månad evenemangen i alla forum du kan läsa. Den som startade ämnet och moderatorerna ändrar eller tar bort evenemanget när de redigerar det första inlägget.</p>\n<h3 class=\"h6 mt-3\">Bra att veta</h3>\r\n<ul><li>Medan du skriver ett ämne eller ett svar sparas det som utkast (inte för gäster). När du öppnar sidan igen återställs utkastet; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> under redigeraren tar bort det. <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din användarmeny visar alla dina utkast.</li>\r\n<li>Gäster (om de får skriva inlägg) anger ett namn i <strong>[[POSTMESSAGE.FROM]]</strong>, det får inte vara en medlems namn.</li>\r\n<li>För att förhindra spam måste du vänta några sekunder mellan två inlägg, och ett inlägg har en maximal längd.</li>\r\n<li>I vissa forum granskas inläggen först av en moderator. Ditt inlägg visas när det har godkänts.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} väntar)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Visar ämnenas evenemang i en kalender."
           },
           {
             "@tag": "DISABLED_REGISTER",

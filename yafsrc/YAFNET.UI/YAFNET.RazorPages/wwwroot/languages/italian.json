@@ -879,6 +879,10 @@
             "#text": "Modifica i propri utenti ignorati e le opzioni di blocco"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Visualizza il calendario"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Cambia la password"
           },
@@ -6274,6 +6278,14 @@
             "#text": "Inserire un valore positivo o negativo in minuti compreso tra -720 e 720, se il valore dell'ora UTC del server non è corretto:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Mostra calendario:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Chi vede il link Calendario nell'intestazione e il calendario con gli eventi delle discussioni."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Mostra le discussioni attive:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Wow"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Aggiungi evento"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "La data della discussione (un incontro, un rilascio, ...): è mostrata sopra i messaggi e nel calendario, i membri possono dire che partecipano."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Aggiungi al calendario"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Tutto il giorno (solo le date)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "e altri {0}"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Sei nella lista dei membri che partecipano."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Non sei più nella lista dei membri che partecipano."
+          },
+          {
+            "@tag": "END",
+            "#text": "Fine (facoltativa)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "La fine dell'evento è prima del suo inizio."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Vuoto: l'evento ha solo un inizio."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Terminato"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Evento"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Eventi di questo mese"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} partecipano:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Partecipo"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Luogo (facoltativo)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Un indirizzo o un link (ad es. un incontro online)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Inserisci l'inizio dell'evento."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Mese successivo"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Non ci sono eventi in questo mese."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Ancora nessuno partecipa."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Nessuno ha partecipato."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Non partecipo"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Mese precedente"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Una discussione programmata riceve il suo evento dopo la pubblicazione: modifica allora il primo messaggio."
+          },
+          {
+            "@tag": "START",
+            "#text": "Inizio"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Calendario"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Oggi"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} hanno partecipato:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Apri il forum a cui appartiene la discussione e clicca su <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se non vedi il pulsante, non hai il permesso di aprire discussioni in questo forum (oppure non hai effettuato l’accesso).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – il titolo della discussione, è obbligatorio. Mentre scrivi, il forum mostra le <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, forse la tua domanda ha già ricevuto una risposta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – una breve descrizione facoltativa.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – parole chiave facoltative, gli altri utenti possono trovare le discussioni tramite i loro tag.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – solo per gli utenti con questo permesso, vedi <a href=\"[[help:anounce]]\">Annunci e discussioni in evidenza</a>.</li>\r\n<li>Il messaggio vero e proprio, nell’editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puoi aggiungere un sondaggio (<strong>[[POLLEDIT.POLLADD]]</strong>, vedi <a href=\"[[help:polls]]\">Sondaggi</a>) e seguire la discussione (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clicca su <strong>[[POSTMESSAGE.PREVIEW]]</strong> per controllare il tuo messaggio e su <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> per pubblicarlo.</p>\r\n<h3 class=\"h6 mt-3\">L’editor</h3>\r\n<p>A seconda del forum, l’editor mostra la formattazione mentre scrivi, oppure i BB code (brevi tag come <code>[b]grassetto[/b]</code>). I pulsanti della barra degli strumenti formattano il testo: seleziona il testo e clicca sul pulsante, ad es. per il grassetto, un link, una citazione o un elenco. Tutti i BB code e il loro risultato sono elencati in <a href=\"[[help:bbcodes]]\">BB code</a>.</p>\r\n<ul>\r\n<li>Digita <code>@</code> e un nome per menzionare un utente, vedi <a href=\"[[help:mentions]]\">Menzioni e tag</a>.</li>\r\n<li>File e immagini si aggiungono con il pulsante degli allegati, vedi <a href=\"[[help:attachments]]\">Allegati e immagini</a>.</li>\r\n<li>Nell’editor BB code, Ctrl+B, Ctrl+I e Ctrl+U formattano il testo selezionato, Ctrl+Invio invia il messaggio.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Buono a sapersi</h3>\r\n<ul><li>Mentre scrivi una discussione o una risposta, viene salvata come bozza (non per gli ospiti). Quando riapri la pagina, la bozza viene ripristinata; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> sotto l’editor la rimuove. <strong>[[TOOLBAR.MYDRAFTS]]</strong> nel tuo menu utente elenca tutte le tue bozze.</li>\r\n<li>Gli ospiti (se possono scrivere) inseriscono un nome in <strong>[[POSTMESSAGE.FROM]]</strong>, che non deve essere il nome di un utente registrato.</li>\r\n<li>Per evitare lo spam, devi attendere alcuni secondi tra due messaggi, e un messaggio ha una lunghezza massima.</li>\r\n<li>In alcuni forum i messaggi vengono prima controllati da un moderatore. Il tuo messaggio viene mostrato dopo essere stato approvato.</li>\r\n</ul>"
+            "#text": "<p>Apri il forum a cui appartiene la discussione e clicca su <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se non vedi il pulsante, non hai il permesso di aprire discussioni in questo forum (oppure non hai effettuato l’accesso).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – il titolo della discussione, è obbligatorio. Mentre scrivi, il forum mostra le <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, forse la tua domanda ha già ricevuto una risposta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – una breve descrizione facoltativa.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – parole chiave facoltative, gli altri utenti possono trovare le discussioni tramite i loro tag.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – solo per gli utenti con questo permesso, vedi <a href=\"[[help:anounce]]\">Annunci e discussioni in evidenza</a>.</li>\r\n<li>Il messaggio vero e proprio, nell’editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puoi aggiungere un sondaggio (<strong>[[POLLEDIT.POLLADD]]</strong>, vedi <a href=\"[[help:polls]]\">Sondaggi</a>) e seguire la discussione (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clicca su <strong>[[POSTMESSAGE.PREVIEW]]</strong> per controllare il tuo messaggio e su <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> per pubblicarlo.</p>\r\n<h3 class=\"h6 mt-3\">L’editor</h3>\r\n<p>A seconda del forum, l’editor mostra la formattazione mentre scrivi, oppure i BB code (brevi tag come <code>[b]grassetto[/b]</code>). I pulsanti della barra degli strumenti formattano il testo: seleziona il testo e clicca sul pulsante, ad es. per il grassetto, un link, una citazione o un elenco. Tutti i BB code e il loro risultato sono elencati in <a href=\"[[help:bbcodes]]\">BB code</a>.</p>\r\n<ul>\r\n<li>Digita <code>@</code> e un nome per menzionare un utente, vedi <a href=\"[[help:mentions]]\">Menzioni e tag</a>.</li>\r\n<li>File e immagini si aggiungono con il pulsante degli allegati, vedi <a href=\"[[help:attachments]]\">Allegati e immagini</a>.</li>\r\n<li>Nell’editor BB code, Ctrl+B, Ctrl+I e Ctrl+U formattano il testo selezionato, Ctrl+Invio invia il messaggio.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Eventi e calendario</h3>\n<p>Con <strong>[[CALENDAR.ADD_EVENT]]</strong> nelle opzioni sotto l’editor una nuova discussione riceve una data, ad es. un incontro o un rilascio: l’inizio, una fine facoltativa, <strong>[[CALENDAR.ALL_DAY]]</strong> e un luogo (un indirizzo o un link). L’evento è mostrato sopra i messaggi nel tuo fuso orario; i membri indicano che partecipano con <strong>[[CALENDAR.IM_GOING]]</strong>, e <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> lo scarica per la tua app di calendario. <strong>[[TOOLBAR.CALENDAR]]</strong> nell’intestazione mostra per mese gli eventi di tutti i forum che puoi leggere. L’autore della discussione e i moderatori modificano o rimuovono l’evento quando modificano il primo messaggio.</p>\n<h3 class=\"h6 mt-3\">Buono a sapersi</h3>\r\n<ul><li>Mentre scrivi una discussione o una risposta, viene salvata come bozza (non per gli ospiti). Quando riapri la pagina, la bozza viene ripristinata; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> sotto l’editor la rimuove. <strong>[[TOOLBAR.MYDRAFTS]]</strong> nel tuo menu utente elenca tutte le tue bozze.</li>\r\n<li>Gli ospiti (se possono scrivere) inseriscono un nome in <strong>[[POSTMESSAGE.FROM]]</strong>, che non deve essere il nome di un utente registrato.</li>\r\n<li>Per evitare lo spam, devi attendere alcuni secondi tra due messaggi, e un messaggio ha una lunghezza massima.</li>\r\n<li>In alcuni forum i messaggi vengono prima controllati da un moderatore. Il tuo messaggio viene mostrato dopo essere stato approvato.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} in attesa)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Calendario"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Mostra gli eventi delle discussioni in un calendario."
           },
           {
             "@tag": "DISABLED_REGISTER",

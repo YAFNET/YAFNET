@@ -879,6 +879,10 @@
             "#text": "Redigeerib oma ignoreeritud kasutajate ja blokeerimise valikut"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Vaatab kalendrit"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Muudab parooli"
           },
@@ -6274,6 +6278,14 @@
             "#text": "Kui serveri UTC-aeg on vale, sisestage positiivne või negatiivne väärtus minutites vahemikus -720 kuni 720: "
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Näita kalendrit:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Kes näevad päises kalendri linki ja teemade sündmustega kalendrit."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Näita aktiivseid arutelusid:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Vau"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Lisa sündmus"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Teema kuupäev (kohtumine, väljalase, ...): seda näidatakse postituste kohal ja kalendris, liikmed saavad teatada, et tulevad."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Lisa kalendrisse"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Terve päev (ainult kuupäevad)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "ja veel {0}"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Oled tulijate nimekirjas."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Sa ei ole enam tulijate nimekirjas."
+          },
+          {
+            "@tag": "END",
+            "#text": "Lõpp (valikuline)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Sündmuse lõpp on enne selle algust."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Tühi: sündmusel on ainult algus."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Lõppenud"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Sündmus"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Selle kuu sündmused"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} tuleb:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Ma tulen"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Koht (valikuline)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Aadress või link (nt veebikohtumine)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Palun sisesta sündmuse algus."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Järgmine kuu"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Sel kuul pole sündmusi."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Keegi ei tule veel."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Keegi ei tulnud."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Ma ei tule"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Eelmine kuu"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Ajastatud teema saab oma sündmuse pärast avaldamist: muuda siis esimest postitust."
+          },
+          {
+            "@tag": "START",
+            "#text": "Algus"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Täna"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} tuli:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Avage foorum, kuhu teema kuulub, ja klõpsake <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Kui te nuppu ei näe, pole teil lubatud selles foorumis teemasid alustada (või te pole sisse logitud).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – teema pealkiri, see on kohustuslik. Kirjutamise ajal näitab foorum valikut <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, võib-olla on teie küsimusele juba vastatud.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – valikuline lühikirjeldus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – valikulised märksõnad, teised liikmed leiavad teemasid nende siltide järgi.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – ainult selle õigusega liikmetele, vt <a href=\"[[help:anounce]]\">Teadaanded ja kleebitud teemad</a>.</li>\r\n<li>Sõnum ise, redaktoris.</li>\r\n</ul>\r\n<p>Jaotises <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> saate lisada küsitluse (<strong>[[POLLEDIT.POLLADD]]</strong>, vt <a href=\"[[help:polls]]\">Küsitlused</a>) ja teemat jälgida (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klõpsake <strong>[[POSTMESSAGE.PREVIEW]]</strong>, et oma postitust kontrollida, ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, et see avaldada.</p>\r\n<h3 class=\"h6 mt-3\">Redaktor</h3>\r\n<p>Olenevalt foorumist näitab redaktor kirjutamise ajal vormingut või BB-koode (lühikesed märgendid nagu <code>[b]paks[/b]</code>). Tööriistariba nupud vormindavad teksti: valige tekst ja klõpsake nupul, nt paksu kirja, lingi, tsitaadi või loendi jaoks. Kõik BB-koodid ja nende tulemus on loetletud jaotises <a href=\"[[help:bbcodes]]\">BB-koodid</a>.</p>\r\n<ul>\r\n<li>Liikme mainimiseks sisestage <code>@</code> ja nimi, vt <a href=\"[[help:mentions]]\">Mainimised ja sildid</a>.</li>\r\n<li>Faile ja pilte lisatakse manuste nupuga, vt <a href=\"[[help:attachments]]\">Manused ja pildid</a>.</li>\r\n<li>BB-koodi redaktoris vormindavad Ctrl+B, Ctrl+I ja Ctrl+U valitud teksti, Ctrl+Enter saadab postituse.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hea teada</h3>\r\n<ul><li>Teema või vastuse kirjutamise ajal salvestatakse see mustandina (mitte külalistele). Kui avad lehe uuesti, taastatakse mustand; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> redaktori all eemaldab selle. <strong>[[TOOLBAR.MYDRAFTS]]</strong> sinu kasutajamenüüs näitab kõiki sinu mustandeid.</li>\r\n<li>Külalised (kui neil on lubatud postitada) sisestavad nime väljale <strong>[[POSTMESSAGE.FROM]]</strong>, see ei tohi olla mõne liikme nimi.</li>\r\n<li>Rämpsposti vältimiseks peate kahe postituse vahel paar sekundit ootama ja postitusel on maksimaalne pikkus.</li>\r\n<li>Mõnes foorumis kontrollib postitusi esmalt moderaator. Teie postitust näidatakse pärast selle kinnitamist.</li>\r\n</ul>"
+            "#text": "<p>Avage foorum, kuhu teema kuulub, ja klõpsake <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Kui te nuppu ei näe, pole teil lubatud selles foorumis teemasid alustada (või te pole sisse logitud).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – teema pealkiri, see on kohustuslik. Kirjutamise ajal näitab foorum valikut <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, võib-olla on teie küsimusele juba vastatud.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – valikuline lühikirjeldus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – valikulised märksõnad, teised liikmed leiavad teemasid nende siltide järgi.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – ainult selle õigusega liikmetele, vt <a href=\"[[help:anounce]]\">Teadaanded ja kleebitud teemad</a>.</li>\r\n<li>Sõnum ise, redaktoris.</li>\r\n</ul>\r\n<p>Jaotises <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> saate lisada küsitluse (<strong>[[POLLEDIT.POLLADD]]</strong>, vt <a href=\"[[help:polls]]\">Küsitlused</a>) ja teemat jälgida (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klõpsake <strong>[[POSTMESSAGE.PREVIEW]]</strong>, et oma postitust kontrollida, ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, et see avaldada.</p>\r\n<h3 class=\"h6 mt-3\">Redaktor</h3>\r\n<p>Olenevalt foorumist näitab redaktor kirjutamise ajal vormingut või BB-koode (lühikesed märgendid nagu <code>[b]paks[/b]</code>). Tööriistariba nupud vormindavad teksti: valige tekst ja klõpsake nupul, nt paksu kirja, lingi, tsitaadi või loendi jaoks. Kõik BB-koodid ja nende tulemus on loetletud jaotises <a href=\"[[help:bbcodes]]\">BB-koodid</a>.</p>\r\n<ul>\r\n<li>Liikme mainimiseks sisestage <code>@</code> ja nimi, vt <a href=\"[[help:mentions]]\">Mainimised ja sildid</a>.</li>\r\n<li>Faile ja pilte lisatakse manuste nupuga, vt <a href=\"[[help:attachments]]\">Manused ja pildid</a>.</li>\r\n<li>BB-koodi redaktoris vormindavad Ctrl+B, Ctrl+I ja Ctrl+U valitud teksti, Ctrl+Enter saadab postituse.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Sündmused ja kalender</h3>\n<p>Valikuga <strong>[[CALENDAR.ADD_EVENT]]</strong> redaktori all olevates valikutes saab uus teema kuupäeva, nt kohtumise või väljalaske: alguse, valikulise lõpu, <strong>[[CALENDAR.ALL_DAY]]</strong> ja koha (aadressi või lingi). Sündmust näidatakse postituste kohal sinu ajavööndis; liikmed teatavad tulekust nupuga <strong>[[CALENDAR.IM_GOING]]</strong> ja <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> laadib selle sinu kalendrirakendusse. <strong>[[TOOLBAR.CALENDAR]]</strong> päises näitab kuude kaupa kõigi foorumite sündmusi, mida saad lugeda. Teema alustaja ja moderaatorid muudavad või eemaldavad sündmuse esimest postitust muutes.</p>\n<h3 class=\"h6 mt-3\">Hea teada</h3>\r\n<ul><li>Teema või vastuse kirjutamise ajal salvestatakse see mustandina (mitte külalistele). Kui avad lehe uuesti, taastatakse mustand; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> redaktori all eemaldab selle. <strong>[[TOOLBAR.MYDRAFTS]]</strong> sinu kasutajamenüüs näitab kõiki sinu mustandeid.</li>\r\n<li>Külalised (kui neil on lubatud postitada) sisestavad nime väljale <strong>[[POSTMESSAGE.FROM]]</strong>, see ei tohi olla mõne liikme nimi.</li>\r\n<li>Rämpsposti vältimiseks peate kahe postituse vahel paar sekundit ootama ja postitusel on maksimaalne pikkus.</li>\r\n<li>Mõnes foorumis kontrollib postitusi esmalt moderaator. Teie postitust näidatakse pärast selle kinnitamist.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} ootel)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Näitab teemade sündmusi kalendris."
           },
           {
             "@tag": "DISABLED_REGISTER",

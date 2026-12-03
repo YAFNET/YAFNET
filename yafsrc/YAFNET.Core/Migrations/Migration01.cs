@@ -89,6 +89,8 @@ public class Migration01 : MigrationBase
         this.Db.CreateTable<Bookmark>();
         this.Db.CreateTable<UserWarning>();
         this.Db.CreateTable<ScheduledTopic>();
+        this.Db.CreateTable<TopicEvent>();
+        this.Db.CreateTable<EventAttendee>();
         this.Db.CreateTable<IgnoreUser>();
         this.Db.CreateTable<TopicReadTracking>();
         this.Db.CreateTable<ForumReadTracking>();

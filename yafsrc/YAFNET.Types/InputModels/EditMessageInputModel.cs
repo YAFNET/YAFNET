@@ -101,6 +101,11 @@ public class EditMessageInputModel
     public DateTime? PriorityEnd { get; set; }
 
     /// <summary>
+    /// Gets or sets the event of the topic (first post only).
+    /// </summary>
+    public TopicEventInputModel Event { get; set; } = new();
+
+    /// <summary>
     /// Gets or sets a value indicating whether this <see cref="EditMessageInputModel"/> is persistent.
     /// </summary>
     /// <value><c>true</c> if persistent; otherwise, <c>false</c>.</value>

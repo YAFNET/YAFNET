@@ -161,6 +161,11 @@ public class HostSettingsModel : AdminPage
     public List<SelectListItem> ShowTeamToList { get; set; }
 
     /// <summary>
+    /// Gets or sets the list of who can see the calendar.
+    /// </summary>
+    public List<SelectListItem> ShowCalendarToList { get; set; }
+
+    /// <summary>
     /// Gets or sets the show share topic to list.
     /// </summary>
     /// <value>The show share topic to list.</value>
@@ -442,6 +447,7 @@ public class HostSettingsModel : AdminPage
         this.SearchPermissionsList = dropDownLists;
         this.ShowHelpToList = dropDownLists;
         this.ShowTeamToList = dropDownLists;
+        this.ShowCalendarToList = dropDownLists;
         this.ShowShareTopicToList = dropDownLists;
 
         this.SpamServiceTypeList = [

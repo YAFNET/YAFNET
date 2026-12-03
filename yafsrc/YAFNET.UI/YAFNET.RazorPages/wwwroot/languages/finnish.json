@@ -879,6 +879,10 @@
             "#text": "Muokkaa sivuutettuja käyttäjiä ja estoasetuksia"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Katselee kalenteria"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Muuttaa salasanaa"
           },
@@ -6274,6 +6278,14 @@
             "#text": "Anna positiivinen tai negatiivinen arvo minuutteina -720 ja 720 välillä, jos palvelimen UTC-aika on virheellinen:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Näytä kalenteri:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Ketkä näkevät kalenterilinkin ylätunnisteessa ja kalenterin aiheiden tapahtumineen."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Näytä aktiiviset keskustelut:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Vau"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Lisää tapahtuma"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Aiheen päivämäärä (tapaaminen, julkaisu, ...): se näytetään viestien yläpuolella ja kalenterissa, jäsenet voivat ilmoittaa osallistuvansa."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Lisää kalenteriin"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Koko päivä (vain päivämäärät)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "ja {0} muuta"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Olet osallistujien listalla."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Et ole enää osallistujien listalla."
+          },
+          {
+            "@tag": "END",
+            "#text": "Loppu (valinnainen)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Tapahtuman loppu on ennen sen alkua."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Tyhjä: tapahtumalla on vain alku."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Päättynyt"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Tapahtuma"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Tämän kuun tapahtumat"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} osallistuu:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Osallistun"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Paikka (valinnainen)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Osoite tai linkki (esim. verkkotapaaminen)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Anna tapahtuman alku."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Seuraava kuukausi"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Tässä kuussa ei ole tapahtumia."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Kukaan ei ole vielä osallistumassa."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Kukaan ei osallistunut."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "En osallistu"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Edellinen kuukausi"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Ajastettu aihe saa tapahtumansa julkaisun jälkeen: muokkaa silloin ensimmäistä viestiä."
+          },
+          {
+            "@tag": "START",
+            "#text": "Alku"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalenteri"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Tänään"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} osallistui:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Avaa alue, johon aihe kuuluu, ja napsauta <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jos et näe painiketta, sinulla ei ole oikeutta aloittaa aiheita tällä alueella (tai et ole kirjautunut sisään).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - aiheen otsikko, se on pakollinen. Kirjoittaessasi foorumi näyttää kohdan <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, ehkä kysymykseesi on jo vastattu.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - vapaaehtoinen lyhyt kuvaus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - vapaaehtoiset avainsanat, joiden avulla muut jäsenet löytävät aiheita.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - vain jäsenille, joilla on tämä oikeus, katso <a href=\"[[help:anounce]]\">Tiedotteet ja kiinnitetyt aiheet</a>.</li>\r\n<li>Itse viesti editorissa.</li>\r\n</ul>\r\n<p>Kohdassa <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> voit lisätä kyselyn (<strong>[[POLLEDIT.POLLADD]]</strong>, katso <a href=\"[[help:polls]]\">Kyselyt</a>) ja ryhtyä seuraamaan aihetta (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Napsauta <strong>[[POSTMESSAGE.PREVIEW]]</strong> tarkistaaksesi viestisi ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> julkaistaksesi sen.</p>\r\n<h3 class=\"h6 mt-3\">Editori</h3>\r\n<p>Foorumista riippuen editori näyttää muotoilut jo kirjoittaessasi tai BB-koodit (lyhyet tunnisteet, kuten <code>[b]lihavoitu[/b]</code>). Työkalupalkin painikkeet muotoilevat tekstin: valitse teksti ja napsauta painiketta, esim. lihavointia, linkkiä, lainausta tai luetteloa varten. Kaikki BB-koodit ja niiden tulos on lueteltu ohjeessa <a href=\"[[help:bbcodes]]\">BB-koodit</a>.</p>\r\n<ul>\r\n<li>Kirjoita <code>@</code> ja nimi mainitaksesi jäsenen, katso <a href=\"[[help:mentions]]\">Maininnat ja tunnisteet</a>.</li>\r\n<li>Tiedostot ja kuvat lisätään liitepainikkeella, katso <a href=\"[[help:attachments]]\">Liitteet ja kuvat</a>.</li>\r\n<li>BB-koodieditorissa Ctrl+B, Ctrl+I ja Ctrl+U muotoilevat valitun tekstin, Ctrl+Enter lähettää viestin.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hyvä tietää</h3>\r\n<ul><li>Kun kirjoitat aihetta tai vastausta, se tallennetaan luonnokseksi (ei vieraille). Kun avaat sivun uudelleen, luonnos palautetaan; editorin alla oleva <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> poistaa sen. Käyttäjävalikon <strong>[[TOOLBAR.MYDRAFTS]]</strong> näyttää kaikki luonnoksesi.</li>\r\n<li>Vieraat (jos he saavat kirjoittaa) antavat nimen kenttään <strong>[[POSTMESSAGE.FROM]]</strong>, eikä se saa olla jonkin jäsenen nimi.</li>\r\n<li>Roskapostin estämiseksi kahden viestin välillä on odotettava muutama sekunti, ja viestillä on enimmäispituus.</li>\r\n<li>Joillakin alueilla moderaattori tarkistaa viestit ensin. Viestisi näytetään, kun se on hyväksytty.</li>\r\n</ul>"
+            "#text": "<p>Avaa alue, johon aihe kuuluu, ja napsauta <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jos et näe painiketta, sinulla ei ole oikeutta aloittaa aiheita tällä alueella (tai et ole kirjautunut sisään).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - aiheen otsikko, se on pakollinen. Kirjoittaessasi foorumi näyttää kohdan <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, ehkä kysymykseesi on jo vastattu.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - vapaaehtoinen lyhyt kuvaus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - vapaaehtoiset avainsanat, joiden avulla muut jäsenet löytävät aiheita.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - vain jäsenille, joilla on tämä oikeus, katso <a href=\"[[help:anounce]]\">Tiedotteet ja kiinnitetyt aiheet</a>.</li>\r\n<li>Itse viesti editorissa.</li>\r\n</ul>\r\n<p>Kohdassa <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> voit lisätä kyselyn (<strong>[[POLLEDIT.POLLADD]]</strong>, katso <a href=\"[[help:polls]]\">Kyselyt</a>) ja ryhtyä seuraamaan aihetta (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Napsauta <strong>[[POSTMESSAGE.PREVIEW]]</strong> tarkistaaksesi viestisi ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> julkaistaksesi sen.</p>\r\n<h3 class=\"h6 mt-3\">Editori</h3>\r\n<p>Foorumista riippuen editori näyttää muotoilut jo kirjoittaessasi tai BB-koodit (lyhyet tunnisteet, kuten <code>[b]lihavoitu[/b]</code>). Työkalupalkin painikkeet muotoilevat tekstin: valitse teksti ja napsauta painiketta, esim. lihavointia, linkkiä, lainausta tai luetteloa varten. Kaikki BB-koodit ja niiden tulos on lueteltu ohjeessa <a href=\"[[help:bbcodes]]\">BB-koodit</a>.</p>\r\n<ul>\r\n<li>Kirjoita <code>@</code> ja nimi mainitaksesi jäsenen, katso <a href=\"[[help:mentions]]\">Maininnat ja tunnisteet</a>.</li>\r\n<li>Tiedostot ja kuvat lisätään liitepainikkeella, katso <a href=\"[[help:attachments]]\">Liitteet ja kuvat</a>.</li>\r\n<li>BB-koodieditorissa Ctrl+B, Ctrl+I ja Ctrl+U muotoilevat valitun tekstin, Ctrl+Enter lähettää viestin.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tapahtumat ja kalenteri</h3>\n<p>Valinnalla <strong>[[CALENDAR.ADD_EVENT]]</strong> editorin alla olevissa asetuksissa uusi aihe saa päivämäärän, esim. tapaamisen tai julkaisun: alun, valinnaisen lopun, <strong>[[CALENDAR.ALL_DAY]]</strong> ja paikan (osoitteen tai linkin). Tapahtuma näytetään viestien yläpuolella omalla aikavyöhykkeelläsi; jäsenet ilmoittavat osallistumisestaan valinnalla <strong>[[CALENDAR.IM_GOING]]</strong>, ja <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> lataa sen kalenterisovellukseesi. Ylätunnisteen <strong>[[TOOLBAR.CALENDAR]]</strong> näyttää kuukausittain kaikkien lukemiesi alueiden tapahtumat. Aiheen aloittaja ja valvojat muuttavat tai poistavat tapahtuman muokatessaan ensimmäistä viestiä.</p>\n<h3 class=\"h6 mt-3\">Hyvä tietää</h3>\r\n<ul><li>Kun kirjoitat aihetta tai vastausta, se tallennetaan luonnokseksi (ei vieraille). Kun avaat sivun uudelleen, luonnos palautetaan; editorin alla oleva <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> poistaa sen. Käyttäjävalikon <strong>[[TOOLBAR.MYDRAFTS]]</strong> näyttää kaikki luonnoksesi.</li>\r\n<li>Vieraat (jos he saavat kirjoittaa) antavat nimen kenttään <strong>[[POSTMESSAGE.FROM]]</strong>, eikä se saa olla jonkin jäsenen nimi.</li>\r\n<li>Roskapostin estämiseksi kahden viestin välillä on odotettava muutama sekunti, ja viestillä on enimmäispituus.</li>\r\n<li>Joillakin alueilla moderaattori tarkistaa viestit ensin. Viestisi näytetään, kun se on hyväksytty.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} odottaa)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Kalenteri"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Näyttää aiheiden tapahtumat kalenterissa."
           },
           {
             "@tag": "DISABLED_REGISTER",

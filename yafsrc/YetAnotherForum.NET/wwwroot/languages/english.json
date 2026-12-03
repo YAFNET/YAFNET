@@ -879,6 +879,10 @@
                     "#text": "Edits his ignored users and block options"
                 },
                 {
+                    "@tag": "CALENDAR",
+                    "#text": "Views the calendar"
+                },
+                {
                     "@tag": "CHANGE_PASSWORD",
                     "#text": "Changes password"
                 },
@@ -6258,6 +6262,14 @@
                     "#text": "Enter a positive or a negative value in minutes between -720 and 720, if the server UTC time value is incorrect: "
                 },
                 {
+                    "@tag": "SHOWCALENDAR",
+                    "#text": "Show Calendar:"
+                },
+                {
+                    "@tag": "SHOWCALENDAR_HELP",
+                    "#text": "Who sees the Calendar link in the header and the calendar with the events of the topics."
+                },
+                {
                     "@tag": "SHOW_ACTIVE_DISCUSSION",
                     "#text": "Show Active Discussions:"
                 },
@@ -9109,6 +9121,127 @@
                 {
                     "@tag": "BUTTON_UNLOCKTOPIC_TT",
                     "#text": "Unlock this topic"
+                }
+            ]
+        },
+        {
+            "@name": "CALENDAR",
+            "Resource": [
+                {
+                    "@tag": "ADD_EVENT",
+                    "#text": "Add an event"
+                },
+                {
+                    "@tag": "ADD_EVENT_HELP",
+                    "#text": "The date of the topic (a meeting, a release, ...): it is shown above the posts and in the calendar, members can say they are going."
+                },
+                {
+                    "@tag": "ADD_TO_CALENDAR",
+                    "#text": "Add to calendar"
+                },
+                {
+                    "@tag": "ALL_DAY",
+                    "#text": "All day (only the dates)"
+                },
+                {
+                    "@tag": "AND_MORE",
+                    "#text": "and {0} more"
+                },
+                {
+                    "@tag": "ATTENDING_ADDED",
+                    "#text": "You are on the list of the members who are going."
+                },
+                {
+                    "@tag": "ATTENDING_REMOVED",
+                    "#text": "You are no longer on the list of the members who are going."
+                },
+                {
+                    "@tag": "END",
+                    "#text": "End (optional)"
+                },
+                {
+                    "@tag": "END_BEFORE_START",
+                    "#text": "The end of the event is before its start."
+                },
+                {
+                    "@tag": "END_HELP",
+                    "#text": "Empty: the event has only a start."
+                },
+                {
+                    "@tag": "ENDED",
+                    "#text": "Ended"
+                },
+                {
+                    "@tag": "EVENT",
+                    "#text": "Event"
+                },
+                {
+                    "@tag": "EVENTS_OF_MONTH",
+                    "#text": "Events this month"
+                },
+                {
+                    "@tag": "GOING",
+                    "#text": "{0} going:"
+                },
+                {
+                    "@tag": "IM_GOING",
+                    "#text": "I'm going"
+                },
+                {
+                    "@tag": "LOCATION",
+                    "#text": "Location (optional)"
+                },
+                {
+                    "@tag": "LOCATION_HELP",
+                    "#text": "An address or a link (e.g. an online meeting)."
+                },
+                {
+                    "@tag": "NEED_START",
+                    "#text": "Please enter the start of the event."
+                },
+                {
+                    "@tag": "NEXT_MONTH",
+                    "#text": "Next month"
+                },
+                {
+                    "@tag": "NO_EVENTS",
+                    "#text": "There are no events in this month."
+                },
+                {
+                    "@tag": "NOBODY_GOING",
+                    "#text": "Nobody is going yet."
+                },
+                {
+                    "@tag": "NOBODY_WENT",
+                    "#text": "Nobody went."
+                },
+                {
+                    "@tag": "NOT_GOING",
+                    "#text": "I'm not going"
+                },
+                {
+                    "@tag": "PREVIOUS_MONTH",
+                    "#text": "Previous month"
+                },
+                {
+                    "@tag": "SCHEDULED_EVENT",
+                    "#text": "A scheduled topic gets its event after it is published: edit the first post then."
+                },
+                {
+                    "@tag": "START",
+                    "#text": "Start"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Calendar"
+                },
+                {
+                    "@tag": "TODAY",
+                    "#text": "Today"
+                },
+                {
+                    "@tag": "WENT",
+                    "#text": "{0} went:"
                 }
             ]
         },
@@ -12539,7 +12672,7 @@
                 },
                 {
                     "@tag": "POSTINGCONTENT",
-                    "#text": "<p>Open the forum the topic belongs to and click <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. If you do not see the button, you are not allowed to start topics in this forum (or you are not logged in).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - the title of the topic, it is required. While you type, the forum shows <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, maybe your question was already answered.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - an optional short description.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optional keywords, other members can find topics by their tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - only for members with this right, see <a href=\"[[help:anounce]]\">Announcements and Sticky Topics</a>.</li>\r\n<li>The message itself, in the editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> you can add a poll (<strong>[[POLLEDIT.POLLADD]]</strong>, see <a href=\"[[help:polls]]\">Polls</a>) and watch the topic (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Click <strong>[[POSTMESSAGE.PREVIEW]]</strong> to check your post, and <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> to publish it.</p>\r\n<h3 class=\"h6 mt-3\">The editor</h3>\r\n<p>Depending on the forum, the editor shows the formatting while you type, or the BB codes (short tags like <code>[b]bold[/b]</code>). The buttons of the toolbar format the text: select the text and click the button, e.g. for bold text, a link, a quote or a list. All BB codes and their result are listed in <a href=\"[[help:bbcodes]]\">BB Codes</a>.</p>\r\n<ul>\r\n<li>Type <code>@</code> and a name to mention a member, see <a href=\"[[help:mentions]]\">Mentions and Tags</a>.</li>\r\n<li>Files and images are added with the attachment button, see <a href=\"[[help:attachments]]\">Attachments and Images</a>.</li>\r\n<li>In the BB code editor, Ctrl+B, Ctrl+I and Ctrl+U format the selected text, Ctrl+Enter sends the post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Good to know</h3>\r\n<ul><li>While you write a topic or a reply, it is saved as a draft (not for guests). When you open the page again, the draft is restored; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> below the editor removes it. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in your user menu lists all your drafts.</li>\r\n<li>Guests (if they are allowed to post) enter a name in <strong>[[POSTMESSAGE.FROM]]</strong>, it must not be the name of a member.</li>\r\n<li>To prevent spam, you have to wait a few seconds between two posts, and a post has a maximum length.</li>\r\n<li>In some forums, posts are checked by a moderator first. Your post is shown after it was approved.</li>\r\n</ul>"
+                    "#text": "<p>Open the forum the topic belongs to and click <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. If you do not see the button, you are not allowed to start topics in this forum (or you are not logged in).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - the title of the topic, it is required. While you type, the forum shows <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, maybe your question was already answered.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - an optional short description.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optional keywords, other members can find topics by their tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - only for members with this right, see <a href=\"[[help:anounce]]\">Announcements and Sticky Topics</a>.</li>\r\n<li>The message itself, in the editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> you can add a poll (<strong>[[POLLEDIT.POLLADD]]</strong>, see <a href=\"[[help:polls]]\">Polls</a>) and watch the topic (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Click <strong>[[POSTMESSAGE.PREVIEW]]</strong> to check your post, and <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> to publish it.</p>\r\n<h3 class=\"h6 mt-3\">The editor</h3>\r\n<p>Depending on the forum, the editor shows the formatting while you type, or the BB codes (short tags like <code>[b]bold[/b]</code>). The buttons of the toolbar format the text: select the text and click the button, e.g. for bold text, a link, a quote or a list. All BB codes and their result are listed in <a href=\"[[help:bbcodes]]\">BB Codes</a>.</p>\r\n<ul>\r\n<li>Type <code>@</code> and a name to mention a member, see <a href=\"[[help:mentions]]\">Mentions and Tags</a>.</li>\r\n<li>Files and images are added with the attachment button, see <a href=\"[[help:attachments]]\">Attachments and Images</a>.</li>\r\n<li>In the BB code editor, Ctrl+B, Ctrl+I and Ctrl+U format the selected text, Ctrl+Enter sends the post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Events and the calendar</h3>\n<p>With <strong>[[CALENDAR.ADD_EVENT]]</strong> in the options below the editor a new topic gets a date, e.g. a meeting or a release: the start, an optional end, <strong>[[CALENDAR.ALL_DAY]]</strong> and a location (an address or a link). The event is shown above the posts in your time zone; members say they come with <strong>[[CALENDAR.IM_GOING]]</strong>, and <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> downloads it for your calendar app. <strong>[[TOOLBAR.CALENDAR]]</strong> in the header shows the events of all forums you can read by month. The topic starter and the moderators change or remove the event when they edit the first post.</p>\n<h3 class=\"h6 mt-3\">Good to know</h3>\r\n<ul><li>While you write a topic or a reply, it is saved as a draft (not for guests). When you open the page again, the draft is restored; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> below the editor removes it. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in your user menu lists all your drafts.</li>\r\n<li>Guests (if they are allowed to post) enter a name in <strong>[[POSTMESSAGE.FROM]]</strong>, it must not be the name of a member.</li>\r\n<li>To prevent spam, you have to wait a few seconds between two posts, and a post has a maximum length.</li>\r\n<li>In some forums, posts are checked by a moderator first. Your post is shown after it was approved.</li>\r\n</ul>"
                 },
                 {
                     "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
                 {
                     "@tag": "BUDDYREQUEST",
                     "#text": "({0} pending)"
+                },
+                {
+                    "@tag": "CALENDAR",
+                    "#text": "Calendar"
+                },
+                {
+                    "@tag": "CALENDAR_TITLE",
+                    "#text": "Shows the events of the topics in a calendar."
                 },
                 {
                     "@tag": "DISABLED_REGISTER",

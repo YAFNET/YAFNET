@@ -879,6 +879,10 @@
             "#text": "Chỉnh sửa những người dùng bị Bỏ qua và tùy chọn chặn"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Đang xem lịch"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Thay đổi mật khẩu"
           },
@@ -6274,6 +6278,14 @@
             "#text": "Nhập giá trị dương hoặc âm tính bằng phút từ -720 đến 720, nếu giá trị thời gian UTC của máy chủ không chính xác:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Hiển thị lịch:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Ai thấy liên kết Lịch ở đầu trang và lịch với các sự kiện của chủ đề."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Hiển thị các cuộc thảo luận đang hoạt động:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Wow"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Thêm sự kiện"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Ngày của chủ đề (một cuộc họp, một bản phát hành, ...): hiển thị phía trên các bài viết và trong lịch, thành viên có thể cho biết họ sẽ tham gia."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Thêm vào lịch"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Cả ngày (chỉ ngày)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "và {0} người khác"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Bạn đã có trong danh sách thành viên tham gia."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Bạn không còn trong danh sách thành viên tham gia."
+          },
+          {
+            "@tag": "END",
+            "#text": "Kết thúc (tùy chọn)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Thời điểm kết thúc của sự kiện trước thời điểm bắt đầu."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Để trống: sự kiện chỉ có thời điểm bắt đầu."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Đã kết thúc"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Sự kiện"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Sự kiện trong tháng này"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} người tham gia:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Tôi sẽ tham gia"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Địa điểm (tùy chọn)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Một địa chỉ hoặc một liên kết (ví dụ cuộc họp trực tuyến)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Vui lòng nhập thời điểm bắt đầu của sự kiện."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Tháng sau"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Không có sự kiện nào trong tháng này."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Chưa có ai tham gia."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Không ai tham gia."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Tôi không tham gia"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Tháng trước"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Chủ đề hẹn giờ nhận sự kiện sau khi được đăng: khi đó hãy sửa bài viết đầu tiên."
+          },
+          {
+            "@tag": "START",
+            "#text": "Bắt đầu"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Lịch"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Hôm nay"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} người đã tham gia:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Mở diễn đàn mà chủ đề thuộc về và nhấp vào <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Nếu bạn không thấy nút này, bạn không được phép tạo chủ đề trong diễn đàn này (hoặc bạn chưa đăng nhập).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tiêu đề của chủ đề, bắt buộc phải có. Trong khi bạn gõ, diễn đàn hiển thị <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, có thể câu hỏi của bạn đã được trả lời.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - một mô tả ngắn không bắt buộc.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - từ khóa không bắt buộc, các thành viên khác có thể tìm chủ đề theo thẻ.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - chỉ dành cho thành viên có quyền này, xem <a href=\"[[help:anounce]]\">Chủ đề thông báo và chủ đề ghim</a>.</li>\r\n<li>Nội dung bài viết, trong trình soạn thảo.</li>\r\n</ul>\r\n<p>Trong <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, bạn có thể thêm một cuộc bình chọn (<strong>[[POLLEDIT.POLLADD]]</strong>, xem <a href=\"[[help:polls]]\">Bình chọn</a>) và theo dõi chủ đề (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Nhấp vào <strong>[[POSTMESSAGE.PREVIEW]]</strong> để kiểm tra bài viết, và <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> để đăng bài.</p>\r\n<h3 class=\"h6 mt-3\">Trình soạn thảo</h3>\r\n<p>Tùy theo diễn đàn, trình soạn thảo hiển thị định dạng trong khi bạn gõ, hoặc hiển thị mã BB (các thẻ ngắn như <code>[b]đậm[/b]</code>). Các nút trên thanh công cụ dùng để định dạng văn bản: chọn văn bản và nhấp vào nút, ví dụ để in đậm, chèn liên kết, trích dẫn hoặc danh sách. Tất cả mã BB và kết quả của chúng được liệt kê trong <a href=\"[[help:bbcodes]]\">Mã BB</a>.</p>\r\n<ul>\r\n<li>Gõ <code>@</code> và một tên để nhắc đến một thành viên, xem <a href=\"[[help:mentions]]\">Nhắc đến và thẻ</a>.</li>\r\n<li>Tệp và hình ảnh được thêm bằng nút đính kèm, xem <a href=\"[[help:attachments]]\">Tệp đính kèm và hình ảnh</a>.</li>\r\n<li>Trong trình soạn thảo mã BB, Ctrl+B, Ctrl+I và Ctrl+U định dạng văn bản đã chọn, Ctrl+Enter gửi bài viết.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Điều nên biết</h3>\r\n<ul><li>Khi bạn viết chủ đề hoặc trả lời, nội dung được lưu thành bản nháp (không áp dụng cho khách). Khi bạn mở lại trang, bản nháp được khôi phục; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> bên dưới trình soạn thảo sẽ xóa nó. <strong>[[TOOLBAR.MYDRAFTS]]</strong> trong menu người dùng liệt kê tất cả bản nháp của bạn.</li>\r\n<li>Khách (nếu được phép viết bài) nhập tên vào <strong>[[POSTMESSAGE.FROM]]</strong>, tên này không được trùng với tên của một thành viên.</li>\r\n<li>Để ngăn thư rác, bạn phải chờ vài giây giữa hai bài viết, và một bài viết có độ dài tối đa.</li>\r\n<li>Ở một số diễn đàn, bài viết được người điều hành kiểm tra trước. Bài viết của bạn sẽ được hiển thị sau khi được phê duyệt.</li>\r\n</ul>"
+            "#text": "<p>Mở diễn đàn mà chủ đề thuộc về và nhấp vào <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Nếu bạn không thấy nút này, bạn không được phép tạo chủ đề trong diễn đàn này (hoặc bạn chưa đăng nhập).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tiêu đề của chủ đề, bắt buộc phải có. Trong khi bạn gõ, diễn đàn hiển thị <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, có thể câu hỏi của bạn đã được trả lời.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - một mô tả ngắn không bắt buộc.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - từ khóa không bắt buộc, các thành viên khác có thể tìm chủ đề theo thẻ.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - chỉ dành cho thành viên có quyền này, xem <a href=\"[[help:anounce]]\">Chủ đề thông báo và chủ đề ghim</a>.</li>\r\n<li>Nội dung bài viết, trong trình soạn thảo.</li>\r\n</ul>\r\n<p>Trong <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, bạn có thể thêm một cuộc bình chọn (<strong>[[POLLEDIT.POLLADD]]</strong>, xem <a href=\"[[help:polls]]\">Bình chọn</a>) và theo dõi chủ đề (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Nhấp vào <strong>[[POSTMESSAGE.PREVIEW]]</strong> để kiểm tra bài viết, và <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> để đăng bài.</p>\r\n<h3 class=\"h6 mt-3\">Trình soạn thảo</h3>\r\n<p>Tùy theo diễn đàn, trình soạn thảo hiển thị định dạng trong khi bạn gõ, hoặc hiển thị mã BB (các thẻ ngắn như <code>[b]đậm[/b]</code>). Các nút trên thanh công cụ dùng để định dạng văn bản: chọn văn bản và nhấp vào nút, ví dụ để in đậm, chèn liên kết, trích dẫn hoặc danh sách. Tất cả mã BB và kết quả của chúng được liệt kê trong <a href=\"[[help:bbcodes]]\">Mã BB</a>.</p>\r\n<ul>\r\n<li>Gõ <code>@</code> và một tên để nhắc đến một thành viên, xem <a href=\"[[help:mentions]]\">Nhắc đến và thẻ</a>.</li>\r\n<li>Tệp và hình ảnh được thêm bằng nút đính kèm, xem <a href=\"[[help:attachments]]\">Tệp đính kèm và hình ảnh</a>.</li>\r\n<li>Trong trình soạn thảo mã BB, Ctrl+B, Ctrl+I và Ctrl+U định dạng văn bản đã chọn, Ctrl+Enter gửi bài viết.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Sự kiện và lịch</h3>\n<p>Với <strong>[[CALENDAR.ADD_EVENT]]</strong> trong các tùy chọn bên dưới trình soạn thảo, chủ đề mới có một ngày, ví dụ một cuộc họp hoặc một bản phát hành: thời điểm bắt đầu, thời điểm kết thúc tùy chọn, <strong>[[CALENDAR.ALL_DAY]]</strong> và địa điểm (địa chỉ hoặc liên kết). Sự kiện được hiển thị phía trên các bài viết theo múi giờ của bạn; thành viên cho biết họ tham gia bằng <strong>[[CALENDAR.IM_GOING]]</strong>, và <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> tải sự kiện về ứng dụng lịch của bạn. <strong>[[TOOLBAR.CALENDAR]]</strong> ở đầu trang hiển thị theo tháng các sự kiện của mọi diễn đàn bạn có thể đọc. Người tạo chủ đề và điều hành viên thay đổi hoặc xóa sự kiện khi sửa bài viết đầu tiên.</p>\n<h3 class=\"h6 mt-3\">Điều nên biết</h3>\r\n<ul><li>Khi bạn viết chủ đề hoặc trả lời, nội dung được lưu thành bản nháp (không áp dụng cho khách). Khi bạn mở lại trang, bản nháp được khôi phục; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> bên dưới trình soạn thảo sẽ xóa nó. <strong>[[TOOLBAR.MYDRAFTS]]</strong> trong menu người dùng liệt kê tất cả bản nháp của bạn.</li>\r\n<li>Khách (nếu được phép viết bài) nhập tên vào <strong>[[POSTMESSAGE.FROM]]</strong>, tên này không được trùng với tên của một thành viên.</li>\r\n<li>Để ngăn thư rác, bạn phải chờ vài giây giữa hai bài viết, và một bài viết có độ dài tối đa.</li>\r\n<li>Ở một số diễn đàn, bài viết được người điều hành kiểm tra trước. Bài viết của bạn sẽ được hiển thị sau khi được phê duyệt.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} đang chờ)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Lịch"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Hiển thị các sự kiện của chủ đề trong một lịch."
           },
           {
             "@tag": "DISABLED_REGISTER",

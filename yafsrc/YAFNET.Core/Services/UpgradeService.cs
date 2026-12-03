@@ -483,6 +483,8 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Bookmark>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<UserWarning>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<ScheduledTopic>());
+        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<TopicEvent>());
+        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<EventAttendee>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<IgnoreUser>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<TopicReadTracking>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<ForumReadTracking>());

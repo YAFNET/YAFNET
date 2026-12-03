@@ -879,6 +879,10 @@
             "#text": "Editează utilizatorii ignorați și opțiunea de blocare"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Vizualizează calendarul"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Schimbă parola"
           },
@@ -6274,6 +6278,14 @@
             "#text": "Introduceți o valoare pozitivă sau negativă în minute între -720 și 720, dacă valoarea timpului UTC a serverului este incorectă:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Afișează calendarul:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Cine vede linkul Calendar în antet și calendarul cu evenimentele subiectelor."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Afișați discuțiile active:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Uau"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Adaugă eveniment"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Data subiectului (o întâlnire, o lansare, ...): este afișată deasupra mesajelor și în calendar, membrii pot anunța că participă."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Adaugă în calendar"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Toată ziua (doar datele)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "și încă {0}"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Ești pe lista membrilor care participă."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Nu mai ești pe lista membrilor care participă."
+          },
+          {
+            "@tag": "END",
+            "#text": "Sfârșit (opțional)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Sfârșitul evenimentului este înaintea începutului."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Gol: evenimentul are doar un început."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Încheiat"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Eveniment"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Evenimentele lunii"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} participă:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Particip"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Locație (opțional)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "O adresă sau un link (de ex. o întâlnire online)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Introdu începutul evenimentului."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Luna următoare"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Nu există evenimente în această lună."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Încă nu participă nimeni."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Nu a participat nimeni."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Nu particip"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Luna anterioară"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Un subiect programat primește evenimentul după publicare: editează atunci primul mesaj."
+          },
+          {
+            "@tag": "START",
+            "#text": "Început"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Calendar"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Astăzi"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} au participat:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Deschideți forumul căruia îi aparține subiectul și faceți clic pe <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Dacă nu vedeți butonul, nu aveți dreptul să deschideți subiecte în acest forum (sau nu sunteți autentificat).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - titlul subiectului, este obligatoriu. În timp ce scrieți, forumul afișează <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, poate că întrebarea dumneavoastră a primit deja răspuns.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - o descriere scurtă opțională.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - cuvinte-cheie opționale, ceilalți membri pot găsi subiectele după etichetele lor.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - doar pentru membrii care au acest drept, consultați <a href=\"[[help:anounce]]\">Anunțuri și subiecte fixate</a>.</li>\r\n<li>Mesajul propriu-zis, în editor.</li>\r\n</ul>\r\n<p>În <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puteți adăuga un sondaj (<strong>[[POLLEDIT.POLLADD]]</strong>, consultați <a href=\"[[help:polls]]\">Sondaje</a>) și puteți urmări subiectul (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Faceți clic pe <strong>[[POSTMESSAGE.PREVIEW]]</strong> pentru a verifica postarea și pe <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pentru a o publica.</p>\r\n<h3 class=\"h6 mt-3\">Editorul</h3>\r\n<p>În funcție de forum, editorul afișează formatarea în timp ce scrieți, sau codurile BB (etichete scurte precum <code>[b]aldin[/b]</code>). Butoanele barei de instrumente formatează textul: selectați textul și faceți clic pe buton, de ex. pentru text aldin, un link, un citat sau o listă. Toate codurile BB și rezultatul lor sunt enumerate în <a href=\"[[help:bbcodes]]\">Coduri BB</a>.</p>\r\n<ul>\r\n<li>Tastați <code>@</code> și un nume pentru a menționa un membru, consultați <a href=\"[[help:mentions]]\">Mențiuni și etichete</a>.</li>\r\n<li>Fișierele și imaginile se adaugă cu butonul de atașare, consultați <a href=\"[[help:attachments]]\">Atașamente și imagini</a>.</li>\r\n<li>În editorul de coduri BB, Ctrl+B, Ctrl+I și Ctrl+U formatează textul selectat, Ctrl+Enter trimite postarea.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bine de știut</h3>\r\n<ul><li>În timp ce scrieți un subiect sau un răspuns, acesta este salvat ca ciornă (nu pentru vizitatori). Când deschideți din nou pagina, ciorna este restaurată; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> de sub editor o elimină. <strong>[[TOOLBAR.MYDRAFTS]]</strong> din meniul de utilizator afișează toate ciornele dvs.</li>\r\n<li>Vizitatorii (dacă au voie să posteze) introduc un nume în <strong>[[POSTMESSAGE.FROM]]</strong>, care nu poate fi numele unui membru.</li>\r\n<li>Pentru a preveni spamul, trebuie să așteptați câteva secunde între două postări, iar o postare are o lungime maximă.</li>\r\n<li>În unele forumuri, postările sunt verificate mai întâi de un moderator. Postarea dumneavoastră este afișată după ce a fost aprobată.</li>\r\n</ul>"
+            "#text": "<p>Deschideți forumul căruia îi aparține subiectul și faceți clic pe <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Dacă nu vedeți butonul, nu aveți dreptul să deschideți subiecte în acest forum (sau nu sunteți autentificat).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - titlul subiectului, este obligatoriu. În timp ce scrieți, forumul afișează <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, poate că întrebarea dumneavoastră a primit deja răspuns.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - o descriere scurtă opțională.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - cuvinte-cheie opționale, ceilalți membri pot găsi subiectele după etichetele lor.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - doar pentru membrii care au acest drept, consultați <a href=\"[[help:anounce]]\">Anunțuri și subiecte fixate</a>.</li>\r\n<li>Mesajul propriu-zis, în editor.</li>\r\n</ul>\r\n<p>În <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puteți adăuga un sondaj (<strong>[[POLLEDIT.POLLADD]]</strong>, consultați <a href=\"[[help:polls]]\">Sondaje</a>) și puteți urmări subiectul (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Faceți clic pe <strong>[[POSTMESSAGE.PREVIEW]]</strong> pentru a verifica postarea și pe <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pentru a o publica.</p>\r\n<h3 class=\"h6 mt-3\">Editorul</h3>\r\n<p>În funcție de forum, editorul afișează formatarea în timp ce scrieți, sau codurile BB (etichete scurte precum <code>[b]aldin[/b]</code>). Butoanele barei de instrumente formatează textul: selectați textul și faceți clic pe buton, de ex. pentru text aldin, un link, un citat sau o listă. Toate codurile BB și rezultatul lor sunt enumerate în <a href=\"[[help:bbcodes]]\">Coduri BB</a>.</p>\r\n<ul>\r\n<li>Tastați <code>@</code> și un nume pentru a menționa un membru, consultați <a href=\"[[help:mentions]]\">Mențiuni și etichete</a>.</li>\r\n<li>Fișierele și imaginile se adaugă cu butonul de atașare, consultați <a href=\"[[help:attachments]]\">Atașamente și imagini</a>.</li>\r\n<li>În editorul de coduri BB, Ctrl+B, Ctrl+I și Ctrl+U formatează textul selectat, Ctrl+Enter trimite postarea.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Evenimente și calendarul</h3>\n<p>Cu <strong>[[CALENDAR.ADD_EVENT]]</strong> în opțiunile de sub editor un subiect nou primește o dată, de ex. o întâlnire sau o lansare: începutul, un sfârșit opțional, <strong>[[CALENDAR.ALL_DAY]]</strong> și o locație (o adresă sau un link). Evenimentul este afișat deasupra mesajelor în fusul tău orar; membrii anunță că participă cu <strong>[[CALENDAR.IM_GOING]]</strong>, iar <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> îl descarcă pentru aplicația ta de calendar. <strong>[[TOOLBAR.CALENDAR]]</strong> din antet afișează pe luni evenimentele tuturor forumurilor pe care le poți citi. Autorul subiectului și moderatorii modifică sau elimină evenimentul când editează primul mesaj.</p>\n<h3 class=\"h6 mt-3\">Bine de știut</h3>\r\n<ul><li>În timp ce scrieți un subiect sau un răspuns, acesta este salvat ca ciornă (nu pentru vizitatori). Când deschideți din nou pagina, ciorna este restaurată; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> de sub editor o elimină. <strong>[[TOOLBAR.MYDRAFTS]]</strong> din meniul de utilizator afișează toate ciornele dvs.</li>\r\n<li>Vizitatorii (dacă au voie să posteze) introduc un nume în <strong>[[POSTMESSAGE.FROM]]</strong>, care nu poate fi numele unui membru.</li>\r\n<li>Pentru a preveni spamul, trebuie să așteptați câteva secunde între două postări, iar o postare are o lungime maximă.</li>\r\n<li>În unele forumuri, postările sunt verificate mai întâi de un moderator. Postarea dumneavoastră este afișată după ce a fost aprobată.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} în așteptare)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Calendar"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Afișează evenimentele subiectelor într-un calendar."
           },
           {
             "@tag": "DISABLED_REGISTER",

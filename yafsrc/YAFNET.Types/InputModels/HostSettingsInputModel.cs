@@ -526,6 +526,11 @@ public class HostSettingsInputModel
     public int ShowTeamTo { get; set; }
 
     /// <summary>
+    /// Gets or sets who can see the calendar of the events (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
+    /// </summary>
+    public int ShowCalendarTo { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether [scroll to post].
     /// </summary>
     /// <value><c>true</c> if [scroll to post]; otherwise, <c>false</c>.</value>

@@ -171,6 +171,10 @@
                     <label class="form-check-label" asp-for="Input.TopicWatch" localized-tag="TOPICWATCH"></label>
                 </div>
 
+                <div class="mt-3">
+                    @await Html.PartialAsync("_TopicEventEditor", Model.Input.Event, new ViewDataDictionary(ViewData) { TemplateInfo = { HtmlFieldPrefix = "Input.Event" } })
+                </div>
+
                 @if (Model.CanSchedule)
                 {
                     <div class="mt-3 post-publish-at">

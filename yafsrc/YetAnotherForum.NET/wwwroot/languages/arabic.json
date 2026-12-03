@@ -879,6 +879,10 @@
             "#text": "يقوم بتعديل خيار المستخدمين الذين تم تجاهلهم وحظرهم"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "يشاهد التقويم"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "تغيير كلمة المرور"
           },
@@ -6274,6 +6278,14 @@
             "#text": "أدخل قيمة موجبة أو سالبة بالدقائق بين -720 و720 إذا كان وقت UTC للخادم غير صحيح: "
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "إظهار التقويم:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "من يرى رابط التقويم في الترويسة والتقويم مع أحداث المواضيع."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "إظهار النقاشات النشطة:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "واو"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "إضافة حدث"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "موعد الموضوع (اجتماع، إصدار، ...): يظهر فوق المشاركات وفي التقويم، ويمكن للأعضاء أن يعلنوا حضورهم."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "إضافة إلى التقويم"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "طوال اليوم (التواريخ فقط)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "و{0} آخرون"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "أنت الآن في قائمة الأعضاء الحاضرين."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "لم تعد في قائمة الأعضاء الحاضرين."
+          },
+          {
+            "@tag": "END",
+            "#text": "النهاية (اختياري)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "نهاية الحدث قبل بدايته."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "فارغ: للحدث بداية فقط."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "انتهى"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "حدث"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "أحداث هذا الشهر"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} سيحضرون:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "سأحضر"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "المكان (اختياري)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "عنوان أو رابط (مثل اجتماع عبر الإنترنت)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "يرجى إدخال بداية الحدث."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "الشهر التالي"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "لا توجد أحداث في هذا الشهر."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "لم يعلن أحد حضوره بعد."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "لم يحضر أحد."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "لن أحضر"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "الشهر السابق"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "يحصل الموضوع المجدول على حدثه بعد نشره: عدّل المشاركة الأولى حينها."
+          },
+          {
+            "@tag": "START",
+            "#text": "البداية"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "التقويم"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "اليوم"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "حضر {0}:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>افتح المنتدى الذي ينتمي إليه الموضوع وانقر على <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. إذا لم ترَ الزر، فغير مسموح لك ببدء مواضيع في هذا المنتدى (أو أنك لم تسجّل الدخول).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - عنوان الموضوع، وهو مطلوب. أثناء الكتابة يعرض المنتدى <strong>[[POSTS.SIMILAR_TOPICS]]</strong>، فربما أُجيب عن سؤالك من قبل.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - وصف قصير اختياري.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - كلمات مفتاحية اختيارية، يستطيع الأعضاء الآخرون العثور على المواضيع من خلال وسومها.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - فقط للأعضاء الذين يملكون هذه الصلاحية، راجع <a href=\"[[help:anounce]]\">الإعلانات والمواضيع المثبتة</a>.</li>\r\n<li>نص الرسالة نفسه، في المحرر.</li>\r\n</ul>\r\n<p>في <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> يمكنك إضافة استطلاع (<strong>[[POLLEDIT.POLLADD]]</strong>، راجع <a href=\"[[help:polls]]\">الاستطلاعات</a>) ومتابعة الموضوع (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). انقر على <strong>[[POSTMESSAGE.PREVIEW]]</strong> لمراجعة مشاركتك، وعلى <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> لنشرها.</p>\r\n<h3 class=\"h6 mt-3\">المحرر</h3>\r\n<p>بحسب المنتدى، يعرض المحرر التنسيق أثناء الكتابة، أو رموز BB (وسوم قصيرة مثل <code>[b]غامق[/b]</code>). تُنسّق أزرار شريط الأدوات النص: حدّد النص وانقر على الزر، مثلًا للنص الغامق أو الرابط أو الاقتباس أو القائمة. جميع رموز BB ونتائجها مدرجة في <a href=\"[[help:bbcodes]]\">رموز BB</a>.</p>\r\n<ul>\r\n<li>اكتب <code>@</code> ثم اسمًا للإشارة إلى عضو، راجع <a href=\"[[help:mentions]]\">الإشارات والوسوم</a>.</li>\r\n<li>تُضاف الملفات والصور بزر المرفقات، راجع <a href=\"[[help:attachments]]\">المرفقات والصور</a>.</li>\r\n<li>في محرر رموز BB، تُنسّق Ctrl+B وCtrl+I وCtrl+U النص المحدد، وترسل Ctrl+Enter المشاركة.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">من المفيد أن تعرف</h3>\r\n<ul><li>أثناء كتابة موضوع أو رد، يُحفظ كمسودة (ليس للزوار). عند فتح الصفحة مرة أخرى تتم استعادة المسودة؛ ويحذفها <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> أسفل المحرر. تعرض <strong>[[TOOLBAR.MYDRAFTS]]</strong> في قائمة المستخدم جميع مسوداتك.</li>\r\n<li>الزوار (إذا سُمح لهم بالنشر) يُدخلون اسمًا في <strong>[[POSTMESSAGE.FROM]]</strong>، ويجب ألا يكون اسم عضو مسجل.</li>\r\n<li>لمنع الرسائل المزعجة، عليك الانتظار بضع ثوانٍ بين مشاركتين، وللمشاركة حد أقصى للطول.</li>\r\n<li>في بعض المنتديات يراجع المشرف المشاركات أولًا. وتظهر مشاركتك بعد الموافقة عليها.</li>\r\n</ul>"
+            "#text": "<p>افتح المنتدى الذي ينتمي إليه الموضوع وانقر على <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. إذا لم ترَ الزر، فغير مسموح لك ببدء مواضيع في هذا المنتدى (أو أنك لم تسجّل الدخول).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - عنوان الموضوع، وهو مطلوب. أثناء الكتابة يعرض المنتدى <strong>[[POSTS.SIMILAR_TOPICS]]</strong>، فربما أُجيب عن سؤالك من قبل.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - وصف قصير اختياري.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - كلمات مفتاحية اختيارية، يستطيع الأعضاء الآخرون العثور على المواضيع من خلال وسومها.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - فقط للأعضاء الذين يملكون هذه الصلاحية، راجع <a href=\"[[help:anounce]]\">الإعلانات والمواضيع المثبتة</a>.</li>\r\n<li>نص الرسالة نفسه، في المحرر.</li>\r\n</ul>\r\n<p>في <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> يمكنك إضافة استطلاع (<strong>[[POLLEDIT.POLLADD]]</strong>، راجع <a href=\"[[help:polls]]\">الاستطلاعات</a>) ومتابعة الموضوع (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). انقر على <strong>[[POSTMESSAGE.PREVIEW]]</strong> لمراجعة مشاركتك، وعلى <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> لنشرها.</p>\r\n<h3 class=\"h6 mt-3\">المحرر</h3>\r\n<p>بحسب المنتدى، يعرض المحرر التنسيق أثناء الكتابة، أو رموز BB (وسوم قصيرة مثل <code>[b]غامق[/b]</code>). تُنسّق أزرار شريط الأدوات النص: حدّد النص وانقر على الزر، مثلًا للنص الغامق أو الرابط أو الاقتباس أو القائمة. جميع رموز BB ونتائجها مدرجة في <a href=\"[[help:bbcodes]]\">رموز BB</a>.</p>\r\n<ul>\r\n<li>اكتب <code>@</code> ثم اسمًا للإشارة إلى عضو، راجع <a href=\"[[help:mentions]]\">الإشارات والوسوم</a>.</li>\r\n<li>تُضاف الملفات والصور بزر المرفقات، راجع <a href=\"[[help:attachments]]\">المرفقات والصور</a>.</li>\r\n<li>في محرر رموز BB، تُنسّق Ctrl+B وCtrl+I وCtrl+U النص المحدد، وترسل Ctrl+Enter المشاركة.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">الأحداث والتقويم</h3>\n<p>باستخدام <strong>[[CALENDAR.ADD_EVENT]]</strong> في الخيارات أسفل المحرر يحصل الموضوع الجديد على موعد، مثل اجتماع أو إصدار: البداية ونهاية اختيارية و<strong>[[CALENDAR.ALL_DAY]]</strong> ومكان (عنوان أو رابط). يظهر الحدث فوق المشاركات بتوقيتك المحلي؛ يعلن الأعضاء حضورهم بـ<strong>[[CALENDAR.IM_GOING]]</strong>، و<strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> ينزّله لتطبيق التقويم لديك. يعرض <strong>[[TOOLBAR.CALENDAR]]</strong> في الترويسة أحداث كل المنتديات التي يمكنك قراءتها حسب الشهر. يغيّر صاحب الموضوع والمشرفون الحدث أو يزيلونه عند تعديل المشاركة الأولى.</p>\n<h3 class=\"h6 mt-3\">من المفيد أن تعرف</h3>\r\n<ul><li>أثناء كتابة موضوع أو رد، يُحفظ كمسودة (ليس للزوار). عند فتح الصفحة مرة أخرى تتم استعادة المسودة؛ ويحذفها <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> أسفل المحرر. تعرض <strong>[[TOOLBAR.MYDRAFTS]]</strong> في قائمة المستخدم جميع مسوداتك.</li>\r\n<li>الزوار (إذا سُمح لهم بالنشر) يُدخلون اسمًا في <strong>[[POSTMESSAGE.FROM]]</strong>، ويجب ألا يكون اسم عضو مسجل.</li>\r\n<li>لمنع الرسائل المزعجة، عليك الانتظار بضع ثوانٍ بين مشاركتين، وللمشاركة حد أقصى للطول.</li>\r\n<li>في بعض المنتديات يراجع المشرف المشاركات أولًا. وتظهر مشاركتك بعد الموافقة عليها.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} معلق)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "التقويم"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "يعرض أحداث المواضيع في تقويم."
           },
           {
             "@tag": "DISABLED_REGISTER",

@@ -93,6 +93,11 @@ public class PostTopicInputModel
     public DateTime? PublishAt { get; set; }
 
     /// <summary>
+    /// Gets or sets the event of the topic.
+    /// </summary>
+    public TopicEventInputModel Event { get; set; } = new();
+
+    /// <summary>
     /// Gets or sets a value indicating whether [add poll].
     /// </summary>
     /// <value><c>true</c> if [add poll]; otherwise, <c>false</c>.</value>

@@ -879,6 +879,10 @@
             "#text": "Bearbeitet seine ignorierten Benutzer und Blockieroptionen"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Sieht sich den Kalender an"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Ändert sein Passwort"
           },
@@ -6266,6 +6270,14 @@
             "#text": "Gib einen positiven oder negativen Wert in Minuten zwischen -720 und 720 ein, wenn die UTC-Zeit des Servers falsch ist: "
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Kalender anzeigen:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Wer den Kalender-Link in der Kopfzeile und den Kalender mit den Terminen der Themen sieht."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Aktive Diskussionen anzeigen:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Wow"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Termin hinzufügen"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Das Datum des Themas (ein Treffen, eine Veröffentlichung, ...): es wird über den Beiträgen und im Kalender angezeigt, Mitglieder können zusagen."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Zum Kalender hinzufügen"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Ganztägig (nur die Daten)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "und {0} weitere"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Du stehst auf der Liste der Mitglieder, die kommen."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Du stehst nicht mehr auf der Liste der Mitglieder, die kommen."
+          },
+          {
+            "@tag": "END",
+            "#text": "Ende (optional)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Das Ende des Termins liegt vor seinem Beginn."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Leer: der Termin hat nur einen Beginn."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Vorbei"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Termin"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Termine in diesem Monat"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} kommen:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Ich komme"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Ort (optional)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Eine Adresse oder ein Link (z. B. ein Online-Treffen)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Bitte gib den Beginn des Termins ein."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Nächster Monat"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "In diesem Monat gibt es keine Termine."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Noch kommt niemand."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Niemand kam."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Ich komme nicht"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Vorheriger Monat"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Ein geplantes Thema bekommt seinen Termin, wenn es veröffentlicht ist: bearbeite dann den ersten Beitrag."
+          },
+          {
+            "@tag": "START",
+            "#text": "Beginn"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Heute"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} kamen:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Öffne das Forum, zu dem das Thema gehört, und klicke auf <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Wenn du die Schaltfläche nicht siehst, darfst du in diesem Forum keine Themen erstellen (oder du bist nicht angemeldet).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - der Titel des Themas, er ist erforderlich. Während du tippst, zeigt das Forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> an, vielleicht wurde deine Frage schon beantwortet.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - eine optionale kurze Beschreibung.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionale Stichwörter, über die andere Mitglieder Themen finden können.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - nur für Mitglieder mit diesem Recht, siehe <a href=\"[[help:anounce]]\">Ankündigungen und fixierte Themen</a>.</li>\r\n<li>Die eigentliche Nachricht, im Editor.</li>\r\n</ul>\r\n<p>Unter <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kannst du eine Umfrage hinzufügen (<strong>[[POLLEDIT.POLLADD]]</strong>, siehe <a href=\"[[help:polls]]\">Umfragen</a>) und das Thema abonnieren (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicke auf <strong>[[POSTMESSAGE.PREVIEW]]</strong>, um deinen Beitrag zu prüfen, und auf <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, um ihn zu veröffentlichen.</p>\r\n<h3 class=\"h6 mt-3\">Der Editor</h3>\r\n<p>Je nach Forum zeigt der Editor die Formatierung schon beim Tippen oder die BB-Codes (kurze Tags wie <code>[b]fett[/b]</code>). Die Schaltflächen der Werkzeugleiste formatieren den Text: Markiere den Text und klicke auf die Schaltfläche, z. B. für fetten Text, einen Link, ein Zitat oder eine Liste. Alle BB-Codes und ihr Ergebnis sind unter <a href=\"[[help:bbcodes]]\">BB-Codes</a> aufgelistet.</p>\r\n<ul>\r\n<li>Tippe <code>@</code> und einen Namen, um ein Mitglied zu erwähnen, siehe <a href=\"[[help:mentions]]\">Erwähnungen und Tags</a>.</li>\r\n<li>Dateien und Bilder fügst du mit der Anhang-Schaltfläche hinzu, siehe <a href=\"[[help:attachments]]\">Anhänge und Bilder</a>.</li>\r\n<li>Im BB-Code-Editor formatieren Strg+B, Strg+I und Strg+U den markierten Text, Strg+Enter sendet den Beitrag.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gut zu wissen</h3>\r\n<ul><li>Während du ein Thema oder eine Antwort schreibst, wird es als Entwurf gespeichert (nicht für Gäste). Wenn du die Seite wieder öffnest, wird der Entwurf wiederhergestellt; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> unter dem Editor entfernt ihn. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in deinem Benutzermenü zeigt alle deine Entwürfe.</li>\r\n<li>Gäste (wenn sie schreiben dürfen) geben unter <strong>[[POSTMESSAGE.FROM]]</strong> einen Namen ein, es darf nicht der Name eines Mitglieds sein.</li>\r\n<li>Um Spam zu verhindern, musst du zwischen zwei Beiträgen ein paar Sekunden warten, und ein Beitrag hat eine maximale Länge.</li>\r\n<li>In manchen Foren werden Beiträge zuerst von einem Moderator geprüft. Dein Beitrag wird angezeigt, nachdem er freigegeben wurde.</li>\r\n</ul>"
+            "#text": "<p>Öffne das Forum, zu dem das Thema gehört, und klicke auf <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Wenn du die Schaltfläche nicht siehst, darfst du in diesem Forum keine Themen erstellen (oder du bist nicht angemeldet).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - der Titel des Themas, er ist erforderlich. Während du tippst, zeigt das Forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> an, vielleicht wurde deine Frage schon beantwortet.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - eine optionale kurze Beschreibung.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionale Stichwörter, über die andere Mitglieder Themen finden können.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - nur für Mitglieder mit diesem Recht, siehe <a href=\"[[help:anounce]]\">Ankündigungen und fixierte Themen</a>.</li>\r\n<li>Die eigentliche Nachricht, im Editor.</li>\r\n</ul>\r\n<p>Unter <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kannst du eine Umfrage hinzufügen (<strong>[[POLLEDIT.POLLADD]]</strong>, siehe <a href=\"[[help:polls]]\">Umfragen</a>) und das Thema abonnieren (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicke auf <strong>[[POSTMESSAGE.PREVIEW]]</strong>, um deinen Beitrag zu prüfen, und auf <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, um ihn zu veröffentlichen.</p>\r\n<h3 class=\"h6 mt-3\">Der Editor</h3>\r\n<p>Je nach Forum zeigt der Editor die Formatierung schon beim Tippen oder die BB-Codes (kurze Tags wie <code>[b]fett[/b]</code>). Die Schaltflächen der Werkzeugleiste formatieren den Text: Markiere den Text und klicke auf die Schaltfläche, z. B. für fetten Text, einen Link, ein Zitat oder eine Liste. Alle BB-Codes und ihr Ergebnis sind unter <a href=\"[[help:bbcodes]]\">BB-Codes</a> aufgelistet.</p>\r\n<ul>\r\n<li>Tippe <code>@</code> und einen Namen, um ein Mitglied zu erwähnen, siehe <a href=\"[[help:mentions]]\">Erwähnungen und Tags</a>.</li>\r\n<li>Dateien und Bilder fügst du mit der Anhang-Schaltfläche hinzu, siehe <a href=\"[[help:attachments]]\">Anhänge und Bilder</a>.</li>\r\n<li>Im BB-Code-Editor formatieren Strg+B, Strg+I und Strg+U den markierten Text, Strg+Enter sendet den Beitrag.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Termine und der Kalender</h3>\n<p>Mit <strong>[[CALENDAR.ADD_EVENT]]</strong> in den Optionen unter dem Editor bekommt ein neues Thema ein Datum, z. B. ein Treffen oder eine Veröffentlichung: den Beginn, ein optionales Ende, <strong>[[CALENDAR.ALL_DAY]]</strong> und einen Ort (eine Adresse oder einen Link). Der Termin wird über den Beiträgen in deiner Zeitzone angezeigt; Mitglieder sagen mit <strong>[[CALENDAR.IM_GOING]]</strong> zu, und <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> lädt ihn für deine Kalender-App herunter. <strong>[[TOOLBAR.CALENDAR]]</strong> in der Kopfzeile zeigt die Termine aller Foren, die du lesen kannst, nach Monaten. Der Ersteller des Themas und die Moderatoren ändern oder entfernen den Termin, wenn sie den ersten Beitrag bearbeiten.</p>\n<h3 class=\"h6 mt-3\">Gut zu wissen</h3>\r\n<ul><li>Während du ein Thema oder eine Antwort schreibst, wird es als Entwurf gespeichert (nicht für Gäste). Wenn du die Seite wieder öffnest, wird der Entwurf wiederhergestellt; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> unter dem Editor entfernt ihn. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in deinem Benutzermenü zeigt alle deine Entwürfe.</li>\r\n<li>Gäste (wenn sie schreiben dürfen) geben unter <strong>[[POSTMESSAGE.FROM]]</strong> einen Namen ein, es darf nicht der Name eines Mitglieds sein.</li>\r\n<li>Um Spam zu verhindern, musst du zwischen zwei Beiträgen ein paar Sekunden warten, und ein Beitrag hat eine maximale Länge.</li>\r\n<li>In manchen Foren werden Beiträge zuerst von einem Moderator geprüft. Dein Beitrag wird angezeigt, nachdem er freigegeben wurde.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} offen)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Zeigt die Termine der Themen in einem Kalender."
           },
           {
             "@tag": "DISABLED_REGISTER",

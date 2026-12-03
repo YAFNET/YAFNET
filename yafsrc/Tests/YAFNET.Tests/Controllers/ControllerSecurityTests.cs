@@ -54,6 +54,7 @@ public class ControllerSecurityTests
         "AttachmentController.GetEditorPreviews",
         "AvatarController.GetTextAvatar", "AvatarController.GetResponseLocalAvatar",
         "CustomBBCodes.GetList",
+        "EventController.Ics",
         "Feed.GetLatestPosts", "Feed.GetTopicsFeed", "Feed.GetPostsFeed",
         "LoginBox.ShowModal",
         "Stats.GetUserStats",

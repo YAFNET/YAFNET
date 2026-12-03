@@ -879,6 +879,10 @@
             "#text": "Bewerkt zijn genegeerde gebruikers en blokkeeropties"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Bekijkt de kalender"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Wijzigt wachtwoord"
           },
@@ -6274,6 +6278,14 @@
             "#text": "Vul een positieve of negatieve waarde in minuten in tussen -720 en 720, als de UTC-tijd van de server niet klopt: "
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Kalender tonen:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Wie de kalenderlink in de kop en de kalender met de evenementen van de onderwerpen ziet."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Actieve discussies tonen:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Wauw"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Evenement toevoegen"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "De datum van het onderwerp (een bijeenkomst, een release, ...): wordt getoond boven de berichten en in de kalender, leden kunnen aangeven dat ze komen."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Aan agenda toevoegen"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Hele dag (alleen de datums)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "en nog {0}"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Je staat op de lijst van leden die komen."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Je staat niet meer op de lijst van leden die komen."
+          },
+          {
+            "@tag": "END",
+            "#text": "Einde (optioneel)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Het einde van het evenement ligt voor het begin."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Leeg: het evenement heeft alleen een begin."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Afgelopen"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Evenement"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Evenementen deze maand"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} komen:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Ik kom"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Locatie (optioneel)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Een adres of een link (bijv. een online bijeenkomst)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Voer het begin van het evenement in."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Volgende maand"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Er zijn geen evenementen in deze maand."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Nog niemand komt."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Niemand kwam."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Ik kom niet"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Vorige maand"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Een gepland onderwerp krijgt zijn evenement nadat het is gepubliceerd: bewerk dan het eerste bericht."
+          },
+          {
+            "@tag": "START",
+            "#text": "Begin"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Vandaag"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} kwamen:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Open het forum waar het topic thuishoort en klik op <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Zie je de knop niet, dan mag je in dit forum geen topics starten (of je bent niet ingelogd).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - de titel van het topic, deze is verplicht. Terwijl je typt, toont het forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, misschien is je vraag al beantwoord.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - een optionele korte beschrijving.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionele trefwoorden, andere leden kunnen topics vinden via hun tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - alleen voor leden met dit recht, zie <a href=\"[[help:anounce]]\">Mededelingen en vastgezette topics</a>.</li>\r\n<li>Het bericht zelf, in de editor.</li>\r\n</ul>\r\n<p>Onder <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kun je een peiling toevoegen (<strong>[[POLLEDIT.POLLADD]]</strong>, zie <a href=\"[[help:polls]]\">Peilingen</a>) en het topic volgen (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik op <strong>[[POSTMESSAGE.PREVIEW]]</strong> om je bericht te controleren, en op <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> om het te publiceren.</p>\r\n<h3 class=\"h6 mt-3\">De editor</h3>\r\n<p>Afhankelijk van het forum toont de editor de opmaak terwijl je typt, of de BB-codes (korte tags zoals <code>[b]vet[/b]</code>). De knoppen van de werkbalk maken de tekst op: selecteer de tekst en klik op de knop, bijv. voor vette tekst, een link, een citaat of een lijst. Alle BB-codes en hun resultaat staan in <a href=\"[[help:bbcodes]]\">BB-codes</a>.</p>\r\n<ul>\r\n<li>Typ <code>@</code> en een naam om een lid te vermelden, zie <a href=\"[[help:mentions]]\">Vermeldingen en tags</a>.</li>\r\n<li>Bestanden en afbeeldingen voeg je toe met de bijlageknop, zie <a href=\"[[help:attachments]]\">Bijlagen en afbeeldingen</a>.</li>\r\n<li>In de BB-code-editor maken Ctrl+B, Ctrl+I en Ctrl+U de geselecteerde tekst op, Ctrl+Enter verstuurt het bericht.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Goed om te weten</h3>\r\n<ul><li>Terwijl je een topic of reactie schrijft, wordt die als concept opgeslagen (niet voor gasten). Als je de pagina opnieuw opent, wordt het concept hersteld; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> onder de editor verwijdert het. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in je gebruikersmenu toont al je concepten.</li>\r\n<li>Gasten (als ze mogen schrijven) voeren een naam in bij <strong>[[POSTMESSAGE.FROM]]</strong>, dit mag niet de naam van een lid zijn.</li>\r\n<li>Om spam te voorkomen moet je tussen twee berichten een paar seconden wachten, en een bericht heeft een maximale lengte.</li>\r\n<li>In sommige forums worden berichten eerst door een moderator gecontroleerd. Je bericht wordt getoond nadat het is goedgekeurd.</li>\r\n</ul>"
+            "#text": "<p>Open het forum waar het topic thuishoort en klik op <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Zie je de knop niet, dan mag je in dit forum geen topics starten (of je bent niet ingelogd).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - de titel van het topic, deze is verplicht. Terwijl je typt, toont het forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, misschien is je vraag al beantwoord.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - een optionele korte beschrijving.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionele trefwoorden, andere leden kunnen topics vinden via hun tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - alleen voor leden met dit recht, zie <a href=\"[[help:anounce]]\">Mededelingen en vastgezette topics</a>.</li>\r\n<li>Het bericht zelf, in de editor.</li>\r\n</ul>\r\n<p>Onder <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kun je een peiling toevoegen (<strong>[[POLLEDIT.POLLADD]]</strong>, zie <a href=\"[[help:polls]]\">Peilingen</a>) en het topic volgen (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik op <strong>[[POSTMESSAGE.PREVIEW]]</strong> om je bericht te controleren, en op <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> om het te publiceren.</p>\r\n<h3 class=\"h6 mt-3\">De editor</h3>\r\n<p>Afhankelijk van het forum toont de editor de opmaak terwijl je typt, of de BB-codes (korte tags zoals <code>[b]vet[/b]</code>). De knoppen van de werkbalk maken de tekst op: selecteer de tekst en klik op de knop, bijv. voor vette tekst, een link, een citaat of een lijst. Alle BB-codes en hun resultaat staan in <a href=\"[[help:bbcodes]]\">BB-codes</a>.</p>\r\n<ul>\r\n<li>Typ <code>@</code> en een naam om een lid te vermelden, zie <a href=\"[[help:mentions]]\">Vermeldingen en tags</a>.</li>\r\n<li>Bestanden en afbeeldingen voeg je toe met de bijlageknop, zie <a href=\"[[help:attachments]]\">Bijlagen en afbeeldingen</a>.</li>\r\n<li>In de BB-code-editor maken Ctrl+B, Ctrl+I en Ctrl+U de geselecteerde tekst op, Ctrl+Enter verstuurt het bericht.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Evenementen en de kalender</h3>\n<p>Met <strong>[[CALENDAR.ADD_EVENT]]</strong> in de opties onder de editor krijgt een nieuw onderwerp een datum, bijv. een bijeenkomst of een release: het begin, een optioneel einde, <strong>[[CALENDAR.ALL_DAY]]</strong> en een locatie (een adres of een link). Het evenement wordt boven de berichten getoond in je tijdzone; leden geven met <strong>[[CALENDAR.IM_GOING]]</strong> aan dat ze komen, en <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> downloadt het voor je agenda-app. <strong>[[TOOLBAR.CALENDAR]]</strong> in de kop toont per maand de evenementen van alle forums die je kunt lezen. De starter van het onderwerp en de moderators wijzigen of verwijderen het evenement wanneer ze het eerste bericht bewerken.</p>\n<h3 class=\"h6 mt-3\">Goed om te weten</h3>\r\n<ul><li>Terwijl je een topic of reactie schrijft, wordt die als concept opgeslagen (niet voor gasten). Als je de pagina opnieuw opent, wordt het concept hersteld; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> onder de editor verwijdert het. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in je gebruikersmenu toont al je concepten.</li>\r\n<li>Gasten (als ze mogen schrijven) voeren een naam in bij <strong>[[POSTMESSAGE.FROM]]</strong>, dit mag niet de naam van een lid zijn.</li>\r\n<li>Om spam te voorkomen moet je tussen twee berichten een paar seconden wachten, en een bericht heeft een maximale lengte.</li>\r\n<li>In sommige forums worden berichten eerst door een moderator gecontroleerd. Je bericht wordt getoond nadat het is goedgekeurd.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} openstaand)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Toont de evenementen van de onderwerpen in een kalender."
           },
           {
             "@tag": "DISABLED_REGISTER",

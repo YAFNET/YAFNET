@@ -36,6 +36,8 @@
 	    : string.Empty;
 }
 
+@await Html.PartialAsync("_TopicEvent")
+
 @if (Model.PageBoardContext.PageTopic.PollID.HasValue)
 {
     @await Html.PartialAsync("_PollList", Model)

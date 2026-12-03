@@ -879,6 +879,10 @@
             "#text": "Redigerer sine ignorerede brugere og blokeringsindstillinger"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Ser kalenderen"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Ændrer adgangskode"
           },
@@ -6274,6 +6278,14 @@
             "#text": "Indtast en positiv eller en negativ værdi i minutter mellem -720 og 720, hvis serverens UTC-tidsværdi er forkert:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Vis kalender:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Hvem der ser kalenderlinket i sidehovedet og kalenderen med emnernes begivenheder."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Vis aktive diskussioner:"
           },
@@ -9109,6 +9121,127 @@
           {
             "@tag": "REACTION_WOW",
             "#text": "Wow"
+          }
+        ]
+      },
+      {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Tilføj begivenhed"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Emnets dato (et møde, en udgivelse, ...): den vises over indlæggene og i kalenderen, medlemmer kan melde, at de kommer."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Føj til kalender"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Hele dagen (kun datoerne)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "og {0} mere"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Du er på listen over medlemmer, der kommer."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Du er ikke længere på listen over medlemmer, der kommer."
+          },
+          {
+            "@tag": "END",
+            "#text": "Slut (valgfri)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Begivenhedens slutning er før dens start."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Tom: begivenheden har kun en start."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Afsluttet"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Begivenhed"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Begivenheder denne måned"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} kommer:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Jeg kommer"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Sted (valgfri)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "En adresse eller et link (f.eks. et onlinemøde)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Angiv venligst begivenhedens start."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Næste måned"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Der er ingen begivenheder i denne måned."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Ingen kommer endnu."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Ingen kom."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Jeg kommer ikke"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Forrige måned"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Et planlagt emne får sin begivenhed, når det er udgivet: rediger da det første indlæg."
+          },
+          {
+            "@tag": "START",
+            "#text": "Start"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "I dag"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} kom:"
           }
         ]
       },
@@ -12539,7 +12672,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Åbn det forum, emnet hører til, og klik på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Hvis du ikke ser knappen, har du ikke lov til at oprette emner i dette forum (eller du er ikke logget ind).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - emnets titel, den er påkrævet. Mens du skriver, viser forummet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, måske er dit spørgsmål allerede besvaret.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valgfri kort beskrivelse.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valgfrie nøgleord, andre medlemmer kan finde emner via deres tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - kun for medlemmer med denne rettighed, se <a href=\"[[help:anounce]]\">Meddelelser og fastgjorte emner</a>.</li>\r\n<li>Selve beskeden, i editoren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du tilføje en afstemning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Afstemninger</a>) og holde øje med emnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik på <strong>[[POSTMESSAGE.PREVIEW]]</strong> for at kontrollere dit indlæg og på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> for at offentliggøre det.</p>\r\n<h3 class=\"h6 mt-3\">Editoren</h3>\r\n<p>Afhængigt af forummet viser editoren formateringen, mens du skriver, eller BB-koderne (korte tags som <code>[b]fed[/b]</code>). Knapperne på værktøjslinjen formaterer teksten: marker teksten, og klik på knappen, f.eks. for fed tekst, et link, et citat eller en liste. Alle BB-koder og deres resultat er vist i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> og et navn for at nævne et medlem, se <a href=\"[[help:mentions]]\">Omtaler og tags</a>.</li>\r\n<li>Filer og billeder tilføjes med knappen til vedhæftede filer, se <a href=\"[[help:attachments]]\">Vedhæftede filer og billeder</a>.</li>\r\n<li>I BB-kode-editoren formaterer Ctrl+B, Ctrl+I og Ctrl+U den markerede tekst, Ctrl+Enter sender indlægget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Godt at vide</h3>\r\n<ul><li>Mens du skriver et emne eller et svar, gemmes det som kladde (ikke for gæster). Når du åbner siden igen, gendannes kladden; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> under editoren fjerner den. <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din brugermenu viser alle dine kladder.</li>\r\n<li>Gæster (hvis de må skrive) indtaster et navn i <strong>[[POSTMESSAGE.FROM]]</strong>, det må ikke være et medlems navn.</li>\r\n<li>For at forhindre spam skal du vente nogle sekunder mellem to indlæg, og et indlæg har en maksimal længde.</li>\r\n<li>I nogle fora bliver indlæg først kontrolleret af en moderator. Dit indlæg vises, når det er godkendt.</li>\r\n</ul>"
+            "#text": "<p>Åbn det forum, emnet hører til, og klik på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Hvis du ikke ser knappen, har du ikke lov til at oprette emner i dette forum (eller du er ikke logget ind).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - emnets titel, den er påkrævet. Mens du skriver, viser forummet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, måske er dit spørgsmål allerede besvaret.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valgfri kort beskrivelse.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valgfrie nøgleord, andre medlemmer kan finde emner via deres tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - kun for medlemmer med denne rettighed, se <a href=\"[[help:anounce]]\">Meddelelser og fastgjorte emner</a>.</li>\r\n<li>Selve beskeden, i editoren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du tilføje en afstemning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Afstemninger</a>) og holde øje med emnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik på <strong>[[POSTMESSAGE.PREVIEW]]</strong> for at kontrollere dit indlæg og på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> for at offentliggøre det.</p>\r\n<h3 class=\"h6 mt-3\">Editoren</h3>\r\n<p>Afhængigt af forummet viser editoren formateringen, mens du skriver, eller BB-koderne (korte tags som <code>[b]fed[/b]</code>). Knapperne på værktøjslinjen formaterer teksten: marker teksten, og klik på knappen, f.eks. for fed tekst, et link, et citat eller en liste. Alle BB-koder og deres resultat er vist i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> og et navn for at nævne et medlem, se <a href=\"[[help:mentions]]\">Omtaler og tags</a>.</li>\r\n<li>Filer og billeder tilføjes med knappen til vedhæftede filer, se <a href=\"[[help:attachments]]\">Vedhæftede filer og billeder</a>.</li>\r\n<li>I BB-kode-editoren formaterer Ctrl+B, Ctrl+I og Ctrl+U den markerede tekst, Ctrl+Enter sender indlægget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Begivenheder og kalenderen</h3>\n<p>Med <strong>[[CALENDAR.ADD_EVENT]]</strong> i indstillingerne under editoren får et nyt emne en dato, f.eks. et møde eller en udgivelse: start, en valgfri slutning, <strong>[[CALENDAR.ALL_DAY]]</strong> og et sted (en adresse eller et link). Begivenheden vises over indlæggene i din tidszone; medlemmer melder, at de kommer, med <strong>[[CALENDAR.IM_GOING]]</strong>, og <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> henter den til din kalenderapp. <strong>[[TOOLBAR.CALENDAR]]</strong> i sidehovedet viser begivenhederne i alle fora, du kan læse, pr. måned. Emnets opretter og moderatorerne ændrer eller fjerner begivenheden, når de redigerer det første indlæg.</p>\n<h3 class=\"h6 mt-3\">Godt at vide</h3>\r\n<ul><li>Mens du skriver et emne eller et svar, gemmes det som kladde (ikke for gæster). Når du åbner siden igen, gendannes kladden; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> under editoren fjerner den. <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din brugermenu viser alle dine kladder.</li>\r\n<li>Gæster (hvis de må skrive) indtaster et navn i <strong>[[POSTMESSAGE.FROM]]</strong>, det må ikke være et medlems navn.</li>\r\n<li>For at forhindre spam skal du vente nogle sekunder mellem to indlæg, og et indlæg har en maksimal længde.</li>\r\n<li>I nogle fora bliver indlæg først kontrolleret af en moderator. Dit indlæg vises, når det er godkendt.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -16235,6 +16368,14 @@
           {
             "@tag": "BUDDYREQUEST",
             "#text": "({0} venter)"
+          },
+          {
+            "@tag": "CALENDAR",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Viser emnernes begivenheder i en kalender."
           },
           {
             "@tag": "DISABLED_REGISTER",

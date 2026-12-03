@@ -1,0 +1,198 @@
+// Events of topics: the card in the topic and the Calendar page
+
+// the date sheet (month and day) of the event card and the calendar list
+.topic-event-sheet {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    width: 3.5rem;
+    overflow: hidden;
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    background-color: var(--bs-body-bg);
+    line-height: 1.1;
+    text-align: center;
+}
+
+.topic-event-month {
+    width: 100%;
+    padding: .125rem 0;
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--bs-white);
+    background-color: var(--bs-primary);
+}
+
+.topic-event-day {
+    padding: .25rem 0;
+    font-size: 1.375rem;
+    font-weight: 600;
+}
+
+// the event card above the posts
+.topic-event {
+    border-left: .25rem solid var(--bs-primary);
+
+    &.topic-event-ended {
+        border-left-color: var(--bs-secondary-border-subtle);
+
+        .topic-event-month {
+            background-color: var(--bs-secondary);
+        }
+    }
+
+    .topic-event-body {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: .75rem 1rem;
+    }
+
+    .topic-event-info {
+        flex: 1 1 18rem;
+        min-width: 0;
+    }
+
+    .topic-event-title {
+        font-size: .875rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: var(--bs-secondary-color);
+    }
+
+    .topic-event-when {
+        font-size: 1.125rem;
+        font-weight: 600;
+    }
+
+    .topic-event-where,
+    .topic-event-attendees {
+        margin-top: .25rem;
+        overflow-wrap: anywhere;
+    }
+
+    .topic-event-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+
+        form {
+            margin: 0;
+        }
+    }
+}
+
+// the Calendar page
+.calendar-page {
+    .calendar-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: .5rem 1rem;
+        margin: 1rem 0;
+    }
+
+    .calendar-nav {
+        display: flex;
+        gap: .5rem;
+    }
+
+    .calendar-grid {
+        table-layout: fixed;
+
+        th {
+            font-size: .875rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--bs-secondary-color);
+        }
+    }
+
+    .calendar-day {
+        height: 7rem;
+        padding: .25rem;
+        vertical-align: top;
+    }
+
+    .calendar-day-other {
+        background-color: var(--bs-tertiary-bg);
+
+        .calendar-day-number {
+            color: var(--bs-secondary-color);
+        }
+    }
+
+    .calendar-day-number {
+        display: inline-block;
+        min-width: 1.75rem;
+        margin-bottom: .125rem;
+        border-radius: 50rem;
+        font-size: .875rem;
+        line-height: 1.75rem;
+        text-align: center;
+    }
+
+    .calendar-day-today .calendar-day-number {
+        font-weight: 600;
+        color: var(--bs-white);
+        background-color: var(--bs-primary);
+    }
+
+    .calendar-event {
+        display: block;
+        margin-bottom: .125rem;
+        padding: .0625rem .375rem;
+        overflow: hidden;
+        border-radius: var(--bs-border-radius-sm);
+        font-size: .8125rem;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        text-decoration: none;
+        color: var(--bs-primary-text-emphasis);
+        background-color: var(--bs-primary-bg-subtle);
+
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+
+    .calendar-event-continued {
+        opacity: .8;
+    }
+
+    .calendar-event-time {
+        font-weight: 600;
+        margin-right: .25rem;
+    }
+
+    .calendar-list-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .calendar-list-item-ended {
+        opacity: .75;
+    }
+
+    .calendar-list-body {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .calendar-list-title {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    .calendar-list-when,
+    .calendar-list-meta {
+        font-size: .875rem;
+        color: var(--bs-secondary-color);
+        overflow-wrap: anywhere;
+    }
+}
