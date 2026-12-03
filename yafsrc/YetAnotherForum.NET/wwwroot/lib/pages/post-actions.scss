@@ -126,6 +126,32 @@
         }
     }
 
+    // warn user: the earlier warnings of the user
+    .warn-history {
+        display: flex;
+        gap: .75rem;
+        align-items: flex-start;
+        justify-content: space-between;
+
+        .warn-history-main {
+            flex: 1 1 auto;
+            min-width: 0;
+        }
+
+        .warn-history-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .25rem .75rem;
+            font-size: .875rem;
+            color: var(--bs-secondary-color);
+        }
+
+        &.is-expired .warn-history-main {
+            opacity: .65;
+        }
+    }
+
     // edit history: one version per row
     .history-version {
         display: flex;

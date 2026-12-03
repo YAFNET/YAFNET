@@ -320,3 +320,19 @@
         }
     }
 }
+
+// a warning of the post (the moderators and the author see it)
+.post-warning {
+    margin-top: 1rem;
+    padding: .5rem .75rem;
+    border-left: .25rem solid var(--bs-warning);
+    border-radius: var(--bs-border-radius-sm);
+    font-size: .875rem;
+    background-color: var(--bs-warning-bg-subtle);
+    color: var(--bs-warning-text-emphasis);
+    overflow-wrap: anywhere;
+
+    & + .post-warning {
+        margin-top: .5rem;
+    }
+}

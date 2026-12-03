@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Przegląda informacje o podziękowaniach"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Ostrzega użytkownika"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Ustawienia kanału syndykacji"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Ostrzeżenia"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Reklamy"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Zezwalaj na przeglądanie profili innych użytkowników:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dni, przez które liczą się punkty ostrzeżenia"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderator może to zmienić dla każdego ostrzeżenia. 0: punkty liczą się zawsze."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Dni zawieszenia"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Liczba dni zawieszenia użytkownika, który osiągnął punkty ostrzeżeń."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Punkty ostrzeżeń, które zawieszają użytkownika"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Gdy aktywne punkty ostrzeżeń użytkownika osiągną tę liczbę, użytkownik zostaje zawieszony. 0: ostrzeżenia nigdy nie zawieszają."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorzy widzą <strong>[[TOOLBAR.MODERATE]]</strong> w nagłówku. Strona wymienia fora, które moderujesz, z liczbą <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> i <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Na forach moderowanych (oraz w przypadku użytkowników, których posty muszą być sprawdzane) nowe posty są pokazywane dopiero po zatwierdzeniu przez moderatora. Sprawdź post i kliknij <strong>[[MODERATE_FORUM.APPROVE]]</strong> albo go usuń.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista pokazuje zgłoszone posty z powodami i tym, kto je zgłosił. Przeczytaj post (i jego historię, jeśli był edytowany), podejmij działania w razie potrzeby (edytuj lub usuń post, porozmawiaj z autorem) i kliknij <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zarządzanie tematami</h3>\r\n<ul>\r\n<li>W temacie <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferuje <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> i <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Przeniesiony temat może zostawić link w starym forum na kilka dni.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> przenosi wszystkie posty tematu do innego tematu (posortowane według daty), <strong>[[SPLITTOPIC.TITLE]]</strong> przenosi wybrane posty do nowego lub innego tematu. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> w menu posta zaznacza ten post i wszystkie kolejne.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> wymienia wszystkie tematy forum: zaznacz kilka i zamknij, przenieś lub usuń je naraz.</li>\r\n<li>Tematy przyklejone i ogłoszenia ustawiasz za pomocą <strong>[[POSTMESSAGE.PRIORITY]]</strong> podczas edycji pierwszego postu, tematy trwałe (nie są usuwane przez automatyczne czyszczenie) za pomocą <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Zarządzanie postami</h3>\r\n<ul>\r\n<li>Możesz edytować i usuwać posty innych użytkowników. Przy usuwaniu postu <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> usuwa też odpowiedzi na niego.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> w menu postu przenosi go do innego tematu lub wydziela do nowego tematu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>W <a href=\"[[help:history]]\">historii postu</a> możesz przywrócić wcześniejszą wersję postu.</li>\r\n<li>Możesz odpowiadać i edytować w zamkniętych tematach, a twoje posty nie są sprawdzane pod kątem spamu.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">W zależności od ustawień moderatorzy widzą też adresy IP postów. Użytkowników edytują, zawieszają i banują administratorzy.</p>"
+            "#text": "<p>Moderatorzy widzą <strong>[[TOOLBAR.MODERATE]]</strong> w nagłówku. Strona wymienia fora, które moderujesz, z liczbą <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> i <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Na forach moderowanych (oraz w przypadku użytkowników, których posty muszą być sprawdzane) nowe posty są pokazywane dopiero po zatwierdzeniu przez moderatora. Sprawdź post i kliknij <strong>[[MODERATE_FORUM.APPROVE]]</strong> albo go usuń.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista pokazuje zgłoszone posty z powodami i tym, kto je zgłosił. Przeczytaj post (i jego historię, jeśli był edytowany), podejmij działania w razie potrzeby (edytuj lub usuń post, porozmawiaj z autorem) i kliknij <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zarządzanie tematami</h3>\r\n<ul>\r\n<li>W temacie <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferuje <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> i <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Przeniesiony temat może zostawić link w starym forum na kilka dni.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> przenosi wszystkie posty tematu do innego tematu (posortowane według daty), <strong>[[SPLITTOPIC.TITLE]]</strong> przenosi wybrane posty do nowego lub innego tematu. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> w menu posta zaznacza ten post i wszystkie kolejne.</li><li><strong>[[WARNUSER.TITLE]]</strong> w menu posta ostrzega jego autora z podaniem powodu i punktów; ostrzeżenie jest widoczne pod postem dla moderatorów i autora. Punkty liczą się do wygaśnięcia ostrzeżenia, a gdy osiągną limit forum, użytkownik zostaje zawieszony.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> wymienia wszystkie tematy forum: zaznacz kilka i zamknij, przenieś lub usuń je naraz.</li>\r\n<li>Tematy przyklejone i ogłoszenia ustawiasz za pomocą <strong>[[POSTMESSAGE.PRIORITY]]</strong> podczas edycji pierwszego postu, tematy trwałe (nie są usuwane przez automatyczne czyszczenie) za pomocą <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Zarządzanie postami</h3>\r\n<ul>\r\n<li>Możesz edytować i usuwać posty innych użytkowników. Przy usuwaniu postu <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> usuwa też odpowiedzi na niego.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> w menu postu przenosi go do innego tematu lub wydziela do nowego tematu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>W <a href=\"[[help:history]]\">historii postu</a> możesz przywrócić wcześniejszą wersję postu.</li>\r\n<li>Możesz odpowiadać i edytować w zamkniętych tematach, a twoje posty nie są sprawdzane pod kątem spamu.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">W zależności od ustawień moderatorzy widzą też adresy IP postów. Użytkowników edytują, zawieszają i banują administratorzy.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Wczoraj[/b] o {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "Aktywne punkty ostrzeżeń: {0}"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Usunąć to ostrzeżenie? Jego punkty przestaną się liczyć."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Wygasło"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Wygasa"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Punkty liczą się przez (dni)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: punkty liczą się zawsze."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Ostrzeżenia użytkownika"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Punkty liczą się przez {0} dni."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Punkty nie wygasają."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Otrzymałeś ostrzeżenie za swój post w {0}.\n\nPowód: {1}\nPunkty: {2}. {3}\n\nMasz teraz aktywne punkty ostrzeżeń: {4}."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Nigdy nie wygasa"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Wpisz powód ostrzeżenia."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Użytkownik nie ma ostrzeżeń."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Punkty"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "Punkty: {0}"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Ostrzeżenie za ten post: {0} (punkty: {1})"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Otrzymałeś ostrzeżenie za ten post: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Powód"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Usuń"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Ostrzeżenie zostało usunięte."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Powiadom użytkownika prywatną wiadomością"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Przy {0} aktywnych punktach użytkownik zostaje zawieszony na {1} dni."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "Punkty ostrzeżeń: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Użytkownik otrzymał ostrzeżenie i osiągnął {0} punktów ostrzeżeń, jest zawieszony do {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Post"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Ostrzeż użytkownika"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Ostrzeż"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Użytkownik otrzymał ostrzeżenie."
           }
         ]
       }

@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Zobrazuje poděkování"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Varuje uživatele"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Nastavení kanálů"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Varování"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Reklamy"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Povolit zobrazení profilů ostatních uživatelů pro:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dny, po které platí body varování"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderátor to může změnit u každého varování. 0: body platí vždy."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Dny pozastavení"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Počet dní, na které je pozastaven uživatel, který dosáhl trestných bodů."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Trestné body, které pozastaví uživatele"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Když aktivní body z varování uživatele dosáhnou tohoto počtu, uživatel je pozastaven. 0: varování nikdy nepozastaví."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderátoři vidí v záhlaví položku <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádí fóra, která moderujete, s počtem položek <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórech (a u uživatelů, jejichž příspěvky se musí kontrolovat) se nové příspěvky zobrazí až po schválení moderátorem. Zkontrolujte příspěvek a klikněte na <strong>[[MODERATE_FORUM.APPROVE]]</strong>, nebo ho smažte.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Seznam zobrazuje nahlášené příspěvky s důvody a s tím, kdo je nahlásil. Přečtěte si příspěvek (a jeho historii, pokud byl upraven), v případě potřeby zasáhněte (upravte nebo smažte příspěvek, promluvte si s autorem) a klikněte na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa témat</h3>\r\n<ul>\r\n<li>V tématu nabízí <strong>[[POSTS.MANAGE_TOPIC]]</strong> volby <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Přesunuté téma může na několik dní zanechat odkaz ve starém fóru.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> přesune všechny příspěvky tématu do jiného tématu (seřazené podle data), <strong>[[SPLITTOPIC.TITLE]]</strong> přesune vybrané příspěvky do nového nebo jiného tématu. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> v nabídce příspěvku vybere tento příspěvek a všechny následující.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všechna témata fóra: vyberte několik a zamkněte, přesuňte nebo smažte je najednou.</li>\r\n<li>Připnutá témata a oznámení se nastavují pomocí <strong>[[POSTMESSAGE.PRIORITY]]</strong> při úpravě prvního příspěvku, trvalá témata (automatické čištění je neodstraní) pomocí <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa příspěvků</h3>\r\n<ul>\r\n<li>Můžete upravovat a mazat příspěvky ostatních uživatelů. Při mazání příspěvku <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> smaže i odpovědi na něj.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v nabídce příspěvku ho přesune do jiného tématu nebo ho oddělí do nového tématu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>V <a href=\"[[help:history]]\">historii příspěvku</a> můžete obnovit dřívější verzi příspěvku.</li>\r\n<li>V zamčených tématech můžete odpovídat a upravovat a vaše příspěvky se nekontrolují na spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">V závislosti na nastavení vidí moderátoři také IP adresy příspěvků. Úpravy, pozastavení a zablokování uživatelů provádějí administrátoři.</p>"
+            "#text": "<p>Moderátoři vidí v záhlaví položku <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádí fóra, která moderujete, s počtem položek <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórech (a u uživatelů, jejichž příspěvky se musí kontrolovat) se nové příspěvky zobrazí až po schválení moderátorem. Zkontrolujte příspěvek a klikněte na <strong>[[MODERATE_FORUM.APPROVE]]</strong>, nebo ho smažte.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Seznam zobrazuje nahlášené příspěvky s důvody a s tím, kdo je nahlásil. Přečtěte si příspěvek (a jeho historii, pokud byl upraven), v případě potřeby zasáhněte (upravte nebo smažte příspěvek, promluvte si s autorem) a klikněte na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa témat</h3>\r\n<ul>\r\n<li>V tématu nabízí <strong>[[POSTS.MANAGE_TOPIC]]</strong> volby <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Přesunuté téma může na několik dní zanechat odkaz ve starém fóru.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> přesune všechny příspěvky tématu do jiného tématu (seřazené podle data), <strong>[[SPLITTOPIC.TITLE]]</strong> přesune vybrané příspěvky do nového nebo jiného tématu. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> v nabídce příspěvku vybere tento příspěvek a všechny následující.</li><li><strong>[[WARNUSER.TITLE]]</strong> v nabídce příspěvku varuje jeho autora s důvodem a body; varování se zobrazí pod příspěvkem moderátorům a autorovi. Body platí, dokud varování nevyprší, a když dosáhnou limitu fóra, uživatel je pozastaven.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všechna témata fóra: vyberte několik a zamkněte, přesuňte nebo smažte je najednou.</li>\r\n<li>Připnutá témata a oznámení se nastavují pomocí <strong>[[POSTMESSAGE.PRIORITY]]</strong> při úpravě prvního příspěvku, trvalá témata (automatické čištění je neodstraní) pomocí <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa příspěvků</h3>\r\n<ul>\r\n<li>Můžete upravovat a mazat příspěvky ostatních uživatelů. Při mazání příspěvku <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> smaže i odpovědi na něj.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v nabídce příspěvku ho přesune do jiného tématu nebo ho oddělí do nového tématu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>V <a href=\"[[help:history]]\">historii příspěvku</a> můžete obnovit dřívější verzi příspěvku.</li>\r\n<li>V zamčených tématech můžete odpovídat a upravovat a vaše příspěvky se nekontrolují na spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">V závislosti na nastavení vidí moderátoři také IP adresy příspěvků. Úpravy, pozastavení a zablokování uživatelů provádějí administrátoři.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Včera[/b] v {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "Aktivní trestné body: {0}"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Odebrat toto varování? Jeho body se už nebudou počítat."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Vypršelo"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Vyprší"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Body platí (dny)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: body platí vždy."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Varování uživatele"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Body platí {0} dní."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Body nevyprší."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Obdrželi jste varování za svůj příspěvek v {0}.\n\nDůvod: {1}\nBody: {2}. {3}\n\nNyní máte aktivních trestných bodů: {4}."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Nikdy nevyprší"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Zadejte důvod varování."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Uživatel nemá žádná varování."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Body"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "Body: {0}"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Varování za tento příspěvek: {0} (body: {1})"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Za tento příspěvek jste obdrželi varování: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Důvod"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Odebrat"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Varování bylo odebráno."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Informovat uživatele soukromou zprávou"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Při {0} aktivních bodech je uživatel pozastaven na {1} dní."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "Trestné body: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Uživatel byl varován a dosáhl {0} trestných bodů, je pozastaven do {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Příspěvek"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Varovat uživatele"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Varovat"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Uživatel byl varován."
           }
         ]
       }

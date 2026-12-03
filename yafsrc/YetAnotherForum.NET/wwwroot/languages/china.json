@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "查看感谢信息"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "正在警告会员"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "订阅源设置"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "警告"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "广告"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "允许以下用户查看其他用户的个人资料："
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "警告积分的有效天数"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "版主可以为每个警告修改此值。0：积分永久有效。"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "暂停天数"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "达到警告积分的会员被暂停的天数。"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "暂停会员的警告积分"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "当会员警告的有效积分达到此数值时，该会员将被暂停。0：警告永不导致暂停。"
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>版主会在页头中看到<strong>[[TOOLBAR.MODERATE]]</strong>。该页面列出你所管理的论坛，以及<strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong>和<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>的数量。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>在需要审核的论坛中（以及对于帖子必须经过检查的会员），新帖子只有在版主批准后才会显示。检查帖子后，点击<strong>[[MODERATE_FORUM.APPROVE]]</strong>或将其删除。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>该列表显示被举报的帖子，以及举报原因和举报人。阅读帖子（如果帖子被编辑过，也请查看其历史），必要时采取措施（编辑或删除帖子、与作者沟通），然后点击<strong>[[MODERATE_FORUM.RESOLVED]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">管理主题</h3>\r\n<ul>\r\n<li>在主题中，<strong>[[POSTS.MANAGE_TOPIC]]</strong>提供<strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>、<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong>和<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>。被移动的主题可以在原论坛中保留一个链接若干天。</li><li><strong>[[MERGETOPIC.TITLE]]</strong> 会将主题的所有帖子移动到另一个主题（按日期排序），<strong>[[SPLITTOPIC.TITLE]]</strong> 会将所选帖子移动到新主题或另一个主题。帖子菜单中的 <strong>[[SPLITTOPIC.FROM_HERE]]</strong> 会选择该帖子及其后的所有帖子。</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong>列出论坛的所有主题：选中多个主题，即可一次性锁定、移动或删除它们。</li>\r\n<li>置顶主题和公告在编辑第一个帖子时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>设置，永久主题（不会被自动清理删除）则通过<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>设置。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">管理帖子</h3>\r\n<ul>\r\n<li>你可以编辑和删除其他会员的帖子。删除帖子时，<strong>[[DELETEMESSAGE.DELETE_ALL]]</strong>会同时删除对该帖子的回复。</li>\r\n<li>帖子菜单中的<strong>[[BUTTON.BUTTON_MOVE]]</strong>可以将帖子移动到另一个主题，或将其拆分为一个新主题（<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>、<strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>）。</li>\r\n<li>在<a href=\"[[help:history]]\">帖子历史</a>中，你可以恢复帖子以前的版本。</li>\r\n<li>你可以在已锁定的主题中回复和编辑，并且你的帖子不会接受垃圾信息检查。</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">根据设置，版主还可以看到帖子的 IP 地址。会员的编辑、暂停和封禁由管理员负责。</p>"
+            "#text": "<p>版主会在页头中看到<strong>[[TOOLBAR.MODERATE]]</strong>。该页面列出你所管理的论坛，以及<strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong>和<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>的数量。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>在需要审核的论坛中（以及对于帖子必须经过检查的会员），新帖子只有在版主批准后才会显示。检查帖子后，点击<strong>[[MODERATE_FORUM.APPROVE]]</strong>或将其删除。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>该列表显示被举报的帖子，以及举报原因和举报人。阅读帖子（如果帖子被编辑过，也请查看其历史），必要时采取措施（编辑或删除帖子、与作者沟通），然后点击<strong>[[MODERATE_FORUM.RESOLVED]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">管理主题</h3>\r\n<ul>\r\n<li>在主题中，<strong>[[POSTS.MANAGE_TOPIC]]</strong>提供<strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>、<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong>和<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>。被移动的主题可以在原论坛中保留一个链接若干天。</li><li><strong>[[MERGETOPIC.TITLE]]</strong> 会将主题的所有帖子移动到另一个主题（按日期排序），<strong>[[SPLITTOPIC.TITLE]]</strong> 会将所选帖子移动到新主题或另一个主题。帖子菜单中的 <strong>[[SPLITTOPIC.FROM_HERE]]</strong> 会选择该帖子及其后的所有帖子。</li><li>帖子菜单中的 <strong>[[WARNUSER.TITLE]]</strong> 会以原因和积分警告其作者；警告会显示在帖子下方，仅版主和作者可见。积分在警告过期前有效，达到论坛的上限时该会员将被暂停。</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong>列出论坛的所有主题：选中多个主题，即可一次性锁定、移动或删除它们。</li>\r\n<li>置顶主题和公告在编辑第一个帖子时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>设置，永久主题（不会被自动清理删除）则通过<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>设置。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">管理帖子</h3>\r\n<ul>\r\n<li>你可以编辑和删除其他会员的帖子。删除帖子时，<strong>[[DELETEMESSAGE.DELETE_ALL]]</strong>会同时删除对该帖子的回复。</li>\r\n<li>帖子菜单中的<strong>[[BUTTON.BUTTON_MOVE]]</strong>可以将帖子移动到另一个主题，或将其拆分为一个新主题（<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>、<strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>）。</li>\r\n<li>在<a href=\"[[help:history]]\">帖子历史</a>中，你可以恢复帖子以前的版本。</li>\r\n<li>你可以在已锁定的主题中回复和编辑，并且你的帖子不会接受垃圾信息检查。</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">根据设置，版主还可以看到帖子的 IP 地址。会员的编辑、暂停和封禁由管理员负责。</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]昨天[/b] 于 {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} 个有效警告积分"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "要删除此警告吗？其积分将不再计算。"
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "已过期"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "过期时间"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "积分有效期（天）"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0：积分永久有效。"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "该会员的警告"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "积分在 {0} 天内有效。"
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "积分不会过期。"
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "你收到了一个警告，原因是你在 {0} 中的帖子。\n\n原因：{1}\n积分：{2}。{3}\n\n你现在有 {4} 个有效警告积分。"
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "永不过期"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "请输入警告原因。"
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "该会员没有警告。"
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "积分"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} 积分"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "此帖子的警告：{0}（{1} 积分）"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "你因此帖子收到了警告：{0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "原因"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "删除"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "警告已删除。"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "通过私信通知该会员"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "有效积分达到 {0} 时，该会员将被暂停 {1} 天。"
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} 个警告积分"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "已警告该会员，其警告积分达到 {0}，该会员被暂停至 {1}。"
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "帖子"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "警告用户"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "警告"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "已警告该会员。"
           }
         ]
       }

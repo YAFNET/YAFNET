@@ -923,6 +923,24 @@ public class HostSettingsInputModel
     public int ReputationMinDownVoting { get; set; }
 
     /// <summary>
+    /// Gets or sets the warning points that suspend a user.
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 1000)]
+    public int WarningSuspendPoints { get; set; }
+
+    /// <summary>
+    /// Gets or sets the days a user is suspended who reached the warning points.
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(1, 3650)]
+    public int WarningSuspendDays { get; set; }
+
+    /// <summary>
+    /// Gets or sets the days the points of a warning count.
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 3650)]
+    public int WarningExpireDays { get; set; }
+
+    /// <summary>
     /// Gets or sets the duration of the message notifcation.
     /// </summary>
     /// <value>The duration of the message notifcation.</value>

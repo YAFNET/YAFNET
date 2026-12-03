@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Bekijkt bedankjes"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Waarschuwt een lid"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Instellingen voor syndicatiefeeds"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Waarschuwingen"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Advertenties"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Bekijken van de profielen van andere gebruikers toestaan voor:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dagen dat de punten van een waarschuwing tellen"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "De moderator kan dit per waarschuwing wijzigen. 0: de punten tellen altijd."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Dagen van de schorsing"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Het aantal dagen dat een lid wordt geschorst dat de waarschuwingspunten heeft bereikt."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Waarschuwingspunten die een lid schorsen"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Als de actieve punten van de waarschuwingen van een lid dit aantal bereiken, wordt het lid geschorst. 0: waarschuwingen schorsen nooit."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderators zien <strong>[[TOOLBAR.MODERATE]]</strong> in de kopbalk. De pagina toont de forums die je modereert met het aantal <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> en <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In gemodereerde forums (en voor leden van wie de berichten moeten worden gecontroleerd) worden nieuwe berichten pas getoond nadat een moderator ze heeft goedgekeurd. Controleer het bericht en klik op <strong>[[MODERATE_FORUM.APPROVE]]</strong> of verwijder het.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>De lijst toont de gemelde berichten met de redenen en wie ze heeft gemeld. Lees het bericht (en de geschiedenis, als het is bewerkt), onderneem zo nodig actie (het bericht bewerken of verwijderen, met de auteur praten) en klik op <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Topics beheren</h3>\r\n<ul>\r\n<li>In een topic biedt <strong>[[POSTS.MANAGE_TOPIC]]</strong> de opties <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> en <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Een verplaatst topic kan enkele dagen een link in het oude forum achterlaten.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> verplaatst alle berichten van het topic naar een ander topic (gesorteerd op datum), <strong>[[SPLITTOPIC.TITLE]]</strong> verplaatst geselecteerde berichten naar een nieuw of ander topic. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in het menu van een bericht selecteert dat bericht en de volgende berichten.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> toont alle topics van een forum: selecteer er meerdere en sluit, verplaats of verwijder ze in één keer.</li>\r\n<li>Vastgezette topics en mededelingen stel je in met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als je het eerste bericht bewerkt, permanente topics (ze worden niet verwijderd door de automatische opschoning) met <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Berichten beheren</h3>\r\n<ul>\r\n<li>Je kunt de berichten van andere leden bewerken en verwijderen. Als je een bericht verwijdert, verwijdert <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ook de antwoorden erop.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in het menu van een bericht verplaatst het naar een ander topic of splitst het af naar een nieuw topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In de <a href=\"[[help:history]]\">berichtgeschiedenis</a> kun je een eerdere versie van een bericht herstellen.</li>\r\n<li>Je kunt antwoorden en bewerken in gesloten topics, en je berichten worden niet op spam gecontroleerd.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Afhankelijk van de instellingen zien moderators ook de IP-adressen van berichten. Leden worden bewerkt, geschorst en verbannen door de beheerders.</p>"
+            "#text": "<p>Moderators zien <strong>[[TOOLBAR.MODERATE]]</strong> in de kopbalk. De pagina toont de forums die je modereert met het aantal <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> en <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In gemodereerde forums (en voor leden van wie de berichten moeten worden gecontroleerd) worden nieuwe berichten pas getoond nadat een moderator ze heeft goedgekeurd. Controleer het bericht en klik op <strong>[[MODERATE_FORUM.APPROVE]]</strong> of verwijder het.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>De lijst toont de gemelde berichten met de redenen en wie ze heeft gemeld. Lees het bericht (en de geschiedenis, als het is bewerkt), onderneem zo nodig actie (het bericht bewerken of verwijderen, met de auteur praten) en klik op <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Topics beheren</h3>\r\n<ul>\r\n<li>In een topic biedt <strong>[[POSTS.MANAGE_TOPIC]]</strong> de opties <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> en <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Een verplaatst topic kan enkele dagen een link in het oude forum achterlaten.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> verplaatst alle berichten van het topic naar een ander topic (gesorteerd op datum), <strong>[[SPLITTOPIC.TITLE]]</strong> verplaatst geselecteerde berichten naar een nieuw of ander topic. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in het menu van een bericht selecteert dat bericht en de volgende berichten.</li><li><strong>[[WARNUSER.TITLE]]</strong> in het menu van een bericht waarschuwt de auteur met een reden en punten; de waarschuwing staat onder het bericht voor de moderators en de auteur. De punten tellen tot de waarschuwing verloopt, als ze de limiet van het forum bereiken wordt het lid geschorst.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> toont alle topics van een forum: selecteer er meerdere en sluit, verplaats of verwijder ze in één keer.</li>\r\n<li>Vastgezette topics en mededelingen stel je in met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als je het eerste bericht bewerkt, permanente topics (ze worden niet verwijderd door de automatische opschoning) met <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Berichten beheren</h3>\r\n<ul>\r\n<li>Je kunt de berichten van andere leden bewerken en verwijderen. Als je een bericht verwijdert, verwijdert <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ook de antwoorden erop.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in het menu van een bericht verplaatst het naar een ander topic of splitst het af naar een nieuw topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In de <a href=\"[[help:history]]\">berichtgeschiedenis</a> kun je een eerdere versie van een bericht herstellen.</li>\r\n<li>Je kunt antwoorden en bewerken in gesloten topics, en je berichten worden niet op spam gecontroleerd.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Afhankelijk van de instellingen zien moderators ook de IP-adressen van berichten. Leden worden bewerkt, geschorst en verbannen door de beheerders.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Gisteren[/b] om {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} actieve waarschuwingspunten"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Deze waarschuwing verwijderen? De punten tellen dan niet meer."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Verlopen"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Verloopt"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Punten tellen (dagen)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: de punten tellen altijd."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Waarschuwingen van het lid"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "De punten tellen {0} dagen."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "De punten verlopen niet."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Je hebt een waarschuwing gekregen voor je bericht in {0}.\n\nReden: {1}\nPunten: {2}. {3}\n\nJe hebt nu {4} actieve waarschuwingspunten."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Verloopt nooit"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Voer de reden van de waarschuwing in."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Het lid heeft geen waarschuwingen."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Punten"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} punten"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Waarschuwing voor dit bericht: {0} ({1} punten)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Je hebt een waarschuwing gekregen voor dit bericht: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Reden"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Verwijderen"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "De waarschuwing is verwijderd."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Het lid informeren met een privébericht"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Bij {0} actieve punten wordt het lid {1} dagen geschorst."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} waarschuwingspunten"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Het lid is gewaarschuwd en heeft {0} waarschuwingspunten bereikt, het lid is geschorst tot {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Bericht"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Gebruiker waarschuwen"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Waarschuwen"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Het lid is gewaarschuwd."
           }
         ]
       }

@@ -1121,6 +1121,10 @@
                 {
                     "@tag": "VIEWTHANKS",
                     "#text": "Views thanks info"
+                },
+                {
+                    "@tag": "WARNUSER",
+                    "#text": "Warns a member"
                 }
             ]
         },
@@ -5594,6 +5598,10 @@
                     "#text": "Syndication Feed Settings"
                 },
                 {
+                    "@tag": "HEADER_WARNINGS",
+                    "#text": "Warnings"
+                },
+                {
                     "@tag": "HOST_ADVERTS",
                     "#text": "Adverts"
                 },
@@ -6712,6 +6720,30 @@
                 {
                     "@tag": "VIEWPROFILE_PERMISSION_HELP",
                     "#text": "Allow viewing of other users' profiles to:"
+                },
+                {
+                    "@tag": "WARNING_EXPIRE_DAYS",
+                    "#text": "Days the points of a warning count"
+                },
+                {
+                    "@tag": "WARNING_EXPIRE_DAYS_HELP",
+                    "#text": "The moderator can change it for each warning. 0: the points always count."
+                },
+                {
+                    "@tag": "WARNING_SUSPEND_DAYS",
+                    "#text": "Days of the suspension"
+                },
+                {
+                    "@tag": "WARNING_SUSPEND_DAYS_HELP",
+                    "#text": "The days a member is suspended who reached the warning points."
+                },
+                {
+                    "@tag": "WARNING_SUSPEND_POINTS",
+                    "#text": "Warning points that suspend a member"
+                },
+                {
+                    "@tag": "WARNING_SUSPEND_POINTS_HELP",
+                    "#text": "When the active points of the warnings of a member reach this number, the member is suspended. 0: warnings never suspend."
                 },
                 {
                     "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
                 },
                 {
                     "@tag": "MODERATINGCONTENT",
-                    "#text": "<p>Moderators see <strong>[[TOOLBAR.MODERATE]]</strong> in the header. The page lists the forums you moderate with the number of <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> and <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderated forums (and for members whose posts must be checked) new posts are only shown after a moderator approved them. Check the post and click <strong>[[MODERATE_FORUM.APPROVE]]</strong> or delete it.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>The list shows the reported posts with the reasons and who reported them. Read the post (and its history, if it was edited), take action if needed (edit or delete the post, talk to the author) and click <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Managing topics</h3>\r\n<ul>\r\n<li>In a topic, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offers <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> and <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. A moved topic can leave a link in the old forum for some days.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> moves all posts of the topic into another topic (sorted by their dates), <strong>[[SPLITTOPIC.TITLE]]</strong> moves selected posts to a new or another topic. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in the menu of a post selects that post and the following posts.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lists all topics of a forum: select several and lock, move or delete them at once.</li>\r\n<li>Sticky topics and announcements are set with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when you edit the first post, persistent topics (they are not removed by the automatic cleanup) with <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Managing posts</h3>\r\n<ul>\r\n<li>You can edit and delete the posts of other members. When you delete a post, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> also deletes the replies to it.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in the menu of a post moves it to another topic or splits it into a new topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In the <a href=\"[[help:history]]\">message history</a> you can restore an earlier version of a post.</li>\r\n<li>You can reply and edit in locked topics, and your posts are not checked for spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Depending on the settings, moderators also see the IP addresses of posts. Members are edited, suspended and banned by the administrators.</p>"
+                    "#text": "<p>Moderators see <strong>[[TOOLBAR.MODERATE]]</strong> in the header. The page lists the forums you moderate with the number of <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> and <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderated forums (and for members whose posts must be checked) new posts are only shown after a moderator approved them. Check the post and click <strong>[[MODERATE_FORUM.APPROVE]]</strong> or delete it.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>The list shows the reported posts with the reasons and who reported them. Read the post (and its history, if it was edited), take action if needed (edit or delete the post, talk to the author) and click <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Managing topics</h3>\r\n<ul>\r\n<li>In a topic, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offers <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> and <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. A moved topic can leave a link in the old forum for some days.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> moves all posts of the topic into another topic (sorted by their dates), <strong>[[SPLITTOPIC.TITLE]]</strong> moves selected posts to a new or another topic. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in the menu of a post selects that post and the following posts.</li><li><strong>[[WARNUSER.TITLE]]</strong> in the menu of a post warns its author with a reason and points; the warning is shown below the post to the moderators and the author. The points count until the warning expires, when they reach the limit of the board the member is suspended.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lists all topics of a forum: select several and lock, move or delete them at once.</li>\r\n<li>Sticky topics and announcements are set with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when you edit the first post, persistent topics (they are not removed by the automatic cleanup) with <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Managing posts</h3>\r\n<ul>\r\n<li>You can edit and delete the posts of other members. When you delete a post, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> also deletes the replies to it.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in the menu of a post moves it to another topic or splits it into a new topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In the <a href=\"[[help:history]]\">message history</a> you can restore an earlier version of a post.</li>\r\n<li>You can reply and edit in locked topics, and your posts are not checked for spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Depending on the settings, moderators also see the IP addresses of posts. Members are edited, suspended and banned by the administrators.</p>"
                 },
                 {
                     "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
                 {
                     "@tag": "YESTERDAYAT",
                     "#text": "[b]Yesterday[/b] at {0:T}"
+                }
+            ]
+        },
+        {
+            "@name": "WARNUSER",
+            "Resource": [
+                {
+                    "@tag": "ACTIVE_POINTS",
+                    "#text": "{0} active warning points"
+                },
+                {
+                    "@tag": "CONFIRM_REMOVE",
+                    "#text": "Remove this warning? Its points do not count anymore."
+                },
+                {
+                    "@tag": "EXPIRED",
+                    "#text": "Expired"
+                },
+                {
+                    "@tag": "EXPIRES_ON",
+                    "#text": "Expires"
+                },
+                {
+                    "@tag": "EXPIRE_DAYS",
+                    "#text": "Points count for (days)"
+                },
+                {
+                    "@tag": "EXPIRE_DAYS_HELP",
+                    "#text": "0: the points always count."
+                },
+                {
+                    "@tag": "HISTORY",
+                    "#text": "Warnings of the member"
+                },
+                {
+                    "@tag": "MESSAGE_EXPIRES",
+                    "#text": "The points count for {0} days."
+                },
+                {
+                    "@tag": "MESSAGE_NEVER_EXPIRES",
+                    "#text": "The points do not expire."
+                },
+                {
+                    "@tag": "MESSAGE_TEXT",
+                    "#text": "You received a warning for your post in {0}.\n\nReason: {1}\nPoints: {2}. {3}\n\nYou now have {4} active warning points."
+                },
+                {
+                    "@tag": "NEVER_EXPIRES",
+                    "#text": "Never expires"
+                },
+                {
+                    "@tag": "NO_REASON",
+                    "#text": "Please enter the reason of the warning."
+                },
+                {
+                    "@tag": "NO_WARNINGS",
+                    "#text": "The member has no warnings."
+                },
+                {
+                    "@tag": "POINTS",
+                    "#text": "Points"
+                },
+                {
+                    "@tag": "POINTS_BADGE",
+                    "#text": "{0} points"
+                },
+                {
+                    "@tag": "POST_WARNING",
+                    "#text": "Warning for this post: {0} ({1} points)"
+                },
+                {
+                    "@tag": "POST_WARNING_OWN",
+                    "#text": "You received a warning for this post: {0}"
+                },
+                {
+                    "@tag": "REASON",
+                    "#text": "Reason"
+                },
+                {
+                    "@tag": "REMOVE",
+                    "#text": "Remove"
+                },
+                {
+                    "@tag": "REMOVED",
+                    "#text": "The warning was removed."
+                },
+                {
+                    "@tag": "SEND_MESSAGE",
+                    "#text": "Tell the member in a private message"
+                },
+                {
+                    "@tag": "SUSPEND_INFO",
+                    "#text": "At {0} active points the member is suspended for {1} days."
+                },
+                {
+                    "@tag": "SUSPEND_REASON",
+                    "#text": "{0} warning points"
+                },
+                {
+                    "@tag": "SUSPENDED",
+                    "#text": "The member was warned and reached {0} warning points, the member is suspended until {1}."
+                },
+                {
+                    "@tag": "THE_POST",
+                    "#text": "Post"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Warn User"
+                },
+                {
+                    "@tag": "WARN",
+                    "#text": "Warn"
+                },
+                {
+                    "@tag": "WARNED",
+                    "#text": "The member was warned."
                 }
             ]
         }

@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "צופה במידע על התודות"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "מזהיר חבר"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "הגדרות פידים"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "אזהרות"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "פרסומות"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "אפשר צפייה בפרופילים של משתמשים אחרים עבור:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "ימים שבהם נקודות האזהרה נספרות"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "המנהל יכול לשנות זאת לכל אזהרה. 0: הנקודות נספרות תמיד."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "ימי ההשעיה"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "מספר הימים שבהם מושעה חבר שהגיע לנקודות האזהרה."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "נקודות אזהרה שמשעות חבר"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "כאשר הנקודות הפעילות של אזהרות החבר מגיעות למספר זה, החבר מושעה. 0: אזהרות לעולם אינן משעות."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>מנחים רואים את <strong>[[TOOLBAR.MODERATE]]</strong> בסרגל העליון. הדף מפרט את הפורומים שאתם מנחים עם מספר <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ו<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>בפורומים מפוקחים (ולחברים שההודעות שלהם חייבות להיבדק) הודעות חדשות מוצגות רק אחרי שמנחה אישר אותן. בדקו את ההודעה ולחצו על <strong>[[MODERATE_FORUM.APPROVE]]</strong> או מחקו אותה.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>הרשימה מציגה את ההודעות שדווחו עם הסיבות ועם מי שדיווח עליהן. קראו את ההודעה (ואת ההיסטוריה שלה, אם היא נערכה), פעלו אם צריך (ערכו או מחקו את ההודעה, דברו עם הכותב) ולחצו על <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">ניהול דיונים</h3>\r\n<ul>\r\n<li>בתוך דיון, <strong>[[POSTS.MANAGE_TOPIC]]</strong> מציע <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ו<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. דיון שהועבר יכול להשאיר קישור בפורום הישן לכמה ימים.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> מעביר את כל ההודעות של הדיון לדיון אחר (ממוינות לפי תאריך), <strong>[[SPLITTOPIC.TITLE]]</strong> מעביר הודעות שנבחרו לדיון חדש או אחר. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> בתפריט של הודעה בוחר אותה ואת ההודעות שאחריה.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> מפרט את כל הדיונים של פורום: בחרו כמה מהם ונעלו, העבירו או מחקו אותם בבת אחת.</li>\r\n<li>דיונים נעוצים והכרזות נקבעים ב<strong>[[POSTMESSAGE.PRIORITY]]</strong> כשעורכים את ההודעה הראשונה, ודיונים קבועים (שאינם מוסרים בניקוי האוטומטי) ב<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">ניהול הודעות</h3>\r\n<ul>\r\n<li>אתם יכולים לערוך ולמחוק הודעות של חברים אחרים. כשאתם מוחקים הודעה, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> מוחק גם את התגובות אליה.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> בתפריט של הודעה מעביר אותה לדיון אחר או מפצל אותה לדיון חדש (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>ב<a href=\"[[help:history]]\">היסטוריית ההודעה</a> אפשר לשחזר גרסה קודמת של הודעה.</li>\r\n<li>אתם יכולים להגיב ולערוך בדיונים נעולים, וההודעות שלכם אינן נבדקות לאיתור ספאם.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">בהתאם להגדרות, מנחים רואים גם את כתובות ה־IP של הודעות. עריכה, השעיה וחסימה של חברים נעשות על ידי המנהלים.</p>"
+            "#text": "<p>מנחים רואים את <strong>[[TOOLBAR.MODERATE]]</strong> בסרגל העליון. הדף מפרט את הפורומים שאתם מנחים עם מספר <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ו<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>בפורומים מפוקחים (ולחברים שההודעות שלהם חייבות להיבדק) הודעות חדשות מוצגות רק אחרי שמנחה אישר אותן. בדקו את ההודעה ולחצו על <strong>[[MODERATE_FORUM.APPROVE]]</strong> או מחקו אותה.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>הרשימה מציגה את ההודעות שדווחו עם הסיבות ועם מי שדיווח עליהן. קראו את ההודעה (ואת ההיסטוריה שלה, אם היא נערכה), פעלו אם צריך (ערכו או מחקו את ההודעה, דברו עם הכותב) ולחצו על <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">ניהול דיונים</h3>\r\n<ul>\r\n<li>בתוך דיון, <strong>[[POSTS.MANAGE_TOPIC]]</strong> מציע <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ו<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. דיון שהועבר יכול להשאיר קישור בפורום הישן לכמה ימים.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> מעביר את כל ההודעות של הדיון לדיון אחר (ממוינות לפי תאריך), <strong>[[SPLITTOPIC.TITLE]]</strong> מעביר הודעות שנבחרו לדיון חדש או אחר. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> בתפריט של הודעה בוחר אותה ואת ההודעות שאחריה.</li><li><strong>[[WARNUSER.TITLE]]</strong> בתפריט של הודעה מזהיר את כותבה עם סיבה ונקודות; האזהרה מוצגת מתחת להודעה למנהלים ולכותב. הנקודות נספרות עד שהאזהרה פגה, וכאשר הן מגיעות למגבלת הפורום החבר מושעה.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> מפרט את כל הדיונים של פורום: בחרו כמה מהם ונעלו, העבירו או מחקו אותם בבת אחת.</li>\r\n<li>דיונים נעוצים והכרזות נקבעים ב<strong>[[POSTMESSAGE.PRIORITY]]</strong> כשעורכים את ההודעה הראשונה, ודיונים קבועים (שאינם מוסרים בניקוי האוטומטי) ב<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">ניהול הודעות</h3>\r\n<ul>\r\n<li>אתם יכולים לערוך ולמחוק הודעות של חברים אחרים. כשאתם מוחקים הודעה, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> מוחק גם את התגובות אליה.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> בתפריט של הודעה מעביר אותה לדיון אחר או מפצל אותה לדיון חדש (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>ב<a href=\"[[help:history]]\">היסטוריית ההודעה</a> אפשר לשחזר גרסה קודמת של הודעה.</li>\r\n<li>אתם יכולים להגיב ולערוך בדיונים נעולים, וההודעות שלכם אינן נבדקות לאיתור ספאם.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">בהתאם להגדרות, מנחים רואים גם את כתובות ה־IP של הודעות. עריכה, השעיה וחסימה של חברים נעשות על ידי המנהלים.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]אתמול[/b] ב-{0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} נקודות אזהרה פעילות"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "להסיר אזהרה זו? הנקודות שלה לא ייספרו יותר."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "פג תוקף"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "פג תוקף ב-"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "הנקודות נספרות במשך (ימים)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: הנקודות נספרות תמיד."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "האזהרות של החבר"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "הנקודות נספרות במשך {0} ימים."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "הנקודות אינן פגות."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "קיבלתם אזהרה על ההודעה שלכם ב-{0}.\n\nסיבה: {1}\nנקודות: {2}. {3}\n\nיש לכם כעת {4} נקודות אזהרה פעילות."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "לעולם לא פג"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "הזינו את סיבת האזהרה."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "לחבר אין אזהרות."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "נקודות"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} נקודות"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "אזהרה על הודעה זו: {0} ({1} נקודות)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "קיבלתם אזהרה על הודעה זו: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "סיבה"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "הסר"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "האזהרה הוסרה."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "הודע לחבר בהודעה פרטית"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "ב-{0} נקודות פעילות החבר מושעה למשך {1} ימים."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} נקודות אזהרה"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "החבר הוזהר והגיע ל-{0} נקודות אזהרה, החבר מושעה עד {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "הודעה"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "הזהר משתמש"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "הזהר"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "החבר הוזהר."
           }
         ]
       }

@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Consulte les remerciements"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Avertit un membre"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Paramètres des flux de syndication"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Avertissements"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Publicités"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Autoriser la visualisation des profils d'autres utilisateurs pour :"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Jours pendant lesquels les points d’un avertissement comptent"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Le modérateur peut le modifier pour chaque avertissement. 0 : les points comptent toujours."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Jours de suspension"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Le nombre de jours de suspension d’un membre qui a atteint les points d’avertissement."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Points d’avertissement qui suspendent un membre"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Lorsque les points actifs des avertissements d’un membre atteignent ce nombre, le membre est suspendu. 0 : les avertissements ne suspendent jamais."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Les modérateurs voient <strong>[[TOOLBAR.MODERATE]]</strong> dans l’en-tête. La page liste les forums que vous modérez avec le nombre de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> et de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Dans les forums modérés (et pour les membres dont les messages doivent être vérifiés), les nouveaux messages ne sont affichés qu’après avoir été approuvés par un modérateur. Vérifiez le message et cliquez sur <strong>[[MODERATE_FORUM.APPROVE]]</strong> ou supprimez-le.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La liste affiche les messages signalés avec les raisons et les personnes qui les ont signalés. Lisez le message (et son historique s’il a été modifié), agissez si nécessaire (modifiez ou supprimez le message, parlez à l’auteur) et cliquez sur <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gérer les sujets</h3>\r\n<ul>\r\n<li>Dans un sujet, <strong>[[POSTS.MANAGE_TOPIC]]</strong> propose <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> et <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un sujet déplacé peut laisser un lien dans l’ancien forum pendant quelques jours.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> déplace tous les messages du sujet dans un autre sujet (triés par date), <strong>[[SPLITTOPIC.TITLE]]</strong> déplace les messages sélectionnés vers un nouveau sujet ou un autre sujet. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> dans le menu d’un message sélectionne ce message et les suivants.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liste tous les sujets d’un forum : sélectionnez-en plusieurs et verrouillez-les, déplacez-les ou supprimez-les d’un coup.</li>\r\n<li>Les sujets épinglés et les annonces se définissent avec <strong>[[POSTMESSAGE.PRIORITY]]</strong> lorsque vous modifiez le premier message, les sujets persistants (ils ne sont pas supprimés par le nettoyage automatique) avec <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gérer les messages</h3>\r\n<ul>\r\n<li>Vous pouvez modifier et supprimer les messages des autres membres. Lorsque vous supprimez un message, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> supprime aussi les réponses à ce message.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> dans le menu d’un message le déplace vers un autre sujet ou le sépare dans un nouveau sujet (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Dans l’<a href=\"[[help:history]]\">historique des messages</a>, vous pouvez restaurer une version précédente d’un message.</li>\r\n<li>Vous pouvez répondre et modifier dans les sujets verrouillés, et vos messages ne sont pas vérifiés contre le spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Selon les paramètres, les modérateurs voient aussi les adresses IP des messages. Les membres sont modifiés, suspendus et bannis par les administrateurs.</p>"
+            "#text": "<p>Les modérateurs voient <strong>[[TOOLBAR.MODERATE]]</strong> dans l’en-tête. La page liste les forums que vous modérez avec le nombre de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> et de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Dans les forums modérés (et pour les membres dont les messages doivent être vérifiés), les nouveaux messages ne sont affichés qu’après avoir été approuvés par un modérateur. Vérifiez le message et cliquez sur <strong>[[MODERATE_FORUM.APPROVE]]</strong> ou supprimez-le.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La liste affiche les messages signalés avec les raisons et les personnes qui les ont signalés. Lisez le message (et son historique s’il a été modifié), agissez si nécessaire (modifiez ou supprimez le message, parlez à l’auteur) et cliquez sur <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gérer les sujets</h3>\r\n<ul>\r\n<li>Dans un sujet, <strong>[[POSTS.MANAGE_TOPIC]]</strong> propose <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> et <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un sujet déplacé peut laisser un lien dans l’ancien forum pendant quelques jours.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> déplace tous les messages du sujet dans un autre sujet (triés par date), <strong>[[SPLITTOPIC.TITLE]]</strong> déplace les messages sélectionnés vers un nouveau sujet ou un autre sujet. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> dans le menu d’un message sélectionne ce message et les suivants.</li><li><strong>[[WARNUSER.TITLE]]</strong> dans le menu d’un message avertit son auteur avec une raison et des points ; l’avertissement s’affiche sous le message pour les modérateurs et l’auteur. Les points comptent jusqu’à l’expiration de l’avertissement, lorsqu’ils atteignent la limite du forum, le membre est suspendu.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liste tous les sujets d’un forum : sélectionnez-en plusieurs et verrouillez-les, déplacez-les ou supprimez-les d’un coup.</li>\r\n<li>Les sujets épinglés et les annonces se définissent avec <strong>[[POSTMESSAGE.PRIORITY]]</strong> lorsque vous modifiez le premier message, les sujets persistants (ils ne sont pas supprimés par le nettoyage automatique) avec <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gérer les messages</h3>\r\n<ul>\r\n<li>Vous pouvez modifier et supprimer les messages des autres membres. Lorsque vous supprimez un message, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> supprime aussi les réponses à ce message.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> dans le menu d’un message le déplace vers un autre sujet ou le sépare dans un nouveau sujet (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Dans l’<a href=\"[[help:history]]\">historique des messages</a>, vous pouvez restaurer une version précédente d’un message.</li>\r\n<li>Vous pouvez répondre et modifier dans les sujets verrouillés, et vos messages ne sont pas vérifiés contre le spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Selon les paramètres, les modérateurs voient aussi les adresses IP des messages. Les membres sont modifiés, suspendus et bannis par les administrateurs.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Hier[/b] à {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} points d’avertissement actifs"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Retirer cet avertissement ? Ses points ne compteront plus."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Expiré"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Expire le"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Les points comptent pendant (jours)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0 : les points comptent toujours."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Avertissements du membre"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Les points comptent pendant {0} jours."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Les points n’expirent pas."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Vous avez reçu un avertissement pour votre message dans {0}.\n\nRaison : {1}\nPoints : {2}. {3}\n\nVous avez maintenant {4} points d’avertissement actifs."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "N’expire jamais"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Veuillez saisir la raison de l’avertissement."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Le membre n’a aucun avertissement."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Points"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} points"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Avertissement pour ce message : {0} ({1} points)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Vous avez reçu un avertissement pour ce message : {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Raison"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Retirer"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "L’avertissement a été retiré."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Informer le membre par message privé"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "À {0} points actifs, le membre est suspendu pendant {1} jours."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} points d’avertissement"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Le membre a été averti et a atteint {0} points d’avertissement, il est suspendu jusqu’au {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Message"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Avertir l’utilisateur"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Avertir"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Le membre a été averti."
           }
         ]
       }

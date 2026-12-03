@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Peržiūri padėkų informaciją"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Įspėja narį"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Sindikavimo kanalų nustatymai"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Įspėjimai"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Reklama"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Leisti peržiūrėti kitų naudotojų profilius:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dienos, kurias galioja įspėjimo taškai"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderatorius gali tai pakeisti kiekvienam įspėjimui. 0: taškai galioja visada."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Sustabdymo dienos"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Dienos, kurioms sustabdomas narys, pasiekęs įspėjimo taškus."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Įspėjimo taškai, kurie sustabdo narį"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Kai nario įspėjimų aktyvūs taškai pasiekia šį skaičių, narys sustabdomas. 0: įspėjimai niekada nesustabdo."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatoriai antraštėje mato <strong>[[TOOLBAR.MODERATE]]</strong>. Puslapyje išvardyti jūsų moderuojami forumai su <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ir <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> skaičiumi.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderuojamuose forumuose (ir narių, kurių pranešimus reikia tikrinti, atveju) nauji pranešimai rodomi tik po to, kai juos patvirtina moderatorius. Patikrinkite pranešimą ir spustelėkite <strong>[[MODERATE_FORUM.APPROVE]]</strong> arba jį ištrinkite.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Sąraše rodomi pranešti įrašai su priežastimis ir tuo, kas apie juos pranešė. Perskaitykite pranešimą (ir jo istoriją, jei jis buvo redaguotas), prireikus imkitės veiksmų (redaguokite ar ištrinkite pranešimą, pasikalbėkite su autoriumi) ir spustelėkite <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Temų tvarkymas</h3>\r\n<ul>\r\n<li>Temoje <strong>[[POSTS.MANAGE_TOPIC]]</strong> siūlo <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ir <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Perkelta tema senajame forume kelias dienas gali palikti nuorodą.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> perkelia visus temos pranešimus į kitą temą (surikiuotus pagal datą), <strong>[[SPLITTOPIC.TITLE]]</strong> perkelia pasirinktus pranešimus į naują arba kitą temą. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> pranešimo meniu pasirenka tą pranešimą ir po jo einančius.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> išvardija visas forumo temas: pažymėkite kelias ir iš karto jas užrakinkite, perkelkite ar ištrinkite.</li>\r\n<li>Prisegtos temos ir skelbimai nustatomi su <strong>[[POSTMESSAGE.PRIORITY]]</strong> redaguojant pirmąjį pranešimą, nuolatinės temos (automatinis valymas jų nepašalina) – su <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Pranešimų tvarkymas</h3>\r\n<ul>\r\n<li>Galite redaguoti ir trinti kitų narių pranešimus. Kai trinate pranešimą, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ištrina ir atsakymus į jį.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> pranešimo meniu perkelia jį į kitą temą arba atskiria į naują temą (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Pranešimo istorijoje</a> galite atkurti ankstesnę pranešimo versiją.</li>\r\n<li>Galite atsakyti ir redaguoti užrakintose temose, o jūsų pranešimai netikrinami dėl šlamšto.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Priklausomai nuo nustatymų, moderatoriai taip pat mato pranešimų IP adresus. Narius redaguoja, sustabdo ir užblokuoja administratoriai.</p>"
+            "#text": "<p>Moderatoriai antraštėje mato <strong>[[TOOLBAR.MODERATE]]</strong>. Puslapyje išvardyti jūsų moderuojami forumai su <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ir <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> skaičiumi.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderuojamuose forumuose (ir narių, kurių pranešimus reikia tikrinti, atveju) nauji pranešimai rodomi tik po to, kai juos patvirtina moderatorius. Patikrinkite pranešimą ir spustelėkite <strong>[[MODERATE_FORUM.APPROVE]]</strong> arba jį ištrinkite.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Sąraše rodomi pranešti įrašai su priežastimis ir tuo, kas apie juos pranešė. Perskaitykite pranešimą (ir jo istoriją, jei jis buvo redaguotas), prireikus imkitės veiksmų (redaguokite ar ištrinkite pranešimą, pasikalbėkite su autoriumi) ir spustelėkite <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Temų tvarkymas</h3>\r\n<ul>\r\n<li>Temoje <strong>[[POSTS.MANAGE_TOPIC]]</strong> siūlo <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ir <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Perkelta tema senajame forume kelias dienas gali palikti nuorodą.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> perkelia visus temos pranešimus į kitą temą (surikiuotus pagal datą), <strong>[[SPLITTOPIC.TITLE]]</strong> perkelia pasirinktus pranešimus į naują arba kitą temą. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> pranešimo meniu pasirenka tą pranešimą ir po jo einančius.</li><li><strong>[[WARNUSER.TITLE]]</strong> pranešimo meniu įspėja jo autorių nurodant priežastį ir taškus; įspėjimas rodomas po pranešimu moderatoriams ir autoriui. Taškai galioja, kol įspėjimas nesibaigia, o pasiekus forumo ribą narys sustabdomas.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> išvardija visas forumo temas: pažymėkite kelias ir iš karto jas užrakinkite, perkelkite ar ištrinkite.</li>\r\n<li>Prisegtos temos ir skelbimai nustatomi su <strong>[[POSTMESSAGE.PRIORITY]]</strong> redaguojant pirmąjį pranešimą, nuolatinės temos (automatinis valymas jų nepašalina) – su <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Pranešimų tvarkymas</h3>\r\n<ul>\r\n<li>Galite redaguoti ir trinti kitų narių pranešimus. Kai trinate pranešimą, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ištrina ir atsakymus į jį.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> pranešimo meniu perkelia jį į kitą temą arba atskiria į naują temą (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Pranešimo istorijoje</a> galite atkurti ankstesnę pranešimo versiją.</li>\r\n<li>Galite atsakyti ir redaguoti užrakintose temose, o jūsų pranešimai netikrinami dėl šlamšto.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Priklausomai nuo nustatymų, moderatoriai taip pat mato pranešimų IP adresus. Narius redaguoja, sustabdo ir užblokuoja administratoriai.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Vakar[/b] {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "Aktyvūs įspėjimo taškai: {0}"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Pašalinti šį įspėjimą? Jo taškai nebebus skaičiuojami."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Pasibaigęs"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Baigiasi"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Taškai galioja (dienos)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: taškai galioja visada."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Nario įspėjimai"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Taškai galioja {0} d."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Taškai nesibaigia."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Gavote įspėjimą dėl savo pranešimo temoje {0}.\n\nPriežastis: {1}\nTaškai: {2}. {3}\n\nDabar turite aktyvių įspėjimo taškų: {4}."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Niekada nesibaigia"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Įveskite įspėjimo priežastį."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Narys neturi įspėjimų."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Taškai"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "Taškai: {0}"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Įspėjimas už šį pranešimą: {0} (taškai: {1})"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Gavote įspėjimą už šį pranešimą: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Priežastis"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Pašalinti"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Įspėjimas pašalintas."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Pranešti nariui asmenine žinute"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Surinkus {0} aktyvių taškų narys sustabdomas {1} d."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "Įspėjimo taškai: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Narys buvo įspėtas ir surinko {0} įspėjimo taškų, narys sustabdytas iki {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Pranešimas"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Įspėti vartotoją"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Įspėti"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Narys buvo įspėtas."
           }
         ]
       }

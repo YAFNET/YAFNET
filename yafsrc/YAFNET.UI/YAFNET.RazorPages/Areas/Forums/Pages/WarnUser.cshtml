@@ -1,0 +1,144 @@
+@page "{m:int}/{handler?}"
+@using YAF.Core.Extensions
+@using YAF.Core.Helpers
+@using YAF.Types.Constants
+@using YAF.Types.Interfaces
+@using YAF.Web.HtmlHelpers
+@model WarnUserModel
+
+@{
+    var limit = Model.PageBoardContext.BoardSettings.WarningSuspendPoints;
+    var now = DateTime.UtcNow;
+}
+
+<form method="post" class="post-action-page warn-user">
+    @* Enter in the reason warns (the first submit button of the form, not the removal of an earlier warning) *@
+    <button type="submit" asp-page-handler="Warn" asp-route-m="@Model.PageBoardContext.PageMessage.ID" class="visually-hidden" tabindex="-1" aria-hidden="true"></button>
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h4 mb-0">@Html.Icon("exclamation-triangle")@Html.LocalizedText("WARNUSER", "TITLE")</h2>
+    </div>
+
+    <div class="card mb-3 post-action-preview">
+        <div class="card-header">
+            <div class="fw-semibold text-break">@Model.PageBoardContext.PageTopic.TopicName</div>
+            <div class="post-action-meta">
+                <span>@Html.Icon("user")@Html.UserLink(Model.Author)</span>
+                <span>@Html.Icon("clock")@Html.DisplayDateTime(DateTimeFormat.Both, Model.PageBoardContext.PageMessage.Posted)</span>
+            </div>
+        </div>
+        <div class="card-body post-action-body">
+            <messagePostData show-attachments="false" show-signature="false" current-message="@Model.PageBoardContext.PageMessage"></messagePostData>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span>@Html.Icon("history")@Html.LocalizedText("WARNUSER", "HISTORY")</span>
+            <span class="badge @(limit > 0 && Model.ActivePoints >= limit ? "text-bg-danger" : "text-bg-secondary")" id="ActivePoints">
+                @Html.Raw(Model.GetTextFormatted("ACTIVE_POINTS", Model.ActivePoints))
+            </span>
+        </div>
+        @if (Model.Warnings.Count == 0)
+        {
+            <div class="card-body text-body-secondary">@Html.LocalizedText("WARNUSER", "NO_WARNINGS")</div>
+        }
+        else
+        {
+            <ul class="list-group list-group-flush">
+                @foreach (var (warning, moderator) in Model.Warnings)
+                {
+                    var expired = warning.Expires is { } expires && expires <= now;
+
+                    <li class="list-group-item warn-history@(expired ? " is-expired" : string.Empty)">
+                        <div class="warn-history-main">
+                            <div class="warn-history-meta">
+                                <span class="badge @(expired ? "text-bg-light" : "text-bg-warning")">@Html.Raw(Model.GetTextFormatted("POINTS_BADGE", warning.Points))</span>
+                                <span>@Html.Icon("clock")@Html.DisplayDateTime(DateTimeFormat.Both, warning.Created)</span>
+                                @if (moderator is not null)
+                                {
+                                    <span>@Html.Icon("user-shield")@Html.UserLink(moderator)</span>
+                                }
+                                <span>
+                                    @if (expired)
+                                    {
+                                        @Html.LocalizedText("WARNUSER", "EXPIRED")
+                                    }
+                                    else if (warning.Expires.HasValue)
+                                    {
+                                        <text>@Html.LocalizedText("WARNUSER", "EXPIRES_ON") @Html.DisplayDateTime(DateTimeFormat.Both, warning.Expires.Value)</text>
+                                    }
+                                    else
+                                    {
+                                        @Html.LocalizedText("WARNUSER", "NEVER_EXPIRES")
+                                    }
+                                </span>
+                                @if (warning.MessageID.HasValue && warning.MessageID != Model.PageBoardContext.PageMessage.ID)
+                                {
+                                    <a href="@Html.Raw(Model.Get<ILinkBuilder>().GetLink(ForumPages.Post, new { m = warning.MessageID }))">@Html.Icon("comment")@Html.LocalizedText("WARNUSER", "THE_POST")</a>
+                                }
+                            </div>
+                            <div class="text-break">@warning.Reason</div>
+                        </div>
+                        <button type="submit"
+                                asp-page-handler="Remove"
+                                asp-route-m="@Model.PageBoardContext.PageMessage.ID"
+                                asp-route-id="@warning.ID"
+                                button-style="OutlineSecondary"
+                                button-size="Small"
+                                icon="trash"
+                                return-confirm-tag="CONFIRM_REMOVE"
+                                text-localized-page="WARNUSER"
+                                text-localized-tag="REMOVE"></button>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="mb-3">
+                <label asp-for="Input.Reason" class="form-label">@Html.LocalizedText("WARNUSER", "REASON")</label>
+                <input type="text" asp-for="Input.Reason" class="form-control" maxlength="255" />
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-sm-6">
+                    <label asp-for="Input.Points" class="form-label">@Html.LocalizedText("WARNUSER", "POINTS")</label>
+                    <input type="number" asp-for="Input.Points" class="form-control" min="0" max="1000" />
+                </div>
+                <div class="col-sm-6">
+                    <label asp-for="Input.ExpireDays" class="form-label">@Html.LocalizedText("WARNUSER", "EXPIRE_DAYS")</label>
+                    <input type="number" asp-for="Input.ExpireDays" class="form-control" min="0" max="3650" aria-describedby="ExpireDaysHelp" />
+                    <div class="form-text" id="ExpireDaysHelp">@Html.LocalizedText("WARNUSER", "EXPIRE_DAYS_HELP")</div>
+                </div>
+            </div>
+            @if (limit > 0)
+            {
+                <p class="form-text">@Html.Raw(Model.GetTextFormatted("SUSPEND_INFO", limit, Model.PageBoardContext.BoardSettings.WarningSuspendDays))</p>
+            }
+            <div class="post-action-option">
+                <div class="form-check form-switch">
+                    <input asp-for="Input.SendMessage" class="form-check-input" type="checkbox" />
+                    <label asp-for="Input.SendMessage" class="form-check-label">@Html.LocalizedText("WARNUSER", "SEND_MESSAGE")</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-action-bar">
+        <a role="button"
+           href="@Html.Raw(Model.Get<ILinkBuilder>().GetLink(ForumPages.Post, new { m = Model.PageBoardContext.PageMessage.ID, name = Model.PageBoardContext.PageTopic.TopicName }))"
+           button-style="Secondary"
+           icon="reply"
+           text-localized-page="COMMON"
+           text-localized-tag="CANCEL"></a>
+        <button type="submit"
+                asp-page-handler="Warn"
+                asp-route-m="@Model.PageBoardContext.PageMessage.ID"
+                button-style="Danger"
+                icon="exclamation-triangle"
+                text-localized-page="WARNUSER"
+                text-localized-tag="WARN"></button>
+    </div>
+</form>

@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Vê informações de agradecimentos"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Avisa um membro"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Definições de feeds de sindicação"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Avisos"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Anúncios"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Permitir ver os perfis de outros utilizadores a:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dias em que contam os pontos de um aviso"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "O moderador pode alterar isto em cada aviso. 0: os pontos contam sempre."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Dias de suspensão"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Os dias de suspensão de um membro que atingiu os pontos de aviso."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Pontos de aviso que suspendem um membro"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Quando os pontos ativos dos avisos de um membro atingem este número, o membro é suspenso. 0: os avisos nunca suspendem."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Os moderadores veem <strong>[[TOOLBAR.MODERATE]]</strong> no cabeçalho. A página lista os fóruns que modera com o número de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> e <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Em fóruns moderados (e para membros cujas mensagens têm de ser verificadas) as novas mensagens só são mostradas depois de um moderador as aprovar. Verifique a mensagem e clique em <strong>[[MODERATE_FORUM.APPROVE]]</strong> ou elimine-a.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>A lista mostra as mensagens denunciadas com os motivos e quem as denunciou. Leia a mensagem (e o seu histórico, se tiver sido editada), tome medidas se necessário (edite ou elimine a mensagem, fale com o autor) e clique em <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gerir tópicos</h3>\r\n<ul>\r\n<li>Num tópico, <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferece <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> e <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Um tópico movido pode deixar uma ligação no fórum antigo durante alguns dias.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> move todas as mensagens do tópico para outro tópico (ordenadas por data), <strong>[[SPLITTOPIC.TITLE]]</strong> move as mensagens selecionadas para um novo tópico ou outro tópico. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> no menu de uma mensagem seleciona essa mensagem e as seguintes.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lista todos os tópicos de um fórum: selecione vários e bloqueie-os, mova-os ou elimine-os de uma só vez.</li>\r\n<li>Os tópicos fixos e os anúncios são definidos com <strong>[[POSTMESSAGE.PRIORITY]]</strong> ao editar a primeira mensagem, os tópicos persistentes (não são removidos pela limpeza automática) com <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gerir mensagens</h3>\r\n<ul>\r\n<li>Pode editar e eliminar as mensagens de outros membros. Ao eliminar uma mensagem, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina também as respostas a ela.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> no menu de uma mensagem move-a para outro tópico ou separa-a num novo tópico (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>No <a href=\"[[help:history]]\">histórico da mensagem</a> pode restaurar uma versão anterior de uma mensagem.</li>\r\n<li>Pode responder e editar em tópicos bloqueados, e as suas mensagens não são verificadas quanto a spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Dependendo das definições, os moderadores também veem os endereços IP das mensagens. Os membros são editados, suspensos e banidos pelos administradores.</p>"
+            "#text": "<p>Os moderadores veem <strong>[[TOOLBAR.MODERATE]]</strong> no cabeçalho. A página lista os fóruns que modera com o número de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> e <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Em fóruns moderados (e para membros cujas mensagens têm de ser verificadas) as novas mensagens só são mostradas depois de um moderador as aprovar. Verifique a mensagem e clique em <strong>[[MODERATE_FORUM.APPROVE]]</strong> ou elimine-a.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>A lista mostra as mensagens denunciadas com os motivos e quem as denunciou. Leia a mensagem (e o seu histórico, se tiver sido editada), tome medidas se necessário (edite ou elimine a mensagem, fale com o autor) e clique em <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gerir tópicos</h3>\r\n<ul>\r\n<li>Num tópico, <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferece <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> e <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Um tópico movido pode deixar uma ligação no fórum antigo durante alguns dias.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> move todas as mensagens do tópico para outro tópico (ordenadas por data), <strong>[[SPLITTOPIC.TITLE]]</strong> move as mensagens selecionadas para um novo tópico ou outro tópico. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> no menu de uma mensagem seleciona essa mensagem e as seguintes.</li><li><strong>[[WARNUSER.TITLE]]</strong> no menu de uma mensagem avisa o seu autor com um motivo e pontos; o aviso é mostrado abaixo da mensagem aos moderadores e ao autor. Os pontos contam até o aviso expirar, quando atingem o limite do fórum o membro é suspenso.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lista todos os tópicos de um fórum: selecione vários e bloqueie-os, mova-os ou elimine-os de uma só vez.</li>\r\n<li>Os tópicos fixos e os anúncios são definidos com <strong>[[POSTMESSAGE.PRIORITY]]</strong> ao editar a primeira mensagem, os tópicos persistentes (não são removidos pela limpeza automática) com <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gerir mensagens</h3>\r\n<ul>\r\n<li>Pode editar e eliminar as mensagens de outros membros. Ao eliminar uma mensagem, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina também as respostas a ela.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> no menu de uma mensagem move-a para outro tópico ou separa-a num novo tópico (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>No <a href=\"[[help:history]]\">histórico da mensagem</a> pode restaurar uma versão anterior de uma mensagem.</li>\r\n<li>Pode responder e editar em tópicos bloqueados, e as suas mensagens não são verificadas quanto a spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Dependendo das definições, os moderadores também veem os endereços IP das mensagens. Os membros são editados, suspensos e banidos pelos administradores.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Ontem[/b] às {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} pontos de aviso ativos"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Remover este aviso? Os seus pontos deixam de contar."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Expirado"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Expira"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Os pontos contam durante (dias)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: os pontos contam sempre."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Avisos do membro"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Os pontos contam durante {0} dias."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Os pontos não expiram."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Recebeu um aviso pela sua mensagem em {0}.\n\nMotivo: {1}\nPontos: {2}. {3}\n\nTem agora {4} pontos de aviso ativos."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Nunca expira"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Introduza o motivo do aviso."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "O membro não tem avisos."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Pontos"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} pontos"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Aviso para esta mensagem: {0} ({1} pontos)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Recebeu um aviso por esta mensagem: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Motivo"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Remover"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "O aviso foi removido."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Informar o membro numa mensagem privada"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Com {0} pontos ativos, o membro é suspenso durante {1} dias."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} pontos de aviso"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "O membro foi avisado e atingiu {0} pontos de aviso, está suspenso até {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Mensagem"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Avisar utilizador"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Avisar"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "O membro foi avisado."
           }
         ]
       }

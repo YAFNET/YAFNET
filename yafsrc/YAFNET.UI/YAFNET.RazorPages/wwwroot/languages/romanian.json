@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Vizualizează informațiile despre mulțumiri"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Avertizează un membru"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Setări pentru fluxurile de sindicalizare"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Avertismente"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Reclame"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Permiteți vizualizarea profilurilor altor utilizatori pentru:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Zile în care contează punctele unui avertisment"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderatorul îl poate schimba la fiecare avertisment. 0: punctele contează mereu."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Zile de suspendare"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Zilele în care este suspendat un membru care a atins punctele de avertisment."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Puncte de avertisment care suspendă un membru"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Când punctele active ale avertismentelor unui membru ating acest număr, membrul este suspendat. 0: avertismentele nu suspendă niciodată."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorii văd <strong>[[TOOLBAR.MODERATE]]</strong> în antet. Pagina enumeră forumurile pe care le moderați, cu numărul de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> și <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>În forumurile moderate (și pentru membrii ale căror postări trebuie verificate), postările noi sunt afișate doar după ce un moderator le-a aprobat. Verificați postarea și faceți clic pe <strong>[[MODERATE_FORUM.APPROVE]]</strong> sau ștergeți-o.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista afișează postările raportate, cu motivele și cu cine le-a raportat. Citiți postarea (și istoricul ei, dacă a fost editată), luați măsuri dacă este nevoie (editați sau ștergeți postarea, discutați cu autorul) și faceți clic pe <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionarea subiectelor</h3>\r\n<ul>\r\n<li>Într-un subiect, <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferă <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> și <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un subiect mutat poate lăsa un link în forumul vechi timp de câteva zile.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> mută toate mesajele subiectului în alt subiect (sortate după dată), <strong>[[SPLITTOPIC.TITLE]]</strong> mută mesajele selectate într-un subiect nou sau în altul. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> din meniul unui mesaj selectează acel mesaj și pe cele următoare.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumeră toate subiectele unui forum: selectați mai multe și blocați-le, mutați-le sau ștergeți-le deodată.</li>\r\n<li>Subiectele fixate și anunțurile se setează cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când editați prima postare, subiectele persistente (nu sunt eliminate de curățarea automată) cu <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionarea postărilor</h3>\r\n<ul>\r\n<li>Puteți edita și șterge postările altor membri. Când ștergeți o postare, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> șterge și răspunsurile la aceasta.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> din meniul unei postări o mută în alt subiect sau o separă într-un subiect nou (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>În <a href=\"[[help:history]]\">istoricul postării</a> puteți restaura o versiune anterioară a unei postări.</li>\r\n<li>Puteți răspunde și edita în subiectele blocate, iar postările dumneavoastră nu sunt verificate pentru spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">În funcție de setări, moderatorii văd și adresele IP ale postărilor. Membrii sunt editați, suspendați și interziși de administratori.</p>"
+            "#text": "<p>Moderatorii văd <strong>[[TOOLBAR.MODERATE]]</strong> în antet. Pagina enumeră forumurile pe care le moderați, cu numărul de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> și <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>În forumurile moderate (și pentru membrii ale căror postări trebuie verificate), postările noi sunt afișate doar după ce un moderator le-a aprobat. Verificați postarea și faceți clic pe <strong>[[MODERATE_FORUM.APPROVE]]</strong> sau ștergeți-o.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista afișează postările raportate, cu motivele și cu cine le-a raportat. Citiți postarea (și istoricul ei, dacă a fost editată), luați măsuri dacă este nevoie (editați sau ștergeți postarea, discutați cu autorul) și faceți clic pe <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionarea subiectelor</h3>\r\n<ul>\r\n<li>Într-un subiect, <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferă <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> și <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un subiect mutat poate lăsa un link în forumul vechi timp de câteva zile.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> mută toate mesajele subiectului în alt subiect (sortate după dată), <strong>[[SPLITTOPIC.TITLE]]</strong> mută mesajele selectate într-un subiect nou sau în altul. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> din meniul unui mesaj selectează acel mesaj și pe cele următoare.</li><li><strong>[[WARNUSER.TITLE]]</strong> din meniul unui mesaj avertizează autorul cu un motiv și puncte; avertismentul este afișat sub mesaj pentru moderatori și autor. Punctele contează până la expirarea avertismentului, iar când ating limita forumului membrul este suspendat.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumeră toate subiectele unui forum: selectați mai multe și blocați-le, mutați-le sau ștergeți-le deodată.</li>\r\n<li>Subiectele fixate și anunțurile se setează cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când editați prima postare, subiectele persistente (nu sunt eliminate de curățarea automată) cu <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionarea postărilor</h3>\r\n<ul>\r\n<li>Puteți edita și șterge postările altor membri. Când ștergeți o postare, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> șterge și răspunsurile la aceasta.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> din meniul unei postări o mută în alt subiect sau o separă într-un subiect nou (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>În <a href=\"[[help:history]]\">istoricul postării</a> puteți restaura o versiune anterioară a unei postări.</li>\r\n<li>Puteți răspunde și edita în subiectele blocate, iar postările dumneavoastră nu sunt verificate pentru spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">În funcție de setări, moderatorii văd și adresele IP ale postărilor. Membrii sunt editați, suspendați și interziși de administratori.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Ieri[/b] la {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} puncte de avertisment active"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Eliminați acest avertisment? Punctele sale nu mai contează."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Expirat"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Expiră"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Punctele contează timp de (zile)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: punctele contează mereu."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Avertismentele membrului"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Punctele contează timp de {0} zile."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Punctele nu expiră."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Ați primit un avertisment pentru mesajul dvs. din {0}.\n\nMotiv: {1}\nPuncte: {2}. {3}\n\nAveți acum {4} puncte de avertisment active."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Nu expiră niciodată"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Introduceți motivul avertismentului."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Membrul nu are avertismente."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Puncte"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} puncte"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Avertisment pentru acest mesaj: {0} ({1} puncte)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Ați primit un avertisment pentru acest mesaj: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Motiv"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Eliminați"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Avertismentul a fost eliminat."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Informați membrul printr-un mesaj privat"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "La {0} puncte active membrul este suspendat timp de {1} zile."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} puncte de avertisment"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Membrul a fost avertizat și a atins {0} puncte de avertisment, este suspendat până la {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Mesaj"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Avertizați utilizatorul"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Avertizați"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Membrul a fost avertizat."
           }
         ]
       }

@@ -124,7 +124,22 @@
     var bookmarkText = Current.Get<ILocalization>().GetText("BOOKMARKS", isBookmarked ? "REMOVE" : "ADD");
     var buddyVisible = ignoreVisible && Current.BoardSettings.EnableBuddyList && !new UserBlockFlags(Model.BlockFlags).BlockFriendRequests;
     var editUserVisible = Current.IsAdmin && !postData.IsGuest;
-    var userItemsVisible = searchUserVisible || ignoreVisible || editUserVisible;
+    var warnVisible = Current.ForumModeratorAccess && !postData.IsGuest && Current.PageUserID != postData.UserId && Model.MessageID > 0;
+    var userItemsVisible = searchUserVisible || ignoreVisible || editUserVisible || warnVisible;
+
+    // the warnings of the post: the moderators and the author see them (loaded once for all posts of the page)
+    List<UserWarning> postWarnings = null;
+
+    if (Model.MessageID > 0 && (Current.ForumModeratorAccess || !Current.IsGuest && Current.PageUserID == postData.UserId))
+    {
+        if (Context.Items["TopicWarnings"] is not Dictionary<int, List<UserWarning>> topicWarnings)
+        {
+            topicWarnings = Current.GetRepository<UserWarning>().GetTopicWarnings(Model.TopicID);
+            Context.Items["TopicWarnings"] = topicWarnings;
+        }
+
+        postWarnings = topicWarnings.GetValueOrDefault(Model.MessageID);
+    }
 
     var toolsVisible = reportVisible || markAsAnswer || manageVisible || userItemsVisible;
 
@@ -297,6 +312,14 @@
                    text-localized-page="POSTS" text-localized-tag="EDITUSER"
                    class="dropdown-item"
                    href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.Admin_EditUser, new { u = postData.UserId }))"></a>
+            }
+
+            if (warnVisible)
+            {
+                <a button-style="None" icon="exclamation-triangle"
+                   text-localized-page="WARNUSER" text-localized-tag="TITLE"
+                   class="dropdown-item"
+                   href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.WarnUser, new { m = postData.MessageId }))"></a>
             }
 
             if (ignoreVisible)
@@ -553,6 +576,21 @@
                                      show-answer-message-link="true"
                                      paged-message="@Model">
                     </messagePostData>
+
+                    @if (postWarnings is { Count: > 0 })
+                    {
+                        foreach (var warning in postWarnings)
+                        {
+                            var reason = Html.Encode(warning.Reason);
+
+                            <div class="post-warning" role="note">
+                                @Html.Icon("exclamation-triangle", "text-warning")
+                                @Html.Raw(Current.ForumModeratorAccess
+                                              ? string.Format(Current.Get<ILocalization>().GetText("WARNUSER", "POST_WARNING"), reason, warning.Points)
+                                              : string.Format(Current.Get<ILocalization>().GetText("WARNUSER", "POST_WARNING_OWN"), reason))
+                            </div>
+                        }
+                    }
 
                     @if (Current.BoardSettings.UseCustomContextMenu)
                     {

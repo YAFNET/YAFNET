@@ -946,6 +946,33 @@
 	</div>
 		</div>
 	</div>
+	<div class="card mb-3 host-section" id="Section_warnings">
+		<div class="card-header">
+			@Html.Icon("exclamation-triangle")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_WARNINGS")
+		</div>
+		<div class="card-body">
+	<div class="row">
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.WarningSuspendPoints"
+			       localized-tag="WARNING_SUSPEND_POINTS"></label>
+			<input type="number" class="form-control" min="0" max="1000" asp-for="Input.WarningSuspendPoints"/>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.WarningSuspendDays"
+			       localized-tag="WARNING_SUSPEND_DAYS"></label>
+			<input type="number" class="form-control" min="1" max="3650" asp-for="Input.WarningSuspendDays"/>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.WarningExpireDays"
+			       localized-tag="WARNING_EXPIRE_DAYS"></label>
+			<input type="number" class="form-control" min="0" max="3650" asp-for="Input.WarningExpireDays"/>
+		</div>
+	</div>
+		</div>
+	</div>
 	<div class="card mb-3 host-section" id="Section_notification">
 		<div class="card-header">
 			@Html.Icon("bell")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_MESSAGE_NOTIFICATION")

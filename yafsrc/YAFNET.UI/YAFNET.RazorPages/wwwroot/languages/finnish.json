@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Katselee kiitostietoja"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Varoittaa jäsentä"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Syötteiden asetukset"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Varoitukset"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Mainokset"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Salli muiden käyttäjien profiilien katselu ryhmälle:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Päivät, jotka varoituksen pisteet ovat voimassa"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Valvoja voi muuttaa tätä jokaiselle varoitukselle. 0: pisteet ovat aina voimassa."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Jäädytyksen päivät"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Päivät, joiksi varoituspisteet saavuttaneen jäsenen käyttöoikeus jäädytetään."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Varoituspisteet, jotka jäädyttävät jäsenen"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Kun jäsenen varoitusten aktiiviset pisteet saavuttavat tämän määrän, jäsenen käyttöoikeus jäädytetään. 0: varoitukset eivät koskaan jäädytä."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderaattorit näkevät otsakkeessa kohdan <strong>[[TOOLBAR.MODERATE]]</strong>. Sivulla luetellaan alueet, joita moderoit, sekä kohtien <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> määrät.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderoiduilla alueilla (ja jäsenillä, joiden viestit on tarkistettava) uudet viestit näytetään vasta, kun moderaattori on hyväksynyt ne. Tarkista viesti ja napsauta <strong>[[MODERATE_FORUM.APPROVE]]</strong> tai poista se.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Luettelossa näkyvät raportoidut viestit syineen ja raportoijineen. Lue viesti (ja sen historia, jos sitä on muokattu), ryhdy tarvittaessa toimiin (muokkaa tai poista viesti, keskustele kirjoittajan kanssa) ja napsauta <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Aiheiden hallinta</h3>\r\n<ul>\r\n<li>Aiheessa valikko <strong>[[POSTS.MANAGE_TOPIC]]</strong> tarjoaa valinnat <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Siirretty aihe voi jättää vanhalle alueelle linkin muutamaksi päiväksi.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> siirtää kaikki aiheen viestit toiseen aiheeseen (päivämäärän mukaan lajiteltuina), <strong>[[SPLITTOPIC.TITLE]]</strong> siirtää valitut viestit uuteen tai toiseen aiheeseen. Viestin valikon <strong>[[SPLITTOPIC.FROM_HERE]]</strong> valitsee kyseisen viestin ja sitä seuraavat viestit.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> luettelee alueen kaikki aiheet: valitse useita ja lukitse, siirrä tai poista ne kerralla.</li>\r\n<li>Kiinnitetyt aiheet ja tiedotteet asetetaan kohdassa <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun muokkaat ensimmäistä viestiä, pysyvät aiheet (automaattinen siivous ei poista niitä) kohdassa <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Viestien hallinta</h3>\r\n<ul>\r\n<li>Voit muokata ja poistaa muiden jäsenten viestejä. Kun poistat viestin, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> poistaa myös siihen kirjoitetut vastaukset.</li>\r\n<li>Viestin valikon <strong>[[BUTTON.BUTTON_MOVE]]</strong> siirtää viestin toiseen aiheeseen tai erottaa sen uudeksi aiheeksi (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Viestihistoriassa</a> voit palauttaa viestin aiemman version.</li>\r\n<li>Voit vastata ja muokata lukituissa aiheissa, eikä viesteistäsi tarkisteta roskapostia.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Asetuksista riippuen moderaattorit näkevät myös viestien IP-osoitteet. Jäsenten tietojen muokkaamisesta, jäsenten jäädyttämisestä ja porttikielloista huolehtivat ylläpitäjät.</p>"
+            "#text": "<p>Moderaattorit näkevät otsakkeessa kohdan <strong>[[TOOLBAR.MODERATE]]</strong>. Sivulla luetellaan alueet, joita moderoit, sekä kohtien <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> määrät.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderoiduilla alueilla (ja jäsenillä, joiden viestit on tarkistettava) uudet viestit näytetään vasta, kun moderaattori on hyväksynyt ne. Tarkista viesti ja napsauta <strong>[[MODERATE_FORUM.APPROVE]]</strong> tai poista se.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Luettelossa näkyvät raportoidut viestit syineen ja raportoijineen. Lue viesti (ja sen historia, jos sitä on muokattu), ryhdy tarvittaessa toimiin (muokkaa tai poista viesti, keskustele kirjoittajan kanssa) ja napsauta <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Aiheiden hallinta</h3>\r\n<ul>\r\n<li>Aiheessa valikko <strong>[[POSTS.MANAGE_TOPIC]]</strong> tarjoaa valinnat <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Siirretty aihe voi jättää vanhalle alueelle linkin muutamaksi päiväksi.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> siirtää kaikki aiheen viestit toiseen aiheeseen (päivämäärän mukaan lajiteltuina), <strong>[[SPLITTOPIC.TITLE]]</strong> siirtää valitut viestit uuteen tai toiseen aiheeseen. Viestin valikon <strong>[[SPLITTOPIC.FROM_HERE]]</strong> valitsee kyseisen viestin ja sitä seuraavat viestit.</li><li>Viestin valikon <strong>[[WARNUSER.TITLE]]</strong> varoittaa sen kirjoittajaa syyn ja pisteiden kanssa; varoitus näkyy viestin alla valvojille ja kirjoittajalle. Pisteet ovat voimassa varoituksen vanhenemiseen asti, ja kun ne saavuttavat foorumin rajan, jäsenen käyttöoikeus jäädytetään.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> luettelee alueen kaikki aiheet: valitse useita ja lukitse, siirrä tai poista ne kerralla.</li>\r\n<li>Kiinnitetyt aiheet ja tiedotteet asetetaan kohdassa <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun muokkaat ensimmäistä viestiä, pysyvät aiheet (automaattinen siivous ei poista niitä) kohdassa <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Viestien hallinta</h3>\r\n<ul>\r\n<li>Voit muokata ja poistaa muiden jäsenten viestejä. Kun poistat viestin, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> poistaa myös siihen kirjoitetut vastaukset.</li>\r\n<li>Viestin valikon <strong>[[BUTTON.BUTTON_MOVE]]</strong> siirtää viestin toiseen aiheeseen tai erottaa sen uudeksi aiheeksi (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Viestihistoriassa</a> voit palauttaa viestin aiemman version.</li>\r\n<li>Voit vastata ja muokata lukituissa aiheissa, eikä viesteistäsi tarkisteta roskapostia.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Asetuksista riippuen moderaattorit näkevät myös viestien IP-osoitteet. Jäsenten tietojen muokkaamisesta, jäsenten jäädyttämisestä ja porttikielloista huolehtivat ylläpitäjät.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Eilen[/b] klo {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "Aktiivisia varoituspisteitä: {0}"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Poistetaanko tämä varoitus? Sen pisteet eivät enää ole voimassa."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Vanhentunut"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Vanhenee"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Pisteet voimassa (päivää)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: pisteet ovat aina voimassa."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Jäsenen varoitukset"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Pisteet ovat voimassa {0} päivää."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Pisteet eivät vanhene."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Sait varoituksen viestistäsi aiheessa {0}.\n\nSyy: {1}\nPisteet: {2}. {3}\n\nSinulla on nyt aktiivisia varoituspisteitä: {4}."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Ei vanhene koskaan"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Anna varoituksen syy."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Jäsenellä ei ole varoituksia."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Pisteet"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "Pisteet: {0}"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Varoitus tästä viestistä: {0} (pisteet: {1})"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Sait varoituksen tästä viestistä: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Syy"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Poista"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Varoitus poistettiin."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Ilmoita jäsenelle yksityisviestillä"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Kun aktiivisia pisteitä on {0}, jäsenen käyttöoikeus jäädytetään {1} päiväksi."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "Varoituspisteitä: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Jäsentä varoitettiin ja hän saavutti {0} varoituspistettä, käyttöoikeus on jäädytetty {1} asti."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Viesti"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Varoita käyttäjää"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Varoita"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Jäsentä varoitettiin."
           }
         ]
       }

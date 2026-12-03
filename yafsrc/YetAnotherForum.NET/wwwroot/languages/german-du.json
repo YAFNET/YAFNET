@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Betrachtet Danksagungen"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Verwarnt ein Mitglied"
           }
         ]
       },
@@ -5602,6 +5606,10 @@
             "#text": "Einstellungen für Syndication-Feeds"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Verwarnungen"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Werbung"
           },
@@ -6704,6 +6712,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Ansehen der Profile anderer Benutzer erlauben für:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Tage, die die Punkte einer Verwarnung zählen"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Der Moderator kann es bei jeder Verwarnung ändern. 0: die Punkte zählen immer."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Tage der Sperre"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Die Tage, für die ein Mitglied gesperrt wird, das die Verwarnungspunkte erreicht hat."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Verwarnungspunkte, die ein Mitglied sperren"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Wenn die aktiven Punkte der Verwarnungen eines Mitglieds diese Zahl erreichen, wird das Mitglied gesperrt. 0: Verwarnungen sperren nie."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatoren sehen in der Kopfzeile <strong>[[TOOLBAR.MODERATE]]</strong>. Die Seite listet die Foren auf, die du moderierst, mit der Anzahl der <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> und <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderierten Foren (und bei Mitgliedern, deren Beiträge geprüft werden müssen) werden neue Beiträge erst angezeigt, nachdem ein Moderator sie freigegeben hat. Prüfe den Beitrag und klicke auf <strong>[[MODERATE_FORUM.APPROVE]]</strong> oder lösche ihn.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Die Liste zeigt die gemeldeten Beiträge mit den Gründen und wer sie gemeldet hat. Lies den Beitrag (und seinen Verlauf, wenn er bearbeitet wurde), handle bei Bedarf (Beitrag bearbeiten oder löschen, mit dem Autor sprechen) und klicke auf <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Themen verwalten</h3>\r\n<ul>\r\n<li>In einem Thema bietet <strong>[[POSTS.MANAGE_TOPIC]]</strong> die Optionen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> und <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ein verschobenes Thema kann für einige Tage einen Link im alten Forum hinterlassen.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> verschiebt alle Beiträge des Themas in ein anderes Thema (nach Datum sortiert), <strong>[[SPLITTOPIC.TITLE]]</strong> verschiebt ausgewählte Beiträge in ein neues oder anderes Thema. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> im Menü eines Beitrags wählt diesen und die folgenden Beiträge aus.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listet alle Themen eines Forums auf: Wähle mehrere aus und schließe, verschiebe oder lösche sie auf einmal.</li>\r\n<li>Fixierte Themen und Ankündigungen legst du mit <strong>[[POSTMESSAGE.PRIORITY]]</strong> fest, wenn du den ersten Beitrag bearbeitest, dauerhafte Themen (sie werden von der automatischen Bereinigung nicht entfernt) mit <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Beiträge verwalten</h3>\r\n<ul>\r\n<li>Du kannst die Beiträge anderer Mitglieder bearbeiten und löschen. Wenn du einen Beitrag löschst, löscht <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> auch die Antworten darauf.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> im Menü eines Beitrags verschiebt ihn in ein anderes Thema oder trennt ihn in ein neues Thema ab (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Im <a href=\"[[help:history]]\">Nachrichtenverlauf</a> kannst du eine frühere Version eines Beitrags wiederherstellen.</li>\r\n<li>Du kannst in geschlossenen Themen antworten und bearbeiten, und deine Beiträge werden nicht auf Spam geprüft.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Je nach Einstellungen sehen Moderatoren auch die IP-Adressen der Beiträge. Mitglieder werden von den Administratoren bearbeitet, gesperrt und verbannt.</p>"
+            "#text": "<p>Moderatoren sehen in der Kopfzeile <strong>[[TOOLBAR.MODERATE]]</strong>. Die Seite listet die Foren auf, die du moderierst, mit der Anzahl der <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> und <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderierten Foren (und bei Mitgliedern, deren Beiträge geprüft werden müssen) werden neue Beiträge erst angezeigt, nachdem ein Moderator sie freigegeben hat. Prüfe den Beitrag und klicke auf <strong>[[MODERATE_FORUM.APPROVE]]</strong> oder lösche ihn.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Die Liste zeigt die gemeldeten Beiträge mit den Gründen und wer sie gemeldet hat. Lies den Beitrag (und seinen Verlauf, wenn er bearbeitet wurde), handle bei Bedarf (Beitrag bearbeiten oder löschen, mit dem Autor sprechen) und klicke auf <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Themen verwalten</h3>\r\n<ul>\r\n<li>In einem Thema bietet <strong>[[POSTS.MANAGE_TOPIC]]</strong> die Optionen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> und <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ein verschobenes Thema kann für einige Tage einen Link im alten Forum hinterlassen.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> verschiebt alle Beiträge des Themas in ein anderes Thema (nach Datum sortiert), <strong>[[SPLITTOPIC.TITLE]]</strong> verschiebt ausgewählte Beiträge in ein neues oder anderes Thema. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> im Menü eines Beitrags wählt diesen und die folgenden Beiträge aus.</li><li><strong>[[WARNUSER.TITLE]]</strong> im Menü eines Beitrags verwarnt den Autor mit einem Grund und Punkten; die Verwarnung steht für die Moderatoren und den Autor unter dem Beitrag. Die Punkte zählen, bis die Verwarnung abläuft, erreichen sie die Grenze des Forums, wird das Mitglied gesperrt.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listet alle Themen eines Forums auf: Wähle mehrere aus und schließe, verschiebe oder lösche sie auf einmal.</li>\r\n<li>Fixierte Themen und Ankündigungen legst du mit <strong>[[POSTMESSAGE.PRIORITY]]</strong> fest, wenn du den ersten Beitrag bearbeitest, dauerhafte Themen (sie werden von der automatischen Bereinigung nicht entfernt) mit <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Beiträge verwalten</h3>\r\n<ul>\r\n<li>Du kannst die Beiträge anderer Mitglieder bearbeiten und löschen. Wenn du einen Beitrag löschst, löscht <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> auch die Antworten darauf.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> im Menü eines Beitrags verschiebt ihn in ein anderes Thema oder trennt ihn in ein neues Thema ab (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Im <a href=\"[[help:history]]\">Nachrichtenverlauf</a> kannst du eine frühere Version eines Beitrags wiederherstellen.</li>\r\n<li>Du kannst in geschlossenen Themen antworten und bearbeiten, und deine Beiträge werden nicht auf Spam geprüft.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Je nach Einstellungen sehen Moderatoren auch die IP-Adressen der Beiträge. Mitglieder werden von den Administratoren bearbeitet, gesperrt und verbannt.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Gestern[/b] um {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} aktive Verwarnungspunkte"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Diese Verwarnung entfernen? Ihre Punkte zählen dann nicht mehr."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Abgelaufen"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Läuft ab"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Punkte zählen (Tage)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: die Punkte zählen immer."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Verwarnungen des Mitglieds"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Die Punkte zählen {0} Tage."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Die Punkte laufen nicht ab."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Du hast für deinen Beitrag in {0} eine Verwarnung erhalten.\n\nGrund: {1}\nPunkte: {2}. {3}\n\nDu hast jetzt {4} aktive Verwarnungspunkte."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Läuft nie ab"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Bitte gib den Grund der Verwarnung ein."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Das Mitglied hat keine Verwarnungen."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Punkte"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} Punkte"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Verwarnung für diesen Beitrag: {0} ({1} Punkte)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Du hast für diesen Beitrag eine Verwarnung erhalten: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Grund"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Entfernen"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Die Verwarnung wurde entfernt."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Das Mitglied mit einer privaten Nachricht informieren"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Bei {0} aktiven Punkten wird das Mitglied für {1} Tage gesperrt."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} Verwarnungspunkte"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Das Mitglied wurde verwarnt und hat {0} Verwarnungspunkte erreicht, es ist bis {1} gesperrt."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Beitrag"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Benutzer verwarnen"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Verwarnen"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Das Mitglied wurde verwarnt."
           }
         ]
       }

@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Teşekkür bilgisini göster"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Bir üyeyi uyarıyor"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Yayın (Feed) Ayarları"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Uyarılar"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Reklamlar"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Diğer kullanıcıların profillerinin görüntülenmesine izin verin:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Bir uyarının puanlarının sayıldığı günler"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderatör bunu her uyarı için değiştirebilir. 0: puanlar her zaman sayılır."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Askıya alma günleri"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Uyarı puanlarına ulaşan bir üyenin askıya alındığı gün sayısı."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Bir üyeyi askıya alan uyarı puanı"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Bir üyenin uyarılarının etkin puanları bu sayıya ulaştığında üye askıya alınır. 0: uyarılar hiçbir zaman askıya almaz."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatörler başlıkta <strong>[[TOOLBAR.MODERATE]]</strong> öğesini görür. Sayfa, moderatörlüğünü yaptığınız forumları <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ve <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> sayısıyla birlikte listeler.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderasyonlu forumlarda (ve mesajlarının kontrol edilmesi gereken üyeler için) yeni mesajlar yalnızca bir moderatör onayladıktan sonra gösterilir. Mesajı kontrol edin ve <strong>[[MODERATE_FORUM.APPROVE]]</strong> düğmesine tıklayın veya mesajı silin.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Liste bildirilen mesajları nedenleri ve bildirenlerle birlikte gösterir. Mesajı (ve düzenlendiyse geçmişini) okuyun, gerekirse önlem alın (mesajı düzenleyin veya silin, yazarla konuşun) ve <strong>[[MODERATE_FORUM.RESOLVED]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Konuları yönetme</h3>\r\n<ul>\r\n<li>Bir konuda <strong>[[POSTS.MANAGE_TOPIC]]</strong>, <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ve <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> seçeneklerini sunar. Taşınan bir konu, eski forumda birkaç gün boyunca bir bağlantı bırakabilir.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> konunun tüm iletilerini başka bir konuya taşır (tarihlerine göre sıralı), <strong>[[SPLITTOPIC.TITLE]]</strong> seçilen iletileri yeni veya başka bir konuya taşır. Bir iletinin menüsündeki <strong>[[SPLITTOPIC.FROM_HERE]]</strong> o iletiyi ve sonraki iletileri seçer.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> bir forumun tüm konularını listeler: birkaçını seçin ve tek seferde kilitleyin, taşıyın veya silin.</li>\r\n<li>Sabit konular ve duyurular ilk mesajı düzenlerken <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile, kalıcı konular (otomatik temizlikte kaldırılmazlar) <strong>[[POSTMESSAGE.PERSISTENCY]]</strong> ile ayarlanır.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Mesajları yönetme</h3>\r\n<ul>\r\n<li>Diğer üyelerin mesajlarını düzenleyebilir ve silebilirsiniz. Bir mesajı silerken <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ona verilen cevapları da siler.</li>\r\n<li>Bir mesajın menüsündeki <strong>[[BUTTON.BUTTON_MOVE]]</strong> mesajı başka bir konuya taşır veya yeni bir konuya ayırır (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Mesaj geçmişinde</a> bir mesajın önceki bir sürümünü geri yükleyebilirsiniz.</li>\r\n<li>Kilitli konularda cevap verebilir ve düzenleme yapabilirsiniz; mesajlarınız istenmeyen içerik açısından kontrol edilmez.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Ayarlara bağlı olarak moderatörler mesajların IP adreslerini de görür. Üyeler yöneticiler tarafından düzenlenir, askıya alınır ve yasaklanır.</p>"
+            "#text": "<p>Moderatörler başlıkta <strong>[[TOOLBAR.MODERATE]]</strong> öğesini görür. Sayfa, moderatörlüğünü yaptığınız forumları <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ve <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> sayısıyla birlikte listeler.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderasyonlu forumlarda (ve mesajlarının kontrol edilmesi gereken üyeler için) yeni mesajlar yalnızca bir moderatör onayladıktan sonra gösterilir. Mesajı kontrol edin ve <strong>[[MODERATE_FORUM.APPROVE]]</strong> düğmesine tıklayın veya mesajı silin.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Liste bildirilen mesajları nedenleri ve bildirenlerle birlikte gösterir. Mesajı (ve düzenlendiyse geçmişini) okuyun, gerekirse önlem alın (mesajı düzenleyin veya silin, yazarla konuşun) ve <strong>[[MODERATE_FORUM.RESOLVED]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Konuları yönetme</h3>\r\n<ul>\r\n<li>Bir konuda <strong>[[POSTS.MANAGE_TOPIC]]</strong>, <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ve <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> seçeneklerini sunar. Taşınan bir konu, eski forumda birkaç gün boyunca bir bağlantı bırakabilir.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> konunun tüm iletilerini başka bir konuya taşır (tarihlerine göre sıralı), <strong>[[SPLITTOPIC.TITLE]]</strong> seçilen iletileri yeni veya başka bir konuya taşır. Bir iletinin menüsündeki <strong>[[SPLITTOPIC.FROM_HERE]]</strong> o iletiyi ve sonraki iletileri seçer.</li><li>Bir iletinin menüsündeki <strong>[[WARNUSER.TITLE]]</strong>, yazarını bir neden ve puanla uyarır; uyarı, iletinin altında moderatörlere ve yazara gösterilir. Puanlar uyarının süresi dolana kadar sayılır, forumun sınırına ulaştığında üye askıya alınır.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> bir forumun tüm konularını listeler: birkaçını seçin ve tek seferde kilitleyin, taşıyın veya silin.</li>\r\n<li>Sabit konular ve duyurular ilk mesajı düzenlerken <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile, kalıcı konular (otomatik temizlikte kaldırılmazlar) <strong>[[POSTMESSAGE.PERSISTENCY]]</strong> ile ayarlanır.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Mesajları yönetme</h3>\r\n<ul>\r\n<li>Diğer üyelerin mesajlarını düzenleyebilir ve silebilirsiniz. Bir mesajı silerken <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ona verilen cevapları da siler.</li>\r\n<li>Bir mesajın menüsündeki <strong>[[BUTTON.BUTTON_MOVE]]</strong> mesajı başka bir konuya taşır veya yeni bir konuya ayırır (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Mesaj geçmişinde</a> bir mesajın önceki bir sürümünü geri yükleyebilirsiniz.</li>\r\n<li>Kilitli konularda cevap verebilir ve düzenleme yapabilirsiniz; mesajlarınız istenmeyen içerik açısından kontrol edilmez.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Ayarlara bağlı olarak moderatörler mesajların IP adreslerini de görür. Üyeler yöneticiler tarafından düzenlenir, askıya alınır ve yasaklanır.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Dün[/b] {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} etkin uyarı puanı"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Bu uyarı kaldırılsın mı? Puanları artık sayılmaz."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Süresi doldu"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Bitiş"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Puanların geçerli olduğu süre (gün)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: puanlar her zaman sayılır."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Üyenin uyarıları"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Puanlar {0} gün sayılır."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Puanların süresi dolmaz."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "{0} içindeki iletiniz nedeniyle bir uyarı aldınız.\n\nNeden: {1}\nPuan: {2}. {3}\n\nŞu anda {4} etkin uyarı puanınız var."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Süresi hiç dolmaz"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Lütfen uyarının nedenini girin."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Üyenin hiç uyarısı yok."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Puan"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} puan"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Bu ileti için uyarı: {0} ({1} puan)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Bu ileti için bir uyarı aldınız: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Neden"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Kaldır"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Uyarı kaldırıldı."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Üyeyi özel mesajla bilgilendir"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "{0} etkin puanda üye {1} gün askıya alınır."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} uyarı puanı"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Üye uyarıldı ve {0} uyarı puanına ulaştı, üye {1} tarihine kadar askıya alındı."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "İleti"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kullanıcıyı uyar"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Uyar"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Üye uyarıldı."
           }
         ]
       }

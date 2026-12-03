@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Visar tackinformation"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Varnar en medlem"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Inställningar för syndikering av flöde"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Varningar"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Annonser"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Tillåt visning av andra användares profiler för:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dagar som en varnings poäng räknas"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderatorn kan ändra det för varje varning. 0: poängen räknas alltid."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Dagar för avstängningen"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Antal dagar en medlem stängs av som nått varningspoängen."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Varningspoäng som stänger av en medlem"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "När de aktiva poängen från en medlems varningar når detta tal stängs medlemmen av. 0: varningar stänger aldrig av."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidhuvudet. Sidan listar de forum som du modererar med antalet <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> och <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererade forum (och för medlemmar vars inlägg måste granskas) visas nya inlägg först när en moderator har godkänt dem. Granska inlägget och klicka på <strong>[[MODERATE_FORUM.APPROVE]]</strong> eller radera det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listan visar de anmälda inläggen med anledningarna och vem som anmälde dem. Läs inlägget (och dess historik, om det har redigerats), vidta åtgärder vid behov (redigera eller radera inlägget, prata med skribenten) och klicka på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hantera ämnen</h3>\r\n<ul>\r\n<li>I ett ämne erbjuder <strong>[[POSTS.MANAGE_TOPIC]]</strong> alternativen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> och <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ett flyttat ämne kan lämna en länk kvar i det gamla forumet under några dagar.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flyttar alla inlägg i ämnet till ett annat ämne (sorterade efter datum), <strong>[[SPLITTOPIC.TITLE]]</strong> flyttar valda inlägg till ett nytt eller annat ämne. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menyn för ett inlägg väljer det inlägget och de följande inläggen.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listar alla ämnen i ett forum: markera flera och lås, flytta eller radera dem på en gång.</li>\r\n<li>Klistrade ämnen och tillkännagivanden ställs in med <strong>[[POSTMESSAGE.PRIORITY]]</strong> när du redigerar det första inlägget, beständiga ämnen (de tas inte bort av den automatiska rensningen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hantera inlägg</h3>\r\n<ul>\r\n<li>Du kan redigera och radera andra medlemmars inlägg. När du raderar ett inlägg raderar <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> även svaren på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i ett inläggs meny flyttar det till ett annat ämne eller delar ut det till ett nytt ämne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">meddelandehistoriken</a> kan du återställa en tidigare version av ett inlägg.</li>\r\n<li>Du kan svara och redigera i låsta ämnen, och dina inlägg kontrolleras inte för spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Beroende på inställningarna ser moderatorer även inläggens IP-adresser. Medlemmar redigeras, stängs av och bannlyses av administratörerna.</p>"
+            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidhuvudet. Sidan listar de forum som du modererar med antalet <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> och <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererade forum (och för medlemmar vars inlägg måste granskas) visas nya inlägg först när en moderator har godkänt dem. Granska inlägget och klicka på <strong>[[MODERATE_FORUM.APPROVE]]</strong> eller radera det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listan visar de anmälda inläggen med anledningarna och vem som anmälde dem. Läs inlägget (och dess historik, om det har redigerats), vidta åtgärder vid behov (redigera eller radera inlägget, prata med skribenten) och klicka på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hantera ämnen</h3>\r\n<ul>\r\n<li>I ett ämne erbjuder <strong>[[POSTS.MANAGE_TOPIC]]</strong> alternativen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> och <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ett flyttat ämne kan lämna en länk kvar i det gamla forumet under några dagar.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flyttar alla inlägg i ämnet till ett annat ämne (sorterade efter datum), <strong>[[SPLITTOPIC.TITLE]]</strong> flyttar valda inlägg till ett nytt eller annat ämne. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menyn för ett inlägg väljer det inlägget och de följande inläggen.</li><li><strong>[[WARNUSER.TITLE]]</strong> i menyn för ett inlägg varnar författaren med en orsak och poäng; varningen visas under inlägget för moderatorerna och författaren. Poängen räknas tills varningen går ut, och när de når forumets gräns stängs medlemmen av.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listar alla ämnen i ett forum: markera flera och lås, flytta eller radera dem på en gång.</li>\r\n<li>Klistrade ämnen och tillkännagivanden ställs in med <strong>[[POSTMESSAGE.PRIORITY]]</strong> när du redigerar det första inlägget, beständiga ämnen (de tas inte bort av den automatiska rensningen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hantera inlägg</h3>\r\n<ul>\r\n<li>Du kan redigera och radera andra medlemmars inlägg. När du raderar ett inlägg raderar <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> även svaren på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i ett inläggs meny flyttar det till ett annat ämne eller delar ut det till ett nytt ämne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">meddelandehistoriken</a> kan du återställa en tidigare version av ett inlägg.</li>\r\n<li>Du kan svara och redigera i låsta ämnen, och dina inlägg kontrolleras inte för spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Beroende på inställningarna ser moderatorer även inläggens IP-adresser. Medlemmar redigeras, stängs av och bannlyses av administratörerna.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]I går[/b] kl. {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} aktiva varningspoäng"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Ta bort den här varningen? Dess poäng räknas inte längre."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Utgången"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Går ut"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Poängen räknas i (dagar)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: poängen räknas alltid."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Medlemmens varningar"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Poängen räknas i {0} dagar."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Poängen går inte ut."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Du har fått en varning för ditt inlägg i {0}.\n\nOrsak: {1}\nPoäng: {2}. {3}\n\nDu har nu {4} aktiva varningspoäng."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Går aldrig ut"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Ange orsaken till varningen."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Medlemmen har inga varningar."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Poäng"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} poäng"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Varning för det här inlägget: {0} ({1} poäng)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Du har fått en varning för det här inlägget: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Orsak"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Ta bort"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Varningen togs bort."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Meddela medlemmen i ett privat meddelande"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Vid {0} aktiva poäng stängs medlemmen av i {1} dagar."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} varningspoäng"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Medlemmen varnades och nådde {0} varningspoäng, medlemmen är avstängd till {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Inlägg"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Varna användare"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Varna"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Medlemmen varnades."
           }
         ]
       }

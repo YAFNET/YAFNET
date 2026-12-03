@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Visualizza i ringraziamenti"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Ammonisce un membro"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Impostazioni del feed di syndication"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Ammonimenti"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Pubblicità"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Consentire la visualizzazione dei profili di altri utenti a:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Giorni in cui contano i punti di un ammonimento"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Il moderatore può cambiarlo per ogni ammonimento. 0: i punti contano sempre."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Giorni di sospensione"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "I giorni per cui viene sospeso un membro che ha raggiunto i punti di ammonimento."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Punti di ammonimento che sospendono un membro"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Quando i punti attivi degli ammonimenti di un membro raggiungono questo numero, il membro viene sospeso. 0: gli ammonimenti non sospendono mai."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>I moderatori vedono <strong>[[TOOLBAR.MODERATE]]</strong> nell’intestazione. La pagina elenca i forum che moderi con il numero di <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> e di messaggi segnalati (<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Nei forum moderati (e per gli utenti i cui messaggi devono essere controllati) i nuovi messaggi vengono mostrati solo dopo che un moderatore li ha approvati. Controlla il messaggio e clicca su <strong>[[MODERATE_FORUM.APPROVE]]</strong> oppure eliminalo.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>L’elenco mostra i messaggi segnalati con i motivi e chi li ha segnalati. Leggi il messaggio (e il suo storico, se è stato modificato), intervieni se necessario (modifica o elimina il messaggio, parla con l’autore) e clicca su <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestire le discussioni</h3>\r\n<ul>\r\n<li>In una discussione, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offre <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> e <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Una discussione spostata può lasciare un link nel vecchio forum per alcuni giorni.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> sposta tutti i messaggi della discussione in un’altra discussione (ordinati per data), <strong>[[SPLITTOPIC.TITLE]]</strong> sposta i messaggi selezionati in una nuova discussione o in un’altra. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> nel menu di un messaggio seleziona quel messaggio e i successivi.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> elenca tutte le discussioni di un forum: selezionane diverse e chiudile, spostale o eliminale in una volta.</li>\r\n<li>Le discussioni in evidenza e gli annunci si impostano con <strong>[[POSTMESSAGE.PRIORITY]]</strong> quando modifichi il primo messaggio, le discussioni persistenti (non vengono rimosse dalla pulizia automatica) con <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestire i messaggi</h3>\r\n<ul>\r\n<li>Puoi modificare ed eliminare i messaggi degli altri utenti. Quando elimini un messaggio, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina anche le risposte a esso.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> nel menu di un messaggio lo sposta in un’altra discussione o lo separa in una nuova discussione (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Nello <a href=\"[[help:history]]\">storico dei messaggi</a> puoi ripristinare una versione precedente di un messaggio.</li>\r\n<li>Puoi rispondere e modificare nelle discussioni chiuse, e i tuoi messaggi non vengono controllati per lo spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">A seconda delle impostazioni, i moderatori vedono anche gli indirizzi IP dei messaggi. Gli utenti vengono modificati, sospesi e bannati dagli amministratori.</p>"
+            "#text": "<p>I moderatori vedono <strong>[[TOOLBAR.MODERATE]]</strong> nell’intestazione. La pagina elenca i forum che moderi con il numero di <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> e di messaggi segnalati (<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Nei forum moderati (e per gli utenti i cui messaggi devono essere controllati) i nuovi messaggi vengono mostrati solo dopo che un moderatore li ha approvati. Controlla il messaggio e clicca su <strong>[[MODERATE_FORUM.APPROVE]]</strong> oppure eliminalo.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>L’elenco mostra i messaggi segnalati con i motivi e chi li ha segnalati. Leggi il messaggio (e il suo storico, se è stato modificato), intervieni se necessario (modifica o elimina il messaggio, parla con l’autore) e clicca su <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestire le discussioni</h3>\r\n<ul>\r\n<li>In una discussione, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offre <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> e <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Una discussione spostata può lasciare un link nel vecchio forum per alcuni giorni.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> sposta tutti i messaggi della discussione in un’altra discussione (ordinati per data), <strong>[[SPLITTOPIC.TITLE]]</strong> sposta i messaggi selezionati in una nuova discussione o in un’altra. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> nel menu di un messaggio seleziona quel messaggio e i successivi.</li><li><strong>[[WARNUSER.TITLE]]</strong> nel menu di un messaggio ammonisce il suo autore con un motivo e dei punti; l’ammonimento appare sotto il messaggio per i moderatori e l’autore. I punti contano fino alla scadenza dell’ammonimento, quando raggiungono il limite del forum il membro viene sospeso.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> elenca tutte le discussioni di un forum: selezionane diverse e chiudile, spostale o eliminale in una volta.</li>\r\n<li>Le discussioni in evidenza e gli annunci si impostano con <strong>[[POSTMESSAGE.PRIORITY]]</strong> quando modifichi il primo messaggio, le discussioni persistenti (non vengono rimosse dalla pulizia automatica) con <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestire i messaggi</h3>\r\n<ul>\r\n<li>Puoi modificare ed eliminare i messaggi degli altri utenti. Quando elimini un messaggio, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina anche le risposte a esso.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> nel menu di un messaggio lo sposta in un’altra discussione o lo separa in una nuova discussione (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Nello <a href=\"[[help:history]]\">storico dei messaggi</a> puoi ripristinare una versione precedente di un messaggio.</li>\r\n<li>Puoi rispondere e modificare nelle discussioni chiuse, e i tuoi messaggi non vengono controllati per lo spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">A seconda delle impostazioni, i moderatori vedono anche gli indirizzi IP dei messaggi. Gli utenti vengono modificati, sospesi e bannati dagli amministratori.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Ieri[/b] alle {0:t}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} punti di ammonimento attivi"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Rimuovere questo ammonimento? I suoi punti non conteranno più."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Scaduto"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Scade il"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "I punti contano per (giorni)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: i punti contano sempre."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Ammonimenti del membro"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "I punti contano per {0} giorni."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "I punti non scadono."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Hai ricevuto un ammonimento per il tuo messaggio in {0}.\n\nMotivo: {1}\nPunti: {2}. {3}\n\nOra hai {4} punti di ammonimento attivi."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Non scade mai"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Inserisci il motivo dell’ammonimento."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Il membro non ha ammonimenti."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Punti"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} punti"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Ammonimento per questo messaggio: {0} ({1} punti)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Hai ricevuto un ammonimento per questo messaggio: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Motivo"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Rimuovi"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "L’ammonimento è stato rimosso."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Informa il membro con un messaggio privato"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Con {0} punti attivi il membro viene sospeso per {1} giorni."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} punti di ammonimento"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Il membro è stato ammonito e ha raggiunto {0} punti di ammonimento, è sospeso fino al {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Messaggio"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Ammonisci utente"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Ammonisci"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Il membro è stato ammonito."
           }
         ]
       }

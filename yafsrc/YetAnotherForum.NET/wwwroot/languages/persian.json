@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "در حال مشاهده اطلاعات تشکرها"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "در حال اخطار به یک عضو"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "تنظیمات فید"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "اخطارها"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "تبلیغات"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "اجازه دیدن پروفایل سایر کاربران برای:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "روزهای شمارش امتیاز یک اخطار"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "ناظر می‌تواند آن را برای هر اخطار تغییر دهد. 0: امتیازها همیشه شمرده می‌شوند."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "روزهای تعلیق"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "تعداد روزهایی که عضوی که به امتیاز اخطار رسیده تعلیق می‌شود."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "امتیاز اخطاری که عضو را تعلیق می‌کند"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "وقتی امتیازهای فعال اخطارهای یک عضو به این عدد برسد، عضو تعلیق می‌شود. 0: اخطارها هرگز تعلیق نمی‌کنند."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>ناظران <strong>[[TOOLBAR.MODERATE]]</strong> را در نوار بالا می‌بینند. این صفحه انجمن‌هایی را که نظارت می‌کنید با تعداد <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> و <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> فهرست می‌کند.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>در انجمن‌های نظارت‌شده (و برای اعضایی که پست‌هایشان باید بررسی شود) پست‌های جدید فقط پس از تأیید یک ناظر نمایش داده می‌شوند. پست را بررسی کنید و روی <strong>[[MODERATE_FORUM.APPROVE]]</strong> کلیک کنید یا آن را حذف کنید.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>این فهرست پست‌های گزارش‌شده را با دلایل و گزارش‌دهندگان نشان می‌دهد. پست (و اگر ویرایش شده، تاریخچه‌ی آن) را بخوانید، در صورت نیاز اقدام کنید (پست را ویرایش یا حذف کنید، با نویسنده صحبت کنید) و روی <strong>[[MODERATE_FORUM.RESOLVED]]</strong> کلیک کنید.</p>\r\n<h3 class=\"h6 mt-3\">مدیریت موضوع‌ها</h3>\r\n<ul>\r\n<li>درون یک موضوع، <strong>[[POSTS.MANAGE_TOPIC]]</strong> گزینه‌های <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>، <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> و <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> را ارائه می‌دهد. موضوع منتقل‌شده می‌تواند برای چند روز پیوندی در انجمن قبلی بگذارد.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> همه پست‌های موضوع را به موضوعی دیگر منتقل می‌کند (مرتب بر اساس تاریخ)، <strong>[[SPLITTOPIC.TITLE]]</strong> پست‌های انتخاب‌شده را به یک موضوع جدید یا دیگر منتقل می‌کند. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> در منوی یک پست، آن پست و پست‌های بعدی را انتخاب می‌کند.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> همه‌ی موضوع‌های یک انجمن را فهرست می‌کند: چند موضوع را انتخاب کنید و آن‌ها را یک‌جا قفل، منتقل یا حذف کنید.</li>\r\n<li>موضوع‌های سنجاق‌شده و اطلاعیه‌ها هنگام ویرایش پست نخست با <strong>[[POSTMESSAGE.PRIORITY]]</strong> تعیین می‌شوند، و موضوع‌های ماندگار (که پاک‌سازی خودکار حذفشان نمی‌کند) با <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">مدیریت پست‌ها</h3>\r\n<ul>\r\n<li>می‌توانید پست‌های اعضای دیگر را ویرایش و حذف کنید. هنگام حذف یک پست، <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> پاسخ‌های آن را هم حذف می‌کند.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> در منوی یک پست، آن را به موضوع دیگری منتقل می‌کند یا در یک موضوع جدید جدا می‌کند (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>، <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>در <a href=\"[[help:history]]\">تاریخچه‌ی پیام</a> می‌توانید نسخه‌ی قبلی یک پست را بازگردانید.</li>\r\n<li>می‌توانید در موضوع‌های قفل‌شده پاسخ دهید و ویرایش کنید، و پست‌های شما از نظر هرزنامه بررسی نمی‌شوند.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">بسته به تنظیمات، ناظران نشانی‌های IP پست‌ها را هم می‌بینند. ویرایش، تعلیق و مسدود کردن اعضا بر عهده‌ی مدیران است.</p>"
+            "#text": "<p>ناظران <strong>[[TOOLBAR.MODERATE]]</strong> را در نوار بالا می‌بینند. این صفحه انجمن‌هایی را که نظارت می‌کنید با تعداد <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> و <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> فهرست می‌کند.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>در انجمن‌های نظارت‌شده (و برای اعضایی که پست‌هایشان باید بررسی شود) پست‌های جدید فقط پس از تأیید یک ناظر نمایش داده می‌شوند. پست را بررسی کنید و روی <strong>[[MODERATE_FORUM.APPROVE]]</strong> کلیک کنید یا آن را حذف کنید.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>این فهرست پست‌های گزارش‌شده را با دلایل و گزارش‌دهندگان نشان می‌دهد. پست (و اگر ویرایش شده، تاریخچه‌ی آن) را بخوانید، در صورت نیاز اقدام کنید (پست را ویرایش یا حذف کنید، با نویسنده صحبت کنید) و روی <strong>[[MODERATE_FORUM.RESOLVED]]</strong> کلیک کنید.</p>\r\n<h3 class=\"h6 mt-3\">مدیریت موضوع‌ها</h3>\r\n<ul>\r\n<li>درون یک موضوع، <strong>[[POSTS.MANAGE_TOPIC]]</strong> گزینه‌های <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>، <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> و <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> را ارائه می‌دهد. موضوع منتقل‌شده می‌تواند برای چند روز پیوندی در انجمن قبلی بگذارد.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> همه پست‌های موضوع را به موضوعی دیگر منتقل می‌کند (مرتب بر اساس تاریخ)، <strong>[[SPLITTOPIC.TITLE]]</strong> پست‌های انتخاب‌شده را به یک موضوع جدید یا دیگر منتقل می‌کند. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> در منوی یک پست، آن پست و پست‌های بعدی را انتخاب می‌کند.</li><li><strong>[[WARNUSER.TITLE]]</strong> در منوی یک پست به نویسنده آن با دلیل و امتیاز اخطار می‌دهد؛ اخطار زیر پست برای ناظران و نویسنده نمایش داده می‌شود. امتیازها تا انقضای اخطار شمرده می‌شوند و وقتی به حد انجمن برسند، عضو تعلیق می‌شود.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> همه‌ی موضوع‌های یک انجمن را فهرست می‌کند: چند موضوع را انتخاب کنید و آن‌ها را یک‌جا قفل، منتقل یا حذف کنید.</li>\r\n<li>موضوع‌های سنجاق‌شده و اطلاعیه‌ها هنگام ویرایش پست نخست با <strong>[[POSTMESSAGE.PRIORITY]]</strong> تعیین می‌شوند، و موضوع‌های ماندگار (که پاک‌سازی خودکار حذفشان نمی‌کند) با <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">مدیریت پست‌ها</h3>\r\n<ul>\r\n<li>می‌توانید پست‌های اعضای دیگر را ویرایش و حذف کنید. هنگام حذف یک پست، <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> پاسخ‌های آن را هم حذف می‌کند.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> در منوی یک پست، آن را به موضوع دیگری منتقل می‌کند یا در یک موضوع جدید جدا می‌کند (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>، <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>در <a href=\"[[help:history]]\">تاریخچه‌ی پیام</a> می‌توانید نسخه‌ی قبلی یک پست را بازگردانید.</li>\r\n<li>می‌توانید در موضوع‌های قفل‌شده پاسخ دهید و ویرایش کنید، و پست‌های شما از نظر هرزنامه بررسی نمی‌شوند.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">بسته به تنظیمات، ناظران نشانی‌های IP پست‌ها را هم می‌بینند. ویرایش، تعلیق و مسدود کردن اعضا بر عهده‌ی مدیران است.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]دیروز[/b] در {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} امتیاز اخطار فعال"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "این اخطار حذف شود؟ امتیازهای آن دیگر شمرده نمی‌شوند."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "منقضی‌شده"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "انقضا"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "مدت شمارش امتیازها (روز)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: امتیازها همیشه شمرده می‌شوند."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "اخطارهای عضو"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "امتیازها به مدت {0} روز شمرده می‌شوند."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "امتیازها منقضی نمی‌شوند."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "شما یک اخطار دریافت کردید برای پست خود در {0}.\n\nدلیل: {1}\nامتیاز: {2}. {3}\n\nاکنون {4} امتیاز اخطار فعال دارید."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "هرگز منقضی نمی‌شود"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "لطفاً دلیل اخطار را وارد کنید."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "این عضو هیچ اخطاری ندارد."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "امتیاز"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} امتیاز"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "اخطار برای این پست: {0} ({1} امتیاز)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "برای این پست اخطار دریافت کردید: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "دلیل"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "حذف"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "اخطار حذف شد."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "اطلاع به عضو با پیام خصوصی"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "با رسیدن به {0} امتیاز فعال، عضو به مدت {1} روز تعلیق می‌شود."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} امتیاز اخطار"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "به عضو اخطار داده شد و به {0} امتیاز اخطار رسید، عضو تا {1} تعلیق شده است."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "پست"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "اخطار به کاربر"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "اخطار"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "به عضو اخطار داده شد."
           }
         ]
       }

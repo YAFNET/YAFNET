@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Xem thông tin cảm ơn"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Đang cảnh cáo một thành viên"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Cài đặt nguồn cấp (feed)"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Cảnh cáo"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Quảng cáo"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Cho phép xem hồ sơ của người dùng khác:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Số ngày tính điểm của một cảnh cáo"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Điều hành viên có thể thay đổi cho từng cảnh cáo. 0: điểm luôn được tính."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Số ngày đình chỉ"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Số ngày đình chỉ thành viên đã đạt điểm cảnh cáo."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Điểm cảnh cáo khiến thành viên bị đình chỉ"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Khi điểm còn hiệu lực từ các cảnh cáo của một thành viên đạt đến số này, thành viên bị đình chỉ. 0: cảnh cáo không bao giờ dẫn đến đình chỉ."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Người điều hành thấy <strong>[[TOOLBAR.MODERATE]]</strong> ở phần đầu trang. Trang này liệt kê các diễn đàn bạn điều hành cùng với số <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> và <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Trong các diễn đàn có kiểm duyệt (và với những thành viên có bài viết phải được kiểm tra), bài viết mới chỉ được hiển thị sau khi người điều hành phê duyệt. Hãy kiểm tra bài viết và nhấp vào <strong>[[MODERATE_FORUM.APPROVE]]</strong> hoặc xóa nó.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Danh sách hiển thị các bài viết bị báo cáo kèm lý do và người báo cáo. Hãy đọc bài viết (và lịch sử của nó, nếu đã được sửa), xử lý nếu cần (sửa hoặc xóa bài viết, trao đổi với tác giả) và nhấp vào <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quản lý chủ đề</h3>\r\n<ul>\r\n<li>Trong một chủ đề, <strong>[[POSTS.MANAGE_TOPIC]]</strong> cung cấp <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> và <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Một chủ đề đã di chuyển có thể để lại liên kết trong diễn đàn cũ trong vài ngày.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> chuyển tất cả bài viết của chủ đề sang chủ đề khác (sắp xếp theo ngày), <strong>[[SPLITTOPIC.TITLE]]</strong> chuyển các bài viết đã chọn sang chủ đề mới hoặc chủ đề khác. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> trong menu của một bài viết sẽ chọn bài viết đó và các bài viết sau nó.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liệt kê tất cả chủ đề của một diễn đàn: chọn nhiều chủ đề và khóa, di chuyển hoặc xóa chúng cùng lúc.</li>\r\n<li>Chủ đề ghim và chủ đề thông báo được thiết lập bằng <strong>[[POSTMESSAGE.PRIORITY]]</strong> khi bạn sửa bài viết đầu tiên, chủ đề lâu dài (không bị xóa bởi tính năng dọn dẹp tự động) bằng <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Quản lý bài viết</h3>\r\n<ul>\r\n<li>Bạn có thể sửa và xóa bài viết của các thành viên khác. Khi bạn xóa một bài viết, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> cũng xóa các câu trả lời cho bài viết đó.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> trong menu của một bài viết di chuyển bài viết sang chủ đề khác hoặc tách nó thành một chủ đề mới (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Trong <a href=\"[[help:history]]\">lịch sử bài viết</a>, bạn có thể khôi phục một phiên bản trước của bài viết.</li>\r\n<li>Bạn có thể trả lời và sửa bài trong các chủ đề bị khóa, và bài viết của bạn không bị kiểm tra thư rác.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Tùy theo cài đặt, người điều hành cũng thấy địa chỉ IP của các bài viết. Việc chỉnh sửa, tạm ngưng và cấm thành viên do quản trị viên thực hiện.</p>"
+            "#text": "<p>Người điều hành thấy <strong>[[TOOLBAR.MODERATE]]</strong> ở phần đầu trang. Trang này liệt kê các diễn đàn bạn điều hành cùng với số <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> và <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Trong các diễn đàn có kiểm duyệt (và với những thành viên có bài viết phải được kiểm tra), bài viết mới chỉ được hiển thị sau khi người điều hành phê duyệt. Hãy kiểm tra bài viết và nhấp vào <strong>[[MODERATE_FORUM.APPROVE]]</strong> hoặc xóa nó.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Danh sách hiển thị các bài viết bị báo cáo kèm lý do và người báo cáo. Hãy đọc bài viết (và lịch sử của nó, nếu đã được sửa), xử lý nếu cần (sửa hoặc xóa bài viết, trao đổi với tác giả) và nhấp vào <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quản lý chủ đề</h3>\r\n<ul>\r\n<li>Trong một chủ đề, <strong>[[POSTS.MANAGE_TOPIC]]</strong> cung cấp <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> và <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Một chủ đề đã di chuyển có thể để lại liên kết trong diễn đàn cũ trong vài ngày.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> chuyển tất cả bài viết của chủ đề sang chủ đề khác (sắp xếp theo ngày), <strong>[[SPLITTOPIC.TITLE]]</strong> chuyển các bài viết đã chọn sang chủ đề mới hoặc chủ đề khác. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> trong menu của một bài viết sẽ chọn bài viết đó và các bài viết sau nó.</li><li><strong>[[WARNUSER.TITLE]]</strong> trong menu của một bài viết sẽ cảnh cáo tác giả kèm lý do và điểm; cảnh cáo hiển thị bên dưới bài viết cho điều hành viên và tác giả. Điểm được tính cho đến khi cảnh cáo hết hạn, khi đạt giới hạn của diễn đàn thành viên sẽ bị đình chỉ.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liệt kê tất cả chủ đề của một diễn đàn: chọn nhiều chủ đề và khóa, di chuyển hoặc xóa chúng cùng lúc.</li>\r\n<li>Chủ đề ghim và chủ đề thông báo được thiết lập bằng <strong>[[POSTMESSAGE.PRIORITY]]</strong> khi bạn sửa bài viết đầu tiên, chủ đề lâu dài (không bị xóa bởi tính năng dọn dẹp tự động) bằng <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Quản lý bài viết</h3>\r\n<ul>\r\n<li>Bạn có thể sửa và xóa bài viết của các thành viên khác. Khi bạn xóa một bài viết, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> cũng xóa các câu trả lời cho bài viết đó.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> trong menu của một bài viết di chuyển bài viết sang chủ đề khác hoặc tách nó thành một chủ đề mới (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Trong <a href=\"[[help:history]]\">lịch sử bài viết</a>, bạn có thể khôi phục một phiên bản trước của bài viết.</li>\r\n<li>Bạn có thể trả lời và sửa bài trong các chủ đề bị khóa, và bài viết của bạn không bị kiểm tra thư rác.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Tùy theo cài đặt, người điều hành cũng thấy địa chỉ IP của các bài viết. Việc chỉnh sửa, tạm ngưng và cấm thành viên do quản trị viên thực hiện.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Hôm qua[/b] lúc {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} điểm cảnh cáo còn hiệu lực"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Xóa cảnh cáo này? Điểm của nó sẽ không còn được tính."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Đã hết hạn"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Hết hạn"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Điểm được tính trong (ngày)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: điểm luôn được tính."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Các cảnh cáo của thành viên"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Điểm được tính trong {0} ngày."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Điểm không hết hạn."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Bạn đã nhận một cảnh cáo cho bài viết của bạn trong {0}.\n\nLý do: {1}\nĐiểm: {2}. {3}\n\nHiện bạn có {4} điểm cảnh cáo còn hiệu lực."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Không bao giờ hết hạn"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Vui lòng nhập lý do cảnh cáo."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Thành viên chưa có cảnh cáo nào."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Điểm"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} điểm"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Cảnh cáo cho bài viết này: {0} ({1} điểm)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Bạn đã nhận cảnh cáo cho bài viết này: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Lý do"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Xóa"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Đã xóa cảnh cáo."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Báo cho thành viên bằng tin nhắn riêng"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Khi đạt {0} điểm còn hiệu lực, thành viên bị đình chỉ {1} ngày."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} điểm cảnh cáo"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Thành viên đã bị cảnh cáo và đạt {0} điểm cảnh cáo, thành viên bị đình chỉ đến {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Bài viết"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Cảnh cáo người dùng"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Cảnh cáo"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Đã cảnh cáo thành viên."
           }
         ]
       }

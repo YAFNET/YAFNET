@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "عرض معلومات الشكر "
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "يحذر عضوًا"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "إعدادات الخلاصات"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "التحذيرات"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "الإعلانات"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "السماح بعرض الملفات الشخصية للمستخدمين الآخرين لـ:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "أيام احتساب نقاط التحذير"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "يمكن للمشرف تغييرها لكل تحذير. 0: تُحتسب النقاط دائمًا."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "أيام الإيقاف"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "عدد الأيام التي يتم فيها إيقاف العضو الذي وصل إلى نقاط التحذير."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "نقاط التحذير التي توقف العضو"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "عندما تصل نقاط التحذير النشطة للعضو إلى هذا العدد، يتم إيقاف العضو. 0: لا توقف التحذيرات العضو أبدًا."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>يرى المشرفون <strong>[[TOOLBAR.MODERATE]]</strong> في الشريط العلوي. تسرد الصفحة المنتديات التي تشرف عليها مع عدد <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> و<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>في المنتديات الخاضعة للإشراف (وللأعضاء الذين يجب مراجعة مشاركاتهم) لا تظهر المشاركات الجديدة إلا بعد موافقة مشرف عليها. راجع المشاركة وانقر على <strong>[[MODERATE_FORUM.APPROVE]]</strong> أو احذفها.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>تعرض القائمة المشاركات المُبلَّغ عنها مع الأسباب ومن أبلغ عنها. اقرأ المشاركة (وسجلها إذا كانت قد عُدّلت)، واتخذ إجراءً إذا لزم الأمر (عدّل المشاركة أو احذفها، أو تحدّث مع كاتبها) وانقر على <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">إدارة المواضيع</h3>\r\n<ul>\r\n<li>في الموضوع، يوفر <strong>[[POSTS.MANAGE_TOPIC]]</strong> الخيارات <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong> و<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> و<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. ويمكن للموضوع المنقول أن يترك رابطًا في المنتدى القديم لبضعة أيام.</li><li>ينقل <strong>[[MERGETOPIC.TITLE]]</strong> جميع مشاركات الموضوع إلى موضوع آخر (مرتبة حسب تواريخها)، وينقل <strong>[[SPLITTOPIC.TITLE]]</strong> المشاركات المحددة إلى موضوع جديد أو آخر. يحدد <strong>[[SPLITTOPIC.FROM_HERE]]</strong> في قائمة المشاركة تلك المشاركة والمشاركات التالية لها.</li>\r\n<li>يسرد <strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> جميع مواضيع المنتدى: حدّد عدة مواضيع واقفلها أو انقلها أو احذفها دفعة واحدة.</li>\r\n<li>تُعيَّن المواضيع المثبتة والإعلانات من <strong>[[POSTMESSAGE.PRIORITY]]</strong> عند تعديل المشاركة الأولى، والمواضيع الدائمة (التي لا يزيلها التنظيف التلقائي) من <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">إدارة المشاركات</h3>\r\n<ul>\r\n<li>يمكنك تعديل مشاركات الأعضاء الآخرين وحذفها. عند حذف مشاركة، يحذف <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> الردود عليها أيضًا.</li>\r\n<li>ينقل <strong>[[BUTTON.BUTTON_MOVE]]</strong> في قائمة المشاركة المشاركةَ إلى موضوع آخر أو يفصلها في موضوع جديد (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>، <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>في <a href=\"[[help:history]]\">سجل المشاركة</a> يمكنك استعادة نسخة سابقة من المشاركة.</li>\r\n<li>يمكنك الرد والتعديل في المواضيع المقفلة، ولا تُفحص مشاركاتك بحثًا عن الرسائل المزعجة.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">بحسب الإعدادات، يرى المشرفون أيضًا عناوين IP للمشاركات. أما تعديل الأعضاء وإيقافهم وحظرهم فيتولاه المديرون.</p>"
+            "#text": "<p>يرى المشرفون <strong>[[TOOLBAR.MODERATE]]</strong> في الشريط العلوي. تسرد الصفحة المنتديات التي تشرف عليها مع عدد <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> و<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>في المنتديات الخاضعة للإشراف (وللأعضاء الذين يجب مراجعة مشاركاتهم) لا تظهر المشاركات الجديدة إلا بعد موافقة مشرف عليها. راجع المشاركة وانقر على <strong>[[MODERATE_FORUM.APPROVE]]</strong> أو احذفها.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>تعرض القائمة المشاركات المُبلَّغ عنها مع الأسباب ومن أبلغ عنها. اقرأ المشاركة (وسجلها إذا كانت قد عُدّلت)، واتخذ إجراءً إذا لزم الأمر (عدّل المشاركة أو احذفها، أو تحدّث مع كاتبها) وانقر على <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">إدارة المواضيع</h3>\r\n<ul>\r\n<li>في الموضوع، يوفر <strong>[[POSTS.MANAGE_TOPIC]]</strong> الخيارات <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong> و<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> و<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. ويمكن للموضوع المنقول أن يترك رابطًا في المنتدى القديم لبضعة أيام.</li><li>ينقل <strong>[[MERGETOPIC.TITLE]]</strong> جميع مشاركات الموضوع إلى موضوع آخر (مرتبة حسب تواريخها)، وينقل <strong>[[SPLITTOPIC.TITLE]]</strong> المشاركات المحددة إلى موضوع جديد أو آخر. يحدد <strong>[[SPLITTOPIC.FROM_HERE]]</strong> في قائمة المشاركة تلك المشاركة والمشاركات التالية لها.</li><li>يحذر <strong>[[WARNUSER.TITLE]]</strong> في قائمة المشاركة كاتبها مع سبب ونقاط؛ ويظهر التحذير أسفل المشاركة للمشرفين والكاتب. تُحتسب النقاط حتى ينتهي التحذير، وعندما تصل إلى حد المنتدى يتم إيقاف العضو.</li>\r\n<li>يسرد <strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> جميع مواضيع المنتدى: حدّد عدة مواضيع واقفلها أو انقلها أو احذفها دفعة واحدة.</li>\r\n<li>تُعيَّن المواضيع المثبتة والإعلانات من <strong>[[POSTMESSAGE.PRIORITY]]</strong> عند تعديل المشاركة الأولى، والمواضيع الدائمة (التي لا يزيلها التنظيف التلقائي) من <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">إدارة المشاركات</h3>\r\n<ul>\r\n<li>يمكنك تعديل مشاركات الأعضاء الآخرين وحذفها. عند حذف مشاركة، يحذف <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> الردود عليها أيضًا.</li>\r\n<li>ينقل <strong>[[BUTTON.BUTTON_MOVE]]</strong> في قائمة المشاركة المشاركةَ إلى موضوع آخر أو يفصلها في موضوع جديد (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>، <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>في <a href=\"[[help:history]]\">سجل المشاركة</a> يمكنك استعادة نسخة سابقة من المشاركة.</li>\r\n<li>يمكنك الرد والتعديل في المواضيع المقفلة، ولا تُفحص مشاركاتك بحثًا عن الرسائل المزعجة.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">بحسب الإعدادات، يرى المشرفون أيضًا عناوين IP للمشاركات. أما تعديل الأعضاء وإيقافهم وحظرهم فيتولاه المديرون.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]أمس[/b] في {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} نقاط تحذير نشطة"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "إزالة هذا التحذير؟ لن تُحتسب نقاطه بعد ذلك."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "منتهي"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "ينتهي"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "مدة احتساب النقاط (أيام)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: تُحتسب النقاط دائمًا."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "تحذيرات العضو"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "تُحتسب النقاط لمدة {0} يومًا."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "لا تنتهي النقاط."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "لقد تلقيت تحذيرًا بسبب مشاركتك في {0}.\n\nالسبب: {1}\nالنقاط: {2}. {3}\n\nلديك الآن {4} نقاط تحذير نشطة."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "لا ينتهي أبدًا"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "يرجى إدخال سبب التحذير."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "ليس لدى العضو أي تحذيرات."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "النقاط"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} نقاط"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "تحذير لهذه المشاركة: {0} ({1} نقاط)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "تلقيت تحذيرًا بسبب هذه المشاركة: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "السبب"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "إزالة"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "تمت إزالة التحذير."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "إبلاغ العضو في رسالة خاصة"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "عند {0} نقاط نشطة يتم إيقاف العضو لمدة {1} يومًا."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} نقاط تحذير"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "تم تحذير العضو ووصل إلى {0} نقاط تحذير، وتم إيقافه حتى {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "المشاركة"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "تحذير المستخدم"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "تحذير"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "تم تحذير العضو."
           }
         ]
       }

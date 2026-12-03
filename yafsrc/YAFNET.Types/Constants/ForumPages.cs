@@ -632,5 +632,10 @@ public enum ForumPages
     /// <summary>
     /// The Split Topic page.
     /// </summary>
-    SplitTopic
+    SplitTopic,
+
+    /// <summary>
+    /// The Warn User page.
+    /// </summary>
+    WarnUser
 }

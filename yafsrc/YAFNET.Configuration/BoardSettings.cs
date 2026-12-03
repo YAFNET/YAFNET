@@ -1857,6 +1857,36 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets the warning points that suspend a user (0: warnings never suspend).
+    /// </summary>
+    public int WarningSuspendPoints
+    {
+        get => this.Registry.GetValue("WarningSuspendPoints", 10);
+
+        set => this.Registry.SetValue("WarningSuspendPoints", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the days a user is suspended who reached the warning points.
+    /// </summary>
+    public int WarningSuspendDays
+    {
+        get => this.Registry.GetValue("WarningSuspendDays", 7);
+
+        set => this.Registry.SetValue("WarningSuspendDays", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the days the points of a warning count (the moderator can change it, 0: always).
+    /// </summary>
+    public int WarningExpireDays
+    {
+        get => this.Registry.GetValue("WarningExpireDays", 30);
+
+        set => this.Registry.SetValue("WarningExpireDays", value);
+    }
+
+    /// <summary>
     /// Gets or sets the allowed file extensions.
     /// </summary>
     public string AllowedFileExtensions

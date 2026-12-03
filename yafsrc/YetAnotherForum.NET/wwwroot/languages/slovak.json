@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Prezerá poďakovania"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Upozorňuje používateľa"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Nastavenia kanálov"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Upozornenia"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Reklamy"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Povoliť zobrazenie profilov ostatných používateľov pre:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dni, počas ktorých platia body upozornenia"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderátor to môže zmeniť pri každom upozornení. 0: body platia vždy."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Dni pozastavenia"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Počet dní, na ktoré je pozastavený používateľ, ktorý dosiahol trestné body."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Trestné body, ktoré pozastavia používateľa"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Keď aktívne body z upozornení používateľa dosiahnu tento počet, používateľ je pozastavený. 0: upozornenia nikdy nepozastavia."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderátori vidia v hlavičke <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádza fóra, ktoré moderujete, s počtom <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórach (a pri členoch, ktorých príspevky sa musia kontrolovať) sa nové príspevky zobrazia až po schválení moderátorom. Skontrolujte príspevok a kliknite na <strong>[[MODERATE_FORUM.APPROVE]]</strong> alebo ho vymažte.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Zoznam zobrazuje nahlásené príspevky s dôvodmi a s tým, kto ich nahlásil. Prečítajte si príspevok (a jeho históriu, ak bol upravený), v prípade potreby zakročte (upravte alebo vymažte príspevok, porozprávajte sa s autorom) a kliknite na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa tém</h3>\r\n<ul>\r\n<li>V téme ponúka <strong>[[POSTS.MANAGE_TOPIC]]</strong> možnosti <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Presunutá téma môže na niekoľko dní zanechať odkaz v pôvodnom fóre.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> presunie všetky príspevky témy do inej témy (zoradené podľa dátumu), <strong>[[SPLITTOPIC.TITLE]]</strong> presunie vybrané príspevky do novej alebo inej témy. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> v ponuke príspevku vyberie tento príspevok a všetky nasledujúce.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všetky témy fóra: označte niekoľko z nich a naraz ich zamknite, presuňte alebo vymažte.</li>\r\n<li>Pripnuté témy a oznámenia sa nastavujú pomocou <strong>[[POSTMESSAGE.PRIORITY]]</strong> pri úprave prvého príspevku, trvalé témy (automatické čistenie ich neodstráni) pomocou <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa príspevkov</h3>\r\n<ul>\r\n<li>Môžete upravovať a mazať príspevky iných členov. Keď vymažete príspevok, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> vymaže aj odpovede naň.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v menu príspevku ho presunie do inej témy alebo ho oddelí do novej témy (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>V <a href=\"[[help:history]]\">histórii príspevku</a> môžete obnoviť predchádzajúcu verziu príspevku.</li>\r\n<li>Môžete odpovedať a upravovať aj v zamknutých témach a vaše príspevky sa nekontrolujú na spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Podľa nastavení vidia moderátori aj IP adresy príspevkov. Členov upravujú, pozastavujú a zakazujú administrátori.</p>"
+            "#text": "<p>Moderátori vidia v hlavičke <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádza fóra, ktoré moderujete, s počtom <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórach (a pri členoch, ktorých príspevky sa musia kontrolovať) sa nové príspevky zobrazia až po schválení moderátorom. Skontrolujte príspevok a kliknite na <strong>[[MODERATE_FORUM.APPROVE]]</strong> alebo ho vymažte.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Zoznam zobrazuje nahlásené príspevky s dôvodmi a s tým, kto ich nahlásil. Prečítajte si príspevok (a jeho históriu, ak bol upravený), v prípade potreby zakročte (upravte alebo vymažte príspevok, porozprávajte sa s autorom) a kliknite na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa tém</h3>\r\n<ul>\r\n<li>V téme ponúka <strong>[[POSTS.MANAGE_TOPIC]]</strong> možnosti <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Presunutá téma môže na niekoľko dní zanechať odkaz v pôvodnom fóre.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> presunie všetky príspevky témy do inej témy (zoradené podľa dátumu), <strong>[[SPLITTOPIC.TITLE]]</strong> presunie vybrané príspevky do novej alebo inej témy. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> v ponuke príspevku vyberie tento príspevok a všetky nasledujúce.</li><li><strong>[[WARNUSER.TITLE]]</strong> v ponuke príspevku upozorní jeho autora s dôvodom a bodmi; upozornenie sa zobrazí pod príspevkom moderátorom a autorovi. Body platia, kým upozornenie nevyprší, a keď dosiahnu limit fóra, používateľ je pozastavený.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všetky témy fóra: označte niekoľko z nich a naraz ich zamknite, presuňte alebo vymažte.</li>\r\n<li>Pripnuté témy a oznámenia sa nastavujú pomocou <strong>[[POSTMESSAGE.PRIORITY]]</strong> pri úprave prvého príspevku, trvalé témy (automatické čistenie ich neodstráni) pomocou <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa príspevkov</h3>\r\n<ul>\r\n<li>Môžete upravovať a mazať príspevky iných členov. Keď vymažete príspevok, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> vymaže aj odpovede naň.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v menu príspevku ho presunie do inej témy alebo ho oddelí do novej témy (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>V <a href=\"[[help:history]]\">histórii príspevku</a> môžete obnoviť predchádzajúcu verziu príspevku.</li>\r\n<li>Môžete odpovedať a upravovať aj v zamknutých témach a vaše príspevky sa nekontrolujú na spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Podľa nastavení vidia moderátori aj IP adresy príspevkov. Členov upravujú, pozastavujú a zakazujú administrátori.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Včera[/b] o {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "Aktívne trestné body: {0}"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Odstrániť toto upozornenie? Jeho body sa už nebudú počítať."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Vypršalo"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Vyprší"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Body platia (dni)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: body platia vždy."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Upozornenia používateľa"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Body platia {0} dní."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Body nevypršia."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Dostali ste upozornenie za svoj príspevok v {0}.\n\nDôvod: {1}\nBody: {2}. {3}\n\nTeraz máte aktívne trestné body: {4}."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Nikdy nevyprší"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Zadajte dôvod upozornenia."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Používateľ nemá žiadne upozornenia."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Body"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "Body: {0}"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Upozornenie za tento príspevok: {0} (body: {1})"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Za tento príspevok ste dostali upozornenie: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Dôvod"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Odstrániť"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Upozornenie bolo odstránené."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Informovať používateľa súkromnou správou"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Pri {0} aktívnych bodoch je používateľ pozastavený na {1} dní."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "Trestné body: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Používateľ bol upozornený a dosiahol {0} trestných bodov, je pozastavený do {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Príspevok"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Upozorniť používateľa"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Upozorniť"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Používateľ bol upozornený."
           }
         ]
       }

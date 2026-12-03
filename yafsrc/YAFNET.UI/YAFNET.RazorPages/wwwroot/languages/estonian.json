@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Avab tänuavalduste info"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Hoiatab liiget"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Sündikatsioonivoo seaded"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Hoiatused"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Reklaamid"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Luba teiste kasutajate profiile vaadata:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Päevad, mil hoiatuse punktid kehtivad"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderaator saab seda iga hoiatuse puhul muuta. 0: punktid kehtivad alati."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Peatamise päevad"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Päevad, milleks peatatakse liige, kes jõudis hoiatuspunktideni."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Hoiatuspunktid, mis peatavad liikme"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Kui liikme hoiatuste aktiivsed punktid jõuavad selle arvuni, liige peatatakse. 0: hoiatused ei peata kunagi."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderaatorid näevad päises kirjet <strong>[[TOOLBAR.MODERATE]]</strong>. Leht loetleb foorumid, mida modereerite, koos arvuga <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Modereeritud foorumites (ja liikmete puhul, kelle postitusi tuleb kontrollida) näidatakse uusi postitusi alles pärast seda, kui moderaator on need kinnitanud. Kontrollige postitust ja klõpsake <strong>[[MODERATE_FORUM.APPROVE]]</strong> või kustutage see.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Loend näitab teatatud postitusi koos põhjuste ja teatajatega. Lugege postitus läbi (ja selle ajalugu, kui seda on muudetud), tegutsege vajadusel (muutke või kustutage postitus, rääkige autoriga) ja klõpsake <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Teemade haldamine</h3>\r\n<ul>\r\n<li>Teemas pakub <strong>[[POSTS.MANAGE_TOPIC]]</strong> valikuid <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Teisaldatud teema võib vanasse foorumisse mõneks päevaks lingi jätta.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> teisaldab kõik teema postitused teise teemasse (kuupäeva järgi sorteeritult), <strong>[[SPLITTOPIC.TITLE]]</strong> teisaldab valitud postitused uude või teise teemasse. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> postituse menüüs valib selle postituse ja järgnevad postitused.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> loetleb kõik foorumi teemad: valige mitu ja lukustage, teisaldage või kustutage need korraga.</li>\r\n<li>Kleebitud teemad ja teadaanded määratakse esimese postituse muutmisel valikuga <strong>[[POSTMESSAGE.PRIORITY]]</strong>, püsivad teemad (automaatne puhastus neid ei eemalda) valikuga <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Postituste haldamine</h3>\r\n<ul>\r\n<li>Saate muuta ja kustutada teiste liikmete postitusi. Postituse kustutamisel kustutab <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ka sellele antud vastused.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> postituse menüüs teisaldab selle teise teemasse või eraldab uueks teemaks (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Postituse ajaloos</a> saate taastada postituse varasema versiooni.</li>\r\n<li>Saate vastata ja muuta ka lukustatud teemades ning teie postitusi ei kontrollita rämpsposti suhtes.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Olenevalt seadetest näevad moderaatorid ka postituste IP-aadresse. Liikmeid muudavad, peatavad ja keelustavad administraatorid.</p>"
+            "#text": "<p>Moderaatorid näevad päises kirjet <strong>[[TOOLBAR.MODERATE]]</strong>. Leht loetleb foorumid, mida modereerite, koos arvuga <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Modereeritud foorumites (ja liikmete puhul, kelle postitusi tuleb kontrollida) näidatakse uusi postitusi alles pärast seda, kui moderaator on need kinnitanud. Kontrollige postitust ja klõpsake <strong>[[MODERATE_FORUM.APPROVE]]</strong> või kustutage see.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Loend näitab teatatud postitusi koos põhjuste ja teatajatega. Lugege postitus läbi (ja selle ajalugu, kui seda on muudetud), tegutsege vajadusel (muutke või kustutage postitus, rääkige autoriga) ja klõpsake <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Teemade haldamine</h3>\r\n<ul>\r\n<li>Teemas pakub <strong>[[POSTS.MANAGE_TOPIC]]</strong> valikuid <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Teisaldatud teema võib vanasse foorumisse mõneks päevaks lingi jätta.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> teisaldab kõik teema postitused teise teemasse (kuupäeva järgi sorteeritult), <strong>[[SPLITTOPIC.TITLE]]</strong> teisaldab valitud postitused uude või teise teemasse. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> postituse menüüs valib selle postituse ja järgnevad postitused.</li><li><strong>[[WARNUSER.TITLE]]</strong> postituse menüüs hoiatab selle autorit põhjuse ja punktidega; hoiatus kuvatakse postituse all moderaatoritele ja autorile. Punktid kehtivad hoiatuse aegumiseni, kui need jõuavad foorumi piirini, liige peatatakse.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> loetleb kõik foorumi teemad: valige mitu ja lukustage, teisaldage või kustutage need korraga.</li>\r\n<li>Kleebitud teemad ja teadaanded määratakse esimese postituse muutmisel valikuga <strong>[[POSTMESSAGE.PRIORITY]]</strong>, püsivad teemad (automaatne puhastus neid ei eemalda) valikuga <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Postituste haldamine</h3>\r\n<ul>\r\n<li>Saate muuta ja kustutada teiste liikmete postitusi. Postituse kustutamisel kustutab <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ka sellele antud vastused.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> postituse menüüs teisaldab selle teise teemasse või eraldab uueks teemaks (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Postituse ajaloos</a> saate taastada postituse varasema versiooni.</li>\r\n<li>Saate vastata ja muuta ka lukustatud teemades ning teie postitusi ei kontrollita rämpsposti suhtes.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Olenevalt seadetest näevad moderaatorid ka postituste IP-aadresse. Liikmeid muudavad, peatavad ja keelustavad administraatorid.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Eile[/b] kell {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "Aktiivseid hoiatuspunkte: {0}"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Kas eemaldada see hoiatus? Selle punkte enam ei arvestata."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Aegunud"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Aegub"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Punktid kehtivad (päeva)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: punktid kehtivad alati."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Liikme hoiatused"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Punktid kehtivad {0} päeva."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Punktid ei aegu."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Said hoiatuse oma postituse eest teemas {0}.\n\nPõhjus: {1}\nPunktid: {2}. {3}\n\nSul on nüüd aktiivseid hoiatuspunkte: {4}."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Ei aegu kunagi"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Sisesta hoiatuse põhjus."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Liikmel pole hoiatusi."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Punktid"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "Punktid: {0}"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Hoiatus selle postituse eest: {0} (punktid: {1})"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Said selle postituse eest hoiatuse: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Põhjus"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Eemalda"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Hoiatus eemaldati."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Teavita liiget privaatsõnumiga"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "{0} aktiivse punkti juures peatatakse liige {1} päevaks."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "Hoiatuspunkte: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Liiget hoiatati ja ta jõudis {0} hoiatuspunktini, liige on peatatud kuni {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Postitus"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Hoiata kasutajat"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Hoiata"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Liiget hoiatati."
           }
         ]
       }

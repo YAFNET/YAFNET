@@ -1121,6 +1121,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Viser takk-informasjon"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Advarer et medlem"
           }
         ]
       },
@@ -5610,6 +5614,10 @@
             "#text": "Innstillinger for feeder"
           },
           {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Advarsler"
+          },
+          {
             "@tag": "HOST_ADVERTS",
             "#text": "Annonser"
           },
@@ -6712,6 +6720,30 @@
           {
             "@tag": "VIEWPROFILE_PERMISSION_HELP",
             "#text": "Tillat visning av andre brukeres profiler for:"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dager poengene for en advarsel teller"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderatoren kan endre det for hver advarsel. 0: poengene teller alltid."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Dager med utestengning"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Antall dager et medlem utestenges når advarselspoengene er nådd."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Advarselspoeng som utestenger et medlem"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Når de aktive poengene fra et medlems advarsler når dette tallet, blir medlemmet utestengt. 0: advarsler utestenger aldri."
           },
           {
             "@tag": "WELCOME_NOTIFICATION",
@@ -12351,7 +12383,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i toppteksten. Siden viser forumene du modererer, med antall <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> og <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererte forum (og for medlemmer hvis innlegg må kontrolleres) vises nye innlegg først når en moderator har godkjent dem. Kontroller innlegget og klikk på <strong>[[MODERATE_FORUM.APPROVE]]</strong>, eller slett det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listen viser de rapporterte innleggene med begrunnelsene og hvem som rapporterte dem. Les innlegget (og historikken, hvis det er redigert), gjør tiltak ved behov (rediger eller slett innlegget, snakk med forfatteren) og klikk på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Administrere emner</h3>\r\n<ul>\r\n<li>I et emne tilbyr <strong>[[POSTS.MANAGE_TOPIC]]</strong> valgene <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> og <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Et flyttet emne kan legge igjen en lenke i det gamle forumet i noen dager.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flytter alle innleggene i emnet til et annet emne (sortert etter dato), <strong>[[SPLITTOPIC.TITLE]]</strong> flytter valgte innlegg til et nytt eller annet emne. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menyen til et innlegg velger dette innlegget og de neste innleggene.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> viser alle emnene i et forum: velg flere og lås, flytt eller slett dem på én gang.</li>\r\n<li>Klistrede emner og kunngjøringer angis med <strong>[[POSTMESSAGE.PRIORITY]]</strong> når du redigerer det første innlegget, varige emner (de fjernes ikke av den automatiske oppryddingen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Administrere innlegg</h3>\r\n<ul>\r\n<li>Du kan redigere og slette innleggene til andre medlemmer. Når du sletter et innlegg, sletter <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> også svarene på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i menyen til et innlegg flytter det til et annet emne eller skiller det ut i et nytt emne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">meldingshistorikken</a> kan du gjenopprette en tidligere versjon av et innlegg.</li>\r\n<li>Du kan svare og redigere i låste emner, og innleggene dine blir ikke kontrollert for spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Avhengig av innstillingene ser moderatorer også IP-adressene til innleggene. Medlemmer redigeres, suspenderes og utestenges av administratorene.</p>"
+            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i toppteksten. Siden viser forumene du modererer, med antall <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> og <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererte forum (og for medlemmer hvis innlegg må kontrolleres) vises nye innlegg først når en moderator har godkjent dem. Kontroller innlegget og klikk på <strong>[[MODERATE_FORUM.APPROVE]]</strong>, eller slett det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listen viser de rapporterte innleggene med begrunnelsene og hvem som rapporterte dem. Les innlegget (og historikken, hvis det er redigert), gjør tiltak ved behov (rediger eller slett innlegget, snakk med forfatteren) og klikk på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Administrere emner</h3>\r\n<ul>\r\n<li>I et emne tilbyr <strong>[[POSTS.MANAGE_TOPIC]]</strong> valgene <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> og <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Et flyttet emne kan legge igjen en lenke i det gamle forumet i noen dager.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flytter alle innleggene i emnet til et annet emne (sortert etter dato), <strong>[[SPLITTOPIC.TITLE]]</strong> flytter valgte innlegg til et nytt eller annet emne. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menyen til et innlegg velger dette innlegget og de neste innleggene.</li><li><strong>[[WARNUSER.TITLE]]</strong> i menyen til et innlegg advarer forfatteren med en begrunnelse og poeng; advarselen vises under innlegget for moderatorene og forfatteren. Poengene teller til advarselen utløper, og når de når forumets grense, blir medlemmet utestengt.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> viser alle emnene i et forum: velg flere og lås, flytt eller slett dem på én gang.</li>\r\n<li>Klistrede emner og kunngjøringer angis med <strong>[[POSTMESSAGE.PRIORITY]]</strong> når du redigerer det første innlegget, varige emner (de fjernes ikke av den automatiske oppryddingen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Administrere innlegg</h3>\r\n<ul>\r\n<li>Du kan redigere og slette innleggene til andre medlemmer. Når du sletter et innlegg, sletter <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> også svarene på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i menyen til et innlegg flytter det til et annet emne eller skiller det ut i et nytt emne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">meldingshistorikken</a> kan du gjenopprette en tidligere versjon av et innlegg.</li>\r\n<li>Du kan svare og redigere i låste emner, og innleggene dine blir ikke kontrollert for spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Avhengig av innstillingene ser moderatorer også IP-adressene til innleggene. Medlemmer redigeres, suspenderes og utestenges av administratorene.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -16408,6 +16440,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]I går[/b] kl. {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} aktive advarselspoeng"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Fjerne denne advarselen? Poengene teller ikke lenger."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Utløpt"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Utløper"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Poengene teller i (dager)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: poengene teller alltid."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Medlemmets advarsler"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Poengene teller i {0} dager."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Poengene utløper ikke."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Du har fått en advarsel for innlegget ditt i {0}.\n\nBegrunnelse: {1}\nPoeng: {2}. {3}\n\nDu har nå {4} aktive advarselspoeng."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Utløper aldri"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Skriv inn begrunnelsen for advarselen."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Medlemmet har ingen advarsler."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Poeng"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} poeng"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Advarsel for dette innlegget: {0} ({1} poeng)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Du har fått en advarsel for dette innlegget: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Begrunnelse"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Fjern"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Advarselen ble fjernet."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Gi medlemmet beskjed i en privat melding"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Ved {0} aktive poeng blir medlemmet utestengt i {1} dager."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} advarselspoeng"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Medlemmet ble advart og nådde {0} advarselspoeng, medlemmet er utestengt til {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Innlegg"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Advar bruker"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Advar"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Medlemmet ble advart."
           }
         ]
       }
