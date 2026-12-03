@@ -36,6 +36,16 @@
     {
         <form method="post">
             <div class="btn-group btn-group-sm" role="group" aria-label="Tools">
+                <a href="@Url.Page(ForumPages.MyTopics.GetPageName(), new { mode = (int)TopicListMode.Unread })"
+                   button-style="OutlineSecondary"
+                   button-size="Small"
+                   icon="envelope-open-text"
+                   bs-toggle="tooltip"
+                   text-localized-page="MYTOPICS"
+                   text-localized-tag="UNREADTOPICS"
+                   title-localized-page="MYTOPICS"
+                   title-localized-tag="UNREADTOPICS_TITLE"></a>
+
                 <button asp-page-handler="WatchAll"
                         asp-all-route-data="categoryRoute"
                         button-style="OutlineSecondary"

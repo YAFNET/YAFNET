@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Gli utenti registrati trovano i nuovi messaggi di tutti i forum in <strong>[[TOOLBAR.MYTOPICS]]</strong> nel menu utente. La pagina ha quattro schede:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – le discussioni con nuovi messaggi dalla tua ultima visita.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – le discussioni ancora senza risposta.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – le discussioni che segui.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – le discussioni che hai aperto tu.</li>\r\n</ul>\r\n<p>Con il filtro temporale scegli il periodo, ad es. l’ultima ora, l’ultima settimana o tutte le discussioni. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> segna tutte le discussioni come lette.</p>\r\n<p>Le <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> nella pagina iniziale mostrano gli ultimi messaggi di tutti i forum, anche agli ospiti.</p>"
+            "#text": "<p>Gli utenti registrati trovano i nuovi messaggi di tutti i forum in <strong>[[TOOLBAR.MYTOPICS]]</strong> nel menu utente. La pagina ha cinque schede:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – le discussioni con nuovi messaggi dalla tua ultima visita.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - le discussioni con messaggi che non hai ancora letto (dell’ultimo mese, scegli un altro periodo con il filtro); il pulsante <strong>[[MYTOPICS.UNREADTOPICS]]</strong> della pagina iniziale apre questo elenco. Una discussione si apre al primo messaggio non letto.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – le discussioni ancora senza risposta.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – le discussioni che segui.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – le discussioni che hai aperto tu.</li>\r\n</ul>\r\n<p>Con il filtro temporale scegli il periodo, ad es. l’ultima ora, l’ultima settimana o tutte le discussioni. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> segna tutte le discussioni come lette.</p>\r\n<p>Le <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> nella pagina iniziale mostrano gli ultimi messaggi di tutti i forum, anche agli ospiti.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Nessuna discussione"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Hai letto tutte le discussioni del periodo scelto."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "Ultimo giorno"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Discussioni senza risposta"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Discussioni non lette"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Discussioni con messaggi che non hai ancora letto"
           },
           {
             "@tag": "VIEWS",

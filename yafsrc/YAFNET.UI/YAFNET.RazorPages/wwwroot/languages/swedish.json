@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Medlemmar hittar de nya inläggen i alla forum under <strong>[[TOOLBAR.MYTOPICS]]</strong> i användarmenyn. Sidan har fyra flikar:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - ämnen med nya inlägg sedan ditt senaste besök.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - ämnen som ännu inte har fått något svar.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - ämnen som du bevakar.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - ämnen som du har startat.</li>\r\n</ul>\r\n<p>Med tidsfiltret väljer du period, t.ex. den senaste timmen, den senaste veckan eller alla ämnen. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markerar alla ämnen som lästa.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på startsidan visar de senaste inläggen i alla forum, även för gäster.</p>"
+            "#text": "<p>Medlemmar hittar de nya inläggen i alla forum under <strong>[[TOOLBAR.MYTOPICS]]</strong> i användarmenyn. Sidan har fem flikar:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - ämnen med nya inlägg sedan ditt senaste besök.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - ämnena med inlägg som du inte har läst ännu (från den senaste månaden, välj en annan period med filtret); knappen <strong>[[MYTOPICS.UNREADTOPICS]]</strong> på startsidan öppnar den här listan. Ett ämne öppnas vid det första olästa inlägget.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - ämnen som ännu inte har fått något svar.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - ämnen som du bevakar.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - ämnen som du har startat.</li>\r\n</ul>\r\n<p>Med tidsfiltret väljer du period, t.ex. den senaste timmen, den senaste veckan eller alla ämnen. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markerar alla ämnen som lästa.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på startsidan visar de senaste inläggen i alla forum, även för gäster.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Inga ämnen"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Du har läst alla ämnen under den valda perioden."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "senaste dygnet"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Obesvarade ämnen"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Olästa ämnen"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Ämnen med inlägg som du inte har läst ännu"
           },
           {
             "@tag": "VIEWS",

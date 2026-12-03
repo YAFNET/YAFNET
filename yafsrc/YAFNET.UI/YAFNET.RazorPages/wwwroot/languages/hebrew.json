@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>חברים מוצאים את ההודעות החדשות מכל הפורומים ב<strong>[[TOOLBAR.MYTOPICS]]</strong> שבתפריט המשתמש. בדף יש ארבע לשוניות:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - הדיונים עם הודעות חדשות מאז הביקור האחרון שלכם.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - הדיונים שעדיין אין בהם תגובה.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - הדיונים שאתם עוקבים אחריהם.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - הדיונים שפתחתם.</li>\r\n</ul>\r\n<p>בעזרת מסנן הזמן בוחרים את פרק הזמן, למשל השעה האחרונה, השבוע האחרון או כל הדיונים. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> מסמן את כל הדיונים כנקראים.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> בדף הבית מציגים את ההודעות האחרונות מכל הפורומים, גם לאורחים.</p>"
+            "#text": "<p>חברים מוצאים את ההודעות החדשות מכל הפורומים ב<strong>[[TOOLBAR.MYTOPICS]]</strong> שבתפריט המשתמש. בדף יש חמש לשוניות:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - הדיונים עם הודעות חדשות מאז הביקור האחרון שלכם.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - הדיונים עם הודעות שעדיין לא קראתם (מהחודש האחרון, בחרו תקופה אחרת במסנן); הכפתור <strong>[[MYTOPICS.UNREADTOPICS]]</strong> בדף הפתיחה פותח רשימה זו. דיון נפתח בהודעה הראשונה שלא נקראה.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - הדיונים שעדיין אין בהם תגובה.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - הדיונים שאתם עוקבים אחריהם.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - הדיונים שפתחתם.</li>\r\n</ul>\r\n<p>בעזרת מסנן הזמן בוחרים את פרק הזמן, למשל השעה האחרונה, השבוע האחרון או כל הדיונים. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> מסמן את כל הדיונים כנקראים.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> בדף הבית מציגים את ההודעות האחרונות מכל הפורומים, גם לאורחים.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "אין דיונים"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "קראתם את כל הדיונים בתקופה שנבחרה."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "היום האחרון"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "דיונים ללא תגובה"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "דיונים שלא נקראו"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "דיונים עם הודעות שעדיין לא קראתם"
           },
           {
             "@tag": "VIEWS",

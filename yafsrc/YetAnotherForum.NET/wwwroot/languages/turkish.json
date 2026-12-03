@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Üyeler tüm forumların yeni mesajlarını kullanıcı menüsündeki <strong>[[TOOLBAR.MYTOPICS]]</strong> sayfasında bulur. Sayfanın dört sekmesi vardır:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - son ziyaretinizden beri yeni mesajı olan konular.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - henüz cevap almamış konular.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - izlediğiniz konular.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - açtığınız konular.</li>\r\n</ul>\r\n<p>Zaman filtresiyle dönemi seçersiniz, ör. son saat, son hafta veya tüm konular. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> tüm konuları okundu olarak işaretler.</p>\r\n<p>Başlangıç sayfasındaki <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> tüm forumların en son mesajlarını ziyaretçilere de gösterir.</p>"
+            "#text": "<p>Üyeler tüm forumların yeni mesajlarını kullanıcı menüsündeki <strong>[[TOOLBAR.MYTOPICS]]</strong> sayfasında bulur. Sayfanın beş sekmesi vardır:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - son ziyaretinizden beri yeni mesajı olan konular.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - henüz okumadığınız iletileri olan konular (son ay, filtreyle başka bir süre seçin); başlangıç sayfasındaki <strong>[[MYTOPICS.UNREADTOPICS]]</strong> düğmesi bu listeyi açar. Bir konu ilk okunmamış iletide açılır.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - henüz cevap almamış konular.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - izlediğiniz konular.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - açtığınız konular.</li>\r\n</ul>\r\n<p>Zaman filtresiyle dönemi seçersiniz, ör. son saat, son hafta veya tüm konular. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> tüm konuları okundu olarak işaretler.</p>\r\n<p>Başlangıç sayfasındaki <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> tüm forumların en son mesajlarını ziyaretçilere de gösterir.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Konu yok"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Seçilen süredeki tüm konuları okudunuz."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "son gün"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Cevaplanmamış Konular"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Okunmamış konular"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Henüz okumadığınız iletileri olan konular"
           },
           {
             "@tag": "VIEWS",

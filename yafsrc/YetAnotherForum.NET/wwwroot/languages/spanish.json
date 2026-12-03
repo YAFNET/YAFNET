@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Los miembros encuentran los mensajes nuevos de todos los foros en <strong>[[TOOLBAR.MYTOPICS]]</strong> del menú de usuario. La página tiene cuatro pestañas:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – los temas con mensajes nuevos desde su última visita.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – los temas que aún no tienen respuesta.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – los temas que sigue.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – los temas que ha creado.</li>\r\n</ul>\r\n<p>Con el filtro de tiempo elige el período, p. ej. la última hora, la última semana o todos los temas. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marca todos los temas como leídos.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> en la página de inicio muestra los últimos mensajes de todos los foros, también para los invitados.</p>"
+            "#text": "<p>Los miembros encuentran los mensajes nuevos de todos los foros en <strong>[[TOOLBAR.MYTOPICS]]</strong> del menú de usuario. La página tiene cinco pestañas:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – los temas con mensajes nuevos desde su última visita.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - los temas con mensajes que aún no ha leído (del último mes, elija otro periodo con el filtro); el botón <strong>[[MYTOPICS.UNREADTOPICS]]</strong> de la página de inicio abre esta lista. Un tema se abre en su primer mensaje no leído.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – los temas que aún no tienen respuesta.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – los temas que sigue.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – los temas que ha creado.</li>\r\n</ul>\r\n<p>Con el filtro de tiempo elige el período, p. ej. la última hora, la última semana o todos los temas. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marca todos los temas como leídos.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> en la página de inicio muestra los últimos mensajes de todos los foros, también para los invitados.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Sin temas"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Ha leído todos los temas del periodo elegido."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "el último día"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Temas no respondidos"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Temas no leídos"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Temas con mensajes que aún no ha leído"
           },
           {
             "@tag": "VIEWS",

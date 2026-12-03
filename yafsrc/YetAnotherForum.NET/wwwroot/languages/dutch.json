@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Leden vinden de nieuwe berichten van alle forums onder <strong>[[TOOLBAR.MYTOPICS]]</strong> in het gebruikersmenu. De pagina heeft vier tabbladen:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - de topics met nieuwe berichten sinds je laatste bezoek.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - de topics waarop nog niemand heeft geantwoord.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - de topics die je volgt.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - de topics die je zelf hebt gestart.</li>\r\n</ul>\r\n<p>Met het tijdfilter kies je de periode, bijv. het laatste uur, de laatste week of alle topics. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markeert alle topics als gelezen.</p>\r\n<p>De <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> op de startpagina tonen de nieuwste berichten van alle forums, ook voor gasten.</p>"
+            "#text": "<p>Leden vinden de nieuwe berichten van alle forums onder <strong>[[TOOLBAR.MYTOPICS]]</strong> in het gebruikersmenu. De pagina heeft vijf tabbladen:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - de topics met nieuwe berichten sinds je laatste bezoek.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - de topics met berichten die je nog niet hebt gelezen (van de laatste maand, kies een andere periode met het filter); de knop <strong>[[MYTOPICS.UNREADTOPICS]]</strong> op de startpagina opent deze lijst. Een topic opent bij het eerste ongelezen bericht.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - de topics waarop nog niemand heeft geantwoord.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - de topics die je volgt.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - de topics die je zelf hebt gestart.</li>\r\n</ul>\r\n<p>Met het tijdfilter kies je de periode, bijv. het laatste uur, de laatste week of alle topics. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markeert alle topics als gelezen.</p>\r\n<p>De <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> op de startpagina tonen de nieuwste berichten van alle forums, ook voor gasten.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Geen topics"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Je hebt alle topics van de gekozen periode gelezen."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "afgelopen dag"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Onbeantwoorde topics"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Ongelezen topics"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Topics met berichten die je nog niet hebt gelezen"
           },
           {
             "@tag": "VIEWS",

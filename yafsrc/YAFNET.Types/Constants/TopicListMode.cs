@@ -47,5 +47,10 @@ public enum TopicListMode
     /// <summary>
     ///   The User topics list.
     /// </summary>
-    User
+    User,
+
+    /// <summary>
+    ///   The topics with posts the user has not read.
+    /// </summary>
+    Unread
 }

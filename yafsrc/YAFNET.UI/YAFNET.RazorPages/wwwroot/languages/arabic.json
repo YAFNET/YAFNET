@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>يجد الأعضاء المشاركات الجديدة في جميع المنتديات في <strong>[[TOOLBAR.MYTOPICS]]</strong> ضمن قائمة المستخدم. تحتوي الصفحة على أربع علامات تبويب:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - المواضيع التي فيها مشاركات جديدة منذ زيارتك الأخيرة.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - المواضيع التي لم يُرد عليها بعد.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - المواضيع التي تتابعها.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - المواضيع التي بدأتها.</li>\r\n</ul>\r\n<p>باستخدام مرشّح الوقت تختار الفترة، مثل الساعة الأخيرة أو الأسبوع الأخير أو جميع المواضيع. ويعلّم <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> جميع المواضيع كمقروءة.</p>\r\n<p>تعرض <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> في الصفحة الرئيسية أحدث المشاركات في جميع المنتديات، وللزوار أيضًا.</p>"
+            "#text": "<p>يجد الأعضاء المشاركات الجديدة في جميع المنتديات في <strong>[[TOOLBAR.MYTOPICS]]</strong> ضمن قائمة المستخدم. تحتوي الصفحة على خمس علامات تبويب:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - المواضيع التي فيها مشاركات جديدة منذ زيارتك الأخيرة.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - المواضيع التي تحتوي على مشاركات لم تقرأها بعد (خلال الشهر الأخير، اختر فترة أخرى بالمرشح)؛ يفتح الزر <strong>[[MYTOPICS.UNREADTOPICS]]</strong> في الصفحة الرئيسية هذه القائمة. يُفتح الموضوع عند أول مشاركة غير مقروءة.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - المواضيع التي لم يُرد عليها بعد.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - المواضيع التي تتابعها.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - المواضيع التي بدأتها.</li>\r\n</ul>\r\n<p>باستخدام مرشّح الوقت تختار الفترة، مثل الساعة الأخيرة أو الأسبوع الأخير أو جميع المواضيع. ويعلّم <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> جميع المواضيع كمقروءة.</p>\r\n<p>تعرض <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> في الصفحة الرئيسية أحدث المشاركات في جميع المنتديات، وللزوار أيضًا.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "لا توجد مواضيع"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "لقد قرأت جميع المواضيع في الفترة المحددة."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "آخر يوم"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "مواضيع لم يتم الرد عليها"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "المواضيع غير المقروءة"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "مواضيع تحتوي على مشاركات لم تقرأها بعد"
           },
           {
             "@tag": "VIEWS",

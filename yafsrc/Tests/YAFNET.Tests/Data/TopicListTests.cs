@@ -288,6 +288,40 @@ public class TopicListTests
     }
 
     [Test]
+    [Description("Unread topics: the last post is newer than the read tracking of the topic and of its forum, the other lists are not filtered")]
+    public void ListUnreadPaged_Test()
+    {
+        var readTopic = this.AddTopic(this.forumA, this.bob, "Read topic", this.now.AddHours(-1));
+        var readForum = this.AddTopic(this.forumB, this.bob, "In a read forum", this.now.AddHours(-2));
+        var newReply = this.AddTopic(this.forumA, this.bob, "Read before the reply", this.now.AddHours(-3));
+        var neverRead = this.AddTopic(this.forumA, this.bob, "Never read", this.now.AddHours(-4));
+        this.AddTopic(this.hiddenForum, this.bob, "Hidden", this.now.AddHours(-1));
+
+        var topicReads = this.Repository<TopicReadTracking>();
+        topicReads.Insert(new TopicReadTracking { UserID = this.alice, TopicID = readTopic, LastAccessDate = this.now });
+        topicReads.Insert(new TopicReadTracking { UserID = this.alice, TopicID = newReply, LastAccessDate = this.now.AddHours(-5) });
+        topicReads.Insert(new TopicReadTracking { UserID = this.bob, TopicID = neverRead, LastAccessDate = this.now });
+        this.Repository<ForumReadTracking>().Insert(
+            new ForumReadTracking { UserID = this.alice, ForumID = this.forumB, LastAccessDate = this.now });
+
+        var topics = this.Topics.ListUnreadPaged(this.alice, Since, this.now.AddMinutes(1), 0, 20, true);
+
+        topics.Select(t => t.TopicID).Should().Equal(newReply, neverRead);
+        topics.Should().OnlyContain(t => t.TotalRows == 2);
+
+        // the page size pages the unread topics
+        this.Topics.ListUnreadPaged(this.alice, Since, this.now.AddMinutes(1), 1, 1, true)
+            .Select(t => t.TopicID).Should().Equal(neverRead);
+
+        // the time filter
+        this.Topics.ListUnreadPaged(this.alice, this.now.AddHours(-3.5), this.now.AddMinutes(1), 0, 20, true)
+            .Select(t => t.TopicID).Should().Equal(newReply);
+
+        this.Topics.ListActivePaged(this.alice, Since, this.now.AddMinutes(1), 0, 20, false).Should().HaveCount(4);
+        this.Topics.ListUnreadPaged(this.bob, Since, this.now.AddMinutes(1), 0, 20, true).Should().HaveCount(4, "Bob read only one topic, he can read the hidden forum");
+    }
+
+    [Test]
     [Description("Unanswered topics are the ones with only the first post")]
     public void ListUnansweredPaged_Test()
     {

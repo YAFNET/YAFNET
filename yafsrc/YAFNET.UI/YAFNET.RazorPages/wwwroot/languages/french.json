@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Les membres trouvent les nouveaux messages de tous les forums dans <strong>[[TOOLBAR.MYTOPICS]]</strong> du menu utilisateur. La page comporte quatre onglets :</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – les sujets avec de nouveaux messages depuis votre dernière visite.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – les sujets encore sans réponse.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – les sujets que vous suivez.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – les sujets que vous avez créés.</li>\r\n</ul>\r\n<p>Avec le filtre de temps, vous choisissez la période, p. ex. la dernière heure, la dernière semaine ou tous les sujets. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marque tous les sujets comme lus.</p>\r\n<p>Les <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> de la page d’accueil affichent les derniers messages de tous les forums, aussi pour les invités.</p>"
+            "#text": "<p>Les membres trouvent les nouveaux messages de tous les forums dans <strong>[[TOOLBAR.MYTOPICS]]</strong> du menu utilisateur. La page comporte cinq onglets :</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – les sujets avec de nouveaux messages depuis votre dernière visite.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - les sujets avec des messages que vous n’avez pas encore lus (du dernier mois, choisissez une autre période avec le filtre) ; le bouton <strong>[[MYTOPICS.UNREADTOPICS]]</strong> de la page d’accueil ouvre cette liste. Un sujet s’ouvre à son premier message non lu.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – les sujets encore sans réponse.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – les sujets que vous suivez.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – les sujets que vous avez créés.</li>\r\n</ul>\r\n<p>Avec le filtre de temps, vous choisissez la période, p. ex. la dernière heure, la dernière semaine ou tous les sujets. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marque tous les sujets comme lus.</p>\r\n<p>Les <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> de la page d’accueil affichent les derniers messages de tous les forums, aussi pour les invités.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Aucun sujet"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Vous avez lu tous les sujets de la période choisie."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "dernier jour"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Sujets sans réponse"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Sujets non lus"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Sujets avec des messages que vous n’avez pas encore lus"
           },
           {
             "@tag": "VIEWS",

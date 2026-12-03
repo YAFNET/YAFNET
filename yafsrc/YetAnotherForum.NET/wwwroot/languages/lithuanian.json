@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Nariai visų forumų naujus pranešimus randa naudotojo meniu punkte <strong>[[TOOLBAR.MYTOPICS]]</strong>. Puslapyje yra keturi skirtukai:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – temos su naujais pranešimais nuo paskutinio jūsų apsilankymo.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – temos, į kurias dar niekas neatsakė.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – temos, kurias stebite.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – temos, kurias pradėjote jūs.</li>\r\n</ul>\r\n<p>Laiko filtru pasirenkate laikotarpį, pvz., paskutinę valandą, paskutinę savaitę arba visas temas. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> pažymi visas temas kaip skaitytas.</p>\r\n<p>Pradžios puslapyje esančios <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> rodo naujausius visų forumų pranešimus, taip pat ir svečiams.</p>"
+            "#text": "<p>Nariai visų forumų naujus pranešimus randa naudotojo meniu punkte <strong>[[TOOLBAR.MYTOPICS]]</strong>. Puslapyje yra penki skirtukai:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – temos su naujais pranešimais nuo paskutinio jūsų apsilankymo.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - temos su pranešimais, kurių dar neskaitėte (per paskutinį mėnesį, kitą laikotarpį pasirinkite filtru); pradžios puslapio mygtukas <strong>[[MYTOPICS.UNREADTOPICS]]</strong> atidaro šį sąrašą. Tema atidaroma ties pirmuoju neskaitytu pranešimu.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – temos, į kurias dar niekas neatsakė.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – temos, kurias stebite.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – temos, kurias pradėjote jūs.</li>\r\n</ul>\r\n<p>Laiko filtru pasirenkate laikotarpį, pvz., paskutinę valandą, paskutinę savaitę arba visas temas. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> pažymi visas temas kaip skaitytas.</p>\r\n<p>Pradžios puslapyje esančios <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> rodo naujausius visų forumų pranešimus, taip pat ir svečiams.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Temų nėra"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Perskaitėte visas pasirinkto laikotarpio temas."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "paskutinė diena"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Neatsakytos temos"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Neskaitytos temos"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Temos su pranešimais, kurių dar neskaitėte"
           },
           {
             "@tag": "VIEWS",

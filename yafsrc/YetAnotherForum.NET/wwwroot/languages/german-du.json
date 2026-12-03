@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Mitglieder finden die neuen Beiträge aller Foren unter <strong>[[TOOLBAR.MYTOPICS]]</strong> im Benutzermenü. Die Seite hat vier Reiter:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - die Themen mit neuen Beiträgen seit deinem letzten Besuch.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - die Themen, auf die noch niemand geantwortet hat.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - die Themen, die du abonniert hast.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - die Themen, die du erstellt hast.</li>\r\n</ul>\r\n<p>Mit dem Zeitfilter wählst du den Zeitraum, z. B. die letzte Stunde, die letzte Woche oder alle Themen. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markiert alle Themen als gelesen.</p>\r\n<p>Die <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> auf der Startseite zeigen die neuesten Beiträge aller Foren, auch für Gäste.</p>"
+            "#text": "<p>Mitglieder finden die neuen Beiträge aller Foren unter <strong>[[TOOLBAR.MYTOPICS]]</strong> im Benutzermenü. Die Seite hat fünf Reiter:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - die Themen mit neuen Beiträgen seit deinem letzten Besuch.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - die Themen mit Beiträgen, die du noch nicht gelesen hast (des letzten Monats, einen anderen Zeitraum wählst du mit dem Filter); der Button <strong>[[MYTOPICS.UNREADTOPICS]]</strong> auf der Startseite öffnet diese Liste. Ein Thema öffnet sich beim ersten ungelesenen Beitrag.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - die Themen, auf die noch niemand geantwortet hat.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - die Themen, die du abonniert hast.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - die Themen, die du erstellt hast.</li>\r\n</ul>\r\n<p>Mit dem Zeitfilter wählst du den Zeitraum, z. B. die letzte Stunde, die letzte Woche oder alle Themen. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markiert alle Themen als gelesen.</p>\r\n<p>Die <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> auf der Startseite zeigen die neuesten Beiträge aller Foren, auch für Gäste.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Keine Themen"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Du hast alle Themen im gewählten Zeitraum gelesen."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "letzter Tag"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Unbeantwortete Themen"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Ungelesene Themen"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Themen mit Beiträgen, die du noch nicht gelesen hast"
           },
           {
             "@tag": "VIEWS",

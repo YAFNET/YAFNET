@@ -12447,7 +12447,7 @@
                 },
                 {
                     "@tag": "NEWPOSTSCONTENT",
-                    "#text": "<p>Members find the new posts of all forums in <strong>[[TOOLBAR.MYTOPICS]]</strong> in the user menu. The page has four tabs:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - the topics with new posts since your last visit.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - the topics without a reply yet.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - the topics you watch.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - the topics you started.</li>\r\n</ul>\r\n<p>With the time filter you choose the period, e.g. the last hour, the last week or all topics. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marks all topics as read.</p>\r\n<p>The <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> on the start page show the latest posts of all forums, for guests too.</p>"
+                    "#text": "<p>Members find the new posts of all forums in <strong>[[TOOLBAR.MYTOPICS]]</strong> in the user menu. The page has five tabs:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - the topics with new posts since your last visit.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - the topics with posts you have not read yet (of the last month, choose another time with the filter); the button <strong>[[MYTOPICS.UNREADTOPICS]]</strong> on the start page opens this list. A topic opens at its first unread post.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - the topics without a reply yet.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - the topics you watch.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - the topics you started.</li>\r\n</ul>\r\n<p>With the time filter you choose the period, e.g. the last hour, the last week or all topics. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marks all topics as read.</p>\r\n<p>The <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> on the start page show the latest posts of all forums, for guests too.</p>"
                 },
                 {
                     "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
                     "#text": "No topics"
                 },
                 {
+                    "@tag": "EMPTY_UNREAD",
+                    "#text": "You have read all topics of the selected time."
+                },
+                {
                     "@tag": "LAST_DAY",
                     "#text": "last day"
                 },
@@ -13809,6 +13813,14 @@
                 {
                     "@tag": "UNANSWEREDTOPICS",
                     "#text": "Unanswered Topics"
+                },
+                {
+                    "@tag": "UNREADTOPICS",
+                    "#text": "Unread Topics"
+                },
+                {
+                    "@tag": "UNREADTOPICS_TITLE",
+                    "#text": "Topics with posts you have not read yet"
                 },
                 {
                     "@tag": "VIEWS",

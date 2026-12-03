@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>会员可以在用户菜单的<strong>[[TOOLBAR.MYTOPICS]]</strong>中找到所有论坛的新帖子。该页面有四个选项卡：</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong>：自你上次访问以来有新帖子的主题。</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong>：还没有回复的主题。</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong>：你订阅的主题。</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong>：你发起的主题。</li>\r\n</ul>\r\n<p>通过时间筛选可以选择时间范围，例如最近一小时、最近一周或全部主题。<strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong>会将所有主题标记为已读。</p>\r\n<p>首页上的<strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong>显示所有论坛的最新帖子，游客也可以看到。</p>"
+            "#text": "<p>会员可以在用户菜单的<strong>[[TOOLBAR.MYTOPICS]]</strong>中找到所有论坛的新帖子。该页面有五个选项卡：</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong>：自你上次访问以来有新帖子的主题。</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - 包含你尚未阅读帖子的主题（最近一个月，可用筛选器选择其他时间）；首页上的 <strong>[[MYTOPICS.UNREADTOPICS]]</strong> 按钮会打开此列表。主题会从第一个未读帖子处打开。</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong>：还没有回复的主题。</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong>：你订阅的主题。</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong>：你发起的主题。</li>\r\n</ul>\r\n<p>通过时间筛选可以选择时间范围，例如最近一小时、最近一周或全部主题。<strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong>会将所有主题标记为已读。</p>\r\n<p>首页上的<strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong>显示所有论坛的最新帖子，游客也可以看到。</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "没有主题"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "你已阅读所选时间内的所有主题。"
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "最近一天"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "未回复主题"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "未读主题"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "包含你尚未阅读帖子的主题"
           },
           {
             "@tag": "VIEWS",

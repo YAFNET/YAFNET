@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Thành viên tìm thấy các bài viết mới của tất cả diễn đàn trong <strong>[[TOOLBAR.MYTOPICS]]</strong> ở menu người dùng. Trang này có bốn thẻ:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - các chủ đề có bài viết mới kể từ lần truy cập trước của bạn.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - các chủ đề chưa có câu trả lời.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - các chủ đề bạn đang theo dõi.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - các chủ đề bạn đã tạo.</li>\r\n</ul>\r\n<p>Với bộ lọc thời gian, bạn chọn khoảng thời gian, ví dụ giờ gần nhất, tuần gần nhất hoặc tất cả chủ đề. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> đánh dấu tất cả chủ đề là đã đọc.</p>\r\n<p>Mục <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> trên trang chủ hiển thị các bài viết mới nhất của tất cả diễn đàn, cả cho khách.</p>"
+            "#text": "<p>Thành viên tìm thấy các bài viết mới của tất cả diễn đàn trong <strong>[[TOOLBAR.MYTOPICS]]</strong> ở menu người dùng. Trang này có năm thẻ:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - các chủ đề có bài viết mới kể từ lần truy cập trước của bạn.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - các chủ đề có bài viết bạn chưa đọc (trong tháng gần nhất, chọn khoảng thời gian khác bằng bộ lọc); nút <strong>[[MYTOPICS.UNREADTOPICS]]</strong> ở trang chủ mở danh sách này. Chủ đề sẽ mở tại bài viết chưa đọc đầu tiên.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - các chủ đề chưa có câu trả lời.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - các chủ đề bạn đang theo dõi.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - các chủ đề bạn đã tạo.</li>\r\n</ul>\r\n<p>Với bộ lọc thời gian, bạn chọn khoảng thời gian, ví dụ giờ gần nhất, tuần gần nhất hoặc tất cả chủ đề. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> đánh dấu tất cả chủ đề là đã đọc.</p>\r\n<p>Mục <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> trên trang chủ hiển thị các bài viết mới nhất của tất cả diễn đàn, cả cho khách.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Không có chủ đề"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Bạn đã đọc tất cả chủ đề trong khoảng thời gian đã chọn."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "1 ngày qua"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Chủ đề chưa được trả lời"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Chủ đề chưa đọc"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Chủ đề có bài viết bạn chưa đọc"
           },
           {
             "@tag": "VIEWS",

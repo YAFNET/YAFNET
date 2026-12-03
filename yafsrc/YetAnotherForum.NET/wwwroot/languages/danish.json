@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Medlemmer finder de nye indlæg i alle fora under <strong>[[TOOLBAR.MYTOPICS]]</strong> i brugermenuen. Siden har fire faner:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - emnerne med nye indlæg siden dit sidste besøg.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - emnerne, der endnu ikke har fået svar.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - emnerne, du holder øje med.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - emnerne, du har oprettet.</li>\r\n</ul>\r\n<p>Med tidsfilteret vælger du perioden, f.eks. den seneste time, den seneste uge eller alle emner. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markerer alle emner som læst.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på forsiden viser de seneste indlæg i alle fora, også for gæster.</p>"
+            "#text": "<p>Medlemmer finder de nye indlæg i alle fora under <strong>[[TOOLBAR.MYTOPICS]]</strong> i brugermenuen. Siden har fem faner:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - emnerne med nye indlæg siden dit sidste besøg.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - emnerne med indlæg, du ikke har læst endnu (fra den seneste måned, vælg en anden periode med filteret); knappen <strong>[[MYTOPICS.UNREADTOPICS]]</strong> på forsiden åbner denne liste. Et emne åbnes ved det første ulæste indlæg.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - emnerne, der endnu ikke har fået svar.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - emnerne, du holder øje med.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - emnerne, du har oprettet.</li>\r\n</ul>\r\n<p>Med tidsfilteret vælger du perioden, f.eks. den seneste time, den seneste uge eller alle emner. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markerer alle emner som læst.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på forsiden viser de seneste indlæg i alle fora, også for gæster.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Ingen emner"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Du har læst alle emner i den valgte periode."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "sidste dag"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Ubesvarede emner"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Ulæste emner"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Emner med indlæg, du ikke har læst endnu"
           },
           {
             "@tag": "VIEWS",

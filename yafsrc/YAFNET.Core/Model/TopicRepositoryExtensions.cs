@@ -202,6 +202,47 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
+        /// Lists the topics with posts the user has not read (newer than the read tracking of the topic and its forum)
+        /// </summary>
+        /// <param name="userId">
+        /// The user id.
+        /// </param>
+        /// <param name="sinceDate">
+        /// The since Date.
+        /// </param>
+        /// <param name="toDate">
+        /// The to Date.
+        /// </param>
+        /// <param name="pageIndex">
+        /// The page Index.
+        /// </param>
+        /// <param name="pageSize">
+        /// The page Size.
+        /// </param>
+        /// <param name="findLastRead">
+        /// Indicates if the Table should contain the last Access Date
+        /// </param>
+        /// <returns>
+        /// Returns the unread topics, the newest first
+        /// </returns>
+        public List<PagedTopic> ListUnreadPaged(int pageUserId,
+            DateTime sinceDate,
+            DateTime toDate,
+            int pageIndex,
+            int pageSize,
+            bool findLastRead)
+        {
+            return repository.ListPaged(
+                pageUserId,
+                pageIndex,
+                pageSize,
+                findLastRead,
+                (t, x, c) => x.UserID == pageUserId && x.ReadAccess &&
+                             (t.Flags & 8) != 8 && t.TopicMovedID == null && t.LastPosted != null && t.LastPosted > sinceDate && t.LastPosted < toDate,
+                true);
+        }
+
+        /// <summary>
         /// List all Topics Watched by a user
         /// </summary>
         /// <param name="userId">
@@ -778,7 +819,8 @@ public static class TopicRepositoryExtensions
             int pageIndex,
             int pageSize,
             bool findLastRead,
-            Expression<Func<Topic, ActiveAccess, Category, bool>> whereCriteria)
+            Expression<Func<Topic, ActiveAccess, Category, bool>> whereCriteria,
+            bool onlyUnread = false)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
 
@@ -797,6 +839,17 @@ public static class TopicRepositoryExtensions
                         .Join<Forum, Category>((f, c) => c.ID == f.CategoryID);
 
                     countTotalExpression.Where(whereCriteria);
+
+                    if (onlyUnread)
+                    {
+                        // the last post is newer than the time the user read the topic and the forum (the read tracking
+                        // in the database, like the icons of the topics)
+                        var unreadSql = GetUnreadSql(db, expression, userId);
+
+                        // a sub query (only columns and the user id, no input of the user)
+                        expression.UnsafeAnd(unreadSql);
+                        countTotalExpression.UnsafeAnd(unreadSql);
+                    }
 
                     expression.OrderByDescending<Topic>(t => t.LastPosted).Page(pageIndex + 1, pageSize);
 
@@ -1609,5 +1662,30 @@ public static class TopicRepositoryExtensions
         {
             return repository.DbAccess.Execute(db => db.Connection.LoadSelect<Topic>(t => t.ID == topicId)).FirstOrDefault();
         }
+    }
+
+    /// <summary>
+    /// Gets the SQL condition of the unread topics: no read tracking of the user for the topic or its forum is as new as
+    /// the last post of the topic.
+    /// </summary>
+    /// <param name="db">The database command.</param>
+    /// <param name="expression">The topic expression (the condition refers to its topic).</param>
+    /// <param name="userId">The user id.</param>
+    /// <returns>The SQL condition.</returns>
+    private static string GetUnreadSql(System.Data.IDbCommand db, SqlExpression<Topic> expression, int userId)
+    {
+        var topicId = expression.Column<Topic>(t => t.ID, true);
+        var forumId = expression.Column<Topic>(t => t.ForumID, true);
+        var lastPosted = expression.Column<Topic>(t => t.LastPosted, true);
+
+        var topicRead = db.Connection.From<TopicReadTracking>(db.Connection.TableAlias("utr"));
+        topicRead.Where(
+            $"utr.{topicRead.Column<TopicReadTracking>(r => r.TopicID)}={topicId} and utr.{topicRead.Column<TopicReadTracking>(r => r.UserID)}={userId} and utr.{topicRead.Column<TopicReadTracking>(r => r.LastAccessDate)}>={lastPosted}");
+
+        var forumRead = db.Connection.From<ForumReadTracking>(db.Connection.TableAlias("ufr"));
+        forumRead.Where(
+            $"ufr.{forumRead.Column<ForumReadTracking>(r => r.ForumID)}={forumId} and ufr.{forumRead.Column<ForumReadTracking>(r => r.UserID)}={userId} and ufr.{forumRead.Column<ForumReadTracking>(r => r.LastAccessDate)}>={lastPosted}");
+
+        return $"not exists ({topicRead.Select("1").ToSelectStatement()}) and not exists ({forumRead.Select("1").ToSelectStatement()})";
     }
 }

@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Os membros encontram as mensagens novas de todos os fóruns em <strong>[[TOOLBAR.MYTOPICS]]</strong> no menu do utilizador. A página tem quatro separadores:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - os tópicos com mensagens novas desde a sua última visita.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - os tópicos ainda sem resposta.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - os tópicos que segue.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - os tópicos que criou.</li>\r\n</ul>\r\n<p>Com o filtro de tempo escolhe o período, por exemplo a última hora, a última semana ou todos os tópicos. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marca todos os tópicos como lidos.</p>\r\n<p>As <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na página inicial mostram as mensagens mais recentes de todos os fóruns, também para os visitantes.</p>"
+            "#text": "<p>Os membros encontram as mensagens novas de todos os fóruns em <strong>[[TOOLBAR.MYTOPICS]]</strong> no menu do utilizador. A página tem cinco separadores:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - os tópicos com mensagens novas desde a sua última visita.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - os tópicos com mensagens que ainda não leu (do último mês, escolha outro período com o filtro); o botão <strong>[[MYTOPICS.UNREADTOPICS]]</strong> na página inicial abre esta lista. Um tópico abre na primeira mensagem não lida.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - os tópicos ainda sem resposta.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - os tópicos que segue.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - os tópicos que criou.</li>\r\n</ul>\r\n<p>Com o filtro de tempo escolhe o período, por exemplo a última hora, a última semana ou todos os tópicos. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marca todos os tópicos como lidos.</p>\r\n<p>As <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na página inicial mostram as mensagens mais recentes de todos os fóruns, também para os visitantes.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Sem tópicos"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Leu todos os tópicos do período escolhido."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "último dia"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Tópicos não respondidos"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Tópicos não lidos"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Tópicos com mensagens que ainda não leu"
           },
           {
             "@tag": "VIEWS",

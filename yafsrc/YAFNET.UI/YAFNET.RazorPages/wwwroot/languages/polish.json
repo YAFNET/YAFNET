@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Użytkownicy znajdą nowe posty ze wszystkich forów w <strong>[[TOOLBAR.MYTOPICS]]</strong> w menu użytkownika. Strona ma cztery karty:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - tematy z nowymi postami od twojej ostatniej wizyty.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - tematy, które nie mają jeszcze odpowiedzi.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - tematy, które obserwujesz.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - tematy, które założyłeś.</li>\r\n</ul>\r\n<p>Filtrem czasu wybierasz okres, np. ostatnią godzinę, ostatni tydzień lub wszystkie tematy. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> oznacza wszystkie tematy jako przeczytane.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na stronie głównej pokazują najnowsze posty ze wszystkich forów, także gościom.</p>"
+            "#text": "<p>Użytkownicy znajdą nowe posty ze wszystkich forów w <strong>[[TOOLBAR.MYTOPICS]]</strong> w menu użytkownika. Strona ma pięć kart:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - tematy z nowymi postami od twojej ostatniej wizyty.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - tematy z postami, których jeszcze nie przeczytałeś (z ostatniego miesiąca, inny okres wybierzesz filtrem); przycisk <strong>[[MYTOPICS.UNREADTOPICS]]</strong> na stronie głównej otwiera tę listę. Temat otwiera się na pierwszym nieprzeczytanym poście.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - tematy, które nie mają jeszcze odpowiedzi.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - tematy, które obserwujesz.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - tematy, które założyłeś.</li>\r\n</ul>\r\n<p>Filtrem czasu wybierasz okres, np. ostatnią godzinę, ostatni tydzień lub wszystkie tematy. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> oznacza wszystkie tematy jako przeczytane.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na stronie głównej pokazują najnowsze posty ze wszystkich forów, także gościom.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Brak tematów"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Przeczytałeś wszystkie tematy z wybranego okresu."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "ostatni dzień"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Tematy bez odpowiedzi"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Nieprzeczytane tematy"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Tematy z postami, których jeszcze nie przeczytałeś"
           },
           {
             "@tag": "VIEWS",

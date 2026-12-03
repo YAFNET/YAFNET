@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Jäsenet löytävät kaikkien alueiden uudet viestit käyttäjävalikon kohdasta <strong>[[TOOLBAR.MYTOPICS]]</strong>. Sivulla on neljä välilehteä:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - aiheet, joissa on uusia viestejä edellisen käyntisi jälkeen.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - aiheet, joihin ei ole vielä vastattu.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - aiheet, joita seuraat.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - aiheet, jotka olet aloittanut.</li>\r\n</ul>\r\n<p>Aikasuodattimella valitset ajanjakson, esim. viimeisen tunnin, viimeisen viikon tai kaikki aiheet. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> merkitsee kaikki aiheet luetuiksi.</p>\r\n<p>Etusivun <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> näyttävät kaikkien alueiden uusimmat viestit, myös vieraille.</p>"
+            "#text": "<p>Jäsenet löytävät kaikkien alueiden uudet viestit käyttäjävalikon kohdasta <strong>[[TOOLBAR.MYTOPICS]]</strong>. Sivulla on viisi välilehteä:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - aiheet, joissa on uusia viestejä edellisen käyntisi jälkeen.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - aiheet, joissa on viestejä, joita et ole vielä lukenut (viimeisen kuukauden ajalta, valitse muu aika suodattimella); etusivun painike <strong>[[MYTOPICS.UNREADTOPICS]]</strong> avaa tämän luettelon. Aihe avautuu ensimmäisestä lukemattomasta viestistä.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - aiheet, joihin ei ole vielä vastattu.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - aiheet, joita seuraat.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - aiheet, jotka olet aloittanut.</li>\r\n</ul>\r\n<p>Aikasuodattimella valitset ajanjakson, esim. viimeisen tunnin, viimeisen viikon tai kaikki aiheet. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> merkitsee kaikki aiheet luetuiksi.</p>\r\n<p>Etusivun <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> näyttävät kaikkien alueiden uusimmat viestit, myös vieraille.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Ei aiheita"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Olet lukenut kaikki valitun ajan aiheet."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "viimeinen vuorokausi"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Vastaamattomat aiheet"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Lukemattomat aiheet"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Aiheet, joissa on viestejä, joita et ole vielä lukenut"
           },
           {
             "@tag": "VIEWS",

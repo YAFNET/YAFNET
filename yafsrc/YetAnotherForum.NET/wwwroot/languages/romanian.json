@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Membrii găsesc postările noi din toate forumurile în <strong>[[TOOLBAR.MYTOPICS]]</strong> din meniul utilizatorului. Pagina are patru file:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - subiectele cu postări noi de la ultima dumneavoastră vizită.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - subiectele care nu au încă niciun răspuns.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - subiectele pe care le urmăriți.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - subiectele pe care le-ați deschis.</li>\r\n</ul>\r\n<p>Cu filtrul de timp alegeți perioada, de ex. ultima oră, ultima săptămână sau toate subiectele. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marchează toate subiectele ca citite.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> de pe pagina de start afișează cele mai recente postări din toate forumurile, și pentru vizitatori.</p>"
+            "#text": "<p>Membrii găsesc postările noi din toate forumurile în <strong>[[TOOLBAR.MYTOPICS]]</strong> din meniul utilizatorului. Pagina are cinci file:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - subiectele cu postări noi de la ultima dumneavoastră vizită.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - subiectele cu mesaje pe care nu le-ați citit încă (din ultima lună, alegeți altă perioadă cu filtrul); butonul <strong>[[MYTOPICS.UNREADTOPICS]]</strong> de pe pagina de start deschide această listă. Un subiect se deschide la primul mesaj necitit.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - subiectele care nu au încă niciun răspuns.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - subiectele pe care le urmăriți.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - subiectele pe care le-ați deschis.</li>\r\n</ul>\r\n<p>Cu filtrul de timp alegeți perioada, de ex. ultima oră, ultima săptămână sau toate subiectele. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marchează toate subiectele ca citite.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> de pe pagina de start afișează cele mai recente postări din toate forumurile, și pentru vizitatori.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Niciun subiect"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Ați citit toate subiectele din perioada aleasă."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "ultima zi"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Subiecte fără răspuns"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Subiecte necitite"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Subiecte cu mesaje pe care nu le-ați citit încă"
           },
           {
             "@tag": "VIEWS",

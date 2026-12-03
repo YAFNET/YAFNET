@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Členovia nájdu nové príspevky zo všetkých fór v <strong>[[TOOLBAR.MYTOPICS]]</strong> v používateľskom menu. Stránka má štyri karty:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – témy s novými príspevkami od vašej poslednej návštevy.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – témy, na ktoré ešte nikto neodpovedal.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – témy, ktoré sledujete.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – témy, ktoré ste založili.</li>\r\n</ul>\r\n<p>Časovým filtrom zvolíte obdobie, napr. poslednú hodinu, posledný týždeň alebo všetky témy. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> označí všetky témy ako prečítané.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na úvodnej stránke zobrazujú najnovšie príspevky zo všetkých fór, aj pre hostí.</p>"
+            "#text": "<p>Členovia nájdu nové príspevky zo všetkých fór v <strong>[[TOOLBAR.MYTOPICS]]</strong> v používateľskom menu. Stránka má päť kariet:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – témy s novými príspevkami od vašej poslednej návštevy.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - témy s príspevkami, ktoré ste ešte nečítali (za posledný mesiac, iné obdobie zvolíte filtrom); tlačidlo <strong>[[MYTOPICS.UNREADTOPICS]]</strong> na úvodnej stránke otvorí tento zoznam. Téma sa otvorí na prvom neprečítanom príspevku.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – témy, na ktoré ešte nikto neodpovedal.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – témy, ktoré sledujete.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – témy, ktoré ste založili.</li>\r\n</ul>\r\n<p>Časovým filtrom zvolíte obdobie, napr. poslednú hodinu, posledný týždeň alebo všetky témy. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> označí všetky témy ako prečítané.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na úvodnej stránke zobrazujú najnovšie príspevky zo všetkých fór, aj pre hostí.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Žiadne témy"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Prečítali ste všetky témy za zvolené obdobie."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "posledný deň"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Nezodpovedané témy"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Neprečítané témy"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Témy s príspevkami, ktoré ste ešte nečítali"
           },
           {
             "@tag": "VIEWS",

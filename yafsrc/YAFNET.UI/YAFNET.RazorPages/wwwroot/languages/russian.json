@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Участники находят новые сообщения всех форумов в пункте <strong>[[TOOLBAR.MYTOPICS]]</strong> меню пользователя. На странице четыре вкладки:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> — темы с новыми сообщениями после вашего последнего визита.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> — темы, на которые ещё нет ответа.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> — темы, которые вы отслеживаете.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> — темы, которые создали вы.</li>\r\n</ul>\r\n<p>Фильтром по времени вы выбираете период, например, последний час, последнюю неделю или все темы. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> отмечает все темы как прочитанные.</p>\r\n<p>Блок <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> на главной странице показывает последние сообщения всех форумов, в том числе для гостей.</p>"
+            "#text": "<p>Участники находят новые сообщения всех форумов в пункте <strong>[[TOOLBAR.MYTOPICS]]</strong> меню пользователя. На странице пять вкладок:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> — темы с новыми сообщениями после вашего последнего визита.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - темы с сообщениями, которые вы ещё не прочитали (за последний месяц, другой период выберите фильтром); кнопка <strong>[[MYTOPICS.UNREADTOPICS]]</strong> на главной странице открывает этот список. Тема открывается на первом непрочитанном сообщении.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> — темы, на которые ещё нет ответа.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> — темы, которые вы отслеживаете.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> — темы, которые создали вы.</li>\r\n</ul>\r\n<p>Фильтром по времени вы выбираете период, например, последний час, последнюю неделю или все темы. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> отмечает все темы как прочитанные.</p>\r\n<p>Блок <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> на главной странице показывает последние сообщения всех форумов, в том числе для гостей.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Нет тем"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Вы прочитали все темы за выбранный период."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "последний день"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Неотвеченные темы"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Непрочитанные темы"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Темы с сообщениями, которые вы ещё не прочитали"
           },
           {
             "@tag": "VIEWS",

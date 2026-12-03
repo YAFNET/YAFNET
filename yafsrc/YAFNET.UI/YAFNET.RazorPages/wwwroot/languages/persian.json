@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>اعضا پست‌های جدید همه‌ی انجمن‌ها را در <strong>[[TOOLBAR.MYTOPICS]]</strong> در منوی کاربری پیدا می‌کنند. این صفحه چهار زبانه دارد:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - موضوع‌هایی که از آخرین بازدید شما پست جدید دارند.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - موضوع‌هایی که هنوز پاسخی ندارند.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - موضوع‌هایی که پیگیری می‌کنید.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - موضوع‌هایی که خودتان ایجاد کرده‌اید.</li>\r\n</ul>\r\n<p>با فیلتر زمانی بازه را انتخاب می‌کنید، مثلاً ساعت گذشته، هفته‌ی گذشته یا همه‌ی موضوع‌ها. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> همه‌ی موضوع‌ها را خوانده‌شده علامت می‌زند.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> در صفحه‌ی اصلی آخرین پست‌های همه‌ی انجمن‌ها را نشان می‌دهد، برای مهمانان هم.</p>"
+            "#text": "<p>اعضا پست‌های جدید همه‌ی انجمن‌ها را در <strong>[[TOOLBAR.MYTOPICS]]</strong> در منوی کاربری پیدا می‌کنند. این صفحه پنج زبانه دارد:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - موضوع‌هایی که از آخرین بازدید شما پست جدید دارند.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - موضوعاتی با پست‌هایی که هنوز نخوانده‌اید (از ماه گذشته، بازه دیگری را با فیلتر انتخاب کنید)؛ دکمه <strong>[[MYTOPICS.UNREADTOPICS]]</strong> در صفحه اصلی این فهرست را باز می‌کند. موضوع از اولین پست خوانده‌نشده باز می‌شود.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - موضوع‌هایی که هنوز پاسخی ندارند.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - موضوع‌هایی که پیگیری می‌کنید.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - موضوع‌هایی که خودتان ایجاد کرده‌اید.</li>\r\n</ul>\r\n<p>با فیلتر زمانی بازه را انتخاب می‌کنید، مثلاً ساعت گذشته، هفته‌ی گذشته یا همه‌ی موضوع‌ها. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> همه‌ی موضوع‌ها را خوانده‌شده علامت می‌زند.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> در صفحه‌ی اصلی آخرین پست‌های همه‌ی انجمن‌ها را نشان می‌دهد، برای مهمانان هم.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "موضوعی نیست"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "همه موضوعات بازه زمانی انتخاب‌شده را خوانده‌اید."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "روز گذشته"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "موضوعات بی‌پاسخ"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "موضوعات خوانده‌نشده"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "موضوعاتی با پست‌هایی که هنوز نخوانده‌اید"
           },
           {
             "@tag": "VIEWS",

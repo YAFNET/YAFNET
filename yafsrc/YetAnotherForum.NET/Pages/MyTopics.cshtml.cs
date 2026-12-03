@@ -87,14 +87,20 @@ public class MyTopicsModel : ForumPageRegistered
     }
 
     /// <summary>
-    /// The Page_ Load Event.
+    /// Shows the page: the active topics since the last visit, or the list of the mode (the Unread button of the
+    /// board opens the unread topics).
     /// </summary>
-    public  void OnGet()
+    /// <param name="mode">The list (the value of <see cref="TopicListMode"/>).</param>
+    public void OnGet(int? mode = null)
     {
+        var listMode = mode.HasValue && Enum.IsDefined(typeof(TopicListMode), mode.Value)
+                           ? (TopicListMode)mode.Value
+                           : TopicListMode.Active;
+
         this.Input = new MyTopicsInputModel
         {
-            // default since option is "since last visit"
-            SinceValue = 0
+            TopicModeValue = (int)listMode,
+            SinceValue = GetDefaultSince(listMode)
         };
 
         this.BindData();
@@ -120,7 +126,7 @@ public class MyTopicsModel : ForumPageRegistered
         this.ModelState.Clear();
 
         this.Input.TopicModeValue = (int)listMode;
-        this.Input.SinceValue = listMode == TopicListMode.Active ? 0 : 9999;
+        this.Input.SinceValue = GetDefaultSince(listMode);
 
         this.BindData();
     }
@@ -237,10 +243,58 @@ public class MyTopicsModel : ForumPageRegistered
             TopicListMode.User => this.GetRepository<Topic>()
                 .ListByUserPaged(this.PageBoardContext.PageUserID, sinceDate, DateTime.UtcNow, pageIndex,
                     size, this.PageBoardContext.BoardSettings.UseReadTrackingByDatabase),
+            TopicListMode.Unread => this.PageBoardContext.BoardSettings.UseReadTrackingByDatabase
+                                        ? this.GetRepository<Topic>().ListUnreadPaged(
+                                            this.PageBoardContext.PageUserID,
+                                            sinceDate,
+                                            DateTime.UtcNow,
+                                            pageIndex,
+                                            size,
+                                            true)
+                                        : this.GetSessionUnreadTopics(sinceDate, pageIndex, size),
 
             // the mode comes from the client
             _ => []
         };
+    }
+
+    /// <summary>
+    /// Gets the default time of a list: the active topics since the last visit, the unread topics of the last month
+    /// (without a read tracking every older topic is unread), the other lists all topics.
+    /// </summary>
+    /// <param name="mode">The list.</param>
+    /// <returns>The value of the time select.</returns>
+    private static int GetDefaultSince(TopicListMode mode)
+    {
+        return mode switch
+        {
+            TopicListMode.Active => 0,
+            TopicListMode.Unread => 31,
+            _ => 9999
+        };
+    }
+
+    /// <summary>
+    /// Gets the unread topics when the read tracking is kept in the session (not in the database): the active topics
+    /// (at most 1000) with a last post newer than the time the topic or its forum was read.
+    /// </summary>
+    /// <param name="sinceDate">The since-date filter.</param>
+    /// <param name="pageIndex">The zero-based page index.</param>
+    /// <param name="size">The page size.</param>
+    /// <returns>The unread topics of the page.</returns>
+    private List<PagedTopic> GetSessionUnreadTopics(DateTime sinceDate, int pageIndex, int size)
+    {
+        var readTracking = this.Get<IReadTrackCurrentUser>();
+
+        var unread = this.GetRepository<Topic>()
+            .ListActivePaged(this.PageBoardContext.PageUserID, sinceDate, DateTime.UtcNow, 0, 1000, false)
+            .Where(t => t.LastPosted > readTracking.GetForumTopicRead(t.ForumID, t.TopicID, null, null)).ToList();
+
+        var page = unread.Skip(pageIndex * size).Take(size).ToList();
+
+        page.ForEach(t => t.TotalRows = unread.Count);
+
+        return page;
     }
 
     /// <summary>

@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Medlemmer finner de nye innleggene i alle forum under <strong>[[TOOLBAR.MYTOPICS]]</strong> i brukermenyen. Siden har fire faner:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - emnene med nye innlegg siden forrige besøk.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - emnene som ikke har fått svar ennå.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - emnene du overvåker.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - emnene du har startet.</li>\r\n</ul>\r\n<p>Med tidsfilteret velger du perioden, f.eks. siste time, siste uke eller alle emner. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> merker alle emner som lest.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på startsiden viser de nyeste innleggene i alle forum, også for gjester.</p>"
+            "#text": "<p>Medlemmer finner de nye innleggene i alle forum under <strong>[[TOOLBAR.MYTOPICS]]</strong> i brukermenyen. Siden har fem faner:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - emnene med nye innlegg siden forrige besøk.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - emnene med innlegg du ikke har lest ennå (fra den siste måneden, velg en annen periode med filteret); knappen <strong>[[MYTOPICS.UNREADTOPICS]]</strong> på startsiden åpner denne listen. Et emne åpnes ved det første uleste innlegget.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - emnene som ikke har fått svar ennå.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - emnene du overvåker.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - emnene du har startet.</li>\r\n</ul>\r\n<p>Med tidsfilteret velger du perioden, f.eks. siste time, siste uke eller alle emner. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> merker alle emner som lest.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på startsiden viser de nyeste innleggene i alle forum, også for gjester.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Ingen emner"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Du har lest alle emnene i den valgte perioden."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "siste døgn"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Ubesvarte emner"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Uleste emner"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Emner med innlegg du ikke har lest ennå"
           },
           {
             "@tag": "VIEWS",

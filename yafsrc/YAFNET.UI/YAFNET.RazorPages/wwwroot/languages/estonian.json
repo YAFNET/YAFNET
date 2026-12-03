@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Liikmed leiavad kõigi foorumite uued postitused kasutajamenüü kirjest <strong>[[TOOLBAR.MYTOPICS]]</strong>. Lehel on neli vahekaarti:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – teemad, kuhu on pärast teie viimast külastust uusi postitusi lisandunud.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – teemad, millele pole veel vastatud.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – teemad, mida jälgite.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – teemad, mille olete ise alustanud.</li>\r\n</ul>\r\n<p>Ajafiltriga valite ajavahemiku, nt viimane tund, viimane nädal või kõik teemad. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> märgib kõik teemad loetuks.</p>\r\n<p>Avalehel olevad <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> näitavad kõigi foorumite viimaseid postitusi, ka külalistele.</p>"
+            "#text": "<p>Liikmed leiavad kõigi foorumite uued postitused kasutajamenüü kirjest <strong>[[TOOLBAR.MYTOPICS]]</strong>. Lehel on viis vahekaarti:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – teemad, kuhu on pärast teie viimast külastust uusi postitusi lisandunud.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - teemad postitustega, mida sa pole veel lugenud (viimasest kuust, muu aja vali filtriga); avalehe nupp <strong>[[MYTOPICS.UNREADTOPICS]]</strong> avab selle loendi. Teema avaneb esimese lugemata postituse juurest.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – teemad, millele pole veel vastatud.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – teemad, mida jälgite.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – teemad, mille olete ise alustanud.</li>\r\n</ul>\r\n<p>Ajafiltriga valite ajavahemiku, nt viimane tund, viimane nädal või kõik teemad. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> märgib kõik teemad loetuks.</p>\r\n<p>Avalehel olevad <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> näitavad kõigi foorumite viimaseid postitusi, ka külalistele.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Teemasid pole"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Oled lugenud kõik valitud aja teemad."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "viimane päev"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Vastamata teemad"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Lugemata teemad"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Teemad postitustega, mida sa pole veel lugenud"
           },
           {
             "@tag": "VIEWS",

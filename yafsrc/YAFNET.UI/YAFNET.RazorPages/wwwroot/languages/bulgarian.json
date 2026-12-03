@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Членовете намират новите публикации от всички форуми в <strong>[[TOOLBAR.MYTOPICS]]</strong> в потребителското меню. Страницата има четири раздела:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – темите с нови публикации от последното ви посещение.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – темите, на които все още няма отговор.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – темите, които следите.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – темите, които сте започнали.</li>\r\n</ul>\r\n<p>С филтъра за време избирате периода, напр. последния час, последната седмица или всички теми. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> маркира всички теми като прочетени.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> на началната страница показват последните публикации от всички форуми, включително за гости.</p>"
+            "#text": "<p>Членовете намират новите публикации от всички форуми в <strong>[[TOOLBAR.MYTOPICS]]</strong> в потребителското меню. Страницата има пет раздела:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – темите с нови публикации от последното ви посещение.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - темите с публикации, които още не сте прочели (от последния месец, изберете друг период с филтъра); бутонът <strong>[[MYTOPICS.UNREADTOPICS]]</strong> на началната страница отваря този списък. Темата се отваря на първата непрочетена публикация.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – темите, на които все още няма отговор.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – темите, които следите.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – темите, които сте започнали.</li>\r\n</ul>\r\n<p>С филтъра за време избирате периода, напр. последния час, последната седмица или всички теми. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> маркира всички теми като прочетени.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> на началната страница показват последните публикации от всички форуми, включително за гости.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Няма теми"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Прочели сте всички теми от избрания период."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "последния ден"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Теми без отговор"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Непрочетени теми"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Теми с публикации, които още не сте прочели"
           },
           {
             "@tag": "VIEWS",

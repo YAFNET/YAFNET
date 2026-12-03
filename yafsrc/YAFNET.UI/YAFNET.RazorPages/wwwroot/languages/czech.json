@@ -12447,7 +12447,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Přihlášení uživatelé najdou nové příspěvky ze všech fór v položce <strong>[[TOOLBAR.MYTOPICS]]</strong> uživatelské nabídky. Stránka má čtyři karty:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – témata s novými příspěvky od vaší poslední návštěvy.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – témata, na která zatím nikdo neodpověděl.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – témata, která sledujete.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – témata, která jste založili.</li>\r\n</ul>\r\n<p>Časovým filtrem zvolíte období, např. poslední hodinu, poslední týden nebo všechna témata. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> označí všechna témata jako přečtená.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na úvodní stránce zobrazují nejnovější příspěvky ze všech fór, i pro hosty.</p>"
+            "#text": "<p>Přihlášení uživatelé najdou nové příspěvky ze všech fór v položce <strong>[[TOOLBAR.MYTOPICS]]</strong> uživatelské nabídky. Stránka má pět karet:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – témata s novými příspěvky od vaší poslední návštěvy.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - témata s příspěvky, které jste ještě nečetli (za poslední měsíc, jiné období zvolíte filtrem); tlačítko <strong>[[MYTOPICS.UNREADTOPICS]]</strong> na úvodní stránce otevře tento seznam. Téma se otevře na prvním nepřečteném příspěvku.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – témata, na která zatím nikdo neodpověděl.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – témata, která sledujete.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – témata, která jste založili.</li>\r\n</ul>\r\n<p>Časovým filtrem zvolíte období, např. poslední hodinu, poslední týden nebo všechna témata. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> označí všechna témata jako přečtená.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na úvodní stránce zobrazují nejnovější příspěvky ze všech fór, i pro hosty.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13727,6 +13727,10 @@
             "#text": "Žádná témata"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Přečetli jste všechna témata ve zvoleném období."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "poslední den"
           },
@@ -13809,6 +13813,14 @@
           {
             "@tag": "UNANSWEREDTOPICS",
             "#text": "Nezodpovězená témata"
+          },
+          {
+            "@tag": "UNREADTOPICS",
+            "#text": "Nepřečtená témata"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Témata s příspěvky, které jste ještě nečetli"
           },
           {
             "@tag": "VIEWS",
