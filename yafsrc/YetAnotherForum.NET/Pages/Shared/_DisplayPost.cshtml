@@ -100,7 +100,10 @@
     }
 
     // the author of a deleted post can undelete it (the edit, delete and move items are hidden then)
-    var manageVisible = editVisible || deleteVisible || moveVisible || unDeleteVisible;
+    // the author or a moderator makes the post a wiki post (the members who can reply can edit it)
+    var wikiVisible = postData.CanChangeWiki && !postData.IsLocked && Model.MessageID > 0;
+
+    var manageVisible = editVisible || deleteVisible || moveVisible || unDeleteVisible || wikiVisible;
 
     // the items about the author: their posts, edit user, ignore and friend
     var searchUserVisible = !postData.IsGuest && Current.Get<IPermissions>().Check(Current.BoardSettings.SearchPermissions);
@@ -272,6 +275,21 @@
                 }
             }
 
+            if (wikiVisible)
+            {
+                <button button-style="None"
+                        text-localized-page="POSTS"
+                        text-localized-tag="@(postData.PostIsWiki ? "WIKI_REMOVE" : "WIKI_MAKE")"
+                        title-localized-page="POSTS"
+                        title-localized-tag="WIKI_HELP"
+                        Icon="book-open"
+                        asp-controller="Posts"
+                        asp-action="ToggleWiki"
+                        asp-route-t="@Model.TopicID"
+                        asp-route-m="@postData.MessageId"
+                        class="dropdown-item post-wiki-toggle"></button>
+            }
+
             if (deleteVisible)
             {
                 <a button-style="None"
@@ -428,6 +446,14 @@
                             <span class="badge post-badge post-badge-starter"
                                   title="@(Current.Get<ILocalization>().GetText("POSTS", "TOPIC_STARTER_HELP"))">
                                 @Html.LocalizedText("POSTS", "TOPIC_STARTER")
+                            </span>
+                        }
+
+                        @if (postData.PostIsWiki)
+                        {
+                            <span class="badge post-badge post-badge-wiki"
+                                  title="@(Current.Get<ILocalization>().GetText("POSTS", "WIKI_HELP"))">
+                                @Html.Icon("book-open")@Html.LocalizedText("POSTS", "WIKI")
                             </span>
                         }
 

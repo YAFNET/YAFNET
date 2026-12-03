@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Vous pouvez modifier et supprimer vos propres messages si le forum le permet. Ouvrez le menu du message (les trois points en haut à droite) et choisissez <strong>[[BUTTON.BUTTON_EDIT]]</strong> ou <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Ce n’est pas possible dans les sujets verrouillés, et l’administrateur peut limiter cette possibilité à un certain nombre de jours après la publication.</p>\r\n<h3 class=\"h6 mt-3\">Modifier</h3>\r\n<p>La page de modification ressemble à celle d’un nouveau message. Si vous avez créé le sujet, vous pouvez aussi en changer le titre, la description et les mots-clés. Saisissez une <strong>[[POSTMESSAGE.EDITREASON]]</strong> pour indiquer aux lecteurs ce que vous avez changé.</p>\r\n<p>Si vous modifiez un message un certain temps après l’avoir publié, le message indique qui l’a modifié, quand et pourquoi. Les versions précédentes sont conservées, voir <a href=\"[[help:history]]\">Historique des messages</a>. Les modérateurs peuvent aussi modifier vos messages, le message indique alors qu’il a été modifié par un modérateur.</p>\r\n<h3 class=\"h6 mt-3\">Supprimer</h3>\r\n<p>Saisissez une <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> et cliquez sur <strong>[[DELETEMESSAGE.DELETE]]</strong>. Le message n’est pas effacé : son emplacement dans le sujet indique qu’il a été supprimé. Vous pouvez le restaurer avec <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> dans le même menu, sauf si un modérateur l’a supprimé.</p>\r\n<p>Seuls les modérateurs peuvent supprimer des sujets entiers, et seuls les administrateurs peuvent effacer définitivement des messages.</p>"
+            "#text": "<p>Vous pouvez modifier et supprimer vos propres messages si le forum le permet. Ouvrez le menu du message (les trois points en haut à droite) et choisissez <strong>[[BUTTON.BUTTON_EDIT]]</strong> ou <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Ce n’est pas possible dans les sujets verrouillés, et l’administrateur peut limiter cette possibilité à un certain nombre de jours après la publication.</p>\r\n<h3 class=\"h6 mt-3\">Modifier</h3>\r\n<p>La page de modification ressemble à celle d’un nouveau message. Si vous avez créé le sujet, vous pouvez aussi en changer le titre, la description et les mots-clés. Saisissez une <strong>[[POSTMESSAGE.EDITREASON]]</strong> pour indiquer aux lecteurs ce que vous avez changé.</p>\r\n<p>Si vous modifiez un message un certain temps après l’avoir publié, le message indique qui l’a modifié, quand et pourquoi. Les versions précédentes sont conservées, voir <a href=\"[[help:history]]\">Historique des messages</a>. Les modérateurs peuvent aussi modifier vos messages, le message indique alors qu’il a été modifié par un modérateur.</p><h3 class=\"h6 mt-3\">Messages wiki</h3><p>Avec <strong>[[POSTS.WIKI_MAKE]]</strong> dans le menu de votre message (modérateurs : de n’importe quel message), tout membre pouvant répondre dans le forum peut modifier le message, par exemple une liste de liens ou un guide que les membres tiennent à jour. Le message affiche le badge <strong>[[POSTS.WIKI]]</strong> et le nom du membre qui l’a modifié en dernier ; toutes les versions sont conservées dans l’historique du message. Le titre et les tags du sujet restent réservés à l’auteur du sujet et aux modérateurs.</p>\r\n<h3 class=\"h6 mt-3\">Supprimer</h3>\r\n<p>Saisissez une <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> et cliquez sur <strong>[[DELETEMESSAGE.DELETE]]</strong>. Le message n’est pas effacé : son emplacement dans le sujet indique qu’il a été supprimé. Vous pouvez le restaurer avec <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> dans le même menu, sauf si un modérateur l’a supprimé.</p>\r\n<p>Seuls les modérateurs peuvent supprimer des sujets entiers, et seuls les administrateurs peuvent effacer définitivement des messages.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Êtes-vous sûr de vouloir signaler ce message ?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "par {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Raison"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Surveiller ce sujet"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Message wiki : tout membre pouvant répondre dans ce forum peut le modifier"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Le message est maintenant un message wiki : tout membre pouvant répondre dans ce forum peut le modifier."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Transformer en wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Retirer le wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Le message est de nouveau un message normal."
           }
         ]
       },

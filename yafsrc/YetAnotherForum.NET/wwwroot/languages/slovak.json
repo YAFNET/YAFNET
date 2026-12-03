@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Svoje príspevky môžete upravovať a mazať, ak to fórum povoľuje. Otvorte menu príspevku (tri bodky vpravo hore) a zvoľte <strong>[[BUTTON.BUTTON_EDIT]]</strong> alebo <strong>[[BUTTON.BUTTON_DELETE]]</strong>. V zamknutých témach to nie je možné a administrátor to môže obmedziť na určitý počet dní po zverejnení.</p>\r\n<h3 class=\"h6 mt-3\">Úprava</h3>\r\n<p>Stránka úpravy je ako stránka nového príspevku. Ak ste tému založili, môžete zmeniť aj jej predmet, popis a štítky. Zadajte <strong>[[POSTMESSAGE.EDITREASON]]</strong>, aby čitatelia vedeli, čo ste zmenili.</p>\r\n<p>Ak príspevok upravíte nejaký čas po jeho zverejnení, príspevok zobrazí, kto ho upravil, kedy a prečo. Predchádzajúce verzie sa uchovávajú, pozrite <a href=\"[[help:history]]\">História príspevku</a>. Vaše príspevky môžu upravovať aj moderátori, príspevok potom uvádza, že ho upravil moderátor.</p>\r\n<h3 class=\"h6 mt-3\">Vymazanie</h3>\r\n<p>Zadajte <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> a kliknite na <strong>[[DELETEMESSAGE.DELETE]]</strong>. Príspevok sa neodstráni úplne: na jeho mieste v téme je uvedené, že bol vymazaný. Obnoviť ho môžete pomocou <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> v tom istom menu, pokiaľ ho nevymazal moderátor.</p>\r\n<p>Celé témy môžu mazať iba moderátori a natrvalo odstrániť príspevky môžu iba administrátori.</p>"
+            "#text": "<p>Svoje príspevky môžete upravovať a mazať, ak to fórum povoľuje. Otvorte menu príspevku (tri bodky vpravo hore) a zvoľte <strong>[[BUTTON.BUTTON_EDIT]]</strong> alebo <strong>[[BUTTON.BUTTON_DELETE]]</strong>. V zamknutých témach to nie je možné a administrátor to môže obmedziť na určitý počet dní po zverejnení.</p>\r\n<h3 class=\"h6 mt-3\">Úprava</h3>\r\n<p>Stránka úpravy je ako stránka nového príspevku. Ak ste tému založili, môžete zmeniť aj jej predmet, popis a štítky. Zadajte <strong>[[POSTMESSAGE.EDITREASON]]</strong>, aby čitatelia vedeli, čo ste zmenili.</p>\r\n<p>Ak príspevok upravíte nejaký čas po jeho zverejnení, príspevok zobrazí, kto ho upravil, kedy a prečo. Predchádzajúce verzie sa uchovávajú, pozrite <a href=\"[[help:history]]\">História príspevku</a>. Vaše príspevky môžu upravovať aj moderátori, príspevok potom uvádza, že ho upravil moderátor.</p><h3 class=\"h6 mt-3\">Wiki príspevky</h3><p>Pomocou <strong>[[POSTS.WIKI_MAKE]]</strong> v ponuke vášho príspevku (moderátori: ľubovoľného príspevku) môže príspevok upraviť každý člen, ktorý môže vo fóre odpovedať, napr. zoznam odkazov alebo návod, ktorý členovia udržiavajú aktuálny. Príspevok zobrazuje odznak <strong>[[POSTS.WIKI]]</strong> a meno člena, ktorý ho upravil naposledy; všetky verzie zostávajú v histórii správy. Predmet a štítky témy zostávajú autorovi témy a moderátorom.</p>\r\n<h3 class=\"h6 mt-3\">Vymazanie</h3>\r\n<p>Zadajte <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> a kliknite na <strong>[[DELETEMESSAGE.DELETE]]</strong>. Príspevok sa neodstráni úplne: na jeho mieste v téme je uvedené, že bol vymazaný. Obnoviť ho môžete pomocou <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> v tom istom menu, pokiaľ ho nevymazal moderátor.</p>\r\n<p>Celé témy môžu mazať iba moderátori a natrvalo odstrániť príspevky môžu iba administrátori.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Naozaj chcete nahlásiť tento príspevok?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "používateľom {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Dôvod"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Sledovať túto tému"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki príspevok: môže ho upraviť každý člen, ktorý môže v tomto fóre odpovedať"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Príspevok je teraz wiki príspevok: môže ho upraviť každý člen, ktorý môže v tomto fóre odpovedať."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Urobiť wiki príspevok"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Zrušiť wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Príspevok je opäť bežný príspevok."
           }
         ]
       },

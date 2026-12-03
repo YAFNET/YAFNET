@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Saate oma postitusi muuta ja kustutada, kui foorum seda lubab. Avage postituse menüü (kolm punkti selle paremas ülanurgas) ja valige <strong>[[BUTTON.BUTTON_EDIT]]</strong> või <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Lukustatud teemades pole see võimalik ja administraator võib seda piirata teatud arvu päevadega pärast postitamist.</p>\r\n<h3 class=\"h6 mt-3\">Muutmine</h3>\r\n<p>Muutmise leht on nagu uue postituse leht. Kui teie alustasite teemat, saate muuta ka selle pealkirja, kirjeldust ja silte. Sisestage <strong>[[POSTMESSAGE.EDITREASON]]</strong>, et lugejad teaksid, mida muutsite.</p>\r\n<p>Kui muudate postitust mõni aeg pärast selle postitamist, näitab postitus, kes seda muutis, millal ja miks. Varasemad versioonid säilitatakse, vt <a href=\"[[help:history]]\">Postituse ajalugu</a>. Teie postitusi saavad muuta ka moderaatorid, siis on postitusel märgitud, et seda muutis moderaator.</p>\r\n<h3 class=\"h6 mt-3\">Kustutamine</h3>\r\n<p>Sisestage <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ja klõpsake <strong>[[DELETEMESSAGE.DELETE]]</strong>. Postitust ei hävitata: selle kohal teemas näidatakse, et see on kustutatud. Saate selle taastada samas menüüs valikuga <strong>[[BUTTON.BUTTON_UNDELETE]]</strong>, välja arvatud juhul, kui selle kustutas moderaator.</p>\r\n<p>Terveid teemasid saavad kustutada ainult moderaatorid ja postitusi jäädavalt hävitada ainult administraatorid.</p>"
+            "#text": "<p>Saate oma postitusi muuta ja kustutada, kui foorum seda lubab. Avage postituse menüü (kolm punkti selle paremas ülanurgas) ja valige <strong>[[BUTTON.BUTTON_EDIT]]</strong> või <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Lukustatud teemades pole see võimalik ja administraator võib seda piirata teatud arvu päevadega pärast postitamist.</p>\r\n<h3 class=\"h6 mt-3\">Muutmine</h3>\r\n<p>Muutmise leht on nagu uue postituse leht. Kui teie alustasite teemat, saate muuta ka selle pealkirja, kirjeldust ja silte. Sisestage <strong>[[POSTMESSAGE.EDITREASON]]</strong>, et lugejad teaksid, mida muutsite.</p>\r\n<p>Kui muudate postitust mõni aeg pärast selle postitamist, näitab postitus, kes seda muutis, millal ja miks. Varasemad versioonid säilitatakse, vt <a href=\"[[help:history]]\">Postituse ajalugu</a>. Teie postitusi saavad muuta ka moderaatorid, siis on postitusel märgitud, et seda muutis moderaator.</p><h3 class=\"h6 mt-3\">Vikipostitused</h3><p>Valikuga <strong>[[POSTS.WIKI_MAKE]]</strong> oma postituse menüüs (moderaatorid: iga postituse menüüs) saab postitust muuta iga liige, kes saab foorumis vastata, nt lingiloendit või juhendit, mida liikmed ajakohasena hoiavad. Postitusel on märk <strong>[[POSTS.WIKI]]</strong> ja viimati muutnud liikme nimi; kõik versioonid säilivad sõnumi ajaloos. Teema pealkiri ja sildid jäävad teema alustaja ja moderaatorite hooleks.</p>\r\n<h3 class=\"h6 mt-3\">Kustutamine</h3>\r\n<p>Sisestage <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ja klõpsake <strong>[[DELETEMESSAGE.DELETE]]</strong>. Postitust ei hävitata: selle kohal teemas näidatakse, et see on kustutatud. Saate selle taastada samas menüüs valikuga <strong>[[BUTTON.BUTTON_UNDELETE]]</strong>, välja arvatud juhul, kui selle kustutas moderaator.</p>\r\n<p>Terveid teemasid saavad kustutada ainult moderaatorid ja postitusi jäädavalt hävitada ainult administraatorid.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Kas olete kindel, et soovite sellest postitusest teatada?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "kasutajalt {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Põhjus"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Jälgi seda teemat"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Viki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Vikipostitus: iga liige, kes saab selles foorumis vastata, saab seda muuta"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Postitus on nüüd vikipostitus: iga liige, kes saab selles foorumis vastata, saab seda muuta."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Tee vikipostituseks"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Eemalda viki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Postitus on taas tavaline postitus."
           }
         ]
       },

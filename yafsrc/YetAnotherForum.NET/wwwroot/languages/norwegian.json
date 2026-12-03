@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Du kan redigere og slette dine egne innlegg hvis forumet tillater det. Åpne menyen til innlegget (de tre prikkene øverst til høyre) og velg <strong>[[BUTTON.BUTTON_EDIT]]</strong> eller <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Dette er ikke mulig i låste emner, og administratoren kan begrense det til et visst antall dager etter publisering.</p>\r\n<h3 class=\"h6 mt-3\">Redigere</h3>\r\n<p>Redigeringssiden er som siden for et nytt innlegg. Hvis du startet emnet, kan du også endre tittelen, beskrivelsen og emneknaggene. Skriv inn <strong>[[POSTMESSAGE.EDITREASON]]</strong> for å fortelle leserne hva du har endret.</p>\r\n<p>Hvis du redigerer et innlegg en stund etter at du publiserte det, viser innlegget hvem som redigerte det, når og hvorfor. De tidligere versjonene blir tatt vare på, se <a href=\"[[help:history]]\">Meldingshistorikk</a>. Moderatorer kan også redigere innleggene dine, og innlegget sier da at det er redigert av en moderator.</p>\r\n<h3 class=\"h6 mt-3\">Slette</h3>\r\n<p>Skriv inn <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> og klikk på <strong>[[DELETEMESSAGE.DELETE]]</strong>. Innlegget blir ikke fjernet helt: på plassen i emnet vises det at det er slettet. Du kan gjenopprette det med <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> i den samme menyen, med mindre en moderator slettet det.</p>\r\n<p>Bare moderatorer kan slette hele emner, og bare administratorer kan fjerne innlegg permanent.</p>"
+            "#text": "<p>Du kan redigere og slette dine egne innlegg hvis forumet tillater det. Åpne menyen til innlegget (de tre prikkene øverst til høyre) og velg <strong>[[BUTTON.BUTTON_EDIT]]</strong> eller <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Dette er ikke mulig i låste emner, og administratoren kan begrense det til et visst antall dager etter publisering.</p>\r\n<h3 class=\"h6 mt-3\">Redigere</h3>\r\n<p>Redigeringssiden er som siden for et nytt innlegg. Hvis du startet emnet, kan du også endre tittelen, beskrivelsen og emneknaggene. Skriv inn <strong>[[POSTMESSAGE.EDITREASON]]</strong> for å fortelle leserne hva du har endret.</p>\r\n<p>Hvis du redigerer et innlegg en stund etter at du publiserte det, viser innlegget hvem som redigerte det, når og hvorfor. De tidligere versjonene blir tatt vare på, se <a href=\"[[help:history]]\">Meldingshistorikk</a>. Moderatorer kan også redigere innleggene dine, og innlegget sier da at det er redigert av en moderator.</p><h3 class=\"h6 mt-3\">Wiki-innlegg</h3><p>Med <strong>[[POSTS.WIKI_MAKE]]</strong> i menyen til innlegget ditt (moderatorer: til ethvert innlegg) kan alle medlemmer som kan svare i forumet, redigere innlegget, f.eks. en liste med lenker eller en veiledning som medlemmene holder oppdatert. Innlegget viser merket <strong>[[POSTS.WIKI]]</strong> og navnet på medlemmet som sist redigerte det; alle versjoner lagres i meldingshistorikken. Tittelen og taggene til emnet forblir hos den som startet emnet og moderatorene.</p>\r\n<h3 class=\"h6 mt-3\">Slette</h3>\r\n<p>Skriv inn <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> og klikk på <strong>[[DELETEMESSAGE.DELETE]]</strong>. Innlegget blir ikke fjernet helt: på plassen i emnet vises det at det er slettet. Du kan gjenopprette det med <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> i den samme menyen, med mindre en moderator slettet det.</p>\r\n<p>Bare moderatorer kan slette hele emner, og bare administratorer kan fjerne innlegg permanent.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Er du sikker på at du vil rapportere dette innlegget?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "av {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Grunn"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Overvåk dette emnet"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki-innlegg: alle medlemmer som kan svare i dette forumet, kan redigere det"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Innlegget er nå et wiki-innlegg: alle medlemmer som kan svare i dette forumet, kan redigere det."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Gjør til wiki-innlegg"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Fjern wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Innlegget er et vanlig innlegg igjen."
           }
         ]
       },

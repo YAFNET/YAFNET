@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Du kan redigera och radera dina egna inlägg om forumet tillåter det. Öppna inläggets meny (de tre punkterna uppe till höger) och välj <strong>[[BUTTON.BUTTON_EDIT]]</strong> eller <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Det går inte i låsta ämnen, och administratören kan begränsa det till ett antal dagar efter publiceringen.</p>\r\n<h3 class=\"h6 mt-3\">Redigera</h3>\r\n<p>Redigeringssidan är som sidan för ett nytt inlägg. Om du startade ämnet kan du också ändra dess rubrik, beskrivning och taggar. Ange <strong>[[POSTMESSAGE.EDITREASON]]</strong> för att tala om för läsarna vad du har ändrat.</p>\r\n<p>Om du redigerar ett inlägg en tid efter att du publicerade det visar inlägget vem som redigerade det, när och varför. De tidigare versionerna sparas, se <a href=\"[[help:history]]\">Meddelandehistorik</a>. Moderatorer kan också redigera dina inlägg, och inlägget anger då att det har redigerats av en moderator.</p>\r\n<h3 class=\"h6 mt-3\">Radera</h3>\r\n<p>Ange <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> och klicka på <strong>[[DELETEMESSAGE.DELETE]]</strong>. Inlägget raderas inte helt: på dess plats i ämnet visas att det har raderats. Du kan återställa det med <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> i samma meny, om det inte var en moderator som raderade det.</p>\r\n<p>Bara moderatorer kan radera hela ämnen, och bara administratörer kan ta bort inlägg permanent.</p>"
+            "#text": "<p>Du kan redigera och radera dina egna inlägg om forumet tillåter det. Öppna inläggets meny (de tre punkterna uppe till höger) och välj <strong>[[BUTTON.BUTTON_EDIT]]</strong> eller <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Det går inte i låsta ämnen, och administratören kan begränsa det till ett antal dagar efter publiceringen.</p>\r\n<h3 class=\"h6 mt-3\">Redigera</h3>\r\n<p>Redigeringssidan är som sidan för ett nytt inlägg. Om du startade ämnet kan du också ändra dess rubrik, beskrivning och taggar. Ange <strong>[[POSTMESSAGE.EDITREASON]]</strong> för att tala om för läsarna vad du har ändrat.</p>\r\n<p>Om du redigerar ett inlägg en tid efter att du publicerade det visar inlägget vem som redigerade det, när och varför. De tidigare versionerna sparas, se <a href=\"[[help:history]]\">Meddelandehistorik</a>. Moderatorer kan också redigera dina inlägg, och inlägget anger då att det har redigerats av en moderator.</p><h3 class=\"h6 mt-3\">Wikiinlägg</h3><p>Med <strong>[[POSTS.WIKI_MAKE]]</strong> i menyn för ditt inlägg (moderatorer: för alla inlägg) kan alla medlemmar som kan svara i forumet redigera inlägget, t.ex. en länklista eller en guide som medlemmarna håller uppdaterad. Inlägget visar märket <strong>[[POSTS.WIKI]]</strong> och namnet på den medlem som senast redigerade det; alla versioner sparas i meddelandehistoriken. Ämnets rubrik och taggar stannar hos ämnets skapare och moderatorerna.</p>\r\n<h3 class=\"h6 mt-3\">Radera</h3>\r\n<p>Ange <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> och klicka på <strong>[[DELETEMESSAGE.DELETE]]</strong>. Inlägget raderas inte helt: på dess plats i ämnet visas att det har raderats. Du kan återställa det med <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> i samma meny, om det inte var en moderator som raderade det.</p>\r\n<p>Bara moderatorer kan radera hela ämnen, och bara administratörer kan ta bort inlägg permanent.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Är du säker på att du vill anmäla detta inlägg?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "av {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Orsak"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Bevaka detta ämne"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wikiinlägg: alla medlemmar som kan svara i detta forum kan redigera det"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Inlägget är nu ett wikiinlägg: alla medlemmar som kan svara i detta forum kan redigera det."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Gör till wikiinlägg"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Ta bort wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Inlägget är ett vanligt inlägg igen."
           }
         ]
       },

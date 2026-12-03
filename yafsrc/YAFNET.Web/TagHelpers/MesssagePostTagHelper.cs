@@ -315,6 +315,15 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
                              ? this.GetText("POSTS", "EDITED_BY_MOD")
                              : this.GetText("POSTS", "EDITED_BY_USER");
 
+        // a wiki post edited by another member: the name of the member
+        if (!this.IsModeratorChanged && this.CurrentMessage is { EditedBy: { } editedBy } current
+                                     && editedBy != current.UserID && current.MessageFlags.IsWiki)
+        {
+            whoChanged = string.Format(
+                this.GetText("POSTS", "EDITED_BY_NAME"),
+                this.Get<IUserDisplayName>().GetNameById(editedBy));
+        }
+
         var reason = HttpUtility.HtmlDecode(editReason);
 
         var note = new TagBuilder(HtmlTag.Div);

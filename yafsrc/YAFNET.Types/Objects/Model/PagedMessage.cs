@@ -126,6 +126,11 @@ public class PagedMessage
     public string EditReason { get; set; }
 
     /// <summary>
+    /// Gets or sets the user who edited the post last.
+    /// </summary>
+    public int? EditedBy { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether is moderator changed.
     /// </summary>
     public bool IsModeratorChanged { get; set; }

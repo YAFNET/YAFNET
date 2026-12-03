@@ -125,8 +125,8 @@ public class EditMessageModel : ForumPage
             return false;
         }
 
-        if (this.PageBoardContext.PageTopic.UserID == this.PageBoardContext.PageMessage.UserID ||
-            this.PageBoardContext.ForumModeratorAccess)
+        // the subject field is only shown (and saved) when the user can edit the topic
+        if (this.CanEditTopic)
         {
             if (this.Input.TopicSubject.IsNotSet())
             {
@@ -217,6 +217,15 @@ public class EditMessageModel : ForumPage
     }
 
     /// <summary>
+    /// Gets a value indicating whether the user can change the subject, description and tags of the topic: the
+    /// topic starter in the own post or a moderator (not a member who edits a wiki post of someone else).
+    /// </summary>
+    public bool CanEditTopic =>
+        this.PageBoardContext.PageTopic.UserID == this.PageBoardContext.PageMessage.UserID
+        && this.PageBoardContext.PageMessage.UserID == this.PageBoardContext.PageUserID
+        || this.PageBoardContext.ForumModeratorAccess;
+
+    /// <summary>
     /// The create page links.
     /// </summary>
     public override void CreatePageLinks()
@@ -245,8 +254,7 @@ public class EditMessageModel : ForumPage
         // the topic keeps its styles when the user can not change them (the field is not shown)
         var stylesSave = this.PageBoardContext.PageTopic.Styles;
 
-        if (this.PageBoardContext.PageTopic.UserID == this.PageBoardContext.PageMessage.UserID
-            || this.PageBoardContext.ForumModeratorAccess)
+        if (this.CanEditTopic)
         {
             // the same as for a new topic: no html
             subjectSave = HtmlTagHelper.StripHtml(this.Input.TopicSubject);
@@ -275,7 +283,9 @@ public class EditMessageModel : ForumPage
 
         this.PageBoardContext.PageMessage.Flags = messageFlags.BitValue;
 
-        var isModeratorChanged = this.PageBoardContext.PageUserID != this.PageBoardContext.PageMessage.UserID;
+        // a member who edits a wiki post is no moderator (the post shows who edited it)
+        var isModeratorChanged = this.PageBoardContext.PageUserID != this.PageBoardContext.PageMessage.UserID
+                                 && (this.PageBoardContext.ForumModeratorAccess || this.PageBoardContext.IsAdmin);
 
         var messageUser = await this.GetRepository<User>().GetByIdAsync(this.PageBoardContext.PageMessage.UserID);
 
@@ -317,8 +327,7 @@ public class EditMessageModel : ForumPage
 
         // Update Topic Tags, only when the tags are shown in the form (topic starter or moderator),
         // otherwise editing a reply would remove the tags of the topic
-        if (this.PageBoardContext.PageTopic.UserID == this.PageBoardContext.PageMessage.UserID
-            || this.PageBoardContext.ForumModeratorAccess)
+        if (this.CanEditTopic)
         {
             await this.GetRepository<TopicTag>().DeleteAsync(x => x.TopicID == this.PageBoardContext.PageTopicID);
 
@@ -468,7 +477,12 @@ public class EditMessageModel : ForumPage
         return (!postLocked && !forumInfo.ForumFlags.IsLocked && !this.PageBoardContext.PageTopic.TopicFlags.IsLocked
                 && message.UserID == this.PageBoardContext.PageUserID
                 && (!this.PageBoardContext.IsGuest || message.IP == this.HttpContext.GetUserRealIPAddress())
-                || this.PageBoardContext.ForumModeratorAccess) && this.PageBoardContext.ForumEditAccess;
+                || this.PageBoardContext.ForumModeratorAccess) && this.PageBoardContext.ForumEditAccess
+               || WikiPostHelper.CanEditAsWiki(
+                   this.PageBoardContext,
+                   message.MessageFlags,
+                   this.PageBoardContext.PageTopic.TopicFlags,
+                   forumInfo.ForumFlags);
     }
 
     /// <summary>

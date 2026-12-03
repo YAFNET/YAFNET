@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Bạn có thể sửa và xóa bài viết của chính mình nếu diễn đàn cho phép. Mở menu của bài viết (ba dấu chấm ở góc trên bên phải) và chọn <strong>[[BUTTON.BUTTON_EDIT]]</strong> hoặc <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Điều này không thể thực hiện trong các chủ đề bị khóa, và quản trị viên có thể giới hạn trong một số ngày sau khi đăng.</p>\r\n<h3 class=\"h6 mt-3\">Sửa bài</h3>\r\n<p>Trang sửa bài giống như trang viết bài mới. Nếu bạn là người tạo chủ đề, bạn cũng có thể thay đổi tiêu đề, mô tả và thẻ của chủ đề. Hãy nhập <strong>[[POSTMESSAGE.EDITREASON]]</strong> để cho người đọc biết bạn đã thay đổi gì.</p>\r\n<p>Nếu bạn sửa một bài viết một thời gian sau khi đăng, bài viết sẽ hiển thị ai đã sửa, khi nào và vì sao. Các phiên bản trước được lưu lại, xem <a href=\"[[help:history]]\">Lịch sử bài viết</a>. Người điều hành cũng có thể sửa bài viết của bạn, khi đó bài viết sẽ ghi rằng nó đã được người điều hành sửa.</p>\r\n<h3 class=\"h6 mt-3\">Xóa bài</h3>\r\n<p>Nhập <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> và nhấp vào <strong>[[DELETEMESSAGE.DELETE]]</strong>. Bài viết không bị xóa hẳn: vị trí của nó trong chủ đề cho biết bài viết đã bị xóa. Bạn có thể khôi phục bằng <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> trong cùng menu, trừ khi người điều hành đã xóa bài viết đó.</p>\r\n<p>Chỉ người điều hành mới có thể xóa toàn bộ chủ đề, và chỉ quản trị viên mới có thể xóa vĩnh viễn bài viết.</p>"
+            "#text": "<p>Bạn có thể sửa và xóa bài viết của chính mình nếu diễn đàn cho phép. Mở menu của bài viết (ba dấu chấm ở góc trên bên phải) và chọn <strong>[[BUTTON.BUTTON_EDIT]]</strong> hoặc <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Điều này không thể thực hiện trong các chủ đề bị khóa, và quản trị viên có thể giới hạn trong một số ngày sau khi đăng.</p>\r\n<h3 class=\"h6 mt-3\">Sửa bài</h3>\r\n<p>Trang sửa bài giống như trang viết bài mới. Nếu bạn là người tạo chủ đề, bạn cũng có thể thay đổi tiêu đề, mô tả và thẻ của chủ đề. Hãy nhập <strong>[[POSTMESSAGE.EDITREASON]]</strong> để cho người đọc biết bạn đã thay đổi gì.</p>\r\n<p>Nếu bạn sửa một bài viết một thời gian sau khi đăng, bài viết sẽ hiển thị ai đã sửa, khi nào và vì sao. Các phiên bản trước được lưu lại, xem <a href=\"[[help:history]]\">Lịch sử bài viết</a>. Người điều hành cũng có thể sửa bài viết của bạn, khi đó bài viết sẽ ghi rằng nó đã được người điều hành sửa.</p><h3 class=\"h6 mt-3\">Bài viết wiki</h3><p>Với <strong>[[POSTS.WIKI_MAKE]]</strong> trong menu bài viết của bạn (điều hành viên: của bất kỳ bài viết nào), mọi thành viên có thể trả lời trong diễn đàn đều có thể sửa bài viết, ví dụ danh sách liên kết hoặc hướng dẫn mà các thành viên cùng cập nhật. Bài viết hiển thị huy hiệu <strong>[[POSTS.WIKI]]</strong> và tên thành viên sửa cuối cùng; mọi phiên bản được giữ trong lịch sử tin nhắn. Tiêu đề và thẻ của chủ đề vẫn do người tạo chủ đề và điều hành viên quản lý.</p>\r\n<h3 class=\"h6 mt-3\">Xóa bài</h3>\r\n<p>Nhập <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> và nhấp vào <strong>[[DELETEMESSAGE.DELETE]]</strong>. Bài viết không bị xóa hẳn: vị trí của nó trong chủ đề cho biết bài viết đã bị xóa. Bạn có thể khôi phục bằng <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> trong cùng menu, trừ khi người điều hành đã xóa bài viết đó.</p>\r\n<p>Chỉ người điều hành mới có thể xóa toàn bộ chủ đề, và chỉ quản trị viên mới có thể xóa vĩnh viễn bài viết.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Bạn có chắc chắn muốn báo cáo bài viết này không?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "bởi {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Lý do"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Theo dõi chủ đề này"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Bài viết wiki: mọi thành viên có thể trả lời trong diễn đàn này đều có thể sửa"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Bài viết giờ là bài viết wiki: mọi thành viên có thể trả lời trong diễn đàn này đều có thể sửa."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Chuyển thành bài viết wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Bỏ wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Bài viết đã trở lại là bài viết thường."
           }
         ]
       },

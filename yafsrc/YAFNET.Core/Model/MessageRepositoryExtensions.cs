@@ -199,6 +199,7 @@ public static class MessageRepositoryExtensions
                     m.IP,
                     m.Flags,
                     m.EditReason,
+                    m.EditedBy,
                     m.IsModeratorChanged,
                     IsDeleted =
                         Sql.Custom<bool>(
@@ -375,6 +376,7 @@ public static class MessageRepositoryExtensions
                                                       m.IP,
                                                       m.Flags,
                                                       m.EditReason,
+                                                      m.EditedBy,
                                                       m.IsModeratorChanged,
                                                       IsDeleted =
                                                           Sql.Custom<bool>(

@@ -137,7 +137,18 @@ public class PostDataHelperWrapper
          (this.UserId == BoardContext.Current.PageUserID && !this.DataRow.IsGuest || this.DataRow.IsGuest &&
           this.DataRow.IP == BoardContext.Current.Get<IHttpContextAccessor>().HttpContext
               .GetUserRealIPAddress()) || BoardContext.Current.ForumModeratorAccess) &&
-        BoardContext.Current.ForumEditAccess;
+        BoardContext.Current.ForumEditAccess
+        || WikiPostHelper.CanEditAsWiki(BoardContext.Current, this.messageFlags, this.topicFlags, this.forumFlags);
+
+    /// <summary>
+    /// Gets a value indicating whether the post is a wiki post.
+    /// </summary>
+    public bool PostIsWiki => this.messageFlags.IsWiki;
+
+    /// <summary>
+    /// Gets a value indicating whether the current user can make the post a wiki post or a normal post again.
+    /// </summary>
+    public bool CanChangeWiki => WikiPostHelper.CanChangeWiki(BoardContext.Current, this.UserId, this.messageFlags);
 
     /// <summary>
     /// Gets a value indicating whether PostLocked.

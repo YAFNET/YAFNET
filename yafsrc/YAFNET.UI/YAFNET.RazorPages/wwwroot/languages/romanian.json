@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Vă puteți edita și șterge propriile postări dacă forumul permite. Deschideți meniul postării (cele trei puncte din dreapta sus) și alegeți <strong>[[BUTTON.BUTTON_EDIT]]</strong> sau <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Acest lucru nu este posibil în subiectele blocate, iar administratorul îl poate limita la un număr de zile după publicare.</p>\r\n<h3 class=\"h6 mt-3\">Editarea</h3>\r\n<p>Pagina de editare este la fel ca pagina unei postări noi. Dacă ați deschis subiectul, îi puteți schimba și titlul, descrierea și etichetele. Introduceți un <strong>[[POSTMESSAGE.EDITREASON]]</strong> pentru a le spune cititorilor ce ați schimbat.</p>\r\n<p>Dacă editați o postare la ceva timp după ce ați publicat-o, postarea arată cine a editat-o, când și de ce. Versiunile anterioare sunt păstrate, consultați <a href=\"[[help:history]]\">Istoricul postării</a>. Și moderatorii vă pot edita postările, caz în care postarea arată că a fost editată de un moderator.</p>\r\n<h3 class=\"h6 mt-3\">Ștergerea</h3>\r\n<p>Introduceți un <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> și faceți clic pe <strong>[[DELETEMESSAGE.DELETE]]</strong>. Postarea nu este eliminată definitiv: locul ei din subiect arată că a fost ștearsă. O puteți restaura cu <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> din același meniu, cu excepția cazului în care a fost ștearsă de un moderator.</p>\r\n<p>Doar moderatorii pot șterge subiecte întregi și doar administratorii pot elimina definitiv postări.</p>"
+            "#text": "<p>Vă puteți edita și șterge propriile postări dacă forumul permite. Deschideți meniul postării (cele trei puncte din dreapta sus) și alegeți <strong>[[BUTTON.BUTTON_EDIT]]</strong> sau <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Acest lucru nu este posibil în subiectele blocate, iar administratorul îl poate limita la un număr de zile după publicare.</p>\r\n<h3 class=\"h6 mt-3\">Editarea</h3>\r\n<p>Pagina de editare este la fel ca pagina unei postări noi. Dacă ați deschis subiectul, îi puteți schimba și titlul, descrierea și etichetele. Introduceți un <strong>[[POSTMESSAGE.EDITREASON]]</strong> pentru a le spune cititorilor ce ați schimbat.</p>\r\n<p>Dacă editați o postare la ceva timp după ce ați publicat-o, postarea arată cine a editat-o, când și de ce. Versiunile anterioare sunt păstrate, consultați <a href=\"[[help:history]]\">Istoricul postării</a>. Și moderatorii vă pot edita postările, caz în care postarea arată că a fost editată de un moderator.</p><h3 class=\"h6 mt-3\">Mesaje wiki</h3><p>Cu <strong>[[POSTS.WIKI_MAKE]]</strong> în meniul mesajului dvs. (moderatorii: al oricărui mesaj) orice membru care poate răspunde în forum poate edita mesajul, de ex. o listă de linkuri sau un ghid pe care membrii îl țin la zi. Mesajul afișează insigna <strong>[[POSTS.WIKI]]</strong> și numele membrului care l-a editat ultimul; toate versiunile se păstrează în istoricul mesajului. Titlul și etichetele subiectului rămân la autorul subiectului și la moderatori.</p>\r\n<h3 class=\"h6 mt-3\">Ștergerea</h3>\r\n<p>Introduceți un <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> și faceți clic pe <strong>[[DELETEMESSAGE.DELETE]]</strong>. Postarea nu este eliminată definitiv: locul ei din subiect arată că a fost ștearsă. O puteți restaura cu <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> din același meniu, cu excepția cazului în care a fost ștearsă de un moderator.</p>\r\n<p>Doar moderatorii pot șterge subiecte întregi și doar administratorii pot elimina definitiv postări.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Sigur doriți să raportați această postare?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "de {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Motiv"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Urmăriți acest subiect"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Mesaj wiki: orice membru care poate răspunde în acest forum îl poate edita"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Mesajul este acum un mesaj wiki: orice membru care poate răspunde în acest forum îl poate edita."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Transformă în mesaj wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Elimină wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Mesajul este din nou un mesaj normal."
           }
         ]
       },

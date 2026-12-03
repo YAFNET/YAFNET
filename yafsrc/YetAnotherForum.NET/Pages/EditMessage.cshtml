@@ -19,7 +19,7 @@
 
 @{
     // the subject, the description and the tags can be changed by the starter of the topic (or a moderator)
-    var canEditTopic = Model.PageBoardContext.PageTopic.UserID == Model.PageBoardContext.PageMessage.UserID || Model.PageBoardContext.ForumModeratorAccess;
+    var canEditTopic = Model.CanEditTopic;
 
     // only the attachments of the author are shown in a post: no attachments in the editor when a moderator edits the post of another user
     var canAttach = Model.PageBoardContext.UploadAccess && Model.PageBoardContext.PageMessage.UserID == Model.PageBoardContext.PageUserID;

@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Możesz edytować i usuwać własne posty, jeśli forum na to pozwala. Otwórz menu postu (trzy kropki w jego prawym górnym rogu) i wybierz <strong>[[BUTTON.BUTTON_EDIT]]</strong> lub <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Nie jest to możliwe w zamkniętych tematach, a administrator może to ograniczyć do określonej liczby dni od napisania postu.</p>\r\n<h3 class=\"h6 mt-3\">Edytowanie</h3>\r\n<p>Strona edycji wygląda jak strona nowego postu. Jeśli założyłeś temat, możesz też zmienić jego tytuł, opis i tagi. Wpisz <strong>[[POSTMESSAGE.EDITREASON]]</strong>, aby poinformować czytelników, co zmieniłeś.</p>\r\n<p>Jeśli edytujesz post jakiś czas po jego napisaniu, post pokazuje, kto go edytował, kiedy i dlaczego. Wcześniejsze wersje są zachowywane, zobacz <a href=\"[[help:history]]\">Historia postu</a>. Moderatorzy też mogą edytować twoje posty, post informuje wtedy, że edytował go moderator.</p>\r\n<h3 class=\"h6 mt-3\">Usuwanie</h3>\r\n<p>Wpisz <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> i kliknij <strong>[[DELETEMESSAGE.DELETE]]</strong>. Post nie jest wymazywany: jego miejsce w temacie pokazuje, że został usunięty. Możesz go przywrócić przyciskiem <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> w tym samym menu, chyba że usunął go moderator.</p>\r\n<p>Tylko moderatorzy mogą usuwać całe tematy i tylko administratorzy mogą trwale wymazywać posty.</p>"
+            "#text": "<p>Możesz edytować i usuwać własne posty, jeśli forum na to pozwala. Otwórz menu postu (trzy kropki w jego prawym górnym rogu) i wybierz <strong>[[BUTTON.BUTTON_EDIT]]</strong> lub <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Nie jest to możliwe w zamkniętych tematach, a administrator może to ograniczyć do określonej liczby dni od napisania postu.</p>\r\n<h3 class=\"h6 mt-3\">Edytowanie</h3>\r\n<p>Strona edycji wygląda jak strona nowego postu. Jeśli założyłeś temat, możesz też zmienić jego tytuł, opis i tagi. Wpisz <strong>[[POSTMESSAGE.EDITREASON]]</strong>, aby poinformować czytelników, co zmieniłeś.</p>\r\n<p>Jeśli edytujesz post jakiś czas po jego napisaniu, post pokazuje, kto go edytował, kiedy i dlaczego. Wcześniejsze wersje są zachowywane, zobacz <a href=\"[[help:history]]\">Historia postu</a>. Moderatorzy też mogą edytować twoje posty, post informuje wtedy, że edytował go moderator.</p><h3 class=\"h6 mt-3\">Posty wiki</h3><p>Dzięki <strong>[[POSTS.WIKI_MAKE]]</strong> w menu Twojego postu (moderatorzy: dowolnego postu) każdy członek, który może odpowiadać na forum, może edytować post, np. listę linków lub poradnik, który członkowie aktualizują. Post pokazuje odznakę <strong>[[POSTS.WIKI]]</strong> i nazwę członka, który edytował go ostatnio; wszystkie wersje są zachowane w historii wiadomości. Tytuł i tagi tematu pozostają w gestii autora tematu i moderatorów.</p>\r\n<h3 class=\"h6 mt-3\">Usuwanie</h3>\r\n<p>Wpisz <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> i kliknij <strong>[[DELETEMESSAGE.DELETE]]</strong>. Post nie jest wymazywany: jego miejsce w temacie pokazuje, że został usunięty. Możesz go przywrócić przyciskiem <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> w tym samym menu, chyba że usunął go moderator.</p>\r\n<p>Tylko moderatorzy mogą usuwać całe tematy i tylko administratorzy mogą trwale wymazywać posty.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Czy na pewno chcesz zgłosić ten post?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "przez {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Powód"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Obserwuj ten temat"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Post wiki: może go edytować każdy członek, który może odpowiadać na tym forum"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Post jest teraz postem wiki: może go edytować każdy członek, który może odpowiadać na tym forum."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Zmień w post wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Usuń wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Post jest znów zwykłym postem."
           }
         ]
       },

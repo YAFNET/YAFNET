@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Puede editar y eliminar sus propios mensajes si el foro lo permite. Abra el menú del mensaje (los tres puntos arriba a la derecha) y elija <strong>[[BUTTON.BUTTON_EDIT]]</strong> o <strong>[[BUTTON.BUTTON_DELETE]]</strong>. No es posible en temas cerrados, y el administrador puede limitarlo a un número de días después de la publicación.</p>\r\n<h3 class=\"h6 mt-3\">Editar</h3>\r\n<p>La página de edición es como la de un mensaje nuevo. Si usted creó el tema, también puede cambiar su asunto, su descripción y sus etiquetas. Introduzca una <strong>[[POSTMESSAGE.EDITREASON]]</strong> para indicar a los lectores qué ha cambiado.</p>\r\n<p>Si edita un mensaje algún tiempo después de publicarlo, el mensaje muestra quién lo editó, cuándo y por qué. Las versiones anteriores se conservan, vea <a href=\"[[help:history]]\">Historial de mensajes</a>. Los moderadores también pueden editar sus mensajes, en ese caso el mensaje indica que lo editó un moderador.</p>\r\n<h3 class=\"h6 mt-3\">Eliminar</h3>\r\n<p>Introduzca una <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> y haga clic en <strong>[[DELETEMESSAGE.DELETE]]</strong>. El mensaje no se borra definitivamente: su lugar en el tema indica que fue eliminado. Puede restaurarlo con <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> en el mismo menú, salvo que lo haya eliminado un moderador.</p>\r\n<p>Solo los moderadores pueden eliminar temas completos, y solo los administradores pueden borrar mensajes definitivamente.</p>"
+            "#text": "<p>Puede editar y eliminar sus propios mensajes si el foro lo permite. Abra el menú del mensaje (los tres puntos arriba a la derecha) y elija <strong>[[BUTTON.BUTTON_EDIT]]</strong> o <strong>[[BUTTON.BUTTON_DELETE]]</strong>. No es posible en temas cerrados, y el administrador puede limitarlo a un número de días después de la publicación.</p>\r\n<h3 class=\"h6 mt-3\">Editar</h3>\r\n<p>La página de edición es como la de un mensaje nuevo. Si usted creó el tema, también puede cambiar su asunto, su descripción y sus etiquetas. Introduzca una <strong>[[POSTMESSAGE.EDITREASON]]</strong> para indicar a los lectores qué ha cambiado.</p>\r\n<p>Si edita un mensaje algún tiempo después de publicarlo, el mensaje muestra quién lo editó, cuándo y por qué. Las versiones anteriores se conservan, vea <a href=\"[[help:history]]\">Historial de mensajes</a>. Los moderadores también pueden editar sus mensajes, en ese caso el mensaje indica que lo editó un moderador.</p><h3 class=\"h6 mt-3\">Mensajes wiki</h3><p>Con <strong>[[POSTS.WIKI_MAKE]]</strong> en el menú de su mensaje (moderadores: de cualquier mensaje) cualquier miembro que pueda responder en el foro puede editar el mensaje, por ejemplo una lista de enlaces o una guía que los miembros mantienen al día. El mensaje muestra la insignia <strong>[[POSTS.WIKI]]</strong> y el nombre del miembro que lo editó por última vez; todas las versiones se guardan en el historial del mensaje. El título y las etiquetas del tema quedan en manos del autor del tema y de los moderadores.</p>\r\n<h3 class=\"h6 mt-3\">Eliminar</h3>\r\n<p>Introduzca una <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> y haga clic en <strong>[[DELETEMESSAGE.DELETE]]</strong>. El mensaje no se borra definitivamente: su lugar en el tema indica que fue eliminado. Puede restaurarlo con <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> en el mismo menú, salvo que lo haya eliminado un moderador.</p>\r\n<p>Solo los moderadores pueden eliminar temas completos, y solo los administradores pueden borrar mensajes definitivamente.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "¿Seguro que quiere denunciar este mensaje?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "por {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Motivo"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Vigilar este tema"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Mensaje wiki: cualquier miembro que pueda responder en este foro puede editarlo"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "El mensaje es ahora un mensaje wiki: cualquier miembro que pueda responder en este foro puede editarlo."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Convertir en wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Quitar wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "El mensaje vuelve a ser un mensaje normal."
           }
         ]
       },

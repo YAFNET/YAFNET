@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Voit muokata ja poistaa omia viestejäsi, jos foorumi sallii sen. Avaa viestin valikko (kolme pistettä sen oikeassa yläkulmassa) ja valitse <strong>[[BUTTON.BUTTON_EDIT]]</strong> tai <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Se ei ole mahdollista lukituissa aiheissa, ja ylläpitäjä voi rajoittaa sen tiettyyn määrään päiviä kirjoittamisen jälkeen.</p>\r\n<h3 class=\"h6 mt-3\">Muokkaaminen</h3>\r\n<p>Muokkaussivu on kuin uuden viestin sivu. Jos aloitit aiheen, voit muuttaa myös sen otsikkoa, kuvausta ja tunnisteita. Kerro lukijoille kentässä <strong>[[POSTMESSAGE.EDITREASON]]</strong>, mitä muutit.</p>\r\n<p>Jos muokkaat viestiä jonkin aikaa sen kirjoittamisen jälkeen, viestissä näkyy, kuka sitä muokkasi, milloin ja miksi. Aiemmat versiot säilytetään, katso <a href=\"[[help:history]]\">Viestihistoria</a>. Myös moderaattorit voivat muokata viestejäsi, jolloin viestissä kerrotaan moderaattorin muokanneen sitä.</p>\r\n<h3 class=\"h6 mt-3\">Poistaminen</h3>\r\n<p>Kirjoita <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ja napsauta <strong>[[DELETEMESSAGE.DELETE]]</strong>. Viestiä ei hävitetä: sen paikalla aiheessa näkyy, että se on poistettu. Voit palauttaa sen samasta valikosta valinnalla <strong>[[BUTTON.BUTTON_UNDELETE]]</strong>, ellei moderaattori poistanut sitä.</p>\r\n<p>Vain moderaattorit voivat poistaa kokonaisia aiheita, ja vain ylläpitäjät voivat hävittää viestejä pysyvästi.</p>"
+            "#text": "<p>Voit muokata ja poistaa omia viestejäsi, jos foorumi sallii sen. Avaa viestin valikko (kolme pistettä sen oikeassa yläkulmassa) ja valitse <strong>[[BUTTON.BUTTON_EDIT]]</strong> tai <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Se ei ole mahdollista lukituissa aiheissa, ja ylläpitäjä voi rajoittaa sen tiettyyn määrään päiviä kirjoittamisen jälkeen.</p>\r\n<h3 class=\"h6 mt-3\">Muokkaaminen</h3>\r\n<p>Muokkaussivu on kuin uuden viestin sivu. Jos aloitit aiheen, voit muuttaa myös sen otsikkoa, kuvausta ja tunnisteita. Kerro lukijoille kentässä <strong>[[POSTMESSAGE.EDITREASON]]</strong>, mitä muutit.</p>\r\n<p>Jos muokkaat viestiä jonkin aikaa sen kirjoittamisen jälkeen, viestissä näkyy, kuka sitä muokkasi, milloin ja miksi. Aiemmat versiot säilytetään, katso <a href=\"[[help:history]]\">Viestihistoria</a>. Myös moderaattorit voivat muokata viestejäsi, jolloin viestissä kerrotaan moderaattorin muokanneen sitä.</p><h3 class=\"h6 mt-3\">Wiki-viestit</h3><p>Valinnalla <strong>[[POSTS.WIKI_MAKE]]</strong> viestisi valikossa (valvojat: minkä tahansa viestin) jokainen jäsen, joka voi vastata alueella, voi muokata viestiä, esim. linkkiluetteloa tai ohjetta, jota jäsenet pitävät ajan tasalla. Viestissä näkyy merkki <strong>[[POSTS.WIKI]]</strong> ja viimeksi muokanneen jäsenen nimi; kaikki versiot säilyvät viestihistoriassa. Aiheen otsikko ja tunnisteet jäävät aiheen aloittajalle ja valvojille.</p>\r\n<h3 class=\"h6 mt-3\">Poistaminen</h3>\r\n<p>Kirjoita <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ja napsauta <strong>[[DELETEMESSAGE.DELETE]]</strong>. Viestiä ei hävitetä: sen paikalla aiheessa näkyy, että se on poistettu. Voit palauttaa sen samasta valikosta valinnalla <strong>[[BUTTON.BUTTON_UNDELETE]]</strong>, ellei moderaattori poistanut sitä.</p>\r\n<p>Vain moderaattorit voivat poistaa kokonaisia aiheita, ja vain ylläpitäjät voivat hävittää viestejä pysyvästi.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Haluatko varmasti raportoida tämän viestin?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "käyttäjältä {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Syy"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Seuraa tätä aihetta"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki-viesti: jokainen jäsen, joka voi vastata tällä alueella, voi muokata sitä"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Viesti on nyt wiki-viesti: jokainen jäsen, joka voi vastata tällä alueella, voi muokata sitä."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Tee wiki-viesti"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Poista wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Viesti on taas tavallinen viesti."
           }
         ]
       },

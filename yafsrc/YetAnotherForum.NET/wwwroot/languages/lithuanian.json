@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Savo pranešimus galite redaguoti ir ištrinti, jei forumas tai leidžia. Atidarykite pranešimo meniu (trys taškai viršuje dešinėje) ir pasirinkite <strong>[[BUTTON.BUTTON_EDIT]]</strong> arba <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Užrakintose temose to padaryti negalima, o administratorius gali tai apriboti tam tikru dienų skaičiumi po paskelbimo.</p>\r\n<h3 class=\"h6 mt-3\">Redagavimas</h3>\r\n<p>Redagavimo puslapis panašus į naujo pranešimo puslapį. Jei jūs pradėjote temą, galite pakeisti ir jos pavadinimą, aprašymą bei žymas. Įveskite <strong>[[POSTMESSAGE.EDITREASON]]</strong>, kad skaitytojai žinotų, ką pakeitėte.</p>\r\n<p>Jei pranešimą redaguojate praėjus šiek tiek laiko po paskelbimo, pranešime rodoma, kas jį redagavo, kada ir kodėl. Ankstesnės versijos išsaugomos, žr. <a href=\"[[help:history]]\">Pranešimo istorija</a>. Jūsų pranešimus gali redaguoti ir moderatoriai, tada pranešime nurodoma, kad jį redagavo moderatorius.</p>\r\n<h3 class=\"h6 mt-3\">Trynimas</h3>\r\n<p>Įveskite <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ir spustelėkite <strong>[[DELETEMESSAGE.DELETE]]</strong>. Pranešimas nėra visiškai pašalinamas: jo vietoje temoje rodoma, kad jis ištrintas. Atkurti jį galite su <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> tame pačiame meniu, nebent jį ištrynė moderatorius.</p>\r\n<p>Ištrinti visas temas gali tik moderatoriai, o visam laikui pašalinti pranešimus – tik administratoriai.</p>"
+            "#text": "<p>Savo pranešimus galite redaguoti ir ištrinti, jei forumas tai leidžia. Atidarykite pranešimo meniu (trys taškai viršuje dešinėje) ir pasirinkite <strong>[[BUTTON.BUTTON_EDIT]]</strong> arba <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Užrakintose temose to padaryti negalima, o administratorius gali tai apriboti tam tikru dienų skaičiumi po paskelbimo.</p>\r\n<h3 class=\"h6 mt-3\">Redagavimas</h3>\r\n<p>Redagavimo puslapis panašus į naujo pranešimo puslapį. Jei jūs pradėjote temą, galite pakeisti ir jos pavadinimą, aprašymą bei žymas. Įveskite <strong>[[POSTMESSAGE.EDITREASON]]</strong>, kad skaitytojai žinotų, ką pakeitėte.</p>\r\n<p>Jei pranešimą redaguojate praėjus šiek tiek laiko po paskelbimo, pranešime rodoma, kas jį redagavo, kada ir kodėl. Ankstesnės versijos išsaugomos, žr. <a href=\"[[help:history]]\">Pranešimo istorija</a>. Jūsų pranešimus gali redaguoti ir moderatoriai, tada pranešime nurodoma, kad jį redagavo moderatorius.</p><h3 class=\"h6 mt-3\">Wiki pranešimai</h3><p>Su <strong>[[POSTS.WIKI_MAKE]]</strong> savo pranešimo meniu (moderatoriai: bet kurio pranešimo) kiekvienas narys, galintis atsakyti forume, gali redaguoti pranešimą, pvz., nuorodų sąrašą ar vadovą, kurį nariai atnaujina. Pranešime rodomas ženklelis <strong>[[POSTS.WIKI]]</strong> ir paskutinio redagavusio nario vardas; visos versijos išsaugomos pranešimo istorijoje. Temos pavadinimas ir žymės lieka temos autoriui ir moderatoriams.</p>\r\n<h3 class=\"h6 mt-3\">Trynimas</h3>\r\n<p>Įveskite <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ir spustelėkite <strong>[[DELETEMESSAGE.DELETE]]</strong>. Pranešimas nėra visiškai pašalinamas: jo vietoje temoje rodoma, kad jis ištrintas. Atkurti jį galite su <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> tame pačiame meniu, nebent jį ištrynė moderatorius.</p>\r\n<p>Ištrinti visas temas gali tik moderatoriai, o visam laikui pašalinti pranešimus – tik administratoriai.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Ar tikrai norite pranešti apie šį pranešimą?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "naudotojo {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Priežastis"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Stebėti šią temą"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki pranešimas: jį gali redaguoti kiekvienas narys, galintis atsakyti šiame forume"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Pranešimas dabar yra wiki pranešimas: jį gali redaguoti kiekvienas narys, galintis atsakyti šiame forume."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Paversti wiki pranešimu"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Pašalinti wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Pranešimas vėl yra įprastas pranešimas."
           }
         ]
       },

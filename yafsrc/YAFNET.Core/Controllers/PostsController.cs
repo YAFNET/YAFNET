@@ -32,6 +32,7 @@ using System;
 using System.Collections.Generic;
 
 using YAF.Core.BasePages;
+using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Types.Constants;
 using YAF.Types.Models;
@@ -119,5 +120,40 @@ public class PostsController : ForumBaseController
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
+    }
+
+    /// <summary>
+    /// Makes a post a wiki post (the members who can reply in the forum can edit it) or a normal post again: the
+    /// author or a moderator of the forum.
+    /// </summary>
+    /// <param name="m">The message id.</param>
+    /// <returns>The post.</returns>
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Route("ToggleWiki/{m:int}")]
+    public async Task<IActionResult> ToggleWiki(int m)
+    {
+        var message = await this.GetRepository<Message>().GetByIdAsync(m);
+
+        // the access of the page is the access of the topic of the post (t of the form)
+        if (message is null || message.TopicID != this.PageBoardContext.PageTopicID
+                            || !WikiPostHelper.CanChangeWiki(this.PageBoardContext, message.UserID, message.MessageFlags))
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
+        }
+
+        var flags = message.MessageFlags;
+
+        flags.IsWiki = !flags.IsWiki;
+
+        await this.GetRepository<Message>().UpdateFlagsAsync(message.ID, flags.BitValue);
+
+        this.PageBoardContext.SessionNotify(
+            this.GetText("POSTS", flags.IsWiki ? "WIKI_MADE" : "WIKI_REMOVED"),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.Post,
+            new { m, name = this.PageBoardContext.PageTopic.TopicName });
     }
 }

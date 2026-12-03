@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Du kannst deine eigenen Beiträge bearbeiten und löschen, wenn das Forum es erlaubt. Öffne das Menü des Beitrags (die drei Punkte oben rechts) und wähle <strong>[[BUTTON.BUTTON_EDIT]]</strong> oder <strong>[[BUTTON.BUTTON_DELETE]]</strong>. In geschlossenen Themen ist das nicht möglich, und der Administrator kann es auf eine Anzahl von Tagen nach dem Schreiben begrenzen.</p>\r\n<h3 class=\"h6 mt-3\">Bearbeiten</h3>\r\n<p>Die Bearbeitungsseite ist wie die Seite eines neuen Beitrags. Wenn du das Thema erstellt hast, kannst du auch seinen Betreff, seine Beschreibung und seine Tags ändern. Gib einen <strong>[[POSTMESSAGE.EDITREASON]]</strong> ein, um den Lesern mitzuteilen, was du geändert hast.</p>\r\n<p>Wenn du einen Beitrag einige Zeit nach dem Schreiben bearbeitest, zeigt der Beitrag, wer ihn wann und warum bearbeitet hat. Die früheren Versionen bleiben erhalten, siehe <a href=\"[[help:history]]\">Nachrichtenverlauf</a>. Moderatoren können deine Beiträge ebenfalls bearbeiten, der Beitrag weist dann darauf hin, dass ein Moderator ihn bearbeitet hat.</p>\r\n<h3 class=\"h6 mt-3\">Löschen</h3>\r\n<p>Gib einen <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ein und klicke auf <strong>[[DELETEMESSAGE.DELETE]]</strong>. Der Beitrag wird nicht endgültig entfernt: An seiner Stelle im Thema steht, dass er gelöscht wurde. Du kannst ihn mit <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> im selben Menü wiederherstellen, es sei denn, ein Moderator hat ihn gelöscht.</p>\r\n<p>Nur Moderatoren können ganze Themen löschen, und nur Administratoren können Beiträge endgültig entfernen.</p>"
+            "#text": "<p>Du kannst deine eigenen Beiträge bearbeiten und löschen, wenn das Forum es erlaubt. Öffne das Menü des Beitrags (die drei Punkte oben rechts) und wähle <strong>[[BUTTON.BUTTON_EDIT]]</strong> oder <strong>[[BUTTON.BUTTON_DELETE]]</strong>. In geschlossenen Themen ist das nicht möglich, und der Administrator kann es auf eine Anzahl von Tagen nach dem Schreiben begrenzen.</p>\r\n<h3 class=\"h6 mt-3\">Bearbeiten</h3>\r\n<p>Die Bearbeitungsseite ist wie die Seite eines neuen Beitrags. Wenn du das Thema erstellt hast, kannst du auch seinen Betreff, seine Beschreibung und seine Tags ändern. Gib einen <strong>[[POSTMESSAGE.EDITREASON]]</strong> ein, um den Lesern mitzuteilen, was du geändert hast.</p>\r\n<p>Wenn du einen Beitrag einige Zeit nach dem Schreiben bearbeitest, zeigt der Beitrag, wer ihn wann und warum bearbeitet hat. Die früheren Versionen bleiben erhalten, siehe <a href=\"[[help:history]]\">Nachrichtenverlauf</a>. Moderatoren können deine Beiträge ebenfalls bearbeiten, der Beitrag weist dann darauf hin, dass ein Moderator ihn bearbeitet hat.</p><h3 class=\"h6 mt-3\">Wiki-Beiträge</h3><p>Mit <strong>[[POSTS.WIKI_MAKE]]</strong> im Menü deines Beitrags (Moderatoren: jedes Beitrags) kann jedes Mitglied, das im Forum antworten kann, den Beitrag bearbeiten, z. B. eine Linkliste oder eine Anleitung, die die Mitglieder aktuell halten. Der Beitrag zeigt das Abzeichen <strong>[[POSTS.WIKI]]</strong> und den Namen des Mitglieds, das ihn zuletzt bearbeitet hat; alle Versionen bleiben in der Beitragshistorie erhalten. Titel und Tags des Themas bleiben beim Ersteller des Themas und den Moderatoren.</p>\r\n<h3 class=\"h6 mt-3\">Löschen</h3>\r\n<p>Gib einen <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ein und klicke auf <strong>[[DELETEMESSAGE.DELETE]]</strong>. Der Beitrag wird nicht endgültig entfernt: An seiner Stelle im Thema steht, dass er gelöscht wurde. Du kannst ihn mit <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> im selben Menü wiederherstellen, es sei denn, ein Moderator hat ihn gelöscht.</p>\r\n<p>Nur Moderatoren können ganze Themen löschen, und nur Administratoren können Beiträge endgültig entfernen.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Bist du sicher, dass du diesen Beitrag melden möchtest?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "von {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Grund"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Dieses Thema abonnieren"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki-Beitrag: jedes Mitglied, das in diesem Forum antworten kann, kann ihn bearbeiten"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Der Beitrag ist jetzt ein Wiki-Beitrag: jedes Mitglied, das in diesem Forum antworten kann, kann ihn bearbeiten."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Zum Wiki-Beitrag machen"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Wiki entfernen"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Der Beitrag ist wieder ein normaler Beitrag."
           }
         ]
       },

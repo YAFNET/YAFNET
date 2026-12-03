@@ -144,11 +144,15 @@ public class MessageFlags : FlagsBase
         /// <summary>
         /// Is Message Answer
         /// </summary>
-        IsAnswer = 1024
+        IsAnswer = 1024,
+
+        /// <summary>
+        /// Is a wiki post: the members who can reply in the forum can edit it
+        /// </summary>
+        IsWiki = 2048
 
         /* for future use
               xxxxxxxx = 256,
-              xxxxxxxx = 2048,
               xxxxxxxx = 4096,
               xxxxxxxx = 8192,
               xxxxxxxx = 16384,
@@ -287,5 +291,17 @@ public class MessageFlags : FlagsBase
         get => this[10];
 
         set => this[10] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether this message is a wiki post (the members who can reply in the
+    /// forum can edit it).
+    /// </summary>
+    public bool IsWiki
+    {
+        // int value 2048
+        get => this[11];
+
+        set => this[11] = value;
     }
 }

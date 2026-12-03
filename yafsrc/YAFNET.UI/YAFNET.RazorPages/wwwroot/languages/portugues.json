@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Pode editar e eliminar as suas próprias mensagens se o fórum o permitir. Abra o menu da mensagem (os três pontos no canto superior direito) e escolha <strong>[[BUTTON.BUTTON_EDIT]]</strong> ou <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Isto não é possível em tópicos bloqueados, e o administrador pode limitá-lo a um número de dias após a publicação.</p>\r\n<h3 class=\"h6 mt-3\">Editar</h3>\r\n<p>A página de edição é como a página de uma nova mensagem. Se criou o tópico, pode também alterar o assunto, a descrição e as etiquetas. Introduza um <strong>[[POSTMESSAGE.EDITREASON]]</strong> para dizer aos leitores o que alterou.</p>\r\n<p>Se editar uma mensagem algum tempo depois de a publicar, a mensagem mostra quem a editou, quando e porquê. As versões anteriores são guardadas, consulte <a href=\"[[help:history]]\">Histórico da mensagem</a>. Os moderadores também podem editar as suas mensagens, a mensagem indica então que foi editada por um moderador.</p>\r\n<h3 class=\"h6 mt-3\">Eliminar</h3>\r\n<p>Introduza um <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> e clique em <strong>[[DELETEMESSAGE.DELETE]]</strong>. A mensagem não é apagada definitivamente: o seu lugar no tópico mostra que foi eliminada. Pode restaurá-la com <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> no mesmo menu, a não ser que tenha sido um moderador a eliminá-la.</p>\r\n<p>Só os moderadores podem eliminar tópicos inteiros, e só os administradores podem apagar mensagens definitivamente.</p>"
+            "#text": "<p>Pode editar e eliminar as suas próprias mensagens se o fórum o permitir. Abra o menu da mensagem (os três pontos no canto superior direito) e escolha <strong>[[BUTTON.BUTTON_EDIT]]</strong> ou <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Isto não é possível em tópicos bloqueados, e o administrador pode limitá-lo a um número de dias após a publicação.</p>\r\n<h3 class=\"h6 mt-3\">Editar</h3>\r\n<p>A página de edição é como a página de uma nova mensagem. Se criou o tópico, pode também alterar o assunto, a descrição e as etiquetas. Introduza um <strong>[[POSTMESSAGE.EDITREASON]]</strong> para dizer aos leitores o que alterou.</p>\r\n<p>Se editar uma mensagem algum tempo depois de a publicar, a mensagem mostra quem a editou, quando e porquê. As versões anteriores são guardadas, consulte <a href=\"[[help:history]]\">Histórico da mensagem</a>. Os moderadores também podem editar as suas mensagens, a mensagem indica então que foi editada por um moderador.</p><h3 class=\"h6 mt-3\">Mensagens wiki</h3><p>Com <strong>[[POSTS.WIKI_MAKE]]</strong> no menu da sua mensagem (moderadores: de qualquer mensagem) qualquer membro que possa responder no fórum pode editar a mensagem, por exemplo uma lista de ligações ou um guia que os membros mantêm atualizado. A mensagem mostra o distintivo <strong>[[POSTS.WIKI]]</strong> e o nome do membro que a editou por último; todas as versões ficam guardadas no histórico da mensagem. O título e as etiquetas do tópico ficam com o autor do tópico e os moderadores.</p>\r\n<h3 class=\"h6 mt-3\">Eliminar</h3>\r\n<p>Introduza um <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> e clique em <strong>[[DELETEMESSAGE.DELETE]]</strong>. A mensagem não é apagada definitivamente: o seu lugar no tópico mostra que foi eliminada. Pode restaurá-la com <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> no mesmo menu, a não ser que tenha sido um moderador a eliminá-la.</p>\r\n<p>Só os moderadores podem eliminar tópicos inteiros, e só os administradores podem apagar mensagens definitivamente.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Tem a certeza de que quer denunciar esta mensagem?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "por {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Motivo"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Seguir este tópico"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Mensagem wiki: qualquer membro que possa responder neste fórum pode editá-la"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "A mensagem é agora uma mensagem wiki: qualquer membro que possa responder neste fórum pode editá-la."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Tornar mensagem wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Remover wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "A mensagem voltou a ser uma mensagem normal."
           }
         ]
       },

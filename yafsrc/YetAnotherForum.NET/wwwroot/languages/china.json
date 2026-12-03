@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>如果论坛允许，你可以编辑和删除自己的帖子。打开帖子的菜单（帖子右上角的三个点），然后选择<strong>[[BUTTON.BUTTON_EDIT]]</strong>或<strong>[[BUTTON.BUTTON_DELETE]]</strong>。在已锁定的主题中无法进行这些操作，管理员还可以将其限制在发帖后的若干天内。</p>\r\n<h3 class=\"h6 mt-3\">编辑</h3>\r\n<p>编辑页面与发表新帖子的页面类似。如果主题是你发起的，你还可以修改它的标题、描述和标签。请填写<strong>[[POSTMESSAGE.EDITREASON]]</strong>，告诉读者你修改了什么。</p>\r\n<p>如果你在发帖一段时间后编辑帖子，帖子会显示是谁、在什么时间以及为什么编辑了它。以前的版本会被保留，请参阅<a href=\"[[help:history]]\">帖子历史</a>。版主也可以编辑你的帖子，此时帖子会注明它是由版主编辑的。</p>\r\n<h3 class=\"h6 mt-3\">删除</h3>\r\n<p>填写<strong>[[DELETEMESSAGE.DELETE_REASON]]</strong>，然后点击<strong>[[DELETEMESSAGE.DELETE]]</strong>。帖子并不会被彻底清除：它在主题中的位置会显示该帖子已被删除。你可以通过同一菜单中的<strong>[[BUTTON.BUTTON_UNDELETE]]</strong>将其恢复，除非它是被版主删除的。</p>\r\n<p>只有版主可以删除整个主题，只有管理员可以永久清除帖子。</p>"
+            "#text": "<p>如果论坛允许，你可以编辑和删除自己的帖子。打开帖子的菜单（帖子右上角的三个点），然后选择<strong>[[BUTTON.BUTTON_EDIT]]</strong>或<strong>[[BUTTON.BUTTON_DELETE]]</strong>。在已锁定的主题中无法进行这些操作，管理员还可以将其限制在发帖后的若干天内。</p>\r\n<h3 class=\"h6 mt-3\">编辑</h3>\r\n<p>编辑页面与发表新帖子的页面类似。如果主题是你发起的，你还可以修改它的标题、描述和标签。请填写<strong>[[POSTMESSAGE.EDITREASON]]</strong>，告诉读者你修改了什么。</p>\r\n<p>如果你在发帖一段时间后编辑帖子，帖子会显示是谁、在什么时间以及为什么编辑了它。以前的版本会被保留，请参阅<a href=\"[[help:history]]\">帖子历史</a>。版主也可以编辑你的帖子，此时帖子会注明它是由版主编辑的。</p><h3 class=\"h6 mt-3\">Wiki 帖子</h3><p>在你的帖子菜单中使用 <strong>[[POSTS.WIKI_MAKE]]</strong>（版主：任何帖子），每个能在论坛中回复的会员都可以编辑该帖子，例如由会员共同更新的链接列表或指南。帖子会显示 <strong>[[POSTS.WIKI]]</strong> 徽章和最后编辑者的名字；所有版本都保存在消息历史中。主题的标题和标签仍由主题发起人和版主管理。</p>\r\n<h3 class=\"h6 mt-3\">删除</h3>\r\n<p>填写<strong>[[DELETEMESSAGE.DELETE_REASON]]</strong>，然后点击<strong>[[DELETEMESSAGE.DELETE]]</strong>。帖子并不会被彻底清除：它在主题中的位置会显示该帖子已被删除。你可以通过同一菜单中的<strong>[[BUTTON.BUTTON_UNDELETE]]</strong>将其恢复，除非它是被版主删除的。</p>\r\n<p>只有版主可以删除整个主题，只有管理员可以永久清除帖子。</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "确定要举报此帖子吗？"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "由 {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "原因"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "订阅此主题"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki 帖子：每个能在此论坛回复的会员都可以编辑它"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "该帖子现在是 Wiki 帖子：每个能在此论坛回复的会员都可以编辑它。"
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "设为 Wiki 帖子"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "取消 Wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "该帖子已恢复为普通帖子。"
           }
         ]
       },

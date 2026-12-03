@@ -63,6 +63,7 @@ public class Message : IEntity, IHaveID
 
         this.Edited = row.Edited;
         this.EditReason = row.EditReason;
+        this.EditedBy = row.EditedBy;
 
         try
         {

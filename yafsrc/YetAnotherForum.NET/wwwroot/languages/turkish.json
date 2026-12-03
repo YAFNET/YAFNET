@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Forum izin veriyorsa kendi mesajlarınızı düzenleyebilir ve silebilirsiniz. Mesajın menüsünü (sağ üstündeki üç nokta) açın ve <strong>[[BUTTON.BUTTON_EDIT]]</strong> veya <strong>[[BUTTON.BUTTON_DELETE]]</strong> seçin. Bu, kilitli konularda mümkün değildir ve yönetici bunu mesajın yazılmasından sonraki belirli bir gün sayısıyla sınırlayabilir.</p>\r\n<h3 class=\"h6 mt-3\">Düzenleme</h3>\r\n<p>Düzenleme sayfası yeni bir mesajın sayfası gibidir. Konuyu siz açtıysanız, konunun başlığını, açıklamasını ve etiketlerini de değiştirebilirsiniz. Okuyuculara neyi değiştirdiğinizi söylemek için bir <strong>[[POSTMESSAGE.EDITREASON]]</strong> girin.</p>\r\n<p>Bir mesajı yazdıktan bir süre sonra düzenlerseniz, mesaj kimin, ne zaman ve neden düzenlediğini gösterir. Önceki sürümler saklanır, bkz. <a href=\"[[help:history]]\">Mesaj Geçmişi</a>. Moderatörler de mesajlarınızı düzenleyebilir; bu durumda mesaj bir moderatör tarafından düzenlendiğini belirtir.</p>\r\n<h3 class=\"h6 mt-3\">Silme</h3>\r\n<p>Bir <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> girin ve <strong>[[DELETEMESSAGE.DELETE]]</strong> düğmesine tıklayın. Mesaj tamamen kaldırılmaz: konudaki yeri silindiğini gösterir. Bir moderatör silmediyse, aynı menüdeki <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> ile geri yükleyebilirsiniz.</p>\r\n<p>Yalnızca moderatörler konuların tamamını silebilir ve yalnızca yöneticiler mesajları kalıcı olarak kaldırabilir.</p>"
+            "#text": "<p>Forum izin veriyorsa kendi mesajlarınızı düzenleyebilir ve silebilirsiniz. Mesajın menüsünü (sağ üstündeki üç nokta) açın ve <strong>[[BUTTON.BUTTON_EDIT]]</strong> veya <strong>[[BUTTON.BUTTON_DELETE]]</strong> seçin. Bu, kilitli konularda mümkün değildir ve yönetici bunu mesajın yazılmasından sonraki belirli bir gün sayısıyla sınırlayabilir.</p>\r\n<h3 class=\"h6 mt-3\">Düzenleme</h3>\r\n<p>Düzenleme sayfası yeni bir mesajın sayfası gibidir. Konuyu siz açtıysanız, konunun başlığını, açıklamasını ve etiketlerini de değiştirebilirsiniz. Okuyuculara neyi değiştirdiğinizi söylemek için bir <strong>[[POSTMESSAGE.EDITREASON]]</strong> girin.</p>\r\n<p>Bir mesajı yazdıktan bir süre sonra düzenlerseniz, mesaj kimin, ne zaman ve neden düzenlediğini gösterir. Önceki sürümler saklanır, bkz. <a href=\"[[help:history]]\">Mesaj Geçmişi</a>. Moderatörler de mesajlarınızı düzenleyebilir; bu durumda mesaj bir moderatör tarafından düzenlendiğini belirtir.</p><h3 class=\"h6 mt-3\">Wiki iletileri</h3><p>İletinizin menüsündeki <strong>[[POSTS.WIKI_MAKE]]</strong> ile (moderatörler: her iletinin) forumda cevap yazabilen her üye iletiyi düzenleyebilir; örneğin üyelerin güncel tuttuğu bir bağlantı listesi veya rehber. İleti <strong>[[POSTS.WIKI]]</strong> rozetini ve onu en son düzenleyen üyenin adını gösterir; tüm sürümler ileti geçmişinde saklanır. Konunun başlığı ve etiketleri konuyu açan kişide ve moderatörlerde kalır.</p>\r\n<h3 class=\"h6 mt-3\">Silme</h3>\r\n<p>Bir <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> girin ve <strong>[[DELETEMESSAGE.DELETE]]</strong> düğmesine tıklayın. Mesaj tamamen kaldırılmaz: konudaki yeri silindiğini gösterir. Bir moderatör silmediyse, aynı menüdeki <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> ile geri yükleyebilirsiniz.</p>\r\n<p>Yalnızca moderatörler konuların tamamını silebilir ve yalnızca yöneticiler mesajları kalıcı olarak kaldırabilir.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Bu mesajı bildirmek istediğinizden emin misiniz?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "{0} tarafından"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Sebep"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Bu Konuyu İzle"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki iletisi: bu forumda cevap yazabilen her üye düzenleyebilir"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "İleti artık bir wiki iletisi: bu forumda cevap yazabilen her üye düzenleyebilir."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Wiki iletisi yap"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Wikiyi kaldır"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "İleti yeniden normal bir ileti."
           }
         ]
       },

@@ -37,6 +37,7 @@ using ServiceStack.OrmLite;
 using YAF.Core.Controllers;
 using YAF.Core.Controllers.Modals;
 using YAF.Core.Extensions;
+using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
@@ -421,6 +422,85 @@ public class ControllerActionTests
         Notification(await this.CreateController<PostsModalController>().MoveTopic(new MoveTopicModal { ForumListSelected = 9999 }))
             .Message.Should().Be("access denied");
         (await this.Topics.GetByIdAsync(this.topic)).ForumID.Should().Be(this.forum);
+    }
+
+    [Test]
+    [Description("The author makes the own post a wiki post and a normal post again, another member can't, a moderator can")]
+    public async Task ToggleWiki_Test()
+    {
+        bool IsWiki() => this.Messages.GetById(this.firstPost).MessageFlags.IsWiki;
+
+        // Bob is not the author
+        this.board.PageLoad.EditAccess = true;
+        await this.CreateController<PostsController>().ToggleWiki(this.firstPost);
+        IsWiki().Should().BeFalse();
+
+        this.board.LoginAs(this.alice);
+        this.board.SetPage(this.forum, this.topic);
+        this.board.PageLoad.EditAccess = true;
+
+        await this.CreateController<PostsController>().ToggleWiki(this.firstPost);
+        IsWiki().Should().BeTrue();
+
+        await this.CreateController<PostsController>().ToggleWiki(this.firstPost);
+        IsWiki().Should().BeFalse("a second click makes it a normal post again");
+
+        // a moderator, the other flags stay
+        this.board.LoginAs(this.bob);
+        this.board.SetPage(this.forum, this.topic);
+        this.board.PageLoad.ModeratorAccess = true;
+
+        var before = this.Messages.GetById(this.firstPost).Flags;
+
+        await this.CreateController<PostsController>().ToggleWiki(this.firstPost);
+
+        IsWiki().Should().BeTrue();
+        this.Messages.GetById(this.firstPost).Flags.Should().Be(before | 2048);
+    }
+
+    [Test]
+    [Description("The post must belong to the topic of the page (its access), a deleted post can't become a wiki post")]
+    public async Task ToggleWiki_Other_Topic_Or_Deleted_Test()
+    {
+        var otherTopic = this.db.AddTopic(this.forum, this.alice, "Other");
+        var otherPost = this.db.AddMessage(otherTopic, this.alice, "other");
+
+        this.board.LoginAs(this.alice);
+        this.board.SetPage(this.forum, this.topic);
+        this.board.PageLoad.EditAccess = true;
+
+        await this.CreateController<PostsController>().ToggleWiki(otherPost);
+        this.Messages.GetById(otherPost).MessageFlags.IsWiki.Should().BeFalse();
+
+        var deleted = new MessageFlags(this.Messages.GetById(this.firstPost).Flags) { IsDeleted = true };
+        await this.Messages.UpdateOnlyAsync(() => new Message { Flags = deleted.BitValue }, x => x.ID == this.firstPost);
+
+        await this.CreateController<PostsController>().ToggleWiki(this.firstPost);
+        this.Messages.GetById(this.firstPost).MessageFlags.IsWiki.Should().BeFalse();
+    }
+
+    [Test]
+    [Description("A wiki post can be edited by members with reply and edit access, not by guests, not in a locked topic")]
+    public void Wiki_Edit_Rules_Test()
+    {
+        var wiki = new MessageFlags { IsWiki = true };
+
+        this.board.PageLoad.EditAccess = true;
+
+        WikiPostHelper.CanEditAsWiki(this.board.Current, wiki, new TopicFlags(), new ForumFlags()).Should().BeTrue();
+        WikiPostHelper.CanEditAsWiki(this.board.Current, new MessageFlags(), new TopicFlags(), new ForumFlags())
+            .Should().BeFalse("not a wiki post");
+        WikiPostHelper.CanEditAsWiki(this.board.Current, wiki, new TopicFlags { IsLocked = true }, new ForumFlags())
+            .Should().BeFalse("a locked topic");
+        WikiPostHelper.CanEditAsWiki(this.board.Current, new MessageFlags { IsWiki = true, IsDeleted = true }, new TopicFlags(), new ForumFlags())
+            .Should().BeFalse("a deleted post");
+
+        this.board.PageLoad.ReplyAccess = false;
+        WikiPostHelper.CanEditAsWiki(this.board.Current, wiki, new TopicFlags(), new ForumFlags()).Should().BeFalse("no reply access");
+
+        this.board.PageLoad.ReplyAccess = true;
+        this.board.User.IsGuest = true;
+        WikiPostHelper.CanEditAsWiki(this.board.Current, wiki, new TopicFlags(), new ForumFlags()).Should().BeFalse("a guest");
     }
 
     [Test]

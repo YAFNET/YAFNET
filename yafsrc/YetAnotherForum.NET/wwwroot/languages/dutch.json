@@ -12347,7 +12347,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Je kunt je eigen berichten bewerken en verwijderen als het forum het toestaat. Open het menu van het bericht (de drie puntjes rechtsboven) en kies <strong>[[BUTTON.BUTTON_EDIT]]</strong> of <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Dit kan niet in gesloten topics, en de beheerder kan het beperken tot een aantal dagen na het plaatsen.</p>\r\n<h3 class=\"h6 mt-3\">Bewerken</h3>\r\n<p>De bewerkpagina is zoals de pagina van een nieuw bericht. Als je het topic hebt gestart, kun je ook het onderwerp, de beschrijving en de tags wijzigen. Voer een <strong>[[POSTMESSAGE.EDITREASON]]</strong> in om de lezers te vertellen wat je hebt gewijzigd.</p>\r\n<p>Als je een bericht enige tijd na het plaatsen bewerkt, toont het bericht wie het heeft bewerkt, wanneer en waarom. De eerdere versies worden bewaard, zie <a href=\"[[help:history]]\">Berichtgeschiedenis</a>. Moderators kunnen je berichten ook bewerken, het bericht vermeldt dan dat het door een moderator is bewerkt.</p>\r\n<h3 class=\"h6 mt-3\">Verwijderen</h3>\r\n<p>Voer een <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> in en klik op <strong>[[DELETEMESSAGE.DELETE]]</strong>. Het bericht wordt niet gewist: op zijn plaats in het topic staat dat het is verwijderd. Je kunt het herstellen met <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> in hetzelfde menu, tenzij een moderator het heeft verwijderd.</p>\r\n<p>Alleen moderators kunnen hele topics verwijderen, en alleen beheerders kunnen berichten definitief wissen.</p>"
+            "#text": "<p>Je kunt je eigen berichten bewerken en verwijderen als het forum het toestaat. Open het menu van het bericht (de drie puntjes rechtsboven) en kies <strong>[[BUTTON.BUTTON_EDIT]]</strong> of <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Dit kan niet in gesloten topics, en de beheerder kan het beperken tot een aantal dagen na het plaatsen.</p>\r\n<h3 class=\"h6 mt-3\">Bewerken</h3>\r\n<p>De bewerkpagina is zoals de pagina van een nieuw bericht. Als je het topic hebt gestart, kun je ook het onderwerp, de beschrijving en de tags wijzigen. Voer een <strong>[[POSTMESSAGE.EDITREASON]]</strong> in om de lezers te vertellen wat je hebt gewijzigd.</p>\r\n<p>Als je een bericht enige tijd na het plaatsen bewerkt, toont het bericht wie het heeft bewerkt, wanneer en waarom. De eerdere versies worden bewaard, zie <a href=\"[[help:history]]\">Berichtgeschiedenis</a>. Moderators kunnen je berichten ook bewerken, het bericht vermeldt dan dat het door een moderator is bewerkt.</p><h3 class=\"h6 mt-3\">Wiki-berichten</h3><p>Met <strong>[[POSTS.WIKI_MAKE]]</strong> in het menu van je bericht (moderators: van elk bericht) kan elk lid dat in het forum kan reageren het bericht bewerken, bijvoorbeeld een lijst met links of een handleiding die de leden actueel houden. Het bericht toont de badge <strong>[[POSTS.WIKI]]</strong> en de naam van het lid dat het als laatste bewerkte; alle versies blijven bewaard in de berichtgeschiedenis. Het onderwerp en de tags van het topic blijven bij de starter van het topic en de moderators.</p>\r\n<h3 class=\"h6 mt-3\">Verwijderen</h3>\r\n<p>Voer een <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> in en klik op <strong>[[DELETEMESSAGE.DELETE]]</strong>. Het bericht wordt niet gewist: op zijn plaats in het topic staat dat het is verwijderd. Je kunt het herstellen met <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> in hetzelfde menu, tenzij een moderator het heeft verwijderd.</p>\r\n<p>Alleen moderators kunnen hele topics verwijderen, en alleen beheerders kunnen berichten definitief wissen.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -14304,6 +14304,10 @@
             "#text": "Weet je zeker dat je dit bericht wilt melden?"
           },
           {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "door {0}"
+          },
+          {
             "@tag": "EDIT_REASON",
             "#text": "Reden"
           },
@@ -14650,6 +14654,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Topic volgen"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki-bericht: elk lid dat in dit forum kan reageren, kan het bewerken"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Het bericht is nu een wiki-bericht: elk lid dat in dit forum kan reageren, kan het bewerken."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Wiki-bericht maken"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Wiki verwijderen"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Het bericht is weer een normaal bericht."
           }
         ]
       },

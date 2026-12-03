@@ -12347,7 +12347,7 @@
                 },
                 {
                     "@tag": "EDITDELETECONTENT",
-                    "#text": "<p>You can edit and delete your own posts if the forum allows it. Open the menu of the post (the three dots at its top right) and choose <strong>[[BUTTON.BUTTON_EDIT]]</strong> or <strong>[[BUTTON.BUTTON_DELETE]]</strong>. This is not possible in locked topics, and the administrator can limit it to a number of days after posting.</p>\r\n<h3 class=\"h6 mt-3\">Editing</h3>\r\n<p>The edit page is like the page of a new post. If you started the topic, you can also change its subject, description and tags. Enter a <strong>[[POSTMESSAGE.EDITREASON]]</strong> to tell the readers what you changed.</p>\r\n<p>If you edit a post some time after you posted it, the post shows who edited it, when and why. The earlier versions are kept, see <a href=\"[[help:history]]\">Message History</a>. Moderators can edit your posts too, the post then says it was edited by a moderator.</p>\r\n<h3 class=\"h6 mt-3\">Deleting</h3>\r\n<p>Enter a <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> and click <strong>[[DELETEMESSAGE.DELETE]]</strong>. The post is not erased: its place in the topic shows that it was deleted. You can restore it with <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> in the same menu, unless a moderator deleted it.</p>\r\n<p>Only moderators can delete whole topics, and only administrators can erase posts permanently.</p>"
+                    "#text": "<p>You can edit and delete your own posts if the forum allows it. Open the menu of the post (the three dots at its top right) and choose <strong>[[BUTTON.BUTTON_EDIT]]</strong> or <strong>[[BUTTON.BUTTON_DELETE]]</strong>. This is not possible in locked topics, and the administrator can limit it to a number of days after posting.</p>\r\n<h3 class=\"h6 mt-3\">Editing</h3>\r\n<p>The edit page is like the page of a new post. If you started the topic, you can also change its subject, description and tags. Enter a <strong>[[POSTMESSAGE.EDITREASON]]</strong> to tell the readers what you changed.</p>\r\n<p>If you edit a post some time after you posted it, the post shows who edited it, when and why. The earlier versions are kept, see <a href=\"[[help:history]]\">Message History</a>. Moderators can edit your posts too, the post then says it was edited by a moderator.</p><h3 class=\"h6 mt-3\">Wiki posts</h3><p>With <strong>[[POSTS.WIKI_MAKE]]</strong> in the menu of your post (moderators: of any post) every member who can reply in the forum can edit the post, e.g. a list of links or a guide that the members keep up to date. The post shows the badge <strong>[[POSTS.WIKI]]</strong> and the name of the member who edited it last; all versions are kept in the message history. The subject and the tags of the topic stay with the topic starter and the moderators.</p>\r\n<h3 class=\"h6 mt-3\">Deleting</h3>\r\n<p>Enter a <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> and click <strong>[[DELETEMESSAGE.DELETE]]</strong>. The post is not erased: its place in the topic shows that it was deleted. You can restore it with <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> in the same menu, unless a moderator deleted it.</p>\r\n<p>Only moderators can delete whole topics, and only administrators can erase posts permanently.</p>"
                 },
                 {
                     "@tag": "EDITDELETETITLE",
@@ -14369,6 +14369,10 @@
                     "#text": "Are you sure you want to report this post?"
                 },
                 {
+                    "@tag": "EDITED_BY_NAME",
+                    "#text": "by {0}"
+                },
+                {
                     "@tag": "EDIT_REASON",
                     "#text": "Reason"
                 },
@@ -14715,6 +14719,30 @@
                 {
                     "@tag": "WATCHTOPIC",
                     "#text": "Watch this topic"
+                },
+                {
+                    "@tag": "WIKI",
+                    "#text": "Wiki"
+                },
+                {
+                    "@tag": "WIKI_HELP",
+                    "#text": "Wiki post: every member who can reply in this forum can edit it"
+                },
+                {
+                    "@tag": "WIKI_MADE",
+                    "#text": "The post is a wiki post now: every member who can reply in this forum can edit it."
+                },
+                {
+                    "@tag": "WIKI_MAKE",
+                    "#text": "Make Wiki Post"
+                },
+                {
+                    "@tag": "WIKI_REMOVE",
+                    "#text": "Remove Wiki"
+                },
+                {
+                    "@tag": "WIKI_REMOVED",
+                    "#text": "The post is a normal post again."
                 }
             ]
         },
