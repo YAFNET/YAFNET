@@ -995,6 +995,10 @@
             "#text": "Katselee viestin muokkaushistoriaa"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Hallitsee valmisvastauksia"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Moderoi foorumin käyttäjää"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "syyskuu"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Valmisvastaukset"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vastauksia, joita valvojat käyttävät usein. Vastaussivulla painike \"Valmisvastaukset\" lisää ne viestiin."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Otsikko"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Teksti"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Vastauksen teksti (BB-koodi)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Lisää valmisvastaus"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Tallenna"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Poista"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Valmisvastaus tallennettu."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Valmisvastaus poistettu."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Poistetaanko valmisvastaus {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Valmisvastaus tarvitsee otsikon ja tekstin."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Foorumilla voi olla enintään {0} valmisvastausta."
           }
         ]
       },

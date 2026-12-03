@@ -995,6 +995,10 @@
             "#text": "Prezerá históriu úprav príspevku"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Spravuje pripravené odpovede"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Moderuje používateľa fóra"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "September"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Pripravené odpovede"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Odpovede, ktoré moderátori často používajú. Na stránke odpovede ich tlačidlo \"Pripravené odpovede\" vloží do správy."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Názov"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Text"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Text odpovede (BB kód)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Pridať pripravenú odpoveď"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Uložiť"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Odstrániť"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Pripravená odpoveď uložená."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Pripravená odpoveď odstránená."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Odstrániť pripravenú odpoveď {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Pripravená odpoveď potrebuje názov a text."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Fórum môže mať najviac {0} pripravených odpovedí."
           }
         ]
       },

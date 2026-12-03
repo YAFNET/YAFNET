@@ -995,6 +995,10 @@
             "#text": "Vê o histórico de uma mensagem"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Gere as respostas prontas"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Modera um utilizador do fórum"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "Setembro"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Respostas prontas"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Respostas que os moderadores usam com frequência. Na página de resposta, o botão \"Respostas prontas\" insere-as na mensagem."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Título"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Texto"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "O texto da resposta (BB code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Adicionar resposta pronta"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Guardar"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Eliminar"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Resposta pronta guardada."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Resposta pronta eliminada."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Eliminar a resposta pronta {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Uma resposta pronta precisa de um título e de um texto."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Um fórum pode ter no máximo {0} respostas prontas."
           }
         ]
       },

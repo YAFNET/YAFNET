@@ -13,7 +13,13 @@
         <h2 class="h4 mb-0">
             @Html.Icon("gavel")@Html.LocalizedText("MODERATE_DEFAULT", "TITLE")
         </h2>
-        <div class="d-flex flex-wrap gap-2 moderate-totals">
+        <div class="d-flex flex-wrap align-items-center gap-2 moderate-totals">
+            <a asp-page="@ForumPages.Moderate_CannedReplies.GetPageName()"
+               button-style="OutlineSecondary"
+               button-size="Small"
+               Icon="reply-all"
+               text-localized-page="CANNED_REPLIES"
+               text-localized-tag="TITLE"></a>
             <span class="badge @(unapproved > 0 ? "bg-warning-subtle text-warning-emphasis border border-warning-subtle" : "bg-body-tertiary text-body-secondary border")"
                   id="UnapprovedTotal">
                 @Html.Icon("hourglass-half")@Html.LocalizedText("MODERATE_DEFAULT", "UNAPPROVED"): @unapproved

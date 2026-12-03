@@ -995,6 +995,10 @@
             "#text": "Bekijkt een bewerkingsgeschiedenis"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Beheert de standaardantwoorden"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Modereert een forumgebruiker"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "september"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Standaardantwoorden"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Antwoorden die de moderators vaak gebruiken. Op de antwoordpagina voegt de knop \"Standaardantwoorden\" ze in het bericht in."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Titel"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Tekst"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "De tekst van het antwoord (BB-code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Standaardantwoord toevoegen"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Opslaan"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Verwijderen"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Standaardantwoord opgeslagen."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Standaardantwoord verwijderd."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Het standaardantwoord {0} verwijderen?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Een standaardantwoord heeft een titel en een tekst nodig."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Een forum kan maximaal {0} standaardantwoorden hebben."
           }
         ]
       },

@@ -995,6 +995,10 @@
             "#text": "Consulte l'historique d'un message"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Gère les réponses types"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Modère un utilisateur du forum"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "Septembre"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Réponses types"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Des réponses que les modérateurs utilisent souvent. Sur la page de réponse, le bouton \"Réponses types\" les insère dans le message."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Titre"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Texte"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Le texte de la réponse (BB code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Ajouter une réponse type"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Enregistrer"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Supprimer"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Réponse type enregistrée."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Réponse type supprimée."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Supprimer la réponse type {0} ?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Une réponse type a besoin d'un titre et d'un texte."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Un forum peut avoir au plus {0} réponses types."
           }
         ]
       },

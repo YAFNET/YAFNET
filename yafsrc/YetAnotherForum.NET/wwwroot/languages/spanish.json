@@ -995,6 +995,10 @@
             "#text": "Ver historial de mensajes"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Gestiona las respuestas predefinidas"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Moderar un usuario del foro"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "Septiembre"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Respuestas predefinidas"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Respuestas que los moderadores usan a menudo. En la página de respuesta, el botón \"Respuestas predefinidas\" las inserta en el mensaje."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Título"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Texto"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "El texto de la respuesta (BB code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Añadir respuesta predefinida"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Guardar"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Eliminar"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Respuesta predefinida guardada."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Respuesta predefinida eliminada."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "¿Eliminar la respuesta predefinida {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Una respuesta predefinida necesita un título y un texto."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Un foro puede tener como máximo {0} respuestas predefinidas."
           }
         ]
       },

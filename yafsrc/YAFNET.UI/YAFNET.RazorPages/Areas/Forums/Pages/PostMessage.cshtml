@@ -64,7 +64,10 @@
                 </div>
             }
             <div>
-                <label asp-for="Input.Editor" class="form-label" localized-tag="MESSAGE"></label>
+                <div class="d-flex flex-wrap align-items-end justify-content-between gap-2">
+                    <label asp-for="Input.Editor" class="form-label" localized-tag="MESSAGE"></label>
+                    @await Html.PartialAsync("_CannedReplies", "Input_Editor")
+                </div>
                 <textarea asp-for="Input.Editor"
                           class="form-control"
                           rows="15"

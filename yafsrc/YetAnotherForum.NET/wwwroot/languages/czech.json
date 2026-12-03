@@ -995,6 +995,10 @@
             "#text": "Zobrazuje historii úprav příspěvku"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Spravuje připravené odpovědi"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Moderuje uživatele fóra"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "září"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Připravené odpovědi"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Odpovědi, které moderátoři často používají. Na stránce odpovědi je tlačítko \"Připravené odpovědi\" vloží do zprávy."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Název"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Text"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Text odpovědi (BB kód)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Přidat připravenou odpověď"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Uložit"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Smazat"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Připravená odpověď uložena."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Připravená odpověď smazána."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Smazat připravenou odpověď {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Připravená odpověď potřebuje název a text."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Fórum může mít nejvýše {0} připravených odpovědí."
           }
         ]
       },

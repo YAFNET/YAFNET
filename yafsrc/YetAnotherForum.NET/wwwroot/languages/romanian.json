@@ -995,6 +995,10 @@
             "#text": "Vizualizează istoricul unei postări"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Gestionează răspunsurile predefinite"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Moderează un utilizator al forumului"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "septembrie"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Răspunsuri predefinite"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Răspunsuri pe care moderatorii le folosesc des. Pe pagina de răspuns, butonul \"Răspunsuri predefinite\" le inserează în mesaj."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Titlu"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Text"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Textul răspunsului (BB code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Adaugă răspuns predefinit"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Salvează"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Șterge"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Răspunsul predefinit a fost salvat."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Răspunsul predefinit a fost șters."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ștergeți răspunsul predefinit {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Un răspuns predefinit are nevoie de un titlu și de un text."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Un forum poate avea cel mult {0} răspunsuri predefinite."
           }
         ]
       },

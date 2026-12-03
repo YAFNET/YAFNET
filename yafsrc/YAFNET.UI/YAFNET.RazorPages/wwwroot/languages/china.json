@@ -995,6 +995,10 @@
             "#text": "查看帖子编辑历史"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "管理预设回复"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "管理论坛用户"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "九月"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "预设回复"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "版主常用的回复。在回复页面上，\"预设回复\"按钮会将其插入到消息中。"
+          },
+          {
+            "@tag": "NAME",
+            "#text": "标题"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "文本"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "回复的文本（BB 代码）"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "添加预设回复"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "保存"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "删除"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "预设回复已保存。"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "预设回复已删除。"
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "删除预设回复 {0}？"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "预设回复需要标题和文本。"
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "一个论坛最多可以有 {0} 条预设回复。"
           }
         ]
       },

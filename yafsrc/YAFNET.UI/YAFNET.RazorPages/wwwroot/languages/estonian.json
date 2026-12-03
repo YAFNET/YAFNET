@@ -995,6 +995,10 @@
             "#text": "Avab postituse ajaloo"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Haldab valmisvastuseid"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Modereerib foorumikasutajat"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "september"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Valmisvastused"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vastused, mida moderaatorid sageli kasutavad. Vastamise lehel lisab nupp \"Valmisvastused\" need sõnumisse."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Pealkiri"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Tekst"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Vastuse tekst (BB-kood)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Lisa valmisvastus"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Salvesta"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Kustuta"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Valmisvastus salvestatud."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Valmisvastus kustutatud."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Kas kustutada valmisvastus {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Valmisvastusel peab olema pealkiri ja tekst."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Foorumil saab olla kõige rohkem {0} valmisvastust."
           }
         ]
       },

@@ -995,6 +995,10 @@
             "#text": "Mesaj geçmişini görüntüle"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Hazır yanıtları yönetiyor"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Forum kullanıcısını yönet"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "Eylül"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Hazır yanıtlar"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Moderatörlerin sık kullandığı yanıtlar. Yanıt sayfasında \"Hazır yanıtlar\" düğmesi bunları iletiye ekler."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Başlık"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Metin"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Yanıtın metni (BB kodu)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Hazır yanıt ekle"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Kaydet"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Sil"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Hazır yanıt kaydedildi."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Hazır yanıt silindi."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "{0} hazır yanıtı silinsin mi?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Hazır yanıtın bir başlığı ve metni olmalıdır."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Bir forumda en fazla {0} hazır yanıt olabilir."
           }
         ]
       },

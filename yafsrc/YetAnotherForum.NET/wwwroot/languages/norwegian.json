@@ -995,6 +995,10 @@
             "#text": "Viser redigeringshistorikken for et innlegg"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Administrerer standardsvarene"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Modererer en forumbruker"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "september"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Standardsvar"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Svar som moderatorene ofte bruker. På svarsiden setter knappen \"Standardsvar\" dem inn i meldingen."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Tittel"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Tekst"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Teksten i svaret (BB-kode)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Legg til standardsvar"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Lagre"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Slett"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Standardsvar lagret."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Standardsvar slettet."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Slette standardsvaret {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Et standardsvar trenger en tittel og en tekst."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Et forum kan ha høyst {0} standardsvar."
           }
         ]
       },

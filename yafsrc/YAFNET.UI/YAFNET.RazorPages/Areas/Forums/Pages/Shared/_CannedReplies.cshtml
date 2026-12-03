@@ -1,0 +1,32 @@
+@using YAF.Core.Context
+@using YAF.Core.Helpers
+@using YAF.Types.Interfaces
+@using YAF.Web.HtmlHelpers
+@model string
+@inject BoardContext Current
+
+@* the canned replies of the moderators: a click inserts the text into the editor (the model is the id of its text field) *@
+@if (CannedReplyHelper.CanUse(Current))
+{
+    var replies = await CannedReplyHelper.ListAsync(Current.PageBoardID);
+
+    if (replies.Count > 0)
+    {
+        <div class="dropdown canned-replies mb-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                @Html.Icon("reply-all")@Html.LocalizedText("CANNED_REPLIES", "TITLE")
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+                @foreach (var reply in replies)
+                {
+                    <li>
+                        <button type="button" class="dropdown-item text-truncate"
+                                data-canned-reply="@reply.Text"
+                                data-canned-target="@Model">@reply.Title</button>
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+}

@@ -995,6 +995,10 @@
             "#text": "Betrachtet einen Bearbeitungsverlauf"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Verwaltet die Textbausteine"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Moderiert einen Forenbenutzer"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "September"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Textbausteine"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Antworten, die die Moderatoren oft verwenden. Auf der Antwortseite fügt sie der Button \"Textbausteine\" in die Nachricht ein."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Titel"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Text"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Der Text der Antwort (BB-Code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Textbaustein hinzufügen"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Speichern"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Löschen"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Textbaustein gespeichert."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Textbaustein gelöscht."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Den Textbaustein {0} löschen?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Ein Textbaustein braucht einen Titel und einen Text."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Ein Forum kann höchstens {0} Textbausteine haben."
           }
         ]
       },

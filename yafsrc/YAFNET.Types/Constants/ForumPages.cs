@@ -185,6 +185,11 @@ public enum ForumPages
     Moderate_UnapprovedPosts,
 
     /// <summary>
+    /// The canned replies of the moderators.
+    /// </summary>
+    Moderate_CannedReplies,
+
+    /// <summary>
     /// The Email page.
     /// </summary>
     Email,

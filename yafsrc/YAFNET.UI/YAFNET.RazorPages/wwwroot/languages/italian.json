@@ -995,6 +995,10 @@
             "#text": "Visualizza la cronologia dei messaggi"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Gestisce le risposte predefinite"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Modera un utente del forum"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "Settembre"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Risposte predefinite"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Risposte che i moderatori usano spesso. Nella pagina di risposta il pulsante \"Risposte predefinite\" le inserisce nel messaggio."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Titolo"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Testo"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Il testo della risposta (BB code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Aggiungi risposta predefinita"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Salva"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Elimina"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Risposta predefinita salvata."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Risposta predefinita eliminata."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Eliminare la risposta predefinita {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Una risposta predefinita richiede un titolo e un testo."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Un forum può avere al massimo {0} risposte predefinite."
           }
         ]
       },

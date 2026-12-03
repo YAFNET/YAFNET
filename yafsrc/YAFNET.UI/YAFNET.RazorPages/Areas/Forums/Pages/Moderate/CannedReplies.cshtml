@@ -1,0 +1,90 @@
+@page "{handler?}"
+@using YAF.Core.Helpers
+@using YAF.Types.Extensions
+@using YAF.Web.HtmlHelpers
+@model YAF.Pages.Moderate.CannedRepliesModel
+
+<div class="canned-replies-page">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h4 mb-0">
+            @Html.Icon("reply-all")@Html.LocalizedText("CANNED_REPLIES", "TITLE")
+            <span class="badge text-bg-secondary align-middle ms-1">@Model.Replies.Count</span>
+        </h2>
+        <a asp-page="@ForumPages.Moderate_Moderate.GetPageName()"
+           button-style="OutlineSecondary"
+           button-size="Small"
+           Icon="gavel"
+           text-localized-page="MODERATE_DEFAULT"
+           text-localized-tag="TITLE"></a>
+    </div>
+
+    <p class="text-body-secondary">@Html.LocalizedText("CANNED_REPLIES", "INFO")</p>
+
+    @foreach (var reply in Model.Replies)
+    {
+        <form method="post" class="card mb-3 canned-reply" data-canned-reply-id="@reply.ID">
+            <div class="card-body">
+                <div class="mb-2">
+                    <label class="form-label" for="Title_@reply.ID">@Html.LocalizedText("CANNED_REPLIES", "NAME")</label>
+                    <input class="form-control" id="Title_@reply.ID" name="Title" value="@reply.Title" maxlength="100" required />
+                </div>
+                <div>
+                    <label class="form-label" for="Text_@reply.ID">@Html.LocalizedText("CANNED_REPLIES", "TEXT")</label>
+                    <textarea class="form-control" id="Text_@reply.ID" name="Text" rows="4" maxlength="4000" required>@reply.Text</textarea>
+                </div>
+            </div>
+            <div class="card-footer d-flex flex-wrap justify-content-end gap-2">
+                <button type="submit"
+                        button-style="None"
+                        class="btn btn-sm btn-outline-danger"
+                        asp-page-handler="Delete"
+                        asp-route-id="@reply.ID"
+                        formnovalidate
+                        bs-toggle="confirm"
+                        data-title="@Model.GetTextFormatted("CONFIRM_DELETE", Model.HtmlEncode(reply.Title))"
+                        data-yes="@Html.LocalizedText("YES")"
+                        data-no="@Html.LocalizedText("NO")"
+                        icon="trash"
+                        text-localized-page="CANNED_REPLIES"
+                        text-localized-tag="DELETE"></button>
+                <button type="submit"
+                        button-style="Primary"
+                        button-size="Small"
+                        asp-page-handler="Save"
+                        asp-route-id="@reply.ID"
+                        icon="floppy-disk"
+                        text-localized-page="CANNED_REPLIES"
+                        text-localized-tag="SAVE"></button>
+            </div>
+        </form>
+    }
+
+    @if (Model.Replies.Count < CannedReplyHelper.MaxCount)
+    {
+        <form method="post" class="card mb-3" id="NewCannedReply">
+            <div class="card-header">
+                @Html.Icon("plus")@Html.LocalizedText("CANNED_REPLIES", "ADD")
+            </div>
+            <div class="card-body">
+                <div class="mb-2">
+                    <label class="form-label" for="Title_New">@Html.LocalizedText("CANNED_REPLIES", "NAME")</label>
+                    <input class="form-control" id="Title_New" name="Title" maxlength="100" required />
+                </div>
+                <div>
+                    <label class="form-label" for="Text_New">@Html.LocalizedText("CANNED_REPLIES", "TEXT")</label>
+                    <textarea class="form-control" id="Text_New" name="Text" rows="4" maxlength="4000" required
+                              placeholder="@Model.GetText("CANNED_REPLIES", "TEXT_PLACEHOLDER")"></textarea>
+                </div>
+            </div>
+            <div class="card-footer d-flex justify-content-end">
+                <button type="submit"
+                        button-style="Primary"
+                        button-size="Small"
+                        asp-page-handler="Save"
+                        icon="plus"
+                        text-localized-page="CANNED_REPLIES"
+                        text-localized-tag="ADD"></button>
+            </div>
+        </form>
+    }
+</div>

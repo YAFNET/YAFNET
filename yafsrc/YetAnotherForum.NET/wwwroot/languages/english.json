@@ -995,6 +995,10 @@
                     "#text": "Views a message history"
                 },
                 {
+                    "@tag": "MODERATE_CANNEDREPLIES",
+                    "#text": "Manages the canned replies"
+                },
+                {
                     "@tag": "MOD_FORUMUSER",
                     "#text": "Moderates a forum user"
                 },
@@ -9310,6 +9314,63 @@
                 {
                     "@tag": "WENT",
                     "#text": "{0} went:"
+                }
+            ]
+        },
+        {
+            "@name": "CANNED_REPLIES",
+            "Resource": [
+                {
+                    "@tag": "TITLE",
+                    "#text": "Canned Replies"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "Answers the moderators use often. On the reply page the button \"Canned Replies\" inserts them into the message."
+                },
+                {
+                    "@tag": "NAME",
+                    "#text": "Title"
+                },
+                {
+                    "@tag": "TEXT",
+                    "#text": "Text"
+                },
+                {
+                    "@tag": "TEXT_PLACEHOLDER",
+                    "#text": "The text of the reply (BB code)"
+                },
+                {
+                    "@tag": "ADD",
+                    "#text": "Add canned reply"
+                },
+                {
+                    "@tag": "SAVE",
+                    "#text": "Save"
+                },
+                {
+                    "@tag": "DELETE",
+                    "#text": "Delete"
+                },
+                {
+                    "@tag": "SAVED",
+                    "#text": "Canned reply saved."
+                },
+                {
+                    "@tag": "DELETED",
+                    "#text": "Canned reply deleted."
+                },
+                {
+                    "@tag": "CONFIRM_DELETE",
+                    "#text": "Delete the canned reply {0}?"
+                },
+                {
+                    "@tag": "MISSING",
+                    "#text": "A canned reply needs a title and a text."
+                },
+                {
+                    "@tag": "TOO_MANY",
+                    "#text": "A forum can have {0} canned replies at most."
                 }
             ]
         },

@@ -995,6 +995,10 @@
             "#text": "Przegląda historię wiadomości"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Zarządza gotowymi odpowiedziami"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Moderuje użytkownika forum"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "Wrzesień"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Gotowe odpowiedzi"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Odpowiedzi, których moderatorzy często używają. Na stronie odpowiedzi przycisk \"Gotowe odpowiedzi\" wstawia je do wiadomości."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Tytuł"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Tekst"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Tekst odpowiedzi (BB code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Dodaj gotową odpowiedź"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Zapisz"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Usuń"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Gotowa odpowiedź zapisana."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Gotowa odpowiedź usunięta."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Usunąć gotową odpowiedź {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Gotowa odpowiedź wymaga tytułu i tekstu."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Forum może mieć najwyżej {0} gotowych odpowiedzi."
           }
         ]
       },

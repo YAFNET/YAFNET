@@ -995,6 +995,10 @@
             "#text": "Visar redigeringshistoriken för ett inlägg"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Hanterar standardsvaren"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Modererar en forumanvändare"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "september"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Standardsvar"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Svar som moderatorerna ofta använder. På svarssidan infogar knappen \"Standardsvar\" dem i meddelandet."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Titel"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Text"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Svarets text (BB-kod)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Lägg till standardsvar"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Spara"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Ta bort"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Standardsvar sparat."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Standardsvar borttaget."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ta bort standardsvaret {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Ett standardsvar behöver en titel och en text."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Ett forum kan ha högst {0} standardsvar."
           }
         ]
       },

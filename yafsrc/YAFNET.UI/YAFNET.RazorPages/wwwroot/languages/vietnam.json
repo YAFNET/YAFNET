@@ -995,6 +995,10 @@
             "#text": "Xem lịch sử chỉnh sửa bài viết"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Quản lý các trả lời mẫu"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Kiểm duyệt một người dùng diễn đàn"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "Tháng Chín"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Trả lời mẫu"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Các câu trả lời mà điều hành viên thường dùng. Trên trang trả lời, nút \"Trả lời mẫu\" chèn chúng vào tin nhắn."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Tiêu đề"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Nội dung"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Nội dung câu trả lời (BB code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Thêm trả lời mẫu"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Lưu"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Xóa"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Đã lưu trả lời mẫu."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Đã xóa trả lời mẫu."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Xóa trả lời mẫu {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Trả lời mẫu cần có tiêu đề và nội dung."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Một diễn đàn có thể có tối đa {0} trả lời mẫu."
           }
         ]
       },

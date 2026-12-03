@@ -995,6 +995,10 @@
             "#text": "Peržiūri pranešimo istoriją"
           },
           {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Tvarko paruoštus atsakymus"
+          },
+          {
             "@tag": "MOD_FORUMUSER",
             "#text": "Moderuoja forumo naudotoją"
           },
@@ -9363,6 +9367,63 @@
           {
             "@tag": "9",
             "#text": "Rugsėjis"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Paruošti atsakymai"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Atsakymai, kuriuos moderatoriai dažnai naudoja. Atsakymo puslapyje mygtukas \"Paruošti atsakymai\" įterpia juos į pranešimą."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Pavadinimas"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Tekstas"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Atsakymo tekstas (BB kodas)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Pridėti paruoštą atsakymą"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Išsaugoti"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Ištrinti"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Paruoštas atsakymas išsaugotas."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Paruoštas atsakymas ištrintas."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ištrinti paruoštą atsakymą {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Paruoštam atsakymui reikia pavadinimo ir teksto."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Forumas gali turėti daugiausia {0} paruoštų atsakymų."
           }
         ]
       },
