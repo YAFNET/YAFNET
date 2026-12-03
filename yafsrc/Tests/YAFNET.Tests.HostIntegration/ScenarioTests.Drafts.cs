@@ -121,6 +121,7 @@ public partial class ScenarioTests
 
         OkPage(response, body);
         body.Should().NotContain("My unfinished reply");
+        body.Should().Contain("id=\"NoDrafts\"").And.Contain("No drafts").And.Contain("You have no drafts");
     }
 
     [Test]

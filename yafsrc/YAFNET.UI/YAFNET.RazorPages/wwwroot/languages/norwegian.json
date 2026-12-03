@@ -8921,6 +8921,10 @@
             "#text": "Bokmerket"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ingen bokmerker ennå"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Du har ingen bokmerker. Klikk på bokmerkeikonet ved siden av nummeret til et innlegg for å lagre det her."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Tilbake til siden for nytt emne (som forumets utkast): endre emnet og velg tidspunktet på nytt"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ingen utkast"
           },
           {
             "@tag": "NEW_TOPIC_IN",

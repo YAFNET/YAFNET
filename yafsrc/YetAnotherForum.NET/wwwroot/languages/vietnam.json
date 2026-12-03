@@ -8921,6 +8921,10 @@
             "#text": "Đã đánh dấu"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Chưa có dấu trang"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Bạn chưa có dấu trang nào. Nhấp vào biểu tượng dấu trang bên cạnh số của bài viết để lưu bài viết vào đây."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Quay lại trang chủ đề mới (làm bản nháp của diễn đàn): sửa chủ đề và chọn lại thời điểm"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Không có bản nháp"
           },
           {
             "@tag": "NEW_TOPIC_IN",

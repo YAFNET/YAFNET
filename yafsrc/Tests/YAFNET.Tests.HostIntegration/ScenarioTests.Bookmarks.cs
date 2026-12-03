@@ -83,7 +83,7 @@ public partial class ScenarioTests
         (response, body) = await HtmlForms.SubmitAsync(browser, "/MyBookmarks", "Delete");
 
         OkPage(response, body);
-        body.Should().Contain("You have no bookmarks");
+        body.Should().Contain("id=\"NoBookmarks\"").And.Contain("No bookmarks yet").And.Contain("You have no bookmarks");
 
         this.Scalar($"select count(*) from yaf_Bookmark where UserID = {userId}").Should().Be(0);
     }

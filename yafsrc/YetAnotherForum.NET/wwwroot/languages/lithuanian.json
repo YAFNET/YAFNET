@@ -8921,6 +8921,10 @@
             "#text": "Pažymėta"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Žymių dar nėra"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Neturite žymių. Spustelėkite žymės piktogramą šalia pranešimo numerio, kad išsaugotumėte jį čia."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Atgal į naujos temos puslapį (kaip forumo juodraštis): pakeiskite temą ir vėl pasirinkite laiką"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Juodraščių nėra"
           },
           {
             "@tag": "NEW_TOPIC_IN",

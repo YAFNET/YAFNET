@@ -8921,6 +8921,10 @@
             "#text": "Bokmärkt"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Inga bokmärken än"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Du har inga bokmärken. Klicka på bokmärkesikonen bredvid ett inläggs nummer för att spara inlägget här."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Tillbaka till sidan för nytt ämne (som forumets utkast): ändra ämnet och välj tiden igen"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Inga utkast"
           },
           {
             "@tag": "NEW_TOPIC_IN",

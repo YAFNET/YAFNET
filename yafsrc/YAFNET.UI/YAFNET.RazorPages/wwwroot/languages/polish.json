@@ -8921,6 +8921,10 @@
             "#text": "Dodano do zakładek"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Brak zakładek"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Nie masz zakładek. Kliknij ikonę zakładki obok numeru posta, aby zapisać go tutaj."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Powrót do strony nowego tematu (jako szkic forum): zmień temat i ponownie wybierz czas"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Brak wersji roboczych"
           },
           {
             "@tag": "NEW_TOPIC_IN",

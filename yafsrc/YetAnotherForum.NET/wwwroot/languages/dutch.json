@@ -8921,6 +8921,10 @@
             "#text": "Bladwijzer sinds"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Nog geen bladwijzers"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Je hebt geen bladwijzers. Klik op het bladwijzerpictogram naast het nummer van een bericht om het hier op te slaan."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Terug naar de pagina voor een nieuw topic (als concept van het forum): pas het topic aan en kies opnieuw het tijdstip"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Geen concepten"
           },
           {
             "@tag": "NEW_TOPIC_IN",

@@ -8921,6 +8921,10 @@
             "#text": "Bogmærket"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ingen bogmærker endnu"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Du har ingen bogmærker. Klik på bogmærkeikonet ved siden af et indlægs nummer for at gemme indlægget her."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Tilbage til siden for nyt emne (som forummets kladde): ret emnet og vælg tidspunktet igen"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ingen kladder"
           },
           {
             "@tag": "NEW_TOPIC_IN",

@@ -8921,6 +8921,10 @@
             "#text": "Lisätty kirjanmerkkeihin"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ei vielä kirjanmerkkejä"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Sinulla ei ole kirjanmerkkejä. Tallenna viesti tänne napsauttamalla viestin numeron vieressä olevaa kirjanmerkkikuvaketta."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Takaisin uuden aiheen sivulle (alueen luonnoksena): muokkaa aihetta ja valitse aika uudelleen"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ei luonnoksia"
           },
           {
             "@tag": "NEW_TOPIC_IN",

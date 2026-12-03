@@ -8921,6 +8921,10 @@
                     "#text": "Bookmarked"
                 },
                 {
+                    "@tag": "EMPTY_HEADER",
+                    "#text": "No bookmarks yet"
+                },
+                {
                     "@tag": "NO_BOOKMARKS",
                     "#text": "You have no bookmarks. Click the bookmark icon next to the number of a post to save the post here."
                 },
@@ -11455,6 +11459,10 @@
                 {
                     "@tag": "EDIT_SCHEDULED_TITLE",
                     "#text": "Back to the new topic page (as the draft of the forum): change the topic and choose the time again"
+                },
+                {
+                    "@tag": "EMPTY_HEADER",
+                    "#text": "No drafts"
                 },
                 {
                     "@tag": "NEW_TOPIC_IN",

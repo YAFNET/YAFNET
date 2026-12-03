@@ -8921,6 +8921,10 @@
             "#text": "收藏于"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "还没有收藏"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "你没有收藏。点击帖子编号旁的书签图标即可将帖子保存到这里。"
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "返回新主题页面（作为该论坛的草稿）：修改主题并重新选择时间"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "没有草稿"
           },
           {
             "@tag": "NEW_TOPIC_IN",

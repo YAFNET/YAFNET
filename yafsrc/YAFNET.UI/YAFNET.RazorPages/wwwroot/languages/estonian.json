@@ -8921,6 +8921,10 @@
             "#text": "Lisatud järjehoidjatesse"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Järjehoidjaid veel pole"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Sul pole järjehoidjaid. Klõpsa postituse numbri kõrval olevat järjehoidja ikooni, et postitus siia salvestada."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Tagasi uue teema lehele (foorumi mustandina): muuda teemat ja vali aeg uuesti"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Mustandeid pole"
           },
           {
             "@tag": "NEW_TOPIC_IN",

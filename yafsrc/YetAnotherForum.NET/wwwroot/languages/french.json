@@ -8921,6 +8921,10 @@
             "#text": "Ajouté aux favoris"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Aucun favori pour le moment"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Vous n’avez aucun favori. Cliquez sur l’icône de favori à côté du numéro d’un message pour l’enregistrer ici."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Retour à la page de nouveau sujet (comme brouillon du forum) : modifiez le sujet et choisissez de nouveau la date"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Aucun brouillon"
           },
           {
             "@tag": "NEW_TOPIC_IN",

@@ -8921,6 +8921,10 @@
             "#text": "Yer imlerine eklendi"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Henüz yer imi yok"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Yer iminiz yok. Bir iletiyi buraya kaydetmek için ileti numarasının yanındaki yer imi simgesine tıklayın."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Yeni konu sayfasına dön (forumun taslağı olarak): konuyu değiştirin ve zamanı yeniden seçin"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Taslak yok"
           },
           {
             "@tag": "NEW_TOPIC_IN",

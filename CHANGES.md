@@ -21,6 +21,7 @@ YetAnotherForum.NET Changelog
 * Canned replies: admins and moderators keep answers they use often on the new page Moderate > Canned Replies (title and BB code text, shared by all moderators of the forum, at most 100), the reply page has the button "Canned Replies" for them that inserts a reply at the cursor of the editor; new table CannedReply (migration 1008), new texts CANNED_REPLIES in all languages
 * Admin dashboard: the new chart "Most active forums (30 days)" next to the posts of the last 30 days shows the ten forums with the most posts; new ADMIN_ADMIN texts in all languages
 * Moderation queue: the single Approve and Delete buttons of the unapproved posts and the Delete and Resolved buttons of the reported posts redirect after the action, the notice ("Post approved.", "Post deleted.") is shown at once and not only on the next page, a reload of the page does not send the action again
+* My Drafts and My Bookmarks: without drafts or bookmarks the pages show the same empty view as the other pages (big icon, heading "No drafts" / "No bookmarks yet" and the hint); new DRAFTS and BOOKMARKS texts EMPTY_HEADER in all languages
 
 ## 🛠️ Improvements
 * MySQL: the install and the upgrade widen the Description column of the migration table to TEXT (OrmLite creates it as VARCHAR(255) there, a longer description of a migration stopped the install or the upgrade); the other databases already had a long enough column

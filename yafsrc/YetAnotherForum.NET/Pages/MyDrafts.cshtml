@@ -76,10 +76,12 @@
 
     @if (Model.Drafts.Count == 0)
     {
-        <div class="card mb-3">
-            <div class="card-body text-center text-body-secondary py-5">
-                @Html.Icon("floppy-disk", "fa-2x d-block mx-auto mb-3")
-                <p class="mb-0">@Html.LocalizedText("DRAFTS", "NO_DRAFTS")</p>
+        <div class="card mb-3" id="NoDrafts">
+            <div class="card-body">
+                <empty icon="floppy-disk"
+                       header-text-page="DRAFTS" header-text-tag="EMPTY_HEADER"
+                       message-text-page="DRAFTS" message-text-tag="NO_DRAFTS">
+                </empty>
             </div>
         </div>
     }

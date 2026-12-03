@@ -8921,6 +8921,10 @@
             "#text": "Aggiunto ai segnalibri"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ancora nessun segnalibro"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Non hai segnalibri. Fai clic sull’icona del segnalibro accanto al numero di un messaggio per salvarlo qui."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Torna alla pagina della nuova discussione (come bozza del forum): modifica la discussione e scegli di nuovo l’ora"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Nessuna bozza"
           },
           {
             "@tag": "NEW_TOPIC_IN",

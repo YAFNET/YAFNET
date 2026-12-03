@@ -8921,6 +8921,10 @@
             "#text": "Gemerkt"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Noch keine Lesezeichen"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Du hast keine Lesezeichen. Klicke auf das Lesezeichen-Symbol neben der Nummer eines Beitrags, um ihn hier zu speichern."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Zurück zur Seite für ein neues Thema (als Entwurf des Forums): ändere das Thema und wähle den Zeitpunkt neu"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Keine Entwürfe"
           },
           {
             "@tag": "NEW_TOPIC_IN",

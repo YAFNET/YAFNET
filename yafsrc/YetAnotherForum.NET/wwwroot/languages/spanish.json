@@ -8921,6 +8921,10 @@
             "#text": "Guardado en marcadores"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Aún no hay marcadores"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "No tiene marcadores. Haga clic en el icono de marcador junto al número de un mensaje para guardarlo aquí."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Volver a la página de nuevo tema (como borrador del foro): cambie el tema y elija de nuevo la hora"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "No hay borradores"
           },
           {
             "@tag": "NEW_TOPIC_IN",

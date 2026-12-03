@@ -8921,6 +8921,10 @@
             "#text": "Adăugat la marcaje"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Încă niciun marcaj"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Nu aveți marcaje. Faceți clic pe pictograma de marcaj de lângă numărul unui mesaj pentru a-l salva aici."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Înapoi la pagina de subiect nou (ca ciornă a forumului): modificați subiectul și alegeți din nou ora"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Nicio ciornă"
           },
           {
             "@tag": "NEW_TOPIC_IN",

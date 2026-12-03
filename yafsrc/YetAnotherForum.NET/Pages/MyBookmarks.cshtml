@@ -15,10 +15,12 @@
 
     @if (Model.Count == 0)
     {
-        <div class="card mb-3">
-            <div class="card-body text-center text-body-secondary py-5">
-                @Html.Icon("bookmark", "fa-2x d-block mx-auto mb-3", "far")
-                <p class="mb-0">@Html.LocalizedText("BOOKMARKS", "NO_BOOKMARKS")</p>
+        <div class="card mb-3" id="NoBookmarks">
+            <div class="card-body">
+                <empty icon="bookmark"
+                       header-text-page="BOOKMARKS" header-text-tag="EMPTY_HEADER"
+                       message-text-page="BOOKMARKS" message-text-tag="NO_BOOKMARKS">
+                </empty>
             </div>
         </div>
     }

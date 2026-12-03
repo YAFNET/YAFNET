@@ -8921,6 +8921,10 @@
             "#text": "Přidáno do záložek"
           },
           {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Zatím žádné záložky"
+          },
+          {
             "@tag": "NO_BOOKMARKS",
             "#text": "Nemáte žádné záložky. Klikněte na ikonu záložky vedle čísla příspěvku a příspěvek se uloží sem."
           },
@@ -11455,6 +11459,10 @@
           {
             "@tag": "EDIT_SCHEDULED_TITLE",
             "#text": "Zpět na stránku nového tématu (jako koncept fóra): upravte téma a znovu zvolte čas"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Žádné koncepty"
           },
           {
             "@tag": "NEW_TOPIC_IN",
