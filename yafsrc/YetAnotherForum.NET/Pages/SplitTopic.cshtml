@@ -1,0 +1,169 @@
+@page "{t:int}/{handler?}"
+@using YAF.Core.Extensions
+@using YAF.Core.Helpers
+@using YAF.Core.Utilities
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Web.HtmlHelpers
+@model SplitTopicModel
+
+<form method="post" class="post-action-page split-topic">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h4 mb-0">@Html.Icon("cut")@Html.LocalizedText("SPLITTOPIC", "TITLE")</h2>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <div class="fw-semibold text-break">@Model.PageBoardContext.PageTopic.TopicName</div>
+            <div class="form-text mt-1">@Html.LocalizedText("SPLITTOPIC", "INFO")</div>
+        </div>
+        <ul class="list-group list-group-flush split-posts">
+            @foreach (var post in Model.Posts)
+            {
+                var id = $"SplitPost{post.Message.ID}";
+                var isFirst = post.Message.Position == 0;
+
+                <li class="list-group-item split-post@(isFirst ? " is-first" : string.Empty)">
+                    <input type="checkbox"
+                           class="form-check-input"
+                           id="@id"
+                           name="Input.MessageIds"
+                           value="@post.Message.ID"
+                           checked="@(!isFirst && Model.Input.MessageIds.Contains(post.Message.ID))"
+                           disabled="@isFirst" />
+                    <label class="split-post-main" for="@id">
+                        <span class="split-post-meta">
+                            <span class="fw-semibold">#@(post.Message.Position + 1)</span>
+                            @if (post.Author is not null)
+                            {
+                                <span>@Html.Icon("user")@post.Author.DisplayOrUserName()</span>
+                            }
+                            <span>@Html.Icon("clock")@Html.DisplayDateTime(DateTimeFormat.Both, post.Message.Posted)</span>
+                            @if (isFirst)
+                            {
+                                <span class="badge text-bg-secondary">@Html.LocalizedText("SPLITTOPIC", "FIRST_POST")</span>
+                            }
+                            @if (post.Message.MessageFlags.IsDeleted)
+                            {
+                                <span class="badge text-bg-danger">@Html.LocalizedText("SPLITTOPIC", "DELETED")</span>
+                            }
+                        </span>
+                        @if (post.Excerpt.IsSet())
+                        {
+                            <span class="split-post-excerpt">@post.Excerpt</span>
+                        }
+                    </label>
+                    @if (!isFirst)
+                    {
+                        <button type="button"
+                                class="btn btn-sm btn-link split-post-from"
+                                data-split-from="@post.Message.ID">@Html.LocalizedText("SPLITTOPIC", "FROM_HERE")</button>
+                    }
+                </li>
+            }
+        </ul>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <label for="ForumList" class="form-label">@Html.LocalizedText("SPLITTOPIC", "SELECT_FORUM")</label>
+            <select id="ForumList" name="forumList"></select>
+            <input type="hidden" asp-for="Input.ForumListSelected" Value="@Model.Input.ForumListSelected" />
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <div class="card move-way" id="SplitToNewTopic">
+                <div class="card-header">
+                    @Html.Icon("cut")@Html.LocalizedText("SPLITTOPIC", "NEW_TOPIC")
+                </div>
+                <div class="card-body">
+                    <label asp-for="Input.TopicSubject" class="form-label">@Html.LocalizedText("SPLITTOPIC", "SUBJECT")</label>
+                    <input type="text" asp-for="Input.TopicSubject" maxlength="100" class="form-control" />
+                    <div class="move-way-action d-grid">
+                        <button type="submit"
+                                asp-page-handler="New"
+                                asp-route-t="@Model.PageBoardContext.PageTopicID"
+                                button-style="Primary"
+                                icon="cut"
+                                text-localized-page="SPLITTOPIC"
+                                text-localized-tag="CREATE"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card move-way" id="SplitToTopic">
+                <div class="card-header">
+                    @Html.Icon("arrows-alt")@Html.LocalizedText("SPLITTOPIC", "OTHER_TOPIC")
+                </div>
+                <div class="card-body">
+                    <label for="TopicList" class="form-label">@Html.LocalizedText("SPLITTOPIC", "SELECT_TOPIC")</label>
+                    <select id="TopicList"></select>
+                    <input type="hidden" asp-for="Input.TopicListSelected" Value="@Model.Input.TopicListSelected" />
+                    <div class="move-way-action d-grid">
+                        <button type="submit"
+                                asp-page-handler="Existing"
+                                asp-route-t="@Model.PageBoardContext.PageTopicID"
+                                button-style="Primary"
+                                icon="arrows-alt"
+                                text-localized-page="SPLITTOPIC"
+                                text-localized-tag="MOVE"></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="post-action-bar">
+        <a role="button"
+           href="@Html.Raw(Model.Get<ILinkBuilder>().GetTopicLink(Model.PageBoardContext.PageTopic))"
+           button-style="Secondary"
+           icon="reply"
+           text-localized-page="COMMON"
+           text-localized-tag="CANCEL"></a>
+        <span class="text-body-secondary" id="SplitSelected"
+              data-text="@Model.GetText("SPLITTOPIC", "SELECTED")"></span>
+    </div>
+</form>
+
+@section Scripts {
+    @await Html.PartialAsync("_ChoicesScriptsPartial")
+    <script>
+        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.SelectForumsLoadJs(
+            "ForumList",
+            Model.GetText("SELECT_FORUM"),
+            false,
+            false,
+            "Input_ForumListSelected",
+            JavaScriptBlocks.LoadTopicsByForumJs())))
+
+        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.SelectTopicsLoadJs(
+            "TopicList",
+            "Input_TopicListSelected",
+            "Input_ForumListSelected",
+            Model.GetText("SELECT_TOPIC"))))
+
+        @* "from here" selects the post and the following posts, the number of the selected posts is shown *@
+        document.addEventListener("DOMContentLoaded", function () {
+            const boxes = [...document.querySelectorAll(".split-post input[type=checkbox]:not(:disabled)")];
+            const counter = document.getElementById("SplitSelected");
+
+            function count() {
+                counter.textContent = counter.dataset.text.replace("{0}", boxes.filter(b => b.checked).length);
+            }
+
+            document.querySelectorAll("[data-split-from]").forEach(button => button.addEventListener("click", function () {
+                const index = boxes.findIndex(b => b.value === button.dataset.splitFrom);
+
+                boxes.forEach((b, i) => b.checked = i >= index);
+                count();
+            }));
+
+            boxes.forEach(b => b.addEventListener("change", count));
+            count();
+        });
+    </script>
+}

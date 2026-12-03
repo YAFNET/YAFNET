@@ -979,6 +979,10 @@
             "#text": "Viser medlemslisten"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Fletter et emne"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Viser private beskeder"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Bruger søgning"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Opdeler et emne"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidehovedet. Siden viser de fora, du modererer, med antallet af <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> og <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererede fora (og for medlemmer, hvis indlæg skal kontrolleres) vises nye indlæg først, når en moderator har godkendt dem. Kontroller indlægget, og klik på <strong>[[MODERATE_FORUM.APPROVE]]</strong>, eller slet det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listen viser de anmeldte indlæg med begrundelserne og hvem der har anmeldt dem. Læs indlægget (og dets historik, hvis det er redigeret), grib ind om nødvendigt (rediger eller slet indlægget, tal med forfatteren), og klik på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Administrer emner</h3>\r\n<ul>\r\n<li>I et emne tilbyder <strong>[[POSTS.MANAGE_TOPIC]]</strong> mulighederne <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> og <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Et flyttet emne kan efterlade et link i det gamle forum i nogle dage.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> viser alle emner i et forum: vælg flere, og lås, flyt eller slet dem på én gang.</li>\r\n<li>Fastgjorte emner og meddelelser indstilles med <strong>[[POSTMESSAGE.PRIORITY]]</strong>, når du redigerer det første indlæg, permanente emner (de fjernes ikke ved den automatiske oprydning) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Administrer indlæg</h3>\r\n<ul>\r\n<li>Du kan redigere og slette andre medlemmers indlæg. Når du sletter et indlæg, sletter <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> også svarene på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i menuen ved et indlæg flytter det til et andet emne eller udskiller det til et nyt emne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">beskedhistorikken</a> kan du gendanne en tidligere version af et indlæg.</li>\r\n<li>Du kan svare og redigere i låste emner, og dine indlæg kontrolleres ikke for spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Afhængigt af indstillingerne ser moderatorer også indlæggenes IP-adresser. Medlemmer redigeres, suspenderes og udelukkes af administratorerne.</p>"
+            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidehovedet. Siden viser de fora, du modererer, med antallet af <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> og <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererede fora (og for medlemmer, hvis indlæg skal kontrolleres) vises nye indlæg først, når en moderator har godkendt dem. Kontroller indlægget, og klik på <strong>[[MODERATE_FORUM.APPROVE]]</strong>, eller slet det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listen viser de anmeldte indlæg med begrundelserne og hvem der har anmeldt dem. Læs indlægget (og dets historik, hvis det er redigeret), grib ind om nødvendigt (rediger eller slet indlægget, tal med forfatteren), og klik på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Administrer emner</h3>\r\n<ul>\r\n<li>I et emne tilbyder <strong>[[POSTS.MANAGE_TOPIC]]</strong> mulighederne <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> og <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Et flyttet emne kan efterlade et link i det gamle forum i nogle dage.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flytter alle indlæg i emnet til et andet emne (sorteret efter dato), <strong>[[SPLITTOPIC.TITLE]]</strong> flytter valgte indlæg til et nyt eller andet emne. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menuen for et indlæg vælger dette indlæg og de følgende indlæg.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> viser alle emner i et forum: vælg flere, og lås, flyt eller slet dem på én gang.</li>\r\n<li>Fastgjorte emner og meddelelser indstilles med <strong>[[POSTMESSAGE.PRIORITY]]</strong>, når du redigerer det første indlæg, permanente emner (de fjernes ikke ved den automatiske oprydning) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Administrer indlæg</h3>\r\n<ul>\r\n<li>Du kan redigere og slette andre medlemmers indlæg. Når du sletter et indlæg, sletter <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> også svarene på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i menuen ved et indlæg flytter det til et andet emne eller udskiller det til et nyt emne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">beskedhistorikken</a> kan du gendanne en tidligere version af et indlæg.</li>\r\n<li>Du kan svare og redigere i låste emner, og dine indlæg kontrolleres ikke for spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Afhængigt af indstillingerne ser moderatorer også indlæggenes IP-adresser. Medlemmer redigeres, suspenderes og udelukkes af administratorerne.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Navn Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Flet dette emne ind i det valgte emne? Det kan ikke fortrydes."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Alle indlæg i dette emne flyttes til det emne, du vælger, og sorteres efter dato. Overvågere, tags og svarkladder følger med, afstemningen og svaret også, hvis det andet emne ikke har nogen."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Efterlad et link til det andet emne i dette forum"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Flet emner"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Emnet blev flettet."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vælg det emne, der skal flettes ind i."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Antal dage linket bevares:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} indlæg"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum for det andet emne:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Flet ind i emne:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Flet emne"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Flet dette emne ind i et andet emne"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Emne:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Opret emne"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "slettet"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Første indlæg, bliver i emnet"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Opdel emnet herfra"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vælg de indlæg, der skal flyttes. Det første indlæg bliver i dette emne."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Flyt indlæg"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Til et nyt emne"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Vælg mindst ét indlæg."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Angiv emnet for det nye emne."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vælg det emne, indlæggene skal flyttes til."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Til et andet emne"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum for det nye eller andet emne:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Vælg emnet:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} indlæg valgt"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} indlæg blev flyttet."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Overskrift for det nye emne:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Opdel emne"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Flyt indlæg fra dette emne til et nyt eller andet emne"
           }
         ]
       },

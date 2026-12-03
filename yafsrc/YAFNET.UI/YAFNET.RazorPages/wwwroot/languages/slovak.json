@@ -979,6 +979,10 @@
             "#text": "Prezerá zoznam členov"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Zlučuje tému"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Prezerá súkromné správy"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Používa vyhľadávanie"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Rozdeľuje tému"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderátori vidia v hlavičke <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádza fóra, ktoré moderujete, s počtom <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórach (a pri členoch, ktorých príspevky sa musia kontrolovať) sa nové príspevky zobrazia až po schválení moderátorom. Skontrolujte príspevok a kliknite na <strong>[[MODERATE_FORUM.APPROVE]]</strong> alebo ho vymažte.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Zoznam zobrazuje nahlásené príspevky s dôvodmi a s tým, kto ich nahlásil. Prečítajte si príspevok (a jeho históriu, ak bol upravený), v prípade potreby zakročte (upravte alebo vymažte príspevok, porozprávajte sa s autorom) a kliknite na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa tém</h3>\r\n<ul>\r\n<li>V téme ponúka <strong>[[POSTS.MANAGE_TOPIC]]</strong> možnosti <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Presunutá téma môže na niekoľko dní zanechať odkaz v pôvodnom fóre.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všetky témy fóra: označte niekoľko z nich a naraz ich zamknite, presuňte alebo vymažte.</li>\r\n<li>Pripnuté témy a oznámenia sa nastavujú pomocou <strong>[[POSTMESSAGE.PRIORITY]]</strong> pri úprave prvého príspevku, trvalé témy (automatické čistenie ich neodstráni) pomocou <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa príspevkov</h3>\r\n<ul>\r\n<li>Môžete upravovať a mazať príspevky iných členov. Keď vymažete príspevok, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> vymaže aj odpovede naň.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v menu príspevku ho presunie do inej témy alebo ho oddelí do novej témy (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>V <a href=\"[[help:history]]\">histórii príspevku</a> môžete obnoviť predchádzajúcu verziu príspevku.</li>\r\n<li>Môžete odpovedať a upravovať aj v zamknutých témach a vaše príspevky sa nekontrolujú na spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Podľa nastavení vidia moderátori aj IP adresy príspevkov. Členov upravujú, pozastavujú a zakazujú administrátori.</p>"
+            "#text": "<p>Moderátori vidia v hlavičke <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádza fóra, ktoré moderujete, s počtom <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórach (a pri členoch, ktorých príspevky sa musia kontrolovať) sa nové príspevky zobrazia až po schválení moderátorom. Skontrolujte príspevok a kliknite na <strong>[[MODERATE_FORUM.APPROVE]]</strong> alebo ho vymažte.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Zoznam zobrazuje nahlásené príspevky s dôvodmi a s tým, kto ich nahlásil. Prečítajte si príspevok (a jeho históriu, ak bol upravený), v prípade potreby zakročte (upravte alebo vymažte príspevok, porozprávajte sa s autorom) a kliknite na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa tém</h3>\r\n<ul>\r\n<li>V téme ponúka <strong>[[POSTS.MANAGE_TOPIC]]</strong> možnosti <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Presunutá téma môže na niekoľko dní zanechať odkaz v pôvodnom fóre.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> presunie všetky príspevky témy do inej témy (zoradené podľa dátumu), <strong>[[SPLITTOPIC.TITLE]]</strong> presunie vybrané príspevky do novej alebo inej témy. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> v ponuke príspevku vyberie tento príspevok a všetky nasledujúce.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všetky témy fóra: označte niekoľko z nich a naraz ich zamknite, presuňte alebo vymažte.</li>\r\n<li>Pripnuté témy a oznámenia sa nastavujú pomocou <strong>[[POSTMESSAGE.PRIORITY]]</strong> pri úprave prvého príspevku, trvalé témy (automatické čistenie ich neodstráni) pomocou <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa príspevkov</h3>\r\n<ul>\r\n<li>Môžete upravovať a mazať príspevky iných členov. Keď vymažete príspevok, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> vymaže aj odpovede naň.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v menu príspevku ho presunie do inej témy alebo ho oddelí do novej témy (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>V <a href=\"[[help:history]]\">histórii príspevku</a> môžete obnoviť predchádzajúcu verziu príspevku.</li>\r\n<li>Môžete odpovedať a upravovať aj v zamknutých témach a vaše príspevky sa nekontrolujú na spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Podľa nastavení vidia moderátori aj IP adresy príspevkov. Členov upravujú, pozastavujú a zakazujú administrátori.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Meno Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Zlúčiť túto tému s vybranou témou? Túto akciu nemožno vrátiť."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Všetky príspevky tejto témy sa presunú do vybranej témy a zoradia sa podľa dátumu. Sledujúci, štítky a koncepty odpovedí sa presunú s nimi, anketa a odpoveď tiež, ak ich druhá téma nemá."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Ponechať v tomto fóre odkaz na druhú tému"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Zlúčiť témy"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Téma bola zlúčená."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vyberte tému, do ktorej sa má zlúčiť."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Počet dní, počas ktorých zostane odkaz:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "Príspevky: {0}"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Fórum druhej témy:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Zlúčiť do témy:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Zlúčiť tému"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Zlúčiť túto tému s inou témou"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Téma:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Vytvoriť tému"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "odstránený"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Prvý príspevok, zostáva v téme"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Rozdeliť tému odtiaľto"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vyberte príspevky na presun. Prvý príspevok zostáva v tejto téme."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Presunúť príspevky"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Do novej témy"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Vyberte aspoň jeden príspevok."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Zadajte predmet novej témy."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vyberte tému, do ktorej sa majú príspevky presunúť."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Do inej témy"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Fórum novej alebo inej témy:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Vyberte tému:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "Vybrané príspevky: {0}"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "Presunuté príspevky: {0}."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Predmet novej témy:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Rozdeliť tému"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Presunúť príspevky tejto témy do novej alebo inej témy"
           }
         ]
       },

@@ -979,6 +979,10 @@
             "#text": "Ver lista de miembros"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Fusiona un tema"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Ver mensajes privados"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Usar la búsqueda"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Divide un tema"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Los moderadores ven <strong>[[TOOLBAR.MODERATE]]</strong> en la cabecera. La página enumera los foros que modera con el número de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> y de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>En los foros moderados (y para los miembros cuyos mensajes deben revisarse) los mensajes nuevos solo se muestran después de que un moderador los haya aprobado. Revise el mensaje y haga clic en <strong>[[MODERATE_FORUM.APPROVE]]</strong> o elimínelo.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La lista muestra los mensajes denunciados con los motivos y quién los denunció. Lea el mensaje (y su historial, si fue editado), actúe si es necesario (edite o elimine el mensaje, hable con el autor) y haga clic en <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionar temas</h3>\r\n<ul>\r\n<li>En un tema, <strong>[[POSTS.MANAGE_TOPIC]]</strong> ofrece <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> y <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un tema movido puede dejar un enlace en el foro anterior durante algunos días.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumera todos los temas de un foro: seleccione varios y ciérrelos, muévalos o elimínelos a la vez.</li>\r\n<li>Los temas fijos y los anuncios se establecen con <strong>[[POSTMESSAGE.PRIORITY]]</strong> al editar el primer mensaje, los temas persistentes (no se eliminan con la limpieza automática) con <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionar mensajes</h3>\r\n<ul>\r\n<li>Puede editar y eliminar los mensajes de otros miembros. Al eliminar un mensaje, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina también las respuestas a él.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> en el menú de un mensaje lo mueve a otro tema o lo separa en un tema nuevo (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>En el <a href=\"[[help:history]]\">historial de mensajes</a> puede restaurar una versión anterior de un mensaje.</li>\r\n<li>Puede responder y editar en temas cerrados, y sus mensajes no se revisan en busca de spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Según la configuración, los moderadores también ven las direcciones IP de los mensajes. Los miembros los editan, suspenden y expulsan los administradores.</p>"
+            "#text": "<p>Los moderadores ven <strong>[[TOOLBAR.MODERATE]]</strong> en la cabecera. La página enumera los foros que modera con el número de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> y de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>En los foros moderados (y para los miembros cuyos mensajes deben revisarse) los mensajes nuevos solo se muestran después de que un moderador los haya aprobado. Revise el mensaje y haga clic en <strong>[[MODERATE_FORUM.APPROVE]]</strong> o elimínelo.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La lista muestra los mensajes denunciados con los motivos y quién los denunció. Lea el mensaje (y su historial, si fue editado), actúe si es necesario (edite o elimine el mensaje, hable con el autor) y haga clic en <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionar temas</h3>\r\n<ul>\r\n<li>En un tema, <strong>[[POSTS.MANAGE_TOPIC]]</strong> ofrece <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> y <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un tema movido puede dejar un enlace en el foro anterior durante algunos días.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> mueve todos los mensajes del tema a otro tema (ordenados por fecha), <strong>[[SPLITTOPIC.TITLE]]</strong> mueve los mensajes seleccionados a un tema nuevo o a otro tema. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> en el menú de un mensaje selecciona ese mensaje y los siguientes.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumera todos los temas de un foro: seleccione varios y ciérrelos, muévalos o elimínelos a la vez.</li>\r\n<li>Los temas fijos y los anuncios se establecen con <strong>[[POSTMESSAGE.PRIORITY]]</strong> al editar el primer mensaje, los temas persistentes (no se eliminan con la limpieza automática) con <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionar mensajes</h3>\r\n<ul>\r\n<li>Puede editar y eliminar los mensajes de otros miembros. Al eliminar un mensaje, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina también las respuestas a él.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> en el menú de un mensaje lo mueve a otro tema o lo separa en un tema nuevo (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>En el <a href=\"[[help:history]]\">historial de mensajes</a> puede restaurar una versión anterior de un mensaje.</li>\r\n<li>Puede responder y editar en temas cerrados, y sus mensajes no se revisan en busca de spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Según la configuración, los moderadores también ven las direcciones IP de los mensajes. Los miembros los editan, suspenden y expulsan los administradores.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Nombre Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "¿Fusionar este tema con el tema seleccionado? Esta acción no se puede deshacer."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Todos los mensajes de este tema se mueven al tema que elija y se ordenan por fecha. Los seguidores, las etiquetas y los borradores de respuesta van con ellos, y también la encuesta y la respuesta si el otro tema no las tiene."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Dejar un enlace al otro tema en este foro"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Fusionar temas"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "El tema se fusionó."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Seleccione el tema con el que fusionar."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Días que se mantiene el enlace:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} mensajes"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Foro del otro tema:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Fusionar con el tema:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Fusionar tema"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Fusionar este tema con otro tema"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Tema:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Crear tema"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "eliminado"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Primer mensaje, se queda en el tema"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Dividir el tema desde aquí"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Seleccione los mensajes que desea mover. El primer mensaje se queda en este tema."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Mover mensajes"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "A un tema nuevo"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Seleccione al menos un mensaje."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Introduzca el título del tema nuevo."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Seleccione el tema al que mover los mensajes."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "A otro tema"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Foro del tema nuevo o del otro tema:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Seleccione el tema:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} mensajes seleccionados"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "Se movieron {0} mensajes."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Título del tema nuevo:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Dividir tema"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Mover mensajes de este tema a un tema nuevo o a otro tema"
           }
         ]
       },

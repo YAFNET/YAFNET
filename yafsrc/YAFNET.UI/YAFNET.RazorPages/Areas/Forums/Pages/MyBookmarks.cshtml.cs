@@ -154,28 +154,8 @@ public class MyBookmarksModel : ForumPageRegistered
                 Author = row.Item5,
                 MessageLink = linkBuilder.GetMessageLink(row.Item3, row.Item2.ID),
                 TopicLink = linkBuilder.GetTopicLink(row.Item3),
-                Excerpt = GetExcerpt(row.Item2.MessageText)
+                Excerpt = ExcerptHelper.GetExcerpt(row.Item2.MessageText, ExcerptLength)
             })];
-    }
-
-    /// <summary>
-    /// The beginning of the text of a post, without BB codes.
-    /// </summary>
-    /// <param name="message">The message.</param>
-    /// <returns>The text.</returns>
-    private string GetExcerpt(string message)
-    {
-        if (message.IsNotSet())
-        {
-            return string.Empty;
-        }
-
-        // hidden content and bad words are not shown in the list
-        message = this.Get<IFormatMessage>().RemoveHiddenBBCodeContent(this.Get<IBadWordReplace>().Replace(message));
-
-        var text = BBCodeHelper.StripBBCode(HtmlTagHelper.StripHtml(message)).RemoveMultipleWhitespace().Trim();
-
-        return text.Length > ExcerptLength ? $"{text[..ExcerptLength].TrimEnd()}…" : text;
     }
 
     /// <summary>

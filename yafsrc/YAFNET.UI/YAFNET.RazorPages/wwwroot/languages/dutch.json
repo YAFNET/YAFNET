@@ -979,6 +979,10 @@
             "#text": "Bekijkt de ledenlijst"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Voegt een topic samen"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Bekijkt privéberichten"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Gebruikt de zoekfunctie"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Splitst een topic"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderators zien <strong>[[TOOLBAR.MODERATE]]</strong> in de kopbalk. De pagina toont de forums die je modereert met het aantal <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> en <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In gemodereerde forums (en voor leden van wie de berichten moeten worden gecontroleerd) worden nieuwe berichten pas getoond nadat een moderator ze heeft goedgekeurd. Controleer het bericht en klik op <strong>[[MODERATE_FORUM.APPROVE]]</strong> of verwijder het.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>De lijst toont de gemelde berichten met de redenen en wie ze heeft gemeld. Lees het bericht (en de geschiedenis, als het is bewerkt), onderneem zo nodig actie (het bericht bewerken of verwijderen, met de auteur praten) en klik op <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Topics beheren</h3>\r\n<ul>\r\n<li>In een topic biedt <strong>[[POSTS.MANAGE_TOPIC]]</strong> de opties <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> en <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Een verplaatst topic kan enkele dagen een link in het oude forum achterlaten.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> toont alle topics van een forum: selecteer er meerdere en sluit, verplaats of verwijder ze in één keer.</li>\r\n<li>Vastgezette topics en mededelingen stel je in met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als je het eerste bericht bewerkt, permanente topics (ze worden niet verwijderd door de automatische opschoning) met <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Berichten beheren</h3>\r\n<ul>\r\n<li>Je kunt de berichten van andere leden bewerken en verwijderen. Als je een bericht verwijdert, verwijdert <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ook de antwoorden erop.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in het menu van een bericht verplaatst het naar een ander topic of splitst het af naar een nieuw topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In de <a href=\"[[help:history]]\">berichtgeschiedenis</a> kun je een eerdere versie van een bericht herstellen.</li>\r\n<li>Je kunt antwoorden en bewerken in gesloten topics, en je berichten worden niet op spam gecontroleerd.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Afhankelijk van de instellingen zien moderators ook de IP-adressen van berichten. Leden worden bewerkt, geschorst en verbannen door de beheerders.</p>"
+            "#text": "<p>Moderators zien <strong>[[TOOLBAR.MODERATE]]</strong> in de kopbalk. De pagina toont de forums die je modereert met het aantal <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> en <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In gemodereerde forums (en voor leden van wie de berichten moeten worden gecontroleerd) worden nieuwe berichten pas getoond nadat een moderator ze heeft goedgekeurd. Controleer het bericht en klik op <strong>[[MODERATE_FORUM.APPROVE]]</strong> of verwijder het.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>De lijst toont de gemelde berichten met de redenen en wie ze heeft gemeld. Lees het bericht (en de geschiedenis, als het is bewerkt), onderneem zo nodig actie (het bericht bewerken of verwijderen, met de auteur praten) en klik op <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Topics beheren</h3>\r\n<ul>\r\n<li>In een topic biedt <strong>[[POSTS.MANAGE_TOPIC]]</strong> de opties <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> en <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Een verplaatst topic kan enkele dagen een link in het oude forum achterlaten.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> verplaatst alle berichten van het topic naar een ander topic (gesorteerd op datum), <strong>[[SPLITTOPIC.TITLE]]</strong> verplaatst geselecteerde berichten naar een nieuw of ander topic. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in het menu van een bericht selecteert dat bericht en de volgende berichten.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> toont alle topics van een forum: selecteer er meerdere en sluit, verplaats of verwijder ze in één keer.</li>\r\n<li>Vastgezette topics en mededelingen stel je in met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als je het eerste bericht bewerkt, permanente topics (ze worden niet verwijderd door de automatische opschoning) met <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Berichten beheren</h3>\r\n<ul>\r\n<li>Je kunt de berichten van andere leden bewerken en verwijderen. Als je een bericht verwijdert, verwijdert <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ook de antwoorden erop.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in het menu van een bericht verplaatst het naar een ander topic of splitst het af naar een nieuw topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In de <a href=\"[[help:history]]\">berichtgeschiedenis</a> kun je een eerdere versie van een bericht herstellen.</li>\r\n<li>Je kunt antwoorden en bewerken in gesloten topics, en je berichten worden niet op spam gecontroleerd.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Afhankelijk van de instellingen zien moderators ook de IP-adressen van berichten. Leden worden bewerkt, geschorst en verbannen door de beheerders.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Naam Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Dit topic samenvoegen met het geselecteerde topic? Dit kan niet ongedaan worden gemaakt."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Alle berichten van dit topic worden naar het gekozen topic verplaatst en op datum gesorteerd. Volgers, tags en conceptreacties gaan mee, de peiling en het antwoord ook als het andere topic die niet heeft."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Een link naar het andere topic in dit forum achterlaten"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Topics samenvoegen"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Het topic is samengevoegd."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Selecteer het topic om mee samen te voegen."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Aantal dagen dat de link blijft:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} berichten"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum van het andere topic:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Samenvoegen met topic:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Topic samenvoegen"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Dit topic samenvoegen met een ander topic"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Topic:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Topic aanmaken"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "verwijderd"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Eerste bericht, blijft in het topic"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Topic vanaf hier splitsen"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Selecteer de berichten die je wilt verplaatsen. Het eerste bericht blijft in dit topic."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Berichten verplaatsen"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Naar een nieuw topic"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Selecteer ten minste één bericht."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Voer het onderwerp van het nieuwe topic in."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Selecteer het topic waarnaar de berichten worden verplaatst."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Naar een ander topic"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum van het nieuwe of andere topic:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Selecteer het topic:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} berichten geselecteerd"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} berichten zijn verplaatst."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Onderwerp van het nieuwe topic:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Topic splitsen"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Berichten van dit topic naar een nieuw of ander topic verplaatsen"
           }
         ]
       },

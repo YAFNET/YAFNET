@@ -979,6 +979,10 @@
             "#text": "Visualizza l'elenco dei membri"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Unisce una discussione"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Visualizza i messaggi privati"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Utilizza la ricerca"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Divide una discussione"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>I moderatori vedono <strong>[[TOOLBAR.MODERATE]]</strong> nell’intestazione. La pagina elenca i forum che moderi con il numero di <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> e di messaggi segnalati (<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Nei forum moderati (e per gli utenti i cui messaggi devono essere controllati) i nuovi messaggi vengono mostrati solo dopo che un moderatore li ha approvati. Controlla il messaggio e clicca su <strong>[[MODERATE_FORUM.APPROVE]]</strong> oppure eliminalo.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>L’elenco mostra i messaggi segnalati con i motivi e chi li ha segnalati. Leggi il messaggio (e il suo storico, se è stato modificato), intervieni se necessario (modifica o elimina il messaggio, parla con l’autore) e clicca su <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestire le discussioni</h3>\r\n<ul>\r\n<li>In una discussione, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offre <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> e <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Una discussione spostata può lasciare un link nel vecchio forum per alcuni giorni.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> elenca tutte le discussioni di un forum: selezionane diverse e chiudile, spostale o eliminale in una volta.</li>\r\n<li>Le discussioni in evidenza e gli annunci si impostano con <strong>[[POSTMESSAGE.PRIORITY]]</strong> quando modifichi il primo messaggio, le discussioni persistenti (non vengono rimosse dalla pulizia automatica) con <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestire i messaggi</h3>\r\n<ul>\r\n<li>Puoi modificare ed eliminare i messaggi degli altri utenti. Quando elimini un messaggio, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina anche le risposte a esso.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> nel menu di un messaggio lo sposta in un’altra discussione o lo separa in una nuova discussione (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Nello <a href=\"[[help:history]]\">storico dei messaggi</a> puoi ripristinare una versione precedente di un messaggio.</li>\r\n<li>Puoi rispondere e modificare nelle discussioni chiuse, e i tuoi messaggi non vengono controllati per lo spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">A seconda delle impostazioni, i moderatori vedono anche gli indirizzi IP dei messaggi. Gli utenti vengono modificati, sospesi e bannati dagli amministratori.</p>"
+            "#text": "<p>I moderatori vedono <strong>[[TOOLBAR.MODERATE]]</strong> nell’intestazione. La pagina elenca i forum che moderi con il numero di <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> e di messaggi segnalati (<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Nei forum moderati (e per gli utenti i cui messaggi devono essere controllati) i nuovi messaggi vengono mostrati solo dopo che un moderatore li ha approvati. Controlla il messaggio e clicca su <strong>[[MODERATE_FORUM.APPROVE]]</strong> oppure eliminalo.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>L’elenco mostra i messaggi segnalati con i motivi e chi li ha segnalati. Leggi il messaggio (e il suo storico, se è stato modificato), intervieni se necessario (modifica o elimina il messaggio, parla con l’autore) e clicca su <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestire le discussioni</h3>\r\n<ul>\r\n<li>In una discussione, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offre <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> e <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Una discussione spostata può lasciare un link nel vecchio forum per alcuni giorni.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> sposta tutti i messaggi della discussione in un’altra discussione (ordinati per data), <strong>[[SPLITTOPIC.TITLE]]</strong> sposta i messaggi selezionati in una nuova discussione o in un’altra. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> nel menu di un messaggio seleziona quel messaggio e i successivi.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> elenca tutte le discussioni di un forum: selezionane diverse e chiudile, spostale o eliminale in una volta.</li>\r\n<li>Le discussioni in evidenza e gli annunci si impostano con <strong>[[POSTMESSAGE.PRIORITY]]</strong> quando modifichi il primo messaggio, le discussioni persistenti (non vengono rimosse dalla pulizia automatica) con <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestire i messaggi</h3>\r\n<ul>\r\n<li>Puoi modificare ed eliminare i messaggi degli altri utenti. Quando elimini un messaggio, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina anche le risposte a esso.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> nel menu di un messaggio lo sposta in un’altra discussione o lo separa in una nuova discussione (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Nello <a href=\"[[help:history]]\">storico dei messaggi</a> puoi ripristinare una versione precedente di un messaggio.</li>\r\n<li>Puoi rispondere e modificare nelle discussioni chiuse, e i tuoi messaggi non vengono controllati per lo spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">A seconda delle impostazioni, i moderatori vedono anche gli indirizzi IP dei messaggi. Gli utenti vengono modificati, sospesi e bannati dagli amministratori.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Nome Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Unire questa discussione alla discussione selezionata? L’operazione non può essere annullata."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Tutti i messaggi di questa discussione vengono spostati nella discussione scelta e ordinati per data. Chi la segue, i tag e le bozze di risposta vengono spostati con loro, anche il sondaggio e la risposta se l’altra discussione non li ha."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Lascia in questo forum un collegamento all’altra discussione"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Unisci discussioni"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "La discussione è stata unita."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Seleziona la discussione a cui unirla."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Giorni di permanenza del collegamento:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} messaggi"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum dell’altra discussione:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Unisci alla discussione:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Unisci discussione"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Unisci questa discussione a un’altra discussione"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Discussione:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Crea discussione"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "eliminato"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Primo messaggio, resta nella discussione"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Dividi la discussione da qui"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Seleziona i messaggi da spostare. Il primo messaggio resta in questa discussione."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Sposta messaggi"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "In una nuova discussione"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Seleziona almeno un messaggio."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Inserisci il titolo della nuova discussione."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Seleziona la discussione in cui spostare i messaggi."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "In un’altra discussione"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum della nuova o dell’altra discussione:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Seleziona la discussione:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} messaggi selezionati"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} messaggi sono stati spostati."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Titolo della nuova discussione:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Dividi discussione"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Sposta messaggi di questa discussione in una nuova o in un’altra discussione"
           }
         ]
       },

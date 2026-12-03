@@ -979,6 +979,10 @@
             "#text": "Consulte la liste des membres"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Fusionne un sujet"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Consulte ses messages privés"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Utilise la recherche"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Scinde un sujet"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Les modérateurs voient <strong>[[TOOLBAR.MODERATE]]</strong> dans l’en-tête. La page liste les forums que vous modérez avec le nombre de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> et de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Dans les forums modérés (et pour les membres dont les messages doivent être vérifiés), les nouveaux messages ne sont affichés qu’après avoir été approuvés par un modérateur. Vérifiez le message et cliquez sur <strong>[[MODERATE_FORUM.APPROVE]]</strong> ou supprimez-le.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La liste affiche les messages signalés avec les raisons et les personnes qui les ont signalés. Lisez le message (et son historique s’il a été modifié), agissez si nécessaire (modifiez ou supprimez le message, parlez à l’auteur) et cliquez sur <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gérer les sujets</h3>\r\n<ul>\r\n<li>Dans un sujet, <strong>[[POSTS.MANAGE_TOPIC]]</strong> propose <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> et <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un sujet déplacé peut laisser un lien dans l’ancien forum pendant quelques jours.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liste tous les sujets d’un forum : sélectionnez-en plusieurs et verrouillez-les, déplacez-les ou supprimez-les d’un coup.</li>\r\n<li>Les sujets épinglés et les annonces se définissent avec <strong>[[POSTMESSAGE.PRIORITY]]</strong> lorsque vous modifiez le premier message, les sujets persistants (ils ne sont pas supprimés par le nettoyage automatique) avec <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gérer les messages</h3>\r\n<ul>\r\n<li>Vous pouvez modifier et supprimer les messages des autres membres. Lorsque vous supprimez un message, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> supprime aussi les réponses à ce message.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> dans le menu d’un message le déplace vers un autre sujet ou le sépare dans un nouveau sujet (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Dans l’<a href=\"[[help:history]]\">historique des messages</a>, vous pouvez restaurer une version précédente d’un message.</li>\r\n<li>Vous pouvez répondre et modifier dans les sujets verrouillés, et vos messages ne sont pas vérifiés contre le spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Selon les paramètres, les modérateurs voient aussi les adresses IP des messages. Les membres sont modifiés, suspendus et bannis par les administrateurs.</p>"
+            "#text": "<p>Les modérateurs voient <strong>[[TOOLBAR.MODERATE]]</strong> dans l’en-tête. La page liste les forums que vous modérez avec le nombre de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> et de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Dans les forums modérés (et pour les membres dont les messages doivent être vérifiés), les nouveaux messages ne sont affichés qu’après avoir été approuvés par un modérateur. Vérifiez le message et cliquez sur <strong>[[MODERATE_FORUM.APPROVE]]</strong> ou supprimez-le.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La liste affiche les messages signalés avec les raisons et les personnes qui les ont signalés. Lisez le message (et son historique s’il a été modifié), agissez si nécessaire (modifiez ou supprimez le message, parlez à l’auteur) et cliquez sur <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gérer les sujets</h3>\r\n<ul>\r\n<li>Dans un sujet, <strong>[[POSTS.MANAGE_TOPIC]]</strong> propose <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> et <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un sujet déplacé peut laisser un lien dans l’ancien forum pendant quelques jours.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> déplace tous les messages du sujet dans un autre sujet (triés par date), <strong>[[SPLITTOPIC.TITLE]]</strong> déplace les messages sélectionnés vers un nouveau sujet ou un autre sujet. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> dans le menu d’un message sélectionne ce message et les suivants.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liste tous les sujets d’un forum : sélectionnez-en plusieurs et verrouillez-les, déplacez-les ou supprimez-les d’un coup.</li>\r\n<li>Les sujets épinglés et les annonces se définissent avec <strong>[[POSTMESSAGE.PRIORITY]]</strong> lorsque vous modifiez le premier message, les sujets persistants (ils ne sont pas supprimés par le nettoyage automatique) avec <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gérer les messages</h3>\r\n<ul>\r\n<li>Vous pouvez modifier et supprimer les messages des autres membres. Lorsque vous supprimez un message, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> supprime aussi les réponses à ce message.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> dans le menu d’un message le déplace vers un autre sujet ou le sépare dans un nouveau sujet (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Dans l’<a href=\"[[help:history]]\">historique des messages</a>, vous pouvez restaurer une version précédente d’un message.</li>\r\n<li>Vous pouvez répondre et modifier dans les sujets verrouillés, et vos messages ne sont pas vérifiés contre le spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Selon les paramètres, les modérateurs voient aussi les adresses IP des messages. Les membres sont modifiés, suspendus et bannis par les administrateurs.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Nom Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Fusionner ce sujet avec le sujet sélectionné ? Cette action est irréversible."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Tous les messages de ce sujet sont déplacés dans le sujet choisi et triés par date. Les abonnés, les étiquettes et les brouillons de réponse suivent, ainsi que le sondage et la réponse si l’autre sujet n’en a pas."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Laisser un lien vers l’autre sujet dans ce forum"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Fusionner les sujets"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Le sujet a été fusionné."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Veuillez sélectionner le sujet de destination."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Nombre de jours de conservation du lien :"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} messages"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum de l’autre sujet :"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Fusionner avec le sujet :"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Fusionner le sujet"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Fusionner ce sujet avec un autre sujet"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Sujet&nbsp;:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Créer le sujet"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "supprimé"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Premier message, reste dans le sujet"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Scinder le sujet à partir d’ici"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Sélectionnez les messages à déplacer. Le premier message reste dans ce sujet."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Déplacer les messages"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Vers un nouveau sujet"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Veuillez sélectionner au moins un message."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Veuillez saisir le titre du nouveau sujet."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Veuillez sélectionner le sujet vers lequel déplacer les messages."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Vers un autre sujet"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum du nouveau sujet ou de l’autre sujet :"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Sélectionnez le sujet :"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} messages sélectionnés"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} messages ont été déplacés."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Titre du nouveau sujet :"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Scinder le sujet"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Déplacer des messages de ce sujet vers un nouveau sujet ou un autre sujet"
           }
         ]
       },

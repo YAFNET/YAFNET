@@ -245,6 +245,16 @@
                    text-localized-tag="BUTTON_MOVE"
                    class="dropdown-item"
                    href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.MoveMessage, new { m = postData.MessageId }))"></a>
+
+                if (Model.Position > 0)
+                {
+                    <a button-style="None"
+                       Icon="cut"
+                       text-localized-page="SPLITTOPIC"
+                       text-localized-tag="FROM_HERE"
+                       class="dropdown-item"
+                       href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.SplitTopic, new { t = Model.TopicID, m = postData.MessageId }))"></a>
+                }
             }
 
             if (deleteVisible)

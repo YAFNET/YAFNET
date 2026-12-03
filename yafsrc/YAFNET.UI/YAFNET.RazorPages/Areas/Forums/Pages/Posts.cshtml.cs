@@ -147,6 +147,13 @@ public class PostsModel : ForumPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
+        // the link of a moved or merged topic leads to the topic
+        if (this.PageBoardContext.PageTopic.TopicMovedID is { } movedId
+            && this.GetRepository<Topic>().GetById(movedId) is { } movedTopic)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Posts, new { t = movedTopic.ID, name = movedTopic.TopicName });
+        }
+
         var slugRedirect = this.RedirectToCurrentSlug(
             this.Get<IBadWordReplace>().Replace(this.PageBoardContext.PageTopic.TopicName),
             pageInPath: true);

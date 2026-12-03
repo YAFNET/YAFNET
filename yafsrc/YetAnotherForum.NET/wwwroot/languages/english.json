@@ -979,6 +979,10 @@
                     "#text": "Views members list"
                 },
                 {
+                    "@tag": "MERGETOPIC",
+                    "#text": "Merges a topic"
+                },
+                {
                     "@tag": "MESSAGE",
                     "#text": "Views Private Messages"
                 },
@@ -1093,6 +1097,10 @@
                 {
                     "@tag": "SEARCH",
                     "#text": "Uses search"
+                },
+                {
+                    "@tag": "SPLITTOPIC",
+                    "#text": "Splits a topic"
                 },
                 {
                     "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
                 },
                 {
                     "@tag": "MODERATINGCONTENT",
-                    "#text": "<p>Moderators see <strong>[[TOOLBAR.MODERATE]]</strong> in the header. The page lists the forums you moderate with the number of <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> and <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderated forums (and for members whose posts must be checked) new posts are only shown after a moderator approved them. Check the post and click <strong>[[MODERATE_FORUM.APPROVE]]</strong> or delete it.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>The list shows the reported posts with the reasons and who reported them. Read the post (and its history, if it was edited), take action if needed (edit or delete the post, talk to the author) and click <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Managing topics</h3>\r\n<ul>\r\n<li>In a topic, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offers <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> and <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. A moved topic can leave a link in the old forum for some days.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lists all topics of a forum: select several and lock, move or delete them at once.</li>\r\n<li>Sticky topics and announcements are set with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when you edit the first post, persistent topics (they are not removed by the automatic cleanup) with <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Managing posts</h3>\r\n<ul>\r\n<li>You can edit and delete the posts of other members. When you delete a post, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> also deletes the replies to it.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in the menu of a post moves it to another topic or splits it into a new topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In the <a href=\"[[help:history]]\">message history</a> you can restore an earlier version of a post.</li>\r\n<li>You can reply and edit in locked topics, and your posts are not checked for spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Depending on the settings, moderators also see the IP addresses of posts. Members are edited, suspended and banned by the administrators.</p>"
+                    "#text": "<p>Moderators see <strong>[[TOOLBAR.MODERATE]]</strong> in the header. The page lists the forums you moderate with the number of <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> and <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderated forums (and for members whose posts must be checked) new posts are only shown after a moderator approved them. Check the post and click <strong>[[MODERATE_FORUM.APPROVE]]</strong> or delete it.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>The list shows the reported posts with the reasons and who reported them. Read the post (and its history, if it was edited), take action if needed (edit or delete the post, talk to the author) and click <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Managing topics</h3>\r\n<ul>\r\n<li>In a topic, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offers <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> and <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. A moved topic can leave a link in the old forum for some days.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> moves all posts of the topic into another topic (sorted by their dates), <strong>[[SPLITTOPIC.TITLE]]</strong> moves selected posts to a new or another topic. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in the menu of a post selects that post and the following posts.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lists all topics of a forum: select several and lock, move or delete them at once.</li>\r\n<li>Sticky topics and announcements are set with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when you edit the first post, persistent topics (they are not removed by the automatic cleanup) with <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Managing posts</h3>\r\n<ul>\r\n<li>You can edit and delete the posts of other members. When you delete a post, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> also deletes the replies to it.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in the menu of a post moves it to another topic or splits it into a new topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In the <a href=\"[[help:history]]\">message history</a> you can restore an earlier version of a post.</li>\r\n<li>You can reply and edit in locked topics, and your posts are not checked for spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Depending on the settings, moderators also see the IP addresses of posts. Members are edited, suspended and banned by the administrators.</p>"
                 },
                 {
                     "@tag": "MODERATINGTITLE",
@@ -13135,6 +13143,59 @@
             ]
         },
         {
+            "@name": "MERGETOPIC",
+            "Resource": [
+                {
+                    "@tag": "CONFIRM",
+                    "#text": "Merge this topic into the selected topic? This cannot be undone."
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "All posts of this topic are moved into the topic you select and sorted by their dates. Watchers, tags and reply drafts go with them, the poll and the answer too if the other topic has none."
+                },
+                {
+                    "@tag": "LEAVE_POINTER",
+                    "#text": "Leave a link to the other topic in this forum"
+                },
+                {
+                    "@tag": "MERGE",
+                    "#text": "Merge Topics"
+                },
+                {
+                    "@tag": "MERGED",
+                    "#text": "The topic was merged."
+                },
+                {
+                    "@tag": "NO_TOPIC",
+                    "#text": "Please select the topic to merge into."
+                },
+                {
+                    "@tag": "POINTER_DAYS",
+                    "#text": "Days to keep the link:"
+                },
+                {
+                    "@tag": "POSTS",
+                    "#text": "{0} posts"
+                },
+                {
+                    "@tag": "SELECT_FORUM",
+                    "#text": "Forum of the other topic:"
+                },
+                {
+                    "@tag": "SELECT_TOPIC",
+                    "#text": "Merge into topic:"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Merge Topic"
+                },
+                {
+                    "@tag": "TITLE_TT",
+                    "#text": "Merge this topic into another topic"
+                }
+            ]
+        },
+        {
             "@name": "MESSAGE",
             "Resource": [
                 {
@@ -13724,6 +13785,83 @@
                 {
                     "@tag": "WATCHTOPICS",
                     "#text": "Watch Topics"
+                }
+            ]
+        },
+        {
+            "@name": "SPLITTOPIC",
+            "Resource": [
+                {
+                    "@tag": "CREATE",
+                    "#text": "Create Topic"
+                },
+                {
+                    "@tag": "DELETED",
+                    "#text": "deleted"
+                },
+                {
+                    "@tag": "FIRST_POST",
+                    "#text": "First post, stays in the topic"
+                },
+                {
+                    "@tag": "FROM_HERE",
+                    "#text": "Split topic from here"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "Select the posts to move. The first post stays in this topic."
+                },
+                {
+                    "@tag": "MOVE",
+                    "#text": "Move Posts"
+                },
+                {
+                    "@tag": "NEW_TOPIC",
+                    "#text": "Into a new topic"
+                },
+                {
+                    "@tag": "NO_POSTS",
+                    "#text": "Please select at least one post."
+                },
+                {
+                    "@tag": "NO_SUBJECT",
+                    "#text": "Please enter the subject of the new topic."
+                },
+                {
+                    "@tag": "NO_TOPIC",
+                    "#text": "Please select the topic to move the posts to."
+                },
+                {
+                    "@tag": "OTHER_TOPIC",
+                    "#text": "Into another topic"
+                },
+                {
+                    "@tag": "SELECT_FORUM",
+                    "#text": "Forum of the new or other topic:"
+                },
+                {
+                    "@tag": "SELECT_TOPIC",
+                    "#text": "Select the topic:"
+                },
+                {
+                    "@tag": "SELECTED",
+                    "#text": "{0} posts selected"
+                },
+                {
+                    "@tag": "SPLIT_DONE",
+                    "#text": "{0} posts were moved."
+                },
+                {
+                    "@tag": "SUBJECT",
+                    "#text": "Subject of the new topic:"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Split Topic"
+                },
+                {
+                    "@tag": "TITLE_TT",
+                    "#text": "Move posts of this topic to a new or another topic"
                 }
             ]
         },

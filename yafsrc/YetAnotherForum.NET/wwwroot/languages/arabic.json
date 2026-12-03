@@ -979,6 +979,10 @@
             "#text": "عرض قائمة الأعضاء"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "يدمج موضوعًا"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "يعرض الرسائل الخاصة"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "يستخدم البحث"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "يقسم موضوعًا"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>يرى المشرفون <strong>[[TOOLBAR.MODERATE]]</strong> في الشريط العلوي. تسرد الصفحة المنتديات التي تشرف عليها مع عدد <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> و<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>في المنتديات الخاضعة للإشراف (وللأعضاء الذين يجب مراجعة مشاركاتهم) لا تظهر المشاركات الجديدة إلا بعد موافقة مشرف عليها. راجع المشاركة وانقر على <strong>[[MODERATE_FORUM.APPROVE]]</strong> أو احذفها.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>تعرض القائمة المشاركات المُبلَّغ عنها مع الأسباب ومن أبلغ عنها. اقرأ المشاركة (وسجلها إذا كانت قد عُدّلت)، واتخذ إجراءً إذا لزم الأمر (عدّل المشاركة أو احذفها، أو تحدّث مع كاتبها) وانقر على <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">إدارة المواضيع</h3>\r\n<ul>\r\n<li>في الموضوع، يوفر <strong>[[POSTS.MANAGE_TOPIC]]</strong> الخيارات <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong> و<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> و<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. ويمكن للموضوع المنقول أن يترك رابطًا في المنتدى القديم لبضعة أيام.</li>\r\n<li>يسرد <strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> جميع مواضيع المنتدى: حدّد عدة مواضيع واقفلها أو انقلها أو احذفها دفعة واحدة.</li>\r\n<li>تُعيَّن المواضيع المثبتة والإعلانات من <strong>[[POSTMESSAGE.PRIORITY]]</strong> عند تعديل المشاركة الأولى، والمواضيع الدائمة (التي لا يزيلها التنظيف التلقائي) من <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">إدارة المشاركات</h3>\r\n<ul>\r\n<li>يمكنك تعديل مشاركات الأعضاء الآخرين وحذفها. عند حذف مشاركة، يحذف <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> الردود عليها أيضًا.</li>\r\n<li>ينقل <strong>[[BUTTON.BUTTON_MOVE]]</strong> في قائمة المشاركة المشاركةَ إلى موضوع آخر أو يفصلها في موضوع جديد (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>، <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>في <a href=\"[[help:history]]\">سجل المشاركة</a> يمكنك استعادة نسخة سابقة من المشاركة.</li>\r\n<li>يمكنك الرد والتعديل في المواضيع المقفلة، ولا تُفحص مشاركاتك بحثًا عن الرسائل المزعجة.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">بحسب الإعدادات، يرى المشرفون أيضًا عناوين IP للمشاركات. أما تعديل الأعضاء وإيقافهم وحظرهم فيتولاه المديرون.</p>"
+            "#text": "<p>يرى المشرفون <strong>[[TOOLBAR.MODERATE]]</strong> في الشريط العلوي. تسرد الصفحة المنتديات التي تشرف عليها مع عدد <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> و<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>في المنتديات الخاضعة للإشراف (وللأعضاء الذين يجب مراجعة مشاركاتهم) لا تظهر المشاركات الجديدة إلا بعد موافقة مشرف عليها. راجع المشاركة وانقر على <strong>[[MODERATE_FORUM.APPROVE]]</strong> أو احذفها.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>تعرض القائمة المشاركات المُبلَّغ عنها مع الأسباب ومن أبلغ عنها. اقرأ المشاركة (وسجلها إذا كانت قد عُدّلت)، واتخذ إجراءً إذا لزم الأمر (عدّل المشاركة أو احذفها، أو تحدّث مع كاتبها) وانقر على <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">إدارة المواضيع</h3>\r\n<ul>\r\n<li>في الموضوع، يوفر <strong>[[POSTS.MANAGE_TOPIC]]</strong> الخيارات <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong> و<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> و<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. ويمكن للموضوع المنقول أن يترك رابطًا في المنتدى القديم لبضعة أيام.</li><li>ينقل <strong>[[MERGETOPIC.TITLE]]</strong> جميع مشاركات الموضوع إلى موضوع آخر (مرتبة حسب تواريخها)، وينقل <strong>[[SPLITTOPIC.TITLE]]</strong> المشاركات المحددة إلى موضوع جديد أو آخر. يحدد <strong>[[SPLITTOPIC.FROM_HERE]]</strong> في قائمة المشاركة تلك المشاركة والمشاركات التالية لها.</li>\r\n<li>يسرد <strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> جميع مواضيع المنتدى: حدّد عدة مواضيع واقفلها أو انقلها أو احذفها دفعة واحدة.</li>\r\n<li>تُعيَّن المواضيع المثبتة والإعلانات من <strong>[[POSTMESSAGE.PRIORITY]]</strong> عند تعديل المشاركة الأولى، والمواضيع الدائمة (التي لا يزيلها التنظيف التلقائي) من <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">إدارة المشاركات</h3>\r\n<ul>\r\n<li>يمكنك تعديل مشاركات الأعضاء الآخرين وحذفها. عند حذف مشاركة، يحذف <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> الردود عليها أيضًا.</li>\r\n<li>ينقل <strong>[[BUTTON.BUTTON_MOVE]]</strong> في قائمة المشاركة المشاركةَ إلى موضوع آخر أو يفصلها في موضوع جديد (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>، <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>في <a href=\"[[help:history]]\">سجل المشاركة</a> يمكنك استعادة نسخة سابقة من المشاركة.</li>\r\n<li>يمكنك الرد والتعديل في المواضيع المقفلة، ولا تُفحص مشاركاتك بحثًا عن الرسائل المزعجة.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">بحسب الإعدادات، يرى المشرفون أيضًا عناوين IP للمشاركات. أما تعديل الأعضاء وإيقافهم وحظرهم فيتولاه المديرون.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "الاسم ي-أ"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "دمج هذا الموضوع في الموضوع المحدد؟ لا يمكن التراجع عن ذلك."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "تُنقل جميع مشاركات هذا الموضوع إلى الموضوع الذي تحدده وتُرتب حسب تواريخها. ينتقل معها المتابعون والوسوم ومسودات الردود، وكذلك الاستطلاع والإجابة إذا لم يكن للموضوع الآخر منها."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "ترك رابط إلى الموضوع الآخر في هذا المنتدى"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "دمج المواضيع"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "تم دمج الموضوع."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "يرجى تحديد الموضوع المراد الدمج فيه."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "عدد أيام الاحتفاظ بالرابط:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} مشاركة"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "منتدى الموضوع الآخر:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "الدمج في الموضوع:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "دمج الموضوع"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "دمج هذا الموضوع في موضوع آخر"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "الموضوع:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "إنشاء موضوع"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "محذوفة"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "المشاركة الأولى، تبقى في الموضوع"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "تقسيم الموضوع من هنا"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "حدد المشاركات المراد نقلها. تبقى المشاركة الأولى في هذا الموضوع."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "نقل المشاركات"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "إلى موضوع جديد"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "يرجى تحديد مشاركة واحدة على الأقل."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "يرجى إدخال عنوان الموضوع الجديد."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "يرجى تحديد الموضوع المراد نقل المشاركات إليه."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "إلى موضوع آخر"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "منتدى الموضوع الجديد أو الآخر:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "حدد الموضوع:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "تم تحديد {0} مشاركة"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "تم نقل {0} مشاركة."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "عنوان الموضوع الجديد:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "تقسيم الموضوع"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "نقل مشاركات من هذا الموضوع إلى موضوع جديد أو آخر"
           }
         ]
       },

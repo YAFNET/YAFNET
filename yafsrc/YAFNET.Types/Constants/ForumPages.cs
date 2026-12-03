@@ -622,5 +622,15 @@ public enum ForumPages
     /// <summary>
     /// The My Bookmarks page.
     /// </summary>
-    MyBookmarks
+    MyBookmarks,
+
+    /// <summary>
+    /// The Merge Topic page.
+    /// </summary>
+    MergeTopic,
+
+    /// <summary>
+    /// The Split Topic page.
+    /// </summary>
+    SplitTopic
 }

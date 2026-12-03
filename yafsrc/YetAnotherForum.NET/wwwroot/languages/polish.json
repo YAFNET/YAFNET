@@ -979,6 +979,10 @@
             "#text": "Przegląda listę użytkowników"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Scala temat"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Przegląda prywatne wiadomości"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Korzysta z wyszukiwarki"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Dzieli temat"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorzy widzą <strong>[[TOOLBAR.MODERATE]]</strong> w nagłówku. Strona wymienia fora, które moderujesz, z liczbą <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> i <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Na forach moderowanych (oraz w przypadku użytkowników, których posty muszą być sprawdzane) nowe posty są pokazywane dopiero po zatwierdzeniu przez moderatora. Sprawdź post i kliknij <strong>[[MODERATE_FORUM.APPROVE]]</strong> albo go usuń.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista pokazuje zgłoszone posty z powodami i tym, kto je zgłosił. Przeczytaj post (i jego historię, jeśli był edytowany), podejmij działania w razie potrzeby (edytuj lub usuń post, porozmawiaj z autorem) i kliknij <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zarządzanie tematami</h3>\r\n<ul>\r\n<li>W temacie <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferuje <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> i <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Przeniesiony temat może zostawić link w starym forum na kilka dni.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> wymienia wszystkie tematy forum: zaznacz kilka i zamknij, przenieś lub usuń je naraz.</li>\r\n<li>Tematy przyklejone i ogłoszenia ustawiasz za pomocą <strong>[[POSTMESSAGE.PRIORITY]]</strong> podczas edycji pierwszego postu, tematy trwałe (nie są usuwane przez automatyczne czyszczenie) za pomocą <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Zarządzanie postami</h3>\r\n<ul>\r\n<li>Możesz edytować i usuwać posty innych użytkowników. Przy usuwaniu postu <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> usuwa też odpowiedzi na niego.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> w menu postu przenosi go do innego tematu lub wydziela do nowego tematu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>W <a href=\"[[help:history]]\">historii postu</a> możesz przywrócić wcześniejszą wersję postu.</li>\r\n<li>Możesz odpowiadać i edytować w zamkniętych tematach, a twoje posty nie są sprawdzane pod kątem spamu.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">W zależności od ustawień moderatorzy widzą też adresy IP postów. Użytkowników edytują, zawieszają i banują administratorzy.</p>"
+            "#text": "<p>Moderatorzy widzą <strong>[[TOOLBAR.MODERATE]]</strong> w nagłówku. Strona wymienia fora, które moderujesz, z liczbą <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> i <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Na forach moderowanych (oraz w przypadku użytkowników, których posty muszą być sprawdzane) nowe posty są pokazywane dopiero po zatwierdzeniu przez moderatora. Sprawdź post i kliknij <strong>[[MODERATE_FORUM.APPROVE]]</strong> albo go usuń.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista pokazuje zgłoszone posty z powodami i tym, kto je zgłosił. Przeczytaj post (i jego historię, jeśli był edytowany), podejmij działania w razie potrzeby (edytuj lub usuń post, porozmawiaj z autorem) i kliknij <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zarządzanie tematami</h3>\r\n<ul>\r\n<li>W temacie <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferuje <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> i <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Przeniesiony temat może zostawić link w starym forum na kilka dni.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> przenosi wszystkie posty tematu do innego tematu (posortowane według daty), <strong>[[SPLITTOPIC.TITLE]]</strong> przenosi wybrane posty do nowego lub innego tematu. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> w menu posta zaznacza ten post i wszystkie kolejne.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> wymienia wszystkie tematy forum: zaznacz kilka i zamknij, przenieś lub usuń je naraz.</li>\r\n<li>Tematy przyklejone i ogłoszenia ustawiasz za pomocą <strong>[[POSTMESSAGE.PRIORITY]]</strong> podczas edycji pierwszego postu, tematy trwałe (nie są usuwane przez automatyczne czyszczenie) za pomocą <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Zarządzanie postami</h3>\r\n<ul>\r\n<li>Możesz edytować i usuwać posty innych użytkowników. Przy usuwaniu postu <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> usuwa też odpowiedzi na niego.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> w menu postu przenosi go do innego tematu lub wydziela do nowego tematu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>W <a href=\"[[help:history]]\">historii postu</a> możesz przywrócić wcześniejszą wersję postu.</li>\r\n<li>Możesz odpowiadać i edytować w zamkniętych tematach, a twoje posty nie są sprawdzane pod kątem spamu.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">W zależności od ustawień moderatorzy widzą też adresy IP postów. Użytkowników edytują, zawieszają i banują administratorzy.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Nazwa Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Scalić ten temat z wybranym tematem? Tej operacji nie można cofnąć."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Wszystkie posty tego tematu zostaną przeniesione do wybranego tematu i posortowane według daty. Obserwujący, tagi i wersje robocze odpowiedzi zostaną przeniesione razem z nimi, a także ankieta i odpowiedź, jeśli drugi temat ich nie ma."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Zostaw w tym forum link do drugiego tematu"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Scal tematy"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Temat został scalony."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Wybierz temat, z którym ma zostać scalony."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Liczba dni przechowywania linku:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "Posty: {0}"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum drugiego tematu:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Scal z tematem:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Scal temat"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Scal ten temat z innym tematem"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Temat:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Utwórz temat"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "usunięty"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Pierwszy post, zostaje w temacie"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Podziel temat od tego miejsca"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Wybierz posty do przeniesienia. Pierwszy post zostaje w tym temacie."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Przenieś posty"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Do nowego tematu"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Wybierz co najmniej jeden post."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Wpisz tytuł nowego tematu."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Wybierz temat, do którego mają zostać przeniesione posty."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Do innego tematu"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum nowego lub innego tematu:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Wybierz temat:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "Wybrane posty: {0}"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "Przeniesione posty: {0}."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Tytuł nowego tematu:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Podziel temat"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Przenieś posty tego tematu do nowego lub innego tematu"
           }
         ]
       },

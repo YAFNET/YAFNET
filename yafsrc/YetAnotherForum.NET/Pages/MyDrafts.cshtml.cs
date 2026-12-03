@@ -107,7 +107,7 @@ public class MyDraftsModel : ForumPageRegistered
 
         foreach (var draft in this.GetRepository<Draft>().ListByUser(this.PageBoardContext.PageUserID))
         {
-            var item = new DraftItem { Draft = draft, Excerpt = GetExcerpt(draft.MessageText) };
+            var item = new DraftItem { Draft = draft, Excerpt = ExcerptHelper.GetExcerpt(draft.MessageText, ExcerptLength, false) };
 
             if (draft.TopicID.HasValue)
             {
@@ -145,23 +145,6 @@ public class MyDraftsModel : ForumPageRegistered
 
             this.Drafts.Add(item);
         }
-    }
-
-    /// <summary>
-    /// The beginning of the text of a draft, without BB codes.
-    /// </summary>
-    /// <param name="message">The message.</param>
-    /// <returns>The text.</returns>
-    private static string GetExcerpt(string message)
-    {
-        if (message.IsNotSet())
-        {
-            return string.Empty;
-        }
-
-        var text = BBCodeHelper.StripBBCode(HtmlTagHelper.StripHtml(message)).RemoveMultipleWhitespace().Trim();
-
-        return text.Length > ExcerptLength ? $"{text[..ExcerptLength].TrimEnd()}…" : text;
     }
 
     /// <summary>

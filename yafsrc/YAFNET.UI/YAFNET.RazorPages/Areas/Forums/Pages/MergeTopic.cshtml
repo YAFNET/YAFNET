@@ -1,0 +1,99 @@
+@page "{t:int}/{handler?}"
+@using YAF.Core.Helpers
+@using YAF.Core.Utilities
+@using YAF.Types.Constants
+@using YAF.Types.Interfaces
+@using YAF.Web.HtmlHelpers
+@model MergeTopicModel
+
+<form method="post" class="post-action-page">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h4 mb-0">@Html.Icon("object-group")@Html.LocalizedText("MERGETOPIC", "TITLE")</h2>
+    </div>
+
+    <div class="card mb-3 post-action-preview">
+        <div class="card-header">
+            <div class="fw-semibold text-break">@Model.PageBoardContext.PageTopic.TopicName</div>
+            <div class="post-action-meta">
+                @if (Model.Starter is not null)
+                {
+                    <span>@Html.Icon("user")@Html.UserLink(Model.Starter)</span>
+                }
+                <span>@Html.Icon("clock")@Html.DisplayDateTime(DateTimeFormat.Both, Model.PageBoardContext.PageTopic.Posted)</span>
+                <span>@Html.Icon("comment")@Html.Raw(Model.GetTextFormatted("POSTS", Model.PageBoardContext.PageTopic.NumPosts))</span>
+            </div>
+        </div>
+        <div class="card-body">
+            <p class="mb-0">@Html.LocalizedText("MERGETOPIC", "INFO")</p>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <div class="mb-3">
+                <label for="ForumList" class="form-label">@Html.LocalizedText("MERGETOPIC", "SELECT_FORUM")</label>
+                <select id="ForumList" name="forumList"></select>
+                <input type="hidden" asp-for="Input.ForumListSelected" Value="@Model.Input.ForumListSelected" />
+            </div>
+            <div class="mb-3">
+                <label for="TopicList" class="form-label">@Html.LocalizedText("MERGETOPIC", "SELECT_TOPIC")</label>
+                <select id="TopicList"></select>
+                <input type="hidden" asp-for="Input.TopicListSelected" Value="@Model.Input.TopicListSelected" />
+            </div>
+
+            @if (Model.PageBoardContext.BoardSettings.ShowMoved)
+            {
+                <div class="post-action-option">
+                    <div class="form-check form-switch">
+                        <input asp-for="Input.LeavePointer" class="form-check-input" type="checkbox" />
+                        <label asp-for="Input.LeavePointer" class="form-check-label">@Html.LocalizedText("MERGETOPIC", "LEAVE_POINTER")</label>
+                    </div>
+                    <div class="row align-items-center g-2 mt-1 ms-4">
+                        <div class="col-auto">
+                            <label asp-for="Input.LinkDays" class="col-form-label">@Html.LocalizedText("MERGETOPIC", "POINTER_DAYS")</label>
+                        </div>
+                        <div class="col-auto">
+                            <input asp-for="Input.LinkDays" class="form-control form-control-sm" type="number" min="1" max="36500" />
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="post-action-bar">
+        <a role="button"
+           href="@Html.Raw(Model.Get<ILinkBuilder>().GetTopicLink(Model.PageBoardContext.PageTopic))"
+           button-style="Secondary"
+           icon="reply"
+           text-localized-page="COMMON"
+           text-localized-tag="CANCEL"></a>
+        <button type="submit"
+                asp-page-handler="Merge"
+                asp-route-t="@Model.PageBoardContext.PageTopicID"
+                button-style="Primary"
+                icon="object-group"
+                return-confirm-tag="CONFIRM"
+                text-localized-page="MERGETOPIC"
+                text-localized-tag="MERGE"></button>
+    </div>
+</form>
+
+@section Scripts {
+    @await Html.PartialAsync("_ChoicesScriptsPartial")
+    <script>
+        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.SelectForumsLoadJs(
+            "ForumList",
+            Model.GetText("SELECT_FORUM"),
+            false,
+            false,
+            "Input_ForumListSelected",
+            JavaScriptBlocks.LoadTopicsByForumJs())))
+
+        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.SelectTopicsLoadJs(
+            "TopicList",
+            "Input_TopicListSelected",
+            "Input_ForumListSelected",
+            Model.GetText("SELECT_TOPIC"))))
+    </script>
+}

@@ -979,6 +979,10 @@
             "#text": "Üye Listesini Görüntüle"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Bir konuyu birleştiriyor"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Özel mesajları görüntüle"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Arama"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Bir konuyu bölüyor"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatörler başlıkta <strong>[[TOOLBAR.MODERATE]]</strong> öğesini görür. Sayfa, moderatörlüğünü yaptığınız forumları <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ve <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> sayısıyla birlikte listeler.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderasyonlu forumlarda (ve mesajlarının kontrol edilmesi gereken üyeler için) yeni mesajlar yalnızca bir moderatör onayladıktan sonra gösterilir. Mesajı kontrol edin ve <strong>[[MODERATE_FORUM.APPROVE]]</strong> düğmesine tıklayın veya mesajı silin.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Liste bildirilen mesajları nedenleri ve bildirenlerle birlikte gösterir. Mesajı (ve düzenlendiyse geçmişini) okuyun, gerekirse önlem alın (mesajı düzenleyin veya silin, yazarla konuşun) ve <strong>[[MODERATE_FORUM.RESOLVED]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Konuları yönetme</h3>\r\n<ul>\r\n<li>Bir konuda <strong>[[POSTS.MANAGE_TOPIC]]</strong>, <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ve <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> seçeneklerini sunar. Taşınan bir konu, eski forumda birkaç gün boyunca bir bağlantı bırakabilir.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> bir forumun tüm konularını listeler: birkaçını seçin ve tek seferde kilitleyin, taşıyın veya silin.</li>\r\n<li>Sabit konular ve duyurular ilk mesajı düzenlerken <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile, kalıcı konular (otomatik temizlikte kaldırılmazlar) <strong>[[POSTMESSAGE.PERSISTENCY]]</strong> ile ayarlanır.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Mesajları yönetme</h3>\r\n<ul>\r\n<li>Diğer üyelerin mesajlarını düzenleyebilir ve silebilirsiniz. Bir mesajı silerken <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ona verilen cevapları da siler.</li>\r\n<li>Bir mesajın menüsündeki <strong>[[BUTTON.BUTTON_MOVE]]</strong> mesajı başka bir konuya taşır veya yeni bir konuya ayırır (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Mesaj geçmişinde</a> bir mesajın önceki bir sürümünü geri yükleyebilirsiniz.</li>\r\n<li>Kilitli konularda cevap verebilir ve düzenleme yapabilirsiniz; mesajlarınız istenmeyen içerik açısından kontrol edilmez.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Ayarlara bağlı olarak moderatörler mesajların IP adreslerini de görür. Üyeler yöneticiler tarafından düzenlenir, askıya alınır ve yasaklanır.</p>"
+            "#text": "<p>Moderatörler başlıkta <strong>[[TOOLBAR.MODERATE]]</strong> öğesini görür. Sayfa, moderatörlüğünü yaptığınız forumları <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ve <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> sayısıyla birlikte listeler.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderasyonlu forumlarda (ve mesajlarının kontrol edilmesi gereken üyeler için) yeni mesajlar yalnızca bir moderatör onayladıktan sonra gösterilir. Mesajı kontrol edin ve <strong>[[MODERATE_FORUM.APPROVE]]</strong> düğmesine tıklayın veya mesajı silin.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Liste bildirilen mesajları nedenleri ve bildirenlerle birlikte gösterir. Mesajı (ve düzenlendiyse geçmişini) okuyun, gerekirse önlem alın (mesajı düzenleyin veya silin, yazarla konuşun) ve <strong>[[MODERATE_FORUM.RESOLVED]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Konuları yönetme</h3>\r\n<ul>\r\n<li>Bir konuda <strong>[[POSTS.MANAGE_TOPIC]]</strong>, <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ve <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> seçeneklerini sunar. Taşınan bir konu, eski forumda birkaç gün boyunca bir bağlantı bırakabilir.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> konunun tüm iletilerini başka bir konuya taşır (tarihlerine göre sıralı), <strong>[[SPLITTOPIC.TITLE]]</strong> seçilen iletileri yeni veya başka bir konuya taşır. Bir iletinin menüsündeki <strong>[[SPLITTOPIC.FROM_HERE]]</strong> o iletiyi ve sonraki iletileri seçer.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> bir forumun tüm konularını listeler: birkaçını seçin ve tek seferde kilitleyin, taşıyın veya silin.</li>\r\n<li>Sabit konular ve duyurular ilk mesajı düzenlerken <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile, kalıcı konular (otomatik temizlikte kaldırılmazlar) <strong>[[POSTMESSAGE.PERSISTENCY]]</strong> ile ayarlanır.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Mesajları yönetme</h3>\r\n<ul>\r\n<li>Diğer üyelerin mesajlarını düzenleyebilir ve silebilirsiniz. Bir mesajı silerken <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ona verilen cevapları da siler.</li>\r\n<li>Bir mesajın menüsündeki <strong>[[BUTTON.BUTTON_MOVE]]</strong> mesajı başka bir konuya taşır veya yeni bir konuya ayırır (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Mesaj geçmişinde</a> bir mesajın önceki bir sürümünü geri yükleyebilirsiniz.</li>\r\n<li>Kilitli konularda cevap verebilir ve düzenleme yapabilirsiniz; mesajlarınız istenmeyen içerik açısından kontrol edilmez.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Ayarlara bağlı olarak moderatörler mesajların IP adreslerini de görür. Üyeler yöneticiler tarafından düzenlenir, askıya alınır ve yasaklanır.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "İsim Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Bu konu seçilen konuyla birleştirilsin mi? Bu işlem geri alınamaz."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Bu konunun tüm iletileri seçtiğiniz konuya taşınır ve tarihlerine göre sıralanır. Takipçiler, etiketler ve cevap taslakları da onlarla birlikte taşınır; diğer konuda yoksa anket ve cevap da taşınır."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Bu forumda diğer konuya bir bağlantı bırak"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Konuları birleştir"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Konu birleştirildi."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Lütfen birleştirilecek konuyu seçin."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Bağlantının tutulacağı gün sayısı:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} ileti"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Diğer konunun forumu:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Birleştirilecek konu:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Konuyu birleştir"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Bu konuyu başka bir konuyla birleştir"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Konu:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Konu oluştur"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "silinmiş"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "İlk ileti, konuda kalır"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Konuyu buradan böl"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Taşınacak iletileri seçin. İlk ileti bu konuda kalır."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "İletileri taşı"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Yeni bir konuya"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Lütfen en az bir ileti seçin."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Lütfen yeni konunun başlığını girin."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Lütfen iletilerin taşınacağı konuyu seçin."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Başka bir konuya"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Yeni veya diğer konunun forumu:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Konuyu seçin:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} ileti seçildi"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} ileti taşındı."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Yeni konunun başlığı:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Konuyu böl"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Bu konunun iletilerini yeni veya başka bir konuya taşı"
           }
         ]
       },

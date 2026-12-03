@@ -979,6 +979,10 @@
             "#text": "Katselee jäsenluetteloa"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Yhdistää aihetta"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Katselee yksityisviestejä"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Käyttää hakua"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Jakaa aihetta"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderaattorit näkevät otsakkeessa kohdan <strong>[[TOOLBAR.MODERATE]]</strong>. Sivulla luetellaan alueet, joita moderoit, sekä kohtien <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> määrät.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderoiduilla alueilla (ja jäsenillä, joiden viestit on tarkistettava) uudet viestit näytetään vasta, kun moderaattori on hyväksynyt ne. Tarkista viesti ja napsauta <strong>[[MODERATE_FORUM.APPROVE]]</strong> tai poista se.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Luettelossa näkyvät raportoidut viestit syineen ja raportoijineen. Lue viesti (ja sen historia, jos sitä on muokattu), ryhdy tarvittaessa toimiin (muokkaa tai poista viesti, keskustele kirjoittajan kanssa) ja napsauta <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Aiheiden hallinta</h3>\r\n<ul>\r\n<li>Aiheessa valikko <strong>[[POSTS.MANAGE_TOPIC]]</strong> tarjoaa valinnat <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Siirretty aihe voi jättää vanhalle alueelle linkin muutamaksi päiväksi.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> luettelee alueen kaikki aiheet: valitse useita ja lukitse, siirrä tai poista ne kerralla.</li>\r\n<li>Kiinnitetyt aiheet ja tiedotteet asetetaan kohdassa <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun muokkaat ensimmäistä viestiä, pysyvät aiheet (automaattinen siivous ei poista niitä) kohdassa <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Viestien hallinta</h3>\r\n<ul>\r\n<li>Voit muokata ja poistaa muiden jäsenten viestejä. Kun poistat viestin, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> poistaa myös siihen kirjoitetut vastaukset.</li>\r\n<li>Viestin valikon <strong>[[BUTTON.BUTTON_MOVE]]</strong> siirtää viestin toiseen aiheeseen tai erottaa sen uudeksi aiheeksi (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Viestihistoriassa</a> voit palauttaa viestin aiemman version.</li>\r\n<li>Voit vastata ja muokata lukituissa aiheissa, eikä viesteistäsi tarkisteta roskapostia.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Asetuksista riippuen moderaattorit näkevät myös viestien IP-osoitteet. Jäsenten tietojen muokkaamisesta, jäsenten jäädyttämisestä ja porttikielloista huolehtivat ylläpitäjät.</p>"
+            "#text": "<p>Moderaattorit näkevät otsakkeessa kohdan <strong>[[TOOLBAR.MODERATE]]</strong>. Sivulla luetellaan alueet, joita moderoit, sekä kohtien <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> määrät.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderoiduilla alueilla (ja jäsenillä, joiden viestit on tarkistettava) uudet viestit näytetään vasta, kun moderaattori on hyväksynyt ne. Tarkista viesti ja napsauta <strong>[[MODERATE_FORUM.APPROVE]]</strong> tai poista se.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Luettelossa näkyvät raportoidut viestit syineen ja raportoijineen. Lue viesti (ja sen historia, jos sitä on muokattu), ryhdy tarvittaessa toimiin (muokkaa tai poista viesti, keskustele kirjoittajan kanssa) ja napsauta <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Aiheiden hallinta</h3>\r\n<ul>\r\n<li>Aiheessa valikko <strong>[[POSTS.MANAGE_TOPIC]]</strong> tarjoaa valinnat <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Siirretty aihe voi jättää vanhalle alueelle linkin muutamaksi päiväksi.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> siirtää kaikki aiheen viestit toiseen aiheeseen (päivämäärän mukaan lajiteltuina), <strong>[[SPLITTOPIC.TITLE]]</strong> siirtää valitut viestit uuteen tai toiseen aiheeseen. Viestin valikon <strong>[[SPLITTOPIC.FROM_HERE]]</strong> valitsee kyseisen viestin ja sitä seuraavat viestit.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> luettelee alueen kaikki aiheet: valitse useita ja lukitse, siirrä tai poista ne kerralla.</li>\r\n<li>Kiinnitetyt aiheet ja tiedotteet asetetaan kohdassa <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun muokkaat ensimmäistä viestiä, pysyvät aiheet (automaattinen siivous ei poista niitä) kohdassa <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Viestien hallinta</h3>\r\n<ul>\r\n<li>Voit muokata ja poistaa muiden jäsenten viestejä. Kun poistat viestin, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> poistaa myös siihen kirjoitetut vastaukset.</li>\r\n<li>Viestin valikon <strong>[[BUTTON.BUTTON_MOVE]]</strong> siirtää viestin toiseen aiheeseen tai erottaa sen uudeksi aiheeksi (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Viestihistoriassa</a> voit palauttaa viestin aiemman version.</li>\r\n<li>Voit vastata ja muokata lukituissa aiheissa, eikä viesteistäsi tarkisteta roskapostia.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Asetuksista riippuen moderaattorit näkevät myös viestien IP-osoitteet. Jäsenten tietojen muokkaamisesta, jäsenten jäädyttämisestä ja porttikielloista huolehtivat ylläpitäjät.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Nimi Ö-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Yhdistetäänkö tämä aihe valittuun aiheeseen? Toimintoa ei voi perua."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Kaikki tämän aiheen viestit siirretään valitsemaasi aiheeseen ja lajitellaan päivämäärän mukaan. Seuraajat, tunnisteet ja vastausluonnokset siirtyvät mukana, samoin kysely ja vastaus, jos toisella aiheella ei ole niitä."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Jätä tähän foorumiin linkki toiseen aiheeseen"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Yhdistä aiheet"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Aihe yhdistettiin."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Valitse aihe, johon yhdistetään."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Linkin säilytyspäivät:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} viestiä"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Toisen aiheen foorumi:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Yhdistä aiheeseen:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Yhdistä aihe"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Yhdistä tämä aihe toiseen aiheeseen"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Aihe:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Luo aihe"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "poistettu"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Ensimmäinen viesti, jää aiheeseen"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Jaa aihe tästä"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Valitse siirrettävät viestit. Ensimmäinen viesti jää tähän aiheeseen."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Siirrä viestit"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Uuteen aiheeseen"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Valitse vähintään yksi viesti."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Anna uuden aiheen otsikko."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Valitse aihe, johon viestit siirretään."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Toiseen aiheeseen"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Uuden tai toisen aiheen foorumi:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Valitse aihe:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} viestiä valittu"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} viestiä siirrettiin."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Uuden aiheen otsikko:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Jaa aihe"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Siirrä tämän aiheen viestejä uuteen tai toiseen aiheeseen"
           }
         ]
       },

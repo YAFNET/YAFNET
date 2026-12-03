@@ -979,6 +979,10 @@
             "#text": "Visar medlemslistan"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Slår ihop ett ämne"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Visar privata meddelanden"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Använder sökning"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Delar ett ämne"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidhuvudet. Sidan listar de forum som du modererar med antalet <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> och <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererade forum (och för medlemmar vars inlägg måste granskas) visas nya inlägg först när en moderator har godkänt dem. Granska inlägget och klicka på <strong>[[MODERATE_FORUM.APPROVE]]</strong> eller radera det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listan visar de anmälda inläggen med anledningarna och vem som anmälde dem. Läs inlägget (och dess historik, om det har redigerats), vidta åtgärder vid behov (redigera eller radera inlägget, prata med skribenten) och klicka på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hantera ämnen</h3>\r\n<ul>\r\n<li>I ett ämne erbjuder <strong>[[POSTS.MANAGE_TOPIC]]</strong> alternativen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> och <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ett flyttat ämne kan lämna en länk kvar i det gamla forumet under några dagar.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listar alla ämnen i ett forum: markera flera och lås, flytta eller radera dem på en gång.</li>\r\n<li>Klistrade ämnen och tillkännagivanden ställs in med <strong>[[POSTMESSAGE.PRIORITY]]</strong> när du redigerar det första inlägget, beständiga ämnen (de tas inte bort av den automatiska rensningen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hantera inlägg</h3>\r\n<ul>\r\n<li>Du kan redigera och radera andra medlemmars inlägg. När du raderar ett inlägg raderar <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> även svaren på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i ett inläggs meny flyttar det till ett annat ämne eller delar ut det till ett nytt ämne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">meddelandehistoriken</a> kan du återställa en tidigare version av ett inlägg.</li>\r\n<li>Du kan svara och redigera i låsta ämnen, och dina inlägg kontrolleras inte för spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Beroende på inställningarna ser moderatorer även inläggens IP-adresser. Medlemmar redigeras, stängs av och bannlyses av administratörerna.</p>"
+            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidhuvudet. Sidan listar de forum som du modererar med antalet <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> och <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererade forum (och för medlemmar vars inlägg måste granskas) visas nya inlägg först när en moderator har godkänt dem. Granska inlägget och klicka på <strong>[[MODERATE_FORUM.APPROVE]]</strong> eller radera det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listan visar de anmälda inläggen med anledningarna och vem som anmälde dem. Läs inlägget (och dess historik, om det har redigerats), vidta åtgärder vid behov (redigera eller radera inlägget, prata med skribenten) och klicka på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hantera ämnen</h3>\r\n<ul>\r\n<li>I ett ämne erbjuder <strong>[[POSTS.MANAGE_TOPIC]]</strong> alternativen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> och <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ett flyttat ämne kan lämna en länk kvar i det gamla forumet under några dagar.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flyttar alla inlägg i ämnet till ett annat ämne (sorterade efter datum), <strong>[[SPLITTOPIC.TITLE]]</strong> flyttar valda inlägg till ett nytt eller annat ämne. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menyn för ett inlägg väljer det inlägget och de följande inläggen.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listar alla ämnen i ett forum: markera flera och lås, flytta eller radera dem på en gång.</li>\r\n<li>Klistrade ämnen och tillkännagivanden ställs in med <strong>[[POSTMESSAGE.PRIORITY]]</strong> när du redigerar det första inlägget, beständiga ämnen (de tas inte bort av den automatiska rensningen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hantera inlägg</h3>\r\n<ul>\r\n<li>Du kan redigera och radera andra medlemmars inlägg. När du raderar ett inlägg raderar <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> även svaren på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i ett inläggs meny flyttar det till ett annat ämne eller delar ut det till ett nytt ämne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">meddelandehistoriken</a> kan du återställa en tidigare version av ett inlägg.</li>\r\n<li>Du kan svara och redigera i låsta ämnen, och dina inlägg kontrolleras inte för spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Beroende på inställningarna ser moderatorer även inläggens IP-adresser. Medlemmar redigeras, stängs av och bannlyses av administratörerna.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Namn Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Slå ihop det här ämnet med det valda ämnet? Det kan inte ångras."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Alla inlägg i det här ämnet flyttas till ämnet du väljer och sorteras efter datum. Bevakare, taggar och svarsutkast följer med, omröstningen och svaret också om det andra ämnet saknar dem."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Lämna en länk till det andra ämnet i det här forumet"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Slå ihop ämnen"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Ämnet slogs ihop."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Välj ämnet som det ska slås ihop med."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Antal dagar länken behålls:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} inlägg"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum för det andra ämnet:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Slå ihop med ämne:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Slå ihop ämne"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Slå ihop det här ämnet med ett annat ämne"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Ämne:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Skapa ämne"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "borttaget"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Första inlägget, stannar i ämnet"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Dela ämnet härifrån"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Välj inläggen som ska flyttas. Det första inlägget stannar i det här ämnet."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Flytta inlägg"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Till ett nytt ämne"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Välj minst ett inlägg."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Ange rubriken för det nya ämnet."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Välj ämnet som inläggen ska flyttas till."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Till ett annat ämne"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum för det nya eller andra ämnet:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Välj ämnet:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} inlägg valda"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} inlägg flyttades."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Rubrik för det nya ämnet:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Dela ämne"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Flytta inlägg från det här ämnet till ett nytt eller annat ämne"
           }
         ]
       },

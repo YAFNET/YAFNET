@@ -979,6 +979,10 @@
             "#text": "Peržiūri narių sąrašą"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Sujungia temą"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Peržiūri privačias žinutes"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Naudoja paiešką"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Dalija temą"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatoriai antraštėje mato <strong>[[TOOLBAR.MODERATE]]</strong>. Puslapyje išvardyti jūsų moderuojami forumai su <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ir <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> skaičiumi.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderuojamuose forumuose (ir narių, kurių pranešimus reikia tikrinti, atveju) nauji pranešimai rodomi tik po to, kai juos patvirtina moderatorius. Patikrinkite pranešimą ir spustelėkite <strong>[[MODERATE_FORUM.APPROVE]]</strong> arba jį ištrinkite.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Sąraše rodomi pranešti įrašai su priežastimis ir tuo, kas apie juos pranešė. Perskaitykite pranešimą (ir jo istoriją, jei jis buvo redaguotas), prireikus imkitės veiksmų (redaguokite ar ištrinkite pranešimą, pasikalbėkite su autoriumi) ir spustelėkite <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Temų tvarkymas</h3>\r\n<ul>\r\n<li>Temoje <strong>[[POSTS.MANAGE_TOPIC]]</strong> siūlo <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ir <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Perkelta tema senajame forume kelias dienas gali palikti nuorodą.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> išvardija visas forumo temas: pažymėkite kelias ir iš karto jas užrakinkite, perkelkite ar ištrinkite.</li>\r\n<li>Prisegtos temos ir skelbimai nustatomi su <strong>[[POSTMESSAGE.PRIORITY]]</strong> redaguojant pirmąjį pranešimą, nuolatinės temos (automatinis valymas jų nepašalina) – su <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Pranešimų tvarkymas</h3>\r\n<ul>\r\n<li>Galite redaguoti ir trinti kitų narių pranešimus. Kai trinate pranešimą, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ištrina ir atsakymus į jį.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> pranešimo meniu perkelia jį į kitą temą arba atskiria į naują temą (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Pranešimo istorijoje</a> galite atkurti ankstesnę pranešimo versiją.</li>\r\n<li>Galite atsakyti ir redaguoti užrakintose temose, o jūsų pranešimai netikrinami dėl šlamšto.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Priklausomai nuo nustatymų, moderatoriai taip pat mato pranešimų IP adresus. Narius redaguoja, sustabdo ir užblokuoja administratoriai.</p>"
+            "#text": "<p>Moderatoriai antraštėje mato <strong>[[TOOLBAR.MODERATE]]</strong>. Puslapyje išvardyti jūsų moderuojami forumai su <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ir <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> skaičiumi.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderuojamuose forumuose (ir narių, kurių pranešimus reikia tikrinti, atveju) nauji pranešimai rodomi tik po to, kai juos patvirtina moderatorius. Patikrinkite pranešimą ir spustelėkite <strong>[[MODERATE_FORUM.APPROVE]]</strong> arba jį ištrinkite.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Sąraše rodomi pranešti įrašai su priežastimis ir tuo, kas apie juos pranešė. Perskaitykite pranešimą (ir jo istoriją, jei jis buvo redaguotas), prireikus imkitės veiksmų (redaguokite ar ištrinkite pranešimą, pasikalbėkite su autoriumi) ir spustelėkite <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Temų tvarkymas</h3>\r\n<ul>\r\n<li>Temoje <strong>[[POSTS.MANAGE_TOPIC]]</strong> siūlo <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ir <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Perkelta tema senajame forume kelias dienas gali palikti nuorodą.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> perkelia visus temos pranešimus į kitą temą (surikiuotus pagal datą), <strong>[[SPLITTOPIC.TITLE]]</strong> perkelia pasirinktus pranešimus į naują arba kitą temą. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> pranešimo meniu pasirenka tą pranešimą ir po jo einančius.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> išvardija visas forumo temas: pažymėkite kelias ir iš karto jas užrakinkite, perkelkite ar ištrinkite.</li>\r\n<li>Prisegtos temos ir skelbimai nustatomi su <strong>[[POSTMESSAGE.PRIORITY]]</strong> redaguojant pirmąjį pranešimą, nuolatinės temos (automatinis valymas jų nepašalina) – su <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Pranešimų tvarkymas</h3>\r\n<ul>\r\n<li>Galite redaguoti ir trinti kitų narių pranešimus. Kai trinate pranešimą, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ištrina ir atsakymus į jį.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> pranešimo meniu perkelia jį į kitą temą arba atskiria į naują temą (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Pranešimo istorijoje</a> galite atkurti ankstesnę pranešimo versiją.</li>\r\n<li>Galite atsakyti ir redaguoti užrakintose temose, o jūsų pranešimai netikrinami dėl šlamšto.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Priklausomai nuo nustatymų, moderatoriai taip pat mato pranešimų IP adresus. Narius redaguoja, sustabdo ir užblokuoja administratoriai.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Vardas Z–A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Sujungti šią temą su pasirinkta tema? To negalima atšaukti."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Visi šios temos pranešimai perkeliami į pasirinktą temą ir surikiuojami pagal datą. Kartu perkeliami stebėtojai, žymės ir atsakymų juodraščiai, taip pat apklausa ir atsakymas, jei kita tema jų neturi."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Palikti šiame forume nuorodą į kitą temą"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Sujungti temas"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Tema sujungta."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Pasirinkite temą, su kuria sujungti."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Kiek dienų laikyti nuorodą:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} pranešimų"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Kitos temos forumas:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Sujungti su tema:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Sujungti temą"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Sujungti šią temą su kita tema"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Tema:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Sukurti temą"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "ištrintas"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Pirmasis pranešimas, lieka temoje"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Padalinti temą nuo čia"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Pasirinkite perkeliamus pranešimus. Pirmasis pranešimas lieka šioje temoje."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Perkelti pranešimus"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Į naują temą"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Pasirinkite bent vieną pranešimą."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Įveskite naujos temos pavadinimą."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Pasirinkite temą, į kurią perkelti pranešimus."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Į kitą temą"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Naujos arba kitos temos forumas:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Pasirinkite temą:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "Pasirinkta pranešimų: {0}"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "Perkelta pranešimų: {0}."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Naujos temos pavadinimas:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Padalinti temą"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Perkelti šios temos pranešimus į naują arba kitą temą"
           }
         ]
       },

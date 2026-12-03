@@ -979,6 +979,10 @@
             "#text": "Vizualizează lista membrilor"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Unește un subiect"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Vizualizează mesajele private"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Folosește căutarea"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Împarte un subiect"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorii văd <strong>[[TOOLBAR.MODERATE]]</strong> în antet. Pagina enumeră forumurile pe care le moderați, cu numărul de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> și <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>În forumurile moderate (și pentru membrii ale căror postări trebuie verificate), postările noi sunt afișate doar după ce un moderator le-a aprobat. Verificați postarea și faceți clic pe <strong>[[MODERATE_FORUM.APPROVE]]</strong> sau ștergeți-o.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista afișează postările raportate, cu motivele și cu cine le-a raportat. Citiți postarea (și istoricul ei, dacă a fost editată), luați măsuri dacă este nevoie (editați sau ștergeți postarea, discutați cu autorul) și faceți clic pe <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionarea subiectelor</h3>\r\n<ul>\r\n<li>Într-un subiect, <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferă <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> și <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un subiect mutat poate lăsa un link în forumul vechi timp de câteva zile.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumeră toate subiectele unui forum: selectați mai multe și blocați-le, mutați-le sau ștergeți-le deodată.</li>\r\n<li>Subiectele fixate și anunțurile se setează cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când editați prima postare, subiectele persistente (nu sunt eliminate de curățarea automată) cu <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionarea postărilor</h3>\r\n<ul>\r\n<li>Puteți edita și șterge postările altor membri. Când ștergeți o postare, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> șterge și răspunsurile la aceasta.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> din meniul unei postări o mută în alt subiect sau o separă într-un subiect nou (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>În <a href=\"[[help:history]]\">istoricul postării</a> puteți restaura o versiune anterioară a unei postări.</li>\r\n<li>Puteți răspunde și edita în subiectele blocate, iar postările dumneavoastră nu sunt verificate pentru spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">În funcție de setări, moderatorii văd și adresele IP ale postărilor. Membrii sunt editați, suspendați și interziși de administratori.</p>"
+            "#text": "<p>Moderatorii văd <strong>[[TOOLBAR.MODERATE]]</strong> în antet. Pagina enumeră forumurile pe care le moderați, cu numărul de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> și <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>În forumurile moderate (și pentru membrii ale căror postări trebuie verificate), postările noi sunt afișate doar după ce un moderator le-a aprobat. Verificați postarea și faceți clic pe <strong>[[MODERATE_FORUM.APPROVE]]</strong> sau ștergeți-o.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista afișează postările raportate, cu motivele și cu cine le-a raportat. Citiți postarea (și istoricul ei, dacă a fost editată), luați măsuri dacă este nevoie (editați sau ștergeți postarea, discutați cu autorul) și faceți clic pe <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionarea subiectelor</h3>\r\n<ul>\r\n<li>Într-un subiect, <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferă <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> și <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un subiect mutat poate lăsa un link în forumul vechi timp de câteva zile.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> mută toate mesajele subiectului în alt subiect (sortate după dată), <strong>[[SPLITTOPIC.TITLE]]</strong> mută mesajele selectate într-un subiect nou sau în altul. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> din meniul unui mesaj selectează acel mesaj și pe cele următoare.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumeră toate subiectele unui forum: selectați mai multe și blocați-le, mutați-le sau ștergeți-le deodată.</li>\r\n<li>Subiectele fixate și anunțurile se setează cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când editați prima postare, subiectele persistente (nu sunt eliminate de curățarea automată) cu <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionarea postărilor</h3>\r\n<ul>\r\n<li>Puteți edita și șterge postările altor membri. Când ștergeți o postare, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> șterge și răspunsurile la aceasta.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> din meniul unei postări o mută în alt subiect sau o separă într-un subiect nou (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>În <a href=\"[[help:history]]\">istoricul postării</a> puteți restaura o versiune anterioară a unei postări.</li>\r\n<li>Puteți răspunde și edita în subiectele blocate, iar postările dumneavoastră nu sunt verificate pentru spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">În funcție de setări, moderatorii văd și adresele IP ale postărilor. Membrii sunt editați, suspendați și interziși de administratori.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Nume Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Uniți acest subiect cu subiectul selectat? Acțiunea nu poate fi anulată."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Toate mesajele acestui subiect sunt mutate în subiectul ales și sortate după dată. Urmăritorii, etichetele și ciornele de răspuns se mută odată cu ele, la fel sondajul și răspunsul dacă celălalt subiect nu are."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Lăsați în acest forum un link către celălalt subiect"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Uniți subiectele"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Subiectul a fost unit."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Selectați subiectul cu care se unește."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Zile de păstrare a linkului:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} mesaje"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forumul celuilalt subiect:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Uniți cu subiectul:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Uniți subiectul"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Uniți acest subiect cu alt subiect"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Subiect:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Creați subiectul"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "șters"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Primul mesaj, rămâne în subiect"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Împărțiți subiectul de aici"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Selectați mesajele de mutat. Primul mesaj rămâne în acest subiect."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Mutați mesajele"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Într-un subiect nou"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Selectați cel puțin un mesaj."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Introduceți titlul noului subiect."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Selectați subiectul în care se mută mesajele."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "În alt subiect"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forumul subiectului nou sau al celuilalt subiect:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Selectați subiectul:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} mesaje selectate"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} mesaje au fost mutate."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Titlul noului subiect:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Împărțiți subiectul"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Mutați mesaje din acest subiect într-un subiect nou sau în altul"
           }
         ]
       },

@@ -75,6 +75,57 @@
         }
     }
 
+    // split topic: the posts of the topic to select
+    .split-posts {
+        max-height: 32rem;
+        overflow: auto;
+    }
+
+    .split-post {
+        display: flex;
+        gap: .75rem;
+        align-items: flex-start;
+
+        .form-check-input {
+            flex: 0 0 auto;
+            margin-top: .25rem;
+        }
+
+        .split-post-main {
+            flex: 1 1 auto;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .split-post-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: .25rem .75rem;
+            font-size: .875rem;
+            color: var(--bs-secondary-color);
+        }
+
+        .split-post-excerpt {
+            display: block;
+            overflow-wrap: anywhere;
+        }
+
+        .split-post-from {
+            flex: 0 0 auto;
+            white-space: nowrap;
+        }
+
+        &.is-first .split-post-main {
+            cursor: default;
+            opacity: .75;
+        }
+
+        &:has(.form-check-input:checked) {
+            background-color: var(--bs-primary-bg-subtle);
+        }
+    }
+
     // edit history: one version per row
     .history-version {
         display: flex;

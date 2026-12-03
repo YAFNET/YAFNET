@@ -979,6 +979,10 @@
             "#text": "در حال مشاهده فهرست اعضا"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "در حال ادغام یک موضوع"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "در حال مشاهده پیام‌های خصوصی"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "در حال استفاده از جستجو"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "در حال تقسیم یک موضوع"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>ناظران <strong>[[TOOLBAR.MODERATE]]</strong> را در نوار بالا می‌بینند. این صفحه انجمن‌هایی را که نظارت می‌کنید با تعداد <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> و <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> فهرست می‌کند.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>در انجمن‌های نظارت‌شده (و برای اعضایی که پست‌هایشان باید بررسی شود) پست‌های جدید فقط پس از تأیید یک ناظر نمایش داده می‌شوند. پست را بررسی کنید و روی <strong>[[MODERATE_FORUM.APPROVE]]</strong> کلیک کنید یا آن را حذف کنید.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>این فهرست پست‌های گزارش‌شده را با دلایل و گزارش‌دهندگان نشان می‌دهد. پست (و اگر ویرایش شده، تاریخچه‌ی آن) را بخوانید، در صورت نیاز اقدام کنید (پست را ویرایش یا حذف کنید، با نویسنده صحبت کنید) و روی <strong>[[MODERATE_FORUM.RESOLVED]]</strong> کلیک کنید.</p>\r\n<h3 class=\"h6 mt-3\">مدیریت موضوع‌ها</h3>\r\n<ul>\r\n<li>درون یک موضوع، <strong>[[POSTS.MANAGE_TOPIC]]</strong> گزینه‌های <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>، <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> و <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> را ارائه می‌دهد. موضوع منتقل‌شده می‌تواند برای چند روز پیوندی در انجمن قبلی بگذارد.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> همه‌ی موضوع‌های یک انجمن را فهرست می‌کند: چند موضوع را انتخاب کنید و آن‌ها را یک‌جا قفل، منتقل یا حذف کنید.</li>\r\n<li>موضوع‌های سنجاق‌شده و اطلاعیه‌ها هنگام ویرایش پست نخست با <strong>[[POSTMESSAGE.PRIORITY]]</strong> تعیین می‌شوند، و موضوع‌های ماندگار (که پاک‌سازی خودکار حذفشان نمی‌کند) با <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">مدیریت پست‌ها</h3>\r\n<ul>\r\n<li>می‌توانید پست‌های اعضای دیگر را ویرایش و حذف کنید. هنگام حذف یک پست، <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> پاسخ‌های آن را هم حذف می‌کند.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> در منوی یک پست، آن را به موضوع دیگری منتقل می‌کند یا در یک موضوع جدید جدا می‌کند (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>، <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>در <a href=\"[[help:history]]\">تاریخچه‌ی پیام</a> می‌توانید نسخه‌ی قبلی یک پست را بازگردانید.</li>\r\n<li>می‌توانید در موضوع‌های قفل‌شده پاسخ دهید و ویرایش کنید، و پست‌های شما از نظر هرزنامه بررسی نمی‌شوند.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">بسته به تنظیمات، ناظران نشانی‌های IP پست‌ها را هم می‌بینند. ویرایش، تعلیق و مسدود کردن اعضا بر عهده‌ی مدیران است.</p>"
+            "#text": "<p>ناظران <strong>[[TOOLBAR.MODERATE]]</strong> را در نوار بالا می‌بینند. این صفحه انجمن‌هایی را که نظارت می‌کنید با تعداد <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> و <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> فهرست می‌کند.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>در انجمن‌های نظارت‌شده (و برای اعضایی که پست‌هایشان باید بررسی شود) پست‌های جدید فقط پس از تأیید یک ناظر نمایش داده می‌شوند. پست را بررسی کنید و روی <strong>[[MODERATE_FORUM.APPROVE]]</strong> کلیک کنید یا آن را حذف کنید.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>این فهرست پست‌های گزارش‌شده را با دلایل و گزارش‌دهندگان نشان می‌دهد. پست (و اگر ویرایش شده، تاریخچه‌ی آن) را بخوانید، در صورت نیاز اقدام کنید (پست را ویرایش یا حذف کنید، با نویسنده صحبت کنید) و روی <strong>[[MODERATE_FORUM.RESOLVED]]</strong> کلیک کنید.</p>\r\n<h3 class=\"h6 mt-3\">مدیریت موضوع‌ها</h3>\r\n<ul>\r\n<li>درون یک موضوع، <strong>[[POSTS.MANAGE_TOPIC]]</strong> گزینه‌های <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>، <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> و <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> را ارائه می‌دهد. موضوع منتقل‌شده می‌تواند برای چند روز پیوندی در انجمن قبلی بگذارد.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> همه پست‌های موضوع را به موضوعی دیگر منتقل می‌کند (مرتب بر اساس تاریخ)، <strong>[[SPLITTOPIC.TITLE]]</strong> پست‌های انتخاب‌شده را به یک موضوع جدید یا دیگر منتقل می‌کند. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> در منوی یک پست، آن پست و پست‌های بعدی را انتخاب می‌کند.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> همه‌ی موضوع‌های یک انجمن را فهرست می‌کند: چند موضوع را انتخاب کنید و آن‌ها را یک‌جا قفل، منتقل یا حذف کنید.</li>\r\n<li>موضوع‌های سنجاق‌شده و اطلاعیه‌ها هنگام ویرایش پست نخست با <strong>[[POSTMESSAGE.PRIORITY]]</strong> تعیین می‌شوند، و موضوع‌های ماندگار (که پاک‌سازی خودکار حذفشان نمی‌کند) با <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">مدیریت پست‌ها</h3>\r\n<ul>\r\n<li>می‌توانید پست‌های اعضای دیگر را ویرایش و حذف کنید. هنگام حذف یک پست، <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> پاسخ‌های آن را هم حذف می‌کند.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> در منوی یک پست، آن را به موضوع دیگری منتقل می‌کند یا در یک موضوع جدید جدا می‌کند (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>، <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>در <a href=\"[[help:history]]\">تاریخچه‌ی پیام</a> می‌توانید نسخه‌ی قبلی یک پست را بازگردانید.</li>\r\n<li>می‌توانید در موضوع‌های قفل‌شده پاسخ دهید و ویرایش کنید، و پست‌های شما از نظر هرزنامه بررسی نمی‌شوند.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">بسته به تنظیمات، ناظران نشانی‌های IP پست‌ها را هم می‌بینند. ویرایش، تعلیق و مسدود کردن اعضا بر عهده‌ی مدیران است.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "نام (ی-الف)"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "این موضوع با موضوع انتخاب‌شده ادغام شود؟ این کار قابل بازگشت نیست."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "همه پست‌های این موضوع به موضوعی که انتخاب می‌کنید منتقل و بر اساس تاریخ مرتب می‌شوند. دنبال‌کنندگان، برچسب‌ها و پیش‌نویس‌های پاسخ همراه آن‌ها منتقل می‌شوند و اگر موضوع دیگر نظرسنجی و پاسخ نداشته باشد، آن‌ها نیز منتقل می‌شوند."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "یک پیوند به موضوع دیگر در این انجمن باقی بماند"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "ادغام موضوعات"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "موضوع ادغام شد."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "لطفاً موضوعی را که باید با آن ادغام شود انتخاب کنید."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "تعداد روزهای نگهداری پیوند:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} پست"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "انجمن موضوع دیگر:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "ادغام با موضوع:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "ادغام موضوع"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "ادغام این موضوع با موضوعی دیگر"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "موضوع:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "ایجاد موضوع"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "حذف‌شده"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "پست نخست، در موضوع باقی می‌ماند"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "تقسیم موضوع از اینجا"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "پست‌هایی را که باید منتقل شوند انتخاب کنید. پست نخست در این موضوع باقی می‌ماند."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "انتقال پست‌ها"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "به یک موضوع جدید"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "لطفاً دست‌کم یک پست انتخاب کنید."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "لطفاً عنوان موضوع جدید را وارد کنید."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "لطفاً موضوعی را که پست‌ها به آن منتقل شوند انتخاب کنید."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "به موضوعی دیگر"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "انجمن موضوع جدید یا دیگر:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "موضوع را انتخاب کنید:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} پست انتخاب شد"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} پست منتقل شد."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "عنوان موضوع جدید:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "تقسیم موضوع"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "انتقال پست‌های این موضوع به یک موضوع جدید یا دیگر"
           }
         ]
       },

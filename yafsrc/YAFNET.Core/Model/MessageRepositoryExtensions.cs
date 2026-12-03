@@ -755,6 +755,59 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
+        /// Splits posts from a topic: the posts are moved to the other topic (in the order of their dates), the
+        /// first post of the topic stays.
+        /// </summary>
+        /// <param name="oldTopic">The topic of the posts.</param>
+        /// <param name="messageIds">The posts to move.</param>
+        /// <param name="moveToTopicId">The topic that gets the posts.</param>
+        /// <returns>The number of moved posts.</returns>
+        public async Task<int> SplitAsync(Topic oldTopic,
+            ICollection<int> messageIds,
+            int moveToTopicId)
+        {
+            var posts = (await repository.GetAsync(
+                    m => m.TopicID == oldTopic.ID && m.Position > 0 && Sql.In(m.ID, messageIds)))
+                .OrderBy(m => m.Posted).ThenBy(m => m.ID).ToList();
+
+            if (posts.Count == 0)
+            {
+                return 0;
+            }
+
+            foreach (var post in posts)
+            {
+                await repository.MoveAsync(post, moveToTopicId);
+            }
+
+            // the answer of the old topic was moved: the old topic has no answer anymore, the post is no
+            // answer in the new topic
+            if (oldTopic.AnswerMessageId is { } answerId && posts.Exists(p => p.ID == answerId))
+            {
+                await BoardContext.Current.GetRepository<Topic>().RemoveAnswerMessageAsync(oldTopic.ID);
+
+                var answer = await repository.GetByIdAsync(answerId);
+                var answerFlags = answer.MessageFlags;
+
+                answerFlags.IsAnswer = false;
+
+                await repository.UpdateFlagsAsync(answerId, answerFlags.BitValue);
+            }
+
+            await repository.UpdateSearchIndexOfTopicAsync(moveToTopicId);
+
+            var topic = await BoardContext.Current.GetRepository<Topic>().GetByIdAsync(moveToTopicId);
+
+            await BoardContext.Current.Get<IRaiseEventAsync>().RaiseAsync(new UpdateTopicLastPostEvent(topic.ForumID, moveToTopicId));
+            await BoardContext.Current.Get<IRaiseEventAsync>().RaiseAsync(new UpdateTopicLastPostEvent(oldTopic.ForumID, oldTopic.ID));
+
+            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateForumStatsEvent(topic.ForumID));
+            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateForumStatsEvent(oldTopic.ForumID));
+
+            return posts.Count;
+        }
+
+        /// <summary>
         /// gets list of replies to message
         /// </summary>
         /// <param name="messageId">

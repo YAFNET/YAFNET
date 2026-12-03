@@ -979,6 +979,10 @@
             "#text": "Zobrazuje seznam uživatelů"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Slučuje téma"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Zobrazuje soukromé zprávy"
           },
@@ -1093,6 +1097,10 @@
           {
             "@tag": "SEARCH",
             "#text": "Používá vyhledávání"
+          },
+          {
+            "@tag": "SPLITTOPIC",
+            "#text": "Rozděluje téma"
           },
           {
             "@tag": "SUBSCRIPTIONS",
@@ -12343,7 +12351,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderátoři vidí v záhlaví položku <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádí fóra, která moderujete, s počtem položek <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórech (a u uživatelů, jejichž příspěvky se musí kontrolovat) se nové příspěvky zobrazí až po schválení moderátorem. Zkontrolujte příspěvek a klikněte na <strong>[[MODERATE_FORUM.APPROVE]]</strong>, nebo ho smažte.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Seznam zobrazuje nahlášené příspěvky s důvody a s tím, kdo je nahlásil. Přečtěte si příspěvek (a jeho historii, pokud byl upraven), v případě potřeby zasáhněte (upravte nebo smažte příspěvek, promluvte si s autorem) a klikněte na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa témat</h3>\r\n<ul>\r\n<li>V tématu nabízí <strong>[[POSTS.MANAGE_TOPIC]]</strong> volby <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Přesunuté téma může na několik dní zanechat odkaz ve starém fóru.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všechna témata fóra: vyberte několik a zamkněte, přesuňte nebo smažte je najednou.</li>\r\n<li>Připnutá témata a oznámení se nastavují pomocí <strong>[[POSTMESSAGE.PRIORITY]]</strong> při úpravě prvního příspěvku, trvalá témata (automatické čištění je neodstraní) pomocí <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa příspěvků</h3>\r\n<ul>\r\n<li>Můžete upravovat a mazat příspěvky ostatních uživatelů. Při mazání příspěvku <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> smaže i odpovědi na něj.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v nabídce příspěvku ho přesune do jiného tématu nebo ho oddělí do nového tématu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>V <a href=\"[[help:history]]\">historii příspěvku</a> můžete obnovit dřívější verzi příspěvku.</li>\r\n<li>V zamčených tématech můžete odpovídat a upravovat a vaše příspěvky se nekontrolují na spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">V závislosti na nastavení vidí moderátoři také IP adresy příspěvků. Úpravy, pozastavení a zablokování uživatelů provádějí administrátoři.</p>"
+            "#text": "<p>Moderátoři vidí v záhlaví položku <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádí fóra, která moderujete, s počtem položek <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórech (a u uživatelů, jejichž příspěvky se musí kontrolovat) se nové příspěvky zobrazí až po schválení moderátorem. Zkontrolujte příspěvek a klikněte na <strong>[[MODERATE_FORUM.APPROVE]]</strong>, nebo ho smažte.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Seznam zobrazuje nahlášené příspěvky s důvody a s tím, kdo je nahlásil. Přečtěte si příspěvek (a jeho historii, pokud byl upraven), v případě potřeby zasáhněte (upravte nebo smažte příspěvek, promluvte si s autorem) a klikněte na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa témat</h3>\r\n<ul>\r\n<li>V tématu nabízí <strong>[[POSTS.MANAGE_TOPIC]]</strong> volby <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Přesunuté téma může na několik dní zanechat odkaz ve starém fóru.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> přesune všechny příspěvky tématu do jiného tématu (seřazené podle data), <strong>[[SPLITTOPIC.TITLE]]</strong> přesune vybrané příspěvky do nového nebo jiného tématu. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> v nabídce příspěvku vybere tento příspěvek a všechny následující.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všechna témata fóra: vyberte několik a zamkněte, přesuňte nebo smažte je najednou.</li>\r\n<li>Připnutá témata a oznámení se nastavují pomocí <strong>[[POSTMESSAGE.PRIORITY]]</strong> při úpravě prvního příspěvku, trvalá témata (automatické čištění je neodstraní) pomocí <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa příspěvků</h3>\r\n<ul>\r\n<li>Můžete upravovat a mazat příspěvky ostatních uživatelů. Při mazání příspěvku <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> smaže i odpovědi na něj.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v nabídce příspěvku ho přesune do jiného tématu nebo ho oddělí do nového tématu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>V <a href=\"[[help:history]]\">historii příspěvku</a> můžete obnovit dřívější verzi příspěvku.</li>\r\n<li>V zamčených tématech můžete odpovídat a upravovat a vaše příspěvky se nekontrolují na spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">V závislosti na nastavení vidí moderátoři také IP adresy příspěvků. Úpravy, pozastavení a zablokování uživatelů provádějí administrátoři.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13131,6 +13139,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Jméno Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Sloučit toto téma s vybraným tématem? Tuto akci nelze vrátit."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Všechny příspěvky tohoto tématu se přesunou do vybraného tématu a seřadí se podle data. Sledující, štítky a koncepty odpovědí se přesunou s nimi, anketa a odpověď také, pokud je druhé téma nemá."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Ponechat v tomto fóru odkaz na druhé téma"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Sloučit témata"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Téma bylo sloučeno."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vyberte téma, do kterého se má sloučit."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Počet dní, po které zůstane odkaz:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} příspěvků"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Fórum druhého tématu:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Sloučit do tématu:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Sloučit téma"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Sloučit toto téma s jiným tématem"
           }
         ]
       },
@@ -15607,6 +15668,83 @@
           {
             "@tag": "TOPIC",
             "#text": "Téma:"
+          }
+        ]
+      },
+      {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Vytvořit téma"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "smazáno"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "První příspěvek, zůstává v tématu"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Rozdělit téma odsud"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vyberte příspěvky k přesunutí. První příspěvek zůstává v tomto tématu."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Přesunout příspěvky"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Do nového tématu"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Vyberte alespoň jeden příspěvek."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Zadejte předmět nového tématu."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vyberte téma, do kterého se mají příspěvky přesunout."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Do jiného tématu"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Fórum nového nebo jiného tématu:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Vyberte téma:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "Vybráno příspěvků: {0}"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "Přesunuto příspěvků: {0}."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Předmět nového tématu:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Rozdělit téma"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Přesunout příspěvky tohoto tématu do nového nebo jiného tématu"
           }
         ]
       },
