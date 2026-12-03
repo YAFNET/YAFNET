@@ -90,12 +90,29 @@ public class Stats : ForumBaseController
                 .GroupBy(u => new { u.Joined.Date.Year, u.Joined.Date.Month })
                 .Select(g => new StatsData { Label = $"{ShortMonth(this.GetText("CALENDER", g.Key.Month.ToString()))} {g.Key.Year}", Data = g.Count() });
 
+            // the posts and new topics of the last 30 days (cached for some minutes, a busy board has many posts)
+            var boardId = this.Get<BoardSettings>().BoardId;
+            var firstDay = DateTime.UtcNow.Date.AddDays(-(ActivityDays - 1));
+
+            var posts = await this.Get<IDataCache>().GetOrSetAsync(
+                $"{Constants.Cache.PostActivity}{boardId}",
+                async () =>
+                {
+                    var messages = this.GetRepository<Message>();
+
+                    return (await messages.GetPostTimesAsync(boardId, firstDay, false),
+                        await messages.GetPostTimesAsync(boardId, firstDay, true));
+                },
+                TimeSpan.FromMinutes(10));
+
             var results = new UserStats
             {
                 Browsers = browsers,
                 Platforms = platforms,
                 Countries = countries,
-                Registrations = registrations
+                Registrations = registrations,
+                Posts = this.ByDay(posts.Item1, firstDay),
+                Topics = this.ByDay(posts.Item2, firstDay)
             };
 
             return this.Ok(results);
@@ -106,6 +123,34 @@ public class Stats : ForumBaseController
 
             return this.NotFound();
         }
+    }
+
+    /// <summary>
+    /// The days of the activity chart.
+    /// </summary>
+    private const int ActivityDays = 30;
+
+    /// <summary>
+    /// Counts the times by day (UTC), every day of the chart has a value (also 0).
+    /// </summary>
+    /// <param name="times">The times.</param>
+    /// <param name="firstDay">The first day.</param>
+    /// <returns>The values of the days.</returns>
+    private IEnumerable<StatsData> ByDay(List<DateTime> times, DateTime firstDay)
+    {
+        var counts = times.GroupBy(t => t.Date).ToDictionary(g => g.Key, g => g.Count());
+
+        return Enumerable.Range(0, ActivityDays).Select(
+            i =>
+            {
+                var day = firstDay.AddDays(i);
+
+                return new StatsData
+                {
+                    Label = $"{day.Day} {ShortMonth(this.GetText("CALENDER", day.Month.ToString()))}",
+                    Data = counts.GetValueOrDefault(day)
+                };
+            }).ToList();
     }
 
     /// <summary>

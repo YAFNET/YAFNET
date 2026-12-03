@@ -7,6 +7,7 @@ const canvasBrowsers = document.getElementById('chart-browsers') as HTMLCanvasEl
 const canvasPlatforms = document.getElementById('chart-platforms') as HTMLCanvasElement;
 const canvasCountries = document.getElementById('chart-countries') as HTMLCanvasElement;
 const canvasRegistrations = document.getElementById('chart-registrations') as HTMLCanvasElement;
+const canvasActivity = document.getElementById('chart-activity') as HTMLCanvasElement;
 
 const style = getComputedStyle(document.body);
 
@@ -132,6 +133,54 @@ function barChart(canvas: HTMLCanvasElement, stats: StatsData[]) {
 		});
 }
 
+// The posts and the new topics by day, side by side.
+function activityChart(canvas: HTMLCanvasElement, posts: StatsData[], topics: StatsData[]) {
+	whenVisible(canvas,
+		() => {
+			new Chart(canvas.getContext('2d') as any,
+				{
+					type: 'bar',
+					data: {
+						labels: posts.map(s => s.label),
+						datasets: [
+							{
+								label: canvas.dataset.labelPosts,
+								data: posts.map(s => s.data),
+								backgroundColor: colors[0],
+								borderRadius: 3,
+								maxBarThickness: 24
+							},
+							{
+								label: canvas.dataset.labelTopics,
+								data: topics.map(s => s.data),
+								backgroundColor: colors[1],
+								borderRadius: 3,
+								maxBarThickness: 24
+							}
+						]
+					},
+					options: {
+						// 30 days: a short delay, the latest days (on the right) come soon
+						animation: reduceMotion
+							? false
+							: {
+								duration: 700,
+								easing: 'easeOutQuart',
+								delay: (ctx: any) => ctx.type === 'data' && ctx.mode === 'default' ? ctx.dataIndex * 20 : 0
+							},
+						interaction: { mode: 'index', intersect: false },
+						scales: {
+							x: { grid: { display: false } },
+							y: { beginAtZero: true, ticks: { precision: 0 } }
+						},
+						plugins: {
+							legend: { position: 'bottom' }
+						}
+					}
+				});
+		});
+}
+
 if (canvasBrowsers && canvasPlatforms && canvasRegistrations) {
 	fetch(canvasRegistrations.dataset.url!,
 		{
@@ -142,6 +191,10 @@ if (canvasBrowsers && canvasPlatforms && canvasRegistrations) {
 			}
 		}).then(res => res.json()).then(data => {
 		barChart(canvasRegistrations, data.registrations);
+
+		if (canvasActivity && data.posts) {
+			activityChart(canvasActivity, data.posts, data.topics);
+		}
 		arcChart(canvasBrowsers, 'polarArea', data.browsers);
 		arcChart(canvasPlatforms, 'pie', data.platforms);
 

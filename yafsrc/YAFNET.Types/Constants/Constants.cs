@@ -221,6 +221,11 @@ public static class Constants
         public const string RegisteredUsersByMonth = "RegisteredUsersByMonth";
 
         /// <summary>
+        /// The posts of the last days (the activity chart of the dashboard), followed by the board id.
+        /// </summary>
+        public const string PostActivity = "PostActivity";
+
+        /// <summary>
         /// The latest version
         /// </summary>
         public const string LatestVersion = "LatestVersion";

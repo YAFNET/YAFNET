@@ -1339,6 +1339,18 @@
             "#text": " cereri active pentru această adresă IP"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Mesaje"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Mesaje în ultimele 30 de zile"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Subiecte noi"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Aprobați utilizatorul"
           },

@@ -1339,6 +1339,18 @@
             "#text": " aktivních požadavků z této IP adresy"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Příspěvky"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Příspěvky za posledních 30 dní"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nová témata"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Schválit uživatele"
           },

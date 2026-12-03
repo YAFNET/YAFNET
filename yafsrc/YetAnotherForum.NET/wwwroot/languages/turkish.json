@@ -1339,6 +1339,18 @@
             "#text": " aktif istek (bu IP adresi için)"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "İletiler"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Son 30 gündeki iletiler"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Yeni konular"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Kullanıcıyı onayla"
           },

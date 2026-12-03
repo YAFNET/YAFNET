@@ -1339,6 +1339,18 @@
             "#text": " درخواست فعال برای این نشانی IP"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "ارسال‌ها"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "ارسال‌های ۳۰ روز گذشته"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "موضوعات جدید"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "تأیید کاربر"
           },

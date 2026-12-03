@@ -1339,6 +1339,18 @@
             "#text": " yêu cầu đang hoạt động cho địa chỉ IP này"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Bài viết"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Bài viết trong 30 ngày qua"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Chủ đề mới"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Duyệt người dùng"
           },

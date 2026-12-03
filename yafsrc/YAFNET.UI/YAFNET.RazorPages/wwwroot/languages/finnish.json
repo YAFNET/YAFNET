@@ -1339,6 +1339,18 @@
             "#text": " aktiivista pyyntöä tästä IP-osoitteesta"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Viestit"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Viestit viimeisten 30 päivän aikana"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Uudet aiheet"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Hyväksy käyttäjä"
           },

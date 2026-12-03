@@ -246,6 +246,24 @@
 	</div>
 </div>
 
+@* the posts and new topics of the last 30 days *@
+<div class="row g-3 mb-3">
+	<div class="col-12">
+		<div class="card h-100">
+			<div class="card-header">
+				@Html.IconHeader("chart-bar", "ADMIN_ADMIN", "ACTIVITY_TITLE")
+			</div>
+			<div class="card-body">
+				<div class="chart-container chart-container-wide">
+					<canvas id="chart-activity"
+					        data-label-posts="@(Model.GetText("ADMIN_ADMIN", "ACTIVITY_POSTS"))"
+					        data-label-topics="@(Model.GetText("ADMIN_ADMIN", "ACTIVITY_TOPICS"))"></canvas>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
 @* user statistics *@
 <div class="row g-3 mb-3">
 	<div class="col-md-6 @(Model.Get<IGeoIpCountryService>().DatabaseExists() ? "col-xl-4" : "")">

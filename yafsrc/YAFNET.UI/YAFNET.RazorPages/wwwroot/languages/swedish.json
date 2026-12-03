@@ -1339,6 +1339,18 @@
             "#text": " aktiva förfrågningar för denna IP-adress"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Inlägg"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Inlägg de senaste 30 dagarna"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nya ämnen"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Godkänn användare"
           },

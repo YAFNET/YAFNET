@@ -1931,6 +1931,35 @@ public static class MessageRepositoryExtensions
                 () => new Topic { NumPosts = numPosts },
                 x => x.ID == topicId);
         }
+
+        /// <summary>
+        /// Gets the times of the approved posts of the board since a date (the activity chart of the dashboard).
+        /// </summary>
+        /// <param name="boardId">The board id.</param>
+        /// <param name="since">The first time (UTC).</param>
+        /// <param name="firstPostsOnly">Only the first posts of the topics (the new topics).</param>
+        /// <returns>The times of the posts.</returns>
+        public Task<List<DateTime>> GetPostTimesAsync(int boardId, DateTime since, bool firstPostsOnly)
+        {
+            return repository.DbAccess.ExecuteAsync(
+                db =>
+                {
+                    var expression = db.From<Message>()
+                        .Join<Topic>((m, t) => t.ID == m.TopicID)
+                        .Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
+                        .Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
+                        .Where<Message, Category>(
+                            (m, c) => c.BoardID == boardId && m.Posted >= since && (m.Flags & 16) == 16 &&
+                                      (m.Flags & 8) != 8);
+
+                    if (firstPostsOnly)
+                    {
+                        expression.And(m => m.Position == 0);
+                    }
+
+                    return db.ColumnAsync<DateTime>(expression.Select(m => m.Posted));
+                });
+        }
     }
 
     private static int GetMessageCount(

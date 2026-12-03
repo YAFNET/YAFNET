@@ -1339,6 +1339,18 @@
             "#text": " requêtes actives pour cette adresse IP"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Messages"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Messages des 30 derniers jours"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nouveaux sujets"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Approuver l'utilisateur"
           },

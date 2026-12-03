@@ -1339,6 +1339,18 @@
             "#text": " طلبات نشطة لعنوان IP هذا"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "المشاركات"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "المشاركات في آخر 30 يومًا"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "مواضيع جديدة"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "اعتماد المستخدم"
           },

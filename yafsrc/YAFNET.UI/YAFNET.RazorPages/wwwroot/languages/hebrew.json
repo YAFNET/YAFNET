@@ -1339,6 +1339,18 @@
             "#text": "בקשות פעילות לכתובת IP זו"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "הודעות"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "הודעות ב-30 הימים האחרונים"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "נושאים חדשים"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "אשר משתמש"
           },

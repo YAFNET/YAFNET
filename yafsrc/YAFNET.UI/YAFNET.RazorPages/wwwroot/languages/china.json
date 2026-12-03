@@ -1339,6 +1339,18 @@
             "#text": " 个来自此 IP 地址的活动请求"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "帖子"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "最近 30 天的帖子"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "新主题"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "批准用户"
           },

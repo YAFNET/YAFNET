@@ -1339,6 +1339,18 @@
             "#text": " aktyvios šio IP adreso užklausos"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Pranešimai"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Pranešimai per paskutines 30 dienų"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Naujos temos"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Patvirtinti naudotoją"
           },

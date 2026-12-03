@@ -1339,6 +1339,18 @@
             "#text": " aktive Anfragen für diese IP-Adresse"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Beiträge"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Beiträge der letzten 30 Tage"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Neue Themen"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Benutzer freischalten"
           },

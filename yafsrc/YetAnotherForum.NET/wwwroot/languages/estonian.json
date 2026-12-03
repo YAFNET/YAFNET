@@ -1339,6 +1339,18 @@
             "#text": " aktiivset päringut sellelt IP-aadressilt"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Postitused"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Postitused viimase 30 päeva jooksul"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Uued teemad"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Kinnita kasutaja"
           },

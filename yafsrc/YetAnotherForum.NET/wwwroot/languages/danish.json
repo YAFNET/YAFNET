@@ -1339,6 +1339,18 @@
             "#text": " aktive anmodninger fra denne IP-adresse"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Indlæg"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Indlæg de sidste 30 dage"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nye emner"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Godkend bruger"
           },
