@@ -107,7 +107,7 @@ public class MyDraftsModel : ForumPageRegistered
 
         foreach (var draft in this.GetRepository<Draft>().ListByUser(this.PageBoardContext.PageUserID))
         {
-            var item = new DraftItem { Draft = draft, Excerpt = Excerpt(draft.MessageText) };
+            var item = new DraftItem { Draft = draft, Excerpt = GetExcerpt(draft.MessageText) };
 
             if (draft.TopicID.HasValue)
             {
@@ -152,7 +152,7 @@ public class MyDraftsModel : ForumPageRegistered
     /// </summary>
     /// <param name="message">The message.</param>
     /// <returns>The text.</returns>
-    private static string Excerpt(string message)
+    private static string GetExcerpt(string message)
     {
         if (message.IsNotSet())
         {
