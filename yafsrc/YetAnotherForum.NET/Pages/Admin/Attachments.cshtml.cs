@@ -134,7 +134,8 @@ public class AttachmentsModel : AdminPage
     public string GetPreviewImage(Attachment attachment)
     {
         var fileName = attachment.FileName;
-        var url = AttachmentLinkHelper.GetUrl(attachment.ID, true);
+        // the preview is no download (only the link of the file counts)
+        var url = AttachmentLinkHelper.GetUrl(attachment.ID, false);
 
         if (fileName.IsImageName())
         {
