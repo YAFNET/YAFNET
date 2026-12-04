@@ -127,16 +127,13 @@ public static class AttachmentRepositoryExtensions
             expression.Join<Topic>((m, t) => t.ID == m.TopicID)
                 .Where<Message, Topic>((m, t) => (m.Flags & 8) != 8 && (t.Flags & 8) != 8);
 
-            // the posts with one of the numbers after "attach]" (without "[", it is a wildcard of a like on SQL Server,
-            // in lower case: the tag can be upper case), the tags are checked below
-            var patterns = usages.Keys.Select(id => $"attach]{id}").ToList();
-
+            // the posts with an attach tag: one pattern, the posts are read once (one pattern for each attachment read
+            // all posts again for each attachment, about a second for each attachment of the page with 38000 posts).
+            // Without "[", it is a wildcard of a like on SQL Server, in lower case: the tag can be upper case.
+            // The ids are checked below.
             expression.And(
-                string.Join(
-                    " OR ",
-                    patterns.Select(
-                        (_, index) => $"LOWER({expression.Column<Message>(m => m.MessageText, true)}) LIKE {{{index}}}")),
-                [.. patterns.Select(pattern => (object)$"%{pattern}%")]);
+                $"LOWER({expression.Column<Message>(m => m.MessageText, true)}) LIKE {{0}}",
+                "%attach]%");
 
             var messages = repository.DbAccess.Execute(db => db.Connection.SelectMulti<Message, Topic>(expression));
 

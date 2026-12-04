@@ -59,6 +59,7 @@ YetAnotherForum.NET Changelog
 * Admin > Dashboard > Who is Online: on phones the IP address and the "Add Banned IP Address" button were cut off at a long (IPv6) address, on large screens the address was next to the name or below the location depending on the length of the texts; now the address is always below the location, wraps when it is long, shows the active requests as a badge (the text is the tooltip) and the ban button shows only its icon on phones
 * Admin > Host settings and Admin > Edit user: the page jumped after it was shown (the footer moved up and down), the open tab was only shown by the script after the page was drawn; now the server shows it, and the space of an Edit user tab is kept while it loads
 * Active users: the page without a view in the address (/ActiveUsers) showed "access denied", also to admins; it now shows all active users, like the link of the active users stats
+* Admin > Attachments and My Attachments (profile): with many posts the pages took a long time to load, the list of the posts that show the attachments searched all posts once for each attachment of the page (about a second for each attachment with 38000 posts, up to 50 seconds with 50 entries per page), now the posts are searched once; a post that shows an attachment only with spaces around the number ("[attach] 7 [/attach]") is listed too
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

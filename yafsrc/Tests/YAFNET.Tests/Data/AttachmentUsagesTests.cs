@@ -83,6 +83,15 @@ public class AttachmentUsagesTests
     }
 
     [Test]
+    [Description("A post with only a tag with spaces around the id is a usage (the search for \"attach]id\" missed it)")]
+    public void Tag_With_Spaces_Is_A_Usage_Test()
+    {
+        var message = this.db.AddMessage(this.topic, this.alice, "[attach] 7 [/attach]");
+
+        this.Repository<Attachment>().GetUsages([7])[7].Select(u => u.MessageId).Should().Equal(message);
+    }
+
+    [Test]
     [Description("A deleted post is no usage")]
     public void Deleted_Post_Is_No_Usage_Test()
     {
