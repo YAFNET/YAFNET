@@ -729,6 +729,14 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
 
         await Assertions.Expect(editor).ToBeVisibleAsync();
 
+        // the text of a test before is saved as a draft and shown again: start with an empty editor
+        if (await page.Locator("[data-draft-restored='true']").CountAsync() > 0)
+        {
+            await page.Locator("[data-draft-discard]").ClickAsync();
+
+            await Assertions.Expect(editor).ToHaveValueAsync(string.Empty);
+        }
+
         return editor;
     }
 
