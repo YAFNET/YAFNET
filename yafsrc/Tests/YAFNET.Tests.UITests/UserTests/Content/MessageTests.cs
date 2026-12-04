@@ -187,7 +187,10 @@ public class MessageTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                     // Create New Reply
                     await page.FrameLocator(".sceditor-container >> iframe").Locator("body").ClickAsync();
-                    await page.FrameLocator(".sceditor-container >> iframe").Locator("body").FillAsync("  Quoting Test");
+
+                    // the text below the quote (filling the editor would replace the quote)
+                    await page.Keyboard.PressAsync("Control+End");
+                    await page.Keyboard.TypeAsync("  Quoting Test");
 
                     // Post New Topic
                     await page.SubmitAndWaitAsync(page.Locator("//*[contains(@formaction,'PostReply')]"));
@@ -348,7 +351,10 @@ public class MessageTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                     // Create New Reply
                     await page.FrameLocator(".sceditor-container >> iframe").Locator("body").ClickAsync();
-                    await page.FrameLocator(".sceditor-container >> iframe").Locator("body").FillAsync($"{editorContent}  Multi Quoting Test");
+
+                    // the text below the quotes (filling the editor would replace the quotes)
+                    await page.Keyboard.PressAsync("Control+End");
+                    await page.Keyboard.TypeAsync("  Multi Quoting Test");
 
                     // Post New Topic
                     await page.SubmitAndWaitAsync(page.Locator("//*[contains(@formaction,'PostReply')]"));
