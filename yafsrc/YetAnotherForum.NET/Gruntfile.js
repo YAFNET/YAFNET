@@ -26,7 +26,7 @@ module.exports = function (grunt) {
 	        },
             bootswatchThemes: {
                 files: [
-                    { expand: true, src: '**/*.scss', cwd: 'node_modules/bootswatch/dist', dest: 'Content/Themes/' }
+                    { expand: true, src: '**/*.scss', cwd: 'node_modules/@w8tcha/bootswatch/dist', dest: 'Content/Themes/' }
                 ]
             },
 
