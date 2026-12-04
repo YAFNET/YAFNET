@@ -72,7 +72,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 Assert.That(await page.LogOutUserAsync(), Is.True, "Logout failed");
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
 
                 Assert.That(await page.Locator("#Input_From").CountAsync(), Is.EqualTo(1), "The guest can't post");
 
@@ -228,7 +228,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                     new Dictionary<string, string> { ["X-Real-IP"] = $"10.66.{Random.Shared.Next(1, 255)}.{Random.Shared.Next(1, 255)}" });
 
                 // the name of the admin (in other case)
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
 
                 await page.Locator("#Input_From").FillAsync(this.TestSettings.AdminUserName.ToUpperInvariant());
                 await page.Locator("//input[contains(@id,'_TopicSubject')]").First.FillAsync($"Guest name topic {Random.Shared.Next()}");
@@ -312,7 +312,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                 // the first guest
                 await page.SetExtraHTTPHeadersAsync(new Dictionary<string, string> { ["X-Real-IP"] = "10.20.30.40" });
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
 
                 await page.Locator("#Input_From").FillAsync("First Guest");
                 await page.Locator("//input[contains(@id,'_TopicSubject')]").First.FillAsync($"Guest edit topic {Random.Shared.Next()}");
@@ -402,7 +402,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                 {
                     await page.SetExtraHTTPHeadersAsync(new Dictionary<string, string> { ["X-Real-IP"] = ip });
 
-                    await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
+                    await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
 
                     await page.Locator("#Input_From").FillAsync($"Guest {ip}");
                     await page.Locator("//input[contains(@id,'_TopicSubject')]").First.FillAsync($"Guest flood topic {Random.Shared.Next()}");
@@ -480,7 +480,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                 // a new user (no posts, not a moderator)
                 await page.RegisterNewTestUserAsync(this.TestSettings, this.Fixture.SmtpServer);
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
 
                 await page.Locator("//input[contains(@id,'_TopicSubject')]").FillAsync(topicName);
                 await page.FrameLocator(".sceditor-container >> iframe").Locator("body").ClickAsync();
@@ -585,7 +585,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                 // a new user posts a topic that needs the approval
                 var userName = await page.RegisterNewTestUserAsync(this.TestSettings, this.Fixture.SmtpServer);
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
 
                 await page.Locator("//input[contains(@id,'_TopicSubject')]").FillAsync($"Approve twice {Random.Shared.Next()}");
                 await page.FrameLocator(".sceditor-container >> iframe").Locator("body").ClickAsync();
@@ -665,7 +665,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                     // Do actual test
 
                     // Go to Post New Topic
-                    await page.GotoAsync(
+                    await page.GotoPostPageAsync(
                         $"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                     var pageSource = await page.ContentAsync();
@@ -727,7 +727,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                 // Do actual test
 
                 // Go to Post New Topic
-                await page.GotoAsync(
+                await page.GotoPostPageAsync(
                 $"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                 var pageSource = await page.ContentAsync();
@@ -817,7 +817,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                     Is.True,
                     "Login failed");
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                 var subject = $"Priority test {Random.Shared.Next()}";
 
@@ -893,7 +893,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 var tag = $"tagtest{Random.Shared.Next()}";
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                 await page.Locator("//input[contains(@id,'_TopicSubject')]").FillAsync($"Tag test {Random.Shared.Next()}");
 
@@ -927,7 +927,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 var tag = $"longtag{Random.Shared.Next()}{new string('t', 300)}";
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                 await page.Locator("//input[contains(@id,'_TopicSubject')]").FillAsync($"Long tag test {Random.Shared.Next()}");
 
@@ -1061,7 +1061,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                     try
                     {
-                        await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                        await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                         await page.Locator("//input[contains(@id,'_TopicSubject')]").FillAsync($"Styled topic {Random.Shared.Next()}");
                         await page.Locator("#Input_TopicStyles").FillAsync("color:red\" onmouseover=\"window.styleXss=1\" data-x=\"");
@@ -1257,7 +1257,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 try
                 {
-                    await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                    await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                     var body = page.FrameLocator(".sceditor-container >> iframe").Locator("body");
 
@@ -1310,7 +1310,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 Assert.That(topicId, Is.Not.Null, $"The topic was not created ({page.Url})");
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                 await page.Locator(".searchSimilarTopics").PressSequentiallyAsync(word);
 
@@ -1338,7 +1338,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                     Is.True,
                     "Login failed");
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                 var body = page.FrameLocator(".sceditor-container >> iframe").Locator("body");
 
@@ -1385,7 +1385,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                     Is.True,
                     "Login failed");
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                 var body = page.FrameLocator(".sceditor-container >> iframe").Locator("body");
 
@@ -1533,7 +1533,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                 // the first topic adds the tag (typed), the second one chooses it from the list
                 for (var topic = 0; topic < 2; topic++)
                 {
-                    await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                    await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                     await page.Locator("input[id$='TopicSubject']").FillAsync($"Tag test {tagName} {topic}");
 
@@ -1595,7 +1595,7 @@ public class TopicTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                         await route.ContinueAsync();
                     });
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
                 var input = page.Locator(".choices:has(#Tags) input.choices__input--cloned");
 

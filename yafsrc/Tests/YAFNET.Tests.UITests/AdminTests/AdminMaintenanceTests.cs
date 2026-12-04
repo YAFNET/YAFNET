@@ -1029,7 +1029,7 @@ public class AdminMaintenanceTests(ComposeScenario scenario) : DatabaseTestBase(
 
                 var subject = $"Moderate delete {Random.Shared.Next()}";
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
                 await page.Locator("//input[contains(@id,'_TopicSubject')]").FillAsync(subject);
                 await page.FrameLocator(".sceditor-container >> iframe").Locator("body").FillAsync("A topic to delete");
                 await page.SubmitAndWaitAsync(page.Locator("//*[contains(@formaction,'PostReply')]"));

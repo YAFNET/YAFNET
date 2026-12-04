@@ -39,6 +39,29 @@ public static class TopicExtensions
     extension(IPage page)
     {
         /// <summary>
+        /// Opens the page of a new topic or a reply and discards a draft the page restored: a test before that
+        /// left the page with text in it saved a draft (e.g. a subject), which would be posted with the text of
+        /// this test.
+        /// </summary>
+        /// <param name="url">The url of the page.</param>
+        public async Task GotoPostPageAsync(string url)
+        {
+            await page.GotoAsync(url);
+
+            var discard = page.Locator("[data-draft-restored='true'] [data-draft-discard]");
+
+            if (await discard.CountAsync() == 0 || !await discard.IsVisibleAsync())
+            {
+                return;
+            }
+
+            await discard.ClickAsync();
+
+            // the script deletes the draft, empties the fields and hides the button
+            await discard.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Hidden });
+        }
+
+        /// <summary>
         /// Creates a topic in a forum and returns its id (the page shows the topic afterwards).
         /// No retry after the flood delay, use a new user (e.g. <c>RegisterNewTestUserAsync</c>).
         /// </summary>
@@ -49,7 +72,7 @@ public static class TopicExtensions
         /// <returns>Returns the topic id, or null if the topic was not created.</returns>
         public async Task<int?> CreateTopicAsync(TestConfig testSettings, int forumId, string subject, string message)
         {
-            await page.GotoAsync($"{testSettings.TestForumUrl}PostTopic/{forumId}");
+            await page.GotoPostPageAsync($"{testSettings.TestForumUrl}PostTopic/{forumId}");
 
             await page.Locator("//input[contains(@id,'_TopicSubject')]").FillAsync(subject);
 
@@ -99,7 +122,7 @@ public static class TopicExtensions
         /// <returns>Returns if the topic was created.</returns>
         public async Task<bool> TryCreateNewTestTopicAsync(TestConfig testSettings)
         {
-            await page.GotoAsync($"{testSettings.TestForumUrl}PostTopic/{testSettings.TestForumId}");
+            await page.GotoPostPageAsync($"{testSettings.TestForumUrl}PostTopic/{testSettings.TestForumId}");
 
             var pageSource = await page.ContentAsync();
 

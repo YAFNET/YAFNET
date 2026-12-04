@@ -671,7 +671,7 @@ public class ProfileTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                     // more watched topics than one page of 5
                     for (var i = 0; i < 6; i++)
                     {
-                        await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+                        await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
                         await page.Locator("//input[contains(@id,'_TopicSubject')]").FillAsync($"Watched paging {Random.Shared.Next()}");
                         await page.FrameLocator(".sceditor-container >> iframe").Locator("body").FillAsync("A watched topic");
                         await page.Locator("#Input_TopicWatch").CheckAsync();

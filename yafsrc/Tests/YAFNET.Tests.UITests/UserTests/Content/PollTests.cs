@@ -223,7 +223,7 @@ public class PollTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 Assert.That(forumId, Is.Not.Null, "The forum is not shown to the user");
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
 
                 await page.Locator("//input[contains(@id,'_AddPoll')]").CheckAsync();
 
@@ -570,7 +570,7 @@ public class PollTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 Assert.That(forumId, Is.Not.Null, "The forum is not shown to the user");
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
+                await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{forumId}");
 
                 Assert.That(await page.ContentAsync(), Does.Contain("Add Poll"), "The user has no poll access");
 
@@ -629,7 +629,7 @@ public class PollTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
     private async Task<string> CreatePollTopicTestAsync(IPage page, bool allowMultiVote, bool addPollImages)
     {
         // Go to Post New Topic
-        await page.GotoAsync(
+        await page.GotoPostPageAsync(
             $"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
         var pageSource = await page.ContentAsync();

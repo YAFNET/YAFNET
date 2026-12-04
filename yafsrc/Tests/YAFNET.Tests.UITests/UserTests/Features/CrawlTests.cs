@@ -497,7 +497,7 @@ public class CrawlTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
             "[code=html" + Focus + "]code[/code]",
             "[code=html]" + Canary + "[/code]");
 
-        await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+        await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
         await page.Locator("//input[contains(@id,'_TopicSubject')]").FillAsync($"Crawl bb codes {Random.Shared.Next()}");
 
@@ -515,7 +515,7 @@ public class CrawlTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
     /// </summary>
     private async Task CreatePollTopicAsync(IPage page)
     {
-        await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+        await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
         await page.Locator("//input[contains(@id,'_AddPoll')]").CheckAsync();
         await page.Locator("//input[contains(@id,'_TopicSubject')]").FillAsync($"Crawl poll {Random.Shared.Next()}");

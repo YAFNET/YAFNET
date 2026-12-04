@@ -723,19 +723,13 @@ public class BasicEditorTests(ComposeScenario scenario) : DatabaseTestBase(scena
     /// </summary>
     private async Task<ILocator> OpenPostTopicAsync(IPage page)
     {
-        await page.GotoAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
+        // discards the draft a test before left
+        await page.GotoPostPageAsync($"{this.TestSettings.TestForumUrl}PostTopic/{this.TestSettings.TestForumId}");
 
         var editor = page.Locator("textarea.BBCodeEditor");
 
         await Assertions.Expect(editor).ToBeVisibleAsync();
-
-        // the text of a test before is saved as a draft and shown again: start with an empty editor
-        if (await page.Locator("[data-draft-restored='true']").CountAsync() > 0)
-        {
-            await page.Locator("[data-draft-discard]").ClickAsync();
-
-            await Assertions.Expect(editor).ToHaveValueAsync(string.Empty);
-        }
+        await Assertions.Expect(editor).ToHaveValueAsync(string.Empty);
 
         return editor;
     }
