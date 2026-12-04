@@ -32,6 +32,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit user > User Details: shows the number of failed logins of the user and whether the account is locked out (after 10 failed logins, with the time until the lockout ends); a locked account has an Unlock button that resets the failed logins and ends the lockout; new texts ADMIN_EDITUSER USERINFO_FAILED_LOGINS, USERINFO_LOCKED_OUT, USERINFO_LOCKED_UNTIL and USERINFO_UNLOCK in all languages
 * Signature editor (own signature and Admin > Edit user > Signature): Ctrl+Enter saves the signature, like it posts on the post pages
 * Removed the package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation (obsolete in .NET 10) and its hosting startup in the launch settings; while debugging, Hot Reload applies changed Razor views
+* Newtonsoft.Json is no longer used, the forum uses System.Text.Json everywhere (removed the packages Newtonsoft.Json, Microsoft.AspNetCore.Mvc.NewtonsoftJson and the unused Microsoft.AspNet.WebApi.Client, OEmbed.Core 2.1.0): the language files are read and written in the same format as before (a save in Admin > Edit language only changes the edited texts), the event log entries are saved in the same format, the answers of the api no longer have the $id of every object (no script used it)
 
 ## 🐞 Bug fixes
 * Upgrade from YAF.NET 3.x or older: the upgrade stopped with "Invalid column name 'AutoLockDays'" (all databases), the migration 1005 read the forums with all columns of the current model before the migration 1008 added the new ones; it reads only the columns it needs now

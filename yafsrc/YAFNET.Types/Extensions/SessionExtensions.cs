@@ -24,15 +24,20 @@
 
 namespace YAF.Types.Extensions;
 
-using Microsoft.AspNetCore.Http;
+using System.Text.Json;
 
-using Newtonsoft.Json;
+using Microsoft.AspNetCore.Http;
 
 /// <summary>
 /// The session extensions.
 /// </summary>
 public static class SessionExtensions
 {
+    /// <summary>
+    /// The options for the session values (public fields are stored too, as before with Newtonsoft.Json).
+    /// </summary>
+    private static readonly JsonSerializerOptions JsonOptions = new() { IncludeFields = true };
+
     /// <param name="session">
     /// The session.
     /// </param>
@@ -53,8 +58,7 @@ public static class SessionExtensions
         {
             var value = session.GetString(key);
 
-            return value is null ? default :
-                JsonConvert.DeserializeObject<T>(value);
+            return value.IsNotSet() ? default : JsonSerializer.Deserialize<T>(value, JsonOptions);
         }
 
         /// <summary>
@@ -70,7 +74,7 @@ public static class SessionExtensions
         /// </typeparam>
         public void SetData<T>(string key, T value)
         {
-            session.SetString(key, JsonConvert.SerializeObject(value));
+            session.SetString(key, JsonSerializer.Serialize(value, JsonOptions));
         }
     }
 }

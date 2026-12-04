@@ -27,6 +27,7 @@ namespace YAF.Core.Services;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Text.Json;
 
 using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
@@ -266,8 +267,8 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    /// The session stores the read times as json, which turns the forum / topic ids into strings,
-    /// this restores the int keys and DateTime values.
+    /// The session stores the read times as json, which turns the forum / topic ids into strings and
+    /// the times into json values, this restores the int keys and DateTime values.
     /// </summary>
     /// <param name="stored">The deserialized hashtable.</param>
     /// <returns>The read times by id.</returns>
@@ -282,7 +283,9 @@ public class SessionService : ISessionService
 
         foreach (DictionaryEntry entry in stored)
         {
-            readTimes[entry.Key.ToType<int>()] = entry.Value.ToType<DateTime>();
+            readTimes[entry.Key.ToType<int>()] = entry.Value is JsonElement element
+                                                     ? element.GetDateTime()
+                                                     : entry.Value.ToType<DateTime>();
         }
 
         return readTimes;

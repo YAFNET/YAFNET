@@ -24,7 +24,7 @@
 
 namespace YAF.Types.Objects.Language;
 
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 using System.Collections.Generic;
 
@@ -37,20 +37,20 @@ public class Resources
     /// Gets or sets the language.
     /// </summary>
     /// <value>The language.</value>
-    [JsonProperty("@language")]
+    [JsonPropertyName("@language")]
     public string Language { get; set; }
 
     /// <summary>
     /// Gets or sets the code.
     /// </summary>
     /// <value>The code.</value>
-    [JsonProperty("@code")]
+    [JsonPropertyName("@code")]
     public string Code { get; set; }
 
     /// <summary>
     /// Gets or sets the page.
     /// </summary>
     /// <value>The page.</value>
-    [JsonProperty("page")]
+    [JsonPropertyName("page")]
     public List<Page> Page { get; set; }
 }

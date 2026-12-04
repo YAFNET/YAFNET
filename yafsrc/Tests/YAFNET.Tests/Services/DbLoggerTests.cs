@@ -26,7 +26,7 @@ namespace YAF.Tests.Services;
 
 using Microsoft.Extensions.Logging;
 
-using Newtonsoft.Json.Linq;
+using System.Text.Json.Nodes;
 
 using YAF.Core.Extensions;
 using YAF.Core.Logger;
@@ -105,6 +105,18 @@ public class DbLoggerTests
         error["UserAgent"].ToString().Should().Be("TestAgent/1.0");
 
         entries.Should().OnlyContain(e => e.Source == "YAF.Tests.Category", "without a source the logger category is used");
+    }
+
+    [Test]
+    [Description("The description is saved in the same json format as with Newtonsoft.Json: all values (missing ones as null), texts not escaped")]
+    public void Description_Json_Format_Test()
+    {
+        this.logger.Info("Grüße <b>\"x\"</b>");
+
+        var description = this.Entries().Single().Description;
+
+        description.Should().StartWith("""{"Message":"Grüße <b>\"x\"</b>","UserIP":"203.0.113.10","Url":""")
+            .And.EndWith(""","UserAgent":"TestAgent/1.0","ExceptionMessage":null,"ExceptionStackTrace":null,"ExceptionSource":null}""");
     }
 
     [Test]
@@ -242,8 +254,8 @@ public class DbLoggerTests
         return [.. this.board.Current.GetRepository<EventLog>().Get(_ => true).OrderBy(e => e.ID)];
     }
 
-    private static JObject Description(EventLog entry)
+    private static JsonObject Description(EventLog entry)
     {
-        return JObject.Parse(entry.Description);
+        return JsonNode.Parse(entry.Description)!.AsObject();
     }
 }

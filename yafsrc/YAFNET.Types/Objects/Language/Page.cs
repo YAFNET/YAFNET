@@ -24,7 +24,7 @@
 
 namespace YAF.Types.Objects.Language;
 
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 using System.Collections.Generic;
 
@@ -39,7 +39,7 @@ public class Page
     /// Gets or sets the name.
     /// </summary>
     /// <value>The name.</value>
-    [JsonProperty("@name")]
+    [JsonPropertyName("@name")]
     public string Name { get; set; }
 
     /// <summary>

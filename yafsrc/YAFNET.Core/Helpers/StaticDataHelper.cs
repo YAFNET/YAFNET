@@ -27,10 +27,9 @@ namespace YAF.Core.Helpers;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
-
-using Newtonsoft.Json;
 
 using YAF.Types.Objects;
 using YAF.Types.Objects.Language;
@@ -49,7 +48,7 @@ public static class StaticDataHelper
         var json = File.ReadAllText(Path.Combine(BoardContext.Current.Get<BoardInfo>().WebRootPath,
             BoardContext.Current.Get<BoardFolders>().Resources, "helpMenu.json"));
 
-        return JsonConvert.DeserializeObject<List<HelpNavigation>>(json);
+        return JsonSerializer.Deserialize<List<HelpNavigation>>(json);
     }
 
     /// <summary>
@@ -302,10 +301,7 @@ public static class StaticDataHelper
         files.ForEach(
             file =>
                 {
-                    using var fileContent = File.OpenText(file.FullName);
-                    using var reader = new JsonTextReader(fileContent);
-                    var serializer = new JsonSerializer();
-                    var json = serializer.Deserialize<LanguageResource>(reader);
+                    var json = LanguageJson.Load(file.FullName);
 
                     tags.Add(file.Name, json.Resources.Code.IsSet() ? json.Resources.Code : "en-US");
                 });
@@ -351,10 +347,7 @@ public static class StaticDataHelper
         files.ForEach(
             file =>
                 {
-                    using var fileContent = File.OpenText(file.FullName);
-                    using var reader = new JsonTextReader(fileContent);
-                    var serializer = new JsonSerializer();
-                    var json = serializer.Deserialize<LanguageResource>(reader);
+                    var json = LanguageJson.Load(file.FullName);
 
                     tags.Add(file.Name, json.Resources.Code.IsSet() ? json.Resources.Code : "en-US");
                 });
@@ -397,10 +390,7 @@ public static class StaticDataHelper
         // Extract available language tags into the array
         files.ForEach(file =>
             {
-                using var fileContent = File.OpenText(file.FullName);
-                using var reader = new JsonTextReader(fileContent);
-                var serializer = new JsonSerializer();
-                var json = serializer.Deserialize<LanguageResource>(reader);
+                var json = LanguageJson.Load(file.FullName);
 
                 tags.Add(file.Name, json.Resources.Code.IsSet() ? json.Resources.Code : "en-US");
             });

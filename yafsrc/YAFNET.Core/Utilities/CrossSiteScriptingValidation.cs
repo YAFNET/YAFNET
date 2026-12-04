@@ -24,7 +24,7 @@
 
 namespace YAF.Core.Utilities;
 
-using Newtonsoft.Json;
+using System.Text.Json;
 
 /// <summary>
 /// Imported from System.Web.CrossSiteScriptingValidation Class
@@ -119,6 +119,6 @@ public static class CrossSiteScriptingValidation
     /// <returns>System.String.</returns>
     public static string ToJson(this object value)
     {
-        return JsonConvert.SerializeObject(value);
+        return JsonSerializer.Serialize(value);
     }
 }

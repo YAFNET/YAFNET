@@ -75,7 +75,7 @@ public class StringUtilsTests
     }
 
     [Test]
-    [Description("ToJson serializes objects with Newtonsoft")]
+    [Description("ToJson serializes objects as json")]
     public void ToJson_Test()
     {
         new { Id = 1, Name = "yaf" }.ToJson().Should().Be("{\"Id\":1,\"Name\":\"yaf\"}");

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 namespace YAF.Types.Objects;
 
@@ -34,32 +34,32 @@ public class PushNotification
     /// <summary>
     /// A string representing the body text of the notification, which is displayed below the title. The default is the empty string.
     /// </summary>
-    [JsonProperty("body")]
+    [JsonPropertyName("body")]
     public string Body { get; set; }
 
     /// <summary>
     /// Defines a title for the notification, which is shown at the top of the notification window.
     /// </summary>
-    [JsonProperty("title")]
+    [JsonPropertyName("title")]
     public string Title { get; set; }
 
     /// <summary>
     /// A string containing the URL of an image to be displayed in the notification.
     /// </summary>
-    [JsonProperty("image")]
+    [JsonPropertyName("image")]
     public string Image { get; set; }
 
     /// <summary>
     /// A string containing the URL of an icon to be displayed in the notification.
     /// </summary>
-    [JsonProperty("icon")]
+    [JsonPropertyName("icon")]
     public string Icon { get; set; }
 
     /// <summary>
     /// A string containing the URL of the image used to represent the notification when there isn't enough space to display the notification itself; for example, the Android Notification Bar.
     /// On Android devices, the badge should accommodate devices up to 4x resolution, about 96x96px, and the image will be automatically masked.
     /// </summary>
-    [JsonProperty("badge")]
+    [JsonPropertyName("badge")]
     public string Badge { get; set; }
 
     /// <summary>
@@ -68,13 +68,13 @@ public class PushNotification
     /// <value>
     /// The unread messages count.
     /// </value>
-    [JsonProperty("unreadCount")]
+    [JsonPropertyName("unreadCount")]
     public int UnreadCount { get; set; }
 
     /// <summary>
     /// Must be unspecified or an empty array. actions is only supported for persistent notifications fired from a service worker
     /// </summary>
-    [JsonProperty("data")]
+    [JsonPropertyName("data")]
     public PushNotificationAction Actions { get; set; }
 }
 
@@ -86,18 +86,18 @@ public class PushNotificationAction
     /// <summary>
     /// A string containing the URL of an icon to display with the action.
     /// </summary>
-    [JsonProperty("url")]
+    [JsonPropertyName("url")]
     public string Url { get; set; }
 
     /// <summary>
     /// A string identifying a user action to be displayed on the notification.
     /// </summary>
-    [JsonProperty("action")]
+    [JsonPropertyName("action")]
     public string Action { get; set; }
 
     /// <summary>
     /// A string containing action text to be shown to the user.
     /// </summary>
-    [JsonProperty("close")]
+    [JsonPropertyName("close")]
     public string Close { get; set; }
 }

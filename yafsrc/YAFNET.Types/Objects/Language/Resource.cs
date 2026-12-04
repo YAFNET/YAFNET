@@ -24,25 +24,24 @@
 
 namespace YAF.Types.Objects.Language;
 
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 /// <summary>
 /// Class Resource.
 /// </summary>
-[JsonObject]
 public class Resource
 {
     /// <summary>
     /// Gets or sets the tag.
     /// </summary>
     /// <value>The tag.</value>
-    [JsonProperty("@tag")]
+    [JsonPropertyName("@tag")]
     public string Tag { get; set; }
 
     /// <summary>
     /// Gets or sets the text.
     /// </summary>
     /// <value>The text.</value>
-    [JsonProperty("#text")]
+    [JsonPropertyName("#text")]
     public string Text { get; set; }
 }

@@ -22,14 +22,14 @@
  * under the License.
  */
 
-using System.Buffers;
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Json.Serialization.Metadata;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.Formatters;
-
-using Newtonsoft.Json;
-using Newtonsoft.Json.Serialization;
 
 namespace YAF.Types.Attributes;
 
@@ -42,6 +42,21 @@ namespace YAF.Types.Attributes;
 public class CamelCaseOutputAttribute : ActionFilterAttribute
 {
     /// <summary>
+    /// The formatter of the api answers: camel case names (dictionary keys too), null values included,
+    /// texts not escaped (like the json formatter of asp.net core). An object that refers back to itself
+    /// is written as null instead of failing.
+    /// </summary>
+    private static readonly SystemTextJsonOutputFormatter JsonOutputFormatter = new(
+        new JsonSerializerOptions(JsonSerializerDefaults.Web)
+        {
+            // the formatter makes the options read only, that needs a resolver (the reflection based one)
+            TypeInfoResolver = new DefaultJsonTypeInfoResolver(),
+            DictionaryKeyPolicy = JsonNamingPolicy.CamelCase,
+            ReferenceHandler = ReferenceHandler.IgnoreCycles,
+            Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        });
+
+    /// <summary>
     /// Called when [result executing].
     /// </summary>
     /// <param name="context">The context.</param>
@@ -50,19 +65,7 @@ public class CamelCaseOutputAttribute : ActionFilterAttribute
     {
         if (context.Result is ObjectResult objectResult)
         {
-            var serializerSettings = new JsonSerializerSettings
-            {
-                PreserveReferencesHandling = PreserveReferencesHandling.Objects,
-                NullValueHandling = NullValueHandling.Include,
-                ContractResolver = new CamelCasePropertyNamesContractResolver()
-            };
-
-            var jsonOutputFormatter = new NewtonsoftJsonOutputFormatter(
-                serializerSettings,
-                ArrayPool<char>.Shared,
-                new MvcOptions(), null);
-
-            objectResult.Formatters.Add(jsonOutputFormatter);
+            objectResult.Formatters.Add(JsonOutputFormatter);
         }
 
         base.OnResultExecuting(context);

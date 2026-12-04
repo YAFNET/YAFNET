@@ -155,7 +155,21 @@ public class FileHelperReadTrackAndCamelCaseTests
         var objectResult = new OkObjectResult(new { Name = "x" });
         attribute.OnResultExecuting(CreateContext(objectResult));
 
-        objectResult.Formatters.Should().ContainSingle().Which.Should().BeOfType<NewtonsoftJsonOutputFormatter>();
+        var formatter = objectResult.Formatters.Should().ContainSingle().Which.Should()
+            .BeOfType<SystemTextJsonOutputFormatter>().Subject;
+
+        // camel case names and dictionary keys, null values written, texts not escaped, no $id (as with Newtonsoft.Json)
+        System.Text.Json.JsonSerializer.Serialize(
+                new
+                {
+                    Name = "x",
+                    MessageID = 1,
+                    Counts = new Dictionary<string, int> { ["Topics"] = 2 },
+                    Text = "ü <b>&</b>",
+                    Nothing = (string)null
+                },
+                formatter.SerializerOptions)
+            .Should().Be("""{"name":"x","messageID":1,"counts":{"topics":2},"text":"ü <b>&</b>","nothing":null}""");
 
         FluentActions.Invoking(() => attribute.OnResultExecuting(CreateContext(new NotFoundResult()))).Should().NotThrow();
     }

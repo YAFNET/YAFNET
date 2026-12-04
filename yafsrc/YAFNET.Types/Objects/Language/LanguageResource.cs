@@ -24,12 +24,11 @@
 
 namespace YAF.Types.Objects.Language;
 
-using Newtonsoft.Json;
+using System.Text.Json.Serialization;
 
 /// <summary>
 /// Class LanguageResource.
 /// </summary>
-[JsonObject]
 public class LanguageResource
 {
     /// <summary>

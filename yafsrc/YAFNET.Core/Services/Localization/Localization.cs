@@ -32,7 +32,6 @@ using System.Web;
 
 using Microsoft.Extensions.Logging;
 
-using Newtonsoft.Json;
 
 using YAF.Types.Objects.Language;
 
@@ -618,12 +617,7 @@ public class Localization : ILocalization
     /// </returns>
     public LanguageResource LoadLanguageFile(string fileName)
     {
-        using var file = File.OpenText(fileName.Replace(".xml", ".json"));
-        using var reader = new JsonTextReader(file);
-        var serializer = new JsonSerializer();
-        var languageResource = serializer.Deserialize<LanguageResource>(reader);
-
-        return languageResource;
+        return LanguageJson.Load(fileName.Replace(".xml", ".json"));
     }
 
     /// <summary>

@@ -30,13 +30,12 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.Extensions.Logging;
-
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 
 using YAF.Configuration;
 using YAF.Core.Extensions;
@@ -62,6 +61,12 @@ public class DbLogger : ILogger, IHaveServiceLocator
         private const bool IsDebug = false;
 
 #endif
+    /// <summary>
+    /// The options of the description json: the texts are not escaped (as before with Newtonsoft.Json), the
+    /// event log pages html encode them.
+    /// </summary>
+    private static readonly JsonSerializerOptions DescriptionJsonOptions = new() { Encoder = MinimalJsonEncoder.Instance };
+
     /// <summary>
     /// Instance of <see cref="DbLoggerProvider" />.
     /// </summary>
@@ -257,7 +262,8 @@ public class DbLogger : ILogger, IHaveServiceLocator
             userAgent = httpContext.Request.Headers.UserAgent.ToString();
         }
 
-        var values = new JObject
+        // all values are written, missing ones as null (Admin > Event Log and Spam Log read them)
+        var values = new JsonObject
                          {
                              ["Message"] = message,
                              ["UserIP"] = userIp,
@@ -268,14 +274,7 @@ public class DbLogger : ILogger, IHaveServiceLocator
                              ["ExceptionSource"] = exception?.Source
                          };
 
-        var formattedDescription = JsonConvert.SerializeObject(
-            values,
-            new JsonSerializerSettings
-                {
-                    NullValueHandling = NullValueHandling.Ignore,
-                    DefaultValueHandling = DefaultValueHandling.Ignore,
-                    Formatting = Formatting.None
-                });
+        var formattedDescription = values.ToJsonString(DescriptionJsonOptions);
 
         if (source.IsNotSet())
         {

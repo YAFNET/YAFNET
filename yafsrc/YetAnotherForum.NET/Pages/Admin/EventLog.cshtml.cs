@@ -30,12 +30,12 @@ using StackTraceBeautify;
 
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 
 using FarsiLibrary.Core.Utils;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
-
-using Newtonsoft.Json;
 
 using YAF.Core.Context;
 using YAF.Core.Extensions;
@@ -102,48 +102,87 @@ public class EventLogModel : AdminPage
     /// <returns>System.String.</returns>
     public string FormatStackTrace(string input)
     {
-        try
-        {
-            dynamic json = JsonConvert.DeserializeObject(input);
-
-            try
-            {
-                var addressLink = this.HtmlEncode(
-                    string.Format(this.PageBoardContext.BoardSettings.IPInfoPageURL, (string)json.UserIP));
-
-                var textBgColor = this.PageBoardContext.PageUser.DarkMode ? "text-bg-dark" : "text-bg-light";
-
-                var exceptionSource = ((string)json.ExceptionSource).IsSet() ?
-                                          $"""<span class="badge {textBgColor} m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode((string)json.ExceptionSource)}</span>"""
-                                          : "";
-
-                // the url of the request (path, query string) can contain any text
-                var url = ((string)json.Url).IsSet()
-                              ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-globe me-1"></i>{this.HtmlEncode((string)json.Url)}</span>"""
-                              : "";
-
-                var userIp = ((string)json.UserIP).IsSet()
-                                 ? $"""<span class="badge text-bg-info m-1"><i class="fa-solid fa-desktop me-1"></i><a href="{addressLink}" target="_blank">{this.HtmlEncode((string)json.UserIP)}</a></span>"""
-                                 : "";
-
-                var userAgent = ((string)json.UserAgent).IsSet()
-                                    ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-computer me-1"></i>{this.HtmlEncode((string)json.UserAgent)}</span>"""
-                                    : "";
-
-                return $"""
-                        <h6 class="card-subtitle">{this.HtmlEncode((string)json.Message)}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}</h5><div>{this.HtmlEncode((string)json.ExceptionMessage)}</div>
-                                                 <div>{this.beautify.Beautify(this.HtmlEncode(json.ExceptionStackTrace.ToString()))}</div>
-                        """;
-            }
-            catch (Exception)
-            {
-                return this.beautify.Beautify(this.HtmlEncode(input));
-            }
-        }
-        catch (JsonReaderException)
+        if (!TryReadDescription(input, out var json))
         {
             return this.beautify.Beautify(this.HtmlEncode(input));
         }
+
+        try
+        {
+            var addressLink = this.HtmlEncode(
+                string.Format(this.PageBoardContext.BoardSettings.IPInfoPageURL, Value(json, "UserIP")));
+
+            var textBgColor = this.PageBoardContext.PageUser.DarkMode ? "text-bg-dark" : "text-bg-light";
+
+            var exceptionSource = Value(json, "ExceptionSource").IsSet() ?
+                                      $"""<span class="badge {textBgColor} m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode(Value(json, "ExceptionSource"))}</span>"""
+                                      : "";
+
+            // the url of the request (path, query string) can contain any text
+            var url = Value(json, "Url").IsSet()
+                          ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-globe me-1"></i>{this.HtmlEncode(Value(json, "Url"))}</span>"""
+                          : "";
+
+            var userIp = Value(json, "UserIP").IsSet()
+                             ? $"""<span class="badge text-bg-info m-1"><i class="fa-solid fa-desktop me-1"></i><a href="{addressLink}" target="_blank">{this.HtmlEncode(Value(json, "UserIP"))}</a></span>"""
+                             : "";
+
+            var userAgent = Value(json, "UserAgent").IsSet()
+                                ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-computer me-1"></i>{this.HtmlEncode(Value(json, "UserAgent"))}</span>"""
+                                : "";
+
+            return $"""
+                    <h6 class="card-subtitle">{this.HtmlEncode(Value(json, "Message"))}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}</h5><div>{this.HtmlEncode(Value(json, "ExceptionMessage"))}</div>
+                                             <div>{this.beautify.Beautify(this.HtmlEncode(Value(json, "ExceptionStackTrace") ?? string.Empty))}</div>
+                    """;
+        }
+        catch (Exception)
+        {
+            return this.beautify.Beautify(this.HtmlEncode(input));
+        }
+    }
+
+    /// <summary>
+    /// Reads the description of a log entry: the logger saves it as a json object, older entries are plain text.
+    /// </summary>
+    /// <param name="description">The description.</param>
+    /// <param name="json">The json object of the description.</param>
+    /// <returns>True if the description is a json object.</returns>
+    public static bool TryReadDescription(string description, out JsonObject json)
+    {
+        json = null;
+
+        if (description.IsNotSet())
+        {
+            return false;
+        }
+
+        try
+        {
+            json = JsonNode.Parse(description) as JsonObject;
+        }
+        catch (JsonException)
+        {
+            // plain text
+        }
+
+        return json is not null;
+    }
+
+    /// <summary>
+    /// Gets a value of a log entry description as text.
+    /// </summary>
+    /// <param name="json">The description.</param>
+    /// <param name="name">The name of the value.</param>
+    /// <returns>The text, or null if the value is missing or null.</returns>
+    public static string Value(JsonObject json, string name)
+    {
+        return json[name] switch
+        {
+            null => null,
+            JsonValue value when value.GetValueKind() == JsonValueKind.String => value.GetValue<string>(),
+            var node => node.ToJsonString()
+        };
     }
 
     /// <summary>
@@ -227,18 +266,12 @@ public class EventLogModel : AdminPage
     {
         var text = item.Description ?? string.Empty;
 
-        try
+        // no json: the text is shown
+        if (TryReadDescription(text, out var json))
         {
-            dynamic json = JsonConvert.DeserializeObject(text);
+            var message = Value(json, "Message");
 
-            string message = json?.Message;
-            string exceptionMessage = json?.ExceptionMessage;
-
-            text = message.IsSet() ? message : exceptionMessage ?? text;
-        }
-        catch (Exception)
-        {
-            // no json, the text is shown
+            text = message.IsSet() ? message : Value(json, "ExceptionMessage") ?? text;
         }
 
         text = text.Trim();

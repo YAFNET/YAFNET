@@ -37,6 +37,7 @@ using YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 using YAF.Types.Objects;
+using YAF.Types.Objects.Model;
 
 /// <summary>
 /// Read tracking of the current user: in the database for members, in the session for guests
@@ -176,6 +177,42 @@ public class ReadTrackingTests
 
         this.session.LastVisit = DateTimeHelper.SqlDbMinTime();
         this.session.LastVisit.Should().BeNull("setting the minimum date clears the last visit");
+    }
+
+    [Test]
+    [Description("SessionService: the objects the forum keeps in the session (user of the login, messages of a topic, forums, read times) come back unchanged from the session json")]
+    public void SessionService_Objects_Round_Trip_Test()
+    {
+        var user = this.board.Current.GetRepository<User>().GetById(this.alice);
+        this.session.SetPageData(user);
+        this.session.GetPageData<User>().Should().BeEquivalentTo(user);
+
+        List<PagedMessage> messages =
+        [
+            new()
+            {
+                MessageID = 5,
+                TopicID = 7,
+                Message = "Grüße <b>\"x\"</b>",
+                Posted = new DateTime(2026, 12, 5, 10, 30, 0, DateTimeKind.Utc),
+                Edited = new DateTime(2026, 12, 5, 11, 0, 0, DateTimeKind.Unspecified)
+            }
+        ];
+        this.session.SetPageData(messages);
+        this.session.GetPageData<List<PagedMessage>>().Should().BeEquivalentTo(messages);
+
+        List<ForumRead> forums = [new() { ForumID = 3, Forum = "News", LastPosted = new DateTime(2026, 12, 1, 8, 0, 0, DateTimeKind.Utc) }];
+        this.session.Forums = forums;
+        this.session.Forums.Should().BeEquivalentTo(forums);
+
+        var unspecified = new DateTime(2026, 12, 5, 9, 15, 30, 123, DateTimeKind.Unspecified);
+        var utc = new DateTime(2026, 12, 5, 9, 15, 30, DateTimeKind.Utc);
+        this.session.SetForumRead(3, unspecified);
+        this.session.SetTopicRead(9, utc);
+
+        this.session.GetForumRead(3).Should().Be(unspecified);
+        this.session.GetForumRead(3).Kind.Should().Be(DateTimeKind.Unspecified);
+        this.session.GetTopicRead(9).Kind.Should().Be(DateTimeKind.Utc);
     }
 
     [Test]

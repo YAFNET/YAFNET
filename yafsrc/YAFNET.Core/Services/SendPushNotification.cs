@@ -24,7 +24,6 @@
 
 using Microsoft.Extensions.Logging;
 
-using Newtonsoft.Json;
 
 using WebEssentials.AspNetCore.Pwa.WebPush;
 using WebEssentials.AspNetCore.Pwa.WebPush.Model;
@@ -37,6 +36,7 @@ namespace YAF.Core.Services;
 using System;
 using System.Net;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading.Tasks;
 using System.Web;
 
@@ -49,6 +49,16 @@ using YAF.Types.Models;
 /// </summary>
 public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
 {
+    /// <summary>
+    /// The options of the notification payload (as before with Newtonsoft.Json: indented, texts not escaped,
+    /// an escaped text would need more of the few kilobytes a push message can have).
+    /// </summary>
+    private static readonly JsonSerializerOptions PayloadJsonOptions = new()
+    {
+        WriteIndented = true,
+        Encoder = MinimalJsonEncoder.Instance
+    };
+
     /// <summary>
     /// Initializes a new instance of the <see cref="SendPushNotification"/> class.
     /// </summary>
@@ -176,7 +186,7 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
             deviceSubscription.P256dh,
             deviceSubscription.Auth);
 
-        var payload = JsonConvert.SerializeObject(notification, Formatting.Indented);
+        var payload = JsonSerializer.Serialize(notification, PayloadJsonOptions);
 
         try
         {

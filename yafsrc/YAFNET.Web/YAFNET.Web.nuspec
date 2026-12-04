@@ -20,7 +20,7 @@
 			<dependency id="GoogleAuthenticator" version="3.2.0" exclude="Build,Analyzers" />
 			<dependency id="HtmlProperties" version="1.0.2" exclude="Build,Analyzers" />
 			<dependency id="Microsoft.CSharp" version="4.7.0" exclude="Build,Analyzers" />
-			<dependency id="OEmbed.Core" version="2.0.7" exclude="Build,Analyzers" />
+			<dependency id="OEmbed.Core" version="2.1.0" exclude="Build,Analyzers" />
 		</group>
     </dependencies>
     <frameworkReferences>
