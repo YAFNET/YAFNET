@@ -174,8 +174,9 @@ public class AttachmentsModel : ProfilePage
     {
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value), nameof(SelectListItem.Text));
 
-        var list = await this.GetRepository<Attachment>().GetPagedAsync(
-            a => a.UserID == this.PageBoardContext.PageUserID,
+        // without the file data (attachments stored in the database: the files of the whole page were loaded)
+        var list = this.GetRepository<Attachment>().GetByUserPaged(
+            this.PageBoardContext.PageUserID,
             this.PageBoardContext.PageIndex,
             this.Size);
 

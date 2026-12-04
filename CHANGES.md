@@ -60,6 +60,7 @@ YetAnotherForum.NET Changelog
 * Admin > Host settings and Admin > Edit user: the page jumped after it was shown (the footer moved up and down), the open tab was only shown by the script after the page was drawn; now the server shows it, and the space of an Edit user tab is kept while it loads
 * Active users: the page without a view in the address (/ActiveUsers) showed "access denied", also to admins; it now shows all active users, like the link of the active users stats
 * Admin > Attachments and My Attachments (profile): with many posts the pages took a long time to load, the list of the posts that show the attachments searched all posts once for each attachment of the page (about a second for each attachment with 38000 posts, up to 50 seconds with 50 entries per page), now the posts are searched once; a post that shows an attachment only with spaces around the number ("[attach] 7 [/attach]") is listed too
+* Admin > Attachments, My Attachments (profile), Admin > Edit User > Attachments and the attachment list of the editor: the lists read the files of all attachments of the page from the database (attachments stored in the database), now they read the attachments without the file data
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

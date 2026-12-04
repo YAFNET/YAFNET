@@ -76,17 +76,50 @@ public static class AttachmentRepositoryExtensions
         int? pageIndex = 0,
         int? pageSize = 10000000)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Attachment>();
 
-        expression.Join<Attachment>((user, attach) => attach.UserID == user.ID);
+        expression.Join<User>((attach, user) => attach.UserID == user.ID);
 
-        expression.Where(u => u.BoardID == boardId);
+        expression.Where<User>(u => u.BoardID == boardId);
 
         count = repository.DbAccess.Execute(db => db.Connection.Count(expression)).ToType<int>();
 
-        expression.OrderByDescending<Attachment>(item => item.ID).Page(pageIndex + 1, pageSize);
+        // without the file data (attachments stored in the database: the files of the whole page were loaded)
+        expression.OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
+        SelectWithoutFileData(expression);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<User, Attachment>(expression));
+        var attachments = repository.DbAccess.Execute(db => db.Connection.Select(expression));
+
+        if (attachments.Count == 0)
+        {
+            return [];
+        }
+
+        var userIds = attachments.Select(a => a.UserID).Distinct().ToList();
+
+        var users = repository.DbAccess.Execute(db => db.Connection.Select<User>(u => userIds.Contains(u.ID)))
+            .ToDictionary(u => u.ID);
+
+        return [.. attachments.Select(a => Tuple.Create(users[a.UserID], a))];
+    }
+
+    /// <summary>
+    /// Selects all columns of the attachments without the file data.
+    /// </summary>
+    /// <param name="expression">The expression.</param>
+    private static void SelectWithoutFileData(SqlExpression<Attachment> expression)
+    {
+        expression.Select(
+            a => new
+            {
+                a.ID,
+                a.MessageID,
+                a.FileName,
+                a.Bytes,
+                a.UserID,
+                a.ContentType,
+                a.Downloads
+            });
     }
 
     /// <param name="repository">
@@ -102,6 +135,23 @@ public static class AttachmentRepositoryExtensions
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
 
             expression.Join<Attachment>((m, a) => a.MessageID == m.ID);
+
+            return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+        }
+
+        /// <summary>
+        /// Gets the attachments of a user as paged result (the newest first), without the file data.
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <param name="pageIndex">Index of the page.</param>
+        /// <param name="pageSize">Size of the page.</param>
+        /// <returns>The attachments.</returns>
+        public List<Attachment> GetByUserPaged(int userId, int pageIndex, int pageSize)
+        {
+            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Attachment>();
+
+            expression.Where(a => a.UserID == userId).OrderByDescending(a => a.ID).Page(pageIndex + 1, pageSize);
+            SelectWithoutFileData(expression);
 
             return repository.DbAccess.Execute(db => db.Connection.Select(expression));
         }

@@ -109,6 +109,34 @@ public class AttachmentAndForumAccessRepositoryTests
     }
 
     [Test]
+    [Description("The lists of the attachments do not load the files (attachments stored in the database)")]
+    public void Paged_Lists_Without_File_Data_Test()
+    {
+        var older = this.AddAttachment(this.alice, "a.png");
+        var id = this.Attachments.Insert(
+            new Attachment { UserID = this.alice, FileName = "b.png", ContentType = "image/png", Bytes = 3, Downloads = 4, FileData = [1, 2, 3] },
+            true);
+        this.AddAttachment(this.bob, "c.txt");
+
+        var board = this.Attachments.GetByBoardPaged(out var count, TestDatabase.BoardId, 0, 2);
+        var user = this.Attachments.GetByUserPaged(this.alice, 0, 5);
+
+        count.Should().Be(3);
+        board[1].Item1.Name.Should().Be("Alice");
+        board[1].Item2.FileData.Should().BeNull();
+        board[1].Item2.FileName.Should().Be("b.png");
+
+        user.Select(a => a.ID).Should().Equal(id, older);
+        user[0].FileData.Should().BeNull();
+        user[0].Should().BeEquivalentTo(
+            new { ID = id, UserID = this.alice, FileName = "b.png", ContentType = "image/png", Bytes = 3, Downloads = 4 });
+        this.Attachments.GetByUserPaged(this.alice, 1, 1).Select(a => a.ID).Should().Equal(older);
+
+        // the download still has the file
+        this.Attachments.GetById(id).FileData.Should().Equal(1, 2, 3);
+    }
+
+    [Test]
     [Description("Deleting an attachment removes the upload file (old and new file names) and the row")]
     public void Delete_Test()
     {

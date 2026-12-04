@@ -27,6 +27,7 @@ namespace YAF.Core.Controllers;
 using System.Collections.Generic;
 
 using YAF.Core.BasePages;
+using YAF.Core.Model;
 using YAF.Types.Attributes;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -70,10 +71,7 @@ public class AttachmentController : ForumBaseController
         var pageSize = System.Math.Clamp(pagedResults.PageSize, 1, 100);
         var pageNumber = System.Math.Max(pagedResults.PageNumber, 0);
 
-        var attachments = this.GetRepository<Attachment>().GetPaged(
-            a => a.UserID == userId,
-            pageNumber,
-            pageSize);
+        var attachments = this.GetRepository<Attachment>().GetByUserPaged(userId, pageNumber, pageSize);
 
         var attachmentItems = new List<AttachmentItem>();
 

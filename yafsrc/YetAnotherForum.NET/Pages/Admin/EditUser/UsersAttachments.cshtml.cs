@@ -182,10 +182,7 @@ public class UsersAttachmentsModel : AdminPage
     {
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value), nameof(SelectListItem.Text));
 
-        var list = this.GetRepository<Attachment>().GetPaged(
-            a => a.UserID == userId,
-            page,
-            this.Size);
+        var list = this.GetRepository<Attachment>().GetByUserPaged(userId, page, this.Size);
 
         this.Attachments = list;
 
