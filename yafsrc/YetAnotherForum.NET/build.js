@@ -402,7 +402,7 @@ const tasks = {
 	},
 
 	updateBootswatchThemes() {
-		copyFiles('node_modules/bootswatch/dist', themesFolder, hasExtension('.scss'));
+		copyFiles('node_modules/@watcha/bootswatch/dist', themesFolder, hasExtension('.scss'));
 	},
 
 	updateFlagIcons() {
