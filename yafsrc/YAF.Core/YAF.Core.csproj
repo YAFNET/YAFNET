@@ -44,8 +44,8 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4">
       <TreatAsUsed>true</TreatAsUsed>
     </PackageReference>
-    <PackageReference Include="OEmbed.Core" Version="2.0.7" />
-    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768">
+    <PackageReference Include="OEmbed.Core" Version="2.1.0" />
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
