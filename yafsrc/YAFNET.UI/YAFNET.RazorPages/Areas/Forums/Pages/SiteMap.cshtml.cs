@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using YAF.Core.Services;
-
 namespace YAF.Pages;
 
 using System.Globalization;

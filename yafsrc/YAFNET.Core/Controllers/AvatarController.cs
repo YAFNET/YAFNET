@@ -154,6 +154,7 @@ public class AvatarController : ForumBaseController
             {
                 return this.NotFound();
             }
+
             // the stored type comes from the upload, only ever serve image types
             var contentType = user.AvatarImageType?.Trim().ToLowerInvariant() switch
             {

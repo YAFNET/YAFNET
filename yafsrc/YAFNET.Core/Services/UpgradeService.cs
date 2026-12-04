@@ -35,7 +35,6 @@ using System.Web;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Data;
 using YAF.Core.Identity;
 using YAF.Core.Model;
 using YAF.Types.Models;

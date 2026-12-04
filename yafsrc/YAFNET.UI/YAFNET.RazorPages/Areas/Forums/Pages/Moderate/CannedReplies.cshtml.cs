@@ -27,9 +27,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
-using YAF.Core.Helpers;
 using YAF.Types.Extensions;
-using YAF.Types.Models;
 
 /// <summary>
 /// The canned replies of the moderators: answers they use often, inserted on the reply page.

@@ -35,7 +35,6 @@ using System.Threading.Tasks;
 using YAF.Core.Services;
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
 
 /// <summary>
 /// The copy of the data of a member ("Download my data", the right of access of the GDPR): a ZIP file with all data

@@ -29,8 +29,6 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Filters;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.Extensions;
 using YAF.Types.Models;
 
 /// <summary>
