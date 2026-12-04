@@ -5190,6 +5190,46 @@
             "#text": "Didžiausias avatarų dydis baitais."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Vartotojų be avataro avataras:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Paveikslėlis vartotojams, kurie neturi savo avataro (įkelto ar iš galerijos). Kiekvienas vartotojas visada gauna tą patį paveikslėlį."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Inicialai"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (GitHub stilius)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pikseliai"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmuras"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Žiedai"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Saulėlydis"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Veidas"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Leisti įkelti naudotojo avatarą:"
           },

@@ -5190,6 +5190,46 @@
             "#text": "头像的最大大小（以字节为单位）。"
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "没有头像的用户的头像："
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "没有自己头像（上传的或图库中的）的用户所显示的图片。每个用户始终得到相同的图片。"
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "姓名首字母"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon（GitHub 风格）"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "像素"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "大理石"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "包豪斯"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "圆环"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "日落"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "脸"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "允许上传用户头像："
           },

@@ -5190,6 +5190,46 @@
             "#text": "Maximální velikost avatarů v bajtech."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar uživatelů bez avataru:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Obrázek uživatelů, kteří nemají vlastní avatar (nahraný nebo z galerie). Každý uživatel dostane vždy stejný obrázek."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Iniciály"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (styl GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixely"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Mramor"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Kruhy"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Západ slunce"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Obličej"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Povolit nahrávání avatarů:"
           },

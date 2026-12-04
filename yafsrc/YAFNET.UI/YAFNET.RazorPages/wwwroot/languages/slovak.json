@@ -5190,6 +5190,46 @@
             "#text": "Maximálna veľkosť avatarov v bajtoch."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar používateľov bez avatara:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Obrázok používateľov, ktorí nemajú vlastný avatar (nahraný alebo z galérie). Každý používateľ dostane vždy rovnaký obrázok."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Iniciály"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (štýl GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixely"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Mramor"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Kruhy"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Západ slnka"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Tvár"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Povoliť nahrávanie avatarov:"
           },

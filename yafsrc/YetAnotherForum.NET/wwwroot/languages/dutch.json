@@ -5190,6 +5190,46 @@
             "#text": "Maximale grootte voor avatars in bytes."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar van gebruikers zonder avatar:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "De afbeelding van gebruikers die geen eigen avatar hebben (geüpload of uit de galerij). Elke gebruiker krijgt altijd dezelfde afbeelding."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Initialen"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (GitHub-stijl)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixels"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmer"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Ringen"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Zonsondergang"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Gezicht"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Uploaden van avatars toestaan:"
           },

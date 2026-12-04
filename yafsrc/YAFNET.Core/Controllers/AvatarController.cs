@@ -28,11 +28,11 @@ namespace YAF.Core.Controllers;
 
 using System;
 using System.IO;
-using System.Security;
 
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.BasePages;
+using YAF.Core.Helpers;
 using YAF.Types.Models;
 
 /// <summary>
@@ -42,20 +42,30 @@ using YAF.Types.Models;
 public class AvatarController : ForumBaseController
 {
     /// <summary>
-    /// Gets the Text Avatar
+    /// The output cache tag of the generated avatars.
+    /// </summary>
+    public const string CacheTag = "GeneratedAvatars";
+
+    /// <summary>
+    /// Gets the generated avatar of a user without an own avatar, in the style of the host settings (the initials,
+    /// an identicon, a pattern...).
     /// </summary>
     /// <param name="userId">
     /// The user id.
+    /// </param>
+    /// <param name="style">
+    /// Another style than the one of the host settings (the preview of the styles in the host settings).
     /// </param>
     /// <returns>
     /// The <see cref="ActionResult"/>.
     /// </returns>
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
-    // one hour, a changed display name shows the new letters soon (creating the svg is cheap)
-    [OutputCache(Duration = 3600)]
+    // one hour, a changed display name shows the new letters soon (creating the svg is cheap); saving another style
+    // in the host settings removes the cached avatars (tag)
+    [OutputCache(Duration = 3600, Tags = [CacheTag])]
     [HttpGet("GetTextAvatar")]
-    public ActionResult GetTextAvatar(int userId)
+    public ActionResult GetTextAvatar(int userId, int? style = null)
     {
         try
         {
@@ -67,13 +77,7 @@ public class AvatarController : ForumBaseController
                 return this.NotFound();
             }
 
-            // the abbreviation of the name, encoded for the svg (xml), e.g. "T&amp;" for "Tom & Jerry"
-            var abbreviation = SecurityElement.Escape(user.DisplayOrUserName().GetAbbreviation());
-
-            var width = this.Get<BoardSettings>().AvatarWidth;
-            var height = this.Get<BoardSettings>().AvatarHeight;
-
-            var fontSize = Math.Floor(width * 0.3);
+            var boardSettings = this.Get<BoardSettings>();
 
             string backgroundColor;
 
@@ -91,14 +95,19 @@ public class AvatarController : ForumBaseController
                 backgroundColor = $"#{(uint)user.ID * 2654435761u % 0xFFFFFF:x6}";
             }
 
-            var svg = $@"<?xml version=""1.0"" encoding=""UTF-8""?><svg xmlns=""http://www.w3.org/2000/svg"" xmlns:xlink=""http://www.w3.org/1999/xlink"" 
-                                  width=""{width}px"" height=""{height}px"" viewBox=""0 0 {width} {height}"" version=""1.1"">
-                                  <rect fill=""{backgroundColor}"" width=""{width}"" height=""{height}"" cx=""32"" cy=""32"" r=""32""/>
-                                     <text x=""50%"" y=""50%"" style=""color: #fff5f5f5;line-height: 1;font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;"" 
-                                           alignment-baseline=""middle"" text-anchor=""middle"" font-size=""{fontSize}"" font-weight=""500"" dy="".1em"" dominant-baseline=""middle"" fill=""#fff5f5f5"">
-                                       {abbreviation}</text></svg>";
+            // the user key (the same picture after a new name), the id for users without key
+            var seed = user.ProviderUserKey.IsSet() ? user.ProviderUserKey : user.ID.ToString();
 
-            var byteArray = Encoding.ASCII.GetBytes(svg);
+            var svg = AvatarGenerator.CreateSvg(
+                (AvatarStyle)(style ?? boardSettings.AvatarStyle),
+                seed,
+                user.DisplayOrUserName().GetAbbreviation(),
+                backgroundColor,
+                boardSettings.AvatarWidth,
+                boardSettings.AvatarHeight);
+
+            // the svg declares UTF-8
+            var byteArray = Encoding.UTF8.GetBytes(svg);
 
             var stream = new MemoryStream(byteArray, 0, byteArray.Length);
             return new FileStreamResult(stream, "image/svg+xml");

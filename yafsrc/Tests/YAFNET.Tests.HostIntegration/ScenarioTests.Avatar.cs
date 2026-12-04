@@ -31,6 +31,7 @@ using AngleSharp.Html.Parser;
 using SkiaSharp;
 
 using YAF.Tests.HostIntegration.TestInfrastructure;
+using YAF.Types.Constants;
 
 /// <summary>
 /// The avatar of a user: uploaded by the user and by an admin (into the uploads folder or the database, resized when
@@ -119,6 +120,52 @@ public partial class ScenarioTests
             {
                 await File.WriteAllBytesAsync(avatarFile, localAvatar);
             }
+        }
+    }
+
+    [Test]
+    [Description("The host chooses the generated avatar of users without an avatar, the page shows every style")]
+    public async Task Host_Changes_The_Generated_Avatar_Style()
+    {
+        var userId = await this.RegisterAsync("Faceless");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var avatar = $"/api/Avatar/GetTextAvatar?userId={userId}";
+
+        try
+        {
+            // a guest without cookies (the output cache only keeps the responses of guests)
+            using (var guest = this.Host.CreateBrowser())
+            {
+                var (response, svg) = await HtmlForms.GetAsync(guest, avatar);
+
+                response.Content.Headers.ContentType!.MediaType.Should().Be("image/svg+xml");
+                svg.Should().Contain("<text", "the initials are the default");
+            }
+
+            var (_, page) = await HtmlForms.GetAsync(admin, "/Admin/HostSettings/Avatars");
+
+            var document = await new HtmlParser().ParseDocumentAsync(page);
+
+            document.QuerySelectorAll("select[name='Input.AvatarStyle'] option").Select(o => o.GetAttribute("value"))
+                .Should().Equal(Enum.GetValues<AvatarStyle>().Select(s => ((int)s).ToString()));
+            document.QuerySelectorAll(".avatar-style-preview img").Select(i => i.GetAttribute("src"))
+                .Should().HaveCount(Enum.GetValues<AvatarStyle>().Length)
+                .And.OnlyContain(src => src.Contains("GetTextAvatar") && src.Contains("style="));
+
+            await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.AvatarStyle"] = "1" });
+
+            using (var guest = this.Host.CreateBrowser())
+            {
+                var (_, svg) = await HtmlForms.GetAsync(guest, avatar);
+
+                svg.Should().NotContain("<text", "the cached avatar of the old style is removed").And.Contain("#f0f0f0");
+            }
+        }
+        finally
+        {
+            await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.AvatarStyle"] = "0" });
         }
     }
 

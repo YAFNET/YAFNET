@@ -185,6 +185,29 @@ public class UserAgentAndAvatarTests
     }
 
     [Test]
+    [Description("The generated avatar has the style of the host settings, the preview asks for another style")]
+    public async Task Avatar_Style_Test()
+    {
+        var user = this.db.AddUser("Alice Smith", u => u.ProviderUserKey = "abcdef12-0000-0000-0000-000000000000");
+
+        var text = await ReadAsync(this.board.CreateController<AvatarController>().GetTextAvatar(user));
+        text.Should().Contain("AS");
+
+        this.board.BoardSettings.AvatarStyle = (int)AvatarStyle.Identicon;
+
+        var identicon = await ReadAsync(this.board.CreateController<AvatarController>().GetTextAvatar(user));
+        identicon.Should().NotContain("AS").And.Contain("#f0f0f0");
+        identicon.Should().Be(
+            await ReadAsync(this.board.CreateController<AvatarController>().GetTextAvatar(user)),
+            "a user always gets the same avatar");
+
+        (await ReadAsync(this.board.CreateController<AvatarController>().GetTextAvatar(user, (int)AvatarStyle.Text)))
+            .Should().Be(text);
+        (await ReadAsync(this.board.CreateController<AvatarController>().GetTextAvatar(user, (int)AvatarStyle.Face)))
+            .Should().NotBe(identicon).And.NotBe(text);
+    }
+
+    [Test]
     [Description("Uploaded avatars are served with their image type")]
     public async Task Local_Avatar_Test()
     {

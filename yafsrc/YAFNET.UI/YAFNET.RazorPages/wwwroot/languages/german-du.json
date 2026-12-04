@@ -5190,6 +5190,46 @@
             "#text": "Maximale Dateigröße für Avatare in Bytes."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar für Benutzer ohne Avatar:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Das Bild der Benutzer, die keinen eigenen Avatar (hochgeladen oder aus der Galerie) haben. Jeder Benutzer bekommt immer dasselbe Bild."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Initialen"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (wie GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixel"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmor"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Ringe"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Sonnenuntergang"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Gesicht"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Hochladen von Avataren erlauben:"
           },

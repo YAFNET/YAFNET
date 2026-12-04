@@ -5190,6 +5190,46 @@
             "#text": "Maksimal størrelse for avatarer i bytes."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar for brugere uden avatar:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Billedet af brugere, der ikke har deres egen avatar (uploadet eller fra galleriet). Hver bruger får altid det samme billede."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Initialer"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (GitHub-stil)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixel"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmor"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Ringe"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Solnedgang"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Ansigt"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Tillad upload af brugeravatar:"
           },

@@ -5190,6 +5190,46 @@
             "#text": "Taille maximale des avatars en octets."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar des utilisateurs sans avatar :"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "L'image des utilisateurs qui n'ont pas d'avatar personnel (envoyé ou de la galerie). Chaque utilisateur reçoit toujours la même image."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Initiales"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (style GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixel"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marbre"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Anneaux"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Coucher de soleil"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Visage"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Autoriser l'envoi d'avatars :"
           },

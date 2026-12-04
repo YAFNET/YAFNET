@@ -5190,6 +5190,46 @@
             "#text": "Kích thước tối đa cho hình đại diện tính bằng byte."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Ảnh đại diện của người dùng không có ảnh đại diện:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Hình ảnh của những người dùng không có ảnh đại diện riêng (đã tải lên hoặc từ thư viện). Mỗi người dùng luôn nhận được cùng một hình ảnh."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Chữ cái đầu"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (kiểu GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Điểm ảnh"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Đá cẩm thạch"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Vòng tròn"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Hoàng hôn"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Khuôn mặt"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Cho phép tải lên Hình đại diện của người dùng:"
           },

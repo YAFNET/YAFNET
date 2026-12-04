@@ -1075,6 +1075,12 @@ public class HostSettingsInputModel
     public int AvatarHeight { get; set; }
 
     /// <summary>
+    /// Gets or sets the generated avatar of users without an own avatar.
+    /// </summary>
+    /// <value>The avatar style.</value>
+    public int AvatarStyle { get; set; }
+
+    /// <summary>
     /// Gets or sets the editor enter mode.
     /// </summary>
     /// <value>The editor enter mode.</value>

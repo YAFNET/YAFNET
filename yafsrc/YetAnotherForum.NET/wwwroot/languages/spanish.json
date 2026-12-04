@@ -5190,6 +5190,46 @@
             "#text": "Tamaño máximo para avatares en bytes."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar de los usuarios sin avatar:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "La imagen de los usuarios que no tienen un avatar propio (subido o de la galería). Cada usuario recibe siempre la misma imagen."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Iniciales"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (estilo GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Píxeles"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Mármol"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Anillos"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Atardecer"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Cara"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Permitir a los usuarios subir avatares:"
           },

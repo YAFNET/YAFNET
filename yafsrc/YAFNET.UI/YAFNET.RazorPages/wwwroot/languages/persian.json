@@ -5190,6 +5190,46 @@
             "#text": "حداکثر اندازه تصویر نمایه به بایت."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "آواتار کاربران بدون آواتار:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "تصویر کاربرانی که آواتار خودشان را ندارند (بارگذاری‌شده یا از گالری). هر کاربر همیشه همان تصویر را می‌گیرد."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "حروف اول نام"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (به سبک GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "پیکسل"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "مرمر"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "باوهاوس"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "حلقه‌ها"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "غروب آفتاب"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "چهره"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "اجازه بارگذاری تصویر نمایه:"
           },

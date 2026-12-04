@@ -5190,6 +5190,46 @@
             "#text": "Avatarien enimmäiskoko tavuina."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar käyttäjille, joilla ei ole avataria:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Kuva käyttäjille, joilla ei ole omaa avataria (ladattu tai galleriasta). Jokainen käyttäjä saa aina saman kuvan."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Nimikirjaimet"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (GitHub-tyyli)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pikselit"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmori"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Renkaat"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Auringonlasku"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Kasvot"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Salli avatarien lähettäminen:"
           },

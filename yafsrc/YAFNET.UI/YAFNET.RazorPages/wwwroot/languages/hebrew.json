@@ -5190,6 +5190,46 @@
             "#text": "גודל מקסימלי לאווטארים בבתים."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "אווטאר למשתמשים ללא אווטאר:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "התמונה של משתמשים שאין להם אווטאר משלהם (שהועלה או מהגלריה). כל משתמש מקבל תמיד את אותה תמונה."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "ראשי תיבות"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (בסגנון GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "פיקסלים"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "שיש"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "באוהאוס"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "טבעות"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "שקיעה"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "פנים"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "אפשר העלאת אווטאר משתמש:"
           },

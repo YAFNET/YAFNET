@@ -5190,6 +5190,46 @@
             "#text": "Maksymalny rozmiar awatarów w bajtach."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Awatar użytkowników bez awatara:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Obraz użytkowników, którzy nie mają własnego awatara (przesłanego lub z galerii). Każdy użytkownik zawsze otrzymuje ten sam obraz."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Inicjały"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (styl GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Piksele"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmur"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Pierścienie"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Zachód słońca"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Twarz"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Zezwalaj na przesyłanie awatarów użytkowników:"
           },

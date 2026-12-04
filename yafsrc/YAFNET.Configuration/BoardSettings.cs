@@ -761,6 +761,17 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets the generated avatar of users without an own avatar (<see cref="Types.Constants.AvatarStyle"/>,
+    /// 0: the initials of the name).
+    /// </summary>
+    public int AvatarStyle
+    {
+        get => this.Registry.GetValue("AvatarStyle", 0);
+
+        set => this.Registry.SetValue("AvatarStyle", value);
+    }
+
+    /// <summary>
     /// Gets or sets AllowCreateTopicsSameName.
     /// </summary>
     public int AllowCreateTopicsSameName

@@ -5190,6 +5190,46 @@
             "#text": "Dimensiunea maximă a avatarelor în octeți."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatarul utilizatorilor fără avatar:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Imaginea utilizatorilor care nu au un avatar propriu (încărcat sau din galerie). Fiecare utilizator primește mereu aceeași imagine."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Inițiale"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (stil GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixeli"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmură"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Inele"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Apus de soare"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Față"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Permiteți încărcarea avatarelor:"
           },

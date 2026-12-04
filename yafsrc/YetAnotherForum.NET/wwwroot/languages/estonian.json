@@ -5190,6 +5190,46 @@
             "#text": "Avataride maksimaalne suurus baitides."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar kasutajatele, kellel avatari pole:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Pilt kasutajatele, kellel pole oma avatari (üles laaditud või galeriist). Iga kasutaja saab alati sama pildi."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Initsiaalid"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (GitHubi stiil)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pikslid"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmor"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Rõngad"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Päikeseloojang"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Nägu"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Luba kasutaja avatari üleslaadimine:"
           },

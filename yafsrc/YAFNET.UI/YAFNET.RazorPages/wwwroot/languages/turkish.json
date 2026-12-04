@@ -5190,6 +5190,46 @@
             "#text": "Bayt cinsinden avatarlar için maksimum boyut."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatarı olmayan kullanıcıların avatarı:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Kendi avatarı (yüklenmiş veya galeriden) olmayan kullanıcıların resmi. Her kullanıcı her zaman aynı resmi alır."
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Baş harfler"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (GitHub tarzı)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Piksel"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Mermer"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Halkalar"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Gün batımı"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Yüz"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Kullanıcı Avatarının yüklenmesine izin ver:"
           },

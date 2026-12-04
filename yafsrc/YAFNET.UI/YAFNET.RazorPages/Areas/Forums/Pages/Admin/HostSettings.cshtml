@@ -1521,6 +1521,25 @@
 					<input type="number" class="form-control" asp-for="Input.AvatarHeight"/>
 				</div>
 			</div>
+			<div class="mb-3">
+				<label class="form-label" info-button="true"
+				       asp-for="Input.AvatarStyle"
+				       localized-tag="AVATAR_STYLE"></label>
+				<select class="form-select" asp-for="Input.AvatarStyle" asp-items="Model.AvatarStyleList">
+				</select>
+				@* the avatar of the current user in every style *@
+				<div class="d-flex flex-wrap gap-3 mt-2 avatar-style-preview">
+					@foreach (var item in Model.AvatarStyleList)
+					{
+						<figure class="text-center mb-0">
+							<img src="@Url.Action("GetTextAvatar", "Avatar", new { userId = Model.PageBoardContext.PageUserID, style = item.Value })"
+							     alt="@item.Text" width="48" height="48" loading="lazy"
+							     class="rounded-circle object-fit-cover" />
+							<figcaption class="small text-body-secondary mt-1">@item.Text</figcaption>
+						</figure>
+					}
+				</div>
+			</div>
 		</div>
 	</div>
 </div>
