@@ -206,6 +206,31 @@ public class TopicEventTests
     }
 
     [Test]
+    [Description("An end before the start is no end, the location is cut to the column (255 characters)")]
+    public async Task Save_End_Before_Start_And_Long_Location_Test()
+    {
+        var topic = this.AddTopic();
+
+        await TopicEventHelper.SaveAsync(
+            topic,
+            new TopicEventInputModel
+            {
+                AddEvent = true,
+                Start = new DateTime(2026, 12, 18, 19, 0, 0),
+                End = new DateTime(2026, 12, 18, 18, 0, 0),
+                Location = new string('x', 300)
+            },
+            TimeZoneInfo.Utc);
+
+        var saved = this.Events.GetByTopic(topic);
+
+        saved.EndDate.Should().BeNull("the end before the start is no end");
+        saved.Location.Should().HaveLength(255);
+
+        TopicEventHelper.GetUserDays(saved, Berlin).Should().Be((new DateTime(2026, 12, 18), new DateTime(2026, 12, 18)), "an event without end has one day");
+    }
+
+    [Test]
     [Description("The days of an event in the time zone of the user and its end")]
     public void User_Days_And_End_Test()
     {
