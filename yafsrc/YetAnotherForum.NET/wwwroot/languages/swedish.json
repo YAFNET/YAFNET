@@ -11933,6 +11933,10 @@
             "#text": "Hämta plats från IP-adress"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Ingen plats hittades för IP-adressen."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Göm mig från aktiva användare"
           },

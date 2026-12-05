@@ -11933,6 +11933,10 @@
             "#text": "Uzyskaj lokalizację z adresu IP"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Nie znaleziono lokalizacji dla adresu IP."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Ukryj moją obecność na forum"
           },

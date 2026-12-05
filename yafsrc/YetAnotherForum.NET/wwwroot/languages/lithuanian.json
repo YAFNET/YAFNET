@@ -11933,6 +11933,10 @@
             "#text": "Nustatyti vietą pagal IP adresą"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "IP adreso vieta nerasta."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Paslėpti mane nuo aktyvių naudotojų"
           },

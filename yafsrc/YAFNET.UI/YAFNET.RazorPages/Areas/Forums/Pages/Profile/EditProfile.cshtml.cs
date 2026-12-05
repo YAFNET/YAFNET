@@ -304,18 +304,36 @@ public class EditProfileModel : ProfilePage
     }
 
     /// <summary>
-    /// Get Location via IP Address
+    /// Get Location via IP Address: the form is shown again with the posted values and the found country and city.
     /// </summary>
-    public async Task OnPostGetLocationAsync()
+    public async Task<IActionResult> OnPostGetLocationAsync()
     {
         var userIpLocator = await this.Get<IIpInfoService>().GetUserIpLocatorAsync(this.Request.GetUserRealIPAddress());
 
-        this.LoadCountriesAndRegions(userIpLocator.CountryCode);
+        if (userIpLocator is null)
+        {
+            return await this.ShowInvalidAsync(this.GetText("EDIT_PROFILE", "LOCATION_NOT_FOUND"));
+        }
+
+        if (userIpLocator.CountryCode.IsSet() && !userIpLocator.CountryCode.Equals("-"))
+        {
+            this.Input.Country = userIpLocator.CountryCode;
+
+            // the form shows the found value, not the posted one
+            this.ModelState.Remove("Input.Country");
+        }
 
         if (userIpLocator.CityName.IsSet() && !userIpLocator.CityName.Equals("-"))
         {
             this.Input.City = userIpLocator.CityName;
+
+            // the form shows the found value, not the posted one
+            this.ModelState.Remove("Input.City");
         }
+
+        await this.ShowPostedFormAsync();
+
+        return this.Page();
     }
 
     /// <summary>
@@ -324,6 +342,16 @@ public class EditProfileModel : ProfilePage
     /// <param name="message">The message.</param>
     /// <returns>The page.</returns>
     private async Task<IActionResult> ShowInvalidAsync(string message)
+    {
+        await this.ShowPostedFormAsync();
+
+        return this.PageBoardContext.Notify(message, MessageTypes.warning);
+    }
+
+    /// <summary>
+    /// Loads the lists and the custom fields of the form for the posted values.
+    /// </summary>
+    private async Task ShowPostedFormAsync()
     {
         // the custom fields are posted without their definitions (name, type, required)
         this.UserProfileCustom =
@@ -337,8 +365,6 @@ public class EditProfileModel : ProfilePage
         this.LoadCountriesAndRegions(this.Input.Country);
 
         this.LoadGenders(Math.Max(0, StaticDataHelper.Gender().ToList().FindIndex(g => g.Value == this.Input.Gender)));
-
-        return this.PageBoardContext.Notify(message, MessageTypes.warning);
     }
 
     /// <summary>

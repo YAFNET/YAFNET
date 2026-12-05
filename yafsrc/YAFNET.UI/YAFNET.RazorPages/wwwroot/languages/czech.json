@@ -11933,6 +11933,10 @@
             "#text": "Zjistit polohu z IP adresy"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Pro IP adresu nebylo nalezeno žádné umístění."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Skrýt mě před aktivními uživateli"
           },

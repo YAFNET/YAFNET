@@ -11933,6 +11933,10 @@
             "#text": "Hent placering fra IP-adresse"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Der blev ikke fundet nogen placering for IP-adressen."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Skjul mig fra aktive brugere"
           },

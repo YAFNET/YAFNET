@@ -11933,6 +11933,10 @@
             "#text": "Obter localização a partir do endereço IP"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Não foi encontrada nenhuma localização para o endereço IP."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Ocultar-me de utilizadores activos"
           },

@@ -11933,6 +11933,10 @@
             "#text": "Lấy vị trí từ địa chỉ IP"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Không tìm thấy vị trí cho địa chỉ IP."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Ẩn tôi khỏi những người dùng đang hoạt động"
           },

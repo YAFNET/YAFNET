@@ -11933,6 +11933,10 @@
             "#text": "Tuvasta asukoht IP-aadressi järgi"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "IP-aadressi asukohta ei leitud."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Peida mind aktiivsete kasutajate eest"
           },

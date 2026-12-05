@@ -11933,6 +11933,10 @@
             "#text": "Standort von IP-Adresse abrufen"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Für die IP-Adresse wurde kein Standort gefunden."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Mich in der Liste der aktiven Benutzer verbergen"
           },

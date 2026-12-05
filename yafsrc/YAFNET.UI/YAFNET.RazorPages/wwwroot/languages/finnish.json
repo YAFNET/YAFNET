@@ -11933,6 +11933,10 @@
             "#text": "Hae sijainti IP-osoitteesta"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "IP-osoitteelle ei löytynyt sijaintia."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Piilota minut aktiivisilta käyttäjiltä"
           },

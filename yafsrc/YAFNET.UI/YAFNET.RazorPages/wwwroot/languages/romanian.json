@@ -11933,6 +11933,10 @@
             "#text": "Obțineți locația din adresa IP"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Nu a fost găsită nicio locație pentru adresa IP."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Ascunde-mă de utilizatorii activi"
           },

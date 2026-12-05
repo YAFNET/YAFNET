@@ -11933,6 +11933,10 @@
             "#text": "Locatie ophalen van IP-adres"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Er is geen locatie gevonden voor het IP-adres."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Verberg mij in de lijst met actieve gebruikers"
           },

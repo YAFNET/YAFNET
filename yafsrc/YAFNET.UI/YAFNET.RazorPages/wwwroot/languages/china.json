@@ -11933,6 +11933,10 @@
             "#text": "从 IP 地址获取位置"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "未找到该 IP 地址的位置。"
+          },
+          {
             "@tag": "HIDEME",
             "#text": "不显示在在线用户列表中"
           },

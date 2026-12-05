@@ -11933,6 +11933,10 @@
             "#text": "Konumu IP Adresinden Al"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "IP adresi için konum bulunamadı."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Beni aktif kullanıcılar listesinde gizle"
           },
