@@ -29,8 +29,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading.Tasks;
 
-using FarsiLibrary.Core.Utils;
-
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 using StackTraceBeautify;
@@ -226,8 +224,16 @@ public class SpamLogModel : AdminPage
         var persian = this.PageBoardContext.BoardSettings.UseFarsiCalender
                       && this.Get<ILocalization>().Culture.IsFarsiCulture();
 
-        sinceDate = EventLogModel.ParseFilterDate(this.Input.SinceDate, sinceDate, persian, this.Get<ILocalization>().Culture);
-        toDate = EventLogModel.ParseFilterDate(this.Input.ToDate, toDate, persian, this.Get<ILocalization>().Culture);
+        // a value that is no date keeps the default
+        if (DateTimeHelper.TryReadDateField(this.Input.SinceDate, persian, this.Get<ILocalization>().Culture, out var since))
+        {
+            sinceDate = since;
+        }
+
+        if (DateTimeHelper.TryReadDateField(this.Input.ToDate, persian, this.Get<ILocalization>().Culture, out var to))
+        {
+            toDate = to;
+        }
 
         // list event for this board
         this.List = this.GetRepository<EventLog>()

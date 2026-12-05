@@ -32,8 +32,6 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-using FarsiLibrary.Core.Utils;
-
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -361,7 +359,7 @@ public class UsersProfileModel : AdminPage
         this.Input.Birthday =
             this.EditUser.Item2.Profile_Birthday.HasValue && this.EditUser.Item2.Profile_Birthday.Value >
             DateTimeHelper.SqlDbMinTime()
-                ? this.EditUser.Item2.Profile_Birthday.Value.Date.ToString("yyyy-MM-dd")
+                ? this.EditUser.Item2.Profile_Birthday.Value.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
                 : string.Empty;
 
         this.Input.DisplayName = this.EditUser.Item1.DisplayName;
@@ -527,37 +525,15 @@ public class UsersProfileModel : AdminPage
                                               Blog = this.Input.Blog.IsSet() ? this.Input.Blog.Trim() : null
                                           };
 
-        DateTime userBirthdate;
-
-        if (this.PageBoardContext.BoardSettings.UseFarsiCalender && this.CurrentCultureInfo.IsFarsiCulture())
+        // the minimum date is "no birthday" (the empty field showed it and it was saved)
+        if (DateTimeHelper.TryReadDateField(
+                this.Input.Birthday,
+                this.PageBoardContext.BoardSettings.UseFarsiCalender && this.CurrentCultureInfo.IsFarsiCulture(),
+                this.CurrentCultureInfo,
+                out var userBirthdate) && userBirthdate > DateTimeHelper.SqlDbMinTime().Date)
         {
-            try
-            {
-                var persianDate = new PersianDate(this.Input.Birthday.PersianNumberToEnglish());
-
-                userBirthdate = PersianDateConverter.ToGregorianDateTime(persianDate);
-            }
-            catch (Exception)
-            {
-                userBirthdate = DateTimeHelper.SqlDbMinTime().Date;
-            }
-
-            // the minimum date is "no birthday" (the empty field showed it and it was saved)
-            if (userBirthdate > DateTimeHelper.SqlDbMinTime().Date)
-            {
-                userProfile.Birthday = userBirthdate.Date;
-            }
-        }
-        else
-        {
-            DateTime.TryParse(this.Input.Birthday, this.CurrentCultureInfo, DateTimeStyles.None, out userBirthdate);
-
-            // the minimum date is "no birthday" (the empty field showed it and it was saved)
-            if (userBirthdate > DateTimeHelper.SqlDbMinTime().Date)
-            {
-                // Attention! This is stored in profile in the user timezone date
-                userProfile.Birthday = userBirthdate.Date;
-            }
+            // Attention! This is stored in profile in the user timezone date
+            userProfile.Birthday = userBirthdate.Date;
         }
 
         this.EditUser.Item2.Profile_Birthday = userProfile.Birthday;

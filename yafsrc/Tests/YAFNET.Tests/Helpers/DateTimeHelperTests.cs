@@ -24,6 +24,8 @@
 
 namespace YAF.Tests.Helpers;
 
+using System.Globalization;
+
 /// <summary>
 /// YAF.Core.Helpers DateTimeHelper Tests (the parts that don't need a BoardContext)
 /// </summary>
@@ -82,5 +84,29 @@ public class DateTimeHelperTests
     public void GetTimeZoneInfo_Known_Test()
     {
         DateTimeHelper.GetTimeZoneInfo("India Standard Time").BaseUtcOffset.Should().Be(TimeSpan.FromMinutes(330));
+    }
+
+    [TestCase("1990-05-17", false, "fa-IR", "1990-05-17")]
+    [TestCase("1990-05-17", true, "fa-IR", "1990-05-17")]
+    [TestCase(" 2026-11-01 ", false, "de-DE", "2026-11-01")]
+    [TestCase("1369/02/27", true, "fa-IR", "1990-05-17")]
+    [TestCase("۱۳۶۹/۰۲/۲۷", true, "fa-IR", "1990-05-17")]
+    [TestCase("17.05.1990", false, "de-DE", "1990-05-17")]
+    [Description("TryReadDateField reads the yyyy-MM-dd of the date field as a gregorian date (also for the persian culture), a persian date with the persian calendar, otherwise a date of the culture")]
+    public void TryReadDateField_Reads_The_Date(string value, bool persianCalendar, string culture, string expected)
+    {
+        DateTimeHelper.TryReadDateField(value, persianCalendar, new CultureInfo(culture), out var date).Should().BeTrue();
+
+        date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture).Should().Be(expected);
+    }
+
+    [TestCase(null, true)]
+    [TestCase("", false)]
+    [TestCase("no date", true)]
+    [TestCase("no date", false)]
+    [Description("TryReadDateField refuses an empty value and a value that is no date")]
+    public void TryReadDateField_Refuses_No_Date(string value, bool persianCalendar)
+    {
+        DateTimeHelper.TryReadDateField(value, persianCalendar, new CultureInfo("fa-IR"), out _).Should().BeFalse();
     }
 }

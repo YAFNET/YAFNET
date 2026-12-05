@@ -25,7 +25,10 @@
 namespace YAF.Core.Helpers;
 
 using System;
+using System.Globalization;
 using System.Text.RegularExpressions;
+
+using FarsiLibrary.Core.Utils;
 
 using YAF.Core.Context;
 
@@ -90,6 +93,49 @@ public static partial class DateTimeHelper
     public static DateTime SqlDbMinTime()
     {
         return DateTime.MinValue.AddYears(1902);
+    }
+
+    /// <summary>
+    /// Reads the value of a date field: the date field of the browser sends yyyy-MM-dd (it is read with the
+    /// gregorian calendar, the persian culture read 2026-11-01 as the year 2647), with the persian calendar a
+    /// persian date (e.g. 1404/09/14, also with persian digits) is read, otherwise a date of the culture.
+    /// </summary>
+    /// <param name="value">The value of the field.</param>
+    /// <param name="persianCalendar">Whether the persian calendar is used.</param>
+    /// <param name="culture">The culture of the user.</param>
+    /// <param name="date">The date.</param>
+    /// <returns>True if the value is a date.</returns>
+    public static bool TryReadDateField(string value, bool persianCalendar, CultureInfo culture, out DateTime date)
+    {
+        date = default;
+
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return false;
+        }
+
+        if (DateTime.TryParseExact(value.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out date))
+        {
+            return true;
+        }
+
+        if (!persianCalendar)
+        {
+            return DateTime.TryParse(value, culture, DateTimeStyles.None, out date);
+        }
+
+        try
+        {
+            date = PersianDateConverter.ToGregorianDateTime(new PersianDate(value.PersianNumberToEnglish()));
+
+            return true;
+        }
+        catch (Exception)
+        {
+            date = default;
+
+            return false;
+        }
     }
 
     /// <summary>

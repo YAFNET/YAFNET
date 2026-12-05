@@ -33,8 +33,6 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-using FarsiLibrary.Core.Utils;
-
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 using YAF.Core.Context;
@@ -347,8 +345,16 @@ public class EventLogModel : AdminPage
         var persian = this.PageBoardContext.BoardSettings.UseFarsiCalender
                       && this.Get<ILocalization>().Culture.IsFarsiCulture();
 
-        sinceDate = EventLogModel.ParseFilterDate(this.Input.SinceDate, sinceDate, persian, this.Get<ILocalization>().Culture);
-        toDate = EventLogModel.ParseFilterDate(this.Input.ToDate, toDate, persian, this.Get<ILocalization>().Culture);
+        // a value that is no date keeps the default
+        if (DateTimeHelper.TryReadDateField(this.Input.SinceDate, persian, this.Get<ILocalization>().Culture, out var since))
+        {
+            sinceDate = since;
+        }
+
+        if (DateTimeHelper.TryReadDateField(this.Input.ToDate, persian, this.Get<ILocalization>().Culture, out var to))
+        {
+            toDate = to;
+        }
 
         var (defaultSinceDate, defaultToDate) = this.GetDefaultDates();
 
@@ -385,43 +391,5 @@ public class EventLogModel : AdminPage
             DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays)
                 .ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
             DateTime.UtcNow.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
-    }
-
-    /// <summary>
-    /// Reads a date of the filter: the date fields send yyyy-MM-dd, with the persian calendar a persian date
-    /// (e.g. 1404/09/14) is read too.
-    /// </summary>
-    /// <param name="value">The value of the field.</param>
-    /// <param name="defaultDate">The date if the field is empty or no date.</param>
-    /// <param name="persian">Whether the persian calendar is used.</param>
-    /// <param name="culture">The culture of the user.</param>
-    /// <returns>The date.</returns>
-    public static DateTime ParseFilterDate(string value, DateTime defaultDate, bool persian, CultureInfo culture)
-    {
-        if (value.IsNotSet())
-        {
-            return defaultDate;
-        }
-
-        // the date of the field (with the persian calendar 2026-11-01 was read as a persian date, the year 2647)
-        if (DateTime.TryParseExact(value.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
-        {
-            return date;
-        }
-
-        if (!persian)
-        {
-            return DateTime.TryParse(value, culture, DateTimeStyles.None, out date) ? date : defaultDate;
-        }
-
-        // a value that is no date keeps the default
-        try
-        {
-            return PersianDateConverter.ToGregorianDateTime(new PersianDate(value.PersianNumberToEnglish()));
-        }
-        catch (Exception)
-        {
-            return defaultDate;
-        }
     }
 }
