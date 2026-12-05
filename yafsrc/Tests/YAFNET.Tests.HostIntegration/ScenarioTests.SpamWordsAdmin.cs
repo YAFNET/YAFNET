@@ -28,8 +28,8 @@ using AngleSharp.Html.Parser;
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
-/// Admin > Spam Words: the search finds the words that contain the text, the export has the words, a word is
-/// deleted; the texts with quotes in the attributes of the spam and replace words pages.
+/// Admin > Spam Words: the search finds the words that contain the text, the clear button of the lists empties the
+/// search, the export has the words, a word is deleted; the texts with quotes in the attributes of the spam and replace words pages.
 /// </summary>
 public partial class ScenarioTests
 {
@@ -67,6 +67,23 @@ public partial class ScenarioTests
 
             document.QuerySelector("#SearchInput")!.GetAttribute("placeholder").Should().Be("\"Spam\" Word (Find) Expression");
             document.QuerySelector("#SearchInput")!.GetAttribute("aria-label").Should().Be("\"Spam\" Word (Find) Expression");
+
+            // the clear button of the lists empties the search field (it kept the search, the list showed all)
+            foreach (var list in new[] { Page, "/Admin/BannedEmails", "/Admin/BannedIps", "/Admin/BannedNames", "/Admin/BannedUserAgents" })
+            {
+                var values = await AntiforgeryAsync(admin, list);
+
+                values["SearchInput"] = "watch";
+
+                using var content = new FormUrlEncodedContent(values);
+                using var cleared = await admin.PostAsync($"{list}/1/Clear", content);
+
+                cleared.StatusCode.Should().Be(HttpStatusCode.OK, list);
+
+                var clearedDocument = await new HtmlParser().ParseDocumentAsync(await cleared.Content.ReadAsStringAsync());
+
+                clearedDocument.QuerySelector("#SearchInput")!.GetAttribute("value").Should().BeNullOrEmpty(list);
+            }
 
             (response, body) = await HtmlForms.SubmitAsync(admin, Page, "Export");
 

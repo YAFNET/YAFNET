@@ -115,6 +115,8 @@ public class BannedUserAgentsModel : AdminPage
     public void OnPostClear()
     {
         this.SearchInput = string.Empty;
+        // the field shows the posted value of the model state (the search stayed in the field)
+        this.ModelState.Remove(nameof(this.SearchInput));
         this.BindData();
     }
 
