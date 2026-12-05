@@ -79,6 +79,7 @@ public partial class ScenarioTests
         await this.PostTopicInForumAsync(HostApplication.AdminName, singleForum, "Single checked topic");
 
         var hiddenTopic = this.Scalar("select TopicID from yaf_Topic where Topic = 'Hidden checked topic'");
+        var hiddenPost = $"/post/{this.Scalar($"select min(MessageID) from yaf_Message where TopicID = {hiddenTopic}")}/hidden-checked-topic";
         var topicId = this.Scalar("select TopicID from yaf_Topic where Topic = 'Single checked topic'");
         var topic = $"/topic/{topicId}/single-checked-topic";
 
@@ -109,6 +110,10 @@ public partial class ScenarioTests
 
             response.RequestMessage!.RequestUri!.PathAndQuery.Should().StartWith("/Account/Login", "the guest can log in");
 
+            (response, _) = await HtmlForms.GetAsync(guest, hiddenPost);
+
+            response.RequestMessage!.RequestUri!.PathAndQuery.Should().StartWith("/Account/Login", "the post too");
+
             // the share menu and the watch button are not shown to guests
             (await PostAsync(guest, $"{topic}/EmailTopic")).Body.Should().Contain("You must be registered to send emails.");
             (await PostAsync(guest, $"{topic}/TrackTopic")).Path.Should().StartWith("/Info", "a guest can't watch a topic");
@@ -124,6 +129,18 @@ public partial class ScenarioTests
 
         (await PostAsync(member, $"/topic/{hiddenTopic}/hidden-checked-topic/TrackTopic")).Path.Should().StartWith("/Info", "a post needs the read access too");
         (await PostAsync(member, "/topic/99999/unknown/TrackTopic")).Path.Should().StartWith("/Info", "a post to an unknown topic");
+
+        // the page of a single post: no read access, unknown (also as form posts, the page has no handlers)
+        (response, _) = await HtmlForms.GetAsync(member, hiddenPost);
+
+        response.RequestMessage!.RequestUri!.AbsolutePath.Should().StartWith("/Info", "the member has no read access to the post");
+
+        (response, _) = await HtmlForms.GetAsync(member, "/post/99999/unknown");
+
+        response.RequestMessage!.RequestUri!.AbsolutePath.Should().StartWith("/Info", "the post is unknown");
+
+        (await PostAsync(member, hiddenPost)).Path.Should().StartWith("/Info", "a form post needs the read access");
+        (await PostAsync(member, "/post/99999/unknown")).Path.Should().StartWith("/Info", "a form post to an unknown post");
 
         // the buttons of the moderators
         foreach (var handler in new[] { "LockTopic", "UnlockTopic", "DeleteTopic" })
