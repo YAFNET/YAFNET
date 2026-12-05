@@ -459,14 +459,12 @@ public class EditAlbumImagesModel : ForumPageRegistered
                 filename = filename[(pos + 1)..];
             }
 
-            // filename can be only 255 characters long (due to table column)
-            if (filename.Length > 255)
-            {
-                filename = filename[^255..];
-            }
+            // the file is saved as "{user}.{album}.{name}.yafalbum": a file name has at most 255 characters (a long
+            // name failed with an error, it was only cut to the 255 characters of the table column)
+            var maxLength = 255 - $"{this.PageBoardContext.PageUserID}.{albumId.Value}.".Length - ".yafalbum".Length;
 
             // the file of an image with the same name (a phone names every photo "image.jpg") would be overwritten
-            filename = this.UniqueFileName(albumId.Value, filename);
+            filename = this.UniqueFileName(albumId.Value, filename, maxLength);
 
             // verify the size of the attachment
             if (this.PageBoardContext.BoardSettings.AlbumImagesSizeMax > 0
@@ -518,7 +516,7 @@ public class EditAlbumImagesModel : ForumPageRegistered
     /// <param name="albumId">The album identifier.</param>
     /// <param name="filename">The file name.</param>
     /// <returns>Returns the unique file name</returns>
-    private string UniqueFileName(int albumId, string filename)
+    private string UniqueFileName(int albumId, string filename, int maxLength)
     {
         var taken = this.GetRepository<UserAlbumImage>().Get(i => i.AlbumID == albumId)
             .Select(i => i.FileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -526,7 +524,11 @@ public class EditAlbumImagesModel : ForumPageRegistered
         var name = Path.GetFileNameWithoutExtension(filename);
         var extension = Path.GetExtension(filename);
 
-        var unique = filename;
+        // a long name is cut, the extension stays
+        extension = extension[..Math.Min(extension.Length, maxLength / 2)];
+        name = name[..Math.Max(0, Math.Min(name.Length, maxLength - extension.Length))];
+
+        var unique = $"{name}{extension}";
 
         var number = 2;
 
@@ -534,7 +536,7 @@ public class EditAlbumImagesModel : ForumPageRegistered
         {
             var suffix = $" ({number}){extension}";
 
-            unique = $"{name[..Math.Max(0, Math.Min(name.Length, 255 - suffix.Length))]}{suffix}";
+            unique = $"{name[..Math.Max(0, Math.Min(name.Length, maxLength - suffix.Length))]}{suffix}";
 
             number++;
         }
