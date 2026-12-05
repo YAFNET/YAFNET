@@ -72,9 +72,11 @@ public abstract class ForumHostTests
     /// <summary>
     /// Returns a browser that is signed in as the user (the host signs in without a password).
     /// </summary>
-    protected async Task<HttpClient> SignInAsync(string name)
+    /// <param name="name">The name of the user.</param>
+    /// <param name="remoteAddress">The address of the browser, the test server has none.</param>
+    protected async Task<HttpClient> SignInAsync(string name, IPAddress remoteAddress = null)
     {
-        var browser = this.Host.CreateBrowser();
+        var browser = this.Host.CreateBrowser(remoteAddress);
 
         using var response = await browser.PostAsync($"/host/login?name={name}", null);
 

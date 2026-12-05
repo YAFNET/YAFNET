@@ -28,6 +28,7 @@ using System.Data.Common;
 using System.Data.SQLite;
 using System.Globalization;
 using System.IO;
+using System.Net;
 
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
@@ -138,6 +139,21 @@ public sealed class HostApplication : IAsyncDisposable
     public IList<string> HostRoleNames => this.ReadHostDatabase(db => [.. db.Roles.Select(r => r.Name)]);
 
     /// <summary>
+    /// The country the IP locator of the host (/host/iplocator) finds for every address.
+    /// </summary>
+    public const string IpLocatorCountry = "AT";
+
+    /// <summary>
+    /// The city the IP locator of the host (/host/iplocator) finds for every address.
+    /// </summary>
+    public const string IpLocatorCity = "Graz";
+
+    /// <summary>
+    /// The newest release of the forum on GitHub, as the host answers it.
+    /// </summary>
+    public const string LatestVersion = "4.99.0";
+
+    /// <summary>
     /// The page of the host application outside of the forum.
     /// </summary>
     public const string SitePage = "/site";
@@ -245,7 +261,16 @@ public sealed class HostApplication : IAsyncDisposable
 
         builder.Services.AddYafCore(builder.Configuration, "/", useHostIdentity: mode != HostIdentityMode.Forum);
 
-        var app = builder.Build();
+        WebApplication app = null;
+
+        // the requests of the forum to other servers (IP locator, spam services...) go to the test server: the
+        // tests never depend on the internet and the host answers them (e.g. /host/iplocator); the forum refuses
+        // requests without a user agent
+        builder.Services.ConfigureHttpClientDefaults(
+            http => http.ConfigurePrimaryHttpMessageHandler(() => app.GetTestServer().CreateHandler())
+                .ConfigureHttpClient(client => client.DefaultRequestHeaders.UserAgent.ParseAdd("YAF.Tests.HostIntegration")));
+
+        app = builder.Build();
 
         if (mode == HostIdentityMode.HostWithOwnTypes)
         {
@@ -318,9 +343,16 @@ public sealed class HostApplication : IAsyncDisposable
     /// <summary>
     /// Creates a client that keeps its cookies, like a browser.
     /// </summary>
-    public HttpClient CreateBrowser()
+    /// <param name="remoteAddress">The address of the client, the test server has none.</param>
+    public HttpClient CreateBrowser(IPAddress remoteAddress = null)
     {
-        var client = new HttpClient(new CookieHandler(this.App.GetTestServer().CreateHandler()))
+        var server = this.App.GetTestServer();
+
+        var handler = remoteAddress is null
+                          ? server.CreateHandler()
+                          : server.CreateHandler(context => context.Connection.RemoteIpAddress = remoteAddress);
+
+        var client = new HttpClient(new CookieHandler(handler))
         {
             BaseAddress = new Uri("https://localhost/")
         };
@@ -418,6 +450,37 @@ public sealed class HostApplication : IAsyncDisposable
                         context.IsAdmin,
                         context.Get<IUserStore<AspNetUsers>>().GetType().Name));
             });
+
+        // an IP locator (the format of ipinfodb.com) that knows every address
+        app.MapGet(
+            "/host/iplocator",
+            (string ip) => Results.Json(
+                new Dictionary<string, string>
+                {
+                    ["statusCode"] = "OK", ["ipAddress"] = ip, ["countryCode"] = IpLocatorCountry, ["cityName"] = IpLocatorCity
+                }));
+
+        // the releases of the forum on GitHub (the admin dashboard looks for a newer version)
+        app.MapGet(
+            "/repos/YAFNET/YAFNET/releases",
+            () => Results.Json(
+                new[]
+                {
+                    new
+                    {
+                        tag_name = $"v{LatestVersion}",
+                        published_at = new DateTime(2030, 1, 2, 0, 0, 0, DateTimeKind.Utc),
+                        html_url = "https://example.com/releases",
+                        assets = new[]
+                        {
+                            new
+                            {
+                                name = $"YAF.Sqlite-v{LatestVersion}.zip",
+                                browser_download_url = $"https://example.com/YAF.Sqlite-v{LatestVersion}.zip"
+                            }
+                        }
+                    }
+                }));
 
         // the culture of a request with the forum middlewares
         app.MapGet("/host/culture", () => Results.Text(CultureInfo.CurrentUICulture.Name));
