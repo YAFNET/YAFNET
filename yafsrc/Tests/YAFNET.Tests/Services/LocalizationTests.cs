@@ -384,6 +384,39 @@ public class LocalizationTests
         new Localization(string.Empty).Culture.Name.Should().Be("zh");
     }
 
+    [Test]
+    [Description("The localizer reads the text of a page, another file can be loaded, a missing file is refused")]
+    public void Localizer_Page_Text_And_Other_File_Test()
+    {
+        var languages = Path.Combine(this.webRoot, "languages");
+
+        var localizer = new Localizer(Path.Combine(languages, GermanFile), false);
+
+        localizer.GetText("TOPICS", "TITLE").Should().Be("Themen");
+        localizer.GetText("COMMON", "OK").Should().Be("Okay");
+        localizer.GetText("COMMON", "EMPTY").Should().BeNull("an empty text is missing");
+        localizer.CurrentCulture.Name.Should().Be("de");
+
+        localizer.LoadFile(Path.Combine(languages, "english.json"));
+
+        localizer.GetText("COMMON", "OK").Should().Be("OK");
+        localizer.CurrentCulture.Name.Should().Be("en");
+
+        var missing = () => localizer.LoadFile(Path.Combine(languages, "missing.json"));
+
+        missing.Should().Throw<ArgumentException>().WithMessage("Invalid language file*");
+    }
+
+    [Test]
+    [Description("A user culture of the same language that is no culture uses the culture of the board")]
+    public void Invalid_User_Culture_Test()
+    {
+        this.UseGerman();
+        this.board.PageUser.Culture = "de-!!";
+
+        new Localization(string.Empty).Culture.Name.Should().Be("de-DE");
+    }
+
     private void UseGerman()
     {
         this.board.BoardSettings.Language = GermanFile;
