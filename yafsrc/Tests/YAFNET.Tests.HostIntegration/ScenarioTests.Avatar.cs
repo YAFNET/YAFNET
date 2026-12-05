@@ -86,6 +86,18 @@ public partial class ScenarioTests
 
             this.Value($"select Avatar from yaf_User where UserID = {userId}").Should().Be(gallery, Shorten(body));
 
+            // the admin uploads a big image for the user into the uploads folder: resized
+            await this.OpenEditUserAsync(userId, admin);
+
+            await this.UploadAvatarAsync(admin, $"/Admin/EditUser/UsersAvatar?userId={userId}", Image(800, 600));
+
+            this.Value($"select Avatar from yaf_User where UserID = {userId}").Should().Be($"/uploads/{userId}.webp");
+
+            using (var saved = SKBitmap.Decode(avatarFile))
+            {
+                saved.Width.Should().BeLessThan(800, "the admin saves the resized image");
+            }
+
             // the admin uploads an avatar for the user into the database
             await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.UseFileTable"] = "true" });
 
