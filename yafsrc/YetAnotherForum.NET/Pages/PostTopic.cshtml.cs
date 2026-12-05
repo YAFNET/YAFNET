@@ -442,7 +442,7 @@ public class PostTopicModel : ForumPage
                 case SpamPostHandling.RejectMessage:
                     this.Get<ILogger<PostTopicModel>>().SpamMessageDetected(
                         this.PageBoardContext.PageUserID,
-                        $"S{description}, post was rejected");
+                        $"{description}, post was rejected");
                     return this.PageBoardContext.Notify(this.GetText("SPAM_MESSAGE"), MessageTypes.danger);
                 case SpamPostHandling.DeleteBanUser:
                     this.Get<ILogger<PostTopicModel>>().SpamMessageDetected(

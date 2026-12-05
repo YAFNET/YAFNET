@@ -74,6 +74,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit User > Signature: a signature with a spam word that the admin saved for a member with few posts logged, with the bot handling "delete", that the member was deleted and the name, e-mail and IP address banned, but nothing was deleted (correctly, the admin wrote the text); the event log now only says that the admin included a spam word
 * Admin > Boards: the admin of a new board (Create admin user) was created with an unconfirmed e-mail address, like the admin of the install wizard; the address entered by the host admin is now confirmed
 * Deleting a user deleted all event log entries of the user, also the entry of the spam check that said why a spam bot was deleted and banned; the entries stay and are shown as entries of the guest
+* Post New Topic: the event log entry of a rejected spam message started with "SSpam Check detected"
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
