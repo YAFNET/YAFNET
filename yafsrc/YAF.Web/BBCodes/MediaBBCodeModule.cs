@@ -53,11 +53,23 @@ public class MediaBBCodeModule : BBCodeControl
             return;
         }
 
+        string html;
+
+        try
+        {
+            html = response.Render();
+        }
+        catch (InvalidOperationException)
+        {
+            // the provider sent a response without a known type and without html (the topic page failed)
+            return;
+        }
+
         writer.Write($"""
                       <div data-oembed-url="{url}" class="ratio ratio-16x9">
                       """);
 
-        writer.Write(response.Render());
+        writer.Write(html);
 
         writer.Write("</div>");
     }
