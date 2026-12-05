@@ -141,6 +141,19 @@ function setSearchPageNumber(pageSize: number, pageNumber: number, total: number
 
 // adds a required filter (user name or tag) to the search: the value is searched as phrase (a name can
 // contain spaces), the filter is combined with the other search terms and filters
+// a link of a result opens the post with the search words highlighted (the parameter "highlight")
+function withHighlight(url: string, searchInput: string): string {
+	if (!url || !searchInput.trim().length) {
+		return url;
+	}
+
+	const hash = url.indexOf('#');
+	const path = hash < 0 ? url : url.substring(0, hash);
+	const anchor = hash < 0 ? '' : url.substring(hash);
+
+	return `${path}${path.includes('?') ? '&' : '?'}highlight=${encodeURIComponent(searchInput.trim())}${anchor}`;
+}
+
 function addSearchFilter(searchText: string, field: string, value: string): string {
 	const filter = `${field}:"${value.replace(/["\\]/g, '')}"`;
 
@@ -329,8 +342,8 @@ function getSearchResultsData(pageNumber: number): void {
 
 						item.innerHTML = `
                 <div class="search-result-header">
-                    <a class="search-result-title" title="${topic}" href="${dataItem.topicUrl}">${dataItem.topic}</a>
-                    <a class="search-result-jump" title="${lastPost}" aria-label="${lastPost}" href="${dataItem.messageUrl}"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                    <a class="search-result-title" title="${topic}" href="${withHighlight(dataItem.topicUrl, searchInput)}">${dataItem.topic}</a>
+                    <a class="search-result-jump" title="${lastPost}" aria-label="${lastPost}" href="${withHighlight(dataItem.messageUrl, searchInput)}"><i class="fas fa-arrow-up-right-from-square"></i></a>
                 </div>
                 <div class="search-result-meta">
                     <a class="search-result-forum" title="${forum}" href="${dataItem.forumUrl}"><i class="fas fa-comments me-1"></i>${dataItem.forumName}</a>

@@ -35,6 +35,7 @@ YetAnotherForum.NET Changelog
 * Signature editor (own signature and Admin > Edit user > Signature): Ctrl+Enter saves the signature, like it posts on the post pages
 * Removed the package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation (obsolete in .NET 10) and its hosting startup in the launch settings; while debugging, Hot Reload applies changed Razor views
 * Newtonsoft.Json is no longer used, the forum uses System.Text.Json everywhere (removed the packages Newtonsoft.Json, Microsoft.AspNetCore.Mvc.NewtonsoftJson and the unused Microsoft.AspNet.WebApi.Client, OEmbed.Core 2.1.0): the language files are read and written in the same format as before (a save in Admin > Edit language only changes the edited texts), the event log entries are saved in the same format, the answers of the api no longer have the $id of every object (no script used it)
+* Search: the links of the search results open the topic or the post with the search words highlighted (new link parameter "highlight"; only the text of the posts is marked, not their links, code blocks or the signature). The highlighting existed but was always switched off, and it marked the BB code before it was formatted, which could break links and tags
 
 ## 🐞 Bug fixes
 * Upgrade from YAF.NET 3.x or older: the upgrade stopped with "Invalid column name 'AutoLockDays'" (all databases), the migration 1005 read the forums with all columns of the current model before the migration 1008 added the new ones; it reads only the columns it needs now
