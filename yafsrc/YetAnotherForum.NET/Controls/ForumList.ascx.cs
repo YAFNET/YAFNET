@@ -184,8 +184,9 @@ public partial class ForumList : BaseUserControl
                         forumImage.AlternateText = this.GetText("ICONLEGEND", "FORUM_LOCKED");
                         forumImage.ToolTip = this.GetText("ICONLEGEND", "FORUM_LOCKED");
                     }
-                    else if (lastPosted > lastRead)
+                    else if (lastPosted > lastRead && item.ReadAccess)
                     {
+                        // like the icon: the new posts of a forum without read access are not shown
                         forumImage.CssClass = "forum_customimage_newposts";
                         forumImage.AlternateText = this.GetText("ICONLEGEND", "NEW_POSTS");
                         forumImage.ToolTip = this.GetText("ICONLEGEND", "NEW_POSTS");
