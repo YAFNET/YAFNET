@@ -148,7 +148,7 @@ public class MailModel : AdminPage
 
         this.BindData();
 
-        // the mails are sent directly, not queued
+        // the mails are queued and sent in the background
         return this.PageBoardContext.Notify(
             this.GetTextFormatted("MSG_QUEUED", mails.Count),
             MessageTypes.success);
@@ -161,7 +161,8 @@ public class MailModel : AdminPage
     {
         try
         {
-            await this.Get<IMailService>().SendAsync(
+            // at once, not queued: the admin sees the error of the mail server
+            await this.Get<IMailService>().SendNowAsync(
                 this.Input.TestFromEmail,
                 this.Input.TestToEmail,
                 this.Input.TestFromEmail,

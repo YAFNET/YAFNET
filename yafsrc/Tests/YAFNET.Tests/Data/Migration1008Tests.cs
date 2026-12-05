@@ -52,6 +52,25 @@ public class Migration1008Tests
     }
 
     [Test]
+    [Description("The upgrade adds the mail queue")]
+    public void Adds_The_Mail_Queue_Test()
+    {
+        using var connection = this.db.Open();
+
+        connection.DropTable<MailQueue>();
+
+        new Migration1008 { Db = connection }.Up();
+
+        connection.TableExists<MailQueue>().Should().BeTrue();
+        connection.Insert(
+            new MailQueue
+                {
+                    Created = DateTime.UtcNow, NextAttempt = DateTime.UtcNow, ToEmail = "a@example.com", Message = "m"
+                });
+        connection.Count<MailQueue>().Should().Be(1);
+    }
+
+    [Test]
     [Description("A new database (no unique constraint) is not changed by the upgrade")]
     public void New_Database_Test()
     {

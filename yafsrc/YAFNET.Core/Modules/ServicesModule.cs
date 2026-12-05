@@ -64,6 +64,9 @@ public class ServicesModule : BaseModule
     private static void RegisterServices(ContainerBuilder builder)
     {
         // optional defaults.
+        builder.RegisterType<SmtpMailSender>().As<IMailSender>().SingleInstance().PreserveExistingDefaults();
+        builder.RegisterType<MailQueueProcessor>().As<IMailQueueProcessor>().SingleInstance()
+            .PreserveExistingDefaults();
         builder.RegisterType<MailService>().As<IMailService>().SingleInstance().PreserveExistingDefaults();
         builder.RegisterType<ActivityStream>().As<IActivityStream>().SingleInstance().PreserveExistingDefaults();
         builder.RegisterType<SendPushNotification>().As<ISendPushNotification>().SingleInstance().PreserveExistingDefaults();

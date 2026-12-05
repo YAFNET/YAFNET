@@ -127,7 +127,8 @@ public class DigestModel : AdminPage
                 return this.PageBoardContext.Notify(this.GetText("ADMIN_DIGEST", "MSG_NO_TOPICS"), MessageTypes.warning);
             }
 
-            await this.Get<IMailService>().SendAllAsync([digestMail]);
+            // at once, not queued: the admin sees the error of the mail server
+            await this.Get<IMailService>().SendNowAsync([digestMail]);
 
             return this.PageBoardContext.Notify(
                 this.GetTextFormatted("MSG_SEND_SUC", this.HtmlEncode(this.TextSendEmail.Trim())),

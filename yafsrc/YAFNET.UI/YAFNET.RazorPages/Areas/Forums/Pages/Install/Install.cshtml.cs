@@ -125,7 +125,8 @@ public class InstallModel : InstallPage
         {
             try
             {
-                await this.Get<IMailService>().SendAsync(
+                // at once: the mail queue table does not exist before the install
+                await this.Get<IMailService>().SendNowAsync(
                     fromEmail.Trim(),
                     toEmail.Trim(),
                     fromEmail.Trim(),

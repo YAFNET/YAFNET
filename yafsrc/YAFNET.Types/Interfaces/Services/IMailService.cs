@@ -35,10 +35,20 @@ using MimeKit;
 public interface IMailService
 {
     /// <summary>
-    /// Sends all MailMessages via MimiKit Doesn't handle any exceptions.
+    /// Queues the mails: they are saved in the mail queue and sent in the background, a mail the mail server can not
+    /// take now (not reachable, throttled, a temporary error) is sent again later.
     /// </summary>
     /// <param name="messages">
     ///     The messages.
     /// </param>
     Task SendAllAsync(IEnumerable<MimeMessage> messages);
+
+    /// <summary>
+    /// Sends the mails at once, without the mail queue (e.g. the test mail of the admin, who wants to see the error
+    /// of the mail server). When no mail was sent the error is thrown.
+    /// </summary>
+    /// <param name="messages">
+    ///     The messages.
+    /// </param>
+    Task SendNowAsync(IEnumerable<MimeMessage> messages) => this.SendAllAsync(messages);
 }

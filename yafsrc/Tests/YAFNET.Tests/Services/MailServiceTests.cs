@@ -24,11 +24,9 @@
 
 namespace YAF.Tests.Services;
 
-using System.IO;
-using System.Net;
-using System.Net.Sockets;
-using System.Text;
 using System.Threading.Tasks;
+
+using Autofac;
 
 using MailKit.Security;
 
@@ -36,13 +34,21 @@ using Microsoft.Extensions.Options;
 
 using MimeKit;
 
+using NSubstitute;
+
+using ServiceStack.OrmLite;
+
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
+using YAF.Types.Constants;
 using YAF.Types.Exceptions;
+using YAF.Types.Interfaces.Services;
+using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Sending several mails at once (<see cref="MailService.SendAllAsync"/>) against a small smtp server.
+/// The smtp sender (<see cref="SmtpMailSender"/>) against a small smtp server, and the mail service: the mails are
+/// queued (<see cref="MailService.SendAllAsync"/>), the test mails are sent at once (<see cref="MailService.SendNowAsync"/>).
 /// </summary>
 [TestFixture]
 [NonParallelizable]
@@ -50,10 +56,13 @@ public class MailServiceTests
 {
     private TestBoardContext board;
 
+    private IMailQueueProcessor processor;
+
     [SetUp]
     public void SetUp()
     {
-        this.board = new TestBoardContext();
+        this.processor = Substitute.For<IMailQueueProcessor>();
+        this.board = new TestBoardContext(b => b.RegisterInstance(this.processor).As<IMailQueueProcessor>(), useDatabase: true);
     }
 
     [TearDown]
@@ -77,98 +86,207 @@ public class MailServiceTests
     }
 
     [Test]
-    [Description("A mail the server refuses (e.g. an unknown recipient) does not stop the other mails (digest, watch notifications)")]
-    public async Task Refused_Mail_Does_Not_Stop_The_Others_Test()
+    [Description("Every mail gets its result: a refused mail (550) is refused for good, a busy mailbox (450) is tried again later, the other mails are sent in the same connection")]
+    public async Task Sender_Reports_Every_Mail_Test()
     {
-        using var server = new FakeSmtpServer("refused@example.com");
+        using var server = new FakeSmtpServer(refused: ["refused@example.com"], busy: ["busy@example.com"]);
 
-        var service = new MailService(
-            Options.Create(new MailConfiguration { Host = "127.0.0.1", Port = server.Port }));
+        var results = await SendAsync(
+            Sender(server.Port),
+            Mail("first@example.com"),
+            Mail("refused@example.com"),
+            Mail("busy@example.com"),
+            Mail("last@example.com"));
 
-        await service.SendAllAsync(
-            [
-                Mail("first@example.com"),
-                Mail("refused@example.com"),
-                null,
-                Mail("third@example.com")
-            ]);
+        results.Select(r => r.Outcome).Should().Equal(
+            MailSendOutcome.Sent,
+            MailSendOutcome.Permanent,
+            MailSendOutcome.Temporary,
+            MailSendOutcome.Sent);
 
-        server.Delivered.Should().Equal("first@example.com", "third@example.com");
+        server.Delivered.Should().Equal("first@example.com", "last@example.com");
+        server.Connections.Should().Be(1);
     }
 
     [Test]
-    [Description("When no mail was sent the error is thrown: a single mail (test mail, mail to a user) is not reported as sent")]
-    public async Task Refused_Single_Mail_Throws_Test()
+    [Description("A mail server that is not reachable: every mail gets the temporary error (they are sent again later)")]
+    public async Task Sender_Server_Not_Reachable_Test()
     {
-        using var server = new FakeSmtpServer("refused@example.com");
+        var results = await SendAsync(
+            Sender(FakeSmtpServer.UnusedPort),
+            Mail("first@example.com"),
+            Mail("second@example.com"));
 
-        var service = new MailService(
-            Options.Create(new MailConfiguration { Host = "127.0.0.1", Port = server.Port }));
+        results.Should().HaveCount(2).And.OnlyContain(r => r.Outcome == MailSendOutcome.Temporary && r.Error != null);
+    }
 
-        await service.Invoking(s => s.SendAllAsync([Mail("refused@example.com")]))
+    [Test]
+    [Description("The mail server throttles the sending (hourly limit of the hoster): the other mails are not tried, no new connection for an hour, then the mails are sent again")]
+    public async Task Sender_Throttled_Sending_Is_Paused_Test()
+    {
+        var clock = new ManualTimeProvider();
+
+        using var server = new FakeSmtpServer(throttleAfter: 1);
+
+        var sender = Sender(server.Port, clock);
+
+        var results = await SendAsync(
+            sender,
+            Mail("first@example.com"),
+            Mail("second@example.com"),
+            Mail("third@example.com"));
+
+        results.Select(r => r.Outcome).Should().Equal(MailSendOutcome.Sent, MailSendOutcome.Throttled);
+        sender.PausedUntil.Should().Be(clock.UtcNow.AddHours(1));
+
+        // paused: no connection, every mail is throttled
+        clock.Advance(TimeSpan.FromMinutes(30));
+
+        (await SendAsync(sender, Mail("fourth@example.com"))).Should().ContainSingle()
+            .Which.Outcome.Should().Be(MailSendOutcome.Throttled);
+        server.Connections.Should().Be(1);
+
+        // the pause is over
+        clock.Advance(TimeSpan.FromMinutes(31));
+        sender.PausedUntil.Should().BeNull();
+
+        using var nextServer = new FakeSmtpServer();
+
+        var nextSender = Sender(nextServer.Port, clock);
+
+        (await SendAsync(nextSender, Mail("fifth@example.com"))).Should().ContainSingle()
+            .Which.Outcome.Should().Be(MailSendOutcome.Sent);
+        nextServer.Delivered.Should().Equal("fifth@example.com");
+    }
+
+    [Test]
+    [Description("A permanent refusal of the sender (e.g. a mail too large) is no throttling: the sending is not paused, the mail is refused for good")]
+    public async Task Sender_Refused_Sender_Is_No_Throttling_Test()
+    {
+        using var server = new FakeSmtpServer(
+            throttleAfter: 0,
+            throttleResponse: "552 message size exceeds fixed maximum message size limit");
+
+        var sender = Sender(server.Port);
+
+        (await SendAsync(sender, Mail("first@example.com"))).Should().ContainSingle()
+            .Which.Outcome.Should().Be(MailSendOutcome.Permanent);
+        sender.PausedUntil.Should().BeNull();
+    }
+
+    [Test]
+    [Description("The test mail is sent at once: when it is refused the error of the mail server is thrown")]
+    public async Task SendNow_Refused_Single_Mail_Throws_Test()
+    {
+        using var server = new FakeSmtpServer(refused: ["refused@example.com"]);
+
+        var service = new MailService(Sender(server.Port));
+
+        await service.Invoking(s => s.SendNowAsync([Mail("refused@example.com")]))
             .Should().ThrowAsync<MailKit.Net.Smtp.SmtpCommandException>();
 
         server.Delivered.Should().BeEmpty();
     }
 
     [Test]
-    [Description("The mail server throttles the sending (hourly limit of the hoster): one warning, no new connection for an hour, then the mails are sent again")]
-    public async Task Throttled_Sending_Is_Paused_Test()
+    [Description("The test mail is sent at once: a mail server that is not reachable throws its error, nothing is queued")]
+    public async Task SendNow_Server_Not_Reachable_Throws_Test()
     {
-        var clock = new ManualTimeProvider { UtcNow = new DateTimeOffset(2026, 11, 20, 10, 0, 0, TimeSpan.Zero) };
+        var service = new MailService(Sender(FakeSmtpServer.UnusedPort));
 
-        MailService service;
+        await service.Invoking(s => s.SendNowAsync([Mail("first@example.com")])).Should().ThrowAsync<Exception>();
 
-        using (var server = new FakeSmtpServer("refused@example.com", throttleAfter: 1))
-        {
-            service = new MailService(
-                Options.Create(new MailConfiguration { Host = "127.0.0.1", Port = server.Port }))
-            {
-                TimeProvider = clock
-            };
-
-            await service.Invoking(
-                    s => s.SendAllAsync(
-                        [Mail("first@example.com"), Mail("second@example.com"), Mail("third@example.com")]))
-                .Should().ThrowAsync<MailThrottledException>();
-
-            server.Delivered.Should().Equal("first@example.com");
-        }
-
-        // paused: no connection (the server is gone), the caller gets the throttle error again, not a connection error
-        clock.UtcNow = clock.UtcNow.AddMinutes(30);
-
-        (await service.Invoking(s => s.SendAllAsync([Mail("fourth@example.com")]))
-                .Should().ThrowAsync<MailThrottledException>())
-            .Which.InnerException.Should().BeNull();
-
-        // the pause is over
-        clock.UtcNow = clock.UtcNow.AddMinutes(31);
-
-        using var nextServer = new FakeSmtpServer("refused@example.com");
-
-        service = new MailService(
-            Options.Create(new MailConfiguration { Host = "127.0.0.1", Port = nextServer.Port }))
-        {
-            TimeProvider = clock
-        };
-
-        await service.SendAllAsync([Mail("fifth@example.com")]);
-
-        nextServer.Delivered.Should().Equal("fifth@example.com");
+        this.QueuedMails().Should().BeEmpty();
     }
 
     [Test]
-    [Description("A permanent refusal of the sender (e.g. a mail too large) is no throttling: the sending is not paused")]
-    public async Task Refused_Sender_Is_No_Throttling_Test()
+    [Description("The test mail while the mail server throttles the sending: the throttle error is thrown")]
+    public async Task SendNow_Throttled_Throws_Test()
     {
-        using var server = new FakeSmtpServer("refused@example.com", throttleAfter: 0, throttleResponse: "552 message size exceeds fixed maximum message size limit");
+        using var server = new FakeSmtpServer(throttleAfter: 0);
 
-        var service = new MailService(
-            Options.Create(new MailConfiguration { Host = "127.0.0.1", Port = server.Port }));
+        var service = new MailService(Sender(server.Port));
 
-        await service.Invoking(s => s.SendAllAsync([Mail("first@example.com")]))
-            .Should().ThrowAsync<MailKit.Net.Smtp.SmtpCommandException>();
+        await service.Invoking(s => s.SendNowAsync([Mail("first@example.com")]))
+            .Should().ThrowAsync<MailThrottledException>();
+    }
+
+    [Test]
+    [Description("The mails of the forum are saved in the mail queue (complete, without the null entries) and the queue is started")]
+    public async Task SendAll_Queues_The_Mails_Test()
+    {
+        var clock = new ManualTimeProvider();
+        var sender = Substitute.For<IMailSender>();
+
+        var service = new MailService(sender) { TimeProvider = clock };
+
+        var second = Mail("second@example.com");
+        second.Subject = "Grüße – ünïcode";
+
+        await service.SendAllAsync([Mail("first@example.com"), null, second]);
+
+        var queued = this.QueuedMails();
+
+        queued.Select(m => m.ToEmail).Should().Equal("first@example.com", "second@example.com");
+        queued.Should().OnlyContain(
+            m => m.Status == (int)MailQueueStatus.Pending && m.Tries == 0 && m.LockedUntil == null
+                 && m.NextAttempt == clock.UtcNow.UtcDateTime && m.Created == clock.UtcNow.UtcDateTime);
+        queued[1].Subject.Should().Be("Grüße – ünïcode");
+
+        var restored = MailQueueMessage.Deserialize(queued[1].Message);
+
+        restored.Subject.Should().Be("Grüße – ünïcode");
+        restored.To.Mailboxes.Single().Address.Should().Be("second@example.com");
+        restored.TextBody.Trim().Should().Be("text ä");
+        restored.MessageId.Should().NotBeNullOrEmpty("a mail sent again is the same mail");
+
+        this.processor.Received(1).Wake();
+        await sender.DidNotReceiveWithAnyArgs().SendAsync(default, default);
+    }
+
+    [Test]
+    [Description("While the mail server throttles the sending the new mails wait for the end of the pause")]
+    public async Task SendAll_While_Throttled_Waits_For_The_Pause_Test()
+    {
+        var clock = new ManualTimeProvider();
+        var sender = Substitute.For<IMailSender>();
+        sender.PausedUntil.Returns(clock.UtcNow.AddMinutes(40));
+
+        await new MailService(sender) { TimeProvider = clock }.SendAllAsync([Mail("first@example.com")]);
+
+        this.QueuedMails().Should().ContainSingle().Which.NextAttempt.Should().Be(clock.UtcNow.AddMinutes(40).UtcDateTime);
+    }
+
+    private List<MailQueue> QueuedMails()
+    {
+        using var connection = this.board.Database.Open();
+
+        return [.. connection.Select<MailQueue>().OrderBy(m => m.ID)];
+    }
+
+    private static SmtpMailSender Sender(int port, TimeProvider clock = null)
+    {
+        return new SmtpMailSender(Options.Create(new MailConfiguration { Host = "127.0.0.1", Port = port }))
+               {
+                   TimeProvider = clock ?? TimeProvider.System
+               };
+    }
+
+    private static async Task<List<MailSendResult>> SendAsync(IMailSender sender, params MimeMessage[] messages)
+    {
+        var results = new SortedDictionary<int, MailSendResult>();
+
+        await sender.SendAsync(
+            messages,
+            (i, r) =>
+            {
+                results.Add(i, r);
+                return Task.CompletedTask;
+            });
+
+        results.Keys.Should().BeEquivalentTo(Enumerable.Range(0, results.Count), "the mails are tried in their order");
+
+        return [.. results.Values];
     }
 
     private static MimeMessage Mail(string to)
@@ -177,122 +295,8 @@ public class MailServiceTests
         message.From.Add(MailboxAddress.Parse("forum@example.com"));
         message.To.Add(MailboxAddress.Parse(to));
         message.Subject = "Digest";
-        message.Body = new TextPart("plain") { Text = "text" };
+        message.Body = new TextPart("plain") { Text = "text ä" };
 
         return message;
-    }
-
-    /// <summary>
-    /// A clock the test moves forward.
-    /// </summary>
-    private sealed class ManualTimeProvider : TimeProvider
-    {
-        public DateTimeOffset UtcNow { get; set; }
-
-        public override DateTimeOffset GetUtcNow() => this.UtcNow;
-    }
-
-    /// <summary>
-    /// A smtp server for one connection, it refuses one recipient, and refuses the sender after a number of mails
-    /// (the throttling of a hoster).
-    /// </summary>
-    private sealed class FakeSmtpServer : IDisposable
-    {
-        private readonly TcpListener listener = new(IPAddress.Loopback, 0);
-
-        private readonly string refused;
-
-        private readonly int throttleAfter;
-
-        private readonly string throttleResponse;
-
-        public FakeSmtpServer(
-            string refused,
-            int throttleAfter = int.MaxValue,
-            string throttleResponse = "421 You have exceeded your session messaging limits, closing session")
-        {
-            this.refused = refused;
-            this.throttleAfter = throttleAfter;
-            this.throttleResponse = throttleResponse;
-            this.listener.Start();
-            _ = Task.Run(this.ServeAsync);
-        }
-
-        public int Port => ((IPEndPoint)this.listener.LocalEndpoint).Port;
-
-        public List<string> Delivered { get; } = [];
-
-        public void Dispose()
-        {
-            this.listener.Stop();
-        }
-
-        private async Task ServeAsync()
-        {
-            using var client = await this.listener.AcceptTcpClientAsync();
-            await using var stream = client.GetStream();
-            using var reader = new StreamReader(stream, Encoding.ASCII);
-            await using var writer = new StreamWriter(stream, Encoding.ASCII) { NewLine = "\r\n", AutoFlush = true };
-
-            await writer.WriteLineAsync("220 localhost");
-
-            string recipient = null;
-
-            while (await reader.ReadLineAsync() is { } line)
-            {
-                var command = line.ToUpperInvariant();
-
-                if (command.StartsWith("EHLO") || command.StartsWith("HELO"))
-                {
-                    await writer.WriteLineAsync("250 localhost");
-                }
-                else if (command.StartsWith("MAIL") && this.Delivered.Count >= this.throttleAfter)
-                {
-                    await writer.WriteLineAsync(this.throttleResponse);
-
-                    if (this.throttleResponse.StartsWith("421"))
-                    {
-                        break;
-                    }
-                }
-                else if (command.StartsWith("RCPT TO:"))
-                {
-                    var address = line[8..].Trim('<', '>', ' ');
-
-                    if (address.Equals(this.refused, StringComparison.OrdinalIgnoreCase))
-                    {
-                        await writer.WriteLineAsync("550 unknown user");
-                    }
-                    else
-                    {
-                        recipient = address;
-                        await writer.WriteLineAsync("250 ok");
-                    }
-                }
-                else if (command == "DATA")
-                {
-                    await writer.WriteLineAsync("354 go ahead");
-
-                    while (await reader.ReadLineAsync() is { } data && data != ".")
-                    {
-                        // the content of the mail is not needed
-                    }
-
-                    this.Delivered.Add(recipient);
-                    await writer.WriteLineAsync("250 ok");
-                }
-                else if (command == "QUIT")
-                {
-                    await writer.WriteLineAsync("221 bye");
-                    break;
-                }
-                else
-                {
-                    // MAIL FROM, RSET, NOOP
-                    recipient = command.StartsWith("MAIL") || command == "RSET" ? null : recipient;
-                    await writer.WriteLineAsync("250 ok");
-                }
-            }
-        }
     }
 }

@@ -28,186 +28,144 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using MailKit.Net.Smtp;
 using MailKit.Security;
 
 using Microsoft.Extensions.Logging;
-using Microsoft.Extensions.Options;
 
 using MimeKit;
 
+using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-///     Functions to send email via SMTP
+///     Sends the mails of the forum: they are saved in the mail queue and sent by the <see cref="IMailQueueProcessor"/>,
+///     so a mail is not lost when the mail server is not reachable or throttles the sending.
 /// </summary>
 public class MailService : IMailService, IHaveServiceLocator
 {
+    /// <summary>
+    /// The transport.
+    /// </summary>
+    private readonly IMailSender transport;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MailService"/> class.
+    /// </summary>
+    /// <param name="transport">
+    /// The transport (SMTP).
+    /// </param>
+    public MailService(IMailSender transport)
+    {
+        this.transport = transport;
+    }
+
     /// <summary>
     ///     Gets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    /// The mail config.
-    /// </summary>
-    private readonly MailConfiguration mailConfig;
-
-    /// <summary>
-    /// How long no mails are sent after the mail server throttled the sending (hosters limit the mails per hour).
-    /// </summary>
-    private static readonly TimeSpan ThrottlePause = TimeSpan.FromHours(1);
-
-    /// <summary>
-    /// The words of a mail server error that tell the sending is throttled.
-    /// </summary>
-    private static readonly string[] ThrottleWords =
-    [
-        "throttl", "messaging limit", "sending limit", "message limit", "rate limit", "too many messages"
-    ];
-
-    /// <summary>
-    /// Until when no mails are sent (the service is a single instance).
-    /// </summary>
-    private DateTimeOffset pausedUntil = DateTimeOffset.MinValue;
-
-    /// <summary>
-    /// Gets or sets the clock of the throttle pause (the system clock, tests set a fixed time).
+    /// Gets or sets the clock (the system clock, tests set a fixed time).
     /// </summary>
     public TimeProvider TimeProvider { get; set; } = TimeProvider.System;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="MailService"/> class.
-    /// </summary>
-    /// <param name="mailConfiguration">
-    /// The mail configuration.
-    /// </param>
-    public MailService(IOptions<MailConfiguration> mailConfiguration)
-    {
-        this.mailConfig = mailConfiguration.Value;
-    }
-
-    /// <summary>
-    /// Gets the encryption of the connection to the mail server: the configured one, or Auto (SSL on connect for port
-    /// 465, otherwise STARTTLS when the server offers it). Only STARTTLS was used, a server on port 465 (SSL only)
-    /// could not be used.
+    /// Gets the encryption of the connection to the mail server (see
+    /// <see cref="SmtpMailSender.GetSecureSocketOptions"/>).
     /// </summary>
     /// <param name="mailConfiguration">The mail configuration.</param>
     /// <returns>The <see cref="SecureSocketOptions"/>.</returns>
     public static SecureSocketOptions GetSecureSocketOptions(MailConfiguration mailConfiguration)
     {
-        return Enum.TryParse<SecureSocketOptions>(mailConfiguration?.Security, true, out var options)
-               && Enum.IsDefined(options)
-                   ? options
-                   : SecureSocketOptions.Auto;
+        return SmtpMailSender.GetSecureSocketOptions(mailConfiguration);
     }
 
     /// <summary>
-    /// Sends all MailMessages via the SMTP Client. Doesn't handle any exceptions.
+    /// Queues the mails and starts sending them in the background.
     /// </summary>
     /// <param name="messages">
     ///     The messages.
     /// </param>
     public async Task SendAllAsync(IEnumerable<MimeMessage> messages)
     {
-        var mailMessages = messages.ToList();
+        ArgumentNullException.ThrowIfNull(messages);
 
-        ArgumentNullException.ThrowIfNull(mailMessages);
+        var mailMessages = messages.Where(m => m != null).ToList();
 
-        // the mail server throttled the sending: no new connection (each would fail and write an error to the event log)
-        if (this.TimeProvider.GetUtcNow() < this.pausedUntil)
+        if (mailMessages.Count == 0)
         {
-            throw new MailThrottledException(this.pausedUntil.ToLocalTime());
+            return;
         }
 
-        var smtpClient = new SmtpClient();
+        var now = MailQueueProcessor.Truncate(this.TimeProvider.GetUtcNow().UtcDateTime);
 
-        await smtpClient.ConnectAsync(this.mailConfig.Host, this.mailConfig.Port, GetSecureSocketOptions(this.mailConfig));
+        // the mail server throttles the sending: the mails wait for the end of the pause
+        var nextAttempt = this.transport.PausedUntil is { } paused && paused.UtcDateTime > now
+                              ? MailQueueProcessor.Truncate(paused.UtcDateTime)
+                              : now;
 
-        if (this.mailConfig.Password.IsSet() && this.mailConfig.UserName.IsSet())
-        {
-            await smtpClient.AuthenticateAsync(this.mailConfig.UserName, this.mailConfig.Password);
-        }
+        var queue = mailMessages.Select(m => MailQueueMessage.ToQueue(m, now, nextAttempt)).ToList();
+
+        await this.GetRepository<MailQueue>().DbAccess.ExecuteAsync(
+            async db =>
+            {
+                await db.InsertAllAsync(queue);
+                return queue.Count;
+            });
+
+        this.Get<IMailQueueProcessor>().Wake();
+    }
+
+    /// <summary>
+    /// Sends the mails at once, without the mail queue. When no mail was sent the error is thrown.
+    /// </summary>
+    /// <param name="messages">
+    ///     The messages.
+    /// </param>
+    public async Task SendNowAsync(IEnumerable<MimeMessage> messages)
+    {
+        ArgumentNullException.ThrowIfNull(messages);
+
+        var mailMessages = messages.Where(m => m != null).ToList();
 
         var sent = 0;
         Exception firstError = null;
         MailThrottledException throttled = null;
 
-        var toSend = mailMessages.Where(m => m != null).ToList();
-
-        foreach (var m in toSend)
-        {
-            // a refused mail (e.g. an unknown recipient) does not stop the other mails
-            try
+        await this.transport.SendAsync(
+            mailMessages,
+            (_, result) =>
             {
-                await smtpClient.SendAsync(m);
-                sent++;
-            }
-            catch (Exception ex) when (IsThrottled(ex))
-            {
-                // e.g. the hourly mail limit of the hoster: one warning, the sending is paused, the other mails are not sent
-                this.pausedUntil = this.TimeProvider.GetUtcNow().Add(ThrottlePause);
-
-                throttled = new MailThrottledException(this.pausedUntil.ToLocalTime(), ex);
-
-                this.Get<ILogger<MailService>>().Warn(
-                    "{0} ({1}). {2} of {3} mail(s) not sent.",
-                    throttled.Message,
-                    ex.Message,
-                    toSend.Count - sent,
-                    toSend.Count);
-
-                break;
-            }
-            catch (Exception ex)
-            {
-                this.Get<ILogger<MailService>>().Error(ex, "Mail Error");
-
-                firstError ??= ex;
-
-                if (!smtpClient.IsConnected)
+                switch (result.Outcome)
                 {
-                    break;
+                    case MailSendOutcome.Sent:
+                        sent++;
+                        break;
+                    case MailSendOutcome.Throttled:
+                        throttled ??= result.Error as MailThrottledException ?? new MailThrottledException(
+                                          (this.transport.PausedUntil ?? this.TimeProvider.GetUtcNow()).ToLocalTime(),
+                                          result.Error);
+                        break;
+                    default:
+                        this.Get<ILogger<MailService>>().Error(result.Error, "Mail Error");
+                        firstError ??= result.Error;
+                        break;
                 }
-            }
-        }
 
-        if (smtpClient.IsConnected)
-        {
-            await smtpClient.DisconnectAsync(true);
-        }
+                return Task.CompletedTask;
+            });
 
-        // the callers do not log it again (the warning is in the event log), the digest is not reported as sent
         if (throttled is not null)
         {
+            this.Get<ILogger<MailService>>().Warn("{0} ({1})", throttled.Message, throttled.InnerException?.Message);
+
             throw throttled;
         }
 
-        // no mail was sent (e.g. the only mail, a test mail or a mail to a user): the caller reports the error
+        // no mail was sent (e.g. the test mail): the caller reports the error
         if (sent == 0 && firstError is not null)
         {
             System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(firstError).Throw();
         }
-    }
-
-    /// <summary>
-    /// Determines whether the mail server throttles the sending (e.g. "You have exceeded your session messaging limits",
-    /// "Sender is throttled"): a temporary (4xx) refusal of the sender, or a refusal that names a limit.
-    /// </summary>
-    /// <param name="ex">The error of the mail server.</param>
-    /// <returns>Returns if the sending is throttled.</returns>
-    private static bool IsThrottled(Exception ex)
-    {
-        if (ex is not SmtpCommandException command)
-        {
-            return false;
-        }
-
-        if (command.ErrorCode == SmtpErrorCode.SenderNotAccepted && (int)command.StatusCode is >= 400 and < 500)
-        {
-            return true;
-        }
-
-        return ThrottleWords.Any(w => command.Message.Contains(w, StringComparison.OrdinalIgnoreCase));
     }
 }

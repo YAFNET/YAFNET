@@ -163,10 +163,6 @@ public class DigestSendTask : LongBackgroundTask
                 this.Get<ILogger<DigestSendTask>>().Info("no user found");
             }
         }
-        catch (MailThrottledException)
-        {
-            // the mail service wrote one warning (with the number of mails not sent) to the event log
-        }
         catch (Exception ex)
         {
             this.Get<ILogger<DigestSendTask>>().Error(ex, $"Error In {this.TaskName} Task");
@@ -209,6 +205,6 @@ public class DigestSendTask : LongBackgroundTask
 
         await this.Get<IMailService>().SendAllAsync(mailMessages);
 
-        this.Get<ILogger<DigestSendTask>>().Info($"Digest send to {mailMessages.Count} user(s)");
+        this.Get<ILogger<DigestSendTask>>().Info($"Digest queued for {mailMessages.Count} user(s)");
     }
 }

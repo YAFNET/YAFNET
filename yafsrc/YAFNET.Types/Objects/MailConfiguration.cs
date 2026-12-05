@@ -61,4 +61,12 @@ public class MailConfiguration
     /// </summary>
     /// <value>The encryption.</value>
     public string Security { get; set; }
+
+    /// <summary>
+    /// Gets or sets the most mails the forum sends in an hour (0, the default: no limit). Hosters often limit the
+    /// mails per hour; with the limit of the hoster here the mail queue sends the other mails in the next hour,
+    /// instead of running into the limit of the mail server.
+    /// </summary>
+    /// <value>The most mails per hour.</value>
+    public int MaxMailsPerHour { get; set; }
 }

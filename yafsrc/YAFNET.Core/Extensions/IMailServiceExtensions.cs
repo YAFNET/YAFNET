@@ -148,6 +148,36 @@ public static class IMailServiceExtensions
         }
 
         /// <summary>
+        /// Sends the mail at once, without the mail queue (the test mail: the error of the mail server is thrown).
+        /// </summary>
+        /// <param name="fromEmail">The from email.</param>
+        /// <param name="toEmail">The to email.</param>
+        /// <param name="senderEmail">The sender email.</param>
+        /// <param name="subject">The subject.</param>
+        /// <param name="body">The body.</param>
+        public Task SendNowAsync(string fromEmail,
+            string toEmail,
+            string senderEmail,
+            string subject,
+            string body)
+        {
+            ArgumentNullException.ThrowIfNull(fromEmail);
+            ArgumentNullException.ThrowIfNull(toEmail);
+
+            var mailMessage = new MimeMessage();
+
+            mailMessage.Populate(
+                MailboxAddress.Parse(fromEmail),
+                MailboxAddress.Parse(toEmail),
+                MailboxAddress.Parse(senderEmail),
+                subject,
+                body,
+                null);
+
+            return sendMail.SendNowAsync([mailMessage]);
+        }
+
+        /// <summary>
         /// The send.
         /// </summary>
         /// <param name="fromAddress">

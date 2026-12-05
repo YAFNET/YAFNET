@@ -34,6 +34,7 @@ using ServiceStack.OrmLite;
 using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Tests.TestInfrastructure;
+using YAF.Types.Constants;
 using YAF.Types.Flags;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
@@ -393,6 +394,42 @@ public class UserRepositoryTests
 
         await this.Users.DeleteAsync(await this.Users.GetByIdAsync(this.guest));
         (await this.Users.GetByIdAsync(this.guest)).Should().NotBeNull("the guest user can't be deleted");
+    }
+
+    [Test]
+    [Description("Deleting a user deletes the mails to the user that are not sent yet or failed, not when another user has the address")]
+    public async Task DeleteAsync_Deletes_Queued_Mails_Test()
+    {
+        var bob = await this.Users.GetByIdAsync(this.bob);
+        var alice = await this.Users.GetByIdAsync(this.alice);
+
+        await this.Users.UpdateOnlyAsync(() => new User { Email = "bob@example.com" }, u => u.ID == this.bob);
+        await this.Users.UpdateOnlyAsync(() => new User { Email = "shared@example.com" }, u => u.ID == this.alice);
+        bob.Email = "bob@example.com";
+        alice.Email = "shared@example.com";
+
+        await this.Users.UpdateOnlyAsync(() => new User { Email = "shared@example.com" }, u => u.ID == this.guest);
+
+        foreach (var (to, status) in new[]
+                 {
+                     ("bob@example.com", MailQueueStatus.Pending), ("bob@example.com", MailQueueStatus.Failed),
+                     ("bob@example.com", MailQueueStatus.Sent), ("shared@example.com", MailQueueStatus.Pending)
+                 })
+        {
+            await this.Repository<MailQueue>().InsertAsync(
+                new MailQueue
+                    {
+                        Created = this.now, NextAttempt = this.now, ToEmail = to, Status = (int)status, Message = "m"
+                    });
+        }
+
+        await this.Users.DeleteAsync(bob);
+        await this.Users.DeleteAsync(alice);
+
+        (await this.Repository<MailQueue>().GetAllAsync()).Select(m => (m.ToEmail, (MailQueueStatus)m.Status))
+            .Should().BeEquivalentTo(
+                [("bob@example.com", MailQueueStatus.Sent), ("shared@example.com", MailQueueStatus.Pending)],
+                "a sent mail has no content, the other user (here the guest) still has the shared address");
     }
 
     [Test]

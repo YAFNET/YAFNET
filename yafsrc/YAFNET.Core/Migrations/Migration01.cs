@@ -90,6 +90,7 @@ public class Migration01 : MigrationBase
         this.Db.CreateTable<UserWarning>();
         this.Db.CreateTable<UserNote>();
         this.Db.CreateTable<CannedReply>();
+        this.Db.CreateTable<MailQueue>();
         this.Db.CreateTable<ScheduledTopic>();
         this.Db.CreateTable<TopicEvent>();
         this.Db.CreateTable<EventAttendee>();
