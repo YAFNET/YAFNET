@@ -52,12 +52,11 @@
 					</h1>
 
 					<div class="profile-meta d-flex flex-wrap align-items-center gap-2">
-						@if (Model.CombinedUser.Item2.Profile_Gender > 0)
+						@* only the genders of the list (an old or imported value failed the page) *@
+						@if (Model.CombinedUser.Item2.Profile_Gender is (int)Gender.Man or (int)Gender.Woman)
 						{
-							var genders = EnumExtensions.GetAllItems<Gender>().ToList();
-
 							<span class="profile-pill profile-pill-plain bg-body-tertiary text-body">
-								@Html.Icon(genders[Model.CombinedUser.Item2.Profile_Gender] == Gender.Man ? "mars" : "venus")
+								@Html.Icon(Model.CombinedUser.Item2.Profile_Gender == (int)Gender.Man ? "mars" : "venus")
 							</span>
 						}
 

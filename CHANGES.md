@@ -95,6 +95,7 @@ YetAnotherForum.NET Changelog
 * Help: a search of 3 letters was refused as too short, although the message asks for at least 3 letters
 * Admin > Edit User > Attachments: the pager counted the attachments of the admin, not of the edited user (the other pages of the user were not reachable)
 * Admin > Boards: a new board with a folder per board failed when the root of the static files was not set (the default), the board was created without its folders
+* Profile page failed for a gender value that is not in the list (old or imported data)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
