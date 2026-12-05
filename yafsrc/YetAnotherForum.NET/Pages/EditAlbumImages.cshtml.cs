@@ -130,11 +130,7 @@ public class EditAlbumImagesModel : ForumPageRegistered
     /// </param>
     public async Task<IActionResult> OnGetAsync(string a)
     {
-        if (!this.PageBoardContext.BoardSettings.EnableAlbum)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
+        // without albums OnPageHandlerExecuting denies the page
         int? albumId = null;
 
         try
