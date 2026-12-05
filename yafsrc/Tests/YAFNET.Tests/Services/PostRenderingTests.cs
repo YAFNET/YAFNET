@@ -329,6 +329,15 @@ public class PostRenderingTests
     }
 
     [Test]
+    [Description("RepairHtml adds the carriage return to a bare line feed (also before an empty line), a Windows line break stays")]
+    public void RepairHtml_Line_Breaks_Test()
+    {
+        this.Formatter.RepairHtml("a\nb").Should().Be("a \r\nb");
+        this.Formatter.RepairHtml("a\n\r\nb").Should().Be("a \r\n\r\nb");
+        this.Formatter.RepairHtml("a\r\nb").Should().Be("a\r\nb");
+    }
+
+    [Test]
     [Description("SurroundWordList highlights search words longer than 3 characters, case-insensitively")]
     public void SurroundWordList_Test()
     {
