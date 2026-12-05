@@ -25,6 +25,7 @@ namespace YAF.Core.Services;
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 
 using YAF.Core.Utilities.StringUtils;
@@ -72,6 +73,14 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
     public Func<IEnumerable<bool>, IProcessReplaceRules> ProcessReplaceRuleFactory { get; set; }
 
     /// <summary>
+    /// A BB code tag: an opening tag with or without a value, or a closing tag.
+    /// </summary>
+    private static readonly Regex BBCodeTagRegex = new(
+        @"\[/?(?<name>\*|[a-z][a-z0-9_-]*)(?:=[^\]\r\n]*)?\]",
+        RegexOptions.IgnoreCase | RegexOptions.Compiled,
+        TimeSpan.FromSeconds(1));
+
+    /// <summary>
     /// The method to detect a forbidden BBCode tag from delimited delimiter list
     ///   'stringToMatch'
     /// </summary>
@@ -85,41 +94,36 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// The delimiter.
     /// </param>
     /// <returns>
-    /// Returns a string containing a forbidden BBCode or a null string
+    /// The forbidden BB codes in lower case, comma separated (list items count as LIST), or an empty string
     /// </returns>
-    
     public string BBCodeForbiddenDetector(
         string stringToClear,
         string stringToMatch,
         char delimiter)
     {
-        var codes = stringToMatch.Split(delimiter);
+        // the allowed BB codes as the admin typed them (e.g. "URL, IMG")
+        var allowed = new HashSet<string>(
+            (stringToMatch ?? string.Empty).Split(delimiter).Select(code => code.Trim()).Where(code => code.Length > 0),
+            StringComparer.OrdinalIgnoreCase);
 
         var forbiddenTagList = new List<string>();
 
-        MatchAndPerformAction(
-            @"\[.*?\]",
-            stringToClear,
-            (tag, index, len) =>
-                {
-                    var bbCode = tag.Replace("/", string.Empty).Replace("]", string.Empty);
+        // only tags are BB codes: [name], [/name] and [name=value] (text in brackets like [1] or [see below] is none)
+        foreach (Match tag in BBCodeTagRegex.Matches(stringToClear ?? string.Empty))
+        {
+            var bbCode = tag.Groups["name"].Value.ToLowerInvariant();
 
-                    // If tag contains attributes kill them for checking
-                    if (bbCode.Contains("="))
-                    {
-                        bbCode = bbCode.Remove(bbCode.IndexOf("=", StringComparison.Ordinal));
-                    }
+            // the items of a list belong to the list
+            if (bbCode is "*" or "li")
+            {
+                bbCode = "list";
+            }
 
-                    if (codes.Exists(allowedTag => bbCode.ToLower().Equals(allowedTag.ToLower())))
-                    {
-                        return;
-                    }
-
-                    if (!forbiddenTagList.Contains(bbCode))
-                    {
-                        forbiddenTagList.Add(bbCode);
-                    }
-                });
+            if (!allowed.Contains(bbCode) && !forbiddenTagList.Contains(bbCode))
+            {
+                forbiddenTagList.Add(bbCode);
+            }
+        }
 
         return forbiddenTagList.ToDelimitedString(",");
     }

@@ -234,21 +234,15 @@ public partial class EditUsersSignature : BaseUserControl
         // find forbidden BBCodes in signature
         var detectedBbCode = this.Get<IFormatMessage>().BBCodeForbiddenDetector(body, this.AllowedBBCodes, ',');
 
-        if (this.AllowedBBCodes.IndexOf("ALL", StringComparison.Ordinal) < 0)
+        // every BB code of the signature has to be allowed (the list of the roles and the rank of the user)
+        if (detectedBbCode.IsSet())
         {
-            if (detectedBbCode.IsSet() && detectedBbCode != "ALL")
-            {
-                this.PageBoardContext.Notify(
-                    this.GetTextFormatted("SIGNATURE_BBCODE_WRONG", detectedBbCode),
-                    MessageTypes.warning);
-                return;
-            }
-
-            if (detectedBbCode.IsSet() && detectedBbCode == "ALL")
-            {
-                this.PageBoardContext.Notify(this.GetText("BBCODE_FORBIDDEN"), MessageTypes.warning);
-                return;
-            }
+            this.PageBoardContext.Notify(
+                this.AllowedBBCodes.IsNotSet()
+                    ? this.GetText("BBCODE_FORBIDDEN")
+                    : this.GetTextFormatted("SIGNATURE_BBCODE_WRONG", detectedBbCode.ToUpperInvariant()),
+                MessageTypes.warning);
+            return;
         }
 
         if (this.signatureEditor.Text.Length > 0)
@@ -349,21 +343,15 @@ public partial class EditUsersSignature : BaseUserControl
         // find forbidden BBCodes in signature
         var detectedBbCode = this.Get<IFormatMessage>().BBCodeForbiddenDetector(body, this.AllowedBBCodes, ',');
 
-        if (this.AllowedBBCodes.IndexOf("ALL", StringComparison.Ordinal) < 0)
+        // every BB code of the signature has to be allowed (the list of the roles and the rank of the user)
+        if (detectedBbCode.IsSet())
         {
-            if (detectedBbCode.IsSet() && detectedBbCode != "ALL")
-            {
-                this.PageBoardContext.Notify(
-                    this.GetTextFormatted("SIGNATURE_BBCODE_WRONG", detectedBbCode),
-                    MessageTypes.warning);
-                return;
-            }
-
-            if (detectedBbCode.IsSet() && detectedBbCode == "ALL")
-            {
-                this.PageBoardContext.Notify(this.GetText("BBCODE_FORBIDDEN"), MessageTypes.warning);
-                return;
-            }
+            this.PageBoardContext.Notify(
+                this.AllowedBBCodes.IsNotSet()
+                    ? this.GetText("BBCODE_FORBIDDEN")
+                    : this.GetTextFormatted("SIGNATURE_BBCODE_WRONG", detectedBbCode.ToUpperInvariant()),
+                MessageTypes.warning);
+            return;
         }
 
         if (this.signatureEditor.Text.Length <= this.AllowedNumberOfCharacters)

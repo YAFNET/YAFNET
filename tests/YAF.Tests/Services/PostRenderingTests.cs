@@ -319,22 +319,26 @@ public class PostRenderingTests
         this.Formatter.RepairHtml("<b>x</b> & \"y\"", false).Should().Be("&lt;b&gt;x&lt;/b&gt; &amp; &quot;y&quot;");
     }
 
+    [TestCase("[b]x[/b] [url=https://a]y[/url] [img]z[/img] [IMG]w[/IMG]", "b,i", "url,img")]
+    [TestCase("[b]ok[/b]", "b", "")]
+    [TestCase("[list][*]one[*]two[/list]", "LIST", "")]
+    [TestCase("See note [1] and [see below], [:)]", "B", "")]
+    [TestCase("[B]x[/B] [Url=https://a]y[/URL]", "b, url", "")]
+    [TestCase("[quote=Name;12]x[/quote] [color=red]y[/color]", "QUOTE", "color")]
+    [TestCase("[b]x[/b]", "ALL", "b")]
+    [TestCase("[u]x[/u] [i]y[/i] [u]z[/u]", "", "u,i")]
+    [Description("BBCodeForbiddenDetector checks every tag against the allowed BB codes: list items belong to LIST, text in brackets is no BB code, the case and spaces of the list don't matter, ALL is no keyword")]
+    public void BBCodeForbiddenDetector_Checks_Every_Allowed_BBCode(string text, string allowed, string forbidden)
+    {
+        this.Formatter.BBCodeForbiddenDetector(text, allowed, ',').Should().Be(forbidden);
+    }
+
     [Test]
     [Description("SurroundWordList highlights search words longer than 3 characters, case-insensitively")]
     public void SurroundWordList_Test()
     {
         this.Formatter.SurroundWordList("Install the Forum and enjoy the forum", ["forum", "the"], "<mark>", "</mark>")
             .Should().Be("Install the <mark>Forum</mark> and enjoy the <mark>forum</mark>");
-    }
-
-    [Test]
-    [Description("BBCodeForbiddenDetector lists the tags that are not allowed")]
-    public void BBCodeForbiddenDetector_Test()
-    {
-        this.Formatter.BBCodeForbiddenDetector("[b]x[/b] [url=https://a]y[/url] [img]z[/img] [IMG]w[/IMG]", "b,i", ',')
-            .Should().Be("img,url");
-
-        this.Formatter.BBCodeForbiddenDetector("[b]ok[/b]", "b", ',').Should().BeEmpty();
     }
 
     [Test]

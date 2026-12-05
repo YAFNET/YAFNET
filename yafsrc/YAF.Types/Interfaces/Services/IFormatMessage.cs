@@ -44,7 +44,7 @@ public interface IFormatMessage
     /// The delimiter
     /// </param>
     /// <returns>
-    /// Returns a string containing a forbidden BBCode or a null string
+    /// The forbidden BB codes in lower case, comma separated (list items count as LIST), or an empty string
     /// </returns>
     
     string BBCodeForbiddenDetector(string stringToClear, string stringToMatch, char delimiter);
