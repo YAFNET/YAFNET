@@ -112,6 +112,62 @@ public partial class ScenarioTests
     }
 
     [Test]
+    public async Task Avatar_Upload_Refuses_Wrong_Files()
+    {
+        var userId = await this.RegisterAsync("WrongPainter");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.AvatarUpload"] = "true" });
+
+        using var member = await this.SignInAsync("WrongPainter");
+
+        async Task<string> UploadAsync(HtmlForms.FormFile file)
+        {
+            var (response, body) = await HtmlForms.SubmitAsync(
+                member,
+                "/Profile/EditAvatar",
+                "UploadUpdate",
+                files: file is null ? null : new Dictionary<string, HtmlForms.FormFile> { ["Upload"] = file });
+
+            OkPage(response, body);
+
+            return body;
+        }
+
+        const string Avatar = "select count(*) from yaf_User where UserID = {0} and (Avatar is not null or AvatarImage is not null)";
+
+        try
+        {
+            (await UploadAsync(null)).Should().Contain("Select an image to upload.");
+            (await UploadAsync(new HtmlForms.FormFile("me.txt", Image(20, 20), "text/plain"))).Should().Contain("not a proper image file");
+            (await UploadAsync(new HtmlForms.FormFile("me.png", [1, 2, 3, 4], "image/png"))).Should().Contain("not a proper image file");
+
+            // the broken image is logged as an error (the TearDown expects none)
+            this.Scalar("delete from yaf_EventLog where Description like '%Invalid image file.%'; select 1");
+
+            // a small file that is too big
+            await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.AvatarSize"] = "10" });
+
+            (await UploadAsync(new HtmlForms.FormFile("me.png", Image(20, 20), "image/png"))).Should().Contain("more than 10 bytes.");
+
+            this.Scalar(string.Format(Avatar, userId)).Should().Be(0, "no avatar is saved");
+
+            // a small image in the database
+            await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.AvatarSize"] = "50000", ["Input.UseFileTable"] = "true" });
+
+            await UploadAsync(new HtmlForms.FormFile("me.png", Image(20, 20), "image/png"));
+
+            this.Scalar($"select count(*) from yaf_User where UserID = {userId} and AvatarImage is not null")
+                .Should().Be(1, "the avatar is saved in the database");
+        }
+        finally
+        {
+            await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.UseFileTable"] = "false", ["Input.AvatarSize"] = "50000" });
+        }
+    }
+
+    [Test]
     [Description("The host chooses the generated avatar of users without an avatar, the page shows every style")]
     public async Task Host_Changes_The_Generated_Avatar_Style()
     {
