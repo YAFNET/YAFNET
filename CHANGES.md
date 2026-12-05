@@ -77,6 +77,7 @@ YetAnotherForum.NET Changelog
 * Post New Topic: the event log entry of a rejected spam message started with "SSpam Check detected"
 * Multi-Quote: when posts were selected with Multi-Quote and Quote was pressed on another post, only the selected posts were quoted, the post of the pressed button was missing
 * Albums: an image with a long file name could not be uploaded (an error was shown and logged, the name of the file in the uploads was longer than a file name can be); a long name is cut, the extension stays
+* Admin > Test Data: an unknown 'from' or 'to' user name of the private messages was not shown (the report of the created data replaced the warning); the warning is shown with the report
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

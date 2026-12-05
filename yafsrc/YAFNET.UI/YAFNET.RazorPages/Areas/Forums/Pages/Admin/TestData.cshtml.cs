@@ -163,6 +163,11 @@ public class TestDataModel : AdminPage
     private const string PMessagePrefix = "pmsg-";
 
     /// <summary>
+    /// The warning of a part that was not created (shown with the report, a notification of its own was replaced by it).
+    /// </summary>
+    private string warning;
+
+    /// <summary>
     /// The create test data click.
     /// </summary>
     public async Task<IActionResult> OnPostCreateTestDataAsync()
@@ -195,6 +200,11 @@ public class TestDataModel : AdminPage
 
         sb.AppendFormat("{0} Private Messages, ", await this.CreatePMessagesAsync());
 
+        if (this.warning.IsSet())
+        {
+            sb.Append(this.warning);
+        }
+
         var mesRetStr = sb.ToString();
 
         this.Get<ILogger<TestDataModel>>().Log(this.PageBoardContext.PageUserID, this, mesRetStr, EventLogTypes.Information);
@@ -202,7 +212,7 @@ public class TestDataModel : AdminPage
         // the lists are shown again (the selects were empty, a second launch used no board)
         await this.BindDataAsync();
 
-        return this.PageBoardContext.Notify(mesRetStr, MessageTypes.success);
+        return this.PageBoardContext.Notify(mesRetStr, this.warning.IsSet() ? MessageTypes.warning : MessageTypes.success);
     }
 
     /// <summary>
@@ -579,13 +589,13 @@ public class TestDataModel : AdminPage
 
         if (fromUser is null)
         {
-            this.PageBoardContext.Notify("You should enter valid 'from' user name.", MessageTypes.warning);
+            this.warning = "You should enter valid 'from' user name.";
             return 0;
         }
 
         if (toUser is null)
         {
-            this.PageBoardContext.Notify("You should enter valid 'to' user name.", MessageTypes.warning);
+            this.warning = "You should enter valid 'to' user name.";
 
             return 0;
         }
