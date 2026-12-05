@@ -114,6 +114,46 @@ public class MultiBoardTests : ForumHostTests
 
         body.Should().MatchRegex("<option[^>]*selected[^>]*value=\"fr-FR\"|<option[^>]*value=\"fr-FR\"[^>]*selected", "the culture of the board is shown");
 
+        // the third board is deleted when its name is typed in
+        var third = this.Scalar("select BoardID from yaf_Board where Name = 'The third board'");
+
+        (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            "/Admin/Boards",
+            "Delete",
+            new Dictionary<string, string> { ["confirmName"] = "The wrong board" },
+            form: $"form[action*='id={third}']");
+
+        await PageAsync(response, body);
+
+        body.Should().Contain("The typed board name did not match, the board was not deleted.");
+        this.Scalar($"select count(*) from yaf_Board where BoardID = {third}").Should().Be(1);
+
+        (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            "/Admin/Boards",
+            "Delete",
+            new Dictionary<string, string> { ["confirmName"] = " The third board " },
+            form: $"form[action*='id={third}']");
+
+        await PageAsync(response, body);
+
+        body.Should().Contain("The board The third board was deleted.");
+        this.Scalar($"select count(*) from yaf_Board where BoardID = {third}").Should().Be(0);
+
+        // the board of the forum itself is not deleted (it has no delete button, the post is sent directly)
+        var token = System.Text.RegularExpressions.Regex
+            .Match(body, "name=\"__RequestVerificationToken\" type=\"hidden\" value=\"(?<t>[^\"]+)\"").Groups["t"].Value;
+
+        using (var content = new FormUrlEncodedContent(new Dictionary<string, string> { ["__RequestVerificationToken"] = token }))
+        {
+            using var own = await admin.PostAsync("/Admin/Boards/Delete?id=1&confirmName=Host%20Integration%20Forum", content);
+
+            own.Headers.Location!.ToString().Should().Contain("/Info");
+        }
+
+        this.Scalar("select count(*) from yaf_Board where BoardID = 1").Should().Be(1, "the board of the forum is kept");
+
         this.EventLogErrors().Should().BeEmpty("the boards are created without errors");
     }
 
