@@ -124,13 +124,8 @@ public class PollEditModel : ForumPage
             // we edit existing poll
             var pollAndChoices = this.GetRepository<Poll>().GetPollAndChoices(this.PollId.Value);
 
+            // the owner of the poll (or a moderator) is checked by CheckPollAccess
             var poll = pollAndChoices.FirstOrDefault()!.Item1;
-
-            if (poll.UserID != this.PageBoardContext.PageUserID && !this.PageBoardContext.IsAdmin
-                                                                && !this.PageBoardContext.ForumModeratorAccess)
-            {
-                return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
-            }
 
             this.Input.IsClosedBoundCheckBox = poll.PollFlags.IsClosedBound;
             this.Input.AllowMultipleChoicesCheckBox = poll.PollFlags.AllowMultipleChoice;
@@ -165,12 +160,7 @@ public class PollEditModel : ForumPage
         }
         else
         {
-            // A new poll is created
-            if (!this.CanCreatePoll())
-            {
-                return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.AccessDenied);
-            }
-
+            // A new poll is created (the access is checked by CheckPollAccess)
             // clear the fields...
             this.Input.PollExpire = string.Empty;
             this.Input.Question = string.Empty;
@@ -419,35 +409,5 @@ public class PollEditModel : ForumPage
         var ip = this.HttpContext.GetUserRealIPAddress();
 
         return this.GetRepository<Message>().Exists(m => m.TopicID == topic.ID && m.Position == 0 && m.IP == ip);
-    }
-
-    /// <summary>
-    /// Checks if a poll can be created.
-    /// </summary>
-    /// <returns>Returns if a poll can be created</returns>
-    private bool CanCreatePoll()
-    {
-        if (this.PageBoardContext.PageTopic != null)
-        {
-            return true;
-        }
-
-        // admins can add any number of polls
-        if (this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess)
-        {
-            return true;
-        }
-
-        if (!this.PageBoardContext.ForumPollAccess)
-        {
-            return false;
-        }
-
-        if (this.PageBoardContext.ForumPollAccess)
-        {
-            return true;
-        }
-
-        return this.PageBoardContext.BoardSettings.AllowedPollChoiceNumber > 0;
     }
  }
