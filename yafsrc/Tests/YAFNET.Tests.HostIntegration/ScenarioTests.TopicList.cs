@@ -44,6 +44,9 @@ public partial class ScenarioTests
         var forumId = this.Scalar($"select ForumID from yaf_Topic where TopicID = {sticky}");
         var adminId = this.UserId(HostApplication.AdminName);
 
+        // the moved topic is the latest one (on the first page also with the topics of the other tests)
+        var now = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss");
+
         // a deleted reply of the announcement
         using var admin = await this.SignInAsync(HostApplication.AdminName);
 
@@ -62,7 +65,7 @@ public partial class ScenarioTests
              update yaf_Topic set Priority = 2, NumPosts = 50 where TopicID = {announcement};
              update yaf_Topic set Flags = Flags | 1, LastPosted = '2001-01-01 10:00:00Z' where TopicID = {oldLocked};
              insert into yaf_Topic (ForumID, UserID, UserName, Posted, Topic, Views, Priority, NumPosts, Flags, TopicMovedID, LastPosted)
-                 values ({forumId}, {adminId}, 'Admin', '2026-12-01 10:00:00Z', 'A moved topic', 0, 0, 1, 0, {oldLocked}, '2026-12-01 10:00:00Z');
+                 values ({forumId}, {adminId}, 'Admin', '{now}', 'A moved topic', 0, 0, 1, 0, {oldLocked}, '{now}');
              select 1
              """);
 
@@ -78,7 +81,7 @@ public partial class ScenarioTests
 
             body.Should().Contain("fa-thumbtack", "the sticky topic has its badge")
                 .And.Contain("fa-bullhorn", "the announcement has its badge")
-                .And.Contain("fa-arrows-alt", "the moved topic has its badge")
+                .And.Contain("fa-arrows-alt fa-fw me-1\"></i>Moved</span><a class=\"topic-title\" href=\"/topic/" + oldLocked + "/", "the moved topic has its badge and links the topic")
                 .And.Contain("fa-lock", "the locked topics have the lock icon");
             body.Should().Contain("color: teal", "the subject has its style");
             body.Should().Contain("/a-sticky-locked-topic/10\"", "the long topic links the first and its last pages")
