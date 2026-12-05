@@ -1,0 +1,96 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+namespace YAF.Tests.HostIntegration;
+
+using System.Globalization;
+
+using YAF.Tests.HostIntegration.TestInfrastructure;
+
+/// <summary>
+/// Admin > Event Log with an entry of every type (and an unknown one) and every kind of description (the details of
+/// an exception as JSON, plain text, a JSON array, broken JSON): the list, the filter by type, the delete of an entry
+/// and of all entries.
+/// </summary>
+public partial class ScenarioTests
+{
+    [Test]
+    public async Task Admin_Reads_Filters_And_Deletes_The_Event_Log()
+    {
+        var now = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
+
+        const string Details =
+            """{"Message":"The <details>","UserIP":"10.1.2.3","Url":"/topic/1?x=<y>","UserAgent":"Agent/1.0","ExceptionSource":"Source","ExceptionMessage":"Failed","ExceptionStackTrace":"at A.B()\n at C.D()","Extra":[1,2]}""";
+
+        var descriptions = new[] { Details, "Plain <text>", "[1, 2]", "{broken", """{"Message":["not","a","string"]}""" };
+        var types = new[] { 0, 1, 2, 3, 4, 1000, 1001, 1002, 1003, 1004, 1005, 2000, 2001, 2002, 2003, 77 };
+
+        var rows = types.Select(
+            (type, i) => $"insert into yaf_EventLog (EventTime, BoardID, Source, Description, Type) values ('{now}', 1, 'Event log test', '{descriptions[i % descriptions.Length].Replace("'", "''")}', {type})");
+
+        this.Scalar($"{string.Join(";\n", rows)}; select 1");
+
+        const string Entries = "select count(*) from yaf_EventLog where Source = 'Event log test'";
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        const string Page = "/Admin/EventLog";
+
+        var (response, body) = await HtmlForms.GetAsync(admin, Page);
+
+        OkPage(response, body);
+
+        body.Should().Contain("The &lt;details&gt;", "the details are shown as text").And.Contain("Plain &lt;text&gt;");
+
+        // the filter by type
+        foreach (var type in new[] { "1000", "0", "-1" })
+        {
+            (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                Page,
+                "TypeFilter",
+                new Dictionary<string, string> { ["Input.Type"] = type });
+
+            OkPage(response, body);
+        }
+
+        // an entry is deleted, then all
+        var one = this.Scalar("select max(EventLogID) from yaf_EventLog where Source = 'Event log test'");
+
+        (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            Page,
+            "Delete",
+            button: b => b.GetAttribute("formaction")?.EndsWith($"id={one}", StringComparison.OrdinalIgnoreCase) == true);
+
+        OkPage(response, body);
+
+        this.Scalar($"select count(*) from yaf_EventLog where EventLogID = {one}").Should().Be(0, $"the entry is deleted: {Shorten(body)}");
+
+        (response, body) = await HtmlForms.SubmitAsync(admin, Page, "DeleteAll");
+
+        OkPage(response, body);
+
+        this.Scalar(Entries).Should().Be(0, $"all entries are deleted: {Shorten(body)}");
+    }
+}
