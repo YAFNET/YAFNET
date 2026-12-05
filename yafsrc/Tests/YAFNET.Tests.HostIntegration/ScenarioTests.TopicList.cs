@@ -82,7 +82,9 @@ public partial class ScenarioTests
             body.Should().Contain("fa-thumbtack", "the sticky topic has its badge")
                 .And.Contain("fa-bullhorn", "the announcement has its badge")
                 .And.Contain("fa-arrows-alt fa-fw me-1\"></i>Moved</span><a class=\"topic-title\" href=\"/topic/" + oldLocked + "/", "the moved topic has its badge and links the topic")
-                .And.Contain("fa-lock", "the locked topics have the lock icon");
+                .And.MatchRegex(
+                    @"fa-lock[^""]*""></i></span>[\s\S]{0,600}?A sticky locked topic",
+                    "the locked topic has the lock icon (the legend has one too)");
             body.Should().Contain("color: teal", "the subject has its style");
             body.Should().Contain("/a-sticky-locked-topic/10\"", "the long topic links the first and its last pages")
                 .And.Contain("/a-sticky-locked-topic/8\"").And.NotContain("/a-sticky-locked-topic/5\"");

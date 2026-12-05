@@ -113,7 +113,9 @@ public partial class ScenarioTests
         body.Should().Contain("forum_customimage_locked", "the locked forum shows its image as locked");
         body.Should().Contain("forum_customimage_newposts", "the forum with the new topic shows its image as new");
         body.Should().Contain("forum_customimage_nonewposts", "the forum without posts shows its image");
-        body.Should().Contain("fa-lock", "the locked forum without image has the lock icon");
+        body.Should().MatchRegex(
+            @"fa-lock fa-stack-1x text-warning""></i></span>[\s\S]{0,600}?Sub locked icon",
+            "the locked forum without image has the lock icon (the legend has one too)");
         body.Should().Contain("text-success", "the forum with the new topic without image has the new icon");
         body.Should().Contain("https://example.com/sub-link").And.Contain("fa-external-link-alt", "the link forum opens the other website");
         body.Should().Contain("Sub no access", "the forum without access is listed (not hidden)").And.Contain("No Access", "it says that the member has no access");
