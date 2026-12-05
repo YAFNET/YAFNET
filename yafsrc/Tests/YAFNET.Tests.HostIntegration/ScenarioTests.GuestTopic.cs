@@ -86,5 +86,29 @@ public partial class ScenarioTests
         response.StatusCode.Should().Be(System.Net.HttpStatusCode.OK, Shorten(body));
         this.Value("select m.UserName from yaf_Message m join yaf_Topic t on t.TopicID = m.TopicID where t.Topic = 'Guest topic of Vera'")
             .Should().Be("Visiting Vera", "the post has the name of the guest");
+
+        // the guest edits the post: the same checks of the name, an empty name is the name of the guest user
+        var messageId = this.Scalar("select m.MessageID from yaf_Message m join yaf_Topic t on t.TopicID = m.TopicID where t.Topic = 'Guest topic of Vera'");
+
+        Task<(HttpResponseMessage Response, string Body)> EditAsync(string from) =>
+            HtmlForms.SubmitAsync(
+                guest,
+                $"/EditMessage/{messageId}",
+                "PostReply",
+                new Dictionary<string, string> { ["Input.From"] = from, ["Input.Editor"] = "Edited by the guest" });
+
+        (_, body) = await EditAsync(new string('g', 101));
+
+        body.Should().Contain("Guest Username cannot be more than 100 characters.");
+
+        (_, body) = await EditAsync(HostApplication.AdminName);
+
+        body.Should().Contain("This name belongs to a registered member, please enter another name.");
+        this.Value($"select Message from yaf_Message where MessageID = {messageId}").Should().Be("Hello from a guest", "nothing is saved");
+
+        (response, body) = await EditAsync(string.Empty);
+
+        OkPage(response, body);
+        this.Value($"select Message from yaf_Message where MessageID = {messageId}").Should().Be("Edited by the guest", Shorten(body));
     }
 }
