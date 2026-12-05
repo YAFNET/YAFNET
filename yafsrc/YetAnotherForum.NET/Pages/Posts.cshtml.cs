@@ -486,22 +486,6 @@ public class PostsModel : ForumPage
     }
 
     /// <summary>
-    /// Share topic on Reddit.
-    /// </summary>
-    /// <returns>IActionResult.</returns>
-    public IActionResult OnPostReddit()
-    {
-        var topicUrl = this.Get<ILinkBuilder>().GetLink(
-            ForumPages.Posts,
-            new {t = this.PageBoardContext.PageTopicID, name = this.PageBoardContext.PageTopic.TopicName});
-
-        var redditUrl =
-            $"https://www.reddit.com/submit?url={HttpUtility.UrlEncode(topicUrl)}&title={HttpUtility.UrlEncode(this.PageBoardContext.PageTopic.TopicName)}";
-
-        return this.Redirect(redditUrl);
-    }
-
-    /// <summary>
     /// The lock topic click.
     /// </summary>
     public IActionResult OnPostLockTopic()
