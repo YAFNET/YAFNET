@@ -380,47 +380,6 @@ public class UsersModel : AdminPage
     }
 
     /// <summary>
-    /// Gets the suspended string.
-    /// </summary>
-    /// <param name="suspendedUntil">The suspended until.</param>
-    /// <returns>Returns the suspended string</returns>
-    public string GetSuspendedString(string suspendedUntil)
-    {
-        return suspendedUntil.IsNotSet()
-                   ? this.GetText("COMMON", "NO")
-                   : this.GetTextFormatted(
-                       "USERSUSPENDED",
-                       this.Get<IDateTimeService>().FormatDateTime(suspendedUntil.ToType<DateTime>()));
-    }
-
-    /// <summary>
-    /// Get Label if user is Unapproved or Disabled (Soft-Deleted)
-    /// </summary>
-    /// <param name="userFlag">
-    /// The user Flag.
-    /// </param>
-    /// <returns>
-    /// The <see cref="string"/>.
-    /// </returns>
-    public string GetIsUserDisabledLabel(int userFlag)
-    {
-        var flag = new UserFlags(userFlag);
-
-        // disabled (soft deleted) users first, they can be approved or not
-        if (flag.IsDeleted)
-        {
-            return $"""<span class="badge text-bg-warning">{this.GetText("ADMIN_EDITUSER","DISABLED")}</span>""";
-        }
-
-        if (flag.IsApproved)
-        {
-            return string.Empty;
-        }
-
-        return $"""<span class="badge text-bg-danger">{this.GetText("NOT_APPROVED")}</span>""";
-    }
-
-    /// <summary>
     /// Initializes dropdown with options to filter results by date.
     /// </summary>
     protected void InitSinceDropdown()

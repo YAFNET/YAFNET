@@ -254,23 +254,6 @@ public class EditAlbumImagesModel : ForumPageRegistered
     }
 
     /// <summary>
-    /// Called when [post back].
-    /// </summary>
-    /// <param name="albumId">The album identifier.</param>
-    /// <returns>IActionResult.</returns>
-    public IActionResult OnPostBack(int? albumId = null)
-    {
-        if (albumId.HasValue)
-        {
-            return this.Get<ILinkBuilder>().Redirect(
-                ForumPages.Album,
-                new { u = this.PageBoardContext.PageUserID, a = albumId });
-        }
-
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Albums, new { u = this.PageBoardContext.PageUserID });
-    }
-
-    /// <summary>
     /// Checks if the album belongs to the current user.
     /// </summary>
     /// <param name="albumId">The album identifier.</param>
