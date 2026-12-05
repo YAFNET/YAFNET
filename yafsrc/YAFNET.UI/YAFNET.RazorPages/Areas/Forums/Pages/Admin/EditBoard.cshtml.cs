@@ -123,7 +123,10 @@ public class EditBoardModel : AdminPage
                 LoweredUserName = adminName.ToLower(),
                 Email = adminEmail,
                 LoweredEmail = adminEmail.ToLower(),
-                IsApproved = true
+                IsApproved = true,
+
+                // the host admin entered the address (sign-ins that require a confirmed account refused the admin)
+                EmailConfirmed = true
             };
 
             // Create new admin users
