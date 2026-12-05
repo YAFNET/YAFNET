@@ -83,6 +83,7 @@ YetAnotherForum.NET Changelog
 * Event log, spam log: the date filter did not work with the persian calendar: the date fields were empty (they showed a persian date the date field of the browser can't show) and a chosen date was read as a persian date (2026-11-01 as the year 2647); the fields show the date as yyyy-MM-dd, a persian date is still read
 * Profile, admin > edit user > profile: the birthday of a member with the persian language was saved in the wrong century: the date of the date field (e.g. 1990-05-17) was read as a persian date (the year 2611); with the persian calendar the persian date of the date picker is still read
 * Calendar: the iCalendar file of an all-day event had the persian year (e.g. 14050929) when the browser used the persian language
+* Admin > backup: a backup that an admin made with a browser in the persian language got the persian year in its name, it counted as the oldest backup and was deleted at once when the number of kept backups was reached (the page showed that the backup failed)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

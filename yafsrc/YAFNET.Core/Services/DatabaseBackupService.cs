@@ -171,7 +171,9 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
             Directory.CreateDirectory(folder);
 
             var created = DateTime.UtcNow;
-            var name = $"yaf-backup-{created:yyyyMMdd-HHmmss}";
+            // the gregorian date: the list reads it from the name and keeps the newest backups (a backup of an admin
+            // with the persian culture got the persian year, it was the oldest and deleted at once)
+            var name = $"yaf-backup-{created.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture)}";
             var backupPath = Path.Combine(folder, $"{name}{provider.FileExtension}");
             var zipPath = Path.Combine(folder, $"{name}.zip");
             var tempZipPath = $"{zipPath}.tmp";
