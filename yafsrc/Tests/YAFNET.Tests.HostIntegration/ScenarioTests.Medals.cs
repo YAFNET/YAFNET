@@ -48,7 +48,26 @@ public partial class ScenarioTests
             .First(o => !string.IsNullOrEmpty(o.GetAttribute("data-image")))
             .GetAttribute("value");
 
+        // a name and an image are needed
         var (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            "/Admin/EditMedal",
+            "Save",
+            new Dictionary<string, string> { ["Input.Name"] = " ", ["Input.MedalImage"] = image });
+
+        OkPage(response, body);
+
+        (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            "/Admin/EditMedal",
+            "Save",
+            new Dictionary<string, string> { ["Input.Name"] = "No image", ["Input.MedalImage"] = string.Empty });
+
+        OkPage(response, body);
+
+        this.Scalar("select count(*) from yaf_Medal where Name in (' ', '', 'No image')").Should().Be(0, "no medal is saved");
+
+        (response, body) = await HtmlForms.SubmitAsync(
             admin,
             "/Admin/EditMedal",
             "Save",
@@ -101,6 +120,32 @@ public partial class ScenarioTests
         OkPage(profile, profileBody);
 
         profileBody.Should().Contain("Helpful");
+
+        // the edit dialogs show the award, an unknown award or medal is not found
+        foreach (var (url, text) in new[]
+                 {
+                     ($"/Admin/EditMedal/EditUser?userId={userId}&medalId={medalId}", "Thank you"),
+                     ($"/Admin/EditMedal/EditGroup?groupId={groupId}&medalId={medalId}", "For all members")
+                 })
+        {
+            using var dialog = await admin.GetAsync(url);
+
+            dialog.StatusCode.Should().Be(HttpStatusCode.OK, url);
+            (await dialog.Content.ReadAsStringAsync()).Should().Contain(text, url);
+        }
+
+        foreach (var url in new[]
+                 {
+                     $"/Admin/EditMedal/EditUser?userId={userId}&medalId=99999",
+                     $"/Admin/EditMedal/EditGroup?groupId={groupId}&medalId=99999",
+                     "/Admin/EditMedal/AddUser?medalId=99999"
+                 })
+        {
+            using var dialog = await admin.GetAsync(url);
+
+            // not found (the error page of the forum answers)
+            dialog.StatusCode.Should().NotBe(HttpStatusCode.OK, url);
+        }
 
         // taken back
         (response, body) = await HtmlForms.SubmitAsync(
