@@ -46,18 +46,26 @@ public partial class ScenarioTests
 
         const string Page = "/Admin/Users";
 
-        // the users that joined in the last hour, since the last visit
-        var (response, body) = await HtmlForms.SubmitAsync(admin, Page, "Search", new Dictionary<string, string> { ["Input.Since"] = "-1" });
+        // the users that joined in the last hour, since the last visit (with the name: the list has pages)
+        static string Row(int id) => $"name=\"SelectedUsers\" value=\"{id}\"";
 
-        OkPage(response, body);
+        async Task<string> SearchAsync(string since, string name)
+        {
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                Page,
+                "Search",
+                new Dictionary<string, string> { ["Input.Since"] = since, ["Input.Name"] = name });
 
-        body.Should().Contain("RecentVisitor").And.NotContain("LongGone", "the user joined years ago");
+            OkPage(response, body);
 
-        (response, body) = await HtmlForms.SubmitAsync(admin, Page, "Search", new Dictionary<string, string> { ["Input.Since"] = "0" });
+            return body;
+        }
 
-        OkPage(response, body);
-
-        body.Should().NotContain("LongGone", "the user joined before the last visit of the admin");
+        (await SearchAsync("-1", "RecentVisitor")).Should().Contain(Row(activeId), "the user joined now");
+        (await SearchAsync("-1", "LongGone")).Should().NotContain(Row(inactiveId), "the user joined years ago");
+        (await SearchAsync("9999", "LongGone")).Should().Contain(Row(inactiveId), "all users");
+        (await SearchAsync("0", "LongGone")).Should().NotContain(Row(inactiveId), "the user joined before the last visit of the admin");
 
         // the export
         var form = await AntiforgeryAsync(admin, Page);
@@ -74,7 +82,7 @@ public partial class ScenarioTests
         }
 
         // a bulk role without a role, the users that are skipped
-        (response, body) = await HtmlForms.SubmitAsync(
+        var (response, body) = await HtmlForms.SubmitAsync(
             admin,
             Page,
             "BulkAddRole",
