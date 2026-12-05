@@ -537,7 +537,11 @@ public static class UserRepositoryExtensions
 
             await BoardContext.Current.GetRepository<Active>().DeleteAsync(x => x.UserID == user.ID);
             await BoardContext.Current.GetRepository<Activity>().DeleteAsync(x => x.FromUserID == user.ID || x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<EventLog>().DeleteAsync(x => x.UserID == user.ID);
+            // the entries of the user stay (they are shown as entries of the guest): the log of a deleted spam bot
+            // said why it was deleted, the entry was deleted with the user
+            await BoardContext.Current.GetRepository<EventLog>().UpdateOnlyAsync(
+                () => new EventLog { UserID = null },
+                x => x.UserID == user.ID);
             await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.FromUserId == user.ID);
             await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.ToUserId == user.ID);
 
