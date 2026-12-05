@@ -88,9 +88,9 @@
             {
                 <li class="list-group-item list-group-item-menu replace-word-row">
                     <div class="replace-word-main">
-                        <code class="replace-word-bad" title="@Html.LocalizedText("ADMIN_REPLACEWORDS", "BAD")">@item.BadWord</code>
+                        <code class="replace-word-bad" title="@Model.GetText("ADMIN_REPLACEWORDS", "BAD")">@item.BadWord</code>
                         <span class="text-body-secondary" aria-hidden="true">@Html.Icon("arrow-right")</span>
-                        <span class="replace-word-good" title="@Html.LocalizedText("ADMIN_REPLACEWORDS", "GOOD")">@item.GoodWord</span>
+                        <span class="replace-word-good" title="@Model.GetText("ADMIN_REPLACEWORDS", "GOOD")">@item.GoodWord</span>
                     </div>
                     <div class="btn-group btn-group-sm">
                         <button button-style="Info"

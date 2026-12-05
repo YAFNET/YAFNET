@@ -87,6 +87,7 @@ YetAnotherForum.NET Changelog
 * Post topic, edit message: the dates of an all-day event were saved in the wrong century when the browser used the persian language (2026-12-20 as the year 2648): the dates of the date fields are read as gregorian dates
 * Edit avatar (profile and admin): with a folder per board (MultiBoardFolders) the upload of an avatar failed on Windows (Access denied): the path of the file is checked against the full path of the uploads folder
 * Atom feed link: the title of the feed in the head of the pages (feed readers, browsers) showed "Atom Feed &#183; <board name>" (the entity was encoded again): the character is used
+* Admin > Spam Words, Replace Words: the search field of the spam words had no placeholder and the titles of the replace words were cut, the texts have quotes ("Spam" Word...) that ended the attribute: the texts are encoded
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
