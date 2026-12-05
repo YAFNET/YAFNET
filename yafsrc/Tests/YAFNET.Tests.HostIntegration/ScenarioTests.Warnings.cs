@@ -104,7 +104,7 @@ public partial class ScenarioTests
         {
             using var response = await browser.GetAsync($"/WarnUser/{messageId}");
 
-            response.Headers.Location?.OriginalString.Should().Contain("/Info/");
+            response.Headers.Location!.OriginalString.Should().Contain("/Info/");
 
             var (_, body) = await HtmlForms.GetAsync(browser, $"/topic/{topicId}/warn");
 
@@ -117,6 +117,60 @@ public partial class ScenarioTests
 
         using var own = await admin.GetAsync($"/WarnUser/{ownId}");
 
-        own.Headers.Location?.OriginalString.Should().Contain("/Info/");
+        own.Headers.Location!.OriginalString.Should().Contain("/Info/");
+    }
+
+    [Test]
+    public async Task Moderator_Removes_A_Warning_And_Admins_Are_Not_Warned()
+    {
+        var authorId = await this.RegisterAsync("WarnRemoved");
+        var otherAdminId = await this.RegisterAsync("WarnOtherAdmin");
+
+        this.Scalar($"insert into yaf_UserGroup (UserID, GroupID) values ({otherAdminId}, {this.AdministratorsGroupId()}); select 1");
+
+        var messageId = await this.PostTopicAsync("WarnRemoved", "A warning that is removed", "The text");
+        var adminMessageId = await this.PostTopicAsync("WarnOtherAdmin", "A topic of another admin", "The text");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var page = $"/WarnUser/{messageId}";
+
+        // the reason is needed
+        var (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            page,
+            "Warn",
+            new Dictionary<string, string> { ["Input.Reason"] = " ", ["Input.Points"] = "1" },
+            button: b => !b.ClassList.Contains("visually-hidden"));
+
+        OkPage(response, body);
+        body.Should().Contain("Please enter the reason of the warning.");
+
+        (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            page,
+            "Warn",
+            new Dictionary<string, string> { ["Input.Reason"] = "Off topic", ["Input.Points"] = "1" },
+            button: b => !b.ClassList.Contains("visually-hidden"));
+
+        OkPage(response, body);
+        body.Should().Contain("The member was warned.");
+
+        var warning = this.Scalar($"select UserWarningID from yaf_UserWarning where UserID = {authorId}");
+
+        (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            page,
+            "Remove",
+            button: b => b.GetAttribute("formaction")?.Contains($"id={warning}") == true);
+
+        OkPage(response, body);
+        body.Should().Contain("The warning was removed.");
+        this.Scalar($"select count(*) from yaf_UserWarning where UserID = {authorId}").Should().Be(0);
+
+        // another admin is not warned
+        using var adminPost = await admin.GetAsync($"/WarnUser/{adminMessageId}");
+
+        adminPost.Headers.Location!.OriginalString.Should().Contain("/Info/");
     }
 }
