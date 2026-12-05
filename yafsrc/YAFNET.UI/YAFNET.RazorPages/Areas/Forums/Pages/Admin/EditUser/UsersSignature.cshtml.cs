@@ -85,11 +85,6 @@ public class UsersSignatureModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnGetAsync(int userId)
     {
-        if (!BoardContext.Current.IsAdmin)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
         this.Input = new UsersSignatureInputModel {
             UserId = userId
         };

@@ -552,8 +552,7 @@ public class UsersModel : AdminPage
     /// Gets the selected users of the board that can be changed: not the guest, a host admin or yourself, the ids
     /// are sent by the client.
     /// </summary>
-    /// <param name="skipAdmins">Skip the admins and (if the current user is no admin) the moderators, e.g. for the
-    /// delete and the suspension like for a single user.</param>
+    /// <param name="skipAdmins">Skip the admins, e.g. for the delete and the suspension like for a single user.</param>
     /// <returns>The users and the number of the skipped users.</returns>
     private async Task<(List<Tuple<User, AspNetUsers, Rank, VAccess>> Users, int Skipped)> GetSelectedUsersAsync(bool skipAdmins)
     {
@@ -567,8 +566,7 @@ public class UsersModel : AdminPage
                            : await this.Get<IAspNetUsersHelper>().GetBoardUserAsync(id, this.PageBoardContext.PageBoardID, true);
 
             if (user is null || user.Item1.UserFlags.IsGuest || user.Item1.UserFlags.IsHostAdmin
-                || skipAdmins && (user.Item4.IsAdmin > 0
-                                  || !this.PageBoardContext.IsAdmin && user.Item4.IsForumModerator > 0))
+                || skipAdmins && user.Item4.IsAdmin > 0)
             {
                 skipped++;
                 continue;

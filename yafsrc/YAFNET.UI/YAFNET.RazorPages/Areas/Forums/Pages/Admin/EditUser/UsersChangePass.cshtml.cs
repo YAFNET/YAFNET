@@ -77,7 +77,7 @@ public class UsersChangePassModel : AdminPage
     public IActionResult OnGet(int userId)
     {
         // the host application manages the accounts (and the passwords)
-        if (!BoardContext.Current.IsAdmin || this.Get<BoardConfiguration>().HostManagesAccounts)
+        if (this.Get<BoardConfiguration>().HostManagesAccounts)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }

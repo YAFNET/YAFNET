@@ -106,11 +106,6 @@ public class UsersKillModel : AdminPage
     /// <returns>IActionResult.</returns>
     public IActionResult OnGet(int userId)
     {
-        if (!BoardContext.Current.IsAdmin)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
         this.Input = new UsersKillInputModel
         {
                          UserId = userId

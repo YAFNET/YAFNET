@@ -77,11 +77,6 @@ public class UsersGroupsModel : AdminPage
     /// <returns>IActionResult.</returns>
     public IActionResult OnGet(int userId)
     {
-        if (!BoardContext.Current.IsAdmin)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
         this.Input = new UsersGroupsInputModel();
 
         return this.BindData(userId);

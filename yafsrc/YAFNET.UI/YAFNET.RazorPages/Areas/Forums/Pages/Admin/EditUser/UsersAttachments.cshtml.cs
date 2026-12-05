@@ -83,11 +83,6 @@ public class UsersAttachmentsModel : AdminPage
     /// <returns>IActionResult.</returns>
     public IActionResult OnGet(int userId, int p)
     {
-        if (!BoardContext.Current.IsAdmin)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
         this.Input = new UsersSignatureInputModel {
             UserId = userId
         };

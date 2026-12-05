@@ -80,11 +80,6 @@ public class UsersSuspendModel : AdminPage
     /// <returns>IActionResult.</returns>
     public IActionResult OnGet(int userId)
     {
-        if (!BoardContext.Current.IsAdmin)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
         this.Input = new UsersSuspendInputModel {
             UserId = userId
         };
@@ -154,15 +149,6 @@ public class UsersSuspendModel : AdminPage
         {
             // tell user he can't suspend admin
             this.PageBoardContext.SessionNotify(this.GetText("PROFILE", "ERROR_ADMINISTRATORS"), MessageTypes.danger);
-
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View8" });
-        }
-
-        // is user to be suspended forum moderator, while user suspending him is not admin?
-        if (!this.PageBoardContext.IsAdmin && this.EditUser.Item4.IsForumModerator > 0)
-        {
-            // tell user he can't suspend forum moderator when he's not admin
-            this.PageBoardContext.SessionNotify(this.GetText("PROFILE", "ERROR_FORUMMODERATORS"), MessageTypes.danger);
 
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View8" });
         }

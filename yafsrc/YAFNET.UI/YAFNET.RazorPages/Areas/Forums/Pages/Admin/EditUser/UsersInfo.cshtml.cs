@@ -78,11 +78,6 @@ public class UsersInfoModel : AdminPage
     /// <returns>IActionResult.</returns>
     public IActionResult OnGet(int userId)
     {
-        if (!BoardContext.Current.IsAdmin)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
         this.Input = new UsersInfoInputModel();
 
         return this.BindData(userId);
