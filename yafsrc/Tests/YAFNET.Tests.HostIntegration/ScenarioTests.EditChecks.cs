@@ -28,7 +28,8 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 /// <summary>
 /// The edit of a post is checked like a new post: an empty text, an empty subject and the subject of another topic
 /// are refused, the preview shows the text without saving it, cancel goes back to the topic, a changed text with
-/// more links than allowed is spam (flagged as unapproved or rejected).
+/// more links than allowed is spam (flagged as unapproved or rejected); a topic whose first post waits for the
+/// approval is hidden until then.
 /// </summary>
 public partial class ScenarioTests
 {
@@ -95,6 +96,23 @@ public partial class ScenarioTests
 
             this.Scalar($"select count(*) from yaf_Message where MessageID = {messageId} and Flags & 16 = 0")
                 .Should().Be(1, "the spam waits for the approval");
+
+            // the topic has no visible post now: it is hidden until the approval, like a new topic
+            var topicId = this.Scalar($"select TopicID from yaf_Message where MessageID = {messageId}");
+            var forumId = this.Scalar($"select ForumID from yaf_Topic where TopicID = {topicId}");
+            const string Posts = "select NumPosts from yaf_Topic where TopicID = ";
+
+            this.Scalar($"{Posts}{topicId}").Should().Be(0, "the topic is hidden");
+
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                $"/Moderate/UnapprovedPosts/{forumId}",
+                "Approve",
+                button: b => b.GetAttribute("formaction")?.Contains($"messageId={messageId}", StringComparison.OrdinalIgnoreCase) == true);
+
+            OkPage(response, body);
+
+            this.Scalar($"{Posts}{topicId}").Should().Be(1, $"the approval shows the topic again: {Shorten(body)}");
         }
         finally
         {

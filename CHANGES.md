@@ -67,6 +67,7 @@ YetAnotherForum.NET Changelog
 * Admin > Attachments and My Attachments (profile): with many posts the pages took a long time to load, the list of the posts that show the attachments searched all posts once for each attachment of the page (about a second for each attachment with 38000 posts, up to 50 seconds with 50 entries per page), now the posts are searched once; a post that shows an attachment only with spaces around the number ("[attach] 7 [/attach]") is listed too
 * Admin > Attachments, My Attachments (profile), Admin > Edit User > Attachments and the attachment list of the editor: the lists read the files of all attachments of the page from the database (attachments stored in the database), now they read the attachments without the file data
 * Admin > Attachments, My Attachments (profile) and Admin > Edit User > Attachments: opening the pages counted a download of every image shown in the list (the previews used the counted link), the previews no longer count; the previews of My Attachments and Edit User > Attachments load only when they are scrolled into view (like the admin list)
+* Edit of the first post of a topic that the spam check flags as unapproved: the topic stayed in the topic lists and in the "next/previous topic" links, opening it showed the invalid page and logged "No posts were found for topic"; the topic is now hidden until a moderator approves the post, like a new topic that waits for the approval
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

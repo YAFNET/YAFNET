@@ -1213,6 +1213,8 @@ public static class MessageRepositoryExtensions
             // MessageFlags returns a new instance on every get, so keep a local copy to modify
             var flags = originalMessage.MessageFlags;
 
+            var wasApproved = flags.IsApproved;
+
             if (isPossibleSpam)
             {
                 // an edit that is found as spam is hidden until a moderator approves it,
@@ -1289,6 +1291,18 @@ public static class MessageRepositoryExtensions
                     EditReason = reasonOfEdit
                 },
                 m => m.ID == originalMessage.ID);
+
+            // the first post of the topic is hidden now: the topic counts only its visible posts, so a topic without
+            // one is hidden like a new topic that waits for the approval (the approval counts the posts again)
+            if (isPossibleSpam && wasApproved && originalMessage.Position == 0)
+            {
+                var visiblePosts = (await repository.CountAsync(
+                    m => m.TopicID == originalMessage.TopicID && (m.Flags & 8) != 8 && (m.Flags & 16) == 16)).ToType<int>();
+
+                await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
+                    () => new Topic { NumPosts = visiblePosts },
+                    t => t.ID == originalMessage.TopicID);
+            }
 
             if (priority.HasValue)
             {
