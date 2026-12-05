@@ -419,8 +419,11 @@ public class UsersAvatarModel : AdminPage
 
         var filePath = Path.Combine(uploadFolderPath, newFileName);
 
-        // Validate that the requested file stays inside the base directory
-        if (!filePath.StartsWith(Path.GetFullPath(filePath), StringComparison.OrdinalIgnoreCase))
+        // Validate that the requested file stays inside the base directory (both full paths: the folder of a board
+        // has a "/", the file was compared with its own full path and the upload failed on Windows)
+        var folderFullPath = Path.GetFullPath(uploadFolderPath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+
+        if (!Path.GetFullPath(filePath).StartsWith(folderFullPath, StringComparison.OrdinalIgnoreCase))
         {
             throw new UnauthorizedAccessException("Access denied.");
         }
