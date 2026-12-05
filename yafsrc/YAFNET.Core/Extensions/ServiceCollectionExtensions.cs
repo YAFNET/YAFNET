@@ -193,6 +193,9 @@ public static class ServiceCollectionExtensionsExtensions
 
             services.AddControllers();
 
+            // the dates of the date fields of the browser are gregorian (the persian culture read them as persian dates)
+            services.Configure<MvcOptions>(options => options.ModelBinderProviders.Insert(0, new HtmlDateTimeModelBinderProvider()));
+
             // the hub methods of a long polling connection get the http context of the connection
             services.AddSignalR(options => options.AddFilter<HubHttpContextFilter>());
 
