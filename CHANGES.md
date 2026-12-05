@@ -71,6 +71,7 @@ YetAnotherForum.NET Changelog
 * Search index: a post that was saved while another writer had the index open (another request or the task that updates the index) logged the error "The process cannot access the file ...write.lock because it is being used by another process"; the index writer no longer deletes the lock file of the other writer, it waits up to 10 seconds for it
 * Edit Profile and Admin > Edit User > Profile: "Get Location from IP Address" showed an error page; without an answer of the IP locator (no address, no API key) the page failed, with an answer the form was shown without its lists and custom fields; the form is now shown again with the entered values and the found country and city, or with the message that no location was found (new EDIT_PROFILE text LOCATION_NOT_FOUND in all languages); the button on the admin page no longer requires the required fields of the form
 * Install wizard: the admin was created with an unconfirmed e-mail address; a sign-in that requires a confirmed account (e.g. the sign-in of a host application with ASP.NET Identity) refused the only admin; the address entered in the wizard is now confirmed
+* Admin > Edit User > Signature: a signature with a spam word that the admin saved for a member with few posts logged, with the bot handling "delete", that the member was deleted and the name, e-mail and IP address banned, but nothing was deleted (correctly, the admin wrote the text); the event log now only says that the admin included a spam word
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

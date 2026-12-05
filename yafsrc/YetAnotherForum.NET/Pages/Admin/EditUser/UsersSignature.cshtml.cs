@@ -138,35 +138,17 @@ public class UsersSignatureModel : AdminPage
 
             if (this.Signature.Length <= this.AllowedNumberOfCharacters)
             {
-                if (user.Item1.NumPosts <
+                // the admin saved the signature: the member is only logged (also when the bot handling deletes bots,
+                // the log claimed that the member was deleted and banned)
+                if (this.PageBoardContext.BoardSettings.BotHandlingOnRegister is 1 or 2 && user.Item1.NumPosts <
                     this.PageBoardContext.BoardSettings.IgnoreSpamWordCheckPostCount && this.Get<ISpamWordCheck>().CheckForSpamWord(this.Signature, out var result))
                 {
-                    // Check for spam
-                    switch (this.PageBoardContext.BoardSettings.BotHandlingOnRegister)
-                    {
-                        // Log and Send Message to Admins
-                        case 1:
-                            this.Get<ILogger<EditSignatureModel>>().SpamBotDetected(
-                                this.Input.UserId,
-                                $"""
-                                 Internal Spam Word Check detected a SPAM BOT: (user name : '{user.Item1.Name}', user id : '{this.Input.UserId}') 
-                                 after the user included a spam word in his/her signature: {result}
-                                 """);
-                            break;
-                        case 2:
-                        {
-                            this.Get<ILogger<EditSignatureModel>>().SpamBotDetected(
-                                this.Input.UserId,
-                                $"""
-                                 Internal Spam Word Check detected a SPAM BOT: (
-                                                                                        user name : '{user.Item1.Name}',
-                                                                                        user id : '{this.Input.UserId}')
-                                                                                  after the user included a spam word in his/her signature: {result}, user was deleted and the name, email and IP Address are banned.
-                                 """);
-
-                            break;
-                        }
-                    }
+                    this.Get<ILogger<EditSignatureModel>>().SpamBotDetected(
+                        this.Input.UserId,
+                        $"""
+                         Internal Spam Word Check detected a SPAM BOT: (user name : '{user.Item1.Name}', user id : '{this.Input.UserId}')
+                         after the admin included a spam word in the signature: {result}
+                         """);
                 }
 
                 await this.GetRepository<User>().SaveSignatureAsync(
