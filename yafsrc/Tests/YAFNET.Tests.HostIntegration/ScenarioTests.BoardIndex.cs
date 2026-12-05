@@ -45,7 +45,8 @@ public partial class ScenarioTests
                  {
                      ("Locked image forum", new Dictionary<string, string> { ["Input.ImageURL"] = "forum.png", ["Input.Locked"] = "true" }),
                      ("Image forum", new Dictionary<string, string> { ["Input.ImageURL"] = "/images/forum.png", ["Input.Styles"] = "color: green" }),
-                     ("Link forum", new Dictionary<string, string> { ["Input.RemoteURL"] = "https://example.com/elsewhere" })
+                     ("Link forum", new Dictionary<string, string> { ["Input.RemoteURL"] = "https://example.com/elsewhere" }),
+                     ("Locked icon forum", new Dictionary<string, string> { ["Input.Locked"] = "true" })
                  })
         {
             values["Input.Name"] = name;
@@ -58,6 +59,17 @@ public partial class ScenarioTests
             this.Scalar($"select count(*) from yaf_Forum where Name = '{name}'").Should().Be(1, Shorten(createdBody));
         }
 
+        // a new post in the image forum
+        var imageForum = this.Scalar("select ForumID from yaf_Forum where Name = 'Image forum'");
+
+        var (posted, postedBody) = await HtmlForms.SubmitAsync(
+            admin,
+            $"/PostTopic/{imageForum}",
+            "PostReply",
+            new Dictionary<string, string> { ["Input.TopicSubject"] = "New in the image forum", ["Input.Editor"] = "Something new" });
+
+        OkPage(posted, postedBody);
+
         using var member = await this.SignInAsync("IndexReader");
 
         var (response, body) = await HtmlForms.GetAsync(member, "/");
@@ -65,7 +77,10 @@ public partial class ScenarioTests
         OkPage(response, body);
 
         body.Should().Contain("forum_customimage_locked", "the locked forum shows its image as locked");
-        body.Should().MatchRegex("forum_customimage_(no)?newposts", "the other forum shows its image");
+        body.Should().Contain("forum_customimage_newposts", "the image forum shows its new post");
+        body.Should().MatchRegex(
+            @"fa-lock fa-stack-1x text-warning""></i></span></a>\s*<a [^>]*href=""/forum/\d+/locked-icon-forum""",
+            "the locked forum without image shows the locked icon");
         body.Should().Contain("https://example.com/elsewhere").And.Contain("fa-external-link-alt", "the link forum opens the other website");
 
         // the parts the script of the page loads
