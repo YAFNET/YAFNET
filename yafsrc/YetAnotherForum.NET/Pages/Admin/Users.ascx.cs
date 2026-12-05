@@ -440,7 +440,7 @@ public partial class Users : AdminPage
 
         this.Get<HttpResponseBase>().AppendHeader(
             "Content-Disposition",
-            $"attachment; filename=YafUsersExport-{HttpUtility.UrlEncode(DateTime.Now.ToString("yyyy'-'MM'-'dd'-'HHmm"))}.xml");
+            $"attachment; filename=YafUsersExport-{HttpUtility.UrlEncode(DateTime.Now.ToString("yyyy'-'MM'-'dd'-'HHmm", CultureInfo.InvariantCulture))}.xml");
 
         var xmlSerializer = new XmlSerializer(typeof(List<User>));
         xmlSerializer.Serialize(this.Get<HttpResponseBase>().OutputStream, usersList);

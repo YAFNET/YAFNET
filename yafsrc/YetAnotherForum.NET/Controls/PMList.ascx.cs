@@ -447,7 +447,7 @@ public partial class PMList : BaseUserControl
         this.Get<HttpResponseBase>().ContentType = "text/xml";
         this.Get<HttpResponseBase>().AppendHeader(
             "content-disposition",
-            $"attachment; filename=PrivateMessages-{this.PageBoardContext.PageUser.DisplayOrUserName()}-{HttpUtility.UrlEncode(DateTime.Now.ToString("yyyy'-'MM'-'dd'-'HHmm"))}.xml");
+            $"attachment; filename=PrivateMessages-{this.PageBoardContext.PageUser.DisplayOrUserName()}-{HttpUtility.UrlEncode(DateTime.Now.ToString("yyyy'-'MM'-'dd'-'HHmm", CultureInfo.InvariantCulture))}.xml");
 
         var element = new XElement(
             "PrivateMessages",
