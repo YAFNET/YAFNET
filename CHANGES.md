@@ -107,6 +107,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Signatures: every BB code is checked against the BB codes the roles and the rank allow: the items [*] of an allowed list and text in brackets (e.g. [1]) were refused as forbidden BB codes, a list with spaces (e.g. "URL, IMG") did not match; without allowed BB codes the message says that the signature can't contain BB codes; the undocumented entry ALL no longer allows every BB code
 * [FIXED] Profile, admin > event log, spam log: for a user with the persian language (without the persian calendar) the date fields were read as persian dates: the birthday 1990-05-17 was saved as 2611-08-09, the dates of the log filters found nothing; the date of the date field is read as yyyy-MM-dd
 * [FIXED] Search results: with a user language that writes dates day first (e.g. German) or with another calendar (Persian) the search results showed the raw stored date or a wrong date; the stored (invariant, utc) time is read as such
+* [FIXED] Friends: a removed friend still listed the member as a friend (the friendship is stored for both members, only one side was removed): the friendship ends for both
 
 # YetAnotherForum.NET v3.2.18
 * [FIXED] Search index update task: the nightly update indexed every post of each forum with new posts again (and loaded them all into memory at once), which caused a high cpu load for a long time on bigger boards; only the posts posted or edited since the last update are indexed now

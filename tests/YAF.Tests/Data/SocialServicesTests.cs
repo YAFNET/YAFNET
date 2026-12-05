@@ -321,7 +321,7 @@ public class SocialServicesTests
     }
 
     [Test]
-    [Description("Removing a friend deletes the friendship from the current user's side")]
+    [Description("Removing a friend ends the friendship for both members")]
     public void Friends_Remove_Test()
     {
         var friends = this.board.Resolve<IFriends>();
@@ -335,9 +335,10 @@ public class SocialServicesTests
         this.FriendsOf(this.alice).Should().BeEmpty();
         friends.IsBuddy(this.alice, true).Should().BeTrue("you are always your own buddy");
 
-        // the friend list of the page (the approved request of bob is no friend of alice)
+        // the friend lists of the page: bob doesn't list alice anymore either
         this.Repository<Buddy>().ListAll(this.alice).Where(b => b.Approved).Select(b => b.UserID).Should().NotContain(this.bob);
-        this.Repository<Buddy>().ListAll(this.bob).Where(b => b.Approved).Select(b => b.UserID).Should().Equal(this.alice);
+        this.Repository<Buddy>().ListAll(this.bob).Where(b => b.Approved).Select(b => b.UserID).Should().NotContain(this.alice);
+        this.FriendsOf(this.bob).Should().BeEmpty();
     }
 
     [Test]

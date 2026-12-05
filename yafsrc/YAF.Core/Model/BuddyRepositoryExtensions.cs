@@ -174,7 +174,8 @@ public static class BuddyRepositoryExtensions
     }
 
     /// <summary>
-    /// Removes the "ToUserID" from "FromUserID"'s buddy list.
+    /// Removes the "ToUserID" from "FromUserID"'s buddy list, and "FromUserID" from the list of "ToUserID" (a
+    /// friendship is stored for both members).
     /// </summary>
     /// <param name="repository">
     /// The repository.
@@ -192,7 +193,10 @@ public static class BuddyRepositoryExtensions
     {
         
 
-        repository.Delete(x => x.FromUserID == fromUserId && x.ToUserID == toUserId);
+        // the other member listed the removed friend still as a friend
+        repository.Delete(
+            x => x.FromUserID == fromUserId && x.ToUserID == toUserId
+                 || x.FromUserID == toUserId && x.ToUserID == fromUserId);
 
         repository.FireDeleted();
     }
