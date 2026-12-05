@@ -94,6 +94,18 @@ public partial class ScenarioTests
 
         this.Value($"select ThemeFile from yaf_User where UserID = {userId}").Should().Be(theme, Shorten(body));
         this.Value($"select Culture from yaf_User where UserID = {userId}").Should().Be(language, Shorten(body));
+
+        // a theme and a culture that are not in the lists (sent by the client): the defaults of the board
+        (response, body) = await HtmlForms.SubmitAsync(
+            member,
+            "/Profile/EditSettings",
+            values: new Dictionary<string, string> { ["Theme"] = "../../evil", ["Language"] = "xx-XX" });
+
+        OkPage(response, body);
+
+        this.Value($"select ThemeFile from yaf_User where UserID = {userId}").Should().BeOfType<DBNull>(Shorten(body));
+        this.Value($"select Culture from yaf_User where UserID = {userId}").Should().BeOfType<DBNull>(Shorten(body));
+        this.Value($"select LanguageFile from yaf_User where UserID = {userId}").Should().BeOfType<DBNull>(Shorten(body));
     }
 
     [Test]
