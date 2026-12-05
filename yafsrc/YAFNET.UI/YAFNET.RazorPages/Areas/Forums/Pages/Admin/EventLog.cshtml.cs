@@ -344,55 +344,11 @@ public class EventLogModel : AdminPage
         var sinceDate = DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays);
         var toDate = DateTime.UtcNow;
 
-        var ci = this.Get<ILocalization>().Culture;
+        var persian = this.PageBoardContext.BoardSettings.UseFarsiCalender
+                      && this.Get<ILocalization>().Culture.IsFarsiCulture();
 
-        if (this.Input.SinceDate.IsSet())
-        {
-            if (this.PageBoardContext.BoardSettings.UseFarsiCalender && ci.IsFarsiCulture())
-            {
-                // a value that is no date keeps the default
-                try
-                {
-                    sinceDate = PersianDateConverter.ToGregorianDateTime(
-                        new PersianDate(this.Input.SinceDate.PersianNumberToEnglish()));
-                }
-                catch (Exception)
-                {
-                    // the default
-                }
-            }
-            else
-            {
-                if (DateTime.TryParse(this.Input.SinceDate, ci, DateTimeStyles.None, out var parsedSinceDate))
-                {
-                    sinceDate = parsedSinceDate;
-                }
-            }
-        }
-
-        if (this.Input.ToDate.IsSet())
-        {
-            if (this.PageBoardContext.BoardSettings.UseFarsiCalender && ci.IsFarsiCulture())
-            {
-                // a value that is no date keeps the default
-                try
-                {
-                    toDate = PersianDateConverter.ToGregorianDateTime(
-                        new PersianDate(this.Input.ToDate.PersianNumberToEnglish()));
-                }
-                catch (Exception)
-                {
-                    // the default
-                }
-            }
-            else
-            {
-                if (DateTime.TryParse(this.Input.ToDate, ci, DateTimeStyles.None, out var parsedToDate))
-                {
-                    toDate = parsedToDate;
-                }
-            }
-        }
+        sinceDate = EventLogModel.ParseFilterDate(this.Input.SinceDate, sinceDate, persian, this.Get<ILocalization>().Culture);
+        toDate = EventLogModel.ParseFilterDate(this.Input.ToDate, toDate, persian, this.Get<ILocalization>().Culture);
 
         var (defaultSinceDate, defaultToDate) = this.GetDefaultDates();
 
@@ -424,20 +380,48 @@ public class EventLogModel : AdminPage
     /// <returns>The since date and the to date as they are shown in the fields.</returns>
     private (string SinceDate, string ToDate) GetDefaultDates()
     {
-        var ci = this.Get<ILocalization>().Culture;
+        // the date fields of the browser show and send yyyy-MM-dd (a persian date was shown as an empty field)
+        return (
+            DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays)
+                .ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            DateTime.UtcNow.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+    }
 
-        if (this.PageBoardContext.BoardSettings.UseFarsiCalender && ci.IsFarsiCulture())
+    /// <summary>
+    /// Reads a date of the filter: the date fields send yyyy-MM-dd, with the persian calendar a persian date
+    /// (e.g. 1404/09/14) is read too.
+    /// </summary>
+    /// <param name="value">The value of the field.</param>
+    /// <param name="defaultDate">The date if the field is empty or no date.</param>
+    /// <param name="persian">Whether the persian calendar is used.</param>
+    /// <param name="culture">The culture of the user.</param>
+    /// <returns>The date.</returns>
+    public static DateTime ParseFilterDate(string value, DateTime defaultDate, bool persian, CultureInfo culture)
+    {
+        if (value.IsNotSet())
         {
-            // the smallest persian date (1/01/02) was read as 1401/01/02 (2022)
-            return (
-                PersianDateConverter
-                    .ToPersianDate(DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays))
-                    .ToString("d"),
-                PersianDateConverter.ToPersianDate(PersianDate.Now).ToString("d"));
+            return defaultDate;
         }
 
-        return (
-            DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays).ToString("yyyy-MM-dd"),
-            DateTime.UtcNow.Date.ToString("yyyy-MM-dd"));
+        // the date of the field (with the persian calendar 2026-11-01 was read as a persian date, the year 2647)
+        if (DateTime.TryParseExact(value.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
+        {
+            return date;
+        }
+
+        if (!persian)
+        {
+            return DateTime.TryParse(value, culture, DateTimeStyles.None, out date) ? date : defaultDate;
+        }
+
+        // a value that is no date keeps the default
+        try
+        {
+            return PersianDateConverter.ToGregorianDateTime(new PersianDate(value.PersianNumberToEnglish()));
+        }
+        catch (Exception)
+        {
+            return defaultDate;
+        }
     }
 }
