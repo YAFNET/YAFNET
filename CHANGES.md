@@ -68,6 +68,7 @@ YetAnotherForum.NET Changelog
 * Admin > Attachments, My Attachments (profile), Admin > Edit User > Attachments and the attachment list of the editor: the lists read the files of all attachments of the page from the database (attachments stored in the database), now they read the attachments without the file data
 * Admin > Attachments, My Attachments (profile) and Admin > Edit User > Attachments: opening the pages counted a download of every image shown in the list (the previews used the counted link), the previews no longer count; the previews of My Attachments and Edit User > Attachments load only when they are scrolled into view (like the admin list)
 * Edit of the first post of a topic that the spam check flags as unapproved: the topic stayed in the topic lists and in the "next/previous topic" links, opening it showed the invalid page and logged "No posts were found for topic"; the topic is now hidden until a moderator approves the post, like a new topic that waits for the approval
+* Search index: a post that was saved while another writer had the index open (another request or the task that updates the index) logged the error "The process cannot access the file ...write.lock because it is being used by another process"; the index writer no longer deletes the lock file of the other writer, it waits up to 10 seconds for it
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

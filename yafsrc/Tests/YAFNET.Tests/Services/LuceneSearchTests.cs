@@ -151,6 +151,38 @@ public class LuceneSearchTests
     }
 
     [Test]
+    [Description("A post is indexed while another writer (another request or the index task) holds the index for a moment")]
+    public async Task Add_Waits_For_Another_Writer_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the first fox");
+
+        var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "Search_Data"));
+        var analyzer = new StandardAnalyzer(LuceneVersion.LUCENE_48);
+        var other = new IndexWriter(directory, new IndexWriterConfig(LuceneVersion.LUCENE_48, analyzer));
+
+        // the other writer is closed a moment later
+        var release = Task.Run(
+            async () =>
+            {
+                await Task.Delay(1000);
+                other.Dispose();
+                analyzer.Dispose();
+                directory.Dispose();
+            });
+
+        this.Index(2, 10, this.forumA, "Topic", "the second fox");
+
+        await release;
+
+        var (_, total) = await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10);
+
+        total.Should().Be(2, "the second post is indexed after the other writer is closed");
+
+        this.searchLogger.ReceivedCalls().SelectMany(call => call.GetArguments()).OfType<YAF.Types.Models.EventLog>()
+            .Should().BeEmpty("the lock of the other writer is no error");
+    }
+
+    [Test]
     [Description("The highlighting of a match survives the BB code formatting of the message")]
     public async Task Highlight_In_Formatted_Message_Test()
     {

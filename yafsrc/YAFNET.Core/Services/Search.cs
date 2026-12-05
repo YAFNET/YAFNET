@@ -63,11 +63,6 @@ using YAF.Types.Objects;
 public class Search : ISearch, IHaveServiceLocator, IDisposable
 {
     /// <summary>
-    /// The write lock file.
-    /// </summary>
-    private const string WriteLockFile = "write.lock";
-
-    /// <summary>
     /// the Search Version
     /// </summary>
     private const LuceneVersion MatchVersion = LuceneVersion.LUCENE_48;
@@ -92,6 +87,11 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// The standardAnalyzer.
     /// </summary>
     private readonly StandardAnalyzer standardAnalyzer;
+
+    /// <summary>
+    /// How long a writer waits for the lock of the index that another writer holds.
+    /// </summary>
+    private const long WriteLockTimeoutMilliseconds = 10000;
 
     /// <summary>
     /// The indexWriter.
@@ -136,26 +136,14 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
             // without write access Lucene only reports a "Lock obtain timed out" error
             this.EnsureSearchIndexFolderIsWritable();
 
-            var lockFile = Path.Combine(this.searchIndexFolder, WriteLockFile);
-
-            if (File.Exists(lockFile))
-            {
-                try
-                {
-                    File.Delete(lockFile);
-                }
-                catch (Exception ex)
-                {
-                    this.Get<ILogger<Search>>().Log(null, this, ex);
-                }
-            }
+            // the lock file is not deleted: it is the lock of a writer that is still open (another request or the
+            // task that updates the index), the native lock of a writer that was not closed ends with its process
 
             IndexWriter writer;
 
             try
             {
-                var indexConfig = new IndexWriterConfig(MatchVersion, this.standardAnalyzer);
-                writer = new IndexWriter(FSDirectory.Open(this.searchIndexFolder), indexConfig);
+                writer = new IndexWriter(FSDirectory.Open(this.searchIndexFolder), this.CreateWriterConfig());
             }
             catch (LockObtainFailedException)
             {
@@ -163,8 +151,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
                 var directory = FSDirectory.Open(directoryInfo, new SimpleFSLockFactory(directoryInfo));
                 IndexWriter.Unlock(directory);
 
-                var indexConfig = new IndexWriterConfig(MatchVersion, this.standardAnalyzer);
-                writer = new IndexWriter(FSDirectory.Open(this.searchIndexFolder), indexConfig);
+                writer = new IndexWriter(FSDirectory.Open(this.searchIndexFolder), this.CreateWriterConfig());
             }
 
             Thread.MemoryBarrier();
@@ -172,6 +159,16 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
             return this.indexWriter;
         }
+    }
+
+    /// <summary>
+    /// The configuration of a writer: every request and the background task that updates the index open their own
+    /// writer for a moment, so a writer waits for the lock of another one instead of failing at once.
+    /// </summary>
+    /// <returns>The configuration.</returns>
+    private IndexWriterConfig CreateWriterConfig()
+    {
+        return new IndexWriterConfig(MatchVersion, this.standardAnalyzer) { WriteLockTimeout = WriteLockTimeoutMilliseconds };
     }
 
     /// <summary>
