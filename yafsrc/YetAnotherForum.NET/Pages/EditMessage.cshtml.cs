@@ -175,27 +175,10 @@ public class EditMessageModel : ForumPage
     {
         this.Input = new EditMessageInputModel();
 
-        if (this.PageBoardContext.PageMessage is null)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
+        // the post and the edit rights (also of a closed topic) are checked by OnPageHandlerExecuting
         if (!this.PageBoardContext.ForumPostAccess && !this.PageBoardContext.ForumReplyAccess)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        if (!this.CanEditPostCheck())
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        // Ederon : 9/9/2007 - moderators can reply in locked topics
-        if (this.PageBoardContext.PageTopic.TopicFlags.IsLocked && !this.PageBoardContext.ForumModeratorAccess)
-        {
-            return this.Get<ILinkBuilder>().Redirect(
-                ForumPages.Posts,
-                new {t = this.PageBoardContext.PageTopicID, name = this.PageBoardContext.PageTopic.TopicName});
         }
 
         this.Input.Priority = 0;
