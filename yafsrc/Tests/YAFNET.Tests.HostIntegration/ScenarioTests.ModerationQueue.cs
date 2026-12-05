@@ -83,12 +83,37 @@ public partial class ScenarioTests
         this.Scalar($"{Approved}{second}").Should().Be(16);
         this.Scalar($"{Approved}{third}").Should().Be(0);
 
+        // nothing selected
+        foreach (var handler in new[] { "ApproveSelected", "DeleteSelected" })
+        {
+            (response, body) = await SubmitSelectedAsync(admin, page, handler);
+
+            OkPage(response, body);
+            body.Should().Contain("You need to select at least one post.", handler);
+        }
+
         // an approved post is not deleted by the bulk delete (only posts of the queue)
         (response, _) = await SubmitSelectedAsync(admin, page, "DeleteSelected", third, first);
 
         OkPage(response, body);
         this.Scalar($"select count(*) from yaf_Message where MessageID = {third} and (Flags & 8) = 0").Should().Be(0);
         this.Scalar($"select count(*) from yaf_Message where MessageID = {first} and (Flags & 8) = 0").Should().Be(1);
+
+        // an unknown post, an approved post again (not counted twice)
+        var numPosts = this.Scalar("select NumPosts from yaf_User where Name = 'Queued1'");
+
+        foreach (var (handler, expected) in new[] { ("Approve?messageId=999999", "Info"), ("Delete?messageId=999999", "Info"), ($"Approve?messageId={first}", "UnapprovedPosts") })
+        {
+            var form = await AntiforgeryAsync(admin, page);
+
+            using var content = new FormUrlEncodedContent(form);
+            using var single = await admin.PostAsync($"{page}/{handler}", content);
+
+            single.StatusCode.Should().Be(HttpStatusCode.Found, handler);
+            single.Headers.Location!.OriginalString.Should().Contain(expected, handler);
+        }
+
+        this.Scalar("select NumPosts from yaf_User where Name = 'Queued1'").Should().Be(numPosts, "the approved post is not counted again");
     }
 
     /// <summary>
