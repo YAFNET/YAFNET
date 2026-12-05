@@ -74,6 +74,8 @@ public class NotifyFriendsBanControllerTests
 
     private int message;
 
+    private readonly IAchievementService achievementService = Substitute.For<IAchievementService>();
+
     [SetUp]
     public void SetUp()
     {
@@ -87,6 +89,7 @@ public class NotifyFriendsBanControllerTests
                 b.RegisterInstance(Substitute.For<ISessionService>()).As<ISessionService>();
                 b.RegisterType<ServiceLocatorEventRaiser>().As<IRaiseEvent>();
                 b.RegisterType<ClearCacheOnEvents>().AsImplementedInterfaces();
+                b.RegisterInstance(this.achievementService).As<IAchievementService>();
             },
             useDatabase: true);
 
@@ -371,6 +374,39 @@ public class NotifyFriendsBanControllerTests
             .GetNotifications(new PagedResults { PageNumber = 0, PageSize = 10 });
 
         return (GridDataSet)((OkObjectResult)result.Result).Value;
+    }
+
+    [Test]
+    [Description("An unlocked achievement is listed with its (encoded) name and links to the own achievements, a deleted one is left out")]
+    public async Task Notifications_Unlocked_Achievement_Test()
+    {
+        var gold = new Achievement { ID = 5, BoardID = 1, Icon = "medal" };
+
+        this.achievementService.GetBoardAchievements(Arg.Any<int>()).Returns([gold]);
+        this.achievementService.GetName(gold).Returns("<b>Gold</b>");
+        this.board.Localization.Add("NOTIFICATION", "UNLOCKED_ACHIEVEMENT_MSG", "You unlocked the achievement {0}");
+
+        using (var connection = this.db.Open())
+        {
+            foreach (var id in new[] { 5, 6 })
+            {
+                connection.Insert(
+                    new Activity
+                    {
+                        UserID = this.alice,
+                        AchievementID = id,
+                        Flags = (int)ActivityFlags.Flags.UnlockedAchievement,
+                        Notification = true,
+                        Created = DateTime.UtcNow
+                    });
+            }
+        }
+
+        var html = (await this.GetNotificationsAsync()).AttachmentList.Should().ContainSingle("the deleted achievement is left out").Subject.FileName;
+
+        html.Should().Contain("<i class=\"fas fa-medal me-1\"></i>&lt;b&gt;Gold&lt;/b&gt;");
+        html.Should().Contain("fa-trophy");
+        html.Should().StartWith("<a href=").And.Contain("You unlocked the achievement <span class=\"fw-semibold\">");
     }
 
     private void AddActivity(int fromUserId, ActivityFlags.Flags flags, bool notification = true, int? topicId = null)
