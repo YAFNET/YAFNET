@@ -61,13 +61,25 @@ public partial class MediaBBCodeModule : BBCodeControl
             return;
         }
 
+        string html;
+
+        try
+        {
+            html = result.Render();
+        }
+        catch (InvalidOperationException)
+        {
+            // the provider sent a response without a known type and without html (the topic page failed)
+            return;
+        }
+
         stringBuilder.Append($"""
                               <div data-oembed-url="{url}" class="ratio ratio-16x9">
                               """);
         // the embedded frames (e.g. twitch) have no title, screen readers need it to announce the frame
         var title = System.Net.WebUtility.HtmlEncode(result.Title ?? result.ProviderName ?? url);
 
-        stringBuilder.Append(IframeWithoutTitle().Replace(result.Render(), $"<iframe title=\"{title}\""));
+        stringBuilder.Append(IframeWithoutTitle().Replace(html, $"<iframe title=\"{title}\""));
 
         stringBuilder.Append("</div>");
     }

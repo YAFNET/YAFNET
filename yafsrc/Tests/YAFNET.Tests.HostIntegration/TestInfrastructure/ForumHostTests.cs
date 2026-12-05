@@ -42,6 +42,11 @@ public abstract class ForumHostTests
     protected RecordingMailService Mails { get; } = new();
 
     /// <summary>
+    /// Gets the oEmbed service of the forum (the media of the [media] BB code).
+    /// </summary>
+    protected FakeOEmbed OEmbed { get; } = new();
+
+    /// <summary>
     /// Gets the running application with the installed forum.
     /// </summary>
     protected HostApplication Host { get; private set; }
@@ -51,7 +56,11 @@ public abstract class ForumHostTests
     {
         this.Host = await HostApplication.StartAsync(
             HostIdentityMode.Forum,
-            configureContainer: builder => builder.RegisterInstance(this.Mails).As<IMailService>());
+            configureContainer: builder =>
+                {
+                    builder.RegisterInstance(this.Mails).As<IMailService>();
+                    builder.RegisterInstance(this.OEmbed).As<OEmbed.Core.Interfaces.IOEmbed>();
+                });
 
         using var browser = this.Host.CreateBrowser();
 
