@@ -76,7 +76,8 @@ public static class RssFeedLinkHtmlHelper
 
         link.MergeAttribute(HtmlAttribute.Rel, "alternate");
         link.MergeAttribute(HtmlAttribute.Type, "application/atom+xml");
-        link.MergeAttribute(HtmlAttribute.Title, $"{context.Get<ILocalization>().GetText("ATOMFEED")} &#183; {context.BoardSettings.Name}");
+        // the attribute is encoded: the character itself (an entity was encoded again and shown as text)
+        link.MergeAttribute(HtmlAttribute.Title, $"{context.Get<ILocalization>().GetText("ATOMFEED")} \u00B7 {context.BoardSettings.Name}");
 
         if (renderAsButton)
         {

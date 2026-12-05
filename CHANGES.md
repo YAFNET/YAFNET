@@ -86,6 +86,7 @@ YetAnotherForum.NET Changelog
 * Admin > backup: a backup that an admin made with a browser in the persian language got the persian year in its name, it counted as the oldest backup and was deleted at once when the number of kept backups was reached (the page showed that the backup failed)
 * Post topic, edit message: the dates of an all-day event were saved in the wrong century when the browser used the persian language (2026-12-20 as the year 2648): the dates of the date fields are read as gregorian dates
 * Edit avatar (profile and admin): with a folder per board (MultiBoardFolders) the upload of an avatar failed on Windows (Access denied): the path of the file is checked against the full path of the uploads folder
+* Atom feed link: the title of the feed in the head of the pages (feed readers, browsers) showed "Atom Feed &#183; <board name>" (the entity was encoded again): the character is used
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
