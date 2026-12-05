@@ -84,6 +84,21 @@ public partial class ScenarioTests
             (await resend.Content.ReadAsStringAsync()).Should().Contain("Verification Mail was sent again to you.");
 
             this.Mails.Sent.Skip(sent).Should().Contain(m => m.To.Mailboxes.Any(a => a.Address == "resender@example.com"), "the mail is sent again");
+
+            // the verification is gone (e.g. the admin approved the account meanwhile): nothing is sent
+            body = await this.LoginBodyAsync(browser, "Resender", HostApplication.Password);
+
+            this.Scalar("delete from yaf_CheckEmail where Email = 'resender@example.com'; select 1");
+
+            sent = this.Mails.Sent.Count;
+
+            using var gone = await browser.PostAsync(
+                $"{Page}?handler=ResendConfirm",
+                new FormUrlEncodedContent(new Dictionary<string, string> { ["__RequestVerificationToken"] = Token(body) }));
+
+            gone.StatusCode.Should().Be(HttpStatusCode.OK);
+            (await gone.Content.ReadAsStringAsync()).Should().NotContain("Verification Mail was sent again");
+            this.Mails.Sent.Count.Should().Be(sent);
         }
 
         using var guest = this.Host.CreateBrowser();
