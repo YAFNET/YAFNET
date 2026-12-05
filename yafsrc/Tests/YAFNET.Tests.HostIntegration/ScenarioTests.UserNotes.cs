@@ -77,7 +77,10 @@ public partial class ScenarioTests
             content.Add(new StringContent(token), "__RequestVerificationToken");
             content.Add(new StringContent("Not allowed"), "NewNote");
 
-            using var refused = await other.PostAsync($"{page}/AddNote", content);
+            // the address of the form (the page is also shown as /UserProfile, the handlers are only at /user)
+            using var refused = await other.PostAsync($"/user/{userId}/Noted/AddNote", content);
+
+            refused.Headers.Location!.OriginalString.Should().StartWith("/Info", "a member is denied");
         }
 
         this.Scalar("select count(*) from yaf_UserNote where Note = 'Not allowed'").Should().Be(0);
