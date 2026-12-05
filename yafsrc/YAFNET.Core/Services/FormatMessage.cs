@@ -36,7 +36,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// YAF FormatMessage provides functions related to formatting the post messages.
 /// </summary>
-public class FormatMessage : IFormatMessage, IHaveServiceLocator
+public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Services.FormatMessage"/> class.
@@ -79,43 +79,45 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// The delimiter.
     /// </param>
     /// <returns>
-    /// Returns a string containing a forbidden BBCode or a null string
+    /// The forbidden BB codes in lower case, comma separated (list items count as LIST), or an empty string
     /// </returns>
     public string BBCodeForbiddenDetector(
         string stringToClear,
         string stringToMatch,
         char delimiter)
     {
-        var codes = stringToMatch.Split(delimiter);
+        // the allowed BB codes as the admin typed them (e.g. "URL, IMG")
+        var allowed = (stringToMatch ?? string.Empty)
+            .Split(delimiter, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         var forbiddenTagList = new List<string>();
 
-        MatchAndPerformAction(
-            @"\[.*?\]",
-            stringToClear,
-            (tag, _, _) =>
-                {
-                    var bbCode = tag.Replace("/", string.Empty).Replace("]", string.Empty);
+        // only tags are BB codes: [name], [/name] and [name=value] (text in brackets like [1] or [see below] is none)
+        foreach (Match tag in BBCodeTagRegex().Matches(stringToClear ?? string.Empty))
+        {
+            var bbCode = tag.Groups["name"].Value.ToLowerInvariant();
 
-                    // If tag contains attributes kill them for checking
-                    if (bbCode.Contains('='))
-                    {
-                        bbCode = bbCode[..bbCode.IndexOf('=')];
-                    }
+            // the items of a list belong to the list
+            if (bbCode is "*" or "li")
+            {
+                bbCode = "list";
+            }
 
-                    if (codes.Exists(allowedTag => bbCode.ToLower().Equals(allowedTag.ToLower())))
-                    {
-                        return;
-                    }
-
-                    if (!forbiddenTagList.Contains(bbCode))
-                    {
-                        forbiddenTagList.Add(bbCode);
-                    }
-                });
+            if (!allowed.Contains(bbCode) && !forbiddenTagList.Contains(bbCode))
+            {
+                forbiddenTagList.Add(bbCode);
+            }
+        }
 
         return forbiddenTagList.ToDelimitedString(",");
     }
+
+    /// <summary>
+    /// A BB code tag: an opening tag with or without a value, or a closing tag.
+    /// </summary>
+    [GeneratedRegex(@"\[/?(?<name>\*|[a-z][a-z0-9_-]*)(?:=[^\]\r\n]*)?\]", RegexOptions.IgnoreCase, 1000)]
+    private static partial Regex BBCodeTagRegex();
 
     /// <summary>
     /// Format message with all bb codes as an asynchronous operation.

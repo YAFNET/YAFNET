@@ -223,21 +223,16 @@ public class EditSignatureModel : ProfilePage
         // find forbidden BBCodes in signature
         var detectedBbCode = this.Get<IFormatMessage>().BBCodeForbiddenDetector(body, this.AllowedBbcodes, ',');
 
-        if (this.AllowedBbcodes.IndexOf("ALL", StringComparison.Ordinal) < 0)
+        // every BB code of the signature has to be allowed (the list of the roles and the rank of the user)
+        if (detectedBbCode.IsSet())
         {
-            if (detectedBbCode.IsSet() && detectedBbCode != "ALL")
-            {
-                this.PageBoardContext.Notify(
-                    this.GetTextFormatted("SIGNATURE_BBCODE_WRONG", detectedBbCode),
-                    MessageTypes.warning);
-                return false;
-            }
+            this.PageBoardContext.Notify(
+                this.AllowedBbcodes.IsNotSet()
+                    ? this.GetText("BBCODE_FORBIDDEN")
+                    : this.GetTextFormatted("SIGNATURE_BBCODE_WRONG", detectedBbCode.ToUpperInvariant()),
+                MessageTypes.warning);
 
-            if (detectedBbCode.IsSet() && detectedBbCode == "ALL")
-            {
-                this.PageBoardContext.Notify(this.GetText("BBCODE_FORBIDDEN"), MessageTypes.warning);
-                return false;
-            }
+            return false;
         }
 
         // a new member can not add links to the signature

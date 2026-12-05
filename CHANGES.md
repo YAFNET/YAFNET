@@ -79,6 +79,7 @@ YetAnotherForum.NET Changelog
 * Albums: an image with a long file name could not be uploaded (an error was shown and logged, the name of the file in the uploads was longer than a file name can be); a long name is cut, the extension stays
 * Admin > Test Data: an unknown 'from' or 'to' user name of the private messages was not shown (the report of the created data replaced the warning); the warning is shown with the report
 * Passkeys: a sign-in or a new passkey whose options were no longer known (e.g. expired after a long wait at the prompt of the browser, or a second tab) failed with an error page; it fails like a wrong passkey now (message, event log)
+* Signatures: every BB code is checked against the BB codes the roles and the rank allow: the items [*] of an allowed list and text in brackets (e.g. [1]) were refused as forbidden BB codes, a list with spaces (e.g. "URL, IMG") did not match; without allowed BB codes the message says that the signature can't contain BB codes; the undocumented entry ALL no longer allows every BB code
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

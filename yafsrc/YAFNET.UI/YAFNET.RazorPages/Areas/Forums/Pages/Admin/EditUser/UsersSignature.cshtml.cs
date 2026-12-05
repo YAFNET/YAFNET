@@ -221,23 +221,16 @@ public class UsersSignatureModel : AdminPage
         // find forbidden BBCodes in signature
         var detectedBbCode = this.Get<IFormatMessage>().BBCodeForbiddenDetector(body, this.AllowedBbcodes ?? string.Empty, ',');
 
-        if ((this.AllowedBbcodes ?? string.Empty).IndexOf("ALL", StringComparison.Ordinal) < 0)
+        // every BB code of the signature has to be allowed (the list of the roles and the rank of the user)
+        if (detectedBbCode.IsSet())
         {
-            if (detectedBbCode.IsSet() && detectedBbCode != "ALL")
-            {
-                this.PageBoardContext.SessionNotify(
-                    this.GetTextFormatted("SIGNATURE_BBCODE_WRONG", detectedBbCode),
-                    MessageTypes.warning);
+            this.PageBoardContext.SessionNotify(
+                this.AllowedBbcodes.IsNotSet()
+                    ? this.GetText("BBCODE_FORBIDDEN")
+                    : this.GetTextFormatted("SIGNATURE_BBCODE_WRONG", detectedBbCode.ToUpperInvariant()),
+                MessageTypes.warning);
 
-                return false;
-            }
-
-            if (detectedBbCode.IsSet() && detectedBbCode == "ALL")
-            {
-                this.PageBoardContext.SessionNotify(this.GetText("BBCODE_FORBIDDEN"), MessageTypes.warning);
-
-                return false;
-            }
+            return false;
         }
 
         if (this.Signature.Length <= this.AllowedNumberOfCharacters)

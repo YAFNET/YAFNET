@@ -27,8 +27,8 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// Admin > Edit User > Signature keeps the limits of the user (its rank): a BB code the rank does not allow, any BB
-/// code when the rank allows none and a too long signature are not saved; an allowed signature is saved, an empty one
-/// removes the signature.
+/// code when the rank allows none and a too long signature are not saved; an allowed signature (also the items of an
+/// allowed list and text in brackets) is saved, an empty one removes the signature.
 /// </summary>
 public partial class ScenarioTests
 {
@@ -41,7 +41,7 @@ public partial class ScenarioTests
         this.Scalar(
             $"""
              insert into yaf_Rank (BoardID, Name, Flags, SortOrder, UsrSigChars, UsrSigBBCodes, UsrAlbums, UsrAlbumImages)
-             values (1, 'Signature rank', 0, 0, 20, 'B', 0, 0);
+             values (1, 'Signature rank', 0, 0, 40, 'B, LIST', 0, 0);
              update yaf_User set RankID = (select RankID from yaf_Rank where Name = 'Signature rank') where UserID = {userId};
              delete from yaf_UserGroup where UserID = {userId};
              select 1
@@ -71,14 +71,18 @@ public partial class ScenarioTests
             (await SaveAsync("[b]Bold[/b]")).Should().NotContain("Your signature");
             this.Value($"{Signature}{userId}").Should().Be("[b]Bold[/b]", "the bb code is allowed");
 
-            (await SaveAsync("[u]Underlined[/u]")).Should().Contain("Your signature contains forbidden u BBCode.");
-            (await SaveAsync("A signature that is far too long")).Should().Contain("It can have no more than 20 characters.");
-            this.Value($"{Signature}{userId}").Should().Be("[b]Bold[/b]", "the refused signatures are not saved");
+            // the items of an allowed list, text in brackets (no BB code)
+            (await SaveAsync("[list][*]One[/list] see [1]")).Should().NotContain("Your signature");
+            this.Value($"{Signature}{userId}").Should().Be("[list][*]One[/list] see [1]");
+
+            (await SaveAsync("[u]Underlined[/u]")).Should().Contain("Your signature contains forbidden U BBCode.");
+            (await SaveAsync("A signature that is far too long for the rank")).Should().Contain("It can have no more than 40 characters.");
+            this.Value($"{Signature}{userId}").Should().Be("[list][*]One[/list] see [1]", "the refused signatures are not saved");
 
             // no bb codes at all
             this.Scalar("update yaf_Rank set UsrSigBBCodes = null where Name = 'Signature rank'; select 1");
 
-            (await SaveAsync("[b]Bold[/b]")).Should().Contain("Your signature contains forbidden b BBCode.");
+            (await SaveAsync("[b]Bold[/b]")).Should().Contain("Your signature should not contain BBCodes.");
 
             // removed
             await SaveAsync(string.Empty);

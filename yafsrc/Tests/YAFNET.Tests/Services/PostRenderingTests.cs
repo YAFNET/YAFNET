@@ -341,9 +341,21 @@ public class PostRenderingTests
     public void BBCodeForbiddenDetector_Test()
     {
         this.Formatter.BBCodeForbiddenDetector("[b]x[/b] [url=https://a]y[/url] [img]z[/img] [IMG]w[/IMG]", "b,i", ',')
-            .Should().Be("img,url");
+            .Should().Be("url,img", "in the order of the text");
 
         this.Formatter.BBCodeForbiddenDetector("[b]ok[/b]", "b", ',').Should().BeEmpty();
+    }
+
+    [TestCase("[list][*]one[*]two[/list]", "LIST", "")]
+    [TestCase("See note [1] and [see below], [:)]", "B", "")]
+    [TestCase("[B]x[/B] [Url=https://a]y[/URL]", "b, url", "")]
+    [TestCase("[quote=Name;12]x[/quote] [color=red]y[/color]", "QUOTE", "color")]
+    [TestCase("[b]x[/b]", "ALL", "b")]
+    [TestCase("[u]x[/u] [i]y[/i] [u]z[/u]", "", "u,i")]
+    [Description("BBCodeForbiddenDetector checks every tag against the allowed BB codes: list items belong to LIST, text in brackets is no BB code, the case and spaces of the list don't matter, ALL is no keyword")]
+    public void BBCodeForbiddenDetector_Checks_Every_Allowed_BBCode(string text, string allowed, string forbidden)
+    {
+        this.Formatter.BBCodeForbiddenDetector(text, allowed, ',').Should().Be(forbidden);
     }
 
     [Test]
