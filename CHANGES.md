@@ -75,6 +75,7 @@ YetAnotherForum.NET Changelog
 * Admin > Boards: the admin of a new board (Create admin user) was created with an unconfirmed e-mail address, like the admin of the install wizard; the address entered by the host admin is now confirmed
 * Deleting a user deleted all event log entries of the user, also the entry of the spam check that said why a spam bot was deleted and banned; the entries stay and are shown as entries of the guest
 * Post New Topic: the event log entry of a rejected spam message started with "SSpam Check detected"
+* Multi-Quote: when posts were selected with Multi-Quote and Quote was pressed on another post, only the selected posts were quoted, the post of the pressed button was missing
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

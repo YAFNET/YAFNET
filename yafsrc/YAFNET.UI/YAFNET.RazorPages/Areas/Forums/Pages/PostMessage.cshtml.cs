@@ -291,20 +291,19 @@ public class PostMessageModel : ForumPage
 
         if (this.quotedMessage != null && q.HasValue)
         {
-            if (this.Get<ISessionService>().MultiQuoteIds != null)
+            // the session returns a copy of the list: the quoted post was added to the copy and was not quoted
+            if (this.Get<ISessionService>().MultiQuoteIds is { } multiQuoteIds)
             {
-                var quoteId = q;
-                var multiQuote = new MultiQuote
-                    { MessageID = quoteId.Value, TopicID = this.PageBoardContext.PageTopicID };
+                var quoteId = q.Value;
 
-                if (!this.Get<ISessionService>().MultiQuoteIds.Exists(m => m.MessageID.Equals(quoteId)))
+                if (!multiQuoteIds.Exists(m => m.MessageID == quoteId))
                 {
-                    this.Get<ISessionService>().MultiQuoteIds.Add(multiQuote);
+                    multiQuoteIds.Add(new MultiQuote { MessageID = quoteId, TopicID = this.PageBoardContext.PageTopicID });
                 }
 
                 // the ids of the multi quote list come from the client, only quote what can be quoted here
                 var messages = this.GetRepository<Message>().GetByIds(
-                    this.Get<ISessionService>().MultiQuoteIds.Select(i => i.MessageID)).Where(this.CanQuoteMessage);
+                    multiQuoteIds.Select(i => i.MessageID)).Where(this.CanQuoteMessage);
 
                 foreach (var quoted in messages)
                 {
