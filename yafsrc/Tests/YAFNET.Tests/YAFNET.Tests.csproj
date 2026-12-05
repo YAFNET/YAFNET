@@ -6,6 +6,8 @@
     <IsTestProject>true</IsTestProject>
     <RootNamespace>YAF.Tests</RootNamespace>
     <AssemblyName>YAF.Tests</AssemblyName>
+    <!-- the same coverage settings as the host tests: compiler generated code (e.g. auto properties) is not counted -->
+    <RunSettingsFilePath>$(MSBuildProjectDirectory)\coverage.runsettings</RunSettingsFilePath>
   </PropertyGroup>
   <!-- the tests run on System.Data.SQLite, with dotnet test -p:SqliteProvider=Microsoft.Data.Sqlite on Microsoft.Data.Sqlite
        (YAFNET.Data.Sqlite.Data), see TestInfrastructure/SqliteTestProvider.cs -->
