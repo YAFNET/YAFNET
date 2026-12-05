@@ -40,7 +40,7 @@ public partial class ScenarioTests
         var otherId = await this.RegisterAsync("OtherWatcher");
 
         var forumId = this.Scalar("select min(ForumID) from yaf_Forum");
-        var topicId = await this.PostTopicAsync(HostApplication.AdminName, "Watched topic", "Watch me");
+        var topicId = this.TopicOf(await this.PostTopicAsync(HostApplication.AdminName, "Watched topic", "Watch me"));
 
         this.Scalar(
             $"""

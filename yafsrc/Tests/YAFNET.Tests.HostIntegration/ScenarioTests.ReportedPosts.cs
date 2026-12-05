@@ -40,8 +40,8 @@ public partial class ScenarioTests
         await this.RegisterAsync("PostReporter");
 
         var forumId = this.Scalar("select min(ForumID) from yaf_Forum");
-        var topicId = await this.PostTopicAsync(HostApplication.AdminName, "Reported topic", "The first reported text");
-        var first = this.Scalar($"select min(MessageID) from yaf_Message where TopicID = {topicId}");
+        var first = await this.PostTopicAsync(HostApplication.AdminName, "Reported topic", "The first reported text");
+        var topicId = this.TopicOf(first);
         var second = await this.ReplyAsync(HostApplication.AdminName, topicId, "The second reported text");
 
         // reported

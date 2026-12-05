@@ -41,8 +41,8 @@ public partial class ScenarioTests
         await this.RegisterAsync("PostEditor");
         await this.RegisterAsync("EditSpammer");
 
-        var topicId = await this.PostTopicAsync("PostEditor", "Topic with options", "The first text");
-        var messageId = this.Scalar($"select min(MessageID) from yaf_Message where TopicID = {topicId}");
+        var messageId = await this.PostTopicAsync("PostEditor", "Topic with options", "The first text");
+        var topicId = this.TopicOf(messageId);
         var userId = this.UserId("PostEditor");
         var page = $"/EditMessage/{messageId}";
 
@@ -106,8 +106,7 @@ public partial class ScenarioTests
         this.Scalar(Detected).Should().Be(before + 1, "the spam is logged");
         this.Value($"select Message from yaf_Message where MessageID = {messageId}").ToString().Should().Contain("sportschoenen", "the post is saved");
 
-        var spammerTopic = await this.PostTopicAsync("EditSpammer", "Topic of a spammer", "Nothing yet");
-        var spammerMessage = this.Scalar($"select min(MessageID) from yaf_Message where TopicID = {spammerTopic}");
+        var spammerMessage = await this.PostTopicAsync("EditSpammer", "Topic of a spammer", "Nothing yet");
 
         await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.SpamMessageHandling"] = "3" });
 
