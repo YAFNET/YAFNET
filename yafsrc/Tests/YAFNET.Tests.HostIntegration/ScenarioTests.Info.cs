@@ -23,7 +23,11 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using Microsoft.Extensions.DependencyInjection;
+
 using YAF.Tests.HostIntegration.TestInfrastructure;
+using YAF.Types.Constants;
+using YAF.Types.Interfaces;
 
 /// <summary>
 /// The info page shows every message (an unknown one with the default icon), the message of the address, and the
@@ -72,6 +76,9 @@ public partial class ScenarioTests
             this.Scalar(
                 $"update yaf_User set Suspended = '2099-01-01 10:00:00Z', SuspendedReason = {(reason is null ? "null" : $"'{reason}'")} where UserID = {userId}; select 1");
 
+            // the admin pages clear the cached data of the member (here changed in the database)
+            this.Host.App.Services.GetRequiredService<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, userId));
+
             (response, body) = await HtmlForms.GetAsync(member, "/Info/2");
 
             OkPage(response, body);
@@ -81,6 +88,10 @@ public partial class ScenarioTests
             if (reason is not null)
             {
                 body.Should().Contain("Too &lt;many&gt; links", "the reason is shown as text");
+            }
+            else
+            {
+                body.Should().NotContain("Too &lt;many&gt; links", "the suspension without a reason shows no (old) reason");
             }
         }
 
