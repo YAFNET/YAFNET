@@ -23,7 +23,11 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using System.IO;
 using System.Net;
+using YAF.Types.Objects;
+using Microsoft.Extensions.Options;
+using Microsoft.Extensions.DependencyInjection;
 
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
@@ -155,6 +159,82 @@ public class MultiBoardTests : ForumHostTests
         this.Scalar("select count(*) from yaf_Board where BoardID = 1").Should().Be(1, "the board of the forum is kept");
 
         this.EventLogErrors().Should().BeEmpty("the boards are created without errors");
+    }
+
+    [Test]
+    public async Task New_Board_Gets_Its_Folders_And_A_Failed_Admin_Account_Is_Shown()
+    {
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var configuration = this.Host.App.Services.GetRequiredService<IOptions<BoardConfiguration>>().Value;
+
+        configuration.MultiBoardFolders = true;
+
+        string boardFolder = null;
+
+        try
+        {
+            // the board of the current admin gets its folders
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/EditBoard",
+                "Save",
+                new Dictionary<string, string> { ["Input.Name"] = "The board with folders", ["Input.CreateAdminUser"] = "false" });
+
+            await PageAsync(response, body);
+
+            var board = this.Scalar("select BoardID from yaf_Board where Name = 'The board with folders'");
+
+            board.Should().BeGreaterThan(1, $"the board is created: {Text(body)}");
+
+            boardFolder = Path.Combine(this.Host.App.Environment.WebRootPath, board.ToString());
+
+            foreach (var folder in new[] { "Images/Avatars", "Images/Categories", "Images/Forums", "Images/Medals", "Uploads" })
+            {
+                Directory.Exists(Path.Combine(boardFolder, folder)).Should().BeTrue($"the folder {folder} of the board is created");
+            }
+
+            // the other tests start with one board
+            (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Boards",
+                "Delete",
+                new Dictionary<string, string> { ["confirmName"] = "The board with folders" },
+                form: $"form[action*='id={board}']");
+
+            await PageAsync(response, body);
+
+            this.Scalar($"select count(*) from yaf_Board where BoardID = {board}").Should().Be(0);
+        }
+        finally
+        {
+            configuration.MultiBoardFolders = false;
+
+            if (boardFolder is not null && Directory.Exists(boardFolder))
+            {
+                Directory.Delete(boardFolder, true);
+            }
+        }
+
+        // the name of the new admin is taken: the board is not created
+        var (failed, failedBody) = await HtmlForms.SubmitAsync(
+            admin,
+            "/Admin/EditBoard",
+            "Save",
+            new Dictionary<string, string>
+            {
+                ["Input.Name"] = "The board without admin",
+                ["Input.CreateAdminUser"] = "true",
+                ["Input.UserName"] = HostApplication.AdminName,
+                ["Input.UserEmail"] = "taken@example.com",
+                ["Input.UserPass1"] = HostApplication.Password,
+                ["Input.UserPass2"] = HostApplication.Password
+            });
+
+        await PageAsync(failed, failedBody);
+
+        failedBody.Should().Contain("Create User Failed:");
+        this.Scalar("select count(*) from yaf_Board where Name = 'The board without admin'").Should().Be(0);
     }
 
     private static Task PageAsync(HttpResponseMessage response, string body)

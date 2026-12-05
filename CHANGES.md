@@ -94,6 +94,7 @@ YetAnotherForum.NET Changelog
 * [media]: a topic with a media whose provider sent a response without a known type and without html could not be opened (error page): the media is left out
 * Help: a search of 3 letters was refused as too short, although the message asks for at least 3 letters
 * Admin > Edit User > Attachments: the pager counted the attachments of the admin, not of the edited user (the other pages of the user were not reachable)
+* Admin > Boards: a new board with a folder per board failed when the root of the static files was not set (the default), the board was created without its folders
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

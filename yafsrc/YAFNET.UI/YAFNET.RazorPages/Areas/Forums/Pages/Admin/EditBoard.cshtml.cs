@@ -161,10 +161,11 @@ public class EditBoardModel : AdminPage
             return (true, null);
         }
 
-        // Successfully created the new board
+        // Successfully created the new board (the root of the static files is not set by default, the board was
+        // created but the page failed)
         var boardFolder = Path.Combine(
             this.Get<IWebHostEnvironment>().WebRootPath,
-            this.Get<BoardConfiguration>().StaticFilesRoot,
+            this.Get<BoardConfiguration>().StaticFilesRoot ?? string.Empty,
             $"{newBoardId}/");
 
         // Create New Folders.
