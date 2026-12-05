@@ -27,7 +27,7 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// Admin > ReIndex: the recovery mode (the select is only shown for databases that have one) is not changed on
-/// SQLite, the page says so; a recovery mode that is not in the list is refused.
+/// SQLite, the page says so; a recovery mode that is not in the list is refused; only the host admin can use the page.
 /// </summary>
 public partial class ScenarioTests
 {
@@ -57,5 +57,32 @@ public partial class ScenarioTests
 
         (await PostAsync("FULL")).Should().Contain("Not Supported by");
         (await PostAsync("NO_MODE")).Should().Contain("Something went wrong with this operation.");
+    }
+
+    [Test]
+    [Description("The page works on the whole database: an admin of the board who is not the host admin is denied")]
+    public async Task ReIndex_Is_Only_For_The_Host_Admin()
+    {
+        var boardAdminId = await this.RegisterAsync("BoardAdminReIndex");
+
+        using var host = await this.SignInAsync(HostApplication.AdminName);
+
+        var (response, body) = await HtmlForms.SubmitAsync(
+            host,
+            "/Admin/Users",
+            "BulkAddRole",
+            new Dictionary<string, string> { ["SelectedUsers"] = boardAdminId.ToString(), ["BulkRole"] = this.AdministratorsGroupId() });
+
+        OkPage(response, body);
+
+        using var boardAdmin = await this.SignInAsync("BoardAdminReIndex");
+
+        (response, _) = await HtmlForms.GetAsync(boardAdmin, "/Admin/Admin");
+
+        response.RequestMessage!.RequestUri!.AbsolutePath.Should().StartWithEquivalentOf("/Admin", "the user is an admin of the board");
+
+        (response, _) = await HtmlForms.GetAsync(boardAdmin, "/Admin/ReIndex");
+
+        response.RequestMessage!.RequestUri!.AbsolutePath.Should().StartWith("/Info", "only the host admin can use the page");
     }
 }
