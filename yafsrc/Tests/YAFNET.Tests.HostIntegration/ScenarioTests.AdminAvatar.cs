@@ -45,11 +45,8 @@ public partial class ScenarioTests
         var page = $"/Admin/EditUser/UsersAvatar?userId={userId}";
         var avatar = $"select Avatar from yaf_User where UserID = {userId}";
 
-        // a local forum can have an avatar of a user with the same id in the uploads folder: it is restored at the end
+        // the uploads folder is the one of the web root of the host
         var avatarFile = Path.Combine(this.Host.App.Environment.WebRootPath, "uploads", $"{userId}.webp");
-        var localAvatar = File.Exists(avatarFile) ? await File.ReadAllBytesAsync(avatarFile) : null;
-
-        File.Delete(avatarFile);
 
         try
         {
@@ -101,13 +98,6 @@ public partial class ScenarioTests
         finally
         {
             await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.AvatarSize"] = "50000" });
-
-            File.Delete(avatarFile);
-
-            if (localAvatar != null)
-            {
-                await File.WriteAllBytesAsync(avatarFile, localAvatar);
-            }
         }
     }
 

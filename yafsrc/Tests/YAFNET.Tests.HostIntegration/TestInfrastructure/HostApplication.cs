@@ -161,7 +161,9 @@ public sealed class HostApplication : IAsyncDisposable
         bool areaScoped = false,
         Action<ContainerBuilder> configureContainer = null)
     {
-        var contentRoot = Directory.CreateTempSubdirectory("yaf-host-").FullName;
+        DeleteOldContentRoots();
+
+        var contentRoot = Directory.CreateTempSubdirectory(ContentRootPrefix).FullName;
 
         var builder = WebApplication.CreateBuilder(
             new WebApplicationOptions
@@ -169,7 +171,7 @@ public sealed class HostApplication : IAsyncDisposable
                 // the forum pages, view components and controllers are application parts of the forum assembly
                 ApplicationName = "YAF",
                 ContentRootPath = contentRoot,
-                WebRootPath = FindWebRoot(),
+                WebRootPath = CreateWebRoot(contentRoot),
                 EnvironmentName = Environments.Development
             });
 
@@ -480,6 +482,82 @@ public sealed class HostApplication : IAsyncDisposable
     {
         options.Password.RequiredLength = RequiredPasswordLength;
         options.User.RequireUniqueEmail = true;
+    }
+
+    /// <summary>
+    /// The start of the names of the content roots in the temp folder.
+    /// </summary>
+    private const string ContentRootPrefix = "yaf-host-";
+
+    /// <summary>
+    /// Deletes the content roots of the earlier test runs: the files the forum keeps open (the database and the
+    /// search index) are only closed at the end of the test process, after the content root could be deleted.
+    /// </summary>
+    private static void DeleteOldContentRoots()
+    {
+        foreach (var folder in new DirectoryInfo(Path.GetTempPath()).EnumerateDirectories($"{ContentRootPrefix}*"))
+        {
+            // a content root of a test run at the same time is newer
+            if (folder.LastWriteTimeUtc > DateTime.UtcNow.AddDays(-1))
+            {
+                continue;
+            }
+
+            try
+            {
+                folder.Delete(true);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // still in use
+            }
+        }
+    }
+
+    /// <summary>
+    /// The folders of the wwwroot of the forum with the data of a running forum (uploads and the search index):
+    /// they start empty in the wwwroot of the host.
+    /// </summary>
+    private static readonly string[] DataFolders = ["uploads", "Search_Data"];
+
+    /// <summary>
+    /// Creates the wwwroot of the host in its content root: a copy of the wwwroot of the forum without its data,
+    /// the forum writes uploads, the search index, languages and images into its wwwroot, never into the one of
+    /// the repository.
+    /// </summary>
+    /// <param name="contentRoot">The content root of the host.</param>
+    private static string CreateWebRoot(string contentRoot)
+    {
+        var source = FindWebRoot();
+        var webRoot = Path.Combine(contentRoot, "wwwroot");
+
+        CopyFolder(source, webRoot, true);
+
+        return webRoot;
+    }
+
+    private static void CopyFolder(string source, string target, bool isWebRoot)
+    {
+        Directory.CreateDirectory(target);
+
+        foreach (var file in Directory.EnumerateFiles(source))
+        {
+            File.Copy(file, Path.Combine(target, Path.GetFileName(file)));
+        }
+
+        foreach (var folder in Directory.EnumerateDirectories(source))
+        {
+            var name = Path.GetFileName(folder);
+
+            if (isWebRoot && DataFolders.Contains(name, StringComparer.OrdinalIgnoreCase))
+            {
+                Directory.CreateDirectory(Path.Combine(target, name));
+
+                continue;
+            }
+
+            CopyFolder(folder, Path.Combine(target, name), false);
+        }
     }
 
     /// <summary>

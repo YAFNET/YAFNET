@@ -48,12 +48,8 @@ public partial class ScenarioTests
 
         await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.AvatarUpload"] = "true", ["Input.AvatarGallery"] = "true" });
 
-        // the uploads folder is the one of the web root of the repository, a local forum can have an avatar of a user
-        // with the same id there: it is restored at the end
+        // the uploads folder is the one of the web root of the host
         var avatarFile = Path.Combine(this.Host.App.Environment.WebRootPath, "uploads", $"{userId}.webp");
-        var localAvatar = File.Exists(avatarFile) ? await File.ReadAllBytesAsync(avatarFile) : null;
-
-        File.Delete(avatarFile);
 
         try
         {
@@ -112,14 +108,6 @@ public partial class ScenarioTests
         finally
         {
             await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.UseFileTable"] = "false" });
-
-            // a failing test leaves the file
-            File.Delete(avatarFile);
-
-            if (localAvatar != null)
-            {
-                await File.WriteAllBytesAsync(avatarFile, localAvatar);
-            }
         }
     }
 
