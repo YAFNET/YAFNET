@@ -147,7 +147,8 @@ public class InstallWizardTests
         finished.Should().Contain("Complete", $"the forum is created: {finished[..Math.Min(500, finished.Length)]}");
 
         this.Count("select count(*) from yaf_Board where Name = 'The installed forum'").Should().Be(1);
-        this.Count("select count(*) from yaf_AspNetUsers where UserName = 'Installer'").Should().Be(1, "the admin is created");
+        this.Count("select count(*) from yaf_AspNetUsers where UserName = 'Installer' and EmailConfirmed = 1")
+            .Should().Be(1, "the admin is created with the confirmed address of the wizard");
 
         // the wizard is closed: it goes to the forum, the install page is no longer shown
         using (var complete = await browser.PostAsync(
@@ -167,12 +168,13 @@ public class InstallWizardTests
         // the admin signs in to the new forum
         using var admin = this.host.CreateBrowser();
 
-        var (login, loginBody) = await HtmlForms.SubmitAsync(
-            admin,
-            "/Account/Login",
-            values: new Dictionary<string, string> { ["Input.UserName"] = "Installer", ["Input.Password"] = HostApplication.Password });
-
-        login.StatusCode.Should().Be(HttpStatusCode.OK, loginBody[..Math.Min(2000, loginBody.Length)]);
+        // a sign-in that requires a confirmed account (the sign-in manager of identity, like a host application)
+        using (var login = await admin.PostAsync(
+                   $"/host/login?name=Installer&password={Uri.EscapeDataString(HostApplication.Password)}",
+                   null))
+        {
+            login.StatusCode.Should().Be(HttpStatusCode.OK, "the admin signs in with the password of the wizard");
+        }
 
         var identity = await admin.GetFromJsonAsync<ForumIdentity>("/host/whoami");
 

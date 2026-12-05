@@ -323,7 +323,10 @@ public class InstallService : IHaveServiceLocator
             LoweredUserName = userName.ToLower(),
             Email = adminEmail,
             LoweredEmail = adminEmail.ToLower(),
-            IsApproved = true
+            IsApproved = true,
+
+            // the admin entered the address in the wizard (sign-ins that require a confirmed account refused the admin)
+            EmailConfirmed = true
         };
 
         var result = await this.Get<IAspNetUsersHelper>().CreateUserAsync(user, password);
