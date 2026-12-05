@@ -85,6 +85,7 @@ YetAnotherForum.NET Changelog
 * Calendar: the iCalendar file of an all-day event had the persian year (e.g. 14050928 for 2026-12-20) when the browser used the persian language
 * Admin > backup: a backup that an admin made with a browser in the persian language got the persian year in its name, it counted as the oldest backup and was deleted at once when the number of kept backups was reached (the page showed that the backup failed)
 * Post topic, edit message: the dates of an all-day event were saved in the wrong century when the browser used the persian language (2026-12-20 as the year 2648): the dates of the date fields are read as gregorian dates
+* Forum: the sub forums of a sub forum were not listed below it on the page of the forum (the board index lists them); the page loads the forums of the category
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

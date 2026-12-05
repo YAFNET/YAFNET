@@ -330,16 +330,17 @@ public class TopicsModel : ForumPage
 
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value), nameof(SelectListItem.Text));
 
+        // the forums of the category: the sub forums of this forum with their own sub forums (like the board index)
         var forums = await this.Get<DataBroker>().BoardLayoutAsync(
             this.PageBoardContext.PageBoardID,
             this.PageBoardContext.PageUserID,
             0,
             20000,
             this.PageBoardContext.PageCategoryID,
-            this.PageBoardContext.PageForumID);
+            null);
 
         // Render Sub forum(s)
-        if (forums.Count != 0)
+        if (forums.Exists(forum => forum.ParentID == this.PageBoardContext.PageForumID))
         {
             this.SubForums = forums;
         }
