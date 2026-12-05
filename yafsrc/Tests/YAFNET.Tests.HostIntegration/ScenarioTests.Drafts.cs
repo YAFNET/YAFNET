@@ -163,6 +163,62 @@ public partial class ScenarioTests
         this.Scalar("select count(*) from yaf_Draft where Message = 'Guest text'").Should().Be(0);
     }
 
+    [Test]
+    public async Task Topic_Drafts_Are_Discarded_And_Checked()
+    {
+        var userId = await this.RegisterAsync("TopicDrafter");
+        var forumId = this.Scalar("select min(ForumID) from yaf_Forum");
+
+        using var browser = await this.SignInAsync("TopicDrafter");
+
+        var (response, body) = await HtmlForms.GetAsync(browser, $"/PostTopic/{forumId}");
+
+        OkPage(response, body);
+
+        // the subject is cut to the length of a topic
+        using (var save = await SaveDraftAsync(browser, body, $"/api/Draft/Save?f={forumId}", new string('D', 120), "A topic draft"))
+        {
+            save.StatusCode.Should().Be(HttpStatusCode.OK);
+        }
+
+        this.Value($"select Subject from yaf_Draft where UserID = {userId}").Should().Be(new string('D', 100));
+
+        using (var discard = await PostJsonAsync(browser, body, $"/api/Draft/Delete?f={forumId}", null))
+        {
+            discard.StatusCode.Should().Be(HttpStatusCode.OK);
+            (await discard.Content.ReadAsStringAsync()).Should().Contain("The draft was discarded.");
+        }
+
+        this.Scalar($"select count(*) from yaf_Draft where UserID = {userId}").Should().Be(0);
+
+        // without a forum
+        using (var save = await SaveDraftAsync(browser, body, "/api/Draft/Save", "No forum", "No forum"))
+        {
+            save.StatusCode.Should().Be(HttpStatusCode.NotFound);
+        }
+
+        using (var discard = await PostJsonAsync(browser, body, "/api/Draft/Delete", null))
+        {
+            discard.StatusCode.Should().Be(HttpStatusCode.NotFound);
+        }
+
+        // a locked forum
+        this.Scalar($"update yaf_Forum set Flags = Flags | 1 where ForumID = {forumId}; select 1");
+
+        try
+        {
+            using var save = await SaveDraftAsync(browser, body, $"/api/Draft/Save?f={forumId}", "Locked", "Locked forum");
+
+            save.StatusCode.Should().Be(HttpStatusCode.NotFound);
+        }
+        finally
+        {
+            this.Scalar($"update yaf_Forum set Flags = Flags & ~1 where ForumID = {forumId}; select 1");
+        }
+
+        this.Scalar($"select count(*) from yaf_Draft where UserID = {userId}").Should().Be(0);
+    }
+
     /// <summary>
     /// Saves a draft like the script of the post pages.
     /// </summary>
