@@ -170,7 +170,8 @@ public partial class Help : ForumPage
             return;
         }
 
-        if (this.search.Text.Length <= 3)
+        // at least 3 letters, like the message says (a word of 3 letters was refused)
+        if (this.search.Text.Length < 3)
         {
             this.PageBoardContext.Notify(this.GetText("SEARCHLONGER"), MessageTypes.danger);
 

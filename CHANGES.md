@@ -109,6 +109,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Search results: with a user language that writes dates day first (e.g. German) or with another calendar (Persian) the search results showed the raw stored date or a wrong date; the stored (invariant, utc) time is read as such
 * [FIXED] Friends: a removed friend still listed the member as a friend (the friendship is stored for both members, only one side was removed): the friendship ends for both
 * [FIXED] [media]: a topic with a media whose provider sent a response without a known type and without html could not be opened (error page): the media is left out
+* [FIXED] Help: a search of 3 letters was refused as too short, although the message asks for at least 3 letters
 
 # YetAnotherForum.NET v3.2.18
 * [FIXED] Search index update task: the nightly update indexed every post of each forum with new posts again (and loaded them all into memory at once), which caused a high cpu load for a long time on bigger boards; only the posts posted or edited since the last update are indexed now
