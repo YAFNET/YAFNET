@@ -1,7 +1,7 @@
 YetAnotherForum.NET Changelog
 ====================
 
-# YetAnotherForum.NET v4.1.2
+# YetAnotherForum.NET v4.2.0
 ## 💫 New Features
 * Drafts: a new topic or a reply (also the quick reply) is saved as a draft while the member writes it (every few seconds and when the page is left, with both editors), opening the page again restores it ("Your draft from ... was restored" and a "Discard draft" button below the editor), posting it deletes it; the new page My Drafts (user menu) lists the drafts with "Continue writing" and "Delete"; new table Draft (migration 1008), the drafts are deleted with their user, topic or forum and moved with the topics of a forum; new texts POSTMESSAGE DRAFT_*, TOOLBAR MYDRAFTS, ACTIVELOCATION MYDRAFTS and the page DRAFTS in all languages, the help "Starting a New Topic" explains it
 * Bookmarks: a member saves single posts for later with the bookmark button next to the number of a post (filled when the post is bookmarked, a second click removes the bookmark, without reloading the page); the new page My Bookmarks (user menu) lists the bookmarked posts (newest first, only posts the member can still read) with topic, forum, author, the beginning of the text and a note for each bookmark, they can be removed there; new table Bookmark (migration 1008), the bookmarks are deleted with their post, topic, forum or user; new texts TOOLBAR MYBOOKMARKS, ACTIVELOCATION MYBOOKMARKS and the page BOOKMARKS in all languages, the help "Topic Tools" explains it
