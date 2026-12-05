@@ -1,0 +1,98 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+namespace YAF.Tests.HostIntegration;
+
+using YAF.Tests.HostIntegration.TestInfrastructure;
+
+/// <summary>
+/// The board index: forums with an image (locked or not), a style and a link to another website, the parts the
+/// script loads (more forums, the refreshed list, the active discussions) and the buttons "mark all as read" and
+/// "watch all forums".
+/// </summary>
+public partial class ScenarioTests
+{
+    [Test]
+    public async Task Member_Uses_The_Board_Index()
+    {
+        await this.RegisterAsync("IndexReader");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var firstForum = this.Scalar("select min(ForumID) from yaf_Forum");
+
+        foreach (var (name, values) in new[]
+                 {
+                     ("Locked image forum", new Dictionary<string, string> { ["Input.ImageURL"] = "forum.png", ["Input.Locked"] = "true" }),
+                     ("Image forum", new Dictionary<string, string> { ["Input.ImageURL"] = "/images/forum.png", ["Input.Styles"] = "color: green" }),
+                     ("Link forum", new Dictionary<string, string> { ["Input.RemoteURL"] = "https://example.com/elsewhere" })
+                 })
+        {
+            values["Input.Name"] = name;
+            values["Input.Description"] = $"The {name}";
+
+            var (created, createdBody) = await HtmlForms.SubmitAsync(admin, $"/Admin/EditForum/true/{firstForum}", "Save", values);
+
+            OkPage(created, createdBody);
+
+            this.Scalar($"select count(*) from yaf_Forum where Name = '{name}'").Should().Be(1, Shorten(createdBody));
+        }
+
+        using var member = await this.SignInAsync("IndexReader");
+
+        var (response, body) = await HtmlForms.GetAsync(member, "/");
+
+        OkPage(response, body);
+
+        body.Should().Contain("forum_customimage_locked", "the locked forum shows its image as locked");
+        body.Should().MatchRegex("forum_customimage_(no)?newposts", "the other forum shows its image");
+        body.Should().Contain("https://example.com/elsewhere").And.Contain("fa-external-link-alt", "the link forum opens the other website");
+
+        // the parts the script of the page loads
+        foreach (var part in new[] { "/ShowMore?index=1", "/RefreshCategories", "/ActiveDiscussions" })
+        {
+            (response, body) = await HtmlForms.GetAsync(member, part);
+
+            OkPage(response, body);
+        }
+
+        // a handler the page does not have
+        using (var unknown = await member.GetAsync("/NoSuchHandler"))
+        {
+            unknown.StatusCode.Should().Be(HttpStatusCode.NotFound);
+        }
+
+        (response, body) = await HtmlForms.SubmitAsync(member, "/", "MarkAll");
+
+        OkPage(response, body);
+
+        var memberId = this.UserId("IndexReader");
+
+        (response, body) = await HtmlForms.SubmitAsync(member, "/", "WatchAll");
+
+        OkPage(response, body);
+
+        this.Scalar($"select count(*) from yaf_WatchForum where UserID = {memberId}")
+            .Should().BeGreaterThan(0, $"the member watches the forums: {Shorten(body)}");
+    }
+}
