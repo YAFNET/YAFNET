@@ -75,8 +75,26 @@ public partial class ScenarioTests
                 deleteAll.StatusCode.Should().Be(HttpStatusCode.OK);
             }
 
+            // the other actions on the not approved users
+            var mails = this.Mails.Sent.Count;
+
+            using (var resend = await PostAsync(boardAdmin, $"ResendEmail?id={newId}"))
+            {
+                resend.StatusCode.Should().Be(HttpStatusCode.Found);
+                resend.Headers.Location!.OriginalString.Should().Contain("Info", "host admin permissions are required");
+            }
+
+            foreach (var handler in new[] { $"Delete?id={newId}", $"Approve?id={newId}", "ApproveAll" })
+            {
+                using var refused = await PostAsync(boardAdmin, handler);
+
+                refused.StatusCode.Should().Be(HttpStatusCode.OK, handler);
+            }
+
             this.Scalar(Banned).Should().Be(0);
             this.Scalar($"select count(*) from yaf_User where UserID = {oldId}").Should().Be(1, "the admin can not delete users");
+            this.Scalar($"select count(*) from yaf_User where UserID = {newId} and Flags & 2 = 0").Should().Be(1, "nor approve them");
+            this.Mails.Sent.Count.Should().Be(mails, "no mail is sent again");
         }
 
         using var admin = await this.SignInAsync(HostApplication.AdminName);
@@ -90,6 +108,19 @@ public partial class ScenarioTests
         }
 
         this.Scalar(Banned).Should().Be(1, "the address is banned once");
+
+        // the mail again for a member that is not (or no longer) waiting
+        using (var resend = await PostAsync(admin, "ResendEmail?id=999999"))
+        {
+            resend.StatusCode.Should().Be(HttpStatusCode.Found);
+            resend.Headers.Location!.OriginalString.Should().Contain("Info");
+        }
+
+        // the pager of the lists
+        using (var pager = await PostAsync(admin, string.Empty))
+        {
+            pager.StatusCode.Should().Be(HttpStatusCode.OK);
+        }
 
         // the not approved users older than 14 days
         using (var deleteAll = await PostAsync(admin, "DeleteAll"))
