@@ -160,6 +160,18 @@ public partial class ScenarioTests
 
             this.Scalar($"select count(*) from yaf_User where UserID = {userId} and AvatarImage is not null")
                 .Should().Be(1, "the avatar is saved in the database");
+
+            // a too large image in the database is resized
+            (await UploadAsync(new HtmlForms.FormFile("big.png", Image(800, 600), "image/png"))).Should().Contain("The image was resized to fit.");
+
+            var stored = (byte[])this.Value($"select AvatarImage from yaf_User where UserID = {userId}");
+
+            using (var resized = SKBitmap.Decode(stored))
+            {
+                resized.Width.Should().BeLessThan(800, "the resized image is saved");
+            }
+
+            this.Value($"select AvatarImageType from yaf_User where UserID = {userId}").Should().Be("image/webp");
         }
         finally
         {
