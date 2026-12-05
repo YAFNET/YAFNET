@@ -92,6 +92,7 @@ YetAnotherForum.NET Changelog
 * My Friends, profile, post menu: a removed friend still listed the member as a friend (the friendship is stored for both members, only one side was removed): the friendship ends for both
 * Admin > Edit User > Avatar with the avatars in the database: an uploaded image was stored in its own format with the type WebP, a GIF image was refused as not a proper image file: the image is converted to WebP
 * [media]: a topic with a media whose provider sent a response without a known type and without html could not be opened (error page): the media is left out
+* Help: a search of 3 letters was refused as too short, although the message asks for at least 3 letters
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

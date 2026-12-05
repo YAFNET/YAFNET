@@ -176,7 +176,8 @@ public class HelpModel : ForumPage
 
         this.LoadHelpContent();
 
-        if (this.Input.Search.Length <= 3)
+        // at least 3 letters, like the message says (a word of 3 letters was refused)
+        if (this.Input.Search.Length < 3)
         {
             return Task.FromResult<IActionResult>(this.PageBoardContext.Notify(this.GetText("SEARCHLONGER"), MessageTypes.danger));
         }
