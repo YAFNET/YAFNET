@@ -93,6 +93,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit User > Avatar with the avatars in the database: an uploaded image was stored in its own format with the type WebP, a GIF image was refused as not a proper image file: the image is converted to WebP
 * [media]: a topic with a media whose provider sent a response without a known type and without html could not be opened (error page): the media is left out
 * Help: a search of 3 letters was refused as too short, although the message asks for at least 3 letters
+* Admin > Edit User > Attachments: the pager counted the attachments of the admin, not of the edited user (the other pages of the user were not reachable)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
