@@ -24,7 +24,9 @@
 
 namespace YAF.Tests.Services;
 
+using System.Globalization;
 using System.IO;
+using System.Threading;
 using System.Web;
 
 using Autofac;
@@ -134,6 +136,41 @@ public class LuceneSearchTests
         this.board?.Dispose();
 
         DeleteIndex();
+    }
+
+    [TestCase("de-DE")]
+    [TestCase("fa-IR")]
+    [Description("The date of a result is read in the invariant culture of the index, also with a German or Persian user")]
+    public void Posted_Date_With_The_Culture_Of_The_User_Test(string cultureName)
+    {
+        var message = this.Message(1, 10, this.forumA, "Lucene rocks", "the quick brown fox");
+
+        // like the index of the board (the utc time in the invariant culture), a day after the 12th
+        message.Posted = new DateTime(2026, 11, 28, 10, 38, 35).ToString(CultureInfo.InvariantCulture);
+
+        var search = this.NewSearch();
+        search.AddSearchIndexItem(message);
+        search.Dispose();
+
+        this.board.Resolve<IDateTimeService>()
+            .FormatDateTimeTopic(Arg.Any<DateTime>())
+            .Returns(call => call.ArgAt<DateTime>(0).ToString("o", CultureInfo.InvariantCulture));
+
+        var culture = Thread.CurrentThread.CurrentCulture;
+
+        try
+        {
+            // the pages set the culture of the user
+            Thread.CurrentThread.CurrentCulture = new CultureInfo(cultureName);
+
+            var hit = this.NewSearch().SearchPaged(out _, 0, "fox", 0, 10).Single();
+
+            hit.Posted.Should().Be("2026-11-28T10:38:35.0000000Z");
+        }
+        finally
+        {
+            Thread.CurrentThread.CurrentCulture = culture;
+        }
     }
 
     [Test]
