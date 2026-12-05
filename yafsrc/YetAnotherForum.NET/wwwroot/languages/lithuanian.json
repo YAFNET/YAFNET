@@ -759,6 +759,10 @@
             "#text": "Peržiūri / redaguoja el. laiškus"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Peržiūri laiškų eilę"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Peržiūri / redaguoja medalius"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Statistika"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "Nepavyko išsiųsti laiškų: {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Pašto serveris riboja siuntimą, laukiantys laiškai bus išsiųsti po {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Rodyti laiškų eilę"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ištrinti šį laišką? Jis nebus išsiųstas."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Ištrinti visus nepavykusius laiškus? Jie nebus išsiųsti."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Įtrauktas į eilę"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Ištrinti nepavykusius laiškus"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Laiškų nėra"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Šiame sąraše laiškų nėra."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Kiekvienas forumo laiškas pirmiausia išsaugomas čia ir siunčiamas fone. Laiškas, kurio pašto serveris dabar negali priimti, vėliau siunčiamas iš naujo (3 dienas), laiškas, kurį serveris atmeta (pvz., nežinomas adresas), iškart nepavyksta. Išsiųsti laiškai saugomi 2 dienas be turinio, nepavykę – 30 dienų."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Paskutinė klaida"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "Per paskutinę valandą išsiųsta {0} iš {1} laiškų (pašto konfigūracijos MaxMailsPerHour)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Laiškas ištrintas."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "Ištrinta nepavykusių laiškų: {0}."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "Laiško negalima išsiųsti iš naujo, jis jau išsiųstas arba ištrintas."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "Laiškas siunčiamas."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "Siunčiama laiškų: {0}."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Kitas bandymas"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Pašto serveris riboja siuntimą (pvz., prieglobos valandinis limitas): laukiantys laiškai bus išsiųsti po {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Siųsti dabar"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Siųsti visus dabar"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Dabar išsiunčia laukiančius ir nepavykusius laiškus (pvz., pataisius pašto nustatymus)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Išsiųsta"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Būsenos"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Visi"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Nepavykę"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Laukiantys"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Išsiųsti"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Laiškų eilė"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Kam"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Bandymai"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "Bandymų: {0}"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "Paštas"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Laiškų eilė"
           },
           {
             "@tag": "ADMIN_MEDALS",

@@ -196,6 +196,7 @@ public class ForumPageFilterTests
     [TestCase(ForumPages.Admin_RunSql)]
     [TestCase(ForumPages.Admin_Backup)]
     [TestCase(ForumPages.Admin_EditBoard)]
+    [TestCase(ForumPages.Admin_MailQueue)]
     public async Task Host_Page_Test(ForumPages hostPage)
     {
         this.board.PageLoad.IsAdmin = true;

@@ -759,6 +759,10 @@
             "#text": "Vê/edita e-mails"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Vê a fila de e-mails"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Vê/edita medalhas"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Estatísticas para"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "Não foi possível enviar {0} e-mail(s)."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "O servidor de correio limita o envio, os e-mails em espera são enviados depois de {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Mostrar a fila de e-mails"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Eliminar este e-mail? Não será enviado."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Eliminar todos os e-mails falhados? Não serão enviados."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Na fila"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Eliminar e-mails falhados"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Sem e-mails"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Não há e-mails nesta lista."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Cada e-mail do fórum é primeiro guardado aqui e enviado em segundo plano. Um e-mail que o servidor de correio não pode aceitar agora é enviado novamente mais tarde (durante 3 dias), um e-mail que o servidor recusa (p. ex. um endereço desconhecido) falha de imediato. Os e-mails enviados são mantidos 2 dias sem o conteúdo, os falhados 30 dias."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Último erro"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} de {1} e-mails enviados na última hora (MaxMailsPerHour da configuração de correio)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "O e-mail foi eliminado."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} e-mail(s) falhado(s) eliminado(s)."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "O e-mail não pode ser enviado novamente, já foi enviado ou eliminado."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "O e-mail está a ser enviado."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-mail(s) estão a ser enviados."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Próxima tentativa"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "O servidor de correio limita o envio (p. ex. o limite por hora do alojamento): os e-mails em espera são enviados depois de {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Enviar agora"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Enviar todos agora"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Envia agora os e-mails em espera e os falhados (p. ex. depois de corrigir as definições de correio)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Enviado"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Estados"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Todos"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Falhados"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Em espera"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Enviados"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Fila de e-mails"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Para"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Tentativas"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} tentativa(s)"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "E-mail"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Fila de e-mails"
           },
           {
             "@tag": "ADMIN_MEDALS",

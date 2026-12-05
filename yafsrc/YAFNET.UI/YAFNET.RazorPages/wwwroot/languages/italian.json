@@ -759,6 +759,10 @@
             "#text": "Visualizza/modifica le e-mail"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Visualizza la coda e-mail"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Visualizza/modifica le medaglie"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Statistiche per"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-mail non sono state inviate."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Il server di posta limita l'invio, le e-mail in attesa verranno inviate dopo {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Mostra la coda e-mail"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Eliminare questa e-mail? Non verrà inviata."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Eliminare tutte le e-mail non riuscite? Non verranno inviate."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "In coda"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Elimina e-mail non riuscite"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Nessuna e-mail"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Non ci sono e-mail in questo elenco."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Ogni e-mail del forum viene prima salvata qui e inviata in background. Un'e-mail che il server di posta non può accettare ora viene inviata di nuovo più tardi (per 3 giorni), un'e-mail che il server rifiuta (ad es. un indirizzo sconosciuto) non riesce subito. Le e-mail inviate vengono conservate 2 giorni senza contenuto, quelle non riuscite 30 giorni."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Ultimo errore"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} di {1} e-mail inviate nell'ultima ora (MaxMailsPerHour della configurazione della posta)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "L'e-mail è stata eliminata."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} e-mail non riuscite eliminate."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "L'e-mail non può essere inviata di nuovo, è già stata inviata o eliminata."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "L'e-mail viene inviata."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-mail vengono inviate."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Prossimo tentativo"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Il server di posta limita l'invio (ad es. il limite orario del provider): le e-mail in attesa verranno inviate dopo {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Invia ora"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Invia tutte ora"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Invia ora le e-mail in attesa e quelle non riuscite (ad es. dopo aver corretto le impostazioni della posta)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Inviata"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Stati"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Tutte"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Non riuscite"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "In attesa"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Inviate"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Coda e-mail"
+          },
+          {
+            "@tag": "TO",
+            "#text": "A"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Tentativi"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} tentativo/i"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "E-mail"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Coda e-mail"
           },
           {
             "@tag": "ADMIN_MEDALS",

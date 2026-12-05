@@ -759,6 +759,10 @@
             "#text": "Vizualizează/editează e-mailuri"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Vizualizează coada de e-mailuri"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Vizualizează/editează medalii"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Statistici pentru"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-mail(uri) nu au putut fi trimise."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Serverul de e-mail limitează trimiterea, e-mailurile în așteptare vor fi trimise după {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Afișează coada de e-mailuri"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ștergeți acest e-mail? Nu va fi trimis."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Ștergeți toate e-mailurile eșuate? Nu vor fi trimise."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Pus în coadă"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Șterge e-mailurile eșuate"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Niciun e-mail"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Nu există e-mailuri în această listă."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Fiecare e-mail al forumului este salvat mai întâi aici și trimis în fundal. Un e-mail pe care serverul de e-mail nu îl poate prelua acum este retrimis mai târziu (timp de 3 zile), un e-mail pe care serverul îl refuză (de ex. o adresă necunoscută) eșuează imediat. E-mailurile trimise sunt păstrate 2 zile fără conținut, cele eșuate 30 de zile."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Ultima eroare"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} din {1} e-mailuri trimise în ultima oră (MaxMailsPerHour din configurația de e-mail)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "E-mailul a fost șters."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} e-mail(uri) eșuat(e) șters(e)."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "E-mailul nu poate fi retrimis, a fost deja trimis sau șters."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "E-mailul este în curs de trimitere."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-mail(uri) sunt în curs de trimitere."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Următoarea încercare"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Serverul de e-mail limitează trimiterea (de ex. limita pe oră a furnizorului): e-mailurile în așteptare vor fi trimise după {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Trimite acum"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Trimite toate acum"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Trimite acum e-mailurile în așteptare și pe cele eșuate (de ex. după corectarea setărilor de e-mail)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Trimis"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Stări"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Toate"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Eșuate"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "În așteptare"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Trimise"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Coada de e-mailuri"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Către"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Încercări"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} încercare/încercări"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "E-mail"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Coada de e-mailuri"
           },
           {
             "@tag": "ADMIN_MEDALS",

@@ -35,10 +35,13 @@ using MimeKit;
 
 using ServiceStack.OrmLite;
 
+using YAF.Core.Extensions;
+using YAF.Core.Model;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
 using YAF.Types.Exceptions;
+using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -314,6 +317,34 @@ public class MailQueueProcessorTests
 
         (await this.processor.ProcessAsync()).Should().Be(1);
         this.Mail("broken@example.com").Status.Should().Be((int)MailQueueStatus.Failed);
+    }
+
+    [Test]
+    [Description("Send now (mail queue page): a failed mail and a waiting mail get new attempts and are sent at once, a sent mail is not sent again")]
+    public async Task Retry_Now_Test()
+    {
+        this.sender.Results["failed@example.com"] = new MailSendResult(MailSendOutcome.Permanent, new Exception("550"));
+
+        this.Queue("failed@example.com");
+        this.Queue("waiting@example.com", nextAttempt: this.clock.UtcNow.AddHours(2));
+        this.Queue("sent@example.com");
+
+        await this.processor.ProcessAsync();
+
+        this.sender.Results.Clear();
+
+        var ids = this.Mails().Select(m => m.ID).ToList();
+        var repository = this.board.Current.GetRepository<MailQueue>();
+
+        (await repository.RetryNowAsync(ids, this.clock.UtcNow.UtcDateTime)).Should().Be(2);
+
+        this.Mail("failed@example.com").Status.Should().Be((int)MailQueueStatus.Pending);
+        this.Mail("failed@example.com").Tries.Should().Be(0);
+
+        (await this.processor.ProcessAsync()).Should().Be(2);
+        this.sender.Attempts.Count(a => a == "sent@example.com").Should().Be(1);
+
+        (await repository.RetryNowAsync(null, this.clock.UtcNow.UtcDateTime)).Should().Be(0, "all mails are sent");
     }
 
     [Test]

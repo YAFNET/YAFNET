@@ -929,6 +929,43 @@
     }
 }
 
+// Admin mail queue
+.admin-mail-queue {
+    .mail-state .badge {
+        font-weight: 500;
+    }
+
+    .mail-row {
+        &:hover {
+            background-color: var(--bs-tertiary-bg);
+        }
+    }
+
+    .mail-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .5rem 1rem;
+    }
+
+    .mail-icon {
+        @extend %maintenance-icon;
+    }
+
+    .mail-main {
+        flex: 1 1 18rem;
+        min-width: 0;
+    }
+
+    .mail-subject {
+        font-weight: 600;
+    }
+
+    .mail-meta {
+        @extend %maintenance-meta;
+    }
+}
+
 // Admin recycle bin
 .admin-restore {
     .restore-search {

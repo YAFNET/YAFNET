@@ -33,14 +33,15 @@ public static class ForumPagesExtensions
 {
     /// <summary>
     /// The pages only the host admin can use (they can't be granted to the admins of a board):
-    /// the boards, the host settings, the page access, and the pages that work on the whole database or application.
+    /// the boards, the host settings, the page access, and the pages that work on the whole database or application
+    /// (the mail queue has the mails of all boards).
     /// </summary>
     public readonly static string[] HostAdminPages =
     [
         nameof(ForumPages.Admin_Boards), nameof(ForumPages.Admin_EditBoard), nameof(ForumPages.Admin_HostSettings),
         nameof(ForumPages.Admin_PageAccessList), nameof(ForumPages.Admin_PageAccessEdit), nameof(ForumPages.Admin_RunSql),
         nameof(ForumPages.Admin_ReIndex), nameof(ForumPages.Admin_Backup), nameof(ForumPages.Admin_Languages), nameof(ForumPages.Admin_EditLanguage),
-        nameof(ForumPages.Admin_RestartApp), nameof(ForumPages.Admin_TestData)
+        nameof(ForumPages.Admin_RestartApp), nameof(ForumPages.Admin_TestData), nameof(ForumPages.Admin_MailQueue)
     ];
 
     /// <param name="page">The page.</param>

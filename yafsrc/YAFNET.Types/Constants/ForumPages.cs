@@ -647,5 +647,10 @@ public enum ForumPages
     /// <summary>
     /// The Calendar page (the events of the topics).
     /// </summary>
-    Calendar
+    Calendar,
+
+    /// <summary>
+    /// The Admin mail queue page (host admin).
+    /// </summary>
+    Admin_MailQueue
 }

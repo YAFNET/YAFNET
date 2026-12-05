@@ -759,6 +759,10 @@
             "#text": "查看/编辑邮件"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "查看邮件队列"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "查看/编辑勋章"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "统计数据："
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} 封邮件无法发送。"
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "邮件服务器正在限制发送，等待中的邮件将在 {0} 之后发送。"
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "查看邮件队列"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "删除此邮件？它将不会被发送。"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "删除所有发送失败的邮件？它们将不会被发送。"
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "加入队列"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "删除失败的邮件"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "没有邮件"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "此列表中没有邮件。"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "论坛的每封邮件都会先保存在这里，然后在后台发送。邮件服务器暂时无法接收的邮件会在稍后重新发送（持续 3 天），被邮件服务器拒绝的邮件（例如地址不存在）会立即失败。已发送的邮件保留 2 天（不含内容），失败的邮件保留 30 天。"
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "最后错误"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "最近一小时已发送 {0} / {1} 封邮件（邮件配置中的 MaxMailsPerHour）。"
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "邮件已删除。"
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "已删除 {0} 封失败的邮件。"
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "无法重新发送此邮件，它已被发送或删除。"
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "邮件正在发送。"
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "正在发送 {0} 封邮件。"
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "下次尝试"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "邮件服务器正在限制发送（例如主机商的每小时限制）：等待中的邮件将在 {0} 之后发送。"
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "立即发送"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "全部立即发送"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "立即发送等待中和失败的邮件（例如在修正邮件设置之后）"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "已发送"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "状态"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "全部"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "失败"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "等待中"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "已发送"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "邮件队列"
+          },
+          {
+            "@tag": "TO",
+            "#text": "收件人"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "尝试次数"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} 次尝试"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "邮件"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "邮件队列"
           },
           {
             "@tag": "ADMIN_MEDALS",

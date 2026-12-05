@@ -759,6 +759,10 @@
             "#text": "Betrachtet/bearbeitet E-Mails"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Betrachtet die E-Mail-Warteschlange"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Betrachtet/bearbeitet Medaillen"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Statistik für"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} E-Mail(s) konnten nicht gesendet werden."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Der Mailserver drosselt den Versand, die wartenden E-Mails werden nach {0} gesendet."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "E-Mail-Warteschlange anzeigen"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Diese E-Mail löschen? Sie wird nicht gesendet."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Alle fehlgeschlagenen E-Mails löschen? Sie werden nicht gesendet."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Eingereiht"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Fehlgeschlagene E-Mails löschen"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Keine E-Mails"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "In dieser Liste sind keine E-Mails."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Jede E-Mail des Forums wird zuerst hier gespeichert und im Hintergrund gesendet. Eine E-Mail, die der Mailserver gerade nicht annehmen kann, wird später erneut gesendet (3 Tage lang), eine E-Mail, die der Mailserver ablehnt (z. B. eine unbekannte Adresse), schlägt sofort fehl. Gesendete E-Mails bleiben 2 Tage ohne Inhalt erhalten, fehlgeschlagene 30 Tage."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Letzter Fehler"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} von {1} E-Mails in der letzten Stunde gesendet (MaxMailsPerHour der Mail-Konfiguration)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Die E-Mail wurde gelöscht."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} fehlgeschlagene E-Mail(s) gelöscht."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "Die E-Mail kann nicht erneut gesendet werden, sie wurde bereits gesendet oder gelöscht."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "Die E-Mail wird gesendet."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} E-Mail(s) werden gesendet."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Nächster Versuch"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Der Mailserver drosselt den Versand (z. B. das Stundenlimit des Hosters): Die wartenden E-Mails werden nach {0} gesendet."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Jetzt senden"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Alle jetzt senden"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Sendet die wartenden und die fehlgeschlagenen E-Mails jetzt (z. B. nachdem die Mail-Einstellungen korrigiert wurden)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Gesendet"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Status"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Alle"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Fehlgeschlagen"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Wartend"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Gesendet"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "E-Mail-Warteschlange"
+          },
+          {
+            "@tag": "TO",
+            "#text": "An"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Versuche"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} Versuch(e)"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "E-Mail"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "E-Mail-Warteschlange"
           },
           {
             "@tag": "ADMIN_MEDALS",

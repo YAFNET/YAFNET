@@ -759,6 +759,10 @@
             "#text": "Bekijkt/bewerkt e-mails"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Bekijkt de e-mailwachtrij"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Bekijkt/bewerkt medailles"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Statistieken voor"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-mail(s) konden niet worden verzonden."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "De mailserver beperkt het verzenden, de wachtende e-mails worden na {0} verzonden."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "E-mailwachtrij tonen"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Deze e-mail verwijderen? Hij wordt niet verzonden."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Alle mislukte e-mails verwijderen? Ze worden niet verzonden."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "In wachtrij"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Mislukte e-mails verwijderen"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Geen e-mails"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Er staan geen e-mails in deze lijst."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Elke e-mail van het forum wordt eerst hier opgeslagen en op de achtergrond verzonden. Een e-mail die de mailserver nu niet kan aannemen, wordt later opnieuw verzonden (3 dagen lang), een e-mail die de mailserver weigert (bijv. een onbekend adres) mislukt meteen. Verzonden e-mails worden 2 dagen zonder inhoud bewaard, mislukte e-mails 30 dagen."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Laatste fout"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} van {1} e-mails verzonden in het afgelopen uur (MaxMailsPerHour van de mailconfiguratie)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "De e-mail is verwijderd."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} mislukte e-mail(s) verwijderd."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "De e-mail kan niet opnieuw worden verzonden, hij is al verzonden of verwijderd."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "De e-mail wordt verzonden."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-mail(s) worden verzonden."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Volgende poging"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "De mailserver beperkt het verzenden (bijv. de uurlimiet van de hoster): de wachtende e-mails worden na {0} verzonden."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Nu verzenden"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Alles nu verzenden"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Verzendt de wachtende en de mislukte e-mails nu (bijv. nadat de mailinstellingen zijn gecorrigeerd)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Verzonden"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Statussen"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Alle"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Mislukt"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Wachtend"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Verzonden"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "E-mailwachtrij"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Aan"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Pogingen"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} poging(en)"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "E-mail"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "E-mailwachtrij"
           },
           {
             "@tag": "ADMIN_MEDALS",

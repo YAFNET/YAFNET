@@ -759,6 +759,10 @@
             "#text": "Viser/redigerer e-mails"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Viser mailkøen"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Viser/redigerer medaljer"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Statistik for"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-mail(s) kunne ikke sendes."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Mailserveren begrænser afsendelsen, de ventende e-mails sendes efter {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Vis mailkøen"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Slet denne e-mail? Den bliver ikke sendt."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Slet alle mislykkede e-mails? De bliver ikke sendt."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Sat i kø"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Slet mislykkede e-mails"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ingen e-mails"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Der er ingen e-mails på denne liste."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Hver e-mail fra forummet gemmes først her og sendes i baggrunden. En e-mail, som mailserveren ikke kan modtage nu, sendes igen senere (i 3 dage), en e-mail, som mailserveren afviser (f.eks. en ukendt adresse), mislykkes med det samme. Sendte e-mails gemmes i 2 dage uden indhold, mislykkede i 30 dage."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Seneste fejl"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} af {1} e-mails sendt i den seneste time (MaxMailsPerHour i mailkonfigurationen)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "E-mailen er slettet."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} mislykkede e-mail(s) slettet."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "E-mailen kan ikke sendes igen, den er allerede sendt eller slettet."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "E-mailen bliver sendt."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-mail(s) bliver sendt."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Næste forsøg"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Mailserveren begrænser afsendelsen (f.eks. hostens grænse pr. time): de ventende e-mails sendes efter {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Send nu"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Send alle nu"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Sender de ventende og de mislykkede e-mails nu (f.eks. efter at mailindstillingerne er rettet)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Sendt"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Statusser"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Alle"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Mislykkede"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Venter"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Sendt"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mailkø"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Til"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Forsøg"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} forsøg"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "Mail"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Mailkø"
           },
           {
             "@tag": "ADMIN_MEDALS",

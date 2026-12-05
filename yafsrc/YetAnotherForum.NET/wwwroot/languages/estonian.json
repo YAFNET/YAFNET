@@ -759,6 +759,10 @@
             "#text": "Avab/muudab e-kirju"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Avab e-kirjade järjekorra"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Avab/muudab medaleid"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Statistika:"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-kirja ei õnnestunud saata."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Meiliserver piirab saatmist, ootel e-kirjad saadetakse pärast {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Näita e-kirjade järjekorda"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Kas kustutada see e-kiri? Seda ei saadeta."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Kas kustutada kõik nurjunud e-kirjad? Neid ei saadeta."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Järjekorda lisatud"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Kustuta nurjunud e-kirjad"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "E-kirju pole"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Selles loendis pole e-kirju."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Iga foorumi e-kiri salvestatakse esmalt siia ja saadetakse taustal. E-kiri, mida meiliserver praegu vastu võtta ei saa, saadetakse hiljem uuesti (3 päeva jooksul), e-kiri, mille server tagasi lükkab (nt tundmatu aadress), nurjub kohe. Saadetud e-kirju hoitakse 2 päeva ilma sisuta, nurjunuid 30 päeva."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Viimane viga"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "Viimase tunni jooksul saadeti {0} e-kirja {1}-st (meilikonfiguratsiooni MaxMailsPerHour)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "E-kiri kustutati."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} nurjunud e-kirja kustutati."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "E-kirja ei saa uuesti saata, see on juba saadetud või kustutatud."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "E-kirja saadetakse."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-kirja saadetakse."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Järgmine katse"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Meiliserver piirab saatmist (nt teenusepakkuja tunnipiirang): ootel e-kirjad saadetakse pärast {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Saada kohe"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Saada kõik kohe"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Saadab ootel ja nurjunud e-kirjad kohe (nt pärast meiliseadete parandamist)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Saadetud"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Olekud"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Kõik"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Nurjunud"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Ootel"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Saadetud"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "E-kirjade järjekord"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Saaja"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Katsed"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} katse(t)"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "E-post"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "E-kirjade järjekord"
           },
           {
             "@tag": "ADMIN_MEDALS",

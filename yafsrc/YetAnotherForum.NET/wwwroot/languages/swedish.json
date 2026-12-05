@@ -759,6 +759,10 @@
             "#text": "Visar/redigerar e-post"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Visar e-postkön"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Visar/redigerar medaljer"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Statistik för"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-postmeddelande(n) kunde inte skickas."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "E-postservern begränsar utskicken, de väntande e-postmeddelandena skickas efter {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Visa e-postkön"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ta bort det här e-postmeddelandet? Det skickas inte."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Ta bort alla misslyckade e-postmeddelanden? De skickas inte."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Köat"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Ta bort misslyckade e-postmeddelanden"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Inga e-postmeddelanden"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Det finns inga e-postmeddelanden i den här listan."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Varje e-postmeddelande från forumet sparas först här och skickas i bakgrunden. Ett meddelande som e-postservern inte kan ta emot nu skickas igen senare (i 3 dagar), ett meddelande som servern avvisar (t.ex. en okänd adress) misslyckas direkt. Skickade meddelanden sparas i 2 dagar utan innehåll, misslyckade i 30 dagar."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Senaste fel"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} av {1} e-postmeddelanden skickade den senaste timmen (MaxMailsPerHour i e-postkonfigurationen)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "E-postmeddelandet har tagits bort."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} misslyckade e-postmeddelande(n) borttagna."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "E-postmeddelandet kan inte skickas igen, det har redan skickats eller tagits bort."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "E-postmeddelandet skickas."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-postmeddelande(n) skickas."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Nästa försök"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "E-postservern begränsar utskicken (t.ex. leverantörens timgräns): de väntande e-postmeddelandena skickas efter {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Skicka nu"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Skicka alla nu"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Skickar de väntande och de misslyckade e-postmeddelandena nu (t.ex. efter att e-postinställningarna har rättats)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Skickat"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Statusar"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Alla"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Misslyckade"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Väntande"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Skickade"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "E-postkö"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Till"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Försök"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} försök"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "E-post"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "E-postkö"
           },
           {
             "@tag": "ADMIN_MEDALS",

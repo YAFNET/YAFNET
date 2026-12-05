@@ -759,6 +759,10 @@
             "#text": "Przegląda/edytuje e-maile"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Przegląda kolejkę e-mail"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Przegląda/edytuje medale"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Statystyki dla"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "Nie udało się wysłać wiadomości: {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Serwer pocztowy ogranicza wysyłanie, oczekujące wiadomości zostaną wysłane po {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Pokaż kolejkę e-mail"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Usunąć tę wiadomość e-mail? Nie zostanie wysłana."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Usunąć wszystkie nieudane wiadomości e-mail? Nie zostaną wysłane."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "W kolejce od"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Usuń nieudane wiadomości"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Brak wiadomości"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Na tej liście nie ma wiadomości e-mail."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Każda wiadomość e-mail forum jest najpierw zapisywana tutaj i wysyłana w tle. Wiadomość, której serwer pocztowy nie może teraz przyjąć, jest wysyłana ponownie później (przez 3 dni), wiadomość odrzucona przez serwer (np. nieznany adres) od razu kończy się niepowodzeniem. Wysłane wiadomości są przechowywane 2 dni bez treści, nieudane 30 dni."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Ostatni błąd"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "Wysłano {0} z {1} wiadomości w ostatniej godzinie (MaxMailsPerHour w konfiguracji poczty)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Wiadomość została usunięta."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "Usunięto nieudane wiadomości: {0}."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "Nie można ponownie wysłać wiadomości, została już wysłana lub usunięta."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "Wiadomość jest wysyłana."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "Wysyłane wiadomości: {0}."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Następna próba"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Serwer pocztowy ogranicza wysyłanie (np. godzinowy limit hostingu): oczekujące wiadomości zostaną wysłane po {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Wyślij teraz"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Wyślij wszystkie teraz"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Wysyła teraz oczekujące i nieudane wiadomości (np. po poprawieniu ustawień poczty)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Wysłano"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Stany"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Wszystkie"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Nieudane"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Oczekujące"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Wysłane"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kolejka e-mail"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Do"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Próby"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "Próby: {0}"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "E-mail"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Kolejka e-mail"
           },
           {
             "@tag": "ADMIN_MEDALS",

@@ -759,6 +759,10 @@
             "#text": "Prezerá/upravuje e-maily"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Prezerá front e-mailov"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Prezerá/upravuje medaily"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Štatistiky pre"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "Nepodarilo sa odoslať e-maily: {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Poštový server obmedzuje odosielanie, čakajúce e-maily budú odoslané po {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Zobraziť front e-mailov"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Odstrániť tento e-mail? Nebude odoslaný."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Odstrániť všetky neúspešné e-maily? Nebudú odoslané."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Zaradené"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Odstrániť neúspešné e-maily"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Žiadne e-maily"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "V tomto zozname nie sú žiadne e-maily."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Každý e-mail fóra sa najprv uloží sem a odošle sa na pozadí. E-mail, ktorý poštový server teraz nemôže prijať, sa neskôr odošle znova (počas 3 dní), e-mail, ktorý server odmietne (napr. neznáma adresa), okamžite zlyhá. Odoslané e-maily sa uchovávajú 2 dni bez obsahu, neúspešné 30 dní."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Posledná chyba"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "Za poslednú hodinu odoslaných {0} z {1} e-mailov (MaxMailsPerHour v konfigurácii pošty)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "E-mail bol odstránený."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "Odstránené neúspešné e-maily: {0}."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "E-mail nemožno znova odoslať, už bol odoslaný alebo odstránený."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "E-mail sa odosiela."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "Odosielané e-maily: {0}."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Ďalší pokus"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Poštový server obmedzuje odosielanie (napr. hodinový limit poskytovateľa): čakajúce e-maily budú odoslané po {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Odoslať teraz"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Odoslať všetko teraz"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Odošle teraz čakajúce a neúspešné e-maily (napr. po oprave nastavení pošty)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Odoslané"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Stavy"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Všetky"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Neúspešné"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Čakajúce"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Odoslané"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Front e-mailov"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Komu"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Pokusy"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "Pokusy: {0}"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "E-mail"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Front e-mailov"
           },
           {
             "@tag": "ADMIN_MEDALS",

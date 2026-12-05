@@ -45,6 +45,31 @@
 	</alert>
 }
 
+@* mails that could not be sent, or the mail server throttles the sending (host admin) *@
+@if (Model.FailedMails > 0 || Model.MailsPausedUntil.HasValue)
+{
+	<alert type="warning" id="DashboardMailQueue">
+		<div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+			<div>
+				@Html.Icon("paper-plane")
+				@if (Model.FailedMails > 0)
+				{
+					<span>@Model.GetTextFormatted("MAILQUEUE_FAILED", Model.FailedMails)</span>
+				}
+				@if (Model.MailsPausedUntil.HasValue)
+				{
+					<span>@Model.GetTextFormatted("MAILQUEUE_PAUSED", Model.Get<IDateTimeService>().FormatDateTimeShort(Model.MailsPausedUntil.Value))</span>
+				}
+			</div>
+			<a button-style="Warning"
+			   button-size="Small"
+			   Icon="paper-plane"
+			   text-localized-page="ADMIN_ADMIN" text-localized-tag="MAILQUEUE_SHOW"
+			   href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Admin_MailQueue, new { s = Model.FailedMails > 0 ? (int)MailQueueStatus.Failed : (int)MailQueueStatus.Pending }))"></a>
+		</div>
+	</alert>
+}
+
 <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
 	<h2 class="h4 mb-0">
 		@Html.IconHeader("tachometer-alt", "ADMIN_ADMIN", "HEADER3")

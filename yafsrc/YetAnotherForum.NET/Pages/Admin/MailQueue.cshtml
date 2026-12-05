@@ -1,0 +1,214 @@
+@page "{p:int=1}/{handler?}"
+
+@model YAF.Pages.Admin.MailQueueModel
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Types.Interfaces.Services
+@using YAF.Types.Objects
+@using YAF.Web.HtmlHelpers
+
+<form method="post" class="admin-edit-form admin-mail-queue">
+    <input type="hidden" asp-for="Status" />
+
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h4 mb-0">
+            @Html.Icon("paper-plane")@Html.LocalizedText("ADMIN_MAILQUEUE", "TITLE")
+            <span class="badge text-bg-secondary align-middle ms-1">@Model.Total</span>
+        </h2>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="input-group input-group-sm w-auto" role="group">
+                <div class="input-group-text">
+                    @Html.LocalizedText("SHOW"):
+                </div>
+                <select asp-for="@Model.Size"
+                        asp-items="Model.PageSizeList"
+                        title="@Html.LocalizedText("COMMON", "SHOW_TITLE")"
+                        aria-label="@Html.LocalizedText("COMMON", "SHOW_TITLE")"
+                        class="form-select"
+                        onchange="this.form.submit();"></select>
+            </div>
+            @if (Model.Counts[MailQueueStatus.Failed] + Model.Counts[MailQueueStatus.Pending] > 0)
+            {
+                <button button-style="Primary"
+                        button-size="Small"
+                        Icon="paper-plane"
+                        asp-page-handler="RetryAll"
+                        data-retry-all="true"
+                        text-localized-page="ADMIN_MAILQUEUE" text-localized-tag="RETRY_ALL"
+                        title-localized-page="ADMIN_MAILQUEUE" title-localized-tag="RETRY_ALL_HELP">
+                </button>
+            }
+            @if (Model.Counts[MailQueueStatus.Failed] > 0)
+            {
+                <button button-style="Danger"
+                        button-size="Small"
+                        Icon="trash"
+                        asp-page-handler="DeleteFailed"
+                        data-delete-failed="true"
+                        text-localized-page="ADMIN_MAILQUEUE" text-localized-tag="DELETE_FAILED"
+                        return-confirm-tag="CONFIRM_DELETE_FAILED">
+                </button>
+            }
+        </div>
+    </div>
+
+    <p class="text-body-secondary small">@Html.LocalizedText("ADMIN_MAILQUEUE", "INFO")</p>
+
+    @if (Model.PausedUntil.HasValue)
+    {
+        <alert type="warning" id="MailQueuePaused">
+            @Html.Icon("pause-circle")@Model.GetTextFormatted("PAUSED", Model.Get<IDateTimeService>().FormatDateTimeShort(Model.PausedUntil.Value))
+        </alert>
+    }
+
+    @if (Model.MaxMailsPerHour > 0)
+    {
+        <div class="small text-body-secondary mb-3" id="MailQueueLimit">
+            @Html.Icon("hourglass-half")@Model.GetTextFormatted("LIMIT", Model.SentLastHour, Model.MaxMailsPerHour)
+        </div>
+    }
+
+    @* the states, a chip shows the mails of its state *@
+    <div class="mail-states d-flex flex-wrap gap-2 mb-3" role="group" aria-label="@Html.LocalizedText("ADMIN_MAILQUEUE", "STATES")">
+        <button type="submit"
+                class="btn btn-sm mail-state @(Model.Status == -1 ? "btn-secondary" : "btn-outline-secondary")"
+                asp-page-handler="Filter"
+                asp-route-p="1"
+                data-status="-1"
+                data-set-values='{"#Status":"-1"}'>
+            @Html.LocalizedText("ADMIN_MAILQUEUE", "STATUS_ALL")
+            <span class="badge rounded-pill bg-body text-body-emphasis ms-1">@Model.Counts.Values.Sum()</span>
+        </button>
+        @foreach (var status in new[] { MailQueueStatus.Pending, MailQueueStatus.Failed, MailQueueStatus.Sent })
+        {
+            var (icon, color) = YAF.Pages.Admin.MailQueueModel.GetStatusIcon(status);
+            var selected = (int)status == Model.Status;
+
+            <button type="submit"
+                    class="btn btn-sm mail-state @(selected ? $"btn-{color}" : $"btn-outline-{color}")"
+                    asp-page-handler="Filter"
+                    asp-route-p="1"
+                    data-status="@((int)status)"
+                    data-set-values='@($"{{\"#Status\":\"{(int)status}\"}}")'>
+                @Html.Icon(icon)@Model.GetStatusName(status)
+                <span class="badge rounded-pill bg-body text-body-emphasis ms-1">@Model.Counts[status]</span>
+            </button>
+        }
+    </div>
+
+    @if (Model.List.Count > 0)
+    {
+        <ul class="list-group mb-3">
+            @foreach (var mail in Model.List)
+            {
+                var status = mail.QueueStatus;
+                var (icon, color) = YAF.Pages.Admin.MailQueueModel.GetStatusIcon(status);
+                var canRetry = status != MailQueueStatus.Sent;
+
+                <li class="list-group-item list-group-item-menu mail-row" data-status="@mail.Status" data-mail-id="@mail.ID">
+                    <div class="mail-head">
+                        <span class="mail-icon bg-@(color)-subtle text-@(color)-emphasis" title="@Model.GetStatusName(status)">
+                            <i class="fas fa-@icon fa-fw"></i>
+                        </span>
+                        <div class="mail-main">
+                            <div class="mail-subject text-break">@(mail.Subject.IsSet() ? mail.Subject : "-")</div>
+                            <div class="mail-meta small text-body-secondary">
+                                <span class="badge bg-@(color)-subtle text-@(color)-emphasis border border-@(color)-subtle">@Model.GetStatusName(status)</span>
+                                <span class="text-break" title="@Html.LocalizedText("ADMIN_MAILQUEUE", "TO")">
+                                    @Html.Icon("envelope")@mail.ToEmail
+                                </span>
+                                <span title="@Html.LocalizedText("ADMIN_MAILQUEUE", "CREATED")">
+                                    @Html.Icon("clock")@Html.Raw(Model.Get<IDateTimeService>().FormatDateTimeTopic(mail.Created))
+                                </span>
+                                @if (status == MailQueueStatus.Sent && mail.SentOn.HasValue)
+                                {
+                                    <span title="@Html.LocalizedText("ADMIN_MAILQUEUE", "SENT_ON")">
+                                        @Html.Icon("paper-plane")@Html.Raw(Model.Get<IDateTimeService>().FormatDateTimeTopic(mail.SentOn.Value))
+                                    </span>
+                                }
+                                else if (status == MailQueueStatus.Pending && mail.NextAttempt > DateTime.UtcNow)
+                                {
+                                    <span class="mail-next" title="@Html.LocalizedText("ADMIN_MAILQUEUE", "NEXT_ATTEMPT")">
+                                        @Html.Icon("rotate-right")@Html.Raw(Model.Get<IDateTimeService>().FormatDateTimeTopic(mail.NextAttempt))
+                                    </span>
+                                }
+                                @if (mail.Tries > 0)
+                                {
+                                    <span title="@Html.LocalizedText("ADMIN_MAILQUEUE", "TRIES")">
+                                        @Html.Icon("sync")@Model.GetTextFormatted("TRIES_COUNT", mail.Tries)
+                                    </span>
+                                }
+                            </div>
+                            @if (mail.LastError.IsSet() && status != MailQueueStatus.Sent)
+                            {
+                                <div class="mail-error small text-danger-emphasis text-break mt-1" title="@Html.LocalizedText("ADMIN_MAILQUEUE", "LAST_ERROR")">
+                                    @Html.Icon("triangle-exclamation")@mail.LastError
+                                </div>
+                            }
+                        </div>
+                        <div class="btn-group btn-group-sm mail-actions">
+                            @if (canRetry)
+                            {
+                                <button button-style="Primary"
+                                        button-size="Small"
+                                        asp-page-handler="Retry"
+                                        asp-route-id="@Html.Raw(mail.ID)"
+                                        Icon="paper-plane"
+                                        text-localized-page="ADMIN_MAILQUEUE" text-localized-tag="RETRY"
+                                        title-localized-page="ADMIN_MAILQUEUE" title-localized-tag="RETRY">
+                                </button>
+                            }
+                            <button button-style="Danger"
+                                    button-size="Small"
+                                    asp-page-handler="Delete"
+                                    asp-route-id="@Html.Raw(mail.ID)"
+                                    return-confirm-tag="CONFIRM_DELETE"
+                                    title-localized-tag="DELETE"
+                                    Icon="trash"
+                                    text-localized-tag="DELETE">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="dropdown-menu context-menu" aria-labelledby="context menu">
+                        @if (canRetry)
+                        {
+                            <button button-style="None"
+                                    class="dropdown-item"
+                                    asp-page-handler="Retry"
+                                    asp-route-id="@Html.Raw(mail.ID)"
+                                    Icon="paper-plane"
+                                    text-localized-page="ADMIN_MAILQUEUE" text-localized-tag="RETRY">
+                            </button>
+                        }
+                        <button button-style="None"
+                                class="dropdown-item"
+                                asp-page-handler="Delete"
+                                asp-route-id="@Html.Raw(mail.ID)"
+                                return-confirm-tag="CONFIRM_DELETE"
+                                Icon="trash"
+                                text-localized-tag="DELETE">
+                        </button>
+                    </div>
+                </li>
+            }
+        </ul>
+
+        @await Html.PartialAsync("_Pagination", new Pagination { TotalRows = Model.Total, Size = Model.Size })
+    }
+    else
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <empty icon="paper-plane"
+                       header-text-page="ADMIN_MAILQUEUE" header-text-tag="EMPTY_HEADER"
+                       message-text-page="ADMIN_MAILQUEUE" message-text-tag="EMPTY_MESSAGE">
+                </empty>
+            </div>
+        </div>
+    }
+</form>
+
+@section Scripts {
+    <script src="~/js/admin-edit-form.min.js" asp-append-version="true"></script>
+}

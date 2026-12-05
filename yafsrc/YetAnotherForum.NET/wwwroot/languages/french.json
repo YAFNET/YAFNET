@@ -759,6 +759,10 @@
             "#text": "Consulte/modifie les e-mails"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Consulte la file d'attente des e-mails"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Consulte/modifie les médailles"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Statistiques pour"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-mail(s) n'ont pas pu être envoyés."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Le serveur de messagerie limite l'envoi, les e-mails en attente seront envoyés après {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Afficher la file d'attente des e-mails"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Supprimer cet e-mail ? Il ne sera pas envoyé."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Supprimer tous les e-mails en échec ? Ils ne seront pas envoyés."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Mis en file"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Supprimer les e-mails en échec"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Aucun e-mail"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Il n'y a aucun e-mail dans cette liste."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Chaque e-mail du forum est d'abord enregistré ici puis envoyé en arrière-plan. Un e-mail que le serveur de messagerie ne peut pas accepter maintenant est renvoyé plus tard (pendant 3 jours), un e-mail que le serveur refuse (p. ex. une adresse inconnue) échoue immédiatement. Les e-mails envoyés sont conservés 2 jours sans leur contenu, les e-mails en échec 30 jours."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Dernière erreur"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} sur {1} e-mails envoyés au cours de la dernière heure (MaxMailsPerHour de la configuration de messagerie)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "L'e-mail a été supprimé."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} e-mail(s) en échec supprimé(s)."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "L'e-mail ne peut pas être renvoyé, il a déjà été envoyé ou supprimé."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "L'e-mail est en cours d'envoi."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-mail(s) en cours d'envoi."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Prochaine tentative"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Le serveur de messagerie limite l'envoi (p. ex. la limite horaire de l'hébergeur) : les e-mails en attente seront envoyés après {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Envoyer maintenant"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Tout envoyer maintenant"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Envoie maintenant les e-mails en attente et en échec (p. ex. après la correction des paramètres de messagerie)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Envoyé"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "États"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Tous"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "En échec"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "En attente"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Envoyés"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "File d'attente des e-mails"
+          },
+          {
+            "@tag": "TO",
+            "#text": "À"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Tentatives"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} tentative(s)"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "E-mail"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "File d'attente des e-mails"
           },
           {
             "@tag": "ADMIN_MEDALS",

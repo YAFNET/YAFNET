@@ -759,6 +759,10 @@
             "#text": "E-postaları görüntüleme/düzenleme"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "E-posta kuyruğunu görüntüleme"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Madalyaları görüntüleme/düzenleme"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "İstatistikler:"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-posta gönderilemedi."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Posta sunucusu gönderimi kısıtlıyor, bekleyen e-postalar {0} sonrasında gönderilecek."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "E-posta kuyruğunu göster"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Bu e-posta silinsin mi? Gönderilmeyecek."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Başarısız tüm e-postalar silinsin mi? Gönderilmeyecekler."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Kuyruğa alındı"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Başarısız e-postaları sil"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "E-posta yok"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Bu listede e-posta yok."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Forumun her e-postası önce burada kaydedilir ve arka planda gönderilir. Posta sunucusunun şu anda kabul edemediği bir e-posta daha sonra yeniden gönderilir (3 gün boyunca), sunucunun reddettiği bir e-posta (ör. bilinmeyen bir adres) hemen başarısız olur. Gönderilen e-postalar içerikleri olmadan 2 gün, başarısız olanlar 30 gün saklanır."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Son hata"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "Son bir saatte {1} e-postanın {0} tanesi gönderildi (posta yapılandırmasındaki MaxMailsPerHour)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "E-posta silindi."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} başarısız e-posta silindi."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "E-posta yeniden gönderilemiyor, zaten gönderilmiş veya silinmiş."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "E-posta gönderiliyor."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-posta gönderiliyor."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Sonraki deneme"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Posta sunucusu gönderimi kısıtlıyor (ör. barındırma sağlayıcısının saatlik sınırı): bekleyen e-postalar {0} sonrasında gönderilecek."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Şimdi gönder"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Tümünü şimdi gönder"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Bekleyen ve başarısız e-postaları şimdi gönderir (ör. posta ayarları düzeltildikten sonra)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Gönderildi"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Durumlar"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Tümü"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Başarısız"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Bekleyen"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Gönderilen"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "E-posta kuyruğu"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Alıcı"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Denemeler"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} deneme"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "E-posta"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "E-posta kuyruğu"
           },
           {
             "@tag": "ADMIN_MEDALS",

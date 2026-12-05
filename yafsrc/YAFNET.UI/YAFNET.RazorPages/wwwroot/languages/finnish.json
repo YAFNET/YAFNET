@@ -759,6 +759,10 @@
             "#text": "Katselee/muokkaa sähköposteja"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Katselee sähköpostijonoa"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Katselee/muokkaa mitaleja"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Tilastot"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} sähköpostia ei voitu lähettää."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Postipalvelin rajoittaa lähettämistä, odottavat sähköpostit lähetetään {0} jälkeen."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Näytä sähköpostijono"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Poistetaanko tämä sähköposti? Sitä ei lähetetä."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Poistetaanko kaikki epäonnistuneet sähköpostit? Niitä ei lähetetä."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Jonossa"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Poista epäonnistuneet sähköpostit"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ei sähköposteja"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Tässä luettelossa ei ole sähköposteja."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Jokainen foorumin sähköposti tallennetaan ensin tänne ja lähetetään taustalla. Sähköposti, jota postipalvelin ei voi nyt vastaanottaa, lähetetään myöhemmin uudelleen (3 päivän ajan), sähköposti, jonka palvelin hylkää (esim. tuntematon osoite), epäonnistuu heti. Lähetetyt sähköpostit säilytetään 2 päivää ilman sisältöä, epäonnistuneet 30 päivää."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Viimeisin virhe"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0}/{1} sähköpostia lähetetty viimeisen tunnin aikana (sähköpostiasetusten MaxMailsPerHour)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Sähköposti poistettiin."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} epäonnistunutta sähköpostia poistettiin."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "Sähköpostia ei voi lähettää uudelleen, se on jo lähetetty tai poistettu."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "Sähköpostia lähetetään."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} sähköpostia lähetetään."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Seuraava yritys"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Postipalvelin rajoittaa lähettämistä (esim. palveluntarjoajan tuntiraja): odottavat sähköpostit lähetetään {0} jälkeen."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Lähetä nyt"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Lähetä kaikki nyt"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Lähettää odottavat ja epäonnistuneet sähköpostit nyt (esim. kun sähköpostiasetukset on korjattu)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Lähetetty"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Tilat"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Kaikki"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Epäonnistuneet"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Odottavat"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Lähetetyt"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Sähköpostijono"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Vastaanottaja"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Yritykset"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} yritystä"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "Sähköposti"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Sähköpostijono"
           },
           {
             "@tag": "ADMIN_MEDALS",

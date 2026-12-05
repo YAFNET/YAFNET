@@ -95,6 +95,16 @@ public static class HostMenuHtmlHelper
                 false,
                 "language"));
 
+        // Host - Mail Queue (the mails of all boards)
+        content.AppendHtml(
+            RenderMenuItem(
+                "dropdown-item",
+                context.Get<ILocalization>().GetText("ADMINMENU", "admin_MailQueue"),
+                context.Get<ILinkBuilder>().GetLink(ForumPages.Admin_MailQueue),
+                context.CurrentForumPage.PageName == ForumPages.Admin_MailQueue,
+                false,
+                "paper-plane"));
+
         // Host - Database Menu
         content.AppendHtml(RenderDatabaseMenu(context));
 

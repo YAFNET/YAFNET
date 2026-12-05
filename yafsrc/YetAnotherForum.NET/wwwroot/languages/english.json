@@ -759,6 +759,10 @@
                     "#text": "Views/edits mails"
                 },
                 {
+                    "@tag": "ADMIN_MAILQUEUE",
+                    "#text": "Views the mail queue"
+                },
+                {
                     "@tag": "ADMIN_MEDALS",
                     "#text": "Views/edits medals"
                 },
@@ -1449,6 +1453,18 @@
                 {
                     "@tag": "HEADER3",
                     "#text": "Statistics for"
+                },
+                {
+                    "@tag": "MAILQUEUE_FAILED",
+                    "#text": "{0} mail(s) could not be sent."
+                },
+                {
+                    "@tag": "MAILQUEUE_PAUSED",
+                    "#text": "The mail server throttles the sending, the waiting mails are sent after {0}."
+                },
+                {
+                    "@tag": "MAILQUEUE_SHOW",
+                    "#text": "Show the mail queue"
                 },
                 {
                     "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
             ]
         },
         {
+            "@name": "ADMIN_MAILQUEUE",
+            "Resource": [
+                {
+                    "@tag": "CONFIRM_DELETE",
+                    "#text": "Delete this mail? It will not be sent."
+                },
+                {
+                    "@tag": "CONFIRM_DELETE_FAILED",
+                    "#text": "Delete all failed mails? They will not be sent."
+                },
+                {
+                    "@tag": "CREATED",
+                    "#text": "Queued"
+                },
+                {
+                    "@tag": "DELETE_FAILED",
+                    "#text": "Delete failed mails"
+                },
+                {
+                    "@tag": "EMPTY_HEADER",
+                    "#text": "No mails"
+                },
+                {
+                    "@tag": "EMPTY_MESSAGE",
+                    "#text": "There are no mails in this list."
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "Every mail of the forum is saved here first and sent in the background. A mail the mail server can't take now is sent again later (for 3 days), a mail the mail server refuses (e.g. an unknown address) fails at once. Sent mails are kept for 2 days without their content, failed mails for 30 days."
+                },
+                {
+                    "@tag": "LAST_ERROR",
+                    "#text": "Last error"
+                },
+                {
+                    "@tag": "LIMIT",
+                    "#text": "{0} of {1} mails sent in the last hour (MaxMailsPerHour of the mail configuration)."
+                },
+                {
+                    "@tag": "MSG_DELETED",
+                    "#text": "The mail was deleted."
+                },
+                {
+                    "@tag": "MSG_DELETED_FAILED",
+                    "#text": "{0} failed mail(s) deleted."
+                },
+                {
+                    "@tag": "MSG_NOT_FOUND",
+                    "#text": "The mail can't be sent again, it was already sent or deleted."
+                },
+                {
+                    "@tag": "MSG_RETRY",
+                    "#text": "The mail is being sent."
+                },
+                {
+                    "@tag": "MSG_RETRY_ALL",
+                    "#text": "{0} mail(s) are being sent."
+                },
+                {
+                    "@tag": "NEXT_ATTEMPT",
+                    "#text": "Next attempt"
+                },
+                {
+                    "@tag": "PAUSED",
+                    "#text": "The mail server throttles the sending (e.g. the hourly limit of the hoster): the waiting mails are sent after {0}."
+                },
+                {
+                    "@tag": "RETRY",
+                    "#text": "Send now"
+                },
+                {
+                    "@tag": "RETRY_ALL",
+                    "#text": "Send all now"
+                },
+                {
+                    "@tag": "RETRY_ALL_HELP",
+                    "#text": "Sends the waiting and the failed mails now (e.g. after the mail settings were fixed)"
+                },
+                {
+                    "@tag": "SENT_ON",
+                    "#text": "Sent"
+                },
+                {
+                    "@tag": "STATES",
+                    "#text": "States"
+                },
+                {
+                    "@tag": "STATUS_ALL",
+                    "#text": "All"
+                },
+                {
+                    "@tag": "STATUS_FAILED",
+                    "#text": "Failed"
+                },
+                {
+                    "@tag": "STATUS_PENDING",
+                    "#text": "Waiting"
+                },
+                {
+                    "@tag": "STATUS_SENT",
+                    "#text": "Sent"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Mail Queue"
+                },
+                {
+                    "@tag": "TO",
+                    "#text": "To"
+                },
+                {
+                    "@tag": "TRIES",
+                    "#text": "Attempts"
+                },
+                {
+                    "@tag": "TRIES_COUNT",
+                    "#text": "{0} attempt(s)"
+                }
+            ]
+        },
+        {
             "@name": "ADMIN_MEDALS",
             "Resource": [
                 {
@@ -8432,6 +8569,10 @@
                 {
                     "@tag": "ADMIN_MAIL",
                     "#text": "Mail"
+                },
+                {
+                    "@tag": "ADMIN_MAILQUEUE",
+                    "#text": "Mail Queue"
                 },
                 {
                     "@tag": "ADMIN_MEDALS",

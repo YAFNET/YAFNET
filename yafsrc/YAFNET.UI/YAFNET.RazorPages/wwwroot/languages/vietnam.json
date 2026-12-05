@@ -759,6 +759,10 @@
             "#text": "Xem / chỉnh sửa thư"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Xem hàng đợi thư"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Xem / chỉnh sửa huy chương"
           },
@@ -1433,6 +1437,18 @@
           {
             "@tag": "HEADER3",
             "#text": "Thống kê cho"
+          },
+          {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "Không thể gửi {0} thư."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Máy chủ thư đang giới hạn việc gửi, các thư đang chờ sẽ được gửi sau {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Xem hàng đợi thư"
           },
           {
             "@tag": "MSG_MESSAGE_SEND",
@@ -7050,6 +7066,127 @@
         ]
       },
       {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Xóa thư này? Thư sẽ không được gửi."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Xóa tất cả thư gửi lỗi? Chúng sẽ không được gửi."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Đã xếp hàng"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Xóa thư gửi lỗi"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Không có thư"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Danh sách này không có thư nào."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Mỗi thư của diễn đàn được lưu ở đây trước rồi gửi trong nền. Thư mà máy chủ thư chưa nhận được lúc này sẽ được gửi lại sau (trong 3 ngày), thư bị máy chủ từ chối (ví dụ địa chỉ không tồn tại) sẽ lỗi ngay. Thư đã gửi được giữ 2 ngày không kèm nội dung, thư lỗi được giữ 30 ngày."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Lỗi gần nhất"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "Đã gửi {0} trên {1} thư trong giờ qua (MaxMailsPerHour của cấu hình thư)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Đã xóa thư."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "Đã xóa {0} thư gửi lỗi."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "Không thể gửi lại thư, thư đã được gửi hoặc đã bị xóa."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "Thư đang được gửi."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "Đang gửi {0} thư."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Lần thử tiếp theo"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Máy chủ thư đang giới hạn việc gửi (ví dụ giới hạn mỗi giờ của nhà cung cấp hosting): các thư đang chờ sẽ được gửi sau {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Gửi ngay"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Gửi tất cả ngay"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Gửi ngay các thư đang chờ và thư gửi lỗi (ví dụ sau khi đã sửa cài đặt thư)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Đã gửi"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Trạng thái"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Tất cả"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Lỗi"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Đang chờ"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Đã gửi"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Hàng đợi thư"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Đến"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Số lần thử"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} lần thử"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_MEDALS",
         "Resource": [
           {
@@ -8432,6 +8569,10 @@
           {
             "@tag": "ADMIN_MAIL",
             "#text": "Email"
+          },
+          {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Hàng đợi thư"
           },
           {
             "@tag": "ADMIN_MEDALS",
