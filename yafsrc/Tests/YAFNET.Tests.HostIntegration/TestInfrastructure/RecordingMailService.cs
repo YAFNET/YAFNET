@@ -43,10 +43,20 @@ public class RecordingMailService : IMailService
     public IReadOnlyList<MimeMessage> Sent => [.. this.sent];
 
     /// <inheritdoc />
+    /// <summary>
+    /// Gets or sets the recipient address whose mails fail like a mail server that refuses them (null: none).
+    /// </summary>
+    public string FailingAddress { get; set; }
+
     public Task SendAllAsync(IEnumerable<MimeMessage> messages)
     {
         foreach (var message in messages)
         {
+            if (this.FailingAddress != null && message.To.Mailboxes.Any(m => m.Address == this.FailingAddress))
+            {
+                throw new InvalidOperationException($"The mail server refused {this.FailingAddress}");
+            }
+
             this.sent.Enqueue(message);
         }
 
