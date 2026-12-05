@@ -23,7 +23,11 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using Microsoft.Extensions.DependencyInjection;
+
 using YAF.Tests.HostIntegration.TestInfrastructure;
+using YAF.Types.Constants;
+using YAF.Types.Interfaces;
 
 /// <summary>
 /// Admin > Edit User > Signature keeps the limits of the user (its rank): a BB code the rank does not allow, any BB
@@ -78,6 +82,21 @@ public partial class ScenarioTests
             (await SaveAsync("[u]Underlined[/u]")).Should().Contain("Your signature contains forbidden U BBCode.");
             (await SaveAsync("A signature that is far too long for the rank")).Should().Contain("It can have no more than 40 characters.");
             this.Value($"{Signature}{userId}").Should().Be("[list][*]One[/list] see [1]", "the refused signatures are not saved");
+
+            // a replace word makes the allowed signature too long: it is not saved
+            this.Scalar("insert into yaf_Replace_Words (BoardID, BadWord, GoodWord) values (1, 'sigexpand', 'a much longer text than the rank allows'); select 1");
+            this.Host.App.Services.GetRequiredService<IObjectStore>().Remove(Constants.Cache.ReplaceWords);
+
+            try
+            {
+                (await SaveAsync("Short sigexpand")).Should().Contain("It can have no more than 40 characters.");
+                this.Value($"{Signature}{userId}").Should().Be("[list][*]One[/list] see [1]", "the replaced signature is too long");
+            }
+            finally
+            {
+                this.Scalar("delete from yaf_Replace_Words where BadWord = 'sigexpand'; select 1");
+                this.Host.App.Services.GetRequiredService<IObjectStore>().Remove(Constants.Cache.ReplaceWords);
+            }
 
             // no bb codes at all
             this.Scalar("update yaf_Rank set UsrSigBBCodes = null where Name = 'Signature rank'; select 1");
