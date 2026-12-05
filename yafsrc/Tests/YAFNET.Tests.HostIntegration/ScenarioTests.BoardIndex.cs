@@ -76,12 +76,24 @@ public partial class ScenarioTests
 
         OkPage(response, body);
 
-        body.Should().Contain("forum_customimage_locked", "the locked forum shows its image as locked");
-        body.Should().Contain("forum_customimage_newposts", "the image forum shows its new post");
-        body.Should().MatchRegex(
-            @"fa-lock fa-stack-1x text-warning""></i></span></a>\s*<a [^>]*href=""/forum/\d+/locked-icon-forum""",
+        // the index shows a part of the forums, the script loads the next parts (other tests add forums)
+        var forums = body;
+
+        for (var index = 1; index <= 5; index++)
+        {
+            var (more, moreBody) = await HtmlForms.GetAsync(member, $"/ShowMore?index={index}");
+
+            OkPage(more, moreBody);
+
+            forums += moreBody;
+        }
+
+        forums.Should().Contain("forum_customimage_locked", "the locked forum shows its image as locked");
+        forums.Should().Contain("forum_customimage_newposts", "the image forum shows its new post");
+        forums.Should().MatchRegex(
+            @"fa-lock fa-stack-1x text-warning""></i></span></a>[\s\S]{0,600}?>Locked icon forum</a>",
             "the locked forum without image shows the locked icon");
-        body.Should().Contain("https://example.com/elsewhere").And.Contain("fa-external-link-alt", "the link forum opens the other website");
+        forums.Should().Contain("https://example.com/elsewhere").And.Contain("fa-external-link-alt", "the link forum opens the other website");
 
         // the parts the script of the page loads
         foreach (var part in new[] { "/ShowMore?index=1", "/RefreshCategories", "/ActiveDiscussions" })
