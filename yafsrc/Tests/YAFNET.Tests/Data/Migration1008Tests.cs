@@ -31,7 +31,7 @@ using YAF.Tests.TestInfrastructure;
 using YAF.Types.Models;
 
 /// <summary>
-/// The upgrade removing the unique constraint of the poll votes (YAF.NET 3.x).
+/// The upgrade removing the unique constraint of the poll votes (YAF.NET 3.x) and the one-sided friendships.
 /// </summary>
 [TestFixture]
 [NonParallelizable]
@@ -68,6 +68,29 @@ public class Migration1008Tests
                     Created = DateTime.UtcNow, NextAttempt = DateTime.UtcNow, ToEmail = "a@example.com", Message = "m"
                 });
         connection.Count<MailQueue>().Should().Be(1);
+    }
+
+    [Test]
+    [Description("The friendships removed for one member only are deleted, friendships and requests stay")]
+    public void Deletes_One_Sided_Friendships_Test()
+    {
+        using var connection = this.db.Open();
+
+        var requested = DateTime.UtcNow;
+
+        // friends (2 and 3), a friend removed by 4 (5 still listed 4), a request of 6 to 7
+        connection.InsertAll(
+            [
+                new Buddy { FromUserID = 2, ToUserID = 3, Approved = true, Requested = requested },
+                new Buddy { FromUserID = 3, ToUserID = 2, Approved = true, Requested = requested },
+                new Buddy { FromUserID = 5, ToUserID = 4, Approved = true, Requested = requested },
+                new Buddy { FromUserID = 6, ToUserID = 7, Approved = false, Requested = requested }
+            ]);
+
+        new Migration1008 { Db = connection }.Up();
+
+        connection.Select<Buddy>().Select(b => (b.FromUserID, b.ToUserID)).Should().BeEquivalentTo(
+            [(2, 3), (3, 2), (6, 7)]);
     }
 
     [Test]

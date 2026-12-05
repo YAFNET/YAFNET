@@ -97,6 +97,7 @@ YetAnotherForum.NET Changelog
 * Admin > Boards: a new board with a folder per board failed when the root of the static files was not set (the default), the board was created without its folders
 * Profile page failed for a gender value that is not in the list (old or imported data)
 * Board index: the image of a forum without read access showed its new posts (the icon of a forum without image did not)
+* Upgrade: friendships that were removed by only one of the two members before the fix (the other member still listed the removed friend) are deleted (migration 1008)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

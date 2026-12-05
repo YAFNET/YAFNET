@@ -37,7 +37,7 @@ using YAF.Types.Models.Identity;
 /// <summary>
 /// Version 1008 Migrations
 /// </summary>
-[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics, the auto-lock of topics (forum settings), the events of topics, the passkeys of the users and the notes of the moderators about users, the canned replies and the mail queue.")]
+[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics, the auto-lock of topics (forum settings), the events of topics, the passkeys of the users and the notes of the moderators about users, the canned replies and the mail queue, deletes the friendships that were only removed for one of the two members.")]
 public class Migration1008 : MigrationBase
 {
     /// <summary>
@@ -54,6 +54,7 @@ public class Migration1008 : MigrationBase
     public override void Up()
     {
         this.DropPollVoteUnique();
+        this.DeleteOneSidedFriendships();
 
         // the saved drafts of new topics and replies, the bookmarked posts, the warnings of the users, the scheduled
         // topics and the end of the priority of a topic
@@ -86,6 +87,35 @@ public class Migration1008 : MigrationBase
         if (this.Db.GetDialectProvider().Kind == DbKind.SqlServer)
         {
             this.AddMissingKeysOfOldVersions();
+        }
+    }
+
+    /// <summary>
+    /// A friendship is stored for both members (two approved rows). Removing a friend deleted only the row of the
+    /// member who removed the friend, the other member still listed the removed friend as a friend: the approved rows
+    /// without the row of the other member are deleted.
+    /// </summary>
+    private void DeleteOneSidedFriendships()
+    {
+        var dialect = this.Db.GetDialectProvider();
+        var buddies = this.Db.GetQuotedTableName<Buddy>();
+        var id = dialect.GetQuotedColumnName(nameof(Buddy.ID));
+        var fromUser = dialect.GetQuotedColumnName(nameof(Buddy.FromUserID));
+        var toUser = dialect.GetQuotedColumnName(nameof(Buddy.ToUserID));
+        var approved = dialect.GetQuotedColumnName(nameof(Buddy.Approved));
+
+        // selected first: MySQL does not delete from a table that its subquery reads
+        var ids = this.Db.Column<int>(
+            $"""
+             SELECT a.{id} FROM {buddies} a
+             WHERE a.{approved} = @approved AND NOT EXISTS (
+                 SELECT 1 FROM {buddies} b WHERE b.{fromUser} = a.{toUser} AND b.{toUser} = a.{fromUser})
+             """,
+            new { approved = true });
+
+        foreach (var chunk in ids.Chunk(500))
+        {
+            this.Db.DeleteByIds<Buddy>(chunk);
         }
     }
 
