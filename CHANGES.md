@@ -89,6 +89,7 @@ YetAnotherForum.NET Changelog
 * Atom feed link: the title of the feed in the head of the pages (feed readers, browsers) showed "Atom Feed &#183; <board name>" (the entity was encoded again): the character is used
 * Admin > Spam Words, Replace Words: the search field of the spam words had no placeholder and the titles of the replace words were cut, the texts have quotes ("Spam" Word...) that ended the attribute: the texts are encoded
 * Admin > Banned Emails, Banned IPs, Banned Names, Banned User Agents, Spam Words: the clear button of the search listed all entries again but the search stayed in the field: the field is emptied
+* My Friends, profile, post menu: a removed friend still listed the member as a friend (the friendship is stored for both members, only one side was removed): the friendship ends for both
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
