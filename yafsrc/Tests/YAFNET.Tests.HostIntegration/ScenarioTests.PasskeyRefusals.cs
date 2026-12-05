@@ -100,6 +100,7 @@ public partial class ScenarioTests
                 $"""
                  update yaf_AspNetUsers set IsApproved = 1, LockoutEndDateUtc = null where UserName = 'PasskeyRefused';
                  update yaf_User set Flags = Flags & ~32 where UserID = {userId};
+                 delete from yaf_AspNetUserPasskeys where UserId = (select Id from yaf_AspNetUsers where UserName = 'PasskeyRefused');
                  select 1
                  """);
         }
