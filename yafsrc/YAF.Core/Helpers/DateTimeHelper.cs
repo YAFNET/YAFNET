@@ -25,6 +25,7 @@
 namespace YAF.Core.Helpers;
 
 using System;
+using System.Globalization;
 using System.Text.RegularExpressions;
 
 /// <summary>
@@ -66,6 +67,27 @@ public static class DateTimeHelper
     public static DateTime SqlDbMinTime()
     {
         return DateTime.MinValue.AddYears(1902);
+    }
+
+    /// <summary>
+    /// Reads the value of a date field: the date field of the browser sends yyyy-MM-dd (it is read with the
+    /// gregorian calendar, the persian culture read 1990-05-17 as the year 2611), otherwise a date of the culture.
+    /// </summary>
+    /// <param name="value">The value of the field.</param>
+    /// <param name="culture">The culture of the user.</param>
+    /// <param name="date">The date.</param>
+    /// <returns>True if the value is a date.</returns>
+    public static bool TryReadDateField(string value, CultureInfo culture, out DateTime date)
+    {
+        date = default;
+
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return false;
+        }
+
+        return DateTime.TryParseExact(value.Trim(), "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out date)
+               || DateTime.TryParse(value, culture, DateTimeStyles.None, out date);
     }
 
     /// <summary>

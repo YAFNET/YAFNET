@@ -83,4 +83,24 @@ public class DateTimeHelperTests
     {
         DateTimeHelper.GetTimeZoneInfo("India Standard Time").BaseUtcOffset.Should().Be(TimeSpan.FromMinutes(330));
     }
+
+    [TestCase("1990-05-17", "fa-IR", "1990-05-17")]
+    [TestCase(" 2026-11-01 ", "de-DE", "2026-11-01")]
+    [TestCase("17.05.1990", "de-DE", "1990-05-17")]
+    [Description("TryReadDateField reads the yyyy-MM-dd of the date field as a gregorian date (also for the persian culture), otherwise a date of the culture")]
+    public void TryReadDateField_Reads_The_Date(string value, string culture, string expected)
+    {
+        DateTimeHelper.TryReadDateField(value, new System.Globalization.CultureInfo(culture), out var date).Should().BeTrue();
+
+        date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture).Should().Be(expected);
+    }
+
+    [TestCase(null)]
+    [TestCase("")]
+    [TestCase("no date")]
+    [Description("TryReadDateField refuses an empty value and a value that is no date")]
+    public void TryReadDateField_Refuses_No_Date(string value)
+    {
+        DateTimeHelper.TryReadDateField(value, new System.Globalization.CultureInfo("fa-IR"), out _).Should().BeFalse();
+    }
 }

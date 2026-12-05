@@ -130,10 +130,10 @@ public partial class SpamLog : AdminPage
         }
         else
         {
-            this.SinceDate.Text = DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays).ToString("yyyy-MM-dd");
+            this.SinceDate.Text = DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             this.SinceDate.TextMode = TextBoxMode.Date;
 
-            this.ToDate.Text = DateTime.UtcNow.Date.ToString("yyyy-MM-dd");
+            this.ToDate.Text = DateTime.UtcNow.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
             this.ToDate.TextMode = TextBoxMode.Date;
         }
 
@@ -301,7 +301,7 @@ public partial class SpamLog : AdminPage
             else
             {
                 // a value that is no date keeps the default
-                if (DateTime.TryParse(this.SinceDate.Text, ci, DateTimeStyles.None, out var since))
+                if (DateTimeHelper.TryReadDateField(this.SinceDate.Text, ci, out var since))
                 {
                     sinceDate = since;
                 }
@@ -326,7 +326,7 @@ public partial class SpamLog : AdminPage
             else
             {
                 // a value that is no date keeps the default
-                if (DateTime.TryParse(this.ToDate.Text, ci, DateTimeStyles.None, out var to))
+                if (DateTimeHelper.TryReadDateField(this.ToDate.Text, ci, out var to))
                 {
                     toDate = to;
                 }
