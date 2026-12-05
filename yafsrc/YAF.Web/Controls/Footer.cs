@@ -49,7 +49,7 @@ public class Footer : BaseControl
     /// <param name="writer">
     /// The writer.
     /// </param>
-    override protected void Render(HtmlTextWriter writer)
+    protected override void Render(HtmlTextWriter writer)
     {
         if (!this.SimpleRender)
         {

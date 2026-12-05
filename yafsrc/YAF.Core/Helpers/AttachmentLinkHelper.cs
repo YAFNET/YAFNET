@@ -51,7 +51,7 @@ public static class AttachmentLinkHelper
     /// <summary>
     /// Only one request creates the key.
     /// </summary>
-    private static readonly object KeyLock = new();
+    private readonly static object KeyLock = new();
 
     /// <summary>
     /// Gets the signature of an attachment id.

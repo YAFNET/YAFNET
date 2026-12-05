@@ -36,7 +36,7 @@ public static class SendLimitHelper
     /// <summary>
     /// The lock for the counters.
     /// </summary>
-    private static readonly object CounterLock = new();
+    private readonly static object CounterLock = new();
 
     /// <summary>
     /// Counts the action in the default memory cache, if the limit of the time window is not reached yet.

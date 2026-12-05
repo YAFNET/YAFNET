@@ -45,7 +45,7 @@ public partial class Prune : AdminPage
     /// <param name="e">
     /// the Event Arguments
     /// </param>
-    override protected void OnPreRender(EventArgs e)
+    protected override void OnPreRender(EventArgs e)
     {
         this.PageBoardContext.PageElements.RegisterJsBlockStartup(
             nameof(JavaScriptBlocks.SelectForumsLoadJs),

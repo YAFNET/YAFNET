@@ -130,7 +130,7 @@ public static class PathUtils
     /// <param name="items">The items.</param>
     /// <param name="converter">The converter.</param>
     /// <returns>List&lt;To&gt;.</returns>
-    static internal List<To> Map<To>(System.Collections.IEnumerable items, Func<object, To> converter)
+    internal static List<To> Map<To>(System.Collections.IEnumerable items, Func<object, To> converter)
     {
         return items == null ? [] : (from object item in items select converter(item)).ToList();
     }

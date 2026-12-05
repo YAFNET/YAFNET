@@ -33,7 +33,7 @@ public static class OrmLiteReadCommandExtensions
     /// <summary>
     /// The log
     /// </summary>
-    static internal ILog Log => OrmLiteLog.Log;
+    internal static ILog Log => OrmLiteLog.Log;
 
     /// <summary>
     /// Executes the reader.
@@ -41,7 +41,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>IDataReader.</returns>
-    static internal IDataReader ExecReader(this IDbCommand dbCmd, string sql)
+    internal static IDataReader ExecReader(this IDbCommand dbCmd, string sql)
     {
         dbCmd.CommandText = sql;
 
@@ -62,7 +62,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="commandBehavior">The command behavior.</param>
     /// <returns>IDataReader.</returns>
-    static internal IDataReader ExecReader(this IDbCommand dbCmd, string sql, CommandBehavior commandBehavior)
+    internal static IDataReader ExecReader(this IDbCommand dbCmd, string sql, CommandBehavior commandBehavior)
     {
         dbCmd.CommandText = sql;
 
@@ -83,7 +83,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="parameters">The parameters.</param>
     /// <returns>IDataReader.</returns>
-    static internal IDataReader ExecReader(
+    internal static IDataReader ExecReader(
         this IDbCommand dbCmd,
         string sql,
         IEnumerable<IDataParameter> parameters)
@@ -112,7 +112,7 @@ public static class OrmLiteReadCommandExtensions
     /// <typeparam name="T"></typeparam>
     /// <param name="dbCmd">The database command.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Select<T>(this IDbCommand dbCmd)
+    internal static List<T> Select<T>(this IDbCommand dbCmd)
     {
         return Select<T>(dbCmd, (string)null);
     }
@@ -124,7 +124,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="name">The name.</param>
     /// <param name="value">The value.</param>
-    static internal void SetFilter<T>(this IDbCommand dbCmd, string name, object value)
+    internal static void SetFilter<T>(this IDbCommand dbCmd, string name, object value)
     {
         var dialectProvider = dbCmd.GetDialectProvider();
 
@@ -146,7 +146,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="anonType">Type of the anon.</param>
     /// <param name="excludeDefaults">if set to <c>true</c> [exclude defaults].</param>
     /// <returns>IDbCommand.</returns>
-    static internal IDbCommand SetFilters<T>(this IDbCommand dbCmd, object anonType, bool excludeDefaults)
+    internal static IDbCommand SetFilters<T>(this IDbCommand dbCmd, object anonType, bool excludeDefaults)
     {
         string ignore = null;
         dbCmd.SetParameters<T>(anonType, excludeDefaults, ref ignore); //needs to be called first
@@ -160,7 +160,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="expression">The expression.</param>
     /// <param name="queryType">Type of the query.</param>
-    static internal void PopulateWith(this IDbCommand dbCmd, ISqlExpression expression, QueryType queryType)
+    internal static void PopulateWith(this IDbCommand dbCmd, ISqlExpression expression, QueryType queryType)
     {
         dbCmd.CommandText = expression.ToSelectStatement(queryType); //needs to evaluate SQL before setting params
         dbCmd.SetParameters(expression.Params);
@@ -175,7 +175,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="excludeDefaults">if set to <c>true</c> [exclude defaults].</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>IDbCommand.</returns>
-    static internal IDbCommand SetParameters<T>(
+    internal static IDbCommand SetParameters<T>(
         this IDbCommand dbCmd,
         object anonType,
         bool excludeDefaults,
@@ -188,7 +188,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>IDbCommand.</returns>
-    static internal IDbCommand SetParameters(this IDbCommand dbCmd, IEnumerable<IDbDataParameter> sqlParams)
+    internal static IDbCommand SetParameters(this IDbCommand dbCmd, IEnumerable<IDbDataParameter> sqlParams)
     {
         if (sqlParams == null)
         {
@@ -274,7 +274,7 @@ public static class OrmLiteReadCommandExtensions
     /// </summary>
     /// <param name="value">The value.</param>
     /// <returns>IEnumerable.</returns>
-    static internal IEnumerable GetMultiValues(object value)
+    internal static IEnumerable GetMultiValues(object value)
     {
         if (value is SqlInValues inValues)
         {
@@ -296,7 +296,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="excludeDefaults">if set to <c>true</c> [exclude defaults].</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>IDbCommand.</returns>
-    static internal IDbCommand SetParameters(
+    internal static IDbCommand SetParameters(
         this IDbCommand dbCmd,
         Dictionary<string, object> dict,
         bool excludeDefaults,
@@ -357,7 +357,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="excludeDefaults">if set to <c>true</c> [exclude defaults].</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>IDbCommand.</returns>
-    static internal IDbCommand SetParameters(
+    internal static IDbCommand SetParameters(
         this IDbCommand dbCmd,
         Type type,
         object anonType,
@@ -425,7 +425,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="value">The value.</param>
     /// <param name="propType">Type of the property.</param>
     /// <param name="fieldDef">The field definition.</param>
-    static internal void SetParamValue(
+    internal static void SetParamValue(
         this IOrmLiteDialectProvider dialectProvider,
         IDbDataParameter p,
         object value,
@@ -469,7 +469,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="modelDef">The model definition.</param>
     /// <param name="excludeDefaults">if set to <c>true</c> [exclude defaults].</param>
     /// <param name="fn">The function.</param>
-    static internal void ForEachParam(
+    internal static void ForEachParam(
         this Dictionary<string, object> values,
         ModelDefinition modelDef,
         bool excludeDefaults,
@@ -502,7 +502,7 @@ public static class OrmLiteReadCommandExtensions
     /// <typeparam name="T"></typeparam>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>List&lt;System.String&gt;.</returns>
-    static internal List<string> AllFields<T>(this object anonType)
+    internal static List<string> AllFields<T>(this object anonType)
     {
         var ret = new List<string>();
         anonType.ToObjectDictionary().ForEachParam(
@@ -518,7 +518,7 @@ public static class OrmLiteReadCommandExtensions
     /// <typeparam name="T"></typeparam>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>Dictionary&lt;System.String, System.Object&gt;.</returns>
-    static internal Dictionary<string, object> AllFieldsMap<T>(this object anonType)
+    internal static Dictionary<string, object> AllFieldsMap<T>(this object anonType)
     {
         var ret = new Dictionary<string, object>();
         anonType.ToObjectDictionary().ForEachParam(
@@ -533,7 +533,7 @@ public static class OrmLiteReadCommandExtensions
     /// </summary>
     /// <param name="fieldValues">The field values.</param>
     /// <returns>Dictionary&lt;System.String, System.Object&gt;.</returns>
-    static internal Dictionary<string, object> NonDefaultsOnly(this Dictionary<string, object> fieldValues)
+    internal static Dictionary<string, object> NonDefaultsOnly(this Dictionary<string, object> fieldValues)
     {
         var map = new Dictionary<string, object>();
         foreach (var entry in fieldValues)
@@ -578,7 +578,7 @@ public static class OrmLiteReadCommandExtensions
     /// <typeparam name="T"></typeparam>
     /// <param name="dbCmd">The database command.</param>
     /// <returns>System.String.</returns>
-    static internal string GetFilterSql<T>(this IDbCommand dbCmd)
+    internal static string GetFilterSql<T>(this IDbCommand dbCmd)
     {
         var dialectProvider = dbCmd.GetDialectProvider();
         var modelDef = typeof(T).GetModelDefinition();
@@ -625,7 +625,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="idValues">The identifier values.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> SelectByIds<T>(this IDbCommand dbCmd, IEnumerable idValues)
+    internal static List<T> SelectByIds<T>(this IDbCommand dbCmd, IEnumerable idValues)
     {
         var dialect = dbCmd.GetDialectProvider();
         var pkColumn = dialect.GetQuotedColumnName(ModelDefinition<T>.Definition.PrimaryKey);
@@ -656,7 +656,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="value">The value.</param>
     /// <returns>T.</returns>
-    static internal T SingleById<T>(this IDbCommand dbCmd, object value)
+    internal static T SingleById<T>(this IDbCommand dbCmd, object value)
     {
         if (value == null)
         {
@@ -675,7 +675,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="name">The name.</param>
     /// <param name="value">The value.</param>
     /// <returns>T.</returns>
-    static internal T SingleWhere<T>(this IDbCommand dbCmd, string name, object value)
+    internal static T SingleWhere<T>(this IDbCommand dbCmd, string name, object value)
     {
         SetFilter<T>(dbCmd, name, value);
         return dbCmd.ConvertTo<T>();
@@ -688,7 +688,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>T.</returns>
-    static internal T Single<T>(this IDbCommand dbCmd, object anonType)
+    internal static T Single<T>(this IDbCommand dbCmd, object anonType)
     {
         dbCmd.SetFilters<T>(anonType, excludeDefaults: false);
 
@@ -703,7 +703,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>T.</returns>
-    static internal T Single<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
+    internal static T Single<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
     {
         dbCmd.SetParameters(sqlParams);
 
@@ -720,7 +720,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>T.</returns>
-    static internal T Single<T>(this IDbCommand dbCmd, string sql, object anonType)
+    internal static T Single<T>(this IDbCommand dbCmd, string sql, object anonType)
     {
         dbCmd.SetParameters<T>(anonType, excludeDefaults: false, sql: ref sql);
 
@@ -737,7 +737,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="name">The name.</param>
     /// <param name="value">The value.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Where<T>(this IDbCommand dbCmd, string name, object value)
+    internal static List<T> Where<T>(this IDbCommand dbCmd, string name, object value)
     {
         SetFilter<T>(dbCmd, name, value);
         return dbCmd.ConvertToList<T>();
@@ -750,7 +750,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Where<T>(this IDbCommand dbCmd, object anonType)
+    internal static List<T> Where<T>(this IDbCommand dbCmd, object anonType)
     {
         dbCmd.SetFilters<T>(anonType);
 
@@ -765,7 +765,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Select<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
+    internal static List<T> Select<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
     {
         if (sqlParams != null)
         {
@@ -785,7 +785,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Select<T>(this IDbCommand dbCmd, string sql, object anonType = null)
+    internal static List<T> Select<T>(this IDbCommand dbCmd, string sql, object anonType = null)
     {
         if (anonType != null)
         {
@@ -805,7 +805,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="dict">The dictionary.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Select<T>(this IDbCommand dbCmd, string sql, Dictionary<string, object> dict)
+    internal static List<T> Select<T>(this IDbCommand dbCmd, string sql, Dictionary<string, object> dict)
     {
         if (dict != null)
         {
@@ -824,7 +824,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="fromTableType">Type of from table.</param>
     /// <returns>List&lt;TModel&gt;.</returns>
-    static internal List<TModel> Select<TModel>(this IDbCommand dbCmd, Type fromTableType)
+    internal static List<TModel> Select<TModel>(this IDbCommand dbCmd, Type fromTableType)
     {
         return Select<TModel>(dbCmd, fromTableType, null);
     }
@@ -838,7 +838,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Select<T>(this IDbCommand dbCmd, Type fromTableType, string sql, object anonType = null)
+    internal static List<T> Select<T>(this IDbCommand dbCmd, Type fromTableType, string sql, object anonType = null)
     {
         if (anonType != null)
         {
@@ -858,7 +858,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="fromTableType">Type of from table.</param>
     /// <param name="sqlFilter">The SQL filter.</param>
     /// <returns>System.String.</returns>
-    static internal string ToSelect<TModel>(
+    internal static string ToSelect<TModel>(
         IDbCommand dbCmd,
         Type fromTableType,
         string sqlFilter)
@@ -891,7 +891,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> SqlList<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
+    internal static List<T> SqlList<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
     {
         dbCmd.CommandText = sql;
 
@@ -906,7 +906,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> SqlList<T>(this IDbCommand dbCmd, string sql, object anonType = null)
+    internal static List<T> SqlList<T>(this IDbCommand dbCmd, string sql, object anonType = null)
     {
         if (anonType != null)
         {
@@ -926,7 +926,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="dict">The dictionary.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> SqlList<T>(this IDbCommand dbCmd, string sql, Dictionary<string, object> dict)
+    internal static List<T> SqlList<T>(this IDbCommand dbCmd, string sql, Dictionary<string, object> dict)
     {
         if (dict != null)
         {
@@ -946,7 +946,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="dbCmdFilter">The database command filter.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> SqlList<T>(this IDbCommand dbCmd, string sql, Action<IDbCommand> dbCmdFilter)
+    internal static List<T> SqlList<T>(this IDbCommand dbCmd, string sql, Action<IDbCommand> dbCmdFilter)
     {
         dbCmdFilter?.Invoke(dbCmd);
         dbCmd.CommandText = sql;
@@ -962,7 +962,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> SqlColumn<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
+    internal static List<T> SqlColumn<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
     {
         dbCmd.SetParameters(sqlParams).CommandText = sql;
         return dbCmd.ConvertToList<T>();
@@ -990,7 +990,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="dict">The dictionary.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> SqlColumn<T>(this IDbCommand dbCmd, string sql, Dictionary<string, object> dict)
+    internal static List<T> SqlColumn<T>(this IDbCommand dbCmd, string sql, Dictionary<string, object> dict)
     {
         if (dict != null)
         {
@@ -1010,7 +1010,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>T.</returns>
-    static internal T SqlScalar<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
+    internal static T SqlScalar<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
     {
         return dbCmd.SetParameters(sqlParams).Scalar<T>(sql);
     }
@@ -1023,7 +1023,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>T.</returns>
-    static internal T SqlScalar<T>(this IDbCommand dbCmd, string sql, object anonType = null)
+    internal static T SqlScalar<T>(this IDbCommand dbCmd, string sql, object anonType = null)
     {
         if (anonType != null)
         {
@@ -1041,7 +1041,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="dict">The dictionary.</param>
     /// <returns>T.</returns>
-    static internal T SqlScalar<T>(this IDbCommand dbCmd, string sql, Dictionary<string, object> dict)
+    internal static T SqlScalar<T>(this IDbCommand dbCmd, string sql, Dictionary<string, object> dict)
     {
         if (dict != null)
         {
@@ -1058,7 +1058,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="filter">The filter.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> SelectNonDefaults<T>(this IDbCommand dbCmd, object filter)
+    internal static List<T> SelectNonDefaults<T>(this IDbCommand dbCmd, object filter)
     {
         dbCmd.SetFilters<T>(filter, excludeDefaults: true);
 
@@ -1073,7 +1073,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> SelectNonDefaults<T>(this IDbCommand dbCmd, string sql, object anonType = null)
+    internal static List<T> SelectNonDefaults<T>(this IDbCommand dbCmd, string sql, object anonType = null)
     {
         if (anonType != null)
         {
@@ -1091,7 +1091,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>IEnumerable&lt;T&gt;.</returns>
-    static internal IEnumerable<T> SelectLazy<T>(
+    internal static IEnumerable<T> SelectLazy<T>(
         this IDbCommand dbCmd,
         string sql,
         IEnumerable<IDbDataParameter> sqlParams)
@@ -1110,7 +1110,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>IEnumerable&lt;T&gt;.</returns>
-    static internal IEnumerable<T> SelectLazy<T>(this IDbCommand dbCmd, string sql, object anonType = null)
+    internal static IEnumerable<T> SelectLazy<T>(this IDbCommand dbCmd, string sql, object anonType = null)
     {
         if (anonType != null)
         {
@@ -1150,7 +1150,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>IEnumerable&lt;T&gt;.</returns>
-    static internal IEnumerable<T> ColumnLazy<T>(
+    internal static IEnumerable<T> ColumnLazy<T>(
         this IDbCommand dbCmd,
         string sql,
         IEnumerable<IDbDataParameter> sqlParams)
@@ -1169,7 +1169,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>IEnumerable&lt;T&gt;.</returns>
-    static internal IEnumerable<T> ColumnLazy<T>(this IDbCommand dbCmd, string sql, object anonType)
+    internal static IEnumerable<T> ColumnLazy<T>(this IDbCommand dbCmd, string sql, object anonType)
     {
         foreach (var p in dbCmd.SetParameters<T>(anonType, excludeDefaults: false, sql: ref sql).ColumnLazy<T>(sql))
         {
@@ -1221,7 +1221,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>IEnumerable&lt;T&gt;.</returns>
-    static internal IEnumerable<T> WhereLazy<T>(this IDbCommand dbCmd, object anonType)
+    internal static IEnumerable<T> WhereLazy<T>(this IDbCommand dbCmd, object anonType)
     {
         dbCmd.SetFilters<T>(anonType);
 
@@ -1253,7 +1253,7 @@ public static class OrmLiteReadCommandExtensions
     /// <typeparam name="T"></typeparam>
     /// <param name="dbCmd">The database command.</param>
     /// <returns>IEnumerable&lt;T&gt;.</returns>
-    static internal IEnumerable<T> SelectLazy<T>(this IDbCommand dbCmd)
+    internal static IEnumerable<T> SelectLazy<T>(this IDbCommand dbCmd)
     {
         return SelectLazy<T>(dbCmd, null);
     }
@@ -1266,7 +1266,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>T.</returns>
-    static internal T Scalar<T>(this IDbCommand dbCmd, string sql, object anonType = null)
+    internal static T Scalar<T>(this IDbCommand dbCmd, string sql, object anonType = null)
     {
         if (anonType != null)
         {
@@ -1283,7 +1283,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="reader">The reader.</param>
     /// <param name="dialectProvider">The dialect provider.</param>
     /// <returns>T.</returns>
-    static internal T Scalar<T>(this IDataReader reader, IOrmLiteDialectProvider dialectProvider)
+    internal static T Scalar<T>(this IDataReader reader, IOrmLiteDialectProvider dialectProvider)
     {
         while (reader.Read())
         {
@@ -1301,7 +1301,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="reader">The reader.</param>
     /// <param name="columnIndex">Index of the column.</param>
     /// <returns>T.</returns>
-    static internal T ToScalar<T>(IOrmLiteDialectProvider dialectProvider, IDataReader reader, int columnIndex = 0)
+    internal static T ToScalar<T>(IOrmLiteDialectProvider dialectProvider, IDataReader reader, int columnIndex = 0)
     {
         var nullableType = Nullable.GetUnderlyingType(typeof(T));
         if (nullableType != null)
@@ -1340,7 +1340,7 @@ public static class OrmLiteReadCommandExtensions
     /// </summary>
     /// <param name="dbCmd">The database command.</param>
     /// <returns>System.Int64.</returns>
-    static internal long LastInsertId(this IDbCommand dbCmd)
+    internal static long LastInsertId(this IDbCommand dbCmd)
     {
         if (OrmLiteConfig.ResultsFilter != null)
         {
@@ -1358,7 +1358,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Column<T>(this IDbCommand dbCmd, string sql, object anonType = null)
+    internal static List<T> Column<T>(this IDbCommand dbCmd, string sql, object anonType = null)
     {
         if (anonType != null)
         {
@@ -1375,7 +1375,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="reader">The reader.</param>
     /// <param name="dialectProvider">The dialect provider.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Column<T>(this IDataReader reader, IOrmLiteDialectProvider dialectProvider)
+    internal static List<T> Column<T>(this IDataReader reader, IOrmLiteDialectProvider dialectProvider)
     {
         var columValues = new List<T>();
 
@@ -1402,7 +1402,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>HashSet&lt;T&gt;.</returns>
-    static internal HashSet<T> ColumnDistinct<T>(
+    internal static HashSet<T> ColumnDistinct<T>(
         this IDbCommand dbCmd,
         string sql,
         IEnumerable<IDbDataParameter> sqlParams)
@@ -1418,7 +1418,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>HashSet&lt;T&gt;.</returns>
-    static internal HashSet<T> ColumnDistinct<T>(this IDbCommand dbCmd, string sql, object anonType = null)
+    internal static HashSet<T> ColumnDistinct<T>(this IDbCommand dbCmd, string sql, object anonType = null)
     {
         return dbCmd.SetParameters<T>(anonType, excludeDefaults: false, sql: ref sql).ColumnDistinct<T>(sql);
     }
@@ -1430,7 +1430,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="reader">The reader.</param>
     /// <param name="dialectProvider">The dialect provider.</param>
     /// <returns>HashSet&lt;T&gt;.</returns>
-    static internal HashSet<T> ColumnDistinct<T>(this IDataReader reader, IOrmLiteDialectProvider dialectProvider)
+    internal static HashSet<T> ColumnDistinct<T>(this IDataReader reader, IOrmLiteDialectProvider dialectProvider)
     {
         var columValues = new HashSet<T>();
         while (reader.Read())
@@ -1469,7 +1469,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="reader">The reader.</param>
     /// <param name="dialectProvider">The dialect provider.</param>
     /// <returns>Dictionary&lt;K, List&lt;V&gt;&gt;.</returns>
-    static internal Dictionary<K, List<V>> Lookup<K, V>(
+    internal static Dictionary<K, List<V>> Lookup<K, V>(
         this IDataReader reader,
         IOrmLiteDialectProvider dialectProvider)
     {
@@ -1501,7 +1501,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>Dictionary&lt;K, V&gt;.</returns>
-    static internal Dictionary<K, V> Dictionary<K, V>(this IDbCommand dbCmd, string sql, object anonType = null)
+    internal static Dictionary<K, V> Dictionary<K, V>(this IDbCommand dbCmd, string sql, object anonType = null)
     {
         if (anonType != null)
         {
@@ -1519,7 +1519,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="reader">The reader.</param>
     /// <param name="dialectProvider">The dialect provider.</param>
     /// <returns>Dictionary&lt;K, V&gt;.</returns>
-    static internal Dictionary<K, V> Dictionary<K, V>(
+    internal static Dictionary<K, V> Dictionary<K, V>(
         this IDataReader reader,
         IOrmLiteDialectProvider dialectProvider)
     {
@@ -1545,7 +1545,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>List&lt;KeyValuePair&lt;K, V&gt;&gt;.</returns>
-    static internal List<KeyValuePair<K, V>> KeyValuePairs<K, V>(
+    internal static List<KeyValuePair<K, V>> KeyValuePairs<K, V>(
         this IDbCommand dbCmd,
         string sql,
         object anonType = null)
@@ -1566,7 +1566,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="reader">The reader.</param>
     /// <param name="dialectProvider">The dialect provider.</param>
     /// <returns>List&lt;KeyValuePair&lt;K, V&gt;&gt;.</returns>
-    static internal List<KeyValuePair<K, V>> KeyValuePairs<K, V>(
+    internal static List<KeyValuePair<K, V>> KeyValuePairs<K, V>(
         this IDataReader reader,
         IOrmLiteDialectProvider dialectProvider)
     {
@@ -1590,7 +1590,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns><c>true</c> if XXXX, <c>false</c> otherwise.</returns>
-    static internal bool Exists<T>(this IDbCommand dbCmd, object anonType)
+    internal static bool Exists<T>(this IDbCommand dbCmd, object anonType)
     {
         string sql = null;
         if (anonType != null)
@@ -1612,7 +1612,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns><c>true</c> if XXXX, <c>false</c> otherwise.</returns>
-    static internal bool Exists<T>(this IDbCommand dbCmd, string sql, object anonType = null)
+    internal static bool Exists<T>(this IDbCommand dbCmd, string sql, object anonType = null)
     {
         if (anonType != null)
         {
@@ -1623,7 +1623,7 @@ public static class OrmLiteReadCommandExtensions
         return result != null;
     }
 
-    static internal bool ExistsById<T>(this IDbCommand dbCmd, object value)
+    internal static bool ExistsById<T>(this IDbCommand dbCmd, object value)
     {
         if (value == null)
             throw new ArgumentNullException(nameof(value));
@@ -1647,7 +1647,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="dbCommand">The database command.</param>
     /// <param name="fromObjWithProperties">From object with properties.</param>
     /// <returns>List&lt;TOutputModel&gt;.</returns>
-    static internal List<TOutputModel> SqlProcedure<TOutputModel>(
+    internal static List<TOutputModel> SqlProcedure<TOutputModel>(
         this IDbCommand dbCommand,
         object fromObjWithProperties)
     {
@@ -1663,7 +1663,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="sqlFilter">The SQL filter.</param>
     /// <param name="filterParams">The filter parameters.</param>
     /// <returns>List&lt;TOutputModel&gt;.</returns>
-    static internal List<TOutputModel> SqlProcedureFmt<TOutputModel>(
+    internal static List<TOutputModel> SqlProcedureFmt<TOutputModel>(
         this IDbCommand dbCmd,
         object fromObjWithProperties,
         string sqlFilter,
@@ -1696,14 +1696,14 @@ public static class OrmLiteReadCommandExtensions
     /// </summary>
     /// <param name="result">The result.</param>
     /// <returns>System.Int64.</returns>
-    static internal long ToLong(int result) => result;
+    internal static long ToLong(int result) => result;
 
     /// <summary>
     /// Converts to long.
     /// </summary>
     /// <param name="result">The result.</param>
     /// <returns>System.Int64.</returns>
-    static internal long ToLong(object result)
+    internal static long ToLong(object result)
     {
         return result switch
         {
@@ -1723,7 +1723,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="value">The value.</param>
     /// <param name="include">The include.</param>
     /// <returns>T.</returns>
-    static internal T LoadSingleById<T>(this IDbCommand dbCmd, object value, string[] include = null)
+    internal static T LoadSingleById<T>(this IDbCommand dbCmd, object value, string[] include = null)
     {
         var row = dbCmd.SingleById<T>(value);
         if (row == null)
@@ -1783,7 +1783,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="expr">The expr.</param>
     /// <param name="include">The include.</param>
     /// <returns>List&lt;Into&gt;.</returns>
-    static internal List<Into> LoadListWithReferences<Into, From>(
+    internal static List<Into> LoadListWithReferences<Into, From>(
         this IDbCommand dbCmd,
         SqlExpression<From> expr = null,
         IEnumerable<string> include = null)
@@ -2008,7 +2008,7 @@ public static class OrmLiteReadCommandExtensions
     /// <param name="inParams">The in parameters.</param>
     /// <param name="excludeDefaults">if set to <c>true</c> [exclude defaults].</param>
     /// <returns>IDbCommand.</returns>
-    static internal IDbCommand SqlProc(
+    internal static IDbCommand SqlProc(
         this IDbCommand dbCmd,
         string name,
         object inParams = null,

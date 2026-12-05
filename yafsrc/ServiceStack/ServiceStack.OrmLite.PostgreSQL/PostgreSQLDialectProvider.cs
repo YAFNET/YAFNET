@@ -839,7 +839,7 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
     /// </summary>
     /// <param name="fieldDef">The field definition.</param>
     /// <returns><c>true</c> if XXXX, <c>false</c> otherwise.</returns>
-    override protected bool ShouldSkipInsert(FieldDefinition fieldDef) =>
+    protected override bool ShouldSkipInsert(FieldDefinition fieldDef) =>
         fieldDef.ShouldSkipInsert() || fieldDef.AutoId;
 
     /// <summary>
@@ -1097,7 +1097,7 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
     }
 
     // Strings are cast to their column's type, e.g. 'a'::character varying, which isn't a difference from text
-    private static readonly Regex StringCastRegex = new(@"'::(character varying|text|bpchar|character)\b",
+    private readonly static Regex StringCastRegex = new(@"'::(character varying|text|bpchar|character)\b",
         RegexOptions.Compiled, TimeSpan.FromSeconds(1));
 
     public override Dictionary<string, string> GetColumnDefaults(IDbConnection db, string quotedTable)
@@ -1116,7 +1116,7 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
         return defaults;
     }
 
-    private static readonly Regex TextSearchConfigRegex = new(@"^[A-Za-z_][A-Za-z0-9_]*$", RegexOptions.Compiled,
+    private readonly static Regex TextSearchConfigRegex = new(@"^[A-Za-z_][A-Za-z0-9_]*$", RegexOptions.Compiled,
         TimeSpan.FromSeconds(1));
 
     // The text search configuration, 'simple' by default, which indexes words as they're written
@@ -1793,7 +1793,7 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
     /// <param name="fieldDef">The field definition.</param>
     /// <param name="obj">The object.</param>
     /// <returns>System.Object.</returns>
-    override protected object GetValue(FieldDefinition fieldDef, object obj)
+    protected override object GetValue(FieldDefinition fieldDef, object obj)
     {
         if (fieldDef.CustomFieldDefinition != null && NativeTypes.ContainsKey(fieldDef.CustomFieldDefinition)
                                                    && UseRawValue(fieldDef.CustomFieldDefinition))

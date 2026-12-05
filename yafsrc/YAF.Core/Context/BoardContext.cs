@@ -193,7 +193,7 @@ public sealed class BoardContext : UserPageBase, IDisposable, IHaveServiceLocato
     /// <summary>
     /// Initialize the user data and page data...
     /// </summary>
-    override protected void InitUserAndPage()
+    protected override void InitUserAndPage()
     {
         if (this.UserPageDataLoaded)
         {

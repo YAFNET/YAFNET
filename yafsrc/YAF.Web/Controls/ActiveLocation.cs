@@ -31,7 +31,7 @@ public class ActiveLocation : BaseControl
     /// The texts of the pages whose name is not the tag of the text (the missing text was shown as
     /// [ACTIVELOCATION.PAGE] and logged).
     /// </summary>
-    private static readonly Dictionary<ForumPages, string> PageTags = new()
+    private readonly static Dictionary<ForumPages, string> PageTags = new()
     {
         { ForumPages.PostTopic, "POSTTOPIC" },
         { ForumPages.PostMessage, "POSTMESSAGE_FULL" },
@@ -225,7 +225,7 @@ public class ActiveLocation : BaseControl
     /// <param name="writer">
     /// The output.
     /// </param>
-    override protected void Render(HtmlTextWriter writer)
+    protected override void Render(HtmlTextWriter writer)
     {
         if (this.ForumPage.IsNotSet())
         {

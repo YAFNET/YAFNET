@@ -18,7 +18,7 @@ using System.Linq.Expressions;
 /// <summary>
 /// Class ReadExpressionCommandExtensions.
 /// </summary>
-static internal class ReadExpressionCommandExtensions
+internal static class ReadExpressionCommandExtensions
 {
     /// <summary>
     /// Selects the specified q.
@@ -27,7 +27,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="q">The q.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Select<T>(this IDbCommand dbCmd, SqlExpression<T> q)
+    internal static List<T> Select<T>(this IDbCommand dbCmd, SqlExpression<T> q)
     {
         var sql = q.SelectInto<T>(QueryType.Select);
         return dbCmd.ExprConvertToList<T>(sql, q.Params, onlyFields: q.OnlyFields);
@@ -40,7 +40,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="predicate">The predicate.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Select<T>(this IDbCommand dbCmd, Expression<Func<T, bool>> predicate)
+    internal static List<T> Select<T>(this IDbCommand dbCmd, Expression<Func<T, bool>> predicate)
     {
         var q = dbCmd.CreateQuery<T>();
         string sql = q.Where(predicate).SelectInto<T>(QueryType.Select);
@@ -56,7 +56,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="q">The q.</param>
     /// <returns>List&lt;Tuple&lt;T, T2&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2>> SelectMulti<T, T2>(this IDbCommand dbCmd, SqlExpression<T> q)
+    internal static List<Tuple<T, T2>> SelectMulti<T, T2>(this IDbCommand dbCmd, SqlExpression<T> q)
     {
         q.SelectIfDistinct(q.CreateMultiSelect<T, T2, EOT, EOT, EOT, EOT, EOT, EOT>(dbCmd.GetDialectProvider()));
         return dbCmd.ExprConvertToList<Tuple<T, T2>>(q.ToSelectStatement(QueryType.Select), q.Params, onlyFields: q.OnlyFields);
@@ -71,7 +71,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="q">The q.</param>
     /// <returns>List&lt;Tuple&lt;T, T2, T3&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2, T3>> SelectMulti<T, T2, T3>(this IDbCommand dbCmd, SqlExpression<T> q)
+    internal static List<Tuple<T, T2, T3>> SelectMulti<T, T2, T3>(this IDbCommand dbCmd, SqlExpression<T> q)
     {
         q.SelectIfDistinct(q.CreateMultiSelect<T, T2, T3, EOT, EOT, EOT, EOT, EOT>(dbCmd.GetDialectProvider()));
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3>>(q.ToSelectStatement(QueryType.Select), q.Params, onlyFields: q.OnlyFields);
@@ -87,7 +87,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="q">The q.</param>
     /// <returns>List&lt;Tuple&lt;T, T2, T3, T4&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2, T3, T4>> SelectMulti<T, T2, T3, T4>(this IDbCommand dbCmd, SqlExpression<T> q)
+    internal static List<Tuple<T, T2, T3, T4>> SelectMulti<T, T2, T3, T4>(this IDbCommand dbCmd, SqlExpression<T> q)
     {
         q.SelectIfDistinct(q.CreateMultiSelect<T, T2, T3, T4, EOT, EOT, EOT, EOT>(dbCmd.GetDialectProvider()));
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3, T4>>(q.ToSelectStatement(QueryType.Select), q.Params, onlyFields: q.OnlyFields);
@@ -104,7 +104,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="q">The q.</param>
     /// <returns>List&lt;Tuple&lt;T, T2, T3, T4, T5&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2, T3, T4, T5>> SelectMulti<T, T2, T3, T4, T5>(this IDbCommand dbCmd, SqlExpression<T> q)
+    internal static List<Tuple<T, T2, T3, T4, T5>> SelectMulti<T, T2, T3, T4, T5>(this IDbCommand dbCmd, SqlExpression<T> q)
     {
         q.SelectIfDistinct(q.CreateMultiSelect<T, T2, T3, T4, T5, EOT, EOT, EOT>(dbCmd.GetDialectProvider()));
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3, T4, T5>>(q.ToSelectStatement(QueryType.Select), q.Params, onlyFields: q.OnlyFields);
@@ -122,7 +122,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="q">The q.</param>
     /// <returns>List&lt;Tuple&lt;T, T2, T3, T4, T5, T6&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2, T3, T4, T5, T6>> SelectMulti<T, T2, T3, T4, T5, T6>(this IDbCommand dbCmd, SqlExpression<T> q)
+    internal static List<Tuple<T, T2, T3, T4, T5, T6>> SelectMulti<T, T2, T3, T4, T5, T6>(this IDbCommand dbCmd, SqlExpression<T> q)
     {
         q.SelectIfDistinct(q.CreateMultiSelect<T, T2, T3, T4, T5, T6, EOT, EOT>(dbCmd.GetDialectProvider()));
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3, T4, T5, T6>>(q.ToSelectStatement(QueryType.Select), q.Params, onlyFields: q.OnlyFields);
@@ -141,13 +141,13 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="q">The q.</param>
     /// <returns>List&lt;Tuple&lt;T, T2, T3, T4, T5, T6, T7&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2, T3, T4, T5, T6, T7>> SelectMulti<T, T2, T3, T4, T5, T6, T7>(this IDbCommand dbCmd, SqlExpression<T> q)
+    internal static List<Tuple<T, T2, T3, T4, T5, T6, T7>> SelectMulti<T, T2, T3, T4, T5, T6, T7>(this IDbCommand dbCmd, SqlExpression<T> q)
     {
         q.SelectIfDistinct(q.CreateMultiSelect<T, T2, T3, T4, T5, T6, T7, EOT>(dbCmd.GetDialectProvider()));
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3, T4, T5, T6, T7>>(q.ToSelectStatement(QueryType.Select), q.Params, onlyFields: q.OnlyFields);
     }
 
-    static internal List<Tuple<T, T2, T3, T4, T5, T6, T7, T8>> SelectMulti<T, T2, T3, T4, T5, T6, T7, T8>(this IDbCommand dbCmd, SqlExpression<T> q)
+    internal static List<Tuple<T, T2, T3, T4, T5, T6, T7, T8>> SelectMulti<T, T2, T3, T4, T5, T6, T7, T8>(this IDbCommand dbCmd, SqlExpression<T> q)
     {
         q.SelectIfDistinct(q.CreateMultiSelect<T, T2, T3, T4, T5, T6, T7, T8>(dbCmd.GetDialectProvider()));
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3, T4, T5, T6, T7, T8>>(q.ToSelectStatement(QueryType.Select), q.Params, onlyFields: q.OnlyFields);
@@ -166,7 +166,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="q">The q.</param>
     /// <param name="dialectProvider">The dialect provider.</param>
     /// <returns>System.String.</returns>
-    static internal string CreateMultiSelect<T, T2, T3, T4, T5, T6, T7, T8>(this SqlExpression<T> q, IOrmLiteDialectProvider dialectProvider)
+    internal static string CreateMultiSelect<T, T2, T3, T4, T5, T6, T7, T8>(this SqlExpression<T> q, IOrmLiteDialectProvider dialectProvider)
     {
         var sb = StringBuilderCache.Allocate()
             .Append($"{dialectProvider.GetQuotedTableName(typeof(T).GetModelDefinition())}.*, {Sql.EOT}");
@@ -215,7 +215,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="q">The q.</param>
     /// <param name="tableSelects">The table selects.</param>
     /// <returns>System.String.</returns>
-    static internal string CreateMultiSelect(this ISqlExpression q, string[] tableSelects)
+    internal static string CreateMultiSelect(this ISqlExpression q, string[] tableSelects)
     {
         var sb = StringBuilderCache.Allocate();
 
@@ -241,7 +241,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="q">The q.</param>
     /// <param name="tableSelects">The table selects.</param>
     /// <returns>List&lt;Tuple&lt;T, T2&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2>> SelectMulti<T, T2>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
+    internal static List<Tuple<T, T2>> SelectMulti<T, T2>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
     {
         return dbCmd.ExprConvertToList<Tuple<T, T2>>(q.Select(q.CreateMultiSelect(tableSelects)).ToSelectStatement(), q.Params, onlyFields: q.OnlyFields);
     }
@@ -256,7 +256,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="q">The q.</param>
     /// <param name="tableSelects">The table selects.</param>
     /// <returns>List&lt;Tuple&lt;T, T2, T3&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2, T3>> SelectMulti<T, T2, T3>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
+    internal static List<Tuple<T, T2, T3>> SelectMulti<T, T2, T3>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
     {
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3>>(q.Select(q.CreateMultiSelect(tableSelects)).ToSelectStatement(), q.Params, onlyFields: q.OnlyFields);
     }
@@ -272,7 +272,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="q">The q.</param>
     /// <param name="tableSelects">The table selects.</param>
     /// <returns>List&lt;Tuple&lt;T, T2, T3, T4&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2, T3, T4>> SelectMulti<T, T2, T3, T4>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
+    internal static List<Tuple<T, T2, T3, T4>> SelectMulti<T, T2, T3, T4>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
     {
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3, T4>>(q.Select(q.CreateMultiSelect(tableSelects)).ToSelectStatement(), q.Params, onlyFields: q.OnlyFields);
     }
@@ -289,7 +289,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="q">The q.</param>
     /// <param name="tableSelects">The table selects.</param>
     /// <returns>List&lt;Tuple&lt;T, T2, T3, T4, T5&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2, T3, T4, T5>> SelectMulti<T, T2, T3, T4, T5>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
+    internal static List<Tuple<T, T2, T3, T4, T5>> SelectMulti<T, T2, T3, T4, T5>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
     {
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3, T4, T5>>(q.Select(q.CreateMultiSelect(tableSelects)).ToSelectStatement(), q.Params, onlyFields: q.OnlyFields);
     }
@@ -307,7 +307,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="q">The q.</param>
     /// <param name="tableSelects">The table selects.</param>
     /// <returns>List&lt;Tuple&lt;T, T2, T3, T4, T5, T6&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2, T3, T4, T5, T6>> SelectMulti<T, T2, T3, T4, T5, T6>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
+    internal static List<Tuple<T, T2, T3, T4, T5, T6>> SelectMulti<T, T2, T3, T4, T5, T6>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
     {
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3, T4, T5, T6>>(q.Select(q.CreateMultiSelect(tableSelects)).ToSelectStatement(), q.Params, onlyFields: q.OnlyFields);
     }
@@ -326,12 +326,12 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="q">The q.</param>
     /// <param name="tableSelects">The table selects.</param>
     /// <returns>List&lt;Tuple&lt;T, T2, T3, T4, T5, T6, T7&gt;&gt;.</returns>
-    static internal List<Tuple<T, T2, T3, T4, T5, T6, T7>> SelectMulti<T, T2, T3, T4, T5, T6, T7>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
+    internal static List<Tuple<T, T2, T3, T4, T5, T6, T7>> SelectMulti<T, T2, T3, T4, T5, T6, T7>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
     {
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3, T4, T5, T6, T7>>(q.Select(q.CreateMultiSelect(tableSelects)).ToSelectStatement(), q.Params, onlyFields: q.OnlyFields);
     }
 
-    static internal List<Tuple<T, T2, T3, T4, T5, T6, T7, T8>> SelectMulti<T, T2, T3, T4, T5, T6, T7, T8>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
+    internal static List<Tuple<T, T2, T3, T4, T5, T6, T7, T8>> SelectMulti<T, T2, T3, T4, T5, T6, T7, T8>(this IDbCommand dbCmd, SqlExpression<T> q, string[] tableSelects)
     {
         return dbCmd.ExprConvertToList<Tuple<T, T2, T3, T4, T5, T6, T7, T8>>(q.Select(q.CreateMultiSelect(tableSelects)).ToSelectStatement(QueryType.Select), q.Params, onlyFields: q.OnlyFields);
     }
@@ -343,7 +343,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="predicate">The predicate.</param>
     /// <returns>T.</returns>
-    static internal T Single<T>(this IDbCommand dbCmd, Expression<Func<T, bool>> predicate)
+    internal static T Single<T>(this IDbCommand dbCmd, Expression<Func<T, bool>> predicate)
     {
         var q = dbCmd.CreateQuery<T>();
 
@@ -357,7 +357,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="q">The q.</param>
     /// <returns>T.</returns>
-    static internal T Single<T>(this IDbCommand dbCmd, SqlExpression<T> q)
+    internal static T Single<T>(this IDbCommand dbCmd, SqlExpression<T> q)
     {
         var sql = q.SelectInto<T>(QueryType.Single);
 
@@ -403,7 +403,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="field">The field.</param>
     /// <param name="predicate">The predicate.</param>
     /// <returns>TKey.</returns>
-    static internal TKey Scalar<T, TKey>(this IDbCommand dbCmd,
+    internal static TKey Scalar<T, TKey>(this IDbCommand dbCmd,
                                          Expression<Func<T, object>> field, Expression<Func<T, bool>> predicate)
     {
         var q = dbCmd.CreateQuery<T>();
@@ -418,7 +418,7 @@ static internal class ReadExpressionCommandExtensions
     /// <typeparam name="T"></typeparam>
     /// <param name="dbCmd">The database command.</param>
     /// <returns>System.Int64.</returns>
-    static internal long Count<T>(this IDbCommand dbCmd)
+    internal static long Count<T>(this IDbCommand dbCmd)
     {
         var q = dbCmd.CreateQuery<T>();
         var sql = q.ToCountStatement();
@@ -432,7 +432,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="expression">The expression.</param>
     /// <returns>System.Int64.</returns>
-    static internal long Count<T>(this IDbCommand dbCmd, SqlExpression<T> expression)
+    internal static long Count<T>(this IDbCommand dbCmd, SqlExpression<T> expression)
     {
         var sql = expression.ToCountStatement();
         return GetCount(dbCmd, sql, expression.Params);
@@ -445,7 +445,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="predicate">The predicate.</param>
     /// <returns>System.Int64.</returns>
-    static internal long Count<T>(this IDbCommand dbCmd, Expression<Func<T, bool>> predicate)
+    internal static long Count<T>(this IDbCommand dbCmd, Expression<Func<T, bool>> predicate)
     {
         var q = dbCmd.CreateQuery<T>();
         q.Where(predicate);
@@ -459,7 +459,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>System.Int64.</returns>
-    static internal long GetCount(this IDbCommand dbCmd, string sql)
+    internal static long GetCount(this IDbCommand dbCmd, string sql)
     {
         return dbCmd.Column<long>(sql).Sum();
     }
@@ -471,7 +471,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>System.Int64.</returns>
-    static internal long GetCount(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
+    internal static long GetCount(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
     {
         return dbCmd.Column<long>(sql, sqlParams).Sum();
     }
@@ -483,7 +483,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="expression">The expression.</param>
     /// <returns>System.Int64.</returns>
-    static internal long RowCount<T>(this IDbCommand dbCmd, SqlExpression<T> expression)
+    internal static long RowCount<T>(this IDbCommand dbCmd, SqlExpression<T> expression)
     {
         //ORDER BY throws when used in sub selects in SQL Server. Removing OrderBy() clause since it doesn't impact results
         var countExpr = expression.Clone().OrderBy();
@@ -497,7 +497,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="anonType">Type of the anon.</param>
     /// <returns>System.Int64.</returns>
-    static internal long RowCount(this IDbCommand dbCmd, string sql, object anonType)
+    internal static long RowCount(this IDbCommand dbCmd, string sql, object anonType)
     {
         if (anonType != null)
         {
@@ -514,7 +514,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>System.Int64.</returns>
-    static internal long RowCount(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
+    internal static long RowCount(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
     {
         return dbCmd.SetParameters(sqlParams).Scalar<long>(dbCmd.GetDialectProvider().ToRowCountStatement(sql));
     }
@@ -527,7 +527,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="expression">The expression.</param>
     /// <param name="include">The include.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> LoadSelect<T>(this IDbCommand dbCmd, SqlExpression<T> expression = null, IEnumerable<string> include = null)
+    internal static List<T> LoadSelect<T>(this IDbCommand dbCmd, SqlExpression<T> expression = null, IEnumerable<string> include = null)
     {
         return dbCmd.LoadListWithReferences<T, T>(expression, include);
     }
@@ -541,7 +541,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="expression">The expression.</param>
     /// <param name="include">The include.</param>
     /// <returns>List&lt;Into&gt;.</returns>
-    static internal List<Into> LoadSelect<Into, From>(this IDbCommand dbCmd, SqlExpression<From> expression, IEnumerable<string> include = null)
+    internal static List<Into> LoadSelect<Into, From>(this IDbCommand dbCmd, SqlExpression<From> expression, IEnumerable<string> include = null)
     {
         return dbCmd.LoadListWithReferences<Into, From>(expression, include);
     }
@@ -554,7 +554,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="predicate">The predicate.</param>
     /// <param name="include">The include.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> LoadSelect<T>(this IDbCommand dbCmd, Expression<Func<T, bool>> predicate, IEnumerable<string> include = null)
+    internal static List<T> LoadSelect<T>(this IDbCommand dbCmd, Expression<Func<T, bool>> predicate, IEnumerable<string> include = null)
     {
         var expr = dbCmd.CreateQuery<T>().Where(predicate);
         return dbCmd.LoadListWithReferences<T, T>(expr, include);
@@ -566,7 +566,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>DataTable.</returns>
-    static internal DataTable GetSchemaTable(this IDbCommand dbCmd, string sql)
+    internal static DataTable GetSchemaTable(this IDbCommand dbCmd, string sql)
     {
         using var reader = dbCmd.ExecReader(sql, CommandBehavior.KeyInfo);
         return reader.GetSchemaTable();
@@ -596,7 +596,7 @@ static internal class ReadExpressionCommandExtensions
     /// <param name="dt">The dt.</param>
     /// <param name="dbCmd">The database command.</param>
     /// <returns>ColumnSchema[].</returns>
-    static internal ColumnSchema[] ToColumnSchemas(this DataTable dt, IDbCommand dbCmd)
+    internal static ColumnSchema[] ToColumnSchemas(this DataTable dt, IDbCommand dbCmd)
     {
         var ret = new List<ColumnSchema>();
         foreach (DataRow row in dt.Rows)

@@ -51,7 +51,7 @@ public class OnlineStatusIcon : BaseControl
     /// <param name="writer">
     /// The output.
     /// </param>
-    override protected void Render(HtmlTextWriter writer)
+    protected override void Render(HtmlTextWriter writer)
     {
         if (!this.Visible)
         {

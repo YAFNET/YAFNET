@@ -285,7 +285,7 @@ public abstract class ForumPage : UserControl,
     /// Writes the document
     /// </summary>
     /// <param name="writer">The <see cref="T:System.Web.UI.HtmlTextWriter"/> object that receives the server control content.</param>
-    override protected void Render(HtmlTextWriter writer)
+    protected override void Render(HtmlTextWriter writer)
     {
         base.Render(writer);
 

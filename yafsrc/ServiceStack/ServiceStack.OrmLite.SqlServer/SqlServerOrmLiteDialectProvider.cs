@@ -1569,7 +1569,7 @@ namespace ServiceStack.OrmLite.SqlServer
         /// </summary>
         /// <param name="fieldDef">The field definition.</param>
         /// <returns><c>true</c> if XXXX, <c>false</c> otherwise.</returns>
-        override protected bool ShouldSkipInsert(FieldDefinition fieldDef)
+        protected override bool ShouldSkipInsert(FieldDefinition fieldDef)
         {
             return fieldDef.ShouldSkipInsert() || fieldDef.AutoId;
         }
@@ -1982,7 +1982,7 @@ namespace ServiceStack.OrmLite.SqlServer
         /// <param name="take">The take.</param>
         /// <param name="selectType">Type of the select.</param>
         /// <returns>System.String.</returns>
-        static protected string SqlTop(string sql, int take, string selectType = null)
+        protected static string SqlTop(string sql, int take, string selectType = null)
         {
             selectType ??= sql.StartsWithIgnoreCase("SELECT DISTINCT") ? "SELECT DISTINCT" : "SELECT";
 

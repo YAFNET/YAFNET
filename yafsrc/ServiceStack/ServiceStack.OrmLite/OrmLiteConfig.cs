@@ -349,7 +349,7 @@ public static class OrmLiteConfig
     /// <summary>
     /// Captures the SQL of the migration running in the current execution context.
     /// </summary>
-    internal static readonly AsyncLocal<Action<IDbCommand>> MigrationSqlCapture = new();
+    internal readonly static AsyncLocal<Action<IDbCommand>> MigrationSqlCapture = new();
 
     /// <summary>
     /// Invokes the before execute filter and the migration SQL capture.

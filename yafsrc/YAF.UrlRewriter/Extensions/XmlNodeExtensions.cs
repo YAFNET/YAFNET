@@ -16,7 +16,7 @@ using YAF.UrlRewriter.Utilities;
 /// <summary>
 /// Extension methods for the XmlNode class.
 /// </summary>
-static internal class XmlNodeExtensions
+internal static class XmlNodeExtensions
 {
     /// <summary>
     /// Gets a required attribute from an XML node.

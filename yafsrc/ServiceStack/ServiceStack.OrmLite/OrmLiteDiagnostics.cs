@@ -14,7 +14,7 @@ using System.Data;
 using System.Diagnostics;
 using System.Runtime.CompilerServices;
 
-static internal class OrmLiteDiagnostics
+internal static class OrmLiteDiagnostics
 {
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Guid WriteCommandBefore(this DiagnosticListener listener, IDbCommand dbCmd, [CallerMemberName] string operation = "")

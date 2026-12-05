@@ -460,7 +460,7 @@ public class OrmLiteConnectionFactory : IDbConnectionFactoryExtended, IDbReadOnl
 
         return await dbFactory.OpenDbConnectionAsync(token).ConfigAwait();
     }
-    public virtual async Task<IDbConnection> OpenDbConnectionStringAsync(string connectionString, string providerName, Action<IDbConnection> configure, CancellationToken token = default)
+    public async virtual Task<IDbConnection> OpenDbConnectionStringAsync(string connectionString, string providerName, Action<IDbConnection> configure, CancellationToken token = default)
     {
         if (connectionString == null)
             throw new ArgumentNullException(nameof(connectionString));
@@ -633,7 +633,7 @@ public class OrmLiteConnectionFactory : IDbConnectionFactoryExtended, IDbReadOnl
         return OpenOrDispose(primary.CreateReadOnlyConnection(namedConnection, isReplica: false), configure);
     }
 
-    private static async Task<IDbConnection> OpenReadOnlyAsync(OrmLiteConnectionFactory primary, string namedConnection,
+    private async static Task<IDbConnection> OpenReadOnlyAsync(OrmLiteConnectionFactory primary, string namedConnection,
         Action<IDbConnection> configure, CancellationToken token)
     {
         if (primary.ReadReplica is { } replica)

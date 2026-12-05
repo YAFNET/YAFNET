@@ -132,7 +132,7 @@ public partial class UserMedalEdit : BaseUserControl
     /// <param name="e">
     /// The e.
     /// </param>
-    override protected void OnPreRender(EventArgs e)
+    protected override void OnPreRender(EventArgs e)
     {
         base.OnPreRender(e);
 

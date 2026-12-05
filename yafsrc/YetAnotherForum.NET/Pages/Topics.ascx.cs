@@ -52,7 +52,7 @@ public partial class Topics : ForumPage
     /// <param name="e">
     /// the Event Arguments
     /// </param>
-    override protected void OnPreRender(EventArgs e)
+    protected override void OnPreRender(EventArgs e)
     {
         this.PageBoardContext.PageElements.RegisterJsBlockStartup(
             "TopicStarterPopoverJs",
@@ -119,7 +119,7 @@ public partial class Topics : ForumPage
     /// <param name="e">
     /// The EventArgs object for the topics page.
     /// </param>
-    override protected void OnInit(EventArgs e)
+    protected override void OnInit(EventArgs e)
     {
         // in case topic is deleted or not existent
         if (this.PageBoardContext.PageForum == null)

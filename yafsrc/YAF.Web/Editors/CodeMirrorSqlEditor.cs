@@ -50,7 +50,7 @@ public class CodeMirrorSqlEditor : TextEditor
     /// </summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The <see cref="EventArgs" /> instance containing the event data.</param>
-    override protected void Editor_PreRender(object sender, EventArgs e)
+    protected override void Editor_PreRender(object sender, EventArgs e)
     {
         this.PageBoardContext.PageElements.AddScriptReference("codemirror", "codemirror.min.js");
     }

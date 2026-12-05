@@ -54,7 +54,7 @@ public class ForumPageBase : Page, IHaveServiceLocator, IRequireStartupServices
     /// <summary>
     /// The initialize culture.
     /// </summary>
-    override protected void InitializeCulture()
+    protected override void InitializeCulture()
     {
         var language = "en-US";
 
@@ -81,7 +81,7 @@ public class ForumPageBase : Page, IHaveServiceLocator, IRequireStartupServices
     /// <param name="e">
     /// The <see cref="EventArgs"/> instance containing the event data.
     /// </param>
-    override protected void OnError(EventArgs e)
+    protected override void OnError(EventArgs e)
     {
         if (!this.Get<StartupInitializeDb>().Initialized)
         {

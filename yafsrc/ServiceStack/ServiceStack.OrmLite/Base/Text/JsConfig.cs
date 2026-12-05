@@ -360,9 +360,9 @@ public static class JsConfig
         }
     }
 
-    static internal string JsonTypeAttrInObject => JsConfigScope.Current != null ? JsConfigScope.Current.JsonTypeAttrInObject : Config.Instance.JsonTypeAttrInObject;
+    internal static string JsonTypeAttrInObject => JsConfigScope.Current != null ? JsConfigScope.Current.JsonTypeAttrInObject : Config.Instance.JsonTypeAttrInObject;
 
-    static internal string JsvTypeAttrInObject => JsConfigScope.Current != null ? JsConfigScope.Current.JsvTypeAttrInObject : Config.Instance.JsvTypeAttrInObject;
+    internal static string JsvTypeAttrInObject => JsConfigScope.Current != null ? JsConfigScope.Current.JsvTypeAttrInObject : Config.Instance.JsvTypeAttrInObject;
 
     /// <summary>
     /// 
@@ -460,9 +460,9 @@ public static class JsConfig
         set => Config.AssertNotInit().AssumeUtc = value;
     }
 
-    static internal HashSet<Type> HasSerializeFn = [];
+    internal static HashSet<Type> HasSerializeFn = [];
 
-    static internal HashSet<Type> HasIncludeDefaultValue = [];
+    internal static HashSet<Type> HasIncludeDefaultValue = [];
 
     /// <summary>
     /// 
@@ -478,7 +478,7 @@ public static class JsConfig
         set => Config.AssertNotInit().PreferInterfaces = value;
     }
 
-    static internal bool TreatAsRefType(Type valueType)
+    internal static bool TreatAsRefType(Type valueType)
     {
         return TreatValueAsRefTypes.Contains(valueType.IsGenericType ? valueType.GetGenericTypeDefinition() : valueType);
     }
@@ -630,16 +630,16 @@ public static class JsConfig
         typeof(TypeConfig<>).MakeGenericType(cachesForType).InvokeReset();
     }
 
-    static internal void InvokeReset(this Type genericType)
+    internal static void InvokeReset(this Type genericType)
     {
         var methodInfo = genericType.GetStaticMethod("Reset");
         methodInfo.Invoke(null, null);
     }
 
-    static internal HashSet<Type> __uniqueTypes = [];
-    static internal int __uniqueTypesCount;
+    internal static HashSet<Type> __uniqueTypes = [];
+    internal static int __uniqueTypesCount;
 
-    static internal void AddUniqueType(Type type)
+    internal static void AddUniqueType(Type type)
     {
         if (__uniqueTypes.Contains(type))
             return;
@@ -670,7 +670,7 @@ public class JsConfig<T>
         RuntimeHelpers.RunClassConstructor(typeof(T).TypeHandle);
     }
 
-    static internal Config GetConfig()
+    internal static Config GetConfig()
     {
         var config = new Config().Populate(JsConfig.GetConfig());
         if (TextCase != TextCase.Default)
@@ -876,7 +876,7 @@ public class JsConfig<T>
         }
     }
 
-    static internal object ParseFn(ITypeSerializer serializer, string str)
+    internal static object ParseFn(ITypeSerializer serializer, string str)
     {
         if (RawDeserializeFn != null && !JsState.InDeserializer<T>())
         {
@@ -908,7 +908,7 @@ public class JsConfig<T>
         return parseFn(str);
     }
 
-    static internal void ClearFnCaches()
+    internal static void ClearFnCaches()
     {
         JsonWriter<T>.Reset();
         JsvWriter<T>.Reset();

@@ -64,7 +64,7 @@ public class AlphaSort : BaseControl
     /// <param name="e">
     /// The e.
     /// </param>
-    override protected void OnLoad(EventArgs e)
+    protected override void OnLoad(EventArgs e)
     {
         base.OnLoad(e);
 

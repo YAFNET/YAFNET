@@ -40,7 +40,7 @@ public static class AttachmentRepositoryExtensions
     /// <summary>
     /// The attachment of a post: [attach]id[/attach] (like the bb code, any case).
     /// </summary>
-    private static readonly Regex AttachTag = new(
+    private readonly static Regex AttachTag = new(
         @"\[attach\]\s*(?<id>\d{1,9})\s*\[/attach\]",
         RegexOptions.IgnoreCase,
         RegexHelper.Timeout);

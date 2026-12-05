@@ -198,6 +198,6 @@ public static class Constants
         /// The time a regular expression may run before a <see cref="System.Text.RegularExpressions.RegexMatchTimeoutException"/> is thrown
         /// (limits the execution time of a crafted input).
         /// </summary>
-        public static readonly TimeSpan Timeout = TimeSpan.FromSeconds(2);
+        public readonly static TimeSpan Timeout = TimeSpan.FromSeconds(2);
     }
 }

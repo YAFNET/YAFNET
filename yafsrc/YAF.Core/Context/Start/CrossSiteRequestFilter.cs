@@ -44,7 +44,7 @@ public class CrossSiteRequestFilter : ActionFilterAttribute
     /// <summary>
     /// The headers the scripts of the forum send.
     /// </summary>
-    private static readonly string[] OwnHeaders = ["RequestVerificationToken", "X-Requested-With"];
+    private readonly static string[] OwnHeaders = ["RequestVerificationToken", "X-Requested-With"];
 
     /// <summary>
     /// Refuses a request that could come from a form of another web site.

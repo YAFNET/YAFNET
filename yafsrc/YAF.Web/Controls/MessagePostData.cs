@@ -129,7 +129,7 @@ public class MessagePostData : MessagePost
     /// Raises the <see cref="E:System.Web.UI.Control.PreRender"/> event.
     /// </summary>
     /// <param name="e">An <see cref="T:System.EventArgs"/> object that contains the event data.</param>
-    override protected void OnPreRender(EventArgs e)
+    protected override void OnPreRender(EventArgs e)
     {
         if (!this.MessageFlags.IsDeleted && !this.Get<IAspNetUsersHelper>().IsGuestUser(this.CurrentMessage.UserID))
         {
@@ -143,7 +143,7 @@ public class MessagePostData : MessagePost
     /// The render message.
     /// </summary>
     /// <param name="writer">The writer.</param>
-    override protected void RenderMessage(HtmlTextWriter writer)
+    protected override void RenderMessage(HtmlTextWriter writer)
     {
         if (this.MessageFlags.IsDeleted)
         {

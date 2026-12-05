@@ -23,7 +23,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <summary>
     /// The log
     /// </summary>
-    static internal ILog Log => OrmLiteLog.Log;
+    internal static ILog Log => OrmLiteLog.Log;
 
     /// <summary>
     /// Executes the non query.
@@ -229,7 +229,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <param name="onlyFields">The only fields.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> ExprConvertToList<T>(this IDbCommand dbCmd, string sql = null, IEnumerable<IDbDataParameter> sqlParams = null, HashSet<string> onlyFields = null)
+    internal static List<T> ExprConvertToList<T>(this IDbCommand dbCmd, string sql = null, IEnumerable<IDbDataParameter> sqlParams = null, HashSet<string> onlyFields = null)
     {
         if (sql != null)
         {
@@ -277,7 +277,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="refType">Type of the reference.</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>System.Object.</returns>
-    static internal object ConvertTo(this IDbCommand dbCmd, Type refType, string sql = null)
+    internal static object ConvertTo(this IDbCommand dbCmd, Type refType, string sql = null)
     {
         if (sql != null)
         {
@@ -301,7 +301,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>T.</returns>
-    static internal T Scalar<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
+    internal static T Scalar<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
     {
         return dbCmd.SetParameters(sqlParams).Scalar<T>(sql);
     }
@@ -313,7 +313,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>T.</returns>
-    static internal T Scalar<T>(this IDbCommand dbCmd, string sql = null)
+    internal static T Scalar<T>(this IDbCommand dbCmd, string sql = null)
     {
         if (sql != null)
         {
@@ -405,7 +405,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <param name="onlyFields">The only fields.</param>
     /// <returns>T.</returns>
-    static internal T ExprConvertTo<T>(this IDbCommand dbCmd, string sql = null, IEnumerable<IDbDataParameter> sqlParams = null, HashSet<string> onlyFields = null)
+    internal static T ExprConvertTo<T>(this IDbCommand dbCmd, string sql = null, IEnumerable<IDbDataParameter> sqlParams = null, HashSet<string> onlyFields = null)
     {
         if (sql != null)
         {
@@ -430,7 +430,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Column<T>(this IDbCommand dbCmd, string sql = null)
+    internal static List<T> Column<T>(this IDbCommand dbCmd, string sql = null)
     {
         if (sql != null)
         {
@@ -454,7 +454,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>List&lt;T&gt;.</returns>
-    static internal List<T> Column<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
+    internal static List<T> Column<T>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
     {
         return dbCmd.SetParameters(sqlParams).Column<T>(sql);
     }
@@ -466,7 +466,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>HashSet&lt;T&gt;.</returns>
-    static internal HashSet<T> ColumnDistinct<T>(this IDbCommand dbCmd, string sql = null)
+    internal static HashSet<T> ColumnDistinct<T>(this IDbCommand dbCmd, string sql = null)
     {
         if (sql != null)
         {
@@ -489,7 +489,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="expression">The expression.</param>
     /// <returns>HashSet&lt;T&gt;.</returns>
-    static internal HashSet<T> ColumnDistinct<T>(this IDbCommand dbCmd, ISqlExpression expression)
+    internal static HashSet<T> ColumnDistinct<T>(this IDbCommand dbCmd, ISqlExpression expression)
     {
         dbCmd.PopulateWith(expression, QueryType.Select);
 
@@ -510,7 +510,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>Dictionary&lt;K, V&gt;.</returns>
-    static internal Dictionary<K, V> Dictionary<K, V>(this IDbCommand dbCmd, string sql = null)
+    internal static Dictionary<K, V> Dictionary<K, V>(this IDbCommand dbCmd, string sql = null)
     {
         if (sql != null)
         {
@@ -534,7 +534,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="expression">The expression.</param>
     /// <returns>Dictionary&lt;K, V&gt;.</returns>
-    static internal Dictionary<K, V> Dictionary<K, V>(this IDbCommand dbCmd, ISqlExpression expression)
+    internal static Dictionary<K, V> Dictionary<K, V>(this IDbCommand dbCmd, ISqlExpression expression)
     {
         dbCmd.PopulateWith(expression, QueryType.Select);
 
@@ -555,7 +555,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>List&lt;KeyValuePair&lt;K, V&gt;&gt;.</returns>
-    static internal List<KeyValuePair<K, V>> KeyValuePairs<K, V>(this IDbCommand dbCmd, string sql = null)
+    internal static List<KeyValuePair<K, V>> KeyValuePairs<K, V>(this IDbCommand dbCmd, string sql = null)
     {
         if (sql != null)
         {
@@ -579,7 +579,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="expression">The expression.</param>
     /// <returns>List&lt;KeyValuePair&lt;K, V&gt;&gt;.</returns>
-    static internal List<KeyValuePair<K, V>> KeyValuePairs<K, V>(this IDbCommand dbCmd, ISqlExpression expression)
+    internal static List<KeyValuePair<K, V>> KeyValuePairs<K, V>(this IDbCommand dbCmd, ISqlExpression expression)
     {
         dbCmd.PopulateWith(expression, QueryType.Select);
 
@@ -601,7 +601,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="sql">The SQL.</param>
     /// <param name="sqlParams">The SQL parameters.</param>
     /// <returns>Dictionary&lt;K, List&lt;V&gt;&gt;.</returns>
-    static internal Dictionary<K, List<V>> Lookup<K, V>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
+    internal static Dictionary<K, List<V>> Lookup<K, V>(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams)
     {
         return dbCmd.SetParameters(sqlParams).Lookup<K, V>(sql);
     }
@@ -614,7 +614,7 @@ public static class OrmLiteResultsFilterExtensions
     /// <param name="dbCmd">The database command.</param>
     /// <param name="sql">The SQL.</param>
     /// <returns>Dictionary&lt;K, List&lt;V&gt;&gt;.</returns>
-    static internal Dictionary<K, List<V>> Lookup<K, V>(this IDbCommand dbCmd, string sql = null)
+    internal static Dictionary<K, List<V>> Lookup<K, V>(this IDbCommand dbCmd, string sql = null)
     {
         if (sql != null)
         {

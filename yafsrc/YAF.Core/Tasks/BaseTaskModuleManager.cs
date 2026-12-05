@@ -36,7 +36,7 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     /// <summary>
     /// The task manager.
     /// </summary>
-    static protected readonly ConcurrentDictionary<string, IBackgroundTask> taskManager = new();
+    protected readonly static ConcurrentDictionary<string, IBackgroundTask> taskManager = new();
 
     /// <summary>
     ///     Gets TaskCount.

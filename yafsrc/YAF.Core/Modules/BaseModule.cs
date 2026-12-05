@@ -46,7 +46,7 @@ public abstract class BaseModule : Module, IHaveSortOrder
     /// <summary>
     ///     Gets or sets ExtensionAssemblies.
     /// </summary>
-    readonly static protected Assembly[] ExtensionAssemblies = LoadExtensionAssemblies();
+    protected readonly static Assembly[] ExtensionAssemblies = LoadExtensionAssemblies();
 
     /// <summary>
     /// Loads the extension assemblies.

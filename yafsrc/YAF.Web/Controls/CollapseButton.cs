@@ -106,7 +106,7 @@ public class CollapseButton : LinkButton
     /// <param name="e">
     /// The e.
     /// </param>
-    override protected void OnPreRender(EventArgs e)
+    protected override void OnPreRender(EventArgs e)
     {
         // setup initial image state...
         this.Text = new Icon
@@ -142,7 +142,7 @@ public class CollapseButton : LinkButton
     /// <param name="e">
     /// The e.
     /// </param>
-    override protected void OnClick(EventArgs e)
+    protected override void OnClick(EventArgs e)
     {
         // toggle the status...
         BoardContext.Current.Get<ISession>().PanelState.TogglePanelState(this.PanelID, this.DefaultState);

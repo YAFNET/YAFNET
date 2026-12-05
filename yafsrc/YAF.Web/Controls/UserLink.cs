@@ -95,7 +95,7 @@ public class UserLink : UserLabel
     /// <param name="e">
     /// the Event Arguments
     /// </param>
-    override protected void OnPreRender(EventArgs e)
+    protected override void OnPreRender(EventArgs e)
     {
         if (!this.CanViewProfile || !this.IsHoverCardEnabled)
         {
@@ -114,7 +114,7 @@ public class UserLink : UserLabel
     /// <param name="writer">
     /// The writer.
     /// </param>
-    override protected void Render(HtmlTextWriter writer)
+    protected override void Render(HtmlTextWriter writer)
     {
         var displayName = this.ReplaceName;
 

@@ -29,7 +29,7 @@ public static class PlatformExtensions
     /// <param name="subType">Type of the sub.</param>
     /// <returns>PropertyInfo[].</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static internal PropertyInfo[] GetTypesPublicProperties(this Type subType)
+    internal static PropertyInfo[] GetTypesPublicProperties(this Type subType)
     {
         return subType.GetProperties(
             BindingFlags.FlattenHierarchy |
@@ -43,7 +43,7 @@ public static class PlatformExtensions
     /// <param name="subType">Type of the sub.</param>
     /// <returns>PropertyInfo[].</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static internal PropertyInfo[] GetTypesProperties(this Type subType)
+    internal static PropertyInfo[] GetTypesProperties(this Type subType)
     {
         return subType.GetProperties(
             BindingFlags.FlattenHierarchy |
@@ -258,7 +258,7 @@ public static class PlatformExtensions
     /// <param name="pi">The pi.</param>
     /// <returns>System.String.</returns>
     /// <exception cref="System.ArgumentException">Property '{0}' has no DeclaringType".Fmt(pi.Name)</exception>
-    static internal string UniqueKey(this PropertyInfo pi)
+    internal static string UniqueKey(this PropertyInfo pi)
     {
         if (pi.DeclaringType == null)
             throw new ArgumentException("Property '{0}' has no DeclaringType".Fmt(pi.Name));

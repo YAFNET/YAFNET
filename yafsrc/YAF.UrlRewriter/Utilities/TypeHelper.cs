@@ -17,7 +17,7 @@ using System;
 /// <summary>
 /// Helper class for dealing with types.
 /// </summary>
-static internal class TypeHelper
+internal static class TypeHelper
 {
     /// <summary>
     /// Loads and activates a type

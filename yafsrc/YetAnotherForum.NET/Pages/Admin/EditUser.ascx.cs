@@ -55,7 +55,7 @@ public partial class EditUser : AdminPage
     /// Registers the java scripts
     /// </summary>
     /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-    override protected void OnPreRender(EventArgs e)
+    protected override void OnPreRender(EventArgs e)
     {
         this.PageBoardContext.PageElements.RegisterJsBlock(
             "EditUserTabsJs",

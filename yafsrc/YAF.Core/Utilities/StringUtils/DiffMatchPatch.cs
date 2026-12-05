@@ -27,7 +27,7 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// The compatibility extensions.
 /// </summary>
-static internal class CompatibilityExtensions
+internal static class CompatibilityExtensions
 {
     /// <summary>
     /// JScript splice function

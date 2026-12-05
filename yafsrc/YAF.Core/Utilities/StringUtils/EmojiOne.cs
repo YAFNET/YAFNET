@@ -118,7 +118,7 @@ public static partial class EmojiOne
     /// <returns>
     /// Returns the converted string
     /// </returns>
-    static internal string ToCodePoint(string unicode)
+    internal static string ToCodePoint(string unicode)
     {
         var codepoint = new StringBuilder();
         for (var i = 0; i < unicode.Length; i += char.IsSurrogatePair(unicode, i) ? 2 : 1)
@@ -139,7 +139,7 @@ public static partial class EmojiOne
     /// </summary>
     /// <param name="codepoint">The codepoint.</param>
     /// <returns>Returns the converted string</returns>
-    static internal string ToUnicode(string codepoint)
+    internal static string ToUnicode(string codepoint)
     {
         // every part of a sequence (e.g. "270b-1f3fb", raised hand + skin tone) is converted, characters inside
         // and outside the basic plane alike (a sequence of both lost the characters of the basic plane)

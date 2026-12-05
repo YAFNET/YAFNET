@@ -63,19 +63,13 @@ public partial class EditUsersSignature : BaseUserControl
     /// <summary>
     ///   Gets CurrentUserID.
     /// </summary>
-    public int CurrentUserID
-    {
-        get
-        {
-            if (this.PageBoardContext.CurrentForumPage.IsAdminPage && this.PageBoardContext.IsAdmin
-                                                                   && this.Get<HttpRequestBase>().QueryString.Exists("u"))
-            {
-                return this.Get<LinkBuilder>().StringToIntOrRedirect(
-                    this.Get<HttpRequestBase>().QueryString.GetFirstOrDefault("u"));
-            }
-
-            if (this.InModeratorMode && (this.PageBoardContext.IsAdmin || this.PageBoardContext.IsForumModerator)
-                                     && this.Get<HttpRequestBase>().QueryString.Exists("u"))
+    public int CurrentUserID {
+        get {
+            if ((this.PageBoardContext.CurrentForumPage.IsAdminPage && this.PageBoardContext.IsAdmin
+                                                                    && this.Get<HttpRequestBase>().QueryString
+                                                                        .Exists("u")) || (this.InModeratorMode &&
+                    (this.PageBoardContext.IsAdmin || this.PageBoardContext.IsForumModerator)
+                    && this.Get<HttpRequestBase>().QueryString.Exists("u")))
             {
                 return this.Get<LinkBuilder>().StringToIntOrRedirect(
                     this.Get<HttpRequestBase>().QueryString.GetFirstOrDefault("u"));
@@ -144,7 +138,7 @@ public partial class EditUsersSignature : BaseUserControl
     /// Raises the <see cref="E:System.Web.UI.Control.Init" /> event.
     /// </summary>
     /// <param name="e">An <see cref="T:System.EventArgs" /> object that contains the event data.</param>
-    override protected void OnInit(EventArgs e)
+    protected override void OnInit(EventArgs e)
     {
         var data = this.GetRepository<User>().SignatureData(this.CurrentUserID, this.PageBoardContext.PageBoardID);
 

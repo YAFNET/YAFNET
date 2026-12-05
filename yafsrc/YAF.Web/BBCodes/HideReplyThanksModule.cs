@@ -35,7 +35,7 @@ public class HideReplyThanksModule : BBCodeControl
     /// <param name="writer">
     /// The writer.
     /// </param>
-    override protected void Render(HtmlTextWriter writer)
+    protected override void Render(HtmlTextWriter writer)
     {
         var hiddenContent = this.Parameters["inner"];
 

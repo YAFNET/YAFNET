@@ -16,7 +16,7 @@ public class SqlServer2016OrmLiteDialectProvider : SqlServer2014OrmLiteDialectPr
         base.RegisterConverter<string>(new SqlServerJsonStringConverter());
     }
 
-    public static new SqlServer2016OrmLiteDialectProvider Instance = new();
+    public new static SqlServer2016OrmLiteDialectProvider Instance = new();
 
     public override SqlExpression<T> SqlExpression<T>()
     {
@@ -26,15 +26,15 @@ public class SqlServer2016OrmLiteDialectProvider : SqlServer2014OrmLiteDialectPr
 
 public class SqlServer2017OrmLiteDialectProvider : SqlServer2016OrmLiteDialectProvider
 {
-    public static new SqlServer2017OrmLiteDialectProvider Instance = new();
+    public new static SqlServer2017OrmLiteDialectProvider Instance = new();
 }
 
 public class SqlServer2019OrmLiteDialectProvider : SqlServer2017OrmLiteDialectProvider
 {
-    public static new SqlServer2019OrmLiteDialectProvider Instance = new();
+    public new static SqlServer2019OrmLiteDialectProvider Instance = new();
 }
 
 public class SqlServer2022OrmLiteDialectProvider : SqlServer2019OrmLiteDialectProvider
 {
-    public static new SqlServer2022OrmLiteDialectProvider Instance = new();
+    public new static SqlServer2022OrmLiteDialectProvider Instance = new();
 }

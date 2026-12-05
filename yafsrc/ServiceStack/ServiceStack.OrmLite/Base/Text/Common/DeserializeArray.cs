@@ -129,7 +129,7 @@ public static class DeserializeArrayWithElements<T, TSerializer>
 /// Class DeserializeArray.
 /// </summary>
 /// <typeparam name="TSerializer">The type of the t serializer.</typeparam>
-static internal class DeserializeArray<TSerializer>
+internal static class DeserializeArray<TSerializer>
     where TSerializer : ITypeSerializer;
 
 /// <summary>
@@ -137,7 +137,7 @@ static internal class DeserializeArray<TSerializer>
 /// </summary>
 /// <typeparam name="T"></typeparam>
 /// <typeparam name="TSerializer">The type of the t serializer.</typeparam>
-static internal class DeserializeArray<T, TSerializer>
+internal static class DeserializeArray<T, TSerializer>
     where TSerializer : ITypeSerializer
 {
     /// <summary>

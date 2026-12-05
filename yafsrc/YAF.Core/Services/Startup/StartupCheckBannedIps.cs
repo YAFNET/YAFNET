@@ -89,7 +89,7 @@ public class StartupCheckBannedIps : BaseStartupService
     ///   Gets the service name.
     /// </summary>
     
-    override protected string ServiceName => "CheckBannedIps_Init";
+    protected override string ServiceName => "CheckBannedIps_Init";
 
     /// <summary>
     /// The run service.
@@ -97,7 +97,7 @@ public class StartupCheckBannedIps : BaseStartupService
     /// <returns>
     /// The <see cref="bool"/>.
     /// </returns>
-    override protected bool RunService()
+    protected override bool RunService()
     {
         try
         {

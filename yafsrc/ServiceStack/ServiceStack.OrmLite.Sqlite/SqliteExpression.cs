@@ -32,7 +32,7 @@ public class SqliteExpression<T> : SqlExpression<T>
     /// </summary>
     /// <param name="m">The m.</param>
     /// <returns>object.</returns>
-    override protected object VisitColumnAccessMethod(MethodCallExpression m)
+    protected override object VisitColumnAccessMethod(MethodCallExpression m)
     {
         List<object> args = this.VisitExpressionList(m.Arguments);
         var quotedColName = Visit(m.Object);
@@ -82,7 +82,7 @@ public class SqliteExpression<T> : SqlExpression<T>
     /// </summary>
     /// <param name="m">The m.</param>
     /// <returns>object.</returns>
-    override protected object VisitSqlMethodCall(MethodCallExpression m)
+    protected override object VisitSqlMethodCall(MethodCallExpression m)
     {
         var args = this.VisitInSqlExpressionList(m.Arguments);
         object quotedColName = args[0];

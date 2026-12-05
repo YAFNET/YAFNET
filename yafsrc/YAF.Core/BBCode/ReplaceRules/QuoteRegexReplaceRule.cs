@@ -39,17 +39,17 @@ public class QuoteRegexReplaceRule : VariableRegexReplaceRule
     /// <summary>
     /// The line breaks and spaces at the start and the end of a text (the rule runs before line breaks become &lt;br /&gt;).
     /// </summary>
-    private static readonly Regex TrimLineBreaks = new(@"^\s+|\s+$", RegexOptions.Compiled, RegexHelper.Timeout);
+    private readonly static Regex TrimLineBreaks = new(@"^\s+|\s+$", RegexOptions.Compiled, RegexHelper.Timeout);
 
     /// <summary>
     /// An opening quote tag ([quote] or [quote=name]).
     /// </summary>
-    private static readonly Regex OpenQuote = new(@"\[quote[=\]]", RegexOptions.IgnoreCase | RegexOptions.Compiled, RegexHelper.Timeout);
+    private readonly static Regex OpenQuote = new(@"\[quote[=\]]", RegexOptions.IgnoreCase | RegexOptions.Compiled, RegexHelper.Timeout);
 
     /// <summary>
     /// A closing quote tag.
     /// </summary>
-    private static readonly Regex CloseQuote = new(@"\[/quote\]", RegexOptions.IgnoreCase | RegexOptions.Compiled, RegexHelper.Timeout);
+    private readonly static Regex CloseQuote = new(@"\[/quote\]", RegexOptions.IgnoreCase | RegexOptions.Compiled, RegexHelper.Timeout);
 
     /// <summary>
     /// The depth from which a quote is collapsed (0 = a quote in the post, 1 = a quote in a quote).
@@ -225,7 +225,7 @@ public class QuoteRegexReplaceRule : VariableRegexReplaceRule
     /// <returns>
     /// The get inner value.
     /// </returns>
-    override protected string GetInnerValue(string innerValue)
+    protected override string GetInnerValue(string innerValue)
     {
         return innerValue;
     }

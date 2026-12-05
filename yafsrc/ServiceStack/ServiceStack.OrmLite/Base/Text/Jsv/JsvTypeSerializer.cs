@@ -57,7 +57,7 @@ public struct JsvTypeSerializer
     /// </summary>
     /// <param name="typeAttr">The type attribute.</param>
     /// <returns>System.String.</returns>
-    static internal string GetTypeAttrInObject(string typeAttr) => $"{{{typeAttr}:";
+    internal static string GetTypeAttrInObject(string typeAttr) => $"{{{typeAttr}:";
 
     /// <summary>
     /// Gets the write function.

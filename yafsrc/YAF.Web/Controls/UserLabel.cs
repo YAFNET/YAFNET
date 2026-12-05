@@ -106,7 +106,7 @@ public class UserLabel : BaseControl
     /// <param name="writer">
     /// The output.
     /// </param>
-    override protected void Render(HtmlTextWriter writer)
+    protected override void Render(HtmlTextWriter writer)
     {
         var displayName = this.ReplaceName;
 

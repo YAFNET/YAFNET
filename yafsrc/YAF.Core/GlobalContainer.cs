@@ -36,7 +36,7 @@ public static class GlobalContainer
     /// <summary>
     /// The lock for the creation of the container.
     /// </summary>
-    private static readonly object ContainerLock = new();
+    private readonly static object ContainerLock = new();
 
     /// <summary>
     /// The container.

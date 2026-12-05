@@ -47,7 +47,7 @@ public class SqliteDbAccess : DbAccessBase
     /// <summary>
     /// The waits before the retries of an operation that failed with "database is locked" (in milliseconds).
     /// </summary>
-    private static readonly int[] BusyRetryDelays = [100, 300, 600];
+    private readonly static int[] BusyRetryDelays = [100, 300, 600];
 
     /// <summary>
     /// Executes the function, an operation that fails with "database is locked" (another connection writes at the

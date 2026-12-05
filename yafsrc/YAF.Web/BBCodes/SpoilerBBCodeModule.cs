@@ -34,7 +34,7 @@ public class SpoilerBBCodeModule : BBCodeControl
     /// <param name="writer">
     /// The writer.
     /// </param>
-    override protected void Render(HtmlTextWriter writer)
+    protected override void Render(HtmlTextWriter writer)
     {
         var spoilerTitle = this.HtmlEncode(
             this.LocalizedString(

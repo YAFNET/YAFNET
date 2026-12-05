@@ -164,7 +164,7 @@ public class Pager : BaseControl, IPostBackEventHandler, IPager
     /// Raises the <see cref="E:System.Web.UI.Control.Init" /> event.
     /// </summary>
     /// <param name="e">An <see cref="T:System.EventArgs" /> object that contains the event data.</param>
-    override protected void OnInit(EventArgs e)
+    protected override void OnInit(EventArgs e)
     {
         base.OnInit(e);
 
@@ -182,7 +182,7 @@ public class Pager : BaseControl, IPostBackEventHandler, IPager
     /// <param name="writer">
     /// The output.
     /// </param>
-    override protected void Render(HtmlTextWriter writer)
+    protected override void Render(HtmlTextWriter writer)
     {
         if (this.LinkedPager != null)
         {

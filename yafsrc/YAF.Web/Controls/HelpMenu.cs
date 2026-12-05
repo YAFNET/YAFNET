@@ -44,7 +44,7 @@ public class HelpMenu : BasePanel
     /// <param name="writer">
     /// The writer.
     /// </param>
-    override protected void Render(HtmlTextWriter writer)
+    protected override void Render(HtmlTextWriter writer)
     {
         var serializer = new XmlSerializer(typeof(List<HelpNavigation>));
 

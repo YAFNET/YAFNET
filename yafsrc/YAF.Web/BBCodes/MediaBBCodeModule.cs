@@ -37,7 +37,7 @@ public class MediaBBCodeModule : BBCodeControl
     /// <param name="writer">
     /// The writer.
     /// </param>
-    override protected void Render(HtmlTextWriter writer)
+    protected override void Render(HtmlTextWriter writer)
     {
         var url = this.Parameters["inner"];
 

@@ -51,7 +51,7 @@ public class LongBackgroundTask : IntermittentBackgroundTask
     /// <param name="sender">
     /// The sender.
     /// </param>
-    override protected void TimerCallback(object sender)
+    protected override void TimerCallback(object sender)
     {
         lock (this.lockObj)
         {

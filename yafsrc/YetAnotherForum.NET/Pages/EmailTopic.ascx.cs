@@ -39,7 +39,7 @@ public partial class EmailTopic : ForumPage
     /// <summary>
     /// The time window of the email limit.
     /// </summary>
-    private static readonly TimeSpan EmailWindow = TimeSpan.FromHours(1);
+    private readonly static TimeSpan EmailWindow = TimeSpan.FromHours(1);
 
     /// <summary>
     ///   Initializes a new instance of the <see cref = "EmailTopic" /> class.

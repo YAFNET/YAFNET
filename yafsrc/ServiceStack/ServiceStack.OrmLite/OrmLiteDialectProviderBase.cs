@@ -993,7 +993,7 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
             ? this.GetQuotedColumnName(fieldDef)
             : m.Value);
     }
-    private static readonly Regex ColumnRefRegex = new(@"\{(\w+)\}", RegexOptions.Compiled);
+    private readonly static Regex ColumnRefRegex = new(@"\{(\w+)\}", RegexOptions.Compiled);
 
     /// <summary>
     /// The column type of a field: its [CustomField], the vector type of a [Vector] or the type of its converter
@@ -3953,7 +3953,7 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
     /// </summary>
     /// <param name="modelType">Type of the model.</param>
     /// <returns>ModelDefinition.</returns>
-    static protected ModelDefinition GetModel(Type modelType) => modelType.GetModelDefinition();
+    protected static ModelDefinition GetModel(Type modelType) => modelType.GetModelDefinition();
 
     /// <summary>
     /// SQLs the expression.

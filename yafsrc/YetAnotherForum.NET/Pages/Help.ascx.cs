@@ -51,7 +51,7 @@ public partial class Help : ForumPage
     /// Handles the <see cref="E:Init" /> event.
     /// </summary>
     /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>
-    override protected void OnInit(EventArgs e)
+    protected override void OnInit(EventArgs e)
     {
         this.DoSearch.Click += this.DoSearch_Click;
         base.OnInit(e);

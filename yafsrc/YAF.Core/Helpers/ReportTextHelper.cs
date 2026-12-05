@@ -38,7 +38,7 @@ public static class ReportTextHelper
     /// The separator of two reports: a "|" in front of the date of the next report (a "|" in the text of a report is
     /// part of the text, the text was split there).
     /// </summary>
-    private static readonly Regex Separator = new(
+    private readonly static Regex Separator = new(
         @"\|(?=\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}\?\?)",
         RegexOptions.None,
         RegexHelper.Timeout);

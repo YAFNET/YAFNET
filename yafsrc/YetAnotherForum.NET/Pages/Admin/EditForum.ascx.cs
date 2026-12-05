@@ -119,7 +119,7 @@ public partial class EditForum : AdminPage
     /// <param name="e">
     /// An <see cref="T:System.EventArgs"/> object that contains the event data.
     /// </param>
-    override protected void OnInit(EventArgs e)
+    protected override void OnInit(EventArgs e)
     {
         this.CategoryList.AutoPostBack = true;
         this.Save.Click += this.SaveClick;

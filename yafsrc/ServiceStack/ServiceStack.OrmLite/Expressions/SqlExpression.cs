@@ -6838,7 +6838,7 @@ public static class DbDataParameterExtensions
     /// <param name="p">The p.</param>
     /// <param name="value">The value.</param>
     /// <param name="dbType">Type of the database.</param>
-    static internal void ConfigureParam(this IOrmLiteDialectProvider dialectProvider, IDbDataParameter p, object value, DbType? dbType)
+    internal static void ConfigureParam(this IOrmLiteDialectProvider dialectProvider, IDbDataParameter p, object value, DbType? dbType)
     {
         if (value != null)
         {

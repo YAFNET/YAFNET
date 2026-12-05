@@ -25,12 +25,12 @@ namespace ServiceStack.OrmLite
     /// <summary>
     /// Class OrmLiteWriteCommandExtensionsAsync.
     /// </summary>
-    static internal class OrmLiteWriteCommandExtensionsAsync
+    internal static class OrmLiteWriteCommandExtensionsAsync
     {
         /// <summary>
         /// The log
         /// </summary>
-        static internal ILog Log => OrmLiteLog.Log;
+        internal static ILog Log => OrmLiteLog.Log;
 
         /// <summary>
         /// Executes the SQL asynchronous.
@@ -40,7 +40,7 @@ namespace ServiceStack.OrmLite
         /// <param name="sqlParams">The SQL parameters.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams, CancellationToken token) =>
+        internal static Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams, CancellationToken token) =>
             dbCmd.SetParameters(sqlParams).ExecuteSqlAsync(sql, (Action<IDbCommand>)null, token);
 
         /// <summary>
@@ -52,7 +52,7 @@ namespace ServiceStack.OrmLite
         /// <param name="commandFilter">The command filter.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams,
+        internal static Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql, IEnumerable<IDbDataParameter> sqlParams,
             Action<IDbCommand> commandFilter, CancellationToken token)
         {
             return dbCmd.SetParameters(sqlParams).ExecuteSqlAsync(sql, commandFilter, token);
@@ -65,7 +65,7 @@ namespace ServiceStack.OrmLite
         /// <param name="sql">The SQL.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql, CancellationToken token) =>
+        internal static Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql, CancellationToken token) =>
             dbCmd.ExecuteSqlAsync(sql, (Action<IDbCommand>)null, token);
 
         /// <summary>
@@ -76,7 +76,7 @@ namespace ServiceStack.OrmLite
         /// <param name="commandFilter">The command filter.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql,
+        internal static Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql,
             Action<IDbCommand> commandFilter, CancellationToken token)
         {
             dbCmd.CommandText = sql;
@@ -106,7 +106,7 @@ namespace ServiceStack.OrmLite
         /// <param name="anonType">Type of the anon.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql, object anonType, CancellationToken token) =>
+        internal static Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql, object anonType, CancellationToken token) =>
             dbCmd.ExecuteSqlAsync(sql, anonType, null, token);
 
         /// <summary>
@@ -118,7 +118,7 @@ namespace ServiceStack.OrmLite
         /// <param name="commandFilter">The command filter.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql, object anonType,
+        internal static Task<int> ExecuteSqlAsync(this IDbCommand dbCmd, string sql, object anonType,
             Action<IDbCommand> commandFilter, CancellationToken token)
         {
             if (anonType != null)
@@ -154,7 +154,7 @@ namespace ServiceStack.OrmLite
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <param name="commandFilter">The command filter.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> UpdateAsync<T>(this IDbCommand dbCmd, T obj, CancellationToken token, Action<IDbCommand> commandFilter = null)
+        internal static Task<int> UpdateAsync<T>(this IDbCommand dbCmd, T obj, CancellationToken token, Action<IDbCommand> commandFilter = null)
         {
             return dbCmd.UpdateInternalAsync<T>(obj, token, commandFilter);
         }
@@ -168,7 +168,7 @@ namespace ServiceStack.OrmLite
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <param name="commandFilter">The command filter.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> UpdateAsync<T>(this IDbCommand dbCmd, Dictionary<string, object> obj, CancellationToken token, Action<IDbCommand> commandFilter = null)
+        internal static Task<int> UpdateAsync<T>(this IDbCommand dbCmd, Dictionary<string, object> obj, CancellationToken token, Action<IDbCommand> commandFilter = null)
         {
             return dbCmd.UpdateInternalAsync<T>(obj, token, commandFilter);
         }
@@ -182,7 +182,7 @@ namespace ServiceStack.OrmLite
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <param name="commandFilter">The command filter.</param>
         /// <returns>A Task&lt;System.Int32&gt; representing the asynchronous operation.</returns>
-        async static internal Task<int> UpdateInternalAsync<T>(this IDbCommand dbCmd, object obj, CancellationToken token, Action<IDbCommand> commandFilter = null)
+        internal async static Task<int> UpdateInternalAsync<T>(this IDbCommand dbCmd, object obj, CancellationToken token, Action<IDbCommand> commandFilter = null)
         {
             if (!dbCmd.PrepareUpdate<T>(obj, out var hadRowVersion))
             {
@@ -202,7 +202,7 @@ namespace ServiceStack.OrmLite
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task&lt;System.Int32&gt; representing the asynchronous operation.</returns>
         /// <exception cref="ServiceStack.Data.OptimisticConcurrencyException"></exception>
-        async static internal Task<int> UpdateAndVerifyAsync<T>(this IDbCommand dbCmd, Action<IDbCommand> commandFilter, bool hadRowVersion, CancellationToken token)
+        internal async static Task<int> UpdateAndVerifyAsync<T>(this IDbCommand dbCmd, Action<IDbCommand> commandFilter, bool hadRowVersion, CancellationToken token)
         {
             commandFilter?.Invoke(dbCmd);
             var rowsUpdated = await dbCmd.ExecNonQueryAsync(token).ConfigAwait();
@@ -224,7 +224,7 @@ namespace ServiceStack.OrmLite
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <param name="objs">The objs.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> UpdateAsync<T>(this IDbCommand dbCmd, Action<IDbCommand> commandFilter, CancellationToken token, T[] objs)
+        internal static Task<int> UpdateAsync<T>(this IDbCommand dbCmd, Action<IDbCommand> commandFilter, CancellationToken token, T[] objs)
         {
             return dbCmd.UpdateAllAsync(objs, commandFilter, token);
         }
@@ -239,7 +239,7 @@ namespace ServiceStack.OrmLite
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task&lt;System.Int32&gt; representing the asynchronous operation.</returns>
         /// <exception cref="ServiceStack.Data.OptimisticConcurrencyException"></exception>
-        async static internal Task<int> UpdateAllAsync<T>(this IDbCommand dbCmd, IEnumerable<T> objs, Action<IDbCommand> commandFilter, CancellationToken token)
+        internal async static Task<int> UpdateAllAsync<T>(this IDbCommand dbCmd, IEnumerable<T> objs, Action<IDbCommand> commandFilter, CancellationToken token)
         {
             OrmLiteUtils.AssertNotAnonType<T>();
 
@@ -324,7 +324,7 @@ namespace ServiceStack.OrmLite
         /// <param name="filter">The filter.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> DeleteAsync<T>(this IDbCommand dbCmd, T filter, CancellationToken token)
+        internal static Task<int> DeleteAsync<T>(this IDbCommand dbCmd, T filter, CancellationToken token)
         {
             return dbCmd.DeleteAsync<T>((object)filter, token);
         }
@@ -337,7 +337,7 @@ namespace ServiceStack.OrmLite
         /// <param name="anonType">Type of the anon.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> DeleteAsync<T>(this IDbCommand dbCmd, object anonType, CancellationToken token)
+        internal static Task<int> DeleteAsync<T>(this IDbCommand dbCmd, object anonType, CancellationToken token)
         {
             OrmLiteUtils.AssertNotAnonType<T>();
 
@@ -360,7 +360,7 @@ namespace ServiceStack.OrmLite
         /// <param name="filter">The filter.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> DeleteNonDefaultsAsync<T>(this IDbCommand dbCmd, T filter, CancellationToken token)
+        internal static Task<int> DeleteNonDefaultsAsync<T>(this IDbCommand dbCmd, T filter, CancellationToken token)
         {
             OrmLiteUtils.AssertNotAnonType<T>();
 
@@ -382,7 +382,7 @@ namespace ServiceStack.OrmLite
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <param name="objs">The objs.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> DeleteAsync<T>(this IDbCommand dbCmd, CancellationToken token, params T[] objs)
+        internal static Task<int> DeleteAsync<T>(this IDbCommand dbCmd, CancellationToken token, params T[] objs)
         {
             if (objs.Length == 0)
             {
@@ -400,7 +400,7 @@ namespace ServiceStack.OrmLite
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <param name="filters">The filters.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> DeleteNonDefaultsAsync<T>(this IDbCommand dbCmd, CancellationToken token, params T[] filters)
+        internal static Task<int> DeleteNonDefaultsAsync<T>(this IDbCommand dbCmd, CancellationToken token, params T[] filters)
         {
             if (filters.Length == 0)
             {
@@ -466,7 +466,7 @@ namespace ServiceStack.OrmLite
         /// <param name="commandFilter">The command filter.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> DeleteByIdAsync<T>(this IDbCommand dbCmd, object id,
+        internal static Task<int> DeleteByIdAsync<T>(this IDbCommand dbCmd, object id,
             Action<IDbCommand> commandFilter, CancellationToken token)
         {
             OrmLiteUtils.AssertNotAnonType<T>();
@@ -486,7 +486,7 @@ namespace ServiceStack.OrmLite
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task representing the asynchronous operation.</returns>
         /// <exception cref="ServiceStack.Data.OptimisticConcurrencyException">The row was modified or deleted since the last read</exception>
-        async static internal Task DeleteByIdAsync<T>(this IDbCommand dbCmd, object id, ulong rowVersion,
+        internal async static Task DeleteByIdAsync<T>(this IDbCommand dbCmd, object id, ulong rowVersion,
             Action<IDbCommand> commandFilter, CancellationToken token)
         {
             OrmLiteUtils.AssertNotAnonType<T>();
@@ -509,7 +509,7 @@ namespace ServiceStack.OrmLite
         /// <param name="commandFilter">The command filter.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal async Task<int> DeleteByIdsAsync<T>(this IDbCommand dbCmd, IEnumerable idValues,
+        internal async static Task<int> DeleteByIdsAsync<T>(this IDbCommand dbCmd, IEnumerable idValues,
             Action<IDbCommand> commandFilter, CancellationToken token)
         {
             var dialect = dbCmd.GetDialectProvider();
@@ -559,7 +559,7 @@ namespace ServiceStack.OrmLite
         /// <param name="dbCmd">The database command.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> DeleteAllAsync<T>(this IDbCommand dbCmd, CancellationToken token)
+        internal static Task<int> DeleteAllAsync<T>(this IDbCommand dbCmd, CancellationToken token)
         {
             return DeleteAllAsync(dbCmd, typeof(T), token);
         }
@@ -572,7 +572,7 @@ namespace ServiceStack.OrmLite
         /// <param name="rows">The rows.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> DeleteAllAsync<T>(this IDbCommand dbCmd, IEnumerable<T> rows, CancellationToken token)
+        internal static Task<int> DeleteAllAsync<T>(this IDbCommand dbCmd, IEnumerable<T> rows, CancellationToken token)
         {
             var ids = rows.Map(x => x.GetId());
             return dbCmd.DeleteByIdsAsync<T>(ids, null, token: token);
@@ -585,7 +585,7 @@ namespace ServiceStack.OrmLite
         /// <param name="tableType">Type of the table.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> DeleteAllAsync(this IDbCommand dbCmd, Type tableType, CancellationToken token)
+        internal static Task<int> DeleteAllAsync(this IDbCommand dbCmd, Type tableType, CancellationToken token)
         {
             return dbCmd.ExecuteSqlAsync(dbCmd.ToFilteredDeleteStatement(tableType, null), token);
         }
@@ -599,7 +599,7 @@ namespace ServiceStack.OrmLite
         /// <param name="anonType">Type of the anon.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> DeleteAsync<T>(this IDbCommand dbCmd, string sql, object anonType, CancellationToken token)
+        internal static Task<int> DeleteAsync<T>(this IDbCommand dbCmd, string sql, object anonType, CancellationToken token)
         {
             OrmLiteUtils.AssertNotAnonType<T>();
 
@@ -620,7 +620,7 @@ namespace ServiceStack.OrmLite
         /// <param name="anonType">Type of the anon.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> DeleteAsync(this IDbCommand dbCmd, Type tableType, string sql, object anonType, CancellationToken token)
+        internal static Task<int> DeleteAsync(this IDbCommand dbCmd, Type tableType, string sql, object anonType, CancellationToken token)
         {
             if (anonType != null)
             {
@@ -641,7 +641,7 @@ namespace ServiceStack.OrmLite
         /// <param name="enableIdentityInsert">if set to <c>true</c> [enable identity insert].</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task&lt;System.Int64&gt; representing the asynchronous operation.</returns>
-        async static internal Task<long> InsertAsync<T>(this IDbCommand dbCmd, T obj, Action<IDbCommand> commandFilter, bool selectIdentity, bool enableIdentityInsert, CancellationToken token)
+        internal async static Task<long> InsertAsync<T>(this IDbCommand dbCmd, T obj, Action<IDbCommand> commandFilter, bool selectIdentity, bool enableIdentityInsert, CancellationToken token)
         {
             OrmLiteUtils.AssertNotAnonType<T>();
 
@@ -651,7 +651,7 @@ namespace ServiceStack.OrmLite
             return await dbCmd.InsertObjectAsync(obj, commandFilter, selectIdentity, enableIdentityInsert, token).ConfigAwait();
         }
 
-        private static async Task<long> InsertObjectAsync<T>(this IDbCommand dbCmd, T obj, Action<IDbCommand> commandFilter, bool selectIdentity, bool enableIdentityInsert, CancellationToken token)
+        private async static Task<long> InsertObjectAsync<T>(this IDbCommand dbCmd, T obj, Action<IDbCommand> commandFilter, bool selectIdentity, bool enableIdentityInsert, CancellationToken token)
         {
             var dialectProvider = dbCmd.GetDialectProvider();
             var pkField = ModelDefinition<T>.Definition.FieldDefinitions.FirstOrDefault(f => f.IsPrimaryKey);
@@ -695,7 +695,7 @@ namespace ServiceStack.OrmLite
         /// <param name="selectIdentity">if set to <c>true</c> [select identity].</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task&lt;System.Int64&gt; representing the asynchronous operation.</returns>
-        async static internal Task<long> InsertAsync<T>(this IDbCommand dbCmd, Dictionary<string, object> obj,
+        internal async static Task<long> InsertAsync<T>(this IDbCommand dbCmd, Dictionary<string, object> obj,
                                                         Action<IDbCommand> commandFilter, bool selectIdentity, CancellationToken token)
         {
             OrmLiteUtils.AssertNotAnonType<T>();
@@ -791,7 +791,7 @@ namespace ServiceStack.OrmLite
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <param name="objs">The objs.</param>
         /// <returns>Task.</returns>
-        static internal Task InsertAsync<T>(this IDbCommand dbCmd, Action<IDbCommand> commandFilter, CancellationToken token, T[] objs)
+        internal static Task InsertAsync<T>(this IDbCommand dbCmd, Action<IDbCommand> commandFilter, CancellationToken token, T[] objs)
         {
             return InsertAllAsync(dbCmd, objs, commandFilter, token:token);
         }
@@ -804,7 +804,7 @@ namespace ServiceStack.OrmLite
         /// <param name="objs">The objs.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task representing the asynchronous operation.</returns>
-        async static internal Task InsertUsingDefaultsAsync<T>(this IDbCommand dbCmd, T[] objs, CancellationToken token)
+        internal async static Task InsertUsingDefaultsAsync<T>(this IDbCommand dbCmd, T[] objs, CancellationToken token)
         {
             IDbTransaction dbTrans = null;
 
@@ -844,7 +844,7 @@ namespace ServiceStack.OrmLite
         /// <param name="commandFilter">The command filter.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task&lt;System.Int64&gt; representing the asynchronous operation.</returns>
-        async static internal Task<long> InsertIntoSelectAsync<T>(this IDbCommand dbCmd, ISqlExpression query, Action<IDbCommand> commandFilter, CancellationToken token) =>
+        internal async static Task<long> InsertIntoSelectAsync<T>(this IDbCommand dbCmd, ISqlExpression query, Action<IDbCommand> commandFilter, CancellationToken token) =>
             OrmLiteReadCommandExtensions.ToLong(await dbCmd.InsertIntoSelectInternal<T>(query, commandFilter).ExecNonQueryAsync(token: token).ConfigAwait());
 
         /// <summary>
@@ -856,7 +856,7 @@ namespace ServiceStack.OrmLite
         /// <param name="commandFilter">The command filter.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task representing the asynchronous operation.</returns>
-        async static internal Task InsertAllAsync<T>(this IDbCommand dbCmd, IEnumerable<T> objs, Action<IDbCommand> commandFilter, bool enableIdentityInsert = false, CancellationToken token = default)
+        internal async static Task InsertAllAsync<T>(this IDbCommand dbCmd, IEnumerable<T> objs, Action<IDbCommand> commandFilter, bool enableIdentityInsert = false, CancellationToken token = default)
         {
             OrmLiteUtils.AssertNotAnonType<T>();
 
@@ -935,7 +935,7 @@ namespace ServiceStack.OrmLite
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <param name="objs">The objs.</param>
         /// <returns>Task&lt;System.Int32&gt;.</returns>
-        static internal Task<int> SaveAsync<T>(this IDbCommand dbCmd, CancellationToken token, params T[] objs)
+        internal static Task<int> SaveAsync<T>(this IDbCommand dbCmd, CancellationToken token, params T[] objs)
         {
             return SaveAllAsync(dbCmd, objs, token);
         }
@@ -948,7 +948,7 @@ namespace ServiceStack.OrmLite
             return dbCmd.UpsertRowAsync(obj, updateOnly, token);
         }
 
-        private static async Task UpsertRowAsync<T>(this IDbCommand dbCmd, T obj,
+        private async static Task UpsertRowAsync<T>(this IDbCommand dbCmd, T obj,
             ICollection<string> updateOnly, CancellationToken token)
         {
             var modelDef = typeof(T).GetModelDefinition();
@@ -1025,7 +1025,7 @@ namespace ServiceStack.OrmLite
         /// <summary>
         /// Reads back fields with a separate query, only the row version if it's the only field
         /// </summary>
-        private static async Task ReadBackUpsertFieldsAsync<T>(this IDbCommand dbCmd, T obj, ModelDefinition modelDef,
+        private async static Task ReadBackUpsertFieldsAsync<T>(this IDbCommand dbCmd, T obj, ModelDefinition modelDef,
             List<FieldDefinition> fields, object id, CancellationToken token)
         {
             if (fields.Count == 0)
@@ -1042,7 +1042,7 @@ namespace ServiceStack.OrmLite
                 OrmLiteWriteCommandExtensions.CopyFields(row, obj, fields);
         }
 
-        internal static async Task UpsertAllAsync<T>(this IDbCommand dbCmd, IEnumerable<T> objs,
+        internal async static Task UpsertAllAsync<T>(this IDbCommand dbCmd, IEnumerable<T> objs,
             ICollection<string> updateOnly, CancellationToken token)
         {
             var rows = objs.ToList();
@@ -1119,7 +1119,7 @@ namespace ServiceStack.OrmLite
             }
         }
 
-        private static async Task UpsertUsingSaveAsync<T>(this IDbCommand dbCmd, T obj,
+        private async static Task UpsertUsingSaveAsync<T>(this IDbCommand dbCmd, T obj,
             ModelDefinition modelDef, FieldDefinition primaryKey, List<FieldDefinition> updateFieldDefs,
             CancellationToken token)
         {
@@ -1152,7 +1152,7 @@ namespace ServiceStack.OrmLite
         /// <param name="obj">The object.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task&lt;System.Boolean&gt; representing the asynchronous operation.</returns>
-        async static internal Task<bool> SaveAsync<T>(this IDbCommand dbCmd, T obj, CancellationToken token)
+        internal async static Task<bool> SaveAsync<T>(this IDbCommand dbCmd, T obj, CancellationToken token)
         {
             OrmLiteUtils.AssertNotAnonType<T>();
 
@@ -1195,7 +1195,7 @@ namespace ServiceStack.OrmLite
         /// <param name="objs">The objs.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task&lt;System.Int32&gt; representing the asynchronous operation.</returns>
-        async static internal Task<int> SaveAllAsync<T>(this IDbCommand dbCmd, IEnumerable<T> objs, CancellationToken token)
+        internal async static Task<int> SaveAllAsync<T>(this IDbCommand dbCmd, IEnumerable<T> objs, CancellationToken token)
         {
             OrmLiteUtils.AssertNotAnonType<T>();
 
@@ -1304,10 +1304,10 @@ namespace ServiceStack.OrmLite
         /// <param name="instance">The instance.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task representing the asynchronous operation.</returns>
-        async static internal Task SaveAllReferencesAsync<T>(this IDbCommand dbCmd, T instance, CancellationToken token) =>
+        internal async static Task SaveAllReferencesAsync<T>(this IDbCommand dbCmd, T instance, CancellationToken token) =>
             await SaveAllReferences(dbCmd, ModelDefinition<T>.Definition, instance, token).ConfigAwait();
 
-        async static internal Task SaveAllReferences(IDbCommand dbCmd, ModelDefinition modelDef, object instance, CancellationToken token)
+        internal async static Task SaveAllReferences(IDbCommand dbCmd, ModelDefinition modelDef, object instance, CancellationToken token)
         {
             var pkValue = modelDef.PrimaryKey.GetValue(instance);
             var fieldDefs = modelDef.ReferenceFieldDefinitionsArray;
@@ -1421,7 +1421,7 @@ namespace ServiceStack.OrmLite
         /// <param name="obj">The object.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task.</returns>
-        static internal Task ExecuteProcedureAsync<T>(this IDbCommand dbCommand, T obj, CancellationToken token)
+        internal static Task ExecuteProcedureAsync<T>(this IDbCommand dbCommand, T obj, CancellationToken token)
         {
             var dialectProvider = dbCommand.GetDialectProvider();
             string sql = dialectProvider.ToExecuteProcedureStatement(obj);
@@ -1437,7 +1437,7 @@ namespace ServiceStack.OrmLite
         /// <param name="id">The identifier.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>A Task&lt;System.Object&gt; representing the asynchronous operation.</returns>
-        async static internal Task<object> GetRowVersionAsync(this IDbCommand dbCmd, ModelDefinition modelDef, object id, CancellationToken token)
+        internal async static Task<object> GetRowVersionAsync(this IDbCommand dbCmd, ModelDefinition modelDef, object id, CancellationToken token)
         {
             var sql = dbCmd.RowVersionSql(modelDef, id);
             var rowVersion = await dbCmd.ScalarAsync<object>(sql, token).ConfigAwait();

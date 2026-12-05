@@ -34,21 +34,21 @@ public static class JsonReader
     /// </summary>
     /// <param name="type">The type.</param>
     /// <returns>ParseStringDelegate.</returns>
-    static internal ParseStringDelegate GetParseFn(Type type) => v => GetParseStringSpanFn(type)(v.AsSpan());
+    internal static ParseStringDelegate GetParseFn(Type type) => v => GetParseStringSpanFn(type)(v.AsSpan());
 
     /// <summary>
     /// Gets the parse span function.
     /// </summary>
     /// <param name="type">The type.</param>
     /// <returns>ParseStringSpanDelegate.</returns>
-    static internal ParseStringSpanDelegate GetParseSpanFn(Type type) => v => GetParseStringSpanFn(type)(v);
+    internal static ParseStringSpanDelegate GetParseSpanFn(Type type) => v => GetParseStringSpanFn(type)(v);
 
     /// <summary>
     /// Gets the parse string span function.
     /// </summary>
     /// <param name="type">The type.</param>
     /// <returns>ParseStringSpanDelegate.</returns>
-    static internal ParseStringSpanDelegate GetParseStringSpanFn(Type type)
+    internal static ParseStringSpanDelegate GetParseStringSpanFn(Type type)
     {
         ParseFnCache.TryGetValue(type, out var parseFactoryFn);
 
@@ -92,7 +92,7 @@ public static class JsonReader
 /// Class JsonReader.
 /// </summary>
 /// <typeparam name="T"></typeparam>
-static internal class JsonReader<T>
+internal static class JsonReader<T>
 {
     /// <summary>
     /// The read function

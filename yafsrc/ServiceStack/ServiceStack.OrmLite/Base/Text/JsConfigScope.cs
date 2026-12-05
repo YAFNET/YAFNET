@@ -32,7 +32,7 @@ public sealed class JsConfigScope : Config, IDisposable
         head = this;
     }
 
-    static internal JsConfigScope Current =>
+    internal static JsConfigScope Current =>
         head;
 
     /// <summary>
@@ -56,8 +56,8 @@ public sealed class JsConfigScope : Config, IDisposable
 public class Config
 {
     private static Config instance;
-    static internal Config Instance => instance ??= new Config(Defaults);
-    static internal bool HasInit;
+    internal static Config Instance => instance ??= new Config(Defaults);
+    internal static bool HasInit;
 
     /// <summary>
     /// 
@@ -91,7 +91,7 @@ public class Config
         InitStackTrace = Environment.StackTrace;
     }
 
-    static internal void Reset()
+    internal static void Reset()
     {
         HasInit = false;
         Instance.Populate(Defaults);

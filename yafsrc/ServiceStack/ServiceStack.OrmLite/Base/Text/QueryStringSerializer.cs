@@ -34,7 +34,7 @@ public static class QueryStringSerializer
     /// <summary>
     /// The instance
     /// </summary>
-    readonly static internal JsWriter<JsvTypeSerializer> Instance;
+    internal readonly static JsWriter<JsvTypeSerializer> Instance;
 
     /// <summary>
     /// The write function cache
@@ -52,7 +52,7 @@ public static class QueryStringSerializer
     /// </summary>
     /// <param name="type">The type.</param>
     /// <returns>WriteObjectDelegate.</returns>
-    static internal WriteObjectDelegate GetWriteFn(Type type)
+    internal static WriteObjectDelegate GetWriteFn(Type type)
     {
         try
         {

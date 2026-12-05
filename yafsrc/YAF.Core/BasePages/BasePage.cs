@@ -35,7 +35,7 @@ public class BasePage : Page
     /// <summary>
     /// The initialize culture.
     /// </summary>
-    override protected void InitializeCulture()
+    protected override void InitializeCulture()
     {
         var language = "en-US";
 

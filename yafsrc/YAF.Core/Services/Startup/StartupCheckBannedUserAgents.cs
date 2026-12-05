@@ -91,7 +91,7 @@ public class StartupCheckBannedUserAgents : BaseStartupService
     ///   Gets the service name.
     /// </summary>
     
-    override protected string ServiceName => "CheckBannedUserAgents_Init";
+    protected override string ServiceName => "CheckBannedUserAgents_Init";
 
     /// <summary>
     /// The run service.
@@ -99,7 +99,7 @@ public class StartupCheckBannedUserAgents : BaseStartupService
     /// <returns>
     /// The <see cref="bool"/>.
     /// </returns>
-    override protected bool RunService()
+    protected override bool RunService()
     {
         try
         {

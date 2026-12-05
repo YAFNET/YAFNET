@@ -421,7 +421,7 @@ public static class LicenseUtils
         /// <summary>
         /// The license key
         /// </summary>
-        readonly internal LicenseKey LicenseKey;
+        internal readonly LicenseKey LicenseKey;
         /// <summary>
         /// Initializes a new instance of the <see cref="__ActivatedLicense"/> class.
         /// </summary>
@@ -611,7 +611,7 @@ public static class LicenseUtils
         __activatedLicense = new __ActivatedLicense(key);
     }
 
-    static internal string Info => __activatedLicense?.LicenseKey == null
+    internal static string Info => __activatedLicense?.LicenseKey == null
                                        ? "NO"
                                        : __activatedLicense.LicenseKey.Type switch
                                            {

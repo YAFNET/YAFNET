@@ -37,7 +37,7 @@ public class SqlServer2016Expression<T> : SqlServerExpression<T>
     /// <param name="quotedColName">Name of the quoted col.</param>
     /// <param name="values">The values.</param>
     /// <returns>System.String.</returns>
-    override protected string CreateInListSql(object quotedColName, List<object> values)
+    protected override string CreateInListSql(object quotedColName, List<object> values)
     {
         if (DialectProvider.MaxInListParams > 0 && values.Count > DialectProvider.MaxInListParams && ToJsonArray(values) is { } json)
         {
@@ -122,7 +122,7 @@ public class SqlServer2016Expression<T> : SqlServerExpression<T>
     /// <param name="m">The m.</param>
     /// <returns>System.Object.</returns>
     /// <exception cref="System.NotSupportedException"></exception>
-    override protected object VisitSqlMethodCall(MethodCallExpression m)
+    protected override object VisitSqlMethodCall(MethodCallExpression m)
     {
         var args = this.VisitInSqlExpressionList(m.Arguments);
         var quotedColName = args[0];

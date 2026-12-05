@@ -14,59 +14,59 @@ namespace ServiceStack.OrmLite.Base.Text.Common;
 /// <summary>
 /// Class JsState.
 /// </summary>
-static internal class JsState
+internal static class JsState
 {
     //Exposing field for perf
     /// <summary>
     /// The writing key count
     /// </summary>
     [ThreadStatic]
-    static internal int WritingKeyCount = 0;
+    internal static int WritingKeyCount = 0;
 
     /// <summary>
     /// The is writing value
     /// </summary>
     [ThreadStatic]
-    static internal bool IsWritingValue = false;
+    internal static bool IsWritingValue = false;
 
     /// <summary>
     /// The is writing dynamic
     /// </summary>
     [ThreadStatic]
-    static internal bool IsWritingDynamic = false;
+    internal static bool IsWritingDynamic = false;
 
     /// <summary>
     /// The query string mode
     /// </summary>
     [ThreadStatic]
-    static internal bool QueryStringMode = false;
+    internal static bool QueryStringMode = false;
 
     /// <summary>
     /// The depth
     /// </summary>
     [ThreadStatic]
-    static internal int Depth = 0;
+    internal static int Depth = 0;
 
     /// <summary>
     /// The is CSV
     /// </summary>
     [ThreadStatic]
-    static internal bool IsCsv = false;
+    internal static bool IsCsv = false;
 
     [ThreadStatic]
-    static internal Type DeclaringType;
+    internal static Type DeclaringType;
 
     /// <summary>
     /// The in serializer FNS
     /// </summary>
     [ThreadStatic]
-    static internal HashSet<Type> InSerializerFns = [];
+    internal static HashSet<Type> InSerializerFns = [];
 
     /// <summary>
     /// Registers the serializer.
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    static internal void RegisterSerializer<T>()
+    internal static void RegisterSerializer<T>()
     {
         InSerializerFns ??= [];
 
@@ -77,7 +77,7 @@ static internal class JsState
     /// Uns the register serializer.
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    static internal void UnRegisterSerializer<T>()
+    internal static void UnRegisterSerializer<T>()
     {
         if (InSerializerFns == null)
             return;
@@ -90,7 +90,7 @@ static internal class JsState
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <returns><c>true</c> if XXXX, <c>false</c> otherwise.</returns>
-    static internal bool InSerializer<T>()
+    internal static bool InSerializer<T>()
     {
         return InSerializerFns != null && InSerializerFns.Contains(typeof(T));
     }
@@ -99,13 +99,13 @@ static internal class JsState
     /// The in deserializer FNS
     /// </summary>
     [ThreadStatic]
-    static internal HashSet<Type> InDeserializerFns;
+    internal static HashSet<Type> InDeserializerFns;
 
     /// <summary>
     /// Registers the deserializer.
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    static internal void RegisterDeserializer<T>()
+    internal static void RegisterDeserializer<T>()
     {
         InDeserializerFns ??= [];
 
@@ -116,7 +116,7 @@ static internal class JsState
     /// Uns the register deserializer.
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    static internal void UnRegisterDeserializer<T>()
+    internal static void UnRegisterDeserializer<T>()
     {
         InDeserializerFns?.Remove(typeof(T));
     }
@@ -126,7 +126,7 @@ static internal class JsState
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <returns><c>true</c> if XXXX, <c>false</c> otherwise.</returns>
-    static internal bool InDeserializer<T>()
+    internal static bool InDeserializer<T>()
     {
         return InDeserializerFns != null && InDeserializerFns.Contains(typeof(T));
     }
@@ -137,7 +137,7 @@ static internal class JsState
     /// <param name="value">The value.</param>
     /// <returns><c>true</c> if XXXX, <c>false</c> otherwise.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static internal bool Traverse(object value)
+    internal static bool Traverse(object value)
     {
         if (++Depth <= JsConfig.MaxDepth)
             return true;
@@ -151,12 +151,12 @@ static internal class JsState
     /// Uns the traverse.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    static internal void UnTraverse() => --Depth;
+    internal static void UnTraverse() => --Depth;
 
     /// <summary>
     /// Resets this instance.
     /// </summary>
-    static internal void Reset()
+    internal static void Reset()
     {
         InSerializerFns = null;
         InDeserializerFns = null;
