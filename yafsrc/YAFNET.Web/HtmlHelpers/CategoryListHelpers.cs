@@ -111,8 +111,9 @@ public static class CategoryListHelpers
                         HtmlAttribute.Title,
                         BoardContext.Current.Get<ILocalization>().GetText("ICONLEGEND", "FORUM_LOCKED"));
                 }
-                else if (lastPosted > lastRead)
+                else if (lastPosted > lastRead && item.ReadAccess)
                 {
+                    // like the icon: the new posts of a forum without read access are not shown
                     forumImage.AddCssClass("forum_customimage_newposts");
                     forumImage.MergeAttribute(
                         HtmlAttribute.Alt,

@@ -96,6 +96,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit User > Attachments: the pager counted the attachments of the admin, not of the edited user (the other pages of the user were not reachable)
 * Admin > Boards: a new board with a folder per board failed when the root of the static files was not set (the default), the board was created without its folders
 * Profile page failed for a gender value that is not in the list (old or imported data)
+* Board index: the image of a forum without read access showed its new posts (the icon of a forum without image did not)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
