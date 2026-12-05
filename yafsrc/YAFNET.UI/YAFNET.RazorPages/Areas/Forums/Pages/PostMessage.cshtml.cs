@@ -219,31 +219,13 @@ public class PostMessageModel : ForumPage
     /// </summary>
     public async Task<IActionResult> OnGetAsync(int? q = null, string text = null)
     {
-        // in case topic is deleted or not existent
-        if (this.PageBoardContext.PageTopic is null)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
-        }
-
+        // the topic and the reply access (also of a locked topic or forum) are checked by OnPageHandlerExecuting
         this.Input = new PostMessageInputModel();
 
         // the name of a guest (the entered name is kept when the page is shown again)
         if (this.PageBoardContext.IsGuest)
         {
             this.Input.From = this.PageBoardContext.PageUser.DisplayOrUserName();
-        }
-
-        if (this.PageBoardContext.PageForumID == 0 ||
-            !this.PageBoardContext.ForumReplyAccess ||
-            (this.PageBoardContext.PageTopic.TopicFlags.IsLocked && !this.PageBoardContext.ForumModeratorAccess))
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        if (this.PageBoardContext.PageForum.ForumFlags.IsLocked
-            && !this.PageBoardContext.ForumModeratorAccess)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.AccessDenied);
         }
 
         // we reply to a post with a quote
@@ -260,7 +242,7 @@ public class PostMessageModel : ForumPage
                     this.quotedMessage.MessageText = quotedMessageText;
                 }
 
-                if (!this.CanQuoteMessage(this.quotedMessage) || !this.CanQuotePostCheck(this.PageBoardContext.PageTopic))
+                if (!this.CanQuoteMessage(this.quotedMessage))
                 {
                     return this.Get<ILinkBuilder>().AccessDenied();
                 }
@@ -537,26 +519,6 @@ public class PostMessageModel : ForumPage
             message,
             this.PageBoardContext.PageUserID,
             this.PageBoardContext.ForumModeratorAccess);
-    }
-
-    /// <summary>
-    /// Checks if the user can quote posts in the topic.
-    /// </summary>
-    /// <param name="topicInfo">The topic.</param>
-    /// <returns>Returns if posts can be quoted</returns>
-    private bool CanQuotePostCheck(Topic topicInfo)
-    {
-        // get topic and forum information
-        var forumInfo = this.PageBoardContext.PageForum;
-
-        if (topicInfo is null || forumInfo is null)
-        {
-            return false;
-        }
-
-        // Ederon : 9/9/2007 - moderator can reply to locked topics
-        return (!forumInfo.ForumFlags.IsLocked && !topicInfo.TopicFlags.IsLocked)
-               || (this.PageBoardContext.ForumModeratorAccess && this.PageBoardContext.ForumReplyAccess);
     }
 
     /// <summary>
