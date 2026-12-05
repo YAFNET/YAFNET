@@ -476,16 +476,28 @@ public class EditSettingsModel : ProfilePage
                 MessageTypes.warning);
         }
 
-        var result = this.PasskeyCredential.IsSet()
+        PasskeyAttestationResult result = null;
+        string failure = null;
+
+        try
+        {
+            result = this.PasskeyCredential.IsSet()
                          ? await this.Get<SignInManager<AspNetUsers>>().PerformPasskeyAttestationAsync(this.PasskeyCredential)
                          : null;
+            failure = result?.Failure?.Message;
+        }
+        catch (InvalidOperationException x)
+        {
+            // the state of the registration (a cookie of the options) is missing or expired, it failed with an error
+            failure = x.Message;
+        }
 
         if (result is not { Succeeded: true })
         {
             this.Get<ILogger<EditSettingsModel>>().Log(
                 this.PageBoardContext.PageUserID,
                 "Passkey",
-                $"A passkey was not added: {result?.Failure?.Message}",
+                $"A passkey was not added: {failure}",
                 EventLogTypes.Warning);
 
             this.BindData();

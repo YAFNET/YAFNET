@@ -241,14 +241,26 @@ public class LoginModel : AccountPage
             return this.PageBoardContext.Notify(this.GetText("LOGIN", "PASSKEY_FAILED"), MessageTypes.danger);
         }
 
-        var result = await this.Get<SignInManager<AspNetUsers>>().PerformPasskeyAssertionAsync(passkeyCredential);
+        PasskeyAssertionResult<AspNetUsers> result = null;
+        string failure;
 
-        if (!result.Succeeded)
+        try
+        {
+            result = await this.Get<SignInManager<AspNetUsers>>().PerformPasskeyAssertionAsync(passkeyCredential);
+            failure = result.Failure?.Message;
+        }
+        catch (InvalidOperationException x)
+        {
+            // the state of the sign-in (a cookie of the options) is missing or expired, it failed with an error
+            failure = x.Message;
+        }
+
+        if (result is not { Succeeded: true })
         {
             this.Get<ILogger<LoginModel>>().Log(
                 null,
                 "Login Failure: passkey",
-                $"Login Failure with a passkey ({result.Failure?.Message}) from the IP Address: {this.Request.GetUserRealIPAddress()}",
+                $"Login Failure with a passkey ({failure}) from the IP Address: {this.Request.GetUserRealIPAddress()}",
                 EventLogTypes.LoginFailure);
 
             return this.PageBoardContext.Notify(this.GetText("LOGIN", "PASSKEY_FAILED"), MessageTypes.danger);
