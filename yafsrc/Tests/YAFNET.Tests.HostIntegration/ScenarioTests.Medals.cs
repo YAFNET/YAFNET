@@ -143,8 +143,24 @@ public partial class ScenarioTests
         {
             using var dialog = await admin.GetAsync(url);
 
-            // not found (the error page of the forum answers)
-            dialog.StatusCode.Should().NotBe(HttpStatusCode.OK, url);
+            // a medal that is not of this board is denied
+            dialog.StatusCode.Should().Be(HttpStatusCode.Found, url);
+            dialog.Headers.Location!.OriginalString.Should().StartWith("/Info", url);
+        }
+
+        var adminId = this.UserId(HostApplication.AdminName);
+        var otherGroup = this.Scalar($"select min(GroupID) from yaf_Group where BoardID = 1 and GroupID <> {groupId}");
+
+        foreach (var url in new[]
+                 {
+                     $"/Admin/EditMedal/EditUser?userId={adminId}&medalId={medalId}",
+                     $"/Admin/EditMedal/EditGroup?groupId={otherGroup}&medalId={medalId}"
+                 })
+        {
+            using var dialog = await admin.GetAsync(url);
+
+            // an award that does not exist is not found (the error page of the forum answers)
+            dialog.StatusCode.Should().Be(HttpStatusCode.NotFound, url);
         }
 
         // taken back
