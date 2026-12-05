@@ -11,9 +11,8 @@
 @inject BoardContext Current
 
 @{
-    // the sub forums of the forum (the list has all forums of the category, for the sub forums of the sub forums)
     var forumList = Current.PageForumID > 0 ?
-        [.. Model.SubForums.Where(x => x.ParentID == Current.PageForumID)] : Model.SubForums.Where(x => !x.ParentID.HasValue).ToList();
+        Model.SubForums : [.. Model.SubForums.Where(x => !x.ParentID.HasValue)];
 
     // the avatars of the last posters, with one query
     var lastPosterAvatars = Current.Get<IAvatars>().GetAvatarUrlsForUsers(
