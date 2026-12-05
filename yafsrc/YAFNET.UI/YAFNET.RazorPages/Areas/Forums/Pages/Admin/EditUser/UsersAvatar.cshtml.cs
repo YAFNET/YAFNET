@@ -362,12 +362,12 @@ public class UsersAvatarModel : AdminPage
     {
         if (resized is null)
         {
-            using var codec = SKCodec.Create(this.Upload.OpenReadStream());
-            using var image = SKBitmap.Decode(codec);
+            using var image = SKBitmap.Decode(this.Upload.OpenReadStream());
 
             var memoryStream = new MemoryStream();
 
-            ImageHelper.Save(image, codec.EncodedFormat, memoryStream);
+            // saved as webp like the type (the image was saved in its own format, a gif could not be saved)
+            ImageHelper.SaveAsWebp(image, memoryStream);
 
             await this.GetRepository<User>().SaveAvatarAsync(
                 this.Input.UserId,

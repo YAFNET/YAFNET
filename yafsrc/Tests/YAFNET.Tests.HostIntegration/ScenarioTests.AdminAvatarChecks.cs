@@ -70,6 +70,32 @@ public partial class ScenarioTests
 
             this.Value($"select AvatarImage from yaf_User where UserID = {userId}").Should().BeOfType<byte[]>("the avatar is saved in the table");
             this.Value($"select AvatarImageType from yaf_User where UserID = {userId}").Should().Be("image/webp");
+
+            // the image is converted (the png was stored as a png with the type webp)
+            var stored = (byte[])this.Value($"select AvatarImage from yaf_User where UserID = {userId}");
+
+            System.Text.Encoding.ASCII.GetString(stored, 8, 4).Should().Be("WEBP", "the stored image is a webp image");
+
+            // a gif (it could not be saved in its own format: "not a proper image file")
+            byte[] gif =
+            [
+                0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 0x01, 0x00, 0x01, 0x00, 0x80, 0x00, 0x00, 0x00, 0x00, 0x00, 0xFF, 0xFF,
+                0xFF, 0x21, 0xF9, 0x04, 0x01, 0x00, 0x00, 0x00, 0x00, 0x2C, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00,
+                0x00, 0x02, 0x02, 0x44, 0x01, 0x00, 0x3B
+            ];
+
+            await this.OpenEditUserAsync(userId, admin);
+
+            (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                page,
+                "UploadUpdate",
+                files: new Dictionary<string, HtmlForms.FormFile> { ["Upload"] = new("portrait.gif", gif, "image/gif") });
+
+            OkPage(response, body);
+            body.Should().NotContain("The file uploaded is not a proper image file.");
+            stored = (byte[])this.Value($"select AvatarImage from yaf_User where UserID = {userId}");
+            System.Text.Encoding.ASCII.GetString(stored, 8, 4).Should().Be("WEBP", "the gif is saved as a webp image");
         }
         finally
         {
