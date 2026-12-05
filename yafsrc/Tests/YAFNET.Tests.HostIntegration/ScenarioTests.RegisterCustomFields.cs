@@ -33,8 +33,13 @@ public partial class ScenarioTests
     [Test]
     public async Task Register_Checks_The_Custom_Profile_Fields()
     {
+        // the fields of other tests are not shown on the register page meanwhile
+        var others = this.Value(
+            "select group_concat(ProfileDefinitionID) from yaf_ProfileDefinition where ShowOnRegisterPage = 1").ToString();
+
         this.Scalar(
             """
+            update yaf_ProfileDefinition set ShowOnRegisterPage = 0;
             insert into yaf_ProfileDefinition (BoardID, Name, DataType, DefaultValue, Required, Length, ShowInUserInfo, ShowOnRegisterPage)
             values (1, 'Shoe size', 'Number', '', 1, 3, 1, 1); select 1
             """);
@@ -80,6 +85,11 @@ public partial class ScenarioTests
         finally
         {
             this.Scalar("delete from yaf_ProfileCustom where ProfileDefinitionID in (select ProfileDefinitionID from yaf_ProfileDefinition where Name = 'Shoe size'); delete from yaf_ProfileDefinition where Name = 'Shoe size'; select 1");
+
+            if (others.Length > 0)
+            {
+                this.Scalar($"update yaf_ProfileDefinition set ShowOnRegisterPage = 1 where ProfileDefinitionID in ({others}); select 1");
+            }
         }
     }
 }
