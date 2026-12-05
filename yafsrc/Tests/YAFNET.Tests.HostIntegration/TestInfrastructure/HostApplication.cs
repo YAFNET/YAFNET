@@ -154,6 +154,11 @@ public sealed class HostApplication : IAsyncDisposable
     public const string RefusedStopForumSpamKey = "refused-key";
 
     /// <summary>
+    /// The API key that the AbuseIPDB blacklist of the host (/api/v2/blacklist) refuses; it answers every other key.
+    /// </summary>
+    public const string RefusedAbuseIpDbKey = "refused-abuse-key";
+
+    /// <summary>
     /// The newest release of the forum on GitHub, as the host answers it.
     /// </summary>
     public const string LatestVersion = "4.99.0";
@@ -460,6 +465,22 @@ public sealed class HostApplication : IAsyncDisposable
         app.MapGet(
             "/add.php",
             (string api_key) => Results.Text(api_key == RefusedStopForumSpamKey ? "error: invalid api key" : "success"));
+
+        // the blacklist of AbuseIPDB.com: a new address, an address that is no address, a refused key
+        app.MapGet(
+            "/api/v2/blacklist",
+            (HttpRequest request) => request.Headers["Key"] == RefusedAbuseIpDbKey
+                                         ? Results.Unauthorized()
+                                         : Results.Json(
+                                             new
+                                             {
+                                                 meta = new { generatedAt = "2026-12-05T10:00:00+00:00" },
+                                                 data = new[]
+                                                 {
+                                                     new { ipAddress = "192.0.2.201", abuseConfidenceScore = 100, lastReportedAt = "2026-12-05T09:00:00+00:00" },
+                                                     new { ipAddress = "no address", abuseConfidenceScore = 90, lastReportedAt = "2026-12-05T09:00:00+00:00" }
+                                                 }
+                                             }));
 
         // an IP locator (the format of ipinfodb.com) that knows every address
         app.MapGet(
