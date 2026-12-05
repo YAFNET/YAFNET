@@ -154,7 +154,7 @@ public static partial class HtmlForms
     /// </summary>
     public static IEnumerable<IElement> SubmitButtons(IHtmlFormElement form)
     {
-        var buttons = form.QuerySelectorAll("button[type=submit], input[type=submit]").ToList();
+        var buttons = form.QuerySelectorAll("button:not([type]), button[type=submit], input[type=submit]").ToList();
 
         if (buttons.Count > 0)
         {
