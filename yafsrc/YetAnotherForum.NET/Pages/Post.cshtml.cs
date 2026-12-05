@@ -117,9 +117,9 @@ public class PostModel : ForumPage
     }
 
     /// <summary>
-    /// The on get.
+    /// Shows the page of the topic with the post.
     /// </summary>
-    public IActionResult OnGet(string name, int m, int? p = null)
+    public IActionResult OnGet(string name, int m)
     {
         // in case topic is deleted or not existent
         if (this.PageBoardContext.PageTopic is null)
@@ -171,7 +171,7 @@ public class PostModel : ForumPage
                                 ? $"{topicSubject} - <em>{this.Get<IBadWordReplace>().ReplaceHtml(this.HtmlEncode(this.PageBoardContext.PageTopic.Description))}</em>"
                                 : topicSubject;
 
-        return this.BindData(m, p);
+        return this.BindData(m);
     }
 
     /// <summary>
@@ -203,12 +203,12 @@ public class PostModel : ForumPage
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private IActionResult BindData(int m, int? p = null)
+    private IActionResult BindData(int m)
     {
         var showDeleted = this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess ||
                           this.PageBoardContext.BoardSettings.ShowDeletedMessagesToAll;
 
-        var findMessageId = this.GetFindMessageId(showDeleted, out var messagePosition, p, m);
+        var findMessageId = this.GetFindMessageId(m, showDeleted, out var messagePosition);
 
         // the first message is on the first page, whatever page the url contains
         if (findMessageId > 0 && messagePosition == 0)
@@ -280,83 +280,34 @@ public class PostModel : ForumPage
     }
 
     /// <summary>
-    /// Gets the message ID
+    /// Finds the post of the url (the route always has one) and its position in the topic.
     /// </summary>
-    /// <param name="showDeleted">
-    /// The show Deleted.
-    /// </param>
-    /// <param name="messagePosition">
-    /// The message Position.
-    /// </param>
-    /// <param name="p">
-    /// The page index
-    /// </param>
-    /// <param name="m">
-    /// The Message Id
-    /// </param>
-    /// <returns>
-    /// The get find message id.
-    /// </returns>
-    private int GetFindMessageId(
-        bool showDeleted,
-        out int messagePosition,
-        int? p = null,
-        int? m = null)
+    /// <param name="m">The id of the post.</param>
+    /// <param name="showDeleted">Are deleted posts shown?</param>
+    /// <param name="messagePosition">The position of the post in the topic, -1 if it is not found.</param>
+    /// <returns>The id of the post, 0 if it is not found.</returns>
+    private int GetFindMessageId(int m, bool showDeleted, out int messagePosition)
     {
-        var findMessageId = 0;
         messagePosition = -1;
 
         try
         {
-            if (p.HasValue && !m.HasValue)
-            {
-                return findMessageId;
-            }
+            var unreadFirst = this.GetRepository<Message>().FindUnread(
+                this.PageBoardContext.PageTopicID,
+                m,
+                DateTimeHelper.SqlDbMinTime(),
+                showDeleted);
 
-            if (m.HasValue)
-            {
-                var unreadFirst = this.GetRepository<Message>().FindUnread(
-                    this.PageBoardContext.PageTopicID,
-                    m.Value,
-                    DateTimeHelper.SqlDbMinTime(),
-                    showDeleted);
+            messagePosition = unreadFirst.MessagePosition;
 
-                findMessageId = unreadFirst.MessageID;
-                messagePosition = unreadFirst.MessagePosition;
-            }
-            else
-            {
-                if (!this.PageBoardContext.IsCrawler)
-                {
-                    // find first unread message
-                    var lastRead = this.Get<IReadTrackCurrentUser>().GetForumTopicRead(
-                        this.PageBoardContext.PageForumID,
-                        this.PageBoardContext.PageTopicID,
-                        null,
-                        null);
-
-                    var unreadFirst = this.GetRepository<Message>().FindUnread(
-                        this.PageBoardContext.PageTopicID,
-                        null,
-                        lastRead,
-                        showDeleted);
-
-                    findMessageId = unreadFirst.MessageID;
-                    messagePosition = unreadFirst.MessagePosition;
-
-                    if (this.PageBoardContext.PageUser.Activity)
-                    {
-                        this.GetRepository<Activity>().UpdateNotification(this.PageBoardContext.PageUserID, findMessageId);
-                    }
-                }
-            }
+            return unreadFirst.MessageID;
         }
         catch (Exception x)
         {
             this.Get<ILogger<PostsModel>>().Log(this.PageBoardContext.PageUserID, this, x);
         }
 
-        return findMessageId;
+        return 0;
     }
 
     /// <summary>
