@@ -168,6 +168,17 @@ public partial class ScenarioTests
         (await this.WhoAmIAsync(browser)).Should().Be("Guarded", $"the code signs in: {Shorten(body)}");
 
         // the code turns it off again
+        // a wrong code doesn't turn it off
+        (response, body) = await HtmlForms.SubmitAsync(
+            member,
+            "/Profile/EditSettings",
+            "DisableTwoFa",
+            new Dictionary<string, string> { ["InputCode"] = Pin(key) == "000000" ? "111111" : "000000" });
+
+        OkPage(response, body);
+
+        this.Scalar(Enabled).Should().Be(1, $"a wrong code is refused: {Shorten(body)}");
+
         (response, body) = await HtmlForms.SubmitAsync(
             member,
             "/Profile/EditSettings",
