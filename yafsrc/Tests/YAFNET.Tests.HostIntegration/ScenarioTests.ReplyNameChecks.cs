@@ -99,6 +99,9 @@ public partial class ScenarioTests
         this.Value($"select u.Name from yaf_Message m join yaf_User u on u.UserID = m.UserID where m.TopicID = {topicId} order by m.MessageID desc limit 1")
             .Should().Be("Guest");
 
+        // all guests are the same user: the reply is moved back, the post delay would refuse the posts of other guest tests
+        this.Scalar($"update yaf_Message set Posted = '2025-12-01 10:00:00' where TopicID = {topicId} and Message = 'A reply of a guest'; select 1");
+
         // a member watches the topic with the reply
         using var member = await this.SignInAsync("ReplyWatcher");
 
