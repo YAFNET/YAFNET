@@ -23,11 +23,13 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using AngleSharp.Html.Parser;
+
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// The poll editor: a poll without a question or with one choice is refused, a poll that hides the results until
-/// it closes gets one day without a closing date, the poll is edited again with its closing date; a member without
+/// it closes gets one day without a closing date, the poll is edited again with its closing date and without one; a member without
 /// the poll access can not edit it, an unknown poll is refused.
 /// </summary>
 public partial class ScenarioTests
@@ -97,6 +99,17 @@ public partial class ScenarioTests
         OkPage(response, body);
 
         body.Should().Contain("value=\"Which color?\"").And.Contain("value=\"Blue\"");
+
+        // a poll without a closing date has no days in the field
+        this.Scalar($"update yaf_Poll set Closes = null where PollID = {pollId}; select 1");
+
+        (response, body) = await HtmlForms.GetAsync(admin, edit);
+
+        OkPage(response, body);
+
+        var expire = await new HtmlParser().ParseDocumentAsync(body);
+
+        expire.QuerySelector("input[name='Input.PollExpire']")!.GetAttribute("value").Should().BeNullOrEmpty("the poll does not close");
 
         // a member without the poll access, an unknown poll
         using (var member = await this.SignInAsync("PollViewer"))
