@@ -63,7 +63,7 @@ public static class PersonalDataHelper
     {
         var name = new string([.. user.Name.Select(c => char.IsLetterOrDigit(c) || c is '-' or '_' ? c : '_')]);
 
-        return $"forum-data-{name}-{now:yyyy-MM-dd}.zip";
+        return $"forum-data-{name}-{now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.zip";
     }
 
     /// <summary>

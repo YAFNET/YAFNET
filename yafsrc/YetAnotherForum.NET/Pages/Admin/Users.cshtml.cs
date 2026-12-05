@@ -702,7 +702,7 @@ public class UsersModel : AdminPage
         var stream = new MemoryStream();
         writer.Serialize(stream, usersList);
 
-        var fileName = $"YafUsersExport-{HttpUtility.UrlEncode(DateTime.Now.ToString("yyyy'-'MM'-'dd'-'HHmm"))}.xml";
+        var fileName = $"YafUsersExport-{HttpUtility.UrlEncode(DateTime.Now.ToString("yyyy'-'MM'-'dd'-'HHmm", CultureInfo.InvariantCulture))}.xml";
 
         return this.File(stream.ToArray(), "application/xml", fileName);
     }
