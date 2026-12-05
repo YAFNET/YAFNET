@@ -100,11 +100,11 @@ public class AccountSecurityTests(ComposeScenario scenario) : DatabaseTestBase(s
     }
 
     /// <summary>
-    /// When the verification mail can not be sent the account is created anyway: the register page tells it
-    /// (instead of an error page) and the mail can be sent again on the login.
+    /// When the mail server is not reachable the account is created anyway (no error page), the verification mail waits
+    /// in the mail queue and the background task sends it on its own when the mail server is back (it is not lost).
     /// </summary>
     [Test]
-    public async Task RegistrationWithFailedVerificationMailTest()
+    public async Task RegistrationWithoutMailServerSendsVerificationLaterTest()
     {
         await this.Fixture.Context.GotoPageAsync(
             this.TestSettings.TestForumUrl,
@@ -130,36 +130,29 @@ public class AccountSecurityTests(ComposeScenario scenario) : DatabaseTestBase(s
 
                         Assert.That(response.Status, Is.LessThan(400), $"The registration failed with an error page ({response.Status})");
 
-                        await page.GetByText("the verification email could not be sent").WaitForAsync();
-
-                        Assert.That(
-                            await page.ContentAsync(),
-                            Does.Contain("the verification email could not be sent"),
-                            "The failed verification mail is not shown");
+                        // the mail is queued, the user is asked to check the mails as usual
+                        await page.GetByText("you still need to confirm your email").WaitForAsync();
                     }
                     finally
                     {
                         this.Fixture.SmtpServer = TestSmtpServer.Start(this.TestSettings.TestMailPort);
                     }
 
-                    // the verification mail can be sent again on the login
-                    Assert.That(
-                        await page.LoginUserAsync(this.TestSettings, userName, this.TestSettings.TestUserPassword),
-                        Is.False,
-                        "Login of a not approved account");
+                    // the mail queue tries again after a minute, the task runs every minute
+                    var mail = await this.Fixture.SmtpServer.WaitForEmailAsync(email, TimeSpan.FromMinutes(3));
 
-                    await page.SubmitAndWaitAsync(page.Locator("button[formaction*='ResendConfirm']"));
+                    Assert.That(mail, Is.Not.Null, "The verification mail was not sent when the mail server was back");
 
-                    var confirmLink = await this.Fixture.SmtpServer.WaitForEmailLinkAsync(email);
+                    var confirmLink = StringUtils.GetLinks(mail.TextBody ?? mail.HtmlBody).FirstOrDefault();
 
-                    Assert.That(confirmLink, Is.Not.Null, "The verification mail was not sent again");
+                    Assert.That(confirmLink, Is.Not.Null, "The verification mail has no link");
 
                     await page.GotoAsync(confirmLink);
                     await page.GotoAsync(this.TestSettings.TestForumUrl);
 
                     Assert.That(
                         await page.Locator("//li[contains(@class,'dropdown-notify')]").IsVisibleAsync(), Is.True,
-                        "Verifying the account with the resent link failed");
+                        "Verifying the account with the link of the queued mail failed");
                 });
     }
 

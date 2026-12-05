@@ -28,6 +28,7 @@ using System;
 using System.Buffers;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Sockets;
 using System.Threading;
@@ -78,6 +79,11 @@ public sealed class TestSmtpServer : IDisposable
 
         this.server = new SmtpServer(options, serviceProvider);
     }
+
+    /// <summary>
+    /// The mail domain the server refuses for good (550, like an unknown address).
+    /// </summary>
+    public const string RefusedDomain = "refused.test";
 
     /// <summary>
     /// Gets the port.
@@ -199,6 +205,11 @@ public sealed class TestSmtpServer : IDisposable
             ReadOnlySequence<byte> buffer,
             CancellationToken cancellationToken)
         {
+            if (transaction.To.Any(m => string.Equals(m.Host, RefusedDomain, StringComparison.OrdinalIgnoreCase)))
+            {
+                return new SmtpResponse(SmtpReplyCode.MailboxUnavailable, "5.1.1 Mailbox unknown");
+            }
+
             await using var stream = new MemoryStream(buffer.ToArray());
 
             var message = await MimeMessage.LoadAsync(stream, cancellationToken);

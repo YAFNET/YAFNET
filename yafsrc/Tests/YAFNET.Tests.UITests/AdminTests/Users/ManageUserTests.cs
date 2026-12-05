@@ -285,8 +285,8 @@ public class ManageUserTests(ComposeScenario scenario) : DatabaseTestBase(scenar
     }
 
     /// <summary>
-    /// When the verification mail can not be sent the user is created anyway: the admin gets a message
-    /// instead of an error page.
+    /// When the mail server is not reachable the user is created anyway (no error page), the verification mail waits
+    /// in the mail queue and is sent when the mail server is back: it is not lost.
     /// </summary>
     [Test]
     public async Task AdminRegisterUserWithFailedMailTest()
@@ -301,11 +301,12 @@ public class ManageUserTests(ComposeScenario scenario) : DatabaseTestBase(scenar
                     "Login failed");
 
                 var userName = $"TempUser{Random.Shared.Next()}";
+                var email = $"{userName.ToLower()}@test.com";
 
                 await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/RegisterUser");
 
                 await page.Locator("#Input_UserName").FillAsync(userName);
-                await page.Locator("#Input_Email").FillAsync($"{userName.ToLower()}@test.com");
+                await page.Locator("#Input_Email").FillAsync(email);
                 await page.Locator("#Input_Password").FillAsync(this.TestSettings.TestUserPassword);
                 await page.Locator("#Input_Password2").FillAsync(this.TestSettings.TestUserPassword);
 
@@ -318,13 +319,25 @@ public class ManageUserTests(ComposeScenario scenario) : DatabaseTestBase(scenar
                                        r => r.Request.Method == "POST" && r.Url.Contains("/Admin/RegisterUser"));
 
                     Assert.That(response.Status, Is.LessThan(400), $"Registering the user failed with an error page ({response.Status})");
+
+                    await page.GetByText($"User {userName} Created Successfully.").WaitForAsync();
+
+                    Assert.That(
+                        await page.WaitForMailQueueStatusAsync(this.TestSettings, email, MailQueueExtensions.Pending),
+                        Is.True,
+                        "The verification mail is not waiting in the mail queue");
                 }
                 finally
                 {
                     this.Fixture.SmtpServer = TestSmtpServer.Start(this.TestSettings.TestMailPort);
                 }
 
-                await page.GetByText($"User {userName} Created Successfully.").WaitForAsync();
+                await page.SendAllQueuedMailsAsync(this.TestSettings);
+
+                Assert.That(
+                    await this.Fixture.SmtpServer.WaitForEmailAsync(email),
+                    Is.Not.Null,
+                    "The verification mail was lost");
             });
     }
 

@@ -115,7 +115,7 @@ public class LoggedInPageTests : Setup
                  {
                      "Admin", "Boards", "BoardAnnouncement", "Settings", "Forums", "BannedCountries",
                      "BannedEmails", "BannedIps", "BannedNames", "BannedUserAgents", "AccessMasks", "Groups",
-                     "Users", "Ranks", "Mail", "Medals", "Achievements", "PageAccessList", "ProfileDefinitions",
+                     "Users", "Ranks", "Mail", "MailQueue", "Medals", "Achievements", "PageAccessList", "ProfileDefinitions",
                      "Prune", "Restore", "Pm", "EventLog", "SpamLog", "RegisterUser", "ReplaceWords", "SpamWords",
                      "BBCodes", "Languages", "ReIndex", "RunSql", "Backup", "TestData", "RestartApp", "Digest",
                      "Attachments", "Tags", "EditAccessMask", "EditBoard", "EditCategory", "EditGroup", "EditMedal",

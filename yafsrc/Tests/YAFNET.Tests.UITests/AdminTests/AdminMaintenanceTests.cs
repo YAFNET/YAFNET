@@ -553,10 +553,11 @@ public class AdminMaintenanceTests(ComposeScenario scenario) : DatabaseTestBase(
     }
 
     /// <summary>
-    /// A group mail that can't be sent (the mail server is not reachable) shows the error instead of an error page.
+    /// A group mail while the mail server is not reachable shows no error page, the mails wait in the mail queue and are
+    /// sent when the mail server is back.
     /// </summary>
     [Test]
-    public async Task FailedGroupMailShowsErrorTest()
+    public async Task GroupMailWithoutMailServerIsNotLostTest()
     {
         await this.Fixture.Context.GotoPageAsync(
             this.TestSettings.TestForumUrl,
@@ -590,6 +591,18 @@ public class AdminMaintenanceTests(ComposeScenario scenario) : DatabaseTestBase(
                 {
                     this.Fixture.SmtpServer = TestSmtpServer.Start(this.TestSettings.TestMailPort);
                 }
+
+                // the mails waited in the mail queue, they are sent when the mail server is back
+                await page.SendAllQueuedMailsAsync(this.TestSettings);
+
+                for (var wait = 0; wait < 20 && this.Fixture.SmtpServer.ReceivedEmailCount == 0; wait++)
+                {
+                    await Task.Delay(500);
+                }
+
+                Assert.That(this.Fixture.SmtpServer.ReceivedEmailCount, Is.GreaterThan(0), "The group mail was lost");
+
+                this.Fixture.SmtpServer.ClearReceivedEmail();
 
                 // with the mail server the group gets the mail
                 await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/Mail");
