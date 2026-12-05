@@ -72,6 +72,20 @@ public partial class ScenarioTests
             OkPage(response, body);
 
             body.Should().NotContain("fa-mars").And.NotContain("fa-venus");
+
+            // the editors of the profile open too (they select the first gender)
+            using (var member = await this.SignInAsync("ProfileShowcaser"))
+            {
+                (response, body) = await HtmlForms.GetAsync(member, "/Profile/EditProfile");
+
+                OkPage(response, body);
+            }
+
+            await this.OpenEditUserAsync(userId, admin);
+
+            (response, body) = await HtmlForms.GetAsync(admin, $"/Admin/EditUser/UsersProfile?userId={userId}");
+
+            OkPage(response, body);
         }
         finally
         {
