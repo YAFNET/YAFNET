@@ -275,8 +275,9 @@ public static class TopicEventHelper
             // the end of an all-day event is the day after the last day
             var last = topicEvent.EndDate is { } end && end.Date > topicEvent.StartDate.Date ? end.Date : topicEvent.StartDate.Date;
 
-            Line($"DTSTART;VALUE=DATE:{topicEvent.StartDate:yyyyMMdd}");
-            Line($"DTEND;VALUE=DATE:{last.AddDays(1):yyyyMMdd}");
+            // the gregorian date (the persian culture wrote the persian year)
+            Line($"DTSTART;VALUE=DATE:{topicEvent.StartDate.ToString("yyyyMMdd", CultureInfo.InvariantCulture)}");
+            Line($"DTEND;VALUE=DATE:{last.AddDays(1).ToString("yyyyMMdd", CultureInfo.InvariantCulture)}");
         }
         else
         {

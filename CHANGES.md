@@ -82,6 +82,7 @@ YetAnotherForum.NET Changelog
 * Signatures: every BB code is checked against the BB codes the roles and the rank allow: the items [*] of an allowed list and text in brackets (e.g. [1]) were refused as forbidden BB codes, a list with spaces (e.g. "URL, IMG") did not match; without allowed BB codes the message says that the signature can't contain BB codes; the undocumented entry ALL no longer allows every BB code
 * Event log, spam log: the date filter did not work with the persian calendar: the date fields were empty (they showed a persian date the date field of the browser can't show) and a chosen date was read as a persian date (2026-11-01 as the year 2647); the fields show the date as yyyy-MM-dd, a persian date is still read
 * Profile, admin > edit user > profile: the birthday of a member with the persian language was saved in the wrong century: the date of the date field (e.g. 1990-05-17) was read as a persian date (the year 2611); with the persian calendar the persian date of the date picker is still read
+* Calendar: the iCalendar file of an all-day event had the persian year (e.g. 14050929) when the browser used the persian language
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
