@@ -149,6 +149,11 @@ public sealed class HostApplication : IAsyncDisposable
     public const string IpLocatorCity = "Graz";
 
     /// <summary>
+    /// The API key that the StopForumSpam service of the host (/add.php) refuses; it accepts every other key.
+    /// </summary>
+    public const string RefusedStopForumSpamKey = "refused-key";
+
+    /// <summary>
     /// The newest release of the forum on GitHub, as the host answers it.
     /// </summary>
     public const string LatestVersion = "4.99.0";
@@ -450,6 +455,11 @@ public sealed class HostApplication : IAsyncDisposable
                         context.IsAdmin,
                         context.Get<IUserStore<AspNetUsers>>().GetType().Name));
             });
+
+        // the report of a spammer to StopForumSpam.com (it answers with a text that contains "success")
+        app.MapGet(
+            "/add.php",
+            (string api_key) => Results.Text(api_key == RefusedStopForumSpamKey ? "error: invalid api key" : "success"));
 
         // an IP locator (the format of ipinfodb.com) that knows every address
         app.MapGet(
