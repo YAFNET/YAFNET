@@ -106,5 +106,15 @@ public partial class ScenarioTests
         (response, _) = await HtmlForms.GetAsync(guest, page);
 
         response.RequestMessage!.RequestUri!.AbsolutePath.Should().NotStartWithEquivalentOf("/MessageHistory", "a guest is denied");
+
+        (await PostAsync(guest, "ShowDiff", string.Empty)).Should().Contain("/Account/Login", "a guest can't compare the versions");
+
+        // a post without an older version is listed as the current version
+        var unedited = await this.PostTopicAsync(HostApplication.AdminName, "A topic without a history", "The only text");
+
+        (response, body) = await HtmlForms.GetAsync(author, $"/MessageHistory?m={unedited}");
+
+        OkPage(response, body);
+        body.Should().Contain("Current message");
     }
 }
