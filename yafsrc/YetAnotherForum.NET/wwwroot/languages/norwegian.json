@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Rediger profildefinisjon"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Synlig for"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Hvem som ser verdien i profilen og i brukerinformasjonen ved innleggene. Medlemmet og administratorene ser den alltid."
           }
         ]
       },
@@ -5587,7 +5595,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Forbudt"
+            "#text": "Bare administratorer"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Redaguoti profilio apibrėžtį"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Matoma"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Kas mato reikšmę profilyje ir pranešimų naudotojo informacijoje. Narys ir administratoriai ją mato visada."
           }
         ]
       },
@@ -5587,7 +5595,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Draudžiama"
+            "#text": "Tik administratoriai"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

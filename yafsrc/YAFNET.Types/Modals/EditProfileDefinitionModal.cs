@@ -70,6 +70,11 @@ public class EditProfileDefinitionModal
     public bool ShowInUserInfo { get; set; }
 
     /// <summary>
+    /// Gets or sets who sees the value (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
+    /// </summary>
+    public int ViewPermission { get; set; } = 2;
+
+    /// <summary>
     /// Gets or sets a value indicating whether [show on register page].
     /// </summary>
     /// <value><c>true</c> if [show on register page]; otherwise, <c>false</c>.</value>

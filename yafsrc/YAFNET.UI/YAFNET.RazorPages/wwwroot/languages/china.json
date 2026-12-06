@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "编辑个人资料字段"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "可见范围"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "谁可以在个人资料和帖子的用户信息中看到该值。会员本人和管理员始终可以看到。"
           }
         ]
       },
@@ -5587,7 +5595,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "禁止"
+            "#text": "仅管理员"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

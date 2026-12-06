@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Muokkaa profiilikenttää"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Näkyy"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Kuka näkee arvon profiilissa ja viestien käyttäjätiedoissa. Jäsen ja ylläpitäjät näkevät sen aina."
           }
         ]
       },
@@ -5587,7 +5595,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Kielletty"
+            "#text": "Vain ylläpitäjät"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

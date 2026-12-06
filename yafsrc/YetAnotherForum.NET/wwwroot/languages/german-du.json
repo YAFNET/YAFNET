@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Profildefinition bearbeiten"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Sichtbar für"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Wer den Wert im Profil und in den Benutzerinfos der Beiträge sieht. Das Mitglied und die Administratoren sehen ihn immer."
           }
         ]
       },
@@ -5579,7 +5587,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Verboten"
+            "#text": "Nur Administratoren"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Upraviť definíciu profilu"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Viditeľné pre"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Kto vidí hodnotu v profile a v informáciách o používateľovi pri príspevkoch. Člen a administrátori ju vidia vždy."
           }
         ]
       },
@@ -5587,7 +5595,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Zakázané"
+            "#text": "Iba administrátori"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

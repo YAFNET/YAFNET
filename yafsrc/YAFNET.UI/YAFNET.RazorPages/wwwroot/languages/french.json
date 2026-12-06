@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Modifier la définition du profil"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Visible pour"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Qui voit la valeur dans le profil et dans les informations de l'utilisateur des messages. Le membre et les administrateurs la voient toujours."
           }
         ]
       },
@@ -5587,7 +5595,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Interdit"
+            "#text": "Administrateurs uniquement"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

@@ -24,6 +24,8 @@
 
 using System;
 
+using YAF.Types.Models;
+
 namespace YAF.Core.Extensions;
 
 /// <summary>
@@ -48,5 +50,29 @@ public static class IPermissionsExtensions
         ArgumentNullException.ThrowIfNull(permissions);
 
         return permissions.Check((ViewPermissions)permission);
+    }
+
+    /// <summary>
+    /// Checks if the current user sees the value of a custom profile field of a user: the user always sees the own
+    /// values, the others need the view permission of the field.
+    /// </summary>
+    /// <param name="permissions">
+    /// The permissions.
+    /// </param>
+    /// <param name="definition">
+    /// The profile definition of the field.
+    /// </param>
+    /// <param name="userId">
+    /// The user who has the value.
+    /// </param>
+    /// <returns>
+    /// Returns if the value is shown.
+    /// </returns>
+    public static bool CanViewProfileField(this IPermissions permissions, ProfileDefinition definition, int userId)
+    {
+        ArgumentNullException.ThrowIfNull(permissions);
+        ArgumentNullException.ThrowIfNull(definition);
+
+        return userId == BoardContext.Current.PageUserID || permissions.Check(definition.ViewPermission);
     }
 }

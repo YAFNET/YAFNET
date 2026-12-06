@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Profil Tanımını Düzenle"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Görebilenler"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Değeri profilde ve gönderilerdeki kullanıcı bilgisinde kimin göreceği. Üye ve yöneticiler her zaman görür."
           }
         ]
       },
@@ -5587,7 +5595,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Yasak"
+            "#text": "Yalnızca yöneticiler"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

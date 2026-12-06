@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Chỉnh sửa định nghĩa hồ sơ"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Hiển thị cho"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Ai thấy giá trị trong hồ sơ và trong thông tin người dùng của bài viết. Thành viên và quản trị viên luôn thấy."
           }
         ]
       },
@@ -5587,7 +5595,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Cấm"
+            "#text": "Chỉ quản trị viên"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

@@ -141,6 +141,7 @@ public class ProfileDefinitionsModel : AdminPage
                                                                                 Length = item.Length,
                                                                                 Required = item.Required,
                                                                                 ShowInUserInfo = item.ShowInUserInfo,
+                                                                                ViewPermission = item.ViewPermission,
                                                                                 ShowOnRegisterPage =
                                                                                     item.ShowOnRegisterPage,
                                                                                 DefaultValue = item.DefaultValue

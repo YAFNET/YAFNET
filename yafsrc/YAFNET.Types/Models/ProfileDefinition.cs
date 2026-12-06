@@ -92,6 +92,14 @@ public class ProfileDefinition : IEntity, IHaveID, IHaveBoardID
     public bool ShowOnRegisterPage { get; set; }
 
     /// <summary>
+    /// Gets or sets who sees the value of the field in the profile and in the user info of the posts (a
+    /// <see cref="YAF.Types.Constants.ViewPermissions"/> value, default: everyone). The member and the admins always see it.
+    /// </summary>
+    [Required]
+    [Default(2)]
+    public int ViewPermission { get; set; } = 2;
+
+    /// <summary>
     /// Gets or sets the value.
     /// </summary>
     /// <value>The value.</value>

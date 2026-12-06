@@ -88,6 +88,9 @@ public class ProfileDefinitionController : ForumBaseController
                     Length = Math.Max(model.Length, 0),
                     Required = model.Required,
                     ShowInUserInfo = model.ShowInUserInfo,
+                    ViewPermission = Enum.IsDefined((ViewPermissions)model.ViewPermission)
+                                         ? model.ViewPermission
+                                         : (int)ViewPermissions.Everyone,
                     ShowOnRegisterPage = model.ShowOnRegisterPage
                 });
 

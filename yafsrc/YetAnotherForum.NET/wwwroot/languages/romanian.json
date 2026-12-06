@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Editați definiția profilului"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Vizibil pentru"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Cine vede valoarea în profil și în informațiile utilizatorului din mesaje. Membrul și administratorii o văd întotdeauna."
           }
         ]
       },
@@ -5587,7 +5595,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Interzis"
+            "#text": "Doar administratorii"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

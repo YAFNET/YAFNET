@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Profieldefinitie bewerken"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Zichtbaar voor"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Wie de waarde ziet in het profiel en in de gebruikersinformatie bij de berichten. Het lid en de beheerders zien deze altijd."
           }
         ]
       },
@@ -5587,7 +5595,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Verboden"
+            "#text": "Alleen beheerders"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

@@ -37,7 +37,7 @@ using YAF.Types.Models.Identity;
 /// <summary>
 /// Version 1008 Migrations
 /// </summary>
-[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics, the auto-lock of topics (forum settings), the events of topics, the passkeys of the users and the notes of the moderators about users, the canned replies and the mail queue, deletes the friendships that were only removed for one of the two members.")]
+[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics, the auto-lock of topics (forum settings), the events of topics, the passkeys of the users and the notes of the moderators about users, the canned replies and the mail queue, the view permission of the custom profile fields, deletes the friendships that were only removed for one of the two members.")]
 public class Migration1008 : MigrationBase
 {
     /// <summary>
@@ -82,6 +82,12 @@ public class Migration1008 : MigrationBase
         if (!this.Db.ColumnExists<Forum>(x => x.AutoLockSolvedDays))
         {
             this.Db.AddColumn<Forum>(x => x.AutoLockSolvedDays);
+        }
+
+        // who sees a custom profile field (default: everyone, as before)
+        if (!this.Db.ColumnExists<ProfileDefinition>(x => x.ViewPermission))
+        {
+            this.Db.AddColumn<ProfileDefinition>(x => x.ViewPermission);
         }
 
         if (this.Db.GetDialectProvider().Kind == DbKind.SqlServer)

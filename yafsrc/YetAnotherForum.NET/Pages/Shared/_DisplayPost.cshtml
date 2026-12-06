@@ -99,7 +99,7 @@
 
     if (!postData.IsGuest)
     {
-        customProfile = [.. Current.Get<IDataCache>().GetOrSet(string.Format(Constants.Cache.UserCustomProfileData, postData.UserId), () => Current.GetRepository<ProfileCustom>().ListByUser(postData.UserId)).Where(x => x.Item2.ShowInUserInfo && x.Item1.Value.IsSet())];
+        customProfile = [.. Current.Get<IDataCache>().GetOrSet(string.Format(Constants.Cache.UserCustomProfileData, postData.UserId), () => Current.GetRepository<ProfileCustom>().ListByUser(postData.UserId)).Where(x => x.Item2.ShowInUserInfo && x.Item1.Value.IsSet() && Current.Get<IPermissions>().CanViewProfileField(x.Item2, postData.UserId))];
     }
 
     // the author of a deleted post can undelete it (the edit, delete and move items are hidden then)

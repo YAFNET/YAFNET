@@ -3159,6 +3159,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Redigeeri profiili määratlust"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Nähtav"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Kes näeb väärtust profiilis ja postituste kasutajateabes. Liige ja administraatorid näevad seda alati."
           }
         ]
       },
@@ -5587,7 +5595,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Keelatud"
+            "#text": "Ainult administraatorid"
           },
           {
             "@tag": "FORCE_SEARCHINDED",

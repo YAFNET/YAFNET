@@ -3159,6 +3159,14 @@
                 {
                     "@tag": "TITLE_EDIT",
                     "#text": "Edit Profile Definition"
+                },
+                {
+                    "@tag": "VIEW_PERMISSION",
+                    "#text": "Visible to"
+                },
+                {
+                    "@tag": "VIEW_PERMISSION_HELP",
+                    "#text": "Who sees the value in the profile and in the user info of the posts. The member and the administrators always see it."
                 }
             ]
         },
@@ -5571,7 +5579,7 @@
                 },
                 {
                     "@tag": "FORBIDDEN",
-                    "#text": "Forbidden"
+                    "#text": "Administrators only"
                 },
                 {
                     "@tag": "FORCE_SEARCHINDED",

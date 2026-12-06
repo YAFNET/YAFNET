@@ -1,10 +1,23 @@
-﻿@using YAF.Types.Constants
+﻿@using YAF.Core.Context
+@using YAF.Types.Constants
+@using YAF.Types.Interfaces
 @using YAF.Web.HtmlHelpers
 
 @model YAF.Types.Modals.EditProfileDefinitionModal
 
+@inject BoardContext Current
+
 @{
     var types = new SelectList(Enum.GetNames<DataType>());
+
+    // the same choices as the view permissions of the host settings
+    var localization = Current.Get<ILocalization>();
+    var viewPermissions = new SelectList(
+        new[] { "FORBIDDEN", "REG_USERS", "ALL_USERS" }.Select(
+            (tag, index) => new SelectListItem(localization.GetText("ADMIN_HOSTSETTINGS", tag), index.ToString())),
+        nameof(SelectListItem.Value),
+        nameof(SelectListItem.Text),
+        Model.ViewPermission.ToString());
 }
 
 <!-- Modal -->
@@ -83,6 +96,14 @@
                             <input type="checkbox" asp-for="Required" class="form-check-input" />
                         </div>
                     </div>
+                </div>
+                <div class="mb-3">
+                    <label info-button="true" class="form-label"
+                           asp-for="ViewPermission"
+                           localized-tag="VIEW_PERMISSION"
+                           localized-page="ADMIN_EDIT_PROFILEDEFINITION"></label>
+                    <select asp-for="ViewPermission" asp-items="viewPermissions"
+                            class="form-select"></select>
                 </div>
                 <div class="mb-3">
                     <label info-button="true" class="form-label"
