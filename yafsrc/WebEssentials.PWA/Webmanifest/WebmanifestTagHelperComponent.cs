@@ -84,7 +84,7 @@ internal class WebmanifestTagHelperComponent : TagHelperComponent
         output.PostContent.AppendHtml(this.CreateLink(appleStartupImage,
             $"{this._options.BaseRoute}assets/apple-splash-2048-2732.webp",
             "(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)"));
-        output.PostContent.AppendHtml(this.CreateLink("appleStartupImage",
+        output.PostContent.AppendHtml(this.CreateLink(appleStartupImage,
             $"{this._options.BaseRoute}assets/apple-splash-2732-2048.webp",
             "(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)"));
         output.PostContent.AppendHtml(this.CreateLink(appleStartupImage,

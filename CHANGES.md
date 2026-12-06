@@ -104,6 +104,7 @@ YetAnotherForum.NET Changelog
 * Upgrade: friendships that were removed by only one of the two members before the fix (the other member still listed the removed friend) are deleted (migration 1008)
 * Dialogs: a text field with exactly "true" or "false" (e.g. a quick reply, a ban reason, a replaced word, the name of a profile definition) was sent as a boolean, the server refused it (400) and the dialog opened an invalid address instead of saving
 * Error pages: a request the rate limiter refused (429 Too Many Requests) showed the empty error page of the browser, the error page of the forum had the same limit and was refused too; the error page has no limit now and shows "Too many requests" with "Please wait a minute and try again", the answer has the header Retry-After; the error page is redesigned (a card with an icon, the status code, a heading and the message, "Back to the forum" and "Try again" for a page that can be loaded again, a page title), a missing page (404) shows "Page not found" and access denied (403) its own text; new INFO texts 404_HEADER, 429_HEADER, 429_TITLE, BACK_TO_FORUM and TRY_AGAIN in all languages
+* App icons: one start screen of the installed app (iPad Pro 12.9" in landscape) was linked with the wrong rel="appleStartupImage" instead of apple-touch-startup-image, iOS did not use it
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
