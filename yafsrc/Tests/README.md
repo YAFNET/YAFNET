@@ -5,10 +5,9 @@ This folder contains the automated tests for YAF.NET 4.x. All projects use [NUni
 | Project                          | What it tests                                                                      | Needs                                    |
 |----------------------------------|------------------------------------------------------------------------------------|------------------------------------------|
 | `YAFNET.Tests`                   | Unit and repository tests (services, helpers, data access, migrations)             | Nothing, uses an in-memory SQLite database |
-| `YAFNET.Tests.HostIntegration`  | The forum inside of a web application that manages the accounts and sets up ASP.NET Core Identity itself (options, cookie, and the forum stores or its own) | Nothing, runs in-process with SQLite database files |
+| `YAFNET.Tests.HostIntegration`  | The forum inside of a web application that manages the accounts and sets up ASP.NET Core Identity itself (options, cookie, and the forum stores or its own), the pages and requests of the forum (also the HTTP level: security headers, banned IPs and user agents, site map) | Nothing, runs in-process with SQLite database files |
 | `YAFNET.Tests.UpgradeTests`      | The upgrade of the databases of old releases (1.9.1 and later) to the current version | Docker (SQL Server, MariaDB, PostgreSQL), for new snapshots also Windows with IIS Express and Chromium |
 | `YAFNET.Tests.UITests`           | End-to-end browser tests with [Playwright](https://playwright.dev/dotnet/), run against every database provider | Docker, Chromium for Playwright |
-| `YAFNET.Tests.MiddlewareTests`   | HTTP level tests (security headers, banned IPs, sitemap)                           | An installed forum database              |
 | `YAFNET.Tests.LighthouseTests`   | [Lighthouse](https://developer.chrome.com/docs/lighthouse) audits of the forum pages | An installed forum database            |
 | `YAFNET.Tests.Utils`             | Shared helpers: test configuration, Docker Compose fixture, in-process test host   | -                                        |
 
@@ -195,12 +194,11 @@ To try out local changes in the browser with the same setup as the tests:
 docker compose -f docker-compose-Sqlite-test.yml up --build -d
 ```
 
-## Middleware and Lighthouse tests
+## Lighthouse tests
 
-Both projects start the forum in-process on `TestForumUrl` from their `appSettings.json` (default `https://localhost:44308/`), using the configuration and database of the `YetAnotherForum.NET` project. Install the forum on that database first, then run:
+The project starts the forum in-process on `TestForumUrl` from their `appSettings.json` (default `https://localhost:44308/`), using the configuration and database of the `YetAnotherForum.NET` project. Install the forum on that database first, then run:
 
 ```bash
-dotnet test Tests/YAFNET.Tests.MiddlewareTests/YAFNET.Tests.MiddlewareTests.csproj
 dotnet test Tests/YAFNET.Tests.LighthouseTests/YAFNET.Tests.LighthouseTests.csproj
 ```
 
