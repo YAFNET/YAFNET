@@ -129,6 +129,71 @@ public sealed class HostApplication : IAsyncDisposable
     public string DatabaseFile { get; }
 
     /// <summary>
+    /// The pauses before a query of the tests is tried again after "database is locked".
+    /// </summary>
+    private readonly static int[] BusyRetryDelays = [100, 300, 600, 1000];
+
+    /// <summary>
+    /// The connection of the tests to the database of the forum, open until the host is disposed.
+    /// </summary>
+    private SQLiteConnection database;
+
+    /// <summary>
+    /// Runs a read or a change of the tests in the database of the forum. The tests use one connection that stays
+    /// open: when the last connection to the database closes, SQLite removes the WAL index and the next connection
+    /// rebuilds it, while the other connections (also those of the forum) fail at once with "database is locked"
+    /// (busy recovery, the busy timeout does not wait for it). A query that still finds the database locked is tried
+    /// again, like the forum does (SqliteDbAccess).
+    /// </summary>
+    /// <param name="work">The work with the open connection.</param>
+    /// <typeparam name="T">The result type.</typeparam>
+    /// <returns>The result of the work.</returns>
+    public T Query<T>(Func<SQLiteConnection, T> work)
+    {
+        lock (this.contentRoot)
+        {
+            if (this.database is null)
+            {
+                // opened at the first query, after the start of the forum switched the database to the WAL mode
+                // (that needs the database for itself)
+                this.database = new SQLiteConnection($"Data Source={this.DatabaseFile};Version=3;BusyTimeout=5000;Pooling=False;");
+                this.database.Open();
+            }
+
+            foreach (var delay in BusyRetryDelays)
+            {
+                try
+                {
+                    return work(this.database);
+                }
+                catch (SQLiteException ex) when ((ex.ResultCode & (SQLiteErrorCode)0xFF) is SQLiteErrorCode.Busy or SQLiteErrorCode.Locked)
+                {
+                    Thread.Sleep(delay);
+                }
+            }
+
+            return work(this.database);
+        }
+    }
+
+    /// <summary>
+    /// Runs a query in the database of the forum and returns the first value.
+    /// </summary>
+    /// <param name="sql">The query.</param>
+    /// <returns>The first value of the result.</returns>
+    public object QueryValue(string sql)
+    {
+        return this.Query(connection =>
+            {
+                using var command = connection.CreateCommand();
+
+                command.CommandText = sql;
+
+                return command.ExecuteScalar();
+            });
+    }
+
+    /// <summary>
     /// Gets the names of the users in the identity database of the host.
     /// </summary>
     public IList<string> HostUserNames => this.ReadHostDatabase(db => [.. db.Users.Select(u => u.UserName)]);
@@ -379,6 +444,12 @@ public sealed class HostApplication : IAsyncDisposable
         // only stopped: disposing the container disposes the database provider factory,
         // which is shared by all applications of the process
         await this.App.StopAsync();
+
+        lock (this.contentRoot)
+        {
+            this.database?.Dispose();
+            this.database = null;
+        }
 
         SQLiteConnection.ClearAllPools();
         SqliteConnection.ClearAllPools();

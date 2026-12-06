@@ -23,7 +23,6 @@
  */
 namespace YAF.Tests.HostIntegration;
 
-using System.Data.SQLite;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.RegularExpressions;
@@ -192,14 +191,6 @@ public class InstallWizardTests
 
     private long Count(string sql)
     {
-        using var connection = new SQLiteConnection($"Data Source={this.host.DatabaseFile};Version=3;");
-
-        connection.Open();
-
-        using var command = connection.CreateCommand();
-
-        command.CommandText = sql;
-
-        return (long)command.ExecuteScalar()!;
+        return (long)this.host.QueryValue(sql)!;
     }
 }

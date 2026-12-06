@@ -24,7 +24,6 @@
 
 namespace YAF.Tests.HostIntegration;
 
-using System.Data.SQLite;
 using System.Net.Http.Json;
 
 using Microsoft.Extensions.DependencyInjection;
@@ -224,15 +223,7 @@ public abstract class HostIntegrationTests(HostIdentityMode mode, bool areaScope
 
     protected long ScalarOfForumDatabase(string sql)
     {
-        using var connection = new SQLiteConnection($"Data Source={this.Host.DatabaseFile};Version=3;");
-
-        connection.Open();
-
-        using var command = connection.CreateCommand();
-
-        command.CommandText = sql;
-
-        return Convert.ToInt64(command.ExecuteScalar());
+        return Convert.ToInt64(this.Host.QueryValue(sql));
     }
 
     private static string Shorten(string body)

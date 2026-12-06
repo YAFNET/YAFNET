@@ -24,8 +24,6 @@
 
 namespace YAF.Tests.HostIntegration.TestInfrastructure;
 
-using System.Data.SQLite;
-
 using Autofac;
 
 using YAF.Types.Interfaces.Services;
@@ -132,15 +130,7 @@ public abstract class ForumHostTests
     /// </summary>
     protected object Value(string sql)
     {
-        using var connection = new SQLiteConnection($"Data Source={this.Host.DatabaseFile};Version=3;");
-
-        connection.Open();
-
-        using var command = connection.CreateCommand();
-
-        command.CommandText = sql;
-
-        return command.ExecuteScalar();
+        return this.Host.QueryValue(sql);
     }
 
     /// <summary>
@@ -148,25 +138,24 @@ public abstract class ForumHostTests
     /// </summary>
     protected List<string> EventLogErrors()
     {
-        using var connection = new SQLiteConnection($"Data Source={this.Host.DatabaseFile};Version=3;");
+        return this.Host.Query(connection =>
+            {
+                using var command = connection.CreateCommand();
 
-        connection.Open();
+                command.CommandText = "select EventLogID, Source, Description from yaf_EventLog where Type in (0, 3)";
 
-        using var command = connection.CreateCommand();
+                using var reader = command.ExecuteReader();
 
-        command.CommandText = "select EventLogID, Source, Description from yaf_EventLog where Type in (0, 3)";
+                var errors = new List<string>();
 
-        using var reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    var description = reader.GetValue(2)?.ToString() ?? string.Empty;
 
-        var errors = new List<string>();
+                    errors.Add($"#{reader.GetValue(0)} {reader.GetValue(1)}: {description[..Math.Min(description.Length, 500)]}");
+                }
 
-        while (reader.Read())
-        {
-            var description = reader.GetValue(2)?.ToString() ?? string.Empty;
-
-            errors.Add($"#{reader.GetValue(0)} {reader.GetValue(1)}: {description[..Math.Min(description.Length, 500)]}");
-        }
-
-        return errors;
+                return errors;
+            });
     }
 }
