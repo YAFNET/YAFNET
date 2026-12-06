@@ -334,11 +334,28 @@ public class PostRenderingTests
     }
 
     [Test]
-    [Description("SurroundWordList highlights search words longer than 3 characters, case-insensitively")]
+    [Description("SurroundWordList highlights search words of at least 3 characters, case-insensitively")]
     public void SurroundWordList_Test()
     {
-        this.Formatter.SurroundWordList("Install the Forum and enjoy the forum", ["forum", "the"], "<mark>", "</mark>")
-            .Should().Be("Install the <mark>Forum</mark> and enjoy the <mark>forum</mark>");
+        this.Formatter.SurroundWordList("Install the Forum and enjoy the forum", ["forum", "the", "an"], "<mark>", "</mark>")
+            .Should().Be("Install <mark>the</mark> <mark>Forum</mark> and enjoy <mark>the</mark> <mark>forum</mark>");
+    }
+
+    [Test]
+    [Description("SurroundWordList leaves the html tags (and their attributes) and the entities as they are")]
+    public void SurroundWordList_Html_Test()
+    {
+        this.Formatter.SurroundWordList(
+                "<a id=\"LinkBBCode\" title=\"View profile\">BBCode profile</a>&nbsp;nbsp",
+                ["bbc", "profile", "nbsp"],
+                "<mark>",
+                "</mark>")
+            .Should().Be(
+                "<a id=\"LinkBBCode\" title=\"View profile\"><mark>BBC</mark>ode <mark>profile</mark></a>&nbsp;<mark>nbsp</mark>");
+
+        // a word inside a longer search word is not surrounded twice, the prefix is not changed by a later word
+        this.Formatter.SurroundWordList("the forum", ["for", "forum", "mark"], "<mark>", "</mark>")
+            .Should().Be("the <mark>forum</mark>");
     }
 
     [Test]

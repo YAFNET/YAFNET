@@ -458,17 +458,25 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
         string prefix,
         string postfix)
     {
-        wordList.Where(w => w.Length > 3).ForEach(
-            word => MatchAndPerformAction(
-                $"({word.ToLower().ToRegExString()})",
-                message,
-                (inner, index, length) =>
-                    {
-                        message = message.Insert(index + length, postfix);
-                        message = message.Insert(index, prefix);
-                    }));
+        // words of 3 letters too (the help search allows them), the longest first
+        var words = wordList.Where(w => w.Length >= 3).Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderByDescending(w => w.Length).Select(w => w.ToRegExString()).ToList();
 
-        return message;
+        if (words.Count == 0)
+        {
+            return message;
+        }
+
+        // the html tags and entities are matched too and kept as they are:
+        // a word inside an attribute or an entity (or inside a prefix already added) is not surrounded
+        return Regex.Replace(
+            message,
+            $"(?<html><[^>]*>|&#?\\w+;)|{string.Join("|", words)}",
+            match => match.Groups["html"].Success
+                         ? match.Value
+                         : $"{prefix}{match.Value}{postfix}",
+            RegexOptions.IgnoreCase,
+            RegexHelper.Timeout);
     }
 
     /// <summary>

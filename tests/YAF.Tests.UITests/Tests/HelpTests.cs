@@ -52,10 +52,10 @@ public class HelpTests : ForumTestBase
     }
 
     [Test]
-    [Description("The search needs more than 3 letters, a word without results stays on the index, found words are marked")]
+    [Description("The search needs at least 3 letters, a word without results stays on the index, found words are marked")]
     public async Task Help_Search_Test()
     {
-        foreach (var word in new[] { "bbc", "nothingtofindhere" })
+        foreach (var word in new[] { "bb", "nothingtofindhere" })
         {
             await this.GotoAsync("Help");
             await this.Control("search").FillAsync(word);
@@ -64,6 +64,15 @@ public class HelpTests : ForumTestBase
             await this.AssertNoServerErrorAsync();
             (await this.Control("search").CountAsync()).Should().BeGreaterThan(0, word);
         }
+
+        // a word of 3 letters is searched
+        await this.GotoAsync("Help");
+        await this.Control("search").FillAsync("bbc");
+        await this.ClickAndWaitAsync(this.Control("DoSearch"));
+
+        await this.AssertNoServerErrorAsync();
+        (await this.Control("search").CountAsync()).Should().Be(0, "a word of 3 letters is searched, the results are shown");
+        (await this.Page.Locator("mark").CountAsync()).Should().BeGreaterThan(0, "a found word of 3 letters is marked");
 
         await this.GotoAsync("Help");
         await this.Control("search").FillAsync("password");
