@@ -2588,6 +2588,18 @@
             "#text": "1 tuần"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Tạo favicon và biểu tượng ứng dụng từ logo này"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Nền"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Thay thế favicon, các biểu tượng của ứng dụng đã cài đặt và các màn hình khởi động của nó trong thư mục assets. Chúng được dùng cho toàn bộ trang (tất cả diễn đàn)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Cho phép gửi email tóm tắt cho người dùng:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Số giờ giữa các lần gửi bản tóm tắt phải ít nhất là 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon và các biểu tượng ứng dụng đã được tạo từ nó."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Không thể tạo favicon và các biểu tượng ứng dụng, xem nhật ký sự kiện."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Tệp không phải là hình ảnh mà diễn đàn có thể sử dụng. Vui lòng chọn hình PNG, JPG, GIF hoặc WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Hình ảnh quá lớn, chỉ cho phép tối đa {0} MB và {1} × {1} điểm ảnh."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo đã được tải lên và hiện là logo của diễn đàn."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Đã lưu cài đặt bảng."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Người dùng có nhận email khi được trao huy chương hay không."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Tải logo lên"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Hình logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Một hình PNG, JPG, GIF hoặc WebP, tối đa {0} MB và {1} × {1} điểm ảnh. Hình được lưu trong thư mục images/Logos và trở thành logo của diễn đàn."
           }
         ]
       },

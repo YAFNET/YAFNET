@@ -2588,6 +2588,18 @@
             "#text": "1 Woche"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Favicon und App-Symbole aus diesem Logo erstellen"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Hintergrund"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Ersetzt das Favicon, die Symbole der installierten App und ihre Startbildschirme im Ordner assets. Sie gelten für die ganze Seite (alle Boards)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Versand der E-Mail-Zusammenfassung an Benutzer erlauben:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Die Stunden zwischen dem Versand der Zusammenfassung müssen mindestens 1 sein."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Das Favicon und die App-Symbole wurden daraus erstellt."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Das Favicon und die App-Symbole konnten nicht erstellt werden, siehe Ereignisprotokoll."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Die Datei ist kein Bild, das das Forum verwenden kann. Bitte wähle ein PNG-, JPG-, GIF- oder WebP-Bild."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Das Bild ist zu groß, erlaubt sind höchstens {0} MB und {1} × {1} Pixel."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Das Logo wurde hochgeladen und ist jetzt das Logo des Boards."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Die Board-Einstellungen wurden gespeichert."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Soll ein Benutzer eine E-Mail erhalten, wenn ihm eine Medaille verliehen wird."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Logo hochladen"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logo-Bild"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Ein PNG-, JPG-, GIF- oder WebP-Bild, höchstens {0} MB und {1} × {1} Pixel. Es wird im Ordner images/Logos gespeichert und wird das Logo des Boards."
           }
         ]
       },

@@ -191,6 +191,51 @@ document.addEventListener('DOMContentLoaded', () => {
 	});
 });
 
+// A file input with data-file-preview shows the chosen image on the preview image (its hidden box is shown then),
+// images with data-file-preview-of="#input" show it too (e.g. the app icon preview of the logo upload);
+// an input with data-icon-background sets its color as the background of the element.
+// The listeners are on the document: the dialogs with these fields are loaded after the page
+document.addEventListener('change', event => {
+	const input = event.target as HTMLInputElement;
+
+	if (!(input instanceof HTMLInputElement) || input.type !== 'file' || !input.dataset.filePreview) {
+		return;
+	}
+
+	const file = input.files?.[0];
+	const url = file && file.type.startsWith('image/') ? URL.createObjectURL(file) : '';
+
+	const preview = document.querySelector<HTMLImageElement>(input.dataset.filePreview);
+
+	if (preview) {
+		preview.src = url;
+
+		if (preview.parentElement) {
+			preview.parentElement.hidden = url === '';
+		}
+	}
+
+	if (input.id) {
+		document.querySelectorAll<HTMLImageElement>(`img[data-file-preview-of="#${input.id}"]`).forEach(image => {
+			image.src = url || (image.dataset.default ?? '');
+		});
+	}
+});
+
+document.addEventListener('input', event => {
+	const input = event.target as HTMLInputElement;
+
+	if (!(input instanceof HTMLInputElement) || !input.dataset.iconBackground) {
+		return;
+	}
+
+	const target = document.querySelector<HTMLElement>(input.dataset.iconBackground);
+
+	if (target) {
+		target.style.backgroundColor = input.value;
+	}
+});
+
 // The style of a role is shown on a preview of the name (the style can have a light and a dark part
 // "light!style/dark!style", the preview shows the color of the first part like the names of the forum)
 function decodeStyle(style: string): string {

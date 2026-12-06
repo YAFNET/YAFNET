@@ -2588,6 +2588,18 @@
             "#text": "1 nädal"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Loo sellest logost favicon ja rakenduse ikoonid"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Taust"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Asendab kaustas assets favicon'i, paigaldatud rakenduse ikoonid ja selle avakuvad. Neid kasutab kogu sait (kõik foorumid)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Luba kasutajatele kokkuvõtte saatmine e-postiga:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Kokkuvõtte saatmiste vahel peab olema vähemalt 1 tund."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon ja rakenduse ikoonid loodi sellest."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Favicon'i ja rakenduse ikoone ei õnnestunud luua, vaata sündmuste logi."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Fail ei ole pilt, mida foorum saab kasutada. Vali PNG-, JPG-, GIF- või WebP-pilt."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Pilt on liiga suur, lubatud on kuni {0} MB ja {1} × {1} pikslit."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo laaditi üles ja on nüüd foorumi logo."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Tahvli seaded salvestati."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Kas kasutaja saab e-kirja, kui talle antakse medal."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Laadi logo üles"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logo pilt"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "PNG-, JPG-, GIF- või WebP-pilt, kuni {0} MB ja {1} × {1} pikslit. See salvestatakse kausta images/Logos ja sellest saab foorumi logo."
           }
         ]
       },

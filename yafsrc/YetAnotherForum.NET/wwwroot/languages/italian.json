@@ -2588,6 +2588,18 @@
             "#text": "1 settimana"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Crea la favicon e le icone dell'app da questo logo"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Sfondo"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Sostituisce la favicon, le icone dell'app installata e le sue schermate di avvio nella cartella assets. Sono usate da tutto il sito (tutte le bacheche)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Consenti l'invio del riepilogo via e-mail agli utenti:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Le ore tra gli invii del riepilogo devono essere almeno 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "La favicon e le icone dell'app sono state create dal logo."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Non è stato possibile creare la favicon e le icone dell'app, vedi il registro eventi."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Il file non è un'immagine utilizzabile dal forum. Scegli un'immagine PNG, JPG, GIF o WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "L'immagine è troppo grande, sono consentiti al massimo {0} MB e {1} × {1} pixel."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Il logo è stato caricato ed è ora il logo della bacheca."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Le impostazioni del forum sono state salvate."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Un utente deve ricevere un'email quando gli viene assegnata una medaglia."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Carica logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Immagine del logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Un'immagine PNG, JPG, GIF o WebP, al massimo {0} MB e {1} × {1} pixel. Viene salvata nella cartella images/Logos e diventa il logo della bacheca."
           }
         ]
       },

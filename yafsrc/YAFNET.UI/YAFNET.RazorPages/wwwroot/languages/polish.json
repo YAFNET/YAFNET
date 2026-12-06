@@ -2588,6 +2588,18 @@
             "#text": "1 tydzień"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Utwórz favicon i ikony aplikacji z tego logo"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Tło"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Zastępuje favicon, ikony zainstalowanej aplikacji i jej ekrany startowe w folderze assets. Są używane przez całą witrynę (wszystkie fora)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Zezwalaj na wysyłanie podsumowań e-mailem do użytkowników:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Liczba godzin między wysyłkami podsumowania musi wynosić co najmniej 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon i ikony aplikacji zostały z niego utworzone."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Nie udało się utworzyć favicon i ikon aplikacji, zobacz dziennik zdarzeń."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Plik nie jest obrazem, którego forum może użyć. Wybierz obraz PNG, JPG, GIF lub WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Obraz jest za duży, dozwolone jest maksymalnie {0} MB i {1} × {1} pikseli."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo zostało przesłane i jest teraz logo forum."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Ustawienia forum zostały zapisane."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Czy użytkownik ma otrzymać e-mail, gdy zostanie mu przyznany medal."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Prześlij logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Obraz logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Obraz PNG, JPG, GIF lub WebP, maksymalnie {0} MB i {1} × {1} pikseli. Zostanie zapisany w folderze images/Logos i stanie się logo forum."
           }
         ]
       },

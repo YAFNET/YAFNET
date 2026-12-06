@@ -2588,6 +2588,18 @@
             "#text": "1 vecka"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Skapa favicon och appikoner från den här logotypen"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Bakgrund"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Ersätter favicon, ikonerna för den installerade appen och dess startskärmar i mappen assets. De används av hela webbplatsen (alla forum)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Tillåt utskick av sammanfattningar via e-post till användare:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Antalet timmar mellan utskick av sammanfattningen måste vara minst 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon och appikonerna skapades från den."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Favicon och appikonerna kunde inte skapas, se händelseloggen."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Filen är ingen bild som forumet kan använda. Välj en PNG-, JPG-, GIF- eller WebP-bild."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Bilden är för stor, högst {0} MB och {1} × {1} pixlar är tillåtet."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logotypen har laddats upp och är nu forumets logotyp."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Forumtavlans inställningar sparades."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Ska en användare få ett e-postmeddelande när en medalj tilldelas användaren."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Ladda upp logotyp"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logotypbild"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "En PNG-, JPG-, GIF- eller WebP-bild, högst {0} MB och {1} × {1} pixlar. Den sparas i mappen images/Logos och blir forumets logotyp."
           }
         ]
       },

@@ -2588,6 +2588,18 @@
             "#text": "1 周"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "用此徽标生成网站图标和应用图标"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "背景"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "替换 assets 文件夹中的网站图标、已安装应用的图标及其启动画面。整个网站（所有论坛）都会使用它们。"
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "允许向用户发送摘要邮件："
           },
@@ -2740,6 +2752,26 @@
             "#text": "摘要发送之间的小时数必须至少为 1。"
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "已用它生成网站图标和应用图标。"
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "无法生成网站图标和应用图标，请查看事件日志。"
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "该文件不是论坛可以使用的图片。请选择 PNG、JPG、GIF 或 WebP 图片。"
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "图片太大，最多允许 {0} MB 和 {1} × {1} 像素。"
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "徽标已上传，现在是论坛的徽标。"
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "论坛设置已保存。"
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "用户被授予奖章时是否收到电子邮件。"
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "上传徽标"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "徽标图片"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "PNG、JPG、GIF 或 WebP 图片，最多 {0} MB 和 {1} × {1} 像素。它会保存在 images/Logos 文件夹中，并成为论坛的徽标。"
           }
         ]
       },

@@ -1,0 +1,138 @@
+﻿/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * http://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+namespace YAF.Tests.HostIntegration;
+
+using System.IO;
+using System.Text;
+
+using SkiaSharp;
+
+using YAF.Tests.HostIntegration.TestInfrastructure;
+
+/// <summary>
+/// The dialog "Upload logo" of Admin > Board Settings: the logo is saved in the logos folder and becomes the logo of
+/// the board, the favicon and the app icons are created from it in the assets folder; files that are no images are
+/// refused.
+/// </summary>
+public partial class ScenarioTests
+{
+    [Test]
+    public async Task Admin_Uploads_A_Board_Logo_And_Creates_The_App_Icons()
+    {
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        const string Logo = "select Value from yaf_Registry where lower(Name) = 'forumlogo' and BoardID = 1";
+
+        var webRoot = this.Host.App.Environment.WebRootPath;
+        var favicon = Path.Combine(webRoot, "assets", "favicon.ico");
+        var splash = Path.Combine(webRoot, "assets", "apple-splash-1136-640.webp");
+
+        var oldFavicon = await File.ReadAllBytesAsync(favicon);
+        var oldLogo = this.Value(Logo);
+
+        try
+        {
+            // a file that is no image is refused, the logo stays
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings/UploadLogo",
+                form: "form",
+                files: new Dictionary<string, HtmlForms.FormFile>
+                       {
+                           ["file"] = new("logo.png", Encoding.UTF8.GetBytes("<svg onload='alert(1)'/>"), "image/png")
+                       });
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+            body.Should().Contain("The file is not an image the forum can use");
+            this.Value(Logo).Should().Be(oldLogo);
+
+            // a logo with the app icons on a dark background
+            (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings/UploadLogo",
+                form: "form",
+                values: new Dictionary<string, string> { ["AppIconBackground"] = "#102030" },
+                files: new Dictionary<string, HtmlForms.FormFile>
+                       {
+                           ["file"] = new("My Forum Logo!.png", LogoImage(300, 100), "image/png")
+                       });
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+
+            this.Value(Logo).Should().Be("My-Forum-Logo.png", body);
+            File.Exists(Path.Combine(webRoot, "images", "Logos", "My-Forum-Logo.png")).Should().BeTrue();
+
+            var newFavicon = await File.ReadAllBytesAsync(favicon);
+
+            newFavicon.Should().NotEqual(oldFavicon, "the favicon is created from the logo");
+            newFavicon.Take(4).Should().Equal(0, 0, 1, 0);
+
+            using var splashImage = SKBitmap.Decode(splash);
+
+            splashImage.Width.Should().Be(1136);
+            splashImage.Height.Should().Be(640);
+            var corner = splashImage.GetPixel(2, 2);
+
+            // the background of the start screen (WebP is lossy)
+            Math.Abs(corner.Red - 0x10).Should().BeLessThan(8);
+            Math.Abs(corner.Green - 0x20).Should().BeLessThan(8);
+            Math.Abs(corner.Blue - 0x30).Should().BeLessThan(8);
+
+            // the links of the icons get a new version
+            var page = await admin.GetStringAsync("/");
+
+            page.Should().Contain("assets/favicon.ico?v=");
+        }
+        finally
+        {
+            // the default logo again
+            await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings",
+                "Save",
+                new Dictionary<string, string> { ["Input.BoardLogo"] = "YAFLogo.svg" });
+        }
+    }
+
+    /// <summary>
+    /// A logo: a red bar on a transparent background.
+    /// </summary>
+    private static byte[] LogoImage(int width, int height)
+    {
+        using var bitmap = new SKBitmap(width, height);
+
+        bitmap.Erase(SKColors.Transparent);
+
+        using (var canvas = new SKCanvas(bitmap))
+        {
+            using var paint = new SKPaint { Color = SKColors.Red };
+
+            canvas.DrawRect(10, 10, width - 20, height - 20, paint);
+        }
+
+        using var data = bitmap.Encode(SKEncodedImageFormat.Png, 100);
+
+        return data.ToArray();
+    }
+}

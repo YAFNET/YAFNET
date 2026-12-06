@@ -2588,6 +2588,18 @@
             "#text": "1 uke"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Lag favicon og app-ikoner fra denne logoen"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Bakgrunn"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Erstatter favicon, ikonene til den installerte appen og oppstartsskjermene i mappen assets. De brukes av hele nettstedet (alle forum)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Tillat utsending av sammendrag på e-post til brukere:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Antall timer mellom utsending av sammendraget må være minst 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon og app-ikonene ble laget fra den."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Favicon og app-ikonene kunne ikke lages, se hendelsesloggen."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Filen er ikke et bilde forumet kan bruke. Velg et PNG-, JPG-, GIF- eller WebP-bilde."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Bildet er for stort, høyst {0} MB og {1} × {1} piksler er tillatt."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logoen ble lastet opp og er nå logoen til forumet."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Tavleinnstillingene ble lagret."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Skal en bruker få en e-post når brukeren tildeles en medalje."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Last opp logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logobilde"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Et PNG-, JPG-, GIF- eller WebP-bilde, høyst {0} MB og {1} × {1} piksler. Det lagres i mappen images/Logos og blir logoen til forumet."
           }
         ]
       },

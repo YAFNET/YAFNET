@@ -2588,6 +2588,18 @@
             "#text": "1 viikko"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Luo favicon ja sovelluskuvakkeet tästä logosta"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Tausta"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Korvaa faviconin, asennetun sovelluksen kuvakkeet ja sen aloitusnäytöt kansiossa assets. Niitä käyttää koko sivusto (kaikki foorumit)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Salli koosteen lähettäminen käyttäjille sähköpostilla:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Koosteen lähetysten välisten tuntien on oltava vähintään 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon ja sovelluskuvakkeet luotiin siitä."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Faviconia ja sovelluskuvakkeita ei voitu luoda, katso tapahtumaloki."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Tiedosto ei ole kuva, jota foorumi voi käyttää. Valitse PNG-, JPG-, GIF- tai WebP-kuva."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Kuva on liian suuri, enintään {0} Mt ja {1} × {1} pikseliä on sallittu."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo ladattiin ja on nyt foorumin logo."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Foorumin asetukset tallennettiin."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Saako käyttäjä sähköpostin, kun hänelle myönnetään mitali."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Lataa logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logokuva"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "PNG-, JPG-, GIF- tai WebP-kuva, enintään {0} Mt ja {1} × {1} pikseliä. Se tallennetaan kansioon images/Logos ja siitä tulee foorumin logo."
           }
         ]
       },

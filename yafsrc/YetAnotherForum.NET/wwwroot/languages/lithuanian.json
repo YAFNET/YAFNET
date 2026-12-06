@@ -2588,6 +2588,18 @@
             "#text": "1 savaitė"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Sukurti favicon ir programėlės piktogramas iš šio logotipo"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Fonas"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Pakeičia favicon, įdiegtos programėlės piktogramas ir jos paleidimo ekranus aplanke assets. Jas naudoja visa svetainė (visi forumai)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Leisti naudotojams siųsti suvestinę el. paštu:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Valandų tarp suvestinių siuntimo turi būti bent 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Iš jo sukurtas favicon ir programėlės piktogramos."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Nepavyko sukurti favicon ir programėlės piktogramų, žr. įvykių žurnalą."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Failas nėra paveikslėlis, kurį forumas gali naudoti. Pasirinkite PNG, JPG, GIF arba WebP paveikslėlį."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Paveikslėlis per didelis, leidžiama daugiausia {0} MB ir {1} × {1} taškų."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logotipas įkeltas ir dabar yra forumo logotipas."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Lentos nustatymai išsaugoti."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Ar naudotojas turi gauti el. laišką, kai jam suteikiamas medalis."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Įkelti logotipą"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logotipo paveikslėlis"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "PNG, JPG, GIF arba WebP paveikslėlis, daugiausia {0} MB ir {1} × {1} taškų. Jis išsaugomas aplanke images/Logos ir tampa forumo logotipu."
           }
         ]
       },

@@ -2588,6 +2588,18 @@
             "#text": "1 week"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Favicon en app-pictogrammen van dit logo maken"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Achtergrond"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Vervangt de favicon, de pictogrammen van de geïnstalleerde app en de startschermen in de map assets. Ze worden door de hele site gebruikt (alle boards)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Verzenden van de e-mailsamenvatting naar gebruikers toestaan:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Het aantal uren tussen het verzenden van de samenvatting moet minstens 1 zijn."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "De favicon en de app-pictogrammen zijn ervan gemaakt."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "De favicon en de app-pictogrammen konden niet worden gemaakt, zie het gebeurtenissenlogboek."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Het bestand is geen afbeelding die het forum kan gebruiken. Kies een PNG-, JPG-, GIF- of WebP-afbeelding."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "De afbeelding is te groot, maximaal {0} MB en {1} × {1} pixels zijn toegestaan."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Het logo is geüpload en is nu het logo van het board."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "De boardinstellingen zijn opgeslagen."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Moet een gebruiker een e-mail krijgen wanneer hem een medaille wordt toegekend."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Logo uploaden"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logo-afbeelding"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Een PNG-, JPG-, GIF- of WebP-afbeelding, maximaal {0} MB en {1} × {1} pixels. Ze wordt opgeslagen in de map images/Logos en wordt het logo van het board."
           }
         ]
       },

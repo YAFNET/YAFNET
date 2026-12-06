@@ -2588,6 +2588,18 @@
                     "#text": "1 week"
                 },
                 {
+                    "@tag": "APP_ICONS",
+                    "#text": "Create the favicon and the app icons from this logo"
+                },
+                {
+                    "@tag": "APP_ICONS_BACKGROUND",
+                    "#text": "Background"
+                },
+                {
+                    "@tag": "APP_ICONS_HELP",
+                    "#text": "Replaces the favicon, the icons of the installed app and its start screens in the folder assets. They are used by the whole site (all boards)."
+                },
+                {
                     "@tag": "BOARD_ALLOW_DIGEST",
                     "#text": "Allow Digest Email Sending for Users:"
                 },
@@ -2740,6 +2752,26 @@
                     "#text": "The hours between digest sending must be at least 1."
                 },
                 {
+                    "@tag": "MSG_ICONS_CREATED",
+                    "#text": "The favicon and the app icons were created from it."
+                },
+                {
+                    "@tag": "MSG_ICONS_FAILED",
+                    "#text": "The favicon and the app icons could not be created, see the event log."
+                },
+                {
+                    "@tag": "MSG_LOGO_INVALID",
+                    "#text": "The file is not an image the forum can use. Please choose a PNG, JPG, GIF or WebP image."
+                },
+                {
+                    "@tag": "MSG_LOGO_TOO_BIG",
+                    "#text": "The image is too big, at most {0} MB and {1} × {1} pixels are allowed."
+                },
+                {
+                    "@tag": "MSG_LOGO_UPLOADED",
+                    "#text": "The logo was uploaded and is now the logo of the board."
+                },
+                {
                     "@tag": "MSG_SAVED",
                     "#text": "The board settings were saved."
                 },
@@ -2774,6 +2806,18 @@
                 {
                     "@tag": "BOARD_EMAIL_MEDAL_HELP",
                     "#text": "Should a user get an email when a medal is awarded to the user."
+                },
+                {
+                    "@tag": "UPLOAD_LOGO",
+                    "#text": "Upload logo"
+                },
+                {
+                    "@tag": "UPLOAD_LOGO_FILE",
+                    "#text": "Logo image"
+                },
+                {
+                    "@tag": "UPLOAD_LOGO_FILE_HELP",
+                    "#text": "A PNG, JPG, GIF or WebP image, at most {0} MB and {1} × {1} pixels. It is saved in the folder images/Logos and becomes the logo of the board."
                 }
             ]
         },

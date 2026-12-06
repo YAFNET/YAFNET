@@ -2588,6 +2588,18 @@
             "#text": "1 săptămână"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Creează favicon-ul și pictogramele aplicației din acest logo"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Fundal"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Înlocuiește favicon-ul, pictogramele aplicației instalate și ecranele ei de pornire din dosarul assets. Sunt folosite de tot site-ul (toate forumurile)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Permiteți trimiterea rezumatului prin e-mail către utilizatori:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Numărul de ore dintre trimiterile rezumatului trebuie să fie cel puțin 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon-ul și pictogramele aplicației au fost create din el."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Favicon-ul și pictogramele aplicației nu au putut fi create, vezi jurnalul de evenimente."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Fișierul nu este o imagine pe care forumul o poate folosi. Alege o imagine PNG, JPG, GIF sau WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Imaginea este prea mare, sunt permise cel mult {0} MB și {1} × {1} pixeli."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo-ul a fost încărcat și este acum logo-ul forumului."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Setările forumului au fost salvate."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Primește un utilizator un e-mail când i se acordă o medalie."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Încarcă logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Imaginea logo-ului"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "O imagine PNG, JPG, GIF sau WebP, cel mult {0} MB și {1} × {1} pixeli. Este salvată în dosarul images/Logos și devine logo-ul forumului."
           }
         ]
       },

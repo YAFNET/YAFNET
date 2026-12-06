@@ -407,7 +407,8 @@
 }
 
 // Admin groups
-.admin-board-settings {
+.admin-board-settings,
+.admin-logo-upload {
     .board-logo-preview {
         padding: .75rem;
         border: var(--bs-border-width) solid var(--bs-border-color);
@@ -418,6 +419,25 @@
         img {
             max-width: 100%;
             max-height: 6rem;
+        }
+    }
+
+    // the logo on the background of the app icons, like an icon of the home screen
+    .app-icon-preview {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 4.5rem;
+        height: 4.5rem;
+        padding: .5rem;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: 22%;
+        overflow: hidden;
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
         }
     }
 }

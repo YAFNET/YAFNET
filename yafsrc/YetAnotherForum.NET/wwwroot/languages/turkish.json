@@ -2588,6 +2588,18 @@
             "#text": "1 hafta"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Bu logodan favicon ve uygulama simgelerini oluştur"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Arka plan"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "assets klasöründeki favicon'u, yüklü uygulamanın simgelerini ve açılış ekranlarını değiştirir. Bunlar tüm site (tüm forumlar) tarafından kullanılır."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Kullanıcılar İçin Özet E-posta Gönderimine İzin Ver:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Özet gönderimleri arasındaki saat en az 1 olmalıdır."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon ve uygulama simgeleri bundan oluşturuldu."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Favicon ve uygulama simgeleri oluşturulamadı, olay günlüğüne bakın."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Dosya, forumun kullanabileceği bir resim değil. Lütfen bir PNG, JPG, GIF veya WebP resmi seçin."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Resim çok büyük, en fazla {0} MB ve {1} × {1} piksel izin verilir."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo yüklendi ve artık forumun logosu."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Pano ayarları kaydedildi."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Kullanıcıya bir madalya verildiğinde e-posta gönderilsin mi."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Logo yükle"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logo resmi"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Bir PNG, JPG, GIF veya WebP resmi, en fazla {0} MB ve {1} × {1} piksel. images/Logos klasörüne kaydedilir ve forumun logosu olur."
           }
         ]
       },

@@ -2588,6 +2588,18 @@
             "#text": "1 semana"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Criar o favicon e os ícones da aplicação a partir deste logótipo"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Fundo"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Substitui o favicon, os ícones da aplicação instalada e os seus ecrãs de arranque na pasta assets. São usados por todo o site (todos os fóruns)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Permitir o envio do resumo por e-mail aos utilizadores:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "As horas entre os envios do resumo devem ser pelo menos 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "O favicon e os ícones da aplicação foram criados a partir dele."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Não foi possível criar o favicon e os ícones da aplicação, veja o registo de eventos."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "O ficheiro não é uma imagem que o fórum possa usar. Escolha uma imagem PNG, JPG, GIF ou WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "A imagem é demasiado grande, são permitidos no máximo {0} MB e {1} × {1} píxeis."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "O logótipo foi carregado e é agora o logótipo do fórum."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "As definições do quadro foram guardadas."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Um utilizador deve receber um email quando lhe é atribuída uma medalha."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Carregar logótipo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Imagem do logótipo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Uma imagem PNG, JPG, GIF ou WebP, no máximo {0} MB e {1} × {1} píxeis. É guardada na pasta images/Logos e passa a ser o logótipo do fórum."
           }
         ]
       },

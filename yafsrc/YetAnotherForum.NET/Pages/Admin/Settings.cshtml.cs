@@ -40,6 +40,10 @@ using YAF.Types.Objects;
 using YAF.Types.Models;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+
+using YAF.Core.Controllers.Modals;
+using YAF.Types.Modals;
 
 /// <summary>
 /// The Board Settings Admin Page.
@@ -126,6 +130,28 @@ public class SettingsModel : AdminPage
 
         await this.BindListsAsync();
         await this.BindDataAsync();
+    }
+
+    /// <summary>
+    /// The dialog "Upload logo".
+    /// </summary>
+    /// <returns>The dialog.</returns>
+    public PartialViewResult OnGetUploadLogo()
+    {
+        return new PartialViewResult
+               {
+                   ViewName = "Dialogs/BoardLogoUpload",
+                   ViewData = new ViewDataDictionary<BoardLogoUploadModal>(
+                       this.ViewData,
+                       new BoardLogoUploadModal
+                       {
+                           CanCreateAppIcons = this.PageBoardContext.PageUser.UserFlags.IsHostAdmin,
+                           CurrentLogo = this.Url.Content(
+                               $"~/{this.Get<BoardFolders>().Logos}/{this.PageBoardContext.BoardSettings.ForumLogo}"),
+                           MaxFileSizeMb = BoardLogoController.MaxFileSize / 1024 / 1024,
+                           MaxSide = BoardLogoController.MaxSide
+                       })
+               };
     }
 
     /// <summary>

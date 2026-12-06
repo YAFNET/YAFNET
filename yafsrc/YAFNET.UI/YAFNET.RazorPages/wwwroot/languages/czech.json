@@ -2588,6 +2588,18 @@
             "#text": "1 týden"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Vytvořit z tohoto loga favicon a ikony aplikace"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Pozadí"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Nahradí favicon, ikony nainstalované aplikace a její úvodní obrazovky ve složce assets. Používá je celý web (všechna fóra)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Povolit uživatelům zasílání přehledu e-mailem:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Počet hodin mezi odesíláním přehledu musí být alespoň 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon a ikony aplikace byly z něj vytvořeny."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Favicon a ikony aplikace se nepodařilo vytvořit, viz protokol událostí."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Soubor není obrázek, který může fórum použít. Vyberte obrázek PNG, JPG, GIF nebo WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Obrázek je příliš velký, povoleno je nejvýše {0} MB a {1} × {1} pixelů."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo bylo nahráno a je nyní logem fóra."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Nastavení nástěnky bylo uloženo."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Má uživatel dostat e-mail, když mu je udělena medaile."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Nahrát logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Obrázek loga"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Obrázek PNG, JPG, GIF nebo WebP, nejvýše {0} MB a {1} × {1} pixelů. Uloží se do složky images/Logos a stane se logem fóra."
           }
         ]
       },

@@ -3,6 +3,8 @@
 @using YAF.Types.Extensions
 @using YAF.Types.Interfaces
 @using YAF.Core.Services
+@using YAF.Core.Utilities
+@using YAF.Core.Helpers
 @using YAF.Web.HtmlHelpers
 @model SettingsModel
 
@@ -75,9 +77,18 @@
                         <select asp-for="Input.Theme" asp-items="Model.Themes" class="select2-select"></select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label" info-button="true"
-                               asp-for="Input.BoardLogo"
-                               localized-tag="BOARD_LOGO" localized-page="ADMIN_BOARDSETTINGS"></label>
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                            <label class="form-label" info-button="true"
+                                   asp-for="Input.BoardLogo"
+                                   localized-tag="BOARD_LOGO" localized-page="ADMIN_BOARDSETTINGS"></label>
+                            <button type="button" id="UploadLogo" class="mb-2"
+                                    Icon="upload"
+                                    button-style="Secondary"
+                                    button-size="Small"
+                                    bs-toggle="ajax-modal"
+                                    bs-target-url="@Url.Page("Settings", "UploadLogo")"
+                                    text-localized-tag="UPLOAD_LOGO" text-localized-page="ADMIN_BOARDSETTINGS"></button>
+                        </div>
                         <select asp-for="Input.BoardLogo"
                                 class="select2-image-select"
                                 placeholder="@Html.Raw(Model.GetText("BOARD_LOGO_SELECT"))"
@@ -272,6 +283,12 @@
 </form>
 
 @section Scripts {
+    <script>
+        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.ModalNotifyJs()));
+
+        @Html.Raw(JsAndCssHelper.CompressJavaScript(
+            JavaScriptBlocks.DialogFunctionsJs(JavaScriptBlocks.ToolTipJs)))
+    </script>
     @await Html.PartialAsync("_ChoicesScriptsPartial")
     @await Html.PartialAsync("_ValidationScriptPartial")
     <script src="~/js/admin-edit-form.min.js" asp-append-version="true"></script>

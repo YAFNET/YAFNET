@@ -1,0 +1,74 @@
+﻿@using YAF.Web.HtmlHelpers
+
+@model YAF.Types.Modals.BoardLogoUploadModal
+
+<!-- Modal -->
+<div class="modal fade" id="UploadLogoDialog" tabindex="-1" role="dialog" aria-labelledby="UploadLogoDialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    @Html.LocalizedText("ADMIN_BOARDSETTINGS", "UPLOAD_LOGO")
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form asp-controller="BoardLogo" asp-action="Upload" id="formImport" enctype="multipart/form-data"
+                      class="admin-logo-upload">
+                    <input name="IsValid" type="hidden" value="@ViewData.ModelState.IsValid.ToString()" />
+                    <!-- Modal Content START !-->
+                    <div class="mb-3">
+                        <label asp-for="Import" class="form-label"
+                               localized-tag="UPLOAD_LOGO_FILE" localized-page="ADMIN_BOARDSETTINGS"></label>
+                        <input type="file" asp-for="Import" class="form-control"
+                               accept="image/png,image/jpeg,image/gif,image/webp"
+                               data-file-preview="#LogoUploadPreview" />
+                        <div class="form-text">
+                            @* the dialog is loaded by Admin > Board Settings, the texts of its page *@
+                            @Html.LocalizedTextFormatted("UPLOAD_LOGO_FILE_HELP", Model.MaxFileSizeMb, Model.MaxSide)
+                        </div>
+                    </div>
+                    <div class="board-logo-preview mb-3" hidden>
+                        <img id="LogoUploadPreview" alt="" />
+                    </div>
+                    @if (Model.CanCreateAppIcons)
+                    {
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input type="checkbox" asp-for="CreateAppIcons" class="form-check-input" role="switch" />
+                                <label asp-for="CreateAppIcons" class="form-check-label"
+                                       localized-tag="APP_ICONS" localized-page="ADMIN_BOARDSETTINGS"></label>
+                            </div>
+                            <div class="form-text">
+                                @Html.LocalizedText("ADMIN_BOARDSETTINGS", "APP_ICONS_HELP")
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div>
+                                <label asp-for="AppIconBackground" class="form-label"
+                                       localized-tag="APP_ICONS_BACKGROUND" localized-page="ADMIN_BOARDSETTINGS"></label>
+                                <input type="color" asp-for="AppIconBackground" class="form-control form-control-color"
+                                       data-icon-background="#AppIconPreview" />
+                            </div>
+                            @* how the icon of the app looks (the logo on the background) *@
+                            <div class="app-icon-preview" id="AppIconPreview" style="background-color: @Model.AppIconBackground">
+                                <img src="@Model.CurrentLogo" data-default="@Model.CurrentLogo" alt=""
+                                     data-file-preview-of="#Import" />
+                            </div>
+                        </div>
+                    }
+                    <!-- Modal Content END !-->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button button-style="Primary" data-bs-save="importModal"
+                        text-localized-tag="UPLOAD_LOGO"
+                        text-localized-page="ADMIN_BOARDSETTINGS"
+                        Icon="upload">
+                </button>
+                <button type="button" button-style="Secondary" icon="xmark" data-bs-dismiss="modal" text-localized-tag="CANCEL"></button>
+            </div>
+        </div>
+    </div>
+</div>

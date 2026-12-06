@@ -2588,6 +2588,18 @@
             "#text": "1 semaine"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Créer le favicon et les icônes de l'application à partir de ce logo"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Arrière-plan"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Remplace le favicon, les icônes de l'application installée et ses écrans de démarrage dans le dossier assets. Ils sont utilisés par tout le site (tous les forums)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Autoriser l'envoi du résumé par e-mail aux utilisateurs :"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Le nombre d'heures entre les envois du résumé doit être d'au moins 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Le favicon et les icônes de l'application ont été créés à partir de celui-ci."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Le favicon et les icônes de l'application n'ont pas pu être créés, voir le journal des événements."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Le fichier n'est pas une image utilisable par le forum. Veuillez choisir une image PNG, JPG, GIF ou WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "L'image est trop grande, au maximum {0} Mo et {1} × {1} pixels sont autorisés."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Le logo a été envoyé et est maintenant le logo du forum."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Les paramètres du forum ont été enregistrés."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Un utilisateur doit-il recevoir un e-mail quand une médaille lui est attribuée."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Envoyer un logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Image du logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Une image PNG, JPG, GIF ou WebP, au maximum {0} Mo et {1} × {1} pixels. Elle est enregistrée dans le dossier images/Logos et devient le logo du forum."
           }
         ]
       },

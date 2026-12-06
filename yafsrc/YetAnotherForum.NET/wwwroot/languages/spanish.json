@@ -2588,6 +2588,18 @@
             "#text": "1 semana"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Crear el favicon y los iconos de la aplicación a partir de este logotipo"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Fondo"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Reemplaza el favicon, los iconos de la aplicación instalada y sus pantallas de inicio en la carpeta assets. Los usa todo el sitio (todos los foros)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Permitir el envío del resumen por correo a los usuarios:"
           },
@@ -2740,6 +2752,26 @@
             "#text": "Las horas entre los envíos del resumen deben ser al menos 1."
           },
           {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "El favicon y los iconos de la aplicación se crearon a partir de él."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "No se pudieron crear el favicon y los iconos de la aplicación, consulte el registro de eventos."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "El archivo no es una imagen que el foro pueda usar. Elija una imagen PNG, JPG, GIF o WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "La imagen es demasiado grande, se permiten como máximo {0} MB y {1} × {1} píxeles."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "El logotipo se ha subido y ahora es el logotipo del foro."
+          },
+          {
             "@tag": "MSG_SAVED",
             "#text": "Se ha guardado la configuración del tablero."
           },
@@ -2774,6 +2806,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "¿Debe recibir un usuario un correo cuando se le otorga una medalla?"
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Subir logotipo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Imagen del logotipo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Una imagen PNG, JPG, GIF o WebP, como máximo {0} MB y {1} × {1} píxeles. Se guarda en la carpeta images/Logos y pasa a ser el logotipo del foro."
           }
         ]
       },
