@@ -13308,12 +13308,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Pagina nu a fost găsită"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Hopa! Pagina pe care o căutați nu există."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Prea multe cereri"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Ați trimis prea multe cereri într-un timp scurt. Vă rugăm să așteptați un minut și să încercați din nou."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Ați încercat să accesați o zonă la care nu aveți acces."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Înapoi la forum"
           },
           {
             "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Suspendat"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Încercați din nou"
           }
         ]
       },

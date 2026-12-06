@@ -13308,12 +13308,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Sivua ei löytynyt"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Hups! Etsimääsi sivua ei ole olemassa."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Liian monta pyyntöä"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Lähetit liian monta pyyntöä lyhyessä ajassa. Odota minuutti ja yritä uudelleen."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Yritit päästä alueelle, johon sinulla ei ole käyttöoikeutta."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Takaisin foorumille"
           },
           {
             "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Jäädytetty"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Yritä uudelleen"
           }
         ]
       },

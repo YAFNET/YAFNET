@@ -13308,12 +13308,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Sidan hittades inte"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Hoppsan! Sidan du letar efter finns inte."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "För många förfrågningar"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Du har skickat för många förfrågningar på kort tid. Vänta en minut och försök igen."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Du försökte komma åt ett område som du inte har åtkomst till."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Tillbaka till forumet"
           },
           {
             "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Avstängd"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Försök igen"
           }
         ]
       },

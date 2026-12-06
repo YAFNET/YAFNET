@@ -13308,12 +13308,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Siden ble ikke funnet"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Oi! Siden du leter etter, finnes ikke."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "For mange forespørsler"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Du har sendt for mange forespørsler på kort tid. Vent et minutt og prøv igjen."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Du prøvde å gå inn i et område du ikke har tilgang til."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Tilbake til forumet"
           },
           {
             "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Suspendert"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Prøv igjen"
           }
         ]
       },

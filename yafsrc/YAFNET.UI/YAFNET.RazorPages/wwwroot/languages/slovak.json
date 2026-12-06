@@ -13308,12 +13308,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Stránka sa nenašla"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Ojoj! Stránka, ktorú hľadáte, neexistuje."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Príliš veľa požiadaviek"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "V krátkom čase ste odoslali príliš veľa požiadaviek. Počkajte minútu a skúste to znova."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Pokúsili ste sa vstúpiť do časti fóra, kam nemáte prístup."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Späť do fóra"
           },
           {
             "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Pozastavené"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Skúsiť znova"
           }
         ]
       },

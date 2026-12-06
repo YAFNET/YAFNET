@@ -13308,12 +13308,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Không tìm thấy trang"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Rất tiếc! Trang bạn tìm không tồn tại."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Quá nhiều yêu cầu"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Bạn đã gửi quá nhiều yêu cầu trong thời gian ngắn. Vui lòng đợi một phút rồi thử lại."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Bạn đã cố truy cập vào khu vực mà bạn không có quyền."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Quay lại diễn đàn"
           },
           {
             "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Tạm khoá"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Thử lại"
           }
         ]
       },

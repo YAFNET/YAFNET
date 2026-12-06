@@ -300,6 +300,19 @@ public static class ServiceCollectionExtensionsExtensions
                     });
 
                     rateOptions.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+                    // tells the browser (and scripts) when to try again; the response has no body, so the
+                    // status code page of the forum (Error page) is shown
+                    rateOptions.OnRejected = (context, _) =>
+                    {
+                        if (context.Lease.TryGetMetadata(MetadataName.RetryAfter, out var retryAfter))
+                        {
+                            context.HttpContext.Response.Headers.RetryAfter =
+                                ((int)Math.Ceiling(retryAfter.TotalSeconds)).ToString(CultureInfo.InvariantCulture);
+                        }
+
+                        return System.Threading.Tasks.ValueTask.CompletedTask;
+                    };
                 });
             }
 

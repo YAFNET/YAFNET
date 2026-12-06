@@ -13308,12 +13308,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Sayfa bulunamadı"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Hata! Aradığınız sayfa mevcut değil."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Çok fazla istek"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Kısa sürede çok fazla istek gönderdiniz. Lütfen bir dakika bekleyip tekrar deneyin."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Yetkiniz olmayan bir bölüme girmeye çalıştınız."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Foruma dön"
           },
           {
             "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Askıya Alındı"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Tekrar dene"
           }
         ]
       },

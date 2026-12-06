@@ -13308,12 +13308,28 @@
             "@name": "INFO",
             "Resource": [
                 {
+                    "@tag": "404_HEADER",
+                    "#text": "Page not found"
+                },
+                {
                     "@tag": "404_TITLE",
                     "#text": "Oops! The page you're looking for doesn't exist."
                 },
                 {
+                    "@tag": "429_HEADER",
+                    "#text": "Too many requests"
+                },
+                {
+                    "@tag": "429_TITLE",
+                    "#text": "You sent too many requests in a short time. Please wait a minute and try again."
+                },
+                {
 	                "@tag": "ACCESSDENIED",
 	                "#text": "You tried to enter an area where you didn't have access."
+                },
+                {
+                    "@tag": "BACK_TO_FORUM",
+                    "#text": "Back to the forum"
                 },
                 {
                     "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
                 {
                     "@tag": "TITLE_SUSPENDED",
                     "#text": "Suspended"
+                },
+                {
+                    "@tag": "TRY_AGAIN",
+                    "#text": "Try again"
                 }
             ]
         },

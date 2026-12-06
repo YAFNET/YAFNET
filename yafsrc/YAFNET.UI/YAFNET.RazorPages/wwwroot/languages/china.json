@@ -13308,12 +13308,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "找不到页面"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "哎呀！你要找的页面不存在。"
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "请求过多"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "你在短时间内发送了太多请求。请稍等一分钟后再试。"
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "你试图进入一个没有访问权限的区域。"
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "返回论坛"
           },
           {
             "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "暂停"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "重试"
           }
         ]
       },

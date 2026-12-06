@@ -13,44 +13,63 @@
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="robots" content="noindex" />
+	<title>@Model.ErrorCode - @Model.Title</title>
 	<link rel="stylesheet" href="@Html.Raw($"{BoardContext.Current.Get<ITheme>().BuildThemePath("bootstrap-forum.min.css")}")" asp-append-version="true" />
 	@* the icons (font awesome) *@
 	<link rel="stylesheet" href="~/css/forum.min.css" asp-append-version="true" />
-	
+
 	<script src="~/js/themeSelector.min.js" asp-append-version="true"></script>
 </head>
-<body>
+<body class="bg-body-tertiary">
 
-<div class="container">
-	<div class="bg-light-subtle p-5 rounded mt-3">
-		<h1 class="display-3">Forum Error</h1>
-		<p class="lead">
-			@Model.ErrorMessage
-		</p>
-		@* the details are only set for host admins *@
-		@if (!string.IsNullOrEmpty(Model.ErrorDescription))
-		{
-			<p>
-				<button class="btn btn-outline-danger" type="button" data-bs-toggle="collapse" data-bs-target="#collapseError" aria-expanded="false" aria-controls="collapseError">
-					Show Full Error
-				</button>
-			</p>
-			<div class="collapse" id="collapseError">
-				<div class="card card-body">
-					<pre class="stacktrace"><code>@Model.ErrorDescription</code></pre>
-				</div>
+<main class="container d-flex align-items-center justify-content-center min-vh-100 py-4">
+	<div class="card border-0 border-top border-4 border-primary shadow-sm w-100" style="max-width: 36rem;">
+		<div class="card-body text-center p-4 p-sm-5">
+			<div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-primary-subtle text-primary-emphasis mb-3"
+			     style="width: 5rem; height: 5rem;" aria-hidden="true">
+				<i class="fa fa-@Model.Icon fa-2x"></i>
 			</div>
-		}
+			<p class="text-body-secondary fw-semibold mb-1">@Model.ErrorCode</p>
+			<h1 class="h3 mb-3">@Model.Title</h1>
+			<p class="lead mb-4">@Model.ErrorMessage</p>
 
-		<hr class="my-4" />
-		<p>
-			Please contact the administrator if this message persists.
-		</p>
-		<p class="lead">
-		<a asp-page="Index" class="btn btn-primary btn-lg" role="button"><i class="fa fa-home"></i> Try Again</a>
-		</p>
+			@* the details are only set for host admins *@
+			@if (!string.IsNullOrEmpty(Model.ErrorDescription))
+			{
+				<p>
+					<button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="collapse" data-bs-target="#collapseError" aria-expanded="false" aria-controls="collapseError">
+						Show Full Error
+					</button>
+				</p>
+				<div class="collapse text-start mb-4" id="collapseError">
+					<div class="card card-body">
+						<pre class="stacktrace mb-0"><code>@Model.ErrorDescription</code></pre>
+					</div>
+				</div>
+			}
+
+			<div class="d-flex flex-wrap justify-content-center gap-2">
+				<a asp-page="Index" class="btn btn-primary" role="button">
+					<i class="fa fa-house me-1"></i>@Model.InfoText("BACK_TO_FORUM", "Back to the forum")
+				</a>
+				@if (!string.IsNullOrEmpty(Model.RetryUrl))
+				{
+					<a href="@Model.RetryUrl" class="btn btn-outline-secondary" role="button">
+						<i class="fa fa-rotate-right me-1"></i>@Model.InfoText("TRY_AGAIN", "Try again")
+					</a>
+				}
+			</div>
+
+			@if (Model.ShowContactHint)
+			{
+				<p class="small text-body-secondary mt-4 mb-0">
+					Please contact the administrator if this message persists.
+				</p>
+			}
+		</div>
 	</div>
-</div>
+</main>
 	<script src="~/js/forumExtensions.min.js" asp-append-version="true"></script>
 </body>
 </html>

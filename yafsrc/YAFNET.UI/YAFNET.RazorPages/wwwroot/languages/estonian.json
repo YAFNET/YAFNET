@@ -13308,12 +13308,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Lehte ei leitud"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Oih! Lehte, mida otsite, ei ole olemas."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Liiga palju päringuid"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Saatsite lühikese aja jooksul liiga palju päringuid. Palun oodake minut ja proovige uuesti."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Püüdsite siseneda alale, millele teil puudub juurdepääs."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Tagasi foorumisse"
           },
           {
             "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Peatatud"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Proovi uuesti"
           }
         ]
       },

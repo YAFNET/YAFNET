@@ -13308,12 +13308,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Page introuvable"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Oups ! La page que vous cherchez n'existe pas."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Trop de requêtes"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Vous avez envoyé trop de requêtes en peu de temps. Veuillez patienter une minute et réessayer."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Vous avez tenté d'accéder à une zone à laquelle vous n'avez pas accès."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Retour au forum"
           },
           {
             "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Suspendu"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Réessayer"
           }
         ]
       },

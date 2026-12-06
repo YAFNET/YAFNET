@@ -13308,12 +13308,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Puslapis nerastas"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Oi! Puslapio, kurio ieškote, nėra."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Per daug užklausų"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Per trumpą laiką išsiuntėte per daug užklausų. Palaukite minutę ir bandykite dar kartą."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Bandėte patekti į sritį, prie kurios neturite prieigos."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Atgal į forumą"
           },
           {
             "@tag": "CONTINUE",
@@ -13390,6 +13406,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Sustabdyta"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Bandyti dar kartą"
           }
         ]
       },
