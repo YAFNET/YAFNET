@@ -105,16 +105,16 @@ public class BookmarkRepositoryTests
         var id = this.Repository.ListByUser(this.alice).Single().Item1.ID;
 
         await this.Repository.SetNoteAsync(this.alice, id, "  read later  ");
-        this.Repository.GetById(id).Note.Should().Be("read later");
+        (await this.Repository.GetByIdAsync(id)).Note.Should().Be("read later");
 
         await this.Repository.SetNoteAsync(this.alice, id, new string('x', 300));
-        this.Repository.GetById(id).Note.Should().HaveLength(255);
+        (await this.Repository.GetByIdAsync(id)).Note.Should().HaveLength(255);
 
         await this.Repository.SetNoteAsync(this.bob, id, "bob");
-        this.Repository.GetById(id).Note.Should().HaveLength(255);
+        (await this.Repository.GetByIdAsync(id)).Note.Should().HaveLength(255);
 
         await this.Repository.SetNoteAsync(this.alice, id, "   ");
-        this.Repository.GetById(id).Note.Should().BeNull();
+        (await this.Repository.GetByIdAsync(id)).Note.Should().BeNull();
     }
 
     [Test]

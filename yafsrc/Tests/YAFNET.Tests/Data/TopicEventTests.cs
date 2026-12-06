@@ -91,7 +91,7 @@ public class TopicEventTests
         TopicEventHelper.Validate(new TopicEventInputModel()).Should().BeNull("without the switch nothing is checked");
         TopicEventHelper.Validate(new TopicEventInputModel { AddEvent = true }).Should().Be("NEED_START");
 
-        var start = new DateTime(2026, 12, 18, 19, 0, 0);
+        var start = new DateTime(2026, 12, 18, 19, 0, 0, DateTimeKind.Unspecified);
 
         TopicEventHelper.Validate(new TopicEventInputModel { AddEvent = true, Start = start, End = start.AddHours(-1) })
             .Should().Be("END_BEFORE_START");
@@ -112,45 +112,45 @@ public class TopicEventTests
             new TopicEventInputModel
             {
                 AddEvent = true,
-                Start = new DateTime(2026, 12, 18, 19, 0, 30),
-                End = new DateTime(2026, 12, 18, 22, 30, 0),
+                Start = new DateTime(2026, 12, 18, 19, 0, 30, DateTimeKind.Unspecified),
+                End = new DateTime(2026, 12, 18, 22, 30, 0, DateTimeKind.Unspecified),
                 Location = " <b>Town hall</b> "
             },
             Berlin);
 
         var saved = this.Events.GetByTopic(topic);
 
-        saved.StartDate.Should().Be(new DateTime(2026, 12, 18, 18, 0, 0), "19:00 in Berlin is 18:00 UTC (seconds dropped)");
-        saved.EndDate.Should().Be(new DateTime(2026, 12, 18, 21, 30, 0));
+        saved.StartDate.Should().Be(new DateTime(2026, 12, 18, 18, 0, 0, DateTimeKind.Utc), "19:00 in Berlin is 18:00 UTC (seconds dropped)");
+        saved.EndDate.Should().Be(new DateTime(2026, 12, 18, 21, 30, 0, DateTimeKind.Utc));
         saved.AllDay.Should().BeFalse();
         saved.Location.Should().Be("Town hall", "no html");
 
         var input = TopicEventHelper.ToInput(saved, Berlin);
 
         input.AddEvent.Should().BeTrue();
-        input.Start.Should().Be(new DateTime(2026, 12, 18, 19, 0, 0));
-        input.End.Should().Be(new DateTime(2026, 12, 18, 22, 30, 0));
+        input.Start.Should().Be(new DateTime(2026, 12, 18, 19, 0, 0, DateTimeKind.Unspecified));
+        input.End.Should().Be(new DateTime(2026, 12, 18, 22, 30, 0, DateTimeKind.Unspecified));
 
         // all day: the days, an end on the same day is no end
         await TopicEventHelper.SaveAsync(
             topic,
-            new TopicEventInputModel { AddEvent = true, AllDay = true, Start = new DateTime(2026, 12, 24, 15, 0, 0), End = new DateTime(2026, 12, 24) },
+            new TopicEventInputModel { AddEvent = true, AllDay = true, Start = new DateTime(2026, 12, 24, 15, 0, 0, DateTimeKind.Unspecified), End = new DateTime(2026, 12, 24, 0, 0, 0, DateTimeKind.Unspecified) },
             Berlin);
 
         saved = this.Events.GetByTopic(topic);
 
         saved.AllDay.Should().BeTrue();
-        saved.StartDate.Should().Be(new DateTime(2026, 12, 24));
+        saved.StartDate.Should().Be(new DateTime(2026, 12, 24, 0, 0, 0, DateTimeKind.Utc));
         saved.EndDate.Should().BeNull();
         saved.Location.Should().BeNull();
-        this.Events.Count(e => e.TopicID == topic).Should().Be(1, "the event is changed, not added again");
+        (await this.Events.CountAsync(e => e.TopicID == topic)).Should().Be(1, "the event is changed, not added again");
 
         // the switch off: the event is deleted with its attendees
         await this.Events.ToggleAttendeeAsync(saved.ID, this.bob);
         await TopicEventHelper.SaveAsync(topic, new TopicEventInputModel(), Berlin);
 
         this.Events.GetByTopic(topic).Should().BeNull();
-        this.board.Current.GetRepository<EventAttendee>().Count(a => a.TopicEventID == saved.ID).Should().Be(0);
+        (await this.board.Current.GetRepository<EventAttendee>().CountAsync(a => a.TopicEventID == saved.ID)).Should().Be(0);
     }
 
     [Test]
@@ -171,9 +171,9 @@ public class TopicEventTests
 
         // a deleted member is removed from the list (Alice is the first user: the guest user of the test board)
         await this.Events.ToggleAttendeeAsync(topicEvent.ID, this.bob);
-        await this.board.Current.GetRepository<User>().DeleteAsync(this.board.Current.GetRepository<User>().GetById(this.bob));
+        await this.board.Current.GetRepository<User>().DeleteAsync(await this.board.Current.GetRepository<User>().GetByIdAsync(this.bob));
 
-        this.board.Current.GetRepository<EventAttendee>().Count(a => a.UserID == this.bob).Should().Be(0);
+        (await this.board.Current.GetRepository<EventAttendee>().CountAsync(a => a.UserID == this.bob)).Should().Be(0);
     }
 
     [Test]
@@ -216,8 +216,8 @@ public class TopicEventTests
             new TopicEventInputModel
             {
                 AddEvent = true,
-                Start = new DateTime(2026, 12, 18, 19, 0, 0),
-                End = new DateTime(2026, 12, 18, 18, 0, 0),
+                Start = new DateTime(2026, 12, 18, 19, 0, 0, DateTimeKind.Unspecified),
+                End = new DateTime(2026, 12, 18, 18, 0, 0, DateTimeKind.Unspecified),
                 Location = new string('x', 300)
             },
             TimeZoneInfo.Utc);
@@ -227,23 +227,23 @@ public class TopicEventTests
         saved.EndDate.Should().BeNull("the end before the start is no end");
         saved.Location.Should().HaveLength(255);
 
-        TopicEventHelper.GetUserDays(saved, Berlin).Should().Be((new DateTime(2026, 12, 18), new DateTime(2026, 12, 18)), "an event without end has one day");
+        TopicEventHelper.GetUserDays(saved, Berlin).Should().Be((new DateTime(2026, 12, 18, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2026, 12, 18, 0, 0, 0, DateTimeKind.Unspecified)), "an event without end has one day");
     }
 
     [Test]
     [Description("The days of an event in the time zone of the user and its end")]
     public void User_Days_And_End_Test()
     {
-        var late = new TopicEvent { StartDate = new DateTime(2026, 12, 18, 23, 30, 0), EndDate = new DateTime(2026, 12, 19, 23, 0, 0) };
+        var late = new TopicEvent { StartDate = new DateTime(2026, 12, 18, 23, 30, 0, DateTimeKind.Utc), EndDate = new DateTime(2026, 12, 19, 23, 0, 0, DateTimeKind.Utc) };
 
-        TopicEventHelper.GetUserDays(late, Berlin).Should().Be((new DateTime(2026, 12, 19), new DateTime(2026, 12, 19)),
+        TopicEventHelper.GetUserDays(late, Berlin).Should().Be((new DateTime(2026, 12, 19, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2026, 12, 19, 0, 0, 0, DateTimeKind.Unspecified)),
             "23:30 UTC is the next day in Berlin, the end at midnight belongs to the day before");
-        TopicEventHelper.GetUserDays(late, TimeZoneInfo.Utc).Should().Be((new DateTime(2026, 12, 18), new DateTime(2026, 12, 19)));
+        TopicEventHelper.GetUserDays(late, TimeZoneInfo.Utc).Should().Be((new DateTime(2026, 12, 18, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2026, 12, 19, 0, 0, 0, DateTimeKind.Unspecified)));
 
-        var allDay = new TopicEvent { AllDay = true, StartDate = new DateTime(2026, 12, 24), EndDate = new DateTime(2026, 12, 26) };
+        var allDay = new TopicEvent { AllDay = true, StartDate = new DateTime(2026, 12, 24, 0, 0, 0, DateTimeKind.Utc), EndDate = new DateTime(2026, 12, 26, 0, 0, 0, DateTimeKind.Utc) };
 
-        TopicEventHelper.GetUserDays(allDay, Berlin).Should().Be((new DateTime(2026, 12, 24), new DateTime(2026, 12, 26)), "the days do not move");
-        TopicEventHelper.GetEnd(allDay).Should().Be(new DateTime(2026, 12, 27, 12, 0, 0));
+        TopicEventHelper.GetUserDays(allDay, Berlin).Should().Be((new DateTime(2026, 12, 24, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2026, 12, 26, 0, 0, 0, DateTimeKind.Unspecified)), "the days do not move");
+        TopicEventHelper.GetEnd(allDay).Should().Be(new DateTime(2026, 12, 27, 12, 0, 0, DateTimeKind.Utc));
         TopicEventHelper.GetEnd(new TopicEvent { StartDate = late.StartDate }).Should().Be(late.StartDate.AddHours(1), "no end: one hour");
     }
 
@@ -251,12 +251,12 @@ public class TopicEventTests
     [Description("The iCalendar file: UTC times, all-day dates with the day after the last day, escaped text, folded lines")]
     public void ICalendar_Test()
     {
-        var now = new DateTime(2026, 12, 3, 10, 0, 0);
+        var now = new DateTime(2026, 12, 3, 10, 0, 0, DateTimeKind.Utc);
         var timed = new TopicEvent
         {
             TopicID = 5,
-            StartDate = new DateTime(2026, 12, 18, 18, 0, 0),
-            EndDate = new DateTime(2026, 12, 18, 21, 30, 0),
+            StartDate = new DateTime(2026, 12, 18, 18, 0, 0, DateTimeKind.Utc),
+            EndDate = new DateTime(2026, 12, 18, 21, 30, 0, DateTimeKind.Utc),
             Location = "Town hall; room 1, floor 2"
         };
 
@@ -269,7 +269,7 @@ public class TopicEventTests
         file.Should().Contain(@"LOCATION:Town hall\; room 1\, floor 2" + "\r\n");
         file.Should().EndWith("END:VEVENT\r\nEND:VCALENDAR\r\n");
 
-        var allDay = new TopicEvent { TopicID = 6, AllDay = true, StartDate = new DateTime(2026, 12, 24) };
+        var allDay = new TopicEvent { TopicID = 6, AllDay = true, StartDate = new DateTime(2026, 12, 24, 0, 0, 0, DateTimeKind.Utc) };
 
         file = TopicEventHelper.ToICalendar(allDay, new string('x', 100), "u", "h", now);
 
@@ -290,7 +290,7 @@ public class TopicEventTests
         await this.board.Current.GetRepository<Topic>().DeleteAsync(this.forum, erased, true);
 
         this.Events.GetByTopic(erased).Should().BeNull();
-        this.board.Current.GetRepository<EventAttendee>().Count(a => a.TopicEventID == erasedEvent.ID).Should().Be(0);
+        (await this.board.Current.GetRepository<EventAttendee>().CountAsync(a => a.TopicEventID == erasedEvent.ID)).Should().Be(0);
 
         var source = this.AddTopic("Source");
         var target = this.AddTopic("Target");

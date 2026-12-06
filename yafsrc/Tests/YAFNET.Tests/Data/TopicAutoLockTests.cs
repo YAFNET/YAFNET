@@ -96,7 +96,7 @@ public class TopicAutoLockTests
         (await this.Topics.AutoLockAsync(DateTime.UtcNow)).Should().Be(1);
 
         this.IsLocked(old).Should().BeTrue();
-        this.Topics.GetById(old).Flags.Should().Be(2048 | 1, "the other flags stay");
+        (await this.Topics.GetByIdAsync(old)).Flags.Should().Be(2048 | 1, "the other flags stay");
         this.IsLocked(recent).Should().BeFalse();
         this.IsLocked(sticky).Should().BeFalse();
         this.IsLocked(otherForum).Should().BeFalse();

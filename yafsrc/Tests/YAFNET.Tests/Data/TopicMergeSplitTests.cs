@@ -95,7 +95,7 @@ public class TopicMergeSplitTests
         topic.LastMessageID.Should().Be(posts[3].ID);
         topic.UserID.Should().Be(this.alice);
 
-        this.Topics.GetById(source).Should().BeNull("the merged topic is erased");
+        (await this.Topics.GetByIdAsync(source)).Should().BeNull("the merged topic is erased");
     }
 
     [Test]
@@ -188,8 +188,8 @@ public class TopicMergeSplitTests
         await this.Topics.MergeAsync(this.Topic(source), this.Topic(target), false, 1);
 
         this.Topic(target).AnswerMessageId.Should().Be(targetAnswer);
-        this.Messages.GetById(sourceAnswer).MessageFlags.IsAnswer.Should().BeFalse();
-        this.Messages.GetById(targetAnswer).MessageFlags.IsAnswer.Should().BeTrue();
+        (await this.Messages.GetByIdAsync(sourceAnswer)).MessageFlags.IsAnswer.Should().BeFalse();
+        (await this.Messages.GetByIdAsync(targetAnswer)).MessageFlags.IsAnswer.Should().BeTrue();
     }
 
     [Test]
@@ -263,7 +263,7 @@ public class TopicMergeSplitTests
         this.board.Events.OfType<UpdateTopicLastPostEvent>().Should().Contain(e => e.TopicId == newTopic)
             .And.Contain(e => e.TopicId == source);
         this.Topic(source).AnswerMessageId.Should().BeNull();
-        this.Messages.GetById(posts[2].ID).MessageFlags.IsAnswer.Should().BeFalse();
+        (await this.Messages.GetByIdAsync(posts[2].ID)).MessageFlags.IsAnswer.Should().BeFalse();
     }
 
     private IRepository<Topic> Topics => this.board.Current.GetRepository<Topic>();

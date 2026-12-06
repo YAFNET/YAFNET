@@ -400,13 +400,13 @@ public class UserRepositoryTests
     [Description("Deleting a user deletes the mails to the user that are not sent yet or failed, not when another user has the address")]
     public async Task DeleteAsync_Deletes_Queued_Mails_Test()
     {
-        var bob = await this.Users.GetByIdAsync(this.bob);
-        var alice = await this.Users.GetByIdAsync(this.alice);
+        var bobUser = await this.Users.GetByIdAsync(this.bob);
+        var aliceUser = await this.Users.GetByIdAsync(this.alice);
 
         await this.Users.UpdateOnlyAsync(() => new User { Email = "bob@example.com" }, u => u.ID == this.bob);
         await this.Users.UpdateOnlyAsync(() => new User { Email = "shared@example.com" }, u => u.ID == this.alice);
-        bob.Email = "bob@example.com";
-        alice.Email = "shared@example.com";
+        bobUser.Email = "bob@example.com";
+        aliceUser.Email = "shared@example.com";
 
         await this.Users.UpdateOnlyAsync(() => new User { Email = "shared@example.com" }, u => u.ID == this.guest);
 
@@ -423,8 +423,8 @@ public class UserRepositoryTests
                     });
         }
 
-        await this.Users.DeleteAsync(bob);
-        await this.Users.DeleteAsync(alice);
+        await this.Users.DeleteAsync(bobUser);
+        await this.Users.DeleteAsync(aliceUser);
 
         (await this.Repository<MailQueue>().GetAllAsync()).Select(m => (m.ToEmail, (MailQueueStatus)m.Status))
             .Should().BeEquivalentTo(

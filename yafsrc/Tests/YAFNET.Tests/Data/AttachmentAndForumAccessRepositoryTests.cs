@@ -118,13 +118,13 @@ public class AttachmentAndForumAccessRepositoryTests
             true);
         this.AddAttachment(this.bob, "c.txt");
 
-        var board = this.Attachments.GetByBoardPaged(out var count, TestDatabase.BoardId, 0, 2);
+        var boardAttachments = this.Attachments.GetByBoardPaged(out var count, TestDatabase.BoardId, 0, 2);
         var user = this.Attachments.GetByUserPaged(this.alice, 0, 5);
 
         count.Should().Be(3);
-        board[1].Item1.Name.Should().Be("Alice");
-        board[1].Item2.FileData.Should().BeNull();
-        board[1].Item2.FileName.Should().Be("b.png");
+        boardAttachments[1].Item1.Name.Should().Be("Alice");
+        boardAttachments[1].Item2.FileData.Should().BeNull();
+        boardAttachments[1].Item2.FileName.Should().Be("b.png");
 
         user.Select(a => a.ID).Should().Equal(id, older);
         user[0].FileData.Should().BeNull();

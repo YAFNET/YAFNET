@@ -105,7 +105,7 @@ public class ScheduledTopicTests
 
         (await this.Repository.PublishDueAsync(DateTime.UtcNow)).Should().Be(1);
 
-        var topic = this.board.Current.GetRepository<Topic>().GetSingle(t => t.TopicName == "Due");
+        var topic = await this.board.Current.GetRepository<Topic>().GetSingleAsync(t => t.TopicName == "Due");
 
         topic.Should().NotBeNull();
         topic.UserID.Should().Be(this.moderator);
@@ -113,14 +113,14 @@ public class ScheduledTopicTests
         topic.PriorityEnd.Should().BeCloseTo(end, TimeSpan.FromSeconds(1));
         topic.Description.Should().Be("The description");
 
-        this.board.Current.GetRepository<Message>().GetSingle(m => m.TopicID == topic.ID).MessageText
+        (await this.board.Current.GetRepository<Message>().GetSingleAsync(m => m.TopicID == topic.ID)).MessageText
             .Should().Be("The text of the scheduled topic");
         this.board.Current.GetRepository<TopicTag>().List(topic.ID).Should().HaveCount(2);
-        this.board.Current.GetRepository<WatchTopic>().Exists(w => w.TopicID == topic.ID && w.UserID == this.moderator)
+        (await this.board.Current.GetRepository<WatchTopic>().ExistsAsync(w => w.TopicID == topic.ID && w.UserID == this.moderator))
             .Should().BeTrue();
 
-        this.Repository.Count(s => s.ID > 0).Should().Be(1, "the later topic is still scheduled");
-        this.board.Current.GetRepository<Topic>().Exists(t => t.TopicName == "Later").Should().BeFalse();
+        (await this.Repository.CountAsync(s => s.ID > 0)).Should().Be(1, "the later topic is still scheduled");
+        (await this.board.Current.GetRepository<Topic>().ExistsAsync(t => t.TopicName == "Later")).Should().BeFalse();
     }
 
     [Test]
@@ -128,12 +128,12 @@ public class ScheduledTopicTests
     public async Task Publish_Once_Test()
     {
         var id = this.Schedule(this.moderator, DateTime.UtcNow.AddMinutes(-1));
-        var scheduled = this.Repository.GetById(id);
+        var scheduled = await this.Repository.GetByIdAsync(id);
 
         (await this.Repository.PublishAsync(scheduled)).Should().NotBeNull();
         (await this.Repository.PublishAsync(scheduled)).Should().BeNull();
 
-        this.board.Current.GetRepository<Topic>().Count(t => t.TopicName == "Scheduled").Should().Be(1);
+        (await this.board.Current.GetRepository<Topic>().CountAsync(t => t.TopicName == "Scheduled")).Should().Be(1);
     }
 
     [Test]
@@ -147,9 +147,9 @@ public class ScheduledTopicTests
 
         (await this.Repository.PublishDueAsync(DateTime.UtcNow)).Should().Be(1);
 
-        this.board.Current.GetRepository<Topic>().GetSingle(t => t.TopicName == "Member topic").Priority.Should().Be(0);
-        this.board.Current.GetRepository<Topic>().Exists(t => t.TopicName == "Stranger topic").Should().BeFalse();
-        this.Repository.Count(s => s.ID > 0).Should().Be(0);
+        (await this.board.Current.GetRepository<Topic>().GetSingleAsync(t => t.TopicName == "Member topic")).Priority.Should().Be(0);
+        (await this.board.Current.GetRepository<Topic>().ExistsAsync(t => t.TopicName == "Stranger topic")).Should().BeFalse();
+        (await this.Repository.CountAsync(s => s.ID > 0)).Should().Be(0);
     }
 
     [Test]
@@ -164,10 +164,10 @@ public class ScheduledTopicTests
 
         var topics = this.board.Current.GetRepository<Topic>();
 
-        topics.GetById(expired).Priority.Should().Be(0);
-        topics.GetById(expired).PriorityEnd.Should().BeNull();
-        topics.GetById(running).Priority.Should().Be(2);
-        topics.GetById(forever).Priority.Should().Be(1);
+        (await topics.GetByIdAsync(expired)).Priority.Should().Be(0);
+        (await topics.GetByIdAsync(expired)).PriorityEnd.Should().BeNull();
+        (await topics.GetByIdAsync(running)).Priority.Should().Be(2);
+        (await topics.GetByIdAsync(forever)).Priority.Should().Be(1);
     }
 
     [Test]
@@ -176,12 +176,12 @@ public class ScheduledTopicTests
     {
         var berlin = DateTimeHelper.GetTimeZoneInfo("W. Europe Standard Time");
 
-        DateTimeHelper.UserTimeToUtc(new DateTime(2026, 12, 24, 18, 0, 0), berlin)
-            .Should().Be(new DateTime(2026, 12, 24, 17, 0, 0));
-        DateTimeHelper.UserTimeToUtc(new DateTime(2026, 7, 1, 12, 0, 0), berlin)
-            .Should().Be(new DateTime(2026, 7, 1, 10, 0, 0));
-        DateTimeHelper.UserTimeToUtc(new DateTime(2026, 7, 1, 12, 0, 0), null)
-            .Should().Be(new DateTime(2026, 7, 1, 12, 0, 0));
+        DateTimeHelper.UserTimeToUtc(new DateTime(2026, 12, 24, 18, 0, 0, DateTimeKind.Unspecified), berlin)
+            .Should().Be(new DateTime(2026, 12, 24, 17, 0, 0, DateTimeKind.Utc));
+        DateTimeHelper.UserTimeToUtc(new DateTime(2026, 7, 1, 12, 0, 0, DateTimeKind.Unspecified), berlin)
+            .Should().Be(new DateTime(2026, 7, 1, 10, 0, 0, DateTimeKind.Utc));
+        DateTimeHelper.UserTimeToUtc(new DateTime(2026, 7, 1, 12, 0, 0, DateTimeKind.Unspecified), null)
+            .Should().Be(new DateTime(2026, 7, 1, 12, 0, 0, DateTimeKind.Utc));
     }
 
     [Test]
@@ -198,16 +198,16 @@ public class ScheduledTopicTests
         var users = this.board.Current.GetRepository<User>();
         await users.DeleteAsync(await users.GetByIdAsync(this.member));
 
-        this.Repository.Count(s => s.ID > 0).Should().Be(1);
+        (await this.Repository.CountAsync(s => s.ID > 0)).Should().Be(1);
 
         var other = this.board.Database.AddForum();
         await this.board.Current.GetRepository<Forum>().MoveAsync(this.forum, other);
 
-        this.Repository.GetAll().Single().ForumID.Should().Be(other);
+        (await this.Repository.GetAllAsync()).Single().ForumID.Should().Be(other);
 
         await this.board.Current.GetRepository<Forum>().DeleteAsync(other);
 
-        this.Repository.Count(s => s.ID > 0).Should().Be(0);
+        (await this.Repository.CountAsync(s => s.ID > 0)).Should().Be(0);
     }
 
     [Test]

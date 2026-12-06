@@ -450,12 +450,12 @@ public class ControllerActionTests
         this.board.SetPage(this.forum, this.topic);
         this.board.PageLoad.ModeratorAccess = true;
 
-        var before = this.Messages.GetById(this.firstPost).Flags;
+        var before = (await this.Messages.GetByIdAsync(this.firstPost)).Flags;
 
         await this.CreateController<PostsController>().ToggleWiki(this.firstPost);
 
         IsWiki().Should().BeTrue();
-        this.Messages.GetById(this.firstPost).Flags.Should().Be(before | 2048);
+        (await this.Messages.GetByIdAsync(this.firstPost)).Flags.Should().Be(before | 2048);
     }
 
     [Test]
@@ -470,13 +470,13 @@ public class ControllerActionTests
         this.board.PageLoad.EditAccess = true;
 
         await this.CreateController<PostsController>().ToggleWiki(otherPost);
-        this.Messages.GetById(otherPost).MessageFlags.IsWiki.Should().BeFalse();
+        (await this.Messages.GetByIdAsync(otherPost)).MessageFlags.IsWiki.Should().BeFalse();
 
-        var deleted = new MessageFlags(this.Messages.GetById(this.firstPost).Flags) { IsDeleted = true };
+        var deleted = new MessageFlags((await this.Messages.GetByIdAsync(this.firstPost)).Flags) { IsDeleted = true };
         await this.Messages.UpdateOnlyAsync(() => new Message { Flags = deleted.BitValue }, x => x.ID == this.firstPost);
 
         await this.CreateController<PostsController>().ToggleWiki(this.firstPost);
-        this.Messages.GetById(this.firstPost).MessageFlags.IsWiki.Should().BeFalse();
+        (await this.Messages.GetByIdAsync(this.firstPost)).MessageFlags.IsWiki.Should().BeFalse();
     }
 
     [Test]

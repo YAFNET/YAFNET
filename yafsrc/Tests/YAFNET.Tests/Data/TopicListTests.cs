@@ -292,7 +292,7 @@ public class TopicListTests
     public void ListUnreadPaged_Test()
     {
         var readTopic = this.AddTopic(this.forumA, this.bob, "Read topic", this.now.AddHours(-1));
-        var readForum = this.AddTopic(this.forumB, this.bob, "In a read forum", this.now.AddHours(-2));
+        this.AddTopic(this.forumB, this.bob, "In a read forum", this.now.AddHours(-2));
         var newReply = this.AddTopic(this.forumA, this.bob, "Read before the reply", this.now.AddHours(-3));
         var neverRead = this.AddTopic(this.forumA, this.bob, "Never read", this.now.AddHours(-4));
         this.AddTopic(this.hiddenForum, this.bob, "Hidden", this.now.AddHours(-1));
