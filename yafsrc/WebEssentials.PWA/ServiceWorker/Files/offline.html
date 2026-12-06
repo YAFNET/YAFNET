@@ -2,32 +2,136 @@
 <html lang="en">
 <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>Offline</title>
     <style>
-        body {
-            font: 16px/1.6 "Open Sans", Ubuntu, "Nimbus Sans L", Avenir, AvenirNext, "Segoe UI", Helvetica, Arial, sans-serif;
-            margin: 1.5em;
+        /* colors of the YAF theme (YAFNET.ThemeKit/themes/yaf/_variables.scss) */
+        :root {
+            --yaf-body-bg: #f7fafc;
+            --yaf-body-color: #2d3748;
+            --yaf-secondary-color: #4a5568;
+            --yaf-heading-color: #1f1c3c;
+            --yaf-card-bg: #fff;
+            --yaf-card-border: rgba(58, 96, 170, .15);
+            --yaf-card-cap-bg: rgba(58, 96, 170, .06);
+            --yaf-primary: #3a60aa;
+            --yaf-primary-hover: #4e4596;
+            --yaf-icon-bg: rgba(58, 96, 170, .1);
         }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --yaf-body-bg: #1e2335;
+                --yaf-body-color: #e2e8f0;
+                --yaf-secondary-color: #a0aec0;
+                --yaf-heading-color: #f7fafc;
+                --yaf-card-bg: #323954;
+                --yaf-card-border: rgba(255, 255, 255, .12);
+                --yaf-card-cap-bg: rgba(255, 255, 255, .04);
+                --yaf-icon-bg: rgba(147, 168, 207, .15);
+            }
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif;
+            color: var(--yaf-body-color);
+            background-color: var(--yaf-body-bg);
+        }
+
         main {
-	        position: absolute;
-	        top: 50%;
-	        left: 50%;
-	        align-items: center;
-	        justify-content: center;
-	        -webkit-transform: translate(-50%, -50%);
-	        -moz-transform: translate(-50%, -50%);
-	        -ms-transform: translate(-50%, -50%);
-	        -o-transform: translate(-50%, -50%);
-	        transform: translate(-50%, -50%);
-	        text-align: center;
+            width: 100%;
+            max-width: 28rem;
+            padding: 2.5rem 2rem 2rem;
+            text-align: center;
+            background-color: var(--yaf-card-bg);
+            border: 1px solid var(--yaf-card-border);
+            border-top: .25rem solid var(--yaf-primary);
+            border-radius: .75rem;
+            box-shadow: 0 .5rem 1.5rem rgba(31, 28, 60, .08);
+        }
+
+        .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 4.5rem;
+            height: 4.5rem;
+            margin-bottom: 1.25rem;
+            border-radius: 50%;
+            color: var(--yaf-primary);
+            background-color: var(--yaf-icon-bg);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .icon {
+                color: #93a8cf;
+            }
+        }
+
+        h1 {
+            margin: 0 0 .5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--yaf-heading-color);
+        }
+
+        p {
+            margin: 0 0 1.5rem;
+            color: var(--yaf-secondary-color);
+        }
+
+        button {
+            display: inline-block;
+            padding: .375rem 1rem;
+            font: inherit;
+            color: #fff;
+            background-color: var(--yaf-primary);
+            border: 1px solid var(--yaf-primary);
+            border-radius: .5rem;
+            cursor: pointer;
+            transition: background-color .15s ease-in-out, border-color .15s ease-in-out;
+        }
+
+        button:hover {
+            background-color: var(--yaf-primary-hover);
+            border-color: var(--yaf-primary-hover);
+        }
+
+        button:focus-visible {
+            outline: 0;
+            box-shadow: 0 0 0 .25rem rgba(58, 96, 170, .4);
         }
     </style>
 </head>
 <body>
 
     <main>
+        <div class="icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h.01" />
+                <path d="M8.5 16.43a5 5 0 0 1 7 0" />
+                <path d="M5 12.86a10 10 0 0 1 5.17-2.69" />
+                <path d="M19 12.86a10 10 0 0 0-2-1.39" />
+                <path d="M2 8.82a15 15 0 0 1 4.18-2.65" />
+                <path d="M22 8.82a15 15 0 0 0-11.29-3.76" />
+                <path d="m2 2 20 20" />
+            </svg>
+        </div>
         <h1>Oops! - You're offline</h1>
         <p>Please check your internet connection.</p>
+        <button type="button" onclick="location.reload()">Try again</button>
     </main>
 
 </body>
