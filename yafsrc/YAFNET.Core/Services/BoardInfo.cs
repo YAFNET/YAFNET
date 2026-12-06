@@ -89,7 +89,7 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
                          ? version.ReleaseNumber.ToString()
                          : this.Get<BoardInfo>().AppVersionDate.ToString("yyyyMMddHHmm", CultureInfo.InvariantCulture);
 
-        versionString.Append($" {version.ReleaseType.ToString().ToUpper()} {number}");
+        versionString.Append($" {version.ReleaseType.ToString().ToUpper(CultureInfo.InvariantCulture)} {number}");
 
         return versionString.ToString();
     }
