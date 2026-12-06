@@ -2732,6 +2732,14 @@
             "#text": "Fjern opphavsrettsinformasjonen og lenken tilbake til YAF fra bunnteksten på hele forumdomenet."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Lag app-ikoner"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Lager favicon, ikonene til den installerte appen og oppstartsskjermene i mappen assets fra forumets nåværende logo. De brukes av hele nettstedet (alle forum)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Utvidet"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Favicon og app-ikonene ble laget fra den."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon og app-ikonene ble laget fra den nåværende logoen."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Favicon og app-ikonene kunne ikke lages, se hendelsesloggen."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Filen er ikke et bilde forumet kan bruke. Velg et PNG-, JPG-, GIF- eller WebP-bilde."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Den nåværende logoen er ikke et PNG-, JPG-, GIF- eller WebP-bilde, ikonene kan ikke lages fra den. Last først opp logoen som et slikt bilde."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

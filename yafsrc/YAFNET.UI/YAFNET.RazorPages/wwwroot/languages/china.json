@@ -2732,6 +2732,14 @@
             "#text": "从整个论坛域名的页脚中移除版权信息和指向 YAF 的链接。"
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "生成应用图标"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "用论坛当前的徽标在 assets 文件夹中生成网站图标、已安装应用的图标及其启动画面。整个网站（所有论坛）都会使用它们。"
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "展开"
           },
@@ -2756,12 +2764,20 @@
             "#text": "已用它生成网站图标和应用图标。"
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "已用当前徽标生成网站图标和应用图标。"
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "无法生成网站图标和应用图标，请查看事件日志。"
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "该文件不是论坛可以使用的图片。请选择 PNG、JPG、GIF 或 WebP 图片。"
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "当前徽标不是 PNG、JPG、GIF 或 WebP 图片，无法用它生成图标。请先以这类图片上传徽标。"
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

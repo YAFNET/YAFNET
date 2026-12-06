@@ -2732,6 +2732,14 @@
             "#text": "Usuwa informacje o prawach autorskich i link do YAF ze stopki w całej domenie forum."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Utwórz ikony aplikacji"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Tworzy favicon, ikony zainstalowanej aplikacji i jej ekrany startowe w folderze assets z obecnego logo forum. Są używane przez całą witrynę (wszystkie fora)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Rozwinięte"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Favicon i ikony aplikacji zostały z niego utworzone."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon i ikony aplikacji zostały utworzone z obecnego logo."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Nie udało się utworzyć favicon i ikon aplikacji, zobacz dziennik zdarzeń."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Plik nie jest obrazem, którego forum może użyć. Wybierz obraz PNG, JPG, GIF lub WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Obecne logo nie jest obrazem PNG, JPG, GIF ani WebP, nie można z niego utworzyć ikon. Najpierw prześlij logo jako taki obraz."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

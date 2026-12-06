@@ -2732,6 +2732,14 @@
             "#text": "Entfernt die Copyright-Informationen und den Link zu YAF aus der Fußzeile deiner gesamten Forum-Domain."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "App-Symbole erstellen"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Erstellt das Favicon, die Symbole der installierten App und ihre Startbildschirme im Ordner assets aus dem aktuellen Logo des Boards. Sie gelten für die ganze Seite (alle Boards)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Ausgeklappt"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Das Favicon und die App-Symbole wurden daraus erstellt."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Das Favicon und die App-Symbole wurden aus dem aktuellen Logo erstellt."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Das Favicon und die App-Symbole konnten nicht erstellt werden, siehe Ereignisprotokoll."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Die Datei ist kein Bild, das das Forum verwenden kann. Bitte wähle ein PNG-, JPG-, GIF- oder WebP-Bild."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Das aktuelle Logo ist kein PNG-, JPG-, GIF- oder WebP-Bild, die Symbole können nicht daraus erstellt werden. Lade das Logo zuerst als solches Bild hoch."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

@@ -2732,6 +2732,14 @@
             "#text": "Elimină informațiile despre drepturile de autor și linkul către YAF din subsolul întregului domeniu al forumului."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Creează pictogramele aplicației"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Creează favicon-ul, pictogramele aplicației instalate și ecranele ei de pornire în dosarul assets din logo-ul actual al forumului. Sunt folosite de tot site-ul (toate forumurile)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Extinse"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Favicon-ul și pictogramele aplicației au fost create din el."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon-ul și pictogramele aplicației au fost create din logo-ul actual."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Favicon-ul și pictogramele aplicației nu au putut fi create, vezi jurnalul de evenimente."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Fișierul nu este o imagine pe care forumul o poate folosi. Alege o imagine PNG, JPG, GIF sau WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Logo-ul actual nu este o imagine PNG, JPG, GIF sau WebP, pictogramele nu pot fi create din el. Încarcă mai întâi logo-ul ca o astfel de imagine."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

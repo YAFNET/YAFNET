@@ -39,6 +39,7 @@ using YAF.Core.Filters;
 using YAF.Core.Helpers;
 using YAF.Core.Services;
 using YAF.Types.Attributes;
+using YAF.Types.Modals;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -164,24 +165,12 @@ public partial class BoardLogoController : ForumBaseController
         // the icons are the ones of the whole site (all boards)
         if (createAppIcons && this.PageBoardContext.PageUser.UserFlags.IsHostAdmin)
         {
-            if (!SKColor.TryParse(appIconBackground, out var background))
+            if (this.TryCreateAppIcons(logo, appIconBackground))
             {
-                background = SKColors.White;
-            }
-
-            try
-            {
-                AppIconHelper.CreateAppIcons(
-                    logo,
-                    background.WithAlpha(255),
-                    Path.Combine(this.Get<BoardInfo>().WebRootPath, "assets"));
-
                 message = $"{message} {this.GetText("ADMIN_BOARDSETTINGS", "MSG_ICONS_CREATED")}";
             }
-            catch (Exception exception)
+            else
             {
-                this.Get<ILogger<BoardLogoController>>().Error(exception, "Creating the app icons failed");
-
                 message = $"{message} {this.GetText("ADMIN_BOARDSETTINGS", "MSG_ICONS_FAILED")}";
                 messageType = MessageTypes.warning;
             }
@@ -191,6 +180,128 @@ public partial class BoardLogoController : ForumBaseController
         this.PageBoardContext.SessionNotify(message, messageType);
 
         return this.Ok(this.Get<ILinkBuilder>().GetLink(ForumPages.Admin_Settings));
+    }
+
+    /// <summary>
+    /// Creates the favicon and the app icons from the current logo of the board (host admins only, the icons are
+    /// the ones of the whole site).
+    /// </summary>
+    /// <param name="model">The background color of the icons.</param>
+    /// <returns>The url of the board settings, or a message when the icons are not created.</returns>
+    [ValidateAntiForgeryToken]
+    [HttpPost("CreateIcons")]
+    public IActionResult CreateIcons([FromBody] BoardLogoIconsModal model)
+    {
+        if (!this.PageBoardContext.PageUser.UserFlags.IsHostAdmin)
+        {
+            return this.Forbid();
+        }
+
+        using var logo = this.LoadCurrentLogo();
+
+        if (logo is null)
+        {
+            return this.Ok(
+                new MessageModalNotification(
+                    this.GetText("ADMIN_BOARDSETTINGS", "MSG_LOGO_NO_ICONS"),
+                    MessageTypes.warning));
+        }
+
+        if (!this.TryCreateAppIcons(logo, model?.AppIconBackground))
+        {
+            return this.Ok(
+                new MessageModalNotification(
+                    this.GetText("ADMIN_BOARDSETTINGS", "MSG_ICONS_FAILED"),
+                    MessageTypes.danger));
+        }
+
+        this.PageBoardContext.SessionNotify(
+            this.GetText("ADMIN_BOARDSETTINGS", "MSG_ICONS_CREATED_CURRENT"),
+            MessageTypes.success);
+
+        return this.Ok(this.Get<ILinkBuilder>().GetLink(ForumPages.Admin_Settings));
+    }
+
+    /// <summary>
+    /// Checks if the icons can be created from the current logo of the board (a PNG, JPG, GIF or WebP image in
+    /// the logos folder, not e.g. the svg logo of YAF.NET).
+    /// </summary>
+    /// <param name="serviceLocator">The page or controller.</param>
+    /// <returns>True if the current logo is such an image.</returns>
+    public static bool CurrentLogoIsImage(IHaveServiceLocator serviceLocator)
+    {
+        var path = CurrentLogoPath(serviceLocator);
+
+        if (path is null)
+        {
+            return false;
+        }
+
+        using var codec = SKCodec.Create(path);
+
+        return codec is not null && LogoFormats.ContainsKey(codec.EncodedFormat)
+                                 && codec.Info.Width <= MaxSide && codec.Info.Height <= MaxSide;
+    }
+
+    /// <summary>
+    /// The path of the current logo of the board, null when the file is missing or outside of the logos folder.
+    /// </summary>
+    private static string CurrentLogoPath(IHaveServiceLocator serviceLocator)
+    {
+        var logoName = serviceLocator.Get<BoardSettings>().ForumLogo;
+
+        if (string.IsNullOrWhiteSpace(logoName))
+        {
+            return null;
+        }
+
+        var folder = Path.GetFullPath(
+            Path.Combine(serviceLocator.Get<BoardInfo>().WebRootPath, serviceLocator.Get<BoardFolders>().Logos));
+        var path = Path.GetFullPath(Path.Combine(folder, logoName));
+
+        return path.StartsWith(folder + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+               && System.IO.File.Exists(path)
+                   ? path
+                   : null;
+    }
+
+    /// <summary>
+    /// Loads the current logo of the board when the icons can be created from it.
+    /// </summary>
+    /// <returns>The logo, or null.</returns>
+    private SKBitmap LoadCurrentLogo()
+    {
+        return CurrentLogoIsImage(this) ? SKBitmap.Decode(CurrentLogoPath(this)) : null;
+    }
+
+    /// <summary>
+    /// Creates the favicon and the app icons in the assets folder.
+    /// </summary>
+    /// <param name="logo">The logo.</param>
+    /// <param name="appIconBackground">The background color (#rrggbb), white if it is no color.</param>
+    /// <returns>False if creating the icons failed (the error is logged).</returns>
+    private bool TryCreateAppIcons(SKBitmap logo, string appIconBackground)
+    {
+        if (!SKColor.TryParse(appIconBackground, out var background))
+        {
+            background = SKColors.White;
+        }
+
+        try
+        {
+            AppIconHelper.CreateAppIcons(
+                logo,
+                background.WithAlpha(255),
+                Path.Combine(this.Get<BoardInfo>().WebRootPath, "assets"));
+
+            return true;
+        }
+        catch (Exception exception)
+        {
+            this.Get<ILogger<BoardLogoController>>().Error(exception, "Creating the app icons failed");
+
+            return false;
+        }
     }
 
     /// <summary>

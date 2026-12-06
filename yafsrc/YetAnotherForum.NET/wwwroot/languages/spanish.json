@@ -2732,6 +2732,14 @@
             "#text": "Quitar la información de copyright y el enlace a YAF del pie de página de todo el dominio de su foro."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Crear iconos de la aplicación"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Crea el favicon, los iconos de la aplicación instalada y sus pantallas de inicio en la carpeta assets a partir del logotipo actual del foro. Los usa todo el sitio (todos los foros)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Expandido"
           },
@@ -2756,12 +2764,20 @@
             "#text": "El favicon y los iconos de la aplicación se crearon a partir de él."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "El favicon y los iconos de la aplicación se crearon a partir del logotipo actual."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "No se pudieron crear el favicon y los iconos de la aplicación, consulte el registro de eventos."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "El archivo no es una imagen que el foro pueda usar. Elija una imagen PNG, JPG, GIF o WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "El logotipo actual no es una imagen PNG, JPG, GIF o WebP, no se pueden crear los iconos a partir de él. Suba primero el logotipo como una imagen de ese tipo."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

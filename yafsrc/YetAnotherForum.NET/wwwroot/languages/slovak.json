@@ -2732,6 +2732,14 @@
             "#text": "Odstráni informácie o autorských právach a odkaz na YAF z päty celej domény vášho fóra."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Vytvoriť ikony aplikácie"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Vytvorí z aktuálneho loga fóra favicon, ikony nainštalovanej aplikácie a jej úvodné obrazovky v priečinku assets. Používa ich celý web (všetky fóra)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Rozbalené"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Favicon a ikony aplikácie boli z neho vytvorené."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon a ikony aplikácie boli vytvorené z aktuálneho loga."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Favicon a ikony aplikácie sa nepodarilo vytvoriť, pozrite protokol udalostí."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Súbor nie je obrázok, ktorý môže fórum použiť. Vyberte obrázok PNG, JPG, GIF alebo WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Aktuálne logo nie je obrázok PNG, JPG, GIF ani WebP, ikony z neho nemožno vytvoriť. Najprv nahrajte logo ako taký obrázok."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

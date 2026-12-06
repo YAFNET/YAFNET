@@ -2732,6 +2732,14 @@
                     "#text": "Remove the copyright information and link back to YAF from the footer of your entire forum domain."
                 },
                 {
+                    "@tag": "CREATE_ICONS",
+                    "#text": "Create app icons"
+                },
+                {
+                    "@tag": "CREATE_ICONS_HELP",
+                    "#text": "Creates the favicon, the icons of the installed app and its start screens in the folder assets from the current logo of the board. They are used by the whole site (all boards)."
+                },
+                {
                     "@tag": "EXPANDED",
                     "#text": "Expanded"
                 },
@@ -2756,12 +2764,20 @@
                     "#text": "The favicon and the app icons were created from it."
                 },
                 {
+                    "@tag": "MSG_ICONS_CREATED_CURRENT",
+                    "#text": "The favicon and the app icons were created from the current logo."
+                },
+                {
                     "@tag": "MSG_ICONS_FAILED",
                     "#text": "The favicon and the app icons could not be created, see the event log."
                 },
                 {
                     "@tag": "MSG_LOGO_INVALID",
                     "#text": "The file is not an image the forum can use. Please choose a PNG, JPG, GIF or WebP image."
+                },
+                {
+                    "@tag": "MSG_LOGO_NO_ICONS",
+                    "#text": "The current logo is not a PNG, JPG, GIF or WebP image, the icons cannot be created from it. Upload the logo as such an image first."
                 },
                 {
                     "@tag": "MSG_LOGO_TOO_BIG",

@@ -2732,6 +2732,14 @@
             "#text": "Ta bort upphovsrättsinformationen och länken tillbaka till YAF från sidfoten i hela din forumdomän."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Skapa appikoner"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Skapar favicon, ikonerna för den installerade appen och dess startskärmar i mappen assets från forumets nuvarande logotyp. De används av hela webbplatsen (alla forum)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Expanderad"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Favicon och appikonerna skapades från den."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon och appikonerna skapades från den nuvarande logotypen."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Favicon och appikonerna kunde inte skapas, se händelseloggen."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Filen är ingen bild som forumet kan använda. Välj en PNG-, JPG-, GIF- eller WebP-bild."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Den nuvarande logotypen är ingen PNG-, JPG-, GIF- eller WebP-bild, ikonerna kan inte skapas från den. Ladda först upp logotypen som en sådan bild."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

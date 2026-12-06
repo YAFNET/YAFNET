@@ -81,13 +81,26 @@
                             <label class="form-label" info-button="true"
                                    asp-for="Input.BoardLogo"
                                    localized-tag="BOARD_LOGO" localized-page="ADMIN_BOARDSETTINGS"></label>
-                            <button type="button" id="UploadLogo" class="mb-2"
-                                    Icon="upload"
-                                    button-style="Secondary"
-                                    button-size="Small"
-                                    bs-toggle="ajax-modal"
-                                    bs-target-url="@Url.Page("Settings", "UploadLogo")"
-                                    text-localized-tag="UPLOAD_LOGO" text-localized-page="ADMIN_BOARDSETTINGS"></button>
+                            <div class="d-flex flex-wrap gap-2 mb-2">
+                                @* the icons are the ones of the whole site *@
+                                @if (Model.PageBoardContext.PageUser.UserFlags.IsHostAdmin)
+                                {
+                                    <button type="button" id="CreateIcons"
+                                            Icon="icons"
+                                            button-style="Secondary"
+                                            button-size="Small"
+                                            bs-toggle="ajax-modal"
+                                            bs-target-url="@Url.Page("Settings", "CreateIcons")"
+                                            text-localized-tag="CREATE_ICONS" text-localized-page="ADMIN_BOARDSETTINGS"></button>
+                                }
+                                <button type="button" id="UploadLogo"
+                                        Icon="upload"
+                                        button-style="Secondary"
+                                        button-size="Small"
+                                        bs-toggle="ajax-modal"
+                                        bs-target-url="@Url.Page("Settings", "UploadLogo")"
+                                        text-localized-tag="UPLOAD_LOGO" text-localized-page="ADMIN_BOARDSETTINGS"></button>
+                            </div>
                         </div>
                         <select asp-for="Input.BoardLogo"
                                 class="select2-image-select"

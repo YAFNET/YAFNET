@@ -1,0 +1,58 @@
+﻿@using YAF.Web.HtmlHelpers
+
+@model YAF.Types.Modals.BoardLogoIconsModal
+
+<!-- Modal -->
+<div class="modal fade" id="CreateIconsDialog" tabindex="-1" role="dialog" aria-labelledby="CreateIconsDialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    @Html.LocalizedText("ADMIN_BOARDSETTINGS", "CREATE_ICONS")
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form asp-controller="BoardLogo" asp-action="CreateIcons" class="admin-logo-upload">
+                    <!-- Modal Content START !-->
+                    @if (Model.LogoIsImage)
+                    {
+                        <p class="form-text mt-0">
+                            @Html.LocalizedText("ADMIN_BOARDSETTINGS", "CREATE_ICONS_HELP")
+                        </p>
+                        <div class="d-flex align-items-center gap-3">
+                            <div>
+                                <label asp-for="AppIconBackground" class="form-label"
+                                       localized-tag="APP_ICONS_BACKGROUND" localized-page="ADMIN_BOARDSETTINGS"></label>
+                                <input type="color" asp-for="AppIconBackground" class="form-control form-control-color"
+                                       data-icon-background="#CurrentIconPreview" />
+                            </div>
+                            @* how the icon of the app looks (the logo on the background) *@
+                            <div class="app-icon-preview" id="CurrentIconPreview" style="background-color: @Model.AppIconBackground">
+                                <img src="@Model.CurrentLogo" alt="" />
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <alert type="warning" icon="exclamation-triangle" localized-page="ADMIN_BOARDSETTINGS" localized-tag="MSG_LOGO_NO_ICONS">
+                        </alert>
+                    }
+                    <!-- Modal Content END !-->
+                </form>
+            </div>
+            <div class="modal-footer">
+                @if (Model.LogoIsImage)
+                {
+                    <button button-style="Primary" data-bs-save="modal"
+                            text-localized-tag="CREATE_ICONS"
+                            text-localized-page="ADMIN_BOARDSETTINGS"
+                            Icon="icons">
+                    </button>
+                }
+                <button type="button" button-style="Secondary" icon="xmark" data-bs-dismiss="modal" text-localized-tag="CANCEL"></button>
+            </div>
+        </div>
+    </div>
+</div>

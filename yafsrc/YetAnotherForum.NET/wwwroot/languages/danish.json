@@ -2732,6 +2732,14 @@
             "#text": "Fjern copyright-oplysningerne og linket tilbage til YAF fra sidefoden i hele dit forumdomæne."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Opret app-ikoner"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Opretter favicon, ikonerne for den installerede app og dens startskærme i mappen assets ud fra boardets nuværende logo. De bruges af hele webstedet (alle boards)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Udvidet"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Favicon og app-ikonerne blev oprettet ud fra det."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon og app-ikonerne blev oprettet ud fra det nuværende logo."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Favicon og app-ikonerne kunne ikke oprettes, se hændelsesloggen."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Filen er ikke et billede, som forummet kan bruge. Vælg et PNG-, JPG-, GIF- eller WebP-billede."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Det nuværende logo er ikke et PNG-, JPG-, GIF- eller WebP-billede, ikonerne kan ikke oprettes ud fra det. Upload først logoet som et sådant billede."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

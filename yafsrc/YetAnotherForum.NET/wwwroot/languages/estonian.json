@@ -2732,6 +2732,14 @@
             "#text": "Eemalda autoriõiguse teave ja YAF-i link kogu teie foorumi domeeni jalusest."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Loo rakenduse ikoonid"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Loob kausta assets foorumi praegusest logost favicon'i, paigaldatud rakenduse ikoonid ja selle avakuvad. Neid kasutab kogu sait (kõik foorumid)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Laiendatud"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Favicon ja rakenduse ikoonid loodi sellest."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon ja rakenduse ikoonid loodi praegusest logost."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Favicon'i ja rakenduse ikoone ei õnnestunud luua, vaata sündmuste logi."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Fail ei ole pilt, mida foorum saab kasutada. Vali PNG-, JPG-, GIF- või WebP-pilt."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Praegune logo ei ole PNG-, JPG-, GIF- ega WebP-pilt, ikoone ei saa sellest luua. Laadi logo esmalt sellise pildina üles."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

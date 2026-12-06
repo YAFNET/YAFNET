@@ -2732,6 +2732,14 @@
             "#text": "Pašalinti autorių teisių informaciją ir nuorodą į YAF iš viso jūsų forumo domeno poraštės."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Sukurti programėlės piktogramas"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Iš dabartinio forumo logotipo sukuria favicon, įdiegtos programėlės piktogramas ir jos paleidimo ekranus aplanke assets. Jas naudoja visa svetainė (visi forumai)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Išskleista"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Iš jo sukurtas favicon ir programėlės piktogramos."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon ir programėlės piktogramos sukurtos iš dabartinio logotipo."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Nepavyko sukurti favicon ir programėlės piktogramų, žr. įvykių žurnalą."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Failas nėra paveikslėlis, kurį forumas gali naudoti. Pasirinkite PNG, JPG, GIF arba WebP paveikslėlį."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Dabartinis logotipas nėra PNG, JPG, GIF ar WebP paveikslėlis, iš jo negalima sukurti piktogramų. Pirmiausia įkelkite logotipą kaip tokį paveikslėlį."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

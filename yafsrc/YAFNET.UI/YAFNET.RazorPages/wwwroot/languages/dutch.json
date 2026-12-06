@@ -2732,6 +2732,14 @@
             "#text": "Verwijder de copyrightinformatie en de link naar YAF uit de voettekst van je hele forumdomein."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "App-pictogrammen maken"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Maakt de favicon, de pictogrammen van de geïnstalleerde app en de startschermen in de map assets van het huidige logo van het board. Ze worden door de hele site gebruikt (alle boards)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Uitgevouwen"
           },
@@ -2756,12 +2764,20 @@
             "#text": "De favicon en de app-pictogrammen zijn ervan gemaakt."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "De favicon en de app-pictogrammen zijn van het huidige logo gemaakt."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "De favicon en de app-pictogrammen konden niet worden gemaakt, zie het gebeurtenissenlogboek."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Het bestand is geen afbeelding die het forum kan gebruiken. Kies een PNG-, JPG-, GIF- of WebP-afbeelding."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Het huidige logo is geen PNG-, JPG-, GIF- of WebP-afbeelding, de pictogrammen kunnen er niet van worden gemaakt. Upload het logo eerst als zo'n afbeelding."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

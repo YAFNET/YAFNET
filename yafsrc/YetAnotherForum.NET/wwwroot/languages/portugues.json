@@ -2732,6 +2732,14 @@
             "#text": "Remover a informação de direitos de autor e a ligação para o YAF do rodapé de todo o domínio do seu fórum."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Criar ícones da aplicação"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Cria o favicon, os ícones da aplicação instalada e os seus ecrãs de arranque na pasta assets a partir do logótipo atual do fórum. São usados por todo o site (todos os fóruns)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Expandido"
           },
@@ -2756,12 +2764,20 @@
             "#text": "O favicon e os ícones da aplicação foram criados a partir dele."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "O favicon e os ícones da aplicação foram criados a partir do logótipo atual."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Não foi possível criar o favicon e os ícones da aplicação, veja o registo de eventos."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "O ficheiro não é uma imagem que o fórum possa usar. Escolha uma imagem PNG, JPG, GIF ou WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "O logótipo atual não é uma imagem PNG, JPG, GIF ou WebP, não é possível criar os ícones a partir dele. Carregue primeiro o logótipo como uma imagem desse tipo."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

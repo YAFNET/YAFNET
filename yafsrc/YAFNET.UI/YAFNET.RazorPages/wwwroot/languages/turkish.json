@@ -2732,6 +2732,14 @@
             "#text": "Tüm forum alan adınızın alt bilgisinden telif hakkı bilgisini ve YAF'a geri bağlantıyı kaldırır."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Uygulama simgelerini oluştur"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Forumun mevcut logosundan assets klasöründe favicon'u, yüklü uygulamanın simgelerini ve açılış ekranlarını oluşturur. Bunlar tüm site (tüm forumlar) tarafından kullanılır."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Genişletilmiş"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Favicon ve uygulama simgeleri bundan oluşturuldu."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon ve uygulama simgeleri mevcut logodan oluşturuldu."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Favicon ve uygulama simgeleri oluşturulamadı, olay günlüğüne bakın."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Dosya, forumun kullanabileceği bir resim değil. Lütfen bir PNG, JPG, GIF veya WebP resmi seçin."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Mevcut logo bir PNG, JPG, GIF veya WebP resmi değil, simgeler ondan oluşturulamaz. Önce logoyu böyle bir resim olarak yükleyin."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

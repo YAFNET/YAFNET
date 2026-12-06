@@ -2732,6 +2732,14 @@
             "#text": "Xóa thông tin bản quyền và liên kết đến YAF khỏi chân trang của toàn bộ tên miền diễn đàn."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Tạo biểu tượng ứng dụng"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Tạo favicon, các biểu tượng của ứng dụng đã cài đặt và các màn hình khởi động của nó trong thư mục assets từ logo hiện tại của diễn đàn. Chúng được dùng cho toàn bộ trang (tất cả diễn đàn)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Đã mở rộng"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Favicon và các biểu tượng ứng dụng đã được tạo từ nó."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon và các biểu tượng ứng dụng đã được tạo từ logo hiện tại."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Không thể tạo favicon và các biểu tượng ứng dụng, xem nhật ký sự kiện."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Tệp không phải là hình ảnh mà diễn đàn có thể sử dụng. Vui lòng chọn hình PNG, JPG, GIF hoặc WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Logo hiện tại không phải là hình PNG, JPG, GIF hoặc WebP, không thể tạo biểu tượng từ nó. Hãy tải logo lên dưới dạng hình như vậy trước."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

@@ -2732,6 +2732,14 @@
             "#text": "Poista tekijänoikeustiedot ja linkki YAF:iin koko foorumin verkkotunnuksen alatunnisteesta."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Luo sovelluskuvakkeet"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Luo faviconin, asennetun sovelluksen kuvakkeet ja sen aloitusnäytöt kansioon assets foorumin nykyisestä logosta. Niitä käyttää koko sivusto (kaikki foorumit)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Laajennettu"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Favicon ja sovelluskuvakkeet luotiin siitä."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon ja sovelluskuvakkeet luotiin nykyisestä logosta."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Faviconia ja sovelluskuvakkeita ei voitu luoda, katso tapahtumaloki."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Tiedosto ei ole kuva, jota foorumi voi käyttää. Valitse PNG-, JPG-, GIF- tai WebP-kuva."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Nykyinen logo ei ole PNG-, JPG-, GIF- tai WebP-kuva, kuvakkeita ei voi luoda siitä. Lataa logo ensin tällaisena kuvana."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

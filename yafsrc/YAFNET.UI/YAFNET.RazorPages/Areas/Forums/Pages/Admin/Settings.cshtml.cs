@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -150,6 +150,31 @@ public class SettingsModel : AdminPage
                                $"~/{this.Get<BoardFolders>().Logos}/{this.PageBoardContext.BoardSettings.ForumLogo}"),
                            MaxFileSizeMb = BoardLogoController.MaxFileSize / 1024 / 1024,
                            MaxSide = BoardLogoController.MaxSide
+                       })
+               };
+    }
+
+    /// <summary>
+    /// The dialog "Create app icons" (host admins, the icons are the ones of the whole site).
+    /// </summary>
+    /// <returns>The dialog.</returns>
+    public IActionResult OnGetCreateIcons()
+    {
+        if (!this.PageBoardContext.PageUser.UserFlags.IsHostAdmin)
+        {
+            return this.Forbid();
+        }
+
+        return new PartialViewResult
+               {
+                   ViewName = "Dialogs/BoardLogoIcons",
+                   ViewData = new ViewDataDictionary<BoardLogoIconsModal>(
+                       this.ViewData,
+                       new BoardLogoIconsModal
+                       {
+                           CurrentLogo = this.Url.Content(
+                               $"~/{this.Get<BoardFolders>().Logos}/{this.PageBoardContext.BoardSettings.ForumLogo}"),
+                           LogoIsImage = BoardLogoController.CurrentLogoIsImage(this)
                        })
                };
     }

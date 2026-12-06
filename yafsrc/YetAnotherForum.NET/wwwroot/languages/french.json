@@ -2732,6 +2732,14 @@
             "#text": "Supprime les informations de copyright et le lien vers YAF du pied de page de tout le domaine de votre forum."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Créer les icônes de l'application"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Crée le favicon, les icônes de l'application installée et ses écrans de démarrage dans le dossier assets à partir du logo actuel du forum. Ils sont utilisés par tout le site (tous les forums)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Développé"
           },
@@ -2756,12 +2764,20 @@
             "#text": "Le favicon et les icônes de l'application ont été créés à partir de celui-ci."
           },
           {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Le favicon et les icônes de l'application ont été créés à partir du logo actuel."
+          },
+          {
             "@tag": "MSG_ICONS_FAILED",
             "#text": "Le favicon et les icônes de l'application n'ont pas pu être créés, voir le journal des événements."
           },
           {
             "@tag": "MSG_LOGO_INVALID",
             "#text": "Le fichier n'est pas une image utilisable par le forum. Veuillez choisir une image PNG, JPG, GIF ou WebP."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Le logo actuel n'est pas une image PNG, JPG, GIF ou WebP, les icônes ne peuvent pas être créées à partir de celui-ci. Envoyez d'abord le logo sous forme d'une telle image."
           },
           {
             "@tag": "MSG_LOGO_TOO_BIG",

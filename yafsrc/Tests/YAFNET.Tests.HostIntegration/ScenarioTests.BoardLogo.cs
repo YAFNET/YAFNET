@@ -115,6 +115,96 @@ public partial class ScenarioTests
         }
     }
 
+    [Test]
+    public async Task Admin_Creates_The_App_Icons_From_The_Current_Logo()
+    {
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var favicon = Path.Combine(this.Host.App.Environment.WebRootPath, "assets", "favicon.ico");
+
+        try
+        {
+            // the svg logo of YAF.NET can not be used, the dialog says so and has no create button
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings",
+                "Save",
+                new Dictionary<string, string> { ["Input.BoardLogo"] = "YAFLogo.svg" });
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+
+            var dialog = await admin.GetStringAsync("/Admin/Settings/CreateIcons");
+
+            dialog.Should().Contain("The current logo is not a PNG, JPG, GIF or WebP image");
+            dialog.Should().NotContain("data-bs-save=\"modal\"");
+
+            (response, body) = await HtmlForms.SubmitDialogAsync(admin, "/Admin/Settings/CreateIcons");
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+            body.Should().Contain("The current logo is not a PNG, JPG, GIF or WebP image");
+
+            // a png logo without the icons, then the icons from it
+            (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings/UploadLogo",
+                form: "form",
+                values: new Dictionary<string, string> { ["CreateAppIcons"] = "false" },
+                files: new Dictionary<string, HtmlForms.FormFile>
+                       {
+                           ["file"] = new("current.png", LogoImage(200, 200), "image/png")
+                       });
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+
+            var before = await File.ReadAllBytesAsync(favicon);
+
+            (response, body) = await HtmlForms.SubmitDialogAsync(
+                admin,
+                "/Admin/Settings/CreateIcons",
+                new Dictionary<string, string> { ["AppIconBackground"] = "#000000" });
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+            body.Should().Contain("/Admin/Settings", "the page is loaded again");
+
+            (await File.ReadAllBytesAsync(favicon)).Should().NotEqual(before, "the favicon is created from the logo");
+
+            using var apple = SKBitmap.Decode(Path.Combine(this.Host.App.Environment.WebRootPath, "assets", "apple-icon-180.webp"));
+
+            apple.GetPixel(1, 1).Red.Should().BeLessThan(8, "the black background");
+        }
+        finally
+        {
+            await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings",
+                "Save",
+                new Dictionary<string, string> { ["Input.BoardLogo"] = "YAFLogo.svg" });
+        }
+    }
+
+    [Test]
+    public async Task Only_Host_Admins_Create_The_App_Icons()
+    {
+        var userId = await this.RegisterAsync("BoardAdminIcons");
+
+        // an admin of the board (no host admin) with the access to the board settings
+        this.Scalar(
+            $"""
+             insert into yaf_UserGroup (UserID, GroupID) values ({userId}, {this.AdministratorsGroupId()});
+             insert into yaf_AdminPageUserAccess (UserID, PageName) values ({userId}, 'Admin_Settings');
+             select 1
+             """);
+
+        using var boardAdmin = await this.SignInAsync("BoardAdminIcons");
+
+        (await boardAdmin.GetAsync("/Admin/Settings/CreateIcons")).StatusCode.Should().NotBe(HttpStatusCode.OK);
+
+        var settings = await boardAdmin.GetStringAsync("/Admin/Settings");
+
+        settings.Should().NotContain("id=\"CreateIcons\"");
+        settings.Should().Contain("id=\"UploadLogo\"");
+    }
+
     /// <summary>
     /// A logo: a red bar on a transparent background.
     /// </summary>
