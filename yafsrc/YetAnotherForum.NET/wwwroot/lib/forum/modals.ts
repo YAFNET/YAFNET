@@ -1,7 +1,7 @@
 ﻿import * as bootstrap from 'bootstrap';
 import * as Utilities from '../forum/utilities';
 
-import {serialize} from '../form-serialize/index.js';
+import {serializeForm} from './formSerialize';
 
 const _global = (window /* browser */ || global /* node */) as any;
 
@@ -57,10 +57,7 @@ document.addEventListener('DOMContentLoaded',
 					`<span class='spinner-border spinner-border-sm me-1' role='status' aria-hidden='true'></span>${replyButtonHtml}`;
 				replyButton.classList.add('disabled');
 
-				var formData: string = serialize(form,
-					{
-						hash: true
-					});
+				const formData = serializeForm(form);
 
 				fetch(actionUrl, {
 					method: 'POST',
@@ -129,10 +126,7 @@ function loadModal(modal: any, placeholderElement: HTMLDivElement) {
 				const form = document.querySelector('.modal.show')!.querySelector('form') as HTMLFormElement;
 				const actionUrl = form.action;
 
-				var formData: string = serialize(form,
-					{
-						hash: true
-					});
+				const formData = serializeForm(form);
 
 				fetch(actionUrl, {
 						method: 'POST',
@@ -172,10 +166,7 @@ function loadModal(modal: any, placeholderElement: HTMLDivElement) {
 					return;
 				}
 
-				var formData: string = serialize(form,
-					{
-						hash: true
-					});
+				const formData = serializeForm(form);
 
 				fetch(actionUrl,
 						{

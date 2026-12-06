@@ -217,14 +217,49 @@ public static partial class HtmlForms
 
         var json = new System.Text.Json.Nodes.JsonObject();
 
-        // like form-serialize: "true" / "false" are booleans, a checked check box and its hidden field are true
+        // like formSerialize.ts: a check box is a boolean (its hidden "false" field is ignored), empty values
+        // are left out, a multiple select and several fields with the same name are a list
+        var checkBoxes = form.Elements.OfType<IHtmlInputElement>()
+            .Where(e => e.Type.Equals("checkbox", StringComparison.OrdinalIgnoreCase) && !e.HasAttribute("disabled")
+                                                                                       && !string.IsNullOrEmpty(e.Name))
+            .GroupBy(e => e.Name)
+            .ToDictionary(g => g.Key, g => g.Select(e => e.GetAttribute("value") ?? "on").ToList());
+
+        var lists = form.Elements.OfType<IHtmlSelectElement>().Where(e => e.IsMultiple).Select(e => e.Name).ToHashSet();
+
         foreach (var group in fields.Where(f => f.Key != "__RequestVerificationToken").GroupBy(f => f.Key))
         {
             var groupValues = group.Select(f => f.Value).ToList();
 
-            json[group.Key] = groupValues.Contains("true") ? true
-                : groupValues[0] == "false" ? false
-                : System.Text.Json.Nodes.JsonValue.Create(groupValues[0]);
+            if (checkBoxes.TryGetValue(group.Key, out var boxValues))
+            {
+                var checkedValues = boxValues.Where(groupValues.Contains).ToList();
+
+                json[group.Key] = boxValues.Count == 1
+                    ? checkedValues.Count > 0
+                    : new System.Text.Json.Nodes.JsonArray(
+                        [.. checkedValues.Select(v => (System.Text.Json.Nodes.JsonNode)System.Text.Json.Nodes.JsonValue.Create(v))]);
+
+                continue;
+            }
+
+            groupValues.RemoveAll(string.IsNullOrEmpty);
+
+            if (groupValues.Count == 0)
+            {
+                continue;
+            }
+
+            json[group.Key] = groupValues.Count == 1 && !lists.Contains(group.Key)
+                ? System.Text.Json.Nodes.JsonValue.Create(groupValues[0])
+                : new System.Text.Json.Nodes.JsonArray(
+                    [.. groupValues.Select(v => (System.Text.Json.Nodes.JsonNode)System.Text.Json.Nodes.JsonValue.Create(v))]);
+        }
+
+        // an unchecked check box without a hidden field is false too
+        foreach (var (name, boxValues) in checkBoxes.Where(c => !json.ContainsKey(c.Key)))
+        {
+            json[name] = boxValues.Count == 1 ? false : new System.Text.Json.Nodes.JsonArray();
         }
 
         var request = new HttpRequestMessage(HttpMethod.Post, Action(form, null, page))

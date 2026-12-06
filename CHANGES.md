@@ -36,6 +36,7 @@ YetAnotherForum.NET Changelog
 * Removed the package Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation (obsolete in .NET 10) and its hosting startup in the launch settings; while debugging, Hot Reload applies changed Razor views
 * Newtonsoft.Json is no longer used, the forum uses System.Text.Json everywhere (removed the packages Newtonsoft.Json, Microsoft.AspNetCore.Mvc.NewtonsoftJson and the unused Microsoft.AspNet.WebApi.Client, OEmbed.Core 2.1.0): the language files are read and written in the same format as before (a save in Admin > Edit language only changes the edited texts), the event log entries are saved in the same format, the answers of the api no longer have the $id of every object (no script used it)
 * Search: the links of the search results open the topic or the post with the search words highlighted (new link parameter "highlight"; only the text of the posts is marked, not their links, code blocks or the signature). The highlighting existed but was always switched off, and it marked the BB code before it was formatted, which could break links and tags
+* The dialogs (quick reply, the edit dialogs of the admin pages, Move Topic, moderators of a forum) send their fields with the new formSerialize.ts instead of the fork of the npm package form-serialize (last release 9 years ago, removed): a check box is a boolean by its type, empty fields are left out, files are not sent
 
 ## 🐞 Bug fixes
 * Upgrade from YAF.NET 3.x or older: the upgrade stopped with "Invalid column name 'AutoLockDays'" (all databases), the migration 1005 read the forums with all columns of the current model before the migration 1008 added the new ones; it reads only the columns it needs now
@@ -98,6 +99,7 @@ YetAnotherForum.NET Changelog
 * Profile page failed for a gender value that is not in the list (old or imported data)
 * Board index: the image of a forum without read access showed its new posts (the icon of a forum without image did not)
 * Upgrade: friendships that were removed by only one of the two members before the fix (the other member still listed the removed friend) are deleted (migration 1008)
+* Dialogs: a text field with exactly "true" or "false" (e.g. a quick reply, a ban reason, a replaced word, the name of a profile definition) was sent as a boolean, the server refused it (400) and the dialog opened an invalid address instead of saving
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

@@ -42,7 +42,6 @@
 		"choices.js": "^11.2.4",
 		"codemirror": "^6.0.2",
 		"flag-icons": "^7.6.0",
-		"form-serialize": "^0.7.2",
 		"long-press-event": "^2.5.2",
 		"md.bootstrappersiandatetimepicker": "^5.0.1",
 		"prismjs": "^1.30.0",
