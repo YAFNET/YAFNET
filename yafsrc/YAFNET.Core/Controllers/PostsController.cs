@@ -128,6 +128,39 @@ public class PostsController : ForumBaseController
     /// </summary>
     /// <param name="m">The message id.</param>
     /// <returns>The post.</returns>
+    /// <summary>
+    /// Marks the topic as unread for the current user, like the reverse of reading it: from a post on (m), or the
+    /// whole topic. The member gets back to the topics of the forum, opening the topic again jumps to the first unread
+    /// post.
+    /// </summary>
+    /// <param name="t">The topic.</param>
+    /// <param name="m">The first unread post, without it all posts of the topic are unread.</param>
+    /// <returns>The redirect to the forum.</returns>
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Route("MarkUnread/{t:int}")]
+    public async Task<IActionResult> MarkUnread(int t, int? m = null)
+    {
+        var topic = this.PageBoardContext.PageTopic;
+
+        // the page data of the topic (t) carries the access of its forum
+        if (this.PageBoardContext.IsGuest || topic is null || topic.ID != t || !this.PageBoardContext.ForumReadAccess)
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        if (!await this.Get<IReadTrackCurrentUser>().MarkTopicUnreadAsync(topic.ForumID, t, m))
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Posts, new { t, name = topic.TopicName });
+        }
+
+        this.PageBoardContext.SessionNotify(this.GetText("POSTS", "MARKED_UNREAD"), MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.Topics,
+            new { f = topic.ForumID, name = this.PageBoardContext.PageForum.Name });
+    }
+
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("ToggleWiki/{m:int}")]

@@ -25,6 +25,7 @@
 namespace YAF.Core.Services;
 
 using System;
+using System.Threading.Tasks;
 
 using YAF.Core.Model;
 using YAF.Types.Models;
@@ -199,6 +200,117 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     /// <returns>
     ///     The get session forum read.
     /// </returns>
+    /// <summary>
+    /// Marks a topic as unread from a post on: the topic counts as read until the given time only. When the forum was
+    /// marked as read later, the forum gets the earlier time and its other topics stay read.
+    /// </summary>
+    /// <param name="forumId">
+    /// The forum of the topic.
+    /// </param>
+    /// <param name="topicId">
+    /// The topic.
+    /// </param>
+    /// <param name="readTime">
+    /// The time until the topic is read (the posts after it are unread).
+    /// </param>
+    public void SetTopicUnread(int forumId, int topicId, DateTime readTime)
+    {
+        if (this.IsGuest)
+        {
+            return;
+        }
+
+        // a topic is read until the later time of the topic and of its forum
+        var forumRead = this.GetForumRead(forumId, null);
+
+        if (forumRead > readTime)
+        {
+            // the other topics with posts between the two times were read with the forum, they stay read
+            var keepRead = this.GetRepository<Topic>()
+                .Get(t => t.ForumID == forumId && t.ID != topicId && t.LastPosted > readTime && t.LastPosted <= forumRead)
+                .Select(t => t.ID)
+                .ToList();
+
+            if (this.UseDatabaseReadTracking)
+            {
+                this.GetRepository<TopicReadTracking>().KeepRead(this.CurrentUserId, keepRead, forumRead);
+                this.GetRepository<ForumReadTracking>().SetLastRead(this.CurrentUserId, forumId, readTime);
+            }
+            else
+            {
+                keepRead.Where(id => this.GetTopicRead(id, null) < forumRead).ToList()
+                    .ForEach(id => this.Get<ISessionService>().SetTopicRead(id, forumRead));
+
+                this.Get<ISessionService>().SetForumRead(forumId, readTime);
+            }
+        }
+
+        if (this.UseDatabaseReadTracking)
+        {
+            this.GetRepository<TopicReadTracking>().SetLastRead(this.CurrentUserId, topicId, readTime);
+        }
+        else
+        {
+            this.Get<ISessionService>().SetTopicRead(topicId, readTime);
+        }
+    }
+
+    /// <summary>
+    /// Marks a topic as unread: from a post on (the posts before it stay read) or the whole topic.
+    /// </summary>
+    /// <param name="forumId">
+    /// The forum of the topic.
+    /// </param>
+    /// <param name="topicId">
+    /// The topic.
+    /// </param>
+    /// <param name="messageId">
+    /// The first unread post, without it all posts are unread.
+    /// </param>
+    /// <returns>
+    /// False when the post is not a post of the topic (nothing is changed).
+    /// </returns>
+    public async Task<bool> MarkTopicUnreadAsync(int forumId, int topicId, int? messageId)
+    {
+        var messages = this.GetRepository<Message>();
+
+        DateTime? readTime;
+
+        if (messageId.HasValue)
+        {
+            var message = await messages.GetSingleAsync(x => x.ID == messageId.Value && x.TopicID == topicId);
+
+            if (message is null)
+            {
+                return false;
+            }
+
+            var posted = message.Posted;
+
+            // the posts before it stay read (posts of the same second: MySQL saves whole seconds)
+            readTime = await messages.DbAccess.ExecuteAsync(
+                           db => db.ScalarAsync<Message, DateTime?>(
+                               x => Sql.Max(x.Posted),
+                               x => x.TopicID == topicId && x.Posted < posted)) ?? posted.AddSeconds(-1);
+        }
+        else
+        {
+            var first = await messages.DbAccess.ExecuteAsync(
+                db => db.ScalarAsync<Message, DateTime?>(x => Sql.Min(x.Posted), x => x.TopicID == topicId));
+
+            if (first is null)
+            {
+                return false;
+            }
+
+            readTime = first.Value.AddSeconds(-1);
+        }
+
+        this.SetTopicUnread(forumId, topicId, readTime.Value);
+
+        return true;
+    }
+
     private DateTime? GetSessionForumRead(int forumId)
     {
         var forumReadHashtable = this.Get<ISessionService>().ForumRead;

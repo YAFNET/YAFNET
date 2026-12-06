@@ -15036,6 +15036,10 @@
             "#text": "Amministra discussione"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "La discussione è segnata come non letta."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Segna come risposta"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Contrassegna questo messaggio come risposta"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Segna la discussione come non letta"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Segna come non letto da qui"
           },
           {
             "@tag": "MESSAGE_ANSWER",

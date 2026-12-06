@@ -15101,6 +15101,10 @@
                     "#text": "Manage Topic"
                 },
                 {
+                    "@tag": "MARKED_UNREAD",
+                    "#text": "The topic is marked as unread."
+                },
+                {
                     "@tag": "MARK_ANSWER",
                     "#text": "Mark As Answer"
                 },
@@ -15115,6 +15119,14 @@
                 {
                     "@tag": "MARK_ANSWER_TITLE",
                     "#text": "Mark this Message as answer"
+                },
+                {
+                    "@tag": "MARK_TOPIC_UNREAD",
+                    "#text": "Mark topic as unread"
+                },
+                {
+                    "@tag": "MARK_UNREAD",
+                    "#text": "Mark as unread from here"
                 },
                 {
                     "@tag": "MESSAGE_ANSWER",

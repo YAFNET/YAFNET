@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.Threading.Tasks;
+
 /// <summary>
 /// Read Tracking Interface for the Current User
 /// </summary>
@@ -72,4 +74,36 @@ public interface IReadTrackCurrentUser
     /// The topic id to mark read.
     /// </param>
     void SetTopicRead(int topicId);
+
+    /// <summary>
+    /// Marks a topic as unread from a post on: the topic counts as read until the given time only. When the forum was
+    /// marked as read later, the forum gets the earlier time and its other topics stay read.
+    /// </summary>
+    /// <param name="forumId">
+    /// The forum of the topic.
+    /// </param>
+    /// <param name="topicId">
+    /// The topic.
+    /// </param>
+    /// <param name="readTime">
+    /// The time until the topic is read (the posts after it are unread).
+    /// </param>
+    void SetTopicUnread(int forumId, int topicId, DateTime readTime);
+
+    /// <summary>
+    /// Marks a topic as unread: from a post on (the posts before it stay read) or the whole topic.
+    /// </summary>
+    /// <param name="forumId">
+    /// The forum of the topic.
+    /// </param>
+    /// <param name="topicId">
+    /// The topic.
+    /// </param>
+    /// <param name="messageId">
+    /// The first unread post, without it all posts are unread.
+    /// </param>
+    /// <returns>
+    /// False when the post is not a post of the topic (nothing is changed).
+    /// </returns>
+    Task<bool> MarkTopicUnreadAsync(int forumId, int topicId, int? messageId);
 }

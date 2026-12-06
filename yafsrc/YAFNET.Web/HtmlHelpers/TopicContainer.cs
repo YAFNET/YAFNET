@@ -24,6 +24,8 @@
 
 namespace YAF.Web.HtmlHelpers;
 
+using Microsoft.AspNetCore.Mvc;
+
 /// <summary>
 /// Class TopicContainerHtmlHelper.
 /// </summary>
@@ -177,7 +179,15 @@ public static class TopicContainerHtmlHelper
             RenderTopicDescription(topicDescription, topicBody);
         }
 
-        topicBody.InnerHtml.AppendHtml(RenderTopicStarter(htmlHelper, topic, context));
+        var starter = RenderTopicStarter(htmlHelper, topic, context);
+
+        // a read topic can be marked as unread again (the script of the list sends it, the row shows it as unread)
+        if (!context.IsGuest && topic.LastMessageID.HasValue && !topic.TopicMovedID.HasValue && topic.LastPosted <= lastRead)
+        {
+            starter.InnerHtml.AppendHtml(RenderMarkUnreadButton(htmlHelper, topic, context));
+        }
+
+        topicBody.InnerHtml.AppendHtml(starter);
 
         titleColumn.InnerHtml.AppendHtml(topicBody);
 
@@ -223,6 +233,35 @@ public static class TopicContainerHtmlHelper
         mainDiv.InnerHtml.AppendHtml(lastPostColumn);
 
         return content.AppendHtml(mainDiv);
+    }
+
+    /// <summary>
+    /// Renders the button that marks a read topic as unread.
+    /// </summary>
+    /// <param name="htmlHelper">The HTML helper.</param>
+    /// <param name="topic">The topic.</param>
+    /// <param name="context">The context.</param>
+    /// <returns>The <see cref="TagBuilder"/>.</returns>
+    private static TagBuilder RenderMarkUnreadButton(IHtmlHelper htmlHelper, PagedTopic topic, BoardContext context)
+    {
+        var localization = context.Get<ILocalization>();
+        var text = localization.GetText("POSTS", "MARK_TOPIC_UNREAD");
+
+        var button = new TagBuilder(HtmlTag.Button);
+
+        button.AddCssClass("btn btn-link btn-sm topic-mark-unread");
+
+        button.MergeAttribute(HtmlAttribute.Type, HtmlTag.Button);
+        button.MergeAttribute(HtmlAttribute.Title, text);
+        button.MergeAttribute(HtmlAttribute.AriaLabel, text);
+        button.MergeAttribute(
+            "data-mark-unread-url",
+            context.Get<IUrlHelper>().Action("MarkUnread", "ReadTracking", new { t = topic.TopicID }));
+        button.MergeAttribute("data-new-text", localization.GetText("NEW_POSTS"));
+
+        button.InnerHtml.AppendHtml(htmlHelper.Icon("envelope", string.Empty, "far", marginEnd: false));
+
+        return button;
     }
 
     /// <summary>

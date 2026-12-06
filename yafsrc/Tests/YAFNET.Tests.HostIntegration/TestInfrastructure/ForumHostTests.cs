@@ -103,7 +103,8 @@ public abstract class ForumHostTests
 
         using var response = await browser.PostAsync($"/host/register?name={name}", null);
 
-        response.StatusCode.Should().Be(HttpStatusCode.OK);
+        // the error of the identity (e.g. a name or e-mail that is taken) is the body of the answer
+        response.StatusCode.Should().Be(HttpStatusCode.OK, await response.Content.ReadAsStringAsync());
 
         return this.UserId(name);
     }

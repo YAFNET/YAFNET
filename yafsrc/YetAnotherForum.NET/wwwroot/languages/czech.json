@@ -15036,6 +15036,10 @@
             "#text": "Spravovat téma"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Téma je označeno jako nepřečtené."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Označit jako odpověď"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Označit tento příspěvek jako odpověď"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Označit téma jako nepřečtené"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Označit jako nepřečtené odsud"
           },
           {
             "@tag": "MESSAGE_ANSWER",

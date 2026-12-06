@@ -15036,6 +15036,10 @@
             "#text": "Tvarkyti temą"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Tema pažymėta kaip neskaityta."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Pažymėti kaip atsakymą"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Pažymėti šį pranešimą kaip atsakymą"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Pažymėti temą kaip neskaitytą"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Pažymėti kaip neskaitytą nuo čia"
           },
           {
             "@tag": "MESSAGE_ANSWER",

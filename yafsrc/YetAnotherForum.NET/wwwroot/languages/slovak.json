@@ -15036,6 +15036,10 @@
             "#text": "Správa témy"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Téma je označená ako neprečítaná."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Označiť ako odpoveď"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Označiť tento príspevok ako odpoveď"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Označiť tému ako neprečítanú"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Označiť ako neprečítané odtiaľto"
           },
           {
             "@tag": "MESSAGE_ANSWER",

@@ -15036,6 +15036,10 @@
             "#text": "Quản lý chủ đề"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Chủ đề đã được đánh dấu là chưa đọc."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Đánh dấu là câu trả lời"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Đánh dấu bài viết này là câu trả lời"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Đánh dấu chủ đề là chưa đọc"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Đánh dấu chưa đọc từ đây"
           },
           {
             "@tag": "MESSAGE_ANSWER",

@@ -15036,6 +15036,10 @@
             "#text": "Zarządzaj tematem"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Temat został oznaczony jako nieprzeczytany."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Zaznacz jako odpowiedź"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Oznacz ten post jako odpowiedź"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Oznacz temat jako nieprzeczytany"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Oznacz jako nieprzeczytane od tego miejsca"
           },
           {
             "@tag": "MESSAGE_ANSWER",

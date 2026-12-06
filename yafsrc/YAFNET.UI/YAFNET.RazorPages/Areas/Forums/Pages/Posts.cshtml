@@ -280,6 +280,15 @@
                                     asp-route-p="@(Request.GetQueryOrRouteValue<string>("p"))"
                                     asp-route-m="@Request.Query["m"]"></button>
                         }
+
+                        <button text-localized-tag="MARK_TOPIC_UNREAD"
+                                text-localized-page="POSTS"
+                                icon="envelope"
+                                button-style="None"
+                                class="dropdown-item"
+                                asp-controller="Posts"
+                                asp-action="MarkUnread"
+                                asp-route-t="@Model.PageBoardContext.PageTopicID"></button>
                     }
 
                     <a text-localized-tag="PRINTTOPIC" text-localized-page="POSTS"

@@ -72,6 +72,20 @@
         .topic-starter-meta {
             margin-top: .15rem;
         }
+
+        // marks a read topic as unread (at the end of the starter line, as quiet as the line)
+        .topic-mark-unread {
+            margin-inline-start: auto;
+            padding: 0 .25rem;
+            font-size: inherit;
+            line-height: 1;
+            color: var(--bs-secondary-color);
+
+            &:hover,
+            &:focus-visible {
+                color: var(--bs-link-hover-color);
+            }
+        }
     }
 }
 

@@ -147,7 +147,10 @@
         postWarnings = topicWarnings.GetValueOrDefault(Model.MessageID);
     }
 
-    var toolsVisible = reportVisible || markAsAnswer || manageVisible || userItemsVisible;
+    // a member marks the topic as unread from this post on (not a deleted post, not the preview)
+    var markUnreadVisible = !Current.IsGuest && Model.MessageID > 0 && !postData.PostDeleted;
+
+    var toolsVisible = reportVisible || markAsAnswer || manageVisible || userItemsVisible || markUnreadVisible;
 
     var ipVisible = Current.IsAdmin || (Current.BoardSettings.AllowModeratorsViewIPs && Current.ForumModeratorAccess);
 
@@ -396,6 +399,19 @@
             }
 
             <div class="dropdown-divider"></div>
+        }
+
+        if (markUnreadVisible)
+        {
+            <button button-style="None"
+                    text-localized-page="POSTS"
+                    text-localized-tag="MARK_UNREAD"
+                    Icon="envelope"
+                    asp-controller="Posts"
+                    asp-action="MarkUnread"
+                    asp-route-t="@Model.TopicID"
+                    asp-route-m="@postData.MessageId"
+                    class="dropdown-item"></button>
         }
 
         if (reportVisible)

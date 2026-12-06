@@ -19,6 +19,60 @@ function initTopicRowWidgets(
 	});
 }
 
+/**
+ * The button of a read topic marks it as unread: the row shows the topic as unread (icon and badge of the new posts),
+ * opening the topic later jumps to its first post. A click on a row that is added later works too.
+ * @param button The button of the row.
+ */
+function markUnread(button: HTMLButtonElement): void {
+	if (button.disabled) {
+		return;
+	}
+
+	button.disabled = true;
+
+	fetch(button.dataset.markUnreadUrl!, {
+		method: 'POST',
+		headers: {
+			'Accept': 'application/json',
+			'RequestVerificationToken': document.querySelector<HTMLInputElement>('input[name="__RequestVerificationToken"]')?.value ?? ''
+		}
+	}).then(response => {
+		if (!response.ok) {
+			throw new Error(response.statusText);
+		}
+
+		const row = button.closest<HTMLElement>('[data-topic-id]');
+
+		row?.querySelector('.topic-icon-legend-popvover .fa-stack-2x')?.classList.replace('text-secondary', 'text-success');
+
+		const title = row?.querySelector('.topic-title');
+
+		if (title && !title.previousElementSibling?.classList.contains('text-bg-success')) {
+			const badge = document.createElement('span');
+
+			badge.className = 'badge text-bg-success me-1';
+			badge.textContent = button.dataset.newText ?? '';
+			title.before(badge);
+		}
+
+		bootstrap.Tooltip.getInstance(button)?.dispose();
+		button.remove();
+	}).catch(() => {
+		// the topic stays read
+		button.disabled = false;
+	});
+}
+
+document.addEventListener('click', (event: MouseEvent) => {
+	const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-mark-unread-url]');
+
+	if (button) {
+		event.preventDefault();
+		markUnread(button);
+	}
+});
+
 document.addEventListener('DOMContentLoaded', () => {
 	const container = document.getElementById('topicsContainer') as HTMLDivElement;
 	const sentinel = document.getElementById('topicsLoadMoreSentinel') as HTMLDivElement;

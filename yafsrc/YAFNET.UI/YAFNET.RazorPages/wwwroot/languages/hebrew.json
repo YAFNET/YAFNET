@@ -15036,6 +15036,10 @@
             "#text": "ניהול דיון"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "הנושא סומן כלא נקרא."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "סמן כתשובה"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "סמן הודעה זו כתשובה"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "סמן את הנושא כלא נקרא"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "סמן כלא נקרא מכאן"
           },
           {
             "@tag": "MESSAGE_ANSWER",

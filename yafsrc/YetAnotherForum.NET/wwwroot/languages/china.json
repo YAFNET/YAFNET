@@ -15036,6 +15036,10 @@
             "#text": "管理主题"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "该主题已标记为未读。"
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "标记为答案"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "将此帖子标记为答案"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "将主题标记为未读"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "从这里标记为未读"
           },
           {
             "@tag": "MESSAGE_ANSWER",

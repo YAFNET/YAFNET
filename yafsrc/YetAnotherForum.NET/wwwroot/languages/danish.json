@@ -15036,6 +15036,10 @@
             "#text": "Administrer emne"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Emnet er markeret som ulæst."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Markér som svar"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Markér dette indlæg som svar"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Markér emne som ulæst"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Markér som ulæst herfra"
           },
           {
             "@tag": "MESSAGE_ANSWER",

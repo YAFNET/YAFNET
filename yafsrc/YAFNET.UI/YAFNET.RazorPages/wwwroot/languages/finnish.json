@@ -15036,6 +15036,10 @@
             "#text": "Hallitse aihetta"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Aihe on merkitty lukemattomaksi."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Merkitse vastaukseksi"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Merkitse tämä viesti vastaukseksi"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Merkitse aihe lukemattomaksi"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Merkitse lukemattomaksi tästä alkaen"
           },
           {
             "@tag": "MESSAGE_ANSWER",

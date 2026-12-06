@@ -15036,6 +15036,10 @@
             "#text": "إدارة الموضوع"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "تم تعليم الموضوع كغير مقروء."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "وضع علامة كإجابة"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "تعيين هذه المشاركة كإجابة"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "تعليم الموضوع كغير مقروء"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "تعليم كغير مقروء من هنا"
           },
           {
             "@tag": "MESSAGE_ANSWER",

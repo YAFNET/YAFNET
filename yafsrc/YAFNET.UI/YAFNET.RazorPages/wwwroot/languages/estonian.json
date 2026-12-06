@@ -15036,6 +15036,10 @@
             "#text": "Teema haldamine"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Teema on märgitud lugemata."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Märgi vastuseks"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Märgi see postitus vastuseks"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Märgi teema lugemata"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Märgi siit alates lugemata"
           },
           {
             "@tag": "MESSAGE_ANSWER",

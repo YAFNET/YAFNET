@@ -25,6 +25,7 @@
 namespace YAF.Core.Model;
 
 using System;
+using System.Collections.Generic;
 
 using YAF.Types.Models;
 
@@ -74,6 +75,50 @@ public static class TopicReadTrackingRepositoryExtensions
         /// <returns>
         /// The <see cref="bool"/>.
         /// </returns>
+        /// <summary>
+        /// Sets the read time of a topic for a user (also an earlier one).
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <param name="topicId">The topic.</param>
+        /// <param name="readTime">The read time.</param>
+        public void SetLastRead(int userId, int topicId, DateTime readTime)
+        {
+            if (repository.UpdateOnly(
+                    () => new TopicReadTracking { LastAccessDate = readTime },
+                    x => x.TopicID == topicId && x.UserID == userId) == 0)
+            {
+                repository.Insert(new TopicReadTracking { UserID = userId, TopicID = topicId, LastAccessDate = readTime });
+            }
+        }
+
+        /// <summary>
+        /// The topics stay read until the given time at least: an earlier read time is raised, a missing one is added.
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <param name="topicIds">The topics.</param>
+        /// <param name="readTime">The read time.</param>
+        public void KeepRead(int userId, IEnumerable<int> topicIds, DateTime readTime)
+        {
+            foreach (var chunk in topicIds.Chunk(500))
+            {
+                repository.UpdateOnly(
+                    () => new TopicReadTracking { LastAccessDate = readTime },
+                    x => x.UserID == userId && Sql.In(x.TopicID, chunk) && x.LastAccessDate < readTime);
+
+                var tracked = repository.Get(x => x.UserID == userId && Sql.In(x.TopicID, chunk))
+                    .Select(x => x.TopicID).ToHashSet();
+
+                var missing = chunk.Where(id => !tracked.Contains(id))
+                    .Select(id => new TopicReadTracking { UserID = userId, TopicID = id, LastAccessDate = readTime })
+                    .ToList();
+
+                if (missing.Count > 0)
+                {
+                    repository.BulkInsert(missing);
+                }
+            }
+        }
+
         public bool Delete(int userId)
         {
             var success = repository.Delete(x => x.UserID == userId) == 1;

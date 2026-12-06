@@ -15036,6 +15036,10 @@
             "#text": "Gerir tópico"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "O tópico está marcado como não lido."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Marcar como resposta"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Marcar esta mensagem como resposta"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Marcar tópico como não lido"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Marcar como não lido a partir daqui"
           },
           {
             "@tag": "MESSAGE_ANSWER",

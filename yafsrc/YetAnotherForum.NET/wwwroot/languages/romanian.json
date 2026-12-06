@@ -15036,6 +15036,10 @@
             "#text": "Gestionați subiectul"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Subiectul este marcat ca necitit."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Marcați ca răspuns"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Marcați această postare ca răspuns"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Marchează subiectul ca necitit"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Marchează ca necitit de aici"
           },
           {
             "@tag": "MESSAGE_ANSWER",

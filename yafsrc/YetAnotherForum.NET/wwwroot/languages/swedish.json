@@ -15036,6 +15036,10 @@
             "#text": "Hantera ämne"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Ämnet är markerat som oläst."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Markera som svar"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Markera detta inlägg som svar"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Markera ämnet som oläst"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Markera som oläst härifrån"
           },
           {
             "@tag": "MESSAGE_ANSWER",

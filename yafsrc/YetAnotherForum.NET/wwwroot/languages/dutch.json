@@ -15036,6 +15036,10 @@
             "#text": "Topic beheren"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Het onderwerp is als ongelezen gemarkeerd."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Markeer als antwoord"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Markeer dit bericht als antwoord"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Onderwerp als ongelezen markeren"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Vanaf hier als ongelezen markeren"
           },
           {
             "@tag": "MESSAGE_ANSWER",

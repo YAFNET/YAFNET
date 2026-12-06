@@ -15036,6 +15036,10 @@
             "#text": "Konuyu Yönet"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Konu okunmadı olarak işaretlendi."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Cevap Olarak İşaretle"
           },
@@ -15050,6 +15054,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Bu Mesajı cevap olarak işaretle"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Konuyu okunmadı olarak işaretle"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Buradan itibaren okunmadı olarak işaretle"
           },
           {
             "@tag": "MESSAGE_ANSWER",

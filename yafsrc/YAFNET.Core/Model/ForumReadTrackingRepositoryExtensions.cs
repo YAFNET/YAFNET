@@ -78,6 +78,22 @@ public static class ForumReadTrackingRepositoryExtensions
         /// <returns>
         /// The <see cref="bool"/>.
         /// </returns>
+        /// <summary>
+        /// Sets the read time of a forum for a user (also an earlier one).
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <param name="forumId">The forum.</param>
+        /// <param name="readTime">The read time.</param>
+        public void SetLastRead(int userId, int forumId, DateTime readTime)
+        {
+            if (repository.UpdateOnly(
+                    () => new ForumReadTracking { LastAccessDate = readTime },
+                    x => x.ForumID == forumId && x.UserID == userId) == 0)
+            {
+                repository.Insert(new ForumReadTracking { UserID = userId, ForumID = forumId, LastAccessDate = readTime });
+            }
+        }
+
         public bool Delete(int userId)
         {
             var success = repository.Delete(x => x.UserID == userId) == 1;
