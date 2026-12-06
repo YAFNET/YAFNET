@@ -2773,7 +2773,7 @@
           },
           {
             "@tag": "MSG_LOGO_INVALID",
-            "#text": "Failas nėra paveikslėlis, kurį forumas gali naudoti. Pasirinkite PNG, JPG, GIF arba WebP paveikslėlį."
+            "#text": "Failas nėra paveikslėlis, kurį forumas gali naudoti. Pasirinkite PNG, JPG, GIF, WebP arba SVG paveikslėlį."
           },
           {
             "@tag": "MSG_LOGO_NO_ICONS",
@@ -2833,7 +2833,7 @@
           },
           {
             "@tag": "UPLOAD_LOGO_FILE_HELP",
-            "#text": "PNG, JPG, GIF arba WebP paveikslėlis, daugiausia {0} MB ir {1} × {1} taškų. Jis išsaugomas aplanke images/Logos ir tampa forumo logotipu."
+            "#text": "PNG, JPG, GIF, WebP arba SVG paveikslėlis, daugiausia {0} MB ir {1} × {1} taškų. Jis išsaugomas aplanke images/Logos ir tampa forumo logotipu."
           }
         ]
       },

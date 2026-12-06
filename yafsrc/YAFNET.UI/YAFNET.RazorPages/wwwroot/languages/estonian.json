@@ -2773,7 +2773,7 @@
           },
           {
             "@tag": "MSG_LOGO_INVALID",
-            "#text": "Fail ei ole pilt, mida foorum saab kasutada. Vali PNG-, JPG-, GIF- või WebP-pilt."
+            "#text": "Fail ei ole pilt, mida foorum saab kasutada. Vali PNG-, JPG-, GIF-, WebP- või SVG-pilt."
           },
           {
             "@tag": "MSG_LOGO_NO_ICONS",
@@ -2833,7 +2833,7 @@
           },
           {
             "@tag": "UPLOAD_LOGO_FILE_HELP",
-            "#text": "PNG-, JPG-, GIF- või WebP-pilt, kuni {0} MB ja {1} × {1} pikslit. See salvestatakse kausta images/Logos ja sellest saab foorumi logo."
+            "#text": "PNG-, JPG-, GIF-, WebP- või SVG-pilt, kuni {0} MB ja {1} × {1} pikslit. See salvestatakse kausta images/Logos ja sellest saab foorumi logo."
           }
         ]
       },

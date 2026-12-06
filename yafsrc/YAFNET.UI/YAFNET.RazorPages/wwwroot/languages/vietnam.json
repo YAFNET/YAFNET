@@ -2773,7 +2773,7 @@
           },
           {
             "@tag": "MSG_LOGO_INVALID",
-            "#text": "Tệp không phải là hình ảnh mà diễn đàn có thể sử dụng. Vui lòng chọn hình PNG, JPG, GIF hoặc WebP."
+            "#text": "Tệp không phải là hình ảnh mà diễn đàn có thể sử dụng. Vui lòng chọn hình PNG, JPG, GIF, WebP hoặc SVG."
           },
           {
             "@tag": "MSG_LOGO_NO_ICONS",
@@ -2833,7 +2833,7 @@
           },
           {
             "@tag": "UPLOAD_LOGO_FILE_HELP",
-            "#text": "Một hình PNG, JPG, GIF hoặc WebP, tối đa {0} MB và {1} × {1} điểm ảnh. Hình được lưu trong thư mục images/Logos và trở thành logo của diễn đàn."
+            "#text": "Một hình PNG, JPG, GIF, WebP hoặc SVG, tối đa {0} MB và {1} × {1} điểm ảnh. Hình được lưu trong thư mục images/Logos và trở thành logo của diễn đàn."
           }
         ]
       },

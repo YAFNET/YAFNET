@@ -2773,7 +2773,7 @@
           },
           {
             "@tag": "MSG_LOGO_INVALID",
-            "#text": "Fișierul nu este o imagine pe care forumul o poate folosi. Alege o imagine PNG, JPG, GIF sau WebP."
+            "#text": "Fișierul nu este o imagine pe care forumul o poate folosi. Alege o imagine PNG, JPG, GIF, WebP sau SVG."
           },
           {
             "@tag": "MSG_LOGO_NO_ICONS",
@@ -2833,7 +2833,7 @@
           },
           {
             "@tag": "UPLOAD_LOGO_FILE_HELP",
-            "#text": "O imagine PNG, JPG, GIF sau WebP, cel mult {0} MB și {1} × {1} pixeli. Este salvată în dosarul images/Logos și devine logo-ul forumului."
+            "#text": "O imagine PNG, JPG, GIF, WebP sau SVG, cel mult {0} MB și {1} × {1} pixeli. Este salvată în dosarul images/Logos și devine logo-ul forumului."
           }
         ]
       },

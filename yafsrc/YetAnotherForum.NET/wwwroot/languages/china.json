@@ -2773,7 +2773,7 @@
           },
           {
             "@tag": "MSG_LOGO_INVALID",
-            "#text": "该文件不是论坛可以使用的图片。请选择 PNG、JPG、GIF 或 WebP 图片。"
+            "#text": "该文件不是论坛可以使用的图片。请选择 PNG、JPG、GIF、WebP 或 SVG 图片。"
           },
           {
             "@tag": "MSG_LOGO_NO_ICONS",
@@ -2833,7 +2833,7 @@
           },
           {
             "@tag": "UPLOAD_LOGO_FILE_HELP",
-            "#text": "PNG、JPG、GIF 或 WebP 图片，最多 {0} MB 和 {1} × {1} 像素。它会保存在 images/Logos 文件夹中，并成为论坛的徽标。"
+            "#text": "PNG、JPG、GIF、WebP 或 SVG 图片，最多 {0} MB 和 {1} × {1} 像素。它会保存在 images/Logos 文件夹中，并成为论坛的徽标。"
           }
         ]
       },

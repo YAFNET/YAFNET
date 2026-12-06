@@ -2773,7 +2773,7 @@
           },
           {
             "@tag": "MSG_LOGO_INVALID",
-            "#text": "El archivo no es una imagen que el foro pueda usar. Elija una imagen PNG, JPG, GIF o WebP."
+            "#text": "El archivo no es una imagen que el foro pueda usar. Elija una imagen PNG, JPG, GIF, WebP o SVG."
           },
           {
             "@tag": "MSG_LOGO_NO_ICONS",
@@ -2833,7 +2833,7 @@
           },
           {
             "@tag": "UPLOAD_LOGO_FILE_HELP",
-            "#text": "Una imagen PNG, JPG, GIF o WebP, como máximo {0} MB y {1} × {1} píxeles. Se guarda en la carpeta images/Logos y pasa a ser el logotipo del foro."
+            "#text": "Una imagen PNG, JPG, GIF, WebP o SVG, como máximo {0} MB y {1} × {1} píxeles. Se guarda en la carpeta images/Logos y pasa a ser el logotipo del foro."
           }
         ]
       },

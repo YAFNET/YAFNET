@@ -2773,7 +2773,7 @@
           },
           {
             "@tag": "MSG_LOGO_INVALID",
-            "#text": "Het bestand is geen afbeelding die het forum kan gebruiken. Kies een PNG-, JPG-, GIF- of WebP-afbeelding."
+            "#text": "Het bestand is geen afbeelding die het forum kan gebruiken. Kies een PNG-, JPG-, GIF-, WebP- of SVG-afbeelding."
           },
           {
             "@tag": "MSG_LOGO_NO_ICONS",
@@ -2833,7 +2833,7 @@
           },
           {
             "@tag": "UPLOAD_LOGO_FILE_HELP",
-            "#text": "Een PNG-, JPG-, GIF- of WebP-afbeelding, maximaal {0} MB en {1} × {1} pixels. Ze wordt opgeslagen in de map images/Logos en wordt het logo van het board."
+            "#text": "Een PNG-, JPG-, GIF-, WebP- of SVG-afbeelding, maximaal {0} MB en {1} × {1} pixels. Ze wordt opgeslagen in de map images/Logos en wordt het logo van het board."
           }
         ]
       },

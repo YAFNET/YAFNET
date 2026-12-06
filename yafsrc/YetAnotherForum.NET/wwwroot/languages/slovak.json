@@ -2773,7 +2773,7 @@
           },
           {
             "@tag": "MSG_LOGO_INVALID",
-            "#text": "Súbor nie je obrázok, ktorý môže fórum použiť. Vyberte obrázok PNG, JPG, GIF alebo WebP."
+            "#text": "Súbor nie je obrázok, ktorý môže fórum použiť. Vyberte obrázok PNG, JPG, GIF, WebP alebo SVG."
           },
           {
             "@tag": "MSG_LOGO_NO_ICONS",
@@ -2833,7 +2833,7 @@
           },
           {
             "@tag": "UPLOAD_LOGO_FILE_HELP",
-            "#text": "Obrázok PNG, JPG, GIF alebo WebP, najviac {0} MB a {1} × {1} pixelov. Uloží sa do priečinka images/Logos a stane sa logom fóra."
+            "#text": "Obrázok PNG, JPG, GIF, WebP alebo SVG, najviac {0} MB a {1} × {1} pixelov. Uloží sa do priečinka images/Logos a stane sa logom fóra."
           }
         ]
       },

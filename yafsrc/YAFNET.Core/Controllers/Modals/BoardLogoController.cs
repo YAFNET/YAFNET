@@ -67,7 +67,7 @@ public partial class BoardLogoController : ForumBaseController
     public const int MaxSide = 5000;
 
     /// <summary>
-    /// The image formats of a logo and their file extensions (no svg, it can carry scripts).
+    /// The image formats of a logo and their file extensions (an svg logo is sanitized, see <see cref="SvgSanitizer"/>).
     /// </summary>
     private static readonly Dictionary<SKEncodedImageFormat, string> LogoFormats = new()
     {
@@ -127,7 +127,31 @@ public partial class BoardLogoController : ForumBaseController
         // the format is read from the file itself, not from its name or content type
         using var codec = SKCodec.Create(new MemoryStream(data));
 
-        if (codec is null || !LogoFormats.TryGetValue(codec.EncodedFormat, out var extension))
+        // an svg logo is saved without scripts and links to other files (the icons can not be created from it)
+        if (codec is null)
+        {
+            if (!SvgSanitizer.TrySanitize(data, out var svg))
+            {
+                return this.Ok(invalid);
+            }
+
+            var svgMessage = await this.SaveLogoAsync(file.FileName, ".svg", svg);
+
+            if (createAppIcons && this.PageBoardContext.PageUser.UserFlags.IsHostAdmin)
+            {
+                this.PageBoardContext.SessionNotify(
+                    $"{svgMessage} {this.GetText("ADMIN_BOARDSETTINGS", "MSG_LOGO_NO_ICONS")}",
+                    MessageTypes.warning);
+            }
+            else
+            {
+                this.PageBoardContext.SessionNotify(svgMessage, MessageTypes.success);
+            }
+
+            return this.Ok(this.Get<ILinkBuilder>().GetLink(ForumPages.Admin_Settings));
+        }
+
+        if (!LogoFormats.TryGetValue(codec.EncodedFormat, out var extension))
         {
             return this.Ok(invalid);
         }
@@ -144,22 +168,7 @@ public partial class BoardLogoController : ForumBaseController
             return this.Ok(invalid);
         }
 
-        var logosFolder = Path.Combine(this.Get<BoardInfo>().WebRootPath, this.Get<BoardFolders>().Logos);
-
-        Directory.CreateDirectory(logosFolder);
-
-        var fileName = GetLogoFileName(logosFolder, file.FileName, extension);
-
-        await System.IO.File.WriteAllBytesAsync(Path.Combine(logosFolder, fileName), data);
-
-        // the logo is saved with the board (like the save of the board settings)
-        var boardSettings = this.Get<BoardSettingsService>().LoadBoardSettings(this.PageBoardContext.PageBoardID, null);
-
-        boardSettings.ForumLogo = fileName;
-
-        this.Get<BoardSettingsService>().SaveRegistry(boardSettings);
-
-        var message = this.GetText("ADMIN_BOARDSETTINGS", "MSG_LOGO_UPLOADED");
+        var message = await this.SaveLogoAsync(file.FileName, extension, data);
         var messageType = MessageTypes.success;
 
         // the icons are the ones of the whole site (all boards)
@@ -180,6 +189,33 @@ public partial class BoardLogoController : ForumBaseController
         this.PageBoardContext.SessionNotify(message, messageType);
 
         return this.Ok(this.Get<ILinkBuilder>().GetLink(ForumPages.Admin_Settings));
+    }
+
+    /// <summary>
+    /// Saves the logo in the logos folder and makes it the logo of the board.
+    /// </summary>
+    /// <param name="uploadName">The name of the uploaded file.</param>
+    /// <param name="extension">The extension of the image format.</param>
+    /// <param name="data">The image.</param>
+    /// <returns>The message "the logo was uploaded".</returns>
+    private async Task<string> SaveLogoAsync(string uploadName, string extension, byte[] data)
+    {
+        var logosFolder = Path.Combine(this.Get<BoardInfo>().WebRootPath, this.Get<BoardFolders>().Logos);
+
+        Directory.CreateDirectory(logosFolder);
+
+        var fileName = GetLogoFileName(logosFolder, uploadName, extension);
+
+        await System.IO.File.WriteAllBytesAsync(Path.Combine(logosFolder, fileName), data);
+
+        // the logo is saved with the board (like the save of the board settings)
+        var boardSettings = this.Get<BoardSettingsService>().LoadBoardSettings(this.PageBoardContext.PageBoardID, null);
+
+        boardSettings.ForumLogo = fileName;
+
+        this.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+
+        return this.GetText("ADMIN_BOARDSETTINGS", "MSG_LOGO_UPLOADED");
     }
 
     /// <summary>

@@ -183,6 +183,61 @@ public partial class ScenarioTests
     }
 
     [Test]
+    public async Task An_Uploaded_Svg_Logo_Is_Saved_Without_Scripts()
+    {
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        const string Logo = "select Value from yaf_Registry where lower(Name) = 'forumlogo' and BoardID = 1";
+
+        var svg = """
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10" onload="alert(1)">
+              <script>alert(2)</script><rect width="10" height="10" fill="#f00"/>
+            </svg>
+            """;
+
+        try
+        {
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings/UploadLogo",
+                form: "form",
+                files: new Dictionary<string, HtmlForms.FormFile>
+                       {
+                           ["file"] = new("vector logo.svg", Encoding.UTF8.GetBytes(svg), "image/svg+xml")
+                       });
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+
+            this.Value(Logo).Should().Be("vector-logo.svg", body);
+
+            var saved = await File.ReadAllTextAsync(
+                Path.Combine(this.Host.App.Environment.WebRootPath, "images", "Logos", "vector-logo.svg"));
+
+            saved.Should().Contain("<rect").And.NotContain("alert").And.NotContain("script");
+
+            // the icons can not be created from an svg logo, the page says so
+            var settings = await admin.GetStringAsync("/Admin/Settings");
+
+            settings.Should().Contain("The current logo is not a PNG, JPG, GIF or WebP image");
+
+            // an svg file opened on its own runs no scripts
+            using var file = await admin.GetAsync("/images/Logos/vector-logo.svg");
+
+            file.StatusCode.Should().Be(HttpStatusCode.OK);
+            file.Headers.GetValues("Content-Security-Policy").Single().Should().Contain("default-src 'none'").And.Contain("sandbox");
+            file.Headers.GetValues("X-Content-Type-Options").Single().Should().Be("nosniff");
+        }
+        finally
+        {
+            await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings",
+                "Save",
+                new Dictionary<string, string> { ["Input.BoardLogo"] = "YAFLogo.svg" });
+        }
+    }
+
+    [Test]
     public async Task Only_Host_Admins_Create_The_App_Icons()
     {
         var userId = await this.RegisterAsync("BoardAdminIcons");

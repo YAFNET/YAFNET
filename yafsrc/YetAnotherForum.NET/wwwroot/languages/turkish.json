@@ -2773,7 +2773,7 @@
           },
           {
             "@tag": "MSG_LOGO_INVALID",
-            "#text": "Dosya, forumun kullanabileceği bir resim değil. Lütfen bir PNG, JPG, GIF veya WebP resmi seçin."
+            "#text": "Dosya, forumun kullanabileceği bir resim değil. Lütfen bir PNG, JPG, GIF, WebP veya SVG resmi seçin."
           },
           {
             "@tag": "MSG_LOGO_NO_ICONS",
@@ -2833,7 +2833,7 @@
           },
           {
             "@tag": "UPLOAD_LOGO_FILE_HELP",
-            "#text": "Bir PNG, JPG, GIF veya WebP resmi, en fazla {0} MB ve {1} × {1} piksel. images/Logos klasörüne kaydedilir ve forumun logosu olur."
+            "#text": "Bir PNG, JPG, GIF, WebP veya SVG resmi, en fazla {0} MB ve {1} × {1} piksel. images/Logos klasörüne kaydedilir ve forumun logosu olur."
           }
         ]
       },

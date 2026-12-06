@@ -2773,7 +2773,7 @@
                 },
                 {
                     "@tag": "MSG_LOGO_INVALID",
-                    "#text": "The file is not an image the forum can use. Please choose a PNG, JPG, GIF or WebP image."
+                    "#text": "The file is not an image the forum can use. Please choose a PNG, JPG, GIF, WebP or SVG image."
                 },
                 {
                     "@tag": "MSG_LOGO_NO_ICONS",
@@ -2833,7 +2833,7 @@
                 },
                 {
                     "@tag": "UPLOAD_LOGO_FILE_HELP",
-                    "#text": "A PNG, JPG, GIF or WebP image, at most {0} MB and {1} × {1} pixels. It is saved in the folder images/Logos and becomes the logo of the board."
+                    "#text": "A PNG, JPG, GIF, WebP or SVG image, at most {0} MB and {1} × {1} pixels. It is saved in the folder images/Logos and becomes the logo of the board."
                 }
             ]
         },

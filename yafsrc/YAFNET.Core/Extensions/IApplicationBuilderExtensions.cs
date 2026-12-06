@@ -85,6 +85,19 @@ public static class IApplicationBuilderExtensions
                     ctx.Context.Response.Headers.CacheControl = ctx.Context.Request.Query.ContainsKey("v")
                         ? "public, max-age=31536000, immutable"
                         : "public, max-age=604800";
+
+                    // an svg file opened on its own is a page of the forum: no scripts and no other files in it
+                    // (uploaded logos are sanitized too)
+                    if (ctx.File.Name.EndsWith(".svg", StringComparison.OrdinalIgnoreCase))
+                    {
+                        // the inline styles are the colors of the image (logos of Illustrator use a style
+                        // element), scripts stay blocked
+#pragma warning disable S7039
+                        ctx.Context.Response.Headers.ContentSecurityPolicy =
+                            "default-src 'none'; style-src 'unsafe-inline'; img-src data:; sandbox";
+#pragma warning restore S7039
+                        ctx.Context.Response.Headers.XContentTypeOptions = "nosniff";
+                    }
                 }
             });
 

@@ -2773,7 +2773,7 @@
           },
           {
             "@tag": "MSG_LOGO_INVALID",
-            "#text": "Tiedosto ei ole kuva, jota foorumi voi käyttää. Valitse PNG-, JPG-, GIF- tai WebP-kuva."
+            "#text": "Tiedosto ei ole kuva, jota foorumi voi käyttää. Valitse PNG-, JPG-, GIF-, WebP- tai SVG-kuva."
           },
           {
             "@tag": "MSG_LOGO_NO_ICONS",
@@ -2833,7 +2833,7 @@
           },
           {
             "@tag": "UPLOAD_LOGO_FILE_HELP",
-            "#text": "PNG-, JPG-, GIF- tai WebP-kuva, enintään {0} Mt ja {1} × {1} pikseliä. Se tallennetaan kansioon images/Logos ja siitä tulee foorumin logo."
+            "#text": "PNG-, JPG-, GIF-, WebP- tai SVG-kuva, enintään {0} Mt ja {1} × {1} pikseliä. Se tallennetaan kansioon images/Logos ja siitä tulee foorumin logo."
           }
         ]
       },
