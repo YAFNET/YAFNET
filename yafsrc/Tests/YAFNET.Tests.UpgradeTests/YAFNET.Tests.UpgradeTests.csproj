@@ -23,7 +23,7 @@
     <Compile Include="..\YAFNET.Tests.HostIntegration\TestInfrastructure\RecordingMailService.cs" Link="Infrastructure\RecordingMailService.cs" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AngleSharp" Version="1.11.0" />
+    <PackageReference Include="AngleSharp" Version="1.11.1" />
     <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
     <PackageReference Include="coverlet.collector" Version="10.1.1">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
