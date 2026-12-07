@@ -57,8 +57,12 @@ public class ActiveLocationTextsTests
         var tags = page!["Resource"]!.AsArray().Select(r => r!["@tag"]!.GetValue<string>().ToUpperInvariant()).ToHashSet();
 
         // the pages with their own texts (the board index, the albums, the profile and the forums), the host pages
-        // are admin tasks
-        var ownTexts = new[] { ForumPages.Index, ForumPages.Albums, ForumPages.Album, ForumPages.UserProfile, ForumPages.Topics };
+        // are admin tasks; the path of a page of a plugin is no forum page, it is shown as the board index
+        var ownTexts = new[]
+        {
+            ForumPages.Index, ForumPages.Albums, ForumPages.Album, ForumPages.UserProfile, ForumPages.Topics,
+            ForumPages.Custom
+        };
 
         var missing = Enum.GetValues<ForumPages>().Except(ownTexts)
             .Where(p => !p.ToString().StartsWith("Host_", StringComparison.Ordinal))

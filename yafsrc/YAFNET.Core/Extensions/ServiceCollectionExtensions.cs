@@ -29,6 +29,7 @@ using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Routing;
 using Microsoft.AspNetCore.ResponseCompression;
@@ -36,6 +37,7 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
 using OEmbed.Core.Extensions;
@@ -45,6 +47,7 @@ using UAParser.Extensions;
 using WebEssentials.AspNetCore.Pwa;
 
 using YAF.Core.Hubs;
+using YAF.Core.Plugins;
 using YAF.Types.Objects;
 
 namespace YAF.Core.Extensions;
@@ -191,7 +194,23 @@ public static class ServiceCollectionExtensionsExtensions
         {
             var boardConfig = configuration.GetSection("BoardConfiguration").Get<BoardConfiguration>();
 
-            services.AddControllers();
+            var mvcBuilder = services.AddControllers();
+
+            // the plugins: their pages and controllers (the compiled Razor views are a part of the assembly)
+            var plugins = ForumPlugins.Load(
+                ForumPlugins.GetFolder(configuration[HostDefaults.ContentRootKey], boardConfig?.PluginsFolder));
+
+            mvcBuilder.ConfigureApplicationPartManager(manager =>
+            {
+                var assemblies = plugins.Select(plugin => plugin.Assembly).Where(
+                    assembly => !manager.ApplicationParts.OfType<AssemblyPart>().Any(part => part.Assembly == assembly));
+
+                var parts = assemblies.SelectMany(
+                    assembly => ApplicationPartFactory.GetApplicationPartFactory(assembly).GetApplicationParts(assembly))
+                    .ToList();
+
+                parts.ForEach(manager.ApplicationParts.Add);
+            });
 
             // the dates of the date fields of the browser are gregorian (the persian culture read them as persian dates)
             services.Configure<MvcOptions>(options => options.ModelBinderProviders.Insert(0, new HtmlDateTimeModelBinderProvider()));

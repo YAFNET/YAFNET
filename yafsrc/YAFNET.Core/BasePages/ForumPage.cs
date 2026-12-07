@@ -211,6 +211,19 @@ public abstract class ForumPage : PageModel,
     }
 
     /// <summary>
+    /// Initializes a new instance of the <see cref="ForumPage"/> class for a page of a plugin
+    /// (<see cref="PageName"/> is <see cref="ForumPages.Custom"/>). The page title is the text TITLE of the
+    /// language page, if the language files have it, otherwise set <see cref="PageTitle"/> in the constructor.
+    /// </summary>
+    /// <param name="transPage">
+    /// The language page of the texts of the page (optional, e.g. a page of the language files the plugin uses).
+    /// </param>
+    protected ForumPage(string transPage = null)
+        : this(transPage.IsSet() ? transPage : "DEFAULT", ForumPages.Custom)
+    {
+    }
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="ForumPage"/> class.
     /// </summary>
     /// <param name="transPage">
@@ -233,7 +246,10 @@ public abstract class ForumPage : PageModel,
 
         this.Size = BoardContext.Current.PageUser.PageSize;
 
-        this.PageTitle = this.Localization.GetText(transPage, "TITLE");
+        // a page of a plugin has no title text in the language files (a missing text is logged on every request)
+        this.PageTitle = page != ForumPages.Custom || this.Localization.GetTextExists(transPage, "TITLE")
+                             ? this.Localization.GetText(transPage, "TITLE")
+                             : string.Empty;
 
         this.unicodeEncoder = new UnicodeEncoder();
 

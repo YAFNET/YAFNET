@@ -263,6 +263,16 @@ public class BoardConfiguration
     public string BackupFolder { get; set; } = "App_Data/Backups";
 
     /// <summary>
+    /// The folder of the plugins: class libraries (dll) with pages, menu links, event handlers... that are loaded
+    /// when the application starts. A relative path is relative to the application folder. One sub folder per
+    /// plugin keeps the dependencies of the plugins apart.
+    ///
+    /// ** Defaults to: 'Plugins'  **
+    /// </summary>
+    /// <value>The plugins folder.</value>
+    public string PluginsFolder { get; set; } = "Plugins";
+
+    /// <summary>
     /// SQL Server only: the same backup folder as SQL Server sees it. SQL Server writes the backup file itself,
     /// on its own disk, so this folder must be shared with the application (e.g. a docker volume mounted into
     /// both containers, or the same folder when both run on the same machine). Without this setting the

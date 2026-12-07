@@ -1,5 +1,6 @@
 ﻿@using YAF.Core.Context
 @using YAF.Core.Extensions
+@using YAF.Core.Plugins
 @using YAF.Web.HtmlHelpers
 @using YAF.Types.Constants
 @using YAF.Types.Extensions
@@ -318,6 +319,8 @@
 						   icon="trophy">
 						</a>
 					}
+
+					@Html.PluginMenu(ForumMenu.User)
 
 					<div class="dropdown-divider"></div>
 

@@ -34,6 +34,7 @@ using System.Reflection;
 using Autofac.Core;
 
 using YAF.Core.BaseModules;
+using YAF.Core.Plugins;
 
 /// <summary>
 /// The base module.
@@ -54,6 +55,7 @@ public abstract class BaseModule : Autofac.Module, IHaveSortOrder
         Assembly[] assemblies =
         [
             .. ModuleScanner.GetModules("YAF*.dll")
+                        .Concat(ForumPlugins.Assemblies)
                         .Concat(
                             AppDomain.CurrentDomain.GetAssemblies().Where(
                                 a => a.FullName.StartsWith("Autofac") || a.FullName.StartsWith("FarsiLibrary")

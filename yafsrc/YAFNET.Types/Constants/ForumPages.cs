@@ -652,5 +652,10 @@ public enum ForumPages
     /// <summary>
     /// The Admin mail queue page (host admin).
     /// </summary>
-    Admin_MailQueue
+    Admin_MailQueue,
+
+    /// <summary>
+    /// A page of a plugin (it has no page name of its own, see the ForumPage constructor without a page).
+    /// </summary>
+    Custom
 }

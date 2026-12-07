@@ -29,6 +29,7 @@ using System.Reflection;
 
 using YAF.Core.Data;
 using YAF.Core.Events;
+using YAF.Core.Plugins;
 using YAF.Core.Services.Cache;
 using YAF.Types.Interfaces.Events;
 
@@ -136,6 +137,10 @@ public class GeneralModule : BaseModule
 
         // forum modules...
         builder.RegisterAssemblyTypes(assemblies).AssignableTo<IBaseForumModule>().As<IBaseForumModule>()
+            .InstancePerLifetimeScope();
+
+        // the links of the plugins in the menus...
+        builder.RegisterAssemblyTypes(assemblies).AssignableTo<IForumMenuItemProvider>().As<IForumMenuItemProvider>()
             .InstancePerLifetimeScope();
     }
 
