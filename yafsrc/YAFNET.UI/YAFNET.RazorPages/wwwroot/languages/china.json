@@ -12894,7 +12894,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>有些主题比其他主题更重要：</p>\r\n<ul>\r\n<li><strong>置顶主题</strong>始终位于所在论坛主题列表的顶部，例如论坛规则或常见问题。</li>\r\n<li><strong>公告</strong>是重要信息，它们同样显示在主题列表的顶部，并带有一个标记。</li>\r\n</ul>\r\n<p>谁可以创建它们由管理员设定（通常是版主和管理员）。他们在撰写或编辑主题时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>进行选择。你可以像回复其他主题一样回复置顶主题和公告，除非该主题已被锁定。</p><p>使用 <strong>[[POSTMESSAGE.PRIORITY_END]]</strong>，主题会在该时间恢复为普通主题。使用 <strong>[[POSTTOPIC.PUBLISH_AT]]</strong>（在新主题的选项中），可以现在撰写主题并在所选时间发布；在此之前它列在 <strong>[[TOOLBAR.MYDRAFTS]]</strong> 中，可以在那里立即发布、编辑或删除。</p>\r\n<h3 class=\"h6 mt-3\">论坛公告</h3>\r\n<p>管理员还可以在论坛的每个页面上显示一条公告，例如计划中的维护通知。你可以点击其右侧的按钮将其关闭。</p>"
+            "#text": "<p>有些主题比其他主题更重要：</p>\r\n<ul>\r\n<li><strong>置顶主题</strong>始终位于所在论坛主题列表的顶部，例如论坛规则或常见问题。</li>\r\n<li><strong>公告</strong>是重要信息，它们同样显示在主题列表的顶部，并带有一个标记。</li>\r\n</ul>\r\n<p>谁可以创建它们由管理员设定（通常是版主和管理员）。他们在撰写或编辑主题时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>进行选择。你可以像回复其他主题一样回复置顶主题和公告，除非该主题已被锁定。</p><p>使用 <strong>[[POSTMESSAGE.PRIORITY_END]]</strong>，主题会在该时间恢复为普通主题，例如在活动结束后。使用 <strong>[[POSTTOPIC.PUBLISH_AT]]</strong>（在新主题的选项中），可以现在撰写主题并在所选时间发布，请参阅<a href=\"[[help:drafts]]\">草稿与计划主题</a>。</p>\r\n<h3 class=\"h6 mt-3\">论坛公告</h3>\r\n<p>管理员还可以在论坛的每个页面上显示一条公告，例如计划中的维护通知。你可以点击其右侧的按钮将其关闭。</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12933,6 +12933,14 @@
             "#text": "忽略和屏蔽用户"
           },
           {
+            "@tag": "BOOKMARKSCONTENT",
+            "#text": "<p>收藏可以保存单个帖子以便稍后查看，例如一个好的回答、一篇指南，或你想稍后回复的帖子。与订阅主题不同，收藏不会给你发送任何通知。</p><h3 class=\"h6 mt-3\">收藏帖子</h3><p>点击帖子右上角帖子编号旁边的书签图标（<strong>[[BOOKMARKS.ADD]]</strong>）。帖子被收藏后，图标会变成实心；再次点击即可取消收藏。页面不会重新加载。</p><h3 class=\"h6 mt-3\">[[BOOKMARKS.TITLE]]</h3><p>用户菜单中的<a href=\"[[page:MyBookmarks]]\"><strong>[[TOOLBAR.MYBOOKMARKS]]</strong></a>列出你收藏的帖子，最新的收藏排在最前面，并显示主题、论坛、作者和正文的开头。点击即可在其主题中打开该帖子。</p><ul><li>为收藏填写<strong>[[BOOKMARKS.NOTE]]</strong>，例如你为什么保存它，然后点击<strong>[[BOOKMARKS.SAVE_NOTE]]</strong>。</li><li><strong>[[BOOKMARKS.REMOVE]]</strong>会删除一个收藏。</li></ul><p class=\"text-body-secondary small\">只有你能看到你的收藏。帖子被删除后，其收藏也会消失，你无法再阅读的帖子不会被列出。</p>"
+          },
+          {
+            "@tag": "BOOKMARKSTITLE",
+            "#text": "收藏"
+          },
+          {
             "@tag": "BUDDIESCONTENT",
             "#text": "<p>好友是两位会员之间的一种联系。要邀请某位会员成为你的好友，请在其个人资料中或帖子的用户菜单中点击<strong>[[BUDDY.ADDBUDDY]]</strong>。对方会收到好友请求，并可以批准或拒绝。</p>\r\n<p>你的好友位于用户菜单的<strong>[[TOOLBAR.BUDDIES]]</strong>中，分为三个选项卡：</p>\r\n<ul>\r\n<li><strong>[[FRIENDS.BUDDYLIST]]</strong>：你的好友。可以给他们发送私信，或将他们从列表中移除。</li>\r\n<li><strong>[[FRIENDS.PENDING_REQUESTS]]</strong>：其他会员发来的请求。<strong>[[FRIENDS.APPROVE]]</strong>会将对方加为你的好友（同时你也成为对方的好友），拒绝则会删除该请求。<strong>[[FRIENDS.APPROVE_ALL]]</strong>会一次性批准所有请求。</li>\r\n<li><strong>[[FRIENDS.YOUR_REQUESTS]]</strong>：你发出但尚未得到回应的请求。</li>\r\n</ul>\r\n<p>好友会显示在你的个人资料中。即使你屏蔽了私信或电子邮件，好友仍然可以联系你，请参阅<a href=\"[[help:blocking]]\">忽略和屏蔽用户</a>。如果你不想接收好友请求，也可以在那里将其屏蔽。</p>"
           },
@@ -12941,16 +12949,40 @@
             "#text": "好友"
           },
           {
+            "@tag": "CALENDARCONTENT",
+            "#text": "<p>主题可以附带一个活动，例如聚会、版本发布或截止日期。帖子上方的活动卡片会按你的时区显示活动的时间和地点。</p><h3 class=\"h6 mt-3\">添加活动</h3><p>发表新主题时，打开编辑器下方的选项并勾选<strong>[[CALENDAR.ADD_EVENT]]</strong>：</p><ul><li><strong>[[CALENDAR.START]]</strong>和<strong>[[CALENDAR.END]]</strong>：如果活动只有开始时间，请将结束时间留空。</li><li><strong>[[CALENDAR.ALL_DAY]]</strong>：持续一整天或多天的活动，不含具体时间。</li><li><strong>[[CALENDAR.LOCATION]]</strong>：地址或链接，例如在线会议的链接。</li></ul><p>主题发起人和版主在编辑主题的第一个帖子时可以更改或删除活动。</p><h3 class=\"h6 mt-3\">参加活动</h3><p>点击活动卡片上的<strong>[[CALENDAR.IM_GOING]]</strong>，告诉其他人你会参加，卡片会列出要参加的会员；<strong>[[CALENDAR.NOT_GOING]]</strong>会将你从列表中移除。<strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong>会将活动下载为一个文件，供你的日历应用使用（Outlook、Google 日历、Apple 日历等）。</p><h3 class=\"h6 mt-3\">[[CALENDAR.TITLE]]</h3><p>页头中的<a href=\"[[page:Calendar]]\"><strong>[[TOOLBAR.CALENDAR]]</strong></a>以月视图显示你可阅读的所有论坛的活动，并在其下方以列表形式显示。使用<strong>[[CALENDAR.PREVIOUS_MONTH]]</strong>和<strong>[[CALENDAR.NEXT_MONTH]]</strong>切换到其他月份，点击某个活动会打开它的主题。谁可以看到日历由管理员决定。</p>"
+          },
+          {
+            "@tag": "CALENDARTITLE",
+            "#text": "活动与日历"
+          },
+          {
+            "@tag": "DATAEXPORTCONTENT",
+            "#text": "<p>你可以下载论坛保存的关于你的所有数据的副本，例如用于保存、查看存储了哪些内容，或迁移到其他服务。</p><ol><li>打开<a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a>（用户菜单，<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</li><li>点击<strong>[[EDIT_SETTINGS.DATA_EXPORT]]</strong>卡片中的<strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong>。</li></ol><p>你会得到一个 ZIP 文件，其中包含：</p><ul><li><code>data.json</code>：你的账户和个人资料、设置、主题和帖子、私信、收藏、草稿、订阅的主题和论坛、好友、忽略的用户、表情回应、投票记录、活动、警告、成就、勋章和通行密钥（仅名称和日期）。</li><li>文件夹 <code>files</code>：你的附件、相册中的图片和你的头像。</li></ul><p>JSON 是一种其他程序可以读取的文本格式；你也可以用文本编辑器打开它。管理员会在事件日志中看到你下载了数据，但看不到其内容。</p><p class=\"text-body-secondary small\">请妥善保管该文件，其中包含你的私信。要删除账户，请参阅<a href=\"[[help:deleteaccount]]\">暂停或删除账户</a>。</p>"
+          },
+          {
+            "@tag": "DATAEXPORTTITLE",
+            "#text": "下载你的数据"
+          },
+          {
             "@tag": "DELETEACCOUNTCONTENT",
-            "#text": "<p>在用户菜单中打开<strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong>（<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。你有两个选项：</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong>：暂时休息：你在 30 天内无法使用你的账户，之后账户会恢复正常。</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong>：你的账户将被关闭，你的帖子会被删除（其他会员的回复会保留）。你将无法再登录，此操作无法撤销。</li>\r\n</ul>\r\n<p>输入你的<strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>进行确认，然后点击<strong>[[COMMON.CONTINUE]]</strong>。你将被退出登录。</p>\r\n<p>如果你希望删除你的全部数据，或对你的数据有疑问，请联系管理员，请参阅<a href=\"[[help:privacy]]\">隐私、Cookie 与规则</a>。</p>"
+            "#text": "<p>在用户菜单中打开<strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong>（<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。你有两个选项：</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong>：暂时休息：你在 30 天内无法使用你的账户，之后账户会恢复正常。</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong>：你的账户将被关闭，你的帖子会被删除（其他会员的回复会保留）。你将无法再登录，此操作无法撤销。</li>\r\n</ul>\r\n<p>输入你的<strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>进行确认，然后点击<strong>[[COMMON.CONTINUE]]</strong>。你将被退出登录。</p>\r\n<p>如果要保留你的帖子、消息和文件的副本，请先下载你的数据，请参阅<a href=\"[[help:dataexport]]\">下载你的数据</a>。如果你希望删除你的全部数据，或对你的数据有疑问，请联系管理员，请参阅<a href=\"[[help:privacy]]\">隐私、Cookie 与规则</a>。</p>"
           },
           {
             "@tag": "DELETEACCOUNTTITLE",
             "#text": "暂停或删除账户"
           },
           {
+            "@tag": "DRAFTSCONTENT",
+            "#text": "<p>在你编写新主题或回复时，论坛每隔几秒钟以及在你离开页面时都会将其保存为草稿（访客除外）。快速回复也同样如此。编辑器下方会显示草稿最后一次保存的时间。</p><p>如果你不小心关闭了浏览器或断开了连接，只需再次打开同一页面（在同一论坛中点击<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>，或回复同一主题）：论坛会恢复你的文本，并告诉你草稿的保存时间。编辑器下方的<strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong>会删除草稿并清空编辑器。发布主题或回复后，其草稿会被删除。</p><p>你在每个论坛中可以有一份新主题草稿，在每个主题中可以有一份回复草稿。</p><h3 class=\"h6 mt-3\">[[DRAFTS.TITLE]]</h3><p>用户菜单中的<a href=\"[[page:MyDrafts]]\"><strong>[[TOOLBAR.MYDRAFTS]]</strong></a>列出你的所有草稿，并显示论坛或主题、标题、正文开头以及保存时间。<strong>[[DRAFTS.CONTINUE]]</strong>会打开草稿所在的页面，<strong>[[DRAFTS.DELETE]]</strong>会将其删除。</p><h3 class=\"h6 mt-3\">[[DRAFTS.SCHEDULED_TOPICS]]</h3><p>管理员、版主以及可以创建置顶主题的会员可以稍后发布新主题：在新主题的选项中，于<strong>[[POSTTOPIC.PUBLISH_AT]]</strong>处选择日期和时间（按你的时区）。主题会被保存，并在该时间以你的名义发布，届时论坛的订阅者会收到通知。活动需要在主题发布后通过编辑第一个帖子来添加。</p><p>在此之前，<strong>[[TOOLBAR.MYDRAFTS]]</strong>会将其列在<strong>[[DRAFTS.SCHEDULED_TOPICS]]</strong>下：</p><ul><li><strong>[[DRAFTS.PUBLISH_NOW]]</strong>会立即发布它。</li><li><strong>[[DRAFTS.EDIT_SCHEDULED]]</strong>会将其作为该论坛的草稿带回新主题页面，修改后请重新选择时间。</li><li><strong>[[DRAFTS.DELETE]]</strong>会将其删除。</li></ul><p class=\"text-body-secondary small\">如果到时你已无法在该论坛发帖，主题将不会发布。</p>"
+          },
+          {
+            "@tag": "DRAFTSTITLE",
+            "#text": "草稿与计划主题"
+          },
+          {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>如果论坛允许，你可以编辑和删除自己的帖子。打开帖子的菜单（帖子右上角的三个点），然后选择<strong>[[BUTTON.BUTTON_EDIT]]</strong>或<strong>[[BUTTON.BUTTON_DELETE]]</strong>。在已锁定的主题中无法进行这些操作，管理员还可以将其限制在发帖后的若干天内。</p>\r\n<h3 class=\"h6 mt-3\">编辑</h3>\r\n<p>编辑页面与发表新帖子的页面类似。如果主题是你发起的，你还可以修改它的标题、描述和标签。请填写<strong>[[POSTMESSAGE.EDITREASON]]</strong>，告诉读者你修改了什么。</p>\r\n<p>如果你在发帖一段时间后编辑帖子，帖子会显示是谁、在什么时间以及为什么编辑了它。以前的版本会被保留，请参阅<a href=\"[[help:history]]\">帖子历史</a>。版主也可以编辑你的帖子，此时帖子会注明它是由版主编辑的。</p><h3 class=\"h6 mt-3\">Wiki 帖子</h3><p>在你的帖子菜单中使用 <strong>[[POSTS.WIKI_MAKE]]</strong>（版主：任何帖子），每个能在论坛中回复的会员都可以编辑该帖子，例如由会员共同更新的链接列表或指南。帖子会显示 <strong>[[POSTS.WIKI]]</strong> 徽章和最后编辑者的名字；所有版本都保存在消息历史中。主题的标题和标签仍由主题发起人和版主管理。</p>\r\n<h3 class=\"h6 mt-3\">删除</h3>\r\n<p>填写<strong>[[DELETEMESSAGE.DELETE_REASON]]</strong>，然后点击<strong>[[DELETEMESSAGE.DELETE]]</strong>。帖子并不会被彻底清除：它在主题中的位置会显示该帖子已被删除。你可以通过同一菜单中的<strong>[[BUTTON.BUTTON_UNDELETE]]</strong>将其恢复，除非它是被版主删除的。</p>\r\n<p>只有版主可以删除整个主题，只有管理员可以永久清除帖子。</p>"
+            "#text": "<p>如果论坛允许，你可以编辑和删除自己的帖子。打开帖子的菜单（帖子右上角的三个点），然后选择<strong>[[BUTTON.BUTTON_EDIT]]</strong>或<strong>[[BUTTON.BUTTON_DELETE]]</strong>。在已锁定的主题中无法进行这些操作，管理员还可以将其限制在发帖后的若干天内。</p>\r\n<h3 class=\"h6 mt-3\">编辑</h3>\r\n<p>编辑页面与发表新帖子的页面类似。如果主题是你发起的，你还可以修改它的标题、描述和标签。请填写<strong>[[POSTMESSAGE.EDITREASON]]</strong>，告诉读者你修改了什么。</p>\r\n<p>如果你在发帖一段时间后编辑帖子，帖子会显示是谁、在什么时间以及为什么编辑了它。以前的版本会被保留，请参阅<a href=\"[[help:history]]\">帖子历史</a>。版主也可以编辑你的帖子，此时帖子会注明它是由版主编辑的。</p><p>带有 <strong>[[POSTS.WIKI]]</strong> 徽章的帖子可以由所有能在论坛中回复的会员编辑，请参阅<a href=\"[[help:wiki]]\">Wiki 帖子</a>。</p>\r\n<h3 class=\"h6 mt-3\">删除</h3>\r\n<p>填写<strong>[[DELETEMESSAGE.DELETE_REASON]]</strong>，然后点击<strong>[[DELETEMESSAGE.DELETE]]</strong>。帖子并不会被彻底清除：它在主题中的位置会显示该帖子已被删除。你可以通过同一菜单中的<strong>[[BUTTON.BUTTON_UNDELETE]]</strong>将其恢复，除非它是被版主删除的。</p>\r\n<p>只有版主可以删除整个主题，只有管理员可以永久清除帖子。</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12966,7 +12998,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>在用户菜单中打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>输入新地址和你的<strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>。论坛会向新地址发送一个链接，点击该链接后地址即被更改。你的电子邮件地址绝不会向其他会员显示。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong>：你不会出现在在线会员列表中（如果论坛允许）。</li>\r\n<li>动态流：你收到的关于提及、引用和表情回应的通知，请参阅<a href=\"[[help:popups]]\">通知</a>。</li>\r\n<li>你的时区、<strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>，以及（如果论坛允许）主题样式和语言，请参阅<a href=\"[[help:appearance]]\">外观与语言</a>。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">双重身份验证</h3>\r\n<p>开启或关闭双重身份验证，请参阅<a href=\"[[help:login]]\">登录与账户安全</a>。</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> 为您提供论坛保存的关于您的所有数据的副本，例如用于保存或迁移到其他服务。ZIP 文件包含 data.json（您的账户、个人资料、主题、帖子、私信和设置）以及您上传的文件。</p>"
+            "#text": "<p>在用户菜单中打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>输入新地址和你的<strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>。论坛会向新地址发送一个链接，点击该链接后地址即被更改。你的电子邮件地址绝不会向其他会员显示。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong>：你不会出现在在线会员列表中（如果论坛允许）。</li>\r\n<li>动态流：你收到的关于提及、引用和表情回应的通知，请参阅<a href=\"[[help:popups]]\">通知</a>。</li>\r\n<li>你的时区、<strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>，以及（如果论坛允许）主题样式和语言，请参阅<a href=\"[[help:appearance]]\">外观与语言</a>。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">双重身份验证与通行密钥</h3>\r\n<p>开启或关闭双重身份验证，请参阅<a href=\"[[help:login]]\">登录与账户安全</a>；添加或删除通行密钥，请参阅<a href=\"[[help:passkeys]]\">通行密钥</a>。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\r\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> 以 ZIP 文件的形式为你提供论坛保存的关于你的所有数据的副本，请参阅<a href=\"[[help:dataexport]]\">下载你的数据</a>。</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12998,7 +13030,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>点击页头中的<strong>[[TOOLBAR.LOGIN]]</strong>，然后输入你的用户名或电子邮件地址以及密码。</p>\r\n<p>如果你勾选<strong>[[LOGIN.AUTO]]</strong>，即使关闭浏览器，你在这台电脑上也会保持登录一个月。请不要在其他人也使用的电脑上使用此选项。不勾选时，关闭浏览器后你就会退出登录。要退出登录，请打开右上角的用户菜单并点击<strong>[[TOOLBAR.LOGOUT]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">双重身份验证</h3>\r\n<p>即使有人知道你的密码，双重身份验证也能保护你的账户：登录时，论坛还会要求输入你手机上身份验证器应用生成的验证码。</p>\r\n<ol>\r\n<li>打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（用户菜单，<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</li>\r\n<li>点击<strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>。</li>\r\n<li>在你的身份验证器应用（例如 Microsoft Authenticator、Google Authenticator）中添加一个新账户：扫描二维码或输入<strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>。</li>\r\n<li>输入应用显示的验证码以确认。</li>\r\n</ol>\r\n<p>从此以后，登录时在输入密码后还会要求输入应用中的验证码（<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>）。你可以在同一页面上通过<strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>将其关闭。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>通行密钥让您无需密码即可登录：使用手机或电脑的指纹、面容或 PIN，或使用安全密钥。在 <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> 中通过 <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> 添加一个（只需输入一次密码），然后在登录页面点击 <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>。通行密钥无法被猜测或钓鱼窃取，因此论坛在其后不再要求双重验证码。丢失设备的通行密钥可在同一页面删除。</p>\n<h3 class=\"h6 mt-3\">保护你的账户安全</h3>\r\n<ul>\r\n<li>请使用一个在其他任何地方都没有用过的密码。你可以通过<strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>修改密码。</li>\r\n<li>论坛绝不会通过电子邮件或私信索要你的密码。</li>\r\n<li>如果你忘记了密码，请参阅<a href=\"[[help:recover]]\">找回丢失的密码</a>。</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">多次输入错误密码后，账户会被锁定几分钟。</p>"
+            "#text": "<p>点击页头中的<strong>[[TOOLBAR.LOGIN]]</strong>，然后输入你的用户名或电子邮件地址以及密码。</p>\r\n<p>如果你勾选<strong>[[LOGIN.AUTO]]</strong>，即使关闭浏览器，你在这台电脑上也会保持登录一个月。请不要在其他人也使用的电脑上使用此选项。不勾选时，关闭浏览器后你就会退出登录。要退出登录，请打开右上角的用户菜单并点击<strong>[[TOOLBAR.LOGOUT]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">双重身份验证</h3>\r\n<p>即使有人知道你的密码，双重身份验证也能保护你的账户：登录时，论坛还会要求输入你手机上身份验证器应用生成的验证码。</p>\r\n<ol>\r\n<li>打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（用户菜单，<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</li>\r\n<li>点击<strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>。</li>\r\n<li>在你的身份验证器应用（例如 Microsoft Authenticator、Google Authenticator）中添加一个新账户：扫描二维码或输入<strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>。</li>\r\n<li>输入应用显示的验证码以确认。</li>\r\n</ol>\r\n<p>从此以后，登录时在输入密码后还会要求输入应用中的验证码（<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>）。你可以在同一页面上通过<strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>将其关闭。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\r\n<p>通行密钥让你无需密码即可登录：使用手机或电脑的指纹、面容或 PIN，或使用安全密钥。在登录页面点击 <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>；如何添加通行密钥，请参阅<a href=\"[[help:passkeys]]\">通行密钥</a>。</p>\r\n<h3 class=\"h6 mt-3\">保护你的账户安全</h3>\r\n<ul>\r\n<li>请使用一个在其他任何地方都没有用过的密码。你可以通过<strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>修改密码。</li>\r\n<li>论坛绝不会通过电子邮件或私信索要你的密码。</li>\r\n<li>如果你忘记了密码，请参阅<a href=\"[[help:recover]]\">找回丢失的密码</a>。</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">多次输入错误密码后，账户会被锁定几分钟。</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13042,7 +13074,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>版主会在页头中看到<strong>[[TOOLBAR.MODERATE]]</strong>。该页面列出你所管理的论坛，以及<strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong>和<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>的数量。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>在需要审核的论坛中（以及对于帖子必须经过检查的会员），新帖子只有在版主批准后才会显示。检查帖子后，点击<strong>[[MODERATE_FORUM.APPROVE]]</strong>或将其删除。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>该列表显示被举报的帖子，以及举报原因和举报人。阅读帖子（如果帖子被编辑过，也请查看其历史），必要时采取措施（编辑或删除帖子、与作者沟通），然后点击<strong>[[MODERATE_FORUM.RESOLVED]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">管理主题</h3>\r\n<ul>\r\n<li>在主题中，<strong>[[POSTS.MANAGE_TOPIC]]</strong>提供<strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>、<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong>和<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>。被移动的主题可以在原论坛中保留一个链接若干天。</li><li><strong>[[MERGETOPIC.TITLE]]</strong> 会将主题的所有帖子移动到另一个主题（按日期排序），<strong>[[SPLITTOPIC.TITLE]]</strong> 会将所选帖子移动到新主题或另一个主题。帖子菜单中的 <strong>[[SPLITTOPIC.FROM_HERE]]</strong> 会选择该帖子及其后的所有帖子。</li><li>帖子菜单中的 <strong>[[WARNUSER.TITLE]]</strong> 会以原因和积分警告其作者；警告会显示在帖子下方，仅版主和作者可见。积分在警告过期前有效，达到论坛的上限时该会员将被暂停。</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong>列出论坛的所有主题：选中多个主题，即可一次性锁定、移动或删除它们。</li>\r\n<li>置顶主题和公告在编辑第一个帖子时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>设置，永久主题（不会被自动清理删除）则通过<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>设置。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">管理帖子</h3>\r\n<ul>\r\n<li>你可以编辑和删除其他会员的帖子。删除帖子时，<strong>[[DELETEMESSAGE.DELETE_ALL]]</strong>会同时删除对该帖子的回复。</li>\r\n<li>帖子菜单中的<strong>[[BUTTON.BUTTON_MOVE]]</strong>可以将帖子移动到另一个主题，或将其拆分为一个新主题（<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>、<strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>）。</li>\r\n<li>在<a href=\"[[help:history]]\">帖子历史</a>中，你可以恢复帖子以前的版本。</li>\r\n<li>你可以在已锁定的主题中回复和编辑，并且你的帖子不会接受垃圾信息检查。</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">根据设置，版主还可以看到帖子的 IP 地址。会员的编辑、暂停和封禁由管理员负责。</p>"
+            "#text": "<p>版主会在页头中看到<strong>[[TOOLBAR.MODERATE]]</strong>。该页面列出你所管理的论坛，以及<strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong>和<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>的数量。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>在需要审核的论坛中（以及对于帖子必须经过检查的会员），新帖子只有在版主批准后才会显示。检查帖子后，点击<strong>[[MODERATE_FORUM.APPROVE]]</strong>或将其删除。要一次处理多个帖子，请选中它们（或<strong>[[MODERATE.SELECT_ALL]]</strong>），然后点击<strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong>或<strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>。</p>\r\n<p>每个帖子旁边会显示其作者的信息：帖子数、成为会员的时间、<strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>徽章（请参阅<a href=\"[[help:newmembers]]\">新会员的限制</a>）、<a href=\"[[help:modtools]]\">版主备注</a>的数量，以及（如果你可以查看 IP 地址）帖子的 IP 地址。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>该列表显示被举报的帖子，以及举报原因和举报人。阅读帖子（如果帖子被编辑过，也请查看其历史），必要时采取措施（编辑或删除帖子、与作者沟通），然后点击<strong>[[MODERATE_FORUM.RESOLVED]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">管理主题</h3>\r\n<ul>\r\n<li>在主题中，<strong>[[POSTS.MANAGE_TOPIC]]</strong>提供<strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>、<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong>和<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>。被移动的主题可以在原论坛中保留一个链接若干天。</li><li><strong>[[MERGETOPIC.TITLE]]</strong> 会将主题的所有帖子移动到另一个主题（也可以是你管理的另一个论坛中的主题），按日期排序；订阅者、标签和回复草稿也会一并转移，被合并的主题可以作为指向另一个主题的链接保留若干天。</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> 会列出主题的帖子：所选帖子会被移动到新主题或另一个主题，第一个帖子保留不动。帖子菜单中的 <strong>[[SPLITTOPIC.FROM_HERE]]</strong> 会选择该帖子及其后的所有帖子。</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong>列出论坛的所有主题：选中多个主题，即可一次性锁定、移动或删除它们。</li>\r\n<li>置顶主题和公告在编辑第一个帖子时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>设置，永久主题（不会被自动清理删除）则通过<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>设置。新主题可以稍后发布，请参阅<a href=\"[[help:drafts]]\">草稿与计划主题</a>。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">管理帖子</h3>\r\n<ul>\r\n<li>你可以编辑和删除其他会员的帖子。删除帖子时，<strong>[[DELETEMESSAGE.DELETE_ALL]]</strong>会同时删除对该帖子的回复。</li>\r\n<li>帖子菜单中的<strong>[[BUTTON.BUTTON_MOVE]]</strong>可以将帖子移动到另一个主题，或将其拆分为一个新主题（<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>、<strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>）。</li>\r\n<li>帖子菜单中的<strong>[[WARNUSER.TITLE]]</strong>会警告其作者，请参阅<a href=\"[[help:warnings]]\">警告</a>。</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong>可让所有能回复的会员编辑该帖子，请参阅<a href=\"[[help:wiki]]\">Wiki 帖子</a>。</li>\r\n<li>在<a href=\"[[help:history]]\">帖子历史</a>中，你可以恢复帖子以前的版本。</li>\r\n<li>你可以在已锁定的主题中回复和编辑，并且你的帖子不会接受垃圾信息检查。</li>\r\n</ul>\r\n<p>常用回复和会员备注的说明，请参阅<a href=\"[[help:modtools]]\">预设回复与版主备注</a>。</p>\r\n<p class=\"text-body-secondary small\">根据设置，版主还可以看到帖子的 IP 地址。会员的编辑、暂停和封禁由管理员负责。</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13054,11 +13086,19 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>管理员</strong>负责运营论坛：他们创建论坛、决定谁可以做什么、设置各项功能并管理会员。</p>\r\n<p><strong>版主</strong>负责一个或多个论坛：他们让讨论不偏离主题并保持友好，检查被举报的帖子，在需要审核的论坛中批准帖子，并在必要时编辑、移动、锁定或删除主题和帖子。论坛的版主显示在其主题列表上方（<strong>[[DEFAULT.MODERATORS]]</strong>）。</p>\r\n<p><strong>[[TOOLBAR.TEAM]]</strong>页面列出所有管理员和版主（如果论坛显示该页面）。如果你对某个帖子有疑问，请<a href=\"[[help:report]]\">举报它</a>。如有其他问题，请通过私信联系版主或管理员。</p>\r\n<p>版主的工作方式在<a href=\"[[help:moderating]]\">版主指南</a>中有说明。</p>"
+            "#text": "<p><strong>管理员</strong>负责运营论坛：他们创建论坛、决定谁可以做什么、设置各项功能并管理会员。</p>\r\n<p><strong>版主</strong>负责一个或多个论坛：他们让讨论不偏离主题并保持友好，检查被举报的帖子，在需要审核的论坛中批准帖子，并在必要时编辑、移动、锁定或删除主题和帖子。他们还可以警告违反规则的会员，请参阅<a href=\"[[help:warnings]]\">警告</a>。论坛的版主显示在其主题列表上方（<strong>[[DEFAULT.MODERATORS]]</strong>）。</p>\r\n<p><strong>[[TOOLBAR.TEAM]]</strong>页面列出所有管理员和版主（如果论坛显示该页面）。如果你对某个帖子有疑问，请<a href=\"[[help:report]]\">举报它</a>。如有其他问题，请通过私信联系版主或管理员。</p>\r\n<p>版主的工作方式在<a href=\"[[help:moderating]]\">版主指南</a>中有说明。</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
             "#text": "版主与管理员"
+          },
+          {
+            "@tag": "MODTOOLSCONTENT",
+            "#text": "<p>有两个工具可以帮助版主处理经常给出的回答，以及需要留意的会员。只有管理员和版主能看到它们。</p><h3 class=\"h6 mt-3\">[[CANNED_REPLIES.TITLE]]</h3><p>预设回复是你反复使用的文本，例如“请先使用搜索功能”或签名规则。在<a href=\"[[page:Moderate_CannedReplies]]\"><strong>[[CANNED_REPLIES.TITLE]]</strong></a>页面管理它们（链接位于<strong>[[TOOLBAR.MODERATE]]</strong>页面上）：通过<strong>[[CANNED_REPLIES.ADD]]</strong>添加标题和文本（可使用 BB 代码），也可以编辑或删除它们。论坛的所有版主共用相同的预设回复。</p><p>在回复页面上，编辑器上方的<strong>[[CANNED_REPLIES.TITLE]]</strong>按钮会列出它们；点击即可将文本插入到光标处，因此你在发布前仍可以修改。</p><h3 class=\"h6 mt-3\">[[PROFILE.NOTES_TITLE]]</h3><p>在会员的个人资料中，<strong>[[PROFILE.NOTES_TITLE]]</strong>卡片用于保存关于该会员的备注，例如“已通过私信就广告问题发出警告”。[[PROFILE.NOTES_INFO]] 每条备注都会显示由谁、在什么时间撰写；备注可以由其作者或管理员删除。</p><p>审核队列会在帖子作者旁边显示备注的数量，让你立即知道有需要阅读的内容。</p>"
+          },
+          {
+            "@tag": "MODTOOLSTITLE",
+            "#text": "预设回复与版主备注"
           },
           {
             "@tag": "MYALBUMSCONTENT",
@@ -13086,7 +13126,7 @@
           },
           {
             "@tag": "MYSETTINGSCONTENT",
-            "#text": "<p>点击右上角你的名字即可打开用户菜单：</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong>：你的账户和动态概览。</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong>：你的账户的所有设置（见下文）。</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong>：你的私信，请参阅<a href=\"[[help:messenger]]\">私信</a>。</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong>：请参阅<a href=\"[[help:buddies]]\">好友</a>。</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong>：请参阅<a href=\"[[help:myalbums]]\">相册</a>。</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong>：请参阅<a href=\"[[help:newposts]]\">查看新帖子</a>。</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>你的名字、<strong>[[TOOLBAR.INBOX]]</strong>和<strong>[[TOOLBAR.BUDDIES]]</strong>旁边的数字分别统计未读消息和待处理的好友请求。</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>该页面显示你的用户名、电子邮件地址、帖子数和注册日期，以及<strong>[[ACCOUNT.ACTIVITY]]</strong>：你的主题和回复、表情回应和好友关系，并可按类别筛选。<strong>[[ACCOUNT.VIEW_PROFILE]]</strong>会以其他会员看到的样子显示你的个人资料。</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>这些设置也列在所有账户页面的左侧：</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a>：关于你的信息。</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a>：电子邮件地址、时区、语言、双重身份验证。</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a>：你上传的文件。</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a>和<a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>。</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a>：电子邮件和推送通知、已订阅的主题和论坛。</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>：输入当前密码，并输入两次新密码。</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">有些项目只有在论坛使用相应功能时才会显示（例如头像、签名或相册）。</p>"
+            "#text": "<p>点击右上角你的名字即可打开用户菜单：</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong>：你的账户和动态概览。</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong>：你的账户的所有设置（见下文）。</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong>：你的私信，请参阅<a href=\"[[help:messenger]]\">私信</a>。</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong>：请参阅<a href=\"[[help:buddies]]\">好友</a>。</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong>：请参阅<a href=\"[[help:myalbums]]\">相册</a>。</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong>：请参阅<a href=\"[[help:newposts]]\">查看新帖子</a>。</li>\r\n<li><strong>[[TOOLBAR.MYDRAFTS]]</strong>：你尚未发布的主题和回复，请参阅<a href=\"[[help:drafts]]\">草稿与计划主题</a>。</li>\r\n<li><strong>[[TOOLBAR.MYBOOKMARKS]]</strong>：你保存以便稍后阅读的帖子，请参阅<a href=\"[[help:bookmarks]]\">收藏</a>。</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>你的名字、<strong>[[TOOLBAR.INBOX]]</strong>和<strong>[[TOOLBAR.BUDDIES]]</strong>旁边的数字分别统计未读消息和待处理的好友请求。</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>该页面显示你的用户名、电子邮件地址、帖子数和注册日期，以及<strong>[[ACCOUNT.ACTIVITY]]</strong>：你的主题和回复、表情回应和好友关系，并可按类别筛选。<strong>[[ACCOUNT.VIEW_PROFILE]]</strong>会以其他会员看到的样子显示你的个人资料。</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>这些设置也列在所有账户页面的左侧：</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a>：关于你的信息。</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a>：电子邮件地址、时区、语言、双重身份验证、通行密钥以及下载你的数据。</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a>：你上传的文件。</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a>和<a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>。</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a>：电子邮件和推送通知、已订阅的主题和论坛。</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>：输入当前密码，并输入两次新密码。</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">有些项目只有在论坛使用相应功能时才会显示（例如头像、签名或相册）。</p>"
           },
           {
             "@tag": "MYSETTINGSTITLE",
@@ -13098,15 +13138,23 @@
           },
           {
             "@tag": "NAVIGATIONCONTENT",
-            "#text": "<p>每个页面顶部的页头包含主菜单：<strong>[[TOOLBAR.SEARCH]]</strong>、<strong>[[TOOLBAR.MEMBERS]]</strong>、<strong>[[TOOLBAR.TEAM]]</strong>和<strong>[[TOOLBAR.HELP]]</strong>（根据论坛的设置，不一定全部显示）。游客会在右侧看到<strong>[[TOOLBAR.LOGIN]]</strong>和<strong>[[TOOLBAR.REGISTER]]</strong>。会员会看到通知铃铛以及带有自己名字和头像的用户菜单，请参阅<a href=\"[[help:mysettings]]\">我的账户</a>。页头下方是当前页面的路径（导航路径），可以带你返回所在的论坛或分类。</p>\r\n<h3 class=\"h6 mt-3\">论坛的主题列表</h3>\r\n<p>点击一个论坛即可查看它的主题。置顶主题和公告会排在最前面。向下滚动时会自动加载更多主题。列表上方的工具栏包含：</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong>：只显示在所选时间内有帖子的主题（例如最近一天或自你上次访问以来）。</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong>：在本论坛的主题中搜索。</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong>：转到另一个论坛。</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong>和<strong>[[TOPICS.MARKREAD]]</strong>（仅限会员）。</li>\r\n</ul>\r\n<p>主题前面的图标表示新帖子、热门（“火热”）主题、已锁定和已移动的主题。列表下方的图例对这些图标作了说明。</p>\r\n<h3 class=\"h6 mt-3\">主题内部</h3>\r\n<p>帖子分页显示，分页导航位于帖子下方。使用<strong>[[POSTS.PREVTOPIC]]</strong>和<strong>[[POSTS.NEXTTOPIC]]</strong>可以前往本论坛中相邻的主题。指向某个帖子的链接会在该帖子的位置打开主题。</p>\r\n<h3 class=\"h6 mt-3\">新帖子与已读状态</h3>\r\n<p>含有你尚未阅读的帖子的论坛和主题会突出显示。会员可以在首页用<strong>[[DEFAULT.MARKALL]]</strong>将所有内容标记为已读，或用<strong>[[TOPICS.MARKREAD]]</strong>标记单个论坛。在哪里可以一次找到所有新帖子，请参阅<a href=\"[[help:newposts]]\">查看新帖子</a>。</p>\r\n<h3 class=\"h6 mt-3\">实时更新</h3>\r\n<p>如果论坛使用实时更新，新的主题和帖子无需刷新页面就会出现。在主题中你会看到提示<strong>[[COMMON.LIVE_NEW_REPLY]]</strong>，点击它即可显示新回复。</p>\r\n<h3 class=\"h6 mt-3\">用户信息</h3>\r\n<p>将鼠标移到用户名上，会显示一张包含该会员信息的小卡片，例如所在地、在线状态和注册日期。点击用户名会打开该会员的个人资料。</p>"
+            "#text": "<p>每个页面顶部的页头包含主菜单：<strong>[[TOOLBAR.SEARCH]]</strong>、<strong>[[TOOLBAR.MEMBERS]]</strong>、<strong>[[TOOLBAR.TEAM]]</strong>、<strong>[[TOOLBAR.CALENDAR]]</strong>（请参阅<a href=\"[[help:calendar]]\">活动与日历</a>）和<strong>[[TOOLBAR.HELP]]</strong>（根据论坛的设置，不一定全部显示）。游客会在右侧看到<strong>[[TOOLBAR.LOGIN]]</strong>和<strong>[[TOOLBAR.REGISTER]]</strong>。会员会看到通知铃铛以及带有自己名字和头像的用户菜单，请参阅<a href=\"[[help:mysettings]]\">我的账户</a>。页头下方是当前页面的路径（导航路径），可以带你返回所在的论坛或分类。</p>\r\n<h3 class=\"h6 mt-3\">论坛的主题列表</h3>\r\n<p>点击一个论坛即可查看它的主题。置顶主题和公告会排在最前面。向下滚动时会自动加载更多主题。列表上方的工具栏包含：</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong>：只显示在所选时间内有帖子的主题（例如最近一天或自你上次访问以来）。</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong>：在本论坛的主题中搜索。</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong>：转到另一个论坛。</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong>和<strong>[[TOPICS.MARKREAD]]</strong>（仅限会员）。</li>\r\n</ul>\r\n<p>主题前面的图标表示新帖子、热门（“火热”）主题、已锁定和已移动的主题。列表下方的图例对这些图标作了说明。</p>\r\n<h3 class=\"h6 mt-3\">主题内部</h3>\r\n<p>帖子分页显示，分页导航位于帖子下方。使用<strong>[[POSTS.PREVTOPIC]]</strong>和<strong>[[POSTS.NEXTTOPIC]]</strong>可以前往本论坛中相邻的主题。指向某个帖子的链接会在该帖子的位置打开主题。</p>\r\n<h3 class=\"h6 mt-3\">新帖子与已读状态</h3>\r\n<p>含有你尚未阅读的帖子的论坛和主题会突出显示。会员可以在首页用<strong>[[DEFAULT.MARKALL]]</strong>将所有内容标记为已读，或用<strong>[[TOPICS.MARKREAD]]</strong>标记单个论坛。在哪里可以一次找到所有新帖子，请参阅<a href=\"[[help:newposts]]\">查看新帖子</a>。</p>\r\n<h3 class=\"h6 mt-3\">实时更新</h3>\r\n<p>如果论坛使用实时更新，新的主题和帖子无需刷新页面就会出现。在主题中你会看到提示<strong>[[COMMON.LIVE_NEW_REPLY]]</strong>，点击它即可显示新回复。</p>\r\n<h3 class=\"h6 mt-3\">用户信息</h3>\r\n<p>将鼠标移到用户名上，会显示一张包含该会员信息的小卡片，例如所在地、在线状态和注册日期。点击用户名会打开该会员的个人资料。</p>"
           },
           {
             "@tag": "NAVIGATIONTITLE",
             "#text": "浏览论坛"
           },
           {
+            "@tag": "NEWMEMBERSCONTENT",
+            "#text": "<p>为了阻止垃圾机器人和发垃圾信息的人，论坛可以限制新会员的操作。在你发表一定数量的帖子之前，或在注册后的一定天数内，你都属于新会员，具体采用哪种方式以及数量多少由管理员决定。管理员和版主永远不算新会员。</p><p>根据论坛的设置，新会员</p><ul><li>在 24 小时内只能发表一定数量的主题和回复，</li><li>不能发布链接或来自其他网站的图片（在帖子、编辑和签名中），</li><li>不能发送私信，</li><li>不能上传附件。</li></ul><p>当你达到某项限制时，论坛会告诉你，例如：<strong>[[NEW_MEMBER.NO_LINKS]]</strong> 请删除链接或稍后再试。这些限制会自动解除，你无需做任何事情。在此之前，版主会在审核队列中你的帖子旁边看到<strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>徽章。</p>"
+          },
+          {
+            "@tag": "NEWMEMBERSTITLE",
+            "#text": "新会员的限制"
+          },
+          {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>会员可以在用户菜单的<strong>[[TOOLBAR.MYTOPICS]]</strong>中找到所有论坛的新帖子。该页面有五个选项卡：</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong>：自你上次访问以来有新帖子的主题。</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - 包含你尚未阅读帖子的主题（最近一个月，可用筛选器选择其他时间）；首页上的 <strong>[[MYTOPICS.UNREADTOPICS]]</strong> 按钮会打开此列表。主题会从第一个未读帖子处打开。</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong>：还没有回复的主题。</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong>：你订阅的主题。</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong>：你发起的主题。</li>\r\n</ul>\r\n<p>通过时间筛选可以选择时间范围，例如最近一小时、最近一周或全部主题。<strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong>会将所有主题标记为已读。</p>\r\n<p>首页上的<strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong>显示所有论坛的最新帖子，游客也可以看到。</p>"
+            "#text": "<p>会员可以在用户菜单的<strong>[[TOOLBAR.MYTOPICS]]</strong>中找到所有论坛的新帖子。该页面有五个选项卡：</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong>：自你上次访问以来有新帖子的主题。</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - 包含你尚未阅读帖子的主题（最近一个月，可用筛选器选择其他时间）；首页上的 <strong>[[MYTOPICS.UNREADTOPICS]]</strong> 按钮会打开此列表。主题会从第一个未读帖子处打开。</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong>：还没有回复的主题。</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong>：你订阅的主题。</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong>：你发起的主题。</li>\r\n</ul>\r\n<p>通过时间筛选可以选择时间范围，例如最近一小时、最近一周或全部主题。<strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong>会将所有主题标记为已读。</p>\r\n<h3 class=\"h6 mt-3\">将主题标记为未读</h3>\r\n<p>就像在邮件程序中一样，你可以将主题重新标记为未读，以便稍后再回来查看：</p>\r\n<ul>\r\n<li>帖子菜单中的<strong>[[POSTS.MARK_UNREAD]]</strong>（右键菜单中也有）：此帖子及其后的帖子变为未读。</li>\r\n<li>主题<strong>[[POSTS.TOOLS]]</strong>中的<strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong>：主题的所有帖子变为未读。</li>\r\n<li>论坛主题列表或<strong>[[TOOLBAR.MYTOPICS]]</strong>中已读主题的信封图标：效果相同，无需离开列表。</li>\r\n</ul>\r\n<p>该主题会再次列在<strong>[[MYTOPICS.UNREADTOPICS]]</strong>中，并从第一个未读帖子处打开。</p>\r\n<p>首页上的<strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong>显示所有论坛的最新帖子，游客也可以看到。</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13115,6 +13163,14 @@
           {
             "@tag": "NORESULTS",
             "#text": "未找到结果。"
+          },
+          {
+            "@tag": "PASSKEYSCONTENT",
+            "#text": "<p>通行密钥让你无需密码即可登录：使用手机或电脑的指纹、面容或 PIN，或使用安全密钥。通行密钥保存在你的设备上（或你的密码管理器中），论坛只存储它的公开部分。通行密钥无法被猜到，而且只在本论坛有效，因此也不会被虚假的登录页面窃取。</p><h3 class=\"h6 mt-3\">添加通行密钥</h3><ol><li>打开<a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a>（用户菜单，<strong>[[TOOLBAR.MYSETTINGS]]</strong>），转到<strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>卡片。</li><li>输入<strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>（例如“我的手机”）和你的当前密码，然后点击<strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>。</li><li>使用你的指纹、面容、设备的 PIN 或安全密钥进行确认。</li></ol><p>你可以为每台设备分别添加一个通行密钥。列表会显示每个通行密钥的添加时间和最后使用时间；丢失或旧设备的通行密钥可以通过<strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>删除。</p><h3 class=\"h6 mt-3\">登录</h3><p>在登录页面点击<strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>，然后选择你的通行密钥。由于通行密钥已经验证了你的指纹、面容或 PIN，论坛不会再要求输入双重身份验证码；只有没有 PIN 的安全密钥仍会要求输入。你的密码仍然可以使用，例如在没有通行密钥的设备上。</p><p class=\"text-body-secondary small\">通行密钥需要较新的浏览器。只有当论坛自己管理账户时才会提供通行密钥（通过其他网站或应用登录时不提供）。</p>"
+          },
+          {
+            "@tag": "PASSKEYSTITLE",
+            "#text": "通行密钥"
           },
           {
             "@tag": "PMCONTENT",
@@ -13142,7 +13198,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>打开主题所属的论坛，然后点击<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>。如果你看不到这个按钮，说明你无权在此论坛发表主题（或者你尚未登录）。</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong>：主题的标题，必须填写。在你输入时，论坛会显示<strong>[[POSTS.SIMILAR_TOPICS]]</strong>，也许你的问题已经有人回答过了。</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong>：可选的简短描述。</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong>：可选的关键词，其他会员可以通过标签找到主题。</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong>：仅限拥有此权限的会员，请参阅<a href=\"[[help:anounce]]\">公告与置顶主题</a>。</li>\r\n<li>编辑器中的帖子正文。</li>\r\n</ul>\r\n<p>在<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>中，你可以添加投票（<strong>[[POLLEDIT.POLLADD]]</strong>，请参阅<a href=\"[[help:polls]]\">投票</a>）并订阅该主题（<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>）。点击<strong>[[POSTMESSAGE.PREVIEW]]</strong>检查你的帖子，点击<strong>[[POSTMESSAGE.NEWTOPIC]]</strong>将其发布。</p>\r\n<h3 class=\"h6 mt-3\">编辑器</h3>\r\n<p>根据论坛的设置，编辑器会在你输入时直接显示格式效果，或者显示 BB 代码（类似 <code>[b]粗体[/b]</code> 这样的简短标签）。工具栏上的按钮用于设置文本格式：选中文本后点击按钮，例如设置粗体、插入链接、引用或列表。所有 BB 代码及其效果都列在<a href=\"[[help:bbcodes]]\">BB 代码</a>中。</p>\r\n<ul>\r\n<li>输入 <code>@</code> 和名字即可提及某位会员，请参阅<a href=\"[[help:mentions]]\">提及与标签</a>。</li>\r\n<li>文件和图片通过附件按钮添加，请参阅<a href=\"[[help:attachments]]\">附件与图片</a>。</li>\r\n<li>在 BB 代码编辑器中，Ctrl+B、Ctrl+I 和 Ctrl+U 可设置所选文本的格式，Ctrl+Enter 可发送帖子。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">活动和日历</h3>\n<p>使用编辑器下方选项中的 <strong>[[CALENDAR.ADD_EVENT]]</strong>，新主题可以有一个日期，例如会议或发布：开始时间、可选的结束时间、<strong>[[CALENDAR.ALL_DAY]]</strong> 和地点（地址或链接）。活动按您的时区显示在帖子上方；会员通过 <strong>[[CALENDAR.IM_GOING]]</strong> 表示参加，<strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> 可将其下载到您的日历应用。页眉中的 <strong>[[TOOLBAR.CALENDAR]]</strong> 按月显示您可阅读的所有论坛的活动。主题发起人和版主在编辑第一个帖子时可以更改或删除活动。</p>\n<h3 class=\"h6 mt-3\">须知</h3>\r\n<ul><li>在你编写主题或回复时，它会被保存为草稿（访客除外）。再次打开该页面时，草稿会被恢复；编辑器下方的 <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> 可将其删除。用户菜单中的 <strong>[[TOOLBAR.MYDRAFTS]]</strong> 列出你的所有草稿。</li>\r\n<li>游客（如果允许发帖）需要在<strong>[[POSTMESSAGE.FROM]]</strong>中输入一个名字，该名字不能是某位会员的名字。</li>\r\n<li>为防止垃圾信息，两次发帖之间需要等待几秒钟，并且帖子有最大长度限制。</li>\r\n<li>在某些论坛中，帖子需要先经过版主审核。你的帖子在获得批准后才会显示。</li>\r\n</ul>"
+            "#text": "<p>打开主题所属的论坛，然后点击<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>。如果你看不到这个按钮，说明你无权在此论坛发表主题（或者你尚未登录）。</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong>：主题的标题，必须填写。在你输入时，论坛会显示<strong>[[POSTS.SIMILAR_TOPICS]]</strong>，也许你的问题已经有人回答过了。</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong>：可选的简短描述。</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong>：可选的关键词，其他会员可以通过标签找到主题。</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong>：仅限拥有此权限的会员，请参阅<a href=\"[[help:anounce]]\">公告与置顶主题</a>。</li>\r\n<li>编辑器中的帖子正文。</li>\r\n</ul>\r\n<p>在<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>中，你可以添加投票（<strong>[[POLLEDIT.POLLADD]]</strong>，请参阅<a href=\"[[help:polls]]\">投票</a>）或活动（<strong>[[CALENDAR.ADD_EVENT]]</strong>，请参阅<a href=\"[[help:calendar]]\">活动与日历</a>），并订阅该主题（<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>）。点击<strong>[[POSTMESSAGE.PREVIEW]]</strong>检查你的帖子，点击<strong>[[POSTMESSAGE.NEWTOPIC]]</strong>将其发布。</p>\r\n<h3 class=\"h6 mt-3\">编辑器</h3>\r\n<p>根据论坛的设置，编辑器会在你输入时直接显示格式效果，或者显示 BB 代码（类似 <code>[b]粗体[/b]</code> 这样的简短标签）。工具栏上的按钮用于设置文本格式：选中文本后点击按钮，例如设置粗体、插入链接、引用或列表。所有 BB 代码及其效果都列在<a href=\"[[help:bbcodes]]\">BB 代码</a>中。</p>\r\n<ul>\r\n<li>输入 <code>@</code> 和名字即可提及某位会员，请参阅<a href=\"[[help:mentions]]\">提及与标签</a>。</li>\r\n<li>文件和图片通过附件按钮添加，请参阅<a href=\"[[help:attachments]]\">附件与图片</a>。</li>\r\n<li>在 BB 代码编辑器中，Ctrl+B、Ctrl+I 和 Ctrl+U 可设置所选文本的格式，Ctrl+Enter 可发送帖子。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">须知</h3>\r\n<ul><li>在你编写主题或回复时，它会被保存为草稿（访客除外）。再次打开该页面时，草稿会被恢复；用户菜单中的 <strong>[[TOOLBAR.MYDRAFTS]]</strong> 列出你的所有草稿，请参阅<a href=\"[[help:drafts]]\">草稿与计划主题</a>。</li>\r\n<li>游客（如果允许发帖）需要在<strong>[[POSTMESSAGE.FROM]]</strong>中输入一个名字，该名字不能是某位会员的名字。</li>\r\n<li>为防止垃圾信息，两次发帖之间需要等待几秒钟，并且帖子有最大长度限制。新会员可能还有更多限制，请参阅<a href=\"[[help:newmembers]]\">新会员的限制</a>。</li>\r\n<li>在某些论坛中，帖子需要先经过版主审核。你的帖子在获得批准后才会显示。</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13150,7 +13206,7 @@
           },
           {
             "@tag": "PRIVACYCONTENT",
-            "#text": "<p>使用本论坛即表示你同意其规则。<a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a>页面包含规则和隐私政策：论坛存储哪些个人数据、用于什么目的，以及你的权利（例如获取有关你的数据的信息或要求删除这些数据）。</p>\r\n<p><a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a>列出了论坛使用的 Cookie、它们的用途以及保存多长时间。你第一次访问论坛时，会有一条提示告知你有关 Cookie 的信息。</p>\r\n<p>你的个人资料只显示你填写的信息，你的电子邮件地址绝不会向其他会员显示。你可以将自己从活跃用户列表中隐藏（如果论坛允许）、屏蔽私信和电子邮件，以及删除你的账户，请参阅<a href=\"[[help:blocking]]\">忽略和屏蔽用户</a>和<a href=\"[[help:deleteaccount]]\">暂停或删除账户</a>。</p>"
+            "#text": "<p>使用本论坛即表示你同意其规则。<a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a>页面包含规则和隐私政策：论坛存储哪些个人数据、用于什么目的，以及你的权利（例如获取有关你的数据的信息或要求删除这些数据）。</p>\r\n<p><a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a>列出了论坛使用的 Cookie、它们的用途以及保存多长时间。你第一次访问论坛时，会有一条提示告知你有关 Cookie 的信息。</p>\r\n<p>你的个人资料只显示你填写的信息，你的电子邮件地址绝不会向其他会员显示。你可以将自己从活跃用户列表中隐藏（如果论坛允许）、屏蔽私信和电子邮件、下载你的数据副本，以及删除你的账户，请参阅<a href=\"[[help:blocking]]\">忽略和屏蔽用户</a>、<a href=\"[[help:dataexport]]\">下载你的数据</a>和<a href=\"[[help:deleteaccount]]\">暂停或删除账户</a>。</p>"
           },
           {
             "@tag": "PRIVACYTITLE",
@@ -13262,7 +13318,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>主题标题下方的工具栏包含该主题的工具：</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong>：通过电子邮件将主题链接发送给他人（仅限会员）。</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong>：复制主题的地址，例如用于在其他网站上添加链接。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong>：有新回复时你会收到通知，请参阅<a href=\"[[help:subscriptions]]\">订阅主题和论坛</a>。</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong>：以适合打印的版式显示主题。</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong>：主题的 Feed 源（如果论坛提供），请参阅<a href=\"[[help:rss]]\">Feed 源</a>。</li>\r\n</ul><p>要将单个帖子保存以便稍后阅读，请点击帖子编号旁的书签图标（<strong>[[BOOKMARKS.ADD]]</strong>）。用户菜单中的 <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> 列出已收藏的帖子；你可以在那里为每个帖子添加备注或将其移除。</p>\r\n<p>版主还会看到<strong>[[POSTS.MANAGE_TOPIC]]</strong>，用于移动、锁定或删除主题，请参阅<a href=\"[[help:moderating]]\">版主指南</a>。</p>"
+            "#text": "<p>主题标题下方的工具栏包含该主题的工具：</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong>：通过电子邮件将主题链接发送给他人（仅限会员）。</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong>：复制主题的地址，例如用于在其他网站上添加链接。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong>：有新回复时你会收到通知，请参阅<a href=\"[[help:subscriptions]]\">订阅主题和论坛</a>。</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong>：主题的所有帖子重新变为未读，请参阅<a href=\"[[help:newposts]]\">查看新帖子</a>。</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong>：以适合打印的版式显示主题。</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong>：主题的 Feed 源（如果论坛提供），请参阅<a href=\"[[help:rss]]\">Feed 源</a>。</li>\r\n</ul><p>要将单个帖子保存以便稍后阅读，请点击帖子编号旁的书签图标，请参阅<a href=\"[[help:bookmarks]]\">收藏</a>。</p>\r\n<p>版主还会看到<strong>[[POSTS.MANAGE_TOPIC]]</strong>，用于移动、锁定、合并、拆分或删除主题，请参阅<a href=\"[[help:moderating]]\">版主指南</a>。</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -13273,8 +13329,24 @@
             "#text": "YetAnotherForum.NET 帮助"
           },
           {
+            "@tag": "WARNINGSCONTENT",
+            "#text": "<p>当帖子违反论坛规则时，版主可以警告其作者。警告包含原因和积分。</p><h3 class=\"h6 mt-3\">当你收到警告时</h3><ul><li>帖子会显示警告及其原因，仅你和版主可见。</li><li>通常你还会收到一条私信，其中包含原因、积分以及你目前有效的警告积分。</li><li>积分在一定天数内有效（私信中会说明天数），之后警告过期；有些警告永不过期。</li></ul><p>当你的有效积分达到论坛的上限时，你的账户会被暂停若干天：在此期间你无法使用论坛，并会收到一封相关的电子邮件。请阅读论坛规则（请参阅<a href=\"[[help:privacy]]\">隐私、Cookie 与规则</a>），如果你对警告有疑问，请通过私信联系版主。</p><h3 class=\"h6 mt-3\">版主须知</h3><p>在帖子菜单中选择<strong>[[WARNUSER.TITLE]]</strong>。填写<strong>[[WARNUSER.REASON]]</strong>、<strong>[[WARNUSER.POINTS]]</strong>和<strong>[[WARNUSER.EXPIRE_DAYS]]</strong>（0：积分永久有效），并选择是否<strong>[[WARNUSER.SEND_MESSAGE]]</strong>。该页面会显示该会员以前的警告、有效积分以及多少积分会导致会员被暂停；可以在那里撤销警告，之后其积分不再计算。</p><p>访客、管理员和你自己不能被警告，其他版主只能由管理员警告。导致暂停的积分、暂停天数以及积分的默认有效天数由管理员设置。</p>"
+          },
+          {
+            "@tag": "WARNINGSTITLE",
+            "#text": "警告"
+          },
+          {
             "@tag": "WELCOME",
             "#text": "在这里，您可以找到有关董事会如何运作的问题的答案。"
+          },
+          {
+            "@tag": "WIKICONTENT",
+            "#text": "<p>Wiki 帖子不仅可以由作者编辑，每个能在论坛中回复的会员都可以编辑。它适用于会员共同保持更新的内容，例如链接列表、指南、常见问题或讨论结果。</p><h3 class=\"h6 mt-3\">创建 Wiki 帖子</h3><p>帖子的作者或版主打开帖子的菜单（帖子右上角的三个点），然后选择<strong>[[POSTS.WIKI_MAKE]]</strong>。帖子会显示<strong>[[POSTS.WIKI]]</strong>徽章。同一菜单中的<strong>[[POSTS.WIKI_REMOVE]]</strong>可将其恢复为普通帖子。</p><h3 class=\"h6 mt-3\">编辑 Wiki 帖子</h3><p>和编辑自己的帖子一样，在帖子菜单中选择<strong>[[BUTTON.BUTTON_EDIT]]</strong>，请参阅<a href=\"[[help:editdelete]]\">编辑和删除帖子</a>。编辑自己帖子的时间限制不适用于 Wiki 帖子，但在已锁定的主题或论坛中无法编辑 Wiki 帖子。帖子会显示最后编辑者的名字，每个版本都保存在<a href=\"[[help:history]]\">帖子历史</a>中，因此版主可以恢复以前的版本。</p><p>主题的标题和标签仍由主题发起人和版主管理，其他会员只能修改帖子的正文。</p>"
+          },
+          {
+            "@tag": "WIKITITLE",
+            "#text": "Wiki 帖子"
           },
           {
             "@tag": "WRITINGTOPICS",
