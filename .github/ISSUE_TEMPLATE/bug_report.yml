@@ -1,0 +1,136 @@
+name: "🐛 Bug Report"
+description: Something in YAF.NET isn't working as expected.
+labels: ["Bug"]
+assignees: ["w8tcha"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug!
+        Questions about installing or using the forum are answered faster in the [Support Forums](https://yetanotherforum.net/forum/).
+        **Please don't report security vulnerabilities here**, see the [security policy](https://github.com/YAFNET/YAFNET/security/policy) instead.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you start
+      options:
+        - label: I searched the [existing issues](https://github.com/YAFNET/YAFNET/issues?q=is%3Aissue) and this bug isn't reported yet.
+          required: true
+        - label: The bug still happens with the [latest release](https://github.com/YAFNET/YAFNET/releases/latest).
+          required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How can we see the bug ourselves?
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Scroll down to '...'
+        4. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message / log
+      description: The error shown on the page, in Admin > Event Log or in the application log. It's formatted as code automatically, no backticks needed.
+      render: text
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: If applicable, drag & drop screenshots here to help explain the problem.
+
+  - type: dropdown
+    id: edition
+    attributes:
+      label: YAF.NET edition
+      options:
+        - YAF.NET 4.x (ASP.NET Core)
+        - YAF.NET 3.x (ASP.NET WebForms)
+        - YAF.NET 3.x DNN module
+        - Older version
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: YAF.NET version
+      description: Shown in the footer of the forum and in Admin > Dashboard.
+      placeholder: e.g. 4.1.1
+    validations:
+      required: true
+
+  - type: dropdown
+    id: database
+    attributes:
+      label: Database
+      options:
+        - Microsoft SQL Server
+        - MySQL / MariaDB
+        - PostgreSQL
+        - SQLite
+        - Other / don't know
+    validations:
+      required: true
+
+  - type: input
+    id: database-version
+    attributes:
+      label: Database version
+      placeholder: e.g. SQL Server 2022, MariaDB 11.4
+
+  - type: dropdown
+    id: hosting
+    attributes:
+      label: Hosting
+      multiple: true
+      options:
+        - IIS
+        - Kestrel (self hosted)
+        - Docker
+        - Azure App Service
+        - Shared hosting
+        - Other
+
+  - type: dropdown
+    id: browsers
+    attributes:
+      label: Affected browsers
+      description: Only if the bug is in the browser (layout, editor, scripts).
+      multiple: true
+      options:
+        - Chrome
+        - Firefox
+        - Safari
+        - Edge
+        - Mobile browser
+        - Other
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Anything else that might help, e.g. the language of the forum, settings you changed, the .NET version or the operating system.

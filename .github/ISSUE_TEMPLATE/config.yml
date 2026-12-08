@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: YAF.NET Support Forums
+  - name: 💬 Support Forums
     url: https://yetanotherforum.net/forum/
-    about: Get help and see the forum in action
+    about: Questions about installing, configuring or using YAF.NET, and the forum in action.
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/YAFNET/YAFNET/security/policy
+    about: Please don't open a public issue for security problems, report them privately instead.

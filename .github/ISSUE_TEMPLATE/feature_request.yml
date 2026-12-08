@@ -1,0 +1,67 @@
+name: "🚀 Feature Request"
+description: Suggest an idea or an improvement for YAF.NET.
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping to make YAF.NET better!
+        Please check the [existing issues](https://github.com/YAFNET/YAFNET/issues?q=is%3Aissue) first, maybe someone suggested it already; a 👍 on that issue helps more than a duplicate.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of the forum is it about?
+      options:
+        - Topics and posts
+        - Editor / BB code
+        - Members and profiles
+        - Private messages
+        - Moderation
+        - Admin / host settings
+        - Search
+        - Notifications and e-mails
+        - Themes and layout
+        - Languages / translations
+        - Installation and upgrade
+        - Integration / API / plugins
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Is your feature request related to a problem?
+      description: A clear and concise description of the problem.
+      placeholder: I'm always frustrated when ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Describe the solution you'd like
+      description: What should happen? How should it look or work?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Other solutions or workarounds, or how other forums solve it.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, mockups or links that help to explain the idea.
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to help implementing this (pull request).
