@@ -21,7 +21,7 @@
 		"typescript": "npm:@typescript/typescript6@^6.0.2",
 		"webp-converter": "^3.0.1",
 		"webpack": "^5.113.0",
-		"webpack-cli": "^7.3.1",
+		"webpack-cli": "^7.3.3",
 		"webpack-merge": "^6.0.1"
 	},
 	"dependencies": {
@@ -38,7 +38,7 @@
 		"@w8tcha/dark-editable": "^2.1.7",
 		"@yafnet/sceditor": "^3.2.24",
 		"bootstrap": "^5.3.9",
-		"chart.js": "^4.6.2",
+		"chart.js": "^4.6.3",
 		"choices.js": "^11.2.4",
 		"codemirror": "^6.0.2",
 		"flag-icons": "^7.6.0",
