@@ -1,0 +1,112 @@
+name: "🌐 Translation"
+description: A wrong, missing or misspelled text in one of the languages, or a new language.
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping with the translations!
+        The texts are in [`yafsrc/YetAnotherForum.NET/wwwroot/languages`](https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YetAnotherForum.NET/wwwroot/languages), one JSON file per language. If you want to fix many texts, a pull request with the changed file is welcome too.
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options:
+        - Arabic
+        - Bulgarian
+        - Chinese (Simplified)
+        - Czech
+        - Danish
+        - Dutch
+        - English
+        - Estonian
+        - Finnish
+        - French
+        - German
+        - Hebrew
+        - Italian
+        - Lithuanian
+        - Norwegian
+        - Persian
+        - Polish
+        - Portuguese
+        - Romanian
+        - Russian
+        - Slovak
+        - Spanish
+        - Swedish
+        - Turkish
+        - Vietnamese
+        - New language (not in the list)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Wrong or misleading translation
+        - Text is not translated (shown in English)
+        - Typo or grammar
+        - Text is cut off or doesn't fit the layout
+        - Request for a new language
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: Where is the text shown?
+      description: The page or dialog, e.g. "Edit Settings > Passkeys" or "e-mail of a new private message".
+      placeholder: e.g. Admin > Board Settings
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+      description: The text as it is shown now. If you know it, also the page and the tag of the resource (e.g. `ACCOUNT` > `ACTIVITY`).
+    validations:
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested text
+      description: How it should read instead. Keep placeholders like `{0}` and BB code or HTML tags as they are.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: edition
+    attributes:
+      label: YAF.NET edition
+      options:
+        - YAF.NET 4.x (ASP.NET Core)
+        - YAF.NET 3.x (ASP.NET WebForms)
+        - YAF.NET 3.x DNN module
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: YAF.NET version
+      placeholder: e.g. 4.1.1
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots or anything else that helps, e.g. why the current wording is wrong.
+
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'm a native speaker and could help reviewing more texts of this language.
