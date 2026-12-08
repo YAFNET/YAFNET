@@ -6963,7 +6963,7 @@
           },
           {
             "@tag": "WARNING_EXPIRE_DAYS_HELP",
-            "#text": "Điều hành viên có thể thay đổi cho từng cảnh cáo. 0: điểm luôn được tính."
+            "#text": "Người điều hành có thể thay đổi cho từng cảnh cáo. 0: điểm luôn được tính."
           },
           {
             "@tag": "WARNING_SUSPEND_DAYS",
@@ -9640,7 +9640,7 @@
           },
           {
             "@tag": "INFO",
-            "#text": "Các câu trả lời mà điều hành viên thường dùng. Trên trang trả lời, nút \"Trả lời mẫu\" chèn chúng vào tin nhắn."
+            "#text": "Các câu trả lời mà người điều hành thường dùng. Trên trang trả lời, nút \"Trả lời mẫu\" chèn chúng vào tin nhắn."
           },
           {
             "@tag": "NAME",
@@ -13146,7 +13146,7 @@
           },
           {
             "@tag": "NEWMEMBERSCONTENT",
-            "#text": "<p>Để ngăn bot spam và người gửi thư rác, diễn đàn có thể giới hạn những gì thành viên mới được làm. Bạn là thành viên mới cho đến khi bạn đã viết một số bài viết nhất định hoặc trong một số ngày sau khi đăng ký; quản trị viên quyết định điều kiện nào và bao nhiêu. Quản trị viên và người điều hành không bao giờ là thành viên mới.</p><p>Tùy theo cài đặt của diễn đàn, thành viên mới</p><ul><li>chỉ có thể viết một số chủ đề và câu trả lời nhất định trong 24 giờ,</li><li>không thể đăng liên kết hoặc hình ảnh từ trang khác (trong bài viết, khi sửa bài và trong chữ ký),</li><li>không thể gửi tin nhắn riêng,</li><li>không thể tải lên tệp đính kèm.</li></ul><p>Khi bạn chạm đến một giới hạn, diễn đàn sẽ cho bạn biết, ví dụ <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Hãy bỏ các liên kết hoặc thử lại sau. Các giới hạn tự động hết hiệu lực, bạn không cần làm gì cả. Cho đến lúc đó, người điều hành thấy huy hiệu <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> bên cạnh bài viết của bạn trong hàng đợi kiểm duyệt.</p>"
+            "#text": "<p>Để ngăn bot spam và người gửi thư rác, diễn đàn có thể giới hạn những gì thành viên mới được làm. Bạn là thành viên mới cho đến khi bạn đã viết một số bài viết nhất định hoặc trong một số ngày sau khi đăng ký; quản trị viên quyết định điều kiện nào và bao nhiêu. Quản trị viên và người điều hành không bao giờ là thành viên mới.</p><p>Tùy theo cài đặt của diễn đàn, thành viên mới</p><ul><li>chỉ có thể viết một số chủ đề và câu trả lời nhất định trong 24 giờ,</li><li>không thể đăng liên kết hoặc hình ảnh từ trang khác (trong bài viết, khi sửa bài và trong chữ ký),</li><li>không thể gửi tin nhắn riêng,</li><li>không thể tải lên tệp đính kèm.</li></ul><p>Khi bạn chạm đến một giới hạn, diễn đàn sẽ cho bạn biết, ví dụ <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Các giới hạn tự động hết hiệu lực, bạn không cần làm gì cả. Cho đến lúc đó, người điều hành thấy huy hiệu <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> bên cạnh bài viết của bạn trong hàng đợi kiểm duyệt.</p>"
           },
           {
             "@tag": "NEWMEMBERSTITLE",
@@ -13166,7 +13166,7 @@
           },
           {
             "@tag": "PASSKEYSCONTENT",
-            "#text": "<p>Khóa truy cập cho phép bạn đăng nhập không cần mật khẩu: bằng vân tay, khuôn mặt hoặc mã PIN của điện thoại hay máy tính, hoặc bằng khóa bảo mật. Khóa truy cập được lưu trên thiết bị của bạn (hoặc trong trình quản lý mật khẩu), diễn đàn chỉ lưu phần công khai của nó. Khóa truy cập không thể bị đoán và chỉ hoạt động trên diễn đàn này, vì vậy nó cũng không thể bị lấy cắp bởi một trang đăng nhập giả mạo.</p><h3 class=\"h6 mt-3\">Thêm khóa truy cập</h3><ol><li>Mở <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (menu người dùng, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) và đến thẻ <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Nhập <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, ví dụ Điện thoại của tôi, và mật khẩu hiện tại của bạn, rồi nhấp vào <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Xác nhận bằng vân tay, khuôn mặt, mã PIN của thiết bị hoặc khóa bảo mật của bạn.</li></ol><p>Bạn có thể thêm một khóa truy cập cho mỗi thiết bị của mình. Danh sách cho biết mỗi khóa truy cập được thêm khi nào và được dùng lần cuối khi nào; hãy xóa khóa truy cập của thiết bị bị mất hoặc thiết bị cũ bằng <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Đăng nhập</h3><p>Nhấp vào <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> trên trang đăng nhập và chọn khóa truy cập của bạn. Vì khóa truy cập đã kiểm tra vân tay, khuôn mặt hoặc mã PIN của bạn, diễn đàn không hỏi mã xác thực hai yếu tố; chỉ khóa bảo mật không có mã PIN mới vẫn bị hỏi mã này. Mật khẩu của bạn vẫn tiếp tục hoạt động, ví dụ trên một thiết bị không có khóa truy cập của bạn.</p><p class=\"text-body-secondary small\">Khóa truy cập cần một trình duyệt mới. Chúng chỉ được cung cấp khi diễn đàn tự quản lý tài khoản (không phải khi bạn đăng nhập qua một trang web hoặc ứng dụng khác).</p>"
+            "#text": "<p>Khóa truy cập cho phép bạn đăng nhập không cần mật khẩu: bằng vân tay, khuôn mặt hoặc mã PIN của điện thoại hay máy tính, hoặc bằng khóa bảo mật. Khóa truy cập được lưu trên thiết bị của bạn (hoặc trong trình quản lý mật khẩu), diễn đàn chỉ lưu phần công khai của nó. Khóa truy cập không thể bị đoán và chỉ hoạt động trên diễn đàn này, vì vậy nó cũng không thể bị lấy cắp bởi một trang đăng nhập giả mạo.</p><h3 class=\"h6 mt-3\">Thêm khóa truy cập</h3><ol><li>Mở <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (menu người dùng, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) và đến thẻ <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Nhập tên cho khóa truy cập vào <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, ví dụ Điện thoại của tôi, và mật khẩu hiện tại của bạn, rồi nhấp vào <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Xác nhận bằng vân tay, khuôn mặt, mã PIN của thiết bị hoặc khóa bảo mật của bạn.</li></ol><p>Bạn có thể thêm một khóa truy cập cho mỗi thiết bị của mình. Danh sách cho biết mỗi khóa truy cập được thêm khi nào và được dùng lần cuối khi nào; hãy xóa khóa truy cập của thiết bị bị mất hoặc thiết bị cũ bằng <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Đăng nhập</h3><p>Nhấp vào <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> trên trang đăng nhập và chọn khóa truy cập của bạn. Vì khóa truy cập đã kiểm tra vân tay, khuôn mặt hoặc mã PIN của bạn, diễn đàn không hỏi mã xác thực hai yếu tố; chỉ khóa bảo mật không có mã PIN mới vẫn bị hỏi mã này. Mật khẩu của bạn vẫn tiếp tục hoạt động, ví dụ trên một thiết bị không có khóa truy cập của bạn.</p><p class=\"text-body-secondary small\">Khóa truy cập cần một trình duyệt mới. Chúng chỉ được cung cấp khi diễn đàn tự quản lý tài khoản (không phải khi bạn đăng nhập qua một trang web hoặc ứng dụng khác).</p>"
           },
           {
             "@tag": "PASSKEYSTITLE",
@@ -13330,7 +13330,7 @@
           },
           {
             "@tag": "WARNINGSCONTENT",
-            "#text": "<p>Khi một bài viết vi phạm nội quy của diễn đàn, người điều hành có thể cảnh cáo tác giả của nó. Một cảnh cáo có lý do và điểm.</p><h3 class=\"h6 mt-3\">Khi bạn nhận được cảnh cáo</h3><ul><li>Bài viết hiển thị cảnh cáo kèm lý do, chỉ cho bạn và người điều hành thấy.</li><li>Thông thường bạn cũng nhận được một tin nhắn riêng với lý do, số điểm và tổng số điểm cảnh cáo đang có hiệu lực của bạn.</li><li>Điểm được tính trong một số ngày (tin nhắn cho biết bao nhiêu ngày), sau đó cảnh cáo hết hạn; một số cảnh cáo không bao giờ hết hạn.</li></ul><p>Khi số điểm đang có hiệu lực của bạn đạt đến giới hạn của diễn đàn, tài khoản của bạn sẽ bị đình chỉ trong vài ngày: bạn không thể sử dụng diễn đàn cho đến lúc đó, và bạn sẽ nhận được email về việc này. Hãy đọc nội quy của diễn đàn (xem <a href=\"[[help:privacy]]\">Quyền riêng tư, cookie và nội quy</a>) và liên hệ với người điều hành qua tin nhắn riêng nếu bạn có thắc mắc về một cảnh cáo.</p><h3 class=\"h6 mt-3\">Dành cho người điều hành</h3><p>Chọn <strong>[[WARNUSER.TITLE]]</strong> trong menu của bài viết. Nhập <strong>[[WARNUSER.REASON]]</strong>, <strong>[[WARNUSER.POINTS]]</strong> và <strong>[[WARNUSER.EXPIRE_DAYS]]</strong> (0: điểm luôn được tính), và chọn có <strong>[[WARNUSER.SEND_MESSAGE]]</strong> hay không. Trang này hiển thị các cảnh cáo trước đây của thành viên cùng số điểm đang có hiệu lực và số điểm sẽ khiến thành viên bị đình chỉ; tại đó có thể gỡ một cảnh cáo, khi đó điểm của nó không còn được tính.</p><p>Không thể cảnh cáo khách, quản trị viên và chính bạn; người điều hành khác chỉ có thể bị quản trị viên cảnh cáo. Số điểm khiến thành viên bị đình chỉ, số ngày đình chỉ và số ngày mặc định của điểm do quản trị viên thiết lập.</p>"
+            "#text": "<p>Khi một bài viết vi phạm nội quy của diễn đàn, người điều hành có thể cảnh cáo tác giả của nó. Một cảnh cáo có lý do và điểm.</p><h3 class=\"h6 mt-3\">Khi bạn nhận được cảnh cáo</h3><ul><li>Bài viết hiển thị cảnh cáo kèm lý do, chỉ cho bạn và người điều hành thấy.</li><li>Thông thường bạn cũng nhận được một tin nhắn riêng với lý do, số điểm và tổng số điểm cảnh cáo đang có hiệu lực của bạn.</li><li>Điểm được tính trong một số ngày (tin nhắn cho biết bao nhiêu ngày), sau đó cảnh cáo hết hạn; một số cảnh cáo không bao giờ hết hạn.</li></ul><p>Khi số điểm đang có hiệu lực của bạn đạt đến giới hạn của diễn đàn, tài khoản của bạn sẽ bị đình chỉ trong vài ngày: bạn không thể sử dụng diễn đàn cho đến lúc đó, và bạn sẽ nhận được email về việc này. Hãy đọc nội quy của diễn đàn (xem <a href=\"[[help:privacy]]\">Quyền riêng tư, cookie và nội quy</a>) và liên hệ với người điều hành qua tin nhắn riêng nếu bạn có thắc mắc về một cảnh cáo.</p><h3 class=\"h6 mt-3\">Dành cho người điều hành</h3><p>Chọn <strong>[[WARNUSER.TITLE]]</strong> trong menu của bài viết và điền vào biểu mẫu:</p><ul><li><strong>[[WARNUSER.REASON]]</strong> - vì sao thành viên bị cảnh cáo; thành viên sẽ thấy lý do này.</li><li><strong>[[WARNUSER.POINTS]]</strong> - mức độ nghiêm trọng của cảnh cáo.</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong> - khi nào cảnh cáo hết hạn; 0: điểm luôn được tính.</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong> - thành viên nhận lý do và số điểm qua tin nhắn riêng từ bạn.</li></ul><p>Trang này cũng hiển thị các cảnh cáo trước đây của thành viên cùng số điểm đang có hiệu lực và số điểm sẽ khiến thành viên bị đình chỉ; tại đó có thể gỡ một cảnh cáo, khi đó điểm của nó không còn được tính.</p><p>Không thể cảnh cáo khách, quản trị viên và chính bạn; người điều hành khác chỉ có thể bị quản trị viên cảnh cáo. Số điểm khiến thành viên bị đình chỉ, số ngày đình chỉ và số ngày mặc định của điểm do quản trị viên thiết lập.</p>"
           },
           {
             "@tag": "WARNINGSTITLE",
@@ -15612,11 +15612,11 @@
           },
           {
             "@tag": "NOTES_INFO",
-            "#text": "Chỉ điều hành viên và quản trị viên thấy các ghi chú này, thành viên không thấy."
+            "#text": "Chỉ người điều hành và quản trị viên thấy các ghi chú này, thành viên không thấy."
           },
           {
             "@tag": "NOTES_TITLE",
-            "#text": "Ghi chú của điều hành viên"
+            "#text": "Ghi chú của người điều hành"
           },
           {
             "@tag": "NOTE_ADD",
@@ -15636,7 +15636,7 @@
           },
           {
             "@tag": "NOTE_PLACEHOLDER",
-            "#text": "Ghi chú về thành viên này cho các điều hành viên khác"
+            "#text": "Ghi chú về thành viên này cho những người điều hành khác"
           },
           {
             "@tag": "NOTE_UNKNOWN_AUTHOR",

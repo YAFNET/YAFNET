@@ -3226,7 +3226,7 @@
           },
           {
             "@tag": "VIEW_PERMISSION_HELP",
-            "#text": "Kdo vidí hodnotu v profilu a v informacích o uživateli u příspěvků. Člen a administrátoři ji vidí vždy."
+            "#text": "Kdo vidí hodnotu v profilu a v informacích o uživateli u příspěvků. Sám uživatel a administrátoři ji vidí vždy."
           }
         ]
       },
@@ -5747,7 +5747,7 @@
           },
           {
             "@tag": "HEADER_NEW_MEMBERS",
-            "#text": "Noví členové"
+            "#text": "Noví uživatelé"
           },
           {
             "@tag": "HEADER_PASSWORD",
@@ -6123,7 +6123,7 @@
           },
           {
             "@tag": "NEW_MEMBERS_INFO",
-            "#text": "Omezení pro nové členy proti spamovým botům a spamerům. Administrátoři a moderátoři nikdy nejsou noví. S 0 pro příspěvky i dny není nikdo nový a omezení jsou vypnutá."
+            "#text": "Omezení pro nové uživatele proti spamovým botům a spamerům. Administrátoři a moderátoři nikdy nejsou noví. S 0 pro příspěvky i dny není nikdo nový a omezení jsou vypnutá."
           },
           {
             "@tag": "NEW_MEMBER_DAYS",
@@ -6131,7 +6131,7 @@
           },
           {
             "@tag": "NEW_MEMBER_DAYS_HELP",
-            "#text": "Člen je nový tolik dní po registraci (0: dny se nepočítají)."
+            "#text": "Uživatel je nový tolik dní po registraci (0: dny se nepočítají)."
           },
           {
             "@tag": "NEW_MEMBER_NO_LINKS",
@@ -6139,7 +6139,7 @@
           },
           {
             "@tag": "NEW_MEMBER_NO_LINKS_HELP",
-            "#text": "Noví členové nemohou vkládat odkazy ani obrázky z jiných webů (v příspěvcích a podpisu)."
+            "#text": "Noví uživatelé nemohou vkládat odkazy ani obrázky z jiných webů (v příspěvcích a podpisu)."
           },
           {
             "@tag": "NEW_MEMBER_NO_PM",
@@ -6147,7 +6147,7 @@
           },
           {
             "@tag": "NEW_MEMBER_NO_PM_HELP",
-            "#text": "Noví členové nemohou posílat soukromé zprávy."
+            "#text": "Noví uživatelé nemohou posílat soukromé zprávy."
           },
           {
             "@tag": "NEW_MEMBER_NO_UPLOADS",
@@ -6155,7 +6155,7 @@
           },
           {
             "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
-            "#text": "Noví členové nemohou nahrávat přílohy."
+            "#text": "Noví uživatelé nemohou nahrávat přílohy."
           },
           {
             "@tag": "NEW_MEMBER_POSTS",
@@ -6163,7 +6163,7 @@
           },
           {
             "@tag": "NEW_MEMBER_POSTS_HELP",
-            "#text": "Člen je nový, dokud má méně příspěvků než tento počet (0: příspěvky se nepočítají)."
+            "#text": "Uživatel je nový, dokud má méně příspěvků než tento počet (0: příspěvky se nepočítají)."
           },
           {
             "@tag": "NEW_MEMBER_POSTS_PER_DAY",
@@ -6171,7 +6171,7 @@
           },
           {
             "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
-            "#text": "Nejvyšší počet témat a odpovědí, které nový člen může napsat za 24 hodin (0: bez omezení)."
+            "#text": "Nejvyšší počet témat a odpovědí, které nový uživatel může napsat za 24 hodin (0: bez omezení)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -9466,7 +9466,7 @@
           },
           {
             "@tag": "ADD_EVENT_HELP",
-            "#text": "Datum tématu (schůzka, vydání, ...): zobrazí se nad příspěvky a v kalendáři, členové mohou oznámit, že přijdou."
+            "#text": "Datum tématu (schůzka, vydání, ...): zobrazí se nad příspěvky a v kalendáři, uživatelé mohou oznámit, že přijdou."
           },
           {
             "@tag": "ADD_TO_CALENDAR",
@@ -9482,11 +9482,11 @@
           },
           {
             "@tag": "ATTENDING_ADDED",
-            "#text": "Jste na seznamu členů, kteří přijdou."
+            "#text": "Jste na seznamu uživatelů, kteří přijdou."
           },
           {
             "@tag": "ATTENDING_REMOVED",
-            "#text": "Už nejste na seznamu členů, kteří přijdou."
+            "#text": "Už nejste na seznamu uživatelů, kteří přijdou."
           },
           {
             "@tag": "END",
@@ -12998,7 +12998,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Otevřete <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> v uživatelské nabídce (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Zadejte novou adresu a <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Fórum pošle odkaz na novou adresu, adresa se změní, když na něj kliknete. Vaše e-mailová adresa se ostatním uživatelům nikdy nezobrazuje.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nezobrazujete se v seznamu uživatelů online (pokud to fórum povoluje).</li>\r\n<li>Stream aktivit – vaše upozornění na zmínky, citace a reakce, viz <a href=\"[[help:popups]]\">Upozornění</a>.</li>\r\n<li>Vaše časové pásmo, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> a (pokud to fórum povoluje) motiv a jazyk, viz <a href=\"[[help:appearance]]\">Vzhled a jazyk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dvoufázové ověření a přístupové klíče</h3>\r\n<p>Zapněte nebo vypněte dvoufázové ověření, viz <a href=\"[[help:login]]\">Přihlášení a zabezpečení účtu</a>, a přidejte nebo odeberte přístupové klíče, viz <a href=\"[[help:passkeys]]\">Přístupové klíče</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\r\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> vám dá kopii všech dat, která o vás fórum uchovává, jako soubor ZIP, viz <a href=\"[[help:dataexport]]\">Stažení vašich dat</a>.</p>"
+            "#text": "<p>Otevřete <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> v uživatelské nabídce (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Zadejte novou adresu a <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Fórum pošle odkaz na novou adresu, adresa se změní, když na něj kliknete. Vaše e-mailová adresa se ostatním uživatelům nikdy nezobrazuje.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nezobrazujete se v seznamu uživatelů online (pokud to fórum povoluje).</li>\r\n<li>Stream aktivit – vaše upozornění na zmínky, citace a reakce, viz <a href=\"[[help:popups]]\">Upozornění</a>.</li>\r\n<li>Vaše časové pásmo, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> a (pokud to fórum povoluje) motiv a jazyk, viz <a href=\"[[help:appearance]]\">Vzhled a jazyk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dvoufaktorové ověření a přístupové klíče</h3>\r\n<p>Zapněte nebo vypněte dvoufaktorové ověření, viz <a href=\"[[help:login]]\">Přihlášení a zabezpečení účtu</a>, a přidejte nebo odeberte přístupové klíče, viz <a href=\"[[help:passkeys]]\">Přístupové klíče</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\r\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> vám dá kopii všech dat, která o vás fórum uchovává, jako soubor ZIP, viz <a href=\"[[help:dataexport]]\">Stažení vašich dat</a>.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -13030,7 +13030,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klikněte v záhlaví na <strong>[[TOOLBAR.LOGIN]]</strong> a zadejte své uživatelské jméno nebo e-mailovou adresu a heslo.</p>\r\n<p>Pokud zaškrtnete <strong>[[LOGIN.AUTO]]</strong>, zůstanete na tomto počítači přihlášeni po dobu jednoho měsíce, i když prohlížeč zavřete. Nepoužívejte to na počítači, který používají i jiní lidé. Bez této volby budete po zavření prohlížeče odhlášeni. Pro odhlášení otevřete uživatelskou nabídku vpravo nahoře a klikněte na <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Dvoufázové ověření</h3>\r\n<p>Dvoufázové ověření chrání váš účet, i když někdo zná vaše heslo: při přihlášení fórum navíc požaduje kód z ověřovací aplikace ve vašem telefonu.</p>\r\n<ol>\r\n<li>Otevřete <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (uživatelská nabídka, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klikněte na <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Přidejte nový účet do své ověřovací aplikace (např. Microsoft Authenticator, Google Authenticator) naskenováním QR kódu nebo zadáním údaje <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Pro potvrzení zadejte kód, který aplikace zobrazí.</li>\r\n</ol>\r\n<p>Od této chvíle přihlášení po zadání hesla požaduje kód z aplikace (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Vypnout ho můžete na stejné stránce pomocí <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\r\n<p>Přístupový klíč vás přihlásí bez hesla: otiskem prstu, obličejem nebo PINem vašeho telefonu či počítače, nebo bezpečnostním klíčem. Na přihlašovací stránce klikněte na <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>; jak přístupový klíč přidat, vysvětluje <a href=\"[[help:passkeys]]\">Přístupové klíče</a>.</p>\r\n<h3 class=\"h6 mt-3\">Jak chránit svůj účet</h3>\r\n<ul>\r\n<li>Používejte heslo, které nepoužíváte nikde jinde. Změnit ho můžete pomocí <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Fórum nikdy nežádá vaše heslo e-mailem ani soukromou zprávou.</li>\r\n<li>Pokud jste heslo zapomněli, viz <a href=\"[[help:recover]]\">Obnovení zapomenutého hesla</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po několika chybně zadaných heslech se účet na několik minut zablokuje.</p>"
+            "#text": "<p>Klikněte v záhlaví na <strong>[[TOOLBAR.LOGIN]]</strong> a zadejte své uživatelské jméno nebo e-mailovou adresu a heslo.</p>\r\n<p>Pokud zaškrtnete <strong>[[LOGIN.AUTO]]</strong>, zůstanete na tomto počítači přihlášeni po dobu jednoho měsíce, i když prohlížeč zavřete. Nepoužívejte to na počítači, který používají i jiní lidé. Bez této volby budete po zavření prohlížeče odhlášeni. Pro odhlášení otevřete uživatelskou nabídku vpravo nahoře a klikněte na <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Dvoufaktorové ověření</h3>\r\n<p>Dvoufaktorové ověření chrání váš účet, i když někdo zná vaše heslo: při přihlášení fórum navíc požaduje kód z ověřovací aplikace ve vašem telefonu.</p>\r\n<ol>\r\n<li>Otevřete <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (uživatelská nabídka, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klikněte na <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Přidejte nový účet do své ověřovací aplikace (např. Microsoft Authenticator, Google Authenticator) naskenováním QR kódu nebo zadáním údaje <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Pro potvrzení zadejte kód, který aplikace zobrazí.</li>\r\n</ol>\r\n<p>Od této chvíle přihlášení po zadání hesla požaduje kód z aplikace (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Vypnout ho můžete na stejné stránce pomocí <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\r\n<p>Přístupový klíč vás přihlásí bez hesla: otiskem prstu, obličejem nebo PINem vašeho telefonu či počítače, nebo bezpečnostním klíčem. Na přihlašovací stránce klikněte na <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>; jak přístupový klíč přidat, vysvětluje <a href=\"[[help:passkeys]]\">Přístupové klíče</a>.</p>\r\n<h3 class=\"h6 mt-3\">Jak chránit svůj účet</h3>\r\n<ul>\r\n<li>Používejte heslo, které nepoužíváte nikde jinde. Změnit ho můžete pomocí <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Fórum nikdy nežádá vaše heslo e-mailem ani soukromou zprávou.</li>\r\n<li>Pokud jste heslo zapomněli, viz <a href=\"[[help:recover]]\">Obnovení zapomenutého hesla</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po několika chybně zadaných heslech se účet na několik minut zablokuje.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13126,7 +13126,7 @@
           },
           {
             "@tag": "MYSETTINGSCONTENT",
-            "#text": "<p>Kliknutím na své jméno vpravo nahoře otevřete uživatelskou nabídku:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> – přehled vašeho účtu a vaší aktivity.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> – všechna nastavení vašeho účtu (viz níže).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> – vaše soukromé zprávy, viz <a href=\"[[help:messenger]]\">Soukromé zprávy</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> – viz <a href=\"[[help:buddies]]\">Přátelé</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> – viz <a href=\"[[help:myalbums]]\">Alba</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – viz <a href=\"[[help:newposts]]\">Zobrazení nových příspěvků</a>.</li>\r\n<li><strong>[[TOOLBAR.MYDRAFTS]]</strong> – témata a odpovědi, které jste ještě neodeslali, viz <a href=\"[[help:drafts]]\">Koncepty a naplánovaná témata</a>.</li>\r\n<li><strong>[[TOOLBAR.MYBOOKMARKS]]</strong> – příspěvky, které jste si uložili na později, viz <a href=\"[[help:bookmarks]]\">Záložky</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>Čísla vedle vašeho jména, u položek <strong>[[TOOLBAR.INBOX]]</strong> a <strong>[[TOOLBAR.BUDDIES]]</strong> udávají počet nepřečtených zpráv a otevřených žádostí o přátelství.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>Stránka zobrazuje vaše uživatelské jméno, e-mailovou adresu, počet příspěvků a datum registrace a také <strong>[[ACCOUNT.ACTIVITY]]</strong>: vaše témata a odpovědi, reakce a přátelství, s filtry pro každý druh. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> zobrazí váš profil tak, jak ho vidí ostatní uživatelé.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>Nastavení jsou uvedena také v levé části všech stránek účtu:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> – informace o vás.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> – e-mailová adresa, časové pásmo, jazyk, dvoufázové ověření, přístupové klíče a stažení vašich dat.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> – soubory, které jste nahráli.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> a <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> – e-mailová a push upozornění, sledovaná témata a fóra.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> – zadejte své současné heslo a dvakrát nové.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Některé položky se zobrazují, jen pokud fórum danou funkci používá (např. avatary, podpisy nebo alba).</p>"
+            "#text": "<p>Kliknutím na své jméno vpravo nahoře otevřete uživatelskou nabídku:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> – přehled vašeho účtu a vaší aktivity.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> – všechna nastavení vašeho účtu (viz níže).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> – vaše soukromé zprávy, viz <a href=\"[[help:messenger]]\">Soukromé zprávy</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> – viz <a href=\"[[help:buddies]]\">Přátelé</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> – viz <a href=\"[[help:myalbums]]\">Alba</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – viz <a href=\"[[help:newposts]]\">Zobrazení nových příspěvků</a>.</li>\r\n<li><strong>[[TOOLBAR.MYDRAFTS]]</strong> – témata a odpovědi, které jste ještě neodeslali, viz <a href=\"[[help:drafts]]\">Koncepty a naplánovaná témata</a>.</li>\r\n<li><strong>[[TOOLBAR.MYBOOKMARKS]]</strong> – příspěvky, které jste si uložili na později, viz <a href=\"[[help:bookmarks]]\">Záložky</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>Čísla vedle vašeho jména, u položek <strong>[[TOOLBAR.INBOX]]</strong> a <strong>[[TOOLBAR.BUDDIES]]</strong> udávají počet nepřečtených zpráv a otevřených žádostí o přátelství.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>Stránka zobrazuje vaše uživatelské jméno, e-mailovou adresu, počet příspěvků a datum registrace a také <strong>[[ACCOUNT.ACTIVITY]]</strong>: vaše témata a odpovědi, reakce a přátelství, s filtry pro každý druh. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> zobrazí váš profil tak, jak ho vidí ostatní uživatelé.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>Nastavení jsou uvedena také v levé části všech stránek účtu:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> – informace o vás.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> – e-mailová adresa, časové pásmo, jazyk, dvoufaktorové ověření, přístupové klíče a stažení vašich dat.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> – soubory, které jste nahráli.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> a <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> – e-mailová a push upozornění, sledovaná témata a fóra.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> – zadejte své současné heslo a dvakrát nové.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Některé položky se zobrazují, jen pokud fórum danou funkci používá (např. avatary, podpisy nebo alba).</p>"
           },
           {
             "@tag": "MYSETTINGSTITLE",
@@ -13146,7 +13146,7 @@
           },
           {
             "@tag": "NEWMEMBERSCONTENT",
-            "#text": "<p>Aby se do fóra nedostali spamboti a spammeři, může fórum omezit, co smějí noví uživatelé dělat. Novým uživatelem jste, dokud nenapíšete určitý počet příspěvků, nebo po určitý počet dní od registrace – co a kolik, rozhoduje administrátor. Administrátoři a moderátoři nikdy nejsou novými uživateli.</p><p>V závislosti na nastavení fóra noví uživatelé</p><ul><li>mohou za 24 hodin napsat jen určitý počet témat a odpovědí,</li><li>nemohou vkládat odkazy ani obrázky z jiných webů (v příspěvcích, úpravách a podpisu),</li><li>nemohou posílat soukromé zprávy,</li><li>nemohou nahrávat přílohy.</li></ul><p>Když narazíte na omezení, fórum vám to oznámí, např. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Odstraňte odkazy nebo to zkuste později. Omezení skončí sama, nemusíte nic dělat. Do té doby moderátoři ve frontě moderování vidí u vašich příspěvků odznak <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>.</p>"
+            "#text": "<p>Aby se do fóra nedostali spamboti a spammeři, může fórum omezit, co smějí noví uživatelé dělat. Novým uživatelem jste, dokud nenapíšete určitý počet příspěvků, nebo po určitý počet dní od registrace – co a kolik, rozhoduje administrátor. Administrátoři a moderátoři nikdy nejsou novými uživateli.</p><p>V závislosti na nastavení fóra noví uživatelé</p><ul><li>mohou za 24 hodin napsat jen určitý počet témat a odpovědí,</li><li>nemohou vkládat odkazy ani obrázky z jiných webů (v příspěvcích, úpravách a podpisu),</li><li>nemohou posílat soukromé zprávy,</li><li>nemohou nahrávat přílohy.</li></ul><p>Když narazíte na omezení, fórum vám to oznámí, např. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Omezení skončí sama, nemusíte nic dělat. Do té doby moderátoři ve frontě moderování vidí u vašich příspěvků odznak <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>.</p>"
           },
           {
             "@tag": "NEWMEMBERSTITLE",
@@ -13166,7 +13166,7 @@
           },
           {
             "@tag": "PASSKEYSCONTENT",
-            "#text": "<p>Přístupový klíč vás přihlásí bez hesla: otiskem prstu, obličejem nebo PINem vašeho telefonu či počítače, nebo bezpečnostním klíčem. Přístupový klíč je uložen ve vašem zařízení (nebo ve správci hesel), fórum ukládá jen jeho veřejnou část. Přístupový klíč nelze uhodnout a funguje jen na tomto fóru, takže ho nemůže ukrást ani falešná přihlašovací stránka.</p><h3 class=\"h6 mt-3\">Přidání přístupového klíče</h3><ol><li>Otevřete <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (uživatelská nabídka, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) a přejděte na kartu <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Zadejte <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, např. Můj telefon, a své současné heslo a klikněte na <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Potvrďte otiskem prstu, obličejem, PINem zařízení nebo bezpečnostním klíčem.</li></ol><p>Přístupový klíč můžete přidat pro každé své zařízení. Seznam ukazuje, kdy byl každý klíč přidán a naposledy použit; klíč ztraceného nebo starého zařízení odeberete pomocí <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Přihlášení</h3><p>Na přihlašovací stránce klikněte na <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> a zvolte svůj přístupový klíč. Protože přístupový klíč už ověřil váš otisk prstu, obličej nebo PIN, fórum nežádá kód dvoufázového ověření; vyžaduje ho jen u bezpečnostního klíče bez PINu. Vaše heslo funguje dál, např. na zařízení, kde přístupový klíč nemáte.</p><p class=\"text-body-secondary small\">Přístupové klíče vyžadují aktuální prohlížeč. Nabízejí se jen tehdy, když fórum spravuje účty samo (ne když se přihlašujete přes jiný web nebo aplikaci).</p>"
+            "#text": "<p>Přístupový klíč vás přihlásí bez hesla: otiskem prstu, obličejem nebo PINem vašeho telefonu či počítače, nebo bezpečnostním klíčem. Přístupový klíč je uložen ve vašem zařízení (nebo ve správci hesel), fórum ukládá jen jeho veřejnou část. Přístupový klíč nelze uhodnout a funguje jen na tomto fóru, takže ho nemůže ukrást ani falešná přihlašovací stránka.</p><h3 class=\"h6 mt-3\">Přidání přístupového klíče</h3><ol><li>Otevřete <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (uživatelská nabídka, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) a přejděte na kartu <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Zadejte název přístupového klíče do pole <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, např. Můj telefon, a své současné heslo a klikněte na <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Potvrďte otiskem prstu, obličejem, PINem zařízení nebo bezpečnostním klíčem.</li></ol><p>Přístupový klíč můžete přidat pro každé své zařízení. Seznam ukazuje, kdy byl každý klíč přidán a naposledy použit; klíč ztraceného nebo starého zařízení odeberete pomocí <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Přihlášení</h3><p>Na přihlašovací stránce klikněte na <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> a zvolte svůj přístupový klíč. Protože přístupový klíč už ověřil váš otisk prstu, obličej nebo PIN, fórum nežádá kód dvoufaktorového ověření; vyžaduje ho jen u bezpečnostního klíče bez PINu. Vaše heslo funguje dál, např. na zařízení, kde přístupový klíč nemáte.</p><p class=\"text-body-secondary small\">Přístupové klíče vyžadují aktuální prohlížeč. Nabízejí se jen tehdy, když fórum spravuje účty samo (ne když se přihlašujete přes jiný web nebo aplikaci).</p>"
           },
           {
             "@tag": "PASSKEYSTITLE",
@@ -13330,7 +13330,7 @@
           },
           {
             "@tag": "WARNINGSCONTENT",
-            "#text": "<p>Když příspěvek porušuje pravidla fóra, moderátor může jeho autora varovat. Varování má důvod a body.</p><h3 class=\"h6 mt-3\">Když dostanete varování</h3><ul><li>Příspěvek zobrazuje varování s jeho důvodem, jen vám a moderátorům.</li><li>Obvykle dostanete také soukromou zprávu s důvodem, body a počtem aktivních trestných bodů, které teď máte.</li><li>Body platí určitý počet dní (zpráva uvádí kolik), pak varování vyprší; některá varování nevyprší nikdy.</li></ul><p>Když vaše aktivní body dosáhnou limitu fóra, váš účet se na několik dní pozastaví: do té doby nemůžete fórum používat a dostanete o tom e-mail. Přečtěte si pravidla fóra (viz <a href=\"[[help:privacy]]\">Soukromí, cookies a pravidla</a>) a máte-li k varování dotazy, obraťte se na moderátora soukromou zprávou.</p><h3 class=\"h6 mt-3\">Pro moderátory</h3><p>Zvolte <strong>[[WARNUSER.TITLE]]</strong> v nabídce příspěvku. Zadejte <strong>[[WARNUSER.REASON]]</strong>, <strong>[[WARNUSER.POINTS]]</strong> a <strong>[[WARNUSER.EXPIRE_DAYS]]</strong> (0: body platí navždy) a zvolte, zda <strong>[[WARNUSER.SEND_MESSAGE]]</strong>. Stránka zobrazuje dřívější varování uživatele s aktivními body a počet bodů, při kterém bude uživatel pozastaven; varování tam lze odebrat, jeho body se pak už nepočítají.</p><p>Hosty, administrátory ani sebe varovat nelze, ostatní moderátory jen administrátoři. Počet bodů, při kterém je uživatel pozastaven, délku pozastavení a výchozí platnost bodů nastavuje administrátor.</p>"
+            "#text": "<p>Když příspěvek porušuje pravidla fóra, moderátor může jeho autora varovat. Varování má důvod a body.</p><h3 class=\"h6 mt-3\">Když dostanete varování</h3><ul><li>Příspěvek zobrazuje varování s jeho důvodem, jen vám a moderátorům.</li><li>Obvykle dostanete také soukromou zprávu s důvodem, body a počtem aktivních trestných bodů, které teď máte.</li><li>Body platí určitý počet dní (zpráva uvádí kolik), pak varování vyprší; některá varování nevyprší nikdy.</li></ul><p>Když vaše aktivní body dosáhnou limitu fóra, váš účet se na několik dní pozastaví: do té doby nemůžete fórum používat a dostanete o tom e-mail. Přečtěte si pravidla fóra (viz <a href=\"[[help:privacy]]\">Soukromí, cookies a pravidla</a>) a máte-li k varování dotazy, obraťte se na moderátora soukromou zprávou.</p><h3 class=\"h6 mt-3\">Pro moderátory</h3><p>Zvolte <strong>[[WARNUSER.TITLE]]</strong> v nabídce příspěvku a vyplňte formulář:</p><ul><li><strong>[[WARNUSER.REASON]]</strong> – proč je uživatel varován, uživatel ho uvidí.</li><li><strong>[[WARNUSER.POINTS]]</strong> – jak závažné je varování.</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong> – kdy varování vyprší; 0: body platí navždy.</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong> – uživatel dostane důvod a body v soukromé zprávě od vás.</li></ul><p>Stránka také zobrazuje dřívější varování uživatele s aktivními body a počet bodů, při kterém bude uživatel pozastaven; varování tam lze odebrat, jeho body se pak už nepočítají.</p><p>Hosty, administrátory ani sebe varovat nelze, ostatní moderátory jen administrátoři. Počet bodů, při kterém je uživatel pozastaven, délku pozastavení a výchozí platnost bodů nastavuje administrátor.</p>"
           },
           {
             "@tag": "WARNINGSTITLE",
@@ -14364,7 +14364,7 @@
           },
           {
             "@tag": "NEW_MEMBER",
-            "#text": "Nový člen"
+            "#text": "Nový uživatel"
           },
           {
             "@tag": "NOTES_COUNT",
@@ -14640,11 +14640,11 @@
         "Resource": [
           {
             "@tag": "NO_LINKS",
-            "#text": "Jako nový člen zatím nemůžete vkládat odkazy ani obrázky z jiných webů. Odstraňte je prosím."
+            "#text": "Jako nový uživatel zatím nemůžete vkládat odkazy ani obrázky z jiných webů. Odstraňte je prosím."
           },
           {
             "@tag": "POSTS_PER_DAY",
-            "#text": "Jako nový člen můžete za 24 hodin napsat {0} příspěvků. Zkuste to prosím později."
+            "#text": "Jako nový uživatel můžete za 24 hodin napsat {0} příspěvků. Zkuste to prosím později."
           }
         ]
       },
@@ -15433,11 +15433,11 @@
           },
           {
             "@tag": "WIKI_HELP",
-            "#text": "Wiki příspěvek: může ho upravit každý člen, který může v tomto fóru odpovídat"
+            "#text": "Wiki příspěvek: může ho upravit každý uživatel, který může v tomto fóru odpovídat"
           },
           {
             "@tag": "WIKI_MADE",
-            "#text": "Příspěvek je nyní wiki příspěvek: může ho upravit každý člen, který může v tomto fóru odpovídat."
+            "#text": "Příspěvek je nyní wiki příspěvek: může ho upravit každý uživatel, který může v tomto fóru odpovídat."
           },
           {
             "@tag": "WIKI_MAKE",
@@ -15612,7 +15612,7 @@
           },
           {
             "@tag": "NOTES_INFO",
-            "#text": "Tyto poznámky vidí jen moderátoři a správci, člen je nevidí."
+            "#text": "Tyto poznámky vidí jen moderátoři a správci, uživatel je nevidí."
           },
           {
             "@tag": "NOTES_TITLE",
@@ -15636,7 +15636,7 @@
           },
           {
             "@tag": "NOTE_PLACEHOLDER",
-            "#text": "Poznámka o tomto členovi pro ostatní moderátory"
+            "#text": "Poznámka o tomto uživateli pro ostatní moderátory"
           },
           {
             "@tag": "NOTE_UNKNOWN_AUTHOR",

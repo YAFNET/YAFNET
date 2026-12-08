@@ -1356,7 +1356,7 @@
           },
           {
             "@tag": "ACTIVITY_TOPICS",
-            "#text": "Nieuwe onderwerpen"
+            "#text": "Nieuwe topics"
           },
           {
             "@tag": "ADMIN_APPROVE",
@@ -6171,7 +6171,7 @@
           },
           {
             "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
-            "#text": "Het hoogste aantal onderwerpen en antwoorden dat een nieuw lid in 24 uur kan schrijven (0: geen limiet)."
+            "#text": "Het hoogste aantal topics en antwoorden dat een nieuw lid in 24 uur kan schrijven (0: geen limiet)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -6487,7 +6487,7 @@
           },
           {
             "@tag": "SHOWCALENDAR_HELP",
-            "#text": "Wie de kalenderlink in de kop en de kalender met de evenementen van de onderwerpen ziet."
+            "#text": "Wie de kalenderlink in de kop en de kalender met de evenementen van de topics ziet."
           },
           {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
@@ -9466,7 +9466,7 @@
           },
           {
             "@tag": "ADD_EVENT_HELP",
-            "#text": "De datum van het onderwerp (een bijeenkomst, een release, ...): wordt getoond boven de berichten en in de kalender, leden kunnen aangeven dat ze komen."
+            "#text": "De datum van het topic (een bijeenkomst, een release, ...): wordt getoond boven de berichten en in de kalender, leden kunnen aangeven dat ze komen."
           },
           {
             "@tag": "ADD_TO_CALENDAR",
@@ -9558,7 +9558,7 @@
           },
           {
             "@tag": "SCHEDULED_EVENT",
-            "#text": "Een gepland onderwerp krijgt zijn evenement nadat het is gepubliceerd: bewerk dan het eerste bericht."
+            "#text": "Een gepland topic krijgt zijn evenement nadat het is gepubliceerd: bewerk dan het eerste bericht."
           },
           {
             "@tag": "START",
@@ -9992,7 +9992,7 @@
           },
           {
             "@tag": "LIVE_NEW_REPLY",
-            "#text": "Er is een nieuw antwoord in dit onderwerp geplaatst, laat het zien"
+            "#text": "Er is een nieuw antwoord in dit topic geplaatst, laat het zien"
           },
           {
             "@tag": "LOADING",
@@ -12103,7 +12103,7 @@
           },
           {
             "@tag": "DATA_EXPORT_HELP",
-            "#text": "Download een kopie van de gegevens die het forum over je bewaart: je account en profiel, je onderwerpen en berichten, privéberichten, bladwijzers, concepten, abonnementen, vrienden en de bestanden die je hebt geüpload. Je krijgt een ZIP-bestand met de gegevens als JSON en je bestanden."
+            "#text": "Download een kopie van de gegevens die het forum over je bewaart: je account en profiel, je topics en berichten, privéberichten, bladwijzers, concepten, abonnementen, vrienden en de bestanden die je hebt geüpload. Je krijgt een ZIP-bestand met de gegevens als JSON en je bestanden."
           },
           {
             "@tag": "DISABLE_2FA",
@@ -13146,7 +13146,7 @@
           },
           {
             "@tag": "NEWMEMBERSCONTENT",
-            "#text": "<p>Om spambots en spammers buiten te houden, kan het forum beperken wat nieuwe leden doen. Je bent een nieuw lid tot je een aantal berichten hebt geschreven of gedurende een aantal dagen na je registratie; de beheerder bepaalt welke van de twee en hoeveel. Beheerders en moderators zijn nooit nieuwe leden.</p><p>Afhankelijk van de instellingen van het forum kunnen nieuwe leden</p><ul><li>maar een beperkt aantal topics en antwoorden schrijven in 24 uur,</li><li>geen links of afbeeldingen van andere sites plaatsen (in berichten, bewerkingen en de handtekening),</li><li>geen privéberichten versturen,</li><li>geen bijlagen uploaden.</li></ul><p>Als je een limiet bereikt, laat het forum je dat weten, bijv. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Verwijder de links of probeer het later opnieuw. De beperkingen vervallen vanzelf, je hoeft daar niets voor te doen. Tot dan zien moderators de badge <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> naast je berichten in de moderatiewachtrij.</p>"
+            "#text": "<p>Om spambots en spammers buiten te houden, kan het forum beperken wat nieuwe leden doen. Je bent een nieuw lid tot je een aantal berichten hebt geschreven of gedurende een aantal dagen na je registratie; de beheerder bepaalt welke van de twee en hoeveel. Beheerders en moderators zijn nooit nieuwe leden.</p><p>Afhankelijk van de instellingen van het forum kunnen nieuwe leden</p><ul><li>maar een beperkt aantal topics en antwoorden schrijven in 24 uur,</li><li>geen links of afbeeldingen van andere sites plaatsen (in berichten, bewerkingen en de handtekening),</li><li>geen privéberichten versturen,</li><li>geen bijlagen uploaden.</li></ul><p>Als je een limiet bereikt, laat het forum je dat weten, bijv. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> De beperkingen vervallen vanzelf, je hoeft daar niets voor te doen. Tot dan zien moderators de badge <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> naast je berichten in de moderatiewachtrij.</p>"
           },
           {
             "@tag": "NEWMEMBERSTITLE",
@@ -13166,7 +13166,7 @@
           },
           {
             "@tag": "PASSKEYSCONTENT",
-            "#text": "<p>Een passkey logt je in zonder wachtwoord: met de vingerafdruk, het gezicht of de pincode van je telefoon of computer, of met een beveiligingssleutel. De passkey wordt bewaard op je apparaat (of in je wachtwoordbeheerder), het forum slaat alleen het openbare deel op. Een passkey kan niet worden geraden en werkt alleen op dit forum, dus hij kan ook niet worden gestolen via een nagemaakte inlogpagina.</p><h3 class=\"h6 mt-3\">Een passkey toevoegen</h3><ol><li>Open <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (gebruikersmenu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) en ga naar de kaart <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Voer een <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong> in, bijv. Mijn telefoon, en je huidige wachtwoord, en klik op <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Bevestig met je vingerafdruk, je gezicht, de pincode van het apparaat of je beveiligingssleutel.</li></ol><p>Je kunt voor elk van je apparaten een passkey toevoegen. De lijst toont wanneer elke passkey is toegevoegd en voor het laatst is gebruikt; verwijder de passkey van een verloren of oud apparaat met <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Inloggen</h3><p>Klik op de inlogpagina op <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> en kies je passkey. Omdat de passkey je vingerafdruk, gezicht of pincode al heeft gecontroleerd, vraagt het forum geen tweestapscode; alleen een beveiligingssleutel zonder pincode vraagt er nog om. Je wachtwoord blijft werken, bijv. op een apparaat zonder je passkey.</p><p class=\"text-body-secondary small\">Passkeys hebben een recente browser nodig. Ze worden alleen aangeboden als het forum de accounts zelf beheert (niet als je inlogt via een andere website of applicatie).</p>"
+            "#text": "<p>Een passkey logt je in zonder wachtwoord: met de vingerafdruk, het gezicht of de pincode van je telefoon of computer, of met een beveiligingssleutel. De passkey wordt bewaard op je apparaat (of in je wachtwoordbeheerder), het forum slaat alleen het openbare deel op. Een passkey kan niet worden geraden en werkt alleen op dit forum, dus hij kan ook niet worden gestolen via een nagemaakte inlogpagina.</p><h3 class=\"h6 mt-3\">Een passkey toevoegen</h3><ol><li>Open <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (gebruikersmenu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) en ga naar de kaart <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Voer een naam voor de passkey in bij <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, bijv. Mijn telefoon, en je huidige wachtwoord, en klik op <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Bevestig met je vingerafdruk, je gezicht, de pincode van het apparaat of je beveiligingssleutel.</li></ol><p>Je kunt voor elk van je apparaten een passkey toevoegen. De lijst toont wanneer elke passkey is toegevoegd en voor het laatst is gebruikt; verwijder de passkey van een verloren of oud apparaat met <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Inloggen</h3><p>Klik op de inlogpagina op <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> en kies je passkey. Omdat de passkey je vingerafdruk, gezicht of pincode al heeft gecontroleerd, vraagt het forum geen tweestapscode; alleen een beveiligingssleutel zonder pincode vraagt er nog om. Je wachtwoord blijft werken, bijv. op een apparaat zonder je passkey.</p><p class=\"text-body-secondary small\">Passkeys hebben een recente browser nodig. Ze worden alleen aangeboden als het forum de accounts zelf beheert (niet als je inlogt via een andere website of applicatie).</p>"
           },
           {
             "@tag": "PASSKEYSTITLE",
@@ -13330,7 +13330,7 @@
           },
           {
             "@tag": "WARNINGSCONTENT",
-            "#text": "<p>Als een bericht de regels van het forum overtreedt, kan een moderator de auteur waarschuwen. Een waarschuwing heeft een reden en punten.</p><h3 class=\"h6 mt-3\">Als je een waarschuwing krijgt</h3><ul><li>Het bericht toont de waarschuwing met de reden, alleen aan jou en de moderators.</li><li>Meestal krijg je ook een privébericht met de reden, de punten en hoeveel actieve waarschuwingspunten je nu hebt.</li><li>De punten tellen een aantal dagen mee (het bericht vermeldt hoeveel), daarna verloopt de waarschuwing; sommige waarschuwingen verlopen nooit.</li></ul><p>Als je actieve punten de limiet van het forum bereiken, wordt je account enkele dagen geschorst: je kunt het forum tot dan niet gebruiken, en je krijgt er een e-mail over. Lees de regels van het forum (zie <a href=\"[[help:privacy]]\">Privacy, cookies en regels</a>) en neem via een privébericht contact op met de moderator als je vragen hebt over een waarschuwing.</p><h3 class=\"h6 mt-3\">Voor moderators</h3><p>Kies <strong>[[WARNUSER.TITLE]]</strong> in het menu van het bericht. Voer de <strong>[[WARNUSER.REASON]]</strong>, de <strong>[[WARNUSER.POINTS]]</strong> en <strong>[[WARNUSER.EXPIRE_DAYS]]</strong> in (0: de punten tellen altijd), en kies of je <strong>[[WARNUSER.SEND_MESSAGE]]</strong> wilt. De pagina toont de eerdere waarschuwingen van het lid met de actieve punten en bij hoeveel punten het lid wordt geschorst; een waarschuwing kan daar worden verwijderd, dan tellen de punten niet meer mee.</p><p>Gasten, beheerders en jijzelf kunnen niet worden gewaarschuwd, andere moderators alleen door beheerders. De punten waarbij een lid wordt geschorst, het aantal dagen van de schorsing en het standaardaantal dagen van de punten stelt de beheerder in.</p>"
+            "#text": "<p>Als een bericht de regels van het forum overtreedt, kan een moderator de auteur waarschuwen. Een waarschuwing heeft een reden en punten.</p><h3 class=\"h6 mt-3\">Als je een waarschuwing krijgt</h3><ul><li>Het bericht toont de waarschuwing met de reden, alleen aan jou en de moderators.</li><li>Meestal krijg je ook een privébericht met de reden, de punten en hoeveel actieve waarschuwingspunten je nu hebt.</li><li>De punten tellen een aantal dagen mee (het bericht vermeldt hoeveel), daarna verloopt de waarschuwing; sommige waarschuwingen verlopen nooit.</li></ul><p>Als je actieve punten de limiet van het forum bereiken, wordt je account enkele dagen geschorst: je kunt het forum tot dan niet gebruiken, en je krijgt er een e-mail over. Lees de regels van het forum (zie <a href=\"[[help:privacy]]\">Privacy, cookies en regels</a>) en neem via een privébericht contact op met de moderator als je vragen hebt over een waarschuwing.</p><h3 class=\"h6 mt-3\">Voor moderators</h3><p>Kies <strong>[[WARNUSER.TITLE]]</strong> in het menu van het bericht en vul het formulier in:</p><ul><li><strong>[[WARNUSER.REASON]]</strong> - waarom het lid wordt gewaarschuwd, het lid ziet deze reden.</li><li><strong>[[WARNUSER.POINTS]]</strong> - hoe ernstig de waarschuwing is.</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong> - wanneer de waarschuwing verloopt; 0: de punten tellen altijd.</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong> - het lid krijgt de reden en de punten in een privébericht van jou.</li></ul><p>De pagina toont ook de eerdere waarschuwingen van het lid met de actieve punten en bij hoeveel punten het lid wordt geschorst; een waarschuwing kan daar worden verwijderd, dan tellen de punten niet meer mee.</p><p>Gasten, beheerders en jijzelf kunnen niet worden gewaarschuwd, andere moderators alleen door beheerders. De punten waarbij een lid wordt geschorst, het aantal dagen van de schorsing en het standaardaantal dagen van de punten stelt de beheerder in.</p>"
           },
           {
             "@tag": "WARNINGSTITLE",
@@ -15189,7 +15189,7 @@
           },
           {
             "@tag": "MARKED_UNREAD",
-            "#text": "Het onderwerp is als ongelezen gemarkeerd."
+            "#text": "Het topic is als ongelezen gemarkeerd."
           },
           {
             "@tag": "MARK_ANSWER",
@@ -15209,7 +15209,7 @@
           },
           {
             "@tag": "MARK_TOPIC_UNREAD",
-            "#text": "Onderwerp als ongelezen markeren"
+            "#text": "Topic als ongelezen markeren"
           },
           {
             "@tag": "MARK_UNREAD",
@@ -17046,7 +17046,7 @@
           },
           {
             "@tag": "CALENDAR_TITLE",
-            "#text": "Toont de evenementen van de onderwerpen in een kalender."
+            "#text": "Toont de evenementen van de topics in een kalender."
           },
           {
             "@tag": "DISABLED_REGISTER",

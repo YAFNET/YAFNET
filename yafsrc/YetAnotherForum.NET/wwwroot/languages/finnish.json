@@ -6123,7 +6123,7 @@
           },
           {
             "@tag": "NEW_MEMBERS_INFO",
-            "#text": "Rajoitukset uusille jäsenille roskapostibotteja ja -lähettäjiä vastaan. Ylläpitäjät ja valvojat eivät ole koskaan uusia. Kun viestien ja päivien arvo on 0, kukaan ei ole uusi ja rajoitukset ovat pois päältä."
+            "#text": "Rajoitukset uusille jäsenille roskapostibotteja ja -lähettäjiä vastaan. Ylläpitäjät ja moderaattorit eivät ole koskaan uusia. Kun viestien ja päivien arvo on 0, kukaan ei ole uusi ja rajoitukset ovat pois päältä."
           },
           {
             "@tag": "NEW_MEMBER_DAYS",
@@ -6963,7 +6963,7 @@
           },
           {
             "@tag": "WARNING_EXPIRE_DAYS_HELP",
-            "#text": "Valvoja voi muuttaa tätä jokaiselle varoitukselle. 0: pisteet ovat aina voimassa."
+            "#text": "Moderaattori voi muuttaa tätä jokaiselle varoitukselle. 0: pisteet ovat aina voimassa."
           },
           {
             "@tag": "WARNING_SUSPEND_DAYS",
@@ -9640,7 +9640,7 @@
           },
           {
             "@tag": "INFO",
-            "#text": "Vastauksia, joita valvojat käyttävät usein. Vastaussivulla painike \"Valmisvastaukset\" lisää ne viestiin."
+            "#text": "Vastauksia, joita moderaattorit käyttävät usein. Vastaussivulla painike \"Valmisvastaukset\" lisää ne viestiin."
           },
           {
             "@tag": "NAME",
@@ -13146,7 +13146,7 @@
           },
           {
             "@tag": "NEWMEMBERSCONTENT",
-            "#text": "<p>Roskapostirobottien ja roskapostittajien pitämiseksi poissa foorumi voi rajoittaa uusien jäsenten toimintaa. Olet uusi jäsen, kunnes olet kirjoittanut tietyn määrän viestejä tai kunnes rekisteröitymisestäsi on kulunut tietty määrä päiviä; ylläpitäjä päättää ehdon ja määrän. Ylläpitäjät ja moderaattorit eivät koskaan ole uusia jäseniä.</p><p>Foorumin asetuksista riippuen uudet jäsenet</p><ul><li>voivat kirjoittaa vain tietyn määrän aiheita ja vastauksia 24 tunnin aikana,</li><li>eivät voi lähettää linkkejä tai muiden sivustojen kuvia (viesteissä, muokkauksissa eikä allekirjoituksessa),</li><li>eivät voi lähettää yksityisviestejä,</li><li>eivät voi ladata liitetiedostoja.</li></ul><p>Kun rajoitus tulee vastaan, foorumi kertoo siitä, esim. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Poista linkit tai yritä myöhemmin uudelleen. Rajoitukset päättyvät itsestään, sinun ei tarvitse tehdä mitään. Siihen asti moderaattorit näkevät moderointijonossa viestiesi vieressä merkin <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>.</p>"
+            "#text": "<p>Roskapostirobottien ja roskapostittajien pitämiseksi poissa foorumi voi rajoittaa uusien jäsenten toimintaa. Olet uusi jäsen, kunnes olet kirjoittanut tietyn määrän viestejä tai kunnes rekisteröitymisestäsi on kulunut tietty määrä päiviä; ylläpitäjä päättää ehdon ja määrän. Ylläpitäjät ja moderaattorit eivät koskaan ole uusia jäseniä.</p><p>Foorumin asetuksista riippuen uudet jäsenet</p><ul><li>voivat kirjoittaa vain tietyn määrän aiheita ja vastauksia 24 tunnin aikana,</li><li>eivät voi lähettää linkkejä tai muiden sivustojen kuvia (viesteissä, muokkauksissa eikä allekirjoituksessa),</li><li>eivät voi lähettää yksityisviestejä,</li><li>eivät voi ladata liitetiedostoja.</li></ul><p>Kun rajoitus tulee vastaan, foorumi kertoo siitä, esim. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Rajoitukset päättyvät itsestään, sinun ei tarvitse tehdä mitään. Siihen asti moderaattorit näkevät moderointijonossa viestiesi vieressä merkin <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>.</p>"
           },
           {
             "@tag": "NEWMEMBERSTITLE",
@@ -13166,7 +13166,7 @@
           },
           {
             "@tag": "PASSKEYSCONTENT",
-            "#text": "<p>Pääsyavain kirjaa sinut sisään ilman salasanaa: puhelimesi tai tietokoneesi sormenjäljellä, kasvoilla tai PIN-koodilla tai suojausavaimella. Pääsyavain säilyy laitteellasi (tai salasanojen hallintaohjelmassasi), ja foorumi tallentaa siitä vain julkisen osan. Pääsyavainta ei voi arvata, ja se toimii vain tällä foorumilla, joten sitä ei voi varastaa väärennetyn kirjautumissivunkaan avulla.</p><h3 class=\"h6 mt-3\">Pääsyavaimen lisääminen</h3><ol><li>Avaa sivu <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (käyttäjävalikko, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) ja siirry kortille <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Kirjoita kenttään <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong> nimi, esim. Puhelimeni, anna nykyinen salasanasi ja napsauta <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Vahvista sormenjäljelläsi, kasvoillasi, laitteen PIN-koodilla tai suojausavaimellasi.</li></ol><p>Voit lisätä pääsyavaimen jokaiselle laitteellesi. Luettelossa näkyy, milloin kukin pääsyavain on lisätty ja milloin sitä on viimeksi käytetty; poista kadonneen tai vanhan laitteen pääsyavain painikkeella <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Sisäänkirjautuminen</h3><p>Napsauta kirjautumissivulla <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> ja valitse pääsyavaimesi. Koska pääsyavain on jo tarkistanut sormenjälkesi, kasvosi tai PIN-koodisi, foorumi ei kysy kaksivaiheisen tunnistautumisen koodia; vain suojausavaimen kanssa, jolla ei ole PIN-koodia, koodi kysytään edelleen. Salasanasi toimii edelleen, esim. laitteella, jolla pääsyavaintasi ei ole.</p><p class=\"text-body-secondary small\">Pääsyavaimet vaativat ajantasaisen selaimen. Niitä tarjotaan vain, kun foorumi hallinnoi käyttäjätilejä itse (ei, kun kirjaudut sisään toisen verkkosivuston tai sovelluksen kautta).</p>"
+            "#text": "<p>Pääsyavain kirjaa sinut sisään ilman salasanaa: puhelimesi tai tietokoneesi sormenjäljellä, kasvoilla tai PIN-koodilla tai suojausavaimella. Pääsyavain säilyy laitteellasi (tai salasanojen hallintaohjelmassasi), ja foorumi tallentaa siitä vain julkisen osan. Pääsyavainta ei voi arvata, ja se toimii vain tällä foorumilla, joten sitä ei voi varastaa väärennetyn kirjautumissivunkaan avulla.</p><h3 class=\"h6 mt-3\">Pääsyavaimen lisääminen</h3><ol><li>Avaa sivu <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (käyttäjävalikko, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) ja siirry kortille <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Kirjoita kenttään <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong> pääsyavaimelle nimi, esim. Puhelimeni, anna nykyinen salasanasi ja napsauta <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Vahvista sormenjäljelläsi, kasvoillasi, laitteen PIN-koodilla tai suojausavaimellasi.</li></ol><p>Voit lisätä pääsyavaimen jokaiselle laitteellesi. Luettelossa näkyy, milloin kukin pääsyavain on lisätty ja milloin sitä on viimeksi käytetty; poista kadonneen tai vanhan laitteen pääsyavain painikkeella <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Sisäänkirjautuminen</h3><p>Napsauta kirjautumissivulla <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> ja valitse pääsyavaimesi. Koska pääsyavain on jo tarkistanut sormenjälkesi, kasvosi tai PIN-koodisi, foorumi ei kysy kaksivaiheisen tunnistautumisen koodia; vain suojausavaimen kanssa, jolla ei ole PIN-koodia, koodi kysytään edelleen. Salasanasi toimii edelleen, esim. laitteella, jolla pääsyavaintasi ei ole.</p><p class=\"text-body-secondary small\">Pääsyavaimet vaativat ajantasaisen selaimen. Niitä tarjotaan vain, kun foorumi hallinnoi käyttäjätilejä itse (ei, kun kirjaudut sisään toisen verkkosivuston tai sovelluksen kautta).</p>"
           },
           {
             "@tag": "PASSKEYSTITLE",
@@ -13330,7 +13330,7 @@
           },
           {
             "@tag": "WARNINGSCONTENT",
-            "#text": "<p>Kun viesti rikkoo foorumin sääntöjä, moderaattori voi varoittaa sen kirjoittajaa. Varoituksella on syy ja pisteet.</p><h3 class=\"h6 mt-3\">Kun saat varoituksen</h3><ul><li>Viestissä näkyy varoitus ja sen syy vain sinulle ja moderaattoreille.</li><li>Yleensä saat myös yksityisviestin, jossa kerrotaan syy, pisteet ja kuinka monta voimassa olevaa varoituspistettä sinulla nyt on.</li><li>Pisteet ovat voimassa tietyn määrän päiviä (viestissä kerrotaan, kuinka monta), minkä jälkeen varoitus vanhenee; jotkin varoitukset eivät vanhene koskaan.</li></ul><p>Kun voimassa olevat pisteesi saavuttavat foorumin rajan, tilisi jäädytetään muutamaksi päiväksi: et voi käyttää foorumia siihen asti, ja saat siitä sähköpostin. Lue foorumin säännöt (katso <a href=\"[[help:privacy]]\">Tietosuoja, evästeet ja säännöt</a>) ja ota yhteyttä moderaattoriin yksityisviestillä, jos sinulla on kysyttävää varoituksesta.</p><h3 class=\"h6 mt-3\">Moderaattoreille</h3><p>Valitse viestin valikosta <strong>[[WARNUSER.TITLE]]</strong>. Anna <strong>[[WARNUSER.REASON]]</strong>, <strong>[[WARNUSER.POINTS]]</strong> ja <strong>[[WARNUSER.EXPIRE_DAYS]]</strong> (0: pisteet ovat voimassa aina) ja valitse tarvittaessa <strong>[[WARNUSER.SEND_MESSAGE]]</strong>. Sivulla näkyvät jäsenen aiemmat varoitukset, voimassa olevat pisteet ja se, kuinka monta pistettä johtaa jäsenen jäädyttämiseen; siellä varoituksen voi myös poistaa, jolloin sen pisteet eivät enää ole voimassa.</p><p>Vieraita, ylläpitäjiä ja itseäsi ei voi varoittaa, muita moderaattoreita voivat varoittaa vain ylläpitäjät. Ylläpitäjä määrittää, kuinka monta pistettä johtaa jäädyttämiseen, kuinka monta päivää jäädytys kestää ja kuinka monta päivää pisteet ovat oletuksena voimassa.</p>"
+            "#text": "<p>Kun viesti rikkoo foorumin sääntöjä, moderaattori voi varoittaa sen kirjoittajaa. Varoituksella on syy ja pisteet.</p><h3 class=\"h6 mt-3\">Kun saat varoituksen</h3><ul><li>Viestissä näkyy varoitus ja sen syy vain sinulle ja moderaattoreille.</li><li>Yleensä saat myös yksityisviestin, jossa kerrotaan syy, pisteet ja kuinka monta voimassa olevaa varoituspistettä sinulla nyt on.</li><li>Pisteet ovat voimassa tietyn määrän päiviä (viestissä kerrotaan, kuinka monta), minkä jälkeen varoitus vanhenee; jotkin varoitukset eivät vanhene koskaan.</li></ul><p>Kun voimassa olevat pisteesi saavuttavat foorumin rajan, tilisi jäädytetään muutamaksi päiväksi: et voi käyttää foorumia siihen asti, ja saat siitä sähköpostin. Lue foorumin säännöt (katso <a href=\"[[help:privacy]]\">Tietosuoja, evästeet ja säännöt</a>) ja ota yhteyttä moderaattoriin yksityisviestillä, jos sinulla on kysyttävää varoituksesta.</p><h3 class=\"h6 mt-3\">Moderaattoreille</h3><p>Valitse viestin valikosta <strong>[[WARNUSER.TITLE]]</strong> ja täytä lomake:</p><ul><li><strong>[[WARNUSER.REASON]]</strong> - miksi jäsentä varoitetaan, jäsen näkee sen.</li><li><strong>[[WARNUSER.POINTS]]</strong> - kuinka vakava varoitus on.</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong> - milloin varoitus vanhenee; 0: pisteet ovat voimassa aina.</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong> - jäsen saa syyn ja pisteet sinulta yksityisviestinä.</li></ul><p>Sivulla näkyvät myös jäsenen aiemmat varoitukset, voimassa olevat pisteet ja se, kuinka monta pistettä johtaa jäsenen jäädyttämiseen; siellä varoituksen voi myös poistaa, jolloin sen pisteet eivät enää ole voimassa.</p><p>Vieraita, ylläpitäjiä ja itseäsi ei voi varoittaa, muita moderaattoreita voivat varoittaa vain ylläpitäjät. Ylläpitäjä määrittää, kuinka monta pistettä johtaa jäädyttämiseen, kuinka monta päivää jäädytys kestää ja kuinka monta päivää pisteet ovat oletuksena voimassa.</p>"
           },
           {
             "@tag": "WARNINGSTITLE",
@@ -15612,11 +15612,11 @@
           },
           {
             "@tag": "NOTES_INFO",
-            "#text": "Vain valvojat ja ylläpitäjät näkevät nämä muistiinpanot, jäsen ei näe niitä."
+            "#text": "Vain moderaattorit ja ylläpitäjät näkevät nämä muistiinpanot, jäsen ei näe niitä."
           },
           {
             "@tag": "NOTES_TITLE",
-            "#text": "Valvojien muistiinpanot"
+            "#text": "Moderaattorien muistiinpanot"
           },
           {
             "@tag": "NOTE_ADD",
@@ -15636,7 +15636,7 @@
           },
           {
             "@tag": "NOTE_PLACEHOLDER",
-            "#text": "Muistiinpano tästä jäsenestä muille valvojille"
+            "#text": "Muistiinpano tästä jäsenestä muille moderaattoreille"
           },
           {
             "@tag": "NOTE_UNKNOWN_AUTHOR",

@@ -2269,7 +2269,7 @@
           },
           {
             "@tag": "CONFIRM_RESTORE",
-            "#text": "¿Restaurar la versión del foro? Se perderán tus cambios en esta extensión BBCode."
+            "#text": "¿Restaurar la versión del foro? Se perderán sus cambios en esta extensión BBCode."
           },
           {
             "@tag": "MSG_REQUIRED",
@@ -9486,7 +9486,7 @@
           },
           {
             "@tag": "ATTENDING_REMOVED",
-            "#text": "Ya no estás en la lista de miembros que asistirán."
+            "#text": "Ya no está en la lista de miembros que asistirán."
           },
           {
             "@tag": "END",
@@ -9779,7 +9779,7 @@
           },
           {
             "@tag": "SUSPENDED",
-            "#text": "Tu cuenta está suspendida, puedes leer el chat pero no escribir."
+            "#text": "Su cuenta está suspendida, puede leer el chat pero no escribir."
           },
           {
             "@tag": "TITLE",
@@ -12103,7 +12103,7 @@
           },
           {
             "@tag": "DATA_EXPORT_HELP",
-            "#text": "Descarga una copia de los datos que el foro guarda sobre ti: tu cuenta y perfil, tus temas y mensajes, mensajes privados, marcadores, borradores, suscripciones, amigos y los archivos que subiste. Recibes un archivo ZIP con los datos en JSON y tus archivos."
+            "#text": "Descargue una copia de los datos que el foro guarda sobre usted: su cuenta y perfil, sus temas y mensajes, mensajes privados, marcadores, borradores, suscripciones, amigos y los archivos que subió. Recibe un archivo ZIP con los datos en JSON y sus archivos."
           },
           {
             "@tag": "DISABLE_2FA",
@@ -12135,7 +12135,7 @@
           },
           {
             "@tag": "PASSKEYS_HELP",
-            "#text": "Inicia sesión sin contraseña: con la huella, la cara o el PIN de tu dispositivo o con una llave de seguridad. La llave de acceso permanece en el dispositivo, el foro solo guarda su clave pública."
+            "#text": "Inicie sesión sin contraseña: con la huella, la cara o el PIN de su dispositivo o con una llave de seguridad. La llave de acceso permanece en el dispositivo, el foro solo guarda su clave pública."
           },
           {
             "@tag": "PASSKEY_ADD",
@@ -12143,7 +12143,7 @@
           },
           {
             "@tag": "PASSKEY_ADDED",
-            "#text": "La llave de acceso se ha añadido. Ya puedes iniciar sesión con ella."
+            "#text": "La llave de acceso se ha añadido. Ya puede iniciar sesión con ella."
           },
           {
             "@tag": "PASSKEY_CREATED",
@@ -12151,7 +12151,7 @@
           },
           {
             "@tag": "PASSKEY_FAILED",
-            "#text": "No se pudo añadir la llave de acceso. Inténtalo de nuevo."
+            "#text": "No se pudo añadir la llave de acceso. Inténtelo de nuevo."
           },
           {
             "@tag": "PASSKEY_LAST_USED",
@@ -12159,7 +12159,7 @@
           },
           {
             "@tag": "PASSKEY_LIMIT",
-            "#text": "Puedes tener como máximo {0} llaves de acceso. Elimina una primero."
+            "#text": "Puede tener como máximo {0} llaves de acceso. Elimine una primero."
           },
           {
             "@tag": "PASSKEY_NAME",
@@ -12934,7 +12934,7 @@
           },
           {
             "@tag": "BOOKMARKSCONTENT",
-            "#text": "<p>Los marcadores guardan mensajes concretos para más tarde, p. ej. una buena respuesta, una guía o un mensaje al que quiere responder más adelante. A diferencia de seguir un tema, un marcador no le notifica nada.</p><h3 class=\"h6 mt-3\">Guardar un mensaje en marcadores</h3><p>Haga clic en el icono de marcador junto al número del mensaje, arriba a la derecha (<strong>[[BOOKMARKS.ADD]]</strong>). El icono aparece relleno cuando el mensaje está guardado; un segundo clic quita el marcador. La página no se recarga.</p><h3 class=\"h6 mt-3\">[[BOOKMARKS.TITLE]]</h3><p><a href=\"[[page:MyBookmarks]]\"><strong>[[TOOLBAR.MYBOOKMARKS]]</strong></a> en su menú de usuario enumera los mensajes guardados, el marcador más reciente primero, con el tema, el foro, el autor y el comienzo del texto. Un clic abre el mensaje en su tema.</p><ul><li>Escriba una <strong>[[BOOKMARKS.NOTE]]</strong> para un marcador, p. ej. por qué lo guardó, y haga clic en <strong>[[BOOKMARKS.SAVE_NOTE]]</strong>.</li><li><strong>[[BOOKMARKS.REMOVE]]</strong> quita un marcador.</li></ul><p class=\"text-body-secondary small\">Solo usted ve sus marcadores. Un marcador desaparece cuando se elimina su mensaje, y los mensajes que ya no puede leer no se muestran.</p>"
+            "#text": "<p>Los marcadores guardan mensajes concretos para más tarde, p. ej. una buena respuesta, una guía o un mensaje al que quiere responder más adelante. A diferencia de vigilar un tema, un marcador no le notifica nada.</p><h3 class=\"h6 mt-3\">Guardar un mensaje en marcadores</h3><p>Haga clic en el icono de marcador junto al número del mensaje, arriba a la derecha (<strong>[[BOOKMARKS.ADD]]</strong>). El icono aparece relleno cuando el mensaje está guardado; un segundo clic quita el marcador. La página no se recarga.</p><h3 class=\"h6 mt-3\">[[BOOKMARKS.TITLE]]</h3><p><a href=\"[[page:MyBookmarks]]\"><strong>[[TOOLBAR.MYBOOKMARKS]]</strong></a> en su menú de usuario enumera los mensajes guardados, el marcador más reciente primero, con el tema, el foro, el autor y el comienzo del texto. Un clic abre el mensaje en su tema.</p><ul><li>Escriba una <strong>[[BOOKMARKS.NOTE]]</strong> para un marcador, p. ej. por qué lo guardó, y haga clic en <strong>[[BOOKMARKS.SAVE_NOTE]]</strong>.</li><li><strong>[[BOOKMARKS.REMOVE]]</strong> quita un marcador.</li></ul><p class=\"text-body-secondary small\">Solo usted ve sus marcadores. Un marcador desaparece cuando se elimina su mensaje, y los mensajes que ya no puede leer no se muestran.</p>"
           },
           {
             "@tag": "BOOKMARKSTITLE",
@@ -12958,7 +12958,7 @@
           },
           {
             "@tag": "DATAEXPORTCONTENT",
-            "#text": "<p>Puede descargar una copia de todos los datos que el foro guarda sobre usted, p. ej. para conservarlos, para ver qué se almacena o para llevarlos a otro servicio.</p><ol><li>Abra <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (menú de usuario, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li><li>Haga clic en <strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> en la tarjeta <strong>[[EDIT_SETTINGS.DATA_EXPORT]]</strong>.</li></ol><p>Recibe un archivo ZIP. Contiene:</p><ul><li><code>data.json</code> – su cuenta y su perfil, sus ajustes, temas y mensajes, mensajes privados, marcadores, borradores, temas y foros seguidos, amigos, usuarios ignorados, reacciones, votos en encuestas, eventos, advertencias, logros, medallas y llaves de acceso (solo sus nombres y fechas).</li><li>La carpeta <code>files</code> – sus adjuntos, las imágenes de sus álbumes y su avatar.</li></ul><p>JSON es un formato de texto que otros programas pueden leer; también puede abrirlo con un editor de texto. El administrador ve en el registro de eventos que usted descargó sus datos, pero no su contenido.</p><p class=\"text-body-secondary small\">Guarde el archivo en un lugar seguro, contiene sus mensajes privados. Para eliminar su cuenta, vea <a href=\"[[help:deleteaccount]]\">Suspender o eliminar su cuenta</a>.</p>"
+            "#text": "<p>Puede descargar una copia de todos los datos que el foro guarda sobre usted, p. ej. para conservarlos, para ver qué se almacena o para llevarlos a otro servicio.</p><ol><li>Abra <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (menú de usuario, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li><li>Haga clic en <strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> en la tarjeta <strong>[[EDIT_SETTINGS.DATA_EXPORT]]</strong>.</li></ol><p>Recibe un archivo ZIP. Contiene:</p><ul><li><code>data.json</code> – su cuenta y su perfil, sus ajustes, temas y mensajes, mensajes privados, marcadores, borradores, temas y foros vigilados, amigos, usuarios ignorados, reacciones, votos en encuestas, eventos, advertencias, logros, medallas y llaves de acceso (solo sus nombres y fechas).</li><li>La carpeta <code>files</code> – sus adjuntos, las imágenes de sus álbumes y su avatar.</li></ul><p>JSON es un formato de texto que otros programas pueden leer; también puede abrirlo con un editor de texto. El administrador ve en el registro de eventos que usted descargó sus datos, pero no su contenido.</p><p class=\"text-body-secondary small\">Guarde el archivo en un lugar seguro, contiene sus mensajes privados. Para eliminar su cuenta, vea <a href=\"[[help:deleteaccount]]\">Suspender o eliminar su cuenta</a>.</p>"
           },
           {
             "@tag": "DATAEXPORTTITLE",
@@ -12974,7 +12974,7 @@
           },
           {
             "@tag": "DRAFTSCONTENT",
-            "#text": "<p>Mientras escribe un tema nuevo o una respuesta, el foro lo guarda como borrador cada pocos segundos y al salir de la página (no para invitados). Esto también funciona en la respuesta rápida. Debajo del editor ve cuándo se guardó el borrador por última vez.</p><p>Si cierra el navegador por error o pierde la conexión, simplemente vuelva a abrir la misma página (<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong> en el mismo foro o la respuesta al mismo tema): el foro restaura su texto y le indica de cuándo es el borrador. <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> debajo del editor elimina el borrador y vacía el editor. Al publicar el tema o la respuesta, su borrador se elimina.</p><p>Tiene un borrador para un tema nuevo en cada foro y un borrador para una respuesta en cada tema.</p><h3 class=\"h6 mt-3\">[[DRAFTS.TITLE]]</h3><p><a href=\"[[page:MyDrafts]]\"><strong>[[TOOLBAR.MYDRAFTS]]</strong></a> en su menú de usuario enumera todos sus borradores con el foro o el tema, el asunto, el comienzo del texto y cuándo se guardó. <strong>[[DRAFTS.CONTINUE]]</strong> abre la página del borrador, <strong>[[DRAFTS.DELETE]]</strong> lo elimina.</p><h3 class=\"h6 mt-3\">[[DRAFTS.SCHEDULED_TOPICS]]</h3><p>Los administradores, los moderadores y los miembros que pueden crear temas fijos pueden publicar un tema nuevo más tarde: elija la fecha y la hora en <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> en las opciones del tema nuevo (en su zona horaria). El tema se guarda y se publica a esa hora en su nombre; entonces se avisa a quienes siguen el foro. Un evento se añade después de publicar el tema, editando el primer mensaje.</p><p>Hasta entonces, <strong>[[TOOLBAR.MYDRAFTS]]</strong> lo muestra en <strong>[[DRAFTS.SCHEDULED_TOPICS]]</strong>:</p><ul><li><strong>[[DRAFTS.PUBLISH_NOW]]</strong> lo publica de inmediato.</li><li><strong>[[DRAFTS.EDIT_SCHEDULED]]</strong> lo devuelve a la página del tema nuevo como borrador del foro; modifíquelo y vuelva a elegir la hora.</li><li><strong>[[DRAFTS.DELETE]]</strong> lo elimina.</li></ul><p class=\"text-body-secondary small\">Si cuando llega la hora ya no puede publicar en el foro, el tema no se publica.</p>"
+            "#text": "<p>Mientras escribe un tema nuevo o una respuesta, el foro lo guarda como borrador cada pocos segundos y al salir de la página (no para invitados). Esto también funciona en la respuesta rápida. Debajo del editor ve cuándo se guardó el borrador por última vez.</p><p>Si cierra el navegador por error o pierde la conexión, simplemente vuelva a abrir la misma página (<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong> en el mismo foro o la respuesta al mismo tema): el foro restaura su texto y le indica de cuándo es el borrador. <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> debajo del editor elimina el borrador y vacía el editor. Al publicar el tema o la respuesta, su borrador se elimina.</p><p>Tiene un borrador para un tema nuevo en cada foro y un borrador para una respuesta en cada tema.</p><h3 class=\"h6 mt-3\">[[DRAFTS.TITLE]]</h3><p><a href=\"[[page:MyDrafts]]\"><strong>[[TOOLBAR.MYDRAFTS]]</strong></a> en su menú de usuario enumera todos sus borradores con el foro o el tema, el asunto, el comienzo del texto y cuándo se guardó. <strong>[[DRAFTS.CONTINUE]]</strong> abre la página del borrador, <strong>[[DRAFTS.DELETE]]</strong> lo elimina.</p><h3 class=\"h6 mt-3\">[[DRAFTS.SCHEDULED_TOPICS]]</h3><p>Los administradores, los moderadores y los miembros que pueden crear temas fijos pueden publicar un tema nuevo más tarde: elija la fecha y la hora en <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> en las opciones del tema nuevo (en su zona horaria). El tema se guarda y se publica a esa hora en su nombre; entonces se avisa a quienes vigilan el foro. Un evento se añade después de publicar el tema, editando el primer mensaje.</p><p>Hasta entonces, <strong>[[TOOLBAR.MYDRAFTS]]</strong> lo muestra en <strong>[[DRAFTS.SCHEDULED_TOPICS]]</strong>:</p><ul><li><strong>[[DRAFTS.PUBLISH_NOW]]</strong> lo publica de inmediato.</li><li><strong>[[DRAFTS.EDIT_SCHEDULED]]</strong> lo devuelve a la página del tema nuevo como borrador del foro; modifíquelo y vuelva a elegir la hora.</li><li><strong>[[DRAFTS.DELETE]]</strong> lo elimina.</li></ul><p class=\"text-body-secondary small\">Si cuando llega la hora ya no puede publicar en el foro, el tema no se publica.</p>"
           },
           {
             "@tag": "DRAFTSTITLE",
@@ -13146,7 +13146,7 @@
           },
           {
             "@tag": "NEWMEMBERSCONTENT",
-            "#text": "<p>Para mantener alejados a los bots de spam y a los spammers, el foro puede limitar lo que hacen los miembros nuevos. Usted es un miembro nuevo hasta que haya escrito un número de mensajes o durante un número de días después de su registro; el administrador decide cuál de las dos cosas y cuántos. Los administradores y los moderadores nunca son miembros nuevos.</p><p>Según la configuración del foro, los miembros nuevos</p><ul><li>solo pueden escribir un número limitado de temas y respuestas en 24 horas,</li><li>no pueden publicar enlaces ni imágenes de otros sitios (en mensajes, ediciones y en la firma),</li><li>no pueden enviar mensajes privados,</li><li>no pueden subir adjuntos.</li></ul><p>Cuando alcanza un límite, el foro se lo indica, p. ej. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Quite los enlaces o inténtelo de nuevo más tarde. Los límites terminan por sí solos, no tiene que hacer nada. Hasta entonces, los moderadores ven la insignia <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> junto a sus mensajes en la cola de moderación.</p>"
+            "#text": "<p>Para mantener alejados a los bots de spam y a los spammers, el foro puede limitar lo que hacen los miembros nuevos. Usted es un miembro nuevo hasta que haya escrito un número de mensajes o durante un número de días después de su registro; el administrador decide cuál de las dos cosas y cuántos. Los administradores y los moderadores nunca son miembros nuevos.</p><p>Según la configuración del foro, los miembros nuevos</p><ul><li>solo pueden escribir un número limitado de temas y respuestas en 24 horas,</li><li>no pueden publicar enlaces ni imágenes de otros sitios (en mensajes, ediciones y en la firma),</li><li>no pueden enviar mensajes privados,</li><li>no pueden subir adjuntos.</li></ul><p>Cuando alcanza un límite, el foro se lo indica, p. ej. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Los límites terminan por sí solos, no tiene que hacer nada. Hasta entonces, los moderadores ven la insignia <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> junto a sus mensajes en la cola de moderación.</p>"
           },
           {
             "@tag": "NEWMEMBERSTITLE",
@@ -13166,7 +13166,7 @@
           },
           {
             "@tag": "PASSKEYSCONTENT",
-            "#text": "<p>Una llave de acceso le permite iniciar sesión sin contraseña: con la huella dactilar, la cara o el PIN de su teléfono u ordenador, o con una llave de seguridad. La llave de acceso se guarda en su dispositivo (o en su gestor de contraseñas), el foro solo almacena su parte pública. Una llave de acceso no se puede adivinar y solo funciona en este foro, por lo que tampoco se la puede robar una página de inicio de sesión falsa.</p><h3 class=\"h6 mt-3\">Añadir una llave de acceso</h3><ol><li>Abra <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (menú de usuario, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) y vaya a la tarjeta <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Introduzca un <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, p. ej. Mi teléfono, y su contraseña actual, y haga clic en <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Confirme con su huella dactilar, su cara, el PIN del dispositivo o su llave de seguridad.</li></ol><p>Puede añadir una llave de acceso para cada uno de sus dispositivos. La lista muestra cuándo se añadió cada llave de acceso y cuándo se usó por última vez; elimine la llave de acceso de un dispositivo perdido o antiguo con <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Iniciar sesión</h3><p>Haga clic en <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> en la página de inicio de sesión y elija su llave de acceso. Como la llave de acceso ya ha comprobado su huella, su cara o su PIN, el foro no pide ningún código de dos factores; solo una llave de seguridad sin PIN lo sigue pidiendo. Su contraseña sigue funcionando, p. ej. en un dispositivo sin su llave de acceso.</p><p class=\"text-body-secondary small\">Las llaves de acceso requieren un navegador actual. Solo se ofrecen cuando el foro gestiona las cuentas por sí mismo (no cuando inicia sesión a través de otro sitio web o aplicación).</p>"
+            "#text": "<p>Una llave de acceso le permite iniciar sesión sin contraseña: con la huella dactilar, la cara o el PIN de su teléfono u ordenador, o con una llave de seguridad. La llave de acceso se guarda en su dispositivo (o en su gestor de contraseñas), el foro solo almacena su parte pública. Una llave de acceso no se puede adivinar y solo funciona en este foro, por lo que tampoco se la puede robar una página de inicio de sesión falsa.</p><h3 class=\"h6 mt-3\">Añadir una llave de acceso</h3><ol><li>Abra <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (menú de usuario, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) y vaya a la tarjeta <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Introduzca un nombre para la llave de acceso en <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, p. ej. Mi teléfono, y su contraseña actual, y haga clic en <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Confirme con su huella dactilar, su cara, el PIN del dispositivo o su llave de seguridad.</li></ol><p>Puede añadir una llave de acceso para cada uno de sus dispositivos. La lista muestra cuándo se añadió cada llave de acceso y cuándo se usó por última vez; elimine la llave de acceso de un dispositivo perdido o antiguo con <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Iniciar sesión</h3><p>Haga clic en <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> en la página de inicio de sesión y elija su llave de acceso. Como la llave de acceso ya ha comprobado su huella, su cara o su PIN, el foro no pide ningún código de dos factores; solo una llave de seguridad sin PIN lo sigue pidiendo. Su contraseña sigue funcionando, p. ej. en un dispositivo sin su llave de acceso.</p><p class=\"text-body-secondary small\">Las llaves de acceso requieren un navegador actual. Solo se ofrecen cuando el foro gestiona las cuentas por sí mismo (no cuando inicia sesión a través de otro sitio web o aplicación).</p>"
           },
           {
             "@tag": "PASSKEYSTITLE",
@@ -13294,7 +13294,7 @@
           },
           {
             "@tag": "SEARCHLONGER",
-            "#text": "La búsqueda introducida es muy corta, debes tener al menos 3 letras."
+            "#text": "La búsqueda introducida es muy corta, debe tener al menos 3 letras."
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
@@ -13330,7 +13330,7 @@
           },
           {
             "@tag": "WARNINGSCONTENT",
-            "#text": "<p>Cuando un mensaje infringe las normas del foro, un moderador puede advertir a su autor. Una advertencia tiene un motivo y puntos.</p><h3 class=\"h6 mt-3\">Cuando recibe una advertencia</h3><ul><li>El mensaje muestra la advertencia con su motivo, solo a usted y a los moderadores.</li><li>Normalmente también recibe un mensaje privado con el motivo, los puntos y cuántos puntos de advertencia activos tiene ahora.</li><li>Los puntos cuentan durante un número de días (el mensaje indica cuántos), después la advertencia caduca; algunas advertencias no caducan nunca.</li></ul><p>Cuando sus puntos activos alcanzan el límite del foro, su cuenta se suspende durante algunos días: hasta entonces no puede usar el foro, y recibe un correo electrónico al respecto. Lea las normas del foro (vea <a href=\"[[help:privacy]]\">Privacidad, cookies y normas</a>) y póngase en contacto con el moderador por mensaje privado si tiene preguntas sobre una advertencia.</p><h3 class=\"h6 mt-3\">Para moderadores</h3><p>Elija <strong>[[WARNUSER.TITLE]]</strong> en el menú del mensaje. Introduzca el <strong>[[WARNUSER.REASON]]</strong>, los <strong>[[WARNUSER.POINTS]]</strong> y el número de días en <strong>[[WARNUSER.EXPIRE_DAYS]]</strong> (0: los puntos cuentan siempre), y elija si desea <strong>[[WARNUSER.SEND_MESSAGE]]</strong>. La página muestra las advertencias anteriores del miembro con los puntos activos y cuántos puntos suspenden al miembro; allí se puede quitar una advertencia, y entonces sus puntos dejan de contar.</p><p>No se puede advertir a los invitados, a los administradores ni a uno mismo; a otros moderadores, solo los administradores. Los puntos que suspenden a un miembro, los días de la suspensión y los días predeterminados de los puntos los establece el administrador.</p>"
+            "#text": "<p>Cuando un mensaje infringe las normas del foro, un moderador puede advertir a su autor. Una advertencia tiene un motivo y puntos.</p><h3 class=\"h6 mt-3\">Cuando recibe una advertencia</h3><ul><li>El mensaje muestra la advertencia con su motivo, solo a usted y a los moderadores.</li><li>Normalmente también recibe un mensaje privado con el motivo, los puntos y cuántos puntos de advertencia activos tiene ahora.</li><li>Los puntos cuentan durante un número de días (el mensaje indica cuántos), después la advertencia caduca; algunas advertencias no caducan nunca.</li></ul><p>Cuando sus puntos activos alcanzan el límite del foro, su cuenta se suspende durante algunos días: hasta entonces no puede usar el foro, y recibe un correo electrónico al respecto. Lea las normas del foro (vea <a href=\"[[help:privacy]]\">Privacidad, cookies y normas</a>) y póngase en contacto con el moderador por mensaje privado si tiene preguntas sobre una advertencia.</p><h3 class=\"h6 mt-3\">Para moderadores</h3><p>Elija <strong>[[WARNUSER.TITLE]]</strong> en el menú del mensaje y rellene el formulario:</p><ul><li><strong>[[WARNUSER.REASON]]</strong> – por qué se advierte al miembro; el miembro lo ve.</li><li><strong>[[WARNUSER.POINTS]]</strong> – la gravedad de la advertencia.</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong> – cuándo caduca la advertencia; 0: los puntos cuentan siempre.</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong> – el miembro recibe el motivo y los puntos en un mensaje privado suyo.</li></ul><p>La página también muestra las advertencias anteriores del miembro con los puntos activos y cuántos puntos suspenden al miembro; allí se puede quitar una advertencia, y entonces sus puntos dejan de contar.</p><p>No se puede advertir a los invitados, a los administradores ni a uno mismo; a otros moderadores, solo los administradores. Los puntos que suspenden a un miembro, los días de la suspensión y los días predeterminados de los puntos los establece el administrador.</p>"
           },
           {
             "@tag": "WARNINGSTITLE",
@@ -13338,7 +13338,7 @@
           },
           {
             "@tag": "WELCOME",
-            "#text": "Aquí podrás encontrar respuestas a preguntas sobre el funcionamiento del tablero. Usa los enlaces de la izquierda o la caja de búsqueda para encontrar lo que estás buscando."
+            "#text": "Aquí podrá encontrar respuestas a preguntas sobre el funcionamiento del tablero. Use los enlaces de la izquierda o la caja de búsqueda para encontrar lo que está buscando."
           },
           {
             "@tag": "WIKICONTENT",
@@ -13788,7 +13788,7 @@
           },
           {
             "@tag": "PASSKEY_FAILED",
-            "#text": "El inicio de sesión con la llave de acceso falló. Inténtalo de nuevo o usa tu contraseña."
+            "#text": "El inicio de sesión con la llave de acceso falló. Inténtelo de nuevo o use su contraseña."
           },
           {
             "@tag": "PASSKEY_SIGNIN",
@@ -14640,11 +14640,11 @@
         "Resource": [
           {
             "@tag": "NO_LINKS",
-            "#text": "Como miembro nuevo todavía no puedes publicar enlaces ni imágenes de otros sitios. Elimínalos, por favor."
+            "#text": "Como miembro nuevo todavía no puede publicar enlaces ni imágenes de otros sitios. Elimínelos, por favor."
           },
           {
             "@tag": "POSTS_PER_DAY",
-            "#text": "Como miembro nuevo puedes escribir {0} mensajes en 24 horas. Inténtalo de nuevo más tarde."
+            "#text": "Como miembro nuevo puede escribir {0} mensajes en 24 horas. Inténtelo de nuevo más tarde."
           }
         ]
       },

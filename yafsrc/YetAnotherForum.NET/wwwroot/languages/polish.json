@@ -3226,7 +3226,7 @@
           },
           {
             "@tag": "VIEW_PERMISSION_HELP",
-            "#text": "Kto widzi wartość w profilu i w informacjach o użytkowniku przy postach. Członek i administratorzy widzą ją zawsze."
+            "#text": "Kto widzi wartość w profilu i w informacjach o użytkowniku przy postach. Sam użytkownik i administratorzy widzą ją zawsze."
           }
         ]
       },
@@ -5747,7 +5747,7 @@
           },
           {
             "@tag": "HEADER_NEW_MEMBERS",
-            "#text": "Nowi członkowie"
+            "#text": "Nowi użytkownicy"
           },
           {
             "@tag": "HEADER_PASSWORD",
@@ -6123,7 +6123,7 @@
           },
           {
             "@tag": "NEW_MEMBERS_INFO",
-            "#text": "Ograniczenia dla nowych członków przeciw botom i spamerom. Administratorzy i moderatorzy nigdy nie są nowi. Przy 0 dla postów i dni nikt nie jest nowy, a ograniczenia są wyłączone."
+            "#text": "Ograniczenia dla nowych użytkowników przeciw botom i spamerom. Administratorzy i moderatorzy nigdy nie są nowi. Przy 0 dla postów i dni nikt nie jest nowy, a ograniczenia są wyłączone."
           },
           {
             "@tag": "NEW_MEMBER_DAYS",
@@ -6131,7 +6131,7 @@
           },
           {
             "@tag": "NEW_MEMBER_DAYS_HELP",
-            "#text": "Członek jest nowy przez tyle dni po rejestracji (0: dni się nie liczą)."
+            "#text": "Użytkownik jest nowy przez tyle dni po rejestracji (0: dni się nie liczą)."
           },
           {
             "@tag": "NEW_MEMBER_NO_LINKS",
@@ -6139,7 +6139,7 @@
           },
           {
             "@tag": "NEW_MEMBER_NO_LINKS_HELP",
-            "#text": "Nowi członkowie nie mogą publikować linków ani obrazów z innych stron (w postach i podpisie)."
+            "#text": "Nowi użytkownicy nie mogą publikować linków ani obrazów z innych stron (w postach i podpisie)."
           },
           {
             "@tag": "NEW_MEMBER_NO_PM",
@@ -6147,7 +6147,7 @@
           },
           {
             "@tag": "NEW_MEMBER_NO_PM_HELP",
-            "#text": "Nowi członkowie nie mogą wysyłać prywatnych wiadomości."
+            "#text": "Nowi użytkownicy nie mogą wysyłać prywatnych wiadomości."
           },
           {
             "@tag": "NEW_MEMBER_NO_UPLOADS",
@@ -6155,7 +6155,7 @@
           },
           {
             "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
-            "#text": "Nowi członkowie nie mogą przesyłać załączników."
+            "#text": "Nowi użytkownicy nie mogą przesyłać załączników."
           },
           {
             "@tag": "NEW_MEMBER_POSTS",
@@ -6163,7 +6163,7 @@
           },
           {
             "@tag": "NEW_MEMBER_POSTS_HELP",
-            "#text": "Członek jest nowy, dopóki ma mniej postów niż ta liczba (0: posty się nie liczą)."
+            "#text": "Użytkownik jest nowy, dopóki ma mniej postów niż ta liczba (0: posty się nie liczą)."
           },
           {
             "@tag": "NEW_MEMBER_POSTS_PER_DAY",
@@ -6171,7 +6171,7 @@
           },
           {
             "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
-            "#text": "Największa liczba tematów i odpowiedzi, jaką nowy członek może napisać w ciągu 24 godzin (0: bez limitu)."
+            "#text": "Największa liczba tematów i odpowiedzi, jaką nowy użytkownik może napisać w ciągu 24 godzin (0: bez limitu)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -9466,7 +9466,7 @@
           },
           {
             "@tag": "ADD_EVENT_HELP",
-            "#text": "Data tematu (spotkanie, wydanie, ...): jest wyświetlana nad postami i w kalendarzu, członkowie mogą zgłosić udział."
+            "#text": "Data tematu (spotkanie, wydanie, ...): jest wyświetlana nad postami i w kalendarzu, użytkownicy mogą zgłosić udział."
           },
           {
             "@tag": "ADD_TO_CALENDAR",
@@ -9482,11 +9482,11 @@
           },
           {
             "@tag": "ATTENDING_ADDED",
-            "#text": "Jesteś na liście członków, którzy biorą udział."
+            "#text": "Jesteś na liście użytkowników, którzy biorą udział."
           },
           {
             "@tag": "ATTENDING_REMOVED",
-            "#text": "Nie jesteś już na liście członków, którzy biorą udział."
+            "#text": "Nie jesteś już na liście użytkowników, którzy biorą udział."
           },
           {
             "@tag": "END",
@@ -13146,7 +13146,7 @@
           },
           {
             "@tag": "NEWMEMBERSCONTENT",
-            "#text": "<p>Aby powstrzymać boty i spamerów, forum może ograniczać działania nowych użytkowników. Jesteś nowym użytkownikiem, dopóki nie napiszesz określonej liczby postów lub przez określoną liczbę dni od rejestracji - które z tych kryteriów obowiązuje i jakie są wartości, decyduje administrator. Administratorzy i moderatorzy nigdy nie są nowymi użytkownikami.</p><p>W zależności od ustawień forum nowi użytkownicy</p><ul><li>mogą napisać tylko określoną liczbę tematów i odpowiedzi w ciągu 24 godzin,</li><li>nie mogą publikować linków ani obrazów z innych stron (w postach, edycjach i podpisie),</li><li>nie mogą wysyłać prywatnych wiadomości,</li><li>nie mogą przesyłać załączników.</li></ul><p>Gdy osiągniesz limit, forum cię o tym poinformuje, np. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Usuń linki lub spróbuj ponownie później. Ograniczenia znikają same, nie musisz nic robić. Do tego czasu moderatorzy widzą w kolejce moderacji odznakę <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> obok twoich postów.</p>"
+            "#text": "<p>Aby powstrzymać boty i spamerów, forum może ograniczać działania nowych użytkowników. Jesteś nowym użytkownikiem, dopóki nie napiszesz określonej liczby postów lub przez określoną liczbę dni od rejestracji - które z tych kryteriów obowiązuje i jakie są wartości, decyduje administrator. Administratorzy i moderatorzy nigdy nie są nowymi użytkownikami.</p><p>W zależności od ustawień forum nowi użytkownicy</p><ul><li>mogą napisać tylko określoną liczbę tematów i odpowiedzi w ciągu 24 godzin,</li><li>nie mogą publikować linków ani obrazów z innych stron (w postach, edycjach i podpisie),</li><li>nie mogą wysyłać prywatnych wiadomości,</li><li>nie mogą przesyłać załączników.</li></ul><p>Gdy osiągniesz limit, forum cię o tym poinformuje, np. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Ograniczenia znikają same, nie musisz nic robić. Do tego czasu moderatorzy widzą w kolejce moderacji odznakę <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> obok twoich postów.</p>"
           },
           {
             "@tag": "NEWMEMBERSTITLE",
@@ -13330,7 +13330,7 @@
           },
           {
             "@tag": "WARNINGSCONTENT",
-            "#text": "<p>Gdy post łamie regulamin forum, moderator może ostrzec jego autora. Ostrzeżenie ma powód i punkty.</p><h3 class=\"h6 mt-3\">Gdy otrzymasz ostrzeżenie</h3><ul><li>Post pokazuje ostrzeżenie wraz z powodem, tylko tobie i moderatorom.</li><li>Zwykle otrzymujesz też prywatną wiadomość z powodem, punktami i informacją, ile aktywnych punktów ostrzeżeń masz teraz.</li><li>Punkty liczą się przez określoną liczbę dni (wiadomość podaje ile), potem ostrzeżenie wygasa; niektóre ostrzeżenia nigdy nie wygasają.</li></ul><p>Gdy twoje aktywne punkty osiągną limit forum, twoje konto zostaje zawieszone na kilka dni: do tego czasu nie możesz korzystać z forum, a o zawieszeniu informuje cię e-mail. Przeczytaj regulamin forum (zobacz <a href=\"[[help:privacy]]\">Prywatność, ciasteczka i regulamin</a>) i skontaktuj się z moderatorem przez prywatną wiadomość, jeśli masz pytania dotyczące ostrzeżenia.</p><h3 class=\"h6 mt-3\">Dla moderatorów</h3><p>Wybierz <strong>[[WARNUSER.TITLE]]</strong> w menu postu. Wypełnij pola <strong>[[WARNUSER.REASON]]</strong>, <strong>[[WARNUSER.POINTS]]</strong> i <strong>[[WARNUSER.EXPIRE_DAYS]]</strong> (0: punkty liczą się zawsze) i zdecyduj, czy zaznaczyć opcję <strong>[[WARNUSER.SEND_MESSAGE]]</strong>. Strona pokazuje wcześniejsze ostrzeżenia użytkownika z aktywnymi punktami oraz liczbę punktów, po której użytkownik zostaje zawieszony; można tam usunąć ostrzeżenie, a wtedy jego punkty przestają się liczyć.</p><p>Nie można ostrzec gości, administratorów ani samego siebie, a innych moderatorów mogą ostrzegać tylko administratorzy. Liczbę punktów, po której użytkownik zostaje zawieszony, liczbę dni zawieszenia i domyślną liczbę dni ważności punktów ustala administrator.</p>"
+            "#text": "<p>Gdy post łamie regulamin forum, moderator może ostrzec jego autora. Ostrzeżenie ma powód i punkty.</p><h3 class=\"h6 mt-3\">Gdy otrzymasz ostrzeżenie</h3><ul><li>Post pokazuje ostrzeżenie wraz z powodem, tylko tobie i moderatorom.</li><li>Zwykle otrzymujesz też prywatną wiadomość z powodem, punktami i informacją, ile aktywnych punktów ostrzeżeń masz teraz.</li><li>Punkty liczą się przez określoną liczbę dni (wiadomość podaje ile), potem ostrzeżenie wygasa; niektóre ostrzeżenia nigdy nie wygasają.</li></ul><p>Gdy twoje aktywne punkty osiągną limit forum, twoje konto zostaje zawieszone na kilka dni: do tego czasu nie możesz korzystać z forum, a o zawieszeniu informuje cię e-mail. Przeczytaj regulamin forum (zobacz <a href=\"[[help:privacy]]\">Prywatność, ciasteczka i regulamin</a>) i skontaktuj się z moderatorem przez prywatną wiadomość, jeśli masz pytania dotyczące ostrzeżenia.</p><h3 class=\"h6 mt-3\">Dla moderatorów</h3><p>Wybierz <strong>[[WARNUSER.TITLE]]</strong> w menu postu i wypełnij formularz:</p><ul><li><strong>[[WARNUSER.REASON]]</strong> - dlaczego użytkownik otrzymuje ostrzeżenie; użytkownik go widzi.</li><li><strong>[[WARNUSER.POINTS]]</strong> - jak poważne jest ostrzeżenie.</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong> - kiedy ostrzeżenie wygasa; 0: punkty liczą się zawsze.</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong> - użytkownik otrzyma powód i punkty w prywatnej wiadomości od ciebie.</li></ul><p>Strona pokazuje też wcześniejsze ostrzeżenia użytkownika z aktywnymi punktami oraz liczbę punktów, po której użytkownik zostaje zawieszony; można tam usunąć ostrzeżenie, a wtedy jego punkty przestają się liczyć.</p><p>Nie można ostrzec gości, administratorów ani samego siebie, a innych moderatorów mogą ostrzegać tylko administratorzy. Liczbę punktów, po której użytkownik zostaje zawieszony, liczbę dni zawieszenia i domyślną liczbę dni ważności punktów ustala administrator.</p>"
           },
           {
             "@tag": "WARNINGSTITLE",
@@ -14364,7 +14364,7 @@
           },
           {
             "@tag": "NEW_MEMBER",
-            "#text": "Nowy członek"
+            "#text": "Nowy użytkownik"
           },
           {
             "@tag": "NOTES_COUNT",
@@ -14640,11 +14640,11 @@
         "Resource": [
           {
             "@tag": "NO_LINKS",
-            "#text": "Jako nowy członek nie możesz jeszcze publikować linków ani obrazów z innych stron. Usuń je."
+            "#text": "Jako nowy użytkownik nie możesz jeszcze publikować linków ani obrazów z innych stron. Usuń je."
           },
           {
             "@tag": "POSTS_PER_DAY",
-            "#text": "Jako nowy członek możesz napisać {0} postów w ciągu 24 godzin. Spróbuj ponownie później."
+            "#text": "Jako nowy użytkownik możesz napisać {0} postów w ciągu 24 godzin. Spróbuj ponownie później."
           }
         ]
       },
@@ -15433,11 +15433,11 @@
           },
           {
             "@tag": "WIKI_HELP",
-            "#text": "Post wiki: może go edytować każdy członek, który może odpowiadać na tym forum"
+            "#text": "Post wiki: może go edytować każdy użytkownik, który może odpowiadać na tym forum"
           },
           {
             "@tag": "WIKI_MADE",
-            "#text": "Post jest teraz postem wiki: może go edytować każdy członek, który może odpowiadać na tym forum."
+            "#text": "Post jest teraz postem wiki: może go edytować każdy użytkownik, który może odpowiadać na tym forum."
           },
           {
             "@tag": "WIKI_MAKE",
@@ -15612,7 +15612,7 @@
           },
           {
             "@tag": "NOTES_INFO",
-            "#text": "Tylko moderatorzy i administratorzy widzą te notatki, członek ich nie widzi."
+            "#text": "Tylko moderatorzy i administratorzy widzą te notatki, użytkownik ich nie widzi."
           },
           {
             "@tag": "NOTES_TITLE",
@@ -15636,7 +15636,7 @@
           },
           {
             "@tag": "NOTE_PLACEHOLDER",
-            "#text": "Notatka o tym członku dla innych moderatorów"
+            "#text": "Notatka o tym użytkowniku dla innych moderatorów"
           },
           {
             "@tag": "NOTE_UNKNOWN_AUTHOR",

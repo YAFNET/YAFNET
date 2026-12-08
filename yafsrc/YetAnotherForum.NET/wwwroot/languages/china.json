@@ -13146,7 +13146,7 @@
           },
           {
             "@tag": "NEWMEMBERSCONTENT",
-            "#text": "<p>为了阻止垃圾机器人和发垃圾信息的人，论坛可以限制新会员的操作。在你发表一定数量的帖子之前，或在注册后的一定天数内，你都属于新会员，具体采用哪种方式以及数量多少由管理员决定。管理员和版主永远不算新会员。</p><p>根据论坛的设置，新会员</p><ul><li>在 24 小时内只能发表一定数量的主题和回复，</li><li>不能发布链接或来自其他网站的图片（在帖子、编辑和签名中），</li><li>不能发送私信，</li><li>不能上传附件。</li></ul><p>当你达到某项限制时，论坛会告诉你，例如：<strong>[[NEW_MEMBER.NO_LINKS]]</strong> 请删除链接或稍后再试。这些限制会自动解除，你无需做任何事情。在此之前，版主会在审核队列中你的帖子旁边看到<strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>徽章。</p>"
+            "#text": "<p>为了阻止垃圾机器人和发垃圾信息的人，论坛可以限制新会员的操作。在你发表一定数量的帖子之前，或在注册后的一定天数内，你都属于新会员，具体采用哪种方式以及数量多少由管理员决定。管理员和版主永远不算新会员。</p><p>根据论坛的设置，新会员</p><ul><li>在 24 小时内只能发表一定数量的主题和回复，</li><li>不能发布链接或来自其他网站的图片（在帖子、编辑和签名中），</li><li>不能发送私信，</li><li>不能上传附件。</li></ul><p>当你达到某项限制时，论坛会告诉你，例如：<strong>[[NEW_MEMBER.NO_LINKS]]</strong>这些限制会自动解除，你无需做任何事情。在此之前，版主会在审核队列中你的帖子旁边看到<strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>徽章。</p>"
           },
           {
             "@tag": "NEWMEMBERSTITLE",
@@ -13166,7 +13166,7 @@
           },
           {
             "@tag": "PASSKEYSCONTENT",
-            "#text": "<p>通行密钥让你无需密码即可登录：使用手机或电脑的指纹、面容或 PIN，或使用安全密钥。通行密钥保存在你的设备上（或你的密码管理器中），论坛只存储它的公开部分。通行密钥无法被猜到，而且只在本论坛有效，因此也不会被虚假的登录页面窃取。</p><h3 class=\"h6 mt-3\">添加通行密钥</h3><ol><li>打开<a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a>（用户菜单，<strong>[[TOOLBAR.MYSETTINGS]]</strong>），转到<strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>卡片。</li><li>输入<strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>（例如“我的手机”）和你的当前密码，然后点击<strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>。</li><li>使用你的指纹、面容、设备的 PIN 或安全密钥进行确认。</li></ol><p>你可以为每台设备分别添加一个通行密钥。列表会显示每个通行密钥的添加时间和最后使用时间；丢失或旧设备的通行密钥可以通过<strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>删除。</p><h3 class=\"h6 mt-3\">登录</h3><p>在登录页面点击<strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>，然后选择你的通行密钥。由于通行密钥已经验证了你的指纹、面容或 PIN，论坛不会再要求输入双重身份验证码；只有没有 PIN 的安全密钥仍会要求输入。你的密码仍然可以使用，例如在没有通行密钥的设备上。</p><p class=\"text-body-secondary small\">通行密钥需要较新的浏览器。只有当论坛自己管理账户时才会提供通行密钥（通过其他网站或应用登录时不提供）。</p>"
+            "#text": "<p>通行密钥让你无需密码即可登录：使用手机或电脑的指纹、面容或 PIN，或使用安全密钥。通行密钥保存在你的设备上（或你的密码管理器中），论坛只存储它的公开部分。通行密钥无法被猜到，而且只在本论坛有效，因此也不会被虚假的登录页面窃取。</p><h3 class=\"h6 mt-3\">添加通行密钥</h3><ol><li>打开<a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a>（用户菜单，<strong>[[TOOLBAR.MYSETTINGS]]</strong>），转到<strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>卡片。</li><li>在<strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>中输入通行密钥的名称（例如“我的手机”），再输入你的当前密码，然后点击<strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>。</li><li>使用你的指纹、面容、设备的 PIN 或安全密钥进行确认。</li></ol><p>你可以为每台设备分别添加一个通行密钥。列表会显示每个通行密钥的添加时间和最后使用时间；丢失或旧设备的通行密钥可以通过<strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>删除。</p><h3 class=\"h6 mt-3\">登录</h3><p>在登录页面点击<strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>，然后选择你的通行密钥。由于通行密钥已经验证了你的指纹、面容或 PIN，论坛不会再要求输入双重身份验证码；只有没有 PIN 的安全密钥仍会要求输入。你的密码仍然可以使用，例如在没有通行密钥的设备上。</p><p class=\"text-body-secondary small\">通行密钥需要较新的浏览器。只有当论坛自己管理账户时才会提供通行密钥（通过其他网站或应用登录时不提供）。</p>"
           },
           {
             "@tag": "PASSKEYSTITLE",
@@ -13330,7 +13330,7 @@
           },
           {
             "@tag": "WARNINGSCONTENT",
-            "#text": "<p>当帖子违反论坛规则时，版主可以警告其作者。警告包含原因和积分。</p><h3 class=\"h6 mt-3\">当你收到警告时</h3><ul><li>帖子会显示警告及其原因，仅你和版主可见。</li><li>通常你还会收到一条私信，其中包含原因、积分以及你目前有效的警告积分。</li><li>积分在一定天数内有效（私信中会说明天数），之后警告过期；有些警告永不过期。</li></ul><p>当你的有效积分达到论坛的上限时，你的账户会被暂停若干天：在此期间你无法使用论坛，并会收到一封相关的电子邮件。请阅读论坛规则（请参阅<a href=\"[[help:privacy]]\">隐私、Cookie 与规则</a>），如果你对警告有疑问，请通过私信联系版主。</p><h3 class=\"h6 mt-3\">版主须知</h3><p>在帖子菜单中选择<strong>[[WARNUSER.TITLE]]</strong>。填写<strong>[[WARNUSER.REASON]]</strong>、<strong>[[WARNUSER.POINTS]]</strong>和<strong>[[WARNUSER.EXPIRE_DAYS]]</strong>（0：积分永久有效），并选择是否<strong>[[WARNUSER.SEND_MESSAGE]]</strong>。该页面会显示该会员以前的警告、有效积分以及多少积分会导致会员被暂停；可以在那里撤销警告，之后其积分不再计算。</p><p>访客、管理员和你自己不能被警告，其他版主只能由管理员警告。导致暂停的积分、暂停天数以及积分的默认有效天数由管理员设置。</p>"
+            "#text": "<p>当帖子违反论坛规则时，版主可以警告其作者。警告包含原因和积分。</p><h3 class=\"h6 mt-3\">当你收到警告时</h3><ul><li>帖子会显示警告及其原因，仅你和版主可见。</li><li>通常你还会收到一条私信，其中包含原因、积分以及你目前有效的警告积分。</li><li>积分在一定天数内有效（私信中会说明天数），之后警告过期；有些警告永不过期。</li></ul><p>当你的有效积分达到论坛的上限时，你的账户会被暂停若干天：在此期间你无法使用论坛，并会收到一封相关的电子邮件。请阅读论坛规则（请参阅<a href=\"[[help:privacy]]\">隐私、Cookie 与规则</a>），如果你对警告有疑问，请通过私信联系版主。</p><h3 class=\"h6 mt-3\">版主须知</h3><p>在帖子菜单中选择<strong>[[WARNUSER.TITLE]]</strong>，然后填写表单：</p><ul><li><strong>[[WARNUSER.REASON]]</strong>：会员被警告的原因，该会员可以看到。</li><li><strong>[[WARNUSER.POINTS]]</strong>：警告的严重程度。</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong>：警告何时过期；0：积分永久有效。</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong>：会员会收到你发出的私信，其中包含原因和积分。</li></ul><p>该页面还会显示该会员以前的警告、有效积分以及多少积分会导致会员被暂停；可以在那里撤销警告，之后其积分不再计算。</p><p>访客、管理员和你自己不能被警告，其他版主只能由管理员警告。导致暂停的积分、暂停天数以及积分的默认有效天数由管理员设置。</p>"
           },
           {
             "@tag": "WARNINGSTITLE",
