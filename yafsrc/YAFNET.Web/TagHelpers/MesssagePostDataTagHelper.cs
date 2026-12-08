@@ -135,7 +135,7 @@ public class MessagePostDataTagHelper : MessagePostTagHelper
             var formattedMessage = this.HighlightMessage(
                 await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
                     this.Message, this.CurrentMessage.ID, this.DisplayUserId, false,
-                    editedMessageDateTime));
+                    editedMessageDateTime, this.MessageFlags));
 
             output.Content.AppendHtml(formattedMessage);
 
@@ -156,7 +156,7 @@ public class MessagePostDataTagHelper : MessagePostTagHelper
         {
             var formattedMessage = this.HighlightMessage(
                 await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
-                    this.Message, this.CurrentMessage.ID, this.DisplayUserId));
+                    this.Message, this.CurrentMessage.ID, this.DisplayUserId, messageFlags: this.MessageFlags));
 
             output.Content.AppendHtml(formattedMessage);
 

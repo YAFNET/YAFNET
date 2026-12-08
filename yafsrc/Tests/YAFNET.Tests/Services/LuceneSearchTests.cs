@@ -194,6 +194,17 @@ public class LuceneSearchTests
     }
 
     [Test]
+    [Description("A post of the html editor of older versions is shown formatted in the results, not as encoded html")]
+    public async Task Html_Post_In_Results_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "<p>the <b>quick fox</b> &amp; <script>x</script></p>", new MessageFlags { IsHtml = true, IsApproved = true });
+
+        var (results, _) = await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10);
+
+        results.Single().Message.Should().Be("the <strong>quick <mark>fox</mark></strong> &amp; x");
+    }
+
+    [Test]
     [Description("A match in a code block is highlighted, no marker is left in the code")]
     public async Task Highlight_In_Code_Block_Test()
     {
@@ -637,7 +648,7 @@ public class LuceneSearchTests
 
         var search = this.NewSearch();
         var message = this.Message(1, 10, this.forumA, "Lucene rocks", "the quick brown fox");
-        message.Flags = new MessageFlags { IsApproved = true }.BitValue;
+        message.Flags = new MessageFlags { IsHtml = false, IsApproved = true }.BitValue;
 
         search.AddSearchIndexItem(message);
         search.UpdateSearchIndexItem(message, true);
@@ -762,7 +773,7 @@ public class LuceneSearchTests
     {
         var search = this.NewSearch();
         var message = this.Message(messageId, topicId, forumId, topic, text);
-        message.Flags = (flags ?? new MessageFlags { IsApproved = true }).BitValue;
+        message.Flags = (flags ?? new MessageFlags { IsHtml = false, IsApproved = true }).BitValue;
         search.AddSearchIndexItem(message);
         search.Dispose();
     }
@@ -773,7 +784,7 @@ public class LuceneSearchTests
         {
             MessageId = messageId,
             Message = text,
-            Flags = new MessageFlags { IsApproved = true }.BitValue,
+            Flags = new MessageFlags { IsHtml = false, IsApproved = true }.BitValue,
             Posted = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ", CultureInfo.InvariantCulture),
             UserName = "Alice",
             UserDisplayName = "Alice A.",

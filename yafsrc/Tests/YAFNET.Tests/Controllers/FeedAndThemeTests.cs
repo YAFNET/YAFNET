@@ -41,6 +41,7 @@ using YAF.Core.Handlers;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
+using YAF.Types.Flags;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Objects;
@@ -80,7 +81,7 @@ public class FeedAndThemeTests
         this.permissions.Check(Arg.Any<ViewPermissions>()).Returns(true);
 
         var format = Substitute.For<IFormatMessage>();
-        format.FormatSyndicationMessageAsync(Arg.Any<string>(), Arg.Any<int>(), Arg.Any<int>())
+        format.FormatSyndicationMessageAsync(Arg.Any<string>(), Arg.Any<int>(), Arg.Any<int>(), Arg.Any<MessageFlags>())
             .Returns(c => Task.FromResult(c.ArgAt<string>(0)));
 
         var badWords = Substitute.For<IBadWordReplace>();

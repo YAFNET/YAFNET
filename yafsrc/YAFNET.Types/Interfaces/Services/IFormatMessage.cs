@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -58,12 +58,14 @@ public interface IFormatMessage
     /// <param name="messageAuthorUserId">The message author user identifier.</param>
     /// <param name="targetBlankOverride">if set to <c>true</c> [target blank override].</param>
     /// <param name="messageLastEdited">The message last edited.</param>
+    /// <param name="messageFlags">The flags of the message, a message of the html editor of older versions is converted.</param>
     /// <returns>A Task&lt;System.String&gt; representing the asynchronous operation.</returns>
     Task<string> FormatMessageWithAllBBCodesAsync(string message,
         int messageId,
         int? messageAuthorUserId = null,
         bool? targetBlankOverride = false,
-        DateTime? messageLastEdited = null);
+        DateTime? messageLastEdited = null,
+        MessageFlags messageFlags = null);
 
     /// <summary>
     /// Format the Syndication Message
@@ -74,10 +76,11 @@ public interface IFormatMessage
     /// <param name="messageId">
     ///     The Message Id</param>
     /// <param name="messageAuthorId">The Message Author User Id</param>
+    /// <param name="messageFlags">The flags of the message, a message of the html editor of older versions is converted.</param>
     /// <returns>
     /// The formatted message.
     /// </returns>
-    Task<string> FormatSyndicationMessageAsync(string message, int messageId, int messageAuthorId);
+    Task<string> FormatSyndicationMessageAsync(string message, int messageId, int messageAuthorId, MessageFlags messageFlags = null);
 
     /// <summary>
     /// Removes nested quotes from the given message body.

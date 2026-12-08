@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
+using YAF.Types.Flags;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
@@ -94,7 +95,8 @@ public class PrintTopicModel : ForumPage
             post.Message = await this.Get<IFormatMessage>().FormatSyndicationMessageAsync(
                 post.Message,
                 post.MessageID,
-                post.UserID);
+                post.UserID,
+                new MessageFlags(post.Flags));
         }
 
         this.Posts = posts;

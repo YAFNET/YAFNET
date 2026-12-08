@@ -229,7 +229,7 @@ public sealed class TestDatabase : IDisposable
             IP = "127.0.0.1",
             ReplyTo = replyTo,
             Position = position.HasValue ? position.Value + 1 : 0,
-            Flags = new MessageFlags { IsHtml = true, IsBBCode = true, IsSmilies = true, IsApproved = true }.BitValue,
+            Flags = new MessageFlags { IsHtml = false, IsBBCode = true, IsSmilies = true, IsApproved = true }.BitValue,
             IsModeratorChanged = false
         };
 

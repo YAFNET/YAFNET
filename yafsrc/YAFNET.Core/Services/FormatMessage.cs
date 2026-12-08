@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -127,13 +127,17 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// <param name="messageAuthorUserId">The message author user identifier.</param>
     /// <param name="targetBlankOverride">if set to <c>true</c> [target blank override].</param>
     /// <param name="messageLastEdited">The message last edited.</param>
+    /// <param name="messageFlags">The flags of the message, a message of the html editor of older versions is converted.</param>
     /// <returns>A Task&lt;System.String&gt; representing the asynchronous operation.</returns>
     public async Task<string> FormatMessageWithAllBBCodesAsync(string message,
         int messageId,
         int? messageAuthorUserId = null,
         bool? targetBlankOverride = false,
-        DateTime? messageLastEdited = null)
+        DateTime? messageLastEdited = null,
+        MessageFlags messageFlags = null)
     {
+        message = await this.ConvertHtmlMessageAsync(message, messageFlags);
+
         var formattedMessage = await this.FormatAsync(
             message,
             messageId,
@@ -234,14 +238,18 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// <param name="messageId">
     ///     The Message Id</param>
     /// <param name="messageAuthorId">The Message Author User Id</param>
+    /// <param name="messageFlags">The flags of the message, a message of the html editor of older versions is converted.</param>
     /// <returns>
     /// The formatted message.
     /// </returns>
     public async Task<string> FormatSyndicationMessageAsync(
         string message,
         int messageId,
-        int messageAuthorId)
+        int messageAuthorId,
+        MessageFlags messageFlags = null)
     {
+        message = await this.ConvertHtmlMessageAsync(message, messageFlags);
+
         // Remove HIDDEN Text
         message = this.RemoveHiddenBBCodeContent(message);
 
@@ -255,6 +263,23 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
             messageAuthorId);
 
         return formattedMessage;
+    }
+
+    /// <summary>
+    /// Converts a message of the html editor of older versions (<see cref="MessageFlags.IsHtml"/>) to bb code.
+    /// Html is not shown as it is (it could contain scripts), the bb code is formatted and encoded like every other message.
+    /// </summary>
+    /// <param name="message">The message.</param>
+    /// <param name="messageFlags">The message flags, without flags the message is bb code.</param>
+    /// <returns>The bb code of the message.</returns>
+    private async Task<string> ConvertHtmlMessageAsync(string message, MessageFlags messageFlags)
+    {
+        if (messageFlags is not { IsHtml: true } || message.IsNotSet())
+        {
+            return message;
+        }
+
+        return await this.Get<IBBCodeService>().ConvertHtmlToBBCodeForEditAsync(message);
     }
 
     /// <summary>

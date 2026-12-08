@@ -70,7 +70,7 @@ public class ChatHubTests
         avatars.GetAvatarUrlForUser(Arg.Any<User>()).Returns(c => $"/avatar/{c.Arg<User>().ID}?a=1&b=2");
 
         var format = Substitute.For<IFormatMessage>();
-        format.FormatMessageWithAllBBCodesAsync(Arg.Any<string>(), Arg.Any<int>(), Arg.Any<int?>(), Arg.Any<bool?>(), Arg.Any<DateTime?>())
+        format.FormatMessageWithAllBBCodesAsync(Arg.Any<string>(), Arg.Any<int>(), Arg.Any<int?>(), Arg.Any<bool?>(), Arg.Any<DateTime?>(), Arg.Any<MessageFlags>())
             .Returns(c => Task.FromResult($"<p>{c.ArgAt<string>(0)}</p>"));
 
         this.board = new TestBoardContext(

@@ -307,7 +307,8 @@ public class UnapprovedPostsModel : ModerateForumPage
             item.Item2.MessageText,
             item.Item2.ID,
             item.Item2.UserID,
-            item.Item2.IsModeratorChanged.Value);
+            item.Item2.IsModeratorChanged.Value,
+            messageFlags: item.Item2.MessageFlags);
     }
 
     /// <summary>

@@ -63,7 +63,7 @@ public class SyndicationFeedsTests
     public void SetUp()
     {
         var format = Substitute.For<IFormatMessage>();
-        format.FormatSyndicationMessageAsync(Arg.Any<string>(), Arg.Any<int>(), Arg.Any<int>())
+        format.FormatSyndicationMessageAsync(Arg.Any<string>(), Arg.Any<int>(), Arg.Any<int>(), Arg.Any<MessageFlags>())
             .Returns(c => Task.FromResult(c.ArgAt<string>(0)));
 
         var badWords = Substitute.For<IBadWordReplace>();

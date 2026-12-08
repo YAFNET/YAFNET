@@ -34,6 +34,7 @@ using NSubstitute;
 using YAF.Core.BBCode;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
+using YAF.Types.Flags;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
@@ -284,7 +285,13 @@ public class QuoteAndEditConversionTests
     [TestCase("<a href=\"mailto:john@example.com\">John</a>", "[email=john@example.com]John[/email]")]
     [TestCase("<img src=\"https://example.com/a.png\" alt=\"pic\" />", "[img=https://example.com/a.png]pic[/img]")]
     [TestCase("line 1<br />line 2<br>line 3", "line 1\r\nline 2\r\nline 3")]
-    [TestCase("<span class=\"unknown\">kept</span>&nbsp;text", "kepttext")]
+    [TestCase("<span class=\"unknown\">kept</span>&nbsp;text", "kept text")]
+    [TestCase("<i>italic</i>", "[i]italic[/i]")]
+    [TestCase("<strike>old</strike> <del>gone</del>", "[s]old[/s] [s]gone[/s]")]
+    [TestCase("<img src=\"https://example.com/a.png\">", "[img]https://example.com/a.png[/img]")]
+    [TestCase("<blockquote>said</blockquote>", "[quote]said[/quote]")]
+    [TestCase("Tom &amp; Jerry &lt;3", "Tom & Jerry <3")]
+    [TestCase("<p>\r\n\tone\r\n\ttwo</p>", "one two")]
     [Description("HTML is converted back to BBCode for editing")]
     public async Task ConvertHtmlToBBCode_Test(string html, string expected)
     {
@@ -376,10 +383,59 @@ public class QuoteAndEditConversionTests
 
         var bbCode = await this.Service.ConvertHtmlToBBCodeForEditAsync(editorHtml);
 
-        bbCode.Should().Be("\r\n\r\nHello [b]World[/b]\r\n\r\nSee [url=https://example.com]this[/url]");
+        bbCode.Should().Be("Hello [b]World[/b]\r\n\r\nSee [url=https://example.com]this[/url]");
 
         var html = await this.Service.MakeHtmlAsync(bbCode, true, false);
         html.Should().Contain("<strong>World</strong>").And.Contain("href=\"https://example.com\"");
+    }
+
+    [Test]
+    [Description("A post of the html editor of older versions (IsHtml) is shown formatted, not as encoded html")]
+    public async Task Html_Post_Is_Formatted_Test()
+    {
+        const string message = "<p>Hello <strong>World</strong> &amp; <em>you</em></p>\r\n<p>\r\n\tSee <a href=\"https://example.com\">this</a></p>";
+
+        var html = await this.FormatAsync(message, new MessageFlags { IsHtml = true, IsBBCode = true });
+
+        html.Should().Contain("<strong>World</strong>").And.Contain("<em>you</em>").And.Contain("href=\"https://example.com\"");
+        html.Should().Contain("World</strong> &amp; <em>", "the entity is encoded once");
+        html.Should().NotContain("&lt;p&gt;").And.NotContain("&amp;amp;");
+
+        // the line breaks of the html source are no line breaks, only the paragraph is
+        Regex.Matches(html, "<br").Count.Should().BeLessThanOrEqualTo(2, html);
+
+        // a bb code post with the same text shows the html as text
+        var bbCodeHtml = await this.FormatAsync(message, new MessageFlags { IsHtml = false, IsBBCode = true });
+
+        bbCodeHtml.Should().Contain("&lt;strong&gt;");
+    }
+
+    [Test]
+    [Description("Scripts and event handlers of an html post are never rendered")]
+    public async Task Html_Post_Is_Safe_Test()
+    {
+        const string message =
+            "<script>alert(1)</script><img src=\"x\" onerror=\"alert(2)\"><a href=\"javascript:alert(3)\">x</a><div onclick=\"alert(4)\">text</div>&lt;script&gt;alert(5)&lt;/script&gt;";
+
+        var html = await this.FormatAsync(message, new MessageFlags { IsHtml = true });
+
+        // an invalid image or link stays text
+        html.Should().NotContain("<script").And.NotContain("<img").And.NotContain("href=");
+        html.Should().NotMatchRegex("(?i)<[^<>]*\\son[a-z]+\\s*=");
+        html.Should().Contain("text").And.Contain("&lt;script&gt;");
+    }
+
+    [Test]
+    [Description("The feeds and the print page convert an html post too")]
+    public async Task Html_Post_Syndication_Test()
+    {
+        var html = await this.board.Resolve<IFormatMessage>().FormatSyndicationMessageAsync(
+            "<p>Hello <b>World</b></p>",
+            1,
+            2,
+            new MessageFlags { IsHtml = true });
+
+        html.Should().Contain("<strong>World</strong>").And.NotContain("&lt;");
     }
 
     private IBBCodeService Service => this.board.Resolve<IBBCodeService>();
@@ -418,8 +474,8 @@ public class QuoteAndEditConversionTests
         }
     }
 
-    private Task<string> FormatAsync(string message)
+    private Task<string> FormatAsync(string message, MessageFlags flags = null)
     {
-        return this.board.Resolve<IFormatMessage>().FormatMessageWithAllBBCodesAsync(message, 1, 2, false, null);
+        return this.board.Resolve<IFormatMessage>().FormatMessageWithAllBBCodesAsync(message, 1, 2, false, null, flags);
     }
 }
