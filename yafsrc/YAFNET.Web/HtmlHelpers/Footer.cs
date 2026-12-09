@@ -190,8 +190,6 @@ public static class FooterHtmlHelper
                 $"""<br /><br />Extensions Loaded: <span style="color: green">{extensions.Where(x => x.Contains(".Module")).ToDelimitedString("<br />")}</span>"""
             );
         }
-
-        content.AppendHtml("</div>");
 #endif
     }
 }

@@ -128,6 +128,7 @@ YetAnotherForum.NET Changelog
 * Team, profile: the tooltip of the button "Email" was "E-mail address" (the text of another help page) instead of "Send <name> an Email"; a button title with a name (title-param0) uses the text of its own page (title-localized-page), like the text of the button
 * Quick search: a search text with & or # (e.g. "C#", "Q&A") was cut at that character, a + became a space; the text is url encoded
 * Help: the entry "Index" of the help menu had aria-expanded="True"/"False" (screen readers only know true/false); it has the lowercase values like the other entries
+* Footer (debug build): the debug information closed one div too much, the footer and the page layout were closed early; the stray </div> is removed
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
