@@ -279,8 +279,9 @@ public static class TopicRepositoryExtensions
             db =>
                 {
                     // only topics of forums the user (still) can read, the list shows the last post
-                    expression.Join<User>((t, u) => u.ID == t.UserID)
-                        .Join<Topic>((a, b) => b.ID == a.TopicID).Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
+                    expression.Join<Topic>((a, b) => b.ID == a.TopicID)
+                        // the starter of the topic (not the user who watches it)
+                        .Join<Topic, User>((t, u) => u.ID == t.UserID).Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
                         .Join<Topic, ActiveAccess>((t, x) => x.ForumID == t.ForumID)
                         .Where<WatchTopic>(b => b.UserID == userId)
                         .And<ActiveAccess>(x => x.UserID == userId && x.ReadAccess);

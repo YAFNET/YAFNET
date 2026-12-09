@@ -4,6 +4,7 @@ YetAnotherForum.NET Changelog
 # YetAnotherForum.NET v3.2.20
 * [FIXED] PostgreSQL: a new install did not start (server error "Could not load file or assembly System.Text.Json"): the package missed System.Text.Json and System.Text.Encodings.Web, which Npgsql needs, and the pages did not compile without the reference to netstandard; when you upgrade, take the binding redirect of System.Text.Json and the netstandard assembly of the compilation from recommended.web.config into your web.config
 * [FIXED] Board index: "show more" could leave out forums and show others twice when forums (or categories) have the same sort order (e.g. all 0), each page was ordered by the sort orders only and the database could return the tied forums in another order for each page; the IDs break the ties now
+* [FIXED] My Topics > Watched topics: every topic showed the watching user as its starter (the user was joined on the user of the watch, not on the starter of the topic)
 
 # YetAnotherForum.NET v3.2.19
 * [NEW] BB code [img]: svg images are shown (the url must end with .svg), they were shown as bb code text

@@ -345,6 +345,25 @@ public class TopicListTests
     }
 
     [Test]
+    [Description("Watched topics show the starter of the topic, not the user who watches it (a member's topic has no stored user name)")]
+    public void ListWatchedPaged_Starter_Test()
+    {
+        var topic = this.AddTopic(this.forumA, this.bob, "Bob's topic", this.now.AddHours(-1));
+
+        using (var connection = this.db.Open())
+        {
+            // the forum stores the user name of the topic only for guests
+            connection.UpdateOnly(() => new Topic { UserName = null, UserDisplayName = null }, t => t.ID == topic);
+            connection.Insert(new WatchTopic { UserID = this.alice, TopicID = topic, Created = this.now });
+        }
+
+        var row = this.Topics.ListWatchedPaged(this.alice, Since, this.now.AddMinutes(1), 0, 20).Single();
+
+        row.UserID.Should().Be(this.bob);
+        row.Starter.Should().Be("Bob");
+    }
+
+    [Test]
     [Description("Latest topics use the access view and skip test forums unless requested")]
     public void Latest_Test()
     {
