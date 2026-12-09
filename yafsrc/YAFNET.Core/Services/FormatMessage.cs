@@ -285,7 +285,7 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Removes the <c>[quote]</c> blocks from a message (e.g. before it is quoted).
+    /// Removes the <c>[quote]</c> blocks (also quotes in quotes, completely) from a message (e.g. before it is quoted).
     /// </summary>
     /// <param name="body">
     /// The message.
@@ -298,12 +298,27 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
         const RegexOptions regexOptions = RegexOptions.IgnoreCase | RegexOptions.Multiline | RegexOptions.Singleline
                                          ;
 
-        var quote = new Regex(@"\[quote(\=[^\]]*)?\](.*?)\[/quote\]", regexOptions, Constants.RegexTimeout);
+        // the innermost quotes (without a quote inside), a quote in a quote is removed from the inside out,
+        // otherwise the end tag of the outer quote and the text before it would be left
+        var quote = new Regex(
+            @"\[quote(\=[^\]]*)?\]((?!\[quote[=\]]).)*?\[/quote\]",
+            regexOptions,
+            Constants.RegexTimeout);
 
         try
         {
             // remove quotes from old messages
-            return quote.Replace(body, string.Empty).TrimStart();
+            var result = body;
+            string previous;
+
+            do
+            {
+                previous = result;
+                result = quote.Replace(previous, string.Empty);
+            }
+            while (result != previous);
+
+            return result.TrimStart();
         }
         catch (RegexMatchTimeoutException ex)
         {

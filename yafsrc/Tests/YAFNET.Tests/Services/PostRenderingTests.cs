@@ -299,6 +299,16 @@ public class PostRenderingTests
     }
 
     [Test]
+    [Description("RemoveNestedQuotes also strips a quote in a quote completely, no end tag or text of the outer quote is left")]
+    public void RemoveNestedQuotes_Quote_In_Quote_Test()
+    {
+        this.Formatter.RemoveNestedQuotes("[quote=Bob;1][quote=Carol;2]oldest[/quote]old[/quote] new reply")
+            .Should().Be("new reply");
+        this.Formatter.RemoveNestedQuotes("[QUOTE]a[quote]b[/quote]c[/QUOTE] reply [quote=X]d[/quote] end")
+            .Should().Be("reply  end");
+    }
+
+    [Test]
     [Description("RemoveHiddenBBCodeContent strips every kind of hidden content")]
     public void RemoveHiddenBBCodeContent_Test()
     {
