@@ -137,6 +137,34 @@ public partial class ScenarioTests
 
         this.Scalar($"{Approved}{approve}").Should().Be(0, "the post waits for the approval");
 
+        // the topic of the waiting post: the poster is told that the post is moderated, the others get the invalid
+        // request (the topic has no shown posts), no error is logged
+        var waitingTopic = this.Scalar($"select TopicID from yaf_Message where MessageID = {approve}");
+
+        const string NoPostsLogged = "select count(*) from yaf_EventLog where Description like '%No posts were found for topic%'";
+
+        var noPostsLogged = this.Scalar(NoPostsLogged);
+
+        using (var poster = await this.SignInAsync("Newbie1"))
+        {
+            var (posterResponse, posterBody) = await HtmlForms.GetAsync(poster, $"/topic/{waitingTopic}/please-approve-me");
+
+            OkPage(posterResponse, posterBody);
+            posterResponse.RequestMessage!.RequestUri!.AbsolutePath.Should().StartWith("/Info");
+            posterBody.Should().Contain("a forum moderator must approve your post");
+        }
+
+        using (var other = await this.SignInAsync("Newbie2"))
+        {
+            var (otherResponse, otherBody) = await HtmlForms.GetAsync(other, $"/topic/{waitingTopic}/please-approve-me");
+
+            OkPage(otherResponse, otherBody);
+            otherResponse.RequestMessage!.RequestUri!.AbsolutePath.Should().StartWith("/Info");
+            otherBody.Should().NotContain("a forum moderator must approve your post");
+        }
+
+        this.Scalar(NoPostsLogged).Should().Be(noPostsLogged, "a topic with only waiting posts is no error");
+
         // the moderator sees the waiting posts
         var (moderate, moderateBody) = await HtmlForms.GetAsync(admin, "/Moderate/Moderate");
 
