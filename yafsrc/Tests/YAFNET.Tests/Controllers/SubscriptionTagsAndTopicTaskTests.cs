@@ -268,8 +268,13 @@ public class SubscriptionTagsAndTopicTaskTests
         (await this.Topics.GetByIdAsync(old)).Should().BeNull();
         (await this.Topics.GetByIdAsync(recent)).Should().NotBeNull();
 
+        this.tasks.StartTask(nameof(PruneTopicTask), Arg.Any<Func<IBackgroundTask>>()).Returns(true);
         PruneTopicTask.Start(TestDatabase.BoardId, this.forum, 30, false).Should().BeTrue();
         this.tasks.Received(1).StartTask(nameof(PruneTopicTask), Arg.Any<Func<IBackgroundTask>>());
+
+        // a prune task is still running: no new one is started (it reported the start)
+        this.tasks.StartTask(nameof(PruneTopicTask), Arg.Any<Func<IBackgroundTask>>()).Returns(false);
+        PruneTopicTask.Start(TestDatabase.BoardId, this.forum, 30, false).Should().BeFalse();
     }
 
     [Test]

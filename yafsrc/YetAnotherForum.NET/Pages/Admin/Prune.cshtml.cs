@@ -66,15 +66,19 @@ public class PruneModel : AdminPage
     }
 
     /// <summary>
-    /// Handles the Click event of the commit control.
+    /// Handles the Click event of the commit control: starts the prune task, or says that a prune task is still
+    /// running (e.g. started by another admin after the page was opened).
     /// </summary>
     public IActionResult OnPostCommit()
     {
-        PruneTopicTask.Start(
-            this.PageBoardContext.PageBoardID,
-            this.Input.ForumListSelected,
-            this.Input.Days,
-            this.Input.PermanentDelete);
+        if (!PruneTopicTask.Start(
+                this.PageBoardContext.PageBoardID,
+                this.Input.ForumListSelected,
+                this.Input.Days,
+                this.Input.PermanentDelete))
+        {
+            return this.PageBoardContext.Notify(this.GetText("ADMIN_PRUNE", "PRUNE_INFO"), MessageTypes.warning);
+        }
 
         return this.PageBoardContext.Notify(this.GetText("ADMIN_PRUNE", "MSG_TASK"), MessageTypes.info);
     }

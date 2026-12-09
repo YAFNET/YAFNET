@@ -82,8 +82,8 @@ public class PruneTopicTask : LongBackgroundTask
     /// <see langword="true"/> to erase the topics instead of flagging them as deleted.
     /// </param>
     /// <returns>
-    /// <see langword="false"/> if there is no task manager, otherwise <see langword="true"/> (also when a prune task
-    /// is running already and no new one was started).
+    /// <see langword="true"/> if the task was started; <see langword="false"/> if there is no task manager or a prune
+    /// task is running already and no new one was started.
     /// </returns>
     public static bool Start(int boardId, int forumId, int days, bool permDelete)
     {
@@ -92,11 +92,9 @@ public class PruneTopicTask : LongBackgroundTask
             return false;
         }
 
-        BoardContext.Current.Get<ITaskModuleManager>().StartTask(
+        return BoardContext.Current.Get<ITaskModuleManager>().StartTask(
             nameof(PruneTopicTask),
             () => new PruneTopicTask { Data = boardId, ForumId = forumId, Days = days, PermDelete = permDelete });
-
-        return true;
     }
 
     /// <summary>

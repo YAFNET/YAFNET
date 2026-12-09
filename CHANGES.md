@@ -149,6 +149,7 @@ YetAnotherForum.NET Changelog
 * Custom BBCodes: the display CSS of a custom BBCode was compressed with the JavaScript minifier, which removed the space of descendant selectors (".spoiler .title" became ".spoiler.title") and the rules didn't apply; the CSS is used as entered
 * Atom feeds: the feeds of the latest posts, the topics of a forum and the posts of a topic are Atom 1.0 but were served as application/rss+xml (the links of the pages say application/atom+xml); they are served as application/atom+xml
 * Events: the calendar file (.ics) of an event folded long lines after 75 characters instead of 75 octets, a topic name or location with umlauts or emojis gave too long lines and an emoji at the fold was split into two broken characters; the lines are folded at 75 octets without splitting a character
+* Admin > Prune: starting a prune while another prune task was still running (e.g. started by another admin after the page was opened) said "Prune Task Scheduled" although no task was started; the page says that a prune task is running and a new one can be started when it is finished
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
