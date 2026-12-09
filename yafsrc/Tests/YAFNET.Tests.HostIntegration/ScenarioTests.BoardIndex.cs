@@ -114,6 +114,22 @@ public partial class ScenarioTests
 
         this.Scalar($"select count(*) from yaf_Active where UserID = {readerId} and TopicID = {topicId}").Should().Be(1, "the member reads the topic");
 
+        // the hover card of a user name on the topic page (a request of the script with the token of the page)
+        var token = System.Text.RegularExpressions.Regex
+            .Match(body, "name=\"__RequestVerificationToken\" type=\"hidden\" value=\"(?<t>[^\"]+)\"").Groups["t"].Value;
+
+        using (var hoverCard = new HttpRequestMessage(HttpMethod.Get, $"/api/UserInfo/GetUserInfo?userId={readerId}"))
+        {
+            hoverCard.Headers.Add("RequestVerificationToken", WebUtility.HtmlDecode(token));
+
+            using var hoverCardResponse = await member.SendAsync(hoverCard);
+
+            hoverCardResponse.StatusCode.Should().Be(HttpStatusCode.OK);
+        }
+
+        this.Scalar($"select count(*) from yaf_Active where UserID = {readerId} and TopicID = {topicId}")
+            .Should().Be(1, "the hover card is a request of the open topic, not a visit");
+
         foreach (var part in new[] { "/RefreshCategories", "/ShowMore?index=1", "/ActiveDiscussions" })
         {
             (response, body) = await HtmlForms.GetAsync(member, part);

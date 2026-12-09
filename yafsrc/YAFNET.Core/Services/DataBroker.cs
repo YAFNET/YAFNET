@@ -208,6 +208,10 @@ public class DataBroker : IHaveServiceLocator
     /// <param name="doNotTrack">
     /// The do Not Track.
     /// </param>
+    /// <param name="keepLocation">
+    /// The request is no visit of a page (a request of the script of an open page, e.g. the api): the active user
+    /// keeps the page, the forum and the topic of the last visit.
+    /// </param>
     /// <returns>
     /// The <see cref="PageLoad"/>.
     /// </returns>
@@ -228,7 +232,8 @@ public class DataBroker : IHaveServiceLocator
         int? topicId,
         int? messageId,
         bool isCrawler,
-        bool doNotTrack)
+        bool doNotTrack,
+        bool keepLocation = false)
     {
         int userId;
         bool isGuest;
@@ -437,6 +442,25 @@ public class DataBroker : IHaveServiceLocator
         {
             void UpdateSession()
             {
+                // a request that is no visit of a page (e.g. the hover card of a user name, the refresh of the board
+                // index) keeps the location of the last page (the user stays in "users browsing this topic")
+                if (keepLocation)
+                {
+                    this.GetRepository<Active>().UpdateOnly(
+                        () => new Active {
+                            UserID = userId,
+                            IP = ip,
+                            LastActive = DateTime.UtcNow,
+                            Browser = browser,
+                            Platform = platform,
+                            UserAgent = userAgent,
+                            Flags = activeFlags.BitValue
+                        },
+                        a => a.SessionID == sessionId && a.BoardID == boardId);
+
+                    return;
+                }
+
                 this.GetRepository<Active>().UpdateOnly(
                     () => new Active {
                         UserID = userId,

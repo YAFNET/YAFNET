@@ -176,7 +176,8 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
                     @event.PageQueryData.TopicID,
                     @event.PageQueryData.MessageID,
                     @event.UserRequestData.IsSearchEngine,
-                    @event.UserRequestData.DontTrack || IsBackgroundRequest(context));
+                    @event.UserRequestData.DontTrack,
+                    IsBackgroundRequest(context));
 
                 // if the user doesn't exist create the user...
                 if (userKey != null && pageRow == null && !this.Get<IAspNetRolesHelper>().DidCreateForumUser(
@@ -275,13 +276,19 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
     }
 
     /// <summary>
-    /// A GET request of a named page handler is a request of the script of an open page (e.g. the refresh of the
-    /// forums of the board index, load more, a dialog): it is no visit, the active users keep the page they look at.
+    /// A request that is no page (e.g. the api: the hover card of a user name, a thank you) or a GET request of a
+    /// named page handler is a request of the script of an open page (e.g. the refresh of the forums of the board
+    /// index, load more, a dialog): it is no visit, the active users keep the page they look at.
     /// </summary>
     /// <param name="context">The context of the request.</param>
     /// <returns>Returns if the request is a background request of a page.</returns>
     private static bool IsBackgroundRequest(HttpContext context)
     {
+        if (context.GetEndpoint()?.Metadata.GetMetadata<PageActionDescriptor>() is null)
+        {
+            return true;
+        }
+
         if (!HttpMethods.IsGet(context.Request.Method))
         {
             return false;
