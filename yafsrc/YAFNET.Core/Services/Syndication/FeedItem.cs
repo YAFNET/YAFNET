@@ -65,9 +65,14 @@ public class FeedItem : SyndicationFeed
         // Alternate link
         this.Links.Add(SyndicationLink.CreateAlternateLink(new Uri(BoardContext.Current.Get<BoardInfo>().ForumBaseUrl)));
 
-        // Self Link
-        var slink = new Uri(
-            $"{BoardContext.Current.Get<BoardInfo>().ForumBaseUrl}{BoardContext.Current.Get<IUrlHelper>().Action("GetLatestPosts", "Feed")}");
+        // Self Link: the requested feed (with the forum or topic of it), the latest posts outside a request
+        var request = BoardContext.Current.Get<IHttpContextAccessor>().HttpContext?.Request;
+
+        var selfPath = request is not null && request.Path.HasValue
+                           ? $"{request.PathBase}{request.Path}{request.QueryString}"
+                           : BoardContext.Current.Get<IUrlHelper>().Action("GetLatestPosts", "Feed");
+
+        var slink = new Uri($"{BoardContext.Current.Get<BoardInfo>().ForumBaseUrl}{selfPath}");
         this.Links.Add(SyndicationLink.CreateSelfLink(slink));
 
         this.Generator = "YetAnotherForum.NET";

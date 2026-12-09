@@ -167,6 +167,23 @@ public class SyndicationFeedsTests
     }
 
     [Test]
+    [Description("The self link of a feed is the requested feed (with its topic), not always the feed of the latest posts")]
+    public async Task Posts_Feed_Self_Link_Test()
+    {
+        var topic = this.db.AddTopic(this.forum, this.alice, "Thread");
+        this.db.AddMessage(topic, this.alice, "first");
+        this.board.SetPage(this.forum, topic);
+
+        this.board.HttpContext.Request.Path = "/api/Feed/GetPostsFeed";
+        this.board.HttpContext.Request.QueryString = new Microsoft.AspNetCore.Http.QueryString($"?t={topic}");
+
+        var feed = await this.feeds.GetPostsFeedAsync(topic);
+
+        feed.Links.Single(l => l.RelationshipType == "self").Uri.AbsoluteUri
+            .Should().Be($"https://forum.example.com/api/Feed/GetPostsFeed?t={topic}");
+    }
+
+    [Test]
     [Description("Deleted posts never show their text in the posts feed, also when deleted posts are shown to all")]
     public async Task Posts_Feed_Deleted_Test()
     {

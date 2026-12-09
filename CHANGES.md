@@ -142,6 +142,7 @@ YetAnotherForum.NET Changelog
 * Reputation: the bar of a user with the lowest reputation (0 %, "Hated") had no red color in the posts and on the profile page, the class bg-danger ran together with the class before it (e.g. progress-bar-stripedbg-danger); the bar is red again
 * Notifications: a new topic in a watched forum or a reply in a watched topic did not update the notification count of the watching member at the next page view, the count was cached for up to 10 minutes (mentions, quotes and reactions cleared the cache); the count is up to date at the next page view
 * Quoting: with "Remove nested quotes" on, quoting a post that contains a quote in a quote left the end tag and the text of the outer quote in the editor (e.g. "old[/quote]"); the quotes are removed completely
+* Atom feeds: the self link (and the base address) of the feed of the topics of a forum and of the posts of a topic was the feed of the latest posts, a feed reader that follows the self link showed the latest posts of the board; the self link is the requested feed
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
