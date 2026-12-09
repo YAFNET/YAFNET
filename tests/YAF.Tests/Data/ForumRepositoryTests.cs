@@ -311,6 +311,26 @@ public class ForumRepositoryTests
     }
 
     [Test]
+    [Description("The pages of the forum index (show more) show every forum once when the forums have the same sort order")]
+    public void ListRead_Pages_With_Same_Sort_Order_Test()
+    {
+        var ids = Enumerable.Range(1, 25).Select(i => this.db.AddForum($"Forum {i}", this.category, f => f.SortOrder = 0))
+            .ToList();
+
+        ids.ForEach(id => this.board.GrantAccess(this.alice, id));
+
+        var shown = new List<int>();
+
+        for (var page = 0; page < 3; page++)
+        {
+            shown.AddRange(
+                this.Forums.ListRead(TestDatabase.BoardId, this.alice, null, null, false, page, 10).Select(f => f.ForumID));
+        }
+
+        shown.Should().Equal(ids.OrderBy(id => id), "each forum is shown once, the ids break the ties");
+    }
+
+    [Test]
     [Description("A forum without read access is listed (no access) unless it is hidden, a hidden forum with read access is listed")]
     public void ListRead_No_Access_And_Hidden_Test()
     {
