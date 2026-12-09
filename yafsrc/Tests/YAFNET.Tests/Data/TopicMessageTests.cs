@@ -479,6 +479,21 @@ public class TopicMessageTests
     }
 
     [Test]
+    [Description("A topic of another board doesn't count as an existing subject")]
+    public void CheckForDuplicate_Other_Board_Test()
+    {
+        var otherCategory = this.db.AddCategory(configure: c => c.BoardID = TestDatabase.BoardId + 1);
+        var otherForum = this.db.AddForum(categoryId: otherCategory);
+        this.db.AddTopic(otherForum, this.bob, "Other board subject");
+
+        this.Topics.CheckForDuplicate("Other board subject").Should().BeFalse("the topic is on another board");
+
+        this.db.AddTopic(this.forumId, this.bob, "Other board subject");
+
+        this.Topics.CheckForDuplicate("Other board subject").Should().BeTrue();
+    }
+
+    [Test]
     [Description("Topic helpers: lock, answer, duplicates and lookups")]
     public async Task Topic_Helpers_Test()
     {
