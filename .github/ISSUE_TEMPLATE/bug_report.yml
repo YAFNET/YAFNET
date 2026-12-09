@@ -9,6 +9,7 @@ body:
         Thanks for taking the time to report a bug!
         Questions about installing or using the forum are answered faster in the [Support Forums](https://yetanotherforum.net/forum/).
         **Please don't report security vulnerabilities here**, see the [security policy](https://github.com/YAFNET/YAFNET/security/policy) instead.
+        **One bug per issue:** if you found several bugs, please open an issue for each of them, so every bug can be discussed, fixed and closed on its own.
 
   - type: checkboxes
     id: checks
@@ -16,6 +17,8 @@ body:
       label: Before you start
       options:
         - label: I searched the [existing issues](https://github.com/YAFNET/YAFNET/issues?q=is%3Aissue) and this bug isn't reported yet.
+          required: true
+        - label: This issue reports only one bug (each other bug gets its own issue).
           required: true
         - label: The bug still happens with the [latest release](https://github.com/YAFNET/YAFNET/releases/latest).
           required: false
