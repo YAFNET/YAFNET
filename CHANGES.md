@@ -156,6 +156,7 @@ YetAnotherForum.NET Changelog
 * Admin > Restore: a deleted topic that was moved with a link in the old forum was restored without its link (the link stayed hidden) and the link was listed as a deleted topic of its own ("Delete all topics with no posts" erased it); the link is restored with its topic, it is not listed on its own anymore and it is erased with its topic
 * Board settings: the host setting "Allow Users Hide Poll Results" (AllowUsersHidePollResults) was saved under the old registry name "AllowViewPollVotesIfNoPollAcces"; it is saved under its own name, the upgrade (migration 1008) moves the saved value of every board to the new name and deletes the old one
 * Admin > Host Settings: the button "Clear Cache" cleared only the cache of the current board, the cached data of the other boards could not be cleared; there are two buttons now, "Clear cache current board" and "Clear cache all boards" (also removes the cached data of every other board), each shows its own message
+* Members: the letter "#" of the letter bar listed all members, the members whose name starts with a digit, a symbol or a letter of another alphabet could not be listed alone; "#" lists only the members whose user name or display name starts with none of the letters of the bar (the letters of the language, in both cases), the new button "All" at the start of the letter bar lists all members and is active when no letter is chosen
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

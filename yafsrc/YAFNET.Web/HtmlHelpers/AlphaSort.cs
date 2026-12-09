@@ -30,8 +30,9 @@ namespace YAF.Web.HtmlHelpers;
 public static class AlphaSortHtmlHelper
 {
     /// <summary>
-    /// Renders a button group with a link to the members list for every letter of the character set of the language
-    /// (<c>LANGUAGE.CHARSET</c>); the selected letter is shown as active. Hidden on small screens.
+    /// Renders a button group with a link to all members and a link to the members list for every letter of the
+    /// character set of the language (<c>LANGUAGE.CHARSET</c>, <c>#</c> for the names that start with none of the
+    /// letters); the selected letter (or "All" when no letter is selected) is shown as active. Hidden on small screens.
     /// </summary>
     /// <param name="htmlHelper">
     ///     The html helper.
@@ -53,6 +54,15 @@ public static class AlphaSortHtmlHelper
 
         var buttonGroup = new TagBuilder(HtmlTag.Div);
         buttonGroup.AddCssClass("btn-group mb-3 d-none d-md-block");
+
+        // the link to all members (no letter selected)
+        var allLink = new TagBuilder(HtmlTag.A);
+
+        allLink.MergeAttribute(HtmlAttribute.Href, context.Get<ILinkBuilder>().GetLink(ForumPages.Members));
+        allLink.InnerHtml.Append(context.Get<ILocalization>().GetText("MEMBERS", "ALL"));
+        allLink.AddCssClass(currentLetter == char.MinValue ? "btn btn-secondary active" : "btn btn-secondary");
+
+        buttonGroup.InnerHtml.AppendHtml(allLink);
 
         // get the localized character set
         var charSet = context.Get<ILocalization>().GetText("LANGUAGE", "CHARSET").Split('/');

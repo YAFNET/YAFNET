@@ -1237,7 +1237,8 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     /// Only users with the rank, or null.
     /// </param>
     /// <param name="startLetter">
-    /// Only names that start with the letter, <see cref="char.MinValue"/> for no letter filter.
+    /// Only names that start with the letter; <c>#</c> for the names that start with none of the letters of the
+    /// character set of the language (<c>LANGUAGE.CHARSET</c>); <see cref="char.MinValue"/> for no letter filter.
     /// </param>
     /// <param name="name">
     /// A part of the user name or display name (used when there is no start letter), or null.
@@ -1310,9 +1311,19 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                             expression.And<User>(u => u.Name.Contains(name) || u.DisplayName.Contains(name));
                         }
                     }
+                    else if (startLetter == '#')
+                    {
+                        // the names that are listed under none of the letters
+                        var noLetter = StartsWithNoneOf(this.Get<ILocalization>().GetText("LANGUAGE", "CHARSET"));
+
+                        if (noLetter is not null)
+                        {
+                            expression.And(noLetter);
+                        }
+                    }
                     else
                     {
-                        var startsWith = startLetter == '#' ? string.Empty : startLetter.ToString();
+                        var startsWith = startLetter.ToString();
 
                         expression.And<User>(u => u.Name.StartsWith(startsWith) ||
                                                   u.DisplayName.StartsWith(startsWith));
@@ -1446,6 +1457,44 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
 
                     return db.Connection.Select<PagedUser>(expression);
                 });
+    }
+
+    /// <summary>
+    /// The filter of the letter <c>#</c> of the members list: the user name or the display name starts with none of
+    /// the letters of the letter filter (the character set of the language, e.g. a digit, a symbol or a letter of
+    /// another alphabet). The letters are compared in both cases, so a name in lower case is no "#" name on a
+    /// database with a case-sensitive <c>like</c> (PostgreSQL).
+    /// </summary>
+    /// <param name="charSet">
+    /// The character set of the language (<c>LANGUAGE.CHARSET</c>, <c>#</c> and <c>/</c> are no letters).
+    /// </param>
+    /// <returns>
+    /// The filter, or <see langword="null"/> if the character set has no letters (all names are listed).
+    /// </returns>
+    private static Expression<Func<User, bool>> StartsWithNoneOf(string charSet)
+    {
+        var user = Expression.Parameter(typeof(User), "u");
+        var startsWith = typeof(string).GetMethod(nameof(string.StartsWith), [typeof(string)])!;
+
+        // both cases, "like" is case-sensitive on PostgreSQL
+        var letters = charSet.Where(c => c is not '#' and not '/')
+            .SelectMany(c => new[] { char.ToUpperInvariant(c), char.ToLowerInvariant(c) }).Distinct()
+            .Select(c => c.ToString()).ToList();
+
+        if (letters.Count == 0)
+        {
+            return null;
+        }
+
+        Expression NoneOf(Expression column) =>
+            letters.Select(Expression (l) => Expression.Not(Expression.Call(column, startsWith, Expression.Constant(l))))
+                .Aggregate(Expression.AndAlso);
+
+        var body = Expression.OrElse(
+            NoneOf(Expression.Property(user, nameof(User.Name))),
+            NoneOf(Expression.Property(user, nameof(User.DisplayName))));
+
+        return Expression.Lambda<Func<User, bool>>(body, user);
     }
 
     /// <summary>

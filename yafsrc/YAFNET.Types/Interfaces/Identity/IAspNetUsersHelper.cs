@@ -539,7 +539,8 @@ public interface IAspNetUsersHelper
     /// The rank id.
     /// </param>
     /// <param name="startLetter">
-    /// The first letter of the name, or <see cref="char.MinValue"/> for no letter filter.
+    /// The first letter of the name; <c>#</c> for the names that start with none of the letters of the character set
+    /// of the language (e.g. a digit); or <see cref="char.MinValue"/> for no letter filter (all members).
     /// </param>
     /// <param name="name">
     /// The text the user name or display name contains (only used without <paramref name="startLetter"/>).

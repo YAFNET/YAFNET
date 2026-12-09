@@ -563,6 +563,29 @@ public class AspNetUsersHelperTests
         page[0].TotalRows.Should().Be(2);
     }
 
+    [Test]
+    [Description("Member list: # lists the names that start with none of the letters of the language, no letter lists all")]
+    public async Task ListMembersPaged_Not_A_Letter_Test()
+    {
+        this.board.Localization.Add("LANGUAGE", "CHARSET", "#ABCDEFGHIJKLMNOPQRSTUVWXYZ/АБВ");
+
+        await this.AddMemberAsync("a", "alice", "alice@example.com");
+        await this.AddMemberAsync("b", "Bob", "bob@example.com");
+        await this.AddMemberAsync("c", "1st", "first@example.com");
+        await this.AddMemberAsync("d", "_under", "under@example.com");
+        // a letter in lower case (SQLite compares only ASCII letters without case, like PostgreSQL none)
+        await this.AddMemberAsync("e", "борис", "boris@example.com");
+        await this.AddMemberAsync("f", "Øystein", "oystein@example.com");
+
+        // like the letters: the user name or the display name
+        await this.AddMemberAsync("g", "carl", "carl@example.com", displayName: "9carl");
+
+        Names(this.Members(sortName: 1, startLetter: '#')).Should().BeEquivalentTo("1st", "_under", "Øystein", "carl");
+        Names(this.Members(sortName: 1, startLetter: 'B')).Should().BeEquivalentTo("Bob");
+        Names(this.Members(sortName: 1, startLetter: 'C')).Should().BeEquivalentTo("carl");
+        Names(this.Members(sortName: 1)).Should().HaveCount(7, "no letter lists all members");
+    }
+
     private static List<string> Names(List<YAF.Types.Objects.Model.PagedUser> users)
     {
         return [.. users.Select(u => u.Name)];
