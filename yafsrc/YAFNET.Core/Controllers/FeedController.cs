@@ -43,7 +43,7 @@ public class Feed : ForumBaseController
     /// feed access permission of the board settings.
     /// </summary>
     /// <returns>The feed, or not found when the feed is off, the user lacks the permission or the feed could not be created.</returns>
-    [Produces("application/rss+xml")]
+    [Produces("application/atom+xml")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpGet("GetLatestPosts")]
@@ -72,7 +72,7 @@ public class Feed : ForumBaseController
                 await xmlWriter.FlushAsync();
             }
 
-            return this.File(stream.ToArray(), "application/rss+xml; charset=utf-8");
+            return this.File(stream.ToArray(), "application/atom+xml; charset=utf-8");
         }
         catch (Exception)
         {
@@ -86,7 +86,7 @@ public class Feed : ForumBaseController
     /// </summary>
     /// <param name="f">The forum identifier.</param>
     /// <returns>The feed, or not found when the feed is off, the user lacks the permission or the feed could not be created.</returns>
-    [Produces("application/rss+xml")]
+    [Produces("application/atom+xml")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpGet("GetTopicsFeed")]
@@ -114,7 +114,7 @@ public class Feed : ForumBaseController
                 await xmlWriter.FlushAsync();
             }
 
-            return this.File(stream.ToArray(), "application/rss+xml; charset=utf-8");
+            return this.File(stream.ToArray(), "application/atom+xml; charset=utf-8");
         }
         catch (Exception)
         {
@@ -128,7 +128,7 @@ public class Feed : ForumBaseController
     /// </summary>
     /// <param name="t">The topic identifier.</param>
     /// <returns>The feed, or not found when the feed is off, the user lacks the permission or the feed could not be created.</returns>
-    [Produces("application/rss+xml")]
+    [Produces("application/atom+xml")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpGet("GetPostsFeed")]
@@ -156,7 +156,7 @@ public class Feed : ForumBaseController
                 await xmlWriter.FlushAsync();
             }
 
-            return this.File(stream.ToArray(), "application/rss+xml; charset=utf-8");
+            return this.File(stream.ToArray(), "application/atom+xml; charset=utf-8");
         }
         catch (Exception)
         {

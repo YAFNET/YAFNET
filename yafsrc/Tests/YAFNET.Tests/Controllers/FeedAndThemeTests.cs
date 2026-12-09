@@ -211,6 +211,9 @@ public class FeedAndThemeTests
     {
         var file = result.Should().BeOfType<FileContentResult>().Subject;
 
+        // the feeds are Atom (they were served as RSS)
+        file.ContentType.Should().Be("application/atom+xml; charset=utf-8");
+
         return await Task.FromResult(Encoding.UTF8.GetString(file.FileContents));
     }
 }

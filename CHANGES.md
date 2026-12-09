@@ -147,6 +147,7 @@ YetAnotherForum.NET Changelog
 * Custom BB codes: the list of the custom BB codes was cached twice under the same key (as a list for the posts and the editor, as a task for the toolbar list of the editor), whichever came second never found its value and loaded the codes from the database again on every call; both use the same cached list
 * Posts: the text between another BBCode tag and a following code block (e.g. [b]Tom & Jerry[/b] ... [code]...[/code]) was html encoded when the post was saved and showed &amp;, &quot; and &lt; (also quick reply, signatures and the chat); only the content of the code blocks is encoded
 * Custom BBCodes: the display CSS of a custom BBCode was compressed with the JavaScript minifier, which removed the space of descendant selectors (".spoiler .title" became ".spoiler.title") and the rules didn't apply; the CSS is used as entered
+* Atom feeds: the feeds of the latest posts, the topics of a forum and the posts of a topic are Atom 1.0 but were served as application/rss+xml (the links of the pages say application/atom+xml); they are served as application/atom+xml
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
