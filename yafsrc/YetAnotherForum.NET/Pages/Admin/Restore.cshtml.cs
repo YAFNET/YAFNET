@@ -33,6 +33,8 @@ using System.Collections.Generic;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
+using ServiceStack.OrmLite;
+
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
@@ -135,7 +137,7 @@ public class RestoreModel : AdminPage
     }
 
     /// <summary>
-    /// Restore topic.
+    /// Restores a deleted topic with its first post and the links of the moved topic in the old forums.
     /// </summary>
     /// <param name="p">The topics page index.</param>
     /// <param name="p2">The messages page index.</param>
@@ -169,6 +171,11 @@ public class RestoreModel : AdminPage
         await this.GetRepository<Topic>().UpdateOnlyAsync(
             () => new Topic { Flags = flags.BitValue },
             t => t.ID == topicId);
+
+        // the links of the moved topic in the old forums were deleted with it
+        await this.GetRepository<Topic>().UpdateOnlyAsync(
+            () => new Topic { Flags = flags.BitValue },
+            t => t.TopicMovedID == topicId);
 
         this.BindData(p, p2);
 
@@ -221,7 +228,7 @@ public class RestoreModel : AdminPage
     }
 
     /// <summary>
-    /// Delete all topics with no posts.
+    /// Erases the deleted topics with no posts (the links of a deleted moved topic stay with their topic).
     /// </summary>
     /// <param name="p">The topics page index.</param>
     /// <param name="p2">The messages page index.</param>
@@ -232,7 +239,13 @@ public class RestoreModel : AdminPage
         var boardForums = this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID)
             .Where(f => f.Item2 != null).Select(f => f.Item2.ID).ToHashSet();
 
-        var deletedTopics = await this.GetRepository<Topic>().GetAsync(t => (t.Flags & 8) == 8 && t.NumPosts.Equals(0));
+        // the links of a deleted moved topic go with their topic (they are restored or erased with it)
+        var deletedTargets = OrmLiteConfig.DialectProvider.SqlExpression<Topic>().Where(t => (t.Flags & 8) == 8)
+            .Select(t => t.ID);
+
+        var deletedTopics = await this.GetRepository<Topic>().GetAsync(
+            t => (t.Flags & 8) == 8 && t.NumPosts.Equals(0) &&
+                 (t.TopicMovedID == null || !Sql.In(t.TopicMovedID, deletedTargets)));
 
         foreach (var topic in deletedTopics.Where(t => boardForums.Contains(t.ForumID)))
         {
