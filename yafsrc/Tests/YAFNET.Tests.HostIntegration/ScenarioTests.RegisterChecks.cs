@@ -23,6 +23,8 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using System.Text.RegularExpressions;
+
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
@@ -73,6 +75,32 @@ public partial class ScenarioTests
             var (response, _) = await HtmlForms.GetAsync(guest, "/Account/Register");
 
             response.RequestMessage!.RequestUri!.AbsolutePath.Should().StartWith("/Info", "the registrations are disabled");
+
+            // a direct post with the anti forgery token of another page creates no account either
+            using var index = await guest.GetAsync("/");
+
+            var token = Regex.Match(
+                await index.Content.ReadAsStringAsync(),
+                "name=\"__RequestVerificationToken\" type=\"hidden\" value=\"(?<token>[^\"]+)\"");
+
+            token.Success.Should().BeTrue("the index has a form with an anti forgery token");
+
+            using var post = await guest.PostAsync(
+                "/Account/Register",
+                new FormUrlEncodedContent(
+                    new Dictionary<string, string>
+                    {
+                        ["Input.UserName"] = "ClosedRegistration",
+                        ["Input.Email"] = "closed-registration@example.com",
+                        ["Input.Password"] = HostApplication.Password,
+                        ["Input.ConfirmPassword"] = HostApplication.Password,
+                        ["__RequestVerificationToken"] = WebUtility.HtmlDecode(token.Groups["token"].Value)
+                    }));
+
+            Users("ClosedRegistration").Should().Be(0, "the registrations are disabled");
+
+            post.StatusCode.Should().Be(HttpStatusCode.Redirect, "the post is denied like the page");
+            post.Headers.Location?.OriginalString.Should().Contain("/Info", "the post is denied like the page");
         }
         finally
         {

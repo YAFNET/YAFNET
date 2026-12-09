@@ -212,12 +212,16 @@ public class ForumPageFilterTests
     }
 
     [Test]
-    [Description("The register page is closed when registrations are disabled")]
+    [Description("The register page (an account page) is closed when registrations are disabled, also for a post")]
     public async Task Registrations_Disabled_Test()
     {
+        (await this.RunAsync(new TestPage(ForumPages.Account_Register, account: true))).Result.Should().BeNull("registrations are open");
+        this.handlerCalls.Should().Be(1);
+
         this.board.BoardSettings.DisableRegistrations = true;
 
-        (await this.RunAsync(new TestPage(ForumPages.Account_Register))).Result.Should().BeSameAs(this.accessDenied);
+        (await this.RunAsync(new TestPage(ForumPages.Account_Register, account: true))).Result.Should().BeSameAs(this.accessDenied);
+        this.handlerCalls.Should().Be(0, "the page handler (e.g. the post that creates the account) doesn't run");
     }
 
     [Test]

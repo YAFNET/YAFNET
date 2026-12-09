@@ -80,6 +80,14 @@ public abstract class ForumPage : PageModel,
             return;
         }
 
+        // registrations are closed: also the post of the register page (an account page, it skips the checks below)
+        if (BoardContext.Current.CurrentForumPage.PageName == ForumPages.Account_Register &&
+            BoardContext.Current.BoardSettings.DisableRegistrations)
+        {
+            context.Result = this.Get<ILinkBuilder>().AccessDenied();
+            return;
+        }
+
         // no security features for login/logout pages
         if (BoardContext.Current.CurrentForumPage.IsAccountPage)
         {
@@ -163,15 +171,6 @@ public abstract class ForumPage : PageModel,
 
                 return;
             }
-        }
-
-        // handle security features...
-        if (BoardContext.Current.CurrentForumPage.PageName == ForumPages.Account_Register &&
-            BoardContext.Current.BoardSettings.DisableRegistrations)
-        {
-            context.Result = this.Get<ILinkBuilder>().AccessDenied();
-
-            return;
         }
 
         // check access permissions for specific pages...
