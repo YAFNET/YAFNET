@@ -197,6 +197,12 @@ public static class RegistryRepositoryExtensions
                     // needs upgrading...
                     return DbVersionType.Upgrade;
                 }
+
+                if (registryVersion > appVersion)
+                {
+                    // a database of a newer version: its tables don't fit this version
+                    return DbVersionType.Newer;
+                }
             }
             catch (Exception)
             {

@@ -42,5 +42,10 @@ public enum DbVersionType
     /// <summary>
     /// Db Upgrade
     /// </summary>
-    Upgrade
+    Upgrade,
+
+    /// <summary>
+    /// The database belongs to a newer version, this version can't use it.
+    /// </summary>
+    Newer
 }

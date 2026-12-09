@@ -118,6 +118,7 @@ YetAnotherForum.NET Changelog
 * Admin > Test Data: private messages created with "mark read" failed on PostgreSQL after they were created, the update used unquoted column names (PostgreSQL folds them to lower case and did not find Flags and ToUserId)
 * Users browsing this topic: a member with the board index open in another tab dropped out of the list of the topic, the background requests of the index (the refresh of the forums, load more, the active discussions) counted as visits of the index; also the requests of the scripts to the api (e.g. the hover card of a user name in the topic itself) removed the member from the list; a request that is no visit of a page (the api, GET of a named page handler) updates the last activity of the active user but keeps the page, the forum and the topic
 * Topics: a topic whose only posts wait for the approval of a moderator logged the error "No posts were found for topic" when it was opened (e.g. by its starter after posting in a moderated forum, or by a link); the poster is told that the post waits for the approval, the others get the invalid request page as before, nothing is logged
+* Startup: a database of a newer version (e.g. a backup of a newer release) was used as the current version, the pages failed with server errors of missing or changed columns; the error page now says that the database belongs to a newer version and how to go on. The error page also shows the message when the database can't be reached (it was never shown)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

@@ -157,6 +157,14 @@ public class InitializeDb : IHaveServiceLocator
                         ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
                         : "/Install/Install");
                     return;
+                case DbVersionType.Newer:
+                    // the pages failed with sql errors of missing or changed columns, an upgrade can't be undone
+                    context.Session.SetString(
+                        "StartupException",
+                        $"The database belongs to a newer version of YAF.NET (database version {this.GetRepository<Registry>().GetCurrentVersion()}, this YAF.NET {this.Get<BoardInfo>().AppVersionName} needs version {this.Get<BoardInfo>().AppVersion}). This version can't use it: run the forum with the version the database was upgraded to, or restore a backup of the database from before the upgrade.");
+
+                    response.Redirect(ForumPages.Error.GetPageName());
+                    return;
             }
 
             // an install that stopped after the database was initialized (no board yet): the pages failed with

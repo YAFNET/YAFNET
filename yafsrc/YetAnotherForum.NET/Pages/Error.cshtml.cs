@@ -164,6 +164,21 @@ public class ErrorModel : ForumPage
 
         this.ErrorCode = this.Response.StatusCode;
 
+        // an error of the startup (no connection to the database, a database of a newer version): the middleware
+        // redirects here with the message, it was never shown
+        var startupException = this.HttpContext.Session.GetString("StartupException");
+
+        if (startupException.IsSet())
+        {
+            this.HttpContext.Session.Remove("StartupException");
+
+            this.ErrorCode = StatusCodes.Status500InternalServerError;
+            this.ErrorMessage = startupException;
+            this.RetryUrl = null;
+
+            return this.Page();
+        }
+
         switch (this.Response.StatusCode)
         {
             case StatusCodes.Status404NotFound:

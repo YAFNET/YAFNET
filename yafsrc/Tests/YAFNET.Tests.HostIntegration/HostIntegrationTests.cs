@@ -146,6 +146,44 @@ public abstract class HostIntegrationTests(HostIdentityMode mode, bool areaScope
     }
 
     [Test]
+    public async Task Database_Of_A_Newer_Version_Shows_An_Error()
+    {
+        const string VersionSql = "from yaf_Registry where Name = 'version' and BoardID is null";
+
+        var version = this.ScalarOfForumDatabase($"select Value {VersionSql}");
+
+        // a database of a newer version (the pages failed with sql errors of missing columns)
+        this.ScalarOfForumDatabase($"update yaf_Registry set Value = '{version + 1}' where Name = 'version' and BoardID is null");
+        this.Host.App.Services.GetRequiredService<IDataCache>().Remove(Constants.Cache.Version);
+
+        try
+        {
+            using var browser = this.Host.CreateBrowser();
+
+            using var response = await browser.GetAsync("/");
+
+            response.StatusCode.Should().Be(HttpStatusCode.Redirect);
+            response.Headers.Location!.OriginalString.Should().Be("/Error");
+
+            var page = await browser.GetStringAsync("/Error");
+
+            page.Should().Contain($"The database belongs to a newer version of YAF.NET (database version {version + 1}");
+
+            // the message is shown once
+            (await browser.GetStringAsync("/Error")).Should().NotContain("The database belongs to a newer version");
+        }
+        finally
+        {
+            this.ScalarOfForumDatabase($"update yaf_Registry set Value = '{version}' where Name = 'version' and BoardID is null");
+            this.Host.App.Services.GetRequiredService<IDataCache>().Remove(Constants.Cache.Version);
+        }
+
+        using var again = this.Host.CreateBrowser();
+
+        (await ShouldBeOkAsync(await again.GetAsync("/"))).Should().Contain(HostApplication.ForumName);
+    }
+
+    [Test]
     public async Task Forum_Knows_The_Guest()
     {
         using var browser = this.Host.CreateBrowser();

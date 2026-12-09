@@ -285,6 +285,10 @@ public class RepositoryTests
         // GetCurrentVersion caches the value
         this.board.Cache.Remove(Constants.Cache.Version);
         repository.ValidateVersion(90).Should().Be(DbVersionType.Current);
+
+        // a database of a newer version
+        this.board.Cache.Remove(Constants.Cache.Version);
+        repository.ValidateVersion(80).Should().Be(DbVersionType.Newer);
     }
 
     [Test]
