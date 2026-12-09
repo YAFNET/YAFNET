@@ -553,7 +553,7 @@ public class TestDataModel : AdminPage
                 100,
                 false,
                 this.Input.ForumsHideNoAccess,
-                countMessagesInStatistics,
+                !countMessagesInStatistics,
                 false,
                 null,
                 false,

@@ -137,7 +137,8 @@ public class TestDataInputModel
     public int ForumsNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the posts of the created forums count.
+    /// Gets or sets a value indicating whether the posts of the created forums count to the post count of the users
+    /// (otherwise the forums are test forums, see <c>ForumFlags.IsTest</c>).
     /// </summary>
     public bool ForumsCountMessages { get; set; } = true;
 

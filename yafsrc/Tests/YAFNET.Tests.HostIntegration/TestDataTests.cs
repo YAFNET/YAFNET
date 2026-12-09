@@ -266,11 +266,16 @@ public class TestDataTests : ForumHostTests
                 ["Input.ForumsCategory"] = categoryId.ToString(),
                 ["Input.ForumsNumber"] = "1",
                 ["Input.ForumPrefixTB"] = "vis-",
-                ["Input.ForumsHideNoAccess"] = "false"
+                ["Input.ForumsHideNoAccess"] = "false",
+                ["Input.ForumsCountMessages"] = "false"
             });
 
         this.Scalar("select Flags & 2 from yaf_Forum where Name like 'hid-%'").Should().Be(2, "the forum is hidden if no access");
         this.Scalar("select Flags & 2 from yaf_Forum where Name like 'vis-%'").Should().Be(0, "the forum is not hidden");
+
+        // the posts count to the post count of the users (a test forum if not)
+        this.Scalar("select Flags & 4 from yaf_Forum where Name like 'hid-%'").Should().Be(0, "the posts of the forum count");
+        this.Scalar("select Flags & 4 from yaf_Forum where Name like 'vis-%'").Should().Be(4, "the forum is a test forum");
 
         // private messages to all users of the board (but the guest and the sender)
         var recipients = this.Scalar(
