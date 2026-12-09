@@ -96,6 +96,11 @@ public static class Constants
         public const string BoardMembers = "BoardMembers";
 
         /// <summary>
+        ///   The cache key of the first characters of the member names (the enabled letters of the members page).
+        /// </summary>
+        public const string MemberInitials = "MemberInitials";
+
+        /// <summary>
         ///   The cache key of the custom BBCodes.
         /// </summary>
         public const string CustomBBCode = "CustomBBCode";

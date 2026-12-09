@@ -161,6 +161,39 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
+        /// Gets the first characters of the user names and the display names of the members of the board who are
+        /// listed on the members page (approved, with an identity, no guests, not deleted), for the letter bar of the
+        /// members page: a letter without members is disabled. Two small queries (the distinct first characters),
+        /// not the members.
+        /// </summary>
+        /// <param name="boardId">
+        /// The board id.
+        /// </param>
+        /// <returns>
+        /// The distinct first characters, as they are stored (the case is not changed).
+        /// </returns>
+        public List<string> GetMemberInitials(int boardId)
+        {
+            return repository.DbAccess.Execute(
+                db =>
+                    {
+                        SqlExpression<User> Members() =>
+                            db.Connection.From<User>().Where(
+                                u => u.BoardID == boardId && (u.Flags & 2) == 2 && u.ProviderUserKey != null &&
+                                     (u.Flags & 4) != 4 && (u.Flags & 32) != 32);
+
+                        // select distinct substring(...): the database returns the distinct characters only
+                        var names = db.Connection.ColumnDistinct<string>(
+                            Members().SelectDistinct(u => u.Name.Substring(0, 1)));
+
+                        var displayNames = db.Connection.ColumnDistinct<string>(
+                            Members().SelectDistinct(u => u.DisplayName.Substring(0, 1)));
+
+                        return names.Union(displayNames).Where(c => c.IsSet()).Distinct().ToList();
+                    });
+        }
+
+        /// <summary>
         /// Gets the 12 newest approved users (no guests) of the board who joined in the last 6 months.
         /// </summary>
         /// <param name="boardId">
@@ -365,6 +398,9 @@ public static class UserRepositoryExtensions
                 },
                 u => u.ID == userId);
 
+            // the letters of the members page
+            ClearMemberInitials();
+
             // the style of the rank
             await repository.UpdateStyleAsync(userId);
         }
@@ -404,6 +440,9 @@ public static class UserRepositoryExtensions
             userFlags.IsApproved = true;
 
             await repository.UpdateOnlyAsync(() => new User { Flags = userFlags.BitValue }, u => u.ID == user.ID);
+
+            // the letters of the members page
+            ClearMemberInitials();
 
             // Send welcome mail/pm to user
             await BoardContext.Current.Get<ISendNotification>().SendUserWelcomeNotificationAsync(user);
@@ -530,6 +569,9 @@ public static class UserRepositoryExtensions
                         PageSize = pageSize
                     });
             }
+
+            // the letters of the members page
+            ClearMemberInitials();
 
             return userId;
         }
@@ -1165,6 +1207,9 @@ public static class UserRepositoryExtensions
                 },
                 u => u.ID == user.ID);
 
+            // the letters of the members page
+            ClearMemberInitials();
+
             // -- here we sync a new display name everywhere
             await BoardContext.Current.GetRepository<Forum>().UpdateOnlyAsync(
                 () => new Forum { LastUserDisplayName = displayName },
@@ -1460,5 +1505,14 @@ public static class UserRepositoryExtensions
         {
             return repository.GetAsync(a => a.BoardID == boardId && a.Joined > DateTime.UtcNow - TimeSpan.FromDays(730));
         }
+    }
+
+    /// <summary>
+    /// Removes the cached first characters of the member names (the enabled letters of the members page), after a
+    /// member was added, approved, renamed or changed by an admin.
+    /// </summary>
+    private static void ClearMemberInitials()
+    {
+        BoardContext.Current?.Get<IDataCache>().Remove(Constants.Cache.MemberInitials);
     }
 }

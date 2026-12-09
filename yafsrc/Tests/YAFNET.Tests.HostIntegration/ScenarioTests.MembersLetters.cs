@@ -70,5 +70,25 @@ public partial class ScenarioTests
 
         letterActive.Should().Be("L");
         letter.Should().Contain("LettersLetter").And.NotContain("1LettersDigit");
+
+        // the letters without members are disabled (no link), the letters of the members just registered are links
+        var bar = new HtmlParser().ParseDocument(all).QuerySelectorAll(".members-letters a")
+            .ToDictionary(a => a.TextContent.Trim(), a => a);
+
+        bar["#"].HasAttribute("href").Should().BeTrue("a name starts with a digit (the cache is cleared on registration)");
+        bar["L"].HasAttribute("href").Should().BeTrue();
+        bar["L"].ClassList.Should().NotContain("disabled");
+
+        var empty = "QXYZ".Select(c => c.ToString()).FirstOrDefault(
+            c => this.Scalar($"select count(*) from yaf_User where upper(Name) like '{c}%' or upper(DisplayName) like '{c}%'") == 0);
+
+        if (empty is null)
+        {
+            Assert.Inconclusive("every test letter has a member");
+        }
+
+        bar[empty].HasAttribute("href").Should().BeFalse($"no member starts with {empty}");
+        bar[empty].ClassList.Should().Contain("disabled");
+        bar[empty].GetAttribute("aria-disabled").Should().Be("true");
     }
 }

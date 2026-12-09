@@ -32,7 +32,8 @@ public static class AlphaSortHtmlHelper
     /// <summary>
     /// Renders a button group with a link to all members and a link to the members list for every letter of the
     /// character set of the language (<c>LANGUAGE.CHARSET</c>, <c>#</c> for the names that start with none of the
-    /// letters); the selected letter (or "All" when no letter is selected) is shown as active. Hidden on small screens.
+    /// letters); the selected letter (or "All" when no letter is selected) is shown as active. A letter without
+    /// members (no user name or display name starts with it, in either case) is disabled. Hidden on small screens.
     /// </summary>
     /// <param name="htmlHelper">
     ///     The html helper.
@@ -65,47 +66,62 @@ public static class AlphaSortHtmlHelper
         buttonGroup.InnerHtml.AppendHtml(allLink);
 
         // get the localized character set
-        var charSet = context.Get<ILocalization>().GetText("LANGUAGE", "CHARSET").Split('/');
+        var charSet = context.Get<ILocalization>().GetText("LANGUAGE", "CHARSET");
 
-        charSet.ForEach(
-            t =>
+        var letters = charSet.Where(c => c is not '#' and not '/').Select(char.ToUpperInvariant).ToHashSet();
+
+        // the first characters of the member names (cached, a few rows)
+        var initials = context.Get<IDataCache>().GetOrSet(
+                Constants.Cache.MemberInitials,
+                () => context.GetRepository<User>().GetMemberInitials(context.PageBoardID),
+                TimeSpan.FromMinutes(5))
+            .Select(i => char.ToUpperInvariant(i[0])).ToHashSet();
+
+        // go through all letters of the sets
+        charSet.Where(c => c != '/').ForEach(
+            letter =>
                 {
-                    // get the current selected character (if there is one)
-                    var selectedLetter = currentLetter;
+                    var hasMembers = letter == '#'
+                                         ? initials.Any(i => !letters.Contains(i))
+                                         : initials.Contains(char.ToUpperInvariant(letter));
 
-                    // go through all letters in a set
-                    t.ForEach(
-                        letter =>
-                        {
-                            // create a link to this letter
-                            var link = new TagBuilder(HtmlTag.A);
+                    var isSelected = currentLetter != char.MinValue && currentLetter == letter;
 
-                            link.MergeAttribute(
-                                HtmlAttribute.Title,
-                                context.Get<ILocalization>().GetTextFormatted(
-                                    "ALPHABET_FILTER_BY",
-                                    letter.ToString()));
+                    // create a link to this letter
+                    var link = new TagBuilder(HtmlTag.A);
 
-                            link.MergeAttribute(
-                                HtmlAttribute.Href,
-                                context.Get<ILinkBuilder>().GetLink(
-                                    ForumPages.Members,
-                                    new { letter = letter == '#' ? '_' : letter }));
+                    link.MergeAttribute(
+                        HtmlAttribute.Title,
+                        context.Get<ILocalization>().GetTextFormatted("ALPHABET_FILTER_BY", letter.ToString()));
 
-                            link.InnerHtml.Append(letter.ToString());
+                    link.InnerHtml.Append(letter.ToString());
 
-                            if (selectedLetter != char.MinValue && selectedLetter == letter)
-                            {
-                                // current letter is selected, use specified style
-                                link.AddCssClass("btn btn-secondary active");
-                            }
-                            else
-                            {
-                                link.AddCssClass("btn btn-secondary");
-                            }
+                    if (isSelected)
+                    {
+                        // current letter is selected, use specified style
+                        link.MergeAttribute(
+                            HtmlAttribute.Href,
+                            context.Get<ILinkBuilder>().GetLink(ForumPages.Members, new { letter = letter == '#' ? '_' : letter }));
 
-                            buttonGroup.InnerHtml.AppendHtml(link);
-                        });
+                        link.AddCssClass("btn btn-secondary active");
+                    }
+                    else if (hasMembers)
+                    {
+                        link.MergeAttribute(
+                            HtmlAttribute.Href,
+                            context.Get<ILinkBuilder>().GetLink(ForumPages.Members, new { letter = letter == '#' ? '_' : letter }));
+
+                        link.AddCssClass("btn btn-secondary");
+                    }
+                    else
+                    {
+                        // no member starts with this letter: a disabled button without a link
+                        link.MergeAttribute("role", "button");
+                        link.MergeAttribute("aria-disabled", "true");
+                        link.AddCssClass("btn btn-secondary disabled");
+                    }
+
+                    buttonGroup.InnerHtml.AppendHtml(link);
                 });
 
         return content.AppendHtml(buttonGroup);

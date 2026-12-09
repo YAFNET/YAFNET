@@ -42,6 +42,7 @@ using ServiceStack.OrmLite;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Identity;
+using YAF.Core.Model;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Exceptions;
@@ -588,6 +589,29 @@ public class AspNetUsersHelperTests
         // a letter lists the names in both cases (SQLite compares letters that aren't ASCII with case, PostgreSQL all)
         Names(this.Members(sortName: 1, startLetter: 'Б')).Should().BeEquivalentTo(["борис"], "the letter button is upper case");
         Names(this.Members(sortName: 1, startLetter: 'A')).Should().BeEquivalentTo("alice");
+    }
+
+    [Test]
+    [Description("Members page letters: the first characters of the user names and display names of the listed members")]
+    public async Task GetMemberInitials_Test()
+    {
+        this.AddGuest();
+        this.db.AddUser("xavier");
+        await this.AddMemberAsync("a", "alice", "alice@example.com");
+        await this.AddMemberAsync("b", "Bob", "bob@example.com");
+        await this.AddMemberAsync("c", "1st", "first@example.com");
+        await this.AddMemberAsync("e", "борис", "boris@example.com");
+        await this.AddMemberAsync("g", "carl", "carl@example.com", displayName: "9carl");
+        var deleted = await this.AddMemberAsync("d", "zed", "zed@example.com");
+        await this.Repository<User>().UpdateOnlyAsync(
+            () => new User { Flags = (int)(UserFlags.Flags.IsApproved | UserFlags.Flags.IsDeleted) },
+            u => u.ID == deleted);
+
+        var initials = this.Repository<User>().GetMemberInitials(TestDatabase.BoardId);
+
+        initials.Should().BeEquivalentTo(
+            ["a", "B", "1", "б", "c", "9"],
+            "the user names and display names of the listed members (no guest, no deleted member, no user without an identity)");
     }
 
     private static List<string> Names(List<YAF.Types.Objects.Model.PagedUser> users)

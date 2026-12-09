@@ -106,7 +106,8 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// Clears the cached moderators and the cached lazy data of the updated user.
+    /// Clears the cached moderators, the cached lazy data of the updated user and the cached first characters of the
+    /// member names (the letters of the members page).
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -121,6 +122,9 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
 
         // Clearing cache with old Active User Lazy Data ...
         this.DataCache.Remove(string.Format(Constants.Cache.ActiveUserLazyData, userId));
+
+        // the user may be approved or renamed: the letters of the members page
+        this.DataCache.Remove(Constants.Cache.MemberInitials);
     }
 
     /// <summary>
