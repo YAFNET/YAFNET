@@ -236,7 +236,8 @@ public class SocialServicesTests
         var reputation = this.board.Resolve<IReputation>();
 
         reputation.GetReputationBarText(percentage).Should().Be($"[REPUTATION_VALUES.{expectedText}]");
-        reputation.GetReputationBarColor(percentage).Trim().Should().Be(expectedColor.Trim());
+        // the class is appended to the other classes, it starts with a space
+        reputation.GetReputationBarColor(percentage).Should().Be(expectedColor);
     }
 
     [Test]

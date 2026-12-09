@@ -132,7 +132,7 @@ public class Reputation : IReputation, IHaveServiceLocator
     /// Gets the css class of the color of the reputation bar.
     /// </summary>
     /// <param name="percentage">The percentage of the reputation bar.</param>
-    /// <returns>The background css class (e.g. <c>bg-success</c>).</returns>
+    /// <returns>The background css class with a leading space, it is appended to the other classes (e.g. <c> bg-success</c>).</returns>
     public string GetReputationBarColor(float percentage)
     {
         var lookup = new Dictionary<int, string>
@@ -148,7 +148,7 @@ public class Reputation : IReputation, IHaveServiceLocator
                              { int.MaxValue, " bg-success" }
                          };
 
-        var color = "bg-danger";
+        var color = " bg-danger";
 
         if (percentage > 1)
         {
