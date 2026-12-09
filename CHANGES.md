@@ -140,6 +140,7 @@ YetAnotherForum.NET Changelog
 * Banned countries: after an admin changed the country of a ban, the forum still blocked the old country and let the new one in until the application was restarted (the cached list was not cleared); the change is used at once
 * Roles: the users of a role (e.g. moved from the old "Registered" role by the upgrade) were found by loading all users of the database into the memory; only the users of the role are loaded
 * Reputation: the bar of a user with the lowest reputation (0 %, "Hated") had no red color in the posts and on the profile page, the class bg-danger ran together with the class before it (e.g. progress-bar-stripedbg-danger); the bar is red again
+* Notifications: a new topic in a watched forum or a reply in a watched topic did not update the notification count of the watching member at the next page view, the count was cached for up to 10 minutes (mentions, quotes and reactions cleared the cache); the count is up to date at the next page view
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

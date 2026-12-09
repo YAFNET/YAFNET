@@ -125,7 +125,8 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Adds the notification of a new topic in a forum the user watches.
+    /// Adds the notification of a new topic in a forum the user watches and clears the cached lazy data
+    /// (notification count) of the user.
     /// </summary>
     /// <param name="user">
     /// The user who watches the forum.
@@ -163,10 +164,14 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         this.GetRepository<Activity>().Insert(activity);
 
         this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+
+        // the notification count of the user is in the cached lazy data
+        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
     }
 
     /// <summary>
-    /// Adds the notification of a reply in a topic the user watches.
+    /// Adds the notification of a reply in a topic the user watches and clears the cached lazy data
+    /// (notification count) of the user.
     /// </summary>
     /// <param name="user">
     /// The user who watches the topic.
@@ -204,6 +209,9 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         this.GetRepository<Activity>().Insert(activity);
 
         this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+
+        // the notification count of the user is in the cached lazy data
+        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
     }
 
     /// <summary>

@@ -384,6 +384,23 @@ public class SocialServicesTests
     }
 
     [Test]
+    [Description("A notification of a watched topic or forum clears the cached lazy data (notification count) of the user")]
+    public void ActivityStream_Watch_Clears_LazyData_Test()
+    {
+        var stream = this.board.Resolve<IActivityStream>();
+        var aliceUser = this.Repository<User>().GetById(this.alice);
+        var key = string.Format(Constants.Cache.ActiveUserLazyData, this.alice);
+
+        this.board.Cache[key] = "cached";
+        stream.AddWatchTopicToStream(aliceUser, this.topic, this.message, "Topic", "text", this.bob);
+        this.board.Cache[key].Should().BeNull("a new topic in a watched forum is a notification");
+
+        this.board.Cache[key] = "cached";
+        stream.AddWatchReplyToStream(aliceUser, this.topic, this.message, "Topic", "text", this.bob);
+        this.board.Cache[key].Should().BeNull("a reply in a watched topic is a notification");
+    }
+
+    [Test]
     [Description("The notification counters see the activity stream entries")]
     public async System.Threading.Tasks.Task ActivityStream_LazyData_Counters_Test()
     {
