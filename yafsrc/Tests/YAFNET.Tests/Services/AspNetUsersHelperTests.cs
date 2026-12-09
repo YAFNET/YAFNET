@@ -584,6 +584,10 @@ public class AspNetUsersHelperTests
         Names(this.Members(sortName: 1, startLetter: 'B')).Should().BeEquivalentTo("Bob");
         Names(this.Members(sortName: 1, startLetter: 'C')).Should().BeEquivalentTo("carl");
         Names(this.Members(sortName: 1)).Should().HaveCount(7, "no letter lists all members");
+
+        // a letter lists the names in both cases (SQLite compares letters that aren't ASCII with case, PostgreSQL all)
+        Names(this.Members(sortName: 1, startLetter: 'Б')).Should().BeEquivalentTo(["борис"], "the letter button is upper case");
+        Names(this.Members(sortName: 1, startLetter: 'A')).Should().BeEquivalentTo("alice");
     }
 
     private static List<string> Names(List<YAF.Types.Objects.Model.PagedUser> users)
