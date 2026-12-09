@@ -168,10 +168,37 @@ public class TestDataModel : AdminPage
     private string warning;
 
     /// <summary>
-    /// The create test data click.
+    /// The create test data click: creates the users, boards, categories, forums, topics, posts and private messages
+    /// of the form; nothing is created if the two passwords of the users differ.
     /// </summary>
     public async Task<IActionResult> OnPostCreateTestDataAsync()
     {
+        // the password of the created users is typed twice, nothing is created if they differ
+        if (this.Input.Password != this.Input.Password2)
+        {
+            await this.BindDataAsync();
+
+            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITBOARD", "MSG_PASS_MATCH"), MessageTypes.warning);
+        }
+
+        // the home page of the users like on the profile: https:// is added to an address without a scheme
+        if (this.Input.HomePage.IsSet())
+        {
+            this.Input.HomePage = this.Input.HomePage.Trim();
+
+            if (!this.Input.HomePage.Contains("://"))
+            {
+                this.Input.HomePage = $"https://{this.Input.HomePage}";
+            }
+
+            if (!ValidationHelper.IsValidUrl(this.Input.HomePage))
+            {
+                await this.BindDataAsync();
+
+                return this.PageBoardContext.Notify(this.GetText("PROFILE", "BAD_HOME"), MessageTypes.warning);
+            }
+        }
+
         var sb = new StringBuilder();
 
         sb.AppendLine("Test Data Generator reports: ");
@@ -525,7 +552,7 @@ public class TestDataModel : AdminPage
                 $"Description of {this.Input.ForumPrefixTB}{randomGuid}",
                 100,
                 false,
-                true,
+                this.Input.ForumsHideNoAccess,
                 countMessagesInStatistics,
                 false,
                 null,
@@ -569,7 +596,8 @@ public class TestDataModel : AdminPage
     }
 
     /// <summary>
-    /// The create p messages.
+    /// The create p messages: the number of private messages from the 'from' user to the 'to' user, or (send to all)
+    /// to every user of the board, the users are those of the selected board.
     /// </summary>
     /// <returns>
     /// The number of created p messages.
@@ -583,9 +611,12 @@ public class TestDataModel : AdminPage
             return 0;
         }
 
-        var fromUser = await this.GetRepository<User>().GetSingleAsync(u => u.Name == this.Input.From);
+        var boardId = this.Input.PMessagesBoardsList > 0
+                          ? this.Input.PMessagesBoardsList
+                          : this.PageBoardContext.PageBoardID;
 
-        var toUser = await this.GetRepository<User>().GetSingleAsync(u => u.Name == this.Input.To);
+        var fromUser = await this.GetRepository<User>().GetSingleAsync(
+                           u => u.BoardID == boardId && u.Name == this.Input.From);
 
         if (fromUser is null)
         {
@@ -593,11 +624,27 @@ public class TestDataModel : AdminPage
             return 0;
         }
 
-        if (toUser is null)
-        {
-            this.warning = "You should enter valid 'to' user name.";
+        List<User> toUsers;
 
-            return 0;
+        if (this.Input.PMessagesToAll)
+        {
+            // all users of the board but the guest and the sender
+            toUsers = await this.GetRepository<User>().GetAsync(
+                          u => u.BoardID == boardId && (u.Flags & 4) != 4 && u.ID != fromUser.ID);
+        }
+        else
+        {
+            var toUser = await this.GetRepository<User>().GetSingleAsync(
+                             u => u.BoardID == boardId && u.Name == this.Input.To);
+
+            if (toUser is null)
+            {
+                this.warning = "You should enter valid 'to' user name.";
+
+                return 0;
+            }
+
+            toUsers = [toUser];
         }
 
         if (numPMessages > CreateCommonLimit)
@@ -605,40 +652,46 @@ public class TestDataModel : AdminPage
             numPMessages = CreateCommonLimit;
         }
 
-        int i;
-        for (i = 0; i < numPMessages; i++)
+        var created = 0;
+
+        foreach (var toUserId in toUsers.Select(u => u.ID))
         {
-            var randomGuid = Guid.NewGuid().ToString();
-
-            _ = await this.GetRepository<PrivateMessage>().InsertAsync(
-                new PrivateMessage
-                {
-                    Created = DateTime.UtcNow,
-                    Flags = 0,
-                    FromUserId = fromUser.ID,
-                    ToUserId = toUser.ID,
-                    Body = $"{PMessagePrefix}{randomGuid}   {this.Input.PMessageText}"
-                });
-        }
-
-        if (!this.Input.MarkRead)
-        {
-            return i;
-        }
-
-        await BoardContext.Current.GetRepository<PrivateMessage>().DbAccess.ExecuteAsync(
-            db =>
+            for (var i = 0; i < numPMessages; i++)
             {
-                var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
+                var randomGuid = Guid.NewGuid().ToString();
 
-                return db.ExecuteSqlAsync(
-                    $" update {updateExpression.Table<PrivateMessage>()} set {updateExpression.Column<PrivateMessage>(x => x.Flags)} = {updateExpression.Column<PrivateMessage>(x => x.Flags)} | 1 where {updateExpression.Column<PrivateMessage>(x => x.ToUserId)} = {toUser.ID}");
-            });
+                _ = await this.GetRepository<PrivateMessage>().InsertAsync(
+                    new PrivateMessage
+                    {
+                        Created = DateTime.UtcNow,
+                        Flags = 0,
+                        FromUserId = fromUser.ID,
+                        ToUserId = toUserId,
+                        Body = $"{PMessagePrefix}{randomGuid}   {this.Input.PMessageText}"
+                    });
 
-        // Clearing cache with old permissions data...
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, toUser.ID));
+                created++;
+            }
 
-        return i;
+            if (!this.Input.MarkRead)
+            {
+                continue;
+            }
+
+            await BoardContext.Current.GetRepository<PrivateMessage>().DbAccess.ExecuteAsync(
+                db =>
+                {
+                    var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
+
+                    return db.ExecuteSqlAsync(
+                        $" update {updateExpression.Table<PrivateMessage>()} set {updateExpression.Column<PrivateMessage>(x => x.Flags)} = {updateExpression.Column<PrivateMessage>(x => x.Flags)} | 1 where {updateExpression.Column<PrivateMessage>(x => x.ToUserId)} = {toUserId}");
+                });
+
+            // Clearing cache with old permissions data...
+            this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, toUserId));
+        }
+
+        return created;
     }
 
     /// <summary>
@@ -831,7 +884,9 @@ public class TestDataModel : AdminPage
                 Email = newEmail,
                 LoweredEmail = newEmail.ToLower(),
                 IsApproved = true,
-                EmailConfirmed = true
+                EmailConfirmed = true,
+                Profile_Location = this.Input.Location.IsSet() ? this.Input.Location.Trim() : null,
+                Profile_Homepage = this.Input.HomePage.IsSet() ? this.Input.HomePage : null
             };
 
             var result = await this.Get<IAspNetUsersHelper>().CreateUserAsync(user, this.Input.Password);

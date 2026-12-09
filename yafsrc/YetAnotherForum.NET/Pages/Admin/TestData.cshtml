@@ -351,6 +351,9 @@
                         </div>
 
                         <div class="mb-3">
+                            <label asp-for="Input.PMessagesBoardsList" class="form-label">
+                                Board of the users:
+                            </label>
                             <select asp-for="Input.PMessagesBoardsList"
                                     asp-items="Model.BoardList"
                                     class="select2-select">
@@ -379,10 +382,10 @@
 
                         <div class="mb-3">
                             <label asp-for="Input.PMessagesToAll" class="form-label">
-                                Send To All:
+                                Send To All (all users of the board instead of the 'To' user):
                             </label>
                             <div class="form-check form-switch">
-                                <input type="checkbox" asp-for="Input.PMessagesToAll" disabled="disabled" class="form-check-input" />
+                                <input type="checkbox" asp-for="Input.PMessagesToAll" class="form-check-input" />
                             </div>
                         </div>
 

@@ -80,27 +80,19 @@ public class TestDataInputModel
     public string Password { get; set; } = "TestUser1234?";
 
     /// <summary>
-    /// Gets or sets the password of the created users again (shown in the form, not checked when the users are created).
+    /// Gets or sets the password of the created users again; nothing is created if it differs from the
+    /// <see cref="Password"/>.
     /// </summary>
     public string Password2 { get; set; } = "TestUser1234?";
 
     /// <summary>
-    /// Gets or sets the security question of the created users. Not used by the page.
-    /// </summary>
-    public string Question { get; set; }
-
-    /// <summary>
-    /// Gets or sets the security answer of the created users. Not used by the page.
-    /// </summary>
-    public string Answer { get; set; }
-
-    /// <summary>
-    /// Gets or sets the location of the created users (shown in the form, not used when the users are created).
+    /// Gets or sets the location of the profile of the created users.
     /// </summary>
     public string Location { get; set; }
 
     /// <summary>
-    /// Gets or sets the home page of the created users (shown in the form, not used when the users are created).
+    /// Gets or sets the home page of the profile of the created users (<c>https://</c> is added to an address without
+    /// a scheme).
     /// </summary>
     public string HomePage { get; set; }
 
@@ -150,7 +142,7 @@ public class TestDataInputModel
     public bool ForumsCountMessages { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets a value indicating whether the created forums are hidden from users without access (shown in the form, not used when the forums are created).
+    /// Gets or sets a value indicating whether the created forums are hidden from users without access.
     /// </summary>
     public bool ForumsHideNoAccess { get; set; } = true;
 
@@ -240,7 +232,8 @@ public class TestDataInputModel
     public int PMessagesNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the id of the board of the private messages (shown in the form, not used when the messages are created).
+    /// Gets or sets the id of the board of the users of the private messages (the sender and the recipients; the
+    /// current board if not set).
     /// </summary>
     public int PMessagesBoardsList { get; set; }
 
@@ -250,12 +243,13 @@ public class TestDataInputModel
     public string From { get; set; }
 
     /// <summary>
-    /// Gets or sets the user name of the recipient of the private messages.
+    /// Gets or sets the user name of the recipient of the private messages (not used if <see cref="PMessagesToAll"/>).
     /// </summary>
     public string To { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the private messages are sent to all users (a disabled check box, not used).
+    /// Gets or sets a value indicating whether the private messages are sent to all users of the board (but the guest
+    /// and the sender) instead of the <see cref="To"/> user.
     /// </summary>
     public bool PMessagesToAll { get; set; }
 

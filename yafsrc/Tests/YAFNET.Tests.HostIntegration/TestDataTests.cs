@@ -31,7 +31,8 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 /// Admin > Test Data (only in debug builds) on a forum of its own (it creates boards): a board with its users,
 /// a sticky topic with a poll and a reply, a forum below a forum, posts in a topic, the lists of a category and a
 /// forum, a category of the other board (the access mask of that board), unknown private message users; a member
-/// has no access.
+/// has no access. The other fields of the form: the two passwords, the location and the home page of the users,
+/// forums hidden if no access, private messages to all users and to the users of another board.
 /// </summary>
 [TestFixture]
 [NonParallelizable]
@@ -181,5 +182,152 @@ public class TestDataTests : ForumHostTests
         (response, _) = await HtmlForms.GetAsync(member, Page);
 
         response.RequestMessage!.RequestUri!.AbsolutePath.Should().NotBe(Page, "a member has no access");
+    }
+
+    [Test]
+    public async Task Host_Admin_Test_Data_Uses_All_Fields_Of_The_Form()
+    {
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var (response, _) = await HtmlForms.GetAsync(admin, Page);
+
+        if (response.StatusCode != HttpStatusCode.OK || response.RequestMessage!.RequestUri!.AbsolutePath != Page)
+        {
+            Assert.Ignore("the test data page is only there in debug builds");
+        }
+
+        var categoryId = this.Scalar("select min(CategoryID) from yaf_Category");
+
+        async Task<string> CreateAsync(Dictionary<string, string> values)
+        {
+            var (created, createdBody) = await HtmlForms.SubmitAsync(admin, Page, "CreateTestData", values);
+
+            created.StatusCode.Should().Be(HttpStatusCode.OK, createdBody);
+
+            return createdBody;
+        }
+
+        // the two passwords differ: nothing is created
+        var body = await CreateAsync(
+            new Dictionary<string, string>
+            {
+                ["Input.UsersNumber"] = "1",
+                ["Input.UserPrefixTB"] = "pwd-",
+                ["Input.Password"] = "TestUser1234?",
+                ["Input.Password2"] = "TestUser1234!",
+                ["Input.ForumsCategory"] = categoryId.ToString(),
+                ["Input.ForumsNumber"] = "1",
+                ["Input.ForumPrefixTB"] = "pwd-"
+            });
+
+        body.Should().Contain($"The passwords don{Quote}t match.");
+        this.Scalar("select count(*) from yaf_User where Name like 'pwd-%'").Should().Be(0, "no user is created");
+        this.Scalar("select count(*) from yaf_Forum where Name like 'pwd-%'").Should().Be(0, "nothing is created");
+
+        // the location and the home page of the profile (https:// is added)
+        body = await CreateAsync(
+            new Dictionary<string, string>
+            {
+                ["Input.UsersNumber"] = "2",
+                ["Input.UserPrefixTB"] = "loc-",
+                ["Input.Location"] = "Mars",
+                ["Input.HomePage"] = "example.com"
+            });
+
+        body.Should().Contain("2 Users in");
+        this.Scalar("select count(*) from yaf_AspNetUsers where UserName like 'loc-%' and Profile_Location = 'Mars' and Profile_Homepage = 'https://example.com'")
+            .Should().Be(2, "the users have the location and the home page");
+
+        // a home page that is no address
+        body = await CreateAsync(
+            new Dictionary<string, string>
+            {
+                ["Input.UsersNumber"] = "1",
+                ["Input.UserPrefixTB"] = "bad-",
+                ["Input.HomePage"] = "not an address"
+            });
+
+        body.Should().Contain("You have entered an invalid address for your home page.");
+        this.Scalar("select count(*) from yaf_User where Name like 'bad-%'").Should().Be(0, "the home page is invalid");
+
+        // the forums are hidden from users without access or not
+        await CreateAsync(
+            new Dictionary<string, string>
+            {
+                ["Input.ForumsCategory"] = categoryId.ToString(),
+                ["Input.ForumsNumber"] = "1",
+                ["Input.ForumPrefixTB"] = "hid-",
+                ["Input.ForumsHideNoAccess"] = "true"
+            });
+
+        await CreateAsync(
+            new Dictionary<string, string>
+            {
+                ["Input.ForumsCategory"] = categoryId.ToString(),
+                ["Input.ForumsNumber"] = "1",
+                ["Input.ForumPrefixTB"] = "vis-",
+                ["Input.ForumsHideNoAccess"] = "false"
+            });
+
+        this.Scalar("select Flags & 2 from yaf_Forum where Name like 'hid-%'").Should().Be(2, "the forum is hidden if no access");
+        this.Scalar("select Flags & 2 from yaf_Forum where Name like 'vis-%'").Should().Be(0, "the forum is not hidden");
+
+        // private messages to all users of the board (but the guest and the sender)
+        var recipients = this.Scalar(
+            $"select count(*) from yaf_User where BoardID = 1 and (Flags & 4) = 0 and Name <> '{HostApplication.AdminName}'");
+
+        recipients.Should().BeGreaterThan(1);
+
+        var before = this.Scalar("select count(*) from yaf_PrivateMessage");
+
+        body = await CreateAsync(
+            new Dictionary<string, string>
+            {
+                ["Input.PMessagesNumber"] = "2",
+                ["Input.PMessagesBoardsList"] = "1",
+                ["Input.From"] = HostApplication.AdminName,
+                ["Input.To"] = "Nobody at all",
+                ["Input.PMessagesToAll"] = "true",
+                ["Input.MarkRead"] = "false"
+            });
+
+        body.Should().Contain($"{recipients * 2} Private Messages");
+        (this.Scalar("select count(*) from yaf_PrivateMessage") - before).Should().Be(recipients * 2);
+        this.Scalar(
+                $"select count(distinct p.ToUserId) from yaf_PrivateMessage p join yaf_User u on u.UserID = p.ToUserId where u.BoardID = 1 and (u.Flags & 4) = 0 and u.Name <> '{HostApplication.AdminName}' and (p.Flags & 1) = 0")
+            .Should().Be(recipients, "every user of the board gets the messages");
+
+        // the users of another board: the 'to' user is a user of the selected board
+        await CreateAsync(new Dictionary<string, string> { ["Input.BoardNumber"] = "1", ["Input.BoardsUsersNumber"] = "1" });
+
+        var boardId = this.Scalar("select max(BoardID) from yaf_Board where Name like 'brd-%'");
+        var otherUser = (string)this.Value($"select min(Name) from yaf_User where BoardID = {boardId} and Name like 'usr-%'");
+
+        otherUser.Should().NotBeNull();
+
+        body = await CreateAsync(
+            new Dictionary<string, string>
+            {
+                ["Input.PMessagesNumber"] = "1",
+                ["Input.PMessagesBoardsList"] = "1",
+                ["Input.From"] = HostApplication.AdminName,
+                ["Input.To"] = otherUser
+            });
+
+        body.Should().Contain($"0 Private Messages, You should enter valid {Quote}to{Quote} user name.", "the user is no user of the board");
+
+        body = await CreateAsync(
+            new Dictionary<string, string>
+            {
+                ["Input.PMessagesNumber"] = "1",
+                ["Input.PMessagesBoardsList"] = boardId.ToString(),
+                ["Input.From"] = HostApplication.AdminName,
+                ["Input.To"] = otherUser
+            });
+
+        body.Should().Contain("1 Private Messages");
+        this.Scalar(
+                $"select count(*) from yaf_PrivateMessage p join yaf_User f on f.UserID = p.FromUserId where p.ToUserId = {this.UserId(otherUser)} and f.BoardID = {boardId}")
+            .Should().Be(1, "the sender is the user of the selected board");
     }
 }
