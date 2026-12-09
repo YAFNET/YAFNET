@@ -41,5 +41,10 @@ public enum DbVersionType
     /// <summary>
     /// Db Upgrade
     /// </summary>
-    Upgrade
+    Upgrade,
+
+    /// <summary>
+    /// The database belongs to a newer version (e.g. it was upgraded to YAF.NET 4.x), this version can't use it.
+    /// </summary>
+    Newer
 }

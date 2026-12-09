@@ -6,6 +6,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Board index: "show more" could leave out forums and show others twice when forums (or categories) have the same sort order (e.g. all 0), each page was ordered by the sort orders only and the database could return the tied forums in another order for each page; the IDs break the ties now
 * [FIXED] My Topics > Watched topics: every topic showed the watching user as its starter (the user was joined on the user of the watch, not on the starter of the topic)
 * [FIXED] Topics: a topic whose only posts wait for the approval of a moderator logged the error "No posts were found for topic" when it was opened (e.g. by its starter after posting in a moderated forum, or by a link); the poster is told that the post waits for the approval, the others get the invalid request page as before, nothing is logged
+* [FIXED] Startup: a database of a newer version (e.g. one that was upgraded to YAF.NET 4.x) was used as the current version, every page failed with a server error of a missing column (e.g. "Invalid column name PMNotification"); the error page now says that the database belongs to a newer version and how to go on
 
 # YetAnotherForum.NET v3.2.19
 * [NEW] BB code [img]: svg images are shown (the url must end with .svg), they were shown as bb code text
