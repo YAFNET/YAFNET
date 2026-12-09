@@ -33,15 +33,15 @@ using System.Text.Json.Serialization;
 public class AbuseIpDbReport
 {
     /// <summary>
-    /// Gets or sets the data.
+    /// Gets or sets the check result of the IP address.
     /// </summary>
-    /// <value>The data.</value>
+    /// <value>The check result.</value>
     [JsonPropertyName("data")]
     public CheckEntry Data { get; set; }
 }
 
 /// <summary>
-/// Class CheckEntry.
+/// The AbuseIPDB check result of an IP address.
 /// </summary>
 public class CheckEntry
 {
@@ -53,23 +53,23 @@ public class CheckEntry
     public string IpAddress { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is public.
+    /// Gets or sets a value indicating whether the IP address is a public address (not in a private network).
     /// </summary>
-    /// <value><c>true</c> if this instance is public; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the IP address is public; otherwise, <c>false</c>.</value>
     [JsonPropertyName("isPublic")]
     public bool IsPublic { get; set; }
 
     /// <summary>
-    /// Gets or sets the abuse confidence score.
+    /// Gets or sets the abuse confidence score (0-100): how sure AbuseIPDB is that the IP address is abusive.
     /// </summary>
     /// <value>The abuse confidence score.</value>
     [JsonPropertyName("abuseConfidenceScore")]
     public int AbuseConfidenceScore { get; set; }
 
     /// <summary>
-    /// Gets or sets the total reports.
+    /// Gets or sets the number of reports of the IP address.
     /// </summary>
-    /// <value>The total reports.</value>
+    /// <value>The number of reports.</value>
     [JsonPropertyName("totalReports")]
     public int TotalReports { get; set; }
 }

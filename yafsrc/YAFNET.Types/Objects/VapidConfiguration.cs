@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The VAPID configuration.
+/// The VAPID keys of the web push notifications (identify the forum to the push services).
 /// </summary>
 public class VapidConfiguration
 {

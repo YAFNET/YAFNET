@@ -27,17 +27,17 @@ namespace YAF.Types.Objects;
 using YAF.Types.Constants;
 
 /// <summary>
-/// The inline item.
+/// An inline CSS or script block of a page, rendered by the head and scripts tag helpers.
 /// </summary>
 public class InlineItem
 {
     /// <summary>
-    /// Gets or sets the code.
+    /// Gets or sets the (compressed) CSS or JavaScript code.
     /// </summary>
     public string Code { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the unique name of the block (a block with the same name is added only once).
     /// </summary>
     public string Name { get; set; }
 
@@ -47,7 +47,7 @@ public class InlineItem
     public InlineType Type { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is injected.
+    /// Gets or sets a value indicating whether the block was already rendered into the page.
     /// </summary>
     public bool IsInjected { get; set; }
 }

@@ -25,14 +25,14 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Class MailRequest.
+/// A mail to send: the recipient, the subject and the body.
 /// </summary>
 public class MailRequest
 {
     /// <summary>
-    /// Converts to email.
+    /// Gets or sets the email address of the recipient.
     /// </summary>
-    /// <value>To email.</value>
+    /// <value>The email address of the recipient.</value>
     public string ToEmail { get; set; }
 
     /// <summary>

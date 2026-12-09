@@ -28,24 +28,24 @@ using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
 
 /// <summary>
-/// StopForumSpam.com JSON Response Class
+/// The answer of the StopForumSpam.com API: whether the user name, the email address and the IP address are listed as spammers.
 /// </summary>
 public class StopForumSpamResponse
 {
     /// <summary>
-    /// Gets or sets the success string.
+    /// Gets or sets the success value of the API (<c>1</c> if the request succeeded).
     /// </summary>
     /// <value>
-    /// The success string.
+    /// The success value.
     /// </value>
     [JsonPropertyName("success")]
     public int SuccessString { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [success].
+    /// Gets or sets a value indicating whether the request succeeded.
     /// </summary>
     /// <value>
-    ///   <c>true</c> if [success]; otherwise, <c>false</c>.
+    ///   <c>true</c> if the request succeeded; otherwise, <c>false</c>.
     /// </value>
     [JsonIgnore]
     public bool Success
@@ -56,62 +56,62 @@ public class StopForumSpamResponse
     }
 
     /// <summary>
-    /// Gets or sets the name of the user.
+    /// Gets or sets the result for the user name.
     /// </summary>
     /// <value>
-    /// The name of the user.
+    /// The result for the user name.
     /// </value>
     [JsonPropertyName("username")]
     public UserName UserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the email.
+    /// Gets or sets the result for the email address.
     /// </summary>
     /// <value>
-    /// The email.
+    /// The result for the email address.
     /// </value>
     [JsonPropertyName("email")]
     public Email Email { get; set; }
 
     /// <summary>
-    /// Gets or sets the IP address.
+    /// Gets or sets the result for the IP address.
     /// </summary>
     /// <value>
-    /// The IP address.
+    /// The result for the IP address.
     /// </value>
     [JsonPropertyName("ip")]
     public Ip IpAddress { get; set; }
 }
 
 /// <summary>
-/// User Name Namespace
+/// The StopForumSpam.com result for a user name.
 /// </summary>
 [DataContract(Namespace = "username")]
 public class UserName
 {
     /// <summary>
-    /// Gets or sets the frequency.
+    /// Gets or sets how often the value was reported as spammer.
     /// </summary>
     /// <value>
-    /// The frequency.
+    /// The number of reports.
     /// </value>
     [JsonPropertyName("frequency")]
     public int Frequency { get; set; }
 
     /// <summary>
-    /// Gets or sets the appears string.
+    /// Gets or sets the appears value of the API (<c>1</c> if the value is listed).
     /// </summary>
     /// <value>
-    /// The appears string.
+    /// The appears value.
     /// </value>
     [JsonPropertyName("appears")]
     public int AppearsString { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [appears].
+    /// Gets or sets a value indicating whether the value is listed in the StopForumSpam.com database.
     /// </summary>
     /// <value>
-    ///   <c>true</c> if [appears]; otherwise, <c>false</c>.
+    ///   <c>true</c> if the value is listed; otherwise, <c>false</c>.
     /// </value>
     [JsonIgnore]
     public bool Appears
@@ -123,34 +123,34 @@ public class UserName
 }
 
 /// <summary>
-/// Email Namespace
+/// The StopForumSpam.com result for an email address.
 /// </summary>
 [DataContract(Namespace = "email")]
 public class Email
 {
     /// <summary>
-    /// Gets or sets the frequency.
+    /// Gets or sets how often the value was reported as spammer.
     /// </summary>
     /// <value>
-    /// The frequency.
+    /// The number of reports.
     /// </value>
     [JsonPropertyName("frequency")]
     public int Frequency { get; set; }
 
     /// <summary>
-    /// Gets or sets the appears string.
+    /// Gets or sets the appears value of the API (<c>1</c> if the value is listed).
     /// </summary>
     /// <value>
-    /// The appears string.
+    /// The appears value.
     /// </value>
     [JsonPropertyName("appears")]
     public int AppearsString { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [appears].
+    /// Gets or sets a value indicating whether the value is listed in the StopForumSpam.com database.
     /// </summary>
     /// <value>
-    ///   <c>true</c> if [appears]; otherwise, <c>false</c>.
+    ///   <c>true</c> if the value is listed; otherwise, <c>false</c>.
     /// </value>
     [JsonIgnore]
     public bool Appears
@@ -162,34 +162,34 @@ public class Email
 }
 
 /// <summary>
-/// IP Address Namespace
+/// The StopForumSpam.com result for an IP address.
 /// </summary>
 [DataContract(Namespace = "ip")]
 public class Ip
 {
     /// <summary>
-    /// Gets or sets the frequency.
+    /// Gets or sets how often the value was reported as spammer.
     /// </summary>
     /// <value>
-    /// The frequency.
+    /// The number of reports.
     /// </value>
     [JsonPropertyName("frequency")]
     public int Frequency { get; set; }
 
     /// <summary>
-    /// Gets or sets the appears string.
+    /// Gets or sets the appears value of the API (<c>1</c> if the value is listed).
     /// </summary>
     /// <value>
-    /// The appears string.
+    /// The appears value.
     /// </value>
     [JsonPropertyName("appears")]
     public int AppearsString { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [appears].
+    /// Gets or sets a value indicating whether the value is listed in the StopForumSpam.com database.
     /// </summary>
     /// <value>
-    ///   <c>true</c> if [appears]; otherwise, <c>false</c>.
+    ///   <c>true</c> if the value is listed; otherwise, <c>false</c>.
     /// </value>
     [JsonIgnore]
     public bool Appears

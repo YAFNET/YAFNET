@@ -179,7 +179,7 @@ public class BoardConfiguration
     /// 
     /// ** Defaults to: true  **
     /// </summary>
-    /// <value><c>true</c> if [use HTTPS redirection]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the HTTPS redirection is used; otherwise, <c>false</c>.</value>
     public bool UseHttpsRedirection { get; set; } = true;
 
     /// <summary>
@@ -197,14 +197,14 @@ public class BoardConfiguration
     /// 
     /// ** Defaults to: true  **
     /// </summary>
-    /// <value><c>true</c> if [use rate limiter]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the rate limiter is used; otherwise, <c>false</c>.</value>
     public bool UseRateLimiter { get; set; } = true;
 
     /// <summary>
     /// When *UseRateLimiter* is used, then this sets the maximum number of permit counters that can be allowed in a window.
     /// Must be set to a value > 0.
     /// 
-    /// ** Defaults to: 30  **
+    /// ** Defaults to: 10  **
     /// </summary>
     public int RateLimiterPermitLimit { get; set; } = 10;
 
@@ -239,7 +239,7 @@ public class BoardConfiguration
     /// 
     /// ** Defaults to: empty  **
     /// </summary>
-    /// <value>The permissions policy.</value>
+    /// <value>The content security policy.</value>
     public string ContentSecurityPolicy { get; set; } = "";
 
     /// <summary>

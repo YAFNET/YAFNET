@@ -28,7 +28,7 @@ using System.Text.Json.Serialization;
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Class GitHubRelease.
+/// A release on GitHub, as the GitHub API returns it (used to check for a new version).
 /// </summary>
 public class GitHubRelease
 {
@@ -40,9 +40,9 @@ public class GitHubRelease
     public string TagName { get; set; }
 
     /// <summary>
-    /// Gets or sets the published at.
+    /// Gets or sets the time the release was published.
     /// </summary>
-    /// <value>The published at.</value>
+    /// <value>The publication time.</value>
     [JsonPropertyName("published_at")]
     public DateTime PublishedAt { get; set; }
 

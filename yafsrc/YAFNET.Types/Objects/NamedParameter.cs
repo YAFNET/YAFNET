@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The named parameter.
+/// A constructor parameter, given by its name, for resolving a service from the service locator.
 /// </summary>
 public class NamedParameter : IServiceLocationParameter
 {
@@ -33,10 +33,10 @@ public class NamedParameter : IServiceLocationParameter
     /// Initializes a new instance of the <see cref="NamedParameter"/> class.
     /// </summary>
     /// <param name="name">
-    /// The name.
+    /// The name of the parameter.
     /// </param>
     /// <param name="value">
-    /// The value.
+    /// The value of the parameter.
     /// </param>
     public NamedParameter(string name, object value)
     {
@@ -45,12 +45,12 @@ public class NamedParameter : IServiceLocationParameter
     }
 
     /// <summary>
-    /// Gets or sets Name.
+    /// Gets or sets the name of the parameter.
     /// </summary>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets Value.
+    /// Gets or sets the value of the parameter.
     /// </summary>
     public object Value { get; set; }
 }

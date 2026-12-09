@@ -27,7 +27,7 @@ namespace YAF.Types.Objects;
 using YAF.Types.Constants;
 
 /// <summary>
-/// The search topic.
+/// The request of a search for topics or forums (e.g. in the select boxes), sent by the scripts to the api.
 /// </summary>
 public class SearchTopic
 {
@@ -47,7 +47,7 @@ public class SearchTopic
     public int PageSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the page.
+    /// Gets or sets the zero-based page number.
     /// </summary>
     public int Page { get; set; }
 
@@ -57,7 +57,7 @@ public class SearchTopic
     public string SearchTerm { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether all forums option.
+    /// Gets or sets a value indicating whether the result starts with the option "all forums".
     /// </summary>
     public bool AllForumsOption { get; set; }
 

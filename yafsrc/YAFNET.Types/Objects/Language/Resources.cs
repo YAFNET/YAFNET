@@ -29,28 +29,28 @@ using System.Text.Json.Serialization;
 using System.Collections.Generic;
 
 /// <summary>
-/// Class Resources.
+/// The texts of a language file: the language, its code and the pages (sections) with the texts.
 /// </summary>
 public class Resources
 {
     /// <summary>
-    /// Gets or sets the language.
+    /// Gets or sets the name of the language.
     /// </summary>
     /// <value>The language.</value>
     [JsonPropertyName("@language")]
     public string Language { get; set; }
 
     /// <summary>
-    /// Gets or sets the code.
+    /// Gets or sets the language code.
     /// </summary>
     /// <value>The code.</value>
     [JsonPropertyName("@code")]
     public string Code { get; set; }
 
     /// <summary>
-    /// Gets or sets the page.
+    /// Gets or sets the pages (sections) of the language file.
     /// </summary>
-    /// <value>The page.</value>
+    /// <value>The pages.</value>
     [JsonPropertyName("page")]
     public List<Page> Page { get; set; }
 }

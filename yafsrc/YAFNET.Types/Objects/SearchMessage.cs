@@ -33,7 +33,7 @@ using YAF.Types.Extensions;
 using YAF.Types.Models;
 
 /// <summary>
-/// The Search Message
+/// A post as it is stored in the search index and returned as a search result.
 /// </summary>
 public class SearchMessage
 {
@@ -41,9 +41,12 @@ public class SearchMessage
     /// Initializes a new instance of the <see cref="SearchMessage"/> class.
     /// </summary>
     /// <param name="tupleSearchItem">
-    ///     The tuple Search Item.
+    ///     The forum, topic, message and user of the post.
     /// </param>
-    /// <param name="topicTags"></param>
+    /// <param name="topicTags">
+    ///     The tags of the topics: <see cref="Tag.ID"/> is the topic id and <see cref="Tag.TagName"/> the comma-separated
+    ///     tag names.
+    /// </param>
     public SearchMessage(Tuple<Forum, Topic, Message, User> tupleSearchItem, List<Tag> topicTags)
     {
         this.MessageId = tupleSearchItem.Item3.ID;
@@ -86,26 +89,26 @@ public class SearchMessage
     public int MessageId { get; set; }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the text of the message.
     /// </summary>
     /// <value>
-    /// The message.
+    /// The text of the message.
     /// </value>
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the flags of the message (see <see cref="YAF.Types.Flags.MessageFlags"/>).
     /// </summary>
     /// <value>
-    /// The flags.
+    /// The flags of the message.
     /// </value>
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the posted.
+    /// Gets or sets the date the message was posted, as ISO 8601 text.
     /// </summary>
     /// <value>
-    /// The posted.
+    /// The posted date.
     /// </value>
     public string Posted { get; set; }
 
@@ -134,7 +137,7 @@ public class SearchMessage
     public string UserStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets the user suspended.
+    /// Gets or sets the date until the user is suspended, or <see langword="null"/>.
     /// </summary>
     public DateTime? Suspended { get; set; }
 
@@ -155,15 +158,15 @@ public class SearchMessage
     public int? TopicId { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic.
+    /// Gets or sets the name of the topic.
     /// </summary>
     /// <value>
-    /// The topic.
+    /// The name of the topic.
     /// </value>
     public string Topic { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic tags.
+    /// Gets or sets the tags of the topic, comma separated.
     /// </summary>
     public string TopicTags { get; set; }
 
@@ -184,10 +187,10 @@ public class SearchMessage
     public string ForumName { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the topic.
     /// </summary>
     /// <value>
-    /// The description.
+    /// The description of the topic.
     /// </value>
     public string Description { get; set; }
 

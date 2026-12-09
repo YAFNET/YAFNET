@@ -27,7 +27,7 @@ namespace YAF.Types.Objects;
 using YAF.Types.Constants;
 
 /// <summary>
-/// The YAF version.
+/// A version of YAF.NET (major, minor, build, release type and number).
 /// </summary>
 public class YafVersion
 {

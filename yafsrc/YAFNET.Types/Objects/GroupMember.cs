@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Class GroupMember.
+/// A group (role) of a board, and whether a given user is a member of it.
 /// </summary>
 public class GroupMember
 {
@@ -38,26 +38,26 @@ public class GroupMember
     public int GroupID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the group.
     /// </summary>
-    /// <value>The name.</value>
+    /// <value>The name of the group.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the user identifier.
+    /// Gets or sets the user identifier, or <see langword="null"/> if the user is not a member of the group.
     /// </summary>
     /// <value>The user identifier.</value>
     public int? UserID { get; set; }
 
     /// <summary>
-    /// Gets a value indicating whether this instance is member.
+    /// Gets a value indicating whether the user is a member of the group.
     /// </summary>
-    /// <value><c>true</c> if this instance is member; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the user is a member; otherwise, <c>false</c>.</value>
     [Ignore]
     public bool IsMember => this.UserID.HasValue;
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="GroupMember"/> is selected.
+    /// Gets or sets a value indicating whether the group is selected (in a form).
     /// </summary>
     /// <value><c>true</c> if selected; otherwise, <c>false</c>.</value>
     [Ignore]

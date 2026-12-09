@@ -25,12 +25,12 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// FileUploadStatus Class
+/// The status of an uploaded file that the upload api returns to the upload script.
 /// </summary>
 public class FilesUploadStatus
 {
     /// <summary>
-    /// The handler path
+    /// The path of the upload handler.
     /// </summary>
     public const string HandlerPath = "/";
 
@@ -45,13 +45,13 @@ public class FilesUploadStatus
     /// Initializes a new instance of the <see cref="FilesUploadStatus"/> class.
     /// </summary>
     /// <param name="fileName">
-    /// Name of the file.
+    /// The name of the file.
     /// </param>
     /// <param name="fileLength">
-    /// Length of the file.
+    /// The size of the file in bytes.
     /// </param>
     /// <param name="fileID">
-    /// The file ID.
+    /// The id of the stored file (attachment).
     /// </param>
     public FilesUploadStatus(string fileName, int fileLength, int fileID)
     {
@@ -59,51 +59,51 @@ public class FilesUploadStatus
     }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the file.
     /// </summary>
     /// <value>
-    /// The name.
+    /// The name of the file.
     /// </value>
     public string name { get; set; }
 
     /// <summary>
-    /// Gets or sets the size.
+    /// Gets or sets the size of the file in bytes.
     /// </summary>
     /// <value>
-    /// The size.
+    /// The size of the file.
     /// </value>
     public int size { get; set; }
 
     /// <summary>
-    /// Gets or sets the progress.
+    /// Gets or sets the progress of the upload (<c>1.0</c> when the upload is complete).
     /// </summary>
     /// <value>
-    /// The progress.
+    /// The progress of the upload.
     /// </value>
     public string progress { get; set; }
 
     /// <summary>
-    /// Gets or sets the file identifier.
+    /// Gets or sets the id of the stored file (attachment).
     /// </summary>
     /// <value>
-    /// The file identifier.
+    /// The id of the file.
     /// </value>
     public int fileID { get; set; }
 
     /// <summary>
-    /// Gets or sets the error.
+    /// Gets or sets the error message if the upload failed.
     /// </summary>
     /// <value>
-    /// The error.
+    /// The error message.
     /// </value>
     public string error { get; set; }
 
     /// <summary>
-    /// Sets the values.
+    /// Sets the values of a completed upload.
     /// </summary>
-    /// <param name="fileName">Name of the file.</param>
-    /// <param name="fileLength">Length of the file.</param>
-    /// <param name="fileId">The file identifier.</param>
+    /// <param name="fileName">The name of the file.</param>
+    /// <param name="fileLength">The size of the file in bytes.</param>
+    /// <param name="fileId">The id of the stored file (attachment).</param>
     private void SetValues(string fileName, int fileLength, int fileId)
     {
         this.name = fileName;

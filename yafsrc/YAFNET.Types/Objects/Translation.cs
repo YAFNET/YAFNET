@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Support class for TextBox.Tag property value
+/// A text of a language file as it is edited on the edit language page: the translation and the English original.
 /// </summary>
 public class Translation
 {
@@ -35,12 +35,12 @@ public class Translation
     public string LocalizedResourceText { get; set; }
 
     /// <summary>
-    ///   Gets or sets the page name.
+    ///   Gets or sets the name of the page (section) of the text.
     /// </summary>
     public string PageName { get; set; }
 
     /// <summary>
-    ///   Gets or sets the resource name.
+    ///   Gets or sets the name (tag) of the text.
     /// </summary>
     public string ResourceName { get; set; }
 

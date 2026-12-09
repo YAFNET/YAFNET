@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The category flags.
+/// The flags of a category.
 /// </summary>
 public class CategoryFlags : FlagsBase
 {
@@ -33,7 +33,7 @@ public class CategoryFlags : FlagsBase
     /// Initializes a new instance of the <see cref="CategoryFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public CategoryFlags(int bitValue)
         : base(bitValue)
@@ -48,18 +48,18 @@ public class CategoryFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// The none.
+        /// No flag is set.
         /// </summary>
         None = 0,
 
         /// <summary>
-        /// The is active.
+        /// The category is active.
         /// </summary>
         IsActive = 1
 

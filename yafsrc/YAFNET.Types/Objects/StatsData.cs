@@ -25,19 +25,19 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Class StatsData.
+/// A data point of a statistics chart: the label and the value.
 /// </summary>
 public class StatsData
 {
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the label (e.g. the browser, the country or the day).
     /// </summary>
-    /// <value>The name.</value>
+    /// <value>The label.</value>
     public string Label { get; set; }
 
     /// <summary>
-    /// Gets or sets the count.
+    /// Gets or sets the value (a count).
     /// </summary>
-    /// <value>The count.</value>
+    /// <value>The value.</value>
     public int Data { get; set; }
 }

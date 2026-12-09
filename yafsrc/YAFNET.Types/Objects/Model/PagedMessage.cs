@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// The paged post (message).
+/// A post as it is shown on the posts page of a topic, with its topic, forum and author.
 /// </summary>
 [Serializable]
 public class PagedMessage
@@ -36,27 +36,27 @@ public class PagedMessage
     public int TopicID { get; set; }
 
     /// <summary>
-    /// Gets or sets the subject.
+    /// Gets or sets the subject of the topic.
     /// </summary>
     public string Topic { get; set; }
 
     /// <summary>
-    /// Gets or sets the priority.
+    /// Gets or sets the priority of the topic (normal, sticky, announcement).
     /// </summary>
     public int Priority { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the topic.
     /// </summary>
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the status.
+    /// Gets or sets the status of the topic.
     /// </summary>
     public string Status { get; set; }
 
     /// <summary>
-    /// Gets or sets the styles.
+    /// Gets or sets the CSS styles of the subject of the topic.
     /// </summary>
     public string Styles { get; set; }
 
@@ -66,12 +66,12 @@ public class PagedMessage
     public int? PollID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who started the topic.
     /// </summary>
     public int TopicOwnerID { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic flags.
+    /// Gets or sets the flags of the topic (see <see cref="YAF.Types.Flags.TopicFlags"/>).
     /// </summary>
     public int TopicFlags { get; set; }
 
@@ -81,7 +81,7 @@ public class PagedMessage
     public string ForumName { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum flags.
+    /// Gets or sets the flags of the forum (see <see cref="YAF.Types.Flags.ForumFlags"/>).
     /// </summary>
     public int ForumFlags { get; set; }
 
@@ -91,17 +91,17 @@ public class PagedMessage
     public int MessageID { get; set; }
 
     /// <summary>
-    /// Gets or sets the posted.
+    /// Gets or sets the date the post was posted.
     /// </summary>
     public DateTime Posted { get; set; }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the text of the post.
     /// </summary>
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the author.
     /// </summary>
     public int UserID { get; set; }
 
@@ -111,12 +111,12 @@ public class PagedMessage
     public string IP { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the flags of the post (see <see cref="YAF.Types.Flags.MessageFlags"/>).
     /// </summary>
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the position.
+    /// Gets or sets the position of the post in the topic.
     /// </summary>
     public int Position { get; set; }
 
@@ -131,12 +131,12 @@ public class PagedMessage
     public int? EditedBy { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is moderator changed.
+    /// Gets or sets a value indicating whether the post was changed by a moderator.
     /// </summary>
     public bool IsModeratorChanged { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is deleted.
+    /// Gets or sets a value indicating whether the post is deleted.
     /// </summary>
     public bool IsDeleted { get; set; }
 
@@ -151,67 +151,67 @@ public class PagedMessage
     public string ExternalMessageId { get; set; }
 
     /// <summary>
-    /// Gets or sets the answer message id.
+    /// Gets or sets the id of the post that is marked as the answer of the topic.
     /// </summary>
     public int? AnswerMessageId { get; set; }
 
     /// <summary>
-    /// Gets or sets the user name.
+    /// Gets or sets the user name of the author.
     /// </summary>
     public string UserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the display name.
+    /// Gets or sets the display name of the author.
     /// </summary>
     public string DisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the block flags.
+    /// Gets or sets the block flags of the author (see <see cref="YAF.Types.Flags.UserBlockFlags"/>).
     /// </summary>
     public int BlockFlags { get; set; }
 
     /// <summary>
-    /// Gets or sets the suspended.
+    /// Gets or sets the date until the author is suspended, or <see langword="null"/>.
     /// </summary>
     public DateTime? Suspended { get; set; }
 
     /// <summary>
-    /// Gets or sets the joined.
+    /// Gets or sets the date the author joined the forum.
     /// </summary>
     public DateTime Joined { get; set; }
 
     /// <summary>
-    /// Gets or sets the avatar.
+    /// Gets or sets the avatar of the author.
     /// </summary>
     public string Avatar { get; set; }
 
     /// <summary>
-    /// Gets or sets the signature.
+    /// Gets or sets the signature of the author.
     /// </summary>
     public string Signature { get; set; }
 
     /// <summary>
-    /// Gets or sets the posts.
+    /// Gets or sets the number of posts of the author.
     /// </summary>
     public int Posts { get; set; }
 
     /// <summary>
-    /// Gets or sets the points.
+    /// Gets or sets the reputation points of the author.
     /// </summary>
     public int Points { get; set; }
 
     /// <summary>
-    /// Gets or sets the reputation vote date.
+    /// Gets or sets the date of the reputation vote of the current user for the author.
     /// </summary>
     public DateTime ReputationVoteDate { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is guest.
+    /// Gets or sets a value indicating whether the author is a guest.
     /// </summary>
     public bool IsGuest { get; set; }
 
     /// <summary>
-    /// Gets or sets the views.
+    /// Gets or sets the number of views of the topic.
     /// </summary>
     public int Views { get; set; }
 
@@ -221,47 +221,47 @@ public class PagedMessage
     public int ForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets the rank name.
+    /// Gets or sets the name of the rank of the author.
     /// </summary>
     public string RankName { get; set; }
 
     /// <summary>
-    /// Gets or sets the rank style.
+    /// Gets or sets the style of the rank of the author.
     /// </summary>
     public string RankStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets the style.
+    /// Gets or sets the style of the author.
     /// </summary>
     public string Style { get; set; }
 
     /// <summary>
-    /// Gets or sets the edited.
+    /// Gets or sets the date of the last edit (the posted date if the post was never edited).
     /// </summary>
     public DateTime Edited { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether has avatar image.
+    /// Gets or sets a value indicating whether the author uploaded an avatar image.
     /// </summary>
     public bool HasAvatarImage { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is thanked by user.
+    /// Gets or sets a value indicating whether the current user has thanked the author for the post.
     /// </summary>
     public bool IsThankedByUser { get; set; }
 
     /// <summary>
-    /// Gets or sets the thanks number.
+    /// Gets or sets the number of thanks for the post.
     /// </summary>
     public int ThanksNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the total rows.
+    /// Gets or sets the total number of posts of the list (for the paging).
     /// </summary>
     public int TotalRows { get; set; }
 
     /// <summary>
-    /// Gets or sets the page index.
+    /// Gets or sets the index of the page.
     /// </summary>
     public int PageIndex { get; set; }
 }

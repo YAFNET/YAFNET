@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The group flags.
+/// The flags of a group (role).
 /// </summary>
 [Serializable]
 public class GroupFlags : FlagsBase
@@ -42,7 +42,7 @@ public class GroupFlags : FlagsBase
     /// Initializes a new instance of the <see cref="GroupFlags"/> class.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     public GroupFlags(Flags flags)
         : this((int)flags)
@@ -53,7 +53,7 @@ public class GroupFlags : FlagsBase
     /// Initializes a new instance of the <see cref="GroupFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags, a boxed <see cref="int"/>.
     /// </param>
     public GroupFlags(object bitValue)
         : this((int)bitValue)
@@ -64,7 +64,7 @@ public class GroupFlags : FlagsBase
     /// Initializes a new instance of the <see cref="GroupFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public GroupFlags(int bitValue)
         : base(bitValue)
@@ -75,7 +75,7 @@ public class GroupFlags : FlagsBase
     /// Initializes a new instance of the <see cref="GroupFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public GroupFlags(params bool[] bits)
         : base(bits)
@@ -83,53 +83,53 @@ public class GroupFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// The none.
+        /// No flag is set.
         /// </summary>
         None = 0,
 
         /// <summary>
-        /// The is admin.
+        /// The group has administrator privileges.
         /// </summary>
         IsAdmin = 1,
 
         /// <summary>
-        /// The is guest.
+        /// The group is the guest group.
         /// </summary>
         IsGuest = 2,
 
         /// <summary>
-        /// The is start.
+        /// The group is the starting group of new users.
         /// </summary>
         IsStart = 4,
 
         /// <summary>
-        /// The is moderator.
+        /// The group has moderator privileges.
         /// </summary>
         IsModerator = 8,
 
         /// <summary>
-        /// The is hidden.
+        /// The group is hidden.
         /// </summary>
         IsHidden = 16,
 
         /// <summary>
-        /// The is user group.
+        /// The group is a user group.
         /// </summary>
         IsUserGroup = 32,
 
         /// <summary>
-        /// The Allow upload.
+        /// The members of the group can upload attachments.
         /// </summary>
         AllowUpload = 64,
 
         /// <summary>
-        /// The Allow download.
+        /// The members of the group can download attachments.
         /// </summary>
         AllowDownload = 128
 
@@ -183,7 +183,7 @@ public class GroupFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether group/role has moderator privileges.
+    /// Gets or sets a value indicating whether the group/role is hidden.
     /// </summary>
     public bool IsHidden
     {
@@ -227,12 +227,13 @@ public class GroupFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts a bit value to <see cref="GroupFlags"/>.
     /// </summary>
     /// <param name="newBitValue">
-    /// The new bit value.
+    /// The bit value of the flags.
     /// </param>
     /// <returns>
+    /// The flags with the bit value <paramref name="newBitValue"/>.
     /// </returns>
     public static implicit operator GroupFlags(int newBitValue)
     {
@@ -240,12 +241,13 @@ public class GroupFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts <see cref="Flags"/> values to <see cref="GroupFlags"/>.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     /// <returns>
+    /// The flags with the bits of <paramref name="flags"/> set.
     /// </returns>
     public static implicit operator GroupFlags(Flags flags)
     {

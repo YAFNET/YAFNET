@@ -27,23 +27,23 @@ namespace YAF.Types.Objects;
 using System.Collections.Generic;
 
 /// <summary>
-/// The Select Paged Options Class
+/// A page of select box options, returned by the api.
 /// </summary>
 public class SelectPagedOptions
 {
     /// <summary>
-    /// Gets or sets the total.
+    /// Gets or sets the total number of options on all pages.
     /// </summary>
     /// <value>
-    /// The total.
+    /// The total number of options.
     /// </value>
     public int Total { get; set; }
 
     /// <summary>
-    /// Gets or sets the results.
+    /// Gets or sets the options of the page.
     /// </summary>
     /// <value>
-    /// The results.
+    /// The options.
     /// </value>
     public List<SelectOptions> Results { get; set; }
 }

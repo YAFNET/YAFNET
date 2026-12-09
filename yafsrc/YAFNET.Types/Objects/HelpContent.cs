@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Class that Can store the Help Content
+/// The content of a help page.
 /// </summary>
 public class HelpContent
 {

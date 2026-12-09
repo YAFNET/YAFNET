@@ -34,35 +34,35 @@ using System.Text.Json.Serialization;
 public class AbuseIpDbBlackList
 {
     /// <summary>
-    /// Gets or sets the meta.
+    /// Gets or sets the meta data of the blacklist.
     /// </summary>
-    /// <value>The meta.</value>
+    /// <value>The meta data.</value>
     [JsonPropertyName("meta")]
     public Meta Meta { get; set; }
 
     /// <summary>
-    /// Gets or sets the data.
+    /// Gets or sets the IP addresses on the blacklist.
     /// </summary>
-    /// <value>The data.</value>
+    /// <value>The blacklist entries.</value>
     [JsonPropertyName("data")]
     public List<BlackListEntry> Data { get; set; }
 }
 
 /// <summary>
-/// Class Meta.
+/// The meta data of the AbuseIPDB blacklist.
 /// </summary>
 public class Meta
 {
     /// <summary>
-    /// Gets or sets the generated at.
+    /// Gets or sets the time the blacklist was generated.
     /// </summary>
-    /// <value>The generated at.</value>
+    /// <value>The generation time.</value>
     [JsonPropertyName("generatedAt")]
     public DateTime GeneratedAt { get; set; }
 }
 
 /// <summary>
-/// Class BlackListEntry.
+/// An IP address on the AbuseIPDB blacklist.
 /// </summary>
 public class BlackListEntry
 {
@@ -74,16 +74,16 @@ public class BlackListEntry
     public string IpAddress { get; set; }
 
     /// <summary>
-    /// Gets or sets the abuse confidence score.
+    /// Gets or sets the abuse confidence score (0-100): how sure AbuseIPDB is that the IP address is abusive.
     /// </summary>
     /// <value>The abuse confidence score.</value>
     [JsonPropertyName("abuseConfidenceScore")]
     public int AbuseConfidenceScore { get; set; }
 
     /// <summary>
-    /// Gets or sets the last reported at.
+    /// Gets or sets the time the IP address was reported the last time.
     /// </summary>
-    /// <value>The last reported at.</value>
+    /// <value>The time of the last report.</value>
     [JsonPropertyName("lastReportedAt")]
     public DateTime LastReportedAt { get; set; }
 }

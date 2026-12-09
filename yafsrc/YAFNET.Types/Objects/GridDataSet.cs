@@ -27,12 +27,12 @@ namespace YAF.Types.Objects;
 using System.Collections.Generic;
 
 /// <summary>
-/// The Grid Data Set
+/// A page of the attachment list (or album image list) of the editor, returned by the api.
 /// </summary>
 public class GridDataSet
 {
     /// <summary>
-    /// Gets or sets the page number.
+    /// Gets or sets the zero-based page number.
     /// </summary>
     /// <value>
     /// The page number.
@@ -40,10 +40,10 @@ public class GridDataSet
     public int PageNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the total records.
+    /// Gets or sets the total number of items on all pages.
     /// </summary>
     /// <value>
-    /// The total records.
+    /// The total number of items.
     /// </value>
     public int TotalRecords { get; set; }
 
@@ -56,10 +56,10 @@ public class GridDataSet
     public int PageSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the attachment list.
+    /// Gets or sets the items of the page.
     /// </summary>
     /// <value>
-    /// The attachment list.
+    /// The items of the page.
     /// </value>
     public List<AttachmentItem> AttachmentList { get; set; }
 }

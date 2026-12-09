@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The Attachment Item
+/// An attachment in the attachment list of the editor (or an image in the album list), returned by the api.
 /// </summary>
 public class AttachmentItem
 {
@@ -38,26 +38,26 @@ public class AttachmentItem
     public string FileName { get; set; }
 
     /// <summary>
-    /// Gets or sets the on click.
+    /// Gets or sets the JavaScript code that runs when the item is clicked (e.g. inserts the attachment into the editor).
     /// </summary>
     /// <value>
-    /// The on click.
+    /// The JavaScript code of the click handler.
     /// </value>
     public string OnClick { get; set; }
 
     /// <summary>
-    /// Gets or sets the data URL.
+    /// Gets or sets the URL of the image for the preview (only set for images).
     /// </summary>
     /// <value>
-    /// The data URL.
+    /// The URL of the image.
     /// </value>
     public string DataURL { get; set; }
 
     /// <summary>
-    /// Gets or sets the icon image.
+    /// Gets or sets the HTML of the item: the icon (or image) and the description.
     /// </summary>
     /// <value>
-    /// The icon image.
+    /// The HTML of the icon and the description.
     /// </value>
     public string IconImage { get; set; }
 }

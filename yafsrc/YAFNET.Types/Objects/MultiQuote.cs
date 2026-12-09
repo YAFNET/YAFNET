@@ -25,16 +25,16 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The Multi Quote
+/// A post that the user selected for a multi quote (kept in the session until the reply is written).
 /// </summary>
 [Serializable]
 public class MultiQuote
 {
     /// <summary>
-    /// Gets or sets the post identifier.
+    /// Gets or sets the message identifier of the post.
     /// </summary>
     /// <value>
-    /// The post identifier.
+    /// The message identifier.
     /// </value>
     public int MessageID { get; set; }
 

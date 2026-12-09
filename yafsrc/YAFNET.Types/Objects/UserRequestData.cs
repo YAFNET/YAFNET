@@ -25,14 +25,15 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Class UserRequestData.
+/// The data of the current request from the user agent: browser, platform and whether it is a search engine.
 /// </summary>
 public class UserRequestData
 {
     /// <summary>
-    /// Gets or sets a value indicating whether [dont track].
+    /// Gets or sets a value indicating whether the request is not tracked in the active users (a search engine
+    /// while crawlers are not shown in the active users list).
     /// </summary>
-    /// <value><c>true</c> if [dont track]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the request is not tracked; otherwise, <c>false</c>.</value>
     public bool DontTrack { get; set; }
 
     /// <summary>
@@ -42,19 +43,19 @@ public class UserRequestData
     public string UserAgent { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is search engine.
+    /// Gets or sets a value indicating whether the request comes from a search engine (crawler).
     /// </summary>
-    /// <value><c>true</c> if this instance is search engine; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the request comes from a search engine; otherwise, <c>false</c>.</value>
     public bool IsSearchEngine { get; set; }
 
     /// <summary>
-    /// Gets or sets the browser.
+    /// Gets or sets the browser name and version.
     /// </summary>
     /// <value>The browser.</value>
     public string Browser { get; set; }
 
     /// <summary>
-    /// Gets or sets the platform.
+    /// Gets or sets the platform (operating system).
     /// </summary>
     /// <value>The platform.</value>
     public string Platform { get; set; }

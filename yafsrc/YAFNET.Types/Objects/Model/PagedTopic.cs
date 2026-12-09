@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// The paged topic.
+/// A topic as it is listed in a topic list (e.g. the topics of a forum), with its last post.
 /// </summary>
 [Serializable]
 public class PagedTopic
@@ -48,17 +48,17 @@ public class PagedTopic
     public int TopicID { get; set; }
 
     /// <summary>
-    /// Gets or sets the posted.
+    /// Gets or sets the date the topic was started.
     /// </summary>
     public DateTime Posted { get; set; }
 
     /// <summary>
-    /// Gets or sets the link topic id.
+    /// Gets or sets the id of the topic that the link opens (the moved topic for the link of a moved topic).
     /// </summary>
     public int LinkTopicID { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic moved id.
+    /// Gets or sets the id of the moved topic, if the topic is the link of a moved topic.
     /// </summary>
     public int? TopicMovedID { get; set; }
 
@@ -73,72 +73,72 @@ public class PagedTopic
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the status.
+    /// Gets or sets the status of the topic.
     /// </summary>
     public string Status { get; set; }
 
     /// <summary>
-    /// Gets or sets the styles.
+    /// Gets or sets the CSS styles of the subject.
     /// </summary>
     public string Styles { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who started the topic.
     /// </summary>
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the starter.
+    /// Gets or sets the name of the user who started the topic.
     /// </summary>
     public string Starter { get; set; }
 
     /// <summary>
-    /// Gets or sets the starter display.
+    /// Gets or sets the display name of the user who started the topic.
     /// </summary>
     public string StarterDisplay { get; set; }
 
     /// <summary>
-    /// Gets or sets the starter style.
+    /// Gets or sets the style of the user who started the topic.
     /// </summary>
     public string StarterStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets the replies.
+    /// Gets or sets the number of replies.
     /// </summary>
     public int Replies { get; set; }
 
     /// <summary>
-    /// Gets or sets the views.
+    /// Gets or sets the number of views.
     /// </summary>
     public int Views { get; set; }
 
     /// <summary>
-    /// Gets or sets the last posted.
+    /// Gets or sets the date of the last post.
     /// </summary>
     public DateTime? LastPosted { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user name.
+    /// Gets or sets the name of the author of the last post.
     /// </summary>
     public string LastUserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user display name.
+    /// Gets or sets the display name of the author of the last post.
     /// </summary>
     public string LastUserDisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user id.
+    /// Gets or sets the id of the author of the last post.
     /// </summary>
     public int? LastUserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user suspended.
+    /// Gets or sets the date until the author of the last post is suspended.
     /// </summary>
     public DateTime? LastUserSuspended { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user style.
+    /// Gets or sets the style of the author of the last post.
     /// </summary>
     public string LastUserStyle { get; set; }
 
@@ -153,17 +153,17 @@ public class PagedTopic
     public int? LastMessageFlags { get; set; }
 
     /// <summary>
-    /// Gets or sets the link date.
+    /// Gets or sets the time until which the link of a moved topic is kept.
     /// </summary>
     public DateTime? LinkDate { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic flags.
+    /// Gets or sets the flags of the topic (see <see cref="YAF.Types.Flags.TopicFlags"/>).
     /// </summary>
     public int TopicFlags { get; set; }
 
     /// <summary>
-    /// Gets or sets the priority.
+    /// Gets or sets the priority of the topic (normal, sticky, announcement).
     /// </summary>
     public int Priority { get; set; }
 
@@ -173,12 +173,12 @@ public class PagedTopic
     public int? PollID { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum flags.
+    /// Gets or sets the flags of the forum (see <see cref="YAF.Types.Flags.ForumFlags"/>).
     /// </summary>
     public int ForumFlags { get; set; }
 
     /// <summary>
-    /// Gets or sets the starter suspended.
+    /// Gets or sets the date until the user who started the topic is suspended.
     /// </summary>
     public DateTime? StarterSuspended { get; set; }
 
@@ -188,17 +188,17 @@ public class PagedTopic
     public string TopicImage { get; set; }
 
     /// <summary>
-    /// Gets or sets the total rows.
+    /// Gets or sets the total number of topics of the list (for the paging).
     /// </summary>
     public int TotalRows { get; set; }
 
     /// <summary>
-    /// Gets or sets the last topic access.
+    /// Gets or sets the time the user last read the topic.
     /// </summary>
     public DateTime? LastTopicAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the last forum access.
+    /// Gets or sets the time the user last read the forum.
     /// </summary>
     public DateTime? LastForumAccess { get; set; }
 
@@ -213,12 +213,12 @@ public class PagedTopic
     public int NumPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets the last message.
+    /// Gets or sets the text of the last post.
     /// </summary>
     public string LastMessage { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="PagedTopic"/> is selected.
+    /// Gets or sets a value indicating whether the topic is selected (e.g. in the moderate topics list).
     /// </summary>
     /// <value><c>true</c> if selected; otherwise, <c>false</c>.</value>
     [Ignore]

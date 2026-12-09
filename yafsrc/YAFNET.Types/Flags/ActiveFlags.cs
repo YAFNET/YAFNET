@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The access flags.
+/// The flags of an entry in the list of active users (the users who are online).
 /// </summary>
 public class ActiveFlags : FlagsBase
 {
@@ -41,7 +41,7 @@ public class ActiveFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ActiveFlags"/> class.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     public ActiveFlags(Flags flags)
         : this((int)flags)
@@ -52,7 +52,7 @@ public class ActiveFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ActiveFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags, a boxed <see cref="int"/>.
     /// </param>
     public ActiveFlags(object bitValue)
         : this((int)bitValue)
@@ -63,7 +63,7 @@ public class ActiveFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ActiveFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public ActiveFlags(int bitValue)
         : base(bitValue)
@@ -74,7 +74,7 @@ public class ActiveFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ActiveFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public ActiveFlags(params bool[] bits)
         : base(bits)
@@ -82,33 +82,33 @@ public class ActiveFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// The none.
+        /// No flag is set.
         /// </summary>
         None = 0,
 
         /// <summary>
-        /// The Is Active Now.
+        /// The user is active right now.
         /// </summary>
         IsActiveNow = 1,
 
         /// <summary>
-        /// The Is Guest.
+        /// The user is a guest.
         /// </summary>
         IsGuest = 2,
 
         /// <summary>
-        /// The Is Registered.
+        /// The user is a registered user.
         /// </summary>
         IsRegistered = 4,
 
         /// <summary>
-        /// The Is Crawler.
+        /// The user is a crawler (search engine bot).
         /// </summary>
         IsCrawler = 8
     }
@@ -158,12 +158,13 @@ public class ActiveFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts a bit value to <see cref="ActiveFlags"/>.
     /// </summary>
     /// <param name="newBitValue">
-    /// The new bit value.
+    /// The bit value of the flags.
     /// </param>
     /// <returns>
+    /// The flags with the bit value <paramref name="newBitValue"/>.
     /// </returns>
     public static implicit operator ActiveFlags(int newBitValue)
     {
@@ -172,12 +173,13 @@ public class ActiveFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts <see cref="Flags"/> values to <see cref="ActiveFlags"/>.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     /// <returns>
+    /// The flags with the bits of <paramref name="flags"/> set.
     /// </returns>
     public static implicit operator ActiveFlags(Flags flags)
     {

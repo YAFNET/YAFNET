@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The private message flags.
+/// The flags of a private message.
 /// </summary>
 [Serializable]
 public class PrivateMessageFlags : FlagsBase
@@ -34,7 +34,7 @@ public class PrivateMessageFlags : FlagsBase
     /// Initializes a new instance of the <see cref="PrivateMessageFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public PrivateMessageFlags(int bitValue)
         : base(bitValue)
@@ -45,7 +45,7 @@ public class PrivateMessageFlags : FlagsBase
     /// Initializes a new instance of the <see cref="PrivateMessageFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public PrivateMessageFlags(params bool[] bits)
         : base(bits)
@@ -53,30 +53,29 @@ public class PrivateMessageFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// Is read by to user (receiver)
+        /// The receiver has read the message.
         /// </summary>
         IsRead = 1,
 
         /// <summary>
-        /// Is deleted by from user (sender)
+        /// The sender has deleted the message.
         /// </summary>
         IsDeletedByFromUser = 2,
 
         /// <summary>
-        /// Is deleted by to user (receiver)
+        /// The receiver has deleted the message.
         /// </summary>
         IsDeletedByToUser = 4
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether
-    /// Is read by to user (receiver)
+    /// Gets or sets a value indicating whether the receiver has read the message.
     /// </summary>
     public bool IsRead
     {
@@ -87,8 +86,7 @@ public class PrivateMessageFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether
-    /// Is deleted by from user (sender)
+    /// Gets or sets a value indicating whether the sender has deleted the message.
     /// </summary>
     public bool IsDeletedByFromUser
     {
@@ -99,8 +97,7 @@ public class PrivateMessageFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether
-    /// Is deleted by to user (receiver)
+    /// Gets or sets a value indicating whether the receiver has deleted the message.
     /// </summary>
     public bool IsDeletedByToUser
     {

@@ -25,12 +25,12 @@
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// The latest topic.
+/// A topic with its last post, as it is listed in the latest topics and the RSS feeds.
 /// </summary>
 public class LatestTopic
 {
     /// <summary>
-    /// Gets or sets the last posted.
+    /// Gets or sets the date of the last post.
     /// </summary>
     public DateTime? LastPosted { get; set; }
 
@@ -40,15 +40,15 @@ public class LatestTopic
     public int ForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum.
+    /// Gets or sets the name of the forum.
     /// </summary>
-    /// <value>The forum.</value>
+    /// <value>The name of the forum.</value>
     public string Forum { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic.
+    /// Gets or sets the subject of the topic.
     /// </summary>
-    /// <value>The topic.</value>
+    /// <value>The subject.</value>
     public string Topic { get; set; }
 
     /// <summary>
@@ -57,7 +57,7 @@ public class LatestTopic
     public string Status { get; set; }
 
     /// <summary>
-    /// Gets or sets the styles.
+    /// Gets or sets the CSS styles of the subject.
     /// </summary>
     public string Styles { get; set; }
 
@@ -67,22 +67,22 @@ public class LatestTopic
     public int TopicID { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic moved id.
+    /// Gets or sets the id of the moved topic, if the topic is the link of a moved topic.
     /// </summary>
     public int? TopicMovedID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who started the topic.
     /// </summary>
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user name.
+    /// Gets or sets the name of the user who started the topic.
     /// </summary>
     public string UserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the user display name.
+    /// Gets or sets the display name of the user who started the topic.
     /// </summary>
     public string UserDisplayName { get; set; }
 
@@ -107,49 +107,49 @@ public class LatestTopic
     public int NumPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets the views.
+    /// Gets or sets the number of views.
     /// </summary>
     public int Views { get; set; }
 
     /// <summary>
-    /// Gets or sets the posted.
+    /// Gets or sets the date the topic was started.
     /// </summary>
     public DateTime Posted { get; set; }
 
     /// <summary>
-    /// Gets or sets the last message.
+    /// Gets or sets the text of the last post.
     /// </summary>
-    /// <value>The last message.</value>
+    /// <value>The text of the last post.</value>
     public string LastMessage { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user name.
+    /// Gets or sets the name of the author of the last post.
     /// </summary>
     public string LastUserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user display name.
+    /// Gets or sets the display name of the author of the last post.
     /// </summary>
     public string LastUserDisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user suspended.
+    /// Gets or sets the date until the author of the last post is suspended.
     /// </summary>
     public DateTime? LastUserSuspended { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user style.
+    /// Gets or sets the style of the author of the last post.
     /// </summary>
-    /// <value>The last user style.</value>
+    /// <value>The style of the author of the last post.</value>
     public string LastUserStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets the last forum access.
+    /// Gets or sets the time the user last read the forum.
     /// </summary>
     public DateTime? LastForumAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the last topic access.
+    /// Gets or sets the time the user last read the topic.
     /// </summary>
     public DateTime? LastTopicAccess { get; set; }
 }

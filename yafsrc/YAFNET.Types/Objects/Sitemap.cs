@@ -31,13 +31,13 @@ using YAF.Types.Constants;
 using YAF.Types.Extensions;
 
 /// <summary>
-/// The site Map. XML
+/// The XML sitemap of the forum (the <c>urlset</c> of the sitemaps.org schema).
 /// </summary>
 [XmlRoot("urlset", Namespace = "http://www.sitemaps.org/schemas/sitemap/0.9")]
 public class SiteMap
 {
     /// <summary>
-    /// The map.
+    /// The URL locations of the sitemap.
     /// </summary>
     private readonly ArrayList map;
 
@@ -50,7 +50,7 @@ public class SiteMap
     }
 
     /// <summary>
-    /// Gets or sets the locations.
+    /// Gets or sets the URL locations of the sitemap.
     /// </summary>
     [XmlElement("url")]
     public UrlLocation[] Locations
@@ -77,13 +77,13 @@ public class SiteMap
     }
 
     /// <summary>
-    /// Add Url to List
+    /// Adds an URL location to the sitemap.
     /// </summary>
     /// <param name="item">
-    /// The item.
+    /// The URL location.
     /// </param>
     /// <returns>
-    /// The <see cref="int"/>.
+    /// The index of the added location.
     /// </returns>
     public int Add(UrlLocation item)
     {

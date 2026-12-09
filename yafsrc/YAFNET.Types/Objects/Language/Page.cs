@@ -31,21 +31,21 @@ using System.Collections.Generic;
 using YAF.Types.Extensions;
 
 /// <summary>
-/// Class Page.
+/// A page (section) of a language file with its texts.
 /// </summary>
 public class Page
 {
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the page (section).
     /// </summary>
     /// <value>The name.</value>
     [JsonPropertyName("@name")]
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the resource.
+    /// Gets or sets the texts of the page.
     /// </summary>
-    /// <value>The resource.</value>
+    /// <value>The texts.</value>
     [JsonConverter(typeof(ResourceListConverter))]
     public List<Resource> Resource { get; set; }
 }

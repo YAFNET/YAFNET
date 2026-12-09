@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// User flags manipulation class from the DB.
+/// The flags of a user.
 /// </summary>
 [Serializable]
 public class UserFlags : FlagsBase
@@ -42,7 +42,7 @@ public class UserFlags : FlagsBase
     /// Initializes a new instance of the <see cref="UserFlags"/> class.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     public UserFlags(Flags flags)
         : this((int)flags)
@@ -53,7 +53,7 @@ public class UserFlags : FlagsBase
     /// Initializes a new instance of the <see cref="UserFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags, a boxed <see cref="int"/>.
     /// </param>
     public UserFlags(object bitValue)
         : this((int)bitValue)
@@ -64,7 +64,7 @@ public class UserFlags : FlagsBase
     /// Initializes a new instance of the <see cref="UserFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public UserFlags(int bitValue)
         : base(bitValue)
@@ -75,7 +75,7 @@ public class UserFlags : FlagsBase
     /// Initializes a new instance of the <see cref="UserFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public UserFlags(params bool[] bits)
         : base(bits)
@@ -83,53 +83,53 @@ public class UserFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// None Flag
+        /// No flag is set.
         /// </summary>
         None = 0,
 
         /// <summary>
-        /// The is host admin.
+        /// The user is a host administrator.
         /// </summary>
         IsHostAdmin = 1,
 
         /// <summary>
-        /// The is approved.
+        /// The user is approved.
         /// </summary>
         IsApproved = 2,
 
         /// <summary>
-        /// The is guest.
+        /// The user is the guest user.
         /// </summary>
         IsGuest = 4,
 
         /// <summary>
-        /// The is captcha excluded.
+        /// The user is excluded from the captcha. Not in use.
         /// </summary>
         IsCaptchaExcluded = 8,
 
         /// <summary>
-        /// The is active excluded.
+        /// The user is not shown in the list of active users.
         /// </summary>
         IsActiveExcluded = 16,
 
         /// <summary>
-        /// The User is deleted flag.
+        /// The user is (soft) deleted.
         /// </summary>
         IsDeleted = 32,
 
         /// <summary>
-        /// Is Dirty data flag.
+        /// The profile or personal data of the user was changed.
         /// </summary>
         IsDirty = 64,
 
         /// <summary>
-        /// The moderated flag.
+        /// The posts of the user must be approved by a moderator.
         /// </summary>
         Moderated = 128,
 
@@ -155,7 +155,7 @@ public class UserFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is approved for posting.
+    /// Gets or sets a value indicating whether the user is approved.
     /// </summary>
     public bool IsApproved
     {
@@ -212,7 +212,8 @@ public class UserFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether moderated.
+    /// Gets or sets a value indicating whether the posts of the user must be approved by a moderator before they
+    /// are published.
     /// </summary>
     public bool Moderated
     {
@@ -235,12 +236,13 @@ public class UserFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts a bit value to <see cref="UserFlags"/>.
     /// </summary>
     /// <param name="newBitValue">
-    /// The new bit value.
+    /// The bit value of the flags.
     /// </param>
     /// <returns>
+    /// The flags with the bit value <paramref name="newBitValue"/>.
     /// </returns>
     public static implicit operator UserFlags(int newBitValue)
     {
@@ -248,12 +250,13 @@ public class UserFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts <see cref="Flags"/> values to <see cref="UserFlags"/>.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     /// <returns>
+    /// The flags with the bits of <paramref name="flags"/> set.
     /// </returns>
     public static implicit operator UserFlags(Flags flags)
     {

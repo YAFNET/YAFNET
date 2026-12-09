@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The poll flags.
+/// The flags of a poll.
 /// </summary>
 [Serializable]
 public class PollFlags : FlagsBase
@@ -42,7 +42,7 @@ public class PollFlags : FlagsBase
     /// Initializes a new instance of the <see cref="PollFlags"/> class.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     public PollFlags(Flags flags)
         : this((int)flags)
@@ -53,7 +53,7 @@ public class PollFlags : FlagsBase
     /// Initializes a new instance of the <see cref="PollFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags, a boxed <see cref="int"/>.
     /// </param>
     public PollFlags(object bitValue)
         : this((int)bitValue)
@@ -64,7 +64,7 @@ public class PollFlags : FlagsBase
     /// Initializes a new instance of the <see cref="PollFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public PollFlags(int bitValue)
         : base(bitValue)
@@ -75,7 +75,7 @@ public class PollFlags : FlagsBase
     /// Initializes a new instance of the <see cref="PollFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public PollFlags(params bool[] bits)
         : base(bits)
@@ -83,34 +83,35 @@ public class PollFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// The is start.
+        /// The results are shown when the poll closes.
         /// </summary>
         IsClosedBound = 4,
 
         /// <summary>
-        /// The allow multiple choices.
+        /// A user can vote for more than one choice.
         /// </summary>
         AllowMultipleChoices = 8,
 
         /// <summary>
-        /// The show voters.
+        /// The names of the voters are shown.
         /// </summary>
         ShowVoters = 16,
 
         /// <summary>
-        /// The allow skip vote.
+        /// A user can skip the vote.
         /// </summary>
         AllowSkipVote = 32
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is closed bound.
+    /// Gets or sets a value indicating whether the results are only shown when the poll closes
+    /// (only for polls with a closing date).
     /// </summary>
     public bool IsClosedBound
     {
@@ -121,7 +122,7 @@ public class PollFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether allow multiple choice.
+    /// Gets or sets a value indicating whether a user can vote for more than one choice.
     /// </summary>
     public bool AllowMultipleChoice
     {
@@ -132,7 +133,7 @@ public class PollFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether show voters.
+    /// Gets or sets a value indicating whether the names of the voters are shown.
     /// </summary>
     public bool ShowVoters
     {
@@ -143,7 +144,7 @@ public class PollFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether allow skip vote.
+    /// Gets or sets a value indicating whether a user can skip the vote.
     /// </summary>
     public bool AllowSkipVote
     {
@@ -154,12 +155,13 @@ public class PollFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts a bit value to <see cref="PollFlags"/>.
     /// </summary>
     /// <param name="newBitValue">
-    /// The new bit value.
+    /// The bit value of the flags.
     /// </param>
     /// <returns>
+    /// The flags with the bit value <paramref name="newBitValue"/>.
     /// </returns>
     public static implicit operator PollFlags(int newBitValue)
     {
@@ -167,12 +169,13 @@ public class PollFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts <see cref="Flags"/> values to <see cref="PollFlags"/>.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     /// <returns>
+    /// The flags with the bits of <paramref name="flags"/> set.
     /// </returns>
     public static implicit operator PollFlags(Flags flags)
     {

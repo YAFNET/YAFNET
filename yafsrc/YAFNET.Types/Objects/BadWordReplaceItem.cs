@@ -29,18 +29,18 @@ namespace YAF.Types.Objects;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// The bad word replace item.
+/// A bad word replacement: the regular expression of the bad word and the text that replaces it.
 /// </summary>
 [Serializable]
 public class BadWordReplaceItem
 {
     /// <summary>
-    ///   The _active lock.
+    ///   The lock of <see cref="_active"/>.
     /// </summary>
     private readonly Lock _activeLock = new();
 
     /// <summary>
-    ///   The _active.
+    ///   The value of <see cref="Active"/>.
     /// </summary>
     private bool _active = true;
 
@@ -48,13 +48,13 @@ public class BadWordReplaceItem
     /// Initializes a new instance of the <see cref="BadWordReplaceItem"/> class.
     /// </summary>
     /// <param name="goodWord">
-    /// The good word.
+    /// The text that replaces the bad word.
     /// </param>
     /// <param name="badWord">
-    /// The bad word.
+    /// The regular expression of the bad word.
     /// </param>
     /// <param name="options">
-    /// The options.
+    /// The options of the regular expression.
     /// </param>
     public BadWordReplaceItem(string goodWord, string badWord, RegexOptions options)
     {
@@ -73,7 +73,8 @@ public class BadWordReplaceItem
     }
 
     /// <summary>
-    ///   Gets or sets a value indicating whether Active.
+    ///   Gets or sets a value indicating whether the replacement is used. It is turned off when its regular
+    ///   expression fails.
     /// </summary>
     public bool Active
     {
@@ -99,22 +100,22 @@ public class BadWordReplaceItem
     }
 
     /// <summary>
-    ///   Gets BadWord.
+    ///   Gets the regular expression of the bad word.
     /// </summary>
     public string BadWord { get; }
 
     /// <summary>
-    ///   Gets BadWordRegEx.
+    ///   Gets the compiled regular expression of the bad word, or <see langword="null"/> if it is invalid.
     /// </summary>
     public Regex BadWordRegEx { get; }
 
     /// <summary>
-    ///   Gets GoodWord.
+    ///   Gets the text that replaces the bad word.
     /// </summary>
     public string GoodWord { get; }
 
     /// <summary>
-    /// Gets or sets Options.
+    /// Gets or sets the options of the regular expression.
     /// </summary>
     public RegexOptions Options { get; protected set; }
 }

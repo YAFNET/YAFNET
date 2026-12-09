@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// Class MessageHistoryTopic.
+/// A version of a post in the message history, with its topic and author.
 /// </summary>
 public class MessageHistoryTopic
 {
@@ -36,33 +36,33 @@ public class MessageHistoryTopic
     public string EditReason { get; set; }
 
     /// <summary>
-    /// Gets or sets the edited.
+    /// Gets or sets the time of the edit.
     /// </summary>
-    /// <value>The edited.</value>
+    /// <value>The time of the edit.</value>
     public DateTime Edited { get; set; }
 
     /// <summary>
-    /// Gets or sets the edited by.
+    /// Gets or sets the id of the user who edited the post (the author for the current version).
     /// </summary>
-    /// <value>The edited by.</value>
+    /// <value>The id of the editor.</value>
     public int EditedBy { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the flags of the message (see <see cref="YAF.Types.Flags.MessageFlags"/>).
     /// </summary>
     /// <value>The flags.</value>
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the ip.
+    /// Gets or sets the IP address of the edit.
     /// </summary>
-    /// <value>The ip.</value>
+    /// <value>The IP address of the edit.</value>
     public string IP { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is moderator changed.
+    /// Gets or sets a value indicating whether the post was changed by a moderator.
     /// </summary>
-    /// <value><c>null</c> if [is moderator changed] contains no value, <c>true</c> if [is moderator changed]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if a moderator changed the post; otherwise, <c>false</c> or <see langword="null"/>.</value>
     public bool? IsModeratorChanged { get; set; }
 
     /// <summary>
@@ -72,19 +72,19 @@ public class MessageHistoryTopic
     public int MessageID { get; set; }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the text of the post.
     /// </summary>
-    /// <value>The message.</value>
+    /// <value>The text of the post.</value>
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the user who edited the post (the author for the current version).
     /// </summary>
-    /// <value>The name.</value>
+    /// <value>The user name.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the display name.
+    /// Gets or sets the display name of the user who edited the post (the author for the current version).
     /// </summary>
     /// <value>The display name.</value>
     public string DisplayName { get; set; }
@@ -96,9 +96,9 @@ public class MessageHistoryTopic
     public string UserStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets the suspended.
+    /// Gets or sets the date until the user who edited the post is suspended.
     /// </summary>
-    /// <value>The suspended.</value>
+    /// <value>The end of the suspension, or <see langword="null"/>.</value>
     public DateTime? Suspended { get; set; }
 
     /// <summary>
@@ -114,25 +114,25 @@ public class MessageHistoryTopic
     public int TopicID { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic.
+    /// Gets or sets the subject of the topic.
     /// </summary>
-    /// <value>The topic.</value>
+    /// <value>The subject.</value>
     public string Topic { get; set; }
 
     /// <summary>
-    /// Gets or sets the posted.
+    /// Gets or sets the date the post was posted.
     /// </summary>
-    /// <value>The posted.</value>
+    /// <value>The posted date.</value>
     public DateTime Posted { get; set; }
 
     /// <summary>
-    /// Gets or sets the message ip.
+    /// Gets or sets the IP address of the post.
     /// </summary>
-    /// <value>The message ip.</value>
+    /// <value>The IP address of the post.</value>
     public string MessageIP { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="MessageHistoryTopic"/> is selected.
+    /// Gets or sets a value indicating whether the version is selected (for the comparison).
     /// </summary>
     /// <value><c>true</c> if selected; otherwise, <c>false</c>.</value>
     public bool Selected { get; set; }

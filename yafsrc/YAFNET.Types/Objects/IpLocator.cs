@@ -27,72 +27,72 @@ namespace YAF.Types.Objects;
 using System.Text.Json.Serialization;
 
 /// <summary>
-/// The IP locator.
+/// The location of an IP address, as the IP lookup service returns it.
 /// </summary>
 public class IpLocator
 {
     /// <summary>
-    /// Gets or sets Status.
+    /// Gets or sets the status code of the lookup.
     /// </summary>
     [JsonPropertyName("statusCode")]
     public string StatusCode { get; set; }
 
     /// <summary>
-    /// Gets or sets Status.
+    /// Gets or sets the status message of the lookup.
     /// </summary>
     [JsonPropertyName("statusMessage")]
     public string StatusMessage { get; set; }
 
     /// <summary>
-    /// Gets or sets IP.
+    /// Gets or sets the IP address.
     /// </summary>
     [JsonPropertyName("ipAddress")]
     public string IpAddress { get; set; }
 
     /// <summary>
-    /// Gets or sets CountryCode.
+    /// Gets or sets the country code.
     /// </summary>
     [JsonPropertyName("countryCode")]
     public string CountryCode { get; set; }
 
     /// <summary>
-    /// Gets or sets CountryName.
+    /// Gets or sets the name of the country.
     /// </summary>
     [JsonPropertyName("countryName")]
     public string CountryName { get; set; }
 
     /// <summary>
-    /// Gets or sets RegionName.
+    /// Gets or sets the name of the region.
     /// </summary>
     [JsonPropertyName("RegionName")]
     public string RegionName { get; set; }
 
     /// <summary>
-    /// Gets or sets City.
+    /// Gets or sets the name of the city.
     /// </summary>
     [JsonPropertyName("cityName")]
     public string CityName { get; set; }
 
     /// <summary>
-    /// Gets or sets Zip.
+    /// Gets or sets the zip code.
     /// </summary>
     [JsonPropertyName("zipCode")]
     public string ZipCode { get; set; }
 
     /// <summary>
-    /// Gets or sets Latitude.
+    /// Gets or sets the latitude.
     /// </summary>
     [JsonPropertyName("latitude")]
     public string Latitude { get; set; }
 
     /// <summary>
-    /// Gets or sets Longitude.
+    /// Gets or sets the longitude.
     /// </summary>
     [JsonPropertyName("longitude")]
     public string Longitude { get; set; }
 
     /// <summary>
-    /// Gets or sets Time zone Name.
+    /// Gets or sets the time zone.
     /// </summary>
     [JsonPropertyName("timeZone")]
     public string TimeZone { get; set; }

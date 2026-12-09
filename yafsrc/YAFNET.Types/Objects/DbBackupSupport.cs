@@ -41,20 +41,20 @@ public class DbBackupSupport
     public string Reason { get; init; }
 
     /// <summary>
-    /// The backup is available.
+    /// Creates the result that the backup is available.
     /// </summary>
-    /// <param name="note">An optional note.</param>
-    /// <returns>The <see cref="DbBackupSupport"/>.</returns>
+    /// <param name="note">An optional note about the backup.</param>
+    /// <returns>A <see cref="DbBackupSupport"/> with <see cref="IsSupported"/> set.</returns>
     public static DbBackupSupport Supported(string note = null)
     {
         return new DbBackupSupport { IsSupported = true, Reason = note };
     }
 
     /// <summary>
-    /// The backup is not available.
+    /// Creates the result that the backup is not available.
     /// </summary>
-    /// <param name="reason">The reason.</param>
-    /// <returns>The <see cref="DbBackupSupport"/>.</returns>
+    /// <param name="reason">The reason why the backup is not available.</param>
+    /// <returns>A <see cref="DbBackupSupport"/> with <see cref="IsSupported"/> not set.</returns>
     public static DbBackupSupport NotSupported(string reason)
     {
         return new DbBackupSupport { IsSupported = false, Reason = reason };

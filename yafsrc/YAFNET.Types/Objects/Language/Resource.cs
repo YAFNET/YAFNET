@@ -27,19 +27,19 @@ namespace YAF.Types.Objects.Language;
 using System.Text.Json.Serialization;
 
 /// <summary>
-/// Class Resource.
+/// A text of a language file.
 /// </summary>
 public class Resource
 {
     /// <summary>
-    /// Gets or sets the tag.
+    /// Gets or sets the tag (the name) of the text.
     /// </summary>
     /// <value>The tag.</value>
     [JsonPropertyName("@tag")]
     public string Tag { get; set; }
 
     /// <summary>
-    /// Gets or sets the text.
+    /// Gets or sets the translated text.
     /// </summary>
     /// <value>The text.</value>
     [JsonPropertyName("#text")]

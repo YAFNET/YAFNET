@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// The forum sorted.
+/// A forum in a sorted list of forums (e.g. a forum select box), with its category.
 /// </summary>
 [Serializable]
 public class ForumSorted
@@ -36,22 +36,22 @@ public class ForumSorted
     public int ForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum.
+    /// Gets or sets the name of the forum.
     /// </summary>
     public string Forum { get; set; }
 
     /// <summary>
-    /// Gets or sets the category.
+    /// Gets or sets the name of the category.
     /// </summary>
     public string Category { get; set; }
 
     /// <summary>
-    /// Gets or sets the icon.
+    /// Gets or sets the icon of the forum.
     /// </summary>
     public string Icon { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum link.
+    /// Gets or sets the link to the forum.
     /// </summary>
     public string ForumLink { get; set; }
 }

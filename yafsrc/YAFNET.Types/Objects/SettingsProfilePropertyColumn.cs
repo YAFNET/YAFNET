@@ -28,22 +28,22 @@ using System.Data;
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The settings property column.
+/// A profile property with the type and size of its database column.
 /// </summary>
 public class SettingsPropertyColumn
 {
     /// <summary>
-    /// The data type.
+    /// Gets the data type of the column.
     /// </summary>
     public SqlDbType DataType { get; }
 
     /// <summary>
-    /// The settings.
+    /// Gets the profile property.
     /// </summary>
     public SettingsProperty Settings { get; }
 
     /// <summary>
-    /// The size.
+    /// Gets the size of the column.
     /// </summary>
     public int Size { get; }
 

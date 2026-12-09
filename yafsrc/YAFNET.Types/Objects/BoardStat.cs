@@ -25,43 +25,43 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Class BoardStat.
+/// The statistics of a board (shown on the admin pages): the numbers of categories, forums, topics, posts and users.
 /// </summary>
 public class BoardStat
 {
     /// <summary>
-    /// Gets or sets the categories.
+    /// Gets or sets the number of categories.
     /// </summary>
-    /// <value>The categories.</value>
+    /// <value>The number of categories.</value>
     public int Categories { get; set; }
 
     /// <summary>
-    /// Gets or sets the posts.
+    /// Gets or sets the number of posts.
     /// </summary>
-    /// <value>The posts.</value>
+    /// <value>The number of posts.</value>
     public int Posts { get; set; }
 
     /// <summary>
-    /// Gets or sets the topics.
+    /// Gets or sets the number of topics.
     /// </summary>
-    /// <value>The topics.</value>
+    /// <value>The number of topics.</value>
     public int Topics { get; set; }
 
     /// <summary>
-    /// Gets or sets the forums.
+    /// Gets or sets the number of forums.
     /// </summary>
-    /// <value>The forums.</value>
+    /// <value>The number of forums.</value>
     public int Forums { get; set; }
 
     /// <summary>
-    /// Gets or sets the users.
+    /// Gets or sets the number of users.
     /// </summary>
-    /// <value>The users.</value>
+    /// <value>The number of users.</value>
     public int Users { get; set; }
 
     /// <summary>
-    /// Gets or sets the board start.
+    /// Gets or sets the date the board was started (the join date of its first user).
     /// </summary>
-    /// <value>The board start.</value>
+    /// <value>The start date of the board.</value>
     public DateTime BoardStart { get; set; }
 }

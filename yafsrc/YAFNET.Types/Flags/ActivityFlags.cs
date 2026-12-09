@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The Activity flags.
+/// The flags of an activity (an entry of the activity stream and the notifications of a user): what happened.
 /// </summary>
 [Serializable]
 public class ActivityFlags : FlagsBase
@@ -42,7 +42,7 @@ public class ActivityFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ActivityFlags"/> class.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     public ActivityFlags(Flags flags)
         : this((int)flags)
@@ -53,7 +53,7 @@ public class ActivityFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ActivityFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags, a boxed <see cref="int"/>.
     /// </param>
     public ActivityFlags(object bitValue)
         : base((int)bitValue)
@@ -64,7 +64,7 @@ public class ActivityFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ActivityFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public ActivityFlags(int bitValue)
         : base(bitValue)
@@ -75,7 +75,7 @@ public class ActivityFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ActivityFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public ActivityFlags(params bool[] bits)
         : base(bits)
@@ -83,58 +83,58 @@ public class ActivityFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// The none.
+        /// No flag is set.
         /// </summary>
         None = 0,
 
         /// <summary>
-        /// The created topic.
+        /// The user created a topic.
         /// </summary>
         CreatedTopic = 1,
 
         /// <summary>
-        /// The created reply.
+        /// The user posted a reply.
         /// </summary>
         CreatedReply = 8,
 
         /// <summary>
-        /// The was mentioned.
+        /// The user was mentioned in a post.
         /// </summary>
         WasMentioned = 512,
 
         /// <summary>
-        /// The received thanks.
+        /// The user received thanks for a post.
         /// </summary>
         ReceivedThanks = 1024,
 
         /// <summary>
-        /// The given thanks.
+        /// The user thanked another user for a post.
         /// </summary>
         GivenThanks = 2048,
 
         /// <summary>
-        /// The was quoted.
+        /// A post of the user was quoted.
         /// </summary>
         WasQuoted = 4096,
 
         /// <summary>
-        /// The watch forum reply.
+        /// A reply was posted in a forum that the user watches.
         /// </summary>
         WatchForumReply = 8192,
 
         /// <summary>
-        /// The watch topic reply.
+        /// A reply was posted in a topic that the user watches.
         /// </summary>
         WatchTopicReply = 16384,
 
         /// <summary>
-        /// The friends activity
+        /// The user became friends with another user.
         /// </summary>
         BecomeFriends = 32768,
 
@@ -149,7 +149,7 @@ public class ActivityFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether created topic.
+    /// Gets or sets a value indicating whether the user created a topic.
     /// </summary>
     public virtual bool CreatedTopic
     {
@@ -160,7 +160,7 @@ public class ActivityFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether created reply.
+    /// Gets or sets a value indicating whether the user posted a reply.
     /// </summary>
     public virtual bool CreatedReply
     {
@@ -171,7 +171,7 @@ public class ActivityFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether was mentioned.
+    /// Gets or sets a value indicating whether the user was mentioned in a post.
     /// </summary>
     public virtual bool WasMentioned
     {
@@ -182,7 +182,7 @@ public class ActivityFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether received thanks.
+    /// Gets or sets a value indicating whether the user received thanks for a post.
     /// </summary>
     public virtual bool ReceivedThanks
     {
@@ -193,7 +193,7 @@ public class ActivityFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether given thanks.
+    /// Gets or sets a value indicating whether the user thanked another user for a post.
     /// </summary>
     public virtual bool GivenThanks
     {
@@ -204,7 +204,7 @@ public class ActivityFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether received thanks.
+    /// Gets or sets a value indicating whether a post of the user was quoted.
     /// </summary>
     public virtual bool WasQuoted
     {
@@ -215,7 +215,7 @@ public class ActivityFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether watch forum reply.
+    /// Gets or sets a value indicating whether a reply was posted in a forum that the user watches.
     /// </summary>
     public virtual bool WatchForumReply
     {
@@ -226,7 +226,7 @@ public class ActivityFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether watch topic reply.
+    /// Gets or sets a value indicating whether a reply was posted in a topic that the user watches.
     /// </summary>
     public virtual bool WatchTopicReply
     {
@@ -237,9 +237,9 @@ public class ActivityFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [become friends].
+    /// Gets or sets a value indicating whether the user became friends with another user.
     /// </summary>
-    /// <value><c>true</c> if [become friends]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the user became friends with another user; otherwise, <c>false</c>.</value>
     public virtual bool BecomeFriends
     {
         // int value 32768

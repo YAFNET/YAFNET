@@ -27,12 +27,12 @@ namespace YAF.Types.Objects;
 using System.Collections.Generic;
 
 /// <summary>
-/// The SearchGrid Data Set
+/// A page of search results, returned by the search api.
 /// </summary>
 public class SearchGridDataSet
 {
     /// <summary>
-    /// Gets or sets the page number.
+    /// Gets or sets the zero-based page number.
     /// </summary>
     /// <value>
     /// The page number.
@@ -40,10 +40,10 @@ public class SearchGridDataSet
     public int PageNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the total records.
+    /// Gets or sets the total number of search results.
     /// </summary>
     /// <value>
-    /// The total records.
+    /// The total number of search results.
     /// </value>
     public int TotalRecords { get; set; }
 
@@ -56,10 +56,10 @@ public class SearchGridDataSet
     public int PageSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the search results.
+    /// Gets or sets the search results of the page.
     /// </summary>
     /// <value>
-    /// The search results.
+    /// The search results of the page.
     /// </value>
     public List<SearchMessage> SearchResults { get; set; }
 }

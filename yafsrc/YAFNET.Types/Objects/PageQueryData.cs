@@ -25,7 +25,8 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The page query data.
+/// The ids of the current page, read from the query string or route values (<c>c</c>, <c>f</c>, <c>t</c>,
+/// <c>m</c> and <c>p</c>); 0 if not set.
 /// </summary>
 public class PageQueryData
 {
@@ -50,7 +51,7 @@ public class PageQueryData
     public int MessageID { get; set; }
 
     /// <summary>
-    /// Gets or sets the index of the page.
+    /// Gets or sets the index of the page of a paged list.
     /// </summary>
     /// <value>The index of the page.</value>
     public int PageIndex { get; set; }

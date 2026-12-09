@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The topic flags.
+/// The flags of a topic.
 /// </summary>
 [Serializable]
 public class TopicFlags : FlagsBase
@@ -42,7 +42,7 @@ public class TopicFlags : FlagsBase
     /// Initializes a new instance of the <see cref="TopicFlags"/> class.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     public TopicFlags(Flags flags)
         : this((int)flags)
@@ -53,7 +53,7 @@ public class TopicFlags : FlagsBase
     /// Initializes a new instance of the <see cref="TopicFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags, a boxed <see cref="int"/>.
     /// </param>
     public TopicFlags(object bitValue)
         : base((int)bitValue)
@@ -64,7 +64,7 @@ public class TopicFlags : FlagsBase
     /// Initializes a new instance of the <see cref="TopicFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public TopicFlags(int bitValue)
         : base(bitValue)
@@ -75,7 +75,7 @@ public class TopicFlags : FlagsBase
     /// Initializes a new instance of the <see cref="TopicFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public TopicFlags(params bool[] bits)
         : base(bits)
@@ -83,28 +83,28 @@ public class TopicFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// The none.
+        /// No flag is set.
         /// </summary>
         None = 0,
 
         /// <summary>
-        /// The is locked.
+        /// The topic is locked: it cannot be modified, deleted or replied to.
         /// </summary>
         IsLocked = 1,
 
         /// <summary>
-        /// The is deleted.
+        /// The topic is deleted.
         /// </summary>
         IsDeleted = 8,
 
         /// <summary>
-        /// The is persistent.
+        /// The topic is persistent: it is not removed by the automatic cleanup.
         /// </summary>
         IsPersistent = 512
 
@@ -142,7 +142,8 @@ public class TopicFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether topic is persistent. Persistent topics cannot be purged.
+    /// Gets or sets a value indicating whether topic is persistent. Persistent topics are not removed by the
+    /// automatic cleanup (prune).
     /// </summary>
     public virtual bool IsPersistent
     {

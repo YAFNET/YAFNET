@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Moderator Forums
+/// A forum that a moderator moderates.
 /// </summary>
 [Serializable]
 public class ModeratorsForums
@@ -36,7 +36,7 @@ public class ModeratorsForums
     public int ForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets the parent identifier.
+    /// Gets or sets the identifier of the parent forum, or <see langword="null"/> for a forum without parent.
     /// </summary>
     /// <value>The parent identifier.</value>
     public int? ParentID { get; set; }

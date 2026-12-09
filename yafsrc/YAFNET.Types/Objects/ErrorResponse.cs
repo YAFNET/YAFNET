@@ -25,18 +25,18 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Class ErrorResponse.
+/// The JSON error response that a middleware writes when it rejects a request.
 /// </summary>
 public class ErrorResponse
 {
     /// <summary>
-    /// Gets or sets the error code.
+    /// Gets or sets the error code (the HTTP status code).
     /// </summary>
     /// <value>The error code.</value>
     public int ErrorCode { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the error.
     /// </summary>
     /// <value>The description.</value>
     public string Description { get; set; }

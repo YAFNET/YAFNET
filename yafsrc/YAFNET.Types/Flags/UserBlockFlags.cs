@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The User block flags
+/// The block flags of a user: what the user doesn't want to receive from other users.
 /// </summary>
 [Serializable]
 public class UserBlockFlags : FlagsBase
@@ -42,7 +42,7 @@ public class UserBlockFlags : FlagsBase
     /// Initializes a new instance of the <see cref="UserBlockFlags"/> class.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     public UserBlockFlags(Flags flags)
         : this((int)flags)
@@ -53,7 +53,7 @@ public class UserBlockFlags : FlagsBase
     /// Initializes a new instance of the <see cref="UserBlockFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags, a boxed <see cref="int"/>.
     /// </param>
     public UserBlockFlags(object bitValue)
         : this((int)bitValue)
@@ -64,7 +64,7 @@ public class UserBlockFlags : FlagsBase
     /// Initializes a new instance of the <see cref="UserBlockFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public UserBlockFlags(int bitValue)
         : base(bitValue)
@@ -75,7 +75,7 @@ public class UserBlockFlags : FlagsBase
     /// Initializes a new instance of the <see cref="UserBlockFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public UserBlockFlags(params bool[] bits)
         : base(bits)
@@ -83,34 +83,34 @@ public class UserBlockFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// None Flag
+        /// No flag is set.
         /// </summary>
         None = 0,
 
         /// <summary>
-        /// The block PMs.
+        /// Private messages are blocked.
         /// </summary>
         BlockPMs = 1,
 
         /// <summary>
-        /// The block friend requests.
+        /// Friend requests are blocked.
         /// </summary>
         BlockFriendRequests = 2,
 
         /// <summary>
-        /// The block emails.
+        /// Emails from other users are blocked.
         /// </summary>
         BlockEmails = 4
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether block PMs.
+    /// Gets or sets a value indicating whether the user blocks private messages.
     /// </summary>
     public bool BlockPMs
     {
@@ -121,7 +121,7 @@ public class UserBlockFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether block friend requests.
+    /// Gets or sets a value indicating whether the user blocks friend requests.
     /// </summary>
     public bool BlockFriendRequests
     {
@@ -132,7 +132,7 @@ public class UserBlockFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether block emails.
+    /// Gets or sets a value indicating whether the user blocks emails from other users.
     /// </summary>
     public bool BlockEmails
     {
@@ -143,12 +143,13 @@ public class UserBlockFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts a bit value to <see cref="UserBlockFlags"/>.
     /// </summary>
     /// <param name="newBitValue">
-    /// The new bit value.
+    /// The bit value of the flags.
     /// </param>
     /// <returns>
+    /// The flags with the bit value <paramref name="newBitValue"/>.
     /// </returns>
     public static implicit operator UserBlockFlags(int newBitValue)
     {
@@ -156,12 +157,13 @@ public class UserBlockFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts <see cref="Flags"/> values to <see cref="UserBlockFlags"/>.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     /// <returns>
+    /// The flags with the bits of <paramref name="flags"/> set.
     /// </returns>
     public static implicit operator UserBlockFlags(Flags flags)
     {

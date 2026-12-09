@@ -25,16 +25,16 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The Forum User Info
+/// The data of the user info card (shown on hover over a user name), returned by the api.
 /// </summary>
 [Serializable]
 public class ForumUserInfo
 {
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the user name.
     /// </summary>
     /// <value>
-    /// The name.
+    /// The user name.
     /// </value>
     public string Name { get; set; }
 
@@ -47,10 +47,10 @@ public class ForumUserInfo
     public string RealName { get; set; }
 
     /// <summary>
-    /// Gets or sets the avatar.
+    /// Gets or sets the URL of the avatar.
     /// </summary>
     /// <value>
-    /// The avatar.
+    /// The URL of the avatar.
     /// </value>
     public string Avatar { get; set; }
 
@@ -63,7 +63,7 @@ public class ForumUserInfo
     public string Interests { get; set; }
 
     /// <summary>
-    /// Gets or sets the home page.
+    /// Gets or sets the home page (only a web address, otherwise <see langword="null"/>).
     /// </summary>
     /// <value>
     /// The home page.
@@ -71,26 +71,26 @@ public class ForumUserInfo
     public string HomePage { get; set; }
 
     /// <summary>
-    /// Gets or sets the posts.
+    /// Gets or sets the formatted number of posts.
     /// </summary>
     /// <value>
-    /// The posts.
+    /// The number of posts.
     /// </value>
     public string Posts { get; set; }
 
     /// <summary>
-    /// Gets or sets the points.
+    /// Gets or sets the reputation points with sign (only set if the user reputation is enabled).
     /// </summary>
     /// <value>
-    /// The points.
+    /// The reputation points.
     /// </value>
     public string Points { get; set; }
 
     /// <summary>
-    /// Gets or sets the tank.
+    /// Gets or sets the name of the rank.
     /// </summary>
     /// <value>
-    /// The tank.
+    /// The name of the rank.
     /// </value>
     public string Rank { get; set; }
 
@@ -103,15 +103,15 @@ public class ForumUserInfo
     public string Location { get; set; }
 
     /// <summary>
-    /// Gets or sets the joined.
+    /// Gets or sets the text with the join date (e.g. "Joined: ...").
     /// </summary>
     /// <value>
-    /// The joined.
+    /// The join date text.
     /// </value>
     public string Joined { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="ForumUserInfo" /> is online.
+    /// Gets or sets a value indicating whether the user is online.
     /// </summary>
     /// <value>
     ///   <c>true</c> if online; otherwise, <c>false</c>.
@@ -119,7 +119,7 @@ public class ForumUserInfo
     public bool Online { get; set; }
 
     /// <summary>
-    /// Gets or sets the medals.
+    /// Gets or sets the HTML of the medals of the user.
     /// </summary>
     /// <value>
     /// The medals.

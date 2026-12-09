@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// Class ActiveUser.
+/// An active user (a user or guest who is online) with the page the user visits.
 /// </summary>
 public class ActiveUser
 {
@@ -50,19 +50,19 @@ public class ActiveUser
     public string UserDisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is active excluded.
+    /// Gets or sets a value indicating whether the user is hidden from the active users list ("hide me").
     /// </summary>
-    /// <value><c>true</c> if this instance is active excluded; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the user is hidden; otherwise, <c>false</c>.</value>
     public bool IsActiveExcluded { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the flags of the active entry (see <see cref="YAF.Types.Flags.ActiveFlags"/>).
     /// </summary>
     /// <value>The flags.</value>
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets the active flags.
+    /// Gets the flags of the active entry (guest, crawler, ...).
     /// </summary>
     /// <value>The active flags.</value>
     [Ignore]
@@ -75,21 +75,21 @@ public class ActiveUser
     public string UserStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is guest.
+    /// Gets a value indicating whether the active user is a guest.
     /// </summary>
-    /// <value><c>true</c> if this instance is guest; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the active user is a guest; otherwise, <c>false</c>.</value>
     public bool IsGuest => this.ActiveFlags.IsGuest;
 
     /// <summary>
-    /// Gets or sets the suspended.
+    /// Gets or sets the date until the user is suspended.
     /// </summary>
-    /// <value>The suspended.</value>
+    /// <value>The end of the suspension, or <see langword="null"/>.</value>
     public DateTime? Suspended { get; set; }
 
     /// <summary>
-    /// Gets or sets the user count.
+    /// Gets or sets a count of the query: the number of sessions of the user, or of all listed sessions.
     /// </summary>
-    /// <value>The user count.</value>
+    /// <value>The count.</value>
     public int UserCount { get; set; }
 
     /// <summary>
@@ -105,13 +105,13 @@ public class ActiveUser
     public DateTime LastVisit { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance has forum access.
+    /// Gets or sets a value indicating whether the current user can read the forum that the active user visits.
     /// </summary>
-    /// <value><c>true</c> if this instance has forum access; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the forum can be read; otherwise, <c>false</c>.</value>
     public bool HasForumAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum page.
+    /// Gets or sets the page that the active user visits.
     /// </summary>
     /// <value>The forum page.</value>
     public string ForumPage { get; set; }
@@ -123,7 +123,7 @@ public class ActiveUser
     public string Referer { get; set; }
 
     /// <summary>
-    /// Gets or sets the path.
+    /// Gets or sets the path of the visited page.
     /// </summary>
     /// <value>The path.</value>
     public string Path { get; set; }
@@ -159,21 +159,21 @@ public class ActiveUser
     public string TopicName { get; set; }
 
     /// <summary>
-    /// Gets or sets the login.
+    /// Gets or sets the time the session started.
     /// </summary>
-    /// <value>The login.</value>
+    /// <value>The start of the session.</value>
     public DateTime Login { get; set; }
 
     /// <summary>
-    /// Gets or sets the last active.
+    /// Gets or sets the time of the last request of the session.
     /// </summary>
-    /// <value>The last active.</value>
+    /// <value>The time of the last activity.</value>
     public DateTime LastActive { get; set; }
 
     /// <summary>
-    /// Gets or sets the active.
+    /// Gets or sets how long the session is active, in minutes.
     /// </summary>
-    /// <value>The active.</value>
+    /// <value>The minutes of activity.</value>
     public int Active { get; set; }
 
     /// <summary>
@@ -189,9 +189,9 @@ public class ActiveUser
     public string UserAgent { get; set; }
 
     /// <summary>
-    /// Gets or sets the ip.
+    /// Gets or sets the IP address.
     /// </summary>
-    /// <value>The ip.</value>
+    /// <value>The IP address.</value>
     public string IP { get; set; }
 
     /// <summary>

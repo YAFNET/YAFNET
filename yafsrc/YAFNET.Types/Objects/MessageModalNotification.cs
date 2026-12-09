@@ -27,16 +27,16 @@ namespace YAF.Types.Objects;
 using YAF.Types.Constants;
 
 /// <summary>
-/// The Message Notification
+/// A notification message for the modal dialogs (e.g. the ban dialogs), returned by the api.
 /// </summary>
 [Serializable]
 public class MessageModalNotification
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="MessageNotification"/> class.
+    /// Initializes a new instance of the <see cref="MessageModalNotification"/> class.
     /// </summary>
-    /// <param name="message">The message.</param>
-    /// <param name="messageType">Type of the message.</param>
+    /// <param name="message">The text of the notification.</param>
+    /// <param name="messageType">The type of the message (success, warning, ...).</param>
     public MessageModalNotification(string message, MessageTypes messageType)
     {
         this.Message = message;
@@ -44,15 +44,15 @@ public class MessageModalNotification
     }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the text of the notification.
     /// </summary>
     /// <value>
-    /// The message.
+    /// The text of the notification.
     /// </value>
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets the type of the message.
+    /// Gets or sets the type of the message, the name of a <see cref="MessageTypes"/> value.
     /// </summary>
     /// <value>
     /// The type of the message.

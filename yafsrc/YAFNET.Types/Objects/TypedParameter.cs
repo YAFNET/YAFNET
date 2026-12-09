@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The typed parameter.
+/// A constructor parameter, given by its type, for resolving a service from the service locator.
 /// </summary>
 public class TypedParameter : IServiceLocationParameter
 {
@@ -33,10 +33,10 @@ public class TypedParameter : IServiceLocationParameter
     /// Initializes a new instance of the <see cref="TypedParameter"/> class.
     /// </summary>
     /// <param name="type">
-    /// The type.
+    /// The type of the parameter.
     /// </param>
     /// <param name="value">
-    /// The value.
+    /// The value of the parameter.
     /// </param>
     public TypedParameter(Type type, object value)
     {
@@ -45,12 +45,12 @@ public class TypedParameter : IServiceLocationParameter
     }
 
     /// <summary>
-    /// Gets or sets Type.
+    /// Gets or sets the type of the parameter.
     /// </summary>
     public Type Type { get; set; }
 
     /// <summary>
-    /// Gets or sets Value.
+    /// Gets or sets the value of the parameter.
     /// </summary>
     public object Value { get; set; }
 }

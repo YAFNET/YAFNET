@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The moderator.
+/// A moderator with the forums the moderator moderates, shown on the team page.
 /// </summary>
 [Serializable]
 public class SimpleModerator
@@ -41,7 +41,7 @@ public class SimpleModerator
     }
 
     /// <summary>
-    ///   Gets or sets The Moderators Forums
+    ///   Gets or sets the forums that the moderator moderates.
     /// </summary>
     public ModeratorsForums[] ForumIDs { get; set; }
 
@@ -89,7 +89,7 @@ public class SimpleModerator
     public string Email { get; set; }
 
     /// <summary>
-    /// Gets or sets the block flags.
+    /// Gets or sets the block flags of the moderator (the bit value of <see cref="YAF.Types.Flags.UserBlockFlags"/>).
     /// </summary>
     public int ModeratorBlockFlags { get; set; }
 
@@ -104,10 +104,10 @@ public class SimpleModerator
     public string Avatar { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [avatar image].
+    /// Gets or sets the uploaded avatar image.
     /// </summary>
     /// <value>
-    ///   <c>true</c> if [avatar image]; otherwise, <c>false</c>.
+    ///   The image data, or <see langword="null"/> if there is none.
     /// </value>
     public byte[] AvatarImage { get; set; }
 
@@ -122,12 +122,12 @@ public class SimpleModerator
     public string Style { get; set; }
 
     /// <summary>
-    /// Gets or sets the suspended.
+    /// Gets or sets the date until the moderator is suspended, or <see langword="null"/>.
     /// </summary>
     public DateTime? Suspended { get; set; }
 
     /// <summary>
-    /// Gets or sets the selected forum id.
+    /// Gets or sets the forum selected in the forum list of the moderator (a form value).
     /// </summary>
     [Ignore]
     public string SelectedForumId { get; set; }

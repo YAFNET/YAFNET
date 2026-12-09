@@ -27,13 +27,13 @@ namespace YAF.Types.Objects.Language;
 using System.Text.Json.Serialization;
 
 /// <summary>
-/// Class LanguageResource.
+/// The content of a language file (the root object of its JSON).
 /// </summary>
 public class LanguageResource
 {
     /// <summary>
-    /// Gets or sets the resources.
+    /// Gets or sets the texts of the language file.
     /// </summary>
-    /// <value>The resources.</value>
+    /// <value>The texts.</value>
     public Resources Resources { get; set; }
 }

@@ -27,7 +27,7 @@ namespace YAF.Types.Objects;
 using YAF.Types.Constants;
 
 /// <summary>
-/// The Message Notification
+/// A notification message shown to the user (the text and its type).
 /// </summary>
 [Serializable]
 public class MessageNotification
@@ -42,8 +42,8 @@ public class MessageNotification
     /// <summary>
     /// Initializes a new instance of the <see cref="MessageNotification"/> class.
     /// </summary>
-    /// <param name="message">The message.</param>
-    /// <param name="messageType">Type of the message.</param>
+    /// <param name="message">The text of the notification.</param>
+    /// <param name="messageType">The type of the message (success, warning, ...).</param>
     public MessageNotification(string message, MessageTypes messageType)
     {
         this.Message = message;
@@ -51,10 +51,10 @@ public class MessageNotification
     }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the text of the notification.
     /// </summary>
     /// <value>
-    /// The message.
+    /// The text of the notification.
     /// </value>
     public string Message { get; set; }
 

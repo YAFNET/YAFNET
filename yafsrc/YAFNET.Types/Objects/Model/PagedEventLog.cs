@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// The paged event log.
+/// An entry of the event log, as it is listed on the event log page (with the user and the total number of rows).
 /// </summary>
 public class PagedEventLog
 {
@@ -40,37 +40,37 @@ public class PagedEventLog
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the event time.
+    /// Gets or sets the time of the event.
     /// </summary>
     public DateTime EventTime { get; set; }
 
     /// <summary>
-    /// Gets or sets the source.
+    /// Gets or sets the source of the event (e.g. the class that logged it).
     /// </summary>
     public string Source { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the event.
     /// </summary>
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the type.
+    /// Gets or sets the type of the event (see <see cref="YAF.Types.Constants.EventLogTypes"/>).
     /// </summary>
     public int Type { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the user.
     /// </summary>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the display name.
+    /// Gets or sets the display name of the user.
     /// </summary>
     public string DisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the suspended.
+    /// Gets or sets the date until the user is suspended, or <see langword="null"/>.
     /// </summary>
     public DateTime? Suspended { get; set; }
 
@@ -80,7 +80,7 @@ public class PagedEventLog
     public string UserStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the flags of the user (see <see cref="YAF.Types.Flags.UserFlags"/>).
     /// </summary>
     /// <value>The flags.</value>
     public int Flags { get; set; }
@@ -94,7 +94,7 @@ public class PagedEventLog
     }
 
     /// <summary>
-    /// Gets or sets the total rows.
+    /// Gets or sets the total number of rows of the list (for the paging).
     /// </summary>
     public int TotalRows { get; set; }
 }

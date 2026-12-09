@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// Class BuddyUser.
+/// A friend of a user or a friend request, with the data of the other user.
 /// </summary>
 public class BuddyUser
 {
@@ -42,9 +42,9 @@ public class BuddyUser
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the user name.
     /// </summary>
-    /// <value>The name.</value>
+    /// <value>The user name.</value>
     public string Name { get; set; }
 
     /// <summary>
@@ -54,27 +54,27 @@ public class BuddyUser
     public string DisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the joined.
+    /// Gets or sets the date the user joined the forum.
     /// </summary>
-    /// <value>The joined.</value>
+    /// <value>The join date.</value>
     public DateTime Joined { get; set; }
 
     /// <summary>
-    /// Gets or sets the number posts.
+    /// Gets or sets the number of posts.
     /// </summary>
-    /// <value>The number posts.</value>
+    /// <value>The number of posts.</value>
     public int NumPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="BuddyUser"/> is approved.
+    /// Gets or sets a value indicating whether the friend request is approved.
     /// </summary>
     /// <value><c>true</c> if approved; otherwise, <c>false</c>.</value>
     public bool Approved { get; set; }
 
     /// <summary>
-    /// Gets or sets the requested.
+    /// Gets or sets the date of the friend request.
     /// </summary>
-    /// <value>The requested.</value>
+    /// <value>The date of the request.</value>
     public DateTime Requested { get; set; }
 
     /// <summary>
@@ -84,26 +84,26 @@ public class BuddyUser
     public string UserStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets the suspended.
+    /// Gets or sets the date until the user is suspended.
     /// </summary>
-    /// <value>The suspended.</value>
+    /// <value>The end of the suspension, or <see langword="null"/>.</value>
     public DateTime? Suspended { get; set; }
 
     /// <summary>
-    /// Gets or sets the avatar.
+    /// Gets or sets the avatar (an url or the path of a gallery image).
     /// </summary>
     /// <value>The avatar.</value>
     public string Avatar { get; set; }
 
     /// <summary>
-    /// Gets or sets the avatar image.
+    /// Gets or sets the uploaded avatar image.
     /// </summary>
-    /// <value>The avatar image.</value>
+    /// <value>The image data, or <see langword="null"/>.</value>
     public byte[] AvatarImage { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="BuddyUser"/> is activity.
+    /// Gets or sets a value indicating whether the user has the activity stream turned on.
     /// </summary>
-    /// <value><c>true</c> if activity; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the activity stream is on; otherwise, <c>false</c>.</value>
     public bool Activity { get; set; }
 }

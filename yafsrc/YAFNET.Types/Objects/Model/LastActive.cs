@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// Class LastActive.
+/// A user with the number of posts since a date (the most active users).
 /// </summary>
 public class LastActive
 {
@@ -36,9 +36,9 @@ public class LastActive
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the user name.
     /// </summary>
-    /// <value>The name.</value>
+    /// <value>The user name.</value>
     public string Name { get; set; }
 
     /// <summary>
@@ -48,9 +48,9 @@ public class LastActive
     public string DisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the suspended.
+    /// Gets or sets the date until the user is suspended.
     /// </summary>
-    /// <value>The suspended.</value>
+    /// <value>The end of the suspension, or <see langword="null"/>.</value>
     public DateTime? Suspended { get; set; }
 
     /// <summary>
@@ -60,7 +60,7 @@ public class LastActive
     public string UserStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets the number of posts.
+    /// Gets or sets the number of posts since the date.
     /// </summary>
     /// <value>The number of posts.</value>
     public int NumOfPosts { get; set; }

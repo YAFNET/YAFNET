@@ -25,7 +25,8 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// Abstract class as a foundation for various flags implementations
+/// The base class of the flags classes: wraps an <see cref="int"/> bit value (the <c>Flags</c> column of a table)
+/// and gives access to its single bits.
 /// </summary>
 [Serializable]
 public abstract class FlagsBase
@@ -44,13 +45,8 @@ public abstract class FlagsBase
     ///   Creates new instance and initialize it with value of bitValue parameter.
     /// </summary>
     /// <param name="bitValue">
-    ///     Initialize integer value.
-    ///     Initialize integer value.
+    ///     The bit value of the flags.
     /// </param>
-    /// <summary>
-    /// Initializes a new instance of the <see cref="FlagsBase"/> class.
-    ///   Creates new instance and initialize it with value of bitValue parameter.
-    /// </summary>
     protected FlagsBase(int bitValue)
     {
         this.BitValue = bitValue;
@@ -61,7 +57,7 @@ public abstract class FlagsBase
     ///   Creates new instance with bits set according to parameter array.
     /// </summary>
     /// <param name="bits">
-    /// Boolean values to initialize class with. If their number is lower than 32, remaining bits are set to false. If more than 32 values is specified, excess values are ignored.
+    /// Boolean values to initialize the bits with, starting with the lowest bit. Missing bits are set to false; only the first 31 values are used, the remaining values are ignored.
     /// </param>
     protected FlagsBase(params bool[] bits)
         : this(0)
@@ -148,13 +144,13 @@ public abstract class FlagsBase
     }
 
     /// <summary>
-    /// Converts a Flag Enum to the associated index value.
+    /// Converts a single flag of a flags enum to the zero-based index of its bit.
     /// </summary>
     /// <param name="theEnum">
-    /// The Enumerator
+    /// The enum value of a single flag (e.g. <c>4</c>).
     /// </param>
     /// <returns>
-    /// The enum to index.
+    /// The zero-based index of the bit (e.g. <c>2</c> for the value <c>4</c>).
     /// </returns>
     public static int EnumToIndex(Enum theEnum)
     {

@@ -27,23 +27,23 @@ namespace YAF.Types.Objects;
 using System.Collections.Generic;
 
 /// <summary>
-/// The Select Paged Group Options Class
+/// A page of grouped select box options, returned by the api.
 /// </summary>
 public class SelectPagedGroupOptions
 {
     /// <summary>
-    /// Gets or sets the total.
+    /// Gets or sets the total number of items on all pages.
     /// </summary>
     /// <value>
-    /// The total.
+    /// The total number of items.
     /// </value>
     public int Total { get; set; }
 
     /// <summary>
-    /// Gets or sets the results.
+    /// Gets or sets the groups of the page.
     /// </summary>
     /// <value>
-    /// The results.
+    /// The groups.
     /// </value>
     public List<SelectGroup> Results { get; set; }
 }

@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The message flags.
+/// The flags of a message (post).
 /// </summary>
 [Serializable]
 public class MessageFlags : FlagsBase
@@ -42,7 +42,7 @@ public class MessageFlags : FlagsBase
     /// Initializes a new instance of the <see cref="MessageFlags"/> class.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     public MessageFlags(Flags flags)
         : this((int)flags)
@@ -53,7 +53,7 @@ public class MessageFlags : FlagsBase
     /// Initializes a new instance of the <see cref="MessageFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags, a boxed <see cref="int"/>.
     /// </param>
     public MessageFlags(object bitValue)
         : this((int)bitValue)
@@ -64,7 +64,7 @@ public class MessageFlags : FlagsBase
     /// Initializes a new instance of the <see cref="MessageFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public MessageFlags(int bitValue)
         : base(bitValue)
@@ -75,7 +75,7 @@ public class MessageFlags : FlagsBase
     /// Initializes a new instance of the <see cref="MessageFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public MessageFlags(params bool[] bits)
         : base(bits)
@@ -83,48 +83,48 @@ public class MessageFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// The is html.
+        /// The message contains HTML.
         /// </summary>
         IsHtml = 1,
 
         /// <summary>
-        /// The is BBCode.
+        /// The message contains BB code.
         /// </summary>
         IsBBCode = 2,
 
         /// <summary>
-        /// The is smilies.
+        /// Smilies in the message are shown as images.
         /// </summary>
         IsSmilies = 4,
 
         /// <summary>
-        /// The is deleted.
+        /// The message is deleted.
         /// </summary>
         IsDeleted = 8,
 
         /// <summary>
-        /// The is approved.
+        /// The message is approved for publishing.
         /// </summary>
         IsApproved = 16,
 
         /// <summary>
-        /// The is locked.
+        /// The message is locked: it cannot be modified, deleted or replied to.
         /// </summary>
         IsLocked = 32,
 
         /// <summary>
-        /// The not formatted.
+        /// The message is shown as it is, without formatting.
         /// </summary>
         NotFormatted = 64,
 
         /// <summary>
-        /// The is reported .
+        /// The message is reported as abusive.
         /// </summary>
         IsReported = 128,
 
@@ -137,17 +137,17 @@ public class MessageFlags : FlagsBase
 #pragma warning restore S1133
 
         /// <summary>
-        /// Is Message Persistent
+        /// The message is persistent.
         /// </summary>
         IsPersistent = 512,
 
         /// <summary>
-        /// Is Message Answer
+        /// The message is marked as the answer of the topic.
         /// </summary>
         IsAnswer = 1024,
 
         /// <summary>
-        /// Is a wiki post: the members who can reply in the forum can edit it
+        /// The message is a wiki post: the members who can reply in the forum can edit it.
         /// </summary>
         IsWiki = 2048
 
@@ -195,7 +195,7 @@ public class MessageFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this  message is deleted.
+    /// Gets or sets a value indicating whether this message is deleted.
     /// </summary>
     public virtual bool IsDeleted
     {
@@ -233,7 +233,7 @@ public class MessageFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this message is not formatted.
+    /// Gets or sets a value indicating whether this message is not formatted: the text is shown as it is.
     /// </summary>
     public bool NotFormatted
     {
@@ -255,7 +255,7 @@ public class MessageFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this message is reported as spam
+    /// Gets or sets a value indicating whether this message is reported as spam. Legacy flag, not in use.
     /// </summary>
 #pragma warning disable S1133
     [Obsolete("Legacy flag. Not in use.")]
@@ -269,7 +269,8 @@ public class MessageFlags : FlagsBase
 #pragma warning restore S1133
 
     /// <summary>
-    /// Gets or sets a value indicating whether this message is persistent.
+    /// Gets or sets a value indicating whether this message is persistent. A new topic takes the value as
+    /// <see cref="TopicFlags.IsPersistent"/>.
     /// </summary>
     /// <value>
     ///   <c>true</c> if this message is persistent; otherwise, <c>false</c>.
@@ -283,7 +284,7 @@ public class MessageFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this message is flagged as answer
+    /// Gets or sets a value indicating whether this message is marked as the answer of the topic.
     /// </summary>
     public bool IsAnswer
     {

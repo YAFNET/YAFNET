@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// The forum read.
+/// A forum as it is listed in the forum list (with its last post and the read state of the user).
 /// </summary>
 [Serializable]
 public class ForumRead
@@ -38,7 +38,7 @@ public class ForumRead
     public int CategoryID { get; set; }
 
     /// <summary>
-    /// Gets or sets the category.
+    /// Gets or sets the name of the category.
     /// </summary>
     public string Category { get; set; }
 
@@ -53,7 +53,7 @@ public class ForumRead
     public int ForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum.
+    /// Gets or sets the name of the forum.
     /// </summary>
     public string Forum { get; set; }
 
@@ -68,7 +68,7 @@ public class ForumRead
     public string ImageURL { get; set; }
 
     /// <summary>
-    /// Gets or sets the styles.
+    /// Gets or sets the CSS styles of the forum name.
     /// </summary>
     public string Styles { get; set; }
 
@@ -78,17 +78,17 @@ public class ForumRead
     public int? ParentID { get; set; }
 
     /// <summary>
-    /// Gets or sets the topics.
+    /// Gets or sets the number of topics.
     /// </summary>
     public int Topics { get; set; }
 
     /// <summary>
-    /// Gets or sets the posts.
+    /// Gets or sets the number of posts.
     /// </summary>
     public int Posts { get; set; }
 
     /// <summary>
-    /// Gets or sets the last posted.
+    /// Gets or sets the date of the last post.
     /// </summary>
     public DateTime? LastPosted { get; set; }
 
@@ -108,7 +108,7 @@ public class ForumRead
     public int? LastMessageFlags { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user name.
+    /// Gets or sets the name of the author of the last post.
     /// </summary>
     public string LastUser { get; set; }
 
@@ -118,12 +118,12 @@ public class ForumRead
     public string LastUserDisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user suspended.
+    /// Gets or sets the date until the author of the last post is suspended.
     /// </summary>
     public DateTime? LastUserSuspended { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user style.
+    /// Gets or sets the style of the author of the last post.
     /// </summary>
     public string Style { get; set; }
 
@@ -133,7 +133,7 @@ public class ForumRead
     public int LastTopicID { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic moved id.
+    /// Gets or sets the id of the moved topic, if the last topic is the link of a moved topic.
     /// </summary>
     public int? TopicMovedID { get; set; }
 
@@ -143,12 +143,12 @@ public class ForumRead
     public string LastTopicName { get; set; }
 
     /// <summary>
-    /// Gets or sets the last topic styles.
+    /// Gets or sets the CSS styles of the subject of the last topic.
     /// </summary>
     public string LastTopicStyles { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the flags of the forum (see <see cref="YAF.Types.Flags.ForumFlags"/>).
     /// </summary>
     public int Flags { get; set; }
 
@@ -164,27 +164,27 @@ public class ForumRead
     }
 
     /// <summary>
-    /// Gets or sets the viewing.
+    /// Gets or sets the number of active users who view the forum.
     /// </summary>
     public int Viewing { get; set; }
 
     /// <summary>
-    /// Gets or sets the remote url.
+    /// Gets or sets the remote URL: the forum is a link to this address.
     /// </summary>
     public string RemoteURL { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether read access.
+    /// Gets or sets a value indicating whether the user can read the forum.
     /// </summary>
     public bool ReadAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the last topic access.
+    /// Gets or sets the time the user last read the last topic.
     /// </summary>
     public DateTime? LastTopicAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the last forum access.
+    /// Gets or sets the time the user last read the forum.
     /// </summary>
     public DateTime? LastForumAccess { get; set; }
 
@@ -199,14 +199,14 @@ public class ForumRead
     public string FirstMessage { get; set; }
 
     /// <summary>
-    /// Gets or sets the sub forums.
+    /// Gets or sets the number of sub forums.
     /// </summary>
-    /// <value>The sub forums.</value>
+    /// <value>The number of sub forums.</value>
     public int SubForums { get; set; }
 
     /// <summary>
-    /// Gets or sets the total.
+    /// Gets or sets the total number of forums of the list (for the paging).
     /// </summary>
-    /// <value>The total.</value>
+    /// <value>The total number of forums.</value>
     public int Total { get; set; }
 }

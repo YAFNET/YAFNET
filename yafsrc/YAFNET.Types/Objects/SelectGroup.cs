@@ -28,13 +28,13 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 /// <summary>
-/// The Select Group Class
+/// A group of options of a select box (e.g. a category with its forums), returned by the api.
 /// </summary>
 [DataContract]
 public class SelectGroup
 {
     /// <summary>
-    /// Gets or sets the id.
+    /// Gets or sets the id of the group.
     /// </summary>
     /// <value>
     /// The id.
@@ -43,7 +43,7 @@ public class SelectGroup
     public int id { get; set; }
 
     /// <summary>
-    /// Gets or sets the text.
+    /// Gets or sets the text of the group.
     /// </summary>
     /// <value>
     /// The text.
@@ -52,10 +52,10 @@ public class SelectGroup
     public string text { get; set; }
 
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the options of the group.
     /// </summary>
     /// <value>
-    /// The identifier.
+    /// The options.
     /// </value>
     [DataMember]
     public List<SelectOptions> children { get; set; }

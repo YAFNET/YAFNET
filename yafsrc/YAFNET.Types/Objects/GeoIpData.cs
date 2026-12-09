@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The Geo Ip Data.
+/// The country of an IP address, from the GeoIP lookup.
 /// </summary>
 public class GeoIpData
 {

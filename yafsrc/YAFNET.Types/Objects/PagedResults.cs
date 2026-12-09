@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The paged results.
+/// The request of a page of a list (e.g. the attachments of a user) sent by the scripts to the api.
 /// </summary>
 public class PagedResults
 {
@@ -35,7 +35,7 @@ public class PagedResults
     public int UserId { get; set; }
 
     /// <summary>
-    /// Gets or sets the page number.
+    /// Gets or sets the zero-based page number.
     /// </summary>
     /// <value>
     /// The page number.

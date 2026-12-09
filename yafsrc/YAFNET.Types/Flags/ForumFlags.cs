@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The forum flags.
+/// The flags of a forum.
 /// </summary>
 [Serializable]
 public class ForumFlags : FlagsBase
@@ -42,7 +42,7 @@ public class ForumFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ForumFlags"/> class.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     public ForumFlags(Flags flags)
         : this((int)flags)
@@ -53,7 +53,7 @@ public class ForumFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ForumFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags, a boxed <see cref="int"/>.
     /// </param>
     public ForumFlags(object bitValue)
         : this((int)bitValue)
@@ -64,7 +64,7 @@ public class ForumFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ForumFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public ForumFlags(int bitValue)
         : base(bitValue)
@@ -75,7 +75,7 @@ public class ForumFlags : FlagsBase
     /// Initializes a new instance of the <see cref="ForumFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public ForumFlags(params bool[] bits)
         : base(bits)
@@ -83,28 +83,28 @@ public class ForumFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// The is locked.
+        /// The forum is locked: no posting or other activity is possible.
         /// </summary>
         IsLocked = 1,
 
         /// <summary>
-        /// The is hidden.
+        /// The forum is hidden from users without read access.
         /// </summary>
         IsHidden = 2,
 
         /// <summary>
-        /// The is test.
+        /// The posts in the forum don't count to the post count of the users.
         /// </summary>
         IsTest = 4,
 
         /// <summary>
-        /// The is moderated.
+        /// The posts in the forum must be approved by a moderator before they are published.
         /// </summary>
         IsModerated = 8
 
@@ -119,7 +119,7 @@ public class ForumFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether forum allows locked. No posting/activity can be made in locked forums.
+    /// Gets or sets a value indicating whether the forum is locked. No posting/activity can be made in locked forums.
     /// </summary>
     public bool IsLocked
     {
@@ -153,7 +153,7 @@ public class ForumFlags : FlagsBase
 
     /// <summary>
     /// Gets or sets a value indicating whether the forum is moderated.
-    /// Posts in moderated posts has to be approved by moderator before they are published.
+    /// Posts in moderated forums have to be approved by a moderator before they are published.
     /// </summary>
     public bool IsModerated
     {
@@ -164,12 +164,13 @@ public class ForumFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts a bit value to <see cref="ForumFlags"/>.
     /// </summary>
     /// <param name="newBitValue">
-    /// The new bit value.
+    /// The bit value of the flags.
     /// </param>
     /// <returns>
+    /// The flags with the bit value <paramref name="newBitValue"/>.
     /// </returns>
     public static implicit operator ForumFlags(int newBitValue)
     {
@@ -177,12 +178,13 @@ public class ForumFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts <see cref="Flags"/> values to <see cref="ForumFlags"/>.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     /// <returns>
+    /// The flags with the bits of <paramref name="flags"/> set.
     /// </returns>
     public static implicit operator ForumFlags(Flags flags)
     {

@@ -27,7 +27,7 @@ using System.Collections.Generic;
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Class UserStats.
+/// The statistics of the users and posts of a board, shown as charts.
 /// </summary>
 public class UserStats
 {
@@ -50,7 +50,7 @@ public class UserStats
     public IEnumerable<StatsData> Countries { get; set; } = [];
 
     /// <summary>
-    /// Gets or sets the new user registrations.
+    /// Gets or sets the new user registrations by month.
     /// </summary>
     /// <value>The new user registrations.</value>
     public IEnumerable<StatsData> Registrations { get; set; }

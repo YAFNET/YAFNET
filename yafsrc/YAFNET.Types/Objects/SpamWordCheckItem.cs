@@ -29,26 +29,26 @@ namespace YAF.Types.Objects;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// 
+/// A spam word: the regular expression that marks a post as spam.
 /// </summary>
 [Serializable]
 public class SpamWordCheckItem
 {
     /// <summary>
-    ///   The _active lock.
+    ///   The lock of <see cref="_active"/>.
     /// </summary>
     private readonly Lock _activeLock = new();
 
     /// <summary>
-    ///   The _active.
+    ///   The value of <see cref="Active"/>.
     /// </summary>
     private bool _active = true;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="SpamWordCheckItem" /> class.
     /// </summary>
-    /// <param name="spamWord">The spam word.</param>
-    /// <param name="options">The options.</param>
+    /// <param name="spamWord">The regular expression of the spam word.</param>
+    /// <param name="options">The options of the regular expression.</param>
     public SpamWordCheckItem(string spamWord, RegexOptions options)
     {
         this.Options = options;
@@ -64,7 +64,7 @@ public class SpamWordCheckItem
     }
 
     /// <summary>
-    ///   Gets or sets a value indicating whether Active.
+    ///   Gets or sets a value indicating whether the spam word is checked.
     /// </summary>
     public bool Active
     {
@@ -90,15 +90,15 @@ public class SpamWordCheckItem
     }
 
     /// <summary>
-    /// Gets the spam word reg ex.
+    /// Gets the compiled regular expression of the spam word, or <see langword="null"/> if it is invalid.
     /// </summary>
     /// <value>
-    /// The spam word reg ex.
+    /// The regular expression.
     /// </value>
     public Regex SpamWordRegEx { get; }
 
     /// <summary>
-    /// Gets or sets Options.
+    /// Gets or sets the options of the regular expression.
     /// </summary>
     public RegexOptions Options { get; protected set; }
 }

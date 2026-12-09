@@ -25,24 +25,24 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The Page Link Class
+/// A link of the breadcrumb navigation of a page.
 /// </summary>
 [Serializable]
 public class PageLink
 {
     /// <summary>
-    /// Gets or sets the title.
+    /// Gets or sets the text of the link.
     /// </summary>
     /// <value>
-    /// The title.
+    /// The text of the link.
     /// </value>
     public string Title { get; set; }
 
     /// <summary>
-    /// Gets or sets the URL.
+    /// Gets or sets the URL of the link.
     /// </summary>
     /// <value>
-    /// The URL.
+    /// The URL of the link.
     /// </value>
     public string URL { get; set; }
 }

@@ -28,7 +28,7 @@ using System.Globalization;
 using System.Collections.Generic;
 
 /// <summary>
-/// Class CultureSwitcherModel.
+/// The model of the culture switcher (the language selection).
 /// </summary>
 public class CultureSwitcherModel
 {

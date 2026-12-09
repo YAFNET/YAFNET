@@ -25,19 +25,19 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Class MimeType.
+/// A file extension and its MIME type.
 /// </summary>
 public class MimeType
 {
     /// <summary>
-    /// Gets or sets the extension.
+    /// Gets or sets the file extension.
     /// </summary>
-    /// <value>The extension.</value>
+    /// <value>The file extension.</value>
     public string Extension { get; set; }
 
     /// <summary>
-    /// Gets or sets the type.
+    /// Gets or sets the MIME type (e.g. <c>image/png</c>).
     /// </summary>
-    /// <value>The type.</value>
+    /// <value>The MIME type.</value>
     public string Type { get; set; }
 }

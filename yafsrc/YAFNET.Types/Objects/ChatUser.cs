@@ -25,12 +25,12 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The Chat User
+/// A user who is connected to the chat.
 /// </summary>
 public class ChatUser
 {
     /// <summary>
-    /// Gets or sets the connection id.
+    /// Gets or sets the id of the SignalR connection.
     /// </summary>
     public string ConnectionId { get; set; }
 
@@ -45,7 +45,7 @@ public class ChatUser
     public string UserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the user avatar.
+    /// Gets or sets the URL of the user avatar.
     /// </summary>
     public string Avatar { get; set; }
 

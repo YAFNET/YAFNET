@@ -27,7 +27,7 @@ using System.Text.Json.Serialization;
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Browser Push Notification Object
+/// A browser push notification, sent as JSON to the service worker that shows it.
 /// </summary>
 public class PushNotification
 {
@@ -63,40 +63,41 @@ public class PushNotification
     public string Badge { get; set; }
 
     /// <summary>
-    /// Gets or sets the unread messages count.
+    /// Gets or sets the number of unread notifications (shown as the app badge).
     /// </summary>
     /// <value>
-    /// The unread messages count.
+    /// The number of unread notifications.
     /// </value>
     [JsonPropertyName("unreadCount")]
     public int UnreadCount { get; set; }
 
     /// <summary>
-    /// Must be unspecified or an empty array. actions is only supported for persistent notifications fired from a service worker
+    /// Gets or sets the data of the two action buttons of the notification (open the post, close).
     /// </summary>
     [JsonPropertyName("data")]
     public PushNotificationAction Actions { get; set; }
 }
 
 /// <summary>
-/// Must be unspecified or an empty array. actions is only supported for persistent notifications fired from a service worker
+/// The data of the action buttons of a push notification: the service worker shows a button that opens
+/// <see cref="Url"/> and a close button.
 /// </summary>
 public class PushNotificationAction
 {
     /// <summary>
-    /// A string containing the URL of an icon to display with the action.
+    /// The URL that the first action button opens (e.g. the post).
     /// </summary>
     [JsonPropertyName("url")]
     public string Url { get; set; }
 
     /// <summary>
-    /// A string identifying a user action to be displayed on the notification.
+    /// The text of the button that opens <see cref="Url"/>.
     /// </summary>
     [JsonPropertyName("action")]
     public string Action { get; set; }
 
     /// <summary>
-    /// A string containing action text to be shown to the user.
+    /// The text of the close button.
     /// </summary>
     [JsonPropertyName("close")]
     public string Close { get; set; }

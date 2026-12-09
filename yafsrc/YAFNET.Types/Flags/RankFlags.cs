@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The rank flags.
+/// The flags of a rank.
 /// </summary>
 [Serializable]
 public class RankFlags : FlagsBase
@@ -42,7 +42,7 @@ public class RankFlags : FlagsBase
     /// Initializes a new instance of the <see cref="RankFlags"/> class.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     public RankFlags(Flags flags)
         : this((int)flags)
@@ -53,7 +53,7 @@ public class RankFlags : FlagsBase
     /// Initializes a new instance of the <see cref="RankFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags, a boxed <see cref="int"/>.
     /// </param>
     public RankFlags(object bitValue)
         : this((int)bitValue)
@@ -64,7 +64,7 @@ public class RankFlags : FlagsBase
     /// Initializes a new instance of the <see cref="RankFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public RankFlags(int bitValue)
         : base(bitValue)
@@ -75,7 +75,7 @@ public class RankFlags : FlagsBase
     /// Initializes a new instance of the <see cref="RankFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public RankFlags(params bool[] bits)
         : base(bits)
@@ -83,22 +83,22 @@ public class RankFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     public enum Flags
     {
         /// <summary>
-        /// The none.
+        /// No flag is set.
         /// </summary>
         None = 0,
 
         /// <summary>
-        /// The is start.
+        /// The rank is the starting rank of new users.
         /// </summary>
         IsStart = 1,
 
         /// <summary>
-        /// The is ladder.
+        /// The rank is a ladder rank: users get it when they reach its minimum number of posts.
         /// </summary>
         IsLadder = 2
 
@@ -126,7 +126,8 @@ public class RankFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the rank is ladder rank.
+    /// Gets or sets a value indicating whether the rank is a ladder rank: users get it when they reach its minimum
+    /// number of posts.
     /// </summary>
     public bool IsLadder
     {
@@ -137,12 +138,13 @@ public class RankFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts a bit value to <see cref="RankFlags"/>.
     /// </summary>
     /// <param name="newBitValue">
-    /// The new bit value.
+    /// The bit value of the flags.
     /// </param>
     /// <returns>
+    /// The flags with the bit value <paramref name="newBitValue"/>.
     /// </returns>
     public static implicit operator RankFlags(int newBitValue)
     {
@@ -150,12 +152,13 @@ public class RankFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts <see cref="Flags"/> values to <see cref="RankFlags"/>.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     /// <returns>
+    /// The flags with the bits of <paramref name="flags"/> set.
     /// </returns>
     public static implicit operator RankFlags(Flags flags)
     {

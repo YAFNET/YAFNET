@@ -27,17 +27,17 @@ namespace YAF.Types.Objects;
 using System.Collections.Generic;
 
 /// <summary>
-/// The YAF Help Navigation Class
+/// A category of the help menu with its help pages.
 /// </summary>
 public class HelpNavigation
 {
     /// <summary>
-    ///   Gets or sets The Category of the Help Category
+    ///   Gets or sets the name of the help category.
     /// </summary>
     public string HelpCategory { get; set; }
 
     /// <summary>
-    ///   Gets or sets The Help pages
+    ///   Gets or sets the names of the help pages of the category.
     /// </summary>
     public List<string> HelpPages { get; set; }
 }

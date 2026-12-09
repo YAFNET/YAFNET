@@ -25,17 +25,17 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The paging.
+/// The paging of a list: the number of items, the current page and the page size.
 /// </summary>
 public class Paging : IPager
 {
     /// <summary>
-    /// Gets or sets the count.
+    /// Gets or sets the number of items of the whole list.
     /// </summary>
     public int Count { get; set; }
 
     /// <summary>
-    /// Gets or sets the current page index.
+    /// Gets or sets the index of the current page (0 based).
     /// </summary>
     public int CurrentPageIndex { get; set; }
 

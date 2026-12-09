@@ -25,17 +25,17 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The culture.
+/// A culture (language) that the forum supports, with its language file and how much of it is translated.
 /// </summary>
 public class Culture
 {
     /// <summary>
-    /// Gets or sets the culture tag.
+    /// Gets or sets the culture tag (e.g. <c>en-US</c>).
     /// </summary>
     public string CultureTag { get; set; }
 
     /// <summary>
-    /// Gets or sets the culture file.
+    /// Gets or sets the name of the language file.
     /// </summary>
     public string CultureFile { get; set; }
 
@@ -55,19 +55,19 @@ public class Culture
     public string CultureDisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the translated percentage.
+    /// Gets or sets the percentage of the texts that are translated.
     /// </summary>
     public int TranslatedPercentage { get; set; }
 
     /// <summary>
-    /// Gets or sets the translated count.
+    /// Gets or sets the number of the texts that are translated.
     /// </summary>
-    /// <value>The translated count.</value>
+    /// <value>The number of translated texts.</value>
     public int TranslatedCount { get; set; }
 
     /// <summary>
-    /// Gets or sets the tags count.
+    /// Gets or sets the number of the texts (resource tags).
     /// </summary>
-    /// <value>The tags count.</value>
+    /// <value>The number of texts.</value>
     public int TagsCount { get; set; }
 }

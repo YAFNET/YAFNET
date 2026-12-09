@@ -27,31 +27,31 @@ namespace YAF.Types.Objects;
 using System.Runtime.Serialization;
 
 /// <summary>
-/// The Select Options Class
+/// An option of a select box, returned by the api.
 /// </summary>
 [DataContract]
 public class SelectOptions
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the value of the option.
     /// </summary>
     /// <value>
-    /// The identifier.
+    /// The value of the option.
     /// </value>
     [DataMember]
     public string id { get; set; }
 
     /// <summary>
-    /// Gets or sets the text.
+    /// Gets or sets the text of the option.
     /// </summary>
     /// <value>
-    /// The text.
+    /// The text of the option.
     /// </value>
     [DataMember]
     public string text { get; set; }
 
     /// <summary>
-    /// Gets or sets the URL.
+    /// Gets or sets the URL of the option.
     /// </summary>
     /// <value>The URL.</value>
     [DataMember]

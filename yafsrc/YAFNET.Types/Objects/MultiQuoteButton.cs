@@ -25,17 +25,17 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The Multi Quote Button
+/// The request of the multi quote button of a post: adds the post to the multi quote or removes it.
 /// </summary>
 public class MultiQuoteButton
 {
     /// <summary>
-    /// Gets or sets the button id.
+    /// Gets or sets the HTML id of the button.
     /// </summary>
     public string ButtonId { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is multi quote button.
+    /// Gets or sets a value indicating whether the post is added to the multi quote; otherwise it is removed.
     /// </summary>
     public bool IsMultiQuoteButton { get; set; }
 

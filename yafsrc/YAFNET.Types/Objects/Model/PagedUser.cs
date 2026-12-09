@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// The paged user.
+/// A user as it is listed in a paged user list (e.g. the members page), with the total number of rows.
 /// </summary>
 public class PagedUser
 {
@@ -35,7 +35,7 @@ public class PagedUser
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the user name.
     /// </summary>
     public string Name { get; set; }
 
@@ -45,12 +45,12 @@ public class PagedUser
     public string DisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the flags of the user (see <see cref="YAF.Types.Flags.UserFlags"/>).
     /// </summary>
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the suspended.
+    /// Gets or sets the date until the user is suspended, or <see langword="null"/>.
     /// </summary>
     public DateTime? Suspended { get; set; }
 
@@ -60,12 +60,12 @@ public class PagedUser
     public string UserStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets the avatar.
+    /// Gets or sets the avatar (an url or the path of a gallery image).
     /// </summary>
     public string Avatar { get; set; }
 
     /// <summary>
-    /// Gets or sets the avatar image.
+    /// Gets or sets the uploaded avatar image.
     /// </summary>
     public byte[] AvatarImage { get; set; }
 
@@ -75,12 +75,12 @@ public class PagedUser
     public string Email { get; set; }
 
     /// <summary>
-    /// Gets or sets the joined.
+    /// Gets or sets the date the user joined the forum.
     /// </summary>
     public DateTime Joined { get; set; }
 
     /// <summary>
-    /// Gets or sets the last visit.
+    /// Gets or sets the date of the last visit.
     /// </summary>
     public DateTime LastVisit { get; set; }
 
@@ -90,17 +90,17 @@ public class PagedUser
     public int NumPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets the is guest.
+    /// Gets or sets a value indicating whether the user is a guest.
     /// </summary>
     public bool? IsGuest { get; set; }
 
     /// <summary>
-    /// Gets or sets the rank name.
+    /// Gets or sets the name of the rank of the user.
     /// </summary>
     public string RankName { get; set; }
 
     /// <summary>
-    /// Gets or sets the total rows.
+    /// Gets or sets the total number of users of the list (for the paging).
     /// </summary>
     public int TotalRows { get; set; }
 }

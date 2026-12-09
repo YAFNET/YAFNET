@@ -25,12 +25,12 @@
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
-/// The moderate forum.
+/// A forum on the moderate page, with the numbers of posts that need the attention of a moderator.
 /// </summary>
 public class ModerateForum
 {
     /// <summary>
-    /// Gets or sets the category.
+    /// Gets or sets the name of the category.
     /// </summary>
     public string Category { get; set; }
 
@@ -40,7 +40,7 @@ public class ModerateForum
     public int CategoryID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the forum.
     /// </summary>
     public string Name { get; set; }
 
@@ -50,17 +50,17 @@ public class ModerateForum
     public int ForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets the parent id.
+    /// Gets or sets the id of the parent forum, or <see langword="null"/> for a forum without parent.
     /// </summary>
     public int? ParentID { get; set; }
 
     /// <summary>
-    /// Gets or sets the reported count.
+    /// Gets or sets the number of reported posts.
     /// </summary>
     public int ReportedCount { get; set; }
 
     /// <summary>
-    /// Gets or sets the message count.
+    /// Gets or sets the number of unapproved posts.
     /// </summary>
     public int MessageCount { get; set; }
 }

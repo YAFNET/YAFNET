@@ -30,27 +30,27 @@ namespace YAF.Types.Objects;
 public class MailConfiguration
 {
     /// <summary>
-    /// Gets or sets the name of the user.
+    /// Gets or sets the user name of the login at the mail server.
     /// </summary>
     /// <value>
-    /// The name of the user.
+    /// The user name.
     /// </value>
     public string UserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the password.
+    /// Gets or sets the password of the login at the mail server.
     /// </summary>
     /// <value>The password.</value>
     public string Password { get; set; }
 
     /// <summary>
-    /// Gets or sets the host name .
+    /// Gets or sets the host name of the mail server.
     /// </summary>
     /// <value>The host.</value>
     public string Host { get; set; }
 
     /// <summary>
-    /// Gets or sets the port.
+    /// Gets or sets the port of the mail server.
     /// </summary>
     /// <value>The port.</value>
     public int Port { get; set; }

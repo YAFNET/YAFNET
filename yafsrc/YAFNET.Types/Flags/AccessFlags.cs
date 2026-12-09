@@ -25,7 +25,7 @@
 namespace YAF.Types.Flags;
 
 /// <summary>
-/// The access flags.
+/// The flags of an access mask: the rights in a forum (read, post, reply, ...) that the access mask grants.
 /// </summary>
 public class AccessFlags : FlagsBase
 {
@@ -41,7 +41,7 @@ public class AccessFlags : FlagsBase
     /// Initializes a new instance of the <see cref="AccessFlags"/> class.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     public AccessFlags(Flags flags)
         : this((int)flags)
@@ -52,7 +52,7 @@ public class AccessFlags : FlagsBase
     /// Initializes a new instance of the <see cref="AccessFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags, a boxed <see cref="int"/>.
     /// </param>
     public AccessFlags(object bitValue)
         : this((int)bitValue)
@@ -63,7 +63,7 @@ public class AccessFlags : FlagsBase
     /// Initializes a new instance of the <see cref="AccessFlags"/> class.
     /// </summary>
     /// <param name="bitValue">
-    /// The bit value.
+    /// The bit value of the flags.
     /// </param>
     public AccessFlags(int bitValue)
         : base(bitValue)
@@ -74,7 +74,7 @@ public class AccessFlags : FlagsBase
     /// Initializes a new instance of the <see cref="AccessFlags"/> class.
     /// </summary>
     /// <param name="bits">
-    /// The bits.
+    /// The values of the bits, starting with the lowest bit; only the first 31 values are used.
     /// </param>
     public AccessFlags(params bool[] bits)
         : base(bits)
@@ -82,58 +82,58 @@ public class AccessFlags : FlagsBase
     }
 
     /// <summary>
-    /// Use for bit comparisons
+    /// The single flags with their bit values, used for bit comparisons (e.g. in database queries).
     /// </summary>
     [Flags]
     public enum Flags
     {
         /// <summary>
-        /// The none.
+        /// No flag is set.
         /// </summary>
         None = 0,
 
         /// <summary>
-        /// The read access.
+        /// The forum and its topics can be read.
         /// </summary>
         ReadAccess = 1,
 
         /// <summary>
-        /// The post access.
+        /// New topics can be started.
         /// </summary>
         PostAccess = 2,
 
         /// <summary>
-        /// The reply access.
+        /// Replies can be posted.
         /// </summary>
         ReplyAccess = 4,
 
         /// <summary>
-        /// The priority access.
+        /// The priority of a topic can be set (sticky, announcement).
         /// </summary>
         PriorityAccess = 8,
 
         /// <summary>
-        /// The poll access.
+        /// Polls can be created.
         /// </summary>
         PollAccess = 16,
 
         /// <summary>
-        /// The vote access.
+        /// Votes in polls can be given.
         /// </summary>
         VoteAccess = 32,
 
         /// <summary>
-        /// The moderator access.
+        /// The forum can be moderated.
         /// </summary>
         ModeratorAccess = 64,
 
         /// <summary>
-        /// The edit access.
+        /// Own posts can be edited.
         /// </summary>
         EditAccess = 128,
 
         /// <summary>
-        /// The delete access.
+        /// Own posts can be deleted.
         /// </summary>
         DeleteAccess = 256
 
@@ -183,7 +183,8 @@ public class AccessFlags : FlagsBase
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the User has priority access.
+    /// Gets or sets a value indicating whether the user has priority access, i.e. can set the priority of a topic
+    /// (sticky, announcement).
     /// </summary>
     public bool PriorityAccess
     {
@@ -249,12 +250,13 @@ public class AccessFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts a bit value to <see cref="AccessFlags"/>.
     /// </summary>
     /// <param name="newBitValue">
-    /// The new bit value.
+    /// The bit value of the flags.
     /// </param>
     /// <returns>
+    /// The flags with the bit value <paramref name="newBitValue"/>.
     /// </returns>
     public static implicit operator AccessFlags(int newBitValue)
     {
@@ -263,12 +265,13 @@ public class AccessFlags : FlagsBase
     }
 
     /// <summary>
-    /// The op_ implicit.
+    /// Converts <see cref="Flags"/> values to <see cref="AccessFlags"/>.
     /// </summary>
     /// <param name="flags">
-    /// The flags.
+    /// The flags to set.
     /// </param>
     /// <returns>
+    /// The flags with the bits of <paramref name="flags"/> set.
     /// </returns>
     public static implicit operator AccessFlags(Flags flags)
     {

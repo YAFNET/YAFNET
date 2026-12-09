@@ -25,7 +25,7 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// Class GroupAccessMask.
+/// The access mask that a group has in a forum (the access list of the edit forum page).
 /// </summary>
 public class GroupAccessMask
 {
