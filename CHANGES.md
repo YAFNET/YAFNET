@@ -114,6 +114,7 @@ YetAnotherForum.NET Changelog
 * Registration: with "Disable registrations" on, the register page was denied, but a direct post to it (with the anti forgery token of another page) still created the account; the register page is an account page and skipped the check, which now runs before it for every request of the register page
 * Board index: "load more" could leave out forums and show others twice when forums (or categories) have the same sort order (e.g. all 0), each page was ordered by the sort orders only and the database could return the tied forums in another order for each page (seen on PostgreSQL); the IDs break the ties now
 * Admin > Edit User > Signature: the preview of an empty signature showed the error page (the empty field is bound as null, only the save checked it)
+* My Topics > Watched topics: every topic showed the watching user as its starter (the user was joined on the user of the watch, not on the starter of the topic)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
