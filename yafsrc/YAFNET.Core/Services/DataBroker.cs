@@ -30,6 +30,8 @@ using System;
 using System.Collections.Generic;
 using System.Data.Common;
 
+using Microsoft.Extensions.Logging;
+
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -124,7 +126,7 @@ public class DataBroker : IHaveServiceLocator
     /// The id of the parent forum (for its sub forums); <see langword="null"/> for the forums of the categories.
     /// </param>
     /// <returns>
-    /// The forums of the page.
+    /// The forums of the page; an empty list if they can't be loaded (the error is logged).
     /// </returns>
     public async Task<List<ForumRead>> BoardLayoutAsync(
         int boardId,
@@ -150,8 +152,11 @@ public class DataBroker : IHaveServiceLocator
                 pageIndex,
                 pageSize);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            // the page shows no forums, the reason is in the event log
+            this.Get<ILogger<DataBroker>>().Error(ex, "Loading the forums of the board failed");
+
             return [];
         }
     }

@@ -143,6 +143,7 @@ YetAnotherForum.NET Changelog
 * Notifications: a new topic in a watched forum or a reply in a watched topic did not update the notification count of the watching member at the next page view, the count was cached for up to 10 minutes (mentions, quotes and reactions cleared the cache); the count is up to date at the next page view
 * Quoting: with "Remove nested quotes" on, quoting a post that contains a quote in a quote left the end tag and the text of the outer quote in the editor (e.g. "old[/quote]"); the quotes are removed completely
 * Atom feeds: the self link (and the base address) of the feed of the topics of a forum and of the posts of a topic was the feed of the latest posts, a feed reader that follows the self link showed the latest posts of the board; the self link is the requested feed
+* Board index and forums: when the forums could not be loaded (e.g. a database error) the page only showed no forums and the error was lost; the error is written to the event log
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

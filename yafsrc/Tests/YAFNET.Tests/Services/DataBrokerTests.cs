@@ -439,6 +439,31 @@ public class DataBrokerTests
     }
 
     [Test]
+    [Description("BoardLayout logs the error when the forums can't be loaded (the page only showed no forums)")]
+    public async Task BoardLayout_Error_Is_Logged_Test()
+    {
+        var logger = Substitute.For<Microsoft.Extensions.Logging.ILogger<DataBroker>>();
+
+        using var failingBoard = new TestBoardContext(
+            b =>
+            {
+                b.RegisterType<DataBroker>().AsSelf();
+                b.RegisterInstance(logger).As<Microsoft.Extensions.Logging.ILogger<DataBroker>>();
+            },
+            useDatabase: true);
+
+        using (var connection = failingBoard.Database.Open())
+        {
+            connection.ExecuteSql($"DROP TABLE {connection.GetQuotedTableName<Forum>()}");
+        }
+
+        (await failingBoard.Resolve<DataBroker>().BoardLayoutAsync(TestDatabase.BoardId, 1, 0, 10, null, null))
+            .Should().BeEmpty();
+
+        logger.Received().BeginScope(Arg.Is<EventLog>(e => e.Exception != null));
+    }
+
+    [Test]
     [Description("The user lazy data is cached per user")]
     public async Task ActiveUserLazyData_Cached_Test()
     {
