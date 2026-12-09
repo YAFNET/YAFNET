@@ -543,8 +543,9 @@ public static class MessageRepositoryExtensions
 
         /// <summary>
         /// Approves the message: sets the approved flag, increases the post count of the author (not in forums that
-        /// don't count posts) and promotes the author, makes it the last post of its topic and forum, updates the search
-        /// index and raises the events for the forum statistics and the real-time update of the pages.
+        /// don't count posts) and promotes the author, makes it the last post of its topic and forum only if it is the
+        /// newest approved post, updates the search index and raises the events for the forum statistics and the
+        /// real-time update of the pages.
         /// </summary>
         /// <param name="messageId">
         /// The message identifier.
@@ -590,19 +591,12 @@ public static class MessageRepositoryExtensions
             var numPostsCount = (await repository.CountAsync(m => m.TopicID == message.TopicID && (m.Flags & 8) != 8))
                 .ToType<int>();
 
-            // -- update Topic table with info about last post in topic
             await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
-                () => new Topic
-                {
-                    LastPosted = message.Posted,
-                    LastMessageID = message.ID,
-                    LastUserID = message.UserID,
-                    LastUserName = message.UserName,
-                    LastUserDisplayName = message.UserDisplayName,
-                    LastMessageFlags = flags.BitValue,
-                    NumPosts = numPostsCount
-                },
+                () => new Topic { NumPosts = numPostsCount },
                 x => x.ID == message.TopicID);
+
+            // -- the last post of the topic: the approved post only if no newer post was approved before
+            await BoardContext.Current.GetRepository<Topic>().UpdateLastPostAsync(message.TopicID);
 
             // the search index has the flags of the post (not approved posts are only found by moderators)
             await repository.UpdateSearchIndexAsync(message, forumId, flags.BitValue);

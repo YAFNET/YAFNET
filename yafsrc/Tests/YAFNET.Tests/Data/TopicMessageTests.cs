@@ -131,6 +131,22 @@ public class TopicMessageTests
     }
 
     [Test]
+    [Description("Approving an older post keeps a newer approved post as the last post of the topic")]
+    public async Task Approve_Older_Post_Keeps_Last_Post_Test()
+    {
+        var now = DateTime.UtcNow;
+        var (topic, _) = await this.PostTopicAsync("Moderated", "first", posted: now.AddMinutes(-3));
+        var waiting = await this.ReplyAsync(topic, "waits for approval", posted: now.AddMinutes(-2), approved: false);
+        var newer = await this.ReplyAsync(topic, "newer", posted: now.AddMinutes(-1));
+
+        await this.Messages.ApproveAsync(waiting.ID, this.forumId);
+
+        var savedTopic = await this.Topics.GetByIdAsync(topic.ID);
+        savedTopic.LastMessageID.Should().Be(newer.ID);
+        savedTopic.NumPosts.Should().Be(3);
+    }
+
+    [Test]
     [Description("Replies get the next position and become the last post")]
     public async Task Reply_Test()
     {
@@ -661,7 +677,7 @@ public class TopicMessageTests
             new MessageFlags { IsHtml = true, IsBBCode = true, IsApproved = approved });
     }
 
-    private Task<Message> ReplyAsync(Topic topic, string text, int? replyTo = null, DateTime? posted = null)
+    private Task<Message> ReplyAsync(Topic topic, string text, int? replyTo = null, DateTime? posted = null, bool approved = true)
     {
         var user = this.Users.GetById(this.board.PageUser.ID);
 
@@ -674,7 +690,7 @@ public class TopicMessageTests
             "127.0.0.1",
             posted ?? DateTime.UtcNow,
             replyTo,
-            new MessageFlags { IsHtml = true, IsBBCode = true, IsApproved = true });
+            new MessageFlags { IsHtml = true, IsBBCode = true, IsApproved = approved });
     }
 
     private Task DeleteAsync(Topic topic, Message message, bool erase)

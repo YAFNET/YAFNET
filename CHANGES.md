@@ -134,6 +134,7 @@ YetAnotherForum.NET Changelog
 * BB code [hide]: the heading "Hidden Content" of the hidden content was always English; it is the new text BBCODEMODULE.HIDDENMOD_TITLE of the language (translated in all languages)
 * Topics: with several boards, a new topic (or an edited subject) was refused as a duplicate when a topic of another board had the same subject (duplicate topic check on); only the topics of the own board count now
 * Posts: the replies of an erased post (deleted for good) still pointed to the erased post, a later delete or move of the first post with its linked posts left them behind; the replies of an erased post become replies of the first post of the topic (like 1.9)
+* Moderation: approving an older post that waited for the approval made it the last post of the topic although newer posts were shown (wrong last post and date in the topic list, the topic moved down); the last post of the topic stays the newest approved post
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
