@@ -30,16 +30,16 @@
 			<dependency id="Lucene.Net.Highlighter" version="4.8.0-beta00018" exclude="Build,Analyzers" />
 			<dependency id="Lucene.Net.QueryParser" version="4.8.0-beta00018" exclude="Build,Analyzers" />
 			<dependency id="MailKit" version="4.18.2" exclude="Build,Analyzers" />
-			<dependency id="Microsoft.Bcl.AsyncInterfaces" version="11.0.0" exclude="Build,Analyzers" />
-			<dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="10.0.15" exclude="Build,Analyzers" />
-			<dependency id="Microsoft.AspNetCore.Identity.UI" version="10.0.15" exclude="Build,Analyzers" />
+			<dependency id="Microsoft.Bcl.AsyncInterfaces" version="11.0.1" exclude="Build,Analyzers" />
+			<dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="10.0.16" exclude="Build,Analyzers" />
+			<dependency id="Microsoft.AspNetCore.Identity.UI" version="10.0.16" exclude="Build,Analyzers" />
 			<dependency id="OEmbed.Core" version="2.1.0" exclude="Build,Analyzers" />
 			<dependency id="SimdLinq" version="1.3.2" exclude="Build,Analyzers" />
 			<dependency id="SkiaSharp" version="4.159.0" exclude="Build,Analyzers" />
 			<dependency id="SkiaSharp.NativeAssets.Linux.NoDependencies" version="4.159.0" exclude="Build,Analyzers" />
 			<dependency id="StackTraceBeautify" version="2.0.1" exclude="Build,Analyzers" />
-			<dependency id="System.Runtime.Caching" version="11.0.0" exclude="Build,Analyzers" />
-			<dependency id="System.ServiceModel.Syndication" version="11.0.0" exclude="Build,Analyzers" />
+			<dependency id="System.Runtime.Caching" version="11.0.1" exclude="Build,Analyzers" />
+			<dependency id="System.ServiceModel.Syndication" version="11.0.1" exclude="Build,Analyzers" />
 			<dependency id="UAParser.Core" version="4.0.7" exclude="Build,Analyzers" />
 		</group>
     </dependencies>
