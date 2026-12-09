@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Ak je povolené, tvorca ankety môže skryť výsledky do konca hlasovania alebo kým sa nehlasuje vo všetkých anketách skupiny."
+            "#text": "Ak je povolené, tvorca ankety môže skryť výsledky do konca hlasovania."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Jeśli włączone, autor ankiety może ukryć wyniki przed końcem głosowania lub dopóki nie zagłosowano we wszystkich ankietach grupy."
+            "#text": "Jeśli włączone, autor ankiety może ukryć wyniki do końca głosowania."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

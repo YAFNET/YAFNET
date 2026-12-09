@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Indien ingeschakeld, kan de maker van een poll de uitslag verbergen tot de stemming is afgelopen of tot in alle polls van een groep is gestemd."
+            "#text": "Indien ingeschakeld, kan de maker van een poll de uitslag verbergen tot de stemming is afgelopen."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

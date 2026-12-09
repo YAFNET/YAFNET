@@ -5079,7 +5079,7 @@
                 },
                 {
                     "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-                    "#text": "If enabled a poll creator can hide results before voting end or if not all polls in a group are voted."
+                    "#text": "If enabled a poll creator can hide the results until the voting ends."
                 },
                 {
                     "@tag": "ALLOW_MOD_VIEWIP",

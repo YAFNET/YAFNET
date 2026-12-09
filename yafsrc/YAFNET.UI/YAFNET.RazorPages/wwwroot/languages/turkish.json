@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Etkinleştirilirse, bir anket oluşturucu oylama bitmeden veya bir gruptaki tüm anketler oylanmadan önce sonuçları gizleyebilir."
+            "#text": "Etkinleştirilirse, bir anket oluşturucu oylama bitene kadar sonuçları gizleyebilir."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

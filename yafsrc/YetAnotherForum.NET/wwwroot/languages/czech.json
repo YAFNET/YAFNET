@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Je-li povoleno, může tvůrce ankety skrýt výsledky do konce hlasování nebo dokud se nehlasuje ve všech anketách skupiny."
+            "#text": "Je-li povoleno, může tvůrce ankety skrýt výsledky do konce hlasování."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

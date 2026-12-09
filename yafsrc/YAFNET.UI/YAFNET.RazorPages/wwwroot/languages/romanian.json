@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Dacă este activat, creatorul unui sondaj poate ascunde rezultatele înainte de încheierea votului sau dacă nu toate sondajele dintr-un grup sunt votate."
+            "#text": "Dacă este activat, creatorul unui sondaj poate ascunde rezultatele până la încheierea votului."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

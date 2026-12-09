@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Hvis aktiveret, kan den, der har oprettet en afstemning, skjule resultaterne, indtil afstemningen slutter, eller indtil der er stemt i alle afstemninger i en gruppe."
+            "#text": "Hvis aktiveret, kan den, der har oprettet en afstemning, skjule resultaterne, indtil afstemningen slutter."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

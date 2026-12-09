@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "如果启用，投票创建者可以在投票结束前，或在组中的投票尚未全部投完时隐藏结果。"
+            "#text": "如果启用，投票创建者可以在投票结束前隐藏结果。"
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

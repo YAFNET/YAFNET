@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Kui see on lubatud, saab küsitluse koostaja tulemused peita kuni hääletuse lõpuni või seni, kuni grupi kõigis küsitlustes pole hääletatud."
+            "#text": "Kui see on lubatud, saab küsitluse koostaja tulemused peita kuni hääletuse lõpuni."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

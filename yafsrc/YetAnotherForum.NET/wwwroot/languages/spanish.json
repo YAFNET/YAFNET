@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Si está activado, el creador de una encuesta puede ocultar los resultados hasta que termine la votación o mientras no se haya votado en todas las encuestas de un grupo."
+            "#text": "Si está activado, el creador de una encuesta puede ocultar los resultados hasta que termine la votación."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

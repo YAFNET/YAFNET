@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Wenn aktiviert, kann der Ersteller einer Umfrage die Ergebnisse ausblenden, bis die Abstimmung endet oder bis in allen Umfragen einer Gruppe abgestimmt wurde."
+            "#text": "Wenn aktiviert, kann der Ersteller einer Umfrage die Ergebnisse ausblenden, bis die Abstimmung endet."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

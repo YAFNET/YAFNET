@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Om aktiverat kan den som skapat en omröstning dölja resultaten tills omröstningen avslutas eller tills alla omröstningar i en grupp har röstats på."
+            "#text": "Om aktiverat kan den som skapat en omröstning dölja resultaten tills omröstningen avslutas."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Jei įjungta, apklausos kūrėjas gali paslėpti rezultatus iki balsavimo pabaigos arba kol nebalsuota visose grupės apklausose."
+            "#text": "Jei įjungta, apklausos kūrėjas gali paslėpti rezultatus iki balsavimo pabaigos."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

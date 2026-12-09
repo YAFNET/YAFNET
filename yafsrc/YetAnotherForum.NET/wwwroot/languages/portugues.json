@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Se ativado, o criador de uma sondagem pode ocultar os resultados até ao fim da votação ou enquanto não se votou em todas as sondagens de um grupo."
+            "#text": "Se ativado, o criador de uma sondagem pode ocultar os resultados até ao fim da votação."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

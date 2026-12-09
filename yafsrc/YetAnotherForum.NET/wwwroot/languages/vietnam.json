@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Nếu được bật, người tạo cuộc thăm dò có thể ẩn kết quả trước khi kết thúc bỏ phiếu hoặc nếu không phải tất cả các cuộc thăm dò trong một nhóm đều được bình chọn."
+            "#text": "Nếu được bật, người tạo cuộc thăm dò có thể ẩn kết quả cho đến khi kết thúc bỏ phiếu."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",

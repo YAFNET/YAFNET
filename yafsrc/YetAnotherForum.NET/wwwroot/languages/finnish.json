@@ -5087,7 +5087,7 @@
           },
           {
             "@tag": "ALLOW_HIDE_POLLRESULTS_HELP",
-            "#text": "Jos käytössä, kyselyn laatija voi piilottaa tulokset äänestyksen päättymiseen asti tai kunnes ryhmän kaikissa kyselyissä on äänestetty."
+            "#text": "Jos käytössä, kyselyn laatija voi piilottaa tulokset äänestyksen päättymiseen asti."
           },
           {
             "@tag": "ALLOW_MOD_VIEWIP",
