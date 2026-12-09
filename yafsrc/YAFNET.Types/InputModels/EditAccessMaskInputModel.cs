@@ -25,79 +25,67 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Edit Access Mask page.
 /// </summary>
 public class EditAccessMaskInputModel
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the id of the access mask (<c>0</c> for a new access mask).
     /// </summary>
-    /// <value>The identifier.</value>
     public int Id { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the access mask.
     /// </summary>
-    /// <value>The name.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort order.
+    /// Gets or sets the sort order of the access mask.
     /// </summary>
-    /// <value>The sort order.</value>
     public short SortOrder { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [read access].
+    /// Gets or sets a value indicating whether the access mask allows reading the forum.
     /// </summary>
-    /// <value><c>true</c> if [read access]; otherwise, <c>false</c>.</value>
     public bool ReadAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [post access].
+    /// Gets or sets a value indicating whether the access mask allows creating topics.
     /// </summary>
-    /// <value><c>true</c> if [post access]; otherwise, <c>false</c>.</value>
     public bool PostAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [reply access].
+    /// Gets or sets a value indicating whether the access mask allows replying to topics.
     /// </summary>
-    /// <value><c>true</c> if [reply access]; otherwise, <c>false</c>.</value>
     public bool ReplyAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [priority access].
+    /// Gets or sets a value indicating whether the access mask allows setting the priority of topics (sticky, announcement).
     /// </summary>
-    /// <value><c>true</c> if [priority access]; otherwise, <c>false</c>.</value>
     public bool PriorityAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [poll access].
+    /// Gets or sets a value indicating whether the access mask allows creating polls.
     /// </summary>
-    /// <value><c>true</c> if [poll access]; otherwise, <c>false</c>.</value>
     public bool PollAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [vote access].
+    /// Gets or sets a value indicating whether the access mask allows voting in polls.
     /// </summary>
-    /// <value><c>true</c> if [vote access]; otherwise, <c>false</c>.</value>
     public bool VoteAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [moderator access].
+    /// Gets or sets a value indicating whether the access mask allows moderating the forum.
     /// </summary>
-    /// <value><c>true</c> if [moderator access]; otherwise, <c>false</c>.</value>
     public bool ModeratorAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [edit access].
+    /// Gets or sets a value indicating whether the access mask allows editing own posts.
     /// </summary>
-    /// <value><c>true</c> if [edit access]; otherwise, <c>false</c>.</value>
     public bool EditAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [delete access].
+    /// Gets or sets a value indicating whether the access mask allows deleting own posts.
     /// </summary>
-    /// <value><c>true</c> if [delete access]; otherwise, <c>false</c>.</value>
     public bool DeleteAccess { get; set; }
 }

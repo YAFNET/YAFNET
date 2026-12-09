@@ -25,49 +25,42 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The filter of the Admin &gt; Users page.
 /// </summary>
 public class UsersInputModel
 {
     /// <summary>
-    /// Gets or sets the years old.
+    /// Gets or sets the years without a visit after which the accounts are locked by "lock inactive accounts".
     /// </summary>
-    /// <value>The years old.</value>
     public int YearsOld { get; set; } = 5;
 
     /// <summary>
-    /// Gets or sets a value indicating whether [suspended only].
+    /// Gets or sets a value indicating whether only suspended users are listed.
     /// </summary>
-    /// <value><c>true</c> if [suspended only]; otherwise, <c>false</c>.</value>
     public bool SuspendedOnly { get; set; }
 
     /// <summary>
-    /// Gets or sets the since.
+    /// Gets or sets the "registered since" filter: <c>0</c> since the last visit, <c>9999</c> all, a positive number the last days, a negative number the last hours.
     /// </summary>
-    /// <value>The since.</value>
     public string Since { get; set; }
 
     /// <summary>
-    /// Gets or sets the rank.
+    /// Gets or sets the id of the rank the users are filtered by (<c>0</c>: all ranks).
     /// </summary>
-    /// <value>The rank.</value>
     public int Rank { get; set; }
 
     /// <summary>
-    /// Gets or sets the group.
+    /// Gets or sets the id of the group the users are filtered by (<c>0</c>: all groups).
     /// </summary>
-    /// <value>The group.</value>
     public int Group { get; set; }
 
     /// <summary>
-    /// Gets or sets the email.
+    /// Gets or sets the text the email addresses are filtered by.
     /// </summary>
-    /// <value>The email.</value>
     public string Email { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the text the user names are filtered by.
     /// </summary>
-    /// <value>The name.</value>
     public string Name { get; set; }
 }

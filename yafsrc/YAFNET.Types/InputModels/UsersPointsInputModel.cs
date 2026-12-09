@@ -25,31 +25,27 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the points tab of Admin &gt; Edit User.
 /// </summary>
 public class UsersPointsInputModel
 {
     /// <summary>
-    /// Gets or sets the user identifier.
+    /// Gets or sets the id of the edited user.
     /// </summary>
-    /// <value>The user identifier.</value>
     public int UserId { get; set; }
 
     /// <summary>
-    /// Gets or sets the remove points.
+    /// Gets or sets the points that are removed from the user.
     /// </summary>
-    /// <value>The remove points.</value>
     public int RemovePoints { get; set; }
 
     /// <summary>
-    /// Gets or sets the add points.
+    /// Gets or sets the points that are added to the user.
     /// </summary>
-    /// <value>The add points.</value>
     public int AddPoints { get; set; }
 
     /// <summary>
-    /// Gets or sets the user points.
+    /// Gets or sets the new points of the user.
     /// </summary>
-    /// <value>The user points.</value>
     public int UserPoints { get; set; }
 }

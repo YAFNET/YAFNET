@@ -27,7 +27,7 @@ using System.ComponentModel.DataAnnotations;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Email Topic page, which sends a link to the topic by email.
 /// </summary>
 public class EmailTopicInputModel
 {

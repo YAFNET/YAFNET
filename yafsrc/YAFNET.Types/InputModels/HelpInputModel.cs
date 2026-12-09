@@ -25,13 +25,12 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Help page.
 /// </summary>
 public class HelpInputModel
 {
     /// <summary>
-    /// Gets or sets the search for.
+    /// Gets or sets the text that is searched for in the help topics.
     /// </summary>
-    /// <value>The search.</value>
     public string Search { get; set; }
 }

@@ -25,55 +25,47 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Edit Medal page.
 /// </summary>
 public class EditMedalInputModel
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the id of the medal (<c>0</c> for a new medal).
     /// </summary>
-    /// <value>The identifier.</value>
     public int Id { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the medal.
     /// </summary>
-    /// <value>The name.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the medal.
     /// </summary>
-    /// <value>The description.</value>
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the default message that says why a user got the medal.
     /// </summary>
-    /// <value>The message.</value>
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets the category.
+    /// Gets or sets the category of the medal.
     /// </summary>
-    /// <value>The category.</value>
     public string Category { get; set; }
 
     /// <summary>
-    /// Gets or sets the medal image.
+    /// Gets or sets the image of the medal.
     /// </summary>
-    /// <value>The medal image.</value>
     public string MedalImage { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show message].
+    /// Gets or sets a value indicating whether the message of the medal is shown.
     /// </summary>
-    /// <value><c>true</c> if [show message]; otherwise, <c>false</c>.</value>
     public bool ShowMessage { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow hiding].
+    /// Gets or sets a value indicating whether the medal can be hidden for single users or groups.
     /// </summary>
-    /// <value><c>true</c> if [allow hiding]; otherwise, <c>false</c>.</value>
     public bool AllowHiding { get; set; } = true;
 }

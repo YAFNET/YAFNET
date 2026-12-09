@@ -25,31 +25,27 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Board Announcement page.
 /// </summary>
 public class BoardAnnouncementInputModel
 {
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the text of the announcement (BB code).
     /// </summary>
-    /// <value>The message.</value>
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets the type of the board announcement.
+    /// Gets or sets the style of the announcement (a Bootstrap color name such as <c>info</c> or <c>warning</c>).
     /// </summary>
-    /// <value>The type of the board announcement.</value>
     public string BoardAnnouncementType { get; set; }
 
     /// <summary>
-    /// Gets or sets the board announcement until.
+    /// Gets or sets how long the announcement is shown, in the unit of <see cref="BoardAnnouncementUntilUnit"/>.
     /// </summary>
-    /// <value>The board announcement until.</value>
     public int BoardAnnouncementUntil { get; set; }
 
     /// <summary>
-    /// Gets or sets the board announcement until unit.
+    /// Gets or sets the unit of <see cref="BoardAnnouncementUntil"/>: <c>1</c> days, <c>2</c> hours, <c>3</c> months.
     /// </summary>
-    /// <value>The board announcement until unit.</value>
     public int BoardAnnouncementUntilUnit { get; set; }
 }

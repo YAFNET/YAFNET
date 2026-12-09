@@ -25,61 +25,52 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Edit Board page.
 /// </summary>
 public class EditBoardInputModel
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the id of the board (<c>0</c> for a new board).
     /// </summary>
-    /// <value>The identifier.</value>
     public int Id { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the board.
     /// </summary>
-    /// <value>The name.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the board (used in the meta description tag).
     /// </summary>
-    /// <value>The description.</value>
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the culture.
+    /// Gets or sets the culture of the board (e.g. <c>en-US</c>), which also sets its language file.
     /// </summary>
-    /// <value>The culture.</value>
     public string Culture { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [create admin user].
+    /// Gets or sets a value indicating whether a new user is created as the admin of a new board; otherwise the current user is its admin.
     /// </summary>
-    /// <value><c>true</c> if [create admin user]; otherwise, <c>false</c>.</value>
     public bool CreateAdminUser { get; set; }
 
     /// <summary>
-    /// Gets or sets the name of the user.
+    /// Gets or sets the user name of the new admin.
     /// </summary>
-    /// <value>The name of the user.</value>
     public string UserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the user email.
+    /// Gets or sets the email address of the new admin.
     /// </summary>
-    /// <value>The user email.</value>
     public string UserEmail { get; set; }
 
     /// <summary>
-    /// Gets or sets the user pass1.
+    /// Gets or sets the password of the new admin.
     /// </summary>
-    /// <value>The user pass1.</value>
     public string UserPass1 { get; set; }
 
     /// <summary>
-    /// Gets or sets the user pass2.
+    /// Gets or sets the password of the new admin again, to confirm it.
     /// </summary>
-    /// <value>The user pass2.</value>
     public string UserPass2 { get; set; }
 }

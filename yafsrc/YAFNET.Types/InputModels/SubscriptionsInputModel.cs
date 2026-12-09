@@ -29,37 +29,32 @@ using YAF.Types.Models;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Profile &gt; Subscriptions page.
 /// </summary>
 public class SubscriptionsInputModel
 {
     /// <summary>
-    /// Gets or sets the notification type.
+    /// Gets or sets the email notification setting of the user (a <see cref="YAF.Types.Constants.UserNotificationSetting"/> value as text).
     /// </summary>
-    /// <value>The type of the notification.</value>
     public string NotificationType { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether daily digest enabled.
+    /// Gets or sets a value indicating whether the user receives the daily digest email.
     /// </summary>
-    /// <value><c>true</c> if [daily digest enabled]; otherwise, <c>false</c>.</value>
     public bool DailyDigestEnabled { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether show subscribe list.
+    /// Gets or sets a value indicating whether the lists of the watched forums and topics are shown.
     /// </summary>
-    /// <value><c>true</c> if [show subscribe list]; otherwise, <c>false</c>.</value>
     public bool ShowSubscribeList { get; set; }
 
     /// <summary>
-    /// Gets or sets the forums.
+    /// Gets or sets the forums the user watches.
     /// </summary>
-    /// <value>The forums.</value>
     public List<WatchForum> Forums { get; set; }
 
     /// <summary>
-    /// Gets or sets the topics.
+    /// Gets or sets the topics the user watches.
     /// </summary>
-    /// <value>The topics.</value>
     public List<WatchTopic> Topics { get; set; }
 }

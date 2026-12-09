@@ -25,19 +25,17 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The filter of the Admin &gt; Spam Log page.
 /// </summary>
 public class SpamLogInputModel
 {
     /// <summary>
-    /// Gets or sets the since date.
+    /// Gets or sets the first day of the entries that are shown (a date field value).
     /// </summary>
-    /// <value>The since date.</value>
     public string SinceDate { get; set; }
 
     /// <summary>
-    /// Converts to date.
+    /// Gets or sets the last day of the entries that are shown (a date field value).
     /// </summary>
-    /// <value>To date.</value>
     public string ToDate { get; set; }
 }

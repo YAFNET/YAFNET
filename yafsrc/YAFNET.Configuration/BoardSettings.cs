@@ -25,7 +25,8 @@
 namespace YAF.Configuration;
 
 /// <summary>
-/// The YAF board settings.
+/// The settings of a board (Admin &gt; Board Settings) and of the whole installation (Admin &gt; Host Settings),
+/// stored in the registry table of the database.
 /// </summary>
 public class BoardSettings
 {
@@ -50,8 +51,8 @@ public class BoardSettings
     /// <param name="boardId">The board identifier.</param>
     /// <param name="boardName">Name of the board.</param>
     /// <param name="boardDescription">The description of the board.</param>
-    /// <param name="registry">The registry.</param>
-    /// <param name="registryBoard">The registry board.</param>
+    /// <param name="registry">The settings of the whole installation.</param>
+    /// <param name="registryBoard">The settings of the board, which override the settings of the installation.</param>
     public BoardSettings(
         int boardId,
         string boardName,
@@ -70,7 +71,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the denied user registrations count.
+    /// Gets or sets the number of registrations the spam check denied on this board (shown in the board statistics).
     /// </summary>
     public int DeniedRegistrations
     {
@@ -80,7 +81,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the banned users count.
+    /// Gets or sets the number of users banned as spammers on this board (shown in the board statistics).
     /// </summary>
     public int BannedUsers
     {
@@ -90,7 +91,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the reported spammers count.
+    /// Gets or sets the number of spammers reported to StopForumSpam.com from this board (shown in the board statistics).
     /// </summary>
     public int ReportedSpammers
     {
@@ -100,7 +101,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the max users.
+    /// Gets or sets the most users (different IP addresses) that were online at the same time on this board.
     /// </summary>
     public int MaxUsers
     {
@@ -110,7 +111,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the max users when.
+    /// Gets or sets when (UTC) the most users were online at the same time (see <see cref="MaxUsers"/>).
     /// </summary>
     public DateTime MaxUsersWhen
     {
@@ -120,7 +121,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// The application id.
+    /// Gets the application id of the old ASP.NET membership, which new user accounts get.
     /// </summary>
     public Guid ApplicationId => new(this.Registry.GetValue("ApplicationId", string.Empty));
 
@@ -137,7 +138,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the min required password length.
+    /// Gets or sets the minimum length of a password (default <c>6</c>).
     /// </summary>
     public int MinRequiredPasswordLength
     {
@@ -209,11 +210,8 @@ public class BoardSettings
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the title template.
+    /// Gets or sets the template of the title of the browser window; <c>{title}</c> is replaced with the title of the page and <c>{boardName}</c> with the name of the board.
     /// </summary>
-    /// <value>
-    /// The title template.
-    /// </value>
     public string TitleTemplate
     {
         get => this.RegistryBoard.GetValue("TitleTemplate", "{title} &#183; {boardName}");
@@ -222,11 +220,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the paging title template.
+    /// Gets or sets the part that is added to the page title on the second and later pages of a topic or forum; <c>{paging}</c> is replaced with the page number (e.g. "Page 2").
     /// </summary>
-    /// <value>
-    /// The paging title template.
-    /// </value>
     public string PagingTitleTemplate
     {
         get => this.RegistryBoard.GetValue("PagingTitleTemplate", " &#183; {paging}");
@@ -235,7 +230,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether to enable Display Name.
+    /// Gets or sets a value indicating whether users have a display name that is shown instead of the user name.
     /// </summary>
     public bool EnableDisplayName
     {
@@ -245,7 +240,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Theme.
+    /// Gets or sets the theme of the board (default <c>yaf</c>).
     /// </summary>
     public string Theme
     {
@@ -255,7 +250,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Language.
+    /// Gets or sets the language file of the board (default <c>english.json</c>), used for users who did not choose a language.
     /// </summary>
     public string Language
     {
@@ -265,7 +260,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Culture.
+    /// Gets or sets the default culture of the board (default <c>en-US</c>).
     /// </summary>
     public string Culture
     {
@@ -275,7 +270,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Default Notification Setting.
+    /// Gets or sets the notification setting a new user account gets.
     /// </summary>
     public UserNotificationSetting DefaultNotificationSetting
     {
@@ -285,7 +280,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Default Send Digest Email.
+    /// Gets or sets a value indicating whether a new user account gets the digest email turned on.
     /// </summary>
     public bool DefaultSendDigestEmail
     {
@@ -295,7 +290,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the forum default access mask.
+    /// Gets or sets the id of the access mask a new forum gets by default.
     /// </summary>
     public int ForumDefaultAccessMask
     {
@@ -305,7 +300,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Allow Digest Email.
+    /// Gets or sets a value indicating whether users can receive a digest email with the new and active topics.
     /// </summary>
     public bool AllowDigestEmail
     {
@@ -315,7 +310,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ShowTopicsDefault.
+    /// Gets or sets the default time filter of the topic list (the index of the "show topics from" list: <c>0</c> all, <c>1</c> last day, ... <c>8</c> last year).
     /// </summary>
     public int ShowTopicsDefault
     {
@@ -325,7 +320,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets default page size for new users
+    /// Gets or sets the page size of the lists that new users get.
     /// </summary>
     public int PageSizeDefault {
         get => this.RegistryBoard.GetValue("PageSizeDefault", 5);
@@ -334,11 +329,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [log error].
+    /// Gets or sets a value indicating whether application errors are written to the event log.
     /// </summary>
-    /// <value>
-    ///   <c>true</c> if [log error]; otherwise, <c>false</c>.
-    /// </value>
     public bool LogError
     {
         get => this.Registry.GetValue("LogError", true);
@@ -347,11 +339,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [log warning].
+    /// Gets or sets a value indicating whether application warnings are written to the event log.
     /// </summary>
-    /// <value>
-    ///   <c>true</c> if [log warning]; otherwise, <c>false</c>.
-    /// </value>
     public bool LogWarning
     {
         get => this.Registry.GetValue("LogWarning", true);
@@ -360,11 +349,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [log banned IP].
+    /// Gets or sets a value indicating whether banning an IP address and lifting the ban are written to the event log.
     /// </summary>
-    /// <value>
-    ///   <c>true</c> if [log banned IP]; otherwise, <c>false</c>.
-    /// </value>
     public bool LogBannedIP
     {
         get => this.Registry.GetValue("LogBannedIP", false);
@@ -373,11 +359,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [log information].
+    /// Gets or sets a value indicating whether information messages are written to the event log.
     /// </summary>
-    /// <value>
-    ///   <c>true</c> if [log information]; otherwise, <c>false</c>.
-    /// </value>
     public bool LogInformation
     {
         get => this.Registry.GetValue("LogInformation", true);
@@ -386,11 +369,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [log user deleted].
+    /// Gets or sets a value indicating whether the deletion of a user is written to the event log.
     /// </summary>
-    /// <value>
-    ///   <c>true</c> if [log user deleted]; otherwise, <c>false</c>.
-    /// </value>
     public bool LogUserDeleted
     {
         get => this.Registry.GetValue("LogUserDeleted", false);
@@ -399,11 +379,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [log user suspended unsuspended].
+    /// Gets or sets a value indicating whether suspending a user and lifting the suspension are written to the event log.
     /// </summary>
-    /// <value>
-    /// <c>true</c> if [log user suspended unsuspended]; otherwise, <c>false</c>.
-    /// </value>
     public bool LogUserSuspendedUnsuspended
     {
         get => this.Registry.GetValue("LogUserSuspendedUnsuspended", false);
@@ -412,7 +389,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets NotificationOnUserRegisterEmailList.
+    /// Gets or sets the email addresses (separated by <c>;</c>) that are notified when a new user registers.
     /// </summary>
     public string NotificationOnUserRegisterEmailList
     {
@@ -422,9 +399,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the hide copyright.
+    /// Gets or sets a value indicating whether the copyright notice and the link to YAF.NET are hidden in the footer.
     /// </summary>
-    /// <value>The hide copyright.</value>
     public bool HideCopyright
     {
         get => this.RegistryBoard.GetValue("HideCopyright", false);
@@ -433,7 +409,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Email Moderators On Moderated Post.
+    /// Gets or sets a value indicating whether the moderators of a forum get an email when a new post needs their approval.
     /// </summary>
     public bool EmailModeratorsOnModeratedPost
     {
@@ -443,7 +419,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Email Moderators On Reported Post.
+    /// Gets or sets a value indicating whether the moderators of a forum get an email when a post is reported.
     /// </summary>
     public bool EmailModeratorsOnReportedPost
     {
@@ -453,8 +429,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether send an
-    /// Email when a Single User is awarded with a Medal.
+    /// Gets or sets a value indicating whether a user gets an email when a medal is awarded to the user.
     /// </summary>
     public bool EmailUserOnMedalAward
     {
@@ -464,7 +439,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show cookie consent].
+    /// Gets or sets a value indicating whether the cookie consent message is shown.
     /// </summary>
     public bool ShowCookieConsent
     {
@@ -474,7 +449,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether to go to post Anchor.
+    /// Gets or sets a value indicating whether opening a topic scrolls to the first unread or new post.
     /// </summary>
     public bool ScrollToPost
     {
@@ -484,7 +459,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether show scroll back to top button.
+    /// Gets or sets a value indicating whether a "back to top" button is shown when the page is scrolled down.
     /// </summary>
     public bool ShowScrollBackToTopButton
     {
@@ -494,11 +469,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether
-    /// sending the user a welcome notification after register
-    /// 0 = No Mail
-    /// 1 = Send as Mail Message
-    /// 2 = Send as Private Message
+    /// Gets or sets how a new user is welcomed after the registration:
+    /// <c>0</c> no welcome message, <c>1</c> an email, <c>2</c> a private message.
     /// </summary>
     public int SendWelcomeNotificationAfterRegister
     {
@@ -508,14 +480,12 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether
-    /// which Spam Service Type should be used
+    /// Gets the spam check that is used for the posts (<see cref="SpamServiceType"/> as enum).
     /// </summary>
     public SpamService SpamService => this.SpamServiceType.ToEnum<SpamService>();
 
     /// <summary>
-    /// Gets or sets a value indicating whether
-    /// which Spam Service Type should be used
+    /// Gets or sets the spam check that is used for the posts (a <see cref="Types.Constants.SpamService"/> value; the old BlogSpam.NET value is read as the internal check).
     /// </summary>
     public int SpamServiceType
     {
@@ -530,13 +500,12 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether which Spam Service Type should be used
+    /// Gets the service that checks new users for bots (<see cref="BotSpamServiceType"/> as enum).
     /// </summary>
     public BotSpamService BotSpamService => this.BotSpamServiceType.ToEnum<BotSpamService>();
 
     /// <summary>
-    /// Gets or sets a value indicating whether
-    /// which Spam Service Type should be used
+    /// Gets or sets the service that checks new users for bots (a <see cref="Types.Constants.BotSpamService"/> value: none, StopForumSpam.com, BotScout.com or both).
     /// </summary>
     public int BotSpamServiceType
     {
@@ -546,12 +515,12 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether how to handle a SPAM Message
+    /// Gets what is done with a post that is detected as spam (<see cref="SpamMessageHandling"/> as enum).
     /// </summary>
     public SpamPostHandling SpamPostHandling => this.SpamMessageHandling.ToEnum<SpamPostHandling>();
 
     /// <summary>
-    /// Gets or sets a value indicating whether how to handle with a SPAM Message
+    /// Gets or sets what is done with a post that is detected as spam (a <see cref="Types.Constants.SpamPostHandling"/> value: nothing, flag it as unapproved or reject it).
     /// </summary>
     public int SpamMessageHandling
     {
@@ -561,10 +530,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// How to handle Bots during Registration
-    /// 0 = Disabled
-    /// 1 = Log and Send Message to Admins
-    /// 2 = Block user from Registration
+    /// Gets or sets what happens when the spam check finds a possible bot during the registration or a profile change:
+    /// <c>0</c> nothing, <c>1</c> log it and send an email to the admins (a new account must be approved), <c>2</c> block the user.
     /// </summary>
     public int BotHandlingOnRegister
     {
@@ -574,12 +541,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the amount of posts a user has to have to be ignored
-    /// by the spam check
+    /// Gets or sets the number of posts from which on the posts of a user are no longer checked for spam (default <c>20</c>).
     /// </summary>
-    /// <value>
-    /// The ignore spam word check post count.
-    /// </value>
     public int IgnoreSpamWordCheckPostCount
     {
         get => this.Registry.GetValue("IgnoreSpamWordCheckPostCount", 20);
@@ -588,11 +551,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [ban bot IP on detection].
+    /// Gets or sets a value indicating whether a bot detected during the registration is banned (its IP address, user name and email address).
     /// </summary>
-    /// <value>
-    /// <c>true</c> if [ban bot IP on detection]; otherwise, <c>false</c>.
-    /// </value>
     public bool BanBotIpOnDetection
     {
         get => this.Registry.GetValue("BanBotIpOnDetection", false);
@@ -640,7 +600,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Show Share Topic To.
+    /// Gets or sets who sees the share menu of a topic (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int ShowShareTopicTo
     {
@@ -660,7 +620,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    ///  Gets or sets a value indicating whether Show Team Page To or not.
+    /// Gets or sets who sees the link to the team page and can open it (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int ShowTeamTo
     {
@@ -670,7 +630,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    ///  Gets or sets a value indicating whether Show Help Page To or not.
+    /// Gets or sets who sees the link to the help pages (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int ShowHelpTo
     {
@@ -680,7 +640,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ServerTimeCorrection.
+    /// Gets or sets the correction of the UTC time of the server, in minutes (-720 to 720).
     /// </summary>
     public int ServerTimeCorrection
     {
@@ -690,7 +650,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets PostLatestFeedAccess.
+    /// Gets or sets who can open the feed of the latest posts (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int PostLatestFeedAccess
     {
@@ -700,7 +660,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets PostsFeedAccess.
+    /// Gets or sets who can open the feed of the posts of a topic (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int PostsFeedAccess
     {
@@ -710,7 +670,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets DigestSendEveryXHours.
+    /// Gets or sets the hours between two digest emails (default <c>24</c>).
     /// </summary>
     public int DigestSendEveryXHours
     {
@@ -721,7 +681,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the update search index every x hours.
+    /// Gets or sets the hours between two updates of the search index (default <c>24</c>).
     /// </summary>
     public int UpdateSearchIndexEveryXHours
     {
@@ -731,7 +691,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets TopicsFeedAccess.
+    /// Gets or sets who can open the feed of the topics (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int TopicsFeedAccess
     {
@@ -741,7 +701,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets AvatarWidth.
+    /// Gets or sets the maximum width of an avatar, in pixels.
     /// </summary>
     public int AvatarWidth
     {
@@ -751,7 +711,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets AvatarHeight.
+    /// Gets or sets the maximum height of an avatar, in pixels.
     /// </summary>
     public int AvatarHeight
     {
@@ -772,7 +732,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets AllowCreateTopicsSameName.
+    /// Gets or sets who can create a topic with the subject of an existing topic (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int AllowCreateTopicsSameName
     {
@@ -782,7 +742,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets AvatarSize.
+    /// Gets or sets the maximum file size of an uploaded avatar, in bytes.
     /// </summary>
     public int AvatarSize
     {
@@ -792,7 +752,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets MaxFileSize.
+    /// Gets or sets the maximum size of an uploaded file, in bytes (<c>0</c>: no limit).
     /// </summary>
     public int MaxFileSize
     {
@@ -802,7 +762,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Message History Days To Trace.
+    /// Gets or sets the number of days the change history of a post is kept.
     /// </summary>
     public int MessageHistoryDaysToLog
     {
@@ -812,7 +772,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets LockPosts.
+    /// Gets or sets the number of days after which posts are locked and can no longer be edited or deleted (<c>0</c>: never).
     /// </summary>
     public int LockPosts
     {
@@ -822,7 +782,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the amount of Sub Forums In Forums List.
+    /// Gets or sets the number of sub forums that are listed below a forum in the forum list.
     /// </summary>
     public int SubForumsInForumList
     {
@@ -832,7 +792,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets PostsPerPage.
+    /// Gets or sets the number of posts on a page of a topic.
     /// </summary>
     public int PostsPerPage
     {
@@ -842,7 +802,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets PostFloodDelay.
+    /// Gets or sets the seconds a user must wait before the next post (does not apply to admins and moderators).
     /// </summary>
     public int PostFloodDelay
     {
@@ -852,7 +812,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets AllowedPollChoiceNumber.
+    /// Gets or sets the maximum number of choices of a poll question.
     /// </summary>
     public int AllowedPollChoiceNumber
     {
@@ -862,7 +822,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets EditTimeOut.
+    /// Gets or sets the seconds after a post during which it can be changed without showing that it was edited.
     /// </summary>
     public int EditTimeOut
     {
@@ -872,7 +832,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether someone can report posts as violating forum rules.
+    /// Gets or sets who can report posts (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int ReportPostPermissions
     {
@@ -882,7 +842,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ProfileViewPermissions.
+    /// Gets or sets who can view the profiles of other users (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int ProfileViewPermissions
     {
@@ -892,7 +852,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ReturnSearchMax.
+    /// Gets or sets the maximum number of search results (<c>0</c>: no limit).
     /// </summary>
     public int ReturnSearchMax
     {
@@ -902,7 +862,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ActiveUsersViewPermissions.
+    /// Gets or sets who can view the list of the active users (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int ActiveUsersViewPermissions
     {
@@ -912,7 +872,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets MembersListViewPermissions.
+    /// Gets or sets who can view the members list (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int MembersListViewPermissions
     {
@@ -922,7 +882,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ActiveDiscussionsCount.
+    /// Gets or sets the number of topics in the active discussions list of the forum index.
     /// </summary>
     public int ActiveDiscussionsCount
     {
@@ -932,7 +892,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ActiveDiscussionsCacheTimeout.
+    /// Gets or sets how long the active discussions are cached, in minutes.
     /// </summary>
     public int ActiveDiscussionsCacheTimeout
     {
@@ -942,7 +902,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets SearchStringMinLength.
+    /// Gets or sets the minimum length of a search text.
     /// </summary>
     public int SearchStringMinLength
     {
@@ -952,7 +912,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets SearchPermissions.
+    /// Gets or sets who can use the search (a <see cref="Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int SearchPermissions
     {
@@ -962,7 +922,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ForumStatisticsCacheTimeout.
+    /// Gets or sets how long the forum statistics are cached, in minutes.
     /// </summary>
     public int ForumStatisticsCacheTimeout
     {
@@ -972,7 +932,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets BoardUserStatsCacheTimeout.
+    /// Gets or sets how long the user statistics of the board are cached, in minutes.
     /// </summary>
     public int BoardUserStatsCacheTimeout
     {
@@ -982,7 +942,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets DisableNoFollowLinksAfterDay.
+    /// Gets or sets the age of a post in days after which its links no longer get the <c>nofollow</c> attribute (<c>0</c>: always <c>nofollow</c>, see <see cref="UseNoFollowLinks"/>).
     /// </summary>
     public int DisableNoFollowLinksAfterDay
     {
@@ -992,7 +952,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets BoardModeratorsCacheTimeout.
+    /// Gets or sets how long the moderators of the board are cached, in minutes.
     /// </summary>
     public int BoardModeratorsCacheTimeout
     {
@@ -1002,7 +962,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Max. Post Size.
+    /// Gets or sets the maximum size of a post, in bytes (<c>0</c>: no limit).
     /// </summary>
     public int MaxPostSize
     {
@@ -1012,7 +972,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets MaxReportPostChars.
+    /// Gets or sets the maximum length of the text of a post report.
     /// </summary>
     public int MaxReportPostChars
     {
@@ -1022,7 +982,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Picture Attachment Display Threshold.
+    /// Gets or sets the maximum file size of an image attachment that is shown as image, in bytes; larger images are shown as links.
     /// </summary>
     public int PictureAttachmentDisplayTreshold
     {
@@ -1032,7 +992,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ImageAttachmentResizeWidth.
+    /// Gets or sets the maximum width of a resized image attachment, in pixels.
     /// </summary>
     public int ImageAttachmentResizeWidth
     {
@@ -1042,7 +1002,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ImageAttachmentResizeHeight.
+    /// Gets or sets the maximum height of a resized image attachment, in pixels.
     /// </summary>
     public int ImageAttachmentResizeHeight
     {
@@ -1052,7 +1012,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the image thumbnail max width.
+    /// Gets or sets the maximum width of the thumbnail of an attachment or album image, in pixels.
     /// </summary>
     public int ImageThumbnailMaxWidth
     {
@@ -1062,7 +1022,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the image thumbnail max height.
+    /// Gets or sets the maximum height of the thumbnail of an attachment or album image, in pixels.
     /// </summary>
     public int ImageThumbnailMaxHeight
     {
@@ -1072,7 +1032,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ActiveListTime.
+    /// Gets or sets how long a user stays in the active users list after the last request, in minutes.
     /// </summary>
     public int ActiveListTime
     {
@@ -1082,7 +1042,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets User Lazy Data Cache Timeout.
+    /// Gets or sets how long the data of the current user is cached, in minutes.
     /// </summary>
     public int ActiveUserLazyDataCacheTimeout
     {
@@ -1092,7 +1052,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets OnlineStatusCacheTimeout.
+    /// Gets or sets how long the online status of the users is cached, in milliseconds.
     /// </summary>
     public int OnlineStatusCacheTimeout
     {
@@ -1102,7 +1062,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets User/Display Name Max Length.
+    /// Gets or sets the maximum length of a user name or display name.
     /// </summary>
     public int UserNameMaxLength
     {
@@ -1112,7 +1072,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets User/Display Name Min Length.
+    /// Gets or sets the minimum length of a user name or display name.
     /// </summary>
     public int DisplayNameMinLength
     {
@@ -1122,7 +1082,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Event Log Max Messages.
+    /// Gets or sets the maximum number of event log entries; older entries are deleted.
     /// </summary>
     public int EventLogMaxMessages
     {
@@ -1132,7 +1092,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Event Log Max Days.
+    /// Gets or sets the number of days the event log entries are kept.
     /// </summary>
     public int EventLogMaxDays
     {
@@ -1142,7 +1102,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Message Notification Duration
+    /// Gets or sets how long a notification message is shown, in seconds.
     /// </summary>
     public int MessageNotifcationDuration
     {
@@ -1152,7 +1112,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow forums with same name].
+    /// Gets or sets a value indicating whether forums can have the name of another forum.
     /// </summary>
     public bool AllowForumsWithSameName
     {
@@ -1162,7 +1122,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Use Read Tracking By Database is enabled.
+    /// Gets or sets a value indicating whether the last visit of a user in each forum and topic is stored in the database to find the unread posts.
     /// </summary>
     public bool UseReadTrackingByDatabase
     {
@@ -1172,7 +1132,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Enable IP Info Service.
+    /// Gets or sets a value indicating whether the location of a registering user is looked up with the IP info web service (see <see cref="IPLocatorUrlPath"/>).
     /// </summary>
     public bool EnableIPInfoService
     {
@@ -1182,7 +1142,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowMoved.
+    /// Gets or sets a value indicating whether a moved topic leaves a link to its new place in the old forum.
     /// </summary>
     public bool ShowMoved
     {
@@ -1192,7 +1152,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Show Guests In Detailed Active List.
+    /// Gets or sets a value indicating whether guests are shown in the detailed list of the active users.
     /// </summary>
     public bool ShowGuestsInDetailedActiveList
     {
@@ -1213,7 +1173,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Show Crawlers In Active List.
+    /// Gets or sets a value indicating whether crawlers are shown in the active users lists.
     /// </summary>
     public bool ShowCrawlersInActiveList
     {
@@ -1223,7 +1183,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether BlankLinks.
+    /// Gets or sets a value indicating whether links in posts open in a new window.
     /// </summary>
     public bool BlankLinks
     {
@@ -1233,7 +1193,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowUserTheme.
+    /// Gets or sets a value indicating whether users can choose their own theme.
     /// </summary>
     public bool AllowUserTheme
     {
@@ -1243,7 +1203,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowUserHideHimself.
+    /// Gets or sets a value indicating whether users can hide themselves from the active users list.
     /// </summary>
     public bool AllowUserHideHimself
     {
@@ -1253,7 +1213,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowUserLanguage.
+    /// Gets or sets a value indicating whether users can choose their own language.
     /// </summary>
     public bool AllowUserLanguage
     {
@@ -1263,7 +1223,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowModeratorsViewIPs.
+    /// Gets or sets a value indicating whether moderators can see the IP addresses of users.
     /// </summary>
     public bool AllowModeratorsViewIPs
     {
@@ -1273,8 +1233,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowPollChangesAfterFirstVote.
-    /// A poll creator can't change choices after the first vote.
+    /// Gets or sets a value indicating whether the creator of a poll can change the question and the choices after the first vote.
     /// </summary>
     public bool AllowPollChangesAfterFirstVote
     {
@@ -1284,7 +1243,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowUsersHidePollResults.
+    /// Gets or sets a value indicating whether the creator of a poll can hide its results (admins and moderators always can).
     /// </summary>
     public bool AllowUsersHidePollResults
     {
@@ -1294,7 +1253,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether if Use Farsi Calendar
+    /// Gets or sets a value indicating whether all dates are shown in the Persian (Shamsi) calendar.
     /// </summary>
     public bool UseFarsiCalender
     {
@@ -1304,7 +1263,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether if relative times are used on the forum.
+    /// Gets or sets a value indicating whether times are shown as relative times (e.g. "5 minutes ago").
     /// </summary>
     public bool ShowRelativeTime
     {
@@ -1314,7 +1273,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowMultipleChoices.
+    /// Gets or sets a value indicating whether users can create poll questions that allow voting for more than one choice.
     /// </summary>
     public bool AllowMultipleChoices
     {
@@ -1324,7 +1283,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowUsersImagedPoll.
+    /// Gets or sets a value indicating whether users can add images to the poll choices.
     /// </summary>
     public bool AllowUsersImagedPoll
     {
@@ -1334,7 +1293,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AvatarUpload.
+    /// Gets or sets a value indicating whether users can upload an avatar.
     /// </summary>
     public bool AvatarUpload
     {
@@ -1344,7 +1303,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Avatar Gallery.
+    /// Gets or sets a value indicating whether users can choose an avatar from the avatar gallery.
     /// </summary>
     public bool AvatarGallery
     {
@@ -1354,7 +1313,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowEmailChange.
+    /// Gets or sets a value indicating whether users can change their email address.
     /// </summary>
     public bool AllowEmailChange
     {
@@ -1364,7 +1323,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether UseFileTable.
+    /// Gets or sets a value indicating whether uploaded files are stored in the database instead of the file system.
     /// </summary>
     public bool UseFileTable
     {
@@ -1374,7 +1333,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowAtomLink.
+    /// Gets or sets a value indicating whether the links to the Atom feeds are shown.
     /// </summary>
     public bool ShowAtomLink
     {
@@ -1384,7 +1343,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowPageGenerationTime.
+    /// Gets or sets a value indicating whether the time it took to create the page is shown at the bottom of the page.
     /// </summary>
     public bool ShowPageGenerationTime
     {
@@ -1394,7 +1353,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowYAFVersion.
+    /// Gets or sets a value indicating whether the version of YAF.NET is shown at the bottom of the page.
     /// </summary>
     public bool ShowYAFVersion
     {
@@ -1404,7 +1363,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowForumJump.
+    /// Gets or sets a value indicating whether the forum jump box is shown.
     /// </summary>
     public bool ShowForumJump
     {
@@ -1414,7 +1373,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowPrivateMessages.
+    /// Gets or sets a value indicating whether users can send private messages to each other.
     /// </summary>
     public bool AllowPrivateMessages
     {
@@ -1424,7 +1383,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowEmailSending.
+    /// Gets or sets a value indicating whether users can send emails to each other.
     /// </summary>
     public bool AllowEmailSending
     {
@@ -1434,7 +1393,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether AllowSignatures.
+    /// Gets or sets a value indicating whether users can have a signature (the length and BB codes are set for each group and rank).
     /// </summary>
     public bool AllowSignatures
     {
@@ -1444,7 +1403,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Enable Quick Search.
+    /// Gets or sets a value indicating whether the quick search field is shown in the header.
     /// </summary>
     public bool ShowQuickSearch
     {
@@ -1454,7 +1413,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether RemoveNestedQuotes.
+    /// Gets or sets a value indicating whether nested <c>[quote]</c> tags are removed from the quoted text of a reply.
     /// </summary>
     public bool RemoveNestedQuotes
     {
@@ -1464,7 +1423,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether DisableRegistrations.
+    /// Gets or sets a value indicating whether new users can not register.
     /// </summary>
     public bool DisableRegistrations
     {
@@ -1474,7 +1433,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowGroupsProfile.
+    /// Gets or sets a value indicating whether the groups of a user are shown in the profile.
     /// </summary>
     public bool ShowGroupsProfile
     {
@@ -1484,7 +1443,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowAdsToSignedInUsers.
+    /// Gets or sets a value indicating whether signed in users see the ad (see <see cref="AdPost"/>).
     /// </summary>
     public bool ShowAdsToSignedInUsers
     {
@@ -1494,7 +1453,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowQuickAnswer.
+    /// Gets or sets a value indicating whether the quick reply box is shown below the posts of a topic.
     /// </summary>
     public bool ShowQuickAnswer
     {
@@ -1504,7 +1463,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowDeletedMessages.
+    /// Gets or sets a value indicating whether a deleted post leaves a note in the topic.
     /// </summary>
     public bool ShowDeletedMessages
     {
@@ -1514,7 +1473,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowDeletedMessagesToAll.
+    /// Gets or sets a value indicating whether the note of a deleted post is shown to all users; otherwise only to admins, moderators and the author (see <see cref="ShowDeletedMessages"/>).
     /// </summary>
     public bool ShowDeletedMessagesToAll
     {
@@ -1524,7 +1483,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether UseNoFollowLinks.
+    /// Gets or sets a value indicating whether links in posts get the <c>nofollow</c> attribute.
     /// </summary>
     public bool UseNoFollowLinks
     {
@@ -1534,7 +1493,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether EnableImageAttachmentResize.
+    /// Gets or sets a value indicating whether large image attachments are shown as resized thumbnails.
     /// </summary>
     public bool EnableImageAttachmentResize
     {
@@ -1544,7 +1503,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether display No-Count Forums In ActiveDiscussions.
+    /// Gets or sets a value indicating whether posts of forums that do not count posts are shown in the active discussions.
     /// </summary>
     public bool NoCountForumsInActiveDiscussions
     {
@@ -1554,7 +1513,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether UseStyledNicks.
+    /// Gets or sets a value indicating whether user names are shown with the style (color, font size, ...) of their group or rank.
     /// </summary>
     public bool UseStyledNicks
     {
@@ -1564,7 +1523,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Use Styled Topic Titles.
+    /// Gets or sets a value indicating whether admins and moderators can style topic titles (color, font size, ...).
     /// </summary>
     public bool UseStyledTopicTitles
     {
@@ -1574,11 +1533,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show similar topics on post topic].
+    /// Gets or sets a value indicating whether topics with a similar subject are listed while a user types the subject of a new topic.
     /// </summary>
-    /// <value>
-    ///   <c>true</c> if [show similar topics on post topic]; otherwise, <c>false</c>.
-    /// </value>
     public bool ShowSimilarTopicsOnPostTopic {
         get => this.Registry.GetValue("ShowSimilarTopicsOnPostTopic", true);
 
@@ -1586,7 +1542,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowUserOnlineStatus.
+    /// Gets or sets a value indicating whether the online status of users is shown (hidden users are always shown as offline).
     /// </summary>
     public bool ShowUserOnlineStatus
     {
@@ -1596,7 +1552,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowThanksDate.
+    /// Gets or sets a value indicating whether the date a post was thanked is shown.
     /// </summary>
     public bool ShowThanksDate
     {
@@ -1606,7 +1562,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether EnableBuddyList.
+    /// Gets or sets a value indicating whether users can add each other as friends.
     /// </summary>
     public bool EnableBuddyList
     {
@@ -1616,7 +1572,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether EnableAlbum.
+    /// Gets or sets a value indicating whether users can have albums (the number of albums and images is set for each group and rank).
     /// </summary>
     public bool EnableAlbum
     {
@@ -1626,8 +1582,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether to use Custom Context Menu
-    /// or the Default browser Context Menu
+    /// Gets or sets a value indicating whether posts have an own context menu instead of the context menu of the browser.
     /// </summary>
     public bool UseCustomContextMenu
     {
@@ -1637,7 +1592,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets AlbumImagesSizeMax.
+    /// Gets or sets the maximum file size of an album image, in bytes (<c>0</c>: no limit).
     /// </summary>
     public int AlbumImagesSizeMax
     {
@@ -1647,7 +1602,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets AlbumsPerPage.
+    /// Gets or sets the number of albums on a page.
     /// </summary>
     public int AlbumsPerPage
     {
@@ -1657,7 +1612,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets AlbumImagesPerPage.
+    /// Gets or sets the number of album images on a page.
     /// </summary>
     public int AlbumImagesPerPage
     {
@@ -1667,8 +1622,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the Number of Views a Topic must have to became
-    /// Hot.
+    /// Gets or sets the number of views from which on a topic is hot (popular).
     /// </summary>
     public int PopularTopicViews
     {
@@ -1678,8 +1632,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the Number of Replies a Topic must have to became
-    /// Hot.
+    /// Gets or sets the number of replies from which on a topic is hot (popular).
     /// </summary>
     public int PopularTopicReplys
     {
@@ -1689,8 +1642,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the Number of Days a topic must have a Reply in t
-    /// remain Hot (Popular)
+    /// Gets or sets the number of days after its last post during which a topic can stay hot (popular).
     /// </summary>
     public int PopularTopicDays
     {
@@ -1700,7 +1652,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the Number of Topics to show on the Forum Feed
+    /// Gets or sets the maximum number of topics in a feed.
     /// </summary>
     public int TopicsFeedItemsCount
     {
@@ -1710,7 +1662,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow display name modification].
+    /// Gets or sets a value indicating whether users can change their display name (needs <see cref="EnableDisplayName"/>).
     /// </summary>
     public bool AllowDisplayNameModification
     {
@@ -1720,11 +1672,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show connect message in topic].
+    /// Gets or sets a value indicating whether guests see a message with the login and register links after the first post of a topic and in the header.
     /// </summary>
-    /// <value>
-    /// <c>true</c> if [show connect message in topic]; otherwise, <c>false</c>.
-    /// </value>
     public bool ShowConnectMessageInTopic
     {
         get => this.Registry.GetValue("ShowConnectMessageInTopic", true);
@@ -1733,7 +1682,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether to use user info hover Cards.
+    /// Gets or sets a value indicating whether a card with information about a user is shown when the mouse is over the user name.
     /// </summary>
     public bool EnableUserInfoHoverCards
     {
@@ -1743,11 +1692,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the hover card open delay.
+    /// Gets or sets the delay before the user info card opens, in milliseconds.
     /// </summary>
-    /// <value>
-    /// The hover card open delay.
-    /// </value>
     public int HoverCardOpenDelay
     {
         get => this.Registry.GetValue("HoverCardOpenDelay", 2000);
@@ -1756,7 +1702,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets IPInfo page Url.
+    /// Gets or sets the URL of the web page that shows information about an IP address; <c>{0}</c> is replaced with the IP address.
     /// </summary>
     public string IPInfoPageURL
     {
@@ -1766,7 +1712,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets IP Locator Path.
+    /// Gets or sets the URL of the web service that returns the location of an IP address; <c>{0}</c> is replaced with the IP address.
     /// </summary>
     public string IPLocatorUrlPath
     {
@@ -1776,9 +1722,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the abuse ip database API key.
+    /// Gets or sets the API key of AbuseIPDB, used to get the blacklist of IP addresses.
     /// </summary>
-    /// <value>The abuse ip database API key.</value>
     public string AbuseIpDbApiKey {
         get => this.Registry.GetValue("AbuseIpDbApiKey", string.Empty);
 
@@ -1786,7 +1731,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Forum Logo.
+    /// Gets or sets the file name of the board logo in the logos folder (default <c>YAFLogo.svg</c>).
     /// </summary>
     public string ForumLogo
     {
@@ -1797,7 +1742,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ForumEmail.
+    /// Gets or sets the from address of the emails the forum sends.
     /// </summary>
     public string ForumEmail
     {
@@ -1808,7 +1753,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Enable User Reputation System
+    /// Gets or sets a value indicating whether users can give and remove reputation.
     /// </summary>
     public bool EnableUserReputation
     {
@@ -1818,7 +1763,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the users unlock achievements (trophies)
+    /// Gets or sets a value indicating whether the users unlock achievements (trophies) with their posts, topics and reactions.
     /// </summary>
     public bool EnableAchievements
     {
@@ -1828,7 +1773,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Allow Negative Reputation
+    /// Gets or sets a value indicating whether the reputation of a user can be negative.
     /// </summary>
     public bool ReputationAllowNegative
     {
@@ -1838,7 +1783,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ReputationMaxNegative
+    /// Gets or sets the lowest reputation value (the left end of the reputation bar).
     /// </summary>
     public int ReputationMaxNegative
     {
@@ -1848,7 +1793,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets ReputationMaxPositive
+    /// Gets or sets the highest reputation value (the right end of the reputation bar).
     /// </summary>
     public int ReputationMaxPositive
     {
@@ -1858,7 +1803,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Minimum Reputation Value to Allow User to Give Reputation
+    /// Gets or sets the reputation a user needs to give reputation.
     /// </summary>
     public int ReputationMinUpVoting
     {
@@ -1868,7 +1813,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets Minimum Reputation Value to Allow User to Remove Reputation
+    /// Gets or sets the reputation a user needs to remove reputation.
     /// </summary>
     public int ReputationMinDownVoting
     {
@@ -1968,7 +1913,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the allowed file extensions.
+    /// Gets or sets the file extensions (comma separated, stored in lower case) that can be uploaded as attachments.
     /// </summary>
     public string AllowedFileExtensions
     {
@@ -1981,7 +1926,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets AdPost.
+    /// Gets or sets the HTML code of the ad that is shown after the first post of a topic (empty: no ad).
     /// </summary>
     public string AdPost
     {
@@ -1991,7 +1936,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowBrowsingUsers.
+    /// Gets or sets a value indicating whether the users who are browsing a forum or topic are shown at the bottom of the page.
     /// </summary>
     public bool ShowBrowsingUsers
     {
@@ -2001,7 +1946,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Show Similar Topics.
+    /// Gets or sets a value indicating whether similar topics are shown at the bottom of a topic.
     /// </summary>
     public bool ShowSimilarTopics
     {
@@ -2022,7 +1967,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowMedals.
+    /// Gets or sets a value indicating whether the medals of a user are shown in the posts.
     /// </summary>
     public bool ShowMedals
     {
@@ -2032,7 +1977,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Allow Email Topic.
+    /// Gets or sets a value indicating whether users can send a topic by email.
     /// </summary>
     public bool AllowEmailTopic
     {
@@ -2044,7 +1989,7 @@ public class BoardSettings
     /* Ederon : 12/9/2007 */
 
     /// <summary>
-    /// Gets or sets a value indicating whether RequireLogin.
+    /// Gets or sets a value indicating whether users must log in to see any content; guests are sent to the login page.
     /// </summary>
     public bool RequireLogin
     {
@@ -2054,7 +1999,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowActiveDiscussions.
+    /// Gets or sets a value indicating whether the active discussions are shown on the forum index.
     /// </summary>
     public bool ShowActiveDiscussions
     {
@@ -2064,7 +2009,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowForumStatistics.
+    /// Gets or sets a value indicating whether the forum statistics are shown on the forum index.
     /// </summary>
     public bool ShowForumStatistics
     {
@@ -2074,7 +2019,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether Show Recent Users.
+    /// Gets or sets a value indicating whether the users of the last 24 hours are shown in the forum statistics.
     /// </summary>
     public bool ShowRecentUsers
     {
@@ -2084,7 +2029,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ShowRulesForRegistration.
+    /// Gets or sets a value indicating whether the forum rules are shown and must be accepted before a user can register.
     /// </summary>
     public bool ShowRulesForRegistration
     {
@@ -2094,7 +2039,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets LastDigestSend.
+    /// Gets or sets when the last digest was sent (invariant culture date string).
     /// </summary>
     public string LastDigestSend
     {
@@ -2104,7 +2049,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the last search index updated.
+    /// Gets or sets when (UTC) the search index was last updated (invariant culture date string).
     /// </summary>
     public string LastSearchIndexUpdated
     {
@@ -2144,7 +2089,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ForceDigestSend.
+    /// Gets or sets a value indicating whether the digest is sent at the next run of the digest task, whatever the time is (reset after sending).
     /// </summary>
     public bool ForceDigestSend
     {
@@ -2154,7 +2099,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether ForceDigestSend.
+    /// Gets or sets a value indicating whether the search index is updated at the next run of the search index task (reset after the update).
     /// </summary>
     public bool ForceUpdateSearchIndex
     {
@@ -2164,7 +2109,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether two column board layout.
+    /// Gets or sets a value indicating whether the forum index has two columns: the forums on the left, the discussions and statistics on the right.
     /// </summary>
     public bool TwoColumnBoardLayout
     {
@@ -2174,7 +2119,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether enable wysiwyg editor.
+    /// Gets or sets a value indicating whether the WYSIWYG BB code editor is used; otherwise the basic BB code editor.
     /// </summary>
     public bool EnableWysiwygEditor {
         get => this.RegistryBoard.GetValue("EnableWysiwygEditor", true);
@@ -2183,7 +2128,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the board announcement.
+    /// Gets or sets the text of the board announcement that is shown on every page (empty: no announcement).
     /// </summary>
     public string BoardAnnouncement
     {
@@ -2193,7 +2138,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the board announcement until.
+    /// Gets or sets when (UTC, invariant culture date string) the board announcement ends.
     /// </summary>
     public string BoardAnnouncementUntil
     {
@@ -2206,7 +2151,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the board announcement type.
+    /// Gets or sets the style of the board announcement (a Bootstrap color name such as <c>info</c> or <c>warning</c>).
     /// </summary>
     public string BoardAnnouncementType
     {
@@ -2216,7 +2161,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the default collapsible panel state.
+    /// Gets or sets whether the categories on the forum index are expanded or collapsed by default.
     /// </summary>
     public CollapsiblePanelState DefaultCollapsiblePanelState
     {
@@ -2226,9 +2171,8 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the editor enter mode.
+    /// Gets or sets what the Enter key inserts in the editor (a line break or a new paragraph).
     /// </summary>
-    /// <value>The editor enter mode.</value>
     public EnterMode EditorEnterMode {
         get => this.RegistryBoard.GetValue("EditorEnterMode", EnterMode.Br);
 
@@ -2236,12 +2180,12 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Gets or sets the RegistryDictionaryOverride.
+    /// Gets or sets the settings of the whole installation (host settings), overridden by the settings of the board (<see cref="RegistryBoard"/>).
     /// </summary>
     public RegistryDictionaryOverride Registry { get; set; }
 
     /// <summary>
-    /// Gets or sets the RegistryDictionary.
+    /// Gets or sets the settings of this board.
     /// </summary>
     public RegistryDictionary RegistryBoard { get; set; }
 

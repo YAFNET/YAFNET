@@ -25,19 +25,17 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The filter of the My Topics page.
 /// </summary>
 public class MyTopicsInputModel
 {
     /// <summary>
-    /// Gets or sets the topic mode value.
+    /// Gets or sets the list that is shown (a <see cref="YAF.Types.Constants.TopicListMode"/> value).
     /// </summary>
-    /// <value>The topic mode value.</value>
     public int TopicModeValue { get; set; }
 
     /// <summary>
-    /// Gets or sets the since value.
+    /// Gets or sets the time filter: <c>0</c> since the last visit, <c>9999</c> all, a positive number the last days, a negative number the last hours.
     /// </summary>
-    /// <value>The since value.</value>
     public int SinceValue { get; set; }
 }

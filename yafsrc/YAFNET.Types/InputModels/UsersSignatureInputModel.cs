@@ -25,13 +25,12 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the signature, avatar and attachments tabs of Admin &gt; Edit User.
 /// </summary>
 public class UsersSignatureInputModel
 {
     /// <summary>
-    /// Gets or sets the user identifier.
+    /// Gets or sets the id of the edited user.
     /// </summary>
-    /// <value>The user identifier.</value>
     public int UserId { get; set; }
 }

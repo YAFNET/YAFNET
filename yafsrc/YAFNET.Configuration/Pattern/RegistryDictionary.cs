@@ -25,7 +25,7 @@
 namespace YAF.Configuration.Pattern;
 
 /// <summary>
-///     The registry dictionary.
+///     Holds settings as name/value pairs (names ignore the case) and converts the values to the requested type.
 /// </summary>
 public class RegistryDictionary : Dictionary<string, object>
 {
@@ -38,17 +38,19 @@ public class RegistryDictionary : Dictionary<string, object>
     }
 
     /// <summary>
-    ///     The get value.
+    ///     Gets the value of a setting, converted to <typeparamref name="T"/>.
     /// </summary>
     /// <param name="name">
-    ///     The name.
+    ///     The name of the setting.
     /// </param>
     /// <param name="defaultValue">
-    ///     The default value.
+    ///     The value returned when the setting is missing or <see langword="null"/>.
     /// </param>
     /// <typeparam name="T">
+    ///     The type of the value (enums are parsed, booleans may be stored as <c>0</c>/<c>1</c>).
     /// </typeparam>
     /// <returns>
+    ///     The value of the setting, or <paramref name="defaultValue"/>.
     /// </returns>
     public virtual T GetValue<T>(string name, T defaultValue)
     {
@@ -89,15 +91,16 @@ public class RegistryDictionary : Dictionary<string, object>
     }
 
     /// <summary>
-    ///     The set value.
+    ///     Sets the value of a setting; it is stored as an invariant string (booleans and enums as numbers).
     /// </summary>
     /// <param name="name">
-    ///     The name.
+    ///     The name of the setting.
     /// </param>
     /// <param name="value">
     ///     The value.
     /// </param>
     /// <typeparam name="T">
+    ///     The type of the value.
     /// </typeparam>
     public virtual void SetValue<T>(string name, T value)
     {

@@ -30,69 +30,59 @@ using System.ComponentModel.DataAnnotations;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Edit Message page.
 /// </summary>
 public class EditMessageInputModel
 {
     /// <summary>
-    /// Gets or sets the topic subject.
+    /// Gets or sets the subject of the topic.
     /// </summary>
-    /// <value>The topic subject.</value>
     [BindProperty, MaxLength(100)]
     public string TopicSubject { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic description.
+    /// Gets or sets the description of the topic.
     /// </summary>
-    /// <value>The topic description.</value>
     public string TopicDescription { get; set; }
 
     /// <summary>
-    /// Gets or sets from.
+    /// Gets or sets the name of the author (entered by guests).
     /// </summary>
-    /// <value>From.</value>
     public string From { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic styles.
+    /// Gets or sets the CSS styles of the topic title (see the board setting for styled topic titles).
     /// </summary>
-    /// <value>The topic styles.</value>
     public string TopicStyles { get; set; }
 
     /// <summary>
-    /// Gets or sets the tags.
+    /// Gets or sets the current tags of the topic.
     /// </summary>
-    /// <value>The tags.</value>
     public IEnumerable<string> Tags { get; set; }
 
     /// <summary>
-    /// Gets or sets the tags value.
+    /// Gets or sets the tags of the topic, separated by commas.
     /// </summary>
-    /// <value>The tags value.</value>
     public string TagsValue { get; set; }
 
     /// <summary>
-    /// Gets or sets the editor.
+    /// Gets or sets the text of the post (BB code).
     /// </summary>
-    /// <value>The editor.</value>
     public string Editor { get; set; }
 
     /// <summary>
-    /// Gets or sets the preview message.
+    /// Gets or sets the text that is shown in the preview.
     /// </summary>
-    /// <value>The preview message.</value>
     public string PreviewMessage { get; set; }
 
     /// <summary>
-    /// Gets or sets the reason editor.
+    /// Gets or sets the reason for the edit.
     /// </summary>
-    /// <value>The reason editor.</value>
     public string ReasonEditor { get; set; }
 
     /// <summary>
-    /// Gets or sets the priority.
+    /// Gets or sets the priority of the topic: <c>0</c> normal, <c>1</c> sticky, <c>2</c> announcement.
     /// </summary>
-    /// <value>The priority.</value>
     public int Priority { get; set; }
 
     /// <summary>
@@ -106,14 +96,12 @@ public class EditMessageInputModel
     public TopicEventInputModel Event { get; set; } = new();
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="EditMessageInputModel"/> is persistent.
+    /// Gets or sets a value indicating whether the post is persistent: it is not deleted when the forum is pruned.
     /// </summary>
-    /// <value><c>true</c> if persistent; otherwise, <c>false</c>.</value>
     public bool Persistent { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [topic watch].
+    /// Gets or sets a value indicating whether the user watches the topic and gets notifications about new posts.
     /// </summary>
-    /// <value><c>true</c> if [topic watch]; otherwise, <c>false</c>.</value>
     public bool TopicWatch { get; set; }
 }

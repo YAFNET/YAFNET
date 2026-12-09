@@ -25,31 +25,27 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the suspend tab of Admin &gt; Edit User.
 /// </summary>
 public class UsersSuspendInputModel
 {
     /// <summary>
-    /// Gets or sets the user identifier.
+    /// Gets or sets the id of the edited user.
     /// </summary>
-    /// <value>The user identifier.</value>
     public int UserId { get; set; }
 
     /// <summary>
-    /// Gets or sets the suspended reason.
+    /// Gets or sets the reason of the suspension.
     /// </summary>
-    /// <value>The suspended reason.</value>
     public string SuspendedReason { get; set; }
 
     /// <summary>
-    /// Gets or sets the suspend count.
+    /// Gets or sets how long the user is suspended, in the unit of <see cref="SuspendUnit"/>.
     /// </summary>
-    /// <value>The suspend count.</value>
     public int SuspendCount { get; set; } = 2;
 
     /// <summary>
-    /// Gets or sets the suspend unit.
+    /// Gets or sets the unit of <see cref="SuspendCount"/>: <c>1</c> days, <c>2</c> hours, <c>3</c> minutes.
     /// </summary>
-    /// <value>The suspend unit.</value>
     public int SuspendUnit { get; set; } = 2;
 }

@@ -25,13 +25,12 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Edit Language page.
 /// </summary>
 public class EditLanguageInputModel
 {
     /// <summary>
-    /// Gets or sets the pages.
+    /// Gets or sets the name of the language page (section) that is edited.
     /// </summary>
-    /// <value>The pages.</value>
     public string Pages { get; set; }
 }

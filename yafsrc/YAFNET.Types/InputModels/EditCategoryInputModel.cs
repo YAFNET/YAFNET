@@ -25,37 +25,32 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Edit Category page.
 /// </summary>
 public class EditCategoryInputModel
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the id of the category (<c>0</c> for a new category).
     /// </summary>
-    /// <value>The identifier.</value>
     public int Id { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the category.
     /// </summary>
-    /// <value>The name.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the category image.
+    /// Gets or sets the image shown next to the category.
     /// </summary>
-    /// <value>The category image.</value>
     public string CategoryImage { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort order.
+    /// Gets or sets the sort order of the category (lower first).
     /// </summary>
-    /// <value>The sort order.</value>
     public int SortOrder { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="EditCategoryInputModel"/> is active.
+    /// Gets or sets a value indicating whether the category is active.
     /// </summary>
-    /// <value><c>true</c> if active; otherwise, <c>false</c>.</value>
     public bool Active { get; set; }
 }

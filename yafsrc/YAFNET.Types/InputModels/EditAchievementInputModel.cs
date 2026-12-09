@@ -45,17 +45,17 @@ public class EditAchievementInputModel
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the icon.
+    /// Gets or sets the Font Awesome icon name (default <c>trophy</c>).
     /// </summary>
     public string Icon { get; set; } = "trophy";
 
     /// <summary>
-    /// Gets or sets the type.
+    /// Gets or sets what the goal counts (a <see cref="YAF.Types.Constants.AchievementType"/> value).
     /// </summary>
     public int Type { get; set; } = 1;
 
     /// <summary>
-    /// Gets or sets the goal.
+    /// Gets or sets the goal: the number the user must reach.
     /// </summary>
     public int Threshold { get; set; } = 1;
 
@@ -65,22 +65,22 @@ public class EditAchievementInputModel
     public bool HasExtraGoal { get; set; }
 
     /// <summary>
-    /// Gets or sets the type of the second goal.
+    /// Gets or sets what the second goal counts (a <see cref="YAF.Types.Constants.AchievementType"/> value).
     /// </summary>
     public int ExtraType { get; set; } = 3;
 
     /// <summary>
-    /// Gets or sets the second goal.
+    /// Gets or sets the second goal: the number the user must also reach.
     /// </summary>
     public int ExtraThreshold { get; set; } = 1;
 
     /// <summary>
-    /// Gets or sets the points.
+    /// Gets or sets the points the user gets for the achievement.
     /// </summary>
     public int Points { get; set; } = 1;
 
     /// <summary>
-    /// Gets or sets the rarity.
+    /// Gets or sets the rarity (a <see cref="YAF.Types.Constants.AchievementRarity"/> value).
     /// </summary>
     public int Rarity { get; set; }
 

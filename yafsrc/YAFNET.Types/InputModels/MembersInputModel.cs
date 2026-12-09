@@ -25,67 +25,57 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The filter and sort order of the Members page.
 /// </summary>
 public class MembersInputModel
 {
     /// <summary>
-    /// Gets or sets the sort name field.
+    /// Gets or sets the sort order by user name: <c>1</c> ascending, <c>2</c> descending, <c>0</c> none.
     /// </summary>
-    /// <value>The sort name field.</value>
     public int SortNameField { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort rank name field.
+    /// Gets or sets the sort order by rank: <c>1</c> ascending, <c>2</c> descending, <c>0</c> none.
     /// </summary>
-    /// <value>The sort rank name field.</value>
     public int SortRankNameField { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort joined field.
+    /// Gets or sets the sort order by the join date: <c>1</c> ascending, <c>2</c> descending, <c>0</c> none.
     /// </summary>
-    /// <value>The sort joined field.</value>
     public int SortJoinedField { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort number posts field.
+    /// Gets or sets the sort order by the number of posts: <c>1</c> ascending, <c>2</c> descending, <c>0</c> none.
     /// </summary>
-    /// <value>The sort number posts field.</value>
     public int SortNumPostsField { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort last visit field.
+    /// Gets or sets the sort order by the last visit: <c>1</c> ascending, <c>2</c> descending, <c>0</c> none.
     /// </summary>
-    /// <value>The sort last visit field.</value>
     public int SortLastVisitField { get; set; }
 
     /// <summary>
-    /// Gets or sets the number posts.
+    /// Gets or sets the number of posts the members are filtered by (see <see cref="NumPostValue"/>).
     /// </summary>
-    /// <value>The number posts.</value>
     public int NumPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets the number post value.
+    /// Gets or sets how the number of posts is compared with <see cref="NumPosts"/>: <c>1</c> equal, <c>2</c> at most, <c>3</c> at least.
     /// </summary>
-    /// <value>The number post value.</value>
     public int NumPostValue { get; set; }
 
     /// <summary>
-    /// Gets or sets the group.
+    /// Gets or sets the id of the group the members are filtered by (<c>0</c>: all groups).
     /// </summary>
-    /// <value>The group.</value>
     public int Group { get; set; }
 
     /// <summary>
-    /// Gets or sets the rank.
+    /// Gets or sets the id of the rank the members are filtered by (<c>0</c>: all ranks).
     /// </summary>
-    /// <value>The rank.</value>
     public int Rank { get; set; }
 
     /// <summary>
-    /// Gets or sets the name of the user search.
+    /// Gets or sets the text the user names are filtered by.
     /// </summary>
-    /// <value>The name of the user search.</value>
     public string UserSearchName { get; set; }
 }

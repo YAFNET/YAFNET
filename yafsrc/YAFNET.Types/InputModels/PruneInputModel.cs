@@ -25,25 +25,22 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Prune page.
 /// </summary>
 public class PruneInputModel
 {
     /// <summary>
-    /// Gets or sets the forum list selected.
+    /// Gets or sets the id of the forum that is pruned (<c>0</c>: all forums).
     /// </summary>
-    /// <value>The forum list selected.</value>
     public int ForumListSelected { get; set; }
 
     /// <summary>
-    /// Gets or sets the days.
+    /// Gets or sets the age in days of the topics that are deleted.
     /// </summary>
-    /// <value>The days.</value>
     public int Days { get; set; } = 60;
 
     /// <summary>
-    /// Gets or sets a value indicating whether [permanent delete].
+    /// Gets or sets a value indicating whether the topics are deleted permanently instead of being flagged as deleted.
     /// </summary>
-    /// <value><c>true</c> if [permanent delete]; otherwise, <c>false</c>.</value>
     public bool PermanentDelete { get; set; }
 }

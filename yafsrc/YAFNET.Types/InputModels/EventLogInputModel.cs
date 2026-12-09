@@ -25,25 +25,22 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The filter of the Admin &gt; Event Log page.
 /// </summary>
 public class EventLogInputModel
 {
     /// <summary>
-    /// Gets or sets the since date.
+    /// Gets or sets the first day of the entries that are shown (a date field value).
     /// </summary>
-    /// <value>The since date.</value>
     public string SinceDate { get; set; }
 
     /// <summary>
-    /// Converts to date.
+    /// Gets or sets the last day of the entries that are shown (a date field value).
     /// </summary>
-    /// <value>To date.</value>
     public string ToDate { get; set; }
 
     /// <summary>
-    /// Gets or sets the type.
+    /// Gets or sets the type of the entries that are shown (an <see cref="YAF.Types.Constants.EventLogTypes"/> value, <c>-1</c>: all types).
     /// </summary>
-    /// <value>The type.</value>
     public int Type { get; set; } = -1;
 }

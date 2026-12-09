@@ -27,14 +27,13 @@ using System.ComponentModel.DataAnnotations;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Profile &gt; Change Password page.
 /// </summary>
 public class ChangePasswordInputModel
 {
     /// <summary>
-    /// Gets or sets the password.
+    /// Gets or sets the current password.
     /// </summary>
-    /// <value>The password.</value>
     [Required]
     [DataType(DataType.Password)]
     public string Password { get; set; }
@@ -42,15 +41,13 @@ public class ChangePasswordInputModel
     /// <summary>
     /// Gets or sets the new password.
     /// </summary>
-    /// <value>The new password.</value>
     [Required]
     [DataType(DataType.Password)]
     public string NewPassword { get; set; }
 
     /// <summary>
-    /// Gets or sets the confirm new password.
+    /// Gets or sets the new password again, to confirm it.
     /// </summary>
-    /// <value>The confirm new password.</value>
     [Required]
     [DataType(DataType.Password)]
     public string ConfirmNewPassword { get; set; }

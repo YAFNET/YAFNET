@@ -25,19 +25,17 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the groups tab of Admin &gt; Edit User.
 /// </summary>
 public class UsersGroupsInputModel
 {
     /// <summary>
-    /// Gets or sets the user identifier.
+    /// Gets or sets the id of the edited user.
     /// </summary>
-    /// <value>The user identifier.</value>
     public int UserId { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [send email].
+    /// Gets or sets a value indicating whether the user gets an email about the changed groups.
     /// </summary>
-    /// <value><c>true</c> if [send email]; otherwise, <c>false</c>.</value>
     public bool SendEmail { get; set; }
 }

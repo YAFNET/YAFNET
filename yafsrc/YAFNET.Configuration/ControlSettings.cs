@@ -25,7 +25,7 @@
 namespace YAF.Configuration;
 
 /// <summary>
-/// Class provides glue/settings transfer between YAF forum control and base classes
+/// Holds the board and the category the forum shows, taken from <see cref="Config"/>.
 /// </summary>
 public class ControlSettings
 {
@@ -40,12 +40,12 @@ public class ControlSettings
     }
 
     /// <summary>
-    /// Gets or sets BoardID.
+    /// Gets or sets the id of the current board (<c>1</c> if none is configured).
     /// </summary>
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets CategoryID.
+    /// Gets or sets the id of the only category the forum index shows; <c>0</c> shows all categories.
     /// </summary>
     public int CategoryID { get; set; }
 }

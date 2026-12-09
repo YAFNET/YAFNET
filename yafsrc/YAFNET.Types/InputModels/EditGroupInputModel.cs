@@ -25,103 +25,87 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Edit Group page (a role).
 /// </summary>
 public class EditGroupInputModel
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the id of the group (<c>0</c> for a new group).
     /// </summary>
-    /// <value>The identifier.</value>
     public int Id { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the group.
     /// </summary>
-    /// <value>The name.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the group.
     /// </summary>
-    /// <value>The description.</value>
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is guest x.
+    /// Gets or sets a value indicating whether the group is the group of the guest user.
     /// </summary>
-    /// <value><c>true</c> if this instance is guest x; otherwise, <c>false</c>.</value>
     public bool IsGuestX { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is start x.
+    /// Gets or sets a value indicating whether new users become members of the group.
     /// </summary>
-    /// <value><c>true</c> if this instance is start x; otherwise, <c>false</c>.</value>
     public bool IsStartX { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is moderator x.
+    /// Gets or sets a value indicating whether the members of the group are moderators of the board.
     /// </summary>
-    /// <value><c>true</c> if this instance is moderator x; otherwise, <c>false</c>.</value>
     public bool IsModeratorX { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is admin x.
+    /// Gets or sets a value indicating whether the members of the group are admins.
     /// </summary>
-    /// <value><c>true</c> if this instance is admin x; otherwise, <c>false</c>.</value>
     public bool IsAdminX { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [upload access].
+    /// Gets or sets a value indicating whether the members of the group can upload attachments.
     /// </summary>
-    /// <value><c>true</c> if [upload access]; otherwise, <c>false</c>.</value>
     public bool UploadAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [download access].
+    /// Gets or sets a value indicating whether the members of the group can download attachments.
     /// </summary>
-    /// <value><c>true</c> if [download access]; otherwise, <c>false</c>.</value>
     public bool DownloadAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the priority.
+    /// Gets or sets the priority (sort order) of the group.
     /// </summary>
-    /// <value>The priority.</value>
     public short Priority { get; set; }
 
     /// <summary>
-    /// Gets or sets the usr sig chars.
+    /// Gets or sets the maximum length of the signature of the members of the group.
     /// </summary>
-    /// <value>The usr sig chars.</value>
     public int UsrSigChars { get; set; } = 128;
 
     /// <summary>
-    /// Gets or sets the usr sig bb codes.
+    /// Gets or sets the BB codes (comma separated) allowed in the signature of the members of the group.
     /// </summary>
-    /// <value>The usr sig bb codes.</value>
     public string UsrSigBBCodes { get; set; }
 
     /// <summary>
-    /// Gets or sets the usr albums.
+    /// Gets or sets the number of albums a member of the group can have.
     /// </summary>
-    /// <value>The usr albums.</value>
     public int UsrAlbums { get; set; }
 
     /// <summary>
-    /// Gets or sets the usr album images.
+    /// Gets or sets the number of images per album a member of the group can have.
     /// </summary>
-    /// <value>The usr album images.</value>
     public int UsrAlbumImages { get; set; }
 
     /// <summary>
-    /// Gets or sets the style.
+    /// Gets or sets the style of the names of the members of the group (e.g. the color).
     /// </summary>
-    /// <value>The style.</value>
     public string Style { get; set; }
 
     /// <summary>
-    /// Creates new accessmaskid.
+    /// Gets or sets the id of the access mask a new group gets in all forums.
     /// </summary>
-    /// <value>The new access mask identifier.</value>
     public int NewAccessMaskID { get; set; }
 }

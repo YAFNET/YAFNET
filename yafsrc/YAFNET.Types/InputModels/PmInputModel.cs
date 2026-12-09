@@ -25,19 +25,17 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Private Messages page.
 /// </summary>
 public class PmInputModel
 {
     /// <summary>
-    /// Gets or sets the days2.
+    /// Gets or sets the age in days from which on private messages are deleted.
     /// </summary>
-    /// <value>The days2.</value>
     public int Days2 { get; set; }
 
     /// <summary>
-    /// Gets or sets the count.
+    /// Gets or sets the number of private messages of the board, formatted for display.
     /// </summary>
-    /// <value>The count.</value>
     public string Count { get; set; }
 }

@@ -25,25 +25,22 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Move Message page, which moves a post to another topic or to a new topic.
 /// </summary>
 public class MoveMessageInputModel
 {
     /// <summary>
-    /// Gets or sets the topic subject.
+    /// Gets or sets the subject of the new topic.
     /// </summary>
-    /// <value>The topic subject.</value>
     public string TopicSubject { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic list selected.
+    /// Gets or sets the id of the topic the post is moved to.
     /// </summary>
-    /// <value>The topic list selected.</value>
     public int TopicListSelected { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum list selected.
+    /// Gets or sets the id of the forum of the target topic or the new topic.
     /// </summary>
-    /// <value>The forum list selected.</value>
     public int ForumListSelected { get; set; }
 }

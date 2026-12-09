@@ -32,7 +32,7 @@ using YAF.Types.Models;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Account &gt; Register page.
 /// </summary>
 public class RegisterInputModel
 {
@@ -62,7 +62,7 @@ public class RegisterInputModel
     public string Password { get; set; }
 
     /// <summary>
-    /// Gets or sets the confirm password.
+    /// Gets or sets the password again, to confirm it.
     /// </summary>
     [Required]
     [DataType(DataType.Password)]

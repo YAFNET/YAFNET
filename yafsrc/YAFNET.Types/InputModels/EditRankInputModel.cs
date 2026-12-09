@@ -25,85 +25,72 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Edit Rank page.
 /// </summary>
 public class EditRankInputModel
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the id of the rank (<c>0</c> for a new rank).
     /// </summary>
-    /// <value>The identifier.</value>
     public int Id { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the rank.
     /// </summary>
-    /// <value>The name.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the rank.
     /// </summary>
-    /// <value>The description.</value>
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is start.
+    /// Gets or sets a value indicating whether new users get the rank.
     /// </summary>
-    /// <value><c>true</c> if this instance is start; otherwise, <c>false</c>.</value>
     public bool IsStart { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is ladder.
+    /// Gets or sets a value indicating whether the rank is part of the ladder, where users advance with their number of posts.
     /// </summary>
-    /// <value><c>true</c> if this instance is ladder; otherwise, <c>false</c>.</value>
     public bool IsLadder { get; set; }
 
     /// <summary>
-    /// Gets or sets the rank priority.
+    /// Gets or sets the priority (sort order) of the rank.
     /// </summary>
-    /// <value>The rank priority.</value>
     public short RankPriority { get; set; }
 
     /// <summary>
-    /// Gets or sets the minimum posts.
+    /// Gets or sets the number of posts a user needs to advance to the rank (ladder ranks only).
     /// </summary>
-    /// <value>The minimum posts.</value>
     public int MinPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets the priority.
+    /// Gets or sets the priority. Not used by the page, see <see cref="RankPriority"/>.
     /// </summary>
-    /// <value>The priority.</value>
     public int Priority { get; set; }
 
     /// <summary>
-    /// Gets or sets the usr sig chars.
+    /// Gets or sets the maximum length of the signature of the users with the rank.
     /// </summary>
-    /// <value>The usr sig chars.</value>
     public int UsrSigChars { get; set; } = 128;
 
     /// <summary>
-    /// Gets or sets the usr sig bb codes.
+    /// Gets or sets the BB codes (comma separated) allowed in the signature of the users with the rank.
     /// </summary>
-    /// <value>The usr sig bb codes.</value>
     public string UsrSigBBCodes { get; set; }
 
     /// <summary>
-    /// Gets or sets the usr albums.
+    /// Gets or sets the number of albums a user with the rank can have.
     /// </summary>
-    /// <value>The usr albums.</value>
     public int UsrAlbums { get; set; }
 
     /// <summary>
-    /// Gets or sets the usr album images.
+    /// Gets or sets the number of images per album a user with the rank can have.
     /// </summary>
-    /// <value>The usr album images.</value>
     public int UsrAlbumImages { get; set; }
 
     /// <summary>
-    /// Gets or sets the style.
+    /// Gets or sets the style of the names of the users with the rank (e.g. the color).
     /// </summary>
-    /// <value>The style.</value>
     public string Style { get; set; }
 }

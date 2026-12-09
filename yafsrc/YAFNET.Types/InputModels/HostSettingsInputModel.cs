@@ -25,503 +25,423 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// Class HostSettings Input Model.
+/// The form of Admin &gt; Host Settings: the settings of the whole installation (see the board settings).
 /// </summary>
 public class HostSettingsInputModel
 {
     /// <summary>
-    /// Gets or sets a value indicating whether [log banned ip].
+    /// Gets or sets a value indicating whether banning an IP address and lifting the ban are written to the event log.
     /// </summary>
-    /// <value><c>true</c> if [log banned ip]; otherwise, <c>false</c>.</value>
     public bool LogBannedIP { get; set; }
 
 
     /// <summary>
-    /// Gets or sets a value indicating whether [enable ip information service].
+    /// Gets or sets a value indicating whether the location of a registering user is looked up with the IP info web service (see <see cref="IPLocatorUrlPath"/>).
     /// </summary>
-    /// <value><c>true</c> if [enable ip information service]; otherwise, <c>false</c>.</value>
     public bool EnableIPInfoService { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show yaf version].
+    /// Gets or sets a value indicating whether the version of YAF.NET is shown at the bottom of the page.
     /// </summary>
-    /// <value><c>true</c> if [show yaf version]; otherwise, <c>false</c>.</value>
     public bool ShowYAFVersion { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [hide copyright].
+    /// Gets or sets a value indicating whether the copyright notice and the link to YAF.NET are hidden in the footer.
     /// </summary>
-    /// <value><c>true</c> if [hide copyright]; otherwise, <c>false</c>.</value>
     public bool HideCopyright { get; set; }
 
     /// <summary>
-    /// Gets or sets the SQL version.
+    /// Gets or sets the version of the database server (shown only).
     /// </summary>
-    /// <value>The SQL version.</value>
     public string SQLVersion { get; set; }
 
     /// <summary>
-    /// Gets or sets the ip locator URL path.
+    /// Gets or sets the URL of the web service that returns the location of an IP address; <c>{0}</c> is replaced with the IP address.
     /// </summary>
-    /// <value>The ip locator URL path.</value>
     public string IPLocatorUrlPath { get; set; }
 
     /// <summary>
-    /// Gets or sets the ip information page URL.
+    /// Gets or sets the URL of the web page that shows information about an IP address; <c>{0}</c> is replaced with the IP address.
     /// </summary>
-    /// <value>The ip information page URL.</value>
     public string IPInfoPageURL { get; set; }
 
     /// <summary>
-    /// Gets or sets the abuse ip database API key.
+    /// Gets or sets the API key of AbuseIPDB, used to get the blacklist of IP addresses.
     /// </summary>
-    /// <value>The abuse ip database API key.</value>
     public string AbuseIpDbApiKey { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [log user suspended unsuspended].
+    /// Gets or sets a value indicating whether suspending a user and lifting the suspension are written to the event log.
     /// </summary>
-    /// <value><c>true</c> if [log user suspended unsuspended]; otherwise, <c>false</c>.</value>
     public bool LogUserSuspendedUnsuspended { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [log user deleted].
+    /// Gets or sets a value indicating whether the deletion of a user is written to the event log.
     /// </summary>
-    /// <value><c>true</c> if [log user deleted]; otherwise, <c>false</c>.</value>
     public bool LogUserDeleted { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [log information].
+    /// Gets or sets a value indicating whether information messages are written to the event log.
     /// </summary>
-    /// <value><c>true</c> if [log information]; otherwise, <c>false</c>.</value>
     public bool LogInformation { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [log warning].
+    /// Gets or sets a value indicating whether application warnings are written to the event log.
     /// </summary>
-    /// <value><c>true</c> if [log warning]; otherwise, <c>false</c>.</value>
     public bool LogWarning { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [log error].
+    /// Gets or sets a value indicating whether application errors are written to the event log.
     /// </summary>
-    /// <value><c>true</c> if [log error]; otherwise, <c>false</c>.</value>
     public bool LogError { get; set; }
 
     /// <summary>
-    /// Gets or sets the minimum length of the required password.
+    /// Gets or sets the minimum length of a password (default <c>6</c>).
     /// </summary>
-    /// <value>The minimum length of the required password.</value>
     public int MinRequiredPasswordLength { get; set; }
 
     /// <summary>
-    /// Gets or sets the allowed username characters.
+    /// Gets or sets the characters a user name may contain.
     /// </summary>
-    /// <value>The allowed username characters.</value>
     public string AllowedUserNameCharacters { get; set; }
 
     /// <summary>
-    /// Gets or sets the allowed number of urls.
+    /// Gets or sets the number of URLs in a post from which on the post is flagged as spam (depends also on the post count of the user).
     /// </summary>
-    /// <value>The allowed number of urls.</value>
     public int AllowedNumberOfUrls { get; set; }
 
     /// <summary>
-    /// Gets or sets the album images size maximum.
+    /// Gets or sets the maximum file size of an album image, in bytes (empty: no limit).
     /// </summary>
-    /// <value>The album images size maximum.</value>
     public string AlbumImagesSizeMax { get; set; }
 
     /// <summary>
-    /// Gets or sets the albums per page.
+    /// Gets or sets the number of albums on a page.
     /// </summary>
-    /// <value>The albums per page.</value>
     public int AlbumsPerPage { get; set; }
 
     /// <summary>
-    /// Gets or sets the album images per page.
+    /// Gets or sets the number of album images on a page.
     /// </summary>
-    /// <value>The album images per page.</value>
     public int AlbumImagesPerPage { get; set; }
 
     /// <summary>
-    /// Gets or sets the allowed poll choice number.
+    /// Gets or sets the maximum number of choices of a poll question.
     /// </summary>
-    /// <value>The allowed poll choice number.</value>
     public int AllowedPollChoiceNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [use file table].
+    /// Gets or sets a value indicating whether uploaded files are stored in the database instead of the file system.
     /// </summary>
-    /// <value><c>true</c> if [use file table]; otherwise, <c>false</c>.</value>
     public bool UseFileTable { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [enable wysiwyg editor].
+    /// Gets or sets a value indicating whether the WYSIWYG BB code editor is used; otherwise the basic BB code editor.
     /// </summary>
-    /// <value><c>true</c> if [enable wysiwyg editor]; otherwise, <c>false</c>.</value>
     public bool EnableWysiwygEditor { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show cookie consent].
+    /// Gets or sets a value indicating whether the cookie consent message is shown.
     /// </summary>
-    /// <value><c>true</c> if [show cookie consent]; otherwise, <c>false</c>.</value>
     public bool ShowCookieConsent { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [abandon sessions for dont track].
+    /// Gets or sets a value indicating whether search engines and bots get no session.
     /// </summary>
-    /// <value><c>true</c> if [abandon sessions for dont track]; otherwise, <c>false</c>.</value>
     public bool AbandonSessionsForDontTrack { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [password require non letter or digit].
+    /// Gets or sets a value indicating whether a password must contain a character that is no letter or digit.
     /// </summary>
-    /// <value><c>true</c> if [password require non letter or digit]; otherwise, <c>false</c>.</value>
     public bool PasswordRequireNonLetterOrDigit { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [password require digit].
+    /// Gets or sets a value indicating whether a password must contain a digit (<c>0</c> - <c>9</c>).
     /// </summary>
-    /// <value><c>true</c> if [password require digit]; otherwise, <c>false</c>.</value>
     public bool PasswordRequireDigit { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [password require lowercase].
+    /// Gets or sets a value indicating whether a password must contain a lower case letter (<c>a</c> - <c>z</c>).
     /// </summary>
-    /// <value><c>true</c> if [password require lowercase]; otherwise, <c>false</c>.</value>
     public bool PasswordRequireLowercase { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [password require uppercase].
+    /// Gets or sets a value indicating whether a password must contain an upper case letter (<c>A</c> - <c>Z</c>).
     /// </summary>
-    /// <value><c>true</c> if [password require uppercase]; otherwise, <c>false</c>.</value>
     public bool PasswordRequireUppercase { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [ban bot ip on detection].
+    /// Gets or sets a value indicating whether a bot detected during the registration is banned (its IP address, user name and email address).
     /// </summary>
-    /// <value><c>true</c> if [ban bot ip on detection]; otherwise, <c>false</c>.</value>
     public bool BanBotIpOnDetection { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [disable registrations].
+    /// Gets or sets a value indicating whether new users can not register.
     /// </summary>
-    /// <value><c>true</c> if [disable registrations]; otherwise, <c>false</c>.</value>
     public bool DisableRegistrations { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [require login].
+    /// Gets or sets a value indicating whether users must log in to see any content; guests are sent to the login page.
     /// </summary>
-    /// <value><c>true</c> if [require login]; otherwise, <c>false</c>.</value>
     public bool RequireLogin { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show connect message in topic].
+    /// Gets or sets a value indicating whether guests see a message with the login and register links after the first post of a topic and in the header.
     /// </summary>
-    /// <value><c>true</c> if [show connect message in topic]; otherwise, <c>false</c>.</value>
     public bool ShowConnectMessageInTopic { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show rules for registration].
+    /// Gets or sets a value indicating whether the forum rules are shown and must be accepted before a user can register.
     /// </summary>
-    /// <value><c>true</c> if [show rules for registration]; otherwise, <c>false</c>.</value>
     public bool ShowRulesForRegistration { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [enable album].
+    /// Gets or sets a value indicating whether users can have albums (the number of albums and images is set for each group and rank).
     /// </summary>
-    /// <value><c>true</c> if [enable album]; otherwise, <c>false</c>.</value>
     public bool EnableAlbum { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [enable image attachment resize].
+    /// Gets or sets a value indicating whether large image attachments are shown as resized thumbnails.
     /// </summary>
-    /// <value><c>true</c> if [enable image attachment resize]; otherwise, <c>false</c>.</value>
     public bool EnableImageAttachmentResize { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [use read tracking by database].
+    /// Gets or sets a value indicating whether the last visit of a user in each forum and topic is stored in the database to find the unread posts.
     /// </summary>
-    /// <value><c>true</c> if [use read tracking by database]; otherwise, <c>false</c>.</value>
     public bool UseReadTrackingByDatabase { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show relative time].
+    /// Gets or sets a value indicating whether times are shown as relative times (e.g. "5 minutes ago").
     /// </summary>
-    /// <value><c>true</c> if [show relative time]; otherwise, <c>false</c>.</value>
     public bool ShowRelativeTime { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [use farsi calender].
+    /// Gets or sets a value indicating whether all dates are shown in the Persian (Shamsi) calendar.
     /// </summary>
-    /// <value><c>true</c> if [use farsi calender]; otherwise, <c>false</c>.</value>
     public bool UseFarsiCalender { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow user hide himself].
+    /// Gets or sets a value indicating whether users can hide themselves from the active users list.
     /// </summary>
-    /// <value><c>true</c> if [allow user hide himself]; otherwise, <c>false</c>.</value>
     public bool AllowUserHideHimself { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show user online status].
+    /// Gets or sets a value indicating whether the online status of users is shown (hidden users are always shown as offline).
     /// </summary>
-    /// <value><c>true</c> if [show user online status]; otherwise, <c>false</c>.</value>
     public bool ShowUserOnlineStatus { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [enable display name].
+    /// Gets or sets a value indicating whether users have a display name that is shown instead of the user name.
     /// </summary>
-    /// <value><c>true</c> if [enable display name]; otherwise, <c>false</c>.</value>
     public bool EnableDisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow display name modification].
+    /// Gets or sets a value indicating whether users can change their display name (needs <see cref="EnableDisplayName"/>).
     /// </summary>
-    /// <value><c>true</c> if [allow display name modification]; otherwise, <c>false</c>.</value>
     public bool AllowDisplayNameModification { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [use styled nicks].
+    /// Gets or sets a value indicating whether user names are shown with the style (color, font size, ...) of their group or rank.
     /// </summary>
-    /// <value><c>true</c> if [use styled nicks]; otherwise, <c>false</c>.</value>
     public bool UseStyledNicks { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [use styled topic titles].
+    /// Gets or sets a value indicating whether admins and moderators can style topic titles (color, font size, ...).
     /// </summary>
-    /// <value><c>true</c> if [use styled topic titles]; otherwise, <c>false</c>.</value>
     public bool UseStyledTopicTitles { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show similar topics on post topic].
+    /// Gets or sets a value indicating whether topics with a similar subject are listed while a user types the subject of a new topic.
     /// </summary>
-    /// <value>
-    ///   <c>true</c> if [show similar topics on post topic]; otherwise, <c>false</c>.
-    /// </value>
     public bool ShowSimilarTopicsOnPostTopic { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show thanks date].
+    /// Gets or sets a value indicating whether the date a post was thanked is shown.
     /// </summary>
-    /// <value><c>true</c> if [show thanks date]; otherwise, <c>false</c>.</value>
     public bool ShowThanksDate { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [enable buddy list].
+    /// Gets or sets a value indicating whether users can add each other as friends.
     /// </summary>
-    /// <value><c>true</c> if [enable buddy list]; otherwise, <c>false</c>.</value>
     public bool EnableBuddyList { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [remove nested quotes].
+    /// Gets or sets a value indicating whether nested <c>[quote]</c> tags are removed from the quoted text of a reply.
     /// </summary>
-    /// <value><c>true</c> if [remove nested quotes]; otherwise, <c>false</c>.</value>
     public bool RemoveNestedQuotes { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show quick answer].
+    /// Gets or sets a value indicating whether the quick reply box is shown below the posts of a topic.
     /// </summary>
-    /// <value><c>true</c> if [show quick answer]; otherwise, <c>false</c>.</value>
     public bool ShowQuickAnswer { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow email topic].
+    /// Gets or sets a value indicating whether users can send a topic by email.
     /// </summary>
-    /// <value><c>true</c> if [allow email topic]; otherwise, <c>false</c>.</value>
     public bool AllowEmailTopic { get; set; }
 
     /// <summary>
-    /// Gets or sets the age of a post in days after which its links are no longer "nofollow" (0 = always "nofollow").
+    /// Gets or sets the age of a post in days after which its links no longer get the <c>nofollow</c> attribute (<c>0</c>: always <c>nofollow</c>, see <see cref="UseNoFollowLinks"/>).
     /// </summary>
     public int DisableNoFollowLinksAfterDay { get; set; }
 
     /// <summary>
-    /// Gets or sets the age of a post in days after which it can no longer be edited (0 = never locked).
+    /// Gets or sets the number of days after which posts are locked and can no longer be edited or deleted (<c>0</c>: never).
     /// </summary>
     public int LockPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets who can see the share topic (a <see cref="YAF.Types.Constants.ViewPermissions"/> value, like the other permissions).
+    /// Gets or sets who sees the share menu of a topic (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int ShowShareTopicTo { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [enable user information hover cards].
+    /// Gets or sets a value indicating whether a card with information about a user is shown when the mouse is over the user name.
     /// </summary>
-    /// <value><c>true</c> if [enable user information hover cards]; otherwise, <c>false</c>.</value>
     public bool EnableUserInfoHoverCards { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow poll changes after first vote].
+    /// Gets or sets a value indicating whether the creator of a poll can change the question and the choices after the first vote.
     /// </summary>
-    /// <value><c>true</c> if [allow poll changes after first vote]; otherwise, <c>false</c>.</value>
     public bool AllowPollChangesAfterFirstVote { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow multiple choices].
+    /// Gets or sets a value indicating whether users can create poll questions that allow voting for more than one choice.
     /// </summary>
-    /// <value><c>true</c> if [allow multiple choices]; otherwise, <c>false</c>.</value>
     public bool AllowMultipleChoices { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow users hide poll results].
+    /// Gets or sets a value indicating whether the creator of a poll can hide its results (admins and moderators always can).
     /// </summary>
-    /// <value><c>true</c> if [allow users hide poll results]; otherwise, <c>false</c>.</value>
     public bool AllowUsersHidePollResults { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow users imaged poll].
+    /// Gets or sets a value indicating whether users can add images to the poll choices.
     /// </summary>
-    /// <value><c>true</c> if [allow users imaged poll]; otherwise, <c>false</c>.</value>
     public bool AllowUsersImagedPoll { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow private messages].
+    /// Gets or sets a value indicating whether users can send private messages to each other.
     /// </summary>
-    /// <value><c>true</c> if [allow private messages]; otherwise, <c>false</c>.</value>
     public bool AllowPrivateMessages { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show atom link].
+    /// Gets or sets a value indicating whether the links to the Atom feeds are shown.
     /// </summary>
-    /// <value><c>true</c> if [show atom link]; otherwise, <c>false</c>.</value>
     public bool ShowAtomLink { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [enable user reputation].
+    /// Gets or sets a value indicating whether users can give and remove reputation.
     /// </summary>
-    /// <value><c>true</c> if [enable user reputation]; otherwise, <c>false</c>.</value>
     public bool EnableUserReputation { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the users unlock achievements.
+    /// Gets or sets a value indicating whether the users unlock achievements (trophies) with their posts, topics and reactions.
     /// </summary>
-    /// <value><c>true</c> if [enable achievements]; otherwise, <c>false</c>.</value>
     public bool EnableAchievements { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [reputation allow negative].
+    /// Gets or sets a value indicating whether the reputation of a user can be negative.
     /// </summary>
-    /// <value><c>true</c> if [reputation allow negative]; otherwise, <c>false</c>.</value>
     public bool ReputationAllowNegative { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show guests in detailed active list].
+    /// Gets or sets a value indicating whether guests are shown in the detailed list of the active users.
     /// </summary>
-    /// <value><c>true</c> if [show guests in detailed active list]; otherwise, <c>false</c>.</value>
     public bool ShowGuestsInDetailedActiveList { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show crawlers in active list].
+    /// Gets or sets a value indicating whether crawlers are shown in the active users lists.
     /// </summary>
-    /// <value><c>true</c> if [show crawlers in active list]; otherwise, <c>false</c>.</value>
     public bool ShowCrawlersInActiveList { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show deleted messages].
+    /// Gets or sets a value indicating whether a deleted post leaves a note in the topic.
     /// </summary>
-    /// <value><c>true</c> if [show deleted messages]; otherwise, <c>false</c>.</value>
     public bool ShowDeletedMessages { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show deleted messages to all].
+    /// Gets or sets a value indicating whether the note of a deleted post is shown to all users; otherwise only to admins, moderators and the author (see <see cref="ShowDeletedMessages"/>).
     /// </summary>
-    /// <value><c>true</c> if [show deleted messages to all]; otherwise, <c>false</c>.</value>
     public bool ShowDeletedMessagesToAll { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [blank links].
+    /// Gets or sets a value indicating whether links in posts open in a new window.
     /// </summary>
-    /// <value><c>true</c> if [blank links]; otherwise, <c>false</c>.</value>
     public bool BlankLinks { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [use no follow links].
+    /// Gets or sets a value indicating whether links in posts get the <c>nofollow</c> attribute.
     /// </summary>
-    /// <value><c>true</c> if [use no follow links]; otherwise, <c>false</c>.</value>
     public bool UseNoFollowLinks { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [no count forums in active discussions].
+    /// Gets or sets a value indicating whether posts of forums that do not count posts are shown in the active discussions.
     /// </summary>
-    /// <value><c>true</c> if [no count forums in active discussions]; otherwise, <c>false</c>.</value>
     public bool NoCountForumsInActiveDiscussions { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show active discussions].
+    /// Gets or sets a value indicating whether the active discussions are shown on the forum index.
     /// </summary>
-    /// <value><c>true</c> if [show active discussions]; otherwise, <c>false</c>.</value>
     public bool ShowActiveDiscussions { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show recent users].
+    /// Gets or sets a value indicating whether the users of the last 24 hours are shown in the forum statistics.
     /// </summary>
-    /// <value><c>true</c> if [show recent users]; otherwise, <c>false</c>.</value>
     public bool ShowRecentUsers { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show forum statistics].
+    /// Gets or sets a value indicating whether the forum statistics are shown on the forum index.
     /// </summary>
-    /// <value><c>true</c> if [show forum statistics]; otherwise, <c>false</c>.</value>
     public bool ShowForumStatistics { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show page generation time].
+    /// Gets or sets a value indicating whether the time it took to create the page is shown at the bottom of the page.
     /// </summary>
-    /// <value><c>true</c> if [show page generation time]; otherwise, <c>false</c>.</value>
     public bool ShowPageGenerationTime { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show groups profile].
+    /// Gets or sets a value indicating whether the groups of a user are shown in the profile.
     /// </summary>
-    /// <value><c>true</c> if [show groups profile]; otherwise, <c>false</c>.</value>
     public bool ShowGroupsProfile { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show browsing users].
+    /// Gets or sets a value indicating whether the users who are browsing a forum or topic are shown at the bottom of the page.
     /// </summary>
-    /// <value><c>true</c> if [show browsing users]; otherwise, <c>false</c>.</value>
     public bool ShowBrowsingUsers { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show similar topics].
+    /// Gets or sets a value indicating whether similar topics are shown at the bottom of a topic.
     /// </summary>
-    /// <value><c>true</c> if [show similar topics]; otherwise, <c>false</c>.</value>
     public bool ShowSimilarTopics { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether new topics and posts are shown without reloading the page.
+    /// Gets or sets a value indicating whether new topics and posts are shown on the open pages without reloading them.
     /// </summary>
-    /// <value><c>true</c> if [enable live updates]; otherwise, <c>false</c>.</value>
     public bool EnableLiveUpdates { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show forum jump].
+    /// Gets or sets a value indicating whether the forum jump box is shown.
     /// </summary>
-    /// <value><c>true</c> if [show forum jump]; otherwise, <c>false</c>.</value>
     public bool ShowForumJump { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show medals].
+    /// Gets or sets a value indicating whether the medals of a user are shown in the posts.
     /// </summary>
-    /// <value><c>true</c> if [show medals]; otherwise, <c>false</c>.</value>
     public bool ShowMedals { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show moved].
+    /// Gets or sets a value indicating whether a moved topic leaves a link to its new place in the old forum.
     /// </summary>
-    /// <value><c>true</c> if [show moved]; otherwise, <c>false</c>.</value>
     public bool ShowMoved { get; set; }
 
     /// <summary>
-    /// Gets or sets who can see the help (a <see cref="YAF.Types.Constants.ViewPermissions"/> value, like the other permissions).
+    /// Gets or sets who sees the link to the help pages (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int ShowHelpTo { get; set; }
 
     /// <summary>
-    /// Gets or sets who can see the team (a <see cref="YAF.Types.Constants.ViewPermissions"/> value, like the other permissions).
+    /// Gets or sets who sees the link to the team page and can open it (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
     public int ShowTeamTo { get; set; }
 
@@ -531,117 +451,98 @@ public class HostSettingsInputModel
     public int ShowCalendarTo { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [scroll to post].
+    /// Gets or sets a value indicating whether opening a topic scrolls to the first unread or new post.
     /// </summary>
-    /// <value><c>true</c> if [scroll to post]; otherwise, <c>false</c>.</value>
     public bool ScrollToPost { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show scroll back to top button].
+    /// Gets or sets a value indicating whether a "back to top" button is shown when the page is scrolled down.
     /// </summary>
-    /// <value><c>true</c> if [show scroll back to top button]; otherwise, <c>false</c>.</value>
     public bool ShowScrollBackToTopButton { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [two column board layout].
+    /// Gets or sets a value indicating whether the forum index has two columns: the forums on the left, the discussions and statistics on the right.
     /// </summary>
-    /// <value><c>true</c> if [two column board layout]; otherwise, <c>false</c>.</value>
     public bool TwoColumnBoardLayout { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [use custom context menu].
+    /// Gets or sets a value indicating whether posts have an own context menu instead of the context menu of the browser.
     /// </summary>
-    /// <value><c>true</c> if [use custom context menu]; otherwise, <c>false</c>.</value>
     public bool UseCustomContextMenu { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show ads to signed in users].
+    /// Gets or sets a value indicating whether signed in users see the ad (see <see cref="AdPost"/>).
     /// </summary>
-    /// <value><c>true</c> if [show ads to signed in users]; otherwise, <c>false</c>.</value>
     public bool ShowAdsToSignedInUsers { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow user theme].
+    /// Gets or sets a value indicating whether users can choose their own theme.
     /// </summary>
-    /// <value><c>true</c> if [allow user theme]; otherwise, <c>false</c>.</value>
     public bool AllowUserTheme { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow user language].
+    /// Gets or sets a value indicating whether users can choose their own language.
     /// </summary>
-    /// <value><c>true</c> if [allow user language]; otherwise, <c>false</c>.</value>
     public bool AllowUserLanguage { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow signatures].
+    /// Gets or sets a value indicating whether users can have a signature (the length and BB codes are set for each group and rank).
     /// </summary>
-    /// <value><c>true</c> if [allow signatures]; otherwise, <c>false</c>.</value>
     public bool AllowSignatures { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow email sending].
+    /// Gets or sets a value indicating whether users can send emails to each other.
     /// </summary>
-    /// <value><c>true</c> if [allow email sending]; otherwise, <c>false</c>.</value>
     public bool AllowEmailSending { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow email change].
+    /// Gets or sets a value indicating whether users can change their email address.
     /// </summary>
-    /// <value><c>true</c> if [allow email change]; otherwise, <c>false</c>.</value>
     public bool AllowEmailChange { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow moderators view i ps].
+    /// Gets or sets a value indicating whether moderators can see the IP addresses of users.
     /// </summary>
-    /// <value><c>true</c> if [allow moderators view i ps]; otherwise, <c>false</c>.</value>
     public bool AllowModeratorsViewIPs { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow forums with same name].
+    /// Gets or sets a value indicating whether forums can have the name of another forum.
     /// </summary>
-    /// <value><c>true</c> if [allow forums with same name]; otherwise, <c>false</c>.</value>
     public bool AllowForumsWithSameName { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [avatar gallery].
+    /// Gets or sets a value indicating whether users can choose an avatar from the avatar gallery.
     /// </summary>
-    /// <value><c>true</c> if [avatar gallery]; otherwise, <c>false</c>.</value>
     public bool AvatarGallery { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [avatar upload].
+    /// Gets or sets a value indicating whether users can upload an avatar.
     /// </summary>
-    /// <value><c>true</c> if [avatar upload]; otherwise, <c>false</c>.</value>
     public bool AvatarUpload { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show quick search].
+    /// Gets or sets a value indicating whether the quick search field is shown in the header.
     /// </summary>
-    /// <value><c>true</c> if [show quick search]; otherwise, <c>false</c>.</value>
     public bool ShowQuickSearch { get; set; }
 
     /// <summary>
-    /// Gets or sets the name of the application os.
+    /// Gets or sets the operating system of the server (shown only).
     /// </summary>
-    /// <value>The name of the application os.</value>
     public string AppOsName { get; set; }
 
     /// <summary>
-    /// Gets or sets the application runtime.
+    /// Gets or sets the .NET runtime version (shown only).
     /// </summary>
-    /// <value>The application runtime.</value>
     public string AppRuntime { get; set; }
 
     /// <summary>
-    /// Gets or sets the application cores.
+    /// Gets or sets the number of processor cores (shown only).
     /// </summary>
-    /// <value>The application cores.</value>
     public string AppCores { get; set; }
 
     /// <summary>
-    /// Gets or sets the application memory.
+    /// Gets or sets the memory the application uses (shown only).
     /// </summary>
-    /// <value>The application memory.</value>
     public string AppMemory { get; set; }
 
     /// <summary>
@@ -651,280 +552,236 @@ public class HostSettingsInputModel
     public string DatabaseBackup { get; set; }
 
     /// <summary>
-    /// Gets or sets the server time correction.
+    /// Gets or sets the correction of the UTC time of the server, in minutes (-720 to 720).
     /// </summary>
-    /// <value>The server time correction.</value>
     public int ServerTimeCorrection { get; set; }
 
     /// <summary>
-    /// Gets or sets the edit time out.
+    /// Gets or sets the seconds after a post during which it can be changed without showing that it was edited.
     /// </summary>
-    /// <value>The edit time out.</value>
     public string EditTimeOut { get; set; }
 
     /// <summary>
-    /// Gets or sets the display length of the name minimum.
+    /// Gets or sets the minimum length of a user name or display name.
     /// </summary>
-    /// <value>The display length of the name minimum.</value>
     public int DisplayNameMinLength { get; set; }
 
     /// <summary>
-    /// Gets or sets the maximum length of the user name.
+    /// Gets or sets the maximum length of a user name or display name.
     /// </summary>
-    /// <value>The maximum length of the user name.</value>
     public int UserNameMaxLength { get; set; }
 
     /// <summary>
-    /// Gets or sets the maximum report post chars.
+    /// Gets or sets the maximum length of the text of a post report.
     /// </summary>
-    /// <value>The maximum report post chars.</value>
     public int MaxReportPostChars { get; set; }
 
     /// <summary>
-    /// Gets or sets the maximum size of the post.
+    /// Gets or sets the maximum size of a post, in bytes (<c>0</c>: no limit).
     /// </summary>
-    /// <value>The maximum size of the post.</value>
     public int MaxPostSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the post flood delay.
+    /// Gets or sets the seconds a user must wait before the next post (does not apply to admins and moderators).
     /// </summary>
-    /// <value>The post flood delay.</value>
     public int PostFloodDelay { get; set; }
 
     /// <summary>
-    /// Gets or sets the message history days to log.
+    /// Gets or sets the number of days the change history of a post is kept.
     /// </summary>
-    /// <value>The message history days to log.</value>
     public int MessageHistoryDaysToLog { get; set; }
 
     /// <summary>
-    /// Gets or sets the event log maximum days.
+    /// Gets or sets the number of days the event log entries are kept.
     /// </summary>
-    /// <value>The event log maximum days.</value>
     public int EventLogMaxDays { get; set; }
 
     /// <summary>
-    /// Gets or sets the event log maximum messages.
+    /// Gets or sets the maximum number of event log entries; older entries are deleted.
     /// </summary>
-    /// <value>The event log maximum messages.</value>
     public int EventLogMaxMessages { get; set; }
 
     /// <summary>
-    /// Gets or sets the minimum length of the search string.
+    /// Gets or sets the minimum length of a search text.
     /// </summary>
-    /// <value>The minimum length of the search string.</value>
     public int SearchStringMinLength { get; set; }
 
     /// <summary>
-    /// Gets or sets the return search maximum.
+    /// Gets or sets the maximum number of search results (<c>0</c>: no limit).
     /// </summary>
-    /// <value>The return search maximum.</value>
     public int ReturnSearchMax { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum statistics cache timeout.
+    /// Gets or sets how long the forum statistics are cached, in minutes.
     /// </summary>
-    /// <value>The forum statistics cache timeout.</value>
     public int ForumStatisticsCacheTimeout { get; set; }
 
     /// <summary>
-    /// Gets or sets the board user stats cache timeout.
+    /// Gets or sets how long the user statistics of the board are cached, in minutes.
     /// </summary>
-    /// <value>The board user stats cache timeout.</value>
     public int BoardUserStatsCacheTimeout { get; set; }
 
     /// <summary>
-    /// Gets or sets the active discussions cache timeout.
+    /// Gets or sets how long the active discussions are cached, in minutes.
     /// </summary>
-    /// <value>The active discussions cache timeout.</value>
     public int ActiveDiscussionsCacheTimeout { get; set; }
 
     /// <summary>
-    /// Gets or sets the board moderators cache timeout.
+    /// Gets or sets how long the moderators of the board are cached, in minutes.
     /// </summary>
-    /// <value>The board moderators cache timeout.</value>
     public int BoardModeratorsCacheTimeout { get; set; }
 
     /// <summary>
-    /// Gets or sets the online status cache timeout.
+    /// Gets or sets how long the online status of the users is cached, in milliseconds.
     /// </summary>
-    /// <value>The online status cache timeout.</value>
     public int OnlineStatusCacheTimeout { get; set; }
 
     /// <summary>
-    /// Gets or sets the active user lazy data cache timeout.
+    /// Gets or sets how long the data of the current user is cached, in minutes.
     /// </summary>
-    /// <value>The active user lazy data cache timeout.</value>
     public int ActiveUserLazyDataCacheTimeout { get; set; }
 
     /// <summary>
-    /// Gets or sets the search permissions.
+    /// Gets or sets who can use the search (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
-    /// <value>The search permissions.</value>
     public int SearchPermissions { get; set; }
 
     /// <summary>
-    /// Gets or sets the type of the spam service.
+    /// Gets or sets the spam check that is used for the posts (a <see cref="YAF.Types.Constants.SpamService"/> value).
     /// </summary>
-    /// <value>The type of the spam service.</value>
     public string SpamServiceType { get; set; }
 
     /// <summary>
-    /// Gets or sets the spam message handling.
+    /// Gets or sets what is done with a post that is detected as spam (a <see cref="YAF.Types.Constants.SpamPostHandling"/> value: nothing, flag it as unapproved or reject it).
     /// </summary>
-    /// <value>The spam message handling.</value>
     public string SpamMessageHandling { get; set; }
 
     /// <summary>
-    /// Gets or sets the type of the bot spam service.
+    /// Gets or sets the service that checks new users for bots (a <see cref="YAF.Types.Constants.BotSpamService"/> value: none, StopForumSpam.com, BotScout.com or both).
     /// </summary>
-    /// <value>The type of the bot spam service.</value>
     public string BotSpamServiceType { get; set; }
 
     /// <summary>
-    /// Gets or sets the ignore spam word check post count.
+    /// Gets or sets the number of posts from which on the posts of a user are no longer checked for spam (default <c>20</c>).
     /// </summary>
-    /// <value>The ignore spam word check post count.</value>
     public int IgnoreSpamWordCheckPostCount { get; set; }
 
     /// <summary>
-    /// Gets or sets the bot scout API key.
+    /// Gets or sets the API key of BotScout.com.
     /// </summary>
-    /// <value>The bot scout API key.</value>
     public string BotScoutApiKey { get; set; }
 
     /// <summary>
-    /// Gets or sets the stop forum spam API key.
+    /// Gets or sets the API key of StopForumSpam.com.
     /// </summary>
-    /// <value>The stop forum spam API key.</value>
     public string StopForumSpamApiKey { get; set; }
 
     /// <summary>
-    /// Gets or sets the bot handling on register.
+    /// Gets or sets what happens when the spam check finds a possible bot during the registration or a profile change:
+    /// <c>0</c> nothing, <c>1</c> log it and send an email to the admins (a new account must be approved), <c>2</c> block the user.
     /// </summary>
-    /// <value>The bot handling on register.</value>
     public string BotHandlingOnRegister { get; set; }
 
     /// <summary>
-    /// Gets or sets the send welcome notification after register.
+    /// Gets or sets how a new user is welcomed after the registration:
+    /// <c>0</c> no welcome message, <c>1</c> an email, <c>2</c> a private message.
     /// </summary>
-    /// <value>The send welcome notification after register.</value>
     public string SendWelcomeNotificationAfterRegister { get; set; }
 
     /// <summary>
-    /// Gets or sets the allowed file extensions.
+    /// Gets or sets the file extensions (comma separated, stored in lower case) that can be uploaded as attachments.
     /// </summary>
-    /// <value>The allowed file extensions.</value>
     public string AllowedFileExtensions { get; set; }
 
     /// <summary>
-    /// Gets or sets the maximum size of the file.
+    /// Gets or sets the maximum size of an uploaded file, in bytes (empty: no limit).
     /// </summary>
-    /// <value>The maximum size of the file.</value>
     public string MaxFileSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the picture attachment display treshold.
+    /// Gets or sets the maximum file size of an image attachment that is shown as image, in bytes; larger images are shown as links.
     /// </summary>
-    /// <value>The picture attachment display treshold.</value>
     public int PictureAttachmentDisplayTreshold { get; set; }
 
     /// <summary>
-    /// Gets or sets the maximum width of the image thumbnail.
+    /// Gets or sets the maximum width of the thumbnail of an attachment or album image, in pixels.
     /// </summary>
-    /// <value>The maximum width of the image thumbnail.</value>
     public int ImageThumbnailMaxWidth { get; set; }
 
     /// <summary>
-    /// Gets or sets the maximum height of the image thumbnail.
+    /// Gets or sets the maximum height of the thumbnail of an attachment or album image, in pixels.
     /// </summary>
-    /// <value>The maximum height of the image thumbnail.</value>
     public int ImageThumbnailMaxHeight { get; set; }
 
     /// <summary>
-    /// Gets or sets the width of the image attachment resize.
+    /// Gets or sets the maximum width of a resized image attachment, in pixels.
     /// </summary>
-    /// <value>The width of the image attachment resize.</value>
     public int ImageAttachmentResizeWidth { get; set; }
 
     /// <summary>
-    /// Gets or sets the height of the image attachment resize.
+    /// Gets or sets the maximum height of a resized image attachment, in pixels.
     /// </summary>
-    /// <value>The height of the image attachment resize.</value>
     public int ImageAttachmentResizeHeight { get; set; }
 
     /// <summary>
-    /// Gets or sets the hover card open delay.
+    /// Gets or sets the delay before the user info card opens, in milliseconds.
     /// </summary>
-    /// <value>The hover card open delay.</value>
     public int HoverCardOpenDelay { get; set; }
 
 
     /// <summary>
-    /// Gets or sets the popular topic views.
+    /// Gets or sets the number of views from which on a topic is hot (popular).
     /// </summary>
-    /// <value>The popular topic views.</value>
     public int PopularTopicViews { get; set; }
 
     /// <summary>
-    /// Gets or sets the popular topic replys.
+    /// Gets or sets the number of replies from which on a topic is hot (popular).
     /// </summary>
-    /// <value>The popular topic replys.</value>
     public int PopularTopicReplys { get; set; }
 
     /// <summary>
-    /// Gets or sets the popular topic days.
+    /// Gets or sets the number of days after its last post during which a topic can stay hot (popular).
     /// </summary>
-    /// <value>The popular topic days.</value>
     public int PopularTopicDays { get; set; }
 
     /// <summary>
-    /// Gets or sets the topics feed items count.
+    /// Gets or sets the maximum number of topics in a feed.
     /// </summary>
-    /// <value>The topics feed items count.</value>
     public int TopicsFeedItemsCount { get; set; }
 
     /// <summary>
-    /// Gets or sets the posts feed access.
+    /// Gets or sets who can open the feed of the posts of a topic (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
-    /// <value>The posts feed access.</value>
     public int PostsFeedAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the post latest feed access.
+    /// Gets or sets who can open the feed of the latest posts (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
-    /// <value>The post latest feed access.</value>
     public int PostLatestFeedAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the topics feed access.
+    /// Gets or sets who can open the feed of the topics (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
-    /// <value>The topics feed access.</value>
     public int TopicsFeedAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the reputation maximum negative.
+    /// Gets or sets the lowest reputation value (the left end of the reputation bar).
     /// </summary>
-    /// <value>The reputation maximum negative.</value>
     public int ReputationMaxNegative { get; set; }
 
     /// <summary>
-    /// Gets or sets the reputation maximum positive.
+    /// Gets or sets the highest reputation value (the right end of the reputation bar).
     /// </summary>
-    /// <value>The reputation maximum positive.</value>
     public int ReputationMaxPositive { get; set; }
 
     /// <summary>
-    /// Gets or sets the reputation minimum up voting.
+    /// Gets or sets the reputation a user needs to give reputation.
     /// </summary>
-    /// <value>The reputation minimum up voting.</value>
     public int ReputationMinUpVoting { get; set; }
 
     /// <summary>
-    /// Gets or sets the reputation minimum down voting.
+    /// Gets or sets the reputation a user needs to remove reputation.
     /// </summary>
-    /// <value>The reputation minimum down voting.</value>
     public int ReputationMinDownVoting { get; set; }
 
     /// <summary>
@@ -979,116 +836,97 @@ public class HostSettingsInputModel
     public int WarningExpireDays { get; set; }
 
     /// <summary>
-    /// Gets or sets the duration of the message notifcation.
+    /// Gets or sets how long a notification message is shown, in seconds.
     /// </summary>
-    /// <value>The duration of the message notifcation.</value>
     public int MessageNotifcationDuration { get; set; }
 
     /// <summary>
-    /// Gets or sets the active list time.
+    /// Gets or sets how long a user stays in the active users list after the last request, in minutes.
     /// </summary>
-    /// <value>The active list time.</value>
     public int ActiveListTime { get; set; }
 
     /// <summary>
-    /// Gets or sets the active discussions count.
+    /// Gets or sets the number of topics in the active discussions list of the forum index.
     /// </summary>
-    /// <value>The active discussions count.</value>
     public int ActiveDiscussionsCount { get; set; }
 
     /// <summary>
-    /// Gets or sets the posts per page.
+    /// Gets or sets the number of posts on a page of a topic.
     /// </summary>
-    /// <value>The posts per page.</value>
     public int PostsPerPage { get; set; }
 
     /// <summary>
-    /// Gets or sets the sub forums in forum list.
+    /// Gets or sets the number of sub forums that are listed below a forum in the forum list.
     /// </summary>
-    /// <value>The sub forums in forum list.</value>
     public int SubForumsInForumList { get; set; }
 
     /// <summary>
-    /// Gets or sets the title template.
+    /// Gets or sets the template of the title of the browser window; <c>{title}</c> is replaced with the title of the page and <c>{boardName}</c> with the name of the board.
     /// </summary>
-    /// <value>The title template.</value>
     public string TitleTemplate { get; set; }
 
     /// <summary>
-    /// Gets or sets the paging title template.
+    /// Gets or sets the part that is added to the page title on the second and later pages of a topic or forum; <c>{paging}</c> is replaced with the page number (e.g. "Page 2").
     /// </summary>
-    /// <value>The paging title template.</value>
     public string PagingTitleTemplate { get; set; }
 
     /// <summary>
-    /// Gets or sets the ad post.
+    /// Gets or sets the HTML code of the ad that is shown after the first post of a topic (empty: no ad).
     /// </summary>
-    /// <value>The ad post.</value>
     public string AdPost { get; set; }
 
     /// <summary>
-    /// Gets or sets the name of the allow create topics same.
+    /// Gets or sets who can create a topic with the subject of an existing topic (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
-    /// <value>The name of the allow create topics same.</value>
     public int AllowCreateTopicsSameName { get; set; }
 
     /// <summary>
-    /// Gets or sets the report post permissions.
+    /// Gets or sets who can report posts (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
-    /// <value>The report post permissions.</value>
     public int ReportPostPermissions { get; set; }
 
     /// <summary>
-    /// Gets or sets the active users view permissions.
+    /// Gets or sets who can view the list of the active users (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
-    /// <value>The active users view permissions.</value>
     public int ActiveUsersViewPermissions { get; set; }
 
     /// <summary>
-    /// Gets or sets the profile view permissions.
+    /// Gets or sets who can view the profiles of other users (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
-    /// <value>The profile view permissions.</value>
     public int ProfileViewPermissions { get; set; }
 
     /// <summary>
-    /// Gets or sets the members ListView permissions.
+    /// Gets or sets who can view the members list (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
     /// </summary>
-    /// <value>The members ListView permissions.</value>
     public int MembersListViewPermissions { get; set; }
 
     /// <summary>
-    /// Gets or sets the size of the avatar.
+    /// Gets or sets the maximum file size of an uploaded avatar, in bytes.
     /// </summary>
-    /// <value>The size of the avatar.</value>
     public string AvatarSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the width of the avatar.
+    /// Gets or sets the maximum width of an avatar, in pixels.
     /// </summary>
-    /// <value>The width of the avatar.</value>
     public int AvatarWidth { get; set; }
 
     /// <summary>
-    /// Gets or sets the height of the avatar.
+    /// Gets or sets the maximum height of an avatar, in pixels.
     /// </summary>
-    /// <value>The height of the avatar.</value>
     public int AvatarHeight { get; set; }
 
     /// <summary>
-    /// Gets or sets the generated avatar of users without an own avatar.
+    /// Gets or sets the generated avatar of users without an own avatar (a <see cref="YAF.Types.Constants.AvatarStyle"/> value).
     /// </summary>
-    /// <value>The avatar style.</value>
     public int AvatarStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets the editor enter mode.
+    /// Gets or sets what the Enter key inserts in the editor (a <see cref="YAF.Types.Constants.EnterMode"/> value: a line break or a new paragraph).
     /// </summary>
-    /// <value>The editor enter mode.</value>
     public int EditorEnterMode { get; set; }
 
     /// <summary>
-    /// Gets or sets the last tab identifier.
+    /// Gets or sets the tab of the host settings that was open (e.g. <c>Setup</c>), shown again after a post.
     /// </summary>
-    /// <value>The last tab identifier.</value>
     public string LastTabId { get; set; } = "Setup";
 }

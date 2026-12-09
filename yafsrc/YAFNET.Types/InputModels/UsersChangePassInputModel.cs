@@ -25,31 +25,27 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the change password tab of Admin &gt; Edit User.
 /// </summary>
 public class UsersChangePassInputModel
 {
     /// <summary>
-    /// Gets or sets the user identifier.
+    /// Gets or sets the id of the edited user.
     /// </summary>
-    /// <value>The user identifier.</value>
     public int UserId { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [email notify].
+    /// Gets or sets a value indicating whether the user gets an email with the new password.
     /// </summary>
-    /// <value><c>true</c> if [email notify]; otherwise, <c>false</c>.</value>
     public bool EmailNotify { get; set; }
 
     /// <summary>
-    /// Creates new password.
+    /// Gets or sets the new password.
     /// </summary>
-    /// <value>The new password.</value>
     public string NewPassword { get; set; }
 
     /// <summary>
-    /// Creates new passwordconfirm.
+    /// Gets or sets the new password again, to confirm it.
     /// </summary>
-    /// <value>The new password confirm.</value>
     public string NewPasswordConfirm { get; set; }
 }

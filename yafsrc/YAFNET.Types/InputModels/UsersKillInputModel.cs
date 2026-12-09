@@ -25,43 +25,37 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the kill tab of Admin &gt; Edit User, which removes a spammer.
 /// </summary>
 public class UsersKillInputModel
 {
     /// <summary>
-    /// Gets or sets the user identifier.
+    /// Gets or sets the id of the edited user.
     /// </summary>
-    /// <value>The user identifier.</value>
     public int UserId { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [report user].
+    /// Gets or sets a value indicating whether the user is reported as a bot to StopForumSpam.com.
     /// </summary>
-    /// <value><c>true</c> if [report user]; otherwise, <c>false</c>.</value>
     public bool ReportUser { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [ban name].
+    /// Gets or sets a value indicating whether the user name is banned.
     /// </summary>
-    /// <value><c>true</c> if [ban name]; otherwise, <c>false</c>.</value>
     public bool BanName { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets a value indicating whether [ban ips].
+    /// Gets or sets a value indicating whether the IP addresses of the user are banned.
     /// </summary>
-    /// <value><c>true</c> if [ban ips]; otherwise, <c>false</c>.</value>
     public bool BanIps { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets a value indicating whether [ban email].
+    /// Gets or sets a value indicating whether the email address of the user is banned.
     /// </summary>
-    /// <value><c>true</c> if [ban email]; otherwise, <c>false</c>.</value>
     public bool BanEmail { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets the suspend or delete.
+    /// Gets or sets what happens to the account: <c>suspend</c> or <c>delete</c>.
     /// </summary>
-    /// <value>The suspend or delete.</value>
     public string SuspendOrDelete { get; set; }
 }

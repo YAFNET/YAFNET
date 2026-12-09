@@ -25,80 +25,68 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Edit Forum page.
 /// </summary>
 public class EditForumInputModel
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the id of the forum (<c>0</c> for a new forum; for a copy the id of the copied forum).
     /// </summary>
-    /// <value>The identifier.</value>
     public int Id { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="EditForumInputModel"/> is copy.
+    /// Gets or sets a value indicating whether the forum is a copy of the forum <see cref="Id"/>, saved as a new forum.
     /// </summary>
-    /// <value><c>true</c> if copy; otherwise, <c>false</c>.</value>
     public bool Copy { get; set; }
 
     /// <summary>
-    /// Gets or sets the category identifier.
+    /// Gets or sets the id of the category of the forum.
     /// </summary>
-    /// <value>The category identifier.</value>
     public int CategoryID { get; set; }
 
     /// <summary>
-    /// Gets or sets the parent identifier.
+    /// Gets or sets the id of the parent forum, which makes the forum a sub forum.
     /// </summary>
-    /// <value>The parent identifier.</value>
     public int? ParentID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the forum.
     /// </summary>
-    /// <value>The name.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the forum.
     /// </summary>
-    /// <value>The description.</value>
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort order.
+    /// Gets or sets the sort order of the forum in its category.
     /// </summary>
-    /// <value>The sort order.</value>
     public int SortOrder { get; set; }
 
     /// <summary>
-    /// Gets or sets the remote URL.
+    /// Gets or sets a URL the forum links to instead of showing its topics.
     /// </summary>
-    /// <value>The remote URL.</value>
     public string RemoteURL { get; set; }
 
     /// <summary>
-    /// Gets or sets the theme URL.
+    /// Gets or sets the theme of the forum, if it differs from the theme of the board.
     /// </summary>
-    /// <value>The theme URL.</value>
     public string ThemeURL { get; set; }
 
     /// <summary>
-    /// Gets or sets the image URL.
+    /// Gets or sets the image shown next to the forum (empty: the default image).
     /// </summary>
-    /// <value>The image URL.</value>
     public string ImageURL { get; set; }
 
     /// <summary>
-    /// Gets or sets the styles.
+    /// Gets or sets the CSS styles of the forum name in the forum lists.
     /// </summary>
-    /// <value>The styles.</value>
     public string Styles { get; set; }
 
     /// <summary>
-    /// Gets or sets the moderated post count.
+    /// Gets or sets the number of posts from which on the posts of a user are no longer moderated (see <see cref="ModerateAllPosts"/>).
     /// </summary>
-    /// <value>The moderated post count.</value>
     public int ModeratedPostCount { get; set; } = 5;
 
     /// <summary>
@@ -114,38 +102,32 @@ public class EditForumInputModel
     public int? AutoLockSolvedDays { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [moderate all posts].
+    /// Gets or sets a value indicating whether all posts are moderated, whatever the post count of the user is.
     /// </summary>
-    /// <value><c>true</c> if [moderate all posts]; otherwise, <c>false</c>.</value>
     public bool ModerateAllPosts { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets a value indicating whether [moderate new topic only].
+    /// Gets or sets a value indicating whether only new topics are moderated, not the replies.
     /// </summary>
-    /// <value><c>true</c> if [moderate new topic only]; otherwise, <c>false</c>.</value>
     public bool ModerateNewTopicOnly { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="EditForumInputModel"/> is moderated.
+    /// Gets or sets a value indicating whether the posts of the forum must be approved by a moderator.
     /// </summary>
-    /// <value><c>true</c> if moderated; otherwise, <c>false</c>.</value>
     public bool Moderated { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is test.
+    /// Gets or sets a value indicating whether the posts of the forum do not count (for the ranks and the statistics).
     /// </summary>
-    /// <value><c>true</c> if this instance is test; otherwise, <c>false</c>.</value>
     public bool IsTest { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="EditForumInputModel"/> is locked.
+    /// Gets or sets a value indicating whether the forum is locked (no one can post or reply).
     /// </summary>
-    /// <value><c>true</c> if locked; otherwise, <c>false</c>.</value>
     public bool Locked { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [hide no access].
+    /// Gets or sets a value indicating whether the forum is hidden from users without read access.
     /// </summary>
-    /// <value><c>true</c> if [hide no access]; otherwise, <c>false</c>.</value>
     public bool HideNoAccess { get; set; }
 }

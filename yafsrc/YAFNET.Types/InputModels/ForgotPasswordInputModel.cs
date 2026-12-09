@@ -27,12 +27,12 @@ using System.ComponentModel.DataAnnotations;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Account &gt; Forgot Password page.
 /// </summary>
 public class ForgotPasswordInputModel
 {
     /// <summary>
-    /// Gets or sets the email.
+    /// Gets or sets the user name or the email address of the account.
     /// </summary>
     [Required]
     public string UserName { get; set; }

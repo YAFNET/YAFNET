@@ -25,37 +25,32 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Post Message page (a reply).
 /// </summary>
 public class PostMessageInputModel
 {
     /// <summary>
-    /// Gets or sets from.
+    /// Gets or sets the name of the author (entered by guests).
     /// </summary>
-    /// <value>From.</value>
     public string From { get; set; }
 
     /// <summary>
-    /// Gets or sets the editor.
+    /// Gets or sets the text of the post (BB code).
     /// </summary>
-    /// <value>The editor.</value>
     public string Editor { get; set; }
 
     /// <summary>
-    /// Gets or sets the preview message.
+    /// Gets or sets the text that is shown in the preview.
     /// </summary>
-    /// <value>The preview message.</value>
     public string PreviewMessage { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="PostMessageInputModel"/> is persistent.
+    /// Gets or sets a value indicating whether the post is persistent: it is not deleted when the forum is pruned.
     /// </summary>
-    /// <value><c>true</c> if persistent; otherwise, <c>false</c>.</value>
     public bool Persistent { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [topic watch].
+    /// Gets or sets a value indicating whether the user watches the topic and gets notifications about new posts.
     /// </summary>
-    /// <value><c>true</c> if [topic watch]; otherwise, <c>false</c>.</value>
     public bool TopicWatch { get; set; }
 }

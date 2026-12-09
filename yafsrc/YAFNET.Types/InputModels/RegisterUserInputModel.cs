@@ -27,7 +27,7 @@ using System.ComponentModel.DataAnnotations;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Register User page, where an admin creates a user.
 /// </summary>
 public class RegisterUserInputModel
 {
@@ -39,9 +39,8 @@ public class RegisterUserInputModel
     public string Password { get; set; }
 
     /// <summary>
-    /// Gets or sets the password2.
+    /// Gets or sets the password again, to confirm it.
     /// </summary>
-    /// <value>The password2.</value>
     [Required]
     public string Password2 { get; set; }
 

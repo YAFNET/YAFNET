@@ -25,91 +25,77 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Edit BB Code page (a BB code extension).
 /// </summary>
 public class EditBBCodeInputModel
 {
     /// <summary>
-    /// Gets or sets the bb code identifier.
+    /// Gets or sets the id of the BB code (<c>0</c> for a new BB code).
     /// </summary>
-    /// <value>The bb code identifier.</value>
     public int BBCodeId { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the BB code (the tag without brackets).
     /// </summary>
-    /// <value>The name.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the execute order.
+    /// Gets or sets the order in which the BB code extensions are executed (lowest first).
     /// </summary>
-    /// <value>The execute order.</value>
     public int ExecOrder { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the BB code for the users.
     /// </summary>
-    /// <value>The description.</value>
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the on click js.
+    /// Gets or sets the JavaScript that runs when the editor button of the BB code is clicked.
     /// </summary>
-    /// <value>The on click js.</value>
     public string OnClickJS { get; set; }
 
     /// <summary>
-    /// Gets or sets the display js.
+    /// Gets or sets the JavaScript that helps to display the BB code.
     /// </summary>
-    /// <value>The display js.</value>
     public string DisplayJS { get; set; }
 
     /// <summary>
-    /// Gets or sets the edit js.
+    /// Gets or sets the JavaScript that changes the editor (<c>{editorid}</c> is replaced with the id of the editor).
     /// </summary>
-    /// <value>The edit js.</value>
     public string EditJS { get; set; }
 
     /// <summary>
-    /// Gets or sets the display CSS.
+    /// Gets or sets the CSS that helps to display the BB code.
     /// </summary>
-    /// <value>The display CSS.</value>
     public string DisplayCSS { get; set; }
 
     /// <summary>
-    /// Gets or sets the search reg ex.
+    /// Gets or sets the regular expression that finds the BB code.
     /// </summary>
-    /// <value>The search reg ex.</value>
     public string SearchRegEx { get; set; }
 
     /// <summary>
-    /// Gets or sets the replace reg ex.
+    /// Gets or sets the regular expression that replaces the found BB code.
     /// </summary>
-    /// <value>The replace reg ex.</value>
     public string ReplaceRegEx { get; set; }
 
     /// <summary>
-    /// Gets or sets the variables.
+    /// Gets or sets the variables of the replacement, separated by <c>;</c>.
     /// </summary>
-    /// <value>The variables.</value>
     public string Variables { get; set; }
 
     /// <summary>
-    /// Gets or sets the module class.
+    /// Gets or sets the full class name of the server-side module that renders the BB code.
     /// </summary>
-    /// <value>The module class.</value>
     public string ModuleClass { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [use module].
+    /// Gets or sets a value indicating whether the server-side module (<see cref="ModuleClass"/>) is used instead of <see cref="ReplaceRegEx"/>.
     /// </summary>
-    /// <value><c>true</c> if [use module]; otherwise, <c>false</c>.</value>
     public bool UseModule { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [use toolbar].
+    /// Gets or sets a value indicating whether the BB code has a button in the toolbar of the editor.
     /// </summary>
-    /// <value><c>true</c> if [use toolbar]; otherwise, <c>false</c>.</value>
     public bool UseToolbar { get; set; }
 }

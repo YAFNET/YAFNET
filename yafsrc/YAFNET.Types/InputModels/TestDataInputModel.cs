@@ -25,295 +25,247 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Test Data page, which creates test users, boards, categories, forums, topics, posts and private messages.
 /// </summary>
 public class TestDataInputModel
 {
     /// <summary>
-    /// Gets or sets the forum prefix tb.
+    /// Gets or sets the prefix of the names of the created forums.
     /// </summary>
-    /// <value>The forum prefix tb.</value>
     public string ForumPrefixTB { get; set; } = "frm-";
 
     /// <summary>
-    /// Gets or sets the topic prefix tb.
+    /// Gets or sets the prefix of the subjects of the created topics.
     /// </summary>
-    /// <value>The topic prefix tb.</value>
     public string TopicPrefixTB { get; set; } = "topic-";
 
     /// <summary>
-    /// Gets or sets the message content prefix tb.
+    /// Gets or sets the prefix of the texts of the created posts.
     /// </summary>
-    /// <value>The message content prefix tb.</value>
     public string MessageContentPrefixTB { get; set; } = "msg-";
 
     /// <summary>
-    /// Gets or sets the category prefix tb.
+    /// Gets or sets the prefix of the names of the created categories.
     /// </summary>
-    /// <value>The category prefix tb.</value>
     public string CategoryPrefixTB { get; set; } = "cat-";
 
     /// <summary>
-    /// Gets or sets the board prefix tb.
+    /// Gets or sets the prefix of the names of the created boards.
     /// </summary>
-    /// <value>The board prefix tb.</value>
     public string BoardPrefixTB { get; set; } = "brd-";
 
     /// <summary>
-    /// Gets or sets the user prefix tb.
+    /// Gets or sets the prefix of the names of the created users.
     /// </summary>
-    /// <value>The user prefix tb.</value>
     public string UserPrefixTB { get; set; } = "usr-";
 
     /// <summary>
-    /// Gets or sets the last tab identifier.
+    /// Gets or sets the tab of the page that is open (default <c>View1</c>).
     /// </summary>
-    /// <value>The last tab identifier.</value>
     public string LastTabId { get; set; } = "View1";
 
     /// <summary>
-    /// Gets or sets the users number.
+    /// Gets or sets the number of users that are created.
     /// </summary>
-    /// <value>The users number.</value>
     public int UsersNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the users boards list.
+    /// Gets or sets the id of the board the users are created in.
     /// </summary>
-    /// <value>The users boards list.</value>
     public int UsersBoardsList { get; set; }
 
     /// <summary>
-    /// Gets or sets the password.
+    /// Gets or sets the password of the created users.
     /// </summary>
-    /// <value>The password.</value>
     public string Password { get; set; } = "TestUser1234?";
 
     /// <summary>
-    /// Gets or sets the password2.
+    /// Gets or sets the password of the created users again (shown in the form, not checked when the users are created).
     /// </summary>
-    /// <value>The password2.</value>
     public string Password2 { get; set; } = "TestUser1234?";
 
     /// <summary>
-    /// Gets or sets the question.
+    /// Gets or sets the security question of the created users. Not used by the page.
     /// </summary>
-    /// <value>The question.</value>
     public string Question { get; set; }
 
     /// <summary>
-    /// Gets or sets the answer.
+    /// Gets or sets the security answer of the created users. Not used by the page.
     /// </summary>
-    /// <value>The answer.</value>
     public string Answer { get; set; }
 
     /// <summary>
-    /// Gets or sets the location.
+    /// Gets or sets the location of the created users (shown in the form, not used when the users are created).
     /// </summary>
-    /// <value>The location.</value>
     public string Location { get; set; }
 
     /// <summary>
-    /// Gets or sets the home page.
+    /// Gets or sets the home page of the created users (shown in the form, not used when the users are created).
     /// </summary>
-    /// <value>The home page.</value>
     public string HomePage { get; set; }
 
     /// <summary>
-    /// Gets or sets the board number.
+    /// Gets or sets the number of boards that are created.
     /// </summary>
-    /// <value>The board number.</value>
     public int BoardNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the boards users number.
+    /// Gets or sets the number of users that are created in each new board.
     /// </summary>
-    /// <value>The boards users number.</value>
     public int BoardsUsersNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the categories number.
+    /// Gets or sets the number of categories that are created.
     /// </summary>
-    /// <value>The categories number.</value>
     public int CategoriesNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the categories boards list.
+    /// Gets or sets the id of the board the categories are created in.
     /// </summary>
-    /// <value>The categories boards list.</value>
     public int CategoriesBoardsList { get; set; }
 
     /// <summary>
-    /// Gets or sets the categories forums number.
+    /// Gets or sets the number of forums that are created in each new category.
     /// </summary>
-    /// <value>The categories forums number.</value>
     public int CategoriesForumsNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the categories topics number.
+    /// Gets or sets the number of topics that are created in each forum of a new category.
     /// </summary>
-    /// <value>The categories topics number.</value>
     public int CategoriesTopicsNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the categories messages number.
+    /// Gets or sets the number of posts that are created in each topic of a new category.
     /// </summary>
-    /// <value>The categories messages number.</value>
     public int CategoriesMessagesNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the forums number.
+    /// Gets or sets the number of forums that are created.
     /// </summary>
-    /// <value>The forums number.</value>
     public int ForumsNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [forums count messages].
+    /// Gets or sets a value indicating whether the posts of the created forums count.
     /// </summary>
-    /// <value><c>true</c> if [forums count messages]; otherwise, <c>false</c>.</value>
     public bool ForumsCountMessages { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets a value indicating whether [forums hide no access].
+    /// Gets or sets a value indicating whether the created forums are hidden from users without access (shown in the form, not used when the forums are created).
     /// </summary>
-    /// <value><c>true</c> if [forums hide no access]; otherwise, <c>false</c>.</value>
     public bool ForumsHideNoAccess { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets the forums start mask.
+    /// Gets or sets the id of the access mask of the created forums.
     /// </summary>
-    /// <value>The forums start mask.</value>
     public int ForumsStartMask { get; set; }
 
     /// <summary>
-    /// Gets or sets the forums category.
+    /// Gets or sets the id of the category the forums are created in.
     /// </summary>
-    /// <value>The forums category.</value>
     public int ForumsCategory { get; set; }
 
     /// <summary>
-    /// Gets or sets the forums parent.
+    /// Gets or sets the id of the parent forum of the created forums.
     /// </summary>
-    /// <value>The forums parent.</value>
     public int ForumsParent { get; set; }
 
     /// <summary>
-    /// Gets or sets the forums topics number.
+    /// Gets or sets the number of topics that are created in each new forum.
     /// </summary>
-    /// <value>The forums topics number.</value>
     public int ForumsTopicsNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the forums messages number.
+    /// Gets or sets the number of posts that are created in each topic of a new forum.
     /// </summary>
-    /// <value>The forums messages number.</value>
     public int ForumsMessagesNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the topics number.
+    /// Gets or sets the number of topics that are created.
     /// </summary>
-    /// <value>The topics number.</value>
     public int TopicsNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the topics priority list.
+    /// Gets or sets the priority of the created topics: <c>0</c> normal, <c>1</c> sticky, <c>2</c> announcement.
     /// </summary>
-    /// <value>The topics priority list.</value>
     public int TopicsPriorityList { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [poll create].
+    /// Gets or sets a value indicating whether the created topics get a poll.
     /// </summary>
-    /// <value><c>true</c> if [poll create]; otherwise, <c>false</c>.</value>
     public bool PollCreate { get; set; }
 
     /// <summary>
-    /// Gets or sets the topics category.
+    /// Gets or sets the id of the category of the forum the topics are created in.
     /// </summary>
-    /// <value>The topics category.</value>
     public int TopicsCategory { get; set; }
 
     /// <summary>
-    /// Gets or sets the topics forum.
+    /// Gets or sets the id of the forum the topics are created in.
     /// </summary>
-    /// <value>The topics forum.</value>
     public int TopicsForum { get; set; }
 
     /// <summary>
-    /// Gets or sets the topics messages number.
+    /// Gets or sets the number of posts that are created in each new topic.
     /// </summary>
-    /// <value>The topics messages number.</value>
     public int TopicsMessagesNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the posts number.
+    /// Gets or sets the number of posts that are created.
     /// </summary>
-    /// <value>The posts number.</value>
     public int PostsNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the posts category.
+    /// Gets or sets the id of the category of the forum of the topic the posts are created in.
     /// </summary>
-    /// <value>The posts category.</value>
     public int PostsCategory { get; set; }
 
     /// <summary>
-    /// Gets or sets the posts forum.
+    /// Gets or sets the id of the forum of the topic the posts are created in.
     /// </summary>
-    /// <value>The posts forum.</value>
     public int PostsForum { get; set; }
 
     /// <summary>
-    /// Gets or sets the posts topic.
+    /// Gets or sets the id of the topic the posts are created in.
     /// </summary>
-    /// <value>The posts topic.</value>
     public int PostsTopic { get; set; }
 
     /// <summary>
-    /// Gets or sets my message.
+    /// Gets or sets the text that is added to the created posts.
     /// </summary>
-    /// <value>My message.</value>
     public string MyMessage { get; set; }
 
     /// <summary>
-    /// Gets or sets the p messages number.
+    /// Gets or sets the number of private messages that are created.
     /// </summary>
-    /// <value>The p messages number.</value>
     public int PMessagesNumber { get; set; }
 
     /// <summary>
-    /// Gets or sets the p messages boards list.
+    /// Gets or sets the id of the board of the private messages (shown in the form, not used when the messages are created).
     /// </summary>
-    /// <value>The p messages boards list.</value>
     public int PMessagesBoardsList { get; set; }
 
     /// <summary>
-    /// Gets or sets from.
+    /// Gets or sets the user name of the sender of the private messages.
     /// </summary>
-    /// <value>From.</value>
     public string From { get; set; }
 
     /// <summary>
-    /// Gets or sets to.
+    /// Gets or sets the user name of the recipient of the private messages.
     /// </summary>
-    /// <value>To.</value>
     public string To { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [p messages to all].
+    /// Gets or sets a value indicating whether the private messages are sent to all users (a disabled check box, not used).
     /// </summary>
-    /// <value><c>true</c> if [p messages to all]; otherwise, <c>false</c>.</value>
     public bool PMessagesToAll { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [mark read].
+    /// Gets or sets a value indicating whether the created private messages are marked as read.
     /// </summary>
-    /// <value><c>true</c> if [mark read]; otherwise, <c>false</c>.</value>
     public bool MarkRead { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets the p message text.
+    /// Gets or sets the text that is added to the created private messages.
     /// </summary>
-    /// <value>The p message text.</value>
     public string PMessageText { get; set; }
 }

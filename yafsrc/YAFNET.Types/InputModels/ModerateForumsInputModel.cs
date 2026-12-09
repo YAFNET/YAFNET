@@ -25,25 +25,22 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Moderate &gt; Forums page (moving the selected topics).
 /// </summary>
 public class ModerateForumsInputModel
 {
     /// <summary>
-    /// Gets or sets a value indicating whether [leave pointer].
+    /// Gets or sets a value indicating whether a moved topic leaves a link in the old forum.
     /// </summary>
-    /// <value><c>true</c> if [leave pointer]; otherwise, <c>false</c>.</value>
     public bool LeavePointer { get; set; }
 
     /// <summary>
-    /// Gets or sets the link days.
+    /// Gets or sets the days the link in the old forum is kept.
     /// </summary>
-    /// <value>The link days.</value>
     public int LinkDays { get; set; } = 1;
 
     /// <summary>
-    /// Gets or sets the forum list selected.
+    /// Gets or sets the id of the forum the topics are moved to.
     /// </summary>
-    /// <value>The forum list selected.</value>
     public int ForumListSelected { get; set; }
 }

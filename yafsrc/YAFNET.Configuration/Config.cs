@@ -25,70 +25,74 @@
 namespace YAF.Configuration;
 
 /// <summary>
-/// Static class that access the app settings in the web.config file
+/// Holds the static configuration of the forum. The values are copied at startup from the
+/// <c>BoardConfiguration</c> section of the <c>appsettings.json</c>.
 /// </summary>
 public static class Config
 {
     /// <summary>
-    /// Gets or sets the SQL Command Timeout.
+    /// Gets or sets the timeout of the database commands, in seconds (<c>0</c> means no limit).
     /// </summary>
     public static int SqlCommandTimeout { get; set; }
 
     /// <summary>
-    /// Gets or sets the database schema.
+    /// Gets or sets the database schema the PostgreSQL provider uses for the forum tables.
     /// </summary>
     public static string DatabaseSchema { get; set; }
 
     /// <summary>
-    ///     Gets or sets DatabaseObjectQualifier.
+    ///     Gets or sets the prefix of the forum's database tables (e.g. <c>yaf_</c>).
     /// </summary>
     public static string DatabaseObjectQualifier { get; set; }
 
     /// <summary>
-    ///     Gets or sets DatabaseOwner.
+    ///     Gets or sets the owner of the forum's database objects (e.g. <c>dbo</c>).
     /// </summary>
     public static string DatabaseOwner { get; set; }
 
     /// <summary>
-    ///     Gets or sets the Current BoardID -- default is 1.
+    ///     Gets or sets the id of the board the application shows (default <c>1</c>).
     /// </summary>
     public static int BoardID { get; set; }
 
     /// <summary>
-    ///     Gets or sets the Current CategoryID -- default is null.
+    ///     Gets or sets the id of the only category the forum index shows; <c>0</c> shows all categories.
     /// </summary>
     public static int CategoryID { get; set; }
 
     /// <summary>
-    /// Gets or sets the URL rewriting mode.
+    /// Gets or sets how the texts in the URLs (slugs) are built: <c>Unicode</c> keeps unicode characters,
+    /// <c>Translit</c> transliterates them to ASCII characters, any other value replaces non-ASCII characters with dashes.
     /// </summary>
     /// <value>The URL rewriting mode.</value>
     public static string UrlRewritingMode { get; set; }
 
     /// <summary>
-    /// Gets or sets the legacy membership hash algorithm type.
+    /// Gets or sets the hash algorithm of the passwords of users migrated from the old ASP.NET membership (YAF.NET 2.x).
     /// </summary>
     public static HashAlgorithmType LegacyMembershipHashAlgorithmType { get; set; } = HashAlgorithmType.SHA1;
 
     /// <summary>
-    /// Gets or sets the legacy membership hash case.
+    /// Gets or sets the letter case of the hex password hashes of users migrated from the old ASP.NET membership.
     /// </summary>
     public static HashCaseType LegacyMembershipHashCase { get; set; } = HashCaseType.None;
 
     /// <summary>
-    /// Gets or sets a value indicating whether legacy membership hash hex.
+    /// Gets or sets a value indicating whether the password hashes of users migrated from the old ASP.NET membership
+    /// are hex strings (otherwise Base64).
     /// </summary>
     public static bool LegacyMembershipHashHex { get; set; }
 
     /// <summary>
-    /// Gets or sets the web root path.
+    /// Gets or sets the web root path that is used instead of the one of the host environment
+    /// (set when the static files come from the NuGet package).
     /// </summary>
     /// <value>The web root path.</value>
     public static string WebRootPath { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [use rate limiter].
+    /// Gets or sets a value indicating whether the rate limiter middleware is used.
     /// </summary>
-    /// <value><c>true</c> if [use rate limiter]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the rate limiter is used; otherwise, <c>false</c>.</value>
     public static bool UseRateLimiter { get; set; }
 }

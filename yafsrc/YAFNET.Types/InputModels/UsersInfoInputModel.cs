@@ -25,79 +25,67 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the user info tab of Admin &gt; Edit User.
 /// </summary>
 public class UsersInfoInputModel
 {
     /// <summary>
-    /// Gets or sets the rank identifier.
+    /// Gets or sets the id of the rank of the user.
     /// </summary>
-    /// <value>The rank identifier.</value>
     public int RankID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the user name (shown only).
     /// </summary>
-    /// <value>The name.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the display name.
+    /// Gets or sets the display name of the user (shown only).
     /// </summary>
-    /// <value>The display name.</value>
     public string DisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the email.
+    /// Gets or sets the email address of the user (shown only).
     /// </summary>
-    /// <value>The email.</value>
     public string Email { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is host admin x.
+    /// Gets or sets a value indicating whether the user is a host admin (full access to all admin and host pages).
     /// </summary>
-    /// <value><c>true</c> if this instance is host admin x; otherwise, <c>false</c>.</value>
     public bool IsHostAdminX { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is approved.
+    /// Gets or sets a value indicating whether the account is approved and the user can log in.
     /// </summary>
-    /// <value><c>true</c> if this instance is approved; otherwise, <c>false</c>.</value>
     public bool IsApproved { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is guest x.
+    /// Gets or sets a value indicating whether the user is the guest user.
     /// </summary>
-    /// <value><c>true</c> if this instance is guest x; otherwise, <c>false</c>.</value>
     public bool IsGuestX { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is excluded from active users.
+    /// Gets or sets a value indicating whether the user is not shown in the active users lists.
     /// </summary>
-    /// <value><c>true</c> if this instance is excluded from active users; otherwise, <c>false</c>.</value>
     public bool IsExcludedFromActiveUsers { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="UsersInfoInputModel"/> is moderated.
+    /// Gets or sets a value indicating whether all posts of the user must be approved by a moderator.
     /// </summary>
-    /// <value><c>true</c> if moderated; otherwise, <c>false</c>.</value>
     public bool Moderated { get; set; }
 
     /// <summary>
-    /// Gets or sets the joined.
+    /// Gets or sets when the user registered (invariant culture date string).
     /// </summary>
-    /// <value>The joined.</value>
     public string Joined { get; set; }
 
     /// <summary>
-    /// Gets or sets the last visit.
+    /// Gets or sets the last visit of the user (invariant culture date string).
     /// </summary>
-    /// <value>The last visit.</value>
     public string LastVisit { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [un disable user].
+    /// Gets or sets a value indicating whether the user is enabled. Not used by the page.
     /// </summary>
-    /// <value><c>true</c> if [un disable user]; otherwise, <c>false</c>.</value>
     public bool UnDisableUser { get; set; } = true;
 }

@@ -32,32 +32,28 @@ using YAF.Types.Models;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the profile tab of Admin &gt; Edit User.
 /// </summary>
 public class UsersProfileInputModel
 {
     /// <summary>
-    /// Gets or sets the user identifier.
+    /// Gets or sets the id of the edited user.
     /// </summary>
-    /// <value>The user identifier.</value>
     public int UserId { get; set; }
 
     /// <summary>
-    /// Gets or sets the display name.
+    /// Gets or sets the display name of the user.
     /// </summary>
-    /// <value>The display name.</value>
     public string DisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the name of the real.
+    /// Gets or sets the real name of the user.
     /// </summary>
-    /// <value>The name of the real.</value>
     public string RealName { get; set; }
 
     /// <summary>
-    /// Gets or sets the birthday.
+    /// Gets or sets the birthday of the user.
     /// </summary>
-    /// <value>The birthday.</value>
     [DataType(DataType.Date)]
     public string Birthday { get; set; }
 
@@ -69,34 +65,29 @@ public class UsersProfileInputModel
     public string Occupation { get; set; }
 
     /// <summary>
-    /// Gets or sets the interests.
+    /// Gets or sets the interests of the user.
     /// </summary>
-    /// <value>The interests.</value>
     [BindProperty, MaxLength(400)]
     public string Interests { get; set; }
 
     /// <summary>
-    /// Gets or sets the gender.
+    /// Gets or sets the gender of the user (the value of the gender list).
     /// </summary>
-    /// <value>The gender.</value>
     public string Gender { get; set; }
 
     /// <summary>
-    /// Gets or sets the location.
+    /// Gets or sets the location of the user (free text).
     /// </summary>
-    /// <value>The location.</value>
     public string Location { get; set; }
 
     /// <summary>
-    /// Gets or sets the country.
+    /// Gets or sets the country code of the user.
     /// </summary>
-    /// <value>The country.</value>
     public string Country { get; set; }
 
     /// <summary>
-    /// Gets or sets the region.
+    /// Gets or sets the region of the user (a value of the regions of <see cref="Country"/>).
     /// </summary>
-    /// <value>The region.</value>
     public string Region { get; set; }
 
     /// <summary>
@@ -106,22 +97,19 @@ public class UsersProfileInputModel
     public string City { get; set; }
 
     /// <summary>
-    /// Gets or sets the home page.
+    /// Gets or sets the URL of the home page of the user.
     /// </summary>
-    /// <value>The home page.</value>
     [DataType(DataType.Url)]
     public string HomePage { get; set; }
 
     /// <summary>
-    /// Gets or sets the blog.
+    /// Gets or sets the URL of the blog of the user.
     /// </summary>
-    /// <value>The blog.</value>
     [DataType(DataType.Url)]
     public string Blog { get; set; }
 
     /// <summary>
-    /// Gets or sets the custom profile.
+    /// Gets or sets the custom profile fields of the board with the values of the user.
     /// </summary>
-    /// <value>The custom profile.</value>
     public List<ProfileDefinition> CustomProfile { get; set; }
 }

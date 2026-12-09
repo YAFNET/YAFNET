@@ -27,54 +27,47 @@ using System.ComponentModel.DataAnnotations;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Admin &gt; Mail page, which sends an email to the members of a group or a test email.
 /// </summary>
 public class MailInputModel
 {
     /// <summary>
-    /// Gets or sets the test from email.
+    /// Gets or sets the from address of the test email.
     /// </summary>
-    /// <value>The test from email.</value>
     [Required]
     public string TestFromEmail { get; set; }
 
     /// <summary>
-    /// Gets or sets the test to email.
+    /// Gets or sets the address the test email is sent to.
     /// </summary>
-    /// <value>The test to email.</value>
     [Required]
     public string TestToEmail { get; set; }
 
     /// <summary>
-    /// Converts to listitem.
+    /// Gets or sets the id of the group whose members get the email.
     /// </summary>
-    /// <value>To list item.</value>
     public int ToListItem { get; set; }
 
     /// <summary>
-    /// Gets or sets the subject.
+    /// Gets or sets the subject of the email to the group.
     /// </summary>
-    /// <value>The subject.</value>
     [Required]
     public string Subject { get; set; }
 
     /// <summary>
-    /// Gets or sets the body.
+    /// Gets or sets the text of the email to the group.
     /// </summary>
-    /// <value>The body.</value>
     public string Body { get; set; }
 
     /// <summary>
-    /// Gets or sets the test subject.
+    /// Gets or sets the subject of the test email.
     /// </summary>
-    /// <value>The test subject.</value>
     [Required]
     public string TestSubject { get; set; }
 
     /// <summary>
-    /// Gets or sets the test body.
+    /// Gets or sets the text of the test email.
     /// </summary>
-    /// <value>The test body.</value>
     [Required]
     public string TestBody { get; set; }
 }

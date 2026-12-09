@@ -27,21 +27,19 @@ using System.ComponentModel.DataAnnotations;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Email page, which sends an email to another user.
 /// </summary>
 public class EmailInputModel
 {
     /// <summary>
-    /// Gets or sets the subject.
+    /// Gets or sets the subject of the email.
     /// </summary>
-    /// <value>The subject.</value>
     [Required]
     public string Subject { get; set; }
 
     /// <summary>
-    /// Gets or sets the body.
+    /// Gets or sets the text of the email.
     /// </summary>
-    /// <value>The body.</value>
     [Required]
     public string Body { get; set; }
 }

@@ -25,12 +25,12 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Account &gt; Approve page, which confirms the email address of a user.
 /// </summary>
 public class ApproveInputModel
 {
     /// <summary>
-    /// Gets or sets the key.
+    /// Gets or sets the verification key from the link in the email.
     /// </summary>
     public string Key { get; set; }
 }

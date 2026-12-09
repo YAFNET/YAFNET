@@ -32,52 +32,45 @@ using YAF.Types.Models;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Poll Edit page.
 /// </summary>
 public class PollEditInputModel
 {
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is closed bound CheckBox.
+    /// Gets or sets a value indicating whether the results are hidden until the poll expires.
     /// </summary>
-    /// <value><c>true</c> if this instance is closed bound CheckBox; otherwise, <c>false</c>.</value>
     public bool IsClosedBoundCheckBox { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow multiple choices CheckBox].
+    /// Gets or sets a value indicating whether users can vote for more than one choice.
     /// </summary>
-    /// <value><c>true</c> if [allow multiple choices CheckBox]; otherwise, <c>false</c>.</value>
     public bool AllowMultipleChoicesCheckBox { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [show voters CheckBox].
+    /// Gets or sets a value indicating whether the names of the voters are shown.
     /// </summary>
-    /// <value><c>true</c> if [show voters CheckBox]; otherwise, <c>false</c>.</value>
     public bool ShowVotersCheckBox { get; set; }
 
     /// <summary>
-    /// Gets or sets the question.
+    /// Gets or sets the question of the poll.
     /// </summary>
-    /// <value>The question.</value>
     [BindProperty, MaxLength(255)]
     public string Question { get; set; }
 
     /// <summary>
-    /// Gets or sets the question object path.
+    /// Gets or sets the URL of an image for the question.
     /// </summary>
-    /// <value>The question object path.</value>
     [BindProperty, MaxLength(255)]
     public string QuestionObjectPath { get; set; }
 
     /// <summary>
-    /// Gets or sets the poll expire.
+    /// Gets or sets the days the poll runs (empty: it never expires).
     /// </summary>
-    /// <value>The poll expire.</value>
     [BindProperty, MaxLength(10)]
     public string PollExpire { get; set; }
 
     /// <summary>
-    /// Gets or sets the choices.
+    /// Gets or sets the choices of the poll.
     /// </summary>
-    /// <value>The choices.</value>
     public List<Choice> Choices { get; set; }
 }

@@ -27,12 +27,12 @@ using System.ComponentModel.DataAnnotations;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Account &gt; Login page.
 /// </summary>
 public class LoginInputModel
 {
     /// <summary>
-    /// Gets or sets the email.
+    /// Gets or sets the user name or the email address.
     /// </summary>
     [Required]
     public string UserName { get; set; }
@@ -45,7 +45,7 @@ public class LoginInputModel
     public string Password { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether remember me.
+    /// Gets or sets a value indicating whether the login is remembered after the browser is closed.
     /// </summary>
     public bool RememberMe { get; set; }
 }

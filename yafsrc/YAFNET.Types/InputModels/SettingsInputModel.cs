@@ -25,92 +25,78 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// Class SettingsModel.
+/// The form of Admin &gt; Board Settings.
 /// </summary>
 public class SettingsInputModel
 {
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the board.
     /// </summary>
-    /// <value>The name.</value>
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the board (used in the meta description tag).
     /// </summary>
-    /// <value>The description.</value>
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum email.
+    /// Gets or sets the from address of the emails the forum sends.
     /// </summary>
-    /// <value>The forum email.</value>
     public string ForumEmail { get; set; }
 
     /// <summary>
-    /// Gets or sets the board logo.
+    /// Gets or sets the file name of the board logo.
     /// </summary>
-    /// <value>The board logo.</value>
     public string BoardLogo { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum base URL mask.
+    /// Gets or sets the full public URL of the forum, used for absolute links when there is no request (e.g. in emails).
     /// </summary>
-    /// <value>The forum base URL mask.</value>
     public string ForumBaseUrlMask { get; set; }
 
     /// <summary>
-    /// Gets or sets the theme.
+    /// Gets or sets the theme of the board.
     /// </summary>
-    /// <value>The theme.</value>
     public string Theme { get; set; }
 
     /// <summary>
-    /// Gets or sets the show topic.
+    /// Gets or sets the default time filter of the topic list (the index of the "show topics from" list, <c>0</c>: all).
     /// </summary>
-    /// <value>The show topic.</value>
     public int ShowTopic { get; set; }
 
     /// <summary>
-    /// Gets or sets the culture.
+    /// Gets or sets the default culture of the board (e.g. <c>en-US</c>).
     /// </summary>
-    /// <value>The culture.</value>
     public string Culture { get; set; }
 
     /// <summary>
-    /// Gets or sets the default notification setting.
+    /// Gets or sets the notification setting a new user account gets (a <see cref="YAF.Types.Constants.UserNotificationSetting"/> value).
     /// </summary>
-    /// <value>The default notification setting.</value>
     public int DefaultNotificationSetting { get; set; }
 
     /// <summary>
-    /// Gets or sets the default state of the collapsible panel.
+    /// Gets or sets whether the categories on the forum index are expanded or collapsed by default (a <see cref="YAF.Types.Constants.CollapsiblePanelState"/> value).
     /// </summary>
-    /// <value>The default state of the collapsible panel.</value>
     public int DefaultCollapsiblePanelState { get; set; }
 
     /// <summary>
-    /// Gets or sets the default size of the page.
+    /// Gets or sets the page size of the lists that new users get.
     /// </summary>
-    /// <value>The default size of the page.</value>
     public int DefaultPageSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the notification on user register email list.
+    /// Gets or sets the email addresses (separated by <c>;</c>) that are notified when a new user registers.
     /// </summary>
-    /// <value>The notification on user register email list.</value>
     public string NotificationOnUserRegisterEmailList { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [email moderators on moderated post].
+    /// Gets or sets a value indicating whether the moderators of a forum get an email when a new post needs their approval.
     /// </summary>
-    /// <value><c>true</c> if [email moderators on moderated post]; otherwise, <c>false</c>.</value>
     public bool EmailModeratorsOnModeratedPost { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [email moderators on reported post].
+    /// Gets or sets a value indicating whether the moderators of a forum get an email when a post is reported.
     /// </summary>
-    /// <value><c>true</c> if [email moderators on reported post]; otherwise, <c>false</c>.</value>
     public bool EmailModeratorsOnReportedPost { get; set; }
 
     /// <summary>
@@ -119,26 +105,22 @@ public class SettingsInputModel
     public bool EmailUserOnMedalAward { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [allow digest email].
+    /// Gets or sets a value indicating whether users can receive a digest email with the new and active topics.
     /// </summary>
-    /// <value><c>true</c> if [allow digest email]; otherwise, <c>false</c>.</value>
     public bool AllowDigestEmail { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [default send digest email].
+    /// Gets or sets a value indicating whether a new user account gets the digest email turned on.
     /// </summary>
-    /// <value><c>true</c> if [default send digest email]; otherwise, <c>false</c>.</value>
     public bool DefaultSendDigestEmail { get; set; }
 
     /// <summary>
-    /// Gets or sets the digest send every x hours.
+    /// Gets or sets the hours between two digest emails.
     /// </summary>
-    /// <value>The digest send every x hours.</value>
     public int DigestSendEveryXHours { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum default access mask.
+    /// Gets or sets the id of the access mask a new forum gets by default.
     /// </summary>
-    /// <value>The forum default access mask.</value>
     public int ForumDefaultAccessMask { get; set; }
 }

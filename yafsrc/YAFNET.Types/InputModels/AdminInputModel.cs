@@ -25,91 +25,77 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The data of the admin start page (Admin &gt; Dashboard): the statistics of the board and the list of the unverified users.
 /// </summary>
 public class AdminInputModel
 {
     /// <summary>
-    /// Gets or sets the size of the database.
+    /// Gets or sets the size of the database, formatted for display (or an error text).
     /// </summary>
-    /// <value>The size of the database.</value>
     public string DBSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the days old.
+    /// Gets or sets the age in days from which on the unapproved users are deleted by "delete all".
     /// </summary>
-    /// <value>The days old.</value>
     public int DaysOld { get; set; } = 14;
 
     /// <summary>
-    /// Gets or sets the number categories.
+    /// Gets or sets the number of categories of the board.
     /// </summary>
-    /// <value>The number categories.</value>
     public int NumCategories { get; set; }
 
     /// <summary>
-    /// Gets or sets the number forums.
+    /// Gets or sets the number of forums of the board.
     /// </summary>
-    /// <value>The number forums.</value>
     public int NumForums { get; set; }
 
     /// <summary>
-    /// Gets or sets the number topics.
+    /// Gets or sets the number of topics of the board, formatted for display.
     /// </summary>
-    /// <value>The number topics.</value>
     public string NumTopics { get; set; }
 
     /// <summary>
-    /// Gets or sets the number posts.
+    /// Gets or sets the number of posts of the board, formatted for display.
     /// </summary>
-    /// <value>The number posts.</value>
     public string NumPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets the number users.
+    /// Gets or sets the number of users of the board, formatted for display.
     /// </summary>
-    /// <value>The number users.</value>
     public string NumUsers { get; set; }
 
     /// <summary>
-    /// Gets or sets the board start.
+    /// Gets or sets when the board was started, formatted for display.
     /// </summary>
-    /// <value>The board start.</value>
     public string BoardStart { get; set; }
 
     /// <summary>
-    /// Gets or sets the board start ago.
+    /// Gets or sets when the board was started.
     /// </summary>
-    /// <value>The board start ago.</value>
     public DateTime BoardStartAgo { get; set; }
 
     /// <summary>
-    /// Gets or sets the day posts.
+    /// Gets or sets the average number of posts per day, formatted for display.
     /// </summary>
-    /// <value>The day posts.</value>
     public string DayPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets the day topics.
+    /// Gets or sets the average number of topics per day, formatted for display.
     /// </summary>
-    /// <value>The day topics.</value>
     public string DayTopics { get; set; }
 
     /// <summary>
-    /// Gets or sets the day users.
+    /// Gets or sets the average number of new users per day, formatted for display.
     /// </summary>
-    /// <value>The day users.</value>
     public string DayUsers { get; set; }
 
     /// <summary>
-    /// Gets or sets the size of the unverified page.
+    /// Gets or sets the page size of the list of the unverified users.
     /// </summary>
-    /// <value>The size of the unverified page.</value>
     public int UnverifiedPageSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the unverified count.
+    /// Gets or sets the number of unverified users.
     /// </summary>
-    /// <value>The unverified count.</value>
     public int UnverifiedCount { get; set; }
 }

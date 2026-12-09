@@ -27,26 +27,26 @@ using System.ComponentModel.DataAnnotations;
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Account &gt; Reset Password page.
 /// </summary>
 public class ResetPasswordInputModel
 {
     /// <summary>
-    /// Gets or sets the email.
+    /// Gets or sets the email address of the account.
     /// </summary>
     [Required]
     [DataType(DataType.EmailAddress)]
     public string Email { get; set; }
 
     /// <summary>
-    /// Gets or sets the password.
+    /// Gets or sets the new password.
     /// </summary>
     [Required]
     [DataType(DataType.Password)]
     public string Password { get; set; }
 
     /// <summary>
-    /// Gets or sets the password.
+    /// Gets or sets the new password again, to confirm it.
     /// </summary>
     [Required]
     [DataType(DataType.Password)]

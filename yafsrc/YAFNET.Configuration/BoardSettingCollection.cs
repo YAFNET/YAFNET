@@ -27,12 +27,12 @@ namespace YAF.Configuration;
 using System.Reflection;
 
 /// <summary>
-/// Gets the Board Settings as dictionary item for easy iteration.
+/// Lists the properties of the <see cref="BoardSettings"/> grouped by their type, for easy iteration.
 /// </summary>
 public class BoardSettingCollection
 {
     /// <summary>
-    /// The settings.
+    /// The public properties of the board settings.
     /// </summary>
     private readonly List<PropertyInfo> settings;
 
@@ -40,7 +40,7 @@ public class BoardSettingCollection
     /// Initializes a new instance of the <see cref="BoardSettingCollection"/> class.
     /// </summary>
     /// <param name="boardSettings">
-    /// The board settings.
+    /// The board settings whose properties are listed.
     /// </param>
     public BoardSettingCollection(BoardSettings boardSettings)
     {
@@ -50,25 +50,25 @@ public class BoardSettingCollection
     }
 
     /// <summary>
-    /// Gets SettingsString.
+    /// Gets the settings of type <see cref="string"/>, by property name.
     /// </summary>
     public Dictionary<string, PropertyInfo> SettingsString =>
         this.settings.Where(x => x.PropertyType == typeof(string)).ToDictionary(x => x.Name, x => x);
 
     /// <summary>
-    /// Gets Boolean Settings.
+    /// Gets the settings of type <see cref="bool"/>, by property name.
     /// </summary>
     public Dictionary<string, PropertyInfo> SettingsBool =>
         this.settings.Where(x => x.PropertyType == typeof(bool)).ToDictionary(x => x.Name, x => x);
 
     /// <summary>
-    /// Gets Integer Settings.
+    /// Gets the settings of type <see cref="int"/>, by property name.
     /// </summary>
     public Dictionary<string, PropertyInfo> SettingsInt =>
         this.settings.Where(x => x.PropertyType == typeof(int)).ToDictionary(x => x.Name, x => x);
 
     /// <summary>
-    /// Gets SettingsOther.
+    /// Gets the settings of all other types (e.g. enums and dates; <see cref="double"/> settings are in no list), by property name.
     /// </summary>
     public Dictionary<string, PropertyInfo> SettingsOther
     {

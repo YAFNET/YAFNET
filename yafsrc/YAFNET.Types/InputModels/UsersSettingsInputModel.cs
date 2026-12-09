@@ -25,20 +25,18 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the settings tab of Admin &gt; Edit User.
 /// </summary>
 public class UsersSettingsInputModel
 {
     /// <summary>
-    /// Gets or sets the user identifier.
+    /// Gets or sets the id of the edited user.
     /// </summary>
-    /// <value>The user identifier.</value>
     public int UserId { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether activity.
+    /// Gets or sets a value indicating whether the activity stream (notifications for mentions, quotes and reactions) is enabled.
     /// </summary>
-    /// <value><c>true</c> if activity; otherwise, <c>false</c>.</value>
     public bool Activity { get; set; }
 
     /// <summary>
@@ -48,38 +46,32 @@ public class UsersSettingsInputModel
     public bool AchievementPopup { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether hide me.
+    /// Gets or sets a value indicating whether the user is hidden from the active users.
     /// </summary>
-    /// <value><c>true</c> if [hide me]; otherwise, <c>false</c>.</value>
     public bool HideMe { get; set; }
 
     /// <summary>
-    /// Gets or sets the time zone.
+    /// Gets or sets the id of the time zone of the user.
     /// </summary>
-    /// <value>The time zone.</value>
     public string TimeZone { get; set; }
 
     /// <summary>
-    /// Gets or sets the theme.
+    /// Gets or sets the theme of the user.
     /// </summary>
-    /// <value>The theme.</value>
     public string Theme { get; set; }
 
     /// <summary>
-    /// Gets or sets the language.
+    /// Gets or sets the language (culture) of the user.
     /// </summary>
-    /// <value>The language.</value>
     public string Language { get; set; }
 
     /// <summary>
-    /// Gets or sets the email.
+    /// Gets or sets the email address of the user.
     /// </summary>
-    /// <value>The email.</value>
     public string Email { get; set; }
 
     /// <summary>
-    /// Gets or sets the size.
+    /// Gets or sets the page size of the lists of the user.
     /// </summary>
-    /// <value>The size.</value>
     public int Size { get; set; }
 }

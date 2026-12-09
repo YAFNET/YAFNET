@@ -25,26 +25,23 @@
 namespace YAF.Types.InputModels;
 
 /// <summary>
-/// The input model.
+/// The input of the Search page.
 /// </summary>
 public class SearchInputModel
 {
     /// <summary>
-    /// Gets or sets the search input.
+    /// Gets or sets the text that is searched for.
     /// </summary>
-    /// <value>The search input.</value>
     public string SearchInput { get; set; }
 
     /// <summary>
-    /// Gets or sets the search string from who.
+    /// Gets or sets the name of the user whose posts are searched.
     /// </summary>
-    /// <value>The search string from who.</value>
     public string SearchStringFromWho { get; set; }
 
     /// <summary>
-    /// Gets or sets the search string tag.
+    /// Gets or sets the tag the topics are searched by.
     /// </summary>
-    /// <value>The search string tag.</value>
     public string SearchStringTag { get; set; }
 
     /// <summary>
@@ -54,26 +51,22 @@ public class SearchInputModel
     public string SearchType { get; set; }
 
     /// <summary>
-    /// Gets or sets the search what.
+    /// Gets or sets how the words are matched: <c>0</c> all words, <c>1</c> any word, <c>2</c> the exact phrase.
     /// </summary>
-    /// <value>The search what.</value>
     public string SearchWhat { get; set; }
 
     /// <summary>
-    /// Gets or sets the title only.
+    /// Gets or sets where is searched: <c>0</c> in the posts and titles, <c>1</c> in the titles only.
     /// </summary>
-    /// <value>The title only.</value>
     public string TitleOnly { get; set; }
 
     /// <summary>
-    /// Gets or sets the results per page.
+    /// Gets or sets the number of results per page.
     /// </summary>
-    /// <value>The results per page.</value>
     public string ResultsPerPage { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum list selected.
+    /// Gets or sets the id of the forum that is searched (<c>0</c>: all forums).
     /// </summary>
-    /// <value>The forum list selected.</value>
     public string ForumListSelected { get; set; } = "0";
 }
