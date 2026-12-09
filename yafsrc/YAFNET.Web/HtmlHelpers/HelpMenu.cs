@@ -92,7 +92,7 @@ public static class HelpMenuHtmlHelper
             """,
             context.Get<ILocalization>().GetText("HELP_INDEX", "INDEX"),
             "index",
-            faqPage.Equals("index"),
+            faqPage.Equals("index") ? "true" : "false",
             faqPage.Equals("index") ? "" : " collapsed");
 
         html.AppendFormat(

@@ -55,6 +55,13 @@ public partial class ScenarioTests
         (await SearchAsync("ab")).Should().Contain("Search Input is to short, must be at least 3 letters.");
         (await SearchAsync("zzqqxxyy")).Should().Contain("No Results found.");
 
+        // the open entry of the menu (the index) is expanded: aria-expanded has the html values (not "True")
+        var (index, indexBody) = await HtmlForms.GetAsync(member, "/Help");
+
+        OkPage(index, indexBody);
+        indexBody.Should().Contain("aria-expanded=\"true\" data-bs-target=\"#index\"")
+            .And.NotContain("aria-expanded=\"True\"").And.NotContain("aria-expanded=\"False\"");
+
         var (page, _) = await HtmlForms.GetAsync(member, "/Help/no-such-help");
 
         page.RequestMessage!.RequestUri!.AbsolutePath.Should().StartWith("/Info", "an unknown help page");
