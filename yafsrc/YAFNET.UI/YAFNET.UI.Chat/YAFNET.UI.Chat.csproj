@@ -76,7 +76,8 @@
 		</Exec>
 		<Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE." />
 		<Message Importance="high" Text="WARN Make sure you have restored all dependencies using 'npm' before you build this project." />
-		<Exec WorkingDirectory="$(ProjectDir)" Command="node_modules\.bin\webpack" />
+		<!-- through node with forward slashes: works on Windows and Linux (sh removed the backslashes of node_modules\.bin\webpack) -->
+		<Exec WorkingDirectory="$(ProjectDir)" Command="node node_modules/webpack/bin/webpack.js" />
 	</Target>
 
 </Project>

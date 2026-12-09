@@ -163,6 +163,7 @@ YetAnotherForum.NET Changelog
 * Admin > Test Data: the checkbox 'Count topics and messages in statistics' was inverted, the forums created with it checked (the default) were test forums whose posts don't count to the post count of the users; the posts of the forums count when it is checked (label: 'Count the posts to the post count of the users')
 * Admin > Host Settings: the help of "Allow Users Hide Poll Results" said that the results can also be hidden until all polls of a group are voted, poll groups don't exist anymore; the help says that the results can be hidden until the voting ends
 * Members: on PostgreSQL a letter of the letter bar listed only the names that start with the capital letter ("A" didn't list "alice"), also on SQLite for the letters that aren't ASCII (e.g. "Б" didn't list "борис"); the names are listed in both cases
+* Chat: the build of YAFNET.UI.Chat failed on Linux and macOS (the webpack command node_modules\.bin\webpack has Windows backslashes, "node_modules.binwebpack: not found"), the documentation workflow failed; webpack is run through node with a path for all systems, the workflow restores the npm packages of the chat
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

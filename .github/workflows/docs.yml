@@ -39,6 +39,11 @@ jobs:
         with:
           dotnet-version: '11.0.x'
 
+      # the build of the chat runs webpack
+      - name: Restore the npm packages of the chat
+        working-directory: ./yafsrc/YAFNET.UI/YAFNET.UI.Chat
+        run: npm ci
+
       # the API pages are read from the assemblies (DocFX skips the members of C# 14 extension blocks in the source)
       - name: Build the libraries
         run: |
