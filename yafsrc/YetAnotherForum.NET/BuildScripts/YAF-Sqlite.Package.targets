@@ -20,8 +20,6 @@
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\ZstdSharp.dll" />
 	  
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\Npgsql.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Text.Json.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Text.Encodings.Web.dll" />
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Threading.Channels.dll" />
 
       <RemoveDir Directories ="$(MSBuildProjectDirectory)\bin\bin\" ContinueOnError="True" />

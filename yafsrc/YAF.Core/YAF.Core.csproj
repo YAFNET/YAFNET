@@ -87,4 +87,14 @@
     <PackageReference Include="Microsoft.Bcl.Memory" Version="11.0.0" />
     <PackageReference Include="Microsoft.Extensions.Primitives" Version="11.0.0" />
   </ItemGroup>
+  <!-- The output of this project goes to Bin\net481, the web project copies only the assemblies its references need
+       into Bin, and skips an assembly of another version than the referenced one (e.g. Lucene.Net references
+       Microsoft.Extensions.Primitives 8.0.0.0, the package is 11.0.0.0): the site and the install packages
+       missed it and the search failed. All the package assemblies are copied into Bin. -->
+  <Target Name="CopyPackageAssembliesToSiteBin" AfterTargets="CopyFilesToOutputDirectory">
+    <Copy SourceFiles="@(ReferenceCopyLocalPaths)"
+          Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll'"
+          DestinationFolder="$(MSBuildProjectDirectory)\..\YetAnotherForum.NET\Bin\"
+          SkipUnchangedFiles="true" />
+  </Target>
 </Project>

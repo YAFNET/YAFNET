@@ -7,6 +7,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] My Topics > Watched topics: every topic showed the watching user as its starter (the user was joined on the user of the watch, not on the starter of the topic)
 * [FIXED] Topics: a topic whose only posts wait for the approval of a moderator logged the error "No posts were found for topic" when it was opened (e.g. by its starter after posting in a moderated forum, or by a link); the poster is told that the post waits for the approval, the others get the invalid request page as before, nothing is logged
 * [FIXED] Startup: a database of a newer version (e.g. one that was upgraded to YAF.NET 4.x) was used as the current version, every page failed with a server error of a missing column (e.g. "Invalid column name PMNotification"); the error page now says that the database belongs to a newer version and how to go on
+* [FIXED] Install packages: Microsoft.Extensions.Primitives.dll was missing (the build left it in Bin\net481, Lucene.Net references another version), the search and the approval of posts failed; the packages also deleted or replaced the System.Text.Json 11 that OEmbed.Core needs for the media BB code
 
 # YetAnotherForum.NET v3.2.19
 * [NEW] BB code [img]: svg images are shown (the url must end with .svg), they were shown as bb code text

@@ -20,10 +20,9 @@
 	  
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Data.SQLite.dll" />
 
-	  <!-- Npgsql needs System.Text.Json and System.Text.Encodings.Web, the build does not copy them: Npgsql references
-	       System.Text.Json 8.0.0.0, the assembly of the package is 8.0.0.5 (the binding redirect is in the web.config) -->
-	  <Copy SourceFiles="$(MSBuildProjectDirectory)\..\YAF.Data\YAF.Data.PostgreSQL\bin\$(Configuration)\net481\System.Text.Json.dll;$(MSBuildProjectDirectory)\..\YAF.Data\YAF.Data.PostgreSQL\bin\$(Configuration)\net481\System.Text.Encodings.Web.dll"
-	        DestinationFolder="$(MSBuildProjectDirectory)\bin" />
+	  <!-- Npgsql references System.Text.Json 8.0.0.0: it uses the System.Text.Json 11 of YAF.Core (OEmbed.Core
+	       references 11.0.0.0, the binding redirect is in the web.config); the 8.0.0.5 of YAF.Data.PostgreSQL was
+	       copied over it and the media BB code could not read the answers of the oEmbed providers -->
 
       <RemoveDir Directories ="$(MSBuildProjectDirectory)\bin\bin\" ContinueOnError="True" />
   </Target>
