@@ -25,6 +25,7 @@ namespace YAF.Tests.Data;
 
 using System;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
@@ -277,6 +278,24 @@ public class TopicEventTests
         file.Should().NotContain("LOCATION");
         file.Split("\r\n").Should().OnlyContain(line => line.Length <= 75, "long lines are folded");
         file.Should().Contain("SUMMARY:" + new string('x', 67) + "\r\n " + new string('x', 33) + "\r\n");
+    }
+
+    [Test]
+    [Description("Lines with non-ASCII characters are folded at 75 octets and an emoji is not split (it was folded at 75 characters)")]
+    public void ICalendar_Folds_Octets_Test()
+    {
+        var now = new DateTime(2026, 12, 3, 10, 0, 0, DateTimeKind.Utc);
+        var allDay = new TopicEvent { TopicID = 6, AllDay = true, StartDate = new DateTime(2026, 12, 24, 0, 0, 0, DateTimeKind.Utc) };
+        var summary = "Weihnachtsfeier " + string.Concat(Enumerable.Repeat("äöü😀", 30));
+
+        var file = TopicEventHelper.ToICalendar(allDay, summary, "u", "h", now);
+
+        file.Split("\r\n").Should().OnlyContain(line => Encoding.UTF8.GetByteCount(line) <= 75, "lines have at most 75 octets");
+        file.Should().NotContain("�");
+        Encoding.UTF8.GetString(Encoding.UTF8.GetBytes(file)).Should().Be(file, "no surrogate pair is split");
+
+        // unfolded the text is complete
+        file.Replace("\r\n ", string.Empty).Should().Contain($"SUMMARY:{summary}\r\n");
     }
 
     [Test]

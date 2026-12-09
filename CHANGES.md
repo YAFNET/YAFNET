@@ -148,6 +148,7 @@ YetAnotherForum.NET Changelog
 * Posts: the text between another BBCode tag and a following code block (e.g. [b]Tom & Jerry[/b] ... [code]...[/code]) was html encoded when the post was saved and showed &amp;, &quot; and &lt; (also quick reply, signatures and the chat); only the content of the code blocks is encoded
 * Custom BBCodes: the display CSS of a custom BBCode was compressed with the JavaScript minifier, which removed the space of descendant selectors (".spoiler .title" became ".spoiler.title") and the rules didn't apply; the CSS is used as entered
 * Atom feeds: the feeds of the latest posts, the topics of a forum and the posts of a topic are Atom 1.0 but were served as application/rss+xml (the links of the pages say application/atom+xml); they are served as application/atom+xml
+* Events: the calendar file (.ics) of an event folded long lines after 75 characters instead of 75 octets, a topic name or location with umlauts or emojis gave too long lines and an emoji at the fold was split into two broken characters; the lines are folded at 75 octets without splitting a character
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

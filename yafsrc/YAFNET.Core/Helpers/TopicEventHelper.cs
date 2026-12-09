@@ -237,7 +237,7 @@ public static class TopicEventHelper
     }
 
     /// <summary>
-    /// Creates the iCalendar file (RFC 5545) of the event.
+    /// Creates the iCalendar file (RFC 5545) of the event; long lines are folded at 75 UTF-8 octets.
     /// </summary>
     /// <param name="topicEvent">The event.</param>
     /// <param name="summary">The subject of the topic.</param>
@@ -251,14 +251,30 @@ public static class TopicEventHelper
 
         void Line(string line)
         {
-            // lines are folded after 75 characters, the next line starts with a space
-            while (line.Length > 75)
+            // lines are folded at 75 octets (UTF-8, the next line starts with a space that counts),
+            // a character (e.g. an emoji of two chars) is never split
+            var octets = 0;
+            var i = 0;
+
+            while (i < line.Length)
             {
-                builder.Append(line, 0, 75).Append("\r\n ");
-                line = line[75..];
+                var length = char.IsHighSurrogate(line[i]) && i + 1 < line.Length && char.IsLowSurrogate(line[i + 1])
+                                 ? 2
+                                 : 1;
+                var size = Encoding.UTF8.GetByteCount(line.AsSpan(i, length));
+
+                if (octets + size > 75)
+                {
+                    builder.Append("\r\n ");
+                    octets = 1;
+                }
+
+                builder.Append(line, i, length);
+                octets += size;
+                i += length;
             }
 
-            builder.Append(line).Append("\r\n");
+            builder.Append("\r\n");
         }
 
         Line("BEGIN:VCALENDAR");
