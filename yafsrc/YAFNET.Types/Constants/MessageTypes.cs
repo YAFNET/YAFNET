@@ -25,7 +25,7 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// Notification Bar/Modal Dialog Message Types
+/// The type of a notification or modal dialog message (the name is used as the Bootstrap color class).
 /// </summary>
 public enum MessageTypes
 {
@@ -50,22 +50,22 @@ public enum MessageTypes
     success,
 
     /// <summary>
-    /// The primary.
+    /// Messages in the primary color.
     /// </summary>
     primary,
 
     /// <summary>
-    /// The secondary.
+    /// Messages in the secondary color.
     /// </summary>
     secondary,
 
     /// <summary>
-    /// The light.
+    /// Messages in the light color.
     /// </summary>
     light,
 
     /// <summary>
-    /// The dark.
+    /// Messages in the dark color.
     /// </summary>
     dark
 }

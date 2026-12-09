@@ -25,7 +25,7 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The hash algorithm type.
+/// A hash algorithm (used e.g. for the passwords of the legacy membership).
 /// </summary>
 public enum HashAlgorithmType
 {

@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// The board.
+/// A class which represents the Board table.
 /// </summary>
 [Serializable]
 public class Board : IEntity, IHaveID

@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the NntpTopic table.
+/// A class which represents the former NntpTopic table (the topic of a newsgroup thread). Only used by the migration that drops it.
 /// </summary>
 [Serializable]
 public class NntpTopic : IEntity, IHaveID
@@ -47,7 +47,7 @@ public class NntpTopic : IEntity, IHaveID
     public int NntpForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets the thread.
+    /// Gets or sets the id of the newsgroup thread.
     /// </summary>
     [StringLength(64)]
     public string Thread { get; set; }

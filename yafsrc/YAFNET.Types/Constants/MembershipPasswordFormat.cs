@@ -25,7 +25,7 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// Enum MembershipPasswordFormat
+/// The password format of a user imported from the legacy ASP.NET membership.
 /// </summary>
 public enum MembershipPasswordFormat
 {
@@ -35,7 +35,7 @@ public enum MembershipPasswordFormat
     Clear,
 
     /// <summary>
-    /// Passwords are encrypted one-way using the SHA1 hashing algorithm.
+    /// Passwords are hashed one-way (the algorithm is set in the configuration).
     /// </summary>
     Hashed,
 

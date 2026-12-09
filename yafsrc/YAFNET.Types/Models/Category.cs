@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the Category table.
+/// A class which represents the Category table: a category groups the forums of a board.
 /// </summary>
 [Serializable]
 [UniqueConstraint(nameof(BoardID), nameof(Name))]
@@ -49,7 +49,7 @@ public class Category : IEntity, IHaveID, IHaveBoardID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the category.
     /// </summary>
     [Required]
     [Index]
@@ -57,26 +57,26 @@ public class Category : IEntity, IHaveID, IHaveBoardID
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort order.
+    /// Gets or sets the position of the category on the board.
     /// </summary>
     [Required]
     public short SortOrder { get; set; }
 
     /// <summary>
-    /// Gets or sets the category image.
+    /// Gets or sets the file name of the category image.
     /// </summary>
     [StringLength(255)]
     public string CategoryImage { get; set; }
 
     /// <summary>
-    ///     Gets or sets the flags.
+    ///     Gets or sets the options of the category as bit flags (see <see cref="YAF.Types.Flags.CategoryFlags"/>).
     /// </summary>
     [Required]
     [Default(1)]
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the category flags.
+    /// Gets or sets the options of the <see cref="Flags"/> column.
     /// </summary>
     [Ignore]
     public CategoryFlags CategoryFlags

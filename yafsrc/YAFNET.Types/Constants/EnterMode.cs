@@ -25,8 +25,7 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// Sets the behavior of the Enter key.
-/// like whether the br element is to be used as a paragraph separator when indenting text.
+/// The behavior of the Enter key in the editor: new paragraphs or line breaks.
 /// </summary>
 public enum EnterMode
 {

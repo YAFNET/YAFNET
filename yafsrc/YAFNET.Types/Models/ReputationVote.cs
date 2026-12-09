@@ -27,28 +27,28 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the ReputationVote table.
+/// A class which represents the ReputationVote table: who gave reputation to whom and when.
 /// </summary>
 [Serializable]
 [CompositePrimaryKey(nameof(ReputationFromUserID), nameof(ReputationToUserID))]
 public class ReputationVote : IEntity
 {
     /// <summary>
-    /// Gets or sets the reputation from user id.
+    /// Gets or sets the id of the user who voted.
     /// </summary>
     [References(typeof(User))]
     [Required]
     public int ReputationFromUserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the reputation to user id.
+    /// Gets or sets the id of the user who received the vote.
     /// </summary>
     [References(typeof(User))]
     [Required]
     public int ReputationToUserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the vote date.
+    /// Gets or sets the time of the last vote.
     /// </summary>
     [Required]
     public DateTime VoteDate { get; set; }

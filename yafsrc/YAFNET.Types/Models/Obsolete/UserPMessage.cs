@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the UserPMessage table.
+/// A class which represents the former UserPMessage table (the recipients of the old private messages). Only used to migrate and delete the old messages.
 /// </summary>
 [Serializable]
 public class UserPMessage : IEntity, IHaveID
@@ -40,7 +40,7 @@ public class UserPMessage : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the recipient.
     /// </summary>
     [References(typeof(User))]
     [Required]
@@ -48,7 +48,7 @@ public class UserPMessage : IEntity, IHaveID
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the p message id.
+    /// Gets or sets the id of the message.
     /// </summary>
     [References(typeof(PMessage))]
     [Required]

@@ -25,7 +25,7 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The Button sizes
+/// The size of a button (the Bootstrap size classes).
 /// </summary>
 public enum ButtonSize
 {

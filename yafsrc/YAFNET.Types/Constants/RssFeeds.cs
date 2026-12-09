@@ -25,22 +25,22 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The YAF RSS feeds.
+/// The RSS feeds of the forum.
 /// </summary>
 public enum RssFeeds
 {
     /// <summary>
-    ///   The latest posts.
+    ///   The latest posts (the active discussions).
     /// </summary>
     LatestPosts,
 
     /// <summary>
-    ///   The posts.
+    ///   The posts of a topic.
     /// </summary>
     Posts,
 
     /// <summary>
-    ///   The topics.
+    ///   The topics of a forum.
     /// </summary>
     Topics
 }

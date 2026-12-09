@@ -25,37 +25,37 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The date time format.
+/// The formats in which a date is shown to the user.
 /// </summary>
 public enum DateTimeFormat
 {
     /// <summary>
-    ///   The both.
+    ///   The date and the time.
     /// </summary>
     Both,
 
     /// <summary>
-    ///   The both date short.
+    ///   The short date and time.
     /// </summary>
     BothDateShort,
 
     /// <summary>
-    ///   The time.
+    ///   The time only.
     /// </summary>
     Time,
 
     /// <summary>
-    ///   The date short.
+    ///   The short date only.
     /// </summary>
     DateShort,
 
     /// <summary>
-    ///   The date long.
+    ///   The long date only (the month as a name).
     /// </summary>
     DateLong,
 
     /// <summary>
-    ///   The both topic.
+    ///   The date and the time, or "Today"/"Yesterday" and the time for recent dates.
     /// </summary>
     BothTopic
 }

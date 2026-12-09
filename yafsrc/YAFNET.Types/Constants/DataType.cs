@@ -25,22 +25,22 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The data type.
+/// The data type of a custom profile field (<see cref="YAF.Types.Models.ProfileDefinition.DataType"/>).
 /// </summary>
 public enum DataType
 {
     /// <summary>
-    /// The text.
+    /// A text field.
     /// </summary>
     Text = 1,
 
     /// <summary>
-    /// The number.
+    /// A number field.
     /// </summary>
     Number = 2,
 
     /// <summary>
-    /// The check.
+    /// A check box.
     /// </summary>
     Check = 3
 }

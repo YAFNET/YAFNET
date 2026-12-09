@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// The banned user agent table.
+/// A class which represents the BannedUserAgent table: the user agents that are banned.
 /// </summary>
 [Serializable]
 public class BannedUserAgent : IEntity, IHaveID, IHaveBoardID

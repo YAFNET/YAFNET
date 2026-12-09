@@ -25,12 +25,12 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The Button types
+/// The style of a button (the Bootstrap <c>btn-*</c> classes).
 /// </summary>
 public enum ButtonStyle
 {
     /// <summary>
-    /// The none
+    /// No style class.
     /// </summary>
     None,
 

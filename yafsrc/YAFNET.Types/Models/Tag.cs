@@ -41,7 +41,7 @@ public class Tag : IEntity, IHaveBoardID, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic id.
+    /// Gets or sets the board id.
     /// </summary>
     [References(typeof(Board))]
     [Required]

@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-///     A class which represents the ForumAccess table.
+///     A class which represents the ForumAccess table: the access mask a group has in a forum.
 /// </summary>
 [Serializable]
 [CompositePrimaryKey(nameof(GroupID), nameof(ForumID))]

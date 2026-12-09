@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-///     A class which represents the yaf_vaccessfull views.
+///     A class which represents the vaccessfull view: the access rights of the users in the forums, one row for each user access, each group access of a user and one empty row (forum <c>0</c>) for each user. A value that is not <c>0</c> grants the right.
 /// </summary>
 [Serializable]
 [Alias("vaccessfull")]
@@ -47,62 +47,62 @@ public class VAccessFull : IEntity
     public int? ForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets the read access.
+    /// Gets or sets a value that is not <c>0</c> when the user can read the forum.
     /// </summary>
-    /// <value>The read access.</value>
+    /// <value>The read access bit.</value>
     public int? ReadAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the post access.
+    /// Gets or sets a value that is not <c>0</c> when the user can start new topics.
     /// </summary>
-    /// <value>The post access.</value>
+    /// <value>The post access bit.</value>
     public int? PostAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the reply access.
+    /// Gets or sets a value that is not <c>0</c> when the user can post replies.
     /// </summary>
-    /// <value>The reply access.</value>
+    /// <value>The reply access bit.</value>
     public int? ReplyAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the priority access.
+    /// Gets or sets a value that is not <c>0</c> when the user can set the priority of topics (sticky, announcement).
     /// </summary>
-    /// <value>The priority access.</value>
+    /// <value>The priority access bit.</value>
     public int? PriorityAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the poll access.
+    /// Gets or sets a value that is not <c>0</c> when the user can create polls.
     /// </summary>
-    /// <value>The poll access.</value>
+    /// <value>The poll access bit.</value>
     public int? PollAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the vote access.
+    /// Gets or sets a value that is not <c>0</c> when the user can vote in polls.
     /// </summary>
-    /// <value>The vote access.</value>
+    /// <value>The vote access bit.</value>
     public int? VoteAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the moderator access.
+    /// Gets or sets a value that is not <c>0</c> when the user can moderate the forum.
     /// </summary>
-    /// <value>The moderator access.</value>
+    /// <value>The moderator access bit.</value>
     public int? ModeratorAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the edit access.
+    /// Gets or sets a value that is not <c>0</c> when the user can edit own posts.
     /// </summary>
-    /// <value>The edit access.</value>
+    /// <value>The edit access bit.</value>
     public int? EditAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the delete access.
+    /// Gets or sets a value that is not <c>0</c> when the user can delete own posts.
     /// </summary>
-    /// <value>The delete access.</value>
+    /// <value>The delete access bit.</value>
     public int? DeleteAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the admin group.
+    /// Gets or sets a value that is not <c>0</c> when the access comes from an admin group.
     /// </summary>
-    /// <value>The admin group.</value>
+    /// <value>The admin group bit.</value>
     public int? AdminGroup { get; set; }
 }

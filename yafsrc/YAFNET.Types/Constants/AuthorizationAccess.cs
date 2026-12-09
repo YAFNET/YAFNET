@@ -25,17 +25,17 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// Access Authorization Types
+/// The access an action with the <c>Authorization</c> filter attribute requires.
 /// </summary>
 public enum AuthorizationAccess
 {
     /// <summary>
-    /// The post access
+    /// Any signed in user (no further check).
     /// </summary>
     PostAccess,
 
     /// <summary>
-    /// The moderator access
+    /// The user must have moderator access to the current forum.
     /// </summary>
     ModeratorAccess
 }

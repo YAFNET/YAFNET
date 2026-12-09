@@ -25,7 +25,7 @@
 namespace YAF.Types.Models.Identity;
 
 /// <summary>
-/// The profile info.
+/// The profile fields of a user (the <c>Profile_*</c> columns of <see cref="AspNetUsers"/>).
 /// </summary>
 public class ProfileInfo
 {
@@ -38,57 +38,57 @@ public class ProfileInfo
     }
 
     /// <summary>
-    /// Gets or sets Birthday.
+    /// Gets or sets the birthday.
     /// </summary>
     public DateTime Birthday { get; set; }
 
     /// <summary>
-    /// Gets or sets Blog.
+    /// Gets or sets the blog URL.
     /// </summary>
     public string Blog { get; set; }
 
     /// <summary>
-    /// Gets or sets Gender.
+    /// Gets or sets the gender (a <see cref="YAF.Types.Constants.Gender"/> value).
     /// </summary>
     public int Gender { get; set; }
 
     /// <summary>
-    /// Gets or sets Homepage.
+    /// Gets or sets the homepage URL.
     /// </summary>
     public string Homepage { get; set; }
 
     /// <summary>
-    /// Gets or sets Interests.
+    /// Gets or sets the interests.
     /// </summary>
     public string Interests { get; set; }
 
     /// <summary>
-    /// Gets or sets Location.
+    /// Gets or sets the location.
     /// </summary>
     public string Location { get; set; }
 
     /// <summary>
-    /// Gets or sets Country.
+    /// Gets or sets the country code.
     /// </summary>
     public string Country { get; set; }
 
     /// <summary>
-    /// Gets or sets Region or State(US).
+    /// Gets or sets the region or state.
     /// </summary>
     public string Region { get; set; }
 
     /// <summary>
-    /// Gets or sets a City.
+    /// Gets or sets the city.
     /// </summary>
     public string City { get; set; }
 
     /// <summary>
-    /// Gets or sets Occupation.
+    /// Gets or sets the occupation.
     /// </summary>
     public string Occupation { get; set; }
 
     /// <summary>
-    /// Gets or sets RealName.
+    /// Gets or sets the real name.
     /// </summary>
     public string RealName { get; set; }
 }

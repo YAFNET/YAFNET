@@ -27,59 +27,59 @@ namespace YAF.Types.Constants;
 using System.Xml.Serialization;
 
 /// <summary>
-/// The URL location.
+/// An URL entry of the sitemap (the <c>url</c> element).
 /// </summary>
 public class UrlLocation
 {
     /// <summary>
-    /// The change frequencies.
+    /// How often the page is likely to change (the values of the <c>changefreq</c> element).
     /// </summary>
     public enum ChangeFrequencies
     {
         /// <summary>
-        /// The always.
+        /// Changes with every access.
         /// </summary>
         always,
 
         /// <summary>
-        /// The hourly.
+        /// Hourly.
         /// </summary>
         hourly,
 
         /// <summary>
-        /// The daily.
+        /// Daily.
         /// </summary>
         daily,
 
         /// <summary>
-        /// The weekly.
+        /// Weekly.
         /// </summary>
         weekly,
 
         /// <summary>
-        /// The monthly.
+        /// Monthly.
         /// </summary>
         monthly,
 
         /// <summary>
-        /// The yearly.
+        /// Yearly.
         /// </summary>
         yearly,
 
         /// <summary>
-        /// The never.
+        /// Archived, never changes.
         /// </summary>
         never
     }
 
     /// <summary>
-    /// Gets or sets the url.
+    /// Gets or sets the absolute URL of the page.
     /// </summary>
     [XmlElement("loc", Order = 1)]
     public string Url { get; set; }
 
     /// <summary>
-    /// Gets or sets the last modified.
+    /// Gets or sets the date the page was last modified.
     /// </summary>
     [XmlElement("lastmod", Order = 2)]
     public string LastModified { get; set; }
@@ -91,16 +91,16 @@ public class UrlLocation
     public ChangeFrequencies? ChangeFrequency { get; set; }
 
     /// <summary>
-    /// Gets or sets the priority.
+    /// Gets or sets the priority of the page compared to the other pages (0.0 to 1.0).
     /// </summary>
     [XmlElement("priority", Order = 4)]
     public double? Priority { get; set; }
 
     /// <summary>
-    /// The should serialize priority.
+    /// Tells the XML serializer whether to write the priority.
     /// </summary>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if a priority is set.
     /// </returns>
     public bool ShouldSerializePriority()
     {
@@ -108,10 +108,10 @@ public class UrlLocation
     }
 
     /// <summary>
-    /// The should serialize change frequency.
+    /// Tells the XML serializer whether to write the change frequency.
     /// </summary>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if a change frequency is set.
     /// </returns>
     public bool ShouldSerializeChangeFrequency()
     {

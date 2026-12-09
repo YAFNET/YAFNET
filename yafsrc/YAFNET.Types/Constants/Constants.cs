@@ -25,7 +25,7 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// For globally or multiple times used constants
+/// Constants that are used in several places (cache keys, timeouts).
 /// </summary>
 public static class Constants
 {
@@ -41,12 +41,12 @@ public static class Constants
     public const string TwoFactorRememberMeSessionKey = "TwoFactorRememberMe";
 
     /// <summary>
-    /// Cache key constants
+    /// The keys of the data cache. A <c>{0}</c> in a key is replaced (e.g. with the user or board id).
     /// </summary>
     public struct Cache
     {
         /// <summary>
-        ///   The active discussions.
+        ///   The cache key of the active discussions.
         /// </summary>
         public const string ActiveDiscussions = "ActiveDiscussions";
 
@@ -56,102 +56,102 @@ public static class Constants
         public const string ActiveUserLazyData = "ActiveUserLazyData{0}";
 
         /// <summary>
-        ///   The banned IP.
+        ///   The cache key of the banned IP addresses.
         /// </summary>
         public const string BannedIP = "BannedIP";
 
         /// <summary>
-        ///   The banned UserAgent.
+        ///   The cache key of the banned user agents.
         /// </summary>
         public const string BannedUserAgent = "BannedUserAgent";
 
         /// <summary>
-        ///   The banned Country.
+        ///   The cache key of the banned countries.
         /// </summary>
         public const string BannedCountry = "BannedCountry";
 
         /// <summary>
-        ///   The board admins cache.
+        ///   The cache key of the board admins.
         /// </summary>
         public const string BoardAdmins = "BoardAdmins";
 
         /// <summary>
-        ///   The board settings.
+        ///   The cache key of the board settings.
         /// </summary>
         public const string BoardSettings = "BoardSettings";
 
         /// <summary>
-        ///   The board stats.
+        ///   The cache key of the board statistics.
         /// </summary>
         public const string BoardStats = "BoardStats";
 
         /// <summary>
-        ///   The board user stats.
+        ///   The cache key of the user statistics of the board.
         /// </summary>
         public const string BoardUserStats = "BoardUserStats";
 
         /// <summary>
-        ///   The board user members.
+        ///   The cache key of the member statistics of the board.
         /// </summary>
         public const string BoardMembers = "BoardMembers";
 
         /// <summary>
-        ///   The custom bb code.
+        ///   The cache key of the custom BBCodes.
         /// </summary>
         public const string CustomBBCode = "CustomBBCode";
 
         /// <summary>
-        ///   The edit user data
+        ///   The cache key of the data of the user an admin edits (followed by the user id and the admin id).
         /// </summary>
         public const string EditUser = "EditUser{0}";
 
         /// <summary>
-        ///   The user data which is not refreshed too often.
+        ///   The cache key of the custom profile data of a user.
         /// </summary>
         public const string UserCustomProfileData = "UserCustomProfileData{0}";
 
         /// <summary>
-        ///   The forum jump.
+        ///   The cache key of the forum jump list of a user.
         /// </summary>
         public const string ForumJump = "ForumJump{0}";
 
         /// <summary>
-        ///   The forum moderators.
+        ///   The cache key of the forum moderators.
         /// </summary>
         public const string ForumModerators = "ForumModerators";
 
         /// <summary>
-        ///   The guest user.
+        ///   The cache key of the guest user.
         /// </summary>
         public const string GuestUser = "GuestUser";
 
         /// <summary>
-        ///   The most active users.
+        ///   The cache key of the most active users.
         /// </summary>
         public const string MostActiveUsers = "MostActiveUsers";
 
         /// <summary>
-        ///   The replace rules.
+        ///   The cache key of the BBCode replace rules (followed by the flags of the rules).
         /// </summary>
         public const string ReplaceRules = "ReplaceRules{0}";
 
         /// <summary>
-        ///   The replace words.
+        ///   The cache key of the replace words.
         /// </summary>
         public const string ReplaceWords = "ReplaceWords";
 
         /// <summary>
-        ///   The spam words.
+        ///   The cache key of the spam words.
         /// </summary>
         public const string SpamWords = "SpamWords";
 
         /// <summary>
-        /// The task module.
+        /// The cache key of the task module (not used).
         /// </summary>
         public const string TaskModule = "TaskModule";
 
         /// <summary>
-        ///   The user ignore list.
+        ///   The cache key of the ignore list of a user.
         /// </summary>
         public const string UserIgnoreList = "UserIgnoreList{0}";
 
@@ -176,47 +176,47 @@ public static class Constants
         public const string UserAchievementsChecked = "UserAchievementsChecked{0}";
 
         /// <summary>
-        ///   The user medals.
+        ///   The cache key of the medals of a user.
         /// </summary>
         public const string UserMedals = "UserMedals{0}";
 
         /// <summary>
-        ///   The users online status.
+        ///   The cache key of the online status of the users.
         /// </summary>
         public const string UsersOnlineStatus = "UsersOnlineStatus";
 
         /// <summary>
-        /// The Visitors In The Last 30 Days
+        /// The cache key of the visitors in the last 30 days.
         /// </summary>
         public const string VisitorsInTheLast30Days = "VisitorsInTheLast30Days";
 
         /// <summary>
-        /// The YAF Cache key.
+        /// The prefix of all keys the forum stores in the cache.
         /// </summary>
         public const string YafCacheKey = "YAFCACHE";
 
         /// <summary>
-        /// The version.
+        /// The cache key of the database version.
         /// </summary>
         public const string Version = "DBVersion";
 
         /// <summary>
-        ///   Admin Page Access List.
+        ///   The cache key of the admin pages a user can access.
         /// </summary>
         public const string AdminPageAccess = "AdminPageAccess{0}";
 
         /// <summary>
-        /// The geo ip data cache key
+        /// The cache key of the geo IP data.
         /// </summary>
         public const string GeoIpData = "GeoIPData";
 
         /// <summary>
-        /// The geo ip data cache check key
+        /// The cache key of the result of the check whether the geo IP database file exists.
         /// </summary>
         public const string GeoIpDataCheck = "GeoIPDataCheck";
 
         /// <summary>
-        /// The registered users by month data-cache key
+        /// The cache key of the registered users by month.
         /// </summary>
         public const string RegisteredUsersByMonth = "RegisteredUsersByMonth";
 
@@ -226,28 +226,28 @@ public static class Constants
         public const string PostActivity = "PostActivity";
 
         /// <summary>
-        /// The latest version
+        /// The cache key of the latest released version.
         /// </summary>
         public const string LatestVersion = "LatestVersion";
 
         /// <summary>
-        /// The admin stats
+        /// The cache key of the statistics of the admin dashboard.
         /// </summary>
         public const string AdminStats = "AdminStats";
 
         /// <summary>
-        /// The custom bb code regex dictionary
+        /// The cache key of the regular expressions of the custom BBCodes.
         /// </summary>
         public const string CustomBBCodeRegExDictionary = "CustomBBCodeRegExDictionary";
     }
 
     /// <summary>
-    /// The forum rebuild.
+    /// Constants of the tasks that delete forums.
     /// </summary>
     public readonly struct ForumRebuild
     {
         /// <summary>
-        /// The blocking task names.
+        /// The names of the tasks that must not run while a forum is deleted.
         /// </summary>
         public readonly static string[] BlockingTaskNames =
             [

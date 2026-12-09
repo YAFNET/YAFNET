@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the ProfileCustom table.
+/// A class which represents the ProfileCustom table: the values of the custom profile fields of a user.
 /// </summary>
 [Serializable]
 [CompositePrimaryKey(nameof(ProfileDefinitionID), nameof(UserID))]
@@ -48,7 +48,7 @@ public class ProfileCustom : IEntity
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the value.
+    /// Gets or sets the value the user entered.
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Value { get; set; }

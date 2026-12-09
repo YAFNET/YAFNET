@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the Group table.
+/// A class which represents the Group table: a group (role) of users.
 /// </summary>
 [Serializable]
 [UniqueConstraint(nameof(BoardID), nameof(Name))]
@@ -48,14 +48,14 @@ public class Group : IEntity, IHaveID, IHaveBoardID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the group.
     /// </summary>
     [Required]
     [StringLength(255)]
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the group flags.
+    /// Gets or sets the options of the <see cref="Flags"/> column.
     /// </summary>
     [Ignore]
     public GroupFlags GroupFlags
@@ -66,21 +66,21 @@ public class Group : IEntity, IHaveID, IHaveBoardID
     }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the options of the group as bit flags (see <see cref="YAF.Types.Flags.GroupFlags"/>).
     /// </summary>
     [Required]
     [Default(0)]
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the style.
+    /// Gets or sets the CSS style of the user names of the members.
     /// </summary>
     [Index]
     [StringLength(255)]
     public string Style { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort order.
+    /// Gets or sets the position of the group in the lists.
     /// </summary>
     [Required]
     [Index]
@@ -88,33 +88,33 @@ public class Group : IEntity, IHaveID, IHaveBoardID
     public short SortOrder { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the group.
     /// </summary>
     [StringLength(128)]
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the usr sig chars.
+    /// Gets or sets the number of characters the members can use in the signature.
     /// </summary>
     [Required]
     [Default(0)]
     public int UsrSigChars { get; set; }
 
     /// <summary>
-    /// Gets or sets the user sig bb codes.
+    /// Gets or sets the BBCodes the members can use in the signature (comma separated).
     /// </summary>
     [StringLength(255)]
     public string UsrSigBBCodes { get; set; }
 
     /// <summary>
-    /// Gets or sets the user albums.
+    /// Gets or sets the number of albums the members can have.
     /// </summary>
     [Required]
     [Default(0)]
     public int UsrAlbums { get; set; }
 
     /// <summary>
-    /// Gets or sets the user album images.
+    /// Gets or sets the number of images the members can have in an album.
     /// </summary>
     [Required]
     [Default(0)]

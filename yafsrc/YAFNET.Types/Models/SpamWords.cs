@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the Spam_Words table.
+/// A class which represents the Spam_Words table: the words that mark a post as spam.
 /// </summary>
 [Serializable]
 [Alias("Spam_Words")]
@@ -49,10 +49,10 @@ public class SpamWords : IEntity, IHaveBoardID, IHaveID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the spam word.
+    /// Gets or sets the spam word (a regular expression).
     /// </summary>
     /// <value>
-    /// The spam word.
+    /// The spam word (a regular expression).
     /// </value>
     [StringLength(255)]
     public string SpamWord { get; set; }

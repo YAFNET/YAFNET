@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the Forum table.
+/// A class which represents the Forum table: a forum of a category, or a sub forum of a forum.
 /// </summary>
 [Serializable]
 [UniqueConstraint(nameof(CategoryID), nameof(Name))]
@@ -41,9 +41,9 @@ public class Forum : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the category.
+    /// Gets or sets the category of the forum (loaded with the reference).
     /// </summary>
-    /// <value>The category.</value>
+    /// <value>The category of the forum.</value>
     [Reference]
     public Category Category { get; set; }
 
@@ -56,60 +56,60 @@ public class Forum : IEntity, IHaveID
     public int CategoryID { get; set; }
 
     /// <summary>
-    /// Gets or sets the parent id.
+    /// Gets or sets the id of the parent forum of a sub forum, or <c>null</c> for a forum of the category.
     /// </summary>
     [References(typeof(Forum))]
     [Index]
     public int? ParentID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the forum.
     /// </summary>
     [Required]
     [StringLength(50)]
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the forum.
     /// </summary>
     [StringLength(255)]
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort order.
+    /// Gets or sets the position of the forum in the category or parent forum.
     /// </summary>
     [Required]
     public int SortOrder { get; set; }
 
     /// <summary>
-    /// Gets or sets the last posted.
+    /// Gets or sets the time of the last post in the forum.
     /// </summary>
     public DateTime? LastPosted { get; set; }
 
     /// <summary>
-    /// Gets or sets the last topic id.
+    /// Gets or sets the id of the topic of the last post.
     /// </summary>
     public int? LastTopicID { get; set; }
 
     /// <summary>
-    /// Gets or sets the last message id.
+    /// Gets or sets the id of the last post.
     /// </summary>
     public int? LastMessageID { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user id.
+    /// Gets or sets the id of the user who wrote the last post.
     /// </summary>
     [References(typeof(User))]
     public int? LastUserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user name.
+    /// Gets or sets the name of the user who wrote the last post.
     /// </summary>
     [StringLength(255)]
     public string LastUserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user display name.
+    /// Gets or sets the display name of the user who wrote the last post.
     /// </summary>
     [StringLength(255)]
     public string LastUserDisplayName { get; set; }
@@ -127,13 +127,13 @@ public class Forum : IEntity, IHaveID
     public int NumPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets the remote url.
+    /// Gets or sets the URL of a link forum (the forum only links to this URL).
     /// </summary>
     [StringLength(100)]
     public string RemoteURL { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the options of the forum as bit flags (see <see cref="YAF.Types.Flags.ForumFlags"/>).
     /// </summary>
     [Required]
     [Index]
@@ -141,7 +141,7 @@ public class Forum : IEntity, IHaveID
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum flags.
+    /// Gets or sets the options of the <see cref="Flags"/> column.
     /// </summary>
     [Ignore]
     public ForumFlags ForumFlags
@@ -152,19 +152,19 @@ public class Forum : IEntity, IHaveID
     }
 
     /// <summary>
-    /// Gets or sets the theme url.
+    /// Gets or sets the theme of the forum (overrides the theme of the board, a theme the user has chosen wins).
     /// </summary>
     [StringLength(50)]
     public string ThemeURL { get; set; }
 
     /// <summary>
-    /// Gets or sets the image url.
+    /// Gets or sets the image of the forum.
     /// </summary>
     [StringLength(128)]
     public string ImageURL { get; set; }
 
     /// <summary>
-    /// Gets or sets the styles.
+    /// Gets or sets the CSS styles of the forum name.
     /// </summary>
     [StringLength(255)]
     public string Styles { get; set; }
@@ -175,12 +175,12 @@ public class Forum : IEntity, IHaveID
     public int? UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the moderated post count.
+    /// Gets or sets the number of posts a user needs before the posts are no longer moderated (<c>null</c>: all posts are moderated).
     /// </summary>
     public int? ModeratedPostCount { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is moderated new topic only.
+    /// Gets or sets a value indicating whether only new topics are moderated in a moderated forum (not the replies).
     /// </summary>
     [Default(typeof(bool), "0")]
     public bool IsModeratedNewTopicOnly { get; set; }

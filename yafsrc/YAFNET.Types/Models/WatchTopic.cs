@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the WatchTopic table.
+/// A class which represents the WatchTopic table: a topic a user watches (gets notifications for).
 /// </summary>
 [Serializable]
 [UniqueConstraint(nameof(TopicID), nameof(UserID))]
@@ -48,7 +48,7 @@ public class WatchTopic : IEntity, IHaveID
     public int TopicID { get; set; }
 
     /// <summary>
-    /// The Referenced Topic
+    /// Gets or sets the watched topic (loaded with the reference).
     /// </summary>
     [Reference]
     public Topic Topic { get; set; }
@@ -61,13 +61,13 @@ public class WatchTopic : IEntity, IHaveID
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the created.
+    /// Gets or sets the time the user started to watch the topic.
     /// </summary>
     [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether
+    /// Gets or sets a value indicating whether the entry is
     /// selected for editing.
     /// </summary>
     [Ignore]

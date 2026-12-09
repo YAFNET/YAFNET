@@ -40,9 +40,9 @@ public class Topic : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the forum.
+    /// Gets or sets the forum of the topic (loaded with the reference).
     /// </summary>
-    /// <value>The forum.</value>
+    /// <value>The forum of the topic.</value>
     [Reference]
     public Forum Forum { get; set; }
 
@@ -54,7 +54,7 @@ public class Topic : IEntity, IHaveID
     public int ForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who started the topic.
     /// </summary>
     [References(typeof(User))]
     [Required]
@@ -62,19 +62,19 @@ public class Topic : IEntity, IHaveID
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user name.
+    /// Gets or sets the user name of the user who started the topic.
     /// </summary>
     [StringLength(255)]
     public string UserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the posted.
+    /// Gets or sets the time the topic was started.
     /// </summary>
     [Required]
     public DateTime Posted { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic name.
+    /// Gets or sets the subject of the topic.
     /// </summary>
     [Required]
     [Alias("Topic")]
@@ -82,59 +82,59 @@ public class Topic : IEntity, IHaveID
     public string TopicName { get; set; }
 
     /// <summary>
-    /// Gets or sets the views.
+    /// Gets or sets how often the topic was viewed.
     /// </summary>
     [Required]
     public int Views { get; set; }
 
     /// <summary>
-    /// Gets or sets the priority.
+    /// Gets or sets the priority (<c>0</c> normal, <c>1</c> sticky, <c>2</c> announcement).
     /// </summary>
     [Required]
     public short Priority { get; set; }
 
     /// <summary>
-    /// Gets or sets the poll id.
+    /// Gets or sets the id of the poll of the topic.
     /// </summary>
     public int? PollID { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic moved id.
+    /// Gets or sets the id of the moved topic when this topic is only a link to it.
     /// </summary>
     [References(typeof(Topic))]
     public int? TopicMovedID { get; set; }
 
     /// <summary>
-    /// Gets or sets the last posted.
+    /// Gets or sets the time of the last post.
     /// </summary>
     [Index]
     public DateTime? LastPosted { get; set; }
 
     /// <summary>
-    /// Gets or sets the last message id.
+    /// Gets or sets the id of the last post.
     /// </summary>
     public int? LastMessageID { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user id.
+    /// Gets or sets the id of the user who wrote the last post.
     /// </summary>
     [References(typeof(User))]
     public int? LastUserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user name.
+    /// Gets or sets the name of the user who wrote the last post.
     /// </summary>
     [StringLength(255)]
     public string LastUserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the number of posts.
+    /// Gets or sets the number of posts of the topic.
     /// </summary>
     [Required]
     public int NumPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic flags.
+    /// Gets or sets the options of the <see cref="Flags"/> column.
     /// </summary>
     [Ignore]
     public TopicFlags TopicFlags
@@ -145,19 +145,19 @@ public class Topic : IEntity, IHaveID
     }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the state of the topic as bit flags (see <see cref="YAF.Types.Flags.TopicFlags"/>).
     /// </summary>
     [Required]
     [Index]
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the answer message id.
+    /// Gets or sets the id of the post marked as the answer (the topic is solved).
     /// </summary>
     public int? AnswerMessageId { get; set; }
 
     /// <summary>
-    /// Gets or sets the last message flags.
+    /// Gets or sets the flags of the last post (see <see cref="YAF.Types.Flags.MessageFlags"/>).
     /// </summary>
     public int? LastMessageFlags { get; set; }
 
@@ -168,7 +168,7 @@ public class Topic : IEntity, IHaveID
     public string TopicImage { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the topic.
     /// </summary>
     [StringLength(255)]
     public string Description { get; set; }
@@ -180,13 +180,13 @@ public class Topic : IEntity, IHaveID
     public string Status { get; set; }
 
     /// <summary>
-    /// Gets or sets the styles.
+    /// Gets or sets the CSS styles of the subject.
     /// </summary>
     [StringLength(255)]
     public string Styles { get; set; }
 
     /// <summary>
-    /// Gets or sets the link date.
+    /// Gets or sets the time until which the link of a moved topic is kept.
     /// </summary>
     public DateTime? LinkDate { get; set; }
 
@@ -197,13 +197,13 @@ public class Topic : IEntity, IHaveID
     public DateTime? PriorityEnd { get; set; }
 
     /// <summary>
-    /// Gets or sets the user display name.
+    /// Gets or sets the display name of the user who started the topic.
     /// </summary>
     [StringLength(255)]
     public string UserDisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the last user display name.
+    /// Gets or sets the display name of the user who wrote the last post.
     /// </summary>
     [StringLength(255)]
     public string LastUserDisplayName { get; set; }

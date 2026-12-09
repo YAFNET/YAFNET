@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the CheckEmail table.
+/// A class which represents the CheckEmail table: the pending verifications of email addresses.
 /// </summary>
 [Serializable]
 [UniqueConstraint(nameof(Hash))]
@@ -48,19 +48,19 @@ public class CheckEmail : IEntity, IHaveID
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the email.
+    /// Gets or sets the email address to verify (lower case).
     /// </summary>
     [StringLength(255)]
     public string Email { get; set; }
 
     /// <summary>
-    /// Gets or sets the created.
+    /// Gets or sets the time the verification link was created.
     /// </summary>
     [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
-    /// Gets or sets the hash.
+    /// Gets or sets the SHA-256 hash of the key of the verification link.
     /// </summary>
     [Required]
     [Index]

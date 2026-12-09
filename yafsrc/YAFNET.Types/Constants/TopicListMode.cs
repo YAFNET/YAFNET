@@ -25,7 +25,7 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The topic list mode.
+/// The kind of a topic list.
 /// </summary>
 public enum TopicListMode
 {
@@ -40,12 +40,12 @@ public enum TopicListMode
     Unanswered,
 
     /// <summary>
-    ///   The watch topics list.
+    ///   The topics the user watches.
     /// </summary>
     Watch,
 
     /// <summary>
-    ///   The User topics list.
+    ///   The topics the user has started.
     /// </summary>
     User,
 

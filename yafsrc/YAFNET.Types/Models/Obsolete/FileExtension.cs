@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the Extension table. Only used for Migration
+/// A class which represents the former Extension table (the allowed file extensions). Only used by the migrations.
 /// </summary>
 [Serializable]
 [Alias("Extension")]
@@ -51,9 +51,9 @@ public class FileExtension : IEntity, IHaveID
     public int BoardId { get; set; }
 
     /// <summary>
-    /// Gets or sets the extension.
+    /// Gets or sets the file extension.
     /// </summary>
-    /// <value>The extension.</value>
+    /// <value>The file extension.</value>
     [Required]
     [StringLength(10)]
     public string Extension { get; set; }

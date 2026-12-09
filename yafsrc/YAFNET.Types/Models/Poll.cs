@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the Poll table.
+/// A class which represents the Poll table: the poll of a topic.
 /// </summary>
 [Serializable]
 public class Poll : IEntity, IHaveID
@@ -40,19 +40,19 @@ public class Poll : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the question.
+    /// Gets or sets the question of the poll.
     /// </summary>
     [Required]
     [StringLength(256)]
     public string Question { get; set; }
 
     /// <summary>
-    /// Gets or sets the closes.
+    /// Gets or sets the time the poll closes, or <c>null</c> when it stays open.
     /// </summary>
     public DateTime? Closes { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who created the poll.
     /// </summary>
     [Required]
     [Default(1)]
@@ -65,13 +65,13 @@ public class Poll : IEntity, IHaveID
     public string ObjectPath { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the options of the poll as bit flags (see <see cref="YAF.Types.Flags.PollFlags"/>).
     /// </summary>
     [Default(0)]
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the Poll flags.
+    /// Gets or sets the options of the <see cref="Flags"/> column.
     /// </summary>
     [Ignore]
     public PollFlags PollFlags

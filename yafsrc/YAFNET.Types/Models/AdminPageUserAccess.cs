@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-///     A class which represents the AdminPageUserAccess table.
+///     A class which represents the AdminPageUserAccess table: the admin pages an administrator who is no host admin can open.
 /// </summary>
 [Serializable]
 [CompositePrimaryKey(nameof(UserID), nameof(PageName))]
@@ -41,14 +41,14 @@ public class AdminPageUserAccess : IEntity
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the page name.
+    /// Gets or sets the name of the admin page (a <see cref="YAF.Types.Constants.ForumPages"/> name).
     /// </summary>
     [Required]
     [StringLength(128)]
     public string PageName { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether read access.
+    /// Gets or sets a value indicating whether the user can open the page (not stored, used by the page access editor).
     /// </summary>
     [Ignore]
     public bool ReadAccess { get; set; }

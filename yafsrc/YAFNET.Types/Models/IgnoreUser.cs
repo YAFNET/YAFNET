@@ -27,20 +27,20 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the IgnoreUser table.
+/// A class which represents the IgnoreUser table: the users a user ignores.
 /// </summary>
 [Serializable]
 [CompositePrimaryKey(nameof(UserID), nameof(IgnoredUserID))]
 public class IgnoreUser : IEntity
 {
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who ignores.
     /// </summary>
     [Required]
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the ignored user id.
+    /// Gets or sets the id of the ignored user.
     /// </summary>
     [Required]
     public int IgnoredUserID { get; set; }

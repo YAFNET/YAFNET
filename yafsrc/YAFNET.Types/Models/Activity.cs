@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the Activity table.
+/// A class which represents the Activity table: an entry in the activity stream and the notifications of a user.
 /// </summary>
 [Serializable]
 public class Activity : IEntity, IHaveID
@@ -39,22 +39,22 @@ public class Activity : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user the activity belongs to (whose stream or notifications show it).
     /// </summary>
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the created.
+    /// Gets or sets the time of the activity.
     /// </summary>
     public DateTime Created { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the kind of the activity as bit flags (see <see cref="YAF.Types.Flags.ActivityFlags"/>).
     /// </summary>
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the message flags.
+    /// Gets or sets the kind of the activity of the <see cref="Flags"/> column.
     /// </summary>
     [Ignore]
     public ActivityFlags ActivityFlags
@@ -75,7 +75,7 @@ public class Activity : IEntity, IHaveID
     public int? MessageID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who caused the activity (e.g. who replied, quoted or reacted).
     /// </summary>
     public int? FromUserID { get; set; }
 
@@ -85,7 +85,7 @@ public class Activity : IEntity, IHaveID
     public int? AchievementID { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether notification.
+    /// Gets or sets a value indicating whether the activity is an unread notification.
     /// </summary>
     [Default(typeof(bool), "0")]
     public bool Notification { get; set; }

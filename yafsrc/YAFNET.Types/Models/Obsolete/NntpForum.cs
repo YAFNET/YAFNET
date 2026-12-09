@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the NntpForum table.
+/// A class which represents the former NntpForum table (a newsgroup imported into a forum). Only used by the migration that drops it.
 /// </summary>
 [Serializable]
 public class NntpForum : IEntity, IHaveID
@@ -47,7 +47,7 @@ public class NntpForum : IEntity, IHaveID
     public int NntpServerID { get; set; }
 
     /// <summary>
-    /// Gets or sets the group name.
+    /// Gets or sets the name of the newsgroup.
     /// </summary>
     [Required]
     [StringLength(100)]
@@ -61,26 +61,26 @@ public class NntpForum : IEntity, IHaveID
     public int ForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets the last message no.
+    /// Gets or sets the number of the last imported newsgroup message.
     /// </summary>
     [Required]
     public int LastMessageNo { get; set; }
 
     /// <summary>
-    /// Gets or sets the last update.
+    /// Gets or sets the time of the last import.
     /// </summary>
     [Required]
     public DateTime LastUpdate { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether active.
+    /// Gets or sets a value indicating whether the import of the newsgroup was active.
     /// </summary>
     [Required]
     [Default(typeof(bool), "1")]
     public bool Active { get; set; }
 
     /// <summary>
-    /// Gets or sets the date cut off.
+    /// Gets or sets the date cut off of the import.
     /// </summary>
     public DateTime? DateCutOff { get; set; }
 }

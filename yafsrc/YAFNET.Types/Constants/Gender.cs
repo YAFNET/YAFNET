@@ -25,8 +25,8 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The Gender Enumerators based on
-/// https://github.com/Lehoczky/gender-enum-generator
+/// The gender a user can set in the profile (based on
+/// https://github.com/Lehoczky/gender-enum-generator).
 /// </summary>
 public enum Gender
 {

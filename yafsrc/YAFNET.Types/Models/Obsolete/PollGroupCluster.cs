@@ -27,7 +27,7 @@ namespace YAF.Types.Models;
 using ServiceStack.DataAnnotations;
 
 /// <summary>
-/// A class which represents the yaf_PollGroupCluster table. Only used for Dropping
+/// A class which represents the former PollGroupCluster table. Only used by the migration that drops it.
 /// </summary>
 [Serializable]
 public class PollGroupCluster : IEntity, IHaveID
@@ -57,9 +57,9 @@ public class PollGroupCluster : IEntity, IHaveID
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is bound.
+    /// Gets or sets a value indicating whether the poll group is bound.
     /// </summary>
-    /// <value><c>null</c> if [is bound] contains no value, <c>true</c> if [is bound]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the poll group is bound.</value>
     [Compute]
     public bool? IsBound { get; set; }
 }

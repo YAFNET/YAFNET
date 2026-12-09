@@ -25,12 +25,12 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The collapsible panel state.
+/// The state of a collapsible panel that the user can expand or collapse.
 /// </summary>
 public enum CollapsiblePanelState
 {
     /// <summary>
-    ///   The none.
+    ///   No state stored, the panel has its default state.
     /// </summary>
     None = -1,
 

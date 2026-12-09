@@ -25,32 +25,32 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// Enum EditorMode
+/// The kind of editor a forum editor tag renders.
 /// </summary>
 public enum EditorMode
 {
     /// <summary>
-    /// basic bbcode editor
+    /// The BBCode editor with the basic toolbar (e.g. for signatures).
     /// </summary>
     Basic,
 
     /// <summary>
-    /// The quick reply editor
+    /// The basic BBCode editor of the quick reply, with a button to open the full editor.
     /// </summary>
     QuickReply,
 
     /// <summary>
-    /// standard bbcode editor.
+    /// The BBCode editor with the full toolbar; it becomes <see cref="SCEditor"/> when the WYSIWYG editor is enabled.
     /// </summary>
     Standard,
 
     /// <summary>
-    /// SCEditor editor.
+    /// The SCEditor WYSIWYG editor.
     /// </summary>
     SCEditor,
 
     /// <summary>
-    /// sql CodeMirror editor
+    /// A plain box without toolbar for SQL commands (Run SQL page).
     /// </summary>
     Sql
 }

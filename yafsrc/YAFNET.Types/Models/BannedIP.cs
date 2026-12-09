@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// The banned IP table.
+/// A class which represents the BannedIP table: the IP addresses that are banned.
 /// </summary>
 [Serializable]
 [UniqueConstraint(nameof(BoardID), nameof(Mask))]
@@ -48,26 +48,26 @@ public class BannedIP : IEntity, IHaveID, IHaveBoardID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the mask.
+    /// Gets or sets the banned IP address (can contain wildcards, e.g. <c>192.168.1.*</c>).
     /// </summary>
     [Required]
     [StringLength(56)]
     public string Mask { get; set; }
 
     /// <summary>
-    /// Gets or sets the since.
+    /// Gets or sets the time the ban was added.
     /// </summary>
     [Required]
     public DateTime Since { get; set; }
 
     /// <summary>
-    /// Gets or sets the reason.
+    /// Gets or sets the reason of the ban.
     /// </summary>
     [StringLength(128)]
     public string Reason { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who added the ban (shown as "reported by").
     /// </summary>
     public int? UserID { get; set; }
 }

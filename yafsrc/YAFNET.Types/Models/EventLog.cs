@@ -30,7 +30,7 @@ using YAF.Types.Constants;
 using YAF.Types.Extensions;
 
 /// <summary>
-/// A class which represents the EventLog table.
+/// A class which represents the EventLog table: the entries of the event log.
 /// </summary>
 [Serializable]
 public class EventLog : IEntity, IHaveID
@@ -43,13 +43,13 @@ public class EventLog : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the event time.
+    /// Gets or sets the time of the event.
     /// </summary>
     [Required]
     public DateTime EventTime { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user the event belongs to.
     /// </summary>
     public int? UserID { get; set; }
 
@@ -60,27 +60,27 @@ public class EventLog : IEntity, IHaveID
     public int? BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the source.
+    /// Gets or sets the source of the event (e.g. the class that wrote the entry).
     /// </summary>
     [Required]
     [StringLength(50)]
     public string Source { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the text of the entry.
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the type.
+    /// Gets or sets the type of the event (an <see cref="EventLogTypes"/> value).
     /// </summary>
     [Required]
     [Default(0)]
     public int Type { get; set; }
 
     /// <summary>
-    /// Gets or sets the event type.
+    /// Gets or sets the type of the <see cref="Type"/> column.
     /// </summary>
     [Ignore]
     public EventLogTypes EventType
@@ -91,9 +91,9 @@ public class EventLog : IEntity, IHaveID
     }
 
     /// <summary>
-    /// Gets or sets the exception.
+    /// Gets or sets the exception of the event (not stored).
     /// </summary>
-    /// <value>The exception.</value>
+    /// <value>The exception, or <c>null</c>.</value>
     [Ignore]
     public Exception Exception { get; set; }
 }

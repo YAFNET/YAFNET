@@ -25,22 +25,22 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The view permissions.
+/// Who can see or use a feature (e.g. the profiles, the members list or the search).
 /// </summary>
 public enum ViewPermissions
 {
     /// <summary>
-    ///   The nobody.
+    ///   Nobody.
     /// </summary>
     Nobody = 0,
 
     /// <summary>
-    ///   The registered users.
+    ///   Signed in users only.
     /// </summary>
     RegisteredUsers = 1,
 
     /// <summary>
-    ///   The everyone.
+    ///   Everyone, also guests.
     /// </summary>
     Everyone = 2
 }

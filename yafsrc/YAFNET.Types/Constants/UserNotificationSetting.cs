@@ -25,22 +25,22 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The user communication type.
+/// The topics a user gets email notifications for.
 /// </summary>
 public enum UserNotificationSetting
 {
     /// <summary>
-    ///   No Notifications
+    ///   No notifications.
     /// </summary>
     NoNotification = 10,
 
     /// <summary>
-    ///   The topics I post to or subscribe to.
+    ///   The topics the user has posted to or watches.
     /// </summary>
     TopicsIPostToOrSubscribeTo = 30,
 
     /// <summary>
-    ///   The topics i subscribe to.
+    ///   The topics the user watches.
     /// </summary>
     TopicsISubscribeTo = 0
 }

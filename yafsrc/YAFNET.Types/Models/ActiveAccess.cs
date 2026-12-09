@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-///     A class which represents the ActiveAccess table.
+///     A class which represents the ActiveAccess table: the access rights per forum of the active users, copied from <see cref="VAccess"/> so they are not computed on every request.
 /// </summary>
 [Serializable]
 [CompositePrimaryKey(nameof(UserID), nameof(ForumID))]
@@ -40,13 +40,13 @@ public class ActiveAccess : IEntity, IHaveBoardID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether delete access.
+    /// Gets or sets a value indicating whether the user can delete own posts.
     /// </summary>
     [Required]
     public bool DeleteAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether edit access.
+    /// Gets or sets a value indicating whether the user can edit own posts.
     /// </summary>
     public bool EditAccess { get; set; }
 
@@ -57,67 +57,67 @@ public class ActiveAccess : IEntity, IHaveBoardID
     public int ForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is admin.
+    /// Gets or sets a value indicating whether the user is an administrator.
     /// </summary>
     [Required]
     public bool IsAdmin { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is forum moderator.
+    /// Gets or sets a value indicating whether the user is in a group with moderator privileges.
     /// </summary>
     [Required]
     public bool IsForumModerator { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is guest x.
+    /// Gets or sets a value indicating whether the user is a guest.
     /// </summary>
     [Required]
     [Default(typeof(bool), "1")]
     public bool IsGuestX { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is moderator.
+    /// Gets or sets a value indicating whether the user moderates a forum (has moderator access somewhere).
     /// </summary>
     [Required]
     public bool IsModerator { get; set; }
 
     /// <summary>
-    /// Gets or sets the last active.
+    /// Gets or sets the time the rows were created.
     /// </summary>
     public DateTime? LastActive { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether moderator access.
+    /// Gets or sets a value indicating whether the user can moderate the forum.
     /// </summary>
     [Required]
     public bool ModeratorAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether poll access.
+    /// Gets or sets a value indicating whether the user can create polls.
     /// </summary>
     [Required]
     public bool PollAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether post access.
+    /// Gets or sets a value indicating whether the user can start new topics.
     /// </summary>
     [Required]
     public bool PostAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether priority access.
+    /// Gets or sets a value indicating whether the user can set the priority of topics (sticky, announcement).
     /// </summary>
     [Required]
     public bool PriorityAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether read access.
+    /// Gets or sets a value indicating whether the user can read the forum.
     /// </summary>
     [Required]
     public bool ReadAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether reply access.
+    /// Gets or sets a value indicating whether the user can reply to topics.
     /// </summary>
     [Required]
     public bool ReplyAccess { get; set; }
@@ -129,7 +129,7 @@ public class ActiveAccess : IEntity, IHaveBoardID
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether vote access.
+    /// Gets or sets a value indicating whether the user can vote in polls.
     /// </summary>
     [Required]
     public bool VoteAccess { get; set; }

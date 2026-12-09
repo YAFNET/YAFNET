@@ -25,22 +25,22 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The hash case type.
+/// The letter case of a hash string.
 /// </summary>
 public enum HashCaseType
 {
     /// <summary>
-    /// The upper.
+    /// Upper case.
     /// </summary>
     Upper,
 
     /// <summary>
-    /// The lower.
+    /// Lower case.
     /// </summary>
     Lower,
 
     /// <summary>
-    /// The none.
+    /// The case is not changed.
     /// </summary>
     None
 }

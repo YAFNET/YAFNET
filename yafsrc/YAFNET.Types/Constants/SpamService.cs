@@ -25,22 +25,22 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// Spam Service Type
+/// The spam check of new posts.
 /// </summary>
 public enum SpamService
 {
     /// <summary>
-    /// No Service
+    /// Posts are not checked.
     /// </summary>
     NoService = 0,
 
     /// <summary>
-    ///  BlogSpam.NET Service
+    /// The former BlogSpam.NET service, which is gone. A stored value is read as <see cref="Internal"/>.
     /// </summary>
     BlogSpam = 1,
 
     /// <summary>
-    /// Use Internal Spam Check
+    /// The internal spam check of the forum.
     /// </summary>
     Internal = 3
 }

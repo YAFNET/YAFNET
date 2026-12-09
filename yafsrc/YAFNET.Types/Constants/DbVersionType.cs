@@ -25,22 +25,22 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The Database version type.
+/// The state of the database compared to the version of the forum.
 /// </summary>
 public enum DbVersionType
 {
     /// <summary>
-    /// Db Current Version
+    /// The database has the current version.
     /// </summary>
     Current,
 
     /// <summary>
-    /// Db New Installation.
+    /// There is no forum database yet, the forum must be installed.
     /// </summary>
     NewInstall,
 
     /// <summary>
-    /// Db Upgrade
+    /// The database belongs to an older version and must be upgraded.
     /// </summary>
     Upgrade,
 

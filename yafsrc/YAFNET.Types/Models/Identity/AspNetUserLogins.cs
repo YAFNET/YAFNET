@@ -27,14 +27,15 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models.Identity;
 
 /// <summary>
-/// The asp net user logins.
+/// A class which represents the AspNetUserLogins table: the external logins of the users (e.g. Google, Facebook) with a string user id.
 /// </summary>
 public class AspNetUserLogins : AspNetUserLogins<string>;
 
 /// <summary>
-/// The asp net user logins.
+/// A class which represents the AspNetUserLogins table: the external logins of the users (e.g. Google, Facebook).
 /// </summary>
 /// <typeparam name="TKey">
+/// The type of the user id.
 /// </typeparam>
 [CompositePrimaryKey(nameof(UserId), nameof(LoginProvider), nameof(ProviderKey))]
 public class AspNetUserLogins<TKey> : IEntity
@@ -49,14 +50,14 @@ public class AspNetUserLogins<TKey> : IEntity
     public TKey UserId { get; set; }
 
     /// <summary>
-    /// Gets or sets the login provider.
+    /// Gets or sets the name of the login provider.
     /// </summary>
     [StringLength(128)]
     [Required]
     public string LoginProvider { get; set; }
 
     /// <summary>
-    /// Gets or sets the provider key.
+    /// Gets or sets the id of the user at the login provider.
     /// </summary>
     [StringLength(128)]
     [Required]

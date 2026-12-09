@@ -25,12 +25,12 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// List of all pages available in the YAF forum
+/// The pages of the forum (the page name of a forum page, used for links, the menus and the page access).
 /// </summary>
 public enum ForumPages
 {
     /// <summary>
-    /// The Forum page.
+    /// The start page of the forum (the categories and forums of the board).
     /// </summary>
     Index,
 
@@ -45,17 +45,17 @@ public enum ForumPages
     Error,
 
     /// <summary>
-    /// The topics.
+    /// The topic list of a forum.
     /// </summary>
     Topics,
 
     /// <summary>
-    /// The Posts page.
+    /// The posts of a topic.
     /// </summary>
     Posts,
 
     /// <summary>
-    /// The post page.
+    /// The page that shows a single post (the link of a post).
     /// </summary>
     Post,
 
@@ -65,12 +65,12 @@ public enum ForumPages
     UserProfile,
 
     /// <summary>
-    /// The ActiveUsers.
+    /// The page of the active users.
     /// </summary>
     ActiveUsers,
 
     /// <summary>
-    /// The site map
+    /// The site map.
     /// </summary>
     SiteMap,
 
@@ -80,7 +80,7 @@ public enum ForumPages
     PostTopic,
 
     /// <summary>
-    /// The edit  message page.
+    /// The edit message page.
     /// </summary>
     EditMessage,
 
@@ -100,17 +100,17 @@ public enum ForumPages
     MoveMessage,
 
     /// <summary>
-    /// The MessageHistory page displays a user message changes.
+    /// The page that shows the edit history of a post.
     /// </summary>
     MessageHistory,
 
     /// <summary>
-    /// The EmailTopic page.
+    /// The page to send a topic to someone by email.
     /// </summary>
     EmailTopic,
 
     /// <summary>
-    /// The PrintTopic page.
+    /// The print view of a topic.
     /// </summary>
     PrintTopic,
 
@@ -120,32 +120,32 @@ public enum ForumPages
     Members,
 
     /// <summary>
-    /// The page to report posts message.
+    /// The page to report a post.
     /// </summary>
     ReportPost,
 
     /// <summary>
-    /// The Notification.
+    /// The notifications of the user (mentions, quotes, reactions, replies to watched topics).
     /// </summary>
     Notification,
 
     /// <summary>
-    /// The album.
+    /// The images of an album.
     /// </summary>
     Album,
 
     /// <summary>
-    /// The Albums.
+    /// The albums of a user.
     /// </summary>
     Albums,
 
     /// <summary>
-    /// The EditAlbumImages.
+    /// The page to edit an album and its images.
     /// </summary>
     EditAlbumImages,
 
     /// <summary>
-    /// The Info page.
+    /// The info page that shows an <see cref="InfoMessage"/>.
     /// </summary>
     Info,
 
@@ -190,12 +190,12 @@ public enum ForumPages
     Moderate_CannedReplies,
 
     /// <summary>
-    /// The Email page.
+    /// The page to send an email to a user.
     /// </summary>
     Email,
 
     /// <summary>
-    /// The PollEdit page.
+    /// The page to create or edit a poll.
     /// </summary>
     PollEdit,
 
@@ -210,7 +210,7 @@ public enum ForumPages
     Team,
 
     /// <summary>
-    /// The approve.
+    /// The page that confirms the email address of a new account.
     /// </summary>
     Account_Approve,
 
@@ -245,12 +245,12 @@ public enum ForumPages
     Account_Authorize,
 
     /// <summary>
-    /// The Account Info Page.
+    /// The account page of the user.
     /// </summary>
     MyAccount,
 
     /// <summary>
-    /// The Admin admin page.
+    /// The admin dashboard.
     /// </summary>
     Admin_Admin,
 
@@ -260,7 +260,7 @@ public enum ForumPages
     Admin_HostSettings,
 
     /// <summary>
-    /// The Admin boards.
+    /// The Admin boards page.
     /// </summary>
     Admin_Boards,
 
@@ -360,7 +360,7 @@ public enum ForumPages
     Admin_Restore,
 
     /// <summary>
-    /// The Admin pm page.
+    /// The Admin private messages page.
     /// </summary>
     Admin_Pm,
 
@@ -395,7 +395,7 @@ public enum ForumPages
     Admin_EditForum,
 
     /// <summary>
-    /// The Admin delete forum.
+    /// The Admin delete forum page.
     /// </summary>
     Admin_DeleteForum,
 
@@ -470,7 +470,7 @@ public enum ForumPages
     Admin_Backup,
 
     /// <summary>
-    /// The admin_ test data.
+    /// The Admin test data page (creates test users, topics and posts).
     /// </summary>
     Admin_TestData,
 
@@ -480,77 +480,77 @@ public enum ForumPages
     Admin_RestartApp,
 
     /// <summary>
-    /// Digest Admin page
+    /// The Admin digest page.
     /// </summary>
     Admin_Digest,
 
     /// <summary>
-    /// The admin attachments page
+    /// The Admin attachments page.
     /// </summary>
     Admin_Attachments,
 
     /// <summary>
-    /// The admin tags page
+    /// The Admin tags page.
     /// </summary>
     Admin_Tags,
 
     /// <summary>
-    /// The host information page.
+    /// The server info tab of the host settings.
     /// </summary>
     Host_ServerInfo,
 
     /// <summary>
-    /// The header setup page.
+    /// The setup tab of the host settings.
     /// </summary>
     Host_Setup,
 
     /// <summary>
-    /// The host features page.
+    /// The features tab of the host settings.
     /// </summary>
     Host_Features,
 
     /// <summary>
-    /// The host display page.
+    /// The display tab of the host settings.
     /// </summary>
     Host_Display,
 
     /// <summary>
-    /// The host adverts page.
+    /// The adverts tab of the host settings.
     /// </summary>
     Host_Adverts,
 
     /// <summary>
-    /// The host permission page.
+    /// The permission tab of the host settings.
     /// </summary>
     Host_Permission,
 
     /// <summary>
-    /// The host avatars page.
+    /// The avatars tab of the host settings.
     /// </summary>
     Host_Avatars,
 
     /// <summary>
-    /// The host cache page.
+    /// The cache tab of the host settings.
     /// </summary>
     Host_Cache,
 
     /// <summary>
-    /// The host search page.
+    /// The search tab of the host settings.
     /// </summary>
     Host_Search,
 
     /// <summary>
-    /// The host log page.
+    /// The log tab of the host settings.
     /// </summary>
     Host_Log,
 
     /// <summary>
-    /// The attachments.
+    /// The attachments of the user.
     /// </summary>
     Profile_Attachments,
 
     /// <summary>
-    /// The BlockOptions.
+    /// The block options of the user (who may contact the user) and the ignored users.
     /// </summary>
     Profile_BlockOptions,
 
@@ -565,22 +565,22 @@ public enum ForumPages
     Profile_DeleteAccount,
 
     /// <summary>
-    /// The EditAvatar.
+    /// The page to change the avatar.
     /// </summary>
     Profile_EditAvatar,
 
     /// <summary>
-    /// The EditProfile.
+    /// The page to edit the profile.
     /// </summary>
     Profile_EditProfile,
 
     /// <summary>
-    /// The EditSettings.
+    /// The page to edit the settings of the user.
     /// </summary>
     Profile_EditSettings,
 
     /// <summary>
-    /// The EditSignature.
+    /// The page to edit the signature.
     /// </summary>
     Profile_EditSignature,
 
@@ -590,17 +590,17 @@ public enum ForumPages
     MyFriends,
 
     /// <summary>
-    /// The MyMessages Page.
+    /// The private messages of the user.
     /// </summary>
     MyMessages,
 
     /// <summary>
-    /// The My Topics page
+    /// The My Topics page.
     /// </summary>
     MyTopics,
 
     /// <summary>
-    /// The Subscriptions.
+    /// The subscriptions of the user (the watched forums and topics and the notification settings).
     /// </summary>
     Profile_Subscriptions,
 

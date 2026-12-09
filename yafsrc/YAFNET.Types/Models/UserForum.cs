@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the WatchForum table.
+/// A class which represents the UserForum table: the access mask a single user has in a forum (in addition to the access of the groups).
 /// </summary>
 [Serializable]
 [CompositePrimaryKey(nameof(UserID), nameof(ForumID))]
@@ -55,13 +55,13 @@ public class UserForum : IEntity
     public int AccessMaskID { get; set; }
 
     /// <summary>
-    /// Gets or sets the invited.
+    /// Gets or sets the time the access was given.
     /// </summary>
     [Required]
     public DateTime Invited { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether accepted.
+    /// Gets or sets a value indicating whether the user has accepted the access.
     /// </summary>
     [Required]
     public bool Accepted { get; set; }

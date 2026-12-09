@@ -61,14 +61,14 @@ public class UserWarning : IEntity, IHaveID
     public int WarnedBy { get; set; }
 
     /// <summary>
-    /// Gets or sets the reason.
+    /// Gets or sets the reason of the warning.
     /// </summary>
     [Required]
     [StringLength(255)]
     public string Reason { get; set; }
 
     /// <summary>
-    /// Gets or sets the points.
+    /// Gets or sets the warning points.
     /// </summary>
     [Required]
     public int Points { get; set; }

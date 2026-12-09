@@ -25,17 +25,17 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The inline type.
+/// The kind of an inline block the page adds to its output.
 /// </summary>
 public enum InlineType
 {
     /// <summary>
-    /// CSS Block.
+    /// A CSS block (rendered in the head).
     /// </summary>
     Css,
 
     /// <summary>
-    /// Script Block.
+    /// A script block (rendered with the scripts).
     /// </summary>
     Script
 }

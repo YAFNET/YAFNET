@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the UserMedal table.
+/// A class which represents the UserMedal table: a medal that was given to a user.
 /// </summary>
 [Serializable]
 [CompositePrimaryKey(nameof(MedalID), nameof(UserID))]
@@ -48,27 +48,27 @@ public class UserMedal : IEntity
     public int MedalID { get; set; }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the message of the medal for this user (overrides the message of the medal).
     /// </summary>
     [StringLength(100)]
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether hide.
+    /// Gets or sets a value indicating whether the medal is hidden in the user box.
     /// </summary>
     [Required]
     [Default(typeof(bool), "0")]
     public bool Hide { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort order.
+    /// Gets or sets the sort order in the user box (overrides the sort order of the medal).
     /// </summary>
     [Required]
     [Default(255)]
     public byte SortOrder { get; set; }
 
     /// <summary>
-    /// Gets or sets the date awarded.
+    /// Gets or sets the time the medal was given.
     /// </summary>
     [Required]
     public DateTime DateAwarded { get; set; }

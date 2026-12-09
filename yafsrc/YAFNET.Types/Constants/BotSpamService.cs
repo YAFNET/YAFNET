@@ -25,32 +25,32 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// Spam Service Type
+/// The service that checks new registrations for spam bots (by IP address, email and user name).
 /// </summary>
 public enum BotSpamService
 {
     /// <summary>
-    /// No Service
+    /// Registrations are not checked.
     /// </summary>
     NoService = 0,
 
     /// <summary>
-    /// StopForumSpam.com Service
+    /// Checks with StopForumSpam.com.
     /// </summary>
     StopForumSpam = 1,
 
     /// <summary>
-    ///  BotScout.com Service
+    /// Checks with BotScout.com (with StopForumSpam.com when no BotScout API key is set).
     /// </summary>
     BotScout = 2,
 
     /// <summary>
-    /// StopForumSpam.com and BotScout.com Service
+    /// Checks with both services, the user is a bot when both say so.
     /// </summary>
     BothServiceMatch = 3,
 
     /// <summary>
-    /// StopForumSpam.com or BotScout.com Service
+    /// Checks with both services, the user is a bot when one of them says so.
     /// </summary>
     OneServiceMatch = 4
 }

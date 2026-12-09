@@ -27,16 +27,18 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models.Identity;
 
 /// <summary>
-/// The asp net user roles.
+/// A class which represents the AspNetUserRoles table: the roles of the users (ASP.NET Core Identity) with string ids.
 /// </summary>
 public class AspNetUserRoles : AspNetUserRoles<string, string>;
 
 /// <summary>
-/// The asp net user roles.
+/// A class which represents the AspNetUserRoles table: the roles of the users (ASP.NET Core Identity).
 /// </summary>
 /// <typeparam name="TKey">
+/// The type of the user id.
 /// </typeparam>
 /// <typeparam name="TRoleKey">
+/// The type of the role id.
 /// </typeparam>
 [CompositePrimaryKey(nameof(UserId), nameof(RoleId))]
 public class AspNetUserRoles<TKey, TRoleKey> : IEntity

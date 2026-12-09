@@ -25,17 +25,17 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-///     The update DB failure type.
+///     The reason a database update failed.
 /// </summary>
 public enum UpdateDBFailureType
 {
     /// <summary>
-    ///     The none.
+    ///     No failure.
     /// </summary>
     None,
 
     /// <summary>
-    ///     The app settings write.
+    ///     The app settings could not be written.
     /// </summary>
     AppSettingsWrite
 }

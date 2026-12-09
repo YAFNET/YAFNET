@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-///     A class which represents the AccessMask table
+///     A class which represents the AccessMask table: a named set of permissions that is given to a group for a forum.
 /// </summary>
 [Serializable]
 public class AccessMask : IEntity, IHaveBoardID, IHaveID
@@ -47,14 +47,14 @@ public class AccessMask : IEntity, IHaveBoardID, IHaveID
     public int BoardID { get; set; }
 
     /// <summary>
-    ///     Gets or sets the flags.
+    ///     Gets or sets the permissions as bit flags (see <see cref="YAF.Types.Flags.AccessFlags"/>).
     /// </summary>
     [Required]
     [Default(0)]
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the access flags.
+    /// Gets or sets the permissions of the <see cref="Flags"/> column.
     /// </summary>
     [Ignore]
     public AccessFlags AccessFlags
@@ -65,14 +65,14 @@ public class AccessMask : IEntity, IHaveBoardID, IHaveID
     }
 
     /// <summary>
-    ///     Gets or sets the name.
+    ///     Gets or sets the name of the access mask.
     /// </summary>
     [Required]
     [StringLength(50)]
     public string Name { get; set; }
 
     /// <summary>
-    ///     Gets or sets the sort order.
+    ///     Gets or sets the position of the access mask in the lists.
     /// </summary>
     [Required]
     [Default(0)]

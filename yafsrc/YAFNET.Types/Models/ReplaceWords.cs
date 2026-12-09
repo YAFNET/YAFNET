@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the Replace_Words table.
+/// A class which represents the Replace_Words table: the words that are replaced in the posts.
 /// </summary>
 [Serializable]
 [Alias("Replace_Words")]
@@ -47,13 +47,13 @@ public class ReplaceWords : IEntity, IHaveBoardID, IHaveID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the bad word.
+    /// Gets or sets the word to replace (a regular expression).
     /// </summary>
     [StringLength(255)]
     public string BadWord { get; set; }
 
     /// <summary>
-    /// Gets or sets the good word.
+    /// Gets or sets the text the word is replaced with.
     /// </summary>
     [StringLength(255)]
     public string GoodWord { get; set; }

@@ -29,7 +29,7 @@ namespace YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// A class which represents the Message table.
+/// A class which represents the Message table: a post of a topic.
 /// </summary>
 [Serializable]
 public class Message : IEntity, IHaveID
@@ -45,7 +45,7 @@ public class Message : IEntity, IHaveID
     /// Initializes a new instance of the <see cref="Message"/> class.
     /// </summary>
     /// <param name="row">
-    /// The row.
+    /// The row of a paged post list to copy the values from.
     /// </param>
     public Message(PagedMessage row)
     {
@@ -137,15 +137,15 @@ public class Message : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic.
+    /// Gets or sets the subject of the topic (not stored in this table).
     /// </summary>
     [Ignore]
     public string TopicName { get; set; }
 
     /// <summary>
-    /// Gets or sets the topic.
+    /// Gets or sets the topic of the post (loaded with the reference).
     /// </summary>
-    /// <value>The topic.</value>
+    /// <value>The topic of the post.</value>
     [Reference]
     public Topic Topic { get; set; }
 
@@ -159,31 +159,31 @@ public class Message : IEntity, IHaveID
     public int TopicID { get; set; }
 
     /// <summary>
-    /// Gets or sets the reply to.
+    /// Gets or sets the id of the post this post replies to.
     /// </summary>
     public int? ReplyTo { get; set; }
 
     /// <summary>
-    /// Gets or sets the position.
+    /// Gets or sets the position of the post in the topic (<c>0</c>: the first post).
     /// </summary>
     [Required]
     public int Position { get; set; }
 
     /// <summary>
-    /// Gets or sets the indent.
+    /// Gets or sets the indent of the post (always <c>0</c> for new posts).
     /// </summary>
     [Required]
     public int Indent { get; set; }
 
     /// <summary>
-    /// Gets or sets the user.
+    /// Gets or sets the author of the post (loaded with the reference).
     /// </summary>
-    /// <value>The user.</value>
+    /// <value>The author of the post.</value>
     [Reference]
     public User User { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the author.
     /// </summary>
     [References(typeof(User))]
     [Required]
@@ -192,38 +192,38 @@ public class Message : IEntity, IHaveID
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user name.
+    /// Gets or sets the name a guest entered (<c>null</c> for members).
     /// </summary>
     [StringLength(255)]
     public string UserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the posted.
+    /// Gets or sets the time the post was written.
     /// </summary>
     [Required]
     public DateTime Posted { get; set; }
 
     /// <summary>
-    /// Gets or sets the message text.
+    /// Gets or sets the text of the post.
     /// </summary>
     [Alias("Message")]
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string MessageText { get; set; }
 
     /// <summary>
-    /// Gets or sets the IP.
+    /// Gets or sets the IP address of the author.
     /// </summary>
     [Required]
     [StringLength(39)]
     public string IP { get; set; }
 
     /// <summary>
-    /// Gets or sets the edited.
+    /// Gets or sets the time of the last edit.
     /// </summary>
     public DateTime? Edited { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the state of the post as bit flags (see <see cref="YAF.Types.Flags.MessageFlags"/>).
     /// </summary>
     [Required]
     [Default(23)]
@@ -231,7 +231,7 @@ public class Message : IEntity, IHaveID
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the message flags.
+    /// Gets or sets the state of the <see cref="Flags"/> column.
     /// </summary>
     [Ignore]
     public MessageFlags MessageFlags
@@ -242,32 +242,32 @@ public class Message : IEntity, IHaveID
     }
 
     /// <summary>
-    /// Gets or sets the edit reason.
+    /// Gets or sets the reason of the last edit.
     /// </summary>
     [StringLength(100)]
     public string EditReason { get; set; }
 
     /// <summary>
-    /// Gets or sets the signature.
+    /// Gets or sets the signature of the author (not stored in this table).
     /// </summary>
     [Ignore]
     public string Signature { get; set; }
 
     /// <summary>
-    /// Gets or sets the is moderator changed.
+    /// Gets or sets a value indicating whether the post was last changed by a moderator.
     /// </summary>
     [Required]
     [Default(typeof(bool), "0")]
     public bool? IsModeratorChanged { get; set; }
 
     /// <summary>
-    /// Gets or sets the delete reason.
+    /// Gets or sets the reason of the deletion.
     /// </summary>
     [StringLength(100)]
     public string DeleteReason { get; set; }
 
     /// <summary>
-    /// Gets or sets the edited by.
+    /// Gets or sets the id of the user who edited the post last.
     /// </summary>
     public int? EditedBy { get; set; }
 
@@ -278,13 +278,13 @@ public class Message : IEntity, IHaveID
     public string ExternalMessageId { get; set; }
 
     /// <summary>
-    /// Gets or sets the user display name.
+    /// Gets or sets the display name of the author when the post was written (the entered name of a guest).
     /// </summary>
     [StringLength(255)]
     public string UserDisplayName { get; set; }
 
     /// <summary>
-    /// Gets or sets the answer message id.
+    /// Gets or sets the id of the answer of the topic (not stored in this table).
     /// </summary>
     [Ignore]
     public int? AnswerMessageId { get; set; }

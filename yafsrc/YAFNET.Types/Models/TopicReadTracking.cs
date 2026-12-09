@@ -48,7 +48,7 @@ public class TopicReadTracking : IEntity
     public int TopicID { get; set; }
 
     /// <summary>
-    /// Gets or sets the last access date.
+    /// Gets or sets the time the user last read the topic.
     /// </summary>
     [Required]
     public DateTime LastAccessDate { get; set; }

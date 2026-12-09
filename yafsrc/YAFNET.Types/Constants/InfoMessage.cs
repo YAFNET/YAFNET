@@ -25,52 +25,52 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// Enumerates forum info messages.
+/// The messages the info page shows.
 /// </summary>
 public enum InfoMessage
 {
     /// <summary>
-    /// after posting to moderated forum
+    /// The post was saved in a moderated forum and waits for approval.
     /// </summary>
     Moderated = 1,
 
     /// <summary>
-    /// informs user he's suspended
+    /// The user is suspended.
     /// </summary>
     Suspended = 2,
 
     /// <summary>
-    /// informs user about registration email being sent
+    /// The email to verify the registration was sent.
     /// </summary>
     RegistrationEmail = 3,
 
     /// <summary>
-    /// access was denied
+    /// The access was denied.
     /// </summary>
     AccessDenied = 4,
 
     /// <summary>
-    /// informs user about feature being disabled by admin
+    /// The feature was disabled by the administrator.
     /// </summary>
     Disabled = 5,
 
     /// <summary>
-    /// informs user about invalid input/request
+    /// The input or the request was invalid.
     /// </summary>
     Invalid = 6,
 
     /// <summary>
-    /// system error
+    /// A system error occurred.
     /// </summary>
     Failure = 7,
 
     /// <summary>
-    /// requires cookies
+    /// The page requires cookies.
     /// </summary>
     RequiresCookies = 8,
 
     /// <summary>
-    /// The message for admin to ask access for admin pages viewing.
+    /// The page requires host admin permissions.
     /// </summary>
     HostAdminPermissionsAreRequired = 11
 }

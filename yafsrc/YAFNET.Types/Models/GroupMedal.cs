@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the GroupMedal table.
+/// A class which represents the GroupMedal table: a medal that all members of a group have.
 /// </summary>
 [Serializable]
 [CompositePrimaryKey(nameof(MedalID), nameof(GroupID))]
@@ -48,20 +48,20 @@ public class GroupMedal : IEntity
     public int MedalID { get; set; }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the message of the medal for this group (overrides the message of the medal).
     /// </summary>
     [StringLength(100)]
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether hide.
+    /// Gets or sets a value indicating whether the medal is hidden in the user box.
     /// </summary>
     [Required]
     [Default(typeof(bool), "0")]
     public bool Hide { get; set; }
 
     /// <summary>
-    /// Gets or sets the sort order.
+    /// Gets or sets the sort order in the user box (overrides the sort order of the medal).
     /// </summary>
     [Required]
     [Default(255)]

@@ -25,7 +25,7 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The release type.
+/// The release type of a forum version.
 /// </summary>
 public enum ReleaseType
 {

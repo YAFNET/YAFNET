@@ -27,19 +27,19 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the MessageReportedAudit table.
+/// A class which represents the MessageReportedAudit table: the reports of a user for a reported post.
 /// </summary>
 [Serializable]
 public class MessageReportedAudit : IEntity
 {
     /// <summary>
-    /// Gets or sets the log id.
+    /// Gets or sets the id of the entry.
     /// </summary>
     [AutoIncrement]
     public int LogID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who reported the post.
     /// </summary>
     public int? UserID { get; set; }
 
@@ -51,12 +51,12 @@ public class MessageReportedAudit : IEntity
     public int MessageID { get; set; }
 
     /// <summary>
-    /// Gets or sets the reported.
+    /// Gets or sets the time of the last report of the user.
     /// </summary>
     public DateTime? Reported { get; set; }
 
     /// <summary>
-    /// Gets or sets the reported number.
+    /// Gets or sets how often the user has reported the post.
     /// </summary>
     [Required]
     [Default(1)]

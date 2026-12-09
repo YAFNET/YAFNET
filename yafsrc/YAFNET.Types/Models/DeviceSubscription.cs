@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the DeviceSubscription table.
+/// A class which represents the DeviceSubscription table: the web push subscription of a device of a user.
 /// </summary>
 [Serializable]
 [CompositePrimaryKey(nameof(UserID), nameof(Device))]
@@ -43,10 +43,10 @@ public class DeviceSubscription : IEntity, IHaveBoardID
     public string Device { get; set; }
 
     /// <summary>
-    /// Gets or sets the user agent.
+    /// Gets or sets the full user agent of the device.
     /// </summary>
     /// <value>
-    /// The user agent.
+    /// The full user agent of the device.
     /// </value>
     [Required]
     public string UserAgent { get; set; }
@@ -68,29 +68,29 @@ public class DeviceSubscription : IEntity, IHaveBoardID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the end point.
+    /// Gets or sets the URL of the push service the notifications are sent to.
     /// </summary>
     /// <value>
-    /// The end point.
+    /// The URL of the push service.
     /// </value>
     [Required]
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string EndPoint { get; set; }
 
     /// <summary>
-    /// Gets or sets the P256DH.
+    /// Gets or sets the public key (P-256 Diffie-Hellman) of the subscription.
     /// </summary>
     /// <value>
-    /// The P256DH.
+    /// The public key of the subscription.
     /// </value>
     [Required]
     public string P256dh { get; set; }
 
     /// <summary>
-    /// Gets or sets the authentication.
+    /// Gets or sets the authentication secret of the subscription.
     /// </summary>
     /// <value>
-    /// The authentication.
+    /// The authentication secret of the subscription.
     /// </value>
     [Required]
     public string Auth { get; set; }

@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-///     A class which represents the yaf_vaccess views.
+///     A class which represents the vaccess view: the access rights of each user in each forum, combined from the groups and the user access (<see cref="VAccessFull"/>). A value that is not <c>0</c> grants the right.
 /// </summary>
 [Serializable]
 [Alias("vaccess")]
@@ -45,62 +45,62 @@ public class VAccess : IEntity
     public int ForumID { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is admin.
+    /// Gets or sets a value that is not <c>0</c> when the user is in an admin group.
     /// </summary>
     public int? IsAdmin { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is forum moderator.
+    /// Gets or sets a value that is not <c>0</c> when the user is in a group with moderator privileges.
     /// </summary>
     public int? IsForumModerator { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is moderator.
+    /// Gets or sets the number of the access masks with moderator access of the groups of the user (not <c>0</c>: the user moderates a forum).
     /// </summary>
     public int? IsModerator { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether read access.
+    /// Gets or sets a value that is not <c>0</c> when the user can read the forum.
     /// </summary>
     public int? ReadAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether post access.
+    /// Gets or sets a value that is not <c>0</c> when the user can start new topics.
     /// </summary>
     public int? PostAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether reply access.
+    /// Gets or sets a value that is not <c>0</c> when the user can post replies.
     /// </summary>
     public int? ReplyAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether priority access.
+    /// Gets or sets a value that is not <c>0</c> when the user can set the priority of topics (sticky, announcement).
     /// </summary>
     public int? PriorityAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether poll access.
+    /// Gets or sets a value that is not <c>0</c> when the user can create polls.
     /// </summary>
     public int? PollAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether vote access.
+    /// Gets or sets a value that is not <c>0</c> when the user can vote in polls.
     /// </summary>
     public int? VoteAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether moderator access.
+    /// Gets or sets a value that is not <c>0</c> when the user can moderate the forum.
     /// </summary>
     public int? ModeratorAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether edit access.
+    /// Gets or sets a value that is not <c>0</c> when the user can edit own posts.
     /// </summary>
     public int? EditAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether delete access.
+    /// Gets or sets a value that is not <c>0</c> when the user can delete own posts.
     /// </summary>
     public int? DeleteAccess { get; set; }
 }

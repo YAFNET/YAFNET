@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-///     A class which represents the Choice table.
+///     A class which represents the Choice table: a choice of a poll.
 /// </summary>
 [Serializable]
 public class Choice : IEntity, IHaveID
@@ -47,7 +47,7 @@ public class Choice : IEntity, IHaveID
     public int PollID { get; set; }
 
     /// <summary>
-    /// Gets or sets the choice name.
+    /// Gets or sets the text of the choice.
     /// </summary>
     [Alias("Choice")]
     [Required]
@@ -55,7 +55,7 @@ public class Choice : IEntity, IHaveID
     public string ChoiceName { get; set; }
 
     /// <summary>
-    /// Gets or sets the votes.
+    /// Gets or sets the number of votes of the choice.
     /// </summary>
     [Required]
     public int Votes { get; set; }

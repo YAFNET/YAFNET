@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-///     A class which represents the YAF_Registry table in the YAF Database.
+///     A class which represents the Registry table: the settings of the forum as name/value pairs.
 /// </summary>
 [Serializable]
 public class Registry : IEntity, IHaveID
@@ -40,7 +40,7 @@ public class Registry : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the setting.
     /// </summary>
     [Required]
     [Index]
@@ -48,13 +48,13 @@ public class Registry : IEntity, IHaveID
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the value.
+    /// Gets or sets the value of the setting.
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Value { get; set; }
 
     /// <summary>
-    /// Gets or sets the board id.
+    /// Gets or sets the board id of a board setting, or <c>null</c> for a setting of all boards.
     /// </summary>
     [References(typeof(Board))]
     [Index]

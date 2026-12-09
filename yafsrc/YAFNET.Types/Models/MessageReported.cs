@@ -27,36 +27,36 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the yaf_MessageReported table.
+/// A class which represents the MessageReported table: a reported post, with a copy of its text.
 /// </summary>
 [Serializable]
 public class MessageReported : IEntity, IHaveID
 {
     /// <summary>
-    /// Gets or sets the id.
+    /// Gets or sets the id of the reported message.
     /// </summary>
     [Alias("MessageID")]
     [Required]
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the text of the post when it was (first) reported.
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets the resolved.
+    /// Gets or sets a value indicating whether a moderator has resolved the report.
     /// </summary>
     public bool? Resolved { get; set; }
 
     /// <summary>
-    /// Gets or sets the resolved by.
+    /// Gets or sets the id of the moderator who resolved the report.
     /// </summary>
     public int? ResolvedBy { get; set; }
 
     /// <summary>
-    /// Gets or sets the resolved date.
+    /// Gets or sets the time the report was resolved.
     /// </summary>
     public DateTime? ResolvedDate { get; set; }
 }

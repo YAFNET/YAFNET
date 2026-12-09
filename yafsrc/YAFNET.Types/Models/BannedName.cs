@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// The Banned Name Table
+/// A class which represents the BannedName table: the user names that are banned.
 /// </summary>
 [Serializable]
 [UniqueConstraint(nameof(BoardID), nameof(Mask))]
@@ -48,29 +48,29 @@ public class BannedName : IEntity, IHaveID, IHaveBoardID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the mask.
+    /// Gets or sets the banned user name (a regular expression, not case sensitive).
     /// </summary>
     /// <value>
-    /// The mask.
+    /// The banned user name (a regular expression, not case sensitive).
     /// </value>
     [Required]
     [StringLength(255)]
     public string Mask { get; set; }
 
     /// <summary>
-    /// Gets or sets the since.
+    /// Gets or sets the time the ban was added.
     /// </summary>
     /// <value>
-    /// The since.
+    /// The time the ban was added.
     /// </value>
     [Required]
     public DateTime Since { get; set; }
 
     /// <summary>
-    /// Gets or sets the reason.
+    /// Gets or sets the reason of the ban.
     /// </summary>
     /// <value>
-    /// The reason.
+    /// The reason of the ban.
     /// </value>
     [StringLength(128)]
     public string Reason { get; set; }

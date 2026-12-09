@@ -27,13 +27,13 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-///     A class which represents the Medal table.
+///     A class which represents the Medal table: a medal that can be given to users or groups.
 /// </summary>
 [Serializable]
 public class Medal : IEntity, IHaveBoardID, IHaveID
 {
     /// <summary>
-    /// Gets BoardId.
+    /// Gets or sets the board id.
     /// </summary>
     /// <value>The board identifier.</value>
     [Required]
@@ -49,55 +49,55 @@ public class Medal : IEntity, IHaveBoardID, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the medal.
     /// </summary>
-    /// <value>The name.</value>
+    /// <value>The name of the medal.</value>
     [Required]
     [StringLength(100)]
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the medal.
     /// </summary>
-    /// <value>The description.</value>
+    /// <value>The description of the medal.</value>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the default message of the medal (shown with the medal, users and groups can have their own).
     /// </summary>
-    /// <value>The message.</value>
+    /// <value>The default message of the medal.</value>
     [Required]
     [StringLength(100)]
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets the category.
+    /// Gets or sets the category the medal is listed under.
     /// </summary>
-    /// <value>The category.</value>
+    /// <value>The category of the medal.</value>
     [StringLength(50)]
     public string Category { get; set; }
 
     /// <summary>
-    /// Gets or sets the medal URL.
+    /// Gets or sets the image of the medal.
     /// </summary>
-    /// <value>The medal URL.</value>
+    /// <value>The image of the medal.</value>
     [Required]
     [StringLength(250)]
     public string MedalURL { get; set; }
 
     /// <summary>
-    /// Gets or sets the flags.
+    /// Gets or sets the options of the medal as bit flags (see <see cref="YAF.Types.Flags.MedalFlags"/>).
     /// </summary>
-    /// <value>The flags.</value>
+    /// <value>The options as bit flags.</value>
     [Required]
     [Default(0)]
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the medal flags.
+    /// Gets or sets the options of the <see cref="Flags"/> column.
     /// </summary>
-    /// <value>The medal flags.</value>
+    /// <value>The options of the medal.</value>
     [Ignore]
     public MedalFlags MedalFlags
     {

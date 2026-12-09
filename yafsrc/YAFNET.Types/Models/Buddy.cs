@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the Buddy table.
+/// A class which represents the Buddy table: the friends of the users and the friend requests.
 /// </summary>
 [Serializable]
 [UniqueConstraint(nameof(FromUserID), nameof(ToUserID))]
@@ -40,10 +40,10 @@ public class Buddy : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets from user identifier.
+    /// Gets or sets the id of the user who sent the friend request.
     /// </summary>
     /// <value>
-    /// From user identifier.
+    /// The id of the user who sent the friend request.
     /// </value>
     [References(typeof(User))]
     [Required]
@@ -51,17 +51,17 @@ public class Buddy : IEntity, IHaveID
     public int FromUserID { get; set; }
 
     /// <summary>
-    /// Gets or sets to user identifier.
+    /// Gets or sets the id of the user who received the friend request.
     /// </summary>
     /// <value>
-    /// To user identifier.
+    /// The id of the user who received the friend request.
     /// </value>
     [Required]
     [Index]
     public int ToUserID { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this <see cref="Buddy"/> is approved.
+    /// Gets or sets a value indicating whether the friend request was approved.
     /// </summary>
     /// <value>
     ///   <c>true</c> if approved; otherwise, <c>false</c>.
@@ -70,10 +70,10 @@ public class Buddy : IEntity, IHaveID
     public bool Approved { get; set; }
 
     /// <summary>
-    /// Gets or sets the requested.
+    /// Gets or sets the time the friend request was sent.
     /// </summary>
     /// <value>
-    /// The requested.
+    /// The time the friend request was sent.
     /// </value>
     [Required]
     public DateTime Requested { get; set; }

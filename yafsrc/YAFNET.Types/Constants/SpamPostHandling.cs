@@ -25,7 +25,7 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// The spam Message Handling
+/// What happens to a post the spam check found as spam.
 /// </summary>
 public enum SpamPostHandling
 {
@@ -35,17 +35,17 @@ public enum SpamPostHandling
     DoNothing = 0,
 
     /// <summary>
-    /// Flag Message as Unapproved
+    /// The post is saved as unapproved and must be approved by a moderator.
     /// </summary>
     FlagMessageUnapproved = 1,
 
     /// <summary>
-    /// Don't allow posting
+    /// The post is rejected.
     /// </summary>
     RejectMessage = 2,
 
     /// <summary>
-    /// Delete and Ban User
+    /// The post is rejected, the user is deleted and banned.
     /// </summary>
     DeleteBanUser = 3
 }

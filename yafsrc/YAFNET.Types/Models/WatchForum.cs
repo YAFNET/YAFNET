@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the WatchForum table.
+/// A class which represents the WatchForum table: a forum a user watches (gets notifications for).
 /// </summary>
 [Serializable]
 [UniqueConstraint(nameof(ForumID), nameof(UserID))]
@@ -48,7 +48,7 @@ public class WatchForum : IEntity, IHaveID
     public int ForumID { get; set; }
 
     /// <summary>
-    /// The Referenced Forum
+    /// Gets or sets the watched forum (loaded with the reference).
     /// </summary>
     [Reference]
     public Forum Forum { get; set; }
@@ -61,13 +61,13 @@ public class WatchForum : IEntity, IHaveID
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the created.
+    /// Gets or sets the time the user started to watch the forum.
     /// </summary>
     [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether
+    /// Gets or sets a value indicating whether the entry is
     /// selected for editing.
     /// </summary>
     [Ignore]

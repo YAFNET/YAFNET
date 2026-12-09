@@ -123,13 +123,13 @@ public class Achievement : IEntity, IHaveBoardID, IHaveID
     public bool IsActive { get; set; } = true;
 
     /// <summary>
-    /// Gets the type.
+    /// Gets what the achievement counts (the <see cref="Type"/> column).
     /// </summary>
     [Ignore]
     public AchievementType AchievementType => (AchievementType)this.Type;
 
     /// <summary>
-    /// Gets the rarity.
+    /// Gets the rarity (the <see cref="Rarity"/> column).
     /// </summary>
     [Ignore]
     public AchievementRarity AchievementRarity => (AchievementRarity)this.Rarity;

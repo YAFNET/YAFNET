@@ -27,14 +27,15 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models.Identity;
 
 /// <summary>
-/// The asp net user claims.
+/// A class which represents the AspNetUserClaims table: the claims of the users (ASP.NET Core Identity) with a string user id.
 /// </summary>
 public class AspNetUserClaims : AspNetUserClaims<string>;
 
 /// <summary>
-/// The asp net user claims.
+/// A class which represents the AspNetUserClaims table: the claims of the users (ASP.NET Core Identity).
 /// </summary>
 /// <typeparam name="TKey">
+/// The type of the user id.
 /// </typeparam>
 public class AspNetUserClaims<TKey> : IEntity
 {
@@ -47,12 +48,12 @@ public class AspNetUserClaims<TKey> : IEntity
     public TKey UserId { get; set; }
 
     /// <summary>
-    /// Gets or sets the claim value.
+    /// Gets or sets the value of the claim.
     /// </summary>
     public string ClaimValue { get; set; }
 
     /// <summary>
-    /// Gets or sets the claim type.
+    /// Gets or sets the type of the claim.
     /// </summary>
     public string ClaimType { get; set; }
 }

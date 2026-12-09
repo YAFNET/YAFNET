@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the UserAlbumImage table.
+/// A class which represents the UserAlbumImage table: an image of an album.
 /// </summary>
 [Serializable]
 public class UserAlbumImage : IEntity, IHaveID
@@ -40,7 +40,7 @@ public class UserAlbumImage : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the reference user album.
+    /// Gets or sets the album of the image (loaded with the reference).
     /// </summary>
     /// <value>The user album.</value>
     [Reference]
@@ -54,38 +54,38 @@ public class UserAlbumImage : IEntity, IHaveID
     public int AlbumID { get; set; }
 
     /// <summary>
-    /// Gets or sets the caption.
+    /// Gets or sets the caption of the image.
     /// </summary>
     [StringLength(255)]
     public string Caption { get; set; }
 
     /// <summary>
-    /// Gets or sets the file name.
+    /// Gets or sets the name of the image file.
     /// </summary>
     [Required]
     [StringLength(255)]
     public string FileName { get; set; }
 
     /// <summary>
-    /// Gets or sets the bytes.
+    /// Gets or sets the file size in bytes.
     /// </summary>
     [Required]
     public int Bytes { get; set; }
 
     /// <summary>
-    /// Gets or sets the content type.
+    /// Gets or sets the MIME content type of the image.
     /// </summary>
     [StringLength(50)]
     public string ContentType { get; set; }
 
     /// <summary>
-    /// Gets or sets the uploaded.
+    /// Gets or sets the time the image was uploaded.
     /// </summary>
     [Required]
     public DateTime Uploaded { get; set; }
 
     /// <summary>
-    /// Gets or sets the downloads.
+    /// Gets or sets how often the image was viewed or downloaded.
     /// </summary>
     [Required]
     public int Downloads { get; set; }

@@ -100,7 +100,7 @@ public class ScheduledTopic : IEntity, IHaveID
     public string Tags { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether the topic is persistent.
+    /// Gets or sets a value indicating whether the topic is persistent (not removed by the automatic cleanup).
     /// </summary>
     [Required]
     [Default(0)]

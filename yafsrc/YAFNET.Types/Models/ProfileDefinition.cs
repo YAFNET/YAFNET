@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the ProfileDefinition table.
+/// A class which represents the ProfileDefinition table: a custom profile field.
 /// </summary>
 [Serializable]
 [UniqueConstraint(nameof(ID))]
@@ -48,44 +48,44 @@ public class ProfileDefinition : IEntity, IHaveID, IHaveBoardID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the field.
     /// </summary>
     [Required]
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the data type.
+    /// Gets or sets the data type of the field (a <see cref="YAF.Types.Constants.DataType"/> name).
     /// </summary>
     [Required]
     public string DataType { get; set; }
 
     /// <summary>
-    /// Gets or sets the default value.
+    /// Gets or sets the value a new user gets.
     /// </summary>
     [Required]
     public string DefaultValue { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether required.
+    /// Gets or sets a value indicating whether the user must fill the field.
     /// </summary>
     [Required]
     public bool Required { get; set; }
 
     /// <summary>
-    /// Gets or sets the length.
+    /// Gets or sets the maximum length of the value (<c>0</c>: no limit).
     /// </summary>
     [Required]
     public int Length { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether show in user info.
+    /// Gets or sets a value indicating whether the field is shown in the user info of the posts.
     /// </summary>
     [Required]
     [Default(0)]
     public bool ShowInUserInfo { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether show on register page.
+    /// Gets or sets a value indicating whether the field is shown on the register page.
     /// </summary>
     [Required]
     [Default(0)]
@@ -100,9 +100,9 @@ public class ProfileDefinition : IEntity, IHaveID, IHaveBoardID
     public int ViewPermission { get; set; } = 2;
 
     /// <summary>
-    /// Gets or sets the value.
+    /// Gets or sets the value of the field of a user (not stored in this table).
     /// </summary>
-    /// <value>The value.</value>
+    /// <value>The value of the field.</value>
     [Ignore]
     public string Value { get; set; }
 }

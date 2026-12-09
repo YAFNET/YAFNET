@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the UserAlbum table.
+/// A class which represents the UserAlbum table: an image album of a user.
 /// </summary>
 [Serializable]
 public class UserAlbum : IEntity, IHaveID
@@ -41,7 +41,7 @@ public class UserAlbum : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who owns the album.
     /// </summary>
     [Required]
     public int UserID { get; set; }
@@ -53,12 +53,12 @@ public class UserAlbum : IEntity, IHaveID
     public string Title { get; set; }
 
     /// <summary>
-    /// Gets or sets the cover image id.
+    /// Gets or sets the id of the cover image, or <c>null</c> when the album has none.
     /// </summary>
     public int? CoverImageID { get; set; }
 
     /// <summary>
-    /// Gets or sets the updated.
+    /// Gets or sets the time the album was last changed.
     /// </summary>
     [Required]
     public DateTime Updated { get; set; }

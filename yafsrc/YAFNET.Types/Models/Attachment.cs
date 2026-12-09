@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// The attachment.
+/// A class which represents the Attachment table: a file a user has uploaded.
 /// </summary>
 [Serializable]
 public class Attachment : IEntity, IHaveID
@@ -40,25 +40,25 @@ public class Attachment : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the message id.
+    /// Gets or sets the id of the post, or <c>0</c> while the attachment belongs to no post.
     /// </summary>
     public int MessageID { get; set; }
 
     /// <summary>
-    /// Gets or sets the file name.
+    /// Gets or sets the name of the file.
     /// </summary>
     [Required]
     [StringLength(255)]
     public string FileName { get; set; }
 
     /// <summary>
-    /// Gets or sets the bytes.
+    /// Gets or sets the file size in bytes.
     /// </summary>
     [Required]
     public int Bytes { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who uploaded the file.
     /// </summary>
     [References(typeof(User))]
     [Required]
@@ -66,24 +66,24 @@ public class Attachment : IEntity, IHaveID
     public int UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the content type.
+    /// Gets or sets the MIME content type of the file.
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string ContentType { get; set; }
 
     /// <summary>
-    /// Gets or sets the downloads.
+    /// Gets or sets how often the file was downloaded.
     /// </summary>
     [Required]
     public int Downloads { get; set; }
 
     /// <summary>
-    /// Gets or sets the file data.
+    /// Gets or sets the content of the file, or <c>null</c> when the file is stored in the file system.
     /// </summary>
     public byte[] FileData { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether
+    /// Gets or sets a value indicating whether the attachment is
     /// selected for editing.
     /// </summary>
     [Ignore]

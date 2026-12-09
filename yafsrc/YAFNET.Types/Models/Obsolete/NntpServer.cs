@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the NntpServer table.
+/// A class which represents the former NntpServer table (a news server). Only used by the migration that drops it.
 /// </summary>
 [Serializable]
 public class NntpServer : IEntity, IHaveID, IHaveBoardID
@@ -47,32 +47,32 @@ public class NntpServer : IEntity, IHaveID, IHaveBoardID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the server.
     /// </summary>
     [Required]
     [StringLength(50)]
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the address.
+    /// Gets or sets the address of the server.
     /// </summary>
     [Required]
     [StringLength(100)]
     public string Address { get; set; }
 
     /// <summary>
-    /// Gets or sets the port.
+    /// Gets or sets the port of the server.
     /// </summary>
     public int? Port { get; set; }
 
     /// <summary>
-    /// Gets or sets the user name.
+    /// Gets or sets the user name for the server.
     /// </summary>
     [StringLength(255)]
     public string UserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the user pass.
+    /// Gets or sets the password for the server.
     /// </summary>
     [StringLength(50)]
     public string UserPass { get; set; }

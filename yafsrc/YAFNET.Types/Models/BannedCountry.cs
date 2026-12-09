@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// The banned country table.
+/// A class which represents the BannedCountry table: the countries whose visitors are banned.
 /// </summary>
 [Serializable]
 public class BannedCountry : IEntity, IHaveID, IHaveBoardID
@@ -47,7 +47,7 @@ public class BannedCountry : IEntity, IHaveID, IHaveBoardID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user agent.
+    /// Gets or sets the country code.
     /// </summary>
     [Required]
     [StringLength(4)]

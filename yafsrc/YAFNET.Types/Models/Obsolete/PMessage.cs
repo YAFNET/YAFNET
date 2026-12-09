@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the PMessage table.
+/// A class which represents the former PMessage table (the private messages before <see cref="PrivateMessage"/>). Only used to migrate and delete the old messages.
 /// </summary>
 [Serializable]
 public class PMessage : IEntity, IHaveID
@@ -40,27 +40,27 @@ public class PMessage : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the from user id.
+    /// Gets or sets the id of the sender.
     /// </summary>
     [References(typeof(User))]
     [Required]
     public int FromUserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the created.
+    /// Gets or sets the time the message was sent.
     /// </summary>
     [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
-    /// Gets or sets the subject.
+    /// Gets or sets the subject of the message.
     /// </summary>
     [Required]
     [StringLength(100)]
     public string Subject { get; set; }
 
     /// <summary>
-    /// Gets or sets the body.
+    /// Gets or sets the text of the message.
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Body { get; set; }
@@ -73,7 +73,7 @@ public class PMessage : IEntity, IHaveID
     public int Flags { get; set; }
 
     /// <summary>
-    /// Gets or sets the reply to.
+    /// Gets or sets the id of the message this message replies to.
     /// </summary>
     [Default(null)]
     public int? ReplyTo { get; set; }

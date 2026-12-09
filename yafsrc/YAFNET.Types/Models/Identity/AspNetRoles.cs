@@ -29,7 +29,7 @@ namespace YAF.Types.Models.Identity;
 using ServiceStack.Model;
 
 /// <summary>
-/// The asp net roles.
+/// A class which represents the AspNetRoles table: a role of ASP.NET Core Identity (the roles have the names of the groups) with a string id.
 /// </summary>
 public class AspNetRoles : AspNetRoles<string>
 {
@@ -68,15 +68,15 @@ public class AspNetRoles : AspNetRoles<string>
 }
 
 /// <summary>
-/// The asp net roles.
+/// A class which represents the AspNetRoles table: a role of ASP.NET Core Identity.
 /// </summary>
 /// <typeparam name="TKey">
+/// The type of the id.
 /// </typeparam>
 public class AspNetRoles<TKey> : IEntity, IHasId<TKey>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AspNetRoles{TKey}"/> class.
-    /// Default constructor for Role
     /// </summary>
     public AspNetRoles()
     {
@@ -84,7 +84,6 @@ public class AspNetRoles<TKey> : IEntity, IHasId<TKey>
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AspNetRoles{TKey}"/> class.
-    /// Constructor that takes names as argument
     /// </summary>
     /// <param name="name">
     /// The name.
@@ -110,13 +109,13 @@ public class AspNetRoles<TKey> : IEntity, IHasId<TKey>
     }
 
     /// <summary>
-    /// Gets or sets the Role ID
+    /// Gets or sets the role id.
     /// </summary>
     [StringLength(56)]
     public TKey Id { get; set; }
 
     /// <summary>
-    /// Gets or sets the Role name
+    /// Gets or sets the role name.
     /// </summary>
     [StringLength(50)]
     [Index(Unique = true)]

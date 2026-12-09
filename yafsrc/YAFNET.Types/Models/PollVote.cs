@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-///     A class which represents the PollVote table.
+///     A class which represents the PollVote table: the votes of the users in a poll.
 /// </summary>
 [Serializable]
 public class PollVote : IEntity, IHaveID
@@ -48,13 +48,13 @@ public class PollVote : IEntity, IHaveID
     public int PollID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who voted.
     /// </summary>
     [Index]
     public int? UserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the choice id.
+    /// Gets or sets the id of the choice the user voted for.
     /// </summary>
     public int? ChoiceID { get; set; }
 }

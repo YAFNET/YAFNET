@@ -29,20 +29,20 @@ using YAF.Types.Constants;
 namespace YAF.Types.Models;
 
 /// <summary>
-///     A class which represents the Thanks table in the Database.
+///     A class which represents the Thanks table: the reactions of the users to the posts.
 /// </summary>
 [Serializable]
 public class Thanks : IEntity, IHaveID
 {
     /// <summary>
-    ///     Gets or sets the Thanks id.
+    ///     Gets or sets the id.
     /// </summary>
     [AutoIncrement]
     [Alias("ThanksID")]
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the thanks from user id.
+    /// Gets or sets the id of the user who reacted.
     /// </summary>
     [References(typeof(User))]
     [Required]
@@ -50,21 +50,21 @@ public class Thanks : IEntity, IHaveID
     public int ThanksFromUserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the thanks to user id.
+    /// Gets or sets the id of the author of the post.
     /// </summary>
     [Required]
     [Index]
     public int ThanksToUserID { get; set; }
 
     /// <summary>
-    /// Gets or sets the message id.
+    /// Gets or sets the id of the post.
     /// </summary>
     [Required]
     [Index]
     public int MessageID { get; set; }
 
     /// <summary>
-    /// Gets or sets the thanks date.
+    /// Gets or sets the time of the reaction.
     /// </summary>
     [Required]
     public DateTime ThanksDate { get; set; }

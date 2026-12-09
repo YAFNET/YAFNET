@@ -25,23 +25,22 @@
 namespace YAF.Types.Constants;
 
 /// <summary>
-/// Indicates the mode of Friend list.
+/// The list shown on the My Friends page.
 /// </summary>
 public enum FriendMode
 {
     /// <summary>
-    /// display the buddy list and ("Remove Buddy") buttons.
+    /// The friends of the user, with buttons to remove them.
     /// </summary>
     Friends = 2,
 
     /// <summary>
-    /// display pending buddy list posted to current user and add ("approve","approve all", "deny",
-    /// "deny all","approve and add", "approve and add all") buttons.
+    /// The pending friend requests the user has received, with buttons to approve or deny them.
     /// </summary>
     ReceivedRequests = 3,
 
     /// <summary>
-    /// show the pending requests posted from the current user.
+    /// The pending friend requests the user has sent.
     /// </summary>
     SendRequests = 4
 }

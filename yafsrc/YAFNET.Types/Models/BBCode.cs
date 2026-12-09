@@ -27,7 +27,7 @@ using ServiceStack.DataAnnotations;
 namespace YAF.Types.Models;
 
 /// <summary>
-/// A class which represents the BBCode table.
+/// A class which represents the BBCode table: a custom BBCode of a board.
 /// </summary>
 [Serializable]
 public class BBCode : IEntity, IHaveBoardID, IHaveID
@@ -47,78 +47,78 @@ public class BBCode : IEntity, IHaveBoardID, IHaveID
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets or sets the name.
+    /// Gets or sets the name of the BBCode (the tag).
     /// </summary>
     [Required]
     [StringLength(255)]
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets the description.
+    /// Gets or sets the description of the BBCode.
     /// </summary>
     [StringLength(4000)]
     public string Description { get; set; }
 
     /// <summary>
-    /// Gets or sets the on click JS.
+    /// Gets or sets the JavaScript of the toolbar button of the BBCode (saved, imported and exported, the current editors don't run it).
     /// </summary>
     [StringLength(1000)]
     public string OnClickJS { get; set; }
 
     /// <summary>
-    /// Gets or sets the display JS.
+    /// Gets or sets the JavaScript that is added to the pages that show the BBCode.
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string DisplayJS { get; set; }
 
     /// <summary>
-    /// Gets or sets the edit JS.
+    /// Gets or sets the JavaScript that is added to the pages with the editor.
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string EditJS { get; set; }
 
     /// <summary>
-    /// Gets or sets the display CSS.
+    /// Gets or sets the CSS that is added to the pages that show the BBCode.
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string DisplayCSS { get; set; }
 
     /// <summary>
-    /// Gets or sets the search regex.
+    /// Gets or sets the regular expression that finds the BBCode in a post.
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string SearchRegex { get; set; }
 
     /// <summary>
-    /// Gets or sets the replace regex.
+    /// Gets or sets the replacement (HTML) of the found BBCode.
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string ReplaceRegex { get; set; }
 
     /// <summary>
-    /// Gets or sets the variables.
+    /// Gets or sets the names of the variables of the regular expressions (separated by <c>;</c>).
     /// </summary>
     [StringLength(1000)]
     public string Variables { get; set; }
 
     /// <summary>
-    /// Gets or sets the use module.
+    /// Gets or sets a value indicating whether the BBCode is rendered by the class in <see cref="ModuleClass"/> instead of the replace regex.
     /// </summary>
     public bool? UseModule { get; set; }
 
     /// <summary>
-    /// Gets or sets the use toolbar.
+    /// Gets or sets a value indicating whether the BBCode has a button in the toolbar of the editor.
     /// </summary>
     public bool? UseToolbar { get; set; }
 
     /// <summary>
-    /// Gets or sets the module class.
+    /// Gets or sets the name of the class that renders the BBCode.
     /// </summary>
     [StringLength(255)]
     public string ModuleClass { get; set; }
 
     /// <summary>
-    /// Gets or sets the exec order.
+    /// Gets or sets the order in which the BBCodes are applied.
     /// </summary>
     [Required]
     public int ExecOrder { get; set; }
@@ -131,11 +131,11 @@ public class BBCode : IEntity, IHaveBoardID, IHaveID
     public bool Selected { get; set; }
 
     /// <summary>
-    /// Check if x is equal to y.
+    /// Checks whether two BBCodes have the same definition (all columns but the id and the board id).
     /// </summary>
-    /// <param name="x">The x.</param>
-    /// <param name="y">The y.</param>
-    /// <returns>Returns if x is equal to y</returns>
+    /// <param name="x">The first BBCode.</param>
+    /// <param name="y">The second BBCode.</param>
+    /// <returns><c>true</c> if both BBCodes have the same definition.</returns>
     public static bool Equals(BBCode x, BBCode y)
     {
         return x.Name == y.Name &&
