@@ -144,6 +144,7 @@ YetAnotherForum.NET Changelog
 * Quoting: with "Remove nested quotes" on, quoting a post that contains a quote in a quote left the end tag and the text of the outer quote in the editor (e.g. "old[/quote]"); the quotes are removed completely
 * Atom feeds: the self link (and the base address) of the feed of the topics of a forum and of the posts of a topic was the feed of the latest posts, a feed reader that follows the self link showed the latest posts of the board; the self link is the requested feed
 * Board index and forums: when the forums could not be loaded (e.g. a database error) the page only showed no forums and the error was lost; the error is written to the event log
+* Custom BB codes: the list of the custom BB codes was cached twice under the same key (as a list for the posts and the editor, as a task for the toolbar list of the editor), whichever came second never found its value and loaded the codes from the database again on every call; both use the same cached list
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

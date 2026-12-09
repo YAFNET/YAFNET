@@ -148,6 +148,33 @@ public class CustomBBCodeTests
         (await this.Service.GetCustomBBCodesAsync()).Select(b => b.Name).Should().Equal("FIRST", "SECOND", "THIRD");
     }
 
+    [Test]
+    [Description("The synchronous and the asynchronous list of the custom BB codes share one cached list (each one missed the cache of the other)")]
+    public async Task Custom_BBCodes_Shared_Cache_Test()
+    {
+        using (var connection = this.board.Database.Open())
+        {
+            connection.Insert(new BBCodeModel { BoardID = TestDatabase.BoardId, Name = "FIRST", SearchRegex = "x" });
+        }
+
+        var cache = this.board.Current.Get<YAF.Types.Interfaces.IDataCache>();
+        cache.Remove(YAF.Types.Constants.Constants.Cache.CustomBBCode);
+
+        var fromAsync = await this.Service.GetCustomBBCodesAsync();
+
+        cache.Get(YAF.Types.Constants.Constants.Cache.CustomBBCode).Should().BeOfType<List<BBCodeModel>>();
+#pragma warning disable S6966
+        this.Service.GetCustomBBCodes().Should().BeSameAs(fromAsync);
+#pragma warning restore S6966
+
+        cache.Remove(YAF.Types.Constants.Constants.Cache.CustomBBCode);
+
+#pragma warning disable S6966
+        var fromSync = this.Service.GetCustomBBCodes();
+#pragma warning restore S6966
+        (await this.Service.GetCustomBBCodesAsync()).Should().BeSameAs(fromSync);
+    }
+
     private IBBCodeService Service => this.board.Resolve<IBBCodeService>();
 
     private void AddCode(string name, string search, Type module = null, string variables = null, string moduleClass = null)

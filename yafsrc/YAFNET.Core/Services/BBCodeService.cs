@@ -1104,10 +1104,19 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     /// <returns> The custom BB codes. </returns>
     public async Task<IEnumerable<Types.Models.BBCode>> GetCustomBBCodesAsync()
     {
-        return await this.Get<IDataCache>().GetOrSetAsync(
-            Constants.Cache.CustomBBCode,
-            async () => (await this.GetRepository<Types.Models.BBCode>().GetByBoardIdAsync())
-                .OrderBy(b => b.ExecOrder).ThenBy(b => b.ID).ToList());
+        // the same cached list as GetCustomBBCodes (a cached task under the same key was never found by it,
+        // the list was loaded from the database again on every call, and the other way round)
+        var cached = this.Get<IDataCache>().Get<List<Types.Models.BBCode>>(Constants.Cache.CustomBBCode);
+
+        if (cached != null)
+        {
+            return cached;
+        }
+
+        var list = (await this.GetRepository<Types.Models.BBCode>().GetByBoardIdAsync())
+            .OrderBy(b => b.ExecOrder).ThenBy(b => b.ID).ToList();
+
+        return this.Get<IDataCache>().GetOrSet(Constants.Cache.CustomBBCode, () => list);
     }
 
     /// <summary>
