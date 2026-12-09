@@ -196,9 +196,7 @@ public static class IServiceLocatorExtensions
         }
     }
 
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
+    // "serviceLocator" is documented on the first block of this declaration (the compiler merges the comments of the blocks)
     extension(IServiceLocator serviceLocator)
     {
         /// <summary>
@@ -257,9 +255,7 @@ public static class IServiceLocatorExtensions
         }
     }
 
-    /// <param name="haveLocator">
-    /// The have locator.
-    /// </param>
+    // "haveLocator" is documented on the first block of this declaration (the compiler merges the comments of the blocks)
     extension(IHaveServiceLocator haveLocator)
     {
         /// <summary>

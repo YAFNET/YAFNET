@@ -423,9 +423,7 @@ public static class MessageRepositoryExtensions
                 });
     }
 
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
+    // "repository" is documented on the first block of this declaration (the compiler merges the comments of the blocks)
     extension(IRepository<Message> repository)
     {
         /// <summary>

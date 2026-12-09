@@ -219,12 +219,7 @@ public static class IRepositoryExtensions
         }
     }
 
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
+    // "new(" is documented on the first block of this declaration (the compiler merges the comments of the blocks)
     extension<T>(IRepository<T> repository) where T : class, IEntity, new()
     {
         /// <summary>
@@ -378,12 +373,7 @@ public static class IRepositoryExtensions
         return newId;
     }
 
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
+    // "new(" is documented on the first block of this declaration (the compiler merges the comments of the blocks)
     extension<T>(IRepository<T> repository) where T : class, IEntity, new()
     {
         /// <summary>
@@ -431,12 +421,7 @@ public static class IRepositoryExtensions
         }
     }
 
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
+    // "new(" is documented on the first block of this declaration (the compiler merges the comments of the blocks)
     extension<T>(IRepository<T> repository) where T : class, IEntity, IHaveID, new()
     {
         /// <summary>
@@ -492,10 +477,7 @@ public static class IRepositoryExtensions
         }
     }
 
-    /// <param name="repository">The repository.</param>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
+    // "new(" is documented on the first block of this declaration (the compiler merges the comments of the blocks)
     extension<T>(IRepository<T> repository) where T : class, IEntity, new()
     {
         /// <summary>
@@ -690,8 +672,7 @@ public static class IRepositoryExtensions
         }
     }
 
-    /// <param name="repository">The repository.</param>
-    /// <typeparam name="T">The type parameter.</typeparam>
+    // "new(" is documented on the first block of this declaration (the compiler merges the comments of the blocks)
     extension<T>(IRepository<T> repository) where T : class, IEntity, new()
     {
         /// <summary>
@@ -742,8 +723,7 @@ public static class IRepositoryExtensions
         }
     }
 
-    /// <param name="repository">The repository.</param>
-    /// <typeparam name="T">The type parameter.</typeparam>
+    // "new(" is documented on the first block of this declaration (the compiler merges the comments of the blocks)
     extension<T>(IRepository<T> repository) where T : class, IEntity, IHaveID, new()
     {
         /// <summary>

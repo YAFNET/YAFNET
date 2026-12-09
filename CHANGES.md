@@ -165,6 +165,7 @@ YetAnotherForum.NET Changelog
 * Admin > Host Settings: the help of "Allow Users Hide Poll Results" said that the results can also be hidden until all polls of a group are voted, poll groups don't exist anymore; the help says that the results can be hidden until the voting ends
 * Members: on PostgreSQL a letter of the letter bar listed only the names that start with the capital letter ("A" didn't list "alice"), also on SQLite for the letters that aren't ASCII (e.g. "Б" didn't list "борис"); the names are listed in both cases
 * Chat: the build of YAFNET.UI.Chat failed on Linux and macOS (the webpack command node_modules\.bin\webpack has Windows backslashes, "node_modules.binwebpack: not found"), the documentation workflow failed; webpack is run through node with a path for all systems, the workflow restores the npm packages of the chat
+* Documentation site: the build showed 15 warnings "Duplicate parameter found in comments", the compiler merges the comments of the extension blocks with the same declaration (IRepositoryExtensions, MessageRepositoryExtensions, IServiceLocatorExtensions) and the parameter of the receiver was documented in each block; it is documented on the first block only, the build has no warnings
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
