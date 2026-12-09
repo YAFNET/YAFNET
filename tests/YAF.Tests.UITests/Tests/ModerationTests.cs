@@ -218,10 +218,26 @@ public class ModerationTests : ForumTestBase
         await this.Control("YafTextEditor").FillAsync("This topic waits for the approval.");
         await this.ClickAndWaitAsync(this.Control("PostReply"));
 
+        // the topic of the waiting post: the poster is told that the post waits for the approval, the others get the
+        // invalid request, no error is logged
+        var topicId = Scalar("SELECT TOP 1 [TopicID] FROM [dbo].[yaf_Topic] WHERE [Topic] = @name ORDER BY [TopicID] DESC", subject);
+        const string NoPostsLogged = "SELECT COUNT(*) FROM [dbo].[yaf_EventLog] WHERE [Description] LIKE '%No posts were found for topic%' AND @name IS NOT NULL";
+        var noPostsLogged = Scalar(NoPostsLogged, subject);
+
+        await this.GotoAsync($"Posts/t{topicId}-topic");
+        this.Page.Url.Should().Contain("Info");
+        (await this.Page.InnerTextAsync("body")).Should().Contain("a forum moderator must approve your post");
+
         // other members don't see it
         await this.LoginAsUserAsync(TestConfig.TestUserName2);
         await this.GotoAsync($"Topics/{forumId}-forum");
         (await this.Page.InnerTextAsync("body")).Should().NotContain(subject);
+
+        await this.GotoAsync($"Posts/t{topicId}-topic");
+        this.Page.Url.Should().Contain("Info");
+        (await this.Page.InnerTextAsync("body")).Should().NotContain("a forum moderator must approve your post");
+
+        Scalar(NoPostsLogged, subject).Should().Be(noPostsLogged, "a topic with only waiting posts is no error");
 
         // the moderator approves it
         await this.LoginAsAdminAsync();

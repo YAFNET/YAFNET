@@ -532,6 +532,20 @@ public partial class Posts : ForumPage
 
         if (firstPost == null)
         {
+            // the posts of the topic wait for the approval of a moderator (they are not shown): no error,
+            // the poster gets the information that the post is moderated
+            var unapproved = this.GetRepository<Message>().Get(
+                x => x.TopicID == this.PageBoardContext.PageTopicID && (x.Flags & 16) != 16 && (x.Flags & 8) != 8);
+
+            if (unapproved.Any())
+            {
+                this.Get<LinkBuilder>().RedirectInfoPage(
+                    !this.PageBoardContext.IsGuest && unapproved.Exists(x => x.UserID == this.PageBoardContext.PageUserID)
+                        ? InfoMessage.Moderated
+                        : InfoMessage.Invalid);
+                return;
+            }
+
             var topicException = new NoPostsFoundForTopicException(
                 this.PageBoardContext.PageTopicID,
                 this.PageBoardContext.PageUserID,

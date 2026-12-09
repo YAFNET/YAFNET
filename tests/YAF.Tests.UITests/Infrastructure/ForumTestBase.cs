@@ -349,6 +349,23 @@ public abstract class ForumTestBase
     }
 
     /// <summary>
+    /// Runs a query on the test database (the parameter @name is the name) and returns the first value as text.
+    /// </summary>
+    /// <param name="sql">The query.</param>
+    /// <param name="name">The value of the parameter @name.</param>
+    /// <returns>Returns the first value, or null.</returns>
+    protected static string Scalar(string sql, string name)
+    {
+        using var connection = new SqlConnection(TestSite.ConnectionString);
+        connection.Open();
+
+        using var command = new SqlCommand(sql, connection);
+        command.Parameters.AddWithValue("@name", name);
+
+        return command.ExecuteScalar()?.ToString();
+    }
+
+    /// <summary>
     /// Logs out (the login cookie is removed).
     /// </summary>
     protected async Task LogoutAsync()
