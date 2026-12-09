@@ -87,7 +87,7 @@ public static class IObjectStoreExtensions
         }
 
         /// <summary>
-        /// Clear the entire cache.
+        /// Removes all values of the current board (the keys of the cache are per board).
         /// </summary>
         public void Clear()
         {

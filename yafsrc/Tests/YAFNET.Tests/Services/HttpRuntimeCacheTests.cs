@@ -186,6 +186,34 @@ public class HttpRuntimeCacheTests
     }
 
     [Test]
+    [Description("Clear removes the items of the current board only, ClearAllBoards the items of every board")]
+    public void Clear_Current_Board_And_All_Boards_Test()
+    {
+        var otherBoard = CreateCache(2, new RecordingEventRaiser());
+
+        this.cache.Set(this.Key("a"), "board 1");
+        this.cache.Set(this.Key("b"), "board 1", TimeSpan.FromMinutes(5));
+        otherBoard.Set(this.Key("a"), "board 2");
+        otherBoard.Set(this.Key("c"), "board 2");
+
+        this.cache.Clear();
+
+        this.cache.Get(this.Key("a")).Should().BeNull();
+        this.cache.Get(this.Key("b")).Should().BeNull();
+        otherBoard.Get(this.Key("a")).Should().Be("board 2", "the cache of another board is kept");
+        otherBoard.Get(this.Key("c")).Should().Be("board 2");
+
+        this.cache.Set(this.Key("a"), "board 1");
+
+        this.cache.ClearAllBoards();
+
+        this.cache.Get(this.Key("a")).Should().BeNull();
+        otherBoard.Get(this.Key("a")).Should().BeNull("the cache of all boards is cleared");
+        otherBoard.Get(this.Key("c")).Should().BeNull();
+        this.cache.GetAll<object>().Should().NotContain(kv => kv.Key.StartsWith(this.prefix));
+    }
+
+    [Test]
     [Description("A $ in the key does not break the key format")]
     public void Dollar_In_Key_Test()
     {

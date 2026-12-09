@@ -5386,6 +5386,14 @@
             "#text": "De cache is geleegd."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "De cache van alle boards is geleegd."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "De cache van het huidige board is geleegd."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "De gegevens blijven gedurende de opgegeven tijd in de cache. Leeg een cache om een wijziging meteen te tonen."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Uitgeschakeld, of de interne controle: de berichten van nieuwe gebruikers worden gecontroleerd met de spamwoorden."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Cache legen"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Cache van alle boards legen"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Cache van het huidige board legen"
           },
           {
             "@tag": "COLLAPSED",

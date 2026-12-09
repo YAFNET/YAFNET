@@ -23,7 +23,11 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using Microsoft.Extensions.DependencyInjection;
+
 using YAF.Tests.HostIntegration.TestInfrastructure;
+using YAF.Types.Constants;
+using YAF.Types.Interfaces;
 
 /// <summary>
 /// Admin > Host Settings: the buttons that clear a cache (after the board index filled the caches) and the page is
@@ -41,7 +45,7 @@ public partial class ScenarioTests
         foreach (var handler in new[]
                  {
                      "ForumStatisticsCacheReset", "BoardUserStatsCacheReset", "ActiveDiscussionsCacheReset",
-                     "BoardModeratorsCacheReset", "UserLazyDataCacheReset", "ResetCacheAll"
+                     "BoardModeratorsCacheReset", "UserLazyDataCacheReset"
                  })
         {
             // the board index fills the caches
@@ -53,6 +57,42 @@ public partial class ScenarioTests
 
             OkPage(response, body);
             body.Should().Contain("The cache was cleared.", handler);
+        }
+    }
+
+    [Test]
+    public async Task Host_Admin_Clears_The_Cache_Of_The_Current_Board_And_Of_All_Boards()
+    {
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        const string Page = "/Admin/HostSettings";
+
+        var cache = this.Host.App.Services.GetRequiredService<IDataCache>();
+
+        // an entry of another board (the keys end with $boardId)
+        const string OtherBoardKey = $"{Constants.Cache.YafCacheKey}$HostSettingsCacheTest$999";
+
+        foreach (var (handler, message, otherBoardKept) in new[]
+                 {
+                     ("ResetCacheBoard", "The cache of the current board was cleared.", true),
+                     ("ResetCacheAllBoards", "The cache of all boards was cleared.", false)
+                 })
+        {
+            // the board index fills the caches
+            var (index, indexBody) = await HtmlForms.GetAsync(admin, "/");
+
+            OkPage(index, indexBody);
+
+            System.Runtime.Caching.MemoryCache.Default[OtherBoardKey] = "other board";
+
+            cache.Count().Should().BeGreaterThan(0, handler);
+
+            var (response, body) = await HtmlForms.SubmitAsync(admin, Page, handler);
+
+            OkPage(response, body);
+            body.Should().Contain(message, handler);
+
+            System.Runtime.Caching.MemoryCache.Default.Contains(OtherBoardKey).Should().Be(otherBoardKept, handler);
         }
     }
 

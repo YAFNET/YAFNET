@@ -5386,6 +5386,14 @@
             "#text": "Vahemälu tühjendati."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Kõigi tahvlite vahemälu tühjendati."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Praeguse tahvli vahemälu tühjendati."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Andmeid hoitakse vahemälus määratud aja. Tühjendage vahemälu, et muudatus kohe nähtavaks teha."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Välja lülitatud või sisemine kontroll: uute kasutajate postitusi kontrollitakse rämpspostisõnade järgi."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Tühjenda vahemälu"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Tühjenda kõigi tahvlite vahemälu"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Tühjenda praeguse tahvli vahemälu"
           },
           {
             "@tag": "COLLAPSED",

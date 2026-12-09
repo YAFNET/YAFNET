@@ -5386,6 +5386,14 @@
             "#text": "Cachen har tömts."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Cachen för alla forumtavlor har tömts."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Cachen för aktuell forumtavla har tömts."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Data finns kvar i cachen under den angivna tiden. Töm en cache för att visa en ändring direkt."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Inaktiverad eller den interna kontrollen: nya användares inlägg kontrolleras mot skräppostkontrollorden."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Rensa cacheminnet"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Rensa cacheminnet för alla forumtavlor"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Rensa cacheminnet för aktuell forumtavla"
           },
           {
             "@tag": "COLLAPSED",

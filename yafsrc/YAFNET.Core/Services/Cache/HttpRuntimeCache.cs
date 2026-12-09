@@ -346,6 +346,17 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
+    /// Removes the cache items of all boards (also the items of a board that is not the current board).
+    /// </summary>
+    public void ClearAllBoards()
+    {
+        var keys = MemoryCache.Default.Select(item => item.Key)
+            .Where(key => key.StartsWith($"{Constants.Cache.YafCacheKey}$")).ToList();
+
+        keys.ForEach(key => MemoryCache.Default.Remove(key));
+    }
+
+    /// <summary>
     /// Creates the key of the memory cache: the prefix of the forum, the key (with <c>$</c> replaced by <c>.</c>)
     /// and the board id.
     /// </summary>

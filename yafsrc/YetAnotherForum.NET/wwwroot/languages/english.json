@@ -5378,6 +5378,14 @@
                     "#text": "The cache was cleared."
                 },
                 {
+                    "@tag": "CACHE_CLEARED_ALL_BOARDS",
+                    "#text": "The cache of all boards was cleared."
+                },
+                {
+                    "@tag": "CACHE_CLEARED_BOARD",
+                    "#text": "The cache of the current board was cleared."
+                },
+                {
                     "@tag": "CACHE_INFO",
                     "#text": "The data is kept in the cache for the given time. Clear a cache to show a change right away."
                 },
@@ -5398,8 +5406,12 @@
 	                "#text": "Disabled, or the internal check: the posts of new users are checked against the Spam Check Words."
                 },
                 {
-                    "@tag": "CLEAR_CACHE",
-                    "#text": "Clear Cache"
+                    "@tag": "CLEAR_CACHE_ALL_BOARDS",
+                    "#text": "Clear cache all boards"
+                },
+                {
+                    "@tag": "CLEAR_CACHE_BOARD",
+                    "#text": "Clear cache current board"
                 },
                 {
                     "@tag": "COLLAPSED",

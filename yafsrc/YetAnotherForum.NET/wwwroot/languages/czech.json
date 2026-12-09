@@ -5386,6 +5386,14 @@
             "#text": "Mezipaměť byla vyprázdněna."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Mezipaměť všech nástěnek byla vyprázdněna."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Mezipaměť aktuální nástěnky byla vyprázdněna."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Data zůstávají v mezipaměti po zadanou dobu. Vyprázdněte mezipaměť, aby se změna projevila hned."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Vypnuto, nebo interní kontrola: příspěvky nových uživatelů se kontrolují podle slov pro kontrolu spamu."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Vyprázdnit mezipaměť"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Vyprázdnit mezipaměť všech nástěnek"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Vyprázdnit mezipaměť aktuální nástěnky"
           },
           {
             "@tag": "COLLAPSED",

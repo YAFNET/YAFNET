@@ -5386,6 +5386,14 @@
             "#text": "Talpykla išvalyta."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Visų lentų talpykla išvalyta."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Dabartinės lentos talpykla išvalyta."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Duomenys talpykloje laikomi nurodytą laiką. Išvalykite talpyklą, kad pakeitimas būtų matomas iš karto."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Išjungta arba vidinė patikra: naujų naudotojų pranešimai tikrinami pagal šlamšto žodžius."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Išvalyti talpyklą"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Išvalyti visų lentų talpyklą"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Išvalyti dabartinės lentos talpyklą"
           },
           {
             "@tag": "COLLAPSED",

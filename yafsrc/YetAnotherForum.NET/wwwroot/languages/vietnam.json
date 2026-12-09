@@ -5386,6 +5386,14 @@
             "#text": "Bộ nhớ đệm đã được xóa."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Bộ nhớ đệm của tất cả các bảng đã được xóa."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Bộ nhớ đệm của bảng hiện tại đã được xóa."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Dữ liệu được giữ trong bộ nhớ đệm trong khoảng thời gian đã nhập. Xóa bộ nhớ đệm để thay đổi hiển thị ngay."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Tắt, hoặc kiểm tra nội bộ: bài viết của người dùng mới được kiểm tra theo các từ kiểm tra spam."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Xóa bộ nhớ đệm"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Xóa bộ nhớ đệm của tất cả các bảng"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Xóa bộ nhớ đệm của bảng hiện tại"
           },
           {
             "@tag": "COLLAPSED",

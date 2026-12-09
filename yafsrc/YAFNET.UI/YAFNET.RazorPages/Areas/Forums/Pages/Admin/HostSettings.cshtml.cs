@@ -276,29 +276,40 @@ public class HostSettingsModel : AdminPage
     }
 
     /// <summary>
-    /// Resets the Complete Cache
+    /// Clears the complete cache of the current board
     /// </summary>
-    public Task<IActionResult> OnPostResetCacheAllAsync()
+    public Task<IActionResult> OnPostResetCacheBoardAsync()
     {
-        // clear all cache keys
+        // clear all cache keys of the current board
         this.Get<IObjectStore>().Clear();
         this.Get<IDataCache>().Clear();
 
-        return this.CacheClearedAsync();
+        return this.CacheClearedAsync("CACHE_CLEARED_BOARD");
+    }
+
+    /// <summary>
+    /// Clears the complete cache of all boards
+    /// </summary>
+    public Task<IActionResult> OnPostResetCacheAllBoardsAsync()
+    {
+        this.Get<IDataCache>().ClearAllBoards();
+
+        return this.CacheClearedAsync("CACHE_CLEARED_ALL_BOARDS");
     }
 
     /// <summary>
     /// Shows the page again after a cache was cleared, with a message (nothing was shown).
     /// </summary>
+    /// <param name="messageTag">The text of the message (<c>CACHE_CLEARED</c> when a single cache was cleared).</param>
     /// <returns>Microsoft.AspNetCore.Mvc.IActionResult.</returns>
-    private async Task<IActionResult> CacheClearedAsync()
+    private async Task<IActionResult> CacheClearedAsync(string messageTag = "CACHE_CLEARED")
     {
         // the timeouts are shown as they are saved, not as they were posted
         this.ModelState.Clear();
 
         await this.BindDataAsync(this.Input.LastTabId);
 
-        return this.PageBoardContext.Notify(this.GetText("ADMIN_HOSTSETTINGS", "CACHE_CLEARED"), MessageTypes.success);
+        return this.PageBoardContext.Notify(this.GetText("ADMIN_HOSTSETTINGS", messageTag), MessageTypes.success);
     }
 
     /// <summary>

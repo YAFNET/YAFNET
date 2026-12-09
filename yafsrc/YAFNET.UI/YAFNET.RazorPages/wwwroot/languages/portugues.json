@@ -5386,6 +5386,14 @@
             "#text": "A cache foi limpa."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "A cache de todos os quadros foi limpa."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "A cache do quadro atual foi limpa."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Os dados ficam na cache durante o tempo indicado. Limpe uma cache para mostrar uma alteração de imediato."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Desativado, ou a verificação interna: as mensagens dos novos utilizadores são verificadas com as palavras de spam."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Limpar cache"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Limpar cache de todos os quadros"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Limpar cache do quadro atual"
           },
           {
             "@tag": "COLLAPSED",

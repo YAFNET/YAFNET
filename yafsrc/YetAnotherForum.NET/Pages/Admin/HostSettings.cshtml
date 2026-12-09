@@ -1547,11 +1547,18 @@
 	<div class="card mb-3">
 		<div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
 			<span>@Html.Icon("memory")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_CACHE")</span>
-			<button button-style="None"
-			        class="btn btn-sm btn-danger"
-			        text-localized-tag="CLEAR_CACHE"
-			        Icon="trash"
-			        asp-page-handler="ResetCacheAll"></button>
+			<div class="d-flex flex-wrap gap-2">
+				<button button-style="None"
+				        class="btn btn-sm btn-danger"
+				        text-localized-tag="CLEAR_CACHE_BOARD"
+				        Icon="trash"
+				        asp-page-handler="ResetCacheBoard"></button>
+				<button button-style="None"
+				        class="btn btn-sm btn-danger"
+				        text-localized-tag="CLEAR_CACHE_ALL_BOARDS"
+				        Icon="trash"
+				        asp-page-handler="ResetCacheAllBoards"></button>
+			</div>
 		</div>
 		<div class="card-body">
 			<p class="card-text text-body-secondary mb-0">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "CACHE_INFO")</p>

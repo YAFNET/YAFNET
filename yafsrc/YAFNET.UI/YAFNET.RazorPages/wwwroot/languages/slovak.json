@@ -5386,6 +5386,14 @@
             "#text": "Vyrovnávacia pamäť bola vyprázdnená."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Vyrovnávacia pamäť všetkých nástenok bola vyprázdnená."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Vyrovnávacia pamäť aktuálnej nástenky bola vyprázdnená."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Údaje zostávajú vo vyrovnávacej pamäti počas zadaného času. Vyprázdnite ju, aby sa zmena prejavila hneď."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Vypnuté alebo interná kontrola: príspevky nových používateľov sa kontrolujú podľa slov na kontrolu spamu."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Vymazať vyrovnávaciu pamäť"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Vymazať vyrovnávaciu pamäť všetkých nástenok"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Vymazať vyrovnávaciu pamäť aktuálnej nástenky"
           },
           {
             "@tag": "COLLAPSED",

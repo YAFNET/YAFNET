@@ -5386,6 +5386,14 @@
             "#text": "缓存已清除。"
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "所有论坛的缓存已清除。"
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "当前论坛的缓存已清除。"
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "数据会在缓存中保留指定的时间。清除缓存可立即显示更改。"
           },
@@ -5406,8 +5414,12 @@
             "#text": "禁用，或内部检查：新用户的帖子会按垃圾检查词进行检查。"
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "清除缓存"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "清除所有论坛的缓存"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "清除当前论坛的缓存"
           },
           {
             "@tag": "COLLAPSED",

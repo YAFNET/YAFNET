@@ -5386,6 +5386,14 @@
             "#text": "Se vació la caché."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Se vació la caché de todos los tableros."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Se vació la caché del tablero actual."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Los datos se mantienen en la caché durante el tiempo indicado. Vacíe una caché para mostrar un cambio de inmediato."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Desactivado, o la comprobación interna: los mensajes de los usuarios nuevos se comprueban con las palabras de spam."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Vaciar caché"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Vaciar caché de todos los tableros"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Vaciar caché del tablero actual"
           },
           {
             "@tag": "COLLAPSED",

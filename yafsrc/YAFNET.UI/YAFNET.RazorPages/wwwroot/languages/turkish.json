@@ -5386,6 +5386,14 @@
             "#text": "Önbellek temizlendi."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Tüm panoların önbelleği temizlendi."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Geçerli panonun önbelleği temizlendi."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Veriler belirtilen süre boyunca önbellekte tutulur. Bir değişikliği hemen göstermek için önbelleği temizleyin."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Devre dışı veya dahili kontrol: yeni kullanıcıların mesajları spam kontrol kelimelerine göre kontrol edilir."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Önbelleği Temizle"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Tüm Panoların Önbelleğini Temizle"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Geçerli Panonun Önbelleğini Temizle"
           },
           {
             "@tag": "COLLAPSED",

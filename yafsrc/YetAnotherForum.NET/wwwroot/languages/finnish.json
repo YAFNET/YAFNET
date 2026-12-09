@@ -5386,6 +5386,14 @@
             "#text": "Välimuisti tyhjennettiin."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Kaikkien foorumien välimuisti tyhjennettiin."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Nykyisen foorumin välimuisti tyhjennettiin."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Tiedot pysyvät välimuistissa annetun ajan. Tyhjennä välimuisti, jotta muutos näkyy heti."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Pois käytöstä tai sisäinen tarkistus: uusien käyttäjien viestit tarkistetaan roskapostisanoja vasten."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Tyhjennä välimuisti"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Tyhjennä kaikkien foorumien välimuisti"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Tyhjennä nykyisen foorumin välimuisti"
           },
           {
             "@tag": "COLLAPSED",

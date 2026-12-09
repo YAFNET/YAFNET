@@ -5386,6 +5386,14 @@
             "#text": "Hurtigbufferen ble tømt."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Hurtigbufferen for alle tavler ble tømt."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Hurtigbufferen for gjeldende tavle ble tømt."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Dataene ligger i hurtigbufferen i den angitte tiden. Tøm en hurtigbuffer for å vise en endring med en gang."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Deaktivert eller den interne kontrollen: innleggene til nye brukere kontrolleres mot spamkontrollordene."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Tøm hurtigbuffer"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Tøm hurtigbuffer for alle tavler"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Tøm hurtigbuffer for gjeldende tavle"
           },
           {
             "@tag": "COLLAPSED",

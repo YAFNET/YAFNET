@@ -5386,6 +5386,14 @@
             "#text": "Le cache a été vidé."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Le cache de tous les forums a été vidé."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Le cache du forum actuel a été vidé."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Les données restent en cache pendant la durée indiquée. Videz un cache pour afficher une modification immédiatement."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Désactivé, ou la vérification interne : les messages des nouveaux utilisateurs sont vérifiés avec les mots anti-spam."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Vider le cache"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Vider le cache de tous les forums"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Vider le cache du forum actuel"
           },
           {
             "@tag": "COLLAPSED",

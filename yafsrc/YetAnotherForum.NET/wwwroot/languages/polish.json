@@ -5386,6 +5386,14 @@
             "#text": "Pamięć podręczna została wyczyszczona."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Pamięć podręczna wszystkich forów została wyczyszczona."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Pamięć podręczna bieżącego forum została wyczyszczona."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Dane są przechowywane w pamięci podręcznej przez podany czas. Wyczyść ją, aby zmiana była widoczna od razu."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Wyłączone lub kontrola wewnętrzna: posty nowych użytkowników są sprawdzane pod kątem słów spamu."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Wyczyść pamięć podręczną"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Wyczyść pamięć podręczną wszystkich forów"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Wyczyść pamięć podręczną bieżącego forum"
           },
           {
             "@tag": "COLLAPSED",

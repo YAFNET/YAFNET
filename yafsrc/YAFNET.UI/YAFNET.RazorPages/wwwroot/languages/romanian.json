@@ -5386,6 +5386,14 @@
             "#text": "Memoria cache a fost golită."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Memoria cache a tuturor forumurilor a fost golită."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Memoria cache a forumului curent a fost golită."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Datele rămân în cache pe durata indicată. Goliți un cache pentru a afișa imediat o modificare."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Dezactivat sau verificarea internă: mesajele utilizatorilor noi sunt verificate cu cuvintele spam."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Goliți memoria cache"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Goliți memoria cache a tuturor forumurilor"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Goliți memoria cache a forumului curent"
           },
           {
             "@tag": "COLLAPSED",

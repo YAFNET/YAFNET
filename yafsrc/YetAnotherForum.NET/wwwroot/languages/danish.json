@@ -5386,6 +5386,14 @@
             "#text": "Cachen er tømt."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Cachen for alle tavler er tømt."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Cachen for den aktuelle tavle er tømt."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Dataene bliver i cachen i den angivne tid. Tøm en cache for at vise en ændring med det samme."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Deaktiveret eller den interne kontrol: nye brugeres indlæg kontrolleres mod spamkontrolordene."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Ryd cache"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Ryd cache for alle tavler"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Ryd cache for den aktuelle tavle"
           },
           {
             "@tag": "COLLAPSED",

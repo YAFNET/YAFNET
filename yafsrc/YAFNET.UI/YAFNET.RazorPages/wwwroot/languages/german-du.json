@@ -5386,6 +5386,14 @@
             "#text": "Der Cache wurde geleert."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Der Cache aller Boards wurde geleert."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Der Cache des aktuellen Boards wurde geleert."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Die Daten bleiben für die angegebene Zeit im Cache. Leere einen Cache, um eine Änderung sofort anzuzeigen."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Deaktiviert oder die interne Prüfung: Die Beiträge neuer Benutzer werden mit den Spam-Prüfwörtern abgeglichen."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Cache leeren"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Cache aller Boards leeren"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Cache des aktuellen Boards leeren"
           },
           {
             "@tag": "COLLAPSED",

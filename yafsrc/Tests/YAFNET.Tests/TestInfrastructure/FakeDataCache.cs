@@ -63,6 +63,11 @@ public class FakeDataCache : IDataCache
         this.items.Remove(key);
     }
 
+    public void ClearAllBoards()
+    {
+        this.items.Clear();
+    }
+
     public IEnumerable<KeyValuePair<string, T>> GetAll<T>()
     {
         return this.items.Where(i => i.Value is T).Select(i => new KeyValuePair<string, T>(i.Key, (T)i.Value));

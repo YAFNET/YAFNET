@@ -5386,6 +5386,14 @@
             "#text": "La cache è stata svuotata."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "La cache di tutti i forum è stata svuotata."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "La cache del forum attuale è stata svuotata."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "I dati restano nella cache per il tempo indicato. Svuota una cache per mostrare subito una modifica."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Disattivato, oppure il controllo interno: i messaggi dei nuovi utenti vengono confrontati con le parole antispam."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Svuota cache"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Svuota cache di tutti i forum"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Svuota cache del forum attuale"
           },
           {
             "@tag": "COLLAPSED",
