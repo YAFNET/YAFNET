@@ -27,18 +27,19 @@ namespace YAF.Core.BaseModules;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The Page PM &amp; Friend Popup Module
+/// Shows a dialog on the forum pages when the current user has new unread private messages or new friend requests
+/// (once per new message or request, not on the page of the messages or friends).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
 public class PmFriendNotification : BaseForumModule, IHandleEvent<ForumPagePostLoadEvent>
 {
     /// <summary>
-    /// Gets Order.
+    /// Gets the order of the handler.
     /// </summary>
     public int Order => 1000;
 
     /// <summary>
-    /// Show Pm or Buddy Request Notify
+    /// Shows the dialog of new private messages or, if there are none, of new friend requests.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -78,10 +79,10 @@ public class PmFriendNotification : BaseForumModule, IHandleEvent<ForumPagePostL
     }
 
     /// <summary>
-    /// Displays the PM popup.
+    /// Checks if the dialog of new private messages is shown.
     /// </summary>
     /// <returns>
-    /// The display pm popup.
+    /// <see langword="true"/> if the user has unread private messages that are newer than the last one shown in the session.
     /// </returns>
     protected bool DisplayPmPopup()
     {
@@ -90,10 +91,10 @@ public class PmFriendNotification : BaseForumModule, IHandleEvent<ForumPagePostL
     }
 
     /// <summary>
-    /// The last pending buddies.
+    /// Checks if the dialog of new friend requests is shown.
     /// </summary>
     /// <returns>
-    /// whether we should display the pending buddies notification or not
+    /// <see langword="true"/> if the user has pending friend requests that are newer than the last one shown in the session.
     /// </returns>
     protected bool DisplayPendingBuddies()
     {

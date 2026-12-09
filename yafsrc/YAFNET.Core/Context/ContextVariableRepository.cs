@@ -27,7 +27,7 @@ namespace YAF.Core.Context;
 using YAF.Configuration.Pattern;
 
 /// <summary>
-/// Place to put helper properties for context variables inside.
+/// Strongly typed properties of variables of the board context (<see cref="BoardContext.Vars"/>).
 /// </summary>
 public class ContextVariableRepository
 {
@@ -35,7 +35,7 @@ public class ContextVariableRepository
     /// Initializes a new instance of the <see cref="ContextVariableRepository"/> class.
     /// </summary>
     /// <param name="dictionary">
-    /// The dictionary.
+    /// The variables of the board context.
     /// </param>
     public ContextVariableRepository(TypeDictionary dictionary)
     {
@@ -43,8 +43,8 @@ public class ContextVariableRepository
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether this Flag set if the system should check if the user is suspended and redirect appropriately. Defaults to true.
-    ///   Setting to false effectively disables suspend checking.
+    /// Gets or sets a value indicating whether the forum pages check if the current user is suspended (and send the
+    /// user to the info page). Defaults to <see langword="true"/>, <see langword="false"/> disables the check.
     /// </summary>
     public bool IsSuspendCheckEnabled
     {
@@ -54,7 +54,7 @@ public class ContextVariableRepository
     }
 
     /// <summary>
-    ///   Gets Vars.
+    ///   Gets the variables of the board context.
     /// </summary>
     protected TypeDictionary Vars { get; }
 }

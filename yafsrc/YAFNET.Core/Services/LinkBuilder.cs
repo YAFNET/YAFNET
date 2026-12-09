@@ -31,7 +31,8 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Class with link building functions.
+/// Builds the links of the forum pages and the redirects to them. A route value <c>name</c> is cleaned for the url
+/// (the slug) and the area of the forum is added.
 /// </summary>
 public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
 {
@@ -47,23 +48,23 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets full URL to the Root of the Forum
+    /// Gets the absolute url of the forum index.
     /// </summary>
     public string ForumUrl => this.Get<ILinkBuilder>().GetAbsoluteLink(ForumPages.Index);
 
     /// <summary>
-    /// The get user profile link.
+    /// Gets the link of the profile of a user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The link of the profile page.
     /// </returns>
     public string GetUserProfileLink(User user)
     {
@@ -73,16 +74,16 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// The get user profile link.
+    /// Gets the link of the profile of a user.
     /// </summary>
     /// <param name="userId">
     /// The user id.
     /// </param>
     /// <param name="userName">
-    /// The username.
+    /// The name of the user (for the slug of the url).
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The link of the profile page.
     /// </returns>
     public string GetUserProfileLink(int userId, string userName)
     {
@@ -90,13 +91,13 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// The get forum link.
+    /// Gets the link of a forum (its topics page).
     /// </summary>
     /// <param name="forum">
     /// The forum.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The link of the forum.
     /// </returns>
     public string GetForumLink(Forum forum)
     {
@@ -104,16 +105,16 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// The get forum link.
+    /// Gets the link of a forum (its topics page).
     /// </summary>
     /// <param name="forumId">
     /// The forum id.
     /// </param>
     /// <param name="forumName">
-    /// The forum name.
+    /// The forum name (for the slug of the url).
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The link of the forum.
     /// </returns>
     public string GetForumLink(int forumId, string forumName)
     {
@@ -123,16 +124,16 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// The get category link.
+    /// Gets the link of a category (the forum index that shows only the category).
     /// </summary>
     /// <param name="categoryId">
     /// The category id.
     /// </param>
     /// <param name="categoryName">
-    /// The category name.
+    /// The category name (for the slug of the url).
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The link of the category.
     /// </returns>
     public string GetCategoryLink(int categoryId, string categoryName)
     {
@@ -144,13 +145,13 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// Gets the topic link.
+    /// Gets the link of a topic.
     /// </summary>
     /// <param name="topic">
     /// The topic.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The link of the topic.
     /// </returns>
     public string GetTopicLink(Topic topic)
     {
@@ -158,16 +159,16 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// Gets the topic link.
+    /// Gets the link of a topic.
     /// </summary>
     /// <param name="topicId">
     /// The topic id.
     /// </param>
     /// <param name="topicName">
-    /// The topic name.
+    /// The topic name (for the slug of the url, bad words are replaced).
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The link of the topic.
     /// </returns>
     public string GetTopicLink(int topicId, string topicName)
     {
@@ -179,16 +180,16 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// Gets the topic link with post Id.
+    /// Gets the link of a message.
     /// </summary>
     /// <param name="topic">
-    /// The topic.
+    /// The topic of the message (its name is the slug of the url).
     /// </param>
     /// <param name="messageId">
-    /// The topic name.
+    /// The message id.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The link of the message.
     /// </returns>
     public string GetMessageLink(Topic topic, int messageId)
     {
@@ -200,16 +201,16 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// Gets the message link.
+    /// Gets the link of a message.
     /// </summary>
     /// <param name="topicName">
-    /// The topic name.
+    /// The topic name (for the slug of the url, bad words are replaced).
     /// </param>
     /// <param name="messageId">
-    /// The topic name.
+    /// The message id.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The link of the message.
     /// </returns>
     public string GetMessageLink(string topicName, int messageId)
     {
@@ -221,13 +222,13 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// Gets link to the page with given parameters.
+    /// Gets the link of a forum page.
     /// </summary>
     /// <param name="page">
     /// Page to which to create a link.
     /// </param>
     /// <returns>
-    /// URL to the given page with parameters.
+    /// The path of the page.
     /// </returns>
     public string GetLink(ForumPages page)
     {
@@ -235,16 +236,16 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// Gets link to the page with given parameters.
+    /// Gets the link of a forum page with route values. Works also outside of a request (e.g. in a background task).
     /// </summary>
     /// <param name="page">
     /// Page to which to create a link.
     /// </param>
     /// <param name="values">
-    /// The values.
+    /// The route values (an anonymous object or a dictionary), or <see langword="null"/>.
     /// </param>
     /// <returns>
-    /// URL to the given page with parameters.
+    /// The path of the page with the route values.
     /// </returns>
     public string GetLink(ForumPages page, object values)
     {
@@ -276,13 +277,13 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// Gets link to the page with given parameters.
+    /// Gets the absolute link of a forum page.
     /// </summary>
     /// <param name="page">
     /// Page to which to create a link.
     /// </param>
     /// <returns>
-    /// URL to the given page with parameters.
+    /// The absolute url of the page.
     /// </returns>
     public string GetAbsoluteLink(ForumPages page)
     {
@@ -290,16 +291,16 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// Gets link to the page with given parameters.
+    /// Gets the absolute link of a forum page with route values (the base url of the forum and the link).
     /// </summary>
     /// <param name="page">
     /// Page to which to create a link.
     /// </param>
     /// <param name="values">
-    /// The values.
+    /// The route values, or <see langword="null"/>.
     /// </param>
     /// <returns>
-    /// URL to the given page with parameters.
+    /// The absolute url of the page with the route values.
     /// </returns>
     public string GetAbsoluteLink(ForumPages page, object values)
     {
@@ -309,8 +310,9 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// Redirects response to the access denied page.
+    /// Redirects to the info page with the access denied message.
     /// </summary>
+    /// <returns>The redirect.</returns>
     public IActionResult AccessDenied()
     {
         return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.AccessDenied);
@@ -322,20 +324,23 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// <param name="page">
     /// Page to which to redirect response.
     /// </param>
+    /// <returns>The redirect.</returns>
     public IActionResult Redirect(ForumPages page)
     {
         return this.Get<ILinkBuilder>().Redirect(page, null);
     }
 
     /// <summary>
-    /// Redirects to the given page with parameters.
+    /// Redirects to the given page with route values: the redirect of the current forum page or controller,
+    /// otherwise (e.g. in a middleware) the response is redirected and an empty result returned.
     /// </summary>
     /// <param name="page">
     /// Page to which to redirect response.
     /// </param>
     /// <param name="values">
-    /// The values.
+    /// The route values, or <see langword="null"/>.
     /// </param>
+    /// <returns>The redirect, or an <see cref="EmptyResult"/> if the response was redirected directly.</returns>
     public IActionResult Redirect(ForumPages page, object values)
     {
         var routeValues = new RouteValueDictionary(values);
@@ -370,11 +375,12 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     }
 
     /// <summary>
-    /// Redirects response to the info page.
+    /// Redirects to the info page with a message.
     /// </summary>
     /// <param name="infoMessage">
-    /// The info Message.
+    /// The message the info page shows.
     /// </param>
+    /// <returns>The redirect.</returns>
     public IActionResult RedirectInfoPage(InfoMessage infoMessage)
     {
         return this.Get<ILinkBuilder>().Redirect(

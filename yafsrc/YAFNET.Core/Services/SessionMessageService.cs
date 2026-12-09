@@ -31,7 +31,8 @@ using YAF.Types.Constants;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The load message.
+/// The messages (notifications) shown on a page: the messages stored in the session for the next page are read
+/// when the service is created and removed from the session.
 /// </summary>
 public class SessionMessageService
 {
@@ -54,7 +55,7 @@ public class SessionMessageService
     }
 
     /// <summary>
-    ///   Gets LoadStringList.
+    ///   Gets the messages of the current page.
     /// </summary>
     public List<MessageNotification> LoadStringList { get; } = [];
 
@@ -93,7 +94,7 @@ public class SessionMessageService
     }
 
     /// <summary>
-    /// AddLoadMessageSession creates a message that will be returned on the next page.
+    /// Stores a message in the session, it is shown on the next page (nothing happens without a session).
     /// </summary>
     /// <param name="message">The message you wish to display.</param>
     /// <param name="messageType">Type of the message.</param>
@@ -114,7 +115,7 @@ public class SessionMessageService
     }
 
     /// <summary>
-    /// Clear the Load String (error) List
+    /// Removes the messages of the current page.
     /// </summary>
     public void Clear()
     {
@@ -122,9 +123,9 @@ public class SessionMessageService
     }
 
     /// <summary>
-    /// Gets the message.
+    /// Gets the first message of the current page.
     /// </summary>
-    /// <returns>Returns the Current Message</returns>
+    /// <returns>The message, or <see langword="null"/> if there is none.</returns>
     public MessageNotification GetMessage()
     {
         if (this.LoadStringList == null)
@@ -138,7 +139,7 @@ public class SessionMessageService
     }
 
     /// <summary>
-    /// Clear the load message...
+    /// Removes the messages of the current page when the board context is unloaded.
     /// </summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>

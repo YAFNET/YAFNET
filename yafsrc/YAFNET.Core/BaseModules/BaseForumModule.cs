@@ -29,44 +29,44 @@ using System;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The base forum module.
+/// The base class of the forum modules (e.g. the background task modules and the handlers of the page events).
 /// </summary>
 public abstract class BaseForumModule : IBaseForumModule, IHaveServiceLocator, IHaveLocalization
 {
     /// <summary>
-    ///   Gets a value indicating whether Active.
+    ///   Gets a value indicating whether the module is active (always <see langword="true"/> here).
     /// </summary>
     public virtual bool Active => true;
 
     /// <summary>
-    ///   Gets Description.
+    ///   Gets the description of the module: the module name of its <see cref="ModuleAttribute"/>.
     /// </summary>
     public virtual string Description => this.GetType().GetAttribute<ModuleAttribute>().ModuleName;
 
     /// <summary>
-    ///   Gets ModuleId.
+    ///   Gets the id of the module: the hash code of <see cref="Description"/>.
     /// </summary>
     public virtual string ModuleId => this.Description.GetHashCode().ToString();
 
     /// <summary>
-    /// Gets PageContext.
+    /// Gets the board context of the current request.
     /// </summary>
 #pragma warning disable CA1822
     public BoardContext PageContext => BoardContext.Current;
 #pragma warning restore CA1822
 
     /// <summary>
-    ///   Gets ServiceLocator.
+    ///   Gets the service locator of the current request.
     /// </summary>
     public virtual IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    ///   Gets ServiceLocator.
+    ///   Gets the localization (the texts of the current language).
     /// </summary>
     public virtual ILocalization Localization => this.Get<ILocalization>();
 
     /// <summary>
-    /// The initialization function.
+    /// Initializes the module, does nothing here.
     /// </summary>
     public virtual void Init()
     {

@@ -29,20 +29,20 @@ using System.Collections.Generic;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Helper Class providing functions to Insert Inline CSS or Script Blocks.
+/// The inline CSS and script blocks of the current page (an item with the same name is only added once).
 /// </summary>
 public class InlineElements
 {
     /// <summary>
-    ///   Gets the Inline CSS or Script blocks
+    ///   Gets the inline CSS and script blocks.
     /// </summary>
     public List<InlineItem> Items { get; } = [];
 
     /// <summary>
-    /// Insert Internal Style sheet in the header
+    /// Adds an internal style sheet (compressed) to the header of the page.
     /// </summary>
     /// <param name="name">
-    /// The name.
+    /// The unique name of the style sheet.
     /// </param>
     /// <param name="css">
     /// The CSS Code.
@@ -60,7 +60,7 @@ public class InlineElements
     }
 
     /// <summary>
-    /// Insert Inline Script Block add the end of the Body Html Tag
+    /// Adds a script block (compressed) at the end of the body of the page.
     /// </summary>
     /// <param name="name">
     /// Unique name of JS Block
@@ -81,10 +81,10 @@ public class InlineElements
     }
 
     /// <summary>
-    /// The add item.
+    /// Adds an item if no item with its name was added before.
     /// </summary>
     /// <param name="script">
-    /// The script.
+    /// The CSS or script item.
     /// </param>
     private void AddItem(InlineItem script)
     {

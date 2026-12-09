@@ -29,7 +29,7 @@ using System;
 using FarsiLibrary.Core.Utils;
 
 /// <summary>
-/// The YAF DateTime.
+/// Formats dates and times in the time zone, language and calendar of the current user (for guests with the time zone).
 /// </summary>
 public class DateTimeService : IDateTimeService, IHaveServiceLocator
 {
@@ -45,7 +45,7 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
@@ -288,7 +288,7 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     /// The date to be formatted
     /// </param>
     /// <returns>
-    /// The format time.
+    /// The formatted time.
     /// </returns>
     public string FormatTime(DateTime dateTime)
     {
@@ -313,22 +313,22 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets the user DateTime.
+    /// Converts a UTC time into the time zone of the current user.
     /// </summary>
-    /// <param name="dateTime">The Date Time.</param>
-    /// <returns>Returns the user Date Time</returns>
+    /// <param name="dateTime">The time (UTC).</param>
+    /// <returns>The time in the time zone of the user.</returns>
     public DateTime GetUserDateTime(DateTime dateTime)
     {
         return GetUserDateTime(dateTime, BoardContext.Current.TimeZoneInfoUser);
     }
 
     /// <summary>
-    /// Gets the user DateTime.
+    /// Converts a UTC time into a time zone.
     /// </summary>
-    /// <param name="dateTime">The Date Time.</param>
+    /// <param name="dateTime">The time (UTC).</param>
     /// <param name="timeZone">The time zone.</param>
     /// <returns>
-    /// Returns the user Date Time
+    /// The time in the time zone.
     /// </returns>
     public DateTime GetUserDateTime(DateTime dateTime, TimeZoneInfo timeZone)
     {
@@ -340,7 +340,7 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
     /// </summary>
     /// <param name="dateFormat">The date format.</param>
     /// <param name="userDateTime">The formatted date in the time zone of the user.</param>
-    /// <returns>System.String.</returns>
+    /// <returns>The formatted date, for guests with the time zone.</returns>
     private string ReturnFormat(string dateFormat, DateTime userDateTime)
     {
         if (!BoardContext.Current.IsGuest)

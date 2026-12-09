@@ -38,7 +38,9 @@ using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The load page from database.
+/// Loads the page data of the request from the database (<see cref="InitPageLoadEvent"/>): the permissions, the
+/// forum user (the guest user if the user can't be loaded), the category, forum, topic and message of the page.
+/// It also updates the active user (the page the user looks at) and creates a missing forum user.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerContext, null, typeof(IHandleEvent<InitPageLoadEvent>))]
 public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServiceLocator
@@ -62,9 +64,10 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
     }
 
     /// <summary>
-    /// Gets or sets the endpoint sources.
+    /// Gets or sets the display names of the page endpoints (without the prefix <c>Page: </c>), used to find
+    /// the forum page of the request path.
     /// </summary>
-    /// <value>The endpoint sources.</value>
+    /// <value>The display names of the page endpoints.</value>
     public IEnumerable<string> EndpointSources { get; set; }
 
     /// <summary>
@@ -76,25 +79,26 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
     public ILogger Logger { get; set; }
 
     /// <summary>
-    /// Gets or sets DataCache.
+    /// Gets or sets the data cache.
     /// </summary>
     public IDataCache DataCache { get; set; }
 
     /// <summary>
-    ///   Gets Order.
+    ///   Gets the order of the handler: after the request information and query values (10).
     /// </summary>
     public int Order => 1000;
 
     /// <summary>
-    ///   Gets or sets ServiceLocator.
+    ///   Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The handle.
+    /// Loads the page data into <paramref name="event"/>. A failure is logged and thrown again, the page can't be
+    /// shown without the page data.
     /// </summary>
     /// <param name="event">
-    ///     The event.
+    ///     The event that collects the page data.
     /// </param>
     public void Handle(InitPageLoadEvent @event)
     {
@@ -281,7 +285,7 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
     /// index, load more, a dialog): it is no visit, the active users keep the page they look at.
     /// </summary>
     /// <param name="context">The context of the request.</param>
-    /// <returns>Returns if the request is a background request of a page.</returns>
+    /// <returns><see langword="true"/> if the request is a background request of a page.</returns>
     private static bool IsBackgroundRequest(HttpContext context)
     {
         if (context.GetEndpoint()?.Metadata.GetMetadata<PageActionDescriptor>() is null)

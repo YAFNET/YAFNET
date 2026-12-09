@@ -33,10 +33,10 @@ public class AdminPage : ForumPage
     /// Initializes a new instance of the <see cref="AdminPage"/> class.
     /// </summary>
     /// <param name="transPage">
-    /// The trans page.
+    /// The language page of the texts of the page (its text TITLE is the page title).
     /// </param>
     /// <param name="page">
-    /// The page.
+    /// The forum page this page is (the access of an admin is granted per page).
     /// </param>
     public AdminPage(string transPage, ForumPages page)
         : base(transPage, page)
@@ -45,13 +45,13 @@ public class AdminPage : ForumPage
     }
 
     /// <summary>
-    /// Gets the item status color
+    /// Gets the css classes of the badge that shows a yes/no value (green for yes, red for no).
     /// </summary>
     /// <param name="value">
-    /// The bool value to check
+    /// The value to show.
     /// </param>
     /// <returns>
-    /// Sets the css class for the badge.
+    /// The css classes of the badge.
     /// </returns>
 #pragma warning disable CA1822 // Mark members as static
     public string GetItemColor(bool value)
@@ -61,13 +61,13 @@ public class AdminPage : ForumPage
 #pragma warning restore CA1822 // Mark members as static
 
     /// <summary>
-    /// Get a user-friendly item name.
+    /// Gets the localized text of a yes/no value.
     /// </summary>
     /// <param name="value">
-    /// The bool value to check
+    /// The value to show.
     /// </param>
     /// <returns>
-    /// the Localized text.
+    /// The localized "Yes" or "No".
     /// </returns>
     public string GetItemName(bool value)
     {

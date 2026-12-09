@@ -29,20 +29,20 @@ using System.Reflection;
 using Autofac.Core;
 
 /// <summary>
-/// The bootstrap module.
+/// The first Autofac module of the forum: it registers the other modules of YAF.Core and of the extension assemblies.
 /// </summary>
 public class BootstrapModule : BaseModule
 {
     /// <summary>
-    /// Bootstrap module is always called first
+    /// Gets the sort order: the bootstrap module is always loaded first.
     /// </summary>
     public override int SortOrder => 1;
 
     /// <summary>
-    /// The load.
+    /// Registers the modules of YAF.Core (without this module), then the modules of the extension assemblies.
     /// </summary>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     protected override void Load(ContainerBuilder builder)
     {

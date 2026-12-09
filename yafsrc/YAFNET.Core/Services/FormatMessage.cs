@@ -34,7 +34,8 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 
 /// <summary>
-/// YAF FormatMessage provides functions related to formatting the post messages.
+/// Formats the messages of the posts: BB codes to HTML, bad words, emoticons and the helpers that clean up
+/// a message (quotes, hidden content, custom BB codes).
 /// </summary>
 public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
 {
@@ -45,7 +46,7 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// The service locator.
     /// </param>
     /// <param name="processReplaceRuleFactory">
-    /// The process replace rule factory.
+    /// The factory of the replace rules engine for a combination of flags.
     /// </param>
     public FormatMessage(
         IServiceLocator serviceLocator,
@@ -56,24 +57,23 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets or sets ProcessReplaceRuleFactory.
+    /// Gets or sets the factory of the replace rules engine for a combination of flags (cached per combination).
     /// </summary>
     public Func<IEnumerable<bool>, IProcessReplaceRules> ProcessReplaceRuleFactory { get; set; }
 
     /// <summary>
-    /// The method to detect a forbidden BBCode tag from delimited delimiter list
-    ///   'stringToMatch'
+    /// Detects the BB codes of a message that are not in a list of allowed BB codes.
     /// </summary>
     /// <param name="stringToClear">
-    /// Input string
+    /// The message.
     /// </param>
     /// <param name="stringToMatch">
-    /// String with delimiter
+    /// The allowed BB codes, separated by <paramref name="delimiter"/> (case insensitive).
     /// </param>
     /// <param name="delimiter">
     /// The delimiter.
@@ -120,15 +120,16 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     private static partial Regex BBCodeTagRegex();
 
     /// <summary>
-    /// Format message with all bb codes as an asynchronous operation.
+    /// Formats a message for display: the message is HTML encoded, the bad words are replaced, the BB codes
+    /// (also the custom BB codes) are converted to HTML and the emoticons to unicode.
     /// </summary>
     /// <param name="message">The message.</param>
     /// <param name="messageId">The message identifier.</param>
-    /// <param name="messageAuthorUserId">The message author user identifier.</param>
-    /// <param name="targetBlankOverride">if set to <c>true</c> [target blank override].</param>
-    /// <param name="messageLastEdited">The message last edited.</param>
+    /// <param name="messageAuthorUserId">The id of the author of the message (for the custom BB codes).</param>
+    /// <param name="targetBlankOverride">Whether the links open in a new window.</param>
+    /// <param name="messageLastEdited">The date the message was last edited (links of a message that is old enough are not no-follow); now if not set.</param>
     /// <param name="messageFlags">The flags of the message, a message of the html editor of older versions is converted.</param>
-    /// <returns>A Task&lt;System.String&gt; representing the asynchronous operation.</returns>
+    /// <returns>The HTML of the message.</returns>
     public async Task<string> FormatMessageWithAllBBCodesAsync(string message,
         int messageId,
         int? messageAuthorUserId = null,
@@ -153,7 +154,8 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The format message.
+    /// Formats a message with the BB code rules (without the custom BB codes): HTML encoding, bad words, BB codes
+    /// and emoticons.
     /// </summary>
     /// <param name="messageId">
     /// The message Id.
@@ -162,10 +164,10 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// The message.
     /// </param>
     /// <param name="targetBlankOverride">
-    /// The target blank override.
+    /// Whether the links open in a new window.
     /// </param>
     /// <param name="messageLastEdited">
-    /// The message last edited.
+    /// The date the message was last edited (the links of an old enough message are not no-follow).
     /// </param>
     /// <returns>
     /// The formatted message.
@@ -230,7 +232,7 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Format the Syndication Message
+    /// Formats a message for a syndication feed: like a post, but without the hidden content and the spoiler tags.
     /// </summary>
     /// <param name="message">
     ///     The message.
@@ -283,13 +285,13 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Removes nested BBCode quotes from the given message body.
+    /// Removes the <c>[quote]</c> blocks from a message (e.g. before it is quoted).
     /// </summary>
     /// <param name="body">
-    /// Message body test to remove nested quotes from
+    /// The message.
     /// </param>
     /// <returns>
-    /// A version of <paramref name="body"/> that contains no nested quotes.
+    /// The message without the quotes; the unchanged message if the regex timed out.
     /// </returns>
     public string RemoveNestedQuotes(string body)
     {
@@ -312,13 +314,14 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Removes BBCode Posted Hidden Content
+    /// Removes the hidden content (the <c>[hide]</c>, <c>[hide-reply]</c>, <c>[hide-thanks]</c>, <c>[hide-posts]</c>,
+    /// <c>[group-hide]</c>... blocks) from a message.
     /// </summary>
     /// <param name="body">
     /// Message body to remove the hidden content from
     /// </param>
     /// <returns>
-    /// The Cleaned body.
+    /// The message without the hidden content; an empty string if the regex timed out.
     /// </returns>
     public string RemoveHiddenBBCodeContent(string body)
     {
@@ -351,13 +354,13 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Removes Custom BBCodes
+    /// Removes the <c>[spoiler]</c> tags from a message, their content is kept.
     /// </summary>
     /// <param name="body">
-    /// Message body to remove the hidden content from
+    /// The message.
     /// </param>
     /// <returns>
-    /// The Cleaned body.
+    /// The message without the spoiler tags.
     /// </returns>
     public string RemoveCustomBBCodes(string body)
     {
@@ -383,13 +386,13 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The repair html.
+    /// Normalizes the line breaks of a message and HTML encodes it.
     /// </summary>
     /// <param name="html">
-    /// The html.
+    /// The message.
     /// </param>
     /// <returns>
-    /// The repaired html.
+    /// The encoded message.
     /// </returns>
     public string RepairHtml(string html)
     {
@@ -420,22 +423,23 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Surrounds a word list with prefix/postfix. Case insensitive.
+    /// Surrounds the words of a list in a message with a prefix and a postfix (e.g. to highlight them). Case
+    /// insensitive, words with up to 3 characters are skipped.
     /// </summary>
     /// <param name="message">
     /// The message.
     /// </param>
     /// <param name="wordList">
-    /// The word List.
+    /// The words.
     /// </param>
     /// <param name="prefix">
-    /// The prefix.
+    /// The text inserted before a word.
     /// </param>
     /// <param name="postfix">
-    /// The postfix.
+    /// The text inserted after a word.
     /// </param>
     /// <returns>
-    /// The surround word list.
+    /// The message with the surrounded words.
     /// </returns>
     public string SurroundWordList(
         string message,
@@ -470,16 +474,17 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The match and perform action.
+    /// Calls an action for every match of a regex in a text, the last match first (so the action can insert text).
     /// </summary>
     /// <param name="matchRegEx">
-    /// The match regex.
+    /// The regex (case insensitive).
     /// </param>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <param name="matchAction">
-    /// The match action.
+    /// The action, called with the matched text (without its first character, trimmed, lower case), the index and
+    /// the length of the match.
     /// </param>
     private static void MatchAndPerformAction(
         string matchRegEx,

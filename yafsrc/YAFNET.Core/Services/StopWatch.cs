@@ -27,17 +27,17 @@ namespace YAF.Core.Services;
 using System.Diagnostics;
 
 /// <summary>
-/// The stop watch.
+/// The stop watch of a request, it measures the page generation time.
 /// </summary>
 public class StopWatch : IStopWatch
 {
     /// <summary>
-    /// Gets Watch.
+    /// Gets the underlying stop watch.
     /// </summary>
     public Stopwatch Watch { get; } = new ();
 
     /// <summary>
-    /// Gets Duration.
+    /// Gets the measured time in seconds.
     /// </summary>
     public double Duration
     {
@@ -49,7 +49,7 @@ public class StopWatch : IStopWatch
     }
 
     /// <summary>
-    /// The start.
+    /// Starts or resumes the measurement.
     /// </summary>
     public void Start()
     {
@@ -57,7 +57,7 @@ public class StopWatch : IStopWatch
     }
 
     /// <summary>
-    /// The stop.
+    /// Stops the measurement.
     /// </summary>
     public void Stop()
     {
@@ -65,7 +65,7 @@ public class StopWatch : IStopWatch
     }
 
     /// <summary>
-    /// The reset.
+    /// Stops the measurement and resets the measured time to zero.
     /// </summary>
     public void Reset()
     {

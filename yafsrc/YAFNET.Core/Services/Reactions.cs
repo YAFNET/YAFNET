@@ -33,12 +33,12 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-///  Reactions Class to handle the reactions (thanks) of the posts
+///  Creates the reactions box of the posts (the reactions are stored as thanks).
 /// </summary>
 public class Reactions : IReactions, IHaveServiceLocator
 {
     /// <summary>
-    /// The emoji of the reactions.
+    /// The emojis of the reactions (as HTML entities).
     /// </summary>
     public static readonly IReadOnlyDictionary<ReactionType, string> Emojis = new Dictionary<ReactionType, string>
     {
@@ -61,7 +61,7 @@ public class Reactions : IReactions, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
@@ -72,7 +72,7 @@ public class Reactions : IReactions, IHaveServiceLocator
     /// The message Id.
     /// </param>
     /// <returns>
-    /// Returns the Reaction Info
+    /// The reaction of the current user and the HTML of the reactions box (with the picker).
     /// </returns>
     public ReactionInfo GetReactionInfo(int messageId)
     {

@@ -32,13 +32,13 @@ using YAF.Types.Attributes;
 using YAF.Types.Interfaces;
 
 /// <summary>
-/// The mail sending module.
+/// Starts the task that sends the digest emails.
 /// </summary>
 [Module("Digest Send Starting Module", "Tiny Gecko", 1)]
 public class DigestSendForumModule : BaseForumModule
 {
     /// <summary>
-    /// The init.
+    /// Starts the task after the page data of a request was loaded (<see cref="BoardContext.AfterInit"/>).
     /// </summary>
     public override void Init()
     {
@@ -47,7 +47,7 @@ public class DigestSendForumModule : BaseForumModule
     }
 
     /// <summary>
-    /// Handles the AfterInit event of the Current control.
+    /// Starts the task (once).
     /// </summary>
     /// <param name="sender">The source of the event.</param>
     /// <param name="e">The <see cref="System.EventArgs"/> instance containing the event data.</param>

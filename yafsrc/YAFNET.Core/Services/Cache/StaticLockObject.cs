@@ -28,17 +28,18 @@ using System.Threading;
 namespace YAF.Core.Services.Cache;
 
 /// <summary>
-/// The static lock object.
+/// Provides lock objects for keys: a fixed number of objects, a key gets the object of its hash code (different
+/// keys can share an object).
 /// </summary>
 public class StaticLockObject : IHaveLockObject
 {
     /// <summary>
-    /// The lock cache items.
+    /// The lock objects, created on first use.
     /// </summary>
     protected readonly object[] LockCacheItems;
 
     /// <summary>
-    /// The lock object count.
+    /// The number of lock objects.
     /// </summary>
     private const int LockObjectCount = 300;
 
@@ -51,13 +52,13 @@ public class StaticLockObject : IHaveLockObject
     }
 
     /// <summary>
-    /// The get.
+    /// Gets the lock object of a key, the same key always gets the same object.
     /// </summary>
     /// <param name="originalKey">
     /// The key.
     /// </param>
     /// <returns>
-    /// The get.
+    /// The lock object.
     /// </returns>
     public object Get(string originalKey)
     {

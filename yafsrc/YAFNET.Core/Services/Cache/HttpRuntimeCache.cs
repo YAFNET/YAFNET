@@ -31,22 +31,24 @@ using System.Threading;
 using System.Threading.Tasks;
 
 /// <summary>
-/// The http runtime cache -- uses HttpRuntime cache to store cache information.
+/// The data cache of the forum, it stores the items in <see cref="MemoryCache.Default"/>. The keys are board
+/// specific (see <see cref="ITreatCacheKey"/>); removing an item that was added with an expiration or by
+/// <c>GetOrSet</c> raises a <see cref="CacheItemRemovedEvent"/>.
 /// </summary>
 public class HttpRuntimeCache : IDataCache
 {
     /// <summary>
-    ///   The _event raiser.
+    ///   The event raiser.
     /// </summary>
     private readonly IRaiseEvent _eventRaiser;
 
     /// <summary>
-    ///   The _have lock object.
+    ///   The provider of the lock objects of the keys.
     /// </summary>
     private readonly IHaveLockObject _haveLockObject;
 
     /// <summary>
-    ///   The _treat cache key.
+    ///   The service that makes the keys board specific.
     /// </summary>
     private readonly ITreatCacheKey _treatCacheKey;
 
@@ -58,10 +60,10 @@ public class HttpRuntimeCache : IDataCache
     /// The event raiser.
     /// </param>
     /// <param name="haveLockObject">
-    /// The have lock object.
+    /// The provider of the lock objects of the keys.
     /// </param>
     /// <param name="treatCacheKey">
-    /// The treat Cache Key.
+    /// The service that makes the keys board specific.
     /// </param>
     public HttpRuntimeCache(
         IRaiseEvent eventRaiser,
@@ -74,11 +76,12 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    ///   The this.
+    ///   Gets or sets a cache item (without expiration).
     /// </summary>
     /// <param name = "key">
     ///   The key.
     /// </param>
+    /// <returns>The cached value, or <see langword="null"/> if there is none.</returns>
     public object this[string key]
     {
         get => this.Get(key);
@@ -87,9 +90,11 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    /// The get all.
+    /// Gets all cache items of the forum (of all boards) whose value is a <typeparamref name="T"/>.
     /// </summary>
+    /// <typeparam name="T">The type of the values (<see cref="object"/> for all items).</typeparam>
     /// <returns>
+    /// The items with the keys as they were given (without the prefix and the board id).
     /// </returns>
     public IEnumerable<KeyValuePair<string, T>> GetAll<T>()
     {
@@ -115,15 +120,18 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    /// The get or set.
+    /// Gets a cached value, or gets the value and caches it without expiration. A default value (e.g.
+    /// <see langword="null"/>) is not cached.
     /// </summary>
+    /// <typeparam name="T">The type of the value.</typeparam>
     /// <param name="key">
     /// The key.
     /// </param>
     /// <param name="getValue">
-    /// The get value.
+    /// The function that gets the value if it is not cached.
     /// </param>
     /// <returns>
+    /// The cached or the new value.
     /// </returns>
     public T GetOrSet<T>(string key, Func<T> getValue)
     {
@@ -149,15 +157,18 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    /// The get or set.
+    /// Gets a cached task, or starts the task and caches it without expiration. A task that fails or is canceled
+    /// is removed from the cache again.
     /// </summary>
+    /// <typeparam name="T">The type of the value.</typeparam>
     /// <param name="key">
     /// The key.
     /// </param>
     /// <param name="getValue">
-    /// The get value.
+    /// The function that gets the value if it is not cached.
     /// </param>
     /// <returns>
+    /// The cached or the new task.
     /// </returns>
     public Task<T> GetOrSetAsync<T>(string key, Func<Task<T>> getValue)
     {
@@ -185,18 +196,21 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    /// The get or set.
+    /// Gets a cached value, or gets the value and caches it for a time. A default value (e.g.
+    /// <see langword="null"/>) is not cached.
     /// </summary>
+    /// <typeparam name="T">The type of the value.</typeparam>
     /// <param name="key">
     /// The key.
     /// </param>
     /// <param name="getValue">
-    /// The get value.
+    /// The function that gets the value if it is not cached.
     /// </param>
     /// <param name="timeout">
-    /// The timeout.
+    /// The time after which the cached value expires.
     /// </param>
     /// <returns>
+    /// The cached or the new value.
     /// </returns>
     public T GetOrSet<T>(string key, Func<T> getValue, TimeSpan timeout)
     {
@@ -221,13 +235,14 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    /// Gets or Sets the Data Cache Item.
+    /// Gets a cached task, or starts the task and caches it for a time. A task that fails or is canceled is
+    /// removed from the cache again.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
+    /// <typeparam name="T">The type of the value.</typeparam>
     /// <param name="key">The key.</param>
-    /// <param name="getValue">The get value.</param>
-    /// <param name="timeout">The timeout.</param>
-    /// <returns>Task&lt;T&gt;.</returns>
+    /// <param name="getValue">The function that gets the value if it is not cached.</param>
+    /// <param name="timeout">The time after which the cached task expires.</param>
+    /// <returns>The cached or the new task.</returns>
     public Task<T> GetOrSetAsync<T>(string key, Func<Task<T>> getValue, TimeSpan timeout)
     {
         ArgumentNullException.ThrowIfNull(key);
@@ -253,7 +268,7 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    /// The set.
+    /// Caches a value without expiration (replaces a cached value).
     /// </summary>
     /// <param name="key">
     /// The key.
@@ -267,7 +282,7 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    /// The set.
+    /// Caches a value for a time (replaces a cached value).
     /// </summary>
     /// <param name="key">
     /// The key.
@@ -276,7 +291,7 @@ public class HttpRuntimeCache : IDataCache
     /// The value.
     /// </param>
     /// <param name="timeout">
-    /// The timeout.
+    /// The time after which the cached value expires.
     /// </param>
     public void Set(string key, object value, TimeSpan timeout)
     {
@@ -304,13 +319,13 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    /// The get.
+    /// Gets a cached value.
     /// </summary>
     /// <param name="originalKey">
     /// The key.
     /// </param>
     /// <returns>
-    /// The <see cref="object"/>.
+    /// The cached value, or <see langword="null"/> if there is none.
     /// </returns>
     public object Get(string originalKey)
     {
@@ -320,7 +335,7 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    /// The remove.
+    /// Removes a cache item.
     /// </summary>
     /// <param name="key">
     /// The key.
@@ -331,13 +346,14 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    /// The create key.
+    /// Creates the key of the memory cache: the prefix of the forum, the key (with <c>$</c> replaced by <c>.</c>)
+    /// and the board id.
     /// </summary>
     /// <param name="key">
     /// The key.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The key of the memory cache.
     /// </returns>
     private string CreateKey(string key)
     {
@@ -370,21 +386,23 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
-    /// The get or set internal.
+    /// Gets a cached value, or gets the value under the lock of the key and adds it with
+    /// <paramref name="addToCacheFunction"/> (a default value is not added).
     /// </summary>
     /// <typeparam name="T">
+    /// The type of the value.
     /// </typeparam>
     /// <param name="key">
     /// The key.
     /// </param>
     /// <param name="getValue">
-    /// The get value.
+    /// The function that gets the value if it is not cached.
     /// </param>
     /// <param name="addToCacheFunction">
-    /// The add to cache function.
+    /// The function that adds the new value to the cache.
     /// </param>
     /// <returns>
-    /// The <typeparamref name="T"/>.
+    /// The cached or the new value.
     /// </returns>
     private T GetOrSetInternal<T>(string key, Func<T> getValue, Action<T> addToCacheFunction)
     {

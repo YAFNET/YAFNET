@@ -42,7 +42,7 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-/// The data importer service.
+/// Imports data from files: BB code extensions, banned emails, IPs, names and user agents, spam words and users.
 /// </summary>
 public class DataImporter : IHaveServiceLocator, IDataImporter
 {
@@ -52,7 +52,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="UpgradeService"/> class.
+    /// Initializes a new instance of the <see cref="DataImporter"/> class.
     /// </summary>
     /// <param name="serviceLocator">
     /// The service locator.
@@ -63,7 +63,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     }
 
     /// <summary>
-    /// The bb code extension import.
+    /// Imports the BB code extensions of an xml file.
     /// </summary>
     /// <param name="boardId">
     ///     The board id.
@@ -72,7 +72,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     ///     The input stream.
     /// </param>
     /// <returns>
-    /// Returns How Many Extensions where imported.
+    /// The number of new extensions.
     /// </returns>
     /// <param name="isDefaultFile">
     ///     The file is the BBCodeExtensions.xml of the forum (install, new board, upgrade): an extension the admin
@@ -91,7 +91,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     /// </summary>
     /// <param name="boardId">The board id.</param>
     /// <param name="name">The name of the extension.</param>
-    /// <returns>False if the forum has no extension of that name.</returns>
+    /// <returns><see langword="false"/> if the forum has no extension of that name.</returns>
     public async Task<bool> BBCodeExtensionRestoreAsync(int boardId, string name)
     {
         await using var stream = this.OpenDefaultBBCodeExtensions();
@@ -128,7 +128,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     /// <summary>
     /// Opens the BBCodeExtensions.xml of the forum (the file of the install and the upgrade).
     /// </summary>
-    /// <returns>The stream, or null if the file does not exist.</returns>
+    /// <returns>The stream, or <see langword="null"/> if the file does not exist.</returns>
     private FileStream OpenDefaultBBCodeExtensions()
     {
         var file = Path.Combine(
@@ -329,7 +329,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     /// </summary>
     /// <param name="boardId">The board id.</param>
     /// <param name="code">The extension in the database.</param>
-    /// <returns>True if an admin changed it.</returns>
+    /// <returns><see langword="true"/> if an admin changed it.</returns>
     private bool IsChangedByAdmin(int boardId, BBCode code)
     {
         var name = DefaultHashName(code.Name);

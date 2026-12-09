@@ -27,7 +27,8 @@ namespace YAF.Core.Context;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The load page lazy user data.
+/// Adds the lazy loaded data of the current user (unread messages and notifications, friend requests, suspension,
+/// time zone...) to the page data (<see cref="InitPageLoadEvent"/>).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerContext, null, typeof(IHandleEvent<InitPageLoadEvent>))]
 public class LoadPageLazyUserData : IHandleEvent<InitPageLoadEvent>, IHaveServiceLocator
@@ -44,7 +45,7 @@ public class LoadPageLazyUserData : IHandleEvent<InitPageLoadEvent>, IHaveServic
     /// The service locator.
     /// </param>
     /// <param name="dataBroker">
-    /// The data Broker.
+    /// The data broker that loads the data (cached).
     /// </param>
     public LoadPageLazyUserData(IServiceLocator serviceLocator, DataBroker dataBroker)
     {
@@ -53,19 +54,19 @@ public class LoadPageLazyUserData : IHandleEvent<InitPageLoadEvent>, IHaveServic
     }
 
     /// <summary>
-    ///   Gets Order.
+    ///   Gets the order of the handler: after the page data is loaded from the database (1000).
     /// </summary>
     public int Order => 3000;
 
     /// <summary>
-    ///   Gets or sets ServiceLocator.
+    ///   Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Handles the specified @event.
+    /// Loads the lazy data of the user of the page data and adds it to <paramref name="event"/>.
     /// </summary>
-    /// <param name="event">The @event.</param>
+    /// <param name="event">The event that collects the page data.</param>
     public void Handle(InitPageLoadEvent @event)
     {
         var activeUserLazyData = this.dataBroker.ActiveUserLazyDataAsync(@event.PageLoadData.Item1.UserID).Result;

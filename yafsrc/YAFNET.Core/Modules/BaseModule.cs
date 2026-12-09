@@ -37,12 +37,13 @@ using YAF.Core.BaseModules;
 using YAF.Core.Plugins;
 
 /// <summary>
-/// The base module.
+/// The base class of the Autofac modules of the forum, it knows the assemblies whose types are registered.
 /// </summary>
 public abstract class BaseModule : Autofac.Module, IHaveSortOrder
 {
     /// <summary>
-    ///     Gets or sets ExtensionAssemblies.
+    ///     The assemblies whose types are registered: the YAF*.dll files of the application folder, the plugins and
+    ///     the loaded Autofac, FarsiLibrary and ServiceStack assemblies (without YAF.Core), sorted by their sort order.
     /// </summary>
     protected readonly static Assembly[] ExtensionAssemblies = LoadExtensionAssemblies();
 
@@ -73,7 +74,7 @@ public abstract class BaseModule : Autofac.Module, IHaveSortOrder
     }
 
     /// <summary>
-    /// Gets the sort order.
+    /// Gets the sort order of the module (lower is registered first).
     /// </summary>
     /// <value>
     /// The sort order.
@@ -81,19 +82,19 @@ public abstract class BaseModule : Autofac.Module, IHaveSortOrder
     public virtual int SortOrder => 1000;
 
     /// <summary>
-    /// Registers the base modules.
+    /// Registers the Autofac modules of the assemblies (in their sort order).
     /// </summary>
     /// <typeparam name="TModule">
-    /// The type of the module.
+    /// The type of the modules to register.
     /// </typeparam>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     /// <param name="assemblies">
-    /// The assemblies.
+    /// The assemblies with the modules.
     /// </param>
     /// <param name="exclude">
-    /// The exclude modules.
+    /// The module types that are not registered (optional).
     /// </param>
     protected virtual void RegisterBaseModules<TModule>(
         ContainerBuilder builder,

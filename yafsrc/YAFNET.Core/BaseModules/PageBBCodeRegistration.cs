@@ -27,18 +27,19 @@ namespace YAF.Core.BaseModules;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The page bb code registration.
+/// Registers the inline elements (scripts and styles) of the custom BB codes on the pages that show messages.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
 public class PageBBCodeRegistration : BaseForumModule, IHandleEvent<ForumPagePostLoadEvent>
 {
     /// <summary>
-    /// Gets Order.
+    /// Gets the order of the handler.
     /// </summary>
     public int Order => 1000;
 
     /// <summary>
-    /// The Page BB Code Registration
+    /// Registers the inline elements of the custom BB codes if the current page shows messages (messages, search,
+    /// posts, post, user profile).
     /// </summary>
     /// <param name="event">
     ///     The event.

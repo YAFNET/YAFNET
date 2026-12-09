@@ -30,17 +30,18 @@ using System.IO;
 using System.Reflection;
 
 /// <summary>
-/// The module scanner
+/// Loads the assemblies of files that match a pattern.
 /// </summary>
 public static class ModuleScanner
 {
     /// <summary>
-    /// The get modules.
+    /// Loads the assemblies of the files that match a pattern, files that are no .NET assemblies are skipped.
     /// </summary>
     /// <param name="pattern">
-    /// The pattern.
+    /// The path and file pattern, e.g. <c>YAF*.dll</c> (a relative path is relative to the application folder).
     /// </param>
     /// <returns>
+    /// The loaded assemblies.
     /// </returns>
     public static IEnumerable<Assembly> GetModules(string pattern)
     {
@@ -50,13 +51,13 @@ public static class ModuleScanner
     }
 
     /// <summary>
-    /// The clean path.
+    /// Gets the full path of a path, a relative path is relative to the application folder.
     /// </summary>
     /// <param name="path">
-    /// The path.
+    /// The path (empty for the application folder).
     /// </param>
     /// <returns>
-    /// The clean path.
+    /// The full path.
     /// </returns>
     private static string CleanPath(string path)
     {
@@ -69,10 +70,10 @@ public static class ModuleScanner
     }
 
     /// <summary>
-    /// The get app base directory.
+    /// Gets the application folder (the base directory with the relative search path).
     /// </summary>
     /// <returns>
-    /// The get app base directory.
+    /// The application folder.
     /// </returns>
     private static string GetAppBaseDirectory()
     {
@@ -83,12 +84,13 @@ public static class ModuleScanner
     }
 
     /// <summary>
-    /// The get matching files.
+    /// Gets the files that match a pattern.
     /// </summary>
     /// <param name="pattern">
-    /// The pattern.
+    /// The path and file pattern.
     /// </param>
     /// <returns>
+    /// The full paths of the matching files.
     /// </returns>
     private static string[] GetMatchingFiles(string pattern)
     {
@@ -99,12 +101,13 @@ public static class ModuleScanner
     }
 
     /// <summary>
-    /// The load and validate assemblies.
+    /// Loads the assemblies of the files, files that don't exist or are no .NET assemblies are skipped.
     /// </summary>
     /// <param name="fileNames">
-    /// The file Names.
+    /// The file names.
     /// </param>
     /// <returns>
+    /// The loaded assemblies (loaded when enumerated).
     /// </returns>
     private static IEnumerable<Assembly> GetValidateAssemblies(IEnumerable<string> fileNames)
     {

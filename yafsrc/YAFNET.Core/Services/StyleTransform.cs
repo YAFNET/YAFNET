@@ -27,16 +27,17 @@ namespace YAF.Core.Services;
 using System;
 
 /// <summary>
-/// Transforms the style.
+/// Transforms the styles of users and groups.
 /// </summary>
 public class StyleTransform : IStyleTransform
 {
     /// <summary>
-    /// Decode Style by String
+    /// Decodes a style: a style with parts in the format <c>name!css/name!css</c> is replaced by the color
+    /// declaration of its last part, any other style is returned as it is.
     /// </summary>
     /// <param name="style">The style string.</param>
     /// <returns>
-    /// The decode style by string.
+    /// The decoded style, an empty string if <paramref name="style"/> is empty.
     /// </returns>
     public string Decode(string style)
     {
@@ -54,13 +55,13 @@ public class StyleTransform : IStyleTransform
     }
 
     /// <summary>
-    /// Gets the color only
+    /// Gets the color declaration of a css style.
     /// </summary>
     /// <param name="styleString">
-    /// The style string.
+    /// The css style (declarations separated by <c>;</c>).
     /// </param>
     /// <returns>
-    /// The get color only.
+    /// The first declaration that contains <c>color</c>, or <see langword="null"/> if there is none.
     /// </returns>
     private static string GetColorOnly(string styleString)
     {

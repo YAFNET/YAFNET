@@ -36,7 +36,8 @@ using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-///     Class used for multistep DB operations so they can be cached, etc.
+///     Database operations of several steps, some of them cached: the page load data of a request, the lazy data
+///     of a user, the board layout, the topics of the digest and the moderators.
 /// </summary>
 public class DataBroker : IHaveServiceLocator
 {
@@ -71,20 +72,21 @@ public class DataBroker : IHaveServiceLocator
     public BoardSettings BoardSettings { get; set; }
 
     /// <summary>
-    ///     Gets or sets DataCache.
+    ///     Gets or sets the data cache.
     /// </summary>
     public IDataCache DataCache { get; set; }
 
     /// <summary>
-    ///     Gets or sets ServiceLocator.
+    ///     Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    ///     The user lazy data.
+    ///     Gets the lazy loaded data of a user (unread messages and notifications, friend requests, suspension,
+    ///     time zone...), cached for the lazy data cache timeout of the board.
     /// </summary>
     /// <param name="userId"> The user ID. </param>
-    /// <returns> Returns the Active User </returns>
+    /// <returns> The lazy data of the user. </returns>
     public Task<UserLazyData> ActiveUserLazyDataAsync(int userId)
     {
         // get a row with user lazy data...
@@ -101,7 +103,7 @@ public class DataBroker : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Returns the layout of the board
+    /// Gets the forums of the forum index (with their read state) a user can see. An error returns an empty list.
     /// </summary>
     /// <param name="boardId">
     /// The board Id.
@@ -116,13 +118,13 @@ public class DataBroker : IHaveServiceLocator
     /// The Number of items to retrieve.
     /// </param>
     /// <param name="categoryId">
-    /// The category Id.
+    /// The id of the category; <see langword="null"/> or 0 for all categories.
     /// </param>
     /// <param name="parentId">
-    /// The parent Id.
+    /// The id of the parent forum (for its sub forums); <see langword="null"/> for the forums of the categories.
     /// </param>
     /// <returns>
-    /// The <see cref="Tuple"/>.
+    /// The forums of the page.
     /// </returns>
     public async Task<List<ForumRead>> BoardLayoutAsync(
         int boardId,
@@ -155,7 +157,9 @@ public class DataBroker : IHaveServiceLocator
     }
 
     /// <summary>
-    /// The Page Load as Data Row
+    /// Gets the page load data of a request and updates the active user: the user (the guest user if
+    /// <paramref name="userKey"/> is not set or not found), the access rights and the category, forum, topic and
+    /// message of the page (the forum and topic are taken from the message, the category from the forum).
     /// </summary>
     /// <param name="sessionId">
     /// The session id.
@@ -164,7 +168,7 @@ public class DataBroker : IHaveServiceLocator
     /// The board id.
     /// </param>
     /// <param name="userKey">
-    /// The user key.
+    /// The id of the ASP.NET Identity user, <see langword="null"/> for a guest.
     /// </param>
     /// <param name="ip">
     /// The IP Address.
@@ -203,17 +207,17 @@ public class DataBroker : IHaveServiceLocator
     /// The message Id.
     /// </param>
     /// <param name="isCrawler">
-    /// The is Crawler.
+    /// Whether the request comes from a search engine crawler.
     /// </param>
     /// <param name="doNotTrack">
-    /// The do Not Track.
+    /// Whether the request is not tracked in the active users.
     /// </param>
     /// <param name="keepLocation">
     /// The request is no visit of a page (a request of the script of an open page, e.g. the api): the active user
     /// keeps the page, the forum and the topic of the last visit.
     /// </param>
     /// <returns>
-    /// The <see cref="PageLoad"/>.
+    /// The page load data (access rights), the user, category, forum, topic and message of the page.
     /// </returns>
     public Tuple<PageLoad, User, Category, Forum, Topic, Message> GetPageLoad(
         string sessionId,
@@ -681,13 +685,13 @@ public class DataBroker : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Get topics for digest mail
+    /// Gets the topics of the digest email of a user: the topics of the forums the user can read with posts since a date.
     /// </summary>
     /// <param name="boardId"> The board Id. </param>
     /// <param name="userId"> The user Id. </param>
-    /// <param name="timeFrame"> The time Frame. </param>
-    /// <param name="maxCount"> The max Count. </param>
-    /// <returns> The get simple forum topic. </returns>
+    /// <param name="timeFrame"> The date since when the topics have new posts. </param>
+    /// <param name="maxCount"> The maximum number of topics per forum. </param>
+    /// <returns> The topics. </returns>
     public List<PagedTopic> GetDigestTopics(int boardId, int userId, DateTime timeFrame, int maxCount)
     {
         // If the user is not logged in (Active Access Table is empty), we need to make sure the Active Access Tables are set
@@ -720,9 +724,9 @@ public class DataBroker : IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Get all moderators by Groups and User
+    ///     Gets the moderators of the forums (users and groups), cached for the moderators cache timeout of the board.
     /// </summary>
-    /// <returns> Returns the Moderator List </returns>
+    /// <returns> The moderators. </returns>
     public Task<List<SimpleModerator>> GetModeratorsAsync()
     {
         return this.DataCache.GetOrSetAsync(

@@ -32,8 +32,7 @@ using YAF.Types.Exceptions;
 using YAF.Types.Models;
 
 /// <summary>
-/// Class BoardSettingsService.
-/// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// Loads the board settings from the registry table and saves them.
 /// </summary>
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
 public class BoardSettingsService : IHaveServiceLocator
@@ -53,14 +52,14 @@ public class BoardSettingsService : IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets or sets Logger.
+    /// Gets or sets the logger.
     /// </summary>
     public ILogger Logger { get; set; }
 
-    /// <summary>Loads the board settings.</summary>
+    /// <summary>Loads the board settings: the global registry values and the values of the board.</summary>
     /// <param name="boardId">The board identifier.</param>
-    /// <param name="board">The board.</param>
-    /// <returns>BoardSettings.</returns>
+    /// <param name="board">The board, if <see langword="null"/> it is loaded.</param>
+    /// <returns>The board settings.</returns>
     /// <exception cref="YAF.Types.Exceptions.EmptyBoardSettingException">No data for board ID: {boardId}</exception>
     public BoardSettings LoadBoardSettings(int boardId, Board board)
     {
@@ -106,8 +105,9 @@ public class BoardSettingsService : IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Saves the whole setting registry to the database.
+    ///     Saves the whole setting registry to the database and resets the cached board settings.
     /// </summary>
+    /// <param name="boardSettings">The board settings.</param>
     public void SaveRegistry(BoardSettings boardSettings)
     {
         // loop through all values and commit them to the DB

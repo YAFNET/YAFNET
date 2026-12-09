@@ -31,22 +31,23 @@ using System.IO;
 using YAF.Types.Objects.Language;
 
 /// <summary>
-/// YAF Localizer
+/// Reads the texts of a language file (json). The texts are grouped in pages, a text is looked up in the current
+/// page first and then in all pages.
 /// </summary>
 public class Localizer
 {
     /// <summary>
-    ///   The current page.
+    ///   The current page of the language file (upper case).
     /// </summary>
     private string currentPage = string.Empty;
 
     /// <summary>
-    ///   The file name.
+    ///   The full path of the language file.
     /// </summary>
     private string fileName;
 
     /// <summary>
-    /// The localization resources.
+    /// The texts of the language file.
     /// </summary>
     private LanguageResource localizationLanguageResources;
 
@@ -54,9 +55,11 @@ public class Localizer
     /// Initializes a new instance of the <see cref="Localizer"/> class.
     /// </summary>
     /// <param name="fileName">
-    /// The file name.
+    /// The full path of the language file (an <c>.xml</c> extension is replaced by <c>.json</c>).
     /// </param>
-    /// <param name="initCulture"></param>
+    /// <param name="initCulture">
+    /// Whether the culture of the board or the user replaces the culture of the file, if it has the same language.
+    /// </param>
     public Localizer(string fileName, bool initCulture)
     {
         this.fileName = fileName.Replace(".xml", ".json");
@@ -69,18 +72,18 @@ public class Localizer
     }
 
     /// <summary>
-    ///   Gets LanguageCode.
+    ///   Gets the culture of the texts.
     /// </summary>
     public CultureInfo CurrentCulture { get; private set; }
 
     /// <summary>
-    /// The get nodes using query.
+    /// Gets the texts that match a condition: of the current page, or of all pages if the current page doesn't exist.
     /// </summary>
     /// <param name="predicate">
-    /// The predicate.
+    /// The condition.
     /// </param>
     /// <returns>
-    /// The Nodes.
+    /// The matching texts.
     /// </returns>
     public IEnumerable<Resource> GetNodesUsingQuery(
         Func<Resource, bool> predicate)
@@ -94,10 +97,10 @@ public class Localizer
     }
 
     /// <summary>
-    /// Gets the text.
+    /// Gets a text of the current page, or of any page if the current page doesn't have it.
     /// </summary>
-    /// <param name="tag">The tag.</param>
-    /// <param name="localizedText">The localized text.</param>
+    /// <param name="tag">The tag of the text (case insensitive).</param>
+    /// <param name="localizedText">The text, or <see langword="null"/> if it is missing or empty.</param>
     public void GetText(string tag, out string localizedText)
     {
         // default the out parameters, null means the text is missing
@@ -125,12 +128,12 @@ public class Localizer
     }
 
     /// <summary>
-    /// Gets the text.
+    /// Sets the current page and gets a text of it (or of any page if the page doesn't have it).
     /// </summary>
     /// <param name="page">The page.</param>
-    /// <param name="tag">The tag.</param>
+    /// <param name="tag">The tag of the text.</param>
     /// <returns>
-    /// The get text.
+    /// The text, or <see langword="null"/> if it is missing or empty.
     /// </returns>
     public string GetText(string page, string tag)
     {
@@ -141,10 +144,10 @@ public class Localizer
     }
 
     /// <summary>
-    /// The load file.
+    /// Loads the texts of another language file.
     /// </summary>
     /// <param name="file">
-    /// The file name.
+    /// The full path of the language file.
     /// </param>
     public void LoadFile(string file)
     {
@@ -153,10 +156,10 @@ public class Localizer
     }
 
     /// <summary>
-    /// The set page.
+    /// Sets the current page.
     /// </summary>
     /// <param name="page">
-    /// The page.
+    /// The page (empty for <c>DEFAULT</c>).
     /// </param>
     public void SetPage(string page)
     {
@@ -174,7 +177,8 @@ public class Localizer
     }
 
     /// <summary>
-    /// Initializes the culture.
+    /// Replaces the culture of the file by the culture of the board, and in a request by the culture of the user,
+    /// if they have the same language as the file.
     /// </summary>
     private void InitCulture()
     {
@@ -223,8 +227,10 @@ public class Localizer
     }
 
     /// <summary>
-    /// The load file.
+    /// Loads the texts of the language file (cached for an hour, a changed file is read again) and sets the
+    /// culture of the file (<c>en-US</c> if it has none).
     /// </summary>
+    /// <exception cref="ArgumentException">The file doesn't exist.</exception>
     private void LoadFile()
     {
         if (this.fileName == string.Empty || !File.Exists(this.fileName))

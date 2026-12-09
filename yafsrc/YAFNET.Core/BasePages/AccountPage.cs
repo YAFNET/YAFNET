@@ -25,7 +25,8 @@
 namespace YAF.Core.BasePages;
 
 /// <summary>
-/// The account page.
+/// The base class of the account pages (login, register, password...): the access checks of the forum are
+/// skipped and guests can open them also when the board requires a login.
 /// </summary>
 public class AccountPage : ForumPage
 {
@@ -33,10 +34,10 @@ public class AccountPage : ForumPage
     /// Initializes a new instance of the <see cref="AccountPage"/> class.
     /// </summary>
     /// <param name="transPage">
-    /// The trans page.
+    /// The language page of the texts of the page (its text TITLE is the page title).
     /// </param>
     /// <param name="page">
-    /// The page.
+    /// The forum page this page is.
     /// </param>
     public AccountPage(string transPage, ForumPages page)
         : base(transPage, page)

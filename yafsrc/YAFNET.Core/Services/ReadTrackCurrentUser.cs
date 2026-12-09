@@ -31,7 +31,8 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-///     YAF Read Tracking Methods
+/// The read tracking of the current user: when the user read the forums and topics, stored in the database
+/// (if the board uses the database read tracking and the user is no guest) or in the session.
 /// </summary>
 public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
 {
@@ -45,7 +46,8 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Gets the last visit.
+    ///     Gets the time the user last read anything: the newest read time of a forum or topic in the database, or the
+    ///     last visit of the session (the minimum date if there is none).
     /// </summary>
     public DateTime LastRead
     {
@@ -88,7 +90,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
@@ -106,20 +108,21 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     protected bool IsGuest => BoardContext.Current.IsGuest;
 
     /// <summary>
-    /// Gets a value indicating whether [use database read tracking].
+    /// Gets a value indicating whether the read times are stored in the database (the board setting is on and the
+    /// user is no guest).
     /// </summary>
     /// <value>
-    ///   <c>true</c> if [use database read tracking]; otherwise, <c>false</c>.
+    ///   <c>true</c> if the read times are stored in the database; otherwise, <c>false</c> (session).
     /// </value>
     protected bool UseDatabaseReadTracking => this.Get<BoardSettings>().UseReadTrackingByDatabase && !this.IsGuest;
 
     /// <summary>
-    ///     The get forum read.
+    ///     Gets the time the user last read a forum.
     /// </summary>
     /// <param name="forumId">The forum ID of the Forum</param>
-    /// <param name="readTimeOverride">The read Time Override.</param>
+    /// <param name="readTimeOverride">The read time to use instead of the one in the database (e.g. already loaded with a list); not used with the session read tracking.</param>
     /// <returns>
-    ///     Returns the DateTime object from the Forum ID.
+    ///     The read time; with the session read tracking the last read time if the forum was not read; the minimum date if there is none.
     /// </returns>
     public DateTime GetForumRead(int forumId, DateTime? readTimeOverride)
     {
@@ -138,12 +141,12 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     }
 
     /// <summary>
-    ///     The get topic read.
+    ///     Gets the time the user last read a topic.
     /// </summary>
     /// <param name="topicId">The topicID you wish to find the DateTime object for.</param>
-    /// <param name="readTimeOverride">The read Time Override.</param>
+    /// <param name="readTimeOverride">The read time to use instead of the one in the database (e.g. already loaded with a list); not used with the session read tracking.</param>
     /// <returns>
-    ///     Returns the DateTime object from the topicID.
+    ///     The read time; with the session read tracking the last read time if the topic was not read; the minimum date if there is none.
     /// </returns>
     public DateTime GetTopicRead(int topicId, DateTime? readTimeOverride)
     {
@@ -162,7 +165,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     }
 
     /// <summary>
-    ///     The set forum read.
+    ///     Marks a forum as read now.
     /// </summary>
     /// <param name="forumId">The forum ID of the Forum</param>
     public void SetForumRead(int forumId)
@@ -178,7 +181,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     }
 
     /// <summary>
-    ///     The set topic read.
+    ///     Marks a topic as read now.
     /// </summary>
     /// <param name="topicId">The topic id to mark read.</param>
     public void SetTopicRead(int topicId)
@@ -324,11 +327,11 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Gets the session topic read.
+    ///     Gets the read time of a topic from the session (when the read tracking is kept in the session).
     /// </summary>
     /// <param name="topicId">The topic id.</param>
     /// <returns>
-    ///     The get session topic read.
+    ///     The read time, <see langword="null"/> if the topic was not read in the session.
     /// </returns>
     private DateTime? GetSessionTopicRead(int topicId)
     {

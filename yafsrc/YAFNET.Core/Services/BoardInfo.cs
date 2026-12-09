@@ -45,25 +45,26 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
 
     /// <summary>
-    /// Gets the Current YAF Application Version string
+    /// Gets the version name of YAF.NET (see <see cref="AppVersionNameFromCode"/>).
     /// </summary>
     public string AppVersionName => this.Get<BoardInfo>().AppVersionNameFromCode();
 
     /// <summary>
-    /// Gets the Current YAF Database Version
+    /// Gets or sets the database version of YAF.NET.
     /// </summary>
     public int AppVersion { get; set; } = 1008;
 
     /// <summary>
-    /// Gets the Current YAF Build Date
+    /// Gets or sets the build date of YAF.NET.
     /// </summary>
     public DateTime AppVersionDate { get; set; } = new (2026, 12, 05, 06, 56, 00, DateTimeKind.Utc);
 
     /// <summary>
-    /// Creates a string that is the YAF Application Version from a long value
+    /// Creates the version name of YAF.NET (e.g. <c>4.2.0 BETA 202612050656</c>; for a pre-release without a number
+    /// the build date is used).
     /// </summary>
     /// <returns>
-    /// Application Version String
+    /// The version name.
     /// </returns>
     public string AppVersionNameFromCode()
     {
@@ -100,7 +101,7 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
     /// </summary>
     /// <param name="resourceName">Name of the resource.</param>
     /// <returns>
-    /// Returns the URL including the themes path
+    /// The URL of the resource in the themes folder.
     /// </returns>
     public string GetUrlToContentThemes(string resourceName)
     {
@@ -112,8 +113,8 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
     /// <summary>
     /// Helper function that creates the URL to the css folder.
     /// </summary>
-    /// <param name="resourceName">Name of the resource.</param>6
-    /// <returns>System.String.</returns>
+    /// <param name="resourceName">Name of the resource.</param>
+    /// <returns>The app-relative URL of the resource in the css folder (<c>~/css/...</c>).</returns>
     public string GetUrlToCss(string resourceName)
     {
         ArgumentNullException.ThrowIfNull(resourceName);
@@ -145,11 +146,11 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
     public string WebRootPath => Config.WebRootPath.IsSet() ? Config.WebRootPath : this.Get<IWebHostEnvironment>().WebRootPath;
 
     /// <summary>
-    /// Treats the base URL.
+    /// Removes the ending slash of the base URL.
     /// </summary>
     /// <param name="baseUrl">The base url.</param>
     /// <returns>
-    /// The treat base url.
+    /// The base url without ending slash.
     /// </returns>
     private static string TreatBaseUrl(string baseUrl)
     {

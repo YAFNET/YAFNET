@@ -33,7 +33,8 @@ using System.Web;
 using MimeKit;
 
 /// <summary>
-///     The YAF template email.
+///     An email made of a template of the language file (<c>TEMPLATES</c> page): the text template
+///     <c>{TemplateName}_TEXT</c> with the parameters replaced, as text and inside the HTML email template of the theme.
 /// </summary>
 public class TemplateEmail : IHaveServiceLocator
 {
@@ -41,7 +42,7 @@ public class TemplateEmail : IHaveServiceLocator
     /// Initializes a new instance of the <see cref="TemplateEmail"/> class.
     /// </summary>
     /// <param name="templateName">
-    /// The template name.
+    /// The template name (the text template is <c>{templateName}_TEXT</c>).
     /// </param>
     public TemplateEmail(string templateName)
     {
@@ -65,27 +66,27 @@ public class TemplateEmail : IHaveServiceLocator
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    ///     Gets or sets TemplateLanguageFile.
+    ///     Gets or sets the language file of the template (e.g. of the recipient); empty for the current language.
     /// </summary>
     public string TemplateLanguageFile { get; set; }
 
     /// <summary>
-    ///     Gets or sets TemplateName.
+    ///     Gets or sets the template name (the text template is <c>{TemplateName}_TEXT</c>).
     /// </summary>
     public string TemplateName { get; set; }
 
     /// <summary>
-    /// Gets or sets the html template file name.
+    /// Gets or sets the file name of the HTML email template in the theme folder (default <c>EmailTemplate.html</c>).
     /// </summary>
     public string HtmlTemplateFileName { get; set; }
 
     /// <summary>
-    ///     Gets or sets Template Parameter
+    ///     Gets or sets the parameters of the template: the placeholder (e.g. <c>{forumname}</c>) and its value.
     /// </summary>
     public IDictionary<string, string> TemplateParams { get; set; } = new Dictionary<string, string>();
 
     /// <summary>
-    /// The send email.
+    /// Sends the email from the email address of the board.
     /// </summary>
     /// <param name="toAddress">
     /// The to address.
@@ -93,6 +94,7 @@ public class TemplateEmail : IHaveServiceLocator
     /// <param name="subject">
     /// The subject.
     /// </param>
+    /// <returns>A task that completes when the email is sent (or queued).</returns>
     public Task SendEmailAsync(MailboxAddress toAddress, string subject)
     {
         return this.SendEmailAsync(
@@ -102,10 +104,10 @@ public class TemplateEmail : IHaveServiceLocator
     }
 
     /// <summary>
-    /// The send email.
+    /// Sends the email (text and HTML body).
     /// </summary>
     /// <param name="fromAddress">
-    /// The from address.
+    /// The from address (also the reply-to address).
     /// </param>
     /// <param name="toAddress">
     /// The to address.
@@ -113,6 +115,7 @@ public class TemplateEmail : IHaveServiceLocator
     /// <param name="subject">
     /// The subject.
     /// </param>
+    /// <returns>A task that completes when the email is sent (or queued).</returns>
     public async Task SendEmailAsync(MailboxAddress fromAddress, MailboxAddress toAddress, string subject)
     {
         var textBody = this.ProcessTemplate($"{this.TemplateName}_TEXT").Trim();
@@ -128,10 +131,10 @@ public class TemplateEmail : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Create Email.
+    /// Creates the email (text and HTML body) without sending it.
     /// </summary>
     /// <param name="fromAddress">
-    /// The from address.
+    /// The from address (also the reply-to address).
     /// </param>
     /// <param name="toAddress">
     /// The to address.
@@ -157,13 +160,13 @@ public class TemplateEmail : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Creates an email from a template
+    /// Gets a template of the language file with the parameters replaced.
     /// </summary>
     /// <param name="templateName">
     /// The template Name.
     /// </param>
     /// <returns>
-    /// The process template.
+    /// The text of the template.
     /// </returns>
     public string ProcessTemplate(string templateName)
     {
@@ -171,11 +174,11 @@ public class TemplateEmail : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Creates an email from a template, the values are changed with the format function.
+    /// Gets a template of the language file with the parameters replaced, the values are changed with the format function.
     /// </summary>
     /// <param name="templateName">The template Name.</param>
     /// <param name="formatValue">Changes the values before they are inserted.</param>
-    /// <returns>The process template.</returns>
+    /// <returns>The text of the template.</returns>
     private string ProcessTemplate(string templateName, Func<string, string> formatValue)
     {
         var email = this.ReadTemplate(templateName, this.TemplateLanguageFile);
@@ -193,10 +196,11 @@ public class TemplateEmail : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Load Email Template and inject content
+    /// Creates the HTML body: the text template, HTML encoded with its BB codes formatted, inside the HTML email
+    /// template of the theme.
     /// </summary>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The HTML body.
     /// </returns>
     private async Task<string> ProcessHtmlAsync()
     {
@@ -240,7 +244,7 @@ public class TemplateEmail : IHaveServiceLocator
     /// The template Language File.
     /// </param>
     /// <returns>
-    /// The template
+    /// The template, or <see langword="null"/> if <paramref name="templateName"/> is empty.
     /// </returns>
     private string ReadTemplate(string templateName, string templateLanguageFile)
     {

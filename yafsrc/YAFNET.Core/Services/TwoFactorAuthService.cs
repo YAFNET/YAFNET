@@ -31,8 +31,8 @@ using Google.Authenticator;
 using YAF.Types.Models;
 
 /// <summary>
-/// Class TwoFactorAuthService.
-/// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// The two factor authentication with an authenticator app (TOTP): the setup code, the secret key and the check
+/// of a PIN.
 /// </summary>
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
 public class TwoFactorAuthService : IHaveServiceLocator, ITwoFactorAuthService
@@ -49,18 +49,18 @@ public class TwoFactorAuthService : IHaveServiceLocator, ITwoFactorAuthService
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     private readonly TwoFactorAuthenticator twoFactorAuthenticator;
 
     /// <summary>
-    /// Creates a string that is the YAF Application Version from a long value
+    /// Creates the setup code of the authenticator app for the current user (the QR code and the manual entry key).
     /// </summary>
-    /// <param name="twoFactorKey"></param>
+    /// <param name="twoFactorKey">The account secret key.</param>
     /// <returns>
-    /// Application Version String
+    /// The setup code.
     /// </returns>
     public SetupCode GenerateSetupCode(string twoFactorKey)
     {
@@ -77,17 +77,17 @@ public class TwoFactorAuthService : IHaveServiceLocator, ITwoFactorAuthService
     /// </summary>
     /// <param name="twoFactorKey">Account Secret Key</param>
     /// <param name="inputCode">The PIN from the client</param>
-    /// <returns>True if PIN is currently valid</returns>
+    /// <returns><see langword="true"/> if the PIN is currently valid.</returns>
     public bool ValidatePin(string twoFactorKey, string inputCode)
     {
         return this.twoFactorAuthenticator.ValidateTwoFactorPIN(twoFactorKey, inputCode);
     }
 
     /// <summary>
-    /// Creates the Account Secret Key.
+    /// Creates a new account secret key for a user (a new GUID and the email of the user).
     /// </summary>
     /// <param name="user">The user.</param>
-    /// <returns>System.String.</returns>
+    /// <returns>The account secret key.</returns>
     public string CreateAccountSecretKey(User user)
     {
         return $"{Guid.NewGuid()}+{user.Email}";

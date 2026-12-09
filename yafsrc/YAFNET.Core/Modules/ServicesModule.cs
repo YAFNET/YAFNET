@@ -38,7 +38,8 @@ using YAF.Core.Services.Cache;
 using YAF.Core.Services.Import;
 
 /// <summary>
-/// Registers all Service Modules
+/// Registers the services of the forum. Most registrations keep an existing registration (e.g. of the host
+/// application), so they can be replaced.
 /// </summary>
 public class ServicesModule : BaseModule
 {
@@ -56,10 +57,10 @@ public class ServicesModule : BaseModule
     }
 
     /// <summary>
-    /// The register services.
+    /// Registers the services, the localization, theme, replace rules, module managers and board settings.
     /// </summary>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     private static void RegisterServices(ContainerBuilder builder)
     {
@@ -164,10 +165,10 @@ public class ServicesModule : BaseModule
     }
 
     /// <summary>
-    /// Register Migration Services
+    /// Registers the database migrations of YAF.Core.
     /// </summary>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     private static void RegisterMigrationServices(ContainerBuilder builder)
     {
@@ -176,10 +177,10 @@ public class ServicesModule : BaseModule
     }
 
     /// <summary>
-    /// Register all Identity (Membership) Services
+    /// Registers the ASP.NET Identity services (the user and role stores of the host application are kept).
     /// </summary>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     private static void RegisterIdentityServices(ContainerBuilder builder)
     {
@@ -197,10 +198,10 @@ public class ServicesModule : BaseModule
     }
 
     /// <summary>
-    /// Register all Services that are based on BoardContext
+    /// Registers the services that live as long as the board context of a request.
     /// </summary>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     private static void RegisterBoardContextServices(ContainerBuilder builder)
     {
@@ -216,7 +217,7 @@ public class ServicesModule : BaseModule
     /// <summary>
     /// Registers all the SignalR Hubs.
     /// </summary>
-    /// <param name="builder">The builder.</param>
+    /// <param name="builder">The container builder.</param>
     private static void RegisterHubs(ContainerBuilder builder)
     {
         builder.RegisterType<NotificationHub>().ExternallyOwned();

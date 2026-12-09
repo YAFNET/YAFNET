@@ -36,7 +36,8 @@ using YAF.Types.Constants;
 using YAF.Types.Models;
 
 /// <summary>
-/// The Syndication feeds.
+/// Creates the syndication (Atom) feeds of the forum: the latest posts of the board, the posts of a topic and the
+/// topics of a forum.
 /// </summary>
 public class SyndicationFeeds : IHaveServiceLocator
 {
@@ -52,12 +53,12 @@ public class SyndicationFeeds : IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Gets or sets ServiceLocator.
+    ///     Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The method to return latest topic content to display in a feed.
+    /// Formats the content of a message for a feed (see <see cref="IFormatMessage.FormatSyndicationMessageAsync"/>).
     /// </summary>
     /// <param name="text">An active topic first message content/partial content.</param>
     /// <param name="messageId">The Message Id</param>
@@ -82,10 +83,11 @@ public class SyndicationFeeds : IHaveServiceLocator
     }
 
     /// <summary>
-    /// The method creates Syndication Feed for topics in a forum.
+    /// Creates the feed of the active discussions of the board: the topics with the latest posts the current user
+    /// can read (at most 50).
     /// </summary>
     /// <returns>
-    /// The <see cref="FeedItem"/>.
+    /// The feed.
     /// </returns>
     public async Task<FeedItem> GetPostLatestFeedAsync()
     {
@@ -148,13 +150,13 @@ public class SyndicationFeeds : IHaveServiceLocator
     }
 
     /// <summary>
-    /// The method creates the SyndicationFeed for posts.
+    /// Creates the feed of the posts of a topic: the first page of posts, without the deleted posts.
     /// </summary>
     /// <param name="topicId">
-    /// The TopicID
+    /// The topic id.
     /// </param>
     /// <returns>
-    /// The <see cref="FeedItem"/>.
+    /// The feed.
     /// </returns>
     public async Task<FeedItem> GetPostsFeedAsync(int topicId)
     {
@@ -215,13 +217,13 @@ public class SyndicationFeeds : IHaveServiceLocator
     }
 
     /// <summary>
-    /// The method creates SyndicationFeed for topics in a forum.
+    /// Creates the feed of the topics of a forum, with the last post of each topic.
     /// </summary>
     /// <param name="forumId">
     /// The forum id.
     /// </param>
     /// <returns>
-    /// The <see cref="FeedItem"/>.
+    /// The feed.
     /// </returns>
     public async Task<FeedItem> GetTopicsFeedAsync(int forumId)
     {
@@ -281,7 +283,7 @@ public class SyndicationFeeds : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Format the Url to an URN compatible string
+    /// Formats a url to a URN compatible string (dots and slashes replaced by dashes).
     /// </summary>
     /// <param name="inputUrl">
     /// Input Url to format

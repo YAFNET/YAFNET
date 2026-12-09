@@ -31,7 +31,7 @@ using MimeKit;
 using YAF.Types.Models;
 
 /// <summary>
-/// The YAF digest.
+/// Creates the digest emails of the users.
 /// </summary>
 public class DigestService : IDigestService, IHaveServiceLocator
 {
@@ -47,18 +47,18 @@ public class DigestService : IDigestService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets the ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; }
 
     /// <summary>
-    /// Creates the digest email
+    /// Creates the digest email of a user: the topics with posts since the last digest interval, in the language of the user.
     /// </summary>
     /// <param name="user">The user.</param>
     /// <param name="boardAddress">The board address.</param>
     /// <param name="toEmail">To email.</param>
     /// <param name="toName">To name.</param>
-    /// <returns>MailMessage.</returns>
+    /// <returns>The digest email.</returns>
     public MimeMessage CreateDigest(
         User user,
         MailboxAddress boardAddress,

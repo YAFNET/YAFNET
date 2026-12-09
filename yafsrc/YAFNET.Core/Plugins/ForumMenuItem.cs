@@ -30,7 +30,7 @@ namespace YAF.Core.Plugins;
 public class ForumMenuItem
 {
     /// <summary>
-    /// Gets or sets the menu.
+    /// Gets or sets the menu the link is added to (default <see cref="ForumMenu.Main"/>).
     /// </summary>
     public ForumMenu Menu { get; set; } = ForumMenu.Main;
 

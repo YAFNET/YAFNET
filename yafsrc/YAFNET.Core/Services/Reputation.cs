@@ -27,7 +27,7 @@ namespace YAF.Core.Services;
 using System.Collections.Generic;
 
 /// <summary>
-/// Class to Generate The Reputation Bar
+/// Creates the reputation bar of the users and checks if a user can vote again.
 /// </summary>
 public class Reputation : IReputation, IHaveServiceLocator
 {
@@ -43,16 +43,16 @@ public class Reputation : IReputation, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Checks if allow reputation voting.
+    /// Checks if a user can vote for the reputation of a user again: the last vote is more than 24 hours ago.
     /// </summary>
-    /// <param name="voteDateToCheck">The last vote date to check.</param>
+    /// <param name="voteDateToCheck">The date of the last vote, empty if there was none.</param>
     /// <returns>
-    /// Returns if the Users is allowed to Vote
+    /// <see langword="true"/> if there was no vote or the last vote is more than 24 hours ago.
     /// </returns>
     public bool CheckIfAllowReputationVoting(object voteDateToCheck)
     {
@@ -67,16 +67,16 @@ public class Reputation : IReputation, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Generate The Reputation Bar for the user
+    /// Creates the HTML of the reputation bar (a progress bar) of a user.
     /// </summary>
     /// <param name="points">
-    /// The points.
+    /// The reputation points of the user.
     /// </param>
     /// <param name="userId">
-    /// The user id.
+    /// The user id (not used).
     /// </param>
     /// <returns>
-    /// Returns the Html String
+    /// The HTML of the reputation bar.
     /// </returns>
     public string GenerateReputationBar(int points, int userId)
     {
@@ -99,10 +99,10 @@ public class Reputation : IReputation, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets the reputation bar text.
+    /// Gets the localized text of a reputation (hated, hostile... exalted).
     /// </summary>
-    /// <param name="percentage">The percentage.</param>
-    /// <returns>Returns the Text for the Current Value</returns>
+    /// <param name="percentage">The percentage of the reputation bar.</param>
+    /// <returns>The text of the reputation.</returns>
     public string GetReputationBarText(float percentage)
     {
         var lookup = new Dictionary<int, string>
@@ -129,10 +129,10 @@ public class Reputation : IReputation, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets the reputation bar color.
+    /// Gets the css class of the color of the reputation bar.
     /// </summary>
-    /// <param name="percentage">The percentage.</param>
-    /// <returns>Returns the Color for the Current Value</returns>
+    /// <param name="percentage">The percentage of the reputation bar.</param>
+    /// <returns>The background css class (e.g. <c>bg-success</c>).</returns>
     public string GetReputationBarColor(float percentage)
     {
         var lookup = new Dictionary<int, string>
@@ -160,10 +160,11 @@ public class Reputation : IReputation, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Converts the points to percentage.
+    /// Converts reputation points to the percentage of the reputation bar, between the maximum negative and
+    /// positive reputation of the board settings (0 points are 50% if negative reputation is allowed).
     /// </summary>
     /// <param name="points">The points.</param>
-    /// <returns>Returns the Percentage Value</returns>
+    /// <returns>The percentage (0 to 100).</returns>
     public float ConvertPointsToPercentage(int points)
     {
         var percentage = points;

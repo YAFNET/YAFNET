@@ -36,7 +36,7 @@ using YAF.Types.Attributes;
 public class DatabaseBackupTaskForumModule : BaseForumModule
 {
     /// <summary>
-    /// The init.
+    /// Starts the task after the page data of a request was loaded (<see cref="BoardContext.AfterInit"/>).
     /// </summary>
     public override void Init()
     {
@@ -44,7 +44,7 @@ public class DatabaseBackupTaskForumModule : BaseForumModule
     }
 
     /// <summary>
-    /// Starts the task after the page init.
+    /// Starts the task (once) if the nightly backup is enabled.
     /// </summary>
     /// <param name="sender">The sender.</param>
     /// <param name="e">The event args.</param>

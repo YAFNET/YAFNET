@@ -45,7 +45,7 @@ public static class ForumPlugins
     public const string DefaultFolder = "Plugins";
 
     /// <summary>
-    /// The plugin assemblies.
+    /// The loaded plugins.
     /// </summary>
     private static List<Plugin> plugins = [];
 
@@ -136,7 +136,7 @@ public static class ForumPlugins
     /// The file is only read, not loaded.
     /// </summary>
     /// <param name="file">The assembly file.</param>
-    /// <returns>The assembly name, or null if it is no plugin.</returns>
+    /// <returns>The assembly name, or <see langword="null"/> if it is no plugin.</returns>
     /// <exception cref="BadImageFormatException">The file is no .NET assembly.</exception>
     private static string GetForumPluginName(string file)
     {

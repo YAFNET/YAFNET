@@ -34,17 +34,17 @@ using YAF.Types.Interfaces.CheckForSpam;
 using YAF.Types.Models;
 
 /// <summary>
-/// Spam Checking Class for the Internal Spam Check
+/// The internal spam bot check: the banned email addresses, IP addresses and user names of the board.
 /// </summary>
 public class InternalCheck : ICheckForBot
 {
     /// <summary>
-    /// Checks if user is a Bot.
+    /// Checks if a user is a bot: the email, IP address or name matches a ban of the board.
     /// </summary>
     /// <param name="ipAddress">The IP Address.</param>
     /// <param name="emailAddress">The email Address.</param>
     /// <param name="userName">Name of the user.</param>
-    /// <returns>Returns Response Text and if User is Bot or Not</returns>
+    /// <returns>The reason (empty if the user is no bot) and whether the user is a bot.</returns>
     public Task<(string ResponseText, bool IsBot)> IsBotAsync(
         string ipAddress,
         string emailAddress,

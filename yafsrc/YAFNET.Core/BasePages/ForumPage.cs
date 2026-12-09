@@ -55,6 +55,10 @@ public abstract class ForumPage : PageModel,
 
     /// <summary>
     /// Called asynchronously before the handler method is invoked, after model binding is complete.
+    /// Raises the page events and runs the access checks of the forum (account management of the host
+    /// application, closed registrations, required login, suspension, registered, admin and host admin pages,
+    /// view permissions of some pages), then calls <see cref="PageModel.OnPageHandlerExecuting"/> of the page.
+    /// A failed check sets the result of <paramref name="context"/> and the handler is not invoked.
     /// </summary>
     /// <param name="context">The <see cref="T:Microsoft.AspNetCore.Mvc.Filters.PageHandlerExecutingContext" />.</param>
     /// <param name="next">The <see cref="T:Microsoft.AspNetCore.Mvc.Filters.PageHandlerExecutionDelegate" />. Invoked to execute the next page filter or the handler method itself.</param>
@@ -226,10 +230,10 @@ public abstract class ForumPage : PageModel,
     /// Initializes a new instance of the <see cref="ForumPage"/> class.
     /// </summary>
     /// <param name="transPage">
-    /// The trans page.
+    /// The language page of the texts of the page (its text TITLE is the page title).
     /// </param>
     /// <param name="page">
-    /// The page.
+    /// The forum page this page is (<see cref="PageName"/>).
     /// </param>
     protected ForumPage(string transPage, ForumPages page)
     {
@@ -261,13 +265,14 @@ public abstract class ForumPage : PageModel,
     }
 
     /// <summary>
-    ///   Gets or sets DataCache.
+    ///   Gets or sets the data cache (injected).
     /// </summary>
     [Inject]
     public IDataCache DataCache { get; set; }
 
     /// <summary>
-    /// Creates the page links.
+    /// Creates the page links (the breadcrumb) of the page. Called from the constructor after the root link
+    /// was added; override it to add the links of the page with <c>PageBoardContext.PageLinks</c>.
     /// </summary>
     public virtual void CreatePageLinks()
     {
@@ -275,27 +280,29 @@ public abstract class ForumPage : PageModel,
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is account page.
+    /// Gets or sets a value indicating whether the page is an account page (login, register, password...).
+    /// The access checks of the forum are skipped for account pages.
     /// </summary>
     public virtual bool IsAccountPage { get; protected set; }
 
     /// <summary>
-    ///   Gets or sets a value indicating whether Is Admin Page.
+    ///   Gets or sets a value indicating whether the page is an admin page, only admins with access to the page can open it.
     /// </summary>
     public virtual bool IsAdminPage { get; protected set; }
 
     /// <summary>
-    ///   Gets a value indicating whether Is Host Admin Only.
+    ///   Gets or sets a value indicating whether the page is only for host admins.
     /// </summary>
     public virtual bool IsHostAdminOnly { get; protected set; }
 
     /// <summary>
-    ///   Gets or sets a value indicating whether Is Protected.
+    ///   Gets or sets a value indicating whether guests are sent to the login when the board requires a login
+    ///   (default <see langword="true"/>).
     /// </summary>
     public virtual bool IsProtected { get; protected set; } = true;
 
     /// <summary>
-    ///   Gets or sets a value indicating whether IsRegisteredPage.
+    ///   Gets or sets a value indicating whether the page is only for registered users, guests are sent to the login.
     /// </summary>
     public bool IsRegisteredPage { get; protected set; }
 
@@ -303,9 +310,9 @@ public abstract class ForumPage : PageModel,
     /// Redirects permanently to the current url if the slug of the url is outdated or wrong (e.g. the
     /// name was changed). Only call this after the access checks, the url contains the name.
     /// </summary>
-    /// <param name="name">The current name.</param>
-    /// <param name="pageInPath">The page number belongs in the path, an old url has it in the query.</param>
-    /// <returns>The redirect, or null if the url is correct.</returns>
+    /// <param name="name">The current name (of the topic, forum...) the slug is made of.</param>
+    /// <param name="pageInPath">Whether the page number belongs in the path, an old url has it in the query.</param>
+    /// <returns>The permanent redirect, or <see langword="null"/> if the url is correct.</returns>
     protected IActionResult RedirectToCurrentSlug(string name, bool pageInPath = false)
     {
         var slug = UrlRewriteHelper.CleanStringForUrl(name ?? string.Empty);
@@ -334,13 +341,13 @@ public abstract class ForumPage : PageModel,
     }
 
     /// <summary>
-    ///   Gets or sets the PageName.
+    ///   Gets or sets the forum page this page is (<see cref="ForumPages.Custom"/> for the pages of plugins).
     /// </summary>
     public ForumPages PageName { get; set; }
 
     /// <summary>
-    /// Gets or sets the Page Size. The value is sent by the client (the lists offer at most 50 entries),
-    /// a value outside 1 - 100 is replaced by the default page size.
+    /// Gets or sets the page size of the lists of the page, the page size of the user by default.
+    /// The value is sent by the client (the lists offer at most 50 entries), a value outside 1 - 100 is replaced by 5.
     /// </summary>
     [BindProperty]
     public int Size
@@ -355,17 +362,17 @@ public abstract class ForumPage : PageModel,
     private int size;
 
     /// <summary>
-    /// Gets or sets the pageSize List.
+    /// Gets or sets the page sizes the page size selection of the page offers.
     /// </summary>
     public SelectList PageSizeList { get; set; }
 
     /// <summary>
-    ///   Gets the Localization.
+    ///   Gets the localization (the texts of the current language).
     /// </summary>
     public ILocalization Localization => this.Get<ILocalization>();
 
     /// <summary>
-    ///   Gets the current forum Context (helper reference)
+    ///   Gets the board context of the current request (<see cref="BoardContext.Current"/>).
     /// </summary>
     public BoardContext PageBoardContext => BoardContext.Current;
 
@@ -376,25 +383,26 @@ public abstract class ForumPage : PageModel,
     public string PageTitle { get; set; }
 
     /// <summary>
-    ///   Gets ServiceLocator.
+    ///   Gets the service locator of the current request.
     /// </summary>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    ///   Gets the current user.
+    ///   Gets the ASP.NET Identity user of the current user, <see langword="null"/> for guests.
     /// </summary>
     public AspNetUsers AspNetUser => this.PageBoardContext.MembershipUser;
 
     /// <summary>
-    /// Gets or sets a value indicating whether no database, Should only be set by the page that initialized the database.
+    /// Gets or sets a value indicating whether there is no database yet: the page events after the init event and
+    /// all access checks are skipped. Should only be set by the page that initializes the database.
     /// </summary>
     protected bool NoDataBase { get; set; }
 
     /// <summary>
-    /// Encodes the HTML
+    /// Encodes a string against XSS (HTML encoding of the unsafe characters).
     /// </summary>
-    /// <param name="data">The data.</param>
-    /// <returns>Returns the Encoded String</returns>
+    /// <param name="data">The value to encode.</param>
+    /// <returns>The encoded string, or <see langword="null"/> if <paramref name="data"/> is not a string.</returns>
     public string HtmlEncode(object data)
     {
         return data is not string ? null : this.unicodeEncoder.XSSEncode(data.ToString());

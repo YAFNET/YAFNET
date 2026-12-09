@@ -40,7 +40,8 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-///     The upgrade service.
+///     Upgrades the database of an older version: creates missing tables, runs the migrations, updates the
+///     BB code extensions and spam words and saves the new version.
 /// </summary>
 /// <remarks>
 /// Initializes a new instance of the <see cref="UpgradeService"/> class.
@@ -49,10 +50,10 @@ using YAF.Types.Models;
 /// The service locator.
 /// </param>
 /// <param name="raiseEvent">
-/// The raise Event.
+/// The event raiser.
 /// </param>
 /// <param name="access">
-/// The access.
+/// The database access.
 /// </param>
 public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEvent, IDbAccess access) : IHaveServiceLocator
 {
@@ -67,7 +68,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     private const string SpamWordsImport = "SpamWords.xml";
 
     /// <summary>
-    ///     Gets or sets the raise event.
+    ///     Gets or sets the event raiser.
     /// </summary>
     public IRaiseEvent RaiseEvent { get; set; } = raiseEvent;
 
@@ -85,10 +86,10 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
 
     /// <summary>
-    /// Initialize Or Upgrade the Database
+    /// Upgrades the database to the current version. The errors of single upgrade steps are logged at the end.
     /// </summary>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// Always <see langword="true"/>, a failed migration is thrown.
     /// </returns>
     public async Task<bool> UpgradeAsync()
     {
@@ -206,8 +207,6 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     /// Migrate DB to latest Version.
     /// </summary>
     /// <param name="prevVersion">The previous version.</param>
-    /// <returns>A Task representing the asynchronous operation.</returns>
-    /// <exception cref="NotImplementedException"></exception>
     private void Migrate(int prevVersion)
     {
         // the descriptions of the migrations fit into the migration table (MySQL)
@@ -419,7 +418,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     /// Opens a file of the resources folder.
     /// </summary>
     /// <param name="file">The file name.</param>
-    /// <returns>The stream, or null if the file does not exist.</returns>
+    /// <returns>The stream, or <see langword="null"/> if the file does not exist.</returns>
     private FileStream OpenResource(string file)
     {
         var fullFile = Path.Combine(this.Get<BoardInfo>().WebRootPath, this.Get<BoardFolders>().Resources, file);

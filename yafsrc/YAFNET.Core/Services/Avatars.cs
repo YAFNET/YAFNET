@@ -31,12 +31,13 @@ using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The avatars.
+/// Gets the urls of the avatars of the users: the uploaded image (if the board allows uploads), a local avatar path,
+/// or the generated text avatar.
 /// </summary>
 public class Avatars : IAvatars, IHaveServiceLocator
 {
     /// <summary>
-    /// The YAF board settings.
+    /// The board settings.
     /// </summary>
     private readonly BoardSettings boardSettings;
 
@@ -56,15 +57,15 @@ public class Avatars : IAvatars, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The get avatar url for current user.
+    /// Gets the avatar url of the current user.
     /// </summary>
     /// <returns>
-    /// Returns the Avatar Url
+    /// The avatar url.
     /// </returns>
     public string GetAvatarUrlForCurrentUser()
     {
@@ -72,13 +73,13 @@ public class Avatars : IAvatars, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The get avatar url for user.
+    /// Gets the avatar url of a user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// Returns the Avatar Url
+    /// The avatar url.
     /// </returns>
     public string GetAvatarUrlForUser(User user)
     {
@@ -88,19 +89,20 @@ public class Avatars : IAvatars, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The get avatar url for user.
+    /// Gets the avatar url of a user: the uploaded image (if the board allows uploads), the avatar path if it is a
+    /// local path, otherwise the generated text avatar.
     /// </summary>
     /// <param name="userId">
     /// The user Id.
     /// </param>
     /// <param name="avatarString">
-    /// The avatarString.
+    /// The avatar path of the user.
     /// </param>
     /// <param name="hasAvatarImage">
-    /// The hasAvatarImage.
+    /// Whether the user has an uploaded avatar image.
     /// </param>
     /// <returns>
-    /// Returns the Avatar Url
+    /// The avatar url.
     /// </returns>
     public string GetAvatarUrlForUser(int userId, string avatarString, bool hasAvatarImage)
     {

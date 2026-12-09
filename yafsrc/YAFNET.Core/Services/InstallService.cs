@@ -45,7 +45,8 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-///     The install service.
+///     Installs the forum: creates the database tables and views, the first board with its admin and the
+///     default BB code extensions and spam words.
 /// </summary>
 public class InstallService : IHaveServiceLocator
 {
@@ -66,10 +67,10 @@ public class InstallService : IHaveServiceLocator
     /// The service locator.
     /// </param>
     /// <param name="raiseEvent">
-    /// The raise Event.
+    /// The event raiser.
     /// </param>
     /// <param name="access">
-    /// The access.
+    /// The database access.
     /// </param>
     public InstallService(IServiceLocator serviceLocator, IRaiseEvent raiseEvent, IDbAccess access)
     {
@@ -79,12 +80,12 @@ public class InstallService : IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Gets a value indicating whether this instance is forum installed.
+    ///     Gets a value indicating whether the forum is installed (the board table exists and has a board).
     /// </summary>
     public bool IsForumInstalled => this.GetRepository<Board>().TableExists() && this.GetRepository<Board>().Exists(b => b.ID > 0);
 
     /// <summary>
-    ///     Gets or sets the raise event.
+    ///     Gets or sets the event raiser.
     /// </summary>
     public IRaiseEvent RaiseEvent { get; set; }
 
@@ -102,7 +103,8 @@ public class InstallService : IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Initializes the forum.
+    /// Creates the first board: saves the registry settings, creates the board with its admin, the uploads folder
+    /// and adds the BB code extensions and spam words.
     /// </summary>
     /// <param name="applicationId">
     /// The application Id.
@@ -114,7 +116,7 @@ public class InstallService : IHaveServiceLocator
     /// Description of the board.
     /// </param>
     /// <param name="culture">
-    /// The culture.
+    /// The culture of the board (its language file is the language of the board, English if there is none).
     /// </param>
     /// <param name="forumEmail">
     /// The forum email.
@@ -132,8 +134,9 @@ public class InstallService : IHaveServiceLocator
     /// The admin email.
     /// </param>
     /// <param name="adminProviderUserKey">
-    /// The admin provider user key.
+    /// The id of the ASP.NET Identity user of the admin.
     /// </param>
+    /// <returns>A task that completes when the board is created.</returns>
     public async Task InitializeForumAsync(
         Guid applicationId,
         string forumName,
@@ -194,13 +197,13 @@ public class InstallService : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Tests database connection. Can probably be moved to DB class.
+    /// Tests the connection to the database.
     /// </summary>
     /// <param name="exceptionMessage">
-    /// The exception message.
+    /// The message of the error if the connection failed.
     /// </param>
     /// <returns>
-    /// The test database connection.
+    /// <see langword="true"/> if the connection works.
     /// </returns>
     public bool TestDatabaseConnection(out string exceptionMessage)
     {
@@ -208,10 +211,10 @@ public class InstallService : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Initialize Or Upgrade the Database
+    /// Initializes or upgrades the database: runs the migrations, creates the views again and saves the version.
     /// </summary>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// Always <see langword="true"/>, an error is thrown.
     /// </returns>
     public bool InitializeDatabase()
     {
@@ -430,7 +433,7 @@ public class InstallService : IHaveServiceLocator
     /// Opens a file of the resources folder.
     /// </summary>
     /// <param name="file">The file name.</param>
-    /// <returns>The stream, or null if the file does not exist.</returns>
+    /// <returns>The stream, or <see langword="null"/> if the file does not exist.</returns>
     private FileStream OpenResource(string file)
     {
         var fullFile = Path.Combine(this.Get<BoardInfo>().WebRootPath, this.Get<BoardFolders>().Resources, file);

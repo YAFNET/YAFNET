@@ -56,14 +56,15 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF Search Functions
+/// The full text search of the posts, a Lucene index in the search index folder. The results only contain the
+/// posts the current user can see.
 /// </summary>
 /// <seealso cref="ISearch" />
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
 public class Search : ISearch, IHaveServiceLocator, IDisposable
 {
     /// <summary>
-    /// the Search Version
+    /// The Lucene version of the analyzer and the query parser.
     /// </summary>
     private const LuceneVersion MatchVersion = LuceneVersion.LUCENE_48;
 
@@ -84,7 +85,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     private readonly string searchIndexFolder;
 
     /// <summary>
-    /// The standardAnalyzer.
+    /// The analyzer of the index and the queries.
     /// </summary>
     private readonly StandardAnalyzer standardAnalyzer;
 
@@ -94,12 +95,12 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     private const long WriteLockTimeoutMilliseconds = 10000;
 
     /// <summary>
-    /// The indexWriter.
+    /// The open index writer, see <see cref="Writer"/>.
     /// </summary>
     private IndexWriter indexWriter;
 
     /// <summary>
-    /// The searcher manager.
+    /// The searcher manager of the last search.
     /// </summary>
     private SearcherManager searcherManager;
 
@@ -117,13 +118,14 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Gets the ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; }
 
     /// <summary>
-    /// Gets the writer.
+    /// Gets the index writer, opened on the first access (a stale write lock is removed if the lock can't be obtained).
     /// </summary>
+    /// <exception cref="SearchIndexNotWritableException">The search index folder is not writable.</exception>
     private IndexWriter Writer
     {
         get
@@ -172,7 +174,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Optimizes the Search Index
+    /// If an index writer is open, commits its changes and closes the writer and the searcher manager.
     /// </summary>
     public void Optimize()
     {
@@ -196,10 +198,10 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Clears the search Index.
+    /// Deletes all documents of the search index.
     /// </summary>
     /// <returns>
-    /// Returns if clearing was successful
+    /// <see langword="true"/> if the index was cleared; <see langword="false"/> if it failed (e.g. the folder is not writable).
     /// </returns>
     public bool ClearSearchIndex()
     {
@@ -221,7 +223,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Delete Search Index Record by Message Id.
+    /// Deletes the document of a message from the search index.
     /// </summary>
     /// <param name="messageId">
     /// The message id.
@@ -235,7 +237,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Delete Search Index Record by Topic Id.
+    /// Deletes the documents of all messages of a topic from the search index.
     /// </summary>
     /// <param name="topicId">
     /// The topic Id.
@@ -249,13 +251,13 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Adds the search index
+    /// Adds or updates the documents of messages in the search index and commits them. Runs synchronously.
     /// </summary>
     /// <param name="messageList">
-    ///     The message list.
+    ///     The messages.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A completed task.
     /// </returns>
     public Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
     {
@@ -276,7 +278,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// The add search index item.
+    /// Adds the document of a message to the search index and commits it.
     /// </summary>
     /// <param name="message">
     /// The message.
@@ -308,13 +310,13 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Updates the Search Index Item or if not found adds it.
+    /// Updates the document of a message in the search index, or adds it if it is not found.
     /// </summary>
     /// <param name="message">
     /// The message.
     /// </param>
     /// <param name="dispose">
-    /// Dispose IndexWriter after updating?
+    /// Whether the change is committed and the index writer closed (<see cref="Optimize"/>).
     /// </param>
     public void UpdateSearchIndexItem(SearchMessage message, bool dispose = false)
     {
@@ -352,13 +354,13 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Only Get Number of Search Results (Hits)
+    /// Gets the number of messages that match a query (at most 1000), without checking the access of the user.
     /// </summary>
     /// <param name="input">
-    /// The input.
+    /// The query (searched in the message text).
     /// </param>
     /// <returns>
-    /// The <see cref="int"/>.
+    /// The number of hits, 0 if there is no index.
     /// </returns>
     public int CountHits(string input)
     {
@@ -376,19 +378,19 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Searches for similar words
+    /// Searches the messages that contain any of the words of a text (e.g. the similar topics of a topic title).
     /// </summary>
     /// <param name="filter">
-    /// The filter.
+    /// The id of the topic whose messages are excluded; empty for none.
     /// </param>
     /// <param name="input">
-    /// The input.
+    /// The text (not query syntax).
     /// </param>
     /// <param name="fieldName">
     /// Name of the field.
     /// </param>
     /// <returns>
-    /// Returns the list of search results.
+    /// The messages the current user can see (at most the maximum of search results of the board).
     /// </returns>
     public List<SearchMessage> SearchSimilar(string filter, string input, string fieldName = "")
     {
@@ -398,16 +400,16 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Searches the paged.
+    /// Searches the messages and returns a page of the results. An error is logged and returns no results.
     /// </summary>
-    /// <param name="forumId">The forum identifier.</param>
-    /// <param name="input">The input.</param>
+    /// <param name="forumId">The id of the forum to search in; 0 for all forums.</param>
+    /// <param name="input">The query.</param>
     /// <param name="pageIndex">Index of the page.</param>
     /// <param name="pageSize">Size of the page.</param>
     /// <param name="fieldName">Name of the field.</param>
     /// <param name="groupByTopic">Only return the latest matching post of each topic.</param>
     /// <returns>
-    /// Returns the search results
+    /// The messages of the page and the number of hits the current user can see.
     /// </returns>
     public async Task<Tuple<List<SearchMessage>, int>> SearchPagedAsync(
         int forumId,
@@ -435,13 +437,13 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Searches the default.
+    /// Searches the messages (the first 1000 results).
     /// </summary>
-    /// <param name="forumId">The forum identifier.</param>
-    /// <param name="input">The input.</param>
+    /// <param name="forumId">The id of the forum to search in; 0 for all forums.</param>
+    /// <param name="input">The query.</param>
     /// <param name="fieldName">Name of the field.</param>
     /// <returns>
-    /// Returns the search results
+    /// The messages and the number of hits the current user can see.
     /// </returns>
     public async Task<Tuple<List<SearchMessage>, int>> SearchDefaultAsync(int forumId, string input, string fieldName = "")
     {
@@ -460,7 +462,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Releases unmanaged and - optionally - managed resources.
+    /// Closes the index writer and the searcher manager.
     /// </summary>
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
@@ -667,17 +669,15 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// The update search index item async.
+    /// Updates the document of a message in the search index, or adds it if it is not found (synchronous, the name
+    /// is historic). A failure other than a not writable folder is logged and retried once with a new writer.
     /// </summary>
     /// <param name="message">
     ///     The message.
     /// </param>
     /// <param name="dispose">
-    ///     The dispose.
+    ///     Whether the change is committed and the index writer closed (<see cref="Optimize"/>).
     /// </param>
-    /// <returns>
-    /// The <see cref="Task"/>.
-    /// </returns>
     private void UpdateSearchIndexItemAsync(SearchMessage message, bool dispose = false)
     {
         try
@@ -711,10 +711,11 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// The get searcher.
+    /// Creates a new searcher manager (of the open writer, or of the index folder) and acquires a searcher; release
+    /// it with the searcher manager.
     /// </summary>
     /// <returns>
-    /// The <see cref="IndexSearcher"/>.
+    /// The searcher, or <see langword="null"/> if there is no index.
     /// </returns>
     private IndexSearcher GetSearcher()
     {
@@ -1057,19 +1058,19 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Searches for similar words
+    /// Searches the messages that contain any of the words of a text.
     /// </summary>
     /// <param name="filter">
-    /// The filter.
+    /// The id of the topic whose messages are excluded; empty for none.
     /// </param>
     /// <param name="searchQuery">
-    /// The search query.
+    /// The text (not query syntax).
     /// </param>
     /// <param name="searchField">
     /// The search field.
     /// </param>
     /// <returns>
-    /// Returns the Search results
+    /// The messages the current user can see.
     /// </returns>
     private List<SearchMessage> SearchSimilarIndex(
         string filter,
@@ -1122,7 +1123,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// The dispose writer.
+    /// Closes the index writer (waits for the merges).
     /// </summary>
     private void DisposeWriter()
     {

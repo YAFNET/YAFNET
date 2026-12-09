@@ -27,13 +27,17 @@ namespace YAF.Core.Services;
 using System;
 
 /// <summary>
-/// The panel session state.
+/// The collapsed or expanded state of the collapsible panels of the current user, stored in the session and in a
+/// cookie (for a year).
 /// </summary>
 public class PanelSessionState : IPanelSessionState
 {
     /// <summary>
-    ///   Gets panel session state.
+    ///   Gets or sets the state of a panel: from the session, otherwise from the cookie,
+    ///   otherwise <see cref="CollapsiblePanelState.None"/>.
     /// </summary>
+    /// <param name="panelID">The id of the panel.</param>
+    /// <returns>The state of the panel.</returns>
     public CollapsiblePanelState this[string panelID]
     {
         // Ederon : 7/14/2007
@@ -87,13 +91,13 @@ public class PanelSessionState : IPanelSessionState
     }
 
     /// <summary>
-    /// Toggle Panel State
+    /// Toggles the state of a panel between collapsed and expanded.
     /// </summary>
     /// <param name="panelID">
     /// The panel id.
     /// </param>
     /// <param name="defaultState">
-    /// The default state.
+    /// The state of the panel if no state is stored.
     /// </param>
     public void TogglePanelState(string panelID, CollapsiblePanelState defaultState)
     {

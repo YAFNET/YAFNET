@@ -36,7 +36,9 @@ using YAF.Core.BasePages;
 using YAF.Types.Models;
 
 /// <summary>
-/// Context class that accessible with the same instance from all locations
+/// The context of the current request: the board, the current user and their permissions, the current page,
+/// forum and topic. One instance per request, get it with <see cref="Current"/> (or <c>PageBoardContext</c> of a
+/// <see cref="ForumPage"/>).
 /// </summary>
 public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
 {
@@ -46,10 +48,10 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     private readonly ILifetimeScope contextLifetimeContainer;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="BoardContext"/> class. BoardContext Constructor
+    /// Initializes a new instance of the <see cref="BoardContext"/> class.
     /// </summary>
     /// <param name="contextLifetimeContainer">
-    /// The context Lifetime Container.
+    /// The lifetime scope of the request, it is disposed with the context.
     /// </param>
     internal BoardContext(ILifetimeScope contextLifetimeContainer)
     {
@@ -60,27 +62,27 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The after init.
+    /// Occurs after the user and page data of the request were loaded.
     /// </summary>
     public event EventHandler<EventArgs> AfterInit;
 
     /// <summary>
-    /// The before init.
+    /// Occurs before the user and page data of the request are loaded.
     /// </summary>
     public event EventHandler<EventArgs> BeforeInit;
 
     /// <summary>
-    /// On BoardContext Unload Call
+    /// Occurs when the context is disposed at the end of the request.
     /// </summary>
     public event EventHandler<EventArgs> Unload;
 
     /// <summary>
-    /// Gets the instance of the Forum Context
+    /// Gets the board context of the current request.
     /// </summary>
     public static BoardContext Current => GlobalContainer.AutoFacContainer.Resolve<BoardContext>();
 
     /// <summary>
-    /// Gets or sets the Current Board Settings
+    /// Gets or sets the settings of the current board.
     /// </summary>
     public BoardSettings BoardSettings
     {
@@ -90,76 +92,79 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets the Forum page instance of the current forum page. May not be valid until everything is initialized.
+    /// Gets or sets the current forum page (set by the constructor of <see cref="ForumPage"/>). It is
+    /// <see langword="null"/> outside of a forum page, e.g. in an api request.
     /// </summary>
     public ForumPage CurrentForumPage { get; set; }
 
     /// <summary>
-    /// Gets or sets the current forum controller.
+    /// Gets or sets the current forum controller (set by the constructor of <see cref="ForumBaseController"/>).
     /// </summary>
     /// <value>The current forum controller.</value>
     public ForumBaseController CurrentForumController { get; set; }
 
     /// <summary>
-    /// Gets the Access to the Context Global Variable Repository Class which is a helper class that accesses BoardContext.Vars with strongly typed properties for primary variables.
+    /// Gets the repository of the global variables of the request, a helper that accesses <see cref="Vars"/> with
+    /// strongly typed properties.
     /// </summary>
     public ContextVariableRepository Globals { get; }
 
     /// <summary>
-    /// Gets the current Page Load Message
+    /// Gets the service of the messages that are shown on the next page load (kept in the session).
     /// </summary>
     public SessionMessageService SessionMessageService => field ??= new SessionMessageService();
 
     /// <summary>
-    /// Gets the inline elements.
+    /// Gets the inline elements (scripts and styles) that are added to the current page.
     /// </summary>
     /// <value>The inline elements.</value>
     public InlineElements InlineElements => field ??= new InlineElements();
 
     /// <summary>
-    /// Gets the Provides access to the Service Locator
+    /// Gets the service locator of the request.
     /// </summary>
     public IServiceLocator ServiceLocator => this.contextLifetimeContainer.Resolve<IServiceLocator>();
 
     /// <summary>
-    /// Gets the Current Page Control Settings from Forum Control
+    /// Gets the control settings of the request (the id of the board, the only category the forum index shows).
     /// </summary>
     public ControlSettings Settings => this.Get<ControlSettings>();
 
     /// <summary>
-    /// Gets or sets the Current Membership User
+    /// Gets or sets the ASP.NET Identity user of the current user, <see langword="null"/> for guests.
     /// </summary>
     public AspNetUsers MembershipUser { get; set; }
 
     /// <summary>
-    ///   Gets the current YAF PageUser.
+    ///   Gets the forum user of the current user (the guest user of the board for guests).
     /// </summary>
     public User PageUser => this.PageData.Item2.Item2;
 
     /// <summary>
     /// Gets a value indicating whether the uploads of the user are blocked (a new member).
     /// </summary>
-    /// <returns>Whether the user can not upload.</returns>
+    /// <returns><see langword="true"/> if the user can't upload.</returns>
     protected override bool IsUploadBlocked()
     {
         return NewMemberHelper.UploadsBlocked(this);
     }
 
     /// <summary>
-    /// Returns if user is Host PageUser or an Admin of one or more forums.
+    /// Gets a value indicating whether the current user is a host admin or an admin of the board.
     /// </summary>
     public bool IsAdmin => this.PageUser.UserFlags.IsHostAdmin || Current.IsForumAdmin;
 
     /// <summary>
-    /// Gets the YAF Context Global Instance Variables Use for plugins or other situations where a value is needed per instance.
+    /// Gets the variables of the request. Use it in plugins or other places where a value is needed per request.
     /// </summary>
     public TypeDictionary Vars { get; } = [];
 
     /// <summary>
-    /// Returns a value from the BoardContext Global Instance Variables (Vars) collection.
+    /// Gets or sets a variable of the request (<see cref="Vars"/>).
     /// </summary>
+    /// <param name="varName">The name of the variable.</param>
     /// <returns>
-    /// Value if it's found, null if it doesn't exist.
+    /// The value, or <see langword="null"/> if the variable doesn't exist.
     /// </returns>
     public object this[string varName]
     {
@@ -169,17 +174,17 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Registers the JavaScript block.
+    /// Registers a JavaScript block that the current forum page runs (stored in the temp data).
     /// </summary>
-    /// <param name="block">The block.</param>
-    /// <returns>PageResult.</returns>
+    /// <param name="block">The script.</param>
+    /// <returns>The result that shows the current page.</returns>
     public PageResult RegisterJsBlock(string block)
     {
         return this.CurrentForumPage.RegisterJsBlock(block).Page();
     }
 
     /// <summary>
-    /// Helper Function that adds a "load message" to the load message class.
+    /// Shows a toast message on the current forum page (stored in the temp data).
     /// </summary>
     /// <param name="message">
     /// The message.
@@ -187,13 +192,14 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// <param name="messageType">
     /// The message type.
     /// </param>
+    /// <returns>The result that shows the current page.</returns>
     public PageResult Notify(string message, MessageTypes messageType)
     {
         return this.CurrentForumPage.ToastMessage(messageType.ToString(), message).Page();
     }
 
     /// <summary>
-    /// Add Notify message to session
+    /// Adds a message to the session, it is shown on the next page load.
     /// </summary>
     /// <param name="message">The message.</param>
     /// <param name="messageType">Type of the message.</param>
@@ -203,11 +209,12 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Add Notify message to session
+    /// Adds a message to the session and redirects to a forum page that shows it.
     /// </summary>
     /// <param name="message">The message.</param>
     /// <param name="messageType">Type of the message.</param>
-    /// <param name="redirectPage">the Page to redirect to.</param>
+    /// <param name="redirectPage">The page to redirect to.</param>
+    /// <returns>The redirect to <paramref name="redirectPage"/>.</returns>
     public IActionResult SessionNotify(string message, MessageTypes messageType, ForumPages redirectPage)
     {
         this.SessionMessageService.AddSession(message, messageType);
@@ -216,8 +223,13 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Show Confirm Modal
+    /// Shows a confirm dialog on the current forum page (stored in the temp data), the yes button opens a link.
     /// </summary>
+    /// <param name="title">The title of the dialog.</param>
+    /// <param name="text">The text of the dialog.</param>
+    /// <param name="yes">The text of the yes button.</param>
+    /// <param name="no">The text of the no button.</param>
+    /// <param name="link">The link the yes button opens.</param>
     public void ShowConfirmModal(string title, string text,
                                  string yes,
                                  string no,
@@ -236,7 +248,7 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Releases unmanaged and - optionally - managed resources.
+    /// Raises <see cref="Unload"/> and releases unmanaged and - optionally - managed resources.
     /// </summary>
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
@@ -250,7 +262,8 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Initialize the user data and page data...
+    /// Loads the user and page data of the request once: gets the ASP.NET Identity user and raises
+    /// <see cref="BeforeInit"/>, the <see cref="InitPageLoadEvent"/> and <see cref="AfterInit"/>.
     /// </summary>
     protected override void InitUserAndPage()
     {

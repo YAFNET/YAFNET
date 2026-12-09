@@ -29,7 +29,7 @@ using System.Threading.Tasks;
 using YAF.Core.Services.CheckForSpam;
 
 /// <summary>
-/// PageUser and Content Spam Checking
+/// Checks posts for spam (spam words, too many urls) and users for spam bots (internal check, StopForumSpam, BotScout).
 /// </summary>
 public class SpamCheck : ISpamCheck, IHaveServiceLocator
 {
@@ -50,15 +50,16 @@ public class SpamCheck : ISpamCheck, IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Check a Post for SPAM against the internal Spam Words
+    /// Checks a post of the current user for spam: the spam words (if a spam service is set) and the number of urls.
+    /// Users with enough posts are not checked.
     /// </summary>
-    /// <param name="userName">Name of the user.</param>
-    /// <param name="ipAddress">The IP address.</param>
+    /// <param name="userName">Name of the user (not used).</param>
+    /// <param name="ipAddress">The IP address (not used).</param>
     /// <param name="postMessage">The post message.</param>
-    /// <param name="emailAddress">The email address.</param>
-    /// <param name="result">The result.</param>
+    /// <param name="emailAddress">The email address (not used).</param>
+    /// <param name="result">The reason why the post is spam, empty if it is none.</param>
     /// <returns>
-    /// Returns if Post is SPAM or not
+    /// <see langword="true"/> if the post is spam.
     /// </returns>
     public bool CheckPostForSpam(
         string userName,
@@ -93,13 +94,14 @@ public class SpamCheck : ISpamCheck, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Check a PageUser (Bot) against the StopForumSpam, BotScout Service or both
+    /// Checks if a user is a spam bot: the internal check first, then StopForumSpam, BotScout or both (as the board
+    /// settings say).
     /// </summary>
     /// <param name="userName">Name of the user.</param>
     /// <param name="emailAddress">The email address.</param>
     /// <param name="ipAddress">The IP address.</param>
     /// <returns>
-    /// Returns if Post is SPAM or not
+    /// The response of the check and whether the user is a bot.
     /// </returns>
     public async Task<(string Result, bool IsBot)> CheckUserForSpamBotAsync(
         string userName,
@@ -188,16 +190,17 @@ public class SpamCheck : ISpamCheck, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Check Content for Spam URLs (Count URLs inside Messages)
+    /// Checks if a message of the current user contains more urls than the board allows. Admins, moderators and
+    /// users with enough posts are not checked.
     /// </summary>
     /// <param name="message">
     /// The message to check for URLs.
     /// </param>
     /// <param name="result">
-    /// The result.
+    /// The reason why the message is spam, empty if it is none.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the message contains too many urls.
     /// </returns>
     public bool ContainsSpamUrls(string message, out string result)
     {

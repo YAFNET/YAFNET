@@ -30,13 +30,13 @@ using YAF.Core.BaseModules;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The linked topic clean up task forum module.
+/// Starts the task that deletes the expired links of moved topics.
 /// </summary>
 [Module("Linked Topic Clean Up Task Starting Module", "Tiny Gecko", 1)]
 public class LinkedTopicCleanUpTaskForumModule : BaseForumModule
 {
     /// <summary>
-    /// The init.
+    /// Starts the task after the page data of a request was loaded (<see cref="BoardContext.AfterInit"/>).
     /// </summary>
     public override void Init()
     {
@@ -45,13 +45,13 @@ public class LinkedTopicCleanUpTaskForumModule : BaseForumModule
     }
 
     /// <summary>
-    /// Start Task after Initialization
+    /// Starts the task (once).
     /// </summary>
     /// <param name="sender">
     /// The sender.
     /// </param>
     /// <param name="e">
-    /// The e.
+    /// The event args.
     /// </param>
     private void Current_AfterInit(object sender, EventArgs e)
     {

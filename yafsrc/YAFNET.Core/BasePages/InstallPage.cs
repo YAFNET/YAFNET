@@ -30,7 +30,8 @@ using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 /// <summary>
-/// The base page.
+/// The base class of the pages of the installation wizard. Once the forum is installed they redirect to the
+/// forum index.
 /// </summary>
 public class InstallPage : PageModel, IHaveServiceLocator
 {
@@ -40,12 +41,12 @@ public class InstallPage : PageModel, IHaveServiceLocator
     public InstallService InstallService => this.Get<InstallService>();
 
     /// <summary>
-    /// Gets a value indicating whether is forum installed.
+    /// Gets a value indicating whether the forum is installed.
     /// </summary>
     public bool IsForumInstalled => this.InstallService.IsForumInstalled;
 
     /// <summary>
-    ///     Gets ServiceLocator.
+    ///     Gets the service locator of the current request.
     /// </summary>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
@@ -62,7 +63,7 @@ public class InstallPage : PageModel, IHaveServiceLocator
     /// installation. An installation that was not completed (the finish button was not clicked, the step
     /// stays in the cache) is ended: all pages were sent to the install steps and anyone could create an admin.
     /// </summary>
-    /// <param name="context">The context.</param>
+    /// <param name="context">The context of the handler, its result is set to the redirect to the forum index.</param>
     public override void OnPageHandlerExecuting(PageHandlerExecutingContext context)
     {
         if (!this.IsInstalled())
@@ -83,7 +84,7 @@ public class InstallPage : PageModel, IHaveServiceLocator
     /// <summary>
     /// Checks if the forum is installed (a database that can't be used yet is not installed).
     /// </summary>
-    /// <returns>Returns if the forum is installed.</returns>
+    /// <returns><see langword="true"/> if the forum is installed; <see langword="false"/> if not or the check failed.</returns>
     private bool IsInstalled()
     {
         try

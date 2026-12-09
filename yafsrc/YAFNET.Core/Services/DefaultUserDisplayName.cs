@@ -29,7 +29,8 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// The default user display name.
+/// Finds users by their name and gets their names: the display name if the board uses display names, otherwise
+/// the user name.
 /// </summary>
 public class DefaultUserDisplayName : IUserDisplayName, IHaveServiceLocator
 {
@@ -43,16 +44,16 @@ public class DefaultUserDisplayName : IUserDisplayName, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets the ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Find user
+    /// Finds the users of the board whose (display) name contains a text.
     /// </summary>
-    /// <param name="contains">The contains.</param>
+    /// <param name="contains">The text the name contains.</param>
     /// <returns>
-    /// Returns the Found PageUser
+    /// The users found.
     /// </returns>
     public IList<User> FindUserContainsName(string contains)
     {
@@ -65,13 +66,13 @@ public class DefaultUserDisplayName : IUserDisplayName, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Find PageUser By (Display) Name
+    /// Finds the user of the board with a (display) name.
     /// </summary>
     /// <param name="name">
     /// The name.
     /// </param>
     /// <returns>
-    /// The <see cref="User"/>.
+    /// The user, or <see langword="null"/> if there is none.
     /// </returns>
     public User FindUserByName(string name)
     {
@@ -90,7 +91,7 @@ public class DefaultUserDisplayName : IUserDisplayName, IHaveServiceLocator
     /// The user id.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The display name (or user name), or <see langword="null"/> if the user doesn't exist.
     /// </returns>
     public string GetNameById(int userId)
     {

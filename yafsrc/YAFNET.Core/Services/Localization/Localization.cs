@@ -36,12 +36,14 @@ using Microsoft.Extensions.Logging;
 using YAF.Types.Objects.Language;
 
 /// <summary>
-/// The YAF localization.
+/// The texts of the forum in the language of the current user (or of the board). A text that is not translated
+/// is taken from the English language file and shown in brackets, a missing text is logged and shown as
+/// <c>[PAGE.TAG]</c>.
 /// </summary>
 public class Localization : ILocalization
 {
     /// <summary>
-    /// The begin no parse regex.
+    /// Finds the <c>[b]</c> tags that are not inside <c>[noparse]</c>.
     /// </summary>
     private readonly static Regex BeginNoParseRegex = new(
         @"(?<!\[noparse\])(?<inner>\[b\])",
@@ -49,7 +51,7 @@ public class Localization : ILocalization
         Constants.RegexTimeout);
 
     /// <summary>
-    /// The end no parse regex.
+    /// Finds the <c>[/b]</c> tags that are not inside <c>[noparse]</c>.
     /// </summary>
     private readonly static Regex EndNoParseRegex = new(
         @"(?<inner>\[/b\])(?!\[/noparse\])",
@@ -57,23 +59,22 @@ public class Localization : ILocalization
         Constants.RegexTimeout);
 
     /// <summary>
-    ///   The _culture.
+    ///   The culture of the loaded language file.
     /// </summary>
     private CultureInfo culture;
 
     /// <summary>
-    ///   The _default locale.
+    ///   The texts of the English language file, if another language is loaded.
     /// </summary>
     private Localizer defaultLocale;
 
     /// <summary>
-    ///   The localizer.
+    ///   The texts of the loaded language file.
     /// </summary>
     private Localizer localizer;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Localization"/> class.
-    ///   Initializes a new instance of the <see cref="YAF.Core"/> class.
     /// </summary>
     public Localization()
     {
@@ -81,10 +82,9 @@ public class Localization : ILocalization
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Localization"/> class.
-    /// Initializes a new instance of the <see cref="YAF.Core"/> class.
     /// </summary>
     /// <param name="transPage">
-    /// The trans page.
+    /// The default page of the language file (<see cref="TransPage"/>).
     /// </param>
     public Localization(string transPage)
         : this()
@@ -93,7 +93,7 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    ///   Gets Culture.
+    ///   Gets the culture of the language, the language file is loaded on the first access.
     /// </summary>
     public CultureInfo Culture
     {
@@ -118,7 +118,7 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    ///   Gets LanguageCode.
+    ///   Gets the two letter ISO code of the language.
     /// </summary>
     public string LanguageCode =>
         this.localizer != null
@@ -126,17 +126,17 @@ public class Localization : ILocalization
             : this.LoadTranslation().TwoLetterISOLanguageName;
 
     /// <summary>
-    ///   Gets LanguageFileName.
+    ///   Gets the file name of the loaded language file (lower case).
     /// </summary>
     public string LanguageFileName { get; private set; }
 
     /// <summary>
-    ///   Gets or sets What section of the xml is used to translate this page
+    ///   Gets or sets the default page of the language file, used by the methods without a page.
     /// </summary>
     public string TransPage { get; set; }
 
     /// <summary>
-    ///   Gets a value indicating whether TranslationLoaded.
+    ///   Gets a value indicating whether the language file is loaded.
     /// </summary>
     public bool TranslationLoaded => this.localizer != null;
 
@@ -181,16 +181,16 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// The get nodes using query.
+    /// Gets the texts of a page of the language file that match a condition (of all pages if the page doesn't exist).
     /// </summary>
     /// <param name="page">
     /// The page.
     /// </param>
     /// <param name="predicate">
-    /// The predicate.
+    /// The condition.
     /// </param>
     /// <returns>
-    /// The Nodes
+    /// The matching texts.
     /// </returns>
     public IEnumerable<Resource> GetNodesUsingQuery(
         string page,
@@ -203,13 +203,13 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// Gets the attribute encoded text.
+    /// Gets a text of the default page (<see cref="TransPage"/>), encoded for an HTML attribute.
     /// </summary>
     /// <param name="text">
-    /// The text.
+    /// The tag of the text.
     /// </param>
     /// <returns>
-    /// The get text.
+    /// The encoded text.
     /// </returns>
     public string GetAttributeText(string text)
     {
@@ -217,12 +217,12 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// Gets the localized text
+    /// Gets a text, encoded for an HTML attribute.
     /// </summary>
     /// <param name="page">The page.</param>
     /// <param name="tag">The tag.</param>
     /// <returns>
-    /// The get text.
+    /// The encoded text.
     /// </returns>
     public string GetAttributeText(string page, string tag)
     {
@@ -230,13 +230,13 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// Gets the Localized Text
+    /// Gets a text of the default page (<see cref="TransPage"/>).
     /// </summary>
     /// <param name="text">
-    /// The text.
+    /// The tag of the text.
     /// </param>
     /// <returns>
-    /// The get text.
+    /// The text, see <see cref="GetText(string, string)"/>.
     /// </returns>
     public string GetText(string text)
     {
@@ -246,12 +246,13 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// Gets the localized text
+    /// Gets a text. <c>[b]</c> and <c>[br]</c> are replaced by HTML (not inside <c>[noparse]</c>) and the
+    /// <c>[noparse]</c> tags are removed.
     /// </summary>
     /// <param name="page">The page.</param>
     /// <param name="tag">The tag.</param>
     /// <returns>
-    /// The get text.
+    /// The text; the English text in brackets if it is not translated; <c>[PAGE.TAG]</c> if it is missing (it is logged).
     /// </returns>
     public string GetText(string page, string tag)
     {
@@ -305,7 +306,7 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// The get text, with a Specific Language.
+    /// Gets a text in a specific language (e.g. for an email to another user).
     /// </summary>
     /// <param name="page">
     /// The page.
@@ -314,10 +315,10 @@ public class Localization : ILocalization
     /// The tag.
     /// </param>
     /// <param name="languageFile">
-    /// The Language file
+    /// The language file; empty for the current language.
     /// </param>
     /// <returns>
-    /// The get text.
+    /// The text; <c>[PAGE.TAG]</c> if it is missing.
     /// </returns>
     public string GetText(string page, string tag, string languageFile)
     {
@@ -383,7 +384,7 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// The get text exists.
+    /// Checks if a text exists (in the current language or in English).
     /// </summary>
     /// <param name="page">
     /// The page.
@@ -392,7 +393,7 @@ public class Localization : ILocalization
     /// The tag.
     /// </param>
     /// <returns>
-    /// Returns value if text exists.
+    /// <see langword="true"/> if the text exists and is not empty.
     /// </returns>
     public bool GetTextExists(string page, string tag)
     {
@@ -409,7 +410,7 @@ public class Localization : ILocalization
     /// The tag.
     /// </param>
     /// <returns>
-    /// The text, or null if there is no such text.
+    /// The text (the English text if it is not translated), or <see langword="null"/> if there is no such text.
     /// </returns>
     public string GetRawText(string page, string tag)
     {
@@ -429,16 +430,17 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// Formats a localized string -- but verifies the parameter count matches
+    /// Gets a text of the default page (<see cref="TransPage"/>) and formats it with the arguments. A placeholder
+    /// without argument (up to <c>{9}</c>) shows an <c>[INVALID: ...]</c> text instead of throwing.
     /// </summary>
     /// <param name="text">
-    /// The text.
+    /// The tag of the text.
     /// </param>
     /// <param name="args">
-    /// The args.
+    /// The format arguments.
     /// </param>
     /// <returns>
-    /// Returns the Formatted Text
+    /// The formatted text.
     /// </returns>
     public string GetTextFormatted(string text, params object[] args)
     {
@@ -464,13 +466,13 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// The load translation.
+    /// Loads a language file (and the English language file for the missing texts), if no language file is loaded yet.
     /// </summary>
     /// <param name="fileName">
-    /// The file name.
+    /// The file name of the language file in the languages folder.
     /// </param>
     /// <returns>
-    /// Returns the translation Culture Info.
+    /// The culture of the loaded language.
     /// </returns>
     public CultureInfo LoadTranslation(string fileName)
     {
@@ -533,10 +535,12 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// Loads the Translation
+    /// Loads the language file of the current user, if no language file is loaded yet: on the install pages the
+    /// language of the current culture, otherwise the language of the user (if the board allows it), of the
+    /// board or of the guests. A missing file is replaced by the language of the board or English.
     /// </summary>
     /// <returns>
-    /// The load translation.
+    /// The culture of the loaded language.
     /// </returns>
     public CultureInfo LoadTranslation()
     {
@@ -599,7 +603,7 @@ public class Localization : ILocalization
     /// Checks if the language file exists in the languages folder.
     /// </summary>
     /// <param name="fileName">The file name.</param>
-    /// <returns>Returns if the file exists</returns>
+    /// <returns><see langword="true"/> if the file exists.</returns>
     private static bool LanguageFileExists(string fileName)
     {
         return fileName.IsSet() && File.Exists(
@@ -610,10 +614,11 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// Loads the Language file from json
+    /// Reads a language file (json; an <c>.xml</c> extension is replaced by <c>.json</c>).
     /// </summary>
+    /// <param name="fileName">The full path of the language file.</param>
     /// <returns>
-    /// Returns the Language Resource
+    /// The texts of the language file.
     /// </returns>
     public LanguageResource LoadLanguageFile(string fileName)
     {
@@ -621,7 +626,7 @@ public class Localization : ILocalization
     }
 
     /// <summary>
-    /// The get localized text internal.
+    /// Gets a text of the loaded language, or the English text in brackets if it is not translated.
     /// </summary>
     /// <param name="page">
     /// The page.
@@ -630,7 +635,7 @@ public class Localization : ILocalization
     /// The tag.
     /// </param>
     /// <returns>
-    /// Returns the localized text internal.
+    /// The text, or <see langword="null"/> if it is missing.
     /// </returns>
     protected string GetLocalizedTextInternal(string page, string tag)
     {

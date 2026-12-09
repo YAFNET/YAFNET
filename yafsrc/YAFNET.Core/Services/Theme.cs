@@ -25,7 +25,7 @@ namespace YAF.Core.Services;
 using System.IO;
 
 /// <summary>
-/// The YAF theme.
+/// The theme of the forum: a folder in <c>css/themes</c> of the web root.
 /// </summary>
 public class Theme : ITheme
 {
@@ -33,7 +33,7 @@ public class Theme : ITheme
     /// Initializes a new instance of the <see cref="Theme"/> class.
     /// </summary>
     /// <param name="themeFile">
-    /// The theme.
+    /// The name of the theme folder.
     /// </param>
     public Theme(string themeFile)
     {
@@ -41,16 +41,16 @@ public class Theme : ITheme
     }
 
     /// <summary>
-    ///   Gets or sets the current Theme File
+    ///   Gets or sets the name of the theme folder.
     /// </summary>
     public string ThemeFile { get; set; }
 
     /// <summary>
-    /// Determines whether [is valid theme] [the specified theme].
+    /// Checks if a theme exists: a folder name (no path) of a folder in <c>css/themes</c>.
     /// </summary>
-    /// <param name="theme">The theme.</param>
+    /// <param name="theme">The name of the theme folder.</param>
     /// <returns>
-    ///   <c>true</c> if [is valid theme] [the specified theme]; otherwise, <c>false</c>.
+    ///   <c>true</c> if the theme exists; otherwise, <c>false</c>.
     /// </returns>
     public static bool IsValidTheme(string theme)
     {
@@ -60,13 +60,13 @@ public class Theme : ITheme
     }
 
     /// <summary>
-    /// Gets full path to the given theme file.
+    /// Gets the url of a file of the theme.
     /// </summary>
     /// <param name="filename">
     /// Short name of theme file.
     /// </param>
     /// <returns>
-    /// The build theme path.
+    /// The url of the file.
     /// </returns>
     public string BuildThemePath(string filename)
     {
@@ -74,10 +74,10 @@ public class Theme : ITheme
     }
 
     /// <summary>
-    /// Gets mapped path to the given theme file.
+    /// Gets the full path of a file of the theme on the disk.
     /// </summary>
     /// <param name="filename">Short name of theme file.</param>
-    /// <returns>The build theme path.</returns>
+    /// <returns>The full path of the file.</returns>
     public string BuildMappedThemePath(string filename)
     {
         var webRootPath = BoardContext.Current.Get<BoardInfo>().WebRootPath;
@@ -87,11 +87,11 @@ public class Theme : ITheme
 
 
     /// <summary>
-    /// Gets the mapped theme file.
+    /// Gets the full path of the folder of a theme on the disk.
     /// </summary>
-    /// <param name="theme">The theme.</param>
+    /// <param name="theme">The name of the theme folder.</param>
     /// <returns>
-    /// The get mapped theme file.
+    /// The full path of the folder.
     /// </returns>
     private static string GetMappedThemeFile(string theme)
     {

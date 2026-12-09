@@ -27,13 +27,13 @@ namespace YAF.Core.BaseModules;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// Stop watch start/stop
+/// Starts the stop watch of the request (the page generation time) when a forum page is initialized.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
 public class StartStopWatch : IHandleEvent<ForumPageInitEvent>
 {
     /// <summary>
-    /// The _stop watch.
+    /// The stop watch of the request.
     /// </summary>
     private readonly IStopWatch stopWatch;
 
@@ -49,12 +49,12 @@ public class StartStopWatch : IHandleEvent<ForumPageInitEvent>
     }
 
     /// <summary>
-    /// Gets Order.
+    /// Gets the order of the handler.
     /// </summary>
     public int Order => 1000;
 
     /// <summary>
-    /// The handle.
+    /// Starts the stop watch.
     /// </summary>
     /// <param name="event">
     ///     The event.

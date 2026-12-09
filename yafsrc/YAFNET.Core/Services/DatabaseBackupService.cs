@@ -255,7 +255,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
     /// Gets the full path of a backup.
     /// </summary>
     /// <param name="name">The file name of the backup.</param>
-    /// <returns>The full path, or null when there is no backup with this name.</returns>
+    /// <returns>The full path, or <see langword="null"/> when there is no backup with this name.</returns>
     public string GetBackupFilePath(string name)
     {
         // only the names of the backups, no paths (e.g. "../")
@@ -273,7 +273,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
     /// Deletes a backup.
     /// </summary>
     /// <param name="name">The file name of the backup.</param>
-    /// <returns>If the backup was deleted.</returns>
+    /// <returns><see langword="true"/> if the backup was deleted.</returns>
     public bool DeleteBackup(string name)
     {
         var path = this.GetBackupFilePath(name);
@@ -357,7 +357,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
     /// </summary>
     /// <param name="folder">The folder.</param>
     /// <param name="parent">The parent folder.</param>
-    /// <returns>If the folder is in the parent folder.</returns>
+    /// <returns><see langword="true"/> if the folder is in the parent folder.</returns>
     private static bool IsInFolder(string folder, string parent)
     {
         var full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder)) + Path.DirectorySeparatorChar;
@@ -389,7 +389,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
     /// A file that can't be read is skipped (and logged).
     /// </summary>
     /// <param name="zip">The zip of the backup.</param>
-    /// <returns>The <see cref="Task"/>.</returns>
+    /// <returns>A task that completes when the files are added.</returns>
     private async Task AddFilesAsync(ZipArchive zip)
     {
         if (!this.ServiceLocator.TryGet(typeof(IWebHostEnvironment), out var environment)

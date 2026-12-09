@@ -65,14 +65,15 @@ public class LatestInformationService : IHaveServiceLocator, ILatestInformationS
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets the latest version information.
+    /// Gets the latest 4.x release of YAF.NET from GitHub: <c>Version</c>, <c>VersionDate</c> and <c>UpgradeUrl</c>.
+    /// An error is logged.
     /// </summary>
-    /// <returns>Returns the LatestVersionInformation</returns>
+    /// <returns>The version information; an empty object if the request failed.</returns>
     public async Task<dynamic> GetLatestVersionAsync()
     {
         dynamic version = new ExpandoObject();

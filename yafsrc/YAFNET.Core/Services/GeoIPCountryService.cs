@@ -142,14 +142,14 @@ public class GeoIpCountryService : IGeoIpCountryService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Checks if the Database Exists
+    /// Checks if the GeoIP database file exists in the web root (cached).
     /// </summary>
-    /// <returns>System.Boolean.</returns>
+    /// <returns><see langword="true"/> if the file exists.</returns>
     public bool DatabaseExists()
     {
         return this.Get<IDataCache>().GetOrSet(
@@ -202,7 +202,7 @@ public class GeoIpCountryService : IGeoIpCountryService, IHaveServiceLocator
     /// <summary>
     /// Checks if the database file exists.
     /// </summary>
-    /// <returns>System.Boolean.</returns>
+    /// <returns><see langword="true"/> if the file exists.</returns>
     private bool CheckDatabaseFileExists()
     {
         var path = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, DatabaseName);

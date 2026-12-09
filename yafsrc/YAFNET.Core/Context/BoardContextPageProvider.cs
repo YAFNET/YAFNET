@@ -27,7 +27,8 @@ namespace YAF.Core.Context;
 using System;
 
 /// <summary>
-/// The board context page provider.
+/// Provides the <see cref="BoardContext"/> of the current request: one instance per request (kept in the items of
+/// the HTTP context and disposed with the response), one global instance outside of a request.
 /// </summary>
 public class BoardContextPageProvider : IReadOnlyProvider<BoardContext>
 {
@@ -37,17 +38,17 @@ public class BoardContextPageProvider : IReadOnlyProvider<BoardContext>
     public const string PageBoardContextName = "YAF.BoardContext";
 
     /// <summary>
-    /// The global instance.
+    /// The instance that is used outside of a request.
     /// </summary>
     private BoardContext globalInstance;
 
     /// <summary>
-    /// The container.
+    /// The parent scope of the request lifetime scopes of the contexts.
     /// </summary>
     private readonly ILifetimeScope lifetimeScope;
 
     /// <summary>
-    /// The inject services.
+    /// The service that injects the properties of a new context.
     /// </summary>
     private readonly IInjectServices injectServices;
 
@@ -57,12 +58,12 @@ public class BoardContextPageProvider : IReadOnlyProvider<BoardContext>
     /// Initializes a new instance of the <see cref="BoardContextPageProvider"/> class.
     /// </summary>
     /// <param name="lifetimeScope">
-    /// The container.
+    /// The parent scope of the request lifetime scopes of the contexts.
     /// </param>
     /// <param name="injectServices">
-    /// The inject Services.
+    /// The service that injects the properties of a new context.
     /// </param>
-    /// <param name="httpContextAccessor">the HttpContext Accessor</param>
+    /// <param name="httpContextAccessor">The HTTP context accessor.</param>
     public BoardContextPageProvider(ILifetimeScope lifetimeScope, IInjectServices injectServices, IHttpContextAccessor httpContextAccessor)
     {
         this.lifetimeScope = lifetimeScope;
@@ -71,7 +72,7 @@ public class BoardContextPageProvider : IReadOnlyProvider<BoardContext>
     }
 
     /// <summary>
-    /// Gets Instance.
+    /// Gets the board context of the current request, created on the first access.
     /// </summary>
     public BoardContext Instance
     {
@@ -109,10 +110,10 @@ public class BoardContextPageProvider : IReadOnlyProvider<BoardContext>
     }
 
     /// <summary>
-    /// The create context instance.
+    /// Creates a board context with a new request lifetime scope and injects its properties.
     /// </summary>
     /// <returns>
-    /// The <see cref="BoardContext"/>.
+    /// The new <see cref="BoardContext"/>.
     /// </returns>
     private BoardContext CreateContextInstance()
     {

@@ -25,7 +25,7 @@
 namespace YAF.Core.Services.Cache;
 
 /// <summary>
-/// The treat cache key with board.
+/// Makes the cache keys board specific: the id of the current board is added to the key.
 /// </summary>
 public class TreatCacheKeyWithBoard : ITreatCacheKey
 {
@@ -33,7 +33,7 @@ public class TreatCacheKeyWithBoard : ITreatCacheKey
     /// Initializes a new instance of the <see cref="TreatCacheKeyWithBoard"/> class.
     /// </summary>
     /// <param name="haveBoardId">
-    /// The board id.
+    /// The provider of the id of the current board.
     /// </param>
     public TreatCacheKeyWithBoard(IHaveBoardID haveBoardId)
     {
@@ -41,18 +41,18 @@ public class TreatCacheKeyWithBoard : ITreatCacheKey
     }
 
     /// <summary>
-    /// Gets or sets HaveBoardId.
+    /// Gets or sets the provider of the id of the current board.
     /// </summary>
     public IHaveBoardID HaveBoardId { get; set; }
 
     /// <summary>
-    /// The treat.
+    /// Adds the id of the current board to a cache key.
     /// </summary>
     /// <param name="key">
     /// The key.
     /// </param>
     /// <returns>
-    /// The treat.
+    /// The key with the board id (<c>key$boardId</c>).
     /// </returns>
     public string Treat(string key)
     {

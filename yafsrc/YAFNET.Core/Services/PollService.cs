@@ -30,8 +30,7 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// Class PollService.
-/// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// Helpers of the polls: the remaining days, whether a poll is closed and the width of the bar of a choice.
 /// </summary>
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
 public class PollService : IHaveServiceLocator
@@ -46,21 +45,21 @@ public class PollService : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Days to run.
+    /// Gets the number of days until a poll closes.
     /// </summary>
     /// <param name="poll">
     /// The Poll
     /// </param>
     /// <param name="closesSoon">
-    /// The closes Soon.
+    /// Whether the poll closes in less than a day.
     /// </param>
     /// <returns>
-    /// The days to run.
+    /// The days until the poll closes (1 if it closes in less than a day), 0 if it is closed, <see langword="null"/> if it never closes.
     /// </returns>
     public int? DaysToRun(Poll poll, out bool closesSoon)
     {
@@ -88,10 +87,11 @@ public class PollService : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Determines whether [is poll closed] [the specified poll id].
+    /// Checks if a poll is closed.
     /// </summary>
+    /// <param name="poll">The poll.</param>
     /// <returns>
-    /// The is poll closed.
+    /// <see langword="true"/> if the closing date of the poll has passed.
     /// </returns>
     public bool IsPollClosed(Poll poll)
     {
@@ -100,11 +100,11 @@ public class PollService : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets the Vote Width
+    /// Gets the share of the votes of a choice in percent (the width of its bar).
     /// </summary>
-    /// <param name="dataSource">The data source.</param>
-    /// <param name="itemTuple">The item tuple.</param>
-    /// <returns>System.Int32.</returns>
+    /// <param name="dataSource">The choices of the poll.</param>
+    /// <param name="itemTuple">The choice.</param>
+    /// <returns>The percentage, 0 if there are no votes.</returns>
     public int VoteWidth(List<Tuple<Poll, Choice>> dataSource, Tuple<Poll, Choice> itemTuple)
     {
         try

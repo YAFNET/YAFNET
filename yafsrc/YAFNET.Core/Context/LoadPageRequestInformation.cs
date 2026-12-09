@@ -27,13 +27,14 @@ namespace YAF.Core.Context;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The load page request information.
+/// Adds the request information to the page data (<see cref="InitPageLoadEvent"/>): browser, platform, user agent,
+/// whether the request comes from a search engine and whether it is not tracked in the active users.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerContext, null, typeof(IHandleEvent<InitPageLoadEvent>))]
 public class LoadPageRequestInformation : IHandleEvent<InitPageLoadEvent>, IHaveServiceLocator
 {
     /// <summary>
-    /// The browser detector.
+    /// The client information of the user agent parser.
     /// </summary>
     private readonly IUAParserOutput userAgentParser;
 
@@ -44,10 +45,10 @@ public class LoadPageRequestInformation : IHandleEvent<InitPageLoadEvent>, IHave
     /// The service locator.
     /// </param>
     /// <param name="accessor">
-    /// The accessor.
+    /// The HTTP context accessor.
     /// </param>
     /// <param name="parser">
-    /// The browser Detector.
+    /// The user agent parser.
     /// </param>
     public LoadPageRequestInformation(
         IServiceLocator serviceLocator,
@@ -65,24 +66,25 @@ public class LoadPageRequestInformation : IHandleEvent<InitPageLoadEvent>, IHave
     }
 
     /// <summary>
-    /// Gets or sets HttpRequestBase.
+    /// Gets or sets the current HTTP request.
     /// </summary>
     public HttpRequest HttpRequestBase { get; set; }
 
     /// <summary>
-    ///   Gets Order.
+    ///   Gets the order of the handler: before the page data is loaded from the database (1000).
     /// </summary>
     public int Order => 10;
 
     /// <summary>
-    ///   Gets or sets ServiceLocator.
+    ///   Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Handles the specified @event.
+    /// Adds the request information to the user request data of <paramref name="event"/> and sets the variable
+    /// <c>DontTrack</c> of the board context (crawlers are not tracked if the board doesn't show them in the active users).
     /// </summary>
-    /// <param name="event">The @event.</param>
+    /// <param name="event">The event that collects the page data.</param>
     public void Handle(InitPageLoadEvent @event)
     {
         if (this.userAgentParser == null)

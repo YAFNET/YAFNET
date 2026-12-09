@@ -37,7 +37,8 @@ using Microsoft.Extensions.Logging;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The IP Info Service
+/// Gets information about IP addresses: the location (the IP locator service of the board settings) and the reports
+/// and blacklist of AbuseIPDB.
 /// </summary>
 public class IpInfoService : IIpInfoService, IHaveServiceLocator
 {
@@ -60,18 +61,19 @@ public class IpInfoService : IIpInfoService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Get the PageUser IP Locator
+    /// Gets the location of an IP address from the IP locator service of the board settings. A status other than
+    /// OK is logged.
     /// </summary>
     /// <param name="ipAddress">
     ///     The IP Address.
     /// </param>
     /// <returns>
-    /// The <see cref="IpLocator"/>.
+    /// The location, or <see langword="null"/> if the service is off, fails or doesn't know the address.
     /// </returns>
     public async Task<IpLocator> GetUserIpLocatorAsync(string ipAddress)
     {
@@ -108,7 +110,7 @@ public class IpInfoService : IIpInfoService, IHaveServiceLocator
     /// <param name="confidenceMinimum">The confidence minimum.</param>
     /// <param name="limit">The limit.</param>
     /// <param name="cancellationToken">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-    /// <returns>A Task&lt;AbuseIpDbBlackList&gt; representing the asynchronous operation.</returns>
+    /// <returns>The blacklist.</returns>
     public async Task<AbuseIpDbBlackList> GetAbuseIpDbBlackListAsync(string apiKey, int confidenceMinimum = 55, int limit = 10, CancellationToken cancellationToken = default)
     {
         var blackListUri = new Uri(AbuseIpDbEndpoint, $"blacklist?confidenceMinimum={confidenceMinimum}&limit={limit}");
@@ -124,14 +126,14 @@ public class IpInfoService : IIpInfoService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Check abuse ipd database as an asynchronous operation.
+    /// Gets the AbuseIPDB report of an IP address.
     /// </summary>
     /// <param name="ipAddress">The ip address.</param>
     /// <param name="apiKey">The API key.</param>
     /// <param name="maxAgeInDays">The maxAgeInDays parameter determines how far back in time we go to fetch reports.
     /// The default is 30.</param>
     /// <param name="cancellationToken">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-    /// <returns>A Task&lt;IpLocator&gt; representing the asynchronous operation.</returns>
+    /// <returns>The report, or <see langword="null"/> if <paramref name="ipAddress"/> is empty.</returns>
     public async Task<AbuseIpDbReport> CheckAbuseIpdDbAsync(string ipAddress, string apiKey, int maxAgeInDays = 30, CancellationToken cancellationToken = default)
     {
         if (ipAddress.IsNotSet())
@@ -151,13 +153,13 @@ public class IpInfoService : IIpInfoService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// IP Details From IP Address
+    /// Gets the location of an IP address from the IP locator service of the board settings.
     /// </summary>
     /// <param name="ip">
     /// The IP Address.
     /// </param>
     /// <returns>
-    /// The <see cref="IpLocator"/>.
+    /// The location, or <see langword="null"/> if the service is off or the request failed.
     /// </returns>
     private async Task<IpLocator> GetDataAsync(string ip)
     {

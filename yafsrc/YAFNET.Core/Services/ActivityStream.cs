@@ -29,7 +29,8 @@ using System;
 using YAF.Types.Models;
 
 /// <summary>
-/// The YAF Activity Stream.
+/// Adds the entries of the activity stream of the users (their own posts, thanks, friends) and their
+/// notifications (mentions, quotes, thanks, replies in watched topics and forums, achievements).
 /// </summary>
 public class ActivityStream : IActivityStream, IHaveServiceLocator
 {
@@ -45,15 +46,15 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; protected set; }
 
     /// <summary>
-    /// Adds the New Topic to the PageUser's ActivityStream
+    /// Adds a new topic to the activity stream of its author (no notification).
     /// </summary>
     /// <param name="user">
-    /// The user.
+    /// The author of the topic.
     /// </param>
     /// <param name="topicId">
     /// The topic unique identifier.
@@ -62,10 +63,10 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// The message unique identifier.
     /// </param>
     /// <param name="topicTitle">
-    /// The topic title.
+    /// The topic title (not used).
     /// </param>
     /// <param name="message">
-    /// The message.
+    /// The message (not used).
     /// </param>
     public void AddTopicToStream(User user, int topicId, int messageId, string topicTitle, string message)
     {
@@ -87,10 +88,10 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Adds the Reply to the PageUser's ActivityStream
+    /// Adds a reply to the activity stream of its author (no notification).
     /// </summary>
     /// <param name="user">
-    /// The user.
+    /// The author of the reply.
     /// </param>
     /// <param name="topicId">
     /// The topic unique identifier.
@@ -99,10 +100,10 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// The message unique identifier.
     /// </param>
     /// <param name="topicTitle">
-    /// The topic title.
+    /// The topic title (not used).
     /// </param>
     /// <param name="message">
-    /// The message.
+    /// The message (not used).
     /// </param>
     public void AddReplyToStream(User user, int topicId, int messageId, string topicTitle, string message)
     {
@@ -124,10 +125,10 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Adds the New Watch Topic to the PageUser's ActivityStream
+    /// Adds the notification of a new topic in a forum the user watches.
     /// </summary>
     /// <param name="user">
-    /// The user.
+    /// The user who watches the forum.
     /// </param>
     /// <param name="topicId">
     /// The topic unique identifier.
@@ -136,13 +137,13 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// The message unique identifier.
     /// </param>
     /// <param name="topicTitle">
-    /// The topic title.
+    /// The topic title (not used).
     /// </param>
     /// <param name="message">
-    /// The message.
+    /// The message (not used).
     /// </param>
     /// <param name="fromUserId">
-    /// The from PageUser Id.
+    /// The id of the author of the topic.
     /// </param>
     public void AddWatchTopicToStream(User user, int topicId, int messageId, string topicTitle, string message, int fromUserId)
     {
@@ -165,10 +166,10 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Adds the Watch Reply to the PageUser's ActivityStream
+    /// Adds the notification of a reply in a topic the user watches.
     /// </summary>
     /// <param name="user">
-    /// The user.
+    /// The user who watches the topic.
     /// </param>
     /// <param name="topicId">
     /// The topic unique identifier.
@@ -177,13 +178,13 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// The message unique identifier.
     /// </param>
     /// <param name="topicTitle">
-    /// The topic title.
+    /// The topic title (not used).
     /// </param>
     /// <param name="message">
-    /// The message.
+    /// The message (not used).
     /// </param>
     /// <param name="fromUserId">
-    /// The from PageUser Id.
+    /// The id of the author of the reply.
     /// </param>
     public void AddWatchReplyToStream(User user, int topicId, int messageId, string topicTitle, string message, int fromUserId)
     {
@@ -206,10 +207,10 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Add Mention to Users Stream
+    /// Adds the notification of a mention of a user in a message.
     /// </summary>
     /// <param name="userId">
-    /// The user id.
+    /// The id of the mentioned user.
     /// </param>
     /// <param name="topicId">
     /// The topic id.
@@ -218,7 +219,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// The message id.
     /// </param>
     /// <param name="fromUserId">
-    /// The from user id.
+    /// The id of the author of the message.
     /// </param>
     public void AddMentionToStream(int userId, int topicId, int messageId, int fromUserId)
     {
@@ -246,10 +247,10 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Add Quoting to Users Stream
+    /// Adds the notification of a quote of a message of the user.
     /// </summary>
     /// <param name="userId">
-    /// The user id.
+    /// The id of the user whose message was quoted.
     /// </param>
     /// <param name="topicId">
     /// The topic id.
@@ -258,7 +259,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// The message id.
     /// </param>
     /// <param name="fromUserId">
-    /// The from user id.
+    /// The id of the user who quoted the message.
     /// </param>
     public void AddQuotingToStream(int userId, int topicId, int messageId, int fromUserId)
     {
@@ -286,10 +287,10 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The add thanks received to stream.
+    /// Adds the notification of thanks the user received for a message.
     /// </summary>
     /// <param name="userId">
-    /// The user id.
+    /// The id of the user who received the thanks.
     /// </param>
     /// <param name="topicId">
     /// The topic id.
@@ -298,7 +299,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// The message id.
     /// </param>
     /// <param name="fromUserId">
-    /// The from user id.
+    /// The id of the user who gave the thanks.
     /// </param>
     public void AddThanksReceivedToStream(int userId, int topicId, int messageId, int fromUserId)
     {
@@ -326,10 +327,10 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The add thanks given to stream.
+    /// Adds the thanks a user gave for a message to the activity stream of the user (no notification).
     /// </summary>
     /// <param name="userId">
-    /// The user id.
+    /// The id of the user who gave the thanks.
     /// </param>
     /// <param name="topicId">
     /// The topic id.
@@ -338,7 +339,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// The message id.
     /// </param>
     /// <param name="fromUserId">
-    /// The from user id.
+    /// The id of the author of the thanked message.
     /// </param>
     public void AddThanksGivenToStream(int userId, int topicId, int messageId, int fromUserId)
     {
@@ -359,10 +360,10 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Adds the become friends to stream.
+    /// Adds a new friendship to the activity stream of a user (no notification).
     /// </summary>
-    /// <param name="userId">The user identifier.</param>
-    /// <param name="fromUserId">From user identifier.</param>
+    /// <param name="userId">The id of the user whose stream gets the entry.</param>
+    /// <param name="fromUserId">The id of the new friend.</param>
     public void AddBecomeFriendsToStream(int userId, int fromUserId)
     {
         var flags = new ActivityFlags { BecomeFriends = true };

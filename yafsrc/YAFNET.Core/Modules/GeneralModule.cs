@@ -34,15 +34,15 @@ using YAF.Core.Services.Cache;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The general module.
+/// Registers the general services: data access, events, cache, board context, forum modules, menu providers and pages.
 /// </summary>
 public class GeneralModule : BaseModule
 {
     /// <summary>
-    /// The load.
+    /// Registers the general services.
     /// </summary>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     protected override void Load(ContainerBuilder builder)
     {
@@ -54,10 +54,10 @@ public class GeneralModule : BaseModule
     }
 
     /// <summary>
-    ///     The register data bindings.
+    ///     Registers the data access provider, the database access and the generic repository.
     /// </summary>
     /// <param name="builder">
-    ///     The builder.
+    ///     The container builder.
     /// </param>
     private static void RegisterDataBindings(ContainerBuilder builder)
     {
@@ -77,10 +77,10 @@ public class GeneralModule : BaseModule
     }
 
     /// <summary>
-    /// Register event bindings
+    /// Registers the event raisers and the event handlers of the extension assemblies.
     /// </summary>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     private static void RegisterEventBindings(ContainerBuilder builder)
     {
@@ -100,10 +100,10 @@ public class GeneralModule : BaseModule
     }
 
     /// <summary>
-    /// The register basic bindings.
+    /// Registers the extension assemblies, the service locator, the board context and the cache.
     /// </summary>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     private static void RegisterGeneral(ContainerBuilder builder)
     {
@@ -126,10 +126,10 @@ public class GeneralModule : BaseModule
     }
 
     /// <summary>
-    /// The register modules.
+    /// Registers the forum modules and the menu item providers of the plugins.
     /// </summary>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     private static void RegisterModules(ContainerBuilder builder)
     {
@@ -145,10 +145,10 @@ public class GeneralModule : BaseModule
     }
 
     /// <summary>
-    /// The register pages
+    /// Registers the types that implement <see cref="ILocatablePage"/>.
     /// </summary>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     private static void RegisterPages(ContainerBuilder builder)
     {

@@ -31,17 +31,17 @@ using System.Reflection;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The dynamic services module.
+/// Registers the classes that have an <see cref="ExportServiceAttribute"/>.
 /// </summary>
 public class DynamicServicesModule : BaseModule
 {
     /// <summary>
-    /// The sort order.
+    /// Gets the sort order of the module.
     /// </summary>
     public override int SortOrder => 500;
 
     /// <summary>
-    /// The load.
+    /// Registers the exported services of the extension assemblies, then those of YAF.Core.
     /// </summary>
     /// <param name="builder">
     /// The container builder.
@@ -56,13 +56,15 @@ public class DynamicServicesModule : BaseModule
     }
 
     /// <summary>
-    /// The register dynamic services.
+    /// Registers the classes of the assemblies that have an <see cref="ExportServiceAttribute"/>: as themselves and
+    /// as the types of the attribute (or all their interfaces), named if the attribute has a name, with the
+    /// lifetime of the attribute.
     /// </summary>
     /// <param name="builder">
-    /// The builder.
+    /// The container builder.
     /// </param>
     /// <param name="assemblies">
-    /// The assemblies.
+    /// The assemblies to scan.
     /// </param>
     private static void RegisterDynamicServices(ContainerBuilder builder, Assembly[] assemblies)
     {

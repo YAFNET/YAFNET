@@ -29,16 +29,16 @@ namespace YAF.Core.BaseModules;
 using System.Collections.Generic;
 
 /// <summary>
-/// The standard module manager.
+/// Gives access to the registered modules of a type.
 /// </summary>
 /// <typeparam name="TModule">
-/// The module type based on IBaseModule.
+/// The type of the modules.
 /// </typeparam>
 public class StandardModuleManager<TModule> : IModuleManager<TModule>
     where TModule : IModuleDefinition
 {
     /// <summary>
-    /// The _modules.
+    /// The modules.
     /// </summary>
     private readonly IList<TModule> modules;
 
@@ -56,12 +56,13 @@ public class StandardModuleManager<TModule> : IModuleManager<TModule>
     }
 
     /// <summary>
-    /// Get all instances of modules available.
+    /// Gets all modules.
     /// </summary>
     /// <param name="getInactive">
-    /// The get Inactive.
+    /// Whether the inactive modules are returned too.
     /// </param>
     /// <returns>
+    /// The modules.
     /// </returns>
     public IEnumerable<TModule> GetAll(bool getInactive)
     {
@@ -75,10 +76,10 @@ public class StandardModuleManager<TModule> : IModuleManager<TModule>
     /// The id.
     /// </param>
     /// <param name="getInactive">
-    /// The get Inactive.
+    /// Whether an inactive module is returned too.
     /// </param>
     /// <returns>
-    /// Instance of TModule or null if not found.
+    /// The module, or the default of <typeparamref name="TModule"/> if not found.
     /// </returns>
     public TModule GetBy(string id, bool getInactive)
     {
@@ -90,13 +91,13 @@ public class StandardModuleManager<TModule> : IModuleManager<TModule>
     }
 
     /// <summary>
-    /// Get an instance of a module (based on its id).
+    /// Gets a module by its id, active or not.
     /// </summary>
     /// <param name="id">
     /// The id.
     /// </param>
     /// <returns>
-    /// Instance of TModule or null if not found.
+    /// The module, or the default of <typeparamref name="TModule"/> if not found.
     /// </returns>
     public TModule GetBy(string id)
     {

@@ -30,7 +30,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.Filters;
 
 /// <summary>
-/// The class that all YAF forum pages are derived from.
+/// The base class of the MVC controllers of the forum (the api of the scripts).
 /// </summary>
 public abstract class ForumBaseController : Controller, IHaveServiceLocator, IHaveLocalization
 {
@@ -53,17 +53,17 @@ public abstract class ForumBaseController : Controller, IHaveServiceLocator, IHa
     }
 
     /// <summary>
-    ///   Gets the Localization.
+    ///   Gets the localization (the texts of the current language).
     /// </summary>
     public ILocalization Localization => this.Get<ILocalization>();
 
     /// <summary>
-    ///   Gets the current forum Context (helper reference)
+    ///   Gets the board context of the current request (<see cref="BoardContext.Current"/>).
     /// </summary>
     public BoardContext PageBoardContext => BoardContext.Current;
 
     /// <summary>
-    ///   Gets ServiceLocator.
+    ///   Gets the service locator of the current request.
     /// </summary>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
@@ -73,7 +73,7 @@ public abstract class ForumBaseController : Controller, IHaveServiceLocator, IHa
     /// </summary>
     /// <param name="context">The action executing context.</param>
     /// <param name="next">The next filter or the action.</param>
-    /// <returns>The <see cref="Task"/>.</returns>
+    /// <returns>A task that completes when the action (or the denial) is done.</returns>
     public async override Task OnActionExecutionAsync(ActionExecutingContext context, ActionExecutionDelegate next)
     {
         var method = context.HttpContext.Request.Method;
@@ -88,10 +88,10 @@ public abstract class ForumBaseController : Controller, IHaveServiceLocator, IHa
     }
 
     /// <summary>
-    /// Encodes the HTML
+    /// Encodes a string against XSS (HTML encoding of the unsafe characters).
     /// </summary>
-    /// <param name="data">The data.</param>
-    /// <returns>Returns the Encoded String</returns>
+    /// <param name="data">The value to encode.</param>
+    /// <returns>The encoded string, or <see langword="null"/> if <paramref name="data"/> is not a string.</returns>
     public string HtmlEncode(object data)
     {
         return data is not string ? null : this.unicodeEncoder.XSSEncode(data.ToString());

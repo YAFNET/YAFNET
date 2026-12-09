@@ -35,12 +35,12 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF bad word replace.
+/// Replaces the bad words (regular expressions defined by the admin) with their good words.
 /// </summary>
 public class BadWordReplace : IBadWordReplace, IHaveServiceLocator
 {
     /// <summary>
-    ///   The _options.
+    ///   The options of the regular expressions of the bad words.
     /// </summary>
     private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.Compiled;
 
@@ -66,17 +66,17 @@ public class BadWordReplace : IBadWordReplace, IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets or sets Logger.
+    /// Gets or sets the logger.
     /// </summary>
     public ILogger Logger { get; set; }
 
     /// <summary>
-    /// Gets or sets ObjectStore.
+    /// Gets or sets the object store the replace items are cached in.
     /// </summary>
     public IObjectStore ObjectStore { get; set; }
 
     /// <summary>
-    ///   Gets ReplaceItems.
+    ///   Gets the replace items of the board (cached).
     /// </summary>
     public IEnumerable<BadWordReplaceItem> ReplaceItems
     {
@@ -104,10 +104,10 @@ public class BadWordReplace : IBadWordReplace, IHaveServiceLocator
     /// The string to search through.
     /// </param>
     /// <returns>
-    /// The replace.
+    /// The text with the replaced words.
     /// </returns>
-    /// <exception cref="Exception">
-    /// <c>Exception</c>.
+    /// <exception cref="FormatException">
+    /// A regular expression failed (only in debug builds, otherwise the item is deactivated and the failure logged).
     /// </exception>
     public string Replace(string searchText)
     {

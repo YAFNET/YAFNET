@@ -33,7 +33,7 @@ using Model;
 using Types.Models;
 
 /// <summary>
-/// Album Service for the current user.
+/// Changes and deletes the albums and album images of the users.
 /// </summary>
 public class Album : IAlbum, IHaveServiceLocator
 {
@@ -49,7 +49,7 @@ public class Album : IAlbum, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
@@ -107,10 +107,10 @@ public class Album : IAlbum, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Changes the album title.
+    /// Changes the title of an album of the current user (an album of another user is not changed).
     /// </summary>
     /// <param name="imageId">
-    /// The Image id.
+    /// The id of the album.
     /// </param>
     /// <param name="newTitle">
     /// The New title.
@@ -131,7 +131,7 @@ public class Album : IAlbum, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Change the album image caption.
+    /// Changes the caption of an image in an album of the current user (an image of another user is not changed).
     /// </summary>
     /// <param name="imageId">
     /// The Image id.

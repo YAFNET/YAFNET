@@ -45,7 +45,7 @@ using YAF.Core.Helpers;
 using YAF.Types.Models;
 
 /// <summary>
-/// The Send Push Notification Service.
+/// Sends the browser push notifications (Web Push) of new topics and replies to the devices of the users.
 /// </summary>
 public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
 {
@@ -71,18 +71,19 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Sends the new topic or reply browser push notification.
+    /// Sends the push notification of a new topic or reply to all devices of a user (with the number of unread
+    /// watch notifications).
     /// </summary>
-    /// <param name="user">The user.</param>
-    /// <param name="message">The message.</param>
-    /// <param name="newTopic">if set to <c>true</c> [new topic].</param>
-    /// <param name="subject">The subject.</param>
-    /// <param name="topicLink">The topic link.</param>
+    /// <param name="user">The user who gets the notification.</param>
+    /// <param name="message">The new message.</param>
+    /// <param name="newTopic">Whether the message starts a new topic.</param>
+    /// <param name="subject">The subject of the notification.</param>
+    /// <param name="topicLink">The link of the topic.</param>
     /// <param name="languageFile">The language file of the user.</param>
     public async Task SendTopicPushNotificationAsync(User user, Message message, bool newTopic, string subject, string topicLink, string languageFile)
     {

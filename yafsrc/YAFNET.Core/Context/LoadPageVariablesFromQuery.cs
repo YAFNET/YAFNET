@@ -29,7 +29,8 @@ namespace YAF.Core.Context;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The load page variables from query.
+/// Reads the ids of the category, forum, topic, message and the page number from the query or route values
+/// (<c>c</c>, <c>f</c>, <c>t</c>, <c>m</c>, <c>p</c>) into the page data (<see cref="InitPageLoadEvent"/>).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerContext, null, typeof(IHandleEvent<InitPageLoadEvent>))]
 public class LoadPageVariablesFromQuery : IHandleEvent<InitPageLoadEvent>, IHaveServiceLocator
@@ -48,19 +49,20 @@ public class LoadPageVariablesFromQuery : IHandleEvent<InitPageLoadEvent>, IHave
     }
 
     /// <summary>
-    ///   Gets Order.
+    ///   Gets the order of the handler: before the page data is loaded from the database (1000).
     /// </summary>
     public int Order => 10;
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Handles the specified @event.
+    /// Sets the query data of <paramref name="event"/>. The category of the control settings replaces the category
+    /// of the query.
     /// </summary>
-    /// <param name="event">The @event.</param>
+    /// <param name="event">The event that collects the page data.</param>
     public void Handle(InitPageLoadEvent @event)
     {
         var context = this.Get<IHttpContextAccessor>().HttpContext;

@@ -33,14 +33,15 @@ using MimeKit;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-///     The digest template email.
+///     The digest email: the topics with new posts, each in the HTML digest topic template, inside the HTML email
+///     template of the theme.
 /// </summary>
 public class TemplateDigestEmail : IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="TemplateDigestEmail"/> class.
     /// </summary>
-    /// <param name="topics">The topics.</param>
+    /// <param name="topics">The topics of the digest.</param>
     public TemplateDigestEmail(List<PagedTopic> topics)
     {
         this.HtmlTemplateFileName = "EmailTemplate.html";
@@ -64,42 +65,42 @@ public class TemplateDigestEmail : IHaveServiceLocator
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    ///     Gets or sets TemplateLanguageFile.
+    ///     Gets or sets the language file of the email (of the recipient); empty for the current language.
     /// </summary>
     public string TemplateLanguageFile { get; set; }
 
     /// <summary>
-    /// Gets or sets the topics.
+    /// Gets or sets the topics of the digest.
     /// </summary>
     /// <value>The topics.</value>
     public List<PagedTopic> Topics { get; set; }
 
     /// <summary>
-    /// Gets or sets the html template file name.
+    /// Gets or sets the file name of the HTML template of a topic in the theme folder (default <c>DigestTopicTemplate.html</c>).
     /// </summary>
     public string HtmlDigestTopicTemplateFileName { get; set; }
 
     /// <summary>
-    /// Gets or sets the html template file name.
+    /// Gets or sets the file name of the HTML email template in the theme folder (default <c>EmailTemplate.html</c>).
     /// </summary>
     public string HtmlTemplateFileName { get; set; }
 
     /// <summary>
-    ///     Gets or sets Template Parameter
+    ///     Gets or sets the parameters of the email template: the placeholder (e.g. <c>{forumname}</c>) and its value.
     /// </summary>
     public IDictionary<string, string> TemplateParams { get; set; } = new Dictionary<string, string>();
 
     /// <summary>
-    /// Gets or sets the template topic parameters.
+    /// Gets or sets the parameters of the topic template, set for each topic.
     /// </summary>
     /// <value>The template topic parameters.</value>
     public IDictionary<string, string> TemplateTopicParams { get; set; } = new Dictionary<string, string>();
 
     /// <summary>
-    /// Create Email.
+    /// Creates the digest email (HTML only, the text body says that an HTML viewer is needed).
     /// </summary>
     /// <param name="fromAddress">
-    /// The from address.
+    /// The from address (also the reply-to address).
     /// </param>
     /// <param name="toAddress">
     /// The to address.
@@ -108,7 +109,7 @@ public class TemplateDigestEmail : IHaveServiceLocator
     /// The subject.
     /// </param>
     /// <returns>
-    /// The <see cref="MimeMessage"/>.
+    /// The email.
     /// </returns>
     public MimeMessage CreateEmail(MailboxAddress fromAddress, MailboxAddress toAddress, string subject)
     {
@@ -123,10 +124,10 @@ public class TemplateDigestEmail : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Processes the HTML.
+    /// Creates the HTML body: the subject and the topics inside the HTML email template.
     /// </summary>
-    /// <param name="subject">The subject.</param>
-    /// <returns>System.String.</returns>
+    /// <param name="subject">The subject (the first line of the content).</param>
+    /// <returns>The HTML body.</returns>
     public string ProcessHtml(string subject)
     {
         var path =
@@ -153,10 +154,11 @@ public class TemplateDigestEmail : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Processes the topic html.
+    /// Creates the HTML of a topic with the topic template: name, forum, replies, starter, link and the
+    /// beginning of the last message as plain text (without the hidden content).
     /// </summary>
     /// <param name="topic">The topic.</param>
-    /// <returns>System.String.</returns>
+    /// <returns>The HTML of the topic.</returns>
     private string ProcessTopic(PagedTopic topic)
     {
         var path =

@@ -34,12 +34,12 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF bad word replace.
+/// Checks texts for the spam words of the board (regular expressions defined by the admin).
 /// </summary>
 public class SpamWordCheck : ISpamWordCheck, IHaveServiceLocator
 {
     /// <summary>
-    ///   The _options.
+    ///   The options of the regular expressions of the spam words.
     /// </summary>
     private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.Compiled;
 
@@ -62,17 +62,17 @@ public class SpamWordCheck : ISpamWordCheck, IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets or sets Logger.
+    /// Gets or sets the logger.
     /// </summary>
     public ILogger Logger { get; set; }
 
     /// <summary>
-    /// Gets or sets ObjectStore.
+    /// Gets or sets the object store the spam word items are cached in.
     /// </summary>
     public IObjectStore ObjectStore { get; set; }
 
     /// <summary>
-    /// Gets the spam word items.
+    /// Gets the spam word items of the board (cached).
     /// </summary>
     /// <value>
     /// The spam word items.
@@ -99,12 +99,12 @@ public class SpamWordCheck : ISpamWordCheck, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Checks for spam word.
+    /// Checks if a text contains a spam word.
     /// </summary>
     /// <param name="searchText">The search text.</param>
-    /// <param name="spamWord">The spam word.</param>
+    /// <param name="spamWord">The spam word found, empty if there is none.</param>
     /// <returns>
-    /// Returns if the search Text contains a spam word
+    /// <see langword="true"/> if the text contains a spam word.
     /// </returns>
     public bool CheckForSpamWord(string searchText, out string spamWord)
     {

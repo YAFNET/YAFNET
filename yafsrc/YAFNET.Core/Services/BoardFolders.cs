@@ -27,12 +27,13 @@ namespace YAF.Core.Services;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF board folders.
+/// The folders of the static files of the board.
 /// </summary>
 public class BoardFolders
 {
     /// <summary>
-    /// Gets BoardFolder.
+    /// Gets the root folder of the static files of the current board: with multi board folders the static files
+    /// root plus the board id, otherwise the static files root.
     /// </summary>
     public string BoardFolder =>
         BoardContext.Current.Get<BoardConfiguration>().MultiBoardFolders
@@ -56,37 +57,37 @@ public class BoardFolders
     public string Languages => "languages";
 
     /// <summary>
-    /// Gets Uploads.
+    /// Gets the uploads folder.
     /// </summary>
     public string Uploads => $"{this.BoardFolder}uploads";
 
     /// <summary>
-    /// Gets Images.
+    /// Gets the images folder.
     /// </summary>
     public string Images => $"{this.BoardFolder}images";
 
     /// <summary>
-    /// Gets Avatars.
+    /// Gets the folder of the avatar images.
     /// </summary>
     public string Avatars => $"{this.BoardFolder}images/Avatars";
 
     /// <summary>
-    /// Gets Categories.
+    /// Gets the folder of the category images.
     /// </summary>
     public string Categories => $"{this.BoardFolder}images/Categories";
 
     /// <summary>
-    /// Gets Categories.
+    /// Gets the folder of the forum images.
     /// </summary>
     public string Forums => $"{this.BoardFolder}images/Forums";
 
     /// <summary>
-    /// Gets Medals.
+    /// Gets the folder of the medal images.
     /// </summary>
     public string Medals => $"{this.BoardFolder}images/Medals";
 
     /// <summary>
-    /// Gets Logos.
+    /// Gets the folder of the board logos.
     /// </summary>
     public string Logos => $"{this.BoardFolder}images/Logos";
 }

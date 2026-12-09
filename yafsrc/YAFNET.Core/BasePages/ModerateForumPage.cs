@@ -25,7 +25,8 @@
 namespace YAF.Core.BasePages;
 
 /// <summary>
-/// The moderate forum page.
+/// The base class of the moderator pages: only the moderators of the forum (on the pages without a forum the
+/// moderators of any forum) and admins can open them.
 /// </summary>
 public class ModerateForumPage : ForumPage
 {
@@ -33,10 +34,10 @@ public class ModerateForumPage : ForumPage
     /// Initializes a new instance of the <see cref="ModerateForumPage"/> class.
     /// </summary>
     /// <param name="transPage">
-    /// The trans page.
+    /// The language page of the texts of the page (its text TITLE is the page title).
     /// </param>
     /// <param name="page">
-    /// The page.
+    /// The forum page this page is.
     /// </param>
     public ModerateForumPage(string transPage, ForumPages page)
         : base(transPage, page)
@@ -44,10 +45,11 @@ public class ModerateForumPage : ForumPage
     }
 
     /// <summary>
-    /// The on page handler executing.
+    /// Denies the access if the current user is neither a moderator (of the current forum, or of any forum if the
+    /// page has no forum) nor an admin.
     /// </summary>
     /// <param name="context">
-    /// The context.
+    /// The context of the handler, its result is set to the access denied page.
     /// </param>
     public override void OnPageHandlerExecuting(PageHandlerExecutingContext context)
     {

@@ -33,19 +33,20 @@ using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// PageUser Page Class.
+/// The base class of <see cref="BoardContext"/>: the data of the current user and the current page (forum, topic,
+/// permissions), loaded on the first access to <see cref="PageData"/>.
 /// </summary>
 public abstract class UserPageBase
 {
     /// <summary>
-    /// Gets or sets a value indicating whether the page data is loaded.
+    /// Gets or sets a value indicating whether the user and page data (<see cref="PageData"/>) is loaded.
     /// </summary>
     public bool UserPageDataLoaded { get; set; }
 
     /// <summary>
     /// Gets a value indicating whether the uploads of the user are blocked (a new member).
     /// </summary>
-    /// <returns>Whether the user can not upload.</returns>
+    /// <returns><see langword="true"/> if the user can't upload; always <see langword="false"/> here.</returns>
     protected virtual bool IsUploadBlocked()
     {
         return false;
@@ -108,12 +109,12 @@ public abstract class UserPageBase
     public bool ForumVoteAccess => this.PageData.Item2.Item1.VoteAccess;
 
     /// <summary>
-    ///   Gets a value indicating whether the  current user is an administrator (True).
+    ///   Gets a value indicating whether the current user is in an admin group of the board (True).
     /// </summary>
     public bool IsForumAdmin => this.PageData.Item2.Item1.IsAdmin;
 
     /// <summary>
-    ///   Gets a value indicating whether the current user IsCrawler (True).
+    ///   Gets a value indicating whether the current request comes from a search engine crawler (True).
     /// </summary>
     public bool IsCrawler => this.PageData.Item2.Item1.IsCrawler;
 
@@ -145,7 +146,7 @@ public abstract class UserPageBase
     public bool IsSuspendedNow => this.IsSuspended && this.SuspendedUntil > DateTime.UtcNow;
 
     /// <summary>
-    ///   Gets the number of pending buddy requests.
+    ///   Gets the date of the newest pending friend request to the current user.
     /// </summary>
     public DateTime LastPendingBuddies => this.PageData.Item3.LastPendingBuddies;
 
@@ -165,7 +166,9 @@ public abstract class UserPageBase
     public DateTime? LastPosted => this.PageData.Item2.Item1.LastPosted;
 
     /// <summary>
-    ///   Gets or sets Page.
+    ///   Gets or sets the user and page data of the request: the request data, the page load data (permissions,
+    ///   user, category, forum, topic and message of the page), the lazy loaded user data and the query data.
+    ///   The first get loads the data (<see cref="InitUserAndPage"/>).
     /// </summary>
     public virtual Tuple<UserRequestData, Tuple<PageLoad, User, Category, Forum, Topic, Message>, UserLazyData, PageQueryData> PageData
     {
@@ -199,7 +202,7 @@ public abstract class UserPageBase
     }
 
     /// <summary>
-    ///   Gets PageBoardID.
+    ///   Gets the id of the current board.
     /// </summary>
     public int PageBoardID => BoardContext.Current.Get<ControlSettings>().BoardID;
 
@@ -211,7 +214,7 @@ public abstract class UserPageBase
                                      : this.PageData.Item4.CategoryID;
 
     /// <summary>
-    /// The page category.
+    /// Gets the category of the current page, or <see langword="null"/> if not in any category.
     /// </summary>
     public Category PageCategory => this.PageData.Item2.Item3;
 
@@ -221,7 +224,7 @@ public abstract class UserPageBase
     public int PageForumID => this.PageData.Item4.ForumID;
 
     /// <summary>
-    ///   Gets the Name of forum for the current page, or an empty string if not in any forum
+    ///   Gets the forum of the current page, or <see langword="null"/> if not in any forum.
     /// </summary>
     public Forum PageForum => this.PageData.Item2.Item4;
 
@@ -231,12 +234,12 @@ public abstract class UserPageBase
     public int PageTopicID => this.PageData.Item4.TopicID;
 
     /// <summary>
-    ///   Gets the Name of topic for the current page, or an empty string if not in any topic
+    ///   Gets the topic of the current page, or <see langword="null"/> if not in any topic.
     /// </summary>
     public Topic PageTopic => this.PageData.Item2.Item5;
 
     /// <summary>
-    /// The page message if exist and in the page query
+    /// Gets the message of the current page (the message id of the query), or <see langword="null"/> if there is none.
     /// </summary>
     public Message PageMessage => this.PageData.Item2.Item6;
 
@@ -246,68 +249,68 @@ public abstract class UserPageBase
     public int PageUserID => this.PageData.Item2.Item2.ID;
 
     /// <summary>
-    /// The guest user id.
+    /// Gets the id of the guest user of the board.
     /// </summary>
     public int GuestUserID => this.PageData.Item2.Item1.GuestUserID;
 
     /// <summary>
-    ///   Gets the number of pending buddy requests
+    ///   Gets the number of pending friend requests to the current user.
     /// </summary>
     public int PendingBuddies => this.PageData.Item3.PendingBuddies;
 
     /// <summary>
-    ///   Gets the DateTime the user is suspended until
+    ///   Gets the date (UTC) the current user is suspended until, the current time if the user is not suspended.
     /// </summary>
     public DateTime SuspendedUntil => this.IsSuspended ? this.PageData.Item3.Suspended ?? DateTime.UtcNow : DateTime.UtcNow;
 
     /// <summary>
-    ///   Gets the DateTime the user is suspended until
+    ///   Gets the reason of the suspension of the current user, an empty string if the user is not suspended.
     /// </summary>
     public string SuspendedReason => this.IsSuspended ? this.PageData.Item3.SuspendedReason : string.Empty;
 
     /// <summary>
-    ///   Gets the time zone offset for the user
+    ///   Gets the id of the time zone of the current user.
     /// </summary>
     public string TimeZoneUser => this.PageData.Item3.TimeZoneUser;
 
     /// <summary>
-    /// Gets the time zone information user.
+    /// Gets the time zone of the current user.
     /// </summary>
     /// <value>
-    /// The time zone information user.
+    /// The time zone of the current user.
     /// </value>
     public TimeZoneInfo TimeZoneInfoUser => DateTimeHelper.GetTimeZoneInfo(this.TimeZoneUser);
 
     /// <summary>
-    /// Gets the time zone user off set.
+    /// Gets the offset of the time zone of the current user to UTC.
     /// </summary>
     /// <value>
-    /// The time zone user off set.
+    /// The offset of the time zone of the current user.
     /// </value>
     public int TimeZoneUserOffSet => DateTimeHelper.GetTimeZoneOffset(this.PageData.Item3.TimeZoneUser);
 
     /// <summary>
-    /// Number of Unread New Topics in a Watch Forum and/or Replies in a Watch Topic
+    /// Gets the number of unread notifications of new topics in a watched forum and replies in a watched topic.
     /// </summary>
     public int WatchTopic => this.PageData.Item3.WatchTopic;
 
     /// <summary>
-    /// The received thanks.
+    /// Gets the number of unread notifications of thanks the current user received.
     /// </summary>
     public int ReceivedThanks => this.PageData.Item3.ReceivedThanks;
 
     /// <summary>
-    /// The mention.
+    /// Gets the number of unread notifications of mentions of the current user.
     /// </summary>
     public int Mention => this.PageData.Item3.Mention;
 
     /// <summary>
-    /// The quoted.
+    /// Gets the number of unread notifications of quotes of posts of the current user.
     /// </summary>
     public int Quoted => this.PageData.Item3.Quoted;
 
     /// <summary>
-    /// The unread notifications of unlocked achievements.
+    /// Gets the number of unread notifications of unlocked achievements.
     /// </summary>
     public int UnlockedAchievements => this.PageData.Item3.UnlockedAchievements;
 
@@ -322,18 +325,18 @@ public abstract class UserPageBase
     public int ModeratePosts => this.PageData.Item3.ModeratePosts;
 
     /// <summary>
-    ///   Gets a value indicating whether a user has buddies
+    ///   Gets a value indicating whether the current user has friends or friend requests.
     /// </summary>
     public bool UserHasBuddies => this.PageData.Item3.UserHasBuddies;
 
     /// <summary>
-    /// Gets a value indicating whether [user has private conversations].
+    /// Gets a value indicating whether the current user has private messages (sent or received).
     /// </summary>
-    /// <value><c>true</c> if [user has private conversations]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the user has private messages; otherwise, <c>false</c>.</value>
     public bool UserHasPrivateConversations => this.PageData.Item3.UserHasPrivateConversations;
 
     /// <summary>
-    /// Gets the index of the page from the Pager.
+    /// Gets the zero based index of the page of the pager (the page number of the query minus one).
     /// </summary>
     /// <value>The index of the page.</value>
     public int PageIndex => this.PageData.Item4.PageIndex > 0 ? this.PageData.Item4.PageIndex - 1 : 0;
@@ -345,10 +348,10 @@ public abstract class UserPageBase
     public List<PageLink> PageLinks { get; set; }
 
     /// <summary>
-    /// Helper function to see if the Page variable is populated
+    /// Checks if the user and page data (<see cref="PageData"/>) is missing.
     /// </summary>
     /// <returns>
-    /// The page is null.
+    /// <see langword="true"/> if <see cref="PageData"/> is <see langword="null"/>.
     /// </returns>
     public bool PageIsNull()
     {
@@ -356,7 +359,7 @@ public abstract class UserPageBase
     }
 
     /// <summary>
-    /// Initialize the user data and page data...
+    /// Loads the user and page data (<see cref="PageData"/>), does nothing here.
     /// </summary>
     protected virtual void InitUserAndPage()
     {

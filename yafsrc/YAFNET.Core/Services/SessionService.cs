@@ -33,7 +33,8 @@ using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// All references to session should go into this class
+/// The values the forum keeps in the session of the current user (read times, multi quotes, the messages of the
+/// current page, the last notifications shown...).
 /// </summary>
 public class SessionService : ISessionService
 {
@@ -41,7 +42,7 @@ public class SessionService : ISessionService
     /// Initializes a new instance of the <see cref="SessionService"/> class.
     /// </summary>
     /// <param name="contextAccessor">
-    /// The context Accessor.
+    /// The HTTP context accessor (the session of the current request is used).
     /// </param>
     public SessionService(IHttpContextAccessor contextAccessor)
     {
@@ -49,7 +50,7 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    /// Gets or sets the index of the board forums.
+    /// Gets or sets the stored index of the board forums (session value <c>BoardForumsIndex</c>).
     /// </summary>
     /// <value>The index of the board forums.</value>
     public int BoardForumsIndex
@@ -60,7 +61,7 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    /// Gets or sets the forums.
+    /// Gets or sets the stored forums (session value <c>Forums</c>).
     /// </summary>
     /// <value>The forums.</value>
     public List<ForumRead> Forums
@@ -71,7 +72,7 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    /// Gets or sets the multi quote ids.
+    /// Gets or sets the messages the user selected for a multi quote.
     /// </summary>
     /// <value>
     /// The multi quote ids.
@@ -84,7 +85,7 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    ///   Gets or sets ForumRead.
+    ///   Gets or sets the times the user read the forums, by forum id (empty if none are stored).
     /// </summary>
     public Hashtable ForumRead
     {
@@ -94,7 +95,7 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    ///   Gets or sets LastPm.
+    ///   Gets or sets the date of the newest pending friend request the user was told about.
     /// </summary>
     public DateTime LastPendingBuddies
     {
@@ -114,7 +115,7 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    ///   Gets or sets LastVisit.
+    ///   Gets or sets the date of the last visit of the user (setting the minimum date removes it).
     /// </summary>
     public DateTime? LastVisit
     {
@@ -134,7 +135,7 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    /// Gets or sets the info message.
+    /// Gets or sets the message the info page shows.
     /// </summary>
     public string InfoMessage
     {
@@ -144,29 +145,29 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    ///   Gets PanelState.
+    ///   Gets the collapsed or expanded state of the panels (stored in the session and in cookies).
     /// </summary>
     public IPanelSessionState PanelState => new PanelSessionState();
 
     /// <summary>
-    /// Gets or sets SessionState.
+    /// Gets or sets the session of the current request.
     /// </summary>
     public ISession SessionState { get; set; }
 
     /// <summary>
-    /// Gets the page data.
+    /// Gets the data the current page stored for the current user (e.g. the messages of the page).
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <returns>T.</returns>
+    /// <typeparam name="T">The type of the data.</typeparam>
+    /// <returns>The data, or the default of <typeparamref name="T"/> if none is stored.</returns>
     public T GetPageData<T>()
     {
         return this.SessionState.GetData<T>($"PageData_{BoardContext.Current.PageUserID}");
     }
 
     /// <summary>
-    /// Sets the page data.
+    /// Stores data of the current page for the current user.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
+    /// <typeparam name="T">The type of the data.</typeparam>
     /// <param name="newData">The new data.</param>
     public void SetPageData<T>(T newData)
     {
@@ -174,7 +175,7 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    /// Clears the page data.
+    /// Removes the stored page data of the current user.
     /// </summary>
     public void ClearPageData()
     {
@@ -182,7 +183,7 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    ///   Gets or sets TopicRead.
+    ///   Gets or sets the times the user read the topics, by topic id (empty if none are stored).
     /// </summary>
     public Hashtable TopicRead
     {
@@ -198,7 +199,7 @@ public class SessionService : ISessionService
     /// This is the ID of the forum you wish to get the last read date from.
     /// </param>
     /// <returns>
-    /// A DateTime object of when the forum was last read.
+    /// The time the forum was last read; the last visit (or the minimum date) if it was not read in this session.
     /// </returns>
     public DateTime GetForumRead(int forumId)
     {
@@ -218,7 +219,7 @@ public class SessionService : ISessionService
     /// The topicID you wish to find the DateTime object for.
     /// </param>
     /// <returns>
-    /// The DateTime object from the topicID.
+    /// The time the topic was last read; the last visit (or the minimum date) if it was not read in this session.
     /// </returns>
     public DateTime GetTopicRead(int topicId)
     {

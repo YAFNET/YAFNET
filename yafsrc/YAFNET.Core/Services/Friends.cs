@@ -31,7 +31,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// YAF Friends service
+/// The friends (buddies) of the current user and the friend requests.
 /// </summary>
 public class Friends : IFriends, IHaveServiceLocator
 {
@@ -47,7 +47,7 @@ public class Friends : IFriends, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
@@ -82,13 +82,13 @@ public class Friends : IFriends, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Approves a buddy request.
+    /// Approves the friend request of a user to the current user.
     /// </summary>
     /// <param name="toUser">
-    /// the to user.
+    /// The user who sent the request.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the request was approved; <see langword="false"/> if there is no such request.
     /// </returns>
     public bool ApproveRequest(BuddyUser toUser)
     {

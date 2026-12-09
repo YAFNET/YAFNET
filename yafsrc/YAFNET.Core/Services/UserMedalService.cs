@@ -48,15 +48,16 @@ public class UserMedalService : IUserMedalService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets all the user medals.
+    /// Gets the HTML of the medals of a user (a list of the medal images, without the hidden medals). The medals are
+    /// cached for 10 minutes.
     /// </summary>
     /// <param name="userId">The user identifier.</param>
-    /// <returns>System.String.</returns>
+    /// <returns>The HTML of the medals, an empty string if the user has none.</returns>
     public string GetUserMedals(int userId)
     {
         var key = string.Format(Constants.Cache.UserMedals, userId);

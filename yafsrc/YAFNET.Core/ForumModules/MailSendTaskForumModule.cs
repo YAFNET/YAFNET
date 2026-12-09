@@ -38,7 +38,7 @@ using YAF.Types.Attributes;
 public class MailSendTaskForumModule : BaseForumModule
 {
     /// <summary>
-    /// The init.
+    /// Starts the task after the page data of a request was loaded (<see cref="BoardContext.AfterInit"/>).
     /// </summary>
     public override void Init()
     {

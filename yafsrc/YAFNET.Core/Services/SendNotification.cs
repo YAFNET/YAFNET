@@ -38,7 +38,8 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF Send Notification.
+/// Sends the notifications of the forum: the emails (and push notifications) to moderators, watching users,
+/// new users, admins and users whose roles, medals or suspension changed.
 /// </summary>
 public class SendNotification : ISendNotification, IHaveServiceLocator
 {
@@ -54,7 +55,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
@@ -67,11 +68,11 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     public BoardSettings BoardSettings => this.Get<BoardSettings>();
 
     /// <summary>
-    /// Sends Notifications to Moderators that Message Needs Approval
+    /// Sends an email to every moderator of a forum that a new message needs approval.
     /// </summary>
     /// <param name="forumId">The forum id.</param>
     /// <param name="newMessageId">The new message id.</param>
-    /// <param name="isSpamMessage">if set to <c>true</c> [is spam message].</param>
+    /// <param name="isSpamMessage">Whether the message was held back as spam (another email template and subject).</param>
     public async Task ToModeratorsThatMessageNeedsApprovalAsync(int forumId, int newMessageId, bool isSpamMessage)
     {
         // the moderators by id (the names are only unique per board)
@@ -202,7 +203,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The to watching users.
+    /// Notifies the users who watch the topic or forum of a new message (see <see cref="ToWatchingUsersAsync(Message, bool)"/>).
     /// </summary>
     /// <param name="messageId">
     ///     The message Id.
@@ -215,7 +216,8 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The to watching users.
+    /// Notifies the users who watch the topic or forum of a new message and can read the forum: an entry in their
+    /// activity stream, a push notification and an email (without the hidden content of the message).
     /// </summary>
     /// <param name="message">
     ///     The new message.
@@ -223,7 +225,6 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     /// <param name="newTopic">
     ///     Indicates if Post is New Topic or reply
     /// </param>
-    /// The to watching users.
     public async Task ToWatchingUsersAsync(Message message, bool newTopic = false)
     {
         var mailMessages = new List<MimeMessage>();
@@ -337,14 +338,13 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Send email to the Newly Created PageUser with
-    /// his Account Info (Pass)
+    /// Sends the account information (user name, email and password) to a newly created user (e.g. an imported user).
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <param name="pass">
-    ///     The pass.
+    ///     The password of the user.
     /// </param>
     /// <param name="templateName">
     ///     The template Name.
@@ -676,7 +676,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Sends the user a suspension notification.
+    /// Sends the user the notification that the suspension has ended.
     /// </summary>
     /// <param name="user">The user (the mail is in the language of the user).</param>
     public Task SendUserSuspensionEndedNotificationAsync(User user)
@@ -700,13 +700,13 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The send password reset.
+    /// Sends the email with the link to reset the password.
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <param name="token">
-    ///     The token.
+    ///     The password reset token (part of the link).
     /// </param>
     public Task SendPasswordResetAsync(AspNetUsers user, string token)
     {

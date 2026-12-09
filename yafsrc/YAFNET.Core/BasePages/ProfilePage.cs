@@ -25,7 +25,7 @@
 namespace YAF.Core.BasePages;
 
 /// <summary>
-/// Profile Page Registered Class
+/// The base class of the pages of the profile of the current user (only registered users can open them).
 /// </summary>
 public class ProfilePage : ForumPageRegistered
 {
@@ -33,10 +33,10 @@ public class ProfilePage : ForumPageRegistered
     /// Initializes a new instance of the <see cref="ProfilePage"/> class.
     /// </summary>
     /// <param name="transPage">
-    /// The trans page.
+    /// The language page of the texts of the page (its text TITLE is the page title).
     /// </param>
     /// <param name="page">
-    /// The page.
+    /// The forum page this page is.
     /// </param>
     public ProfilePage(string transPage, ForumPages page)
         : base(transPage, page)

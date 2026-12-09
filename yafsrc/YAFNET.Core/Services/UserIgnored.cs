@@ -32,12 +32,12 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-/// PageUser Ignored Service for the current user.
+/// The users the current user ignores (the list is kept in the session).
 /// </summary>
 public class UserIgnored : IUserIgnored, IHaveServiceLocator
 {
     /// <summary>
-    ///   The user ignore list.
+    ///   The ids of the users the current user ignores, loaded on first use.
     /// </summary>
     private List<int> _userIgnoreList;
 
@@ -53,21 +53,22 @@ public class UserIgnored : IUserIgnored, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets SessionState.
+    /// Gets or sets the session of the current request.
     /// </summary>
     public ISession SessionState { get; set; }
 
     /// <summary>
-    ///     Gets or sets ServiceLocator.
+    ///     Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The add ignored.
+    /// Adds a user to the users the current user ignores (not the current user itself).
     /// </summary>
     /// <param name="ignoredUserId">
     ///     The ignored user id.
     /// </param>
+    /// <returns>A task that completes when the user was added.</returns>
     public async Task AddIgnoredAsync(int ignoredUserId)
     {
         // nobody can ignore themselves
@@ -81,7 +82,7 @@ public class UserIgnored : IUserIgnored, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The clear ignore cache.
+    /// Removes the list of ignored users of the current user from the session.
     /// </summary>
     public void ClearIgnoreCache()
     {
@@ -90,13 +91,13 @@ public class UserIgnored : IUserIgnored, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The is ignored.
+    /// Checks if the current user ignores a user.
     /// </summary>
     /// <param name="ignoredUserId">
-    ///     The ignored user id.
+    ///     The id of the user to check.
     /// </param>
     /// <returns>
-    /// The is ignored.
+    /// <see langword="true"/> if the current user ignores the user.
     /// </returns>
     public async Task<bool> IsIgnoredAsync(int ignoredUserId)
     {
@@ -106,11 +107,12 @@ public class UserIgnored : IUserIgnored, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The remove ignored.
+    /// Removes a user from the users the current user ignores.
     /// </summary>
     /// <param name="ignoredUserId">
     ///     The ignored user id.
     /// </param>
+    /// <returns>A task that completes when the user was removed.</returns>
     public async Task RemoveIgnoredAsync(int ignoredUserId)
     {
         await this.GetRepository<IgnoreUser>().DeleteAsync(BoardContext.Current.PageUserID, ignoredUserId);
@@ -121,7 +123,7 @@ public class UserIgnored : IUserIgnored, IHaveServiceLocator
     ///  Gets the list of ignored user for the specified user.
     /// </summary>
     /// <param name="userId"> The user id. </param>
-    /// <returns> Returns the user ignored list. </returns>
+    /// <returns> The ids of the ignored users (from the session if stored there). </returns>
     public async Task<List<int>> UserIgnoredListAsync(int userId)
     {
         var key = string.Format(Constants.Cache.UserIgnoreList, userId);

@@ -32,12 +32,12 @@ using YAF.Core.Utilities.StringUtils;
 using YAF.Types.Constants;
 
 /// <summary>
-/// Class that generates all feeds
+/// A syndication feed of the board, with the title, description, links, logo and id of the board.
 /// </summary>
 public class FeedItem : SyndicationFeed
 {
     /// <summary>
-    /// The feed categories.
+    /// The category of the feeds.
     /// </summary>
     private const string FeedCategories = "YAF";
 
@@ -45,10 +45,10 @@ public class FeedItem : SyndicationFeed
     /// Initializes a new instance of the <see cref="FeedItem"/> class.
     /// </summary>
     /// <param name="subTitle">
-    /// The sub title.
+    /// The sub title, the last part of the title and of the id of the feed.
     /// </param>
     /// <param name="feedType">
-    /// The feed source.
+    /// The feed type (not used).
     /// </param>
     /// <param name="urlAlphaNum">
     /// The alphanumerically encoded base site Url.

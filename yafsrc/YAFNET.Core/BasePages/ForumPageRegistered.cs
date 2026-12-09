@@ -25,7 +25,7 @@
 namespace YAF.Core.BasePages;
 
 /// <summary>
-/// Forum Page Registered Class
+/// The base class of the forum pages that only registered users can open, guests are sent to the login.
 /// </summary>
 public class ForumPageRegistered : ForumPage
 {
@@ -33,10 +33,10 @@ public class ForumPageRegistered : ForumPage
     /// Initializes a new instance of the <see cref="ForumPageRegistered"/> class.
     /// </summary>
     /// <param name="transPage">
-    /// The trans page.
+    /// The language page of the texts of the page (its text TITLE is the page title).
     /// </param>
     /// <param name="page">
-    /// The page.
+    /// The forum page this page is.
     /// </param>
     public ForumPageRegistered(string transPage, ForumPages page)
         : base(transPage, page)

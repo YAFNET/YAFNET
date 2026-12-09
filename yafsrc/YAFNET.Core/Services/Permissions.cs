@@ -27,7 +27,7 @@ namespace YAF.Core.Services;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The permissions.
+/// Checks the view permissions of the board settings (everyone, registered users, admins) for the current user.
 /// </summary>
 public class Permissions : IPermissions, IHaveServiceLocator
 {
@@ -43,18 +43,18 @@ public class Permissions : IPermissions, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Check Viewing Permissions
+    /// Checks if the current user has a view permission.
     /// </summary>
     /// <param name="permission">
     /// The permission.
     /// </param>
     /// <returns>
-    /// The check.
+    /// <see langword="true"/> if the permission is everyone, registered users and the user is no guest, or the user is an admin.
     /// </returns>
     public bool Check(ViewPermissions permission)
     {
@@ -67,11 +67,15 @@ public class Permissions : IPermissions, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The handle request.
+    /// Checks if the current user has a view permission and returns where to send the user if not: a guest who
+    /// needs to be registered to the login (if the board allows logins), otherwise to the access denied page.
     /// </summary>
     /// <param name="permission">
     ///     The permission.
     /// </param>
+    /// <returns>
+    ///     <see langword="null"/> if the user has the permission; otherwise the redirect.
+    /// </returns>
     public IActionResult HandleRequest(ViewPermissions permission)
     {
         if (this.Check(permission))

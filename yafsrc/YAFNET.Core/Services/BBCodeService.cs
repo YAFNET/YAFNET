@@ -36,23 +36,23 @@ using YAF.Core.BBCode.ReplaceRules;
 namespace YAF.Core.Services;
 
 /// <summary>
-/// The BBCode Class to Format Message From BB Code to HTML and Reverse.
+/// Converts BB code to HTML and HTML to BB code, and handles the custom BB codes of the board.
 /// </summary>
 public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
 {
     /// <summary>
-    ///   The _options.
+    ///   The options of the regular expressions of the custom BB codes.
     /// </summary>
     private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.Singleline;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="BBCode"/> class.
+    /// Initializes a new instance of the <see cref="BBCodeService"/> class.
     /// </summary>
     /// <param name="serviceLocator">
     /// The service locator.
     /// </param>
     /// <param name="processReplaceRulesFactory">
-    /// The process replace rules factory.
+    /// The factory of the replace rules engine for a combination of flags.
     /// </param>
     public BBCodeService(
         IServiceLocator serviceLocator,
@@ -63,17 +63,18 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     }
 
     /// <summary>
-    ///   Gets or sets ProcessReplaceRulesFactory.
+    ///   Gets or sets the factory of the replace rules engine for a combination of flags (cached per combination).
     /// </summary>
     public Func<IEnumerable<bool>, IProcessReplaceRules> ProcessReplaceRulesFactory { get; set; }
 
     /// <summary>
-    ///   Gets or sets ServiceLocator.
+    ///   Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets CustomBBCode.
+    /// Gets the custom BB codes that are rendered by a module class, with their compiled search expressions
+    /// (cached; codes with an invalid search expression are logged and skipped).
     /// </summary>
     protected IDictionary<Types.Models.BBCode, Regex> CustomBBCode =>
         this.Get<IObjectStore>().GetOrSet(
@@ -97,7 +98,8 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
             });
 
     /// <summary>
-    /// Formats the message with Custom BBCodes
+    /// Formats the custom BB codes of a message that are rendered by a module class (a <see cref="BBCodeControl"/>).
+    /// A code whose module is not found is logged and left as it is.
     /// </summary>
     /// <param name="message">
     ///     The message.
@@ -106,10 +108,10 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     ///     The message id.
     /// </param>
     /// <param name="displayUserId">
-    ///     The display user id.
+    ///     The id of the user of the message (passed to the modules).
     /// </param>
     /// <returns>
-    /// Returns the formatted Message.
+    /// The formatted message.
     /// </returns>
     public async Task<string> FormatMessageWithCustomBBCodeAsync(
         string message,
@@ -233,7 +235,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     private static partial Regex HtmlLineBreakRegex();
 
     /// <summary>
-    /// Creates the rules that convert HTML to <see cref="BBCode" />
+    /// Creates the rules that convert HTML to BB code.
     /// </summary>
     /// <param name="ruleEngine">The rule Engine.</param>
     private static void CreateHtmlRules(IProcessReplaceRules ruleEngine)
@@ -524,22 +526,22 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Creates the rules that convert <see cref="BBCode"/> to HTML
+    /// Creates the rules that convert BB code to HTML (also the rules of the custom BB codes).
     /// </summary>
     /// <param name="messageId">
     /// The message Id.
     /// </param>
     /// <param name="ruleEngine">
-    /// The rule Engine.
+    /// The rules engine the rules are added to.
     /// </param>
     /// <param name="doFormatting">
-    /// The do Formatting.
+    /// Whether the formatting BB codes are converted.
     /// </param>
     /// <param name="targetBlankOverride">
-    /// The target Blank Override.
+    /// Whether the links open in a new window (also when the board setting is off).
     /// </param>
     /// <param name="useNoFollow">
-    /// The use No Follow.
+    /// Whether the links get <c>rel="nofollow"</c>.
     /// </param>
     /// <param name="isEditMode">
     /// Indicates if the formatting is for the Editor.
@@ -940,14 +942,14 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Handles localization for a Custom BBCode Elements using
-    ///   the code [localization=tag]default[/localization]
+    /// Replaces the <c>[localization=tag]default[/localization]</c> codes of a custom BB code element (script,
+    /// css...) by the text of the tag of the language page <c>BBCODEMODULE</c>, or by the default text.
     /// </summary>
     /// <param name="strToLocalize">
     /// The string to localize.
     /// </param>
     /// <returns>
-    /// The localize custom bb code element.
+    /// The localized string.
     /// </returns>
     public string LocalizeCustomBBCodeElement(string strToLocalize)
     {
@@ -991,13 +993,13 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     /// Input string containing BBCode to convert to HTML
     /// </param>
     /// <param name="doFormatting">
-    /// The do Formatting.
+    /// Whether the formatting BB codes are converted.
     /// </param>
     /// <param name="targetBlankOverride">
-    /// The target Blank Override.
+    /// Whether the links open in a new window.
     /// </param>
     /// <returns>
-    /// The make html.
+    /// The HTML.
     /// </returns>
     public Task<string> MakeHtmlAsync(string inputString, bool doFormatting, bool targetBlankOverride)
     {
@@ -1018,8 +1020,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Helper function that dandles registering "Custom BBCode" JavaScript (if there is any)
-    ///   for all the custom BBCode.
+    /// Registers the display scripts and styles of all custom BB codes on the current page.
     /// </summary>
     public void RegisterCustomBBCodeInlineElements()
     {
@@ -1027,11 +1028,11 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Helper function that dandles registering "Custom BBCode" JavaScript (if there is any)
-    ///   for all the custom BBCode. Defining editorID make the system also show "Editor JS" (if any).
+    /// Registers the display scripts and styles of all custom BB codes on the current page, and with an editor
+    /// id also their editor scripts (<c>{editorid}</c> in the scripts is replaced by the id).
     /// </summary>
     /// <param name="editorId">
-    /// The editor ID.
+    /// The id of the editor; empty for no editor scripts.
     /// </param>
     public void RegisterCustomBBCodeInlineElements(string editorId)
     {
@@ -1085,9 +1086,9 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Get the list of custom BBCodes.
+    ///     Gets the custom BB codes of the board in their execution order (cached).
     /// </summary>
-    /// <returns> Returns List with Custom BBCodes </returns>
+    /// <returns> The custom BB codes. </returns>
     public IEnumerable<Types.Models.BBCode> GetCustomBBCodes()
     {
         return this.Get<IDataCache>().GetOrSet(
@@ -1098,9 +1099,9 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Get the list of custom BBCodes.
+    ///     Gets the custom BB codes of the board in their execution order (cached).
     /// </summary>
-    /// <returns> Returns List with Custom BBCodes </returns>
+    /// <returns> The custom BB codes. </returns>
     public async Task<IEnumerable<Types.Models.BBCode>> GetCustomBBCodesAsync()
     {
         return await this.Get<IDataCache>().GetOrSetAsync(
@@ -1110,10 +1111,10 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Applies Custom BBCode Rules from the BBCode table
+    /// Adds the replace rules of the custom BB codes that are not rendered by a module class.
     /// </summary>
     /// <param name="rulesEngine">
-    /// The rules Engine.
+    /// The rules engine the rules are added to.
     /// </param>
     protected void AddCustomBBCodeRules(IProcessReplaceRules rulesEngine)
     {

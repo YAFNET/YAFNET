@@ -30,14 +30,14 @@ using YAF.Core.BaseModules;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The Update Search Index Task
+/// Starts the task that updates the search index.
 /// </summary>
 /// <seealso cref="BaseForumModule" />
 [Module("Update Search Index Task Forum Module", "Tiny Gecko", 1)]
 public class UpdateSearchIndexTaskForumModule : BaseForumModule
 {
     /// <summary>
-    /// The init.
+    /// Starts the task after the page data of a request was loaded (<see cref="BoardContext.AfterInit"/>).
     /// </summary>
     public override void Init()
     {
@@ -46,7 +46,7 @@ public class UpdateSearchIndexTaskForumModule : BaseForumModule
     }
 
     /// <summary>
-    /// Currents the after initialize.
+    /// Starts the task (once).
     /// </summary>
     /// <param name="sender">The sender.</param>
     /// <param name="e">The <see cref="EventArgs"/> instance containing the event data.</param>

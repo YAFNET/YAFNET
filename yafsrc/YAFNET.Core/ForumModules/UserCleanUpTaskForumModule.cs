@@ -30,13 +30,13 @@ using YAF.Core.BaseModules;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The user clean up task module.
+/// Starts the task that ends the suspension of the users whose suspension is over.
 /// </summary>
 [Module("Clean Up PageUser Task Starting Module", "Tiny Gecko", 1)]
 public class UserCleanUpTaskForumModule : BaseForumModule
 {
     /// <summary>
-    /// The init.
+    /// Starts the task after the page data of a request was loaded (<see cref="BoardContext.AfterInit"/>).
     /// </summary>
     public override void Init()
     {
@@ -45,13 +45,13 @@ public class UserCleanUpTaskForumModule : BaseForumModule
     }
 
     /// <summary>
-    /// Start Task after Initialization
+    /// Starts the task (once).
     /// </summary>
     /// <param name="sender">
     /// The sender.
     /// </param>
     /// <param name="e">
-    /// The e.
+    /// The event args.
     /// </param>
     private void Current_AfterInit(object sender, EventArgs e)
     {
