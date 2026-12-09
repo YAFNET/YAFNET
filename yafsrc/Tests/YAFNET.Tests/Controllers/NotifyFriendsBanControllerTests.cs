@@ -368,10 +368,35 @@ public class NotifyFriendsBanControllerTests
         this.board.Cache.Get(Constants.Cache.BannedIP).Should().BeNull("the old cached list must not stay active");
     }
 
-    private async Task<GridDataSet> GetNotificationsAsync()
+    [Test]
+    [Description("Notifications that are not shown (deleted topic, hidden forum) don't take places of the page and are not counted (the page was short or empty)")]
+    public async Task Notifications_Paging_Skips_Hidden_Test()
+    {
+        var hiddenTopic = this.db.AddTopic(this.db.AddForum("Hidden"), this.mallory, "Staff only");
+
+        this.AddActivity(this.mallory, ActivityFlags.Flags.ReceivedThanks);
+        this.AddActivity(this.mallory, ActivityFlags.Flags.WasMentioned);
+
+        // the newest ones can't be shown
+        this.AddActivity(this.mallory, ActivityFlags.Flags.WasMentioned, topicId: hiddenTopic);
+        this.AddActivity(this.mallory, ActivityFlags.Flags.ReceivedThanks, topicId: 99999);
+
+        var first = await this.GetNotificationsAsync(0, 1);
+
+        first.TotalRecords.Should().Be(2, "only the notifications that can be shown are counted");
+        first.AttachmentList.Should().ContainSingle().Which.FileName.Should().Contain("mentioned you in");
+
+        var second = await this.GetNotificationsAsync(1, 1);
+
+        second.AttachmentList.Should().ContainSingle().Which.FileName.Should().Contain("thanked you for");
+
+        (await this.GetNotificationsAsync(2, 1)).AttachmentList.Should().BeEmpty();
+    }
+
+    private async Task<GridDataSet> GetNotificationsAsync(int pageNumber = 0, int pageSize = 10)
     {
         var result = await this.board.CreateController<NotifyController>()
-            .GetNotifications(new PagedResults { PageNumber = 0, PageSize = 10 });
+            .GetNotifications(new PagedResults { PageNumber = pageNumber, PageSize = pageSize });
 
         return (GridDataSet)((OkObjectResult)result.Result).Value;
     }

@@ -49,7 +49,8 @@ public class NotifyController : ForumBaseController
 {
     /// <summary>
     /// Gets a page of the unread notifications of the current user: reactions, mentions, quotes, replies in watched
-    /// forums and topics, and unlocked achievements. Notifications of topics the user can't read (anymore) are left out.
+    /// forums and topics, and unlocked achievements. Notifications of deleted achievements and of topics that were
+    /// deleted or that the user can't read (anymore) are left out before the paging and the count.
     /// </summary>
     /// <param name="pagedResults">
     /// The page number and the page size (1 to 100).
@@ -67,13 +68,11 @@ public class NotifyController : ForumBaseController
         var pageSize = System.Math.Clamp(pagedResults.PageSize, 1, 100);
         var pageNumber = System.Math.Max(pagedResults.PageNumber, 0);
 
-        // the notifications of another user and of the unlocked achievements
-        var activities = this.GetRepository<Activity>().GetPaged(
-            a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536) && a.Notification,
-            pageNumber,
-            pageSize);
+        // the (unread) notifications of another user and of the unlocked achievements, the newest first
+        var allActivities = this.GetRepository<Activity>().GetPaged(
+            a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536) && a.Notification);
 
-        var achievements = activities.Exists(a => a.ActivityFlags.UnlockedAchievement)
+        var achievements = allActivities.Exists(a => a.ActivityFlags.UnlockedAchievement)
                                ? this.Get<IAchievementService>().GetBoardAchievements(this.PageBoardContext.PageBoardID)
                                    .ToDictionary(a => a.ID)
                                : [];
@@ -83,6 +82,30 @@ public class NotifyController : ForumBaseController
         // the topic name is shown: only topics the user can (still) read
         var readableForums = this.GetRepository<VAccess>().Get(v => v.UserID == userId && v.ReadAccess > 0)
             .Select(v => v.ForumID).ToHashSet();
+
+        var topicIds = allActivities.Where(a => a.TopicID.HasValue).Select(a => a.TopicID.Value).Distinct().ToList();
+
+        var topics = topicIds.Count > 0
+                         ? this.GetRepository<Topic>().Get(t => topicIds.Contains(t.ID)).ToDictionary(t => t.ID)
+                         : [];
+
+        // the notifications that can be shown (the achievement or the topic could have been deleted, or the topic
+        // moved to a forum the user can't read in the meantime), paged after they are filtered
+        var visibleActivities = allActivities.Where(
+            activity =>
+                {
+                    if (activity.ActivityFlags.UnlockedAchievement)
+                    {
+                        return activity.AchievementID.HasValue
+                               && achievements.ContainsKey(activity.AchievementID.Value);
+                    }
+
+                    return activity.TopicID.HasValue && activity.MessageID.HasValue && activity.FromUserID.HasValue
+                           && topics.TryGetValue(activity.TopicID.Value, out var visibleTopic)
+                           && !visibleTopic.TopicFlags.IsDeleted && readableForums.Contains(visibleTopic.ForumID);
+                }).ToList();
+
+        var activities = visibleActivities.Skip(pageNumber * pageSize).Take(pageSize).ToList();
 
         activities.ForEach(
             activity =>
@@ -116,16 +139,8 @@ public class NotifyController : ForumBaseController
                         return;
                     }
 
-                    var topic = activity.TopicID.HasValue
-                                    ? this.GetRepository<Topic>().GetById(activity.TopicID.Value)
-                                    : null;
-
-                    if (topic is null || !activity.MessageID.HasValue || topic.TopicFlags.IsDeleted
-                        || !readableForums.Contains(topic.ForumID))
-                    {
-                        // the topic was deleted or moved to a forum the user can't read in the meantime
-                        return;
-                    }
+                    // only visible notifications are on the page (see above)
+                    var topic = topics[activity.TopicID.Value];
 
                     // the whole item is the link, the topic name is only highlighted
                     var topicLink = new TagBuilder(HtmlTag.Span);
@@ -218,13 +233,7 @@ public class NotifyController : ForumBaseController
                 new GridDataSet
                     {
                         PageNumber = pageNumber,
-                        TotalRecords =
-                            activities.HasItems()
-                                ? this.GetRepository<Activity>().Count(
-                                    a => a.UserID == userId
-                                         && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536)
-                                         && a.Notification).ToType<int>()
-                                : 0,
+                        TotalRecords = visibleActivities.Count,
                         PageSize = pageSize,
                         AttachmentList = attachmentItems
                     }));
