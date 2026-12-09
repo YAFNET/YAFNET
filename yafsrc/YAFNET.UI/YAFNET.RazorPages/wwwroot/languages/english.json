@@ -9040,6 +9040,10 @@
                     "#text": "Hidden Content (You must be registered, and have received at least {0} reaction(s).)"
                 },
                 {
+                    "@tag": "HIDDENMOD_TITLE",
+                    "#text": "Hidden Content"
+                },
+                {
                     "@tag": "HIDEGROUPMOD_DESCRIPTION",
                     "#text": "Shows the content only to the members of the given roles (separated by ;), without roles to all members (not to guests)."
                 },

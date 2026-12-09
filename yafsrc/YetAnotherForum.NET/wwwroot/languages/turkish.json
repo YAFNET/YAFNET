@@ -9040,6 +9040,10 @@
             "#text": "Gizli İçerik (Kayıtlı olmanız ve en az {0} tepki almış olmanız gerekir.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Gizli İçerik"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "İçeriği yalnızca belirtilen rollerin (; ile ayrılmış) üyelerine gösterir; rol belirtilmezse tüm üyelere gösterir (misafirlere değil)."
           },

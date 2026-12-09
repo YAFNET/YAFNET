@@ -9040,6 +9040,10 @@
             "#text": "Piilotettu sisältö (Sinun on oltava rekisteröitynyt ja saanut vähintään {0} reaktiota.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Piilotettu sisältö"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Näyttää sisällön vain annettujen roolien jäsenille (erotettu ;-merkillä), ilman rooleja kaikille jäsenille (ei vieraille)."
           },

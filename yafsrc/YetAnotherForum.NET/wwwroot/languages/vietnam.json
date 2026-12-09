@@ -9040,6 +9040,10 @@
             "#text": "Nội dung ẩn (Bạn phải đăng ký và nhận được ít nhất {0} lượt cảm xúc.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Nội dung ẩn"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Chỉ hiển thị nội dung cho thành viên của các vai trò được chỉ định (phân cách bằng ;); nếu không chỉ định vai trò thì hiển thị cho tất cả thành viên (không phải khách)."
           },

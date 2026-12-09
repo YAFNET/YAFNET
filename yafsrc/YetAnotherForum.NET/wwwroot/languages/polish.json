@@ -9040,6 +9040,10 @@
             "#text": "Ukryta treść (musisz być zarejestrowany i mieć co najmniej {0} otrzymanych reakcji)."
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Ukryta treść"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Pokazuje treść tylko członkom podanych ról (oddzielonych ;), bez podania ról wszystkim użytkownikom (nie gościom)."
           },

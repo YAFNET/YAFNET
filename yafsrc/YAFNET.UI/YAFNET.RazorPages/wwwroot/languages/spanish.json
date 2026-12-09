@@ -9040,6 +9040,10 @@
             "#text": "Contenido oculto (debe estar registrado y haber recibido al menos {0} reacción(es).)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Contenido oculto"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Muestra el contenido solo a los miembros de los roles indicados (separados por ;); sin roles, a todos los miembros (no a los invitados)."
           },

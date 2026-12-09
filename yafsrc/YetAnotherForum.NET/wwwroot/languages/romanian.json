@@ -9040,6 +9040,10 @@
             "#text": "Conținut ascuns (trebuie să fiți înregistrat și să fi primit cel puțin {0} reacții.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Conținut ascuns"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Afișează conținutul doar membrilor rolurilor indicate (separate prin ;); fără roluri, tuturor membrilor (nu și vizitatorilor)."
           },

@@ -131,6 +131,7 @@ YetAnotherForum.NET Changelog
 * Footer (debug build): the debug information closed one div too much, the footer and the page layout were closed early; the stray </div> is removed
 * BB codes [hide-reply] and [hide-reply-thanks]: outside the topic (search results, the last posts of a profile) the content stayed hidden for a member who had replied in the topic; the reply is checked in the topic of the message
 * Developer: the comment about the diff list (DiffMatchPatch) was a documentation comment and was merged into the documentation of the enum Operation; it is a normal comment
+* BB code [hide]: the heading "Hidden Content" of the hidden content was always English; it is the new text BBCODEMODULE.HIDDENMOD_TITLE of the language (translated in all languages)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

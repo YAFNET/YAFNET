@@ -9040,6 +9040,10 @@
             "#text": "Verborgen inhoud (Je moet geregistreerd zijn en minstens {0} reactie(s) hebben ontvangen.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Verborgen inhoud"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Toont de inhoud alleen aan de leden van de opgegeven rollen (gescheiden door ;), zonder rollen aan alle leden (niet aan gasten)."
           },

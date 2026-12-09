@@ -9040,6 +9040,10 @@
             "#text": "Dolt innehåll (Du måste vara registrerad och ha fått minst {0} reaktion(er).)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Dolt innehåll"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Visar innehållet endast för medlemmar i de angivna rollerna (åtskilda med ;), utan roller för alla medlemmar (inte för gäster)."
           },

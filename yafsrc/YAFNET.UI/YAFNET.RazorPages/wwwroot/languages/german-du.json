@@ -9040,6 +9040,10 @@
             "#text": "Verborgener Inhalt (du musst registriert sein und mindestens {0} Reaktion(en) erhalten haben.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Verborgener Inhalt"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Zeigt den Inhalt nur den Mitgliedern der angegebenen Rollen (getrennt durch ;), ohne Rollen allen Mitgliedern (nicht Gästen)."
           },

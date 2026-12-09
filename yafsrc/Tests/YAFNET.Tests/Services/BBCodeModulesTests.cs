@@ -181,6 +181,21 @@ public class BBCodeModulesTests
         (await this.FormatAsync("[hide-reply-thanks]secret[/hide-reply-thanks]", authorsPost)).Should().Contain("secret");
     }
 
+    [Test]
+    [Description("The heading of the hidden content of [hide] is the text of the language")]
+    public async Task Hide_Heading_Is_Localized_Test()
+    {
+        this.AddCode("HIDE", @"\[hide\](?<inner>(.|\n)*?)\[\/hide\]", typeof(HideBBCodeModule));
+        this.board.Localization.Add("BBCODEMODULE", "HIDDENMOD_TITLE", "Verborgener Inhalt");
+
+        var topic = this.db.AddTopic(this.db.AddForum(), this.author);
+        var authorsPost = this.db.AddMessage(topic, this.author);
+
+        var html = await this.FormatAsync("[hide]secret[/hide]", authorsPost);
+
+        html.Should().Contain("<h4 class=\"alert-heading\">Verborgener Inhalt</h4>").And.NotContain("secret");
+    }
+
     [TestCase("Editors", "Editors", true)]
     [TestCase("Editors", "editors", true)]
     [TestCase("Editors; Admins", "Admins", true)]

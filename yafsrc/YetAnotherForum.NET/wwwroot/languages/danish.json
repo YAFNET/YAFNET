@@ -9040,6 +9040,10 @@
             "#text": "Skjult indhold (Du skal være registreret og have modtaget mindst {0} reaktion(er))."
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Skjult indhold"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Viser kun indholdet for medlemmer af de angivne roller (adskilt med ;); uden roller for alle medlemmer (ikke for gæster)."
           },

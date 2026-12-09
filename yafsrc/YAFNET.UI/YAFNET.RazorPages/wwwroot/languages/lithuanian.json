@@ -9040,6 +9040,10 @@
             "#text": "Paslėptas turinys (turite būti užsiregistravę ir būti gavę bent {0} reakcijų.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Paslėptas turinys"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Rodo turinį tik nurodytų vaidmenų (atskirtų ;) nariams, be vaidmenų – visiems nariams (ne svečiams)."
           },

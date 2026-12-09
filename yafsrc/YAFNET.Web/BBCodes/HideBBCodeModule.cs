@@ -153,9 +153,11 @@ public class HideBBCodeModule : BBCodeControl
             }
             else
             {
+                var title = this.LocalizedString("HIDDENMOD_TITLE", "Hidden Content");
+
                 shownContent = $"""
                                 <div class="alert alert-danger" role="alert">
-                                                <h4 class="alert-heading">Hidden Content</h4>
+                                                <h4 class="alert-heading">{title}</h4>
                                                 <hr>
                                                 <p class="mb-0">{description}</p>
                                 </div>

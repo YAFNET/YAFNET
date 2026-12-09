@@ -9040,6 +9040,10 @@
             "#text": "Peidetud sisu (Peate olema registreerunud ja saanud vähemalt {0} reaktsiooni)."
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Peidetud sisu"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Näitab sisu ainult antud rollide (eraldatud ;) liikmetele, ilma rollideta kõigile liikmetele (mitte külalistele)."
           },

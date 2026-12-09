@@ -9040,6 +9040,10 @@
             "#text": "Skrytý obsah (Musíte být registrováni a získat alespoň {0} reakcí.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Skrytý obsah"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Zobrazí obsah pouze členům zadaných rolí (oddělených ;), bez rolí všem registrovaným uživatelům (ne hostům)."
           },
