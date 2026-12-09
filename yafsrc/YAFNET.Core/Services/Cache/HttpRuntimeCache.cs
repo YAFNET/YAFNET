@@ -384,7 +384,7 @@ public class HttpRuntimeCache : IDataCache
     /// The add to cache function.
     /// </param>
     /// <returns>
-    /// The <see cref="T"/>.
+    /// The <typeparamref name="T"/>.
     /// </returns>
     private T GetOrSetInternal<T>(string key, Func<T> getValue, Action<T> addToCacheFunction)
     {

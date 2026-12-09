@@ -96,7 +96,7 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     }
 
     /// <summary>
-    /// Start a non-running task -- will set the <see cref="HttpApplication"/> instance.
+    /// Starts a task that is not running yet.
     /// </summary>
     /// <param name="instanceName">
     /// Unique name of this task

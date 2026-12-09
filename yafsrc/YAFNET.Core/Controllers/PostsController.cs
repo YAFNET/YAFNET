@@ -123,12 +123,6 @@ public class PostsController : ForumBaseController
     }
 
     /// <summary>
-    /// Makes a post a wiki post (the members who can reply in the forum can edit it) or a normal post again: the
-    /// author or a moderator of the forum.
-    /// </summary>
-    /// <param name="m">The message id.</param>
-    /// <returns>The post.</returns>
-    /// <summary>
     /// Marks the topic as unread for the current user, like the reverse of reading it: from a post on (m), or the
     /// whole topic. The member gets back to the topics of the forum, opening the topic again jumps to the first unread
     /// post.
@@ -161,6 +155,12 @@ public class PostsController : ForumBaseController
             new { f = topic.ForumID, name = this.PageBoardContext.PageForum.Name });
     }
 
+    /// <summary>
+    /// Makes a post a wiki post (the members who can reply in the forum can edit it) or a normal post again: the
+    /// author or a moderator of the forum.
+    /// </summary>
+    /// <param name="m">The message id.</param>
+    /// <returns>The redirect to the post.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("ToggleWiki/{m:int}")]

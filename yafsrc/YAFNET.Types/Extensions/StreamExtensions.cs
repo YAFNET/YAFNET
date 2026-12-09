@@ -52,7 +52,7 @@ public static class StreamExtensions
         /// Reads the stream into a byte array.
         /// </summary>
         /// <returns>
-        /// The <see cref="byte[]"/>.
+        /// The byte array.
         /// </returns>
         public byte[] ToArray()
         {

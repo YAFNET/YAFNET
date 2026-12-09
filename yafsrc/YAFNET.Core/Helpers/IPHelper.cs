@@ -113,9 +113,9 @@ public static class IPHelper
         /// <returns>
         /// Client IP
         /// </returns>
-        /// <see cref="http://wiki.nginx.org/HttpRealipModule" />
-        /// <see cref="http://en.wikipedia.org/wiki/X-Forwarded-For" />
-        /// <see cref="http://dev.opera.com/articles/view/opera-mini-request-headers/#x-forwarded-for" />
+        /// <see href="http://wiki.nginx.org/HttpRealipModule"/>
+        /// <see href="http://en.wikipedia.org/wiki/X-Forwarded-For"/>
+        /// <see href="http://dev.opera.com/articles/view/opera-mini-request-headers/#x-forwarded-for"/>
         public string GetUserRealIPAddress()
         {
             ArgumentNullException.ThrowIfNull(httpRequest);
@@ -132,9 +132,9 @@ public static class IPHelper
         /// <returns>
         /// Client IP
         /// </returns>
-        /// <see cref="http://wiki.nginx.org/HttpRealipModule" />
-        /// <see cref="http://en.wikipedia.org/wiki/X-Forwarded-For" />
-        /// <see cref="http://dev.opera.com/articles/view/opera-mini-request-headers/#x-forwarded-for" />
+        /// <see href="http://wiki.nginx.org/HttpRealipModule"/>
+        /// <see href="http://en.wikipedia.org/wiki/X-Forwarded-For"/>
+        /// <see href="http://dev.opera.com/articles/view/opera-mini-request-headers/#x-forwarded-for"/>
         public string GetUserRealIPAddress()
         {
             ArgumentNullException.ThrowIfNull(httpContext);
@@ -319,7 +319,7 @@ public static class IPHelper
     /// <returns>
     /// The <see cref="bool" />.
     /// </returns>
-    /// <see cref="http://stackoverflow.com/questions/8230728/is-there-a-function-that-can-take-an-ipaddress-as-string-and-tell-me-if-its-a-no" />
+    /// <see href="http://stackoverflow.com/questions/8230728/is-there-a-function-that-can-take-an-ipaddress-as-string-and-tell-me-if-its-a-no"/>
     private static bool IsIpAddressInRange(byte[] ipAddressBytes, string reservedIpAddress)
     {
         if (reservedIpAddress.IsNotSet())

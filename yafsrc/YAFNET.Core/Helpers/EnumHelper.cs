@@ -77,7 +77,7 @@ public static class EnumHelper
     /// <typeparam name="TValue">
     /// </typeparam>
     /// <returns>
-    /// The <see cref="IDictionary"/>.
+    /// The <see cref="IDictionary{TKey, TValue}"/>.
     /// </returns>
     private static IDictionary<TValue, string> InternalToDictionary<TEnum, TValue>()
     {

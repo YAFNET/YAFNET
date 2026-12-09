@@ -52,7 +52,7 @@ public static class SessionExtensions
         /// <typeparam name="T">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="T"/>.
+        /// The <typeparamref name="T"/>.
         /// </returns>
         public T GetData<T>(string key)
         {

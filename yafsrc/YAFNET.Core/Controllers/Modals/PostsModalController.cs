@@ -307,11 +307,6 @@ public class PostsModalController : ForumBaseController
     }
 
     /// <summary>
-    /// Checks the forum moderate status.
-    /// </summary>
-    /// <param name="forumInfo">The forum information.</param>
-    /// <returns>Returns if the forum needs to be moderated</returns>
-    /// <summary>
     /// Checks if the current user can reply to the current topic.
     /// </summary>
     /// <returns>
@@ -336,6 +331,11 @@ public class PostsModalController : ForumBaseController
         return !topic.TopicFlags.IsLocked && !forum.ForumFlags.IsLocked || this.PageBoardContext.ForumModeratorAccess;
     }
 
+    /// <summary>
+    /// Checks the forum moderate status.
+    /// </summary>
+    /// <param name="forumInfo">The forum information.</param>
+    /// <returns>Returns if the forum needs to be moderated</returns>
     private bool CheckForumModerateStatus(Forum forumInfo)
     {
         // User Moderate override

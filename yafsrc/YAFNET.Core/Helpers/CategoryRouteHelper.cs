@@ -43,7 +43,7 @@ public static class CategoryRouteHelper
     /// <summary>
     /// Builds a category URL: /category/{id}/{name} or /{area}/category/{id}/{name}.
     /// When <paramref name="routeOptions"/> is provided, the URL respects
-    /// <see cref="RouteOptions.LowercaseUrls"/> and <see cref="RouteOptions.AppendTrailingSlash"/>.
+    /// <c>RouteOptions.LowercaseUrls</c> and <c>RouteOptions.AppendTrailingSlash</c>.
     /// </summary>
     public static string BuildUrl(string area, int categoryId, string categoryName,
         RouteOptions routeOptions = null)
@@ -70,7 +70,7 @@ public static class CategoryRouteHelper
     /// <summary>
     /// Adds rewrite rules that map /category/{id}/{name} to the Index page.
     /// When <paramref name="routeOptions"/> is provided, the rewrite targets respect
-    /// <see cref="RouteOptions.LowercaseUrls"/> and <see cref="RouteOptions.AppendTrailingSlash"/>.
+    /// <c>RouteOptions.LowercaseUrls</c> and <c>RouteOptions.AppendTrailingSlash</c>.
     /// </summary>
     public static RewriteOptions AddCategoryRules(RewriteOptions options, string area,
         RouteOptions routeOptions = null)

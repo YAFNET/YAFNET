@@ -42,7 +42,7 @@ public static class IServiceLocatorExtensions
         /// <typeparam name="TService">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="TService"/>.
+        /// The <typeparamref name="TService"/>.
         /// </returns>
         public TService Get<TService>()
         {
@@ -58,7 +58,7 @@ public static class IServiceLocatorExtensions
         /// <typeparam name="TService">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="TService"/>.
+        /// The <typeparamref name="TService"/>.
         /// </returns>
         public TService Get<TService>(string named)
         {
@@ -73,7 +73,7 @@ public static class IServiceLocatorExtensions
         /// <typeparam name="TService">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="TService"/>.
+        /// The <typeparamref name="TService"/>.
         /// </returns>
         public TService Get<TService>(IEnumerable<IServiceLocationParameter> parameters)
         {
@@ -91,7 +91,7 @@ public static class IServiceLocatorExtensions
         /// <typeparam name="TService">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="TService"/>.
+        /// The <typeparamref name="TService"/>.
         /// </returns>
         public TService Get<TService>(string named,
             IEnumerable<IServiceLocationParameter> parameters)
@@ -111,7 +111,7 @@ public static class IServiceLocatorExtensions
         /// <typeparam name="TService">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="TService"/>.
+        /// The <typeparamref name="TService"/>.
         /// </returns>
         public TService Get<TService>()
         {
@@ -127,7 +127,7 @@ public static class IServiceLocatorExtensions
         /// <typeparam name="TService">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="TService"/>.
+        /// The <typeparamref name="TService"/>.
         /// </returns>
         public TService Get<TService>(string named)
         {
@@ -143,7 +143,7 @@ public static class IServiceLocatorExtensions
         /// <typeparam name="TService">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="TService"/>.
+        /// The <typeparamref name="TService"/>.
         /// </returns>
         public TService Get<TService>(IEnumerable<IServiceLocationParameter> parameters)
         {
@@ -162,7 +162,7 @@ public static class IServiceLocatorExtensions
         /// <typeparam name="TService">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="TService"/>.
+        /// The <typeparamref name="TService"/>.
         /// </returns>
         public TService Get<TService>(string named,
             IEnumerable<IServiceLocationParameter> parameters)

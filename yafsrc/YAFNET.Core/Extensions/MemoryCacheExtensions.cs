@@ -50,7 +50,7 @@ public static class MemoryCacheExtensions
         /// The typed Parameter
         /// </typeparam>
         /// <returns>
-        /// The <see cref="T"/>.
+        /// The <typeparamref name="T"/>.
         /// The typed Parameter
         /// </returns>
         public T GetOrSet<T>(string key,

@@ -159,6 +159,9 @@ public abstract class UserPageBase
     /// </summary>
     public int NumAlbums => this.PageData.Item3.NumAlbums;
 
+    /// <summary>
+    ///   Gets the time of the last post of the current user (for the delay between two posts), null if the user has not posted yet.
+    /// </summary>
     public DateTime? LastPosted => this.PageData.Item2.Item1.LastPosted;
 
     /// <summary>

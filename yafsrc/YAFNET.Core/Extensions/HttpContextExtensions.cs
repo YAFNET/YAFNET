@@ -33,8 +33,14 @@ namespace YAF.Core.Extensions;
 /// </summary>
 public static class HttpContextExtensions
 {
+    /// <param name="httpContext">The HTTP context.</param>
     extension(HttpContext httpContext)
     {
+        /// <summary>
+        /// Gets an action context for the request: its route data and the action of its endpoint (an empty action
+        /// descriptor when the endpoint is no controller action).
+        /// </summary>
+        /// <returns>The action context (an empty one without a context).</returns>
         public ActionContext GetActionContext()
         {
             if (httpContext is null)

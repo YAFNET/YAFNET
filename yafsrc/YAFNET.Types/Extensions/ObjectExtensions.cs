@@ -52,7 +52,7 @@ public static class ObjectExtensions
     /// <typeparam name="TAttribute">The type of the attribute.</typeparam>
     /// <param name="objectType">The object type.</param>
     /// <returns>
-    /// The <see cref="TAttribute" />.
+    /// The <typeparamref name="TAttribute"/>.
     /// </returns>
     public static TAttribute GetAttribute<TAttribute>(this Type objectType) where TAttribute : Attribute
     {
@@ -108,7 +108,7 @@ public static class ObjectExtensions
         /// </typeparam>
         /// <param name="provider">The culture of the conversion, the current culture when null.</param>
         /// <returns>
-        /// The <see cref="T"/>.
+        /// The <typeparamref name="T"/>.
         /// </returns>
         public T ToType<T>(IFormatProvider provider = null)
         {
@@ -161,7 +161,7 @@ public static class ObjectExtensions
         /// <typeparam name="T">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="T"/>.
+        /// The <typeparamref name="T"/>.
         /// </returns>
         public T ToTypeOrDefault<T>(T defaultValue)
         {

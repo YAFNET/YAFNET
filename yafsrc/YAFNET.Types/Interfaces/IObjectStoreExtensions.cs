@@ -47,7 +47,7 @@ public static class IObjectStoreExtensions
         /// The Typed Parameter
         /// </typeparam>
         /// <returns>
-        /// The <see cref="T"/>.
+        /// The <typeparamref name="T"/>.
         /// </returns>
         public T Get<T>(string originalKey)
         {

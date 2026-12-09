@@ -1194,6 +1194,9 @@ public static class MessageRepositoryExtensions
         /// <param name="forum">
         /// The Forum.
         /// </param>
+        /// <param name="isPossibleSpam">
+        /// The edit was found as spam: the post is hidden until a moderator approves it.
+        /// </param>
         public async Task UpdateAsync(short? priority,
             string message,
             string description,
@@ -1470,6 +1473,9 @@ public static class MessageRepositoryExtensions
         /// </param>
         /// <param name="message">
         /// The message.
+        /// </param>
+        /// <param name="restoreLinked">
+        /// Restore the replies (quotes) of the message too.
         /// </param>
         private async Task RestoreRecursivelyAsync(int forumId,
             int topicId,

@@ -27,7 +27,7 @@ namespace YAF.Core.BaseModules;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The Page PM & Friend Popup Module
+/// The Page PM &amp; Friend Popup Module
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
 public class PmFriendNotification : BaseForumModule, IHandleEvent<ForumPagePostLoadEvent>

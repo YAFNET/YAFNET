@@ -70,15 +70,6 @@ public static class ForumReadTrackingRepositoryExtensions
         }
 
         /// <summary>
-        /// The delete.
-        /// </summary>
-        /// <param name="userId">
-        /// The user id.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/>.
-        /// </returns>
-        /// <summary>
         /// Sets the read time of a forum for a user (also an earlier one).
         /// </summary>
         /// <param name="userId">The user.</param>
@@ -94,6 +85,15 @@ public static class ForumReadTrackingRepositoryExtensions
             }
         }
 
+        /// <summary>
+        /// Deletes the read times of all forums for a user.
+        /// </summary>
+        /// <param name="userId">
+        /// The user id.
+        /// </param>
+        /// <returns>
+        /// True if exactly one read time was deleted.
+        /// </returns>
         public bool Delete(int userId)
         {
             var success = repository.Delete(x => x.UserID == userId) == 1;

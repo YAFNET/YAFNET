@@ -114,7 +114,7 @@ public class ServiceLocatorAsyncEventRaiser : IRaiseEventAsync
     /// <typeparam name="T">
     /// </typeparam>
     /// <returns>
-    ///     The <see cref="IList" />.
+    ///     The <see cref="IList{T}"/>.
     /// </returns>
     private IList<IHandleEventAsync<T>> GetAggregatedAndOrderedAsyncEventHandlers<T>() where T : IAmEventAsync
     {

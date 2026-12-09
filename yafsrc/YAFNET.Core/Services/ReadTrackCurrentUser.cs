@@ -194,13 +194,6 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Gets the session forum read.
-    /// </summary>
-    /// <param name="forumId">The forum id.</param>
-    /// <returns>
-    ///     The get session forum read.
-    /// </returns>
-    /// <summary>
     /// Marks a topic as unread from a post on: the topic counts as read until the given time only. When the forum was
     /// marked as read later, the forum gets the earlier time and its other topics stay read.
     /// </summary>
@@ -311,6 +304,13 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
         return true;
     }
 
+    /// <summary>
+    /// Gets the read time of a forum from the session (when the read tracking is kept in the session).
+    /// </summary>
+    /// <param name="forumId">The forum id.</param>
+    /// <returns>
+    /// The read time, null if the forum was not read in the session.
+    /// </returns>
     private DateTime? GetSessionForumRead(int forumId)
     {
         var forumReadHashtable = this.Get<ISessionService>().ForumRead;

@@ -242,9 +242,15 @@ public class AspNetUsers<TKey> : IEntity, IHasId<TKey>
     /// <value>The name of the lowered user.</value>
     public string LoweredUserName { get; set; }
 
+    /// <summary>
+    /// Gets or sets the normalized user name of ASP.NET Core Identity (not stored, the forum uses <see cref="LoweredUserName"/>).
+    /// </summary>
     [Ignore]
     public string NormalizedUserName { get; set; }
 
+    /// <summary>
+    /// Gets or sets the normalized email of ASP.NET Core Identity (not stored, the forum uses <see cref="LoweredEmail"/>).
+    /// </summary>
     [Ignore]
     public string NormalizedEmail { get; set; }
 

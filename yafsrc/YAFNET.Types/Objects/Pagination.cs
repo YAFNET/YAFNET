@@ -25,11 +25,17 @@
 namespace YAF.Types.Objects;
 
 /// <summary>
-/// The Pagination Object
+/// The model of the pagination partial (_Pagination): the number of rows and the rows of a page.
 /// </summary>
 public class Pagination
 {
+    /// <summary>
+    /// Gets or sets the number of all rows.
+    /// </summary>
     public int TotalRows { get; set; }
 
+    /// <summary>
+    /// Gets or sets the number of rows of a page.
+    /// </summary>
     public int Size { get; set; }
 }

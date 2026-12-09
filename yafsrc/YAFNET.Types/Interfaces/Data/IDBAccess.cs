@@ -60,7 +60,7 @@ public interface IDbAccess
     /// <typeparam name="T">
     /// </typeparam>
     /// <returns>
-    /// The <see cref="T"/>.
+    /// The <typeparamref name="T"/>.
     /// </returns>
     T Execute<T>(Func<IDbCommand, T> execFunc, IDbCommand cmd = null, IDbTransaction dbTransaction = null);
 
@@ -73,7 +73,7 @@ public interface IDbAccess
     /// <typeparam name="T">
     /// </typeparam>
     /// <returns>
-    /// The <see cref="T"/>.
+    /// The <typeparamref name="T"/>.
     /// </returns>
     Task<T> ExecuteAsync<T>(Func<IDbConnection, Task<T>> execFunc);
 

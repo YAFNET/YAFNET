@@ -46,7 +46,7 @@ public static class QueryCollectionExtensions
     /// The parameter Name.
     /// </param>
     /// <returns>
-    /// The <see cref="T"/>.
+    /// The <typeparamref name="T"/>.
     /// </returns>
     public static T GetFirstOrDefaultAs<T>(
         this IQueryCollection collection, string paramName)

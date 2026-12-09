@@ -68,6 +68,11 @@ public static class ForumPagesExtensions
         }
     }
 
+    /// <summary>
+    /// Gets the forum page of a page name, the reverse of <c>GetPageName</c> (e.g. <c>/Admin/Users</c> is <see cref="ForumPages.Admin_Users"/>).
+    /// </summary>
+    /// <param name="pageName">The page name, with or without the leading slash.</param>
+    /// <returns>The forum page.</returns>
     public static ForumPages ToPageName(this string pageName)
     {
         if (pageName.StartsWith('/'))

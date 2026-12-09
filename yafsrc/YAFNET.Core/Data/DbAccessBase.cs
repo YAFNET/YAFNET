@@ -77,7 +77,7 @@ public abstract class DbAccessBase : IDbAccess
     /// <typeparam name="T">
     /// </typeparam>
     /// <returns>
-    /// The <see cref="T"/>.
+    /// The <typeparamref name="T"/>.
     /// </returns>
     public virtual T Execute<T>(Func<IDbCommand, T> execFunc, IDbCommand cmd = null, IDbTransaction dbTransaction = null)
     {
@@ -121,7 +121,7 @@ public abstract class DbAccessBase : IDbAccess
     /// <typeparam name="T">
     /// </typeparam>
     /// <returns>
-    /// The <see cref="T"/>.
+    /// The <typeparamref name="T"/>.
     /// </returns>
     public async virtual Task<T> ExecuteAsync<T>(Func<IDbConnection, Task<T>> execFunc)
     {

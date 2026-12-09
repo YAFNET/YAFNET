@@ -280,10 +280,6 @@ public static class IApplicationBuilderExtensions
     }
 
     /// <summary>
-    /// Sets the static configuration of the forum.
-    /// </summary>
-    /// <param name="boardConfiguration">The board configuration.</param>
-    /// <summary>
     /// Serves the static files of the plugins: the wwwroot folder next to a plugin assembly at /plugins/{name}/.
     /// </summary>
     /// <param name="app">The application builder.</param>
@@ -304,6 +300,10 @@ public static class IApplicationBuilderExtensions
         }
     }
 
+    /// <summary>
+    /// Sets the static configuration of the forum.
+    /// </summary>
+    /// <param name="boardConfiguration">The board configuration.</param>
     private static void SetConfig(BoardConfiguration boardConfiguration)
     {
         // Database Connection String

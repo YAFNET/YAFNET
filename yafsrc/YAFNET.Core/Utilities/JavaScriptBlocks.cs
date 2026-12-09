@@ -31,6 +31,23 @@ namespace YAF.Core.Utilities;
 /// </summary>
 public static class JavaScriptBlocks
 {
+    /// <summary>
+    /// Creates the JS that sets up the push notifications of the browser (the Subscriptions class) with the localized
+    /// texts it shows.
+    /// </summary>
+    /// <param name="textAppInstalled">The text when the app is installed.</param>
+    /// <param name="textSubscribed">The text when the push notifications are subscribed.</param>
+    /// <param name="textBrowserNotSupported">The text when the browser has no push notifications.</param>
+    /// <param name="textIosHandling">The text how to get the push notifications on iOS (add the app to the home screen).</param>
+    /// <param name="textStopped">The text when the push notifications are stopped.</param>
+    /// <param name="textNotificationsBlocked">The text when the notifications are blocked in the browser.</param>
+    /// <param name="textNotificationsBlockedMobile">The text when the notifications are blocked on a mobile device.</param>
+    /// <param name="textRequestingPermission">The text while the permission is requested.</param>
+    /// <param name="textPermissionGranted">The text when the permission is granted.</param>
+    /// <param name="textPermissionDenied">The text when the permission is denied.</param>
+    /// <param name="textPermissionDeniedMobile">The text when the permission is denied on a mobile device.</param>
+    /// <param name="textPermissionDismissed">The text when the permission request is dismissed.</param>
+    /// <returns>The JS.</returns>
     public static string CreateSubscriptionsJs(
         string textAppInstalled,
         string textSubscribed,

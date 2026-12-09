@@ -204,7 +204,7 @@ public static class TopicRepositoryExtensions
         /// <summary>
         /// Lists the topics with posts the user has not read (newer than the read tracking of the topic and its forum)
         /// </summary>
-        /// <param name="userId">
+        /// <param name="pageUserId">
         /// The user id.
         /// </param>
         /// <param name="sinceDate">
@@ -812,6 +812,9 @@ public static class TopicRepositoryExtensions
         /// </param>
         /// <param name="whereCriteria">
         /// The where Criteria.
+        /// </param>
+        /// <param name="onlyUnread">
+        /// Only the topics with posts the user has not read (the read tracking in the database).
         /// </param>
         /// <returns>
         /// Returns the paged Topic List

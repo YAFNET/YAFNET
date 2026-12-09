@@ -115,7 +115,7 @@ public class ServiceLocatorEventRaiser : IRaiseEvent
     /// <typeparam name="T">
     /// </typeparam>
     /// <returns>
-    ///     The <see cref="IList" />.
+    ///     The <see cref="IList{T}"/>.
     /// </returns>
     private IList<IHandleEvent<T>> GetAggregatedAndOrderedEventHandlers<T>() where T : IAmEvent
     {

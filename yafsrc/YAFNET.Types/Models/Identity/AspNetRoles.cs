@@ -123,6 +123,9 @@ public class AspNetRoles<TKey> : IEntity, IHasId<TKey>
     [Required]
     public string Name { get; set; }
 
+    /// <summary>
+    /// Gets or sets the normalized role name of ASP.NET Core Identity (not stored).
+    /// </summary>
     [Ignore]
     [StringLength(50)]
     public string NormalizedName { get; set; }

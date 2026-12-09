@@ -125,13 +125,13 @@ public static class ActivityRepositoryExtensions
         }
 
         /// <summary>
-        /// Sets all Notifications as read for the topic
+        /// Sets the notification of an achievement (trophy) as read for the user.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
-        /// <param name="topicId">
-        /// The message id.
+        /// <param name="achievementId">
+        /// The achievement id.
         /// </param>
         public void UpdateAchievementNotification(int userId,
             int achievementId)
@@ -144,6 +144,15 @@ public static class ActivityRepositoryExtensions
             BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
         }
 
+        /// <summary>
+        /// Sets all notifications of a topic as read for the user (e.g. when the user opens the topic).
+        /// </summary>
+        /// <param name="userId">
+        /// The user id.
+        /// </param>
+        /// <param name="topicId">
+        /// The topic id.
+        /// </param>
         public void UpdateTopicNotification(int userId,
             int topicId)
         {
@@ -168,6 +177,15 @@ public static class ActivityRepositoryExtensions
                 a => a.UserID == userId && a.Notification);
         }
 
+        /// <summary>
+        /// Gets the number of unread notifications of the user about replies in watched forums and topics.
+        /// </summary>
+        /// <param name="userId">
+        /// The user id.
+        /// </param>
+        /// <returns>
+        /// The number of unread notifications.
+        /// </returns>
         public int GetUnreadWatchTopics(int userId)
         {
             // -- count Watch Topics

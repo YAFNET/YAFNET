@@ -630,7 +630,7 @@ public static class IRepositoryExtensions
         /// Load References.
         /// </param>
         /// <returns>
-        /// The <see cref="T"/> .
+        /// The <typeparamref name="T"/> .
         /// </returns>
         public T GetById(int id, bool includeReference = false)
         {
@@ -648,7 +648,7 @@ public static class IRepositoryExtensions
         /// Load References.
         /// </param>
         /// <returns>
-        /// The <see cref="T"/> .
+        /// The <typeparamref name="T"/> .
         /// </returns>
         public Task<T> GetByIdAsync(int id, bool includeReference = false)
         {
@@ -683,7 +683,7 @@ public static class IRepositoryExtensions
         /// </summary>
         /// <param name="criteria">The criteria.</param>
         /// <returns>
-        /// The <see cref="T" /> .
+        /// The <typeparamref name="T"/> .
         /// </returns>
         public T GetSingle(Expression<Func<T, bool>> criteria)
         {
@@ -696,7 +696,7 @@ public static class IRepositoryExtensions
         /// <param name="criteria">The criteria.</param>
         /// <param name="cancellationToken">The Cancellation token</param>
         /// <returns>
-        /// The <see cref="T" /> .
+        /// The <typeparamref name="T"/> .
         /// </returns>
         public Task<T> GetSingleAsync(Expression<Func<T, bool>> criteria, CancellationToken cancellationToken = default)
         {
