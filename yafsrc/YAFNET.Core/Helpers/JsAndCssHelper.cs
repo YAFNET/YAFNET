@@ -29,7 +29,7 @@ using System;
 using YAF.Core.Utilities.MinifyUtils;
 
 /// <summary>
-/// Minifies JavaScript and CSS.
+/// Minifies JavaScript and prepares CSS (it is only trimmed) for the inline script and style blocks.
 /// </summary>
 public static class JsAndCssHelper
 {
@@ -55,23 +55,17 @@ public static class JsAndCssHelper
     }
 
     /// <summary>
-    /// Compresses CSS
+    /// Prepares CSS for an inline style block: it is only trimmed, the JavaScript minifier removed the spaces of
+    /// the descendant selectors (".a .b" became ".a.b").
     /// </summary>
     /// <param name="css">
     /// The Uncompressed Input CSS
     /// </param>
     /// <returns>
-    /// The compressed CSS output.
+    /// The trimmed CSS.
     /// </returns>
     public static string CompressCss(string css)
     {
-        try
-        {
-            return JsMinify.Minify(css);
-        }
-        catch (Exception)
-        {
-            return css;
-        }
+        return css?.Trim();
     }
 }

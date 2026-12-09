@@ -161,6 +161,14 @@ public class JavaScriptBlocksTests
     }
 
     [Test]
+    [Description("The CSS of the custom BBCodes keeps its selectors (the JavaScript minifier turned '.a .b' into '.a.b')")]
+    public void Css_Keeps_Descendant_Selectors_Test()
+    {
+        JsAndCssHelper.CompressCss("  .spoiler .title { color: red; }\r\n.a > .b { margin: 0 auto; }\r\n")
+            .Should().Be(".spoiler .title { color: red; }\r\n.a > .b { margin: 0 auto; }");
+    }
+
+    [Test]
     [Description("The logout dialog posts the logout form (with the antiforgery token), it does not open the logout link")]
     public void LogOut_Submits_Form_Test()
     {
