@@ -107,6 +107,17 @@ public partial class ScenarioTests
             await SaveAsync(string.Empty);
 
             this.Value($"{Signature}{userId}").Should().BeOfType<DBNull>("the empty signature removes it");
+
+            // the preview of an empty signature (the field is bound as null)
+            await this.OpenEditUserAsync(userId, admin);
+
+            var (previewResponse, previewBody) = await HtmlForms.SubmitAsync(
+                admin,
+                $"/Admin/EditUser/UsersSignature?userId={userId}",
+                "Preview",
+                new Dictionary<string, string> { ["Signature"] = string.Empty });
+
+            OkPage(previewResponse, previewBody);
         }
         finally
         {
