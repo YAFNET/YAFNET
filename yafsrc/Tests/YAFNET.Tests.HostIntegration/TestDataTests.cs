@@ -140,6 +140,19 @@ public class TestDataTests : ForumHostTests
 
         body.Should().Contain($"0 Private Messages, You should enter valid {Quote}to{Quote} user name.");
 
+        // private messages marked read (the update quotes its column names, PostgreSQL did not find unquoted ones)
+        await CreateAsync(
+            new Dictionary<string, string>
+            {
+                ["Input.PMessagesNumber"] = "2",
+                ["Input.From"] = HostApplication.AdminName,
+                ["Input.To"] = HostApplication.AdminName,
+                ["Input.MarkRead"] = "true"
+            });
+
+        this.Scalar("select count(*) from yaf_PrivateMessage where (Flags & 1) = 0").Should().Be(0, "the messages are marked read");
+        this.Scalar("select count(*) from yaf_PrivateMessage").Should().BeGreaterThanOrEqualTo(2);
+
         // a category of the other board: its forum gets the access mask of that board
         await CreateAsync(
             new Dictionary<string, string>

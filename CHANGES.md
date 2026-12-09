@@ -115,6 +115,7 @@ YetAnotherForum.NET Changelog
 * Board index: "load more" could leave out forums and show others twice when forums (or categories) have the same sort order (e.g. all 0), each page was ordered by the sort orders only and the database could return the tied forums in another order for each page (seen on PostgreSQL); the IDs break the ties now
 * Admin > Edit User > Signature: the preview of an empty signature showed the error page (the empty field is bound as null, only the save checked it)
 * My Topics > Watched topics: every topic showed the watching user as its starter (the user was joined on the user of the watch, not on the starter of the topic)
+* Admin > Test Data: private messages created with "mark read" failed on PostgreSQL after they were created, the update used unquoted column names (PostgreSQL folds them to lower case and did not find Flags and ToUserId)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

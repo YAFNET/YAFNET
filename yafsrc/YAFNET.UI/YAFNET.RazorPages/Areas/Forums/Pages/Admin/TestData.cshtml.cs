@@ -632,7 +632,7 @@ public class TestDataModel : AdminPage
                 var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
 
                 return db.ExecuteSqlAsync(
-                    $" update {updateExpression.Table<PrivateMessage>()} set Flags = Flags | 1 where ToUserId = {toUser.ID}");
+                    $" update {updateExpression.Table<PrivateMessage>()} set {updateExpression.Column<PrivateMessage>(x => x.Flags)} = {updateExpression.Column<PrivateMessage>(x => x.Flags)} | 1 where {updateExpression.Column<PrivateMessage>(x => x.ToUserId)} = {toUser.ID}");
             });
 
         // Clearing cache with old permissions data...
