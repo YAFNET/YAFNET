@@ -24,6 +24,8 @@
 
 namespace YAF.Tests.Data;
 
+using System.Globalization;
+
 using Autofac;
 
 using NSubstitute;
@@ -207,32 +209,63 @@ public class SocialServicesTests
     }
 
     [Test]
-    [Description("Reputation percentage: 0 is neutral, the limits are 0% and 100%, more points never mean less")]
+    [Description("Reputation percentage with negative reputation: 0 points are the middle, each side is scaled to its own limit, no jumps")]
     public void Reputation_Percentage_Test()
     {
         var reputation = this.board.Resolve<IReputation>();
 
         // defaults: -100 .. 500, negative allowed
         reputation.ConvertPointsToPercentage(0).Should().Be(50);
+        reputation.ConvertPointsToPercentage(250).Should().Be(75, "half of the highest reputation is half of the positive side");
+        reputation.ConvertPointsToPercentage(200).Should().BeLessThan(100, "the bar is only full at the highest reputation");
         reputation.ConvertPointsToPercentage(500).Should().Be(100);
         reputation.ConvertPointsToPercentage(5000).Should().Be(100);
+        reputation.ConvertPointsToPercentage(-50).Should().Be(25, "half of the lowest reputation is half of the negative side");
         reputation.ConvertPointsToPercentage(-100).Should().Be(0);
         reputation.ConvertPointsToPercentage(-1000).Should().Be(0);
 
         var values = Enumerable.Range(-120, 640).Select(reputation.ConvertPointsToPercentage).ToList();
         values.Should().BeInAscendingOrder().And.OnlyContain(v => v >= 0 && v <= 100);
+        values.Zip(values.Skip(1), (a, b) => b - a).Should().OnlyContain(step => step <= 0.5f, "one point never jumps");
+
+        // the lowest reputation entered without the minus
+        this.board.BoardSettings.ReputationMaxNegative = 100;
+        reputation.ConvertPointsToPercentage(-50).Should().Be(25);
     }
 
-    [TestCase(0f, "HATED", " bg-danger")]
-    [TestCase(10f, "HOSTILE", " bg-warning")]
-    [TestCase(45f, "UNFRIENDLY", " bg-info")]
-    [TestCase(55f, "NEUTRAL", " bg-info")]
-    [TestCase(70f, "FRIENDLY", " bg-success")]
-    [TestCase(85f, "HONORED", " bg-success")]
-    [TestCase(100f, "EXALTED", " bg-success")]
-    [Description("The reputation bar text and colour follow the percentage")]
-    public void Reputation_Bar_Test(float percentage, string expectedText, string expectedColor)
+    [Test]
+    [Description("Reputation percentage without negative reputation: the bar goes from 0 points to the highest reputation")]
+    public void Reputation_Percentage_Without_Negative_Test()
     {
+        this.board.BoardSettings.ReputationAllowNegative = false;
+
+        var reputation = this.board.Resolve<IReputation>();
+
+        reputation.ConvertPointsToPercentage(0).Should().Be(0);
+        reputation.ConvertPointsToPercentage(-5).Should().Be(0);
+        reputation.ConvertPointsToPercentage(1).Should().BeApproximately(0.2f, 0.001f, "the first point doesn't jump to the middle");
+        reputation.ConvertPointsToPercentage(250).Should().Be(50);
+        reputation.ConvertPointsToPercentage(500).Should().Be(100);
+        reputation.ConvertPointsToPercentage(5000).Should().Be(100);
+    }
+
+    [TestCase(true, 0f, "HATED", " bg-danger")]
+    [TestCase(true, 10f, "HATED", " bg-danger")]
+    [TestCase(true, 20f, "HOSTILE", " bg-warning")]
+    [TestCase(true, 40f, "UNFRIENDLY", " bg-warning")]
+    [TestCase(true, 50f, "NEUTRAL", " bg-secondary")]
+    [TestCase(true, 60f, "FRIENDLY", " bg-info")]
+    [TestCase(true, 75f, "HONORED", " bg-success")]
+    [TestCase(true, 100f, "EXALTED", " bg-success")]
+    [TestCase(false, 0f, "NEUTRAL", " bg-secondary")]
+    [TestCase(false, 10f, "FRIENDLY", " bg-info")]
+    [TestCase(false, 50f, "HONORED", " bg-success")]
+    [TestCase(false, 90f, "EXALTED", " bg-success")]
+    [Description("The reputation bar text and colour: three even steps on each side of neutral, without negative reputation a new member is neutral")]
+    public void Reputation_Bar_Test(bool allowNegative, float percentage, string expectedText, string expectedColor)
+    {
+        this.board.BoardSettings.ReputationAllowNegative = allowNegative;
+
         var reputation = this.board.Resolve<IReputation>();
 
         reputation.GetReputationBarText(percentage).Should().Be($"[REPUTATION_VALUES.{expectedText}]");
@@ -241,12 +274,32 @@ public class SocialServicesTests
     }
 
     [Test]
-    [Description("The reputation bar renders the percentage with a dot as decimal separator")]
+    [Description("The reputation bar renders the percentage with a dot as decimal separator, the text below the bar")]
     public void Reputation_Bar_Html_Test()
     {
-        var html = this.board.Resolve<IReputation>().GenerateReputationBar(0, this.alice);
+        var culture = CultureInfo.CurrentCulture;
 
-        html.Should().Contain("style=\"width:50%;\"").And.Contain("[REPUTATION_VALUES.NEUTRAL]");
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+
+            var html = this.board.Resolve<IReputation>().GenerateReputationBar(1, this.alice);
+
+            html.Should().Contain("style=\"width:50.1%;\"").And.Contain("aria-valuenow=\"50.1\"")
+                .And.Contain(">50.1% ([REPUTATION_VALUES.FRIENDLY])</div>");
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = culture;
+        }
+
+        // without negative reputation a new member has an empty, neutral bar (not "Hated")
+        this.board.BoardSettings.ReputationAllowNegative = false;
+
+        var empty = this.board.Resolve<IReputation>().GenerateReputationBar(0, this.alice);
+
+        empty.Should().Contain("style=\"width:0%;\"").And.Contain("bg-secondary")
+            .And.Contain(">0% ([REPUTATION_VALUES.NEUTRAL])</div>").And.NotContain("HATED");
     }
 
     [Test]

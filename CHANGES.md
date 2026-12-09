@@ -152,6 +152,7 @@ YetAnotherForum.NET Changelog
 * Admin > Prune: starting a prune while another prune task was still running (e.g. started by another admin after the page was opened) said "Prune Task Scheduled" although no task was started; the page says that a prune task is running and a new one can be started when it is finished
 * Notifications: the notifications of deleted topics, of topics in forums the user can't read (anymore) and of deleted achievements were left out after the paging, the pages of the notification list were short or empty and the total counted the hidden ones; they are left out before the paging and the count
 * Admin > Event Log: with the theme "auto" (the system setting) the badge of the exception source always had the dark colors, the server took "auto" for dark; the badge follows the theme shown by the browser
+* Reputation bar: the bar was full at 200 points although the highest reputation is 500, on the negative side -99 points showed 25 % and -100 points 0 %, and without negative reputation a new member was "Hated" in red and the first point jumped to 50 %; with negative reputation 0 points are the middle and each side is scaled to its own limit (lowest and highest reputation of the host settings), without it the bar goes from 0 points (empty, "Neutral") to the highest reputation; the levels are three even steps on each side (Hated, Hostile, Unfriendly - Neutral - Friendly, Honored, Exalted), the percentage and level are shown below the bar on the profile
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
