@@ -29,15 +29,16 @@ using System.Reflection;
 using YAF.Core.Services;
 
 /// <summary>
-/// The footer html helper.
+/// Renders the footer of the forum.
 /// </summary>
 public static class FooterHtmlHelper
 {
     /// <summary>
-    /// The footer helper.
+    /// Renders the footer: the link to the privacy policy, the copyright and version of YAF.NET (unless hidden in the
+    /// board settings) and the page generation time (if enabled).
     /// </summary>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The footer content.
     /// </returns>
     public static IHtmlContent FooterHelper(this IHtmlHelper _)
     {
@@ -53,10 +54,10 @@ public static class FooterHtmlHelper
     }
 
     /// <summary>
-    /// Renders the rules link.
+    /// Renders the link to the privacy policy.
     /// </summary>
     /// <param name="content">
-    /// The content.
+    /// The content the link is added to.
     /// </param>
     private static void RenderRulesLink(HtmlContentBuilder content)
     {
@@ -76,10 +77,11 @@ public static class FooterHtmlHelper
     }
 
     /// <summary>
-    /// The render version.
+    /// Renders the <c>Powered by YAF.NET</c> link (with the version if enabled) and the copyright link, unless the
+    /// copyright is hidden in the board settings.
     /// </summary>
     /// <param name="content">
-    /// The content.
+    /// The content the links are added to.
     /// </param>
     private static void RenderVersion(HtmlContentBuilder content)
     {
@@ -124,10 +126,11 @@ public static class FooterHtmlHelper
     }
 
     /// <summary>
-    /// The render generated and debug.
+    /// Stops the page stopwatch and renders the page generation time (if enabled); a debug build also renders a
+    /// debug notice, the data provider and the loaded modules.
     /// </summary>
     /// <param name="content">
-    /// The content.
+    /// The content the texts are added to.
     /// </param>
     private static void RenderGeneratedAndDebug(HtmlContentBuilder content)
     {

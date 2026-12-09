@@ -47,7 +47,7 @@ public static class PluginMenuHtmlHelper
     /// </summary>
     /// <param name="_">The html helper.</param>
     /// <param name="menu">The menu.</param>
-    /// <returns>The <see cref="IHtmlContent"/>.</returns>
+    /// <returns>The links, or nothing if no plugin adds a link to the menu.</returns>
     public static IHtmlContent PluginMenu(this IHtmlHelper _, ForumMenu menu)
     {
         var content = new HtmlContentBuilder();

@@ -31,7 +31,8 @@ using System.Threading.Tasks;
 using YAF.Core.Context;
 
 /// <summary>
-/// The YAF BBCode control.
+/// The base class of the BB code modules: a module renders a BB code whose <c>ModuleClass</c> is set
+/// (see <c>BBCodeExtensions.xml</c> and the custom BB codes) instead of a replace expression.
 /// </summary>
 public class BBCodeControl : IHaveServiceLocator, IHaveLocalization
 {
@@ -44,17 +45,18 @@ public class BBCodeControl : IHaveServiceLocator, IHaveLocalization
     }
 
     /// <summary>
-    ///   Gets or sets MessageID.
+    /// Gets or sets the id of the message that contains the BB code (<c>null</c> or <c>0</c> e.g. for a preview or a signature).
     /// </summary>
     public int? MessageID { get; set; }
 
     /// <summary>
-    ///   Gets or sets DisplayUserID.
+    /// Gets or sets the id of the author of the message or signature.
     /// </summary>
     public int? DisplayUserID { get; set; }
 
     /// <summary>
-    ///   Gets or sets Parameters.
+    /// Gets or sets the values of the BB code: the named groups of the search expression (e.g. <c>inner</c>, the text
+    /// between the tags).
     /// </summary>
     public Dictionary<string, string> Parameters { get; set; } = [];
 
@@ -74,13 +76,13 @@ public class BBCodeControl : IHaveServiceLocator, IHaveLocalization
     public IServiceLocator ServiceLocator => PageContext.ServiceLocator;
 
     /// <summary>
-    /// Creates a Unique ID
+    /// Creates a random id for an HTML element.
     /// </summary>
     /// <param name="prefix">
     /// The prefix.
     /// </param>
     /// <returns>
-    /// The get unique id.
+    /// The prefix followed by five random characters, or ten random characters without a prefix.
     /// </returns>
     public static string GetUniqueId(string prefix)
     {
@@ -90,13 +92,13 @@ public class BBCodeControl : IHaveServiceLocator, IHaveLocalization
     }
 
     /// <summary>
-    /// XSS Encode input String.
+    /// HTML-encodes a value (with the encoder of the current page).
     /// </summary>
     /// <param name="data">
     /// The data.
     /// </param>
     /// <returns>
-    /// The encoded string.
+    /// The encoded string, or <c>null</c> if <paramref name="data"/> is <c>null</c>.
     /// </returns>
     public static string HtmlEncode(object data)
     {
@@ -111,7 +113,7 @@ public class BBCodeControl : IHaveServiceLocator, IHaveLocalization
     }
 
     /// <summary>
-    /// Gets the localized string.
+    /// Gets the localized text of the tag on the page <c>BBCODEMODULE</c>.
     /// </summary>
     /// <param name="tag">
     /// The tag.
@@ -120,7 +122,7 @@ public class BBCodeControl : IHaveServiceLocator, IHaveLocalization
     /// The default string.
     /// </param>
     /// <returns>
-    /// Returns the localized string.
+    /// The localized text, or <paramref name="defaultString"/> if the language has no such text.
     /// </returns>
     protected string LocalizedString(string tag, string defaultString)
     {
@@ -130,11 +132,12 @@ public class BBCodeControl : IHaveServiceLocator, IHaveLocalization
     }
 
     /// <summary>
-    /// The render.
+    /// Renders the BB code (the base class renders nothing).
     /// </summary>
     /// <param name="stringBuilder">
-    ///     The string builder.
+    ///     The string builder the HTML is appended to.
     /// </param>
+    /// <returns>A task that completes when the BB code is rendered.</returns>
     public virtual Task RenderAsync(StringBuilder stringBuilder)
     {
         return Task.CompletedTask;

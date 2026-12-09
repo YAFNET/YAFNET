@@ -25,7 +25,9 @@
 namespace YAF.Web.TagHelpers;
 
 /// <summary>
-/// The message post tag helper.
+/// Renders the <c>&lt;message&gt;</c> tag: a message with all BB codes formatted. With the <c>message</c> attribute the
+/// text is formatted as is (e.g. a preview), otherwise the current message is rendered with the deleted or edit note,
+/// the link to the answer and the signature.
 /// </summary>
 [HtmlTargetElement("message")]
 public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
@@ -36,10 +38,10 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     public ILocalization Localization => field ??= this.Get<ILocalization>();
 
     /// <summary>
-    /// Gets or sets the current message.
+    /// Gets or sets the message to render (also sets the <see cref="MessageFlags"/>).
     /// </summary>
     /// <value>
-    /// The current message.
+    /// The current message; an empty message if set to <c>null</c>.
     /// </value>
     public Message CurrentMessage {
         get;
@@ -51,38 +53,38 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    ///   Gets Edited.
+    /// Gets the time the current message was last edited (the time it was posted if it was never edited).
     /// </summary>
     public DateTime Edited => this.CurrentMessage.Edited ?? this.CurrentMessage.Posted;
 
     /// <summary>
-    ///   Gets or sets a value indicating whether Show the Edit Message if needed.
+    /// Gets or sets a value indicating whether to show the edit note (when, who and why) below an edited message.
     /// </summary>
     public bool ShowEditMessage { get; set; }
 
     /// <summary>
-    ///   Gets or sets a value indicating whether ShowAttachments.
+    /// Gets or sets a value indicating whether to show the attachments (not used by the tag helper).
     /// </summary>
     public bool ShowAttachments { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets a value indicating whether show answer message link.
+    /// Gets or sets a value indicating whether to show the link to the answer of the topic below the first post.
     /// </summary>
     public bool ShowAnswerMessageLink { get; set; } = true;
 
     /// <summary>
-    ///   Gets or sets a value indicating whether ShowSignature.
+    /// Gets or sets a value indicating whether to show the signature of the author.
     /// </summary>
     public bool ShowSignature { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets a value indicating whether this instance is ad.
+    /// Gets or sets a value indicating whether the message is an advertisement (its HTML is rendered without formatting).
     /// </summary>
-    /// <value><c>true</c> if this instance is ad; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the message is an advertisement; otherwise, <c>false</c>.</value>
     public bool IsAd { get; set; }
 
     /// <summary>
-    /// Gets or sets the display user id.
+    /// Gets or sets the id of the author of the message (for the BB codes that depend on the author and the signature).
     /// </summary>
     public int? DisplayUserId { get; set; }
 
@@ -95,17 +97,17 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    ///   Gets or sets a value indicating whether IsModeratorChanged.
+    /// Gets or sets a value indicating whether the message was edited or deleted by a moderator.
     /// </summary>
     public virtual bool IsModeratorChanged { get; set; }
 
     /// <summary>
-    ///   Gets or sets Message.
+    /// Gets or sets the text to format instead of the current message (e.g. a preview).
     /// </summary>
     public virtual string Message { get; set; }
 
     /// <summary>
-    ///   Gets or sets MessageID.
+    /// Gets or sets the message id (<c>0</c> if not set).
     /// </summary>
     public virtual int? MessageId {
         get => field ?? 0;
@@ -113,7 +115,7 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    ///   Gets or sets MessageFlags.
+    /// Gets or sets the flags of the message (how it is formatted).
     /// </summary>
     public virtual MessageFlags MessageFlags {
         get => field ?? new MessageFlags(0);
@@ -121,7 +123,7 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    ///   Gets or sets Signature.
+    /// Gets or sets the signature of the author (BB code).
     /// </summary>
     public virtual string Signature { get; set; }
 
@@ -131,7 +133,8 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    /// The process.
+    /// Renders the <see cref="Message"/> text, or the current message in a <c>div class="selectionQuoteable"</c> with the
+    /// message id, and the signature.
     /// </summary>
     /// <param name="context">
     /// The context.
@@ -140,7 +143,7 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     /// The output.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A task that completes when the message is rendered.
     /// </returns>
     public async override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
@@ -194,11 +197,12 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// The render signature.
+    /// Renders the signature (HTML removed, all BB codes formatted) below the message.
     /// </summary>
     /// <param name="output">
     ///     The output.
     /// </param>
+    /// <returns>A task that completes when the signature is rendered.</returns>
     protected async virtual Task RenderSignatureAsync(TagHelperOutput output)
     {
         // the signature below the message (styled by post-card.scss)
@@ -223,7 +227,7 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// The render deleted message.
+    /// Renders the note of a deleted message (deleted by the user or a moderator) with the reason instead of the text.
     /// </summary>
     /// <param name="output">
     /// The output.
@@ -277,7 +281,8 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the edited message.
+    /// Renders the edit note below an edited message: when and by whom it was edited, the reason and (for members) the
+    /// link to the message history.
     /// </summary>
     /// <param name="output">
     /// The output.
@@ -362,13 +367,13 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the answer message.
+    /// Renders the link to the message that is marked as answer of the topic.
     /// </summary>
     /// <param name="output">
     /// The output.
     /// </param>
     /// <param name="answerMessageId">
-    /// The answer message identifier.
+    /// The id of the answer message.
     /// </param>
     protected virtual void RenderAnswerMessage(TagHelperOutput output, int answerMessageId)
     {
@@ -395,11 +400,12 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// The render message.
+    /// Renders the <see cref="Message"/> text: an advertisement as is, otherwise with all BB codes formatted.
     /// </summary>
     /// <param name="output">
     ///     The output.
     /// </param>
+    /// <returns>A task that completes when the message is rendered.</returns>
     protected async virtual Task RenderSimpleMessageAsync(TagHelperOutput output)
     {
         if (this.IsAd)
@@ -418,11 +424,13 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// The render message.
+    /// Renders the current message: the deleted note, the unformatted text or the formatted message with the edit
+    /// note and the link to the answer.
     /// </summary>
     /// <param name="output">
     ///     The output.
     /// </param>
+    /// <returns>A task that completes when the message is rendered.</returns>
     protected async virtual Task RenderMessageAsync(TagHelperOutput output)
     {
         if (this.MessageFlags.IsDeleted)

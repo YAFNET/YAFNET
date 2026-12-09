@@ -25,18 +25,18 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The description meta tag html helper.
+/// Renders the description meta tag of the board.
 /// </summary>
 public static class DescriptionMetaTagHtmlHelper
 {
     /// <summary>
-    /// The canonical meta tag.
+    /// Renders a <c>&lt;meta name="description"&gt;</c> tag with the description of the board settings.
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The meta tag, or nothing if the board has no description.
     /// </returns>
     public static IHtmlContent DescriptionMetaTag(this IHtmlHelper htmlHelper)
     {

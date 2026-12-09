@@ -25,24 +25,25 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// Class AlphaSortHtmlHelper.
+/// Renders the letter filter of the members list.
 /// </summary>
 public static class AlphaSortHtmlHelper
 {
     /// <summary>
-    /// Render Member list alpha sort
+    /// Renders a button group with a link to the members list for every letter of the character set of the language
+    /// (<c>LANGUAGE.CHARSET</c>); the selected letter is shown as active. Hidden on small screens.
     /// </summary>
     /// <param name="htmlHelper">
     ///     The html helper.
     /// </param>
     /// <param name="userList">
-    /// The user list.
+    /// The user list (not used).
     ///  </param>
     /// <param name="currentLetter">
     /// The current selected letter.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The button group.
     /// </returns>
     public static IHtmlContent AlphaSort(this IHtmlHelper htmlHelper, List<PagedUser> userList, char currentLetter)
     {

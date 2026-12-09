@@ -25,18 +25,19 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The Help Menu html helper.
+/// Renders the navigation of the help pages.
 /// </summary>
 public static class HelpMenuHtmlHelper
 {
     /// <summary>
-    /// The help menu.
+    /// Renders the menu of the help pages: an accordion of the help categories with their pages (the category of the
+    /// current page is expanded and the page is bold) for large screens and a dropdown for small screens.
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The accordion and the dropdown.
     /// </returns>
     public static IHtmlContent HelpMenu(this IHtmlHelper htmlHelper)
     {

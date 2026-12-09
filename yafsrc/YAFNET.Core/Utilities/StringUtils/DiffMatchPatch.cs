@@ -27,29 +27,30 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// The compatibility extensions.
+/// Java and JavaScript string and list functions used by the port of the diff algorithm.
 /// </summary>
 internal static class CompatibilityExtensions
 {
     /// <summary>
-    /// JScript splice function
+    /// Removes items from the list and inserts new items in their place (like the JavaScript <c>splice</c> function).
     /// </summary>
     /// <param name="input">
-    /// The input.
+    /// The list.
     /// </param>
     /// <param name="start">
-    /// The start.
+    /// The index of the first item to remove.
     /// </param>
     /// <param name="count">
-    /// The count.
+    /// The number of items to remove.
     /// </param>
     /// <param name="objects">
-    /// The objects.
+    /// The items to insert.
     /// </param>
     /// <typeparam name="T">
+    /// The type of the items.
     /// </typeparam>
     /// <returns>
-    /// Returns spliced list
+    /// The removed items
     /// </returns>
     public static List<T> Splice<T>(this List<T> input, int start, int count, params T[] objects)
     {
@@ -61,19 +62,19 @@ internal static class CompatibilityExtensions
     }
 
     /// <summary>
-    /// Java substring function
+    /// Gets the part of the string from <paramref name="begin"/> to <paramref name="end"/> (like the Java <c>substring</c> function).
     /// </summary>
     /// <param name="s">
-    /// The s.
+    /// The string.
     /// </param>
     /// <param name="begin">
-    /// The begin.
+    /// The index of the first character.
     /// </param>
     /// <param name="end">
-    /// The end.
+    /// The index after the last character.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The substring.
     /// </returns>
     public static string JavaSubstring(this string s, int begin, int end)
     {
@@ -88,22 +89,22 @@ internal static class CompatibilityExtensions
      * which means: delete "Hello", add "Goodbye" and keep " world."
      */
 /// <summary>
-/// Enum Operation
+/// The operation of a <see cref="Diff"/>.
 /// </summary>
 public enum Operation
 {
     /// <summary>
-    /// The delete
+    /// The text was deleted.
     /// </summary>
     Delete,
 
     /// <summary>
-    /// The insert
+    /// The text was inserted.
     /// </summary>
     Insert,
 
     /// <summary>
-    /// The equal
+    /// The text is in both texts.
     /// </summary>
     Equal
 }
@@ -114,7 +115,7 @@ public enum Operation
 public class Diff
 {
     /// <summary>
-    /// The operation
+    /// Gets or sets the operation (delete, insert or equal).
     /// </summary>
     public Operation Operation { get; set; }
 
@@ -1303,7 +1304,7 @@ public class DiffMatchPatch
     }
 
     /// <summary>
-    /// Convert a Diff list into a pretty HTML report.
+    /// Converts a diff list into HTML: a paragraph per diff, inserted text green, deleted text red (the text is encoded).
     /// </summary>
     /// <param name="diffs">List of Diff objects.</param>
     /// <returns>HTML representation.</returns>

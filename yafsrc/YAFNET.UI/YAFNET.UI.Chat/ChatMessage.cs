@@ -39,7 +39,7 @@ using YAF.Types.Interfaces.Services;
 namespace YAF.UI.Chat;
 
 /// <summary>
-/// A class which represents the Private Message Table.
+/// A message of the chat (one table for all boards).
 /// </summary>
 [Serializable]
 public class ChatMessage : IEntity, IHaveID
@@ -52,41 +52,41 @@ public class ChatMessage : IEntity, IHaveID
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the id of the user who sent the message.
     /// </summary>
     [Required]
     public int UserId { get; set; }
 
     /// <summary>
-    /// Gets or sets the board id.
+    /// Gets or sets the id of the board of the chat.
     /// </summary>
     [Required]
     public int BoardId { get; set; }
 
     /// <summary>
-    /// Gets or sets the created.
+    /// Gets or sets the time the message was sent (UTC).
     /// </summary>
     [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the text of the message (without HTML).
     /// </summary>
     [CustomField(OrmLiteVariables.MaxTextUnicode)]
     [Required]
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets the avatar URL.
+    /// Gets or sets the avatar URL of the sender (not stored).
     /// </summary>
     /// <value>The avatar URL.</value>
     [Ignore]
     public string AvatarUrl { get; set; }
 
     /// <summary>
-    /// Gets or sets the date time.
+    /// Gets the time the message was sent, formatted for the current user (relative if the board shows relative times).
     /// </summary>
-    /// <value>The date time.</value>
+    /// <value>The formatted time.</value>
     [Ignore]
     public string DateTime =>
         BoardContext.Current.Get<BoardSettings>().ShowRelativeTime

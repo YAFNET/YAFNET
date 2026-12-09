@@ -25,7 +25,7 @@
 namespace YAF.Web.TagHelpers;
 
 /// <summary>
-/// The Breadcrumb tag helper.
+/// Renders the <c>&lt;breadcrumb&gt;</c> tag as the Bootstrap breadcrumb of the page links of the current page.
 /// </summary>
 [HtmlTargetElement("breadcrumb")]
 public class BreadCrumbTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
@@ -41,7 +41,8 @@ public class BreadCrumbTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliza
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    /// The process.
+    /// Renders a <c>nav</c> with an <c>ol class="breadcrumb"</c>: a link for every page link with a url, the last
+    /// item (without url) as active text. Does nothing if the page has no page links.
     /// </summary>
     /// <param name="context">
     /// The context.
@@ -50,7 +51,7 @@ public class BreadCrumbTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliza
     /// The output.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A completed task.
     /// </returns>
     public override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {

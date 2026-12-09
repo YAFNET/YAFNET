@@ -32,11 +32,8 @@ using Microsoft.AspNetCore.Routing;
 using RouteData = Microsoft.AspNetCore.Routing.RouteData;
 
 /// <summary>
-/// Class PagerTagHelper.
-/// Implements the <see cref="TagHelper" />
-/// Implements the <see cref="IPager" />
-/// Implements the <see cref="IHaveServiceLocator" />
-/// Implements the <see cref="IHaveLocalization" />
+/// Renders the <c>&lt;pager&gt;</c> tag as a Bootstrap pagination: the number of pages, links to the first, previous,
+/// next and last page and to up to five pages around the current page. Nothing is rendered for a single page.
 /// </summary>
 /// <seealso cref="TagHelper" />
 /// <seealso cref="IPager" />
@@ -69,38 +66,37 @@ public class PagerTagHelper : TagHelper, IPager, IHaveServiceLocator, IHaveLocal
     public ViewContext ViewContext { get; set; }
 
     /// <summary>
-    /// Gets or sets the name of the query.
+    /// Gets or sets the name of the query value of the page number.
     /// </summary>
-    /// <value>The name of the query.</value>
+    /// <value>The name of the query value; <c>p</c> if not set.</value>
     [HtmlAttributeName("query-name")]
     public string QueryName { get; set; }
 
     /// <summary>
-    ///   Gets or sets Count.
+    /// Gets or sets the number of items of the list.
     /// </summary>
     [HtmlAttributeName("count")]
     public int Count { get; set; }
 
     /// <summary>
-    ///   Gets or sets CurrentPageIndex.
+    /// Gets or sets the zero-based index of the current page (if not set, it is read from the url).
     /// </summary>
     [HtmlAttributeName("current-page-index")]
     public int CurrentPageIndex { get; set; }
 
     /// <summary>
-    ///   Gets or sets PageSize.
+    /// Gets or sets the number of items per page.
     /// </summary>
     [HtmlAttributeName("page-size")]
     public int PageSize { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether to use Submit buttons or links.
+    /// Gets or sets a value indicating whether the pages are submit buttons (with <c>formaction</c>) instead of links.
     /// </summary>
     [HtmlAttributeName("use-submit")] public bool UseSubmit { get; set; } = true;
 
     /// <summary>
-    /// Synchronously executes the <see cref="T:Microsoft.AspNetCore.Razor.TagHelpers.TagHelper" /> with the given <paramref name="context" /> and
-    /// <paramref name="output" />.
+    /// Renders the pagination as a <c>nav</c> with a <c>ul class="pagination"</c>, if the list has more than one page.
     /// </summary>
     /// <param name="context">Contains information associated with the current HTML tag.</param>
     /// <param name="output">A stateful HTML element used to generate an HTML tag.</param>
@@ -156,9 +152,11 @@ public class PagerTagHelper : TagHelper, IPager, IHaveServiceLocator, IHaveLocal
     }
 
     /// <summary>
-    /// The output links.
+    /// Renders the list items with the links to the first and previous page, the pages around the current page and
+    /// the next and last page. The links keep the route and query values of the current page.
     /// </summary>
-    /// <param name="routeData"></param>
+    /// <param name="routeData">The route data of the current page.</param>
+    /// <returns>The list items.</returns>
     private HtmlContentBuilder OutputLinks(RouteData routeData)
     {
         var query = routeData.Values.ToDictionary(q => q.Key, q => q.Value.ToString());
@@ -318,10 +316,12 @@ public class PagerTagHelper : TagHelper, IPager, IHaveServiceLocator, IHaveLocal
     }
 
     /// <summary>
-    /// Gets the link URL.
+    /// Gets the url of a page of the list.
     /// </summary>
+    /// <param name="query">The route and query values of the current page (the page number is set in it).</param>
+    /// <param name="page">The one-based page number.</param>
     /// <returns>
-    /// The get link url.
+    /// The url of the page.
     /// </returns>
     private string GetLinkUrl(Dictionary<string, string> query, int page)
     {

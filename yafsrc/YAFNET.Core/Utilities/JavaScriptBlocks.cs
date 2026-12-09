@@ -27,7 +27,8 @@ using System.Web;
 namespace YAF.Core.Utilities;
 
 /// <summary>
-/// Contains the JavaScript Blocks
+/// The inline scripts of the pages (registered with the inline elements of the board context or written into the
+/// page); the texts in them are encoded for JavaScript strings.
 /// </summary>
 public static class JavaScriptBlocks
 {
@@ -115,17 +116,18 @@ public static class JavaScriptBlocks
           """;
 
     /// <summary>
-    /// Gets Board Tags JavaScript
+    /// Gets the script of the tags select of a topic: a Choices.js select that searches the tags of the board, allows
+    /// new tags and stores the selected tags comma separated in a hidden field.
     /// </summary>
     /// <param name="inputId">
-    /// The input Id.
+    /// The id of the select.
     /// </param>
-    /// <param name="hiddenId"></param>
+    /// <param name="hiddenId">The id of the hidden field with the selected tags.</param>
     /// <param name="placeHolder">
     /// The placeholder for the select
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The script.
     /// </returns>
     public static string GetBoardTagsJs(string inputId, string hiddenId, string placeHolder)
     {
@@ -214,12 +216,13 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Gets the Bootstrap Tab Load JS.
+    /// Gets the script that shows the last selected tab of a page (stored in a hidden field, <c>View1</c> by default)
+    /// and stores the tab the user selects.
     /// </summary>
-    /// <param name="tabId">The tab Id.</param>
-    /// <param name="hiddenId">The hidden field id.</param>
+    /// <param name="tabId">The id of the tab list.</param>
+    /// <param name="hiddenId">The id of the hidden field with the selected tab.</param>
     /// <returns>
-    /// Returns the Bootstrap Tab Load JS string
+    /// The script
     /// </returns>
     public static string BootstrapTabsLoadJs(string tabId, string hiddenId)
     {
@@ -244,12 +247,12 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Gets the Bootstrap Lazy Load Tab EditUser JS.
+    /// Gets the script of the admin edit user page that loads the content of a tab when it is shown for the first time.
     /// </summary>
-    /// <param name="area">The area.</param>
-    /// <param name="userId">The user identifier.</param>
-    /// <param name="editorJs">The editor js file.</param>
-    /// <returns>string.</returns>
+    /// <param name="area">The area of the forum (empty if the forum is not in an area).</param>
+    /// <param name="userId">The id of the edited user.</param>
+    /// <param name="editorJs">The script of the signature editor, run when the signature tab is loaded.</param>
+    /// <returns>The script.</returns>
     public static string EditUserTabsLoadJs(string area, int userId, string editorJs)
     {
         var areaPath = area.IsSet() ? $"/{area}" : string.Empty;
@@ -464,16 +467,17 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// The event log collapse toggle button JS.
+    /// Gets the script that switches the icon and text of the collapse buttons of the page (e.g. the details of the
+    /// event log) when they are clicked.
     /// </summary>
     /// <param name="hideText">
-    /// The hide Text.
+    /// The text of an expanded button.
     /// </param>
     /// <param name="showText">
-    /// The show Text.
+    /// The text of a collapsed button.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The script.
     /// </returns>
     public static string CollapseToggleJs(string hideText, string showText)
     {
@@ -494,13 +498,13 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Load Go to Anchor
+    /// Gets the script that scrolls to an element (without the smooth scrolling) when the page is loaded.
     /// </summary>
     /// <param name="anchor">
-    /// The anchor.
+    /// The id of the element.
     /// </param>
     /// <returns>
-    /// The load goto anchor.
+    /// The script.
     /// </returns>
     public static string LoadGotoAnchor(string anchor)
     {
@@ -517,12 +521,12 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// script for the reaction buttons, replaces the reactions box with the answer of the api
+    /// Gets the script of the reaction buttons: <c>setReaction</c> sends the reaction and replaces the reactions box with the answer of the api
     ///   (the tooltips of the replaced box are removed, the ones of the new box created; they are not animated,
     ///   a hide animation would end after the tooltip is removed)
     /// </summary>
     /// <returns>
-    /// The set reaction JS.
+    /// The script.
     /// </returns>
     // a method like the other script blocks
 #pragma warning disable S3400
@@ -561,18 +565,19 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Creates the yaf editor js.
+    /// Creates the script of the BBCode editor (<c>yafEditor</c>) with the localized texts of its dialogs, and the
+    /// <c>setStyle</c> and <c>insertAttachment</c> functions of the toolbar.
     /// </summary>
-    /// <param name="editorId">The editor identifier.</param>
-    /// <param name="urlTitle">The URL title.</param>
-    /// <param name="urlDescription">The URL description.</param>
-    /// <param name="urlImageTitle">The URL image title.</param>
-    /// <param name="urlImageDescription">The URL image description.</param>
-    /// <param name="description">The description.</param>
-    /// <param name="mediaTitle">The media title.</param>
-    /// <param name="insertNote">The insert note.</param>
-    /// <param name="typeTitle">The type title.</param>
-    /// <returns>System.String.</returns>
+    /// <param name="editorId">The id of the textarea.</param>
+    /// <param name="urlTitle">The title of the link dialog.</param>
+    /// <param name="urlDescription">The description of the link dialog.</param>
+    /// <param name="urlImageTitle">The title of the image dialog.</param>
+    /// <param name="urlImageDescription">The description of the image dialog.</param>
+    /// <param name="description">The label of the description field.</param>
+    /// <param name="mediaTitle">The title of the media dialog.</param>
+    /// <param name="insertNote">The title of the note dialog.</param>
+    /// <param name="typeTitle">The label of the note type.</param>
+    /// <returns>The script.</returns>
     public static string CreateEditorJs(
             string editorId,
             string urlTitle,
@@ -618,15 +623,17 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Creates the SCEditor js.
+    /// Creates the script that turns the textarea into the SCEditor WYSIWYG editor, and the <c>setStyle</c> and
+    /// <c>insertAttachment</c> functions.
     /// </summary>
-    /// <param name="editorId">The editor identifier.</param>
-    /// <param name="maxLength">The maximum length.</param>
-    /// <param name="locale">The locale.</param>
-    /// <param name="toolbar">The toolbar.</param>
-    /// <param name="styles">The styles.</param>
-    /// <param name="extensionsUrl">The extensions URL.</param>
-    /// <param name="dragDropJs">The drag drop js.</param>
+    /// <param name="editorId">The id of the textarea.</param>
+    /// <param name="maxLength">The maximum number of characters (0 for no limit).</param>
+    /// <param name="locale">The language of the editor.</param>
+    /// <param name="toolbar">The buttons of the toolbar.</param>
+    /// <param name="styles">The style sheets of the editor content (quoted, comma separated).</param>
+    /// <param name="extensionsUrl">The url of the custom BB codes.</param>
+    /// <param name="dragDropJs">The options of the drag and drop upload (see <see cref="SCEditorDragDropJs"/>), or empty.</param>
+    /// <returns>The script.</returns>
     public static string CreateSCEditorJs(
         string editorId,
         int maxLength,
@@ -677,10 +684,10 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// The SCEditor drag drop js.
+    /// Gets the <c>dragdrop</c> option of the SCEditor: a dropped or pasted file is uploaded and inserted as attachment.
     /// </summary>
     /// <param name="fileUploaderUrl">The file uploader URL.</param>
-    /// <returns>string.</returns>
+    /// <returns>The option (starts with a comma).</returns>
     public static string SCEditorDragDropJs(string fileUploaderUrl)
     {
         return $$"""
@@ -737,14 +744,14 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Gets the Editor File Auto Upload JavaScript.
+    /// Gets the script that uploads the files dropped on the BBCode editor and inserts them as attachments.
     /// </summary>
     /// <param name="fileUploaderUrl">
     /// The file uploader URL.
     /// </param>
-    /// <param name="editorHolderCssClass"></param>
+    /// <param name="editorHolderCssClass">The CSS class of the element that accepts the files.</param>
     /// <returns>
-    /// Returns the FileUpload JavaScript.
+    /// The script.
     /// </returns>
     public static string FileAutoUploadLoadJs(
         string fileUploaderUrl, string editorHolderCssClass)
@@ -840,13 +847,13 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Gets the Editor File Auto Upload JavaScript.
+    /// Gets the script of the upload dialog: the drop area and the file input upload the files (<c>FileUploader</c>).
     /// </summary>
     /// <param name="fileUploaderUrl">
     /// The file uploader URL.
     /// </param>
     /// <returns>
-    /// Returns the FileUpload JavaScript.
+    /// The script.
     /// </returns>
     public static string FileUploadLoadJs(
         string fileUploaderUrl)
@@ -866,7 +873,8 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// select topics load JS.
+    /// Gets the script of the topic select: a Choices.js select with the topics of the selected forum (searched and
+    /// loaded page by page), the selected topic is stored in a hidden field.
     /// </summary>
     /// <param name="topicDropDownId">
     /// The topic drop down Id.
@@ -881,7 +889,7 @@ public static class JavaScriptBlocks
     /// The select placeholder.
     /// </param>
     /// <returns>
-    /// Returns the select topics load JS.
+    /// The script.
     /// </returns>
     public static string SelectTopicsLoadJs(
         string topicDropDownId,
@@ -964,9 +972,9 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// The load topics by forum js.
+    /// Gets the script that loads the topics of the selected forum into the topic select (for <see cref="SelectForumsLoadJs"/>).
     /// </summary>
-    /// <returns>System.String.</returns>
+    /// <returns>The script.</returns>
     public static string LoadTopicsByForumJs()
     {
         return $$"""
@@ -986,7 +994,7 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// select forum load JS.
+    /// Gets the script of the forum select: a Choices.js select with the forums (searched and loaded page by page).
     /// </summary>
     /// <param name="forumDropDownId">
     /// The forum drop down identifier.
@@ -995,19 +1003,19 @@ public static class JavaScriptBlocks
     /// The placeholder.
     /// </param>
     /// <param name="forumLink">
-    /// Go to Forum on select
+    /// Whether to go to the forum (or its link) when it is selected.
     /// </param>
     /// <param name="allForumsOption">
-    /// Add All Forums option
+    /// Whether to add the option "all forums" (instead of the placeholder).
     /// </param>
     /// <param name="selectedHiddenId">
-    /// The selected Hidden Id.
+    /// The id of the hidden field that stores the selected forum, or <c>null</c>.
     /// </param>
     /// <param name="topicsSelectJs">
-    /// The topics select js.
+    /// The script run when a forum is selected (e.g. <see cref="LoadTopicsByForumJs"/>), or <c>null</c>.
     /// </param>
     /// <returns>
-    /// Returns the select topics load JS.
+    /// The script.
     /// </returns>
     public static string SelectForumsLoadJs(
         string forumDropDownId,
@@ -1133,7 +1141,7 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Gets the Passwords strength checker JavaScript.
+    /// Gets the script that shows the strength of the new password and whether the confirmation matches.
     /// </summary>
     /// <param name="passwordClientId">The password client identifier.</param>
     /// <param name="confirmPasswordClientId">The confirm password client identifier.</param>
@@ -1252,13 +1260,13 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// The do quick search JS.
+    /// Gets the <c>quickSearch</c> function that opens the search page with the text of the quick search field.
     /// </summary>
     /// <param name="url">
-    /// The url.
+    /// The url of the search page.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The script.
     /// </returns>
     public static string DoQuickSearchJs(string url)
     {
@@ -1276,16 +1284,16 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Renders the Forum Icon Legend Popover JS.
+    /// Gets the script that adds the popover with the icon legend to the forum or topic icons.
     /// </summary>
     /// <param name="content">
-    /// The content.
+    /// The HTML of the legend (inserted as is into a quoted JavaScript string).
     /// </param>
     /// <param name="cssClass">
-    /// The CSS Class.
+    /// The CSS class of the icons.
     /// </param>
     /// <returns>
-    /// Returns the JS String
+    /// The script
     /// </returns>
     public static string ForumIconLegendPopoverJs(string content, string cssClass)
     {
@@ -1302,10 +1310,10 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// The Hover Card Load JS.
+    /// Gets the script that adds the user info hover card to the user links (<c>.hc-user</c>).
     /// </summary>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The script.
     /// </returns>
     public static string HoverCardJs()
     {
@@ -1319,13 +1327,13 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Click Button on Enter Key JS.
+    /// Gets the script of a key event handler that clicks the button when the Enter key is pressed.
     /// </summary>
     /// <param name="buttonClientId">
-    /// The button Client Id.
+    /// The id of the button.
     /// </param>
     /// <returns>
-    /// Returns the JS String
+    /// The script
     /// </returns>
     public static string ClickOnEnterJs(string buttonClientId)
     {
@@ -1336,7 +1344,7 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Opens the BootBox Confirm Dialog JS.
+    /// Gets the script that opens a confirm dialog when the page is loaded and goes to the link if the user confirms.
     /// </summary>
     /// <param name="title">
     /// The title.
@@ -1345,16 +1353,16 @@ public static class JavaScriptBlocks
     /// The text.
     /// </param>
     /// <param name="yes">
-    /// The yes.
+    /// The text of the yes button.
     /// </param>
     /// <param name="no">
-    /// The no.
+    /// The text of the no button.
     /// </param>
     /// <param name="link">
-    /// The link.
+    /// The url opened when the user confirms.
     /// </param>
     /// <returns>
-    /// Returns the JS String
+    /// The script
     /// </returns>
     public static string BootBoxConfirmJs(
         string title,
@@ -1391,16 +1399,16 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// The BootBox notify JS.
+    /// Gets the script that shows a notification.
     /// </summary>
     /// <param name="type">
-    /// The type.
+    /// The type (<c>success</c>, <c>info</c>, <c>warning</c>, <c>danger</c>).
     /// </param>
     /// <param name="body">
-    /// The body.
+    /// The message.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The script.
     /// </returns>
     public static string NotifyJs(string type, string body)
     {
@@ -1437,10 +1445,10 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// The BootBox notify JS.
+    /// Gets the <c>showModalNotify(type, body, formElement)</c> function that shows a notification (used by the modal dialogs).
     /// </summary>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The script.
     /// </returns>
     public static string ModalNotifyJs()
     {
@@ -1478,7 +1486,7 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Opens the BootBox Prompt Dialog JS.
+    /// Gets the script that opens the share topic dialog (a prompt with the link of the topic to copy).
     /// </summary>
     /// <param name="title">
     /// The title.
@@ -1487,16 +1495,16 @@ public static class JavaScriptBlocks
     /// The message.
     /// </param>
     /// <param name="cancel">
-    /// The cancel.
+    /// The text of the cancel button.
     /// </param>
     /// <param name="ok">
-    /// The ok.
+    /// The text of the ok button.
     /// </param>
     /// <param name="value">
-    /// The value.
+    /// The value of the prompt (the link).
     /// </param>
     /// <returns>
-    /// Returns the JS String
+    /// The script
     /// </returns>
     public static string BootBoxPromptJs(
         string title,
@@ -1509,7 +1517,8 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Select user load JS.
+    /// Gets the script of the user select: a Choices.js select that searches the users, the selected user is stored
+    /// in a hidden field.
     /// </summary>
     /// <param name="selectClientId">
     /// The id of the select
@@ -1521,7 +1530,7 @@ public static class JavaScriptBlocks
     /// The placeHolder.
     /// </param>
     /// <returns>
-    /// Returns the select user load JS.
+    /// The script.
     /// </returns>
     public static string SelectUsersLoadJs(
         string selectClientId,
@@ -1603,7 +1612,7 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// The Logout Dialog Load JS.
+    /// Gets the <c>LogOutClick</c> function: a confirm dialog that submits the logout form if the user confirms.
     /// </summary>
     /// <param name="title">
     /// The title.
@@ -1612,10 +1621,10 @@ public static class JavaScriptBlocks
     /// The text.
     /// </param>
     /// <param name="yes">
-    /// The yes.
+    /// The text of the yes button.
     /// </param>
     /// <param name="no">
-    /// The no.
+    /// The text of the no button.
     /// </param>
     /// <param name="formId">
     /// The id of the logout form (logout is a POST with the antiforgery token, a link could be used by other sites).
@@ -1657,13 +1666,14 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Renders toggleSelection Function JS.
+    /// Gets the <c>toggleSelection</c> function of the message history: at most two versions can be selected for the
+    /// comparison, a third selection is undone with a warning.
     /// </summary>
     /// <param name="message">
-    /// The message.
+    /// The warning.
     /// </param>
     /// <returns>
-    /// Returns the JS String
+    /// The script
     /// </returns>
     public static string ToggleDiffSelectionJs(string message)
     {
@@ -1691,10 +1701,10 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Modal dialogs functions js.
+    /// Gets the <c>dialogFunctions(event)</c> function that runs a script when a modal dialog is loaded.
     /// </summary>
-    /// <param name="functionsJs">The functions js.</param>
-    /// <returns>string.</returns>
+    /// <param name="functionsJs">The script to run.</param>
+    /// <returns>The script.</returns>
     public static string DialogFunctionsJs(string functionsJs)
     {
         return $$"""
@@ -1705,10 +1715,11 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Renders toggleSelection Function JS.
+    /// A script for the edit role page (not used by the pages): when it is saved, the access mask of every forum is
+    /// sent to the api.
     /// </summary>
     /// <returns>
-    /// Returns the JS String
+    /// The script
     /// </returns>
     public const string SetGroupMaskJs = """
                                          document.getElementById("Save").addEventListener("click", (e) => {
@@ -1747,10 +1758,10 @@ public static class JavaScriptBlocks
                                          """;
 
     /// <summary>
-    /// The cookie consent JS.
+    /// The <c>addConsentCookie(name, value, days)</c> function of the cookie consent.
     /// </summary>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The script.
     /// </returns>
     public const string CookieConsentJs = """
                                           function addConsentCookie(name, value, days) {
@@ -1784,7 +1795,7 @@ public static class JavaScriptBlocks
                                         """;
 
     /// <summary>
-    /// Form Validator JS.
+    /// The script that validates the forms with the class <c>needs-validation</c> before they are submitted.
     /// </summary>
     /// <returns>
     /// Returns the JS String
@@ -1804,9 +1815,9 @@ public static class JavaScriptBlocks
                                           """;
 
     /// <summary>
-    /// ToolTip js.
+    /// The script that creates the Bootstrap tooltips of the page (only if <c>tooltipTriggerList</c> is defined).
     /// </summary>
-    /// <returns>System.String.</returns>
+    /// <returns>The script.</returns>
     public const string ToolTipJs = """
                                     if (typeof tooltipTriggerList !== 'undefined') {const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
                                                      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))  }

@@ -40,9 +40,7 @@ using YAF.Types.Models;
 namespace YAF.UI.Chat.Areas.Chat.Pages;
 
 /// <summary>
-/// Class ChatModel.
-/// Implements the <see cref="PageModel" />
-/// Implements the <see cref="IHaveServiceLocator" />
+/// The chat page: shows the latest messages of the board and the message field (members only).
 /// </summary>
 /// <seealso cref="PageModel" />
 /// <seealso cref="IHaveServiceLocator" />

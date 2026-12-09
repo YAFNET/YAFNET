@@ -25,30 +25,32 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The active user stats html helper.
+/// Renders the counts of the active users.
 /// </summary>
 public static class ActiveUserStatsHtmlHelper
 {
     /// <summary>
-    /// The active user stats.
+    /// Renders the text with the number of active users, members, guests and (for admins) hidden users, e.g.
+    /// <c>5 active users, 2 members, 3 guests in the past 15 minutes</c>. If the user may view the active users, the
+    /// numbers link to the matching list of the active users page.
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
     /// </param>
     /// <param name="activeUsers">
-    /// The active users.
+    /// The number of active users (without the hidden users).
     /// </param>
     /// <param name="activeHidden">
-    /// The active hidden.
+    /// The number of active hidden users (counted and shown only for admins).
     /// </param>
     /// <param name="activeMembers">
-    /// The active members.
+    /// The number of active members.
     /// </param>
     /// <param name="activeGuests">
-    /// The active guests.
+    /// The number of active guests.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The text with the counts.
     /// </returns>
     public static IHtmlContent ActiveUserStats(
         this IHtmlHelper htmlHelper,

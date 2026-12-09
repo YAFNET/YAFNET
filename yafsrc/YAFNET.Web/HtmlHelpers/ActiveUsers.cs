@@ -25,12 +25,14 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The active users html helper.
+/// Renders the list of the active users (who is online).
 /// </summary>
 public static class ActiveUsersHtmlHelper
 {
     /// <summary>
-    /// The active users.
+    /// Renders the active users as an inline list of user links: a crawler is listed once, guests are only listed for
+    /// admins, hidden users only for admins and themselves (with an icon). More than one guest or crawler with the same
+    /// name gets the count after the name.
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
@@ -39,7 +41,7 @@ public static class ActiveUsersHtmlHelper
     /// The active users list.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The <c>ul</c> list, or nothing if the list is empty.
     /// </returns>
     public static IHtmlContent ActiveUsers(
         this IHtmlHelper htmlHelper,

@@ -12,37 +12,37 @@ using System;
 using System.IO;
 
 /// <summary>
-/// JS Minify Class
+/// Minifies JavaScript (a port of Douglas Crockford's JSMin): removes comments and insignificant whitespace.
 /// </summary>
 public class JsMinify
 {
     /// <summary>
-    /// The eof.
+    /// The end of the input.
     /// </summary>
     private const int EOF = -1;
 
     /// <summary>
-    /// The text reader.
+    /// The reader of the input code.
     /// </summary>
     private StringReader textReader;
 
     /// <summary>
-    /// The the a.
+    /// The current character (A).
     /// </summary>
     private int theA;
 
     /// <summary>
-    /// The the b.
+    /// The next character (B).
     /// </summary>
     private int theB;
 
     /// <summary>
-    /// The the lookahead.
+    /// The character read ahead, or <see cref="EOF"/>.
     /// </summary>
     private int theLookahead = EOF;
 
     /// <summary>
-    /// The writer.
+    /// The writer of the minified code.
     /// </summary>
     private StringWriter writer;
 
@@ -60,7 +60,7 @@ public class JsMinify
     /// The input code.
     /// </param>
     /// <returns>
-    /// The minify.
+    /// The minified code.
     /// </returns>
     public static string Minify(string inputCode)
     {
@@ -82,7 +82,7 @@ public class JsMinify
     /// action -- do something! What you do is determined by the argument: 1 Output A. Copy B to A. Get the next B. 2 Copy B to A. Get the next B. (Delete A). 3 Get the next B. (Delete B). action treats a string as a single character. Wow! action recognizes a regular expression if it is preceded by ( or , or =.
     /// </summary>
     /// <param name="d">
-    /// The d.
+    /// The action (1, 2 or 3).
     /// </param>
     private void Action(int d)
     {
@@ -194,7 +194,7 @@ public class JsMinify
     /// Check if Alphanum
     /// </summary>
     /// <param name="c">
-    /// The c.
+    /// The character.
     /// </param>
     /// <returns>
     /// return true if the character is a letter, digit, underscore, dollar sign, or non-ASCII character.
@@ -208,7 +208,7 @@ public class JsMinify
     /// next -- get the next character, excluding comments. peek() is used to see if a '/' is followed by a '/' or '*'.
     /// </summary>
     /// <returns>
-    /// The next.
+    /// The next character.
     /// </returns>
     /// <exception cref="Exception">
     /// Error: JSMIN Unterminated comment.
@@ -376,7 +376,7 @@ public class JsMinify
     /// Get the next character without getting it.
     /// </summary>
     /// <returns>
-    /// The peek.
+    /// The next character.
     /// </returns>
     private int Peek()
     {
@@ -385,10 +385,10 @@ public class JsMinify
     }
 
     /// <summary>
-    /// Puts the specified c.
+    /// Writes a character to the output.
     /// </summary>
     /// <param name="c">
-    /// The c.
+    /// The character.
     /// </param>
     private void Put(int c)
     {

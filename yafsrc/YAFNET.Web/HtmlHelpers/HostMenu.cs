@@ -25,15 +25,15 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The host menu html helper.
+/// Renders the host menu.
 /// </summary>
 public static class HostMenuHtmlHelper
 {
     /// <summary>
-    /// The Host menu.
+    /// Renders the items of the host menu (dropdown items) for a host admin.
     /// </summary>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The menu items, or nothing if the current user is no host admin.
     /// </returns>
     public static IHtmlContent HostMenu(this IHtmlHelper _)
     {
@@ -44,16 +44,17 @@ public static class HostMenuHtmlHelper
     }
 
     /// <summary>
-    /// Renders the menu items.
+    /// Renders the host settings sub menu, the boards, page access, languages, mail queue, the database sub menu and
+    /// restart app items (only for a host admin).
     /// </summary>
     /// <param name="content">
-    /// The content.
+    /// The content the items are added to.
     /// </param>
     /// <param name="context">
     /// The context.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The content.
     /// </returns>
     private static HtmlContentBuilder RenderMenuItems(HtmlContentBuilder content, BoardContext context)
     {
@@ -134,13 +135,13 @@ public static class HostMenuHtmlHelper
     }
 
     /// <summary>
-    /// Render the database sub menu
+    /// Renders the database sub menu (re-index, run SQL, backup).
     /// </summary>
     /// <param name="context">
     /// The context.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The <c>li</c> with the sub menu.
     /// </returns>
     private static TagBuilder RenderDatabaseMenu(BoardContext context)
     {
@@ -201,28 +202,28 @@ public static class HostMenuHtmlHelper
     }
 
     /// <summary>
-    /// Render Li and a Item
+    /// Renders a menu link with an icon and the text, in an <c>li</c>; a dropdown toggle is rendered as the link only.
     /// </summary>
     /// <param name="cssClass">
-    /// The CSS class.
+    /// The CSS class of the link.
     /// </param>
     /// <param name="linkText">
-    /// The link text.
+    /// The link text (also the tooltip).
     /// </param>
     /// <param name="linkUrl">
     /// The link URL.
     /// </param>
     /// <param name="isActive">
-    /// The is Active.
+    /// Whether the link is the current page (adds the <c>active</c> class).
     /// </param>
     /// <param name="isDropDownToggle">
-    /// The is Drop Down Toggle.
+    /// Whether the link opens a sub menu.
     /// </param>
     /// <param name="iconName">
-    /// The icon Name.
+    /// The name of the icon without the <c>fa-</c> prefix.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The <c>li</c> with the link, or the link of a dropdown toggle.
     /// </returns>
     private static TagBuilder RenderMenuItem(
         string cssClass,
@@ -266,13 +267,13 @@ public static class HostMenuHtmlHelper
     }
 
     /// <summary>
-    /// Render Host Settings Sub Menu
+    /// Renders the host settings sub menu (the tabs of the host settings page).
     /// </summary>
     /// <param name="context">
     /// The context.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The <c>li</c> with the sub menu.
     /// </returns>
     private static TagBuilder RenderSettingsMenu(
         BoardContext context)

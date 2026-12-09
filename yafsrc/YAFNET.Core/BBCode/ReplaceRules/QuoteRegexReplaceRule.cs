@@ -32,7 +32,8 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-/// Quote Block regular express replace
+/// The rule of the <c>[quote]</c> BB code: renders the quotes (with the name, the link to the quoted post and
+/// collapsed nested quotes), innermost first (rank 60).
 /// </summary>
 public partial class QuoteRegexReplaceRule : VariableRegexReplaceRule
 {
@@ -51,7 +52,7 @@ public partial class QuoteRegexReplaceRule : VariableRegexReplaceRule
     }
 
     /// <summary>
-    /// The replace.
+    /// Not supported: the rule loads the quoted post and only runs asynchronously (see <see cref="ReplaceAsync"/>).
     /// </summary>
     /// <param name="text">
     /// The text.
@@ -59,6 +60,7 @@ public partial class QuoteRegexReplaceRule : VariableRegexReplaceRule
     /// <param name="replacement">
     /// The replacement.
     /// </param>
+    /// <exception cref="NotSupportedException">Always.</exception>
     public override void Replace(ref string text, IReplaceBlocks replacement)
     {
         // the quote rule loads the quoted post, it only runs asynchronously
@@ -210,11 +212,11 @@ public partial class QuoteRegexReplaceRule : VariableRegexReplaceRule
     }
 
     /// <summary>
-    /// This just overrides how the inner value is handled
+    /// Returns the inner value unchanged.
     /// </summary>
     /// <param name="innerValue">The inner value.</param>
     /// <returns>
-    /// The get inner value.
+    /// The inner value.
     /// </returns>
     protected override string GetInnerValue(string innerValue)
     {

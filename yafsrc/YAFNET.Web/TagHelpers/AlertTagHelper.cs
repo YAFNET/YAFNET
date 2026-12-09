@@ -25,7 +25,8 @@
 namespace YAF.Web.TagHelpers;
 
 /// <summary>
-/// The Bootstrap alert tag helper.
+/// Renders the <c>&lt;alert&gt;</c> tag as a Bootstrap alert (<c>&lt;div class="alert alert-{type}" role="alert"&gt;</c>).
+/// The text is the content of the tag, the <c>message</c> attribute or the localized text of <c>localized-tag</c>.
 /// </summary>
 [HtmlTargetElement("alert")]
 public class AlertTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
@@ -47,53 +48,53 @@ public class AlertTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
     public ILocalization Localization => field ??= this.Get<ILocalization>();
 
     /// <summary>
-    /// Gets or sets the icon.
+    /// Gets or sets the name of the icon shown before the text (without the <c>fa-</c> prefix).
     /// </summary>
     [HtmlAttributeName("icon")]
     public string Icon { get; set; }
 
     /// <summary>
-    /// Gets or sets the icon text color.
+    /// Gets or sets the CSS class of the icon color (e.g. <c>text-danger</c>).
     /// </summary>
     [HtmlAttributeName("icon-text-color")]
     public string IconTextColor { get; set; }
 
     /// <summary>
-    /// Gets or sets the CSS class.
+    /// Gets or sets additional CSS classes of the alert.
     /// </summary>
     [HtmlAttributeName("class")]
     public string CssClass { get; set; }
 
     /// <summary>
-    /// Gets or sets the type.
+    /// Gets or sets the type of the alert (the Bootstrap color, e.g. <c>danger</c>, <c>info</c>).
     /// </summary>
     [HtmlAttributeName("type")]
     public MessageTypes Type { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether dismissible.
+    /// Gets or sets a value indicating whether the alert has a close button.
     /// </summary>
     [HtmlAttributeName("dismissible")]
     public bool Dismissible { get; set; }
 
     /// <summary>
-    /// Gets or sets the localized page.
+    /// Gets or sets the page of the localized text (the page of the current page if not set).
     /// </summary>
     public string LocalizedPage { get; set; }
 
     /// <summary>
-    /// Gets or sets the localized tag.
+    /// Gets or sets the tag of the localized text, used if the tag has no content and no message.
     /// </summary>
     public string LocalizedTag { get; set; }
 
     /// <summary>
-    /// Gets or sets the localized param0.
+    /// Gets or sets the value for <c>{0}</c> in the localized text.
     /// </summary>
-    /// <value>The localized param0.</value>
+    /// <value>The value for <c>{0}</c>.</value>
     public string LocalizedParam0 { get; set; }
 
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the text (HTML) of the alert, used if the tag has no content.
     /// </summary>
     public string Message { get; set; }
 
@@ -103,7 +104,7 @@ public class AlertTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The process.
+    /// Renders the alert: the icon, the text and, if dismissible, the close button.
     /// </summary>
     /// <param name="context">
     /// The context.

@@ -27,15 +27,16 @@ namespace YAF.Web.BBCodes;
 using Microsoft.AspNetCore.Mvc;
 
 /// <summary>
-/// The Album Image BB Code Module.
+/// Renders the <c>[albumimg]</c> BB code: a thumbnail of an album image that opens the full image in the lightbox.
 /// </summary>
 public class AlbumImage : BBCodeControl
 {
     /// <summary>
-    /// Render The Album Image as Link with Image
+    /// Renders the album image (the id between the tags) as a card with the thumbnail linked to the full image.
+    /// Renders nothing if the id is no whole number, the image does not exist or the albums are disabled.
     /// </summary>
     /// <param name="stringBuilder">
-    ///     The string Builder.
+    ///     The string builder the HTML is appended to.
     /// </param>
     public override Task RenderAsync(StringBuilder stringBuilder)
     {

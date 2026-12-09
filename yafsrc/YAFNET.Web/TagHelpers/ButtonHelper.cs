@@ -31,9 +31,9 @@ using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using YAF.Types.Constants;
 
 /// <summary>
-/// Class ButtonHelper.
-/// Implements the <see cref="TagHelper" />
-/// Implements the <see cref="IHaveServiceLocator" />
+/// Turns every <c>button</c> and <c>a</c> tag into a Bootstrap button: adds the button style and size classes, an
+/// id, the <c>type</c>, an icon, a (localized) text and title, and the Bootstrap data attributes for modals,
+/// dropdowns, collapses, popovers and confirm dialogs.
 /// </summary>
 /// <seealso cref="TagHelper" />
 /// <seealso cref="IHaveServiceLocator" />
@@ -45,7 +45,7 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
     /// Initializes a new instance of the <see cref="ButtonHelper"/> class.
     /// </summary>
     /// <param name="serviceLocator">The service locator.</param>
-    /// <param name="html">The HTML.</param>
+    /// <param name="html">The HTML helper (to render the icon badge).</param>
     public ButtonHelper(IServiceLocator serviceLocator, IHtmlHelper html)
     {
         this.ServiceLocator = serviceLocator;
@@ -53,106 +53,106 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets the button style.
+    /// Gets or sets the button style (the Bootstrap button classes, e.g. <c>btn btn-primary</c>).
     /// </summary>
-    /// <value>The button style.</value>
+    /// <value>The button style; <see cref="YAF.Types.Constants.ButtonStyle.None"/> adds no button class.</value>
     [DefaultValue(ButtonStyle.None)]
     public ButtonStyle ButtonStyle { get; set; }
 
     /// <summary>
-    /// Gets or sets the size of the button.
+    /// Gets or sets the size of the button (<c>btn-sm</c>, <c>btn-lg</c>).
     /// </summary>
     /// <value>The size of the button.</value>
     [DefaultValue(ButtonSize.Normal)]
     public ButtonSize ButtonSize { get; set; }
 
     /// <summary>
-    /// Gets or sets the icon.
+    /// Gets or sets the name of the icon shown before the text (without the <c>fa-</c> prefix).
     /// </summary>
     /// <value>
-    /// The icon.
+    /// The name of the icon.
     /// </value>
     public string Icon { get; set; }
 
     /// <summary>
-    /// Gets or sets the icon bade.
+    /// Gets or sets the name of a second icon shown as badge on the icon.
     /// </summary>
-    /// <value>The icon bade.</value>
+    /// <value>The name of the badge icon.</value>
     public string IconBade { get; set; }
 
     /// <summary>
-    /// Gets or sets the icon CSS Class.
+    /// Gets or sets the icon style class (e.g. <c>fas</c>, <c>far</c>).
     /// </summary>
     /// <value>
-    /// The icon CSS class.
+    /// The icon style class; <c>fa</c> if not set.
     /// </value>
     public string IconCssClass { get; set; }
 
     /// <summary>
-    /// Gets or sets the icon.
+    /// Gets or sets the CSS class of the icon color (e.g. <c>text-danger</c>).
     /// </summary>
     /// <value>
-    /// The icon.
+    /// The icon color class.
     /// </value>
     public string IconColor { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [icon mobile only].
+    /// Gets or sets a value indicating whether the text is hidden on small screens (only the icon is shown there).
     /// </summary>
-    /// <value><c>true</c> if [icon mobile only]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> to hide the text on small screens (it becomes the <c>aria-label</c>); otherwise, <c>false</c>.</value>
     public bool IconMobileOnly { get; set; }
 
     /// <summary>
-    /// Gets or sets the return confirm tag.
+    /// Gets or sets the tag of the localized question of a confirm dialog that is shown before the action.
     /// </summary>
     /// <value>
-    /// The return confirm tag.
+    /// The tag of the question; sets <c>data-bs-toggle="confirm"</c>.
     /// </value>
     public string ReturnConfirmTag { get; set; }
 
     /// <summary>
-    /// Gets or sets the text.
+    /// Gets or sets the text of the button (HTML, not encoded).
     /// </summary>
     /// <value>The text.</value>
     public string Text { get; set; }
 
     /// <summary>
-    /// Gets or sets the data target.
+    /// Gets or sets the url that is loaded, e.g. into an ajax modal (rendered as <c>data-url</c>).
     /// </summary>
     /// <value>
-    /// The data target.
+    /// The url.
     /// </value>
     public string BsTargetUrl { get; set; }
 
     /// <summary>
-    /// Gets or sets the bs target.
+    /// Gets or sets the target of a collapse (<c>data-bs-target</c>, only used with <c>bs-toggle="collapse"</c>).
     /// </summary>
-    /// <value>The bs target.</value>
+    /// <value>The selector of the target.</value>
     public string BsTarget { get; set; }
 
     /// <summary>
-    /// Gets or sets the data toggle.
+    /// Gets or sets the Bootstrap toggle (<c>data-bs-toggle</c>, e.g. <c>dropdown</c>, <c>collapse</c>, <c>ajax-modal</c>).
     /// </summary>
     /// <value>
-    /// The data toggle.
+    /// The toggle.
     /// </value>
     public string BsToggle { get; set; }
 
     /// <summary>
-    /// Gets or sets the data dismiss.
+    /// Gets or sets what the button closes (<c>data-bs-dismiss</c>, e.g. <c>modal</c>).
     /// </summary>
     public string BsDismiss { get; set; }
 
     /// <summary>
-    /// Gets or sets the content of the bs.
+    /// Gets or sets the content of a popover (<c>data-bs-content</c>, double quotes are replaced by single quotes).
     /// </summary>
-    /// <value>The content of the bs.</value>
+    /// <value>The content of the popover.</value>
     public string BsContent { get; set; }
 
     /// <summary>
-    /// Gets or sets the title non localized.
+    /// Gets or sets the title (tooltip) as text that is not localized.
     /// </summary>
-    /// <value>The title non localized.</value>
+    /// <value>The title.</value>
     public string TitleNonLocalized { get; set; }
 
     /// <summary>
@@ -166,7 +166,7 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
     public string TextLocalizedTag { get; set; }
 
     /// <summary>
-    /// Gets or sets the text parameter 0.
+    /// Gets or sets the value for <c>{0}</c> in the localized button text.
     /// </summary>
     public string TextParam0 { get; set; }
 
@@ -181,7 +181,7 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
     public string TitleLocalizedTag { get; set; }
 
     /// <summary>
-    /// Gets or sets the title parameter 0.
+    /// Gets or sets the value for <c>{0}</c> in the localized title (the title is then taken from the page of the current page).
     /// </summary>
     public string TitleParam0 { get; set; }
 
@@ -192,7 +192,7 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The HTML
+    /// The HTML helper.
     /// </summary>
     private readonly IHtmlHelper html;
 
@@ -205,7 +205,7 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
     public ViewContext ViewContext { get; set; }
 
     /// <summary>
-    /// The process.
+    /// Adds the classes, attributes, icon, text and title to the button.
     /// </summary>
     /// <param name="context">
     /// The context.
@@ -408,9 +408,9 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Renders the icon.
+    /// Renders the icon of the button (with a margin after it if the button has a text).
     /// </summary>
-    /// <returns>TagBuilder.</returns>
+    /// <returns>The <c>i</c> tag.</returns>
     public TagBuilder RenderIcon()
     {
         var iconColorClass = this.IconColor.IsSet() ? $" {this.IconColor}" : this.IconColor;
@@ -435,11 +435,10 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets the CSS class value.
+    /// Gets the CSS classes of the button style.
     /// </summary>
-    /// <param name="mode">The button action.</param>
-    /// <returns>Returns the CSS Class for the button</returns>
-    /// <exception cref="InvalidOperationException">Exception when other value</exception>
+    /// <param name="mode">The button style.</param>
+    /// <returns>The CSS classes, an empty string for <see cref="YAF.Types.Constants.ButtonStyle.None"/>.</returns>
     private static string GetAttributeValue(ButtonStyle mode)
     {
         return mode switch
@@ -461,16 +460,16 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets the CSS class value.
+    /// Gets the CSS class of the button size.
     /// </summary>
     /// <param name="size">
     /// The size.
     /// </param>
     /// <returns>
-    /// Returns the CSS Class for the button
+    /// The CSS class, an empty string for the normal size.
     /// </returns>
     /// <exception cref="InvalidOperationException">
-    /// Exception when other value
+    /// The size is not a known value.
     /// </exception>
     private static string GetButtonSizeClass(ButtonSize size)
     {

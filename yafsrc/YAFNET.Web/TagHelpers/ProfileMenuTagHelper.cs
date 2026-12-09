@@ -25,7 +25,7 @@
 namespace YAF.Web.TagHelpers;
 
 /// <summary>
-///  PageUser Profile Menu in the PageUser Control Panel
+/// Renders the <c>&lt;profileMenu&gt;</c> tag: the navigation of the account pages of the current user.
 /// </summary>
 [HtmlTargetElement("profileMenu")]
 public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
@@ -46,7 +46,8 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     public IServiceLocator ServiceLocator => this.PageContext.ServiceLocator;
 
     /// <summary>
-    /// The process.
+    /// Renders the links to the account pages as Bootstrap pills (only the pages the board settings and the
+    /// permissions of the user allow).
     /// </summary>
     /// <param name="context">
     /// The context.
@@ -54,6 +55,7 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     /// <param name="output">
     /// The output.
     /// </param>
+    /// <returns>A completed task.</returns>
     public override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
         output.TagName = null;
@@ -181,7 +183,8 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// The render menu item.
+    /// Renders the link to an account page with an icon and the text (hidden on small screens); the link of the
+    /// current page is active.
     /// </summary>
     /// <param name="cssClass">
     /// The CSS class.
@@ -190,14 +193,15 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     /// The page.
     /// </param>
     /// <param name="getText">
-    /// The get text.
+    /// The text of the link (also the tooltip and the <c>aria-label</c>).
     /// </param>
     /// <param name="iconName">
-    /// The icon name.
+    /// The name of the icon without the <c>fa-</c> prefix.
     /// </param>
     /// <param name="parameter">
-    /// The URL Parameter
+    /// The route values of the link, or <c>null</c>.
     /// </param>
+    /// <returns>The link.</returns>
     private TagBuilder RenderMenuItem(
         string cssClass,
         ForumPages page,

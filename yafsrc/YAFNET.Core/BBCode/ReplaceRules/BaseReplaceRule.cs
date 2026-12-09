@@ -28,9 +28,8 @@ using System;
 using System.Threading.Tasks;
 
 /// <summary>
-/// Base class for all replacement rules.
-///   Provides compare functionality based on the rule rank.
-///   Override replace to handle replacement differently.
+/// Base class for all replacement rules. The rules are sorted by their rank (lower ranks run first);
+/// override <see cref="Replace"/> (or <see cref="ReplaceAsync"/>) to do the replacement.
 /// </summary>
 // the rank only defines the order of the rules, two rules with the same rank are not equal
 #pragma warning disable S1210
@@ -38,23 +37,23 @@ public abstract class BaseReplaceRule : IComparable, IReplaceRule
 #pragma warning restore S1210
 {
     /// <summary>
-    ///   The rule rank.
+    ///   Gets or sets the rank of the rule: rules with a lower rank run first (default 50).
     /// </summary>
     public int RuleRank { get; set; } = 50;
 
     /// <summary>
-    ///   Gets RuleDescription.
+    ///   Gets a description of the rule (e.g. its search expression, for debugging).
     /// </summary>
     public virtual string RuleDescription => string.Empty;
 
     /// <summary>
-    /// The replace.
+    /// Applies the rule to the text.
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <param name="replacement">
-    /// The replacement.
+    /// The replacement blocks that keep the generated HTML out of the text until the end.
     /// </param>
     public abstract void Replace(ref string text, IReplaceBlocks replacement);
 
@@ -78,14 +77,15 @@ public abstract class BaseReplaceRule : IComparable, IReplaceRule
     }
 
     /// <summary>
-    /// The compare to.
+    /// Compares the rank of the rule with the rank of another rule.
     /// </summary>
     /// <param name="obj">
     /// The object to compare to.
     /// </param>
     /// <returns>
-    /// The <see cref="int"/>.
+    /// A negative number if this rule has a lower rank, 0 if the ranks are equal, a positive number if it has a higher rank.
     /// </returns>
+    /// <exception cref="ArgumentException"><paramref name="obj"/> is no <see cref="BaseReplaceRule"/>.</exception>
     public int CompareTo(object obj)
     {
         if (obj is not BaseReplaceRule otherRule)

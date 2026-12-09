@@ -25,15 +25,16 @@
 namespace YAF.Web.BBCodes;
 
 /// <summary>
-/// Hide Group BBCode Module
+/// Renders the <c>[group-hide]</c> BB code: content that only the members of the given roles see.
 /// </summary>
 public class GroupHide : BBCodeControl
 {
     /// <summary>
-    /// The render.
+    /// Renders the hidden content for admins, the author and the members of one of the roles of
+    /// <c>[group-hide=Role1;Role2]</c> (without roles for every registered user); guests and other users see an alert instead.
     /// </summary>
     /// <param name="stringBuilder">
-    ///     The string Builder.
+    ///     The string builder the HTML is appended to.
     /// </param>
     public async override Task RenderAsync(StringBuilder stringBuilder)
     {

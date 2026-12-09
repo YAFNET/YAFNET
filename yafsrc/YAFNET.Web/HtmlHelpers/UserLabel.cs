@@ -25,7 +25,7 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The user link html helper.
+/// Renders a user name without a link.
 /// </summary>
 public static class UserLabelHtmlHelper
 {
@@ -35,13 +35,13 @@ public static class UserLabelHtmlHelper
     extension(IHtmlHelper htmlHelper)
     {
         /// <summary>
-        /// The user link.
+        /// Renders the (encoded) display or user name of the user in a <c>span</c> with the style of the user (if styled names are enabled).
         /// </summary>
         /// <param name="user">
         /// The user.
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The <c>span</c> with the name.
         /// </returns>
         public IHtmlContent UserLabel(User user)
         {
@@ -63,13 +63,13 @@ public static class UserLabelHtmlHelper
         }
 
         /// <summary>
-        /// The user link.
+        /// Renders the (encoded) user name or crawler name in a <c>span</c> with the style of the user (if styled names are enabled).
         /// </summary>
-        /// <param name="userName"></param>
-        /// <param name="userStyle"></param>
-        /// <param name="crawlerName"></param>
+        /// <param name="userName">The user name.</param>
+        /// <param name="userStyle">The style of the user (not decoded).</param>
+        /// <param name="crawlerName">The name of the crawler, shown instead of the user name if set.</param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The <c>span</c> with the name.
         /// </returns>
         public IHtmlContent UserLabel(string userName, string userStyle, string crawlerName = null)
         {

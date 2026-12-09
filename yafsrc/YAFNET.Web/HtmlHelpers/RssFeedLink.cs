@@ -27,24 +27,25 @@ using Microsoft.AspNetCore.Mvc;
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The RSS Feed link html helper.
+/// Renders the link to the Atom feed of the current page.
 /// </summary>
 public static class RssFeedLinkHtmlHelper
 {
     /// <summary>
-    /// The RSS feed link.
+    /// Renders the link to the Atom feed of the current page (the topics of the forum, the posts of the topic or the latest
+    /// posts): a <c>&lt;link rel="alternate"&gt;</c> for the head, or a button with the feed icon.
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
     /// </param>
     /// <param name="feedType">
-    /// The feed Type.
+    /// The feed type (not used, the feed depends on the current page).
     /// </param>
     /// <param name="renderAsButton">
-    /// The render As Button.
+    /// Whether to render a button (<c>a</c>) instead of a <c>link</c> tag.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The link, or nothing if the Atom feeds are disabled.
     /// </returns>
     public static IHtmlContent RssFeedLink(
         this IHtmlHelper htmlHelper,

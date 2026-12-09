@@ -39,9 +39,7 @@ using YAF.Types.Models;
 namespace YAF.UI.Chat;
 
 /// <summary>
-/// Class AllChatHub.
-/// Implements the <see cref="Hub" />
-/// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// The SignalR hub of the chat: saves the messages of the members and sends them to all pages of the chat.
 /// </summary>
 /// <seealso cref="Hub" />
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
@@ -55,9 +53,12 @@ public class AllChatHub : Hub, IHaveServiceLocator
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    /// Sends the message.
+    /// Saves a message (HTML removed, trimmed, shortened to <see cref="ChatRules.MaxMessageLength"/>) and sends it to
+    /// all clients (<c>ReceiveMessage</c> with the id, name, avatar and color of the sender, the text and the UTC time).
+    /// Guests, suspended users and empty messages are ignored.
     /// </summary>
     /// <param name="message">The message.</param>
+    /// <returns>A task that completes when the message is sent.</returns>
     public async Task SendMessage(string message)
     {
         // the page sends guests to the login page, but the hub can be called directly
@@ -103,7 +104,7 @@ public class AllChatHub : Hub, IHaveServiceLocator
     /// Gets the background color of the messages of a user (the messages of the other users).
     /// </summary>
     /// <param name="user">The user.</param>
-    /// <returns>The css color.</returns>
+    /// <returns>The CSS color: the first six characters of the user's provider key as hex color, a Bootstrap color for a user without key.</returns>
     public static string GetUserColor(User user)
     {
         // the guest user has no ProviderUserKey (messages of guests could be sent before the hub checked it)

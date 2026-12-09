@@ -25,7 +25,7 @@
 namespace YAF.Web.TagHelpers;
 
 /// <summary>
-/// The html direction helper.
+/// Sets the text direction and language attributes of the <c>html</c> tag.
 /// </summary>
 [HtmlTargetElement("html")]
 public class HtmlDirectionHelper : TagHelper, IHaveServiceLocator
@@ -47,7 +47,8 @@ public class HtmlDirectionHelper : TagHelper, IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Sets the direction, language and bs theme tag for the root html tag
+    /// Sets <c>dir="rtl"</c> for a right-to-left language and <c>lang</c> to the two letter code of the culture of the
+    /// current language.
     /// </summary>
     /// <param name="context">
     /// The context.

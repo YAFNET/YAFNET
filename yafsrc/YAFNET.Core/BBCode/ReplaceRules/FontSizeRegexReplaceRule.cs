@@ -29,7 +29,7 @@ using System;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// For the font size with replace
+/// The rule of the <c>[size]</c> BB code: converts the size to a percentage (rank 25).
 /// </summary>
 public class FontSizeRegexReplaceRule : VariableRegexReplaceRule
 {
@@ -52,13 +52,13 @@ public class FontSizeRegexReplaceRule : VariableRegexReplaceRule
     }
 
     /// <summary>
-    /// Override to change default variable handling...
+    /// Converts the <c>size</c> variable to a percentage; other variables are not changed.
     /// </summary>
     /// <param name="variableName">The variable name.</param>
     /// <param name="variableValue">The variable value.</param>
-    /// <param name="handlingValue">The handling value.</param>
+    /// <param name="handlingValue">The handling value (not used).</param>
     /// <returns>
-    /// The manage variable value.
+    /// The value of the variable.
     /// </returns>
     protected override string ManageVariableValue(string variableName, string variableValue, string handlingValue)
     {
@@ -66,10 +66,10 @@ public class FontSizeRegexReplaceRule : VariableRegexReplaceRule
     }
 
     /// <summary>
-    /// Gets the size of the font.
+    /// Gets the font size: the sizes 1 to 9 are mapped to 50% to 180%, larger numbers are percent (at most 400%).
     /// </summary>
     /// <param name="inputStr">The input string.</param>
-    /// <returns>Returns the Font size</returns>
+    /// <returns>The font size in percent (e.g. <c>100%</c>).</returns>
     private static string GetFontSize(string inputStr)
     {
         int[] sizes = [50, 70, 80, 90, 100, 120, 140, 160, 180];

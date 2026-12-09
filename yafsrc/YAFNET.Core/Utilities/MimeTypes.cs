@@ -33,25 +33,25 @@ using Microsoft.Extensions.Logging;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Based on a solution by
+/// Checks whether the content type of an uploaded file matches its extension (the known types are in
+/// <c>resources/mimeTypes.json</c>). Based on a solution by
 /// https://forums.asp.net/t/1964610.aspx?How+to+check+the+uploaded+file+is+SECURE+
-/// The mime types.
 /// </summary>
 public static class MimeTypes
 {
     /// <summary>
-    /// The mime types.
+    /// The known mime types (loaded on first use).
     /// </summary>
     private static List<MimeType> _mimeTypes;
 
     /// <summary>
-    /// Check if File Content Type is correct
+    /// Checks whether the content type of the uploaded file is a known type of its extension.
     /// </summary>
     /// <param name="file">
     /// The file.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if the content type matches the extension; otherwise, <c>false</c> (logged).
     /// </returns>
     public static bool FileMatchContentType(IFormFile file)
     {
@@ -59,7 +59,7 @@ public static class MimeTypes
     }
 
     /// <summary>
-    /// Check if File Content Type is correct
+    /// Checks whether the content type is a known type of the extension of the file name.
     /// </summary>
     /// <param name="fileName">
     /// The file Name.
@@ -68,7 +68,7 @@ public static class MimeTypes
     /// The content Type.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if the content type matches the extension; otherwise, <c>false</c> (logged).
     /// </returns>
     public static bool FileMatchContentType(string fileName, string contentType)
     {
@@ -90,7 +90,7 @@ public static class MimeTypes
     }
 
     /// <summary>
-    /// The initialize mime type lists.
+    /// Loads the known mime types (cached).
     /// </summary>
     private static void InitializeMimeTypeLists()
     {
@@ -100,9 +100,9 @@ public static class MimeTypes
     }
 
     /// <summary>
-    /// Loads the json.
+    /// Loads the mime types from <c>mimeTypes.json</c> in the resources folder.
     /// </summary>
-    /// <returns>List&lt;MimeType&gt;.</returns>
+    /// <returns>The mime types.</returns>
     private static List<MimeType> LoadJson()
     {
         var json = File.ReadAllText(Path.Combine(BoardContext.Current.Get<BoardInfo>().WebRootPath, BoardContext.Current.Get<BoardFolders>().Resources, "mimeTypes.json"));

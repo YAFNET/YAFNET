@@ -27,12 +27,14 @@ namespace YAF.Web.HtmlHelpers;
 using Microsoft.AspNetCore.Mvc;
 
 /// <summary>
-/// Class TopicContainerHtmlHelper.
+/// Renders a topic in the topic list.
 /// </summary>
 public static class TopicContainerHtmlHelper
 {
     /// <summary>
-    /// The active users.
+    /// Renders the row of a topic in the topic list: the topic icon, the status badge (moved, poll, sticky,
+    /// announcement), the new posts badge, the linked name, the replies and views, a pager to the pages of the
+    /// topic, the description, the topic starter (with a button to mark a read topic as unread) and the last post.
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
@@ -41,10 +43,10 @@ public static class TopicContainerHtmlHelper
     /// The Paged Topic
     /// </param>
     /// <param name="isLastItem">
-    /// Indicate if it is last item in list
+    /// Whether it is the last topic of the list (rendered without the bottom border).
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The row of the topic.
     /// </returns>
     public static IHtmlContent TopicContainer(
         this IHtmlHelper htmlHelper,
@@ -200,13 +202,13 @@ public static class TopicContainerHtmlHelper
     }
 
     /// <summary>
-    /// Renders the last post.
+    /// Adds the column with the last post of the topic to the row and the row to the content.
     /// </summary>
     /// <param name="htmlHelper">The HTML helper.</param>
     /// <param name="topic">The topic.</param>
-    /// <param name="mainDiv">The main div.</param>
-    /// <param name="content">The content.</param>
-    /// <returns>IHtmlContentBuilder.</returns>
+    /// <param name="mainDiv">The row of the topic.</param>
+    /// <param name="content">The content the row is added to.</param>
+    /// <returns>The content.</returns>
     private static IHtmlContentBuilder RenderLastPost(IHtmlHelper htmlHelper, PagedTopic topic, TagBuilder mainDiv, HtmlContentBuilder content)
     {
         var lastPostColumn = new TagBuilder(HtmlTag.Div);
@@ -241,7 +243,7 @@ public static class TopicContainerHtmlHelper
     /// <param name="htmlHelper">The HTML helper.</param>
     /// <param name="topic">The topic.</param>
     /// <param name="context">The context.</param>
-    /// <returns>The <see cref="TagBuilder"/>.</returns>
+    /// <returns>The button.</returns>
     private static TagBuilder RenderMarkUnreadButton(IHtmlHelper htmlHelper, PagedTopic topic, BoardContext context)
     {
         var localization = context.Get<ILocalization>();
@@ -270,7 +272,7 @@ public static class TopicContainerHtmlHelper
     /// <param name="htmlHelper">The HTML helper.</param>
     /// <param name="topic">The topic.</param>
     /// <param name="context">The context.</param>
-    /// <returns>The <see cref="TagBuilder"/>.</returns>
+    /// <returns>The <c>div</c> with the starter and the time.</returns>
     private static TagBuilder RenderTopicStarter(IHtmlHelper htmlHelper, PagedTopic topic, BoardContext context)
     {
         var starter = new TagBuilder(HtmlTag.Div);
@@ -315,17 +317,18 @@ public static class TopicContainerHtmlHelper
     }
 
     /// <summary>
-    /// Gets the topic image.
+    /// Gets the icon of a topic: a comment icon (green with new posts) with a second icon for a moved, locked or
+    /// popular (fire) topic.
     /// </summary>
     /// <param name="item">
-    ///     The item.
+    ///     The topic.
     /// </param>
     /// <param name="lastRead">
-    ///     The last Read.
+    ///     The time the current user last read the topic.
     /// </param>
-    /// <param name="htmlHelper"></param>
+    /// <param name="htmlHelper">The HTML helper.</param>
     /// <returns>
-    /// Returns the Topic Image
+    /// The stacked icons
     /// </returns>
     private static IHtmlContent GetTopicIcon(PagedTopic item, DateTime lastRead, IHtmlHelper htmlHelper)
     {
@@ -387,16 +390,17 @@ public static class TopicContainerHtmlHelper
     }
 
     /// <summary>
-    /// Checks if the Topic is Hot or not
+    /// Checks whether the topic is popular (hot): the last post is within the popular topic days and the topic has at
+    /// least the popular number of replies or views (board settings).
     /// </summary>
     /// <param name="lastPosted">
-    /// The last Posted DateTime.
+    /// The time of the last post (UTC).
     /// </param>
     /// <param name="item">
-    /// The item.
+    /// The topic.
     /// </param>
     /// <returns>
-    /// Returns if the Topic is Hot or not
+    /// <c>true</c> if the topic is popular
     /// </returns>
     private static bool IsPopularTopic(DateTime lastPosted, PagedTopic item)
     {
@@ -411,12 +415,13 @@ public static class TopicContainerHtmlHelper
     }
 
     /// <summary>
-    /// Creates the status message text for a topic. (i.e. Moved, Poll, Sticky, etc.)
+    /// Creates the status badge of a topic (moved, poll, sticky or announcement).
     /// </summary>
     /// <param name="item">
-    /// The item.
+    /// The topic.
     /// </param>
-    /// <param name="htmlHelper"></param>
+    /// <param name="htmlHelper">The HTML helper.</param>
+    /// <returns>The badge, or <c>null</c> if the topic has no status.</returns>
     private static TagBuilder RenderPriorityMessage(PagedTopic item, IHtmlHelper htmlHelper)
     {
         var priorityLabel = new TagBuilder(HtmlTag.Span);
@@ -461,11 +466,13 @@ public static class TopicContainerHtmlHelper
     }
 
     /// <summary>
-    /// Format the Topic Name and Add Status Icon/Text
-    /// if enabled and available
+    /// Formats the topic name: encoded, with the bad words replaced and with the styles of the topic (if styled topic
+    /// titles are enabled).
     /// </summary>
+    /// <param name="item">The topic.</param>
+    /// <param name="htmlHelper">The HTML helper.</param>
     /// <returns>
-    /// Returns the Topic Name (with Status Icon)
+    /// The <c>span</c> with the topic name
     /// </returns>
     private static TagBuilder FormatTopicName(PagedTopic item, IHtmlHelper htmlHelper)
     {
@@ -493,10 +500,11 @@ public static class TopicContainerHtmlHelper
     }
 
     /// <summary>
-    /// Formats the replies.
+    /// Formats the number of replies (with the deleted posts if they are shown).
     /// </summary>
+    /// <param name="item">The topic.</param>
     /// <returns>
-    /// Returns the formatted replies.
+    /// The formatted number, or <c>&amp;nbsp;</c> if the number is negative.
     /// </returns>
     private static string FormatReplies(PagedTopic item)
     {
@@ -523,10 +531,11 @@ public static class TopicContainerHtmlHelper
     }
 
     /// <summary>
-    /// Formats the views.
+    /// Formats the number of views.
     /// </summary>
+    /// <param name="item">The topic.</param>
     /// <returns>
-    /// Returns the formatted views.
+    /// The formatted number, or <c>&amp;nbsp;</c> for a moved topic.
     /// </returns>
     private static string FormatViews(PagedTopic item)
     {
@@ -535,20 +544,22 @@ public static class TopicContainerHtmlHelper
     }
 
     /// <summary>
-    /// Create pager for post.
+    /// Creates the small pager with links to the pages of the topic (the first page and the last three pages if the
+    /// topic has more than four pages).
     /// </summary>
     /// <param name="item">
-    /// The Paged Topic
+    /// The topic.
     /// </param>
     /// <param name="count">
-    /// The count.
+    /// The number of posts.
     /// </param>
     /// <param name="pageSize">
-    /// The page Size.
+    /// The number of posts per page.
     /// </param>
     /// <param name="topicId">
     /// The topic ID.
     /// </param>
+    /// <returns>The pager, or nothing if the topic has only one page.</returns>
     private static IHtmlContent CreatePostPager(PagedTopic item, int count, int pageSize, int topicId)
     {
         var context = BoardContext.Current;

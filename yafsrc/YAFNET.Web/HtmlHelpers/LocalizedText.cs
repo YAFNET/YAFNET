@@ -25,7 +25,7 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The localized text html helper.
+/// Renders localized texts (the texts of the language file).
 /// </summary>
 public static class LocalizedTextHtmlHelper
 {
@@ -35,13 +35,13 @@ public static class LocalizedTextHtmlHelper
     extension(IHtmlHelper _)
     {
         /// <summary>
-        /// The localized text.
+        /// Renders the localized text of the tag on the page of the current page (not encoded).
         /// </summary>
         /// <param name="tag">
         /// The tag.
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The localized text.
         /// </returns>
         public IHtmlContent LocalizedText(string tag)
         {
@@ -53,16 +53,16 @@ public static class LocalizedTextHtmlHelper
         }
 
         /// <summary>
-        /// The localized text.
+        /// Renders the localized text of the tag on the given page of the language file (not encoded).
         /// </summary>
         /// <param name="page">
-        /// The page.
+        /// The page (section) of the language file.
         /// </param>
         /// <param name="tag">
         /// The tag.
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The localized text.
         /// </returns>
         public IHtmlContent LocalizedText(string page,
             string tag)
@@ -78,7 +78,7 @@ public static class LocalizedTextHtmlHelper
         /// The localized text, optionally with BBCode converted to HTML (use with <c>@await</c>).
         /// </summary>
         /// <param name="page">
-        /// The page.
+        /// The page (section) of the language file.
         /// </param>
         /// <param name="tag">
         /// The tag.
@@ -87,7 +87,7 @@ public static class LocalizedTextHtmlHelper
         /// Convert BBCode to HTML.
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The localized text.
         /// </returns>
         public async Task<IHtmlContent> LocalizedTextAsync(string page,
             string tag,
@@ -107,16 +107,16 @@ public static class LocalizedTextHtmlHelper
         }
 
         /// <summary>
-        /// The localized text.
+        /// Renders the localized text of the tag on the page of the current page with the placeholders (<c>{0}</c>, <c>{1}</c>, ...) replaced by the arguments (not encoded).
         /// </summary>
         /// <param name="tag">
         /// The tag.
         /// </param>
         /// <param name="args">
-        /// The parameters
+        /// The values of the placeholders.
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The formatted text.
         /// </returns>
         public IHtmlContent LocalizedTextFormatted(string tag,
             params object[] args)

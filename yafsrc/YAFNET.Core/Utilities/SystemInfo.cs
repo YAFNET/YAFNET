@@ -27,7 +27,7 @@ namespace YAF.Core.Utilities;
 using System;
 
 /// <summary>
-/// The class gets common system info. Used in data layers other than MSSQL.
+/// Gets information about the server and the process (shown in the host settings).
 /// </summary>
 public static class SystemInfo
 {
@@ -42,15 +42,15 @@ public static class SystemInfo
     public static long MappedMemory => Environment.WorkingSet;
 
     /// <summary>
-    /// Gets Processors.
+    /// Gets the number of processors.
     /// </summary>
     public static string Processors => Environment.ProcessorCount.ToString();
 
     /// <summary>
-    /// Gets the version string.
+    /// Gets the name and version of the operating system.
     /// </summary>
     /// <value>
-    /// The version string.
+    /// The operating system version string.
     /// </value>
     public static string VersionString => Environment.OSVersion.VersionString;
 }

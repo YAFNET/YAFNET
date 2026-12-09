@@ -25,7 +25,7 @@
 namespace YAF.Web.TagHelpers;
 
 /// <summary>
-/// The Empty State tag helper.
+/// Renders the <c>&lt;empty&gt;</c> tag: the empty state of a list (a large icon, a header and a message).
 /// </summary>
 [HtmlTargetElement("empty")]
 public class EmptyTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
@@ -47,28 +47,28 @@ public class EmptyTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
     public ILocalization Localization => field ??= this.Get<ILocalization>();
 
     /// <summary>
-    /// Gets or sets the icon.
+    /// Gets or sets the name of the icon (without the <c>fa-</c> prefix).
     /// </summary>
     [HtmlAttributeName("icon")]
     public string Icon { get; set; }
 
     /// <summary>
-    /// Gets or sets the Header Text Page
+    /// Gets or sets the page of the localized header text.
     /// </summary>
     public string HeaderTextPage { get; set; }
 
     /// <summary>
-    /// Gets or sets the Header Text Tag
+    /// Gets or sets the tag of the localized header text.
     /// </summary>
     public string HeaderTextTag { get; set; }
 
     /// <summary>
-    /// Gets or sets the Message Text Page
+    /// Gets or sets the page of the localized message text.
     /// </summary>
     public string MessageTextPage { get; set; }
 
     /// <summary>
-    /// Gets or sets the Message Text Tag
+    /// Gets or sets the tag of the localized message text (no message is shown if not set).
     /// </summary>
     public string MessageTextTag { get; set; }
 
@@ -78,7 +78,7 @@ public class EmptyTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The process.
+    /// Renders a centered <c>div</c> with the icon, the header (<c>h1</c>) and the message.
     /// </summary>
     /// <param name="context">
     /// The context.

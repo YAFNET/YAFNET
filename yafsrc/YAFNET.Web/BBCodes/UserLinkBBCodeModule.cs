@@ -25,15 +25,16 @@
 namespace YAF.Web.BBCodes;
 
 /// <summary>
-/// The BB Code UserLink Module
+/// Renders the <c>[userlink]</c> BB code (mentions): a link to the profile of a user.
 /// </summary>
 public class UserLinkBBCodeModule : BBCodeControl
 {
     /// <summary>
-    /// The render.
+    /// Renders the user name between the tags (with or without a leading <c>@</c>) as a badge with a link to the profile
+    /// of the user (highlighted if it is the current user). An unknown user name is rendered as encoded text.
     /// </summary>
     /// <param name="stringBuilder">
-    ///     The string Builder.
+    ///     The string builder the HTML is appended to.
     /// </param>
     public async override Task RenderAsync(StringBuilder stringBuilder)
     {

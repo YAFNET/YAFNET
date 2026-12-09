@@ -27,7 +27,7 @@ namespace YAF.Web.HtmlHelpers;
 using System.Net;
 
 /// <summary>
-/// The active location html helper.
+/// Renders where an active user is in the forum (the location column of the active users).
 /// </summary>
 public static class ActiveLocationHtmlHelper
 {
@@ -103,22 +103,24 @@ public static class ActiveLocationHtmlHelper
     }
 
     /// <summary>
-    /// Provides Active Users location info
+    /// Renders the location of an active user: the localized text of the page (page group <c>ACTIVELOCATION</c>) and,
+    /// if the user may see them, links to the forum, the topic, the album or the profile the user is viewing.
+    /// Moderator pages are only named for admins, admin and host pages are shown as an admin task.
     /// </summary>
     /// <param name="_">
     /// The html helper.
     /// </param>
     /// <param name="userId">
-    /// The user id.
+    /// The id of the active user.
     /// </param>
     /// <param name="hasForumAccess">
-    /// The has forum access.
+    /// Whether the current user can read the forum of the location (the forum and topic are linked only then).
     /// </param>
     /// <param name="forumPage">
-    /// The forum page.
+    /// The name of the page (a <see cref="ForumPages"/> name); an unknown page is shown as the board index.
     /// </param>
     /// <param name="path">
-    /// The url path.
+    /// The url path of the page (to find the album or the user of the album and profile pages).
     /// </param>
     /// <param name="forumId">
     /// The forum id.
@@ -133,10 +135,10 @@ public static class ActiveLocationHtmlHelper
     /// The topic name.
     /// </param>
     /// <param name="lastLinkOnly">
-    /// The last link only.
+    /// Whether to link only the topic and leave out the forum of the topic.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The location text with the links.
     /// </returns>
     public static IHtmlContent ActiveLocation(
         this IHtmlHelper _,
@@ -247,16 +249,17 @@ public static class ActiveLocationHtmlHelper
     }
 
     /// <summary>
-    /// The render topics or forum locations.
+    /// Renders the location of a user on a topic page: the text of the page, the link to the topic and (unless
+    /// <paramref name="lastLinkOnly"/> is set) the link to the forum.
     /// </summary>
     /// <param name="forumPageName">
-    /// The forum page name.
+    /// The page.
     /// </param>
     /// <param name="hasForumAccess">
-    /// The has Forum Access.
+    /// Whether the current user can read the forum (only the text is rendered otherwise).
     /// </param>
     /// <param name="lastLinkOnly">
-    /// The last Link Only.
+    /// Whether to link only the topic.
     /// </param>
     /// <param name="topicId">
     /// The topic Id.
@@ -271,7 +274,7 @@ public static class ActiveLocationHtmlHelper
     /// The forum Name.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The location text with the links.
     /// </returns>
     private static HtmlContentBuilder RenderTopicsOrForumLocations(
         ForumPages forumPageName,
@@ -352,16 +355,17 @@ public static class ActiveLocationHtmlHelper
     }
 
     /// <summary>
-    /// A method to get album path string.
+    /// Renders the location of a user on an album page: the link to the album and the profile of its owner, or
+    /// "own album" if the active user is the owner (only the text if the album is not found).
     /// </summary>
     /// <param name="path">
-    /// The url path.
+    /// The url path (<c>/album/{user id}/{album id}</c>).
     /// </param>
     /// <param name="currentUserId">
-    /// The current PageUser Id.
+    /// The id of the active user.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The location text with the links.
     /// </returns>
     private static HtmlContentBuilder RenderAlbumLocation(
         string path,
@@ -435,16 +439,17 @@ public static class ActiveLocationHtmlHelper
     }
 
     /// <summary>
-    /// A method to get albums path string.
+    /// Renders the location of a user on the albums page: the link to the profile of the owner of the albums, or
+    /// "own albums" if the active user is the owner (only the text if the user is not found).
     /// </summary>
     /// <param name="path">
-    /// The url path.
+    /// The url path (<c>/albums/{user id}</c>).
     /// </param>
     /// <param name="currentUserId">
-    /// The current PageUser Id.
+    /// The id of the active user.
     /// </param>
     /// <returns>
-    /// The string
+    /// The location text with the link.
     /// </returns>
     private static HtmlContentBuilder RenderAlbumsLocation(
         string path,
@@ -499,16 +504,17 @@ public static class ActiveLocationHtmlHelper
     }
 
     /// <summary>
-    /// A method to get profile path string.
+    /// Renders the location of a user on a profile page: the link to the viewed profile, or "own profile" if the
+    /// active user views the own profile (only the text if the user is not found).
     /// </summary>
     /// <param name="path">
-    /// The url path.
+    /// The url path (<c>/user/{user id}/{name}</c>).
     /// </param>
     /// <param name="currentUserId">
-    /// The current PageUser Id.
+    /// The id of the active user.
     /// </param>
     /// <returns>
-    /// The profile.
+    /// The location text with the link.
     /// </returns>
     private static HtmlContentBuilder RenderProfileLocation(
         string path,

@@ -27,15 +27,16 @@ namespace YAF.Web.Extensions;
 using YAF.Core.BasePages;
 
 /// <summary>
-/// Class ForumPageExtensions.
+/// Extension methods for the <see cref="ForumPage"/>.
 /// </summary>
 public static class ForumPageExtensions
 {
     /// <summary>
-    /// Generates the page title.
+    /// Generates the title of the browser window: the name of the topic, forum, category or the title of the page
+    /// (with the page number on paged topic and forum pages) put into the title template of the board settings.
     /// </summary>
     /// <param name="page">The page.</param>
-    /// <returns>string.</returns>
+    /// <returns>The HTML-encoded title, or only the name of the board if the page has no title.</returns>
     public static string GeneratePageTitle(this ForumPage page)
     {
         var title = new StringBuilder();

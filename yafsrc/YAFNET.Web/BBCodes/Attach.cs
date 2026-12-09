@@ -25,15 +25,18 @@
 namespace YAF.Web.BBCodes;
 
 /// <summary>
-/// The Attachment BB Code Module.
+/// Renders the <c>[attach]</c> BB code: an attachment of the author of the post as image or download link.
 /// </summary>
 public class Attach : BBCodeControl
 {
     /// <summary>
-    /// Render The Album Image as Link with Image
+    /// Renders the attachment (the id between the tags): an image as thumbnail (a card that opens the lightbox when
+    /// image resizing is on), any other file as download link with its size and download count. Users without
+    /// download access only see the file name with a notice. Renders nothing if the attachment does not exist or
+    /// does not belong to the author of the post (or signature).
     /// </summary>
     /// <param name="stringBuilder">
-    ///     The string Builder.
+    ///     The string builder the HTML is appended to.
     /// </param>
     public override Task RenderAsync(StringBuilder stringBuilder)
     {

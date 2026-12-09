@@ -25,7 +25,7 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// Class IconHtmlHelper.
+/// Renders Font Awesome icons.
 /// </summary>
 public static class IconHtmlHelper
 {
@@ -35,25 +35,25 @@ public static class IconHtmlHelper
     extension(IHtmlHelper htmlHelper)
     {
         /// <summary>
-        /// Render Normal Icon
+        /// Renders a fixed width icon: <c>&lt;i class="fas fa-{iconName} fa-fw ..."&gt;&lt;/i&gt;</c>.
         /// </summary>
         /// <param name="iconName">
-        /// The icon Name.
+        /// The name of the icon without the <c>fa-</c> prefix (e.g. <c>comments</c>).
         /// </param>
         /// <param name="iconType">
-        /// The icon Type.
+        /// Additional CSS classes, e.g. a text color like <c>text-primary</c>.
         /// </param>
         /// <param name="iconStyle">
-        /// The icon Style.
+        /// The icon style class (<c>fas</c>, <c>far</c>, <c>fab</c>).
         /// </param>
         /// <param name="iconSize">
-        /// The icon Size.
+        /// The size class (e.g. <c>fa-2x</c>) or nothing.
         /// </param>
         /// <param name="marginEnd">
-        /// Add margin end to icon
+        /// Whether to add a margin after the icon (<c>me-1</c>).
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The <c>i</c> tag.
         /// </returns>
         public IHtmlContent Icon(string iconName,
             string iconType = "",
@@ -87,19 +87,19 @@ public static class IconHtmlHelper
         }
 
         /// <summary>
-        /// Render Icon Badge
+        /// Renders an icon with a small second icon as badge on it (<c>fa-stack-badge</c>).
         /// </summary>
         /// <param name="iconName">
-        /// The icon Name.
+        /// The name of the main icon without the <c>fa-</c> prefix.
         /// </param>
         /// <param name="iconBadgeName">
-        /// The icon Badge Name.
+        /// The name of the badge icon without the <c>fa-</c> prefix.
         /// </param>
         /// <param name="iconBadgeType">
-        /// The icon Badge Type.
+        /// Additional CSS classes of the badge (e.g. a text color) or nothing.
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The <c>span</c> with both icons.
         /// </returns>
         public IHtmlContent IconBadge(string iconName,
             string iconBadgeName,
@@ -130,25 +130,25 @@ public static class IconHtmlHelper
         }
 
         /// <summary>
-        /// Render Icon Stack
+        /// Renders two stacked icons (<c>fa-stack</c>): a large background icon and a small icon on top of it.
         /// </summary>
         /// <param name="iconName">
-        /// The icon Name.
+        /// The name of the background icon without the <c>fa-</c> prefix.
         /// </param>
         /// <param name="iconType">
-        /// The icon Type.
+        /// Additional CSS classes of the background icon or nothing.
         /// </param>
         /// <param name="iconStackName">
-        /// The icon Stack Name.
+        /// The name of the icon on top without the <c>fa-</c> prefix.
         /// </param>
         /// <param name="iconStackType">
-        /// The icon Stack Type.
+        /// Additional CSS classes of the icon on top.
         /// </param>
         /// <param name="iconStackSize">
-        /// The icon Stack Size.
+        /// The size class of the stack (default <c>fa-2x</c>).
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The <c>span</c> with both icons.
         /// </returns>
         public IHtmlContent IconStack(string iconName,
             string iconType,

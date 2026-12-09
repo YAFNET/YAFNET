@@ -25,18 +25,20 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The canonical meta tag html helper.
+/// Renders the canonical link or the robots meta tag of the page.
 /// </summary>
 public static class CanonicalMetaTagHtmlHelper
 {
     /// <summary>
-    /// The canonical meta tag.
+    /// Renders the tag for search engines: on the topic page a <c>&lt;link rel="canonical"&gt;</c> to the topic
+    /// (or <c>noindex,follow</c> if the page shows a single message), on the board index and the topics of a forum
+    /// nothing, on all other pages a <c>&lt;meta name="robots" content="noindex,follow"&gt;</c>.
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The canonical link, the robots meta tag or nothing.
     /// </returns>
     public static IHtmlContent CanonicalMetaTag(this IHtmlHelper htmlHelper)
     {
@@ -83,10 +85,10 @@ public static class CanonicalMetaTagHtmlHelper
     }
 
     /// <summary>
-    /// The get no index meta builder.
+    /// Creates the <c>&lt;meta name="robots" content="noindex,follow"&gt;</c> tag.
     /// </summary>
     /// <returns>
-    /// The <see cref="TagBuilder"/>.
+    /// The meta tag.
     /// </returns>
     private static TagBuilder GetNoIndexMetaBuilder()
     {

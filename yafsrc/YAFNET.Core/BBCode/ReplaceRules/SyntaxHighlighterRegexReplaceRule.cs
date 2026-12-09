@@ -27,7 +27,8 @@ namespace YAF.Core.BBCode.ReplaceRules;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// Syntax Highlighted code block regular express replace
+/// The rule of the <c>[code=language]</c> block: renders the code for the syntax highlighter and keeps it out of the
+/// other rules (rank 1).
 /// </summary>
 public class SyntaxHighlighterRegexReplaceRule : SimpleRegexReplaceRule
 {
@@ -53,13 +54,13 @@ public class SyntaxHighlighterRegexReplaceRule : SimpleRegexReplaceRule
     }
 
     /// <summary>
-    /// The replace.
+    /// Replaces every code block with a placeholder of the block rendered by the <see cref="HighLighter"/>.
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <param name="replacement">
-    /// The replacement.
+    /// The replacement blocks that keep the generated HTML out of the text until the end.
     /// </param>
     public override void Replace(ref string text, IReplaceBlocks replacement)
     {
@@ -83,11 +84,11 @@ public class SyntaxHighlighterRegexReplaceRule : SimpleRegexReplaceRule
     }
 
     /// <summary>
-    /// This just overrides how the inner value is handled
+    /// Returns the inner value unchanged.
     /// </summary>
     /// <param name="innerValue">The inner value.</param>
     /// <returns>
-    /// The get inner value.
+    /// The inner value.
     /// </returns>
     protected override string GetInnerValue(string innerValue)
     {

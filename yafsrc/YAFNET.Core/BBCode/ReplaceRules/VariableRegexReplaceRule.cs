@@ -28,17 +28,19 @@ using System.Text.RegularExpressions;
 using System.Web;
 
 /// <summary>
-/// For complex regex with variable/default and truncate support
+/// A rule with variables: <c>${name}</c> in the replace text is the group of the same name of the match (or its
+/// default value); a variable <c>name:encode</c> or <c>name:decode</c> HTML-encodes or decodes the value.
+/// <c>${inner}</c> and <c>${innertrunc}</c> are the <c>inner</c> group (not truncated).
 /// </summary>
 public class VariableRegexReplaceRule : SimpleRegexReplaceRule
 {
     /// <summary>
-    ///   The variable defaults.
+    ///   The default values of the variables (same order as <see cref="Variables"/>), or <c>null</c>.
     /// </summary>
     protected readonly string[] VariableDefaults;
 
     /// <summary>
-    ///   The variables.
+    ///   The names of the variables, optionally with a handling (<c>name:encode</c>, <c>name:decode</c>).
     /// </summary>
     protected readonly string[] Variables;
 
@@ -140,13 +142,14 @@ public class VariableRegexReplaceRule : SimpleRegexReplaceRule
     }
 
     /// <summary>
-    /// The replace.
+    /// Replaces every match with the replace text with the variables filled in; the HTML of the result is kept out
+    /// of the other rules.
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <param name="replacement">
-    /// The replacement.
+    /// The replacement blocks that keep the generated HTML out of the text until the end.
     /// </param>
     public override void Replace(ref string text, IReplaceBlocks replacement)
     {
@@ -206,7 +209,8 @@ public class VariableRegexReplaceRule : SimpleRegexReplaceRule
     }
 
     /// <summary>
-    /// Override to change default variable handling...
+    /// Gets the value of a variable: HTML-decoded or encoded if the handling is <c>decode</c> or <c>encode</c>.
+    /// Override to change the handling.
     /// </summary>
     /// <param name="variableName">
     /// The variable Name.
@@ -218,7 +222,7 @@ public class VariableRegexReplaceRule : SimpleRegexReplaceRule
     /// variable transformation desired
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The value of the variable.
     /// </returns>
     protected virtual string ManageVariableValue(string variableName, string variableValue, string handlingValue)
     {

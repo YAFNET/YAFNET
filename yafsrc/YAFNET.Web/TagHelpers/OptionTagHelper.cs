@@ -28,7 +28,8 @@ using System.Net;
 using System.Text.Json;
 
 /// <summary>
-/// The body direction helper.
+/// Renders an <c>option</c> with the <c>item</c> attribute for the Choices.js select: the text, value and selected
+/// state of the item, and the label with an icon, a flag or an image in <c>data-custom-properties</c>.
 /// </summary>
 [HtmlTargetElement("option", Attributes = "item")]
 public class OptionTagHelper : TagHelper, IHaveServiceLocator
@@ -45,19 +46,19 @@ public class OptionTagHelper : TagHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets the icon.
+    /// Gets or sets the select list item of the option.
     /// </summary>
     [HtmlAttributeName("item")]
     public SelectListItem Item { get; set; }
 
     /// <summary>
-    /// Gets or sets the name of the icon.
+    /// Gets or sets the name of the icon shown before the text (without the <c>fa-</c> prefix).
     /// </summary>
-    /// <value>The name of the icon.</value>
+    /// <value>The name of the icon; if not set, the value of the item is used as image url.</value>
     public string IconName { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether is flag icon.
+    /// Gets or sets a value indicating whether to show a country flag (the value of the item is the country code).
     /// </summary>
     public bool IsFlagIcon { get; set; }
 
@@ -67,7 +68,7 @@ public class OptionTagHelper : TagHelper, IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The process.
+    /// Sets the <c>data-custom-properties</c> label (for items with a value) and the <c>selected</c> attribute.
     /// </summary>
     /// <param name="context">
     /// The context.

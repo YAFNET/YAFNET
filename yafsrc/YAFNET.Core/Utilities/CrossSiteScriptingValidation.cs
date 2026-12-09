@@ -27,21 +27,23 @@ namespace YAF.Core.Utilities;
 using System.Text.Json;
 
 /// <summary>
-/// Imported from System.Web.CrossSiteScriptingValidation Class
+/// Checks texts for HTML that could be dangerous (imported from the System.Web.CrossSiteScriptingValidation class),
+/// and other helpers.
 /// </summary>
 public static class CrossSiteScriptingValidation
 {
     /// <summary>
-    /// The starting chars
+    /// The characters that can start dangerous markup.
     /// </summary>
     private readonly static char[] StartingChars = ['<', '&'];
 
     /// <summary>
-    /// Determines whether [is dangerous string] [the specified s].
+    /// Determines whether the text contains markup that could be dangerous: a <c>&lt;</c> followed by a letter, <c>!</c>,
+    /// <c>/</c> or <c>?</c> (a tag, comment or processing instruction), or <c>&amp;#</c> (a character reference).
     /// </summary>
-    /// <param name="s">The s.</param>
-    /// <param name="matchIndex">Index of the match.</param>
-    /// <returns><c>true</c> if [is dangerous string] [the specified s]; otherwise, <c>false</c>.</returns>
+    /// <param name="s">The text.</param>
+    /// <param name="matchIndex">The index of the dangerous markup.</param>
+    /// <returns><c>true</c> if the text contains dangerous markup; otherwise, <c>false</c>.</returns>
     public static bool IsDangerousString(string s, out int matchIndex)
     {
         matchIndex = 0;
@@ -91,17 +93,17 @@ public static class CrossSiteScriptingValidation
     }
 
     /// <summary>
-    /// Determines whether [is ato z] [the specified c].
+    /// Determines whether the character is an ASCII letter.
     /// </summary>
-    /// <param name="c">The c.</param>
-    /// <returns><c>true</c> if [is ato z] [the specified c]; otherwise, <c>false</c>.</returns>
+    /// <param name="c">The character.</param>
+    /// <returns><c>true</c> if the character is a letter from a to z or A to Z; otherwise, <c>false</c>.</returns>
     private static bool IsAtoZ(char c)
     {
         return c is >= 'a' and <= 'z' or >= 'A' and <= 'Z';
     }
 
     /// <summary>
-    /// Adds the headers.
+    /// Adds the <c>P3P</c> (privacy policy) header if it is not set.
     /// </summary>
     /// <param name="headers">The headers.</param>
     public static void AddHeaders(this IHeaderDictionary headers)
@@ -113,10 +115,10 @@ public static class CrossSiteScriptingValidation
     }
 
     /// <summary>
-    /// Converts to json.
+    /// Serializes the value to JSON.
     /// </summary>
     /// <param name="value">The value.</param>
-    /// <returns>System.String.</returns>
+    /// <returns>The JSON.</returns>
     public static string ToJson(this object value)
     {
         return JsonSerializer.Serialize(value);

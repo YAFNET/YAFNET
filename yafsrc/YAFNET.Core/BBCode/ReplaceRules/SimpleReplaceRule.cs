@@ -25,17 +25,17 @@
 namespace YAF.Core.BBCode.ReplaceRules;
 
 /// <summary>
-/// Not regular expression, just a simple replace
+/// A rule that replaces a text (no regular expression) with a replace text (rank 100).
 /// </summary>
 public class SimpleReplaceRule : BaseReplaceRule
 {
     /// <summary>
-    ///   The find.
+    ///   The text to find.
     /// </summary>
     private readonly string find;
 
     /// <summary>
-    ///   The replace.
+    ///   The text that replaces it.
     /// </summary>
     private readonly string replace;
 
@@ -43,10 +43,10 @@ public class SimpleReplaceRule : BaseReplaceRule
     /// Initializes a new instance of the <see cref="SimpleReplaceRule"/> class.
     /// </summary>
     /// <param name="find">
-    /// The find.
+    /// The text to find.
     /// </param>
     /// <param name="replace">
-    /// The replace.
+    /// The text that replaces it.
     /// </param>
     public SimpleReplaceRule(string find, string replace)
     {
@@ -58,18 +58,18 @@ public class SimpleReplaceRule : BaseReplaceRule
     }
 
     /// <summary>
-    ///   Gets RuleDescription.
+    ///   Gets the description of the rule (the text to find).
     /// </summary>
     public override string RuleDescription => $"Find = \"{this.find}\"";
 
     /// <summary>
-    /// The replace.
+    /// Replaces every occurrence of the text with a placeholder of the replace text.
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <param name="replacement">
-    /// The replacement.
+    /// The replacement blocks that keep the generated HTML out of the text until the end.
     /// </param>
     public override void Replace(ref string text, IReplaceBlocks replacement)
     {

@@ -29,7 +29,7 @@ namespace YAF.Web.BBCodes;
 using OEmbed.Core.Interfaces;
 
 /// <summary>
-/// The media bbcode Module
+/// Renders the <c>[media]</c> BB code: embeds the content of a URL (video, post, ...) through oEmbed.
 /// </summary>
 public partial class MediaBBCodeModule : BBCodeControl
 {
@@ -40,10 +40,11 @@ public partial class MediaBBCodeModule : BBCodeControl
     private static partial Regex IframeWithoutTitle();
 
     /// <summary>
-    /// The render.
+    /// Renders the oEmbed HTML of the URL in a 16:9 <c>div</c> and adds a <c>title</c> to the frames without one.
+    /// Renders nothing if the URL is not valid or the provider returns no usable result.
     /// </summary>
     /// <param name="stringBuilder">
-    ///     The string Builder.
+    ///     The string builder the HTML is appended to.
     /// </param>
     public async override Task RenderAsync(StringBuilder stringBuilder)
     {

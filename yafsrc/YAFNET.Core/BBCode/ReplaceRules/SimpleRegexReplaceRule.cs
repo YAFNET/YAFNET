@@ -27,7 +27,8 @@ namespace YAF.Core.BBCode.ReplaceRules;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// For basic regex with no variables
+/// A rule that replaces the matches of a regular expression with a replace text, <c>${inner}</c> in the replace text
+/// is the <c>inner</c> group of the match.
 /// </summary>
 public class SimpleRegexReplaceRule : BaseReplaceRule
 {
@@ -75,18 +76,18 @@ public class SimpleRegexReplaceRule : BaseReplaceRule
     }
 
     /// <summary>
-    ///   Gets RuleDescription.
+    ///   Gets the description of the rule (the search expression).
     /// </summary>
     public override string RuleDescription => $"RegExSearch = \"{this.RegExSearch}\"";
 
     /// <summary>
-    /// The replace.
+    /// Replaces every match with the replace text; the HTML of the result is kept out of the other rules.
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <param name="replacement">
-    /// The replacement.
+    /// The replacement blocks that keep the generated HTML out of the text until the end.
     /// </param>
     public override void Replace(ref string text, IReplaceBlocks replacement)
     {
@@ -113,13 +114,13 @@ public class SimpleRegexReplaceRule : BaseReplaceRule
     }
 
     /// <summary>
-    /// Gets the Inner Value
+    /// Gets the value that replaces <c>${inner}</c>; override to transform it.
     /// </summary>
     /// <param name="innerValue">
     /// The inner value.
     /// </param>
     /// <returns>
-    /// Returns the Inner Value
+    /// The inner value (unchanged).
     /// </returns>
     protected virtual string GetInnerValue(string innerValue)
     {

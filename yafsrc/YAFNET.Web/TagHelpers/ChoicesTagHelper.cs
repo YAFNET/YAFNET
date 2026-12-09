@@ -13,8 +13,9 @@ using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using TagHelperOutputExtensions = Microsoft.AspNetCore.Mvc.TagHelpers.TagHelperOutputExtensions;
 
 /// <summary>
-/// <see cref="ITagHelper" /> implementation targeting &lt;select&gt; elements with <c>asp-for</c> and/or
-/// <c>asp-items</c> attribute(s).
+/// <see cref="ITagHelper" /> implementation targeting &lt;select&gt; elements with <c>asp-for</c>, <c>asp-list</c>,
+/// <c>placeholder</c> or <c>icon-item</c> attributes: generates the select (like the ASP.NET Core select tag helper)
+/// with options for the Choices.js select, every option has a label with an icon in <c>data-custom-properties</c>.
 /// </summary>
 [HtmlTargetElement("select", Attributes = ForAttributeName)]
 [HtmlTargetElement("select", Attributes = ItemsAttributeName)]
@@ -43,17 +44,17 @@ public class ChoicesTagHelper : TagHelper
     private const string IconItemAttributeName = "icon-item";
 
     /// <summary>
-    /// The allow multiple
+    /// Whether the select allows multiple values (the model is a collection).
     /// </summary>
     private bool _allowMultiple;
 
     /// <summary>
-    /// The current values
+    /// The current values of the model.
     /// </summary>
     private ICollection<string> _currentValues;
 
     /// <summary>
-    /// The identifier attribute dot replacement
+    /// The replacement of invalid characters (e.g. dots) in the generated id.
     /// </summary>
     private const string IdAttributeDotReplacement = "_";
 
@@ -61,7 +62,7 @@ public class ChoicesTagHelper : TagHelper
     /// Creates a new <see cref="ChoicesTagHelper" />.
     /// </summary>
     /// <param name="generator">The <see cref="IHtmlGenerator" />.</param>
-    /// <param name="metadataProvider">The metadata Provider</param>
+    /// <param name="metadataProvider">The metadata provider.</param>
     public ChoicesTagHelper(IHtmlGenerator generator, IModelMetadataProvider metadataProvider)
     {
         this.Generator = generator;
@@ -100,14 +101,14 @@ public class ChoicesTagHelper : TagHelper
     public IEnumerable<SelectListItem> Items { get; set; }
 
     /// <summary>
-    /// Gets or sets the icon item.
+    /// Gets or sets the name of the icon shown before the text of every option (without the <c>fa-</c> prefix).
     /// </summary>
-    /// <value>The icon item.</value>
+    /// <value>The name of the icon.</value>
     [HtmlAttributeName(IconItemAttributeName)]
     public string IconItem { get; set; }
 
     /// <summary>
-    /// The name of the &lt;input&gt; element.
+    /// The name of the &lt;select&gt; element.
     /// </summary>
     /// <value>The name.</value>
     /// <remarks>Passed through to the generated HTML in all cases. Also used to determine whether <see cref="For" /> is
@@ -200,16 +201,16 @@ public class ChoicesTagHelper : TagHelper
     }
 
     /// <summary>
-    /// Generates the select.
+    /// Generates the select with the current values of the model selected.
     /// </summary>
     /// <param name="viewContext">The view context.</param>
     /// <param name="modelExplorer">The model explorer.</param>
-    /// <param name="optionLabel">The option label.</param>
-    /// <param name="expression">The expression.</param>
-    /// <param name="selectList">The select list.</param>
-    /// <param name="allowMultiple">if set to <c>true</c> [allow multiple].</param>
+    /// <param name="optionLabel">The text of an empty first option, or <c>null</c>.</param>
+    /// <param name="expression">The expression name, relative to the current model.</param>
+    /// <param name="selectList">The items, or <c>null</c> to read them from the view data.</param>
+    /// <param name="allowMultiple">if set to <c>true</c>, the select allows multiple values.</param>
     /// <param name="htmlAttributes">The HTML attributes.</param>
-    /// <returns>TagBuilder.</returns>
+    /// <returns>The <c>select</c> tag.</returns>
     /// <exception cref="System.ArgumentNullException">viewContext</exception>
     public TagBuilder GenerateSelect(
         ViewContext viewContext,
@@ -235,19 +236,20 @@ public class ChoicesTagHelper : TagHelper
     }
 
     /// <summary>
-    /// Generates the select.
+    /// Generates the select: the options (grouped in <c>optgroup</c> tags), the name, id, <c>multiple</c> and the
+    /// validation class if the field has errors.
     /// </summary>
     /// <param name="viewContext">The view context.</param>
     /// <param name="modelExplorer">The model explorer.</param>
-    /// <param name="optionLabel">The option label.</param>
-    /// <param name="expression">The expression.</param>
-    /// <param name="selectList">The select list.</param>
-    /// <param name="currentValues">The current values.</param>
-    /// <param name="allowMultiple">if set to <c>true</c> [allow multiple].</param>
+    /// <param name="optionLabel">The text of an empty first option, or <c>null</c>.</param>
+    /// <param name="expression">The expression name, relative to the current model.</param>
+    /// <param name="selectList">The items, or <c>null</c> to read them from the view data.</param>
+    /// <param name="currentValues">The values that are selected, or <c>null</c> to use the selected state of the items.</param>
+    /// <param name="allowMultiple">if set to <c>true</c>, the select allows multiple values.</param>
     /// <param name="htmlAttributes">The HTML attributes.</param>
-    /// <returns>TagBuilder.</returns>
+    /// <returns>The <c>select</c> tag.</returns>
     /// <exception cref="System.ArgumentNullException">viewContext</exception>
-    /// <exception cref="System.ArgumentNullException">FormatHtmlGenerator_FieldNameCannotBeNullOrEmpty - expression</exception>
+    /// <exception cref="System.ArgumentException">The field has no name (empty <paramref name="expression"/> and no <c>name</c> attribute).</exception>
     public virtual TagBuilder GenerateSelect(
         ViewContext viewContext,
         ModelExplorer modelExplorer,
@@ -299,23 +301,23 @@ public class ChoicesTagHelper : TagHelper
     }
 
     /// <summary>
-    /// Generates the groups and options.
+    /// Generates the options (grouped in <c>optgroup</c> tags) with the selected state of the items.
     /// </summary>
-    /// <param name="optionLabel">The option label.</param>
-    /// <param name="selectList">The select list.</param>
-    /// <returns>IHtmlContent.</returns>
+    /// <param name="optionLabel">The text of an empty first option, or <c>null</c>.</param>
+    /// <param name="selectList">The items.</param>
+    /// <returns>The options.</returns>
     public IHtmlContent GenerateGroupsAndOptions(string optionLabel, IEnumerable<SelectListItem> selectList)
     {
         return this.GenerateGroupsAndOptions(optionLabel, selectList, currentValues: null);
     }
 
     /// <summary>
-    /// Generates the groups and options.
+    /// Generates the options (grouped in <c>optgroup</c> tags).
     /// </summary>
-    /// <param name="optionLabel">The option label.</param>
-    /// <param name="selectList">The select list.</param>
-    /// <param name="currentValues">The current values.</param>
-    /// <returns>IHtmlContent.</returns>
+    /// <param name="optionLabel">The text of an empty first option, or <c>null</c>.</param>
+    /// <param name="selectList">The items.</param>
+    /// <param name="currentValues">The values that are selected, or <c>null</c> to use the selected state of the items.</param>
+    /// <returns>The options.</returns>
     private IHtmlContent GenerateGroupsAndOptions(
         string optionLabel,
         IEnumerable<SelectListItem> selectList,
@@ -409,13 +411,14 @@ public class ChoicesTagHelper : TagHelper
     }
 
     /// <summary>
-    /// Generates the option.
+    /// Generates an option with the (encoded) text, the value, the selected and disabled state, and the label with the
+    /// icon for the Choices.js select in <c>data-custom-properties</c>.
     /// </summary>
     /// <param name="item">The item.</param>
     /// <param name="text">The text.</param>
-    /// <param name="selected">if set to <c>true</c> [selected].</param>
-    /// <param name="iconItem">The icon item.</param>
-    /// <returns>TagBuilder.</returns>
+    /// <param name="selected">if set to <c>true</c>, the option is selected.</param>
+    /// <param name="iconItem">The name of the icon (without the <c>fa-</c> prefix).</param>
+    /// <returns>The <c>option</c> tag.</returns>
     private static TagBuilder GenerateOption(SelectListItem item, string text, bool selected, string iconItem)
     {
         var tagBuilder = new TagBuilder(HtmlTag.Option);
@@ -448,11 +451,11 @@ public class ChoicesTagHelper : TagHelper
     }
 
     /// <summary>
-    /// Generates the option.
+    /// Generates an option, selected if its value (or text) is one of the current values.
     /// </summary>
     /// <param name="item">The item.</param>
-    /// <param name="currentValues">The current values.</param>
-    /// <returns>IHtmlContent.</returns>
+    /// <param name="currentValues">The values that are selected, or <c>null</c> to use the selected state of the item.</param>
+    /// <returns>The <c>option</c> tag.</returns>
     private TagBuilder GenerateOption(SelectListItem item, ICollection<string> currentValues)
     {
         var selected = item.Selected;
@@ -467,12 +470,12 @@ public class ChoicesTagHelper : TagHelper
     }
 
     /// <summary>
-    /// Determines whether [is full name valid] [the specified full name].
+    /// Determines whether the field has a name: the full name is set or the attributes contain a name.
     /// </summary>
     /// <param name="fullName">The full name.</param>
     /// <param name="htmlAttributeDictionary">The HTML attribute dictionary.</param>
     /// <param name="fallbackAttributeName">Name of the fallback attribute.</param>
-    /// <returns><c>true</c> if [is full name valid] [the specified full name]; otherwise, <c>false</c>.</returns>
+    /// <returns><c>true</c> if the field has a name; otherwise, <c>false</c>.</returns>
     private static bool IsFullNameValid(
         string fullName,
         IDictionary<string, object> htmlAttributeDictionary,
@@ -506,7 +509,7 @@ public class ChoicesTagHelper : TagHelper
     /// Gets the HTML attribute dictionary or null.
     /// </summary>
     /// <param name="htmlAttributes">The HTML attributes.</param>
-    /// <returns>IDictionary&lt;System.String, System.Object&gt;.</returns>
+    /// <returns>The attributes as dictionary, or <c>null</c> if <paramref name="htmlAttributes"/> is <c>null</c>.</returns>
     private static IDictionary<string, object> GetHtmlAttributeDictionaryOrNull(object htmlAttributes)
     {
         IDictionary<string, object> htmlAttributeDictionary = null;
@@ -519,11 +522,11 @@ public class ChoicesTagHelper : TagHelper
     }
 
     /// <summary>
-    /// Gets the select list items.
+    /// Gets the items of the select from the view data (used if no items are passed).
     /// </summary>
     /// <param name="viewContext">The view context.</param>
-    /// <param name="expression">The expression.</param>
-    /// <returns>IEnumerable&lt;SelectListItem&gt;.</returns>
+    /// <param name="expression">The expression name.</param>
+    /// <returns>The items.</returns>
     /// <exception cref="System.ArgumentNullException">viewContext</exception>
     /// <exception cref="System.InvalidOperationException">FormatHtmlHelper_MissingSelectData</exception>
     /// <exception cref="System.InvalidOperationException">FormatHtmlHelper_WrongSelectDataType</exception>
@@ -564,7 +567,7 @@ public class ChoicesTagHelper : TagHelper
 }
 
 /// <summary>
-/// Class CurrentValues.
+/// The current values of a select, stored in the context items for contained option tag helpers.
 /// </summary>
 internal class CurrentValues
 {
@@ -585,7 +588,7 @@ internal class CurrentValues
     public ICollection<string> Values { get; }
 
     /// <summary>
-    /// Gets or sets the values and encoded values.
+    /// Gets or sets the values and their encoded forms (not used).
     /// </summary>
     /// <value>The values and encoded values.</value>
     public ICollection<string> ValuesAndEncodedValues { get; set; }

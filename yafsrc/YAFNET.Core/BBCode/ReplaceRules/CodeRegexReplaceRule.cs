@@ -27,7 +27,8 @@ namespace YAF.Core.BBCode.ReplaceRules;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// Simple code block regular express replace
+/// The rule of the <c>[code]</c> block without a language: the content is escaped (BB code brackets, tags, tabs and
+/// line breaks) and kept out of the other rules (rank 2).
 /// </summary>
 public class CodeRegexReplaceRule : SimpleRegexReplaceRule
 {
@@ -48,13 +49,13 @@ public class CodeRegexReplaceRule : SimpleRegexReplaceRule
     }
 
     /// <summary>
-    /// The replace.
+    /// Replaces every code block with a placeholder of the rendered block.
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <param name="replacement">
-    /// The replacement.
+    /// The replacement blocks that keep the generated HTML out of the text until the end.
     /// </param>
     public override void Replace(ref string text, IReplaceBlocks replacement)
     {
@@ -72,11 +73,11 @@ public class CodeRegexReplaceRule : SimpleRegexReplaceRule
     }
 
     /// <summary>
-    /// This just overrides how the inner value is handled
+    /// Escapes the code: tabs become spaces, <c>[</c>, <c>]</c>, <c>&lt;</c> and <c>&gt;</c> become entities and line breaks become <c>&lt;br /&gt;</c>.
     /// </summary>
     /// <param name="innerValue">The inner value.</param>
     /// <returns>
-    /// The get inner value.
+    /// The escaped code.
     /// </returns>
     protected override string GetInnerValue(string innerValue)
     {

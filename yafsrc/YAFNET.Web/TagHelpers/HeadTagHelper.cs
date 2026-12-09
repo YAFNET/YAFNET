@@ -25,7 +25,8 @@
 namespace YAF.Web.TagHelpers;
 
 /// <summary>
-/// Helper to inject inline styles in to the head tag
+/// Adds the inline styles of the current page (registered with the inline elements of the board context) to the
+/// end of the <c>head</c> tag.
 /// </summary>
 [HtmlTargetElement("head")]
 public class HeadTagHelper : TagHelper, IHaveServiceLocator
@@ -36,7 +37,7 @@ public class HeadTagHelper : TagHelper, IHaveServiceLocator
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    /// The process.
+    /// Appends the inline styles that are not injected yet in a <c>style</c> tag.
     /// </summary>
     /// <param name="context">
     /// The context.

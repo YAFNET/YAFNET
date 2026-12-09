@@ -25,7 +25,8 @@
 namespace YAF.Web.TagHelpers;
 
 /// <summary>
-/// Helper to inject the inline scripts in to the body tag
+/// Adds the inline scripts of the current page (registered with the inline elements of the board context) to the
+/// end of the <c>body</c> tag.
 /// </summary>
 [HtmlTargetElement("body")]
 public class ScriptsTagHelper : TagHelper, IHaveServiceLocator
@@ -36,7 +37,7 @@ public class ScriptsTagHelper : TagHelper, IHaveServiceLocator
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    /// The process.
+    /// Appends the inline scripts that are not injected yet in a <c>script</c> tag.
     /// </summary>
     /// <param name="context">
     /// The context.

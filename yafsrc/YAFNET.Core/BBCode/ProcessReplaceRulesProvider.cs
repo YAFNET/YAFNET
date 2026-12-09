@@ -27,8 +27,8 @@ namespace YAF.Core.BBCode;
 using System.Collections.Generic;
 
 /// <summary>
-/// Gets an instance of replace rules and uses
-///   caching if possible.
+/// Provides the replace rules for a combination of flags: one <see cref="ProcessReplaceRules"/> instance per
+/// combination is kept in the object store.
 /// </summary>
 public class ProcessReplaceRulesProvider : IHaveServiceLocator, IReadOnlyProvider<IProcessReplaceRules>
 {
@@ -43,7 +43,7 @@ public class ProcessReplaceRulesProvider : IHaveServiceLocator, IReadOnlyProvide
     private readonly IObjectStore objectStore;
 
     /// <summary>
-    ///   The unique flags.
+    ///   The flags that make the rules unique (e.g. which BB codes are enabled), part of the cache key.
     /// </summary>
     private readonly IEnumerable<bool> uniqueFlags;
 
@@ -60,7 +60,7 @@ public class ProcessReplaceRulesProvider : IHaveServiceLocator, IReadOnlyProvide
     /// The inject services.
     /// </param>
     /// <param name="uniqueFlags">
-    /// The unique Flags.
+    /// The flags that make the rules unique, part of the cache key.
     /// </param>
     public ProcessReplaceRulesProvider(
         IObjectStore objectStore,
@@ -75,7 +75,7 @@ public class ProcessReplaceRulesProvider : IHaveServiceLocator, IReadOnlyProvide
     }
 
     /// <summary>
-    ///   Gets the Instance of this provider.
+    ///   Gets the rules of the flags from the object store, or creates and stores an empty rule list.
     /// </summary>
     public IProcessReplaceRules Instance
     {

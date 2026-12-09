@@ -30,7 +30,7 @@ using System.Text.RegularExpressions;
 public static partial class EmojiOne
 {
     /// <summary>
-    /// Converts short name emojis to unicode, useful for sending emojis back to mobile devices.
+    /// Converts short name emojis (e.g. <c>:smile:</c>) to unicode, useful for sending emojis back to mobile devices.
     /// </summary>
     /// <param name="str">The input string</param>
     /// <param name="ascii"><c>true</c> to also convert ascii emoji in the input string to unicode.</param>
@@ -78,10 +78,10 @@ public static partial class EmojiOne
     }
 
     /// <summary>
-    /// ASCIIs to unicode callback.
+    /// Converts a matched ascii emoji to unicode.
     /// </summary>
     /// <param name="match">The match.</param>
-    /// <returns>Returns the converted string</returns>
+    /// <returns>The unicode emoji, or the match if it is no known ascii emoji.</returns>
     private static string AsciiToUnicodeCallback(Match match)
     {
         // check if the emoji exists in our dictionaries
@@ -93,10 +93,10 @@ public static partial class EmojiOne
     }
 
     /// <summary>
-    /// Shortnames to unicode callback.
+    /// Converts a matched short name to unicode.
     /// </summary>
     /// <param name="match">The match.</param>
-    /// <returns>Returns the converted string</returns>
+    /// <returns>The unicode emoji, or the match if it is no known short name.</returns>
     private static string ShortNameToUnicodeCallback(Match match)
     {
         // check if the emoji exists in our dictionaries
@@ -110,11 +110,11 @@ public static partial class EmojiOne
     }
 
     /// <summary>
-    /// Convert a unicode character to its code point/code pair
+    /// Converts unicode characters to their code points (hexadecimal, lower case, separated by <c>-</c>).
     /// </summary>
     /// <param name="unicode">The unicode.</param>
     /// <returns>
-    /// Returns the converted string
+    /// The code points, e.g. <c>1f600</c>
     /// </returns>
     internal static string ToCodePoint(string unicode)
     {
@@ -133,10 +133,10 @@ public static partial class EmojiOne
     }
 
     /// <summary>
-    /// Converts a unicode code point/code pair to a unicode character
+    /// Converts code points (hexadecimal, separated by <c>-</c>) to unicode characters.
     /// </summary>
     /// <param name="codepoint">The codepoint.</param>
-    /// <returns>Returns the converted string</returns>
+    /// <returns>The unicode characters.</returns>
     internal static string ToUnicode(string codepoint)
     {
         // every part of a sequence (e.g. "26f9-1f3fb", person + skin tone) is converted,

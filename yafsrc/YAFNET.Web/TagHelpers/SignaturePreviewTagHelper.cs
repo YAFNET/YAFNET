@@ -25,7 +25,7 @@
 namespace YAF.Web.TagHelpers;
 
 /// <summary>
-/// The message post tag helper.
+/// Renders the <c>&lt;signature&gt;</c> tag: the signature of a user (BB code) as a card, e.g. in the signature preview.
 /// </summary>
 [HtmlTargetElement("signature")]
 public class SignaturePreviewTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
@@ -36,12 +36,12 @@ public class SignaturePreviewTagHelper : TagHelper, IHaveServiceLocator, IHaveLo
     public ILocalization Localization => field ??= this.Get<ILocalization>();
 
     /// <summary>
-    /// Gets or sets the display user id.
+    /// Gets or sets the id of the user the signature belongs to.
     /// </summary>
     public int? DisplayUserID { get; set; }
 
     /// <summary>
-    ///   Gets or sets Signature.
+    /// Gets or sets the signature (BB code).
     /// </summary>
     public virtual string Signature { get; set; }
 
@@ -51,7 +51,7 @@ public class SignaturePreviewTagHelper : TagHelper, IHaveServiceLocator, IHaveLo
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    /// The process.
+    /// Renders the signature if it is set.
     /// </summary>
     /// <param name="context">
     /// The context.
@@ -68,11 +68,12 @@ public class SignaturePreviewTagHelper : TagHelper, IHaveServiceLocator, IHaveLo
     }
 
     /// <summary>
-    /// The render signature.
+    /// Renders the signature (HTML removed, all BB codes formatted) in a <c>div class="card card-message-signature"</c>.
     /// </summary>
     /// <param name="output">
     ///     The output.
     /// </param>
+    /// <returns>A task that completes when the signature is rendered.</returns>
     protected async virtual Task RenderSignatureAsync(TagHelperOutput output)
     {
         output.TagName = HtmlTag.Div;

@@ -27,7 +27,8 @@ namespace YAF.Web.TagHelpers;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
 /// <summary>
-/// The label helper.
+/// Fills a <c>label</c> with the <c>localized-tag</c> attribute with the localized text and, with
+/// <c>info-button</c>, an info button with the help text of the tag.
 /// </summary>
 [HtmlTargetElement("label", Attributes = "localized-tag")]
 public class LabelHelper : TagHelper, IHaveServiceLocator, ILocalizationSupport
@@ -38,7 +39,9 @@ public class LabelHelper : TagHelper, IHaveServiceLocator, ILocalizationSupport
     /// <param name="serviceLocator">
     /// The service locator.
     /// </param>
-    /// <param name="htmlHelper"></param>
+    /// <param name="htmlHelper">
+    /// The html helper (to render the info icon).
+    /// </param>
     public LabelHelper(IServiceLocator serviceLocator, IHtmlHelper htmlHelper)
     {
         this.ServiceLocator = serviceLocator;
@@ -46,38 +49,39 @@ public class LabelHelper : TagHelper, IHaveServiceLocator, ILocalizationSupport
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether enable bb code.
+    /// Gets or sets a value indicating whether the text contains BB code (not used).
     /// </summary>
     public bool EnableBBCode { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether show [information button].
+    /// Gets or sets a value indicating whether to show an info button with the help text (the text of the tag
+    /// <c>{tag}_HELP</c>) as tooltip.
     /// </summary>
-    /// <value><c>true</c> if [information button]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> to show the info button if the help text exists; otherwise, <c>false</c>.</value>
     public bool InfoButton { get; set; }
 
     /// <summary>
-    /// Gets or sets the localized page.
+    /// Gets or sets the page of the localized text (the page of the current page if not set).
     /// </summary>
     public string LocalizedPage { get; set; }
 
     /// <summary>
-    /// Gets or sets the localized tag.
+    /// Gets or sets the tag of the localized text.
     /// </summary>
     public string LocalizedTag { get; set; }
 
     /// <summary>
-    /// Gets or sets the parameter 0.
+    /// Gets or sets the value for <c>{0}</c> in the text.
     /// </summary>
     public string Param0 { get; set; }
 
     /// <summary>
-    /// Gets or sets the parameter 1.
+    /// Gets or sets the value for <c>{1}</c> in the text.
     /// </summary>
     public string Param1 { get; set; }
 
     /// <summary>
-    /// Gets or sets the parameter 2.
+    /// Gets or sets the value for <c>{2}</c> in the text.
     /// </summary>
     public string Param2 { get; set; }
 
@@ -97,7 +101,7 @@ public class LabelHelper : TagHelper, IHaveServiceLocator, ILocalizationSupport
     public ViewContext ViewContext { get; set; }
 
     /// <summary>
-    /// The process.
+    /// Replaces the content of the label with the (encoded) localized text and adds the info button.
     /// </summary>
     /// <param name="context">
     /// The context.

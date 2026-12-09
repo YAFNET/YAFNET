@@ -25,15 +25,16 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The admin menu html helper.
+/// Renders the admin menu.
 /// </summary>
 public static class AdminMenuHtmlHelper
 {
     /// <summary>
-    /// The admin menu.
+    /// Renders the items of the admin menu (dropdown items): the admin dashboard and the sub menus with the admin pages
+    /// the current user may open.
     /// </summary>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The menu items.
     /// </returns>
     public static IHtmlContent AdminMenu(this IHtmlHelper _)
     {
@@ -44,16 +45,16 @@ public static class AdminMenuHtmlHelper
     }
 
     /// <summary>
-    /// Renders the menu items.
+    /// Renders the admin dashboard item and the sub menus that contain at least one page the current user may open.
     /// </summary>
     /// <param name="content">
-    /// The content.
+    /// The content the items are added to.
     /// </param>
     /// <param name="context">
     /// The context.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The content.
     /// </returns>
     private static HtmlContentBuilder RenderMenuItems(HtmlContentBuilder content, BoardContext context)
     {
@@ -103,28 +104,28 @@ public static class AdminMenuHtmlHelper
     }
 
     /// <summary>
-    /// Render Li and a Item
+    /// Renders a menu link with an icon and the text, in an <c>li</c>; a dropdown toggle is rendered as the link only.
     /// </summary>
     /// <param name="cssClass">
-    /// The CSS class.
+    /// The CSS class of the link.
     /// </param>
     /// <param name="linkText">
-    /// The link text.
+    /// The link text (also the tooltip).
     /// </param>
     /// <param name="linkUrl">
     /// The link URL.
     /// </param>
     /// <param name="isActive">
-    /// The is Active.
+    /// Whether the link is the current page (adds the <c>active</c> class).
     /// </param>
     /// <param name="isDropDownToggle">
-    /// The is Drop Down Toggle.
+    /// Whether the link opens a sub menu.
     /// </param>
     /// <param name="iconName">
-    /// The icon Name.
+    /// The name of the icon without the <c>fa-</c> prefix.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The <c>li</c> with the link, or the link of a dropdown toggle.
     /// </returns>
     private static TagBuilder RenderMenuItem(
         string cssClass,
@@ -168,16 +169,16 @@ public static class AdminMenuHtmlHelper
     }
 
     /// <summary>
-    /// Render Admin Settings Sub Menu
+    /// Renders the settings sub menu (announcement, settings, forums, replace words, BB codes).
     /// </summary>
     /// <param name="pagesAccess">
-    /// The pages access.
+    /// The admin pages the current user may open (a host admin may open all).
     /// </param>
     /// <param name="context">
     /// The context.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The <c>li</c> with the sub menu.
     /// </returns>
     private static TagBuilder RenderAdminSettings(
         IReadOnlyCollection<AdminPageUserAccess> pagesAccess,
@@ -273,16 +274,16 @@ public static class AdminMenuHtmlHelper
     }
 
     /// <summary>
-    /// Render Admin spam protection sub menu.
+    /// Renders the spam protection sub menu (spam log, spam words, banned emails, IPs, names, user agents and countries).
     /// </summary>
     /// <param name="pagesAccess">
-    /// The pages access.
+    /// The admin pages the current user may open (a host admin may open all).
     /// </param>
     /// <param name="context">
     /// The context.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The <c>li</c> with the sub menu.
     /// </returns>
     private static TagBuilder RenderAdminSpamProtection(
         IReadOnlyCollection<AdminPageUserAccess> pagesAccess,
@@ -404,16 +405,16 @@ public static class AdminMenuHtmlHelper
     }
 
     /// <summary>
-    /// Render Admin users and roles sub menu.
+    /// Renders the users and roles sub menu (profile definitions, access masks, roles, ranks, users, medals, achievements, mail, digest).
     /// </summary>
     /// <param name="pagesAccess">
-    /// The pages access.
+    /// The admin pages the current user may open (a host admin may open all).
     /// </param>
     /// <param name="context">
     /// The context.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The <c>li</c> with the sub menu.
     /// </returns>
     private static TagBuilder RenderAdminUsersAndRoles(
         IReadOnlyCollection<AdminPageUserAccess> pagesAccess,
@@ -559,16 +560,16 @@ public static class AdminMenuHtmlHelper
     }
 
     /// <summary>
-    /// Render Admin Maintenance sub menu
+    /// Renders the maintenance sub menu (attachments, tags, prune, restore, private messages, event log).
     /// </summary>
     /// <param name="pagesAccess">
-    /// The pages access.
+    /// The admin pages the current user may open (a host admin may open all).
     /// </param>
     /// <param name="context">
     /// The context.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The <c>li</c> with the sub menu.
     /// </returns>
     private static TagBuilder RenderAdminMaintenance(
         IReadOnlyCollection<AdminPageUserAccess> pagesAccess,

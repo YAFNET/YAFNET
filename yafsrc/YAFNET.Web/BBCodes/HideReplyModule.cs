@@ -25,15 +25,16 @@
 namespace YAF.Web.BBCodes;
 
 /// <summary>
-/// Hide Reply BBCode Module
+/// Renders the <c>[hide-reply]</c> BB code: content that is only shown after the user replied to the topic.
 /// </summary>
 public class HideReplyModule : BBCodeControl
 {
     /// <summary>
-    /// The render.
+    /// Renders the hidden content for admins, the author and the users who replied to the current topic;
+    /// guests and other users see an alert instead.
     /// </summary>
     /// <param name="stringBuilder">
-    ///     The string Builder.
+    ///     The string builder the HTML is appended to.
     /// </param>
     public override Task RenderAsync(StringBuilder stringBuilder)
     {

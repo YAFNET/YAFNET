@@ -27,17 +27,17 @@ namespace YAF.Core.Utilities.StringUtils;
 using System.Collections.Generic;
 
 /// <summary>
-/// Special Encoding class to handle Unicode Chars
+/// Encodes HTML: only the characters needed against XSS, or all characters except accented letters.
 /// </summary>
 public class UnicodeEncoder
 {
     /// <summary>
-    /// The HTML unicode's
+    /// The accented letters and their numeric character references.
     /// </summary>
     private readonly List<HtmlCode> htmlUniCodes = [];
 
     /// <summary>
-    /// The simple list of codes that are needed
+    /// The characters encoded by <see cref="XSSEncode"/> (quotes, <c>&lt;</c>, <c>&gt;</c> and <c>ÿ</c>).
     /// </summary>
     private readonly List<HtmlCode> htmlSimpleCodes = [];
 
@@ -119,10 +119,11 @@ public class UnicodeEncoder
     }
 
     /// <summary>
-    /// Encodes only the relevant Symbols to prevent XSS
+    /// Encodes only the characters needed to prevent XSS: double and single quotes, <c>&lt;</c>, <c>&gt;</c> (and <c>ÿ</c>);
+    /// <c>&amp;</c> is not encoded.
     /// </summary>
     /// <param name="inputString">The input string.</param>
-    /// <returns>Returns the Encoded string</returns>
+    /// <returns>The encoded string.</returns>
     public string XSSEncode(string inputString)
     {
         return this.htmlSimpleCodes.Aggregate(
@@ -131,10 +132,10 @@ public class UnicodeEncoder
     }
 
     /// <summary>
-    /// Encodes the specified input string, and decodes Unicode chars
+    /// HTML-encodes the input string, but keeps the accented letters as characters.
     /// </summary>
     /// <param name="inputString">The input string.</param>
-    /// <returns>Returns the Encoded string, with the decodes unicode chars</returns>
+    /// <returns>The encoded string with the accented letters not encoded.</returns>
     public string EncodeWithoutUnicode(string inputString)
     {
         inputString = WebUtility.HtmlEncode(inputString);
@@ -145,28 +146,28 @@ public class UnicodeEncoder
     }
 
     /// <summary>
-    /// The Html Code Class
+    /// A character and its HTML character reference.
     /// </summary>
     /// <remarks>
     /// Initializes a new instance of the <see cref="HtmlCode"/> class.
     /// </remarks>
-    /// <param name="htmlNumber">The HTML number.</param>
+    /// <param name="htmlNumber">The character reference (e.g. <c>&amp;#192;</c>).</param>
     /// <param name="symbol">The symbol.</param>
     public class HtmlCode(string htmlNumber, string symbol)
     {
         /// <summary>
-        /// Gets or sets the symbol.
+        /// Gets or sets the character.
         /// </summary>
         /// <value>
-        /// The symbol.
+        /// The character.
         /// </value>
         public string Symbol { get; set; } = symbol;
 
         /// <summary>
-        /// Gets or sets the HTML number.
+        /// Gets or sets the character reference.
         /// </summary>
         /// <value>
-        /// The HTML number.
+        /// The character reference (e.g. <c>&amp;#192;</c>).
         /// </value>
         public string HTMLNumber { get; set; } = htmlNumber;
     }

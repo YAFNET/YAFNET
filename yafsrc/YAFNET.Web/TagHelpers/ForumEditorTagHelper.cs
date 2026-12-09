@@ -30,7 +30,9 @@ using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using YAF.Types.Extensions;
 
 /// <summary>
-/// The Bootstrap alert tag helper.
+/// Turns a <c>textarea</c> with the <c>editor-mode</c> attribute into the message editor: the SCEditor WYSIWYG editor,
+/// or the BBCode editor in a card with the toolbar (by the <see cref="EditorMode"/>) and the character counter, and
+/// registers the scripts of the editor.
 /// </summary>
 [HtmlTargetElement("textarea", Attributes = "editor-mode")]
 public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
@@ -43,26 +45,26 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     /// <summary>
     /// Gets or sets the editor mode.
     /// </summary>
-    /// <value>The editor mode.</value>
+    /// <value>The editor mode; <see cref="YAF.Types.Constants.EditorMode.Standard"/> becomes <see cref="YAF.Types.Constants.EditorMode.SCEditor"/> when the WYSIWYG editor is enabled.</value>
     [HtmlAttributeName("editor-mode")]
     public EditorMode EditorMode { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [users can upload].
+    /// Gets or sets a value indicating whether the user can upload attachments in the editor (also needs upload access).
     /// </summary>
-    /// <value><c>true</c> if [users can upload]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> to enable the attachments and the file upload by drag and drop; otherwise, <c>false</c>.</value>
     public bool UsersCanUpload { get; set; }
 
     /// <summary>
-    /// Gets or sets the maximum characters.
+    /// Gets or sets the maximum number of characters of the SCEditor.
     /// </summary>
-    /// <value>The maximum characters.</value>
+    /// <value>The maximum number of characters.</value>
     public int MaxCharacters { get; set; }
 
     /// <summary>
-    /// Gets or sets the ASP for.
+    /// Gets or sets the model expression of the <c>textarea</c> (its name is the id of the editor).
     /// </summary>
-    /// <value>The ASP for.</value>
+    /// <value>The model expression.</value>
     public ModelExpression AspFor { get; set; }
 
     /// <summary>
@@ -71,7 +73,8 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    /// The process.
+    /// Renders the editor: the card with the toolbar around the <c>textarea</c> (not for the SCEditor) and the
+    /// scripts that create the editor, the file upload and the custom BB codes.
     /// </summary>
     /// <param name="context">
     /// The context.
@@ -79,6 +82,7 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     /// <param name="output">
     /// The output.
     /// </param>
+    /// <returns>A task that completes when the editor is rendered.</returns>
     public async override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
         var containerCardDiv = new TagBuilder(HtmlTag.Div) { Attributes = { [HtmlAttribute.Class] = "card" } };
@@ -193,12 +197,14 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the pre element.
+    /// Renders the HTML before the <c>textarea</c>: the start of the card, the header with the toolbar (not for the
+    /// SQL editor) and the start of the card body.
     /// </summary>
     /// <param name="output">The output.</param>
     /// <param name="containerCardDiv">The container card div.</param>
     /// <param name="containerCardHeader">The container card header.</param>
     /// <param name="containerCardBody">The container card body.</param>
+    /// <returns>A task that completes when the HTML is rendered.</returns>
     private async Task RenderPreElementAsync(
         TagHelperOutput output,
         TagBuilder containerCardDiv,
@@ -233,9 +239,10 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the standard header.
+    /// Renders the two toolbars of the standard BBCode editor.
     /// </summary>
     /// <param name="content">The content.</param>
+    /// <returns>A task that completes when the toolbars are rendered.</returns>
     private Task RenderStandardHeaderAsync(HtmlContentBuilder content)
     {
         this.RenderFirstToolbar(content);
@@ -244,7 +251,7 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the first toolbar.
+    /// Renders the first toolbar: cut, copy, paste, undo, redo, select all and remove format.
     /// </summary>
     /// <param name="content">The content.</param>
     private void RenderFirstToolbar(HtmlContentBuilder content)
@@ -297,9 +304,11 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the second toolbar.
+    /// Renders the second toolbar: the text formatting, font, link, quote, code, image, album and attachment,
+    /// note, list, alignment, media and custom BB code buttons.
     /// </summary>
     /// <param name="content">The content.</param>
+    /// <returns>A task that completes when the toolbar is rendered.</returns>
     private async Task RenderSecondToolbarAsync(HtmlContentBuilder content)
     {
         // Render First Toolbar
@@ -627,7 +636,8 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the basic header.
+    /// Renders the toolbar of the basic editor: undo, redo, bold, italic, underline, link, quote and image, and for the
+    /// quick reply a button that opens the full editor.
     /// </summary>
     /// <param name="content">The content.</param>
     private void RenderBasicHeader(HtmlContentBuilder content)
@@ -709,7 +719,8 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the post element.
+    /// Renders the HTML after the <c>textarea</c>: the end of the card body, the footer (not for the SQL editor) and the
+    /// end of the card.
     /// </summary>
     /// <param name="output">The output.</param>
     /// <param name="containerCardDiv">The container card div.</param>
@@ -731,7 +742,7 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the footer.
+    /// Renders the card footer with the characters left counter (<c>#editor-Counter</c>).
     /// </summary>
     /// <param name="content">The content.</param>
     private void RenderFooter(HtmlContentBuilder content)
@@ -756,7 +767,8 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the albums drop down.
+    /// Renders the dropdown content of the album images (filled by the script): the pager, the loading indicator and
+    /// the list.
     /// </summary>
     /// <param name="content">The content.</param>
     private void RenderAlbumsDropDown(HtmlContentBuilder content)
@@ -1031,11 +1043,11 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the stack button.
+    /// Renders an icon with a small second icon as badge (the icon of a dropdown button).
     /// </summary>
     /// <param name="content">The content.</param>
-    /// <param name="icon">The icon.</param>
-    /// <param name="stackIcon">The stack icon.</param>
+    /// <param name="icon">The name of the icon without the <c>fa-</c> prefix.</param>
+    /// <param name="stackIcon">The name of the badge icon without the <c>fa-</c> prefix.</param>
     private static void RenderStackButton(HtmlContentBuilder content, string icon, string stackIcon)
     {
         var stackTag = new TagBuilder(HtmlTag.Span) { Attributes = { [HtmlAttribute.Class] = "fa-stack fa-stack-editor-button me-3 pe-2" } };
@@ -1052,14 +1064,14 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// The render button.
+    /// Renders a small toolbar button with an icon and a tooltip.
     /// </summary>
     /// <param name="content">The Content Builder.</param>
-    /// <param name="command">The command.</param>
-    /// <param name="title">The title.</param>
-    /// <param name="icon">The icon.</param>
-    /// <param name="btnClass">The button class.</param>
-    /// <param name="id">The identifier.</param>
+    /// <param name="command">The script run on click (<c>onclick</c>), e.g. <c>setStyle('bold','')</c>.</param>
+    /// <param name="title">The tooltip.</param>
+    /// <param name="icon">The name of the icon without the <c>fa-</c> prefix.</param>
+    /// <param name="btnClass">The Bootstrap button color (<c>btn-{btnClass}</c>).</param>
+    /// <param name="id">The id of the button, or <c>null</c>.</param>
     private static void RenderButton(
         HtmlContentBuilder content,
         string command,
@@ -1095,18 +1107,18 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Creates the toolbar tag.
+    /// Creates a toolbar (<c>div class="btn-toolbar"</c>).
     /// </summary>
-    /// <returns>TagBuilder.</returns>
+    /// <returns>The toolbar <c>div</c>.</returns>
     private static TagBuilder CreateToolbarTag()
     {
         return new TagBuilder(HtmlTag.Div) { Attributes = { [HtmlAttribute.Class] = "btn-toolbar", [HtmlAttribute.Role] = "toolbar" } };
     }
 
     /// <summary>
-    /// Creates the BTN group tag.
+    /// Creates a button group of a toolbar (<c>div class="btn-group"</c>).
     /// </summary>
-    /// <returns>TagBuilder.</returns>
+    /// <returns>The button group <c>div</c>.</returns>
     private static TagBuilder CreateBtnGroupTag()
     {
         return new TagBuilder(HtmlTag.Div)

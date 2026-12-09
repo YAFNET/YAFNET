@@ -25,24 +25,26 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The Category List html helper.
+/// HTML helpers for the forum list of the board index.
 /// </summary>
 public static class CategoryListHelpers
 {
-    /// <param name="htmlHelper"></param>
+    /// <param name="htmlHelper">The html helper.</param>
     extension(IHtmlHelper htmlHelper)
     {
         /// <summary>
-        /// Gets the forum icon.
+        /// Renders the icon of a forum: the forum image if one is set, otherwise the comments icon that opens the icon
+        /// legend (green with new posts, with a lock if the forum is locked). The image gets a CSS class and a tooltip
+        /// for the same states.
         /// </summary>
         /// <param name="item">
-        /// The item.
+        /// The forum.
         /// </param>
         /// <param name="lastRead">
-        /// The last Read.
+        /// The time the current user last read the forum.
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The icon or image.
         /// </returns>
         public IHtmlContent GetForumIcon(ForumRead item, DateTime lastRead)
         {
@@ -140,15 +142,15 @@ public static class CategoryListHelpers
         }
 
         /// <summary>
-        /// Provides the "Forum Link Text" for the ForumList control.
-        ///   Automatically disables the link if the current user doesn't
-        ///   have proper permissions.
+        /// Renders the link to a forum with its name and styles (the description is the tooltip); a forum with a remote
+        /// url links to that url in a new window. A forum the current user can't read is rendered as text with the
+        /// "no access" notice.
         /// </summary>
         /// <param name="item">
-        /// The item.
+        /// The forum.
         /// </param>
         /// <returns>
-        /// Forum link text
+        /// The link, or the text if the user can't read the forum.
         /// </returns>
         public IHtmlContent GetForumLink(ForumRead item)
         {
@@ -216,7 +218,7 @@ public static class CategoryListHelpers
         /// The forum id.
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The line with the moderators (the first five as user links, the others in a tooltip).
         /// </returns>
         public async Task<IHtmlContent> ForumModeratorsAsync(int forumId)
         {
@@ -279,15 +281,14 @@ public static class CategoryListHelpers
         }
 
         /// <summary>
-        /// Provides the "Forum Link Text" for the ForumList control.
-        ///   Automatically disables the link if the current user doesn't
-        ///   have proper permissions.
+        /// Renders the small link to a sub forum (to the remote url if one is set). A sub forum the current user can't
+        /// read is rendered as text with the "no access" notice.
         /// </summary>
         /// <param name="item">
-        /// The item.
+        /// The sub forum.
         /// </param>
         /// <returns>
-        /// Forum link text
+        /// The link, or the text if the user can't read the sub forum.
         /// </returns>
         public IHtmlContent GetSubForumLink(ForumRead item)
         {
@@ -334,13 +335,14 @@ public static class CategoryListHelpers
         }
 
         /// <summary>
-        /// Gets the sub Forums.
+        /// Gets the sub forums of a forum (from the forums of the session), at most as many as the board setting
+        /// allows in the forum list.
         /// </summary>
         /// <param name="item">
-        /// The item.
+        /// The forum.
         /// </param>
         /// <returns>
-        /// Returns the Sub Forums
+        /// The sub forums.
         /// </returns>
         public IEnumerable<ForumRead> GetSubForums(ForumRead item)
         {

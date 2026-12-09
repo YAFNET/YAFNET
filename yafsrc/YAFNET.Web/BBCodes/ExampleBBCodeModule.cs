@@ -25,15 +25,15 @@
 namespace YAF.Web.BBCodes;
 
 /// <summary>
-/// The example bb code module.
+/// An example of a BB code module: it shows how a module renders the content between its tags.
 /// </summary>
 public class ExampleBBCodeModule : BBCodeControl
 {
     /// <summary>
-    /// The render.
+    /// Renders the text <c>Hello, you wrote this:</c> followed by the content between the tags.
     /// </summary>
     /// <param name="stringBuilder">
-    ///     The string Builder.
+    ///     The string builder the HTML is appended to.
     /// </param>
     public override Task RenderAsync(StringBuilder stringBuilder)
     {

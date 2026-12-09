@@ -34,7 +34,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 
 /// <summary>
-///     Provides a way to handle layers of replacements rules
+///     The list of the replace rules of the BB codes: applies them ordered by rank to a text.
 /// </summary>
 public class ProcessReplaceRules : ICloneable, IProcessReplaceRules
 {
@@ -49,7 +49,7 @@ public class ProcessReplaceRules : ICloneable, IProcessReplaceRules
     private readonly Lock rulesLock = new ();
 
     /// <summary>
-    ///     The need sort.
+    ///     Whether the rules must be sorted by rank before the next use.
     /// </summary>
     private bool needSort;
 
@@ -76,7 +76,7 @@ public class ProcessReplaceRules : ICloneable, IProcessReplaceRules
     }
 
     /// <summary>
-    ///     Add New Rule
+    ///     Adds a rule (the rules are sorted by rank before the next use).
     /// </summary>
     /// <param name="newRule">
     ///     The new rule.
@@ -93,10 +93,10 @@ public class ProcessReplaceRules : ICloneable, IProcessReplaceRules
     }
 
     /// <summary>
-    ///     This clone method is a Deep Clone -- including all data.
+    ///     Creates a copy with the same rules (the rule objects are shared, not copied).
     /// </summary>
     /// <returns>
-    ///     The clone.
+    ///     The copy.
     /// </returns>
     public object Clone()
     {
@@ -112,7 +112,8 @@ public class ProcessReplaceRules : ICloneable, IProcessReplaceRules
     }
 
     /// <summary>
-    ///     The process.
+    ///     Applies all rules ordered by rank to the text and puts the generated HTML back in at the end; a rule
+    ///     whose regular expression times out is skipped and logged.
     /// </summary>
     /// <param name="text">
     ///     The text.

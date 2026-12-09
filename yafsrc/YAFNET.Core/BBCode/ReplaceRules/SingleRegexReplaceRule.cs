@@ -27,7 +27,7 @@ namespace YAF.Core.BBCode.ReplaceRules;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// For basic regex with no variables
+/// A rule that replaces the matches of a regular expression with a fixed replace text (without <c>${inner}</c>).
 /// </summary>
 public class SingleRegexReplaceRule : SimpleRegexReplaceRule
 {
@@ -49,13 +49,13 @@ public class SingleRegexReplaceRule : SimpleRegexReplaceRule
     }
 
     /// <summary>
-    /// The replace.
+    /// Replaces every match with a placeholder of the replace text.
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <param name="replacement">
-    /// The replacement.
+    /// The replacement blocks that keep the generated HTML out of the text until the end.
     /// </param>
     public override void Replace(ref string text, IReplaceBlocks replacement)
     {

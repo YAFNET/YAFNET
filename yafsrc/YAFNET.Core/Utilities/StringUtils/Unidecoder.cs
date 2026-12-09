@@ -30,7 +30,7 @@ namespace YAF.Core.Utilities.StringUtils;
 public static partial class Unidecoder
 {
     /// <summary>
-    /// Transliterate an UniCode object into an ASCII string
+    /// Transliterates a Unicode text into ASCII characters.
     /// </summary>
     /// <remarks>
     /// Unidecode(u"\u5317\u4EB0") == "Bei Jing "
@@ -39,7 +39,7 @@ public static partial class Unidecoder
     /// The input.
     /// </param>
     /// <returns>
-    /// Returns the translated string
+    /// The transliterated text.
     /// </returns>
     public static string Unidecode(this string input)
     {

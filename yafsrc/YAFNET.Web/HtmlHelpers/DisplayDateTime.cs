@@ -25,24 +25,25 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The display date time html helper.
+/// Renders a date and time.
 /// </summary>
 public static class DisplayDateTimeHtmlHelper
 {
     /// <summary>
-    /// The display date time.
+    /// Renders the date and time as <c>&lt;abbr class="timeago"&gt;</c> with the formatted date in the tooltip; the text is
+    /// the relative time (e.g. <c>5 minutes ago</c>) if the board shows relative times, otherwise the formatted date.
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
     /// </param>
     /// <param name="format">
-    /// The format.
+    /// The format of the date and time.
     /// </param>
     /// <param name="dateTime">
     /// The date time.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The <c>abbr</c> tag.
     /// </returns>
     public static IHtmlContent DisplayDateTime(
         this IHtmlHelper htmlHelper,
@@ -72,13 +73,13 @@ public static class DisplayDateTimeHtmlHelper
     }
 
     /// <summary>
-    /// Gets AsDateTime.
+    /// Converts the value to a <see cref="DateTime"/>.
     /// </summary>
     /// <param name="dateTime">
     /// The date Time.
     /// </param>
     /// <returns>
-    /// The <see cref="DateTime"/>.
+    /// The date and time, or the minimum SQL date if the value is <c>null</c> or no date.
     /// </returns>
     private static DateTime AsDateTime(object dateTime)
     {

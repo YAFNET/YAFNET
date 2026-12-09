@@ -32,7 +32,7 @@ using System.Text.RegularExpressions;
 using System.Web;
 
 /// <summary>
-/// The high lighter.
+/// Renders the content of a <c>[code=language]</c> block as a <c>pre</c>/<c>code</c> block for the Prism syntax highlighter.
 /// </summary>
 public partial class HighLighter
 {
@@ -45,21 +45,23 @@ public partial class HighLighter
     }
 
     /// <summary>
-    ///   Gets or sets a value indicating whether ReplaceEnter.
+    /// Gets or sets a value indicating whether to replace line breaks (not used).
     /// </summary>
     public bool ReplaceEnter { get; set; }
 
     /// <summary>
-    /// Colors the text.
+    /// Renders the code as <c>&lt;pre class="line-numbers language-{language}"&gt;&lt;code&gt;</c> (a stack trace is
+    /// beautified in a card), with the lines to highlight in <c>data-line</c>.
     /// </summary>
     /// <param name="codeText">
-    /// The code to highlight.
+    /// The code to highlight (it is HTML-decoded for the output).
     /// </param>
     /// <param name="language">
-    /// The language.
+    /// The language, optionally with the lines to highlight after a semicolon (e.g. <c>cs;2-3</c>);
+    /// <c>cs</c> becomes <c>csharp</c>, <c>xml</c>, <c>plain</c> and an empty language become <c>markup</c>.
     /// </param>
     /// <returns>
-    /// The color text.
+    /// The HTML of the code block.
     /// </returns>
     public string ColorText(string codeText, string language)
     {

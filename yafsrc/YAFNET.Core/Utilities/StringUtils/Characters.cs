@@ -28,7 +28,7 @@ using System;
 using System.Collections.Concurrent;
 
 /// <summary>
-/// Class Unidecoder.
+/// The table of the ASCII transliterations of the Unicode characters.
 /// </summary>
 public static partial class Unidecoder
 {

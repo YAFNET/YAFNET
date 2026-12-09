@@ -25,15 +25,17 @@
 namespace YAF.Web.BBCodes;
 
 /// <summary>
-/// Hidden BBCode Module
+/// Renders the <c>[hide]</c>, <c>[hide-thanks=n]</c> and <c>[hide-posts=n]</c> BB codes: content that is only shown
+/// after the user thanked the post, received n thanks or wrote n posts.
 /// </summary>
 public class HideBBCodeModule : BBCodeControl
 {
     /// <summary>
-    /// The render.
+    /// Renders the hidden content for admins, the author and the users who meet the condition of the BB code;
+    /// guests and other users see an alert that says what is needed.
     /// </summary>
     /// <param name="stringBuilder">
-    ///     The string Builder.
+    ///     The string builder the HTML is appended to.
     /// </param>
     public override Task RenderAsync(StringBuilder stringBuilder)
     {

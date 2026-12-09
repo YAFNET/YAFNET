@@ -25,15 +25,15 @@
 namespace YAF.Web.BBCodes;
 
 /// <summary>
-/// The spoiler bb code module.
+/// Renders the <c>[spoiler]</c> BB code: content that is collapsed until the user clicks a button.
 /// </summary>
 public class SpoilerBBCodeModule : BBCodeControl
 {
     /// <summary>
-    /// The render.
+    /// Renders a <c>Show Spoiler</c> button and the content in a Bootstrap collapse that the button toggles.
     /// </summary>
     /// <param name="stringBuilder">
-    ///     The string Builder.
+    ///     The string builder the HTML is appended to.
     /// </param>
     public override Task RenderAsync(StringBuilder stringBuilder)
     {

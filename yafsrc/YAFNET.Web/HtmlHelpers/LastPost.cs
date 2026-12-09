@@ -128,7 +128,7 @@ public static class LastPostHtmlHelper
     /// The avatar urls of the last posters (see IAvatars.GetAvatarUrlsForUsers), no avatar when null.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The last post, or a <c>div</c> with the text "no posts" if the forum has no posts or the user can't read it.
     /// </returns>
     public static IHtmlContent ForumLastPost(
         this IHtmlHelper htmlHelper,
@@ -186,7 +186,7 @@ public static class LastPostHtmlHelper
     /// The last post.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The <c>div</c> with the last post.
     /// </returns>
     public static IHtmlContent LastPost(this IHtmlHelper htmlHelper, LastPostItem item)
     {
@@ -282,7 +282,7 @@ public static class LastPostHtmlHelper
     /// The board context.
     /// </param>
     /// <returns>
-    /// The <see cref="TagBuilder"/>.
+    /// The line with the topic link (and the badge).
     /// </returns>
     private static TagBuilder RenderTopic(LastPostItem item, string topicLink, BoardContext context)
     {
@@ -343,7 +343,7 @@ public static class LastPostHtmlHelper
     /// The board context.
     /// </param>
     /// <returns>
-    /// The <see cref="TagBuilder"/>.
+    /// The meta line.
     /// </returns>
     private static TagBuilder RenderMeta(IHtmlHelper htmlHelper, LastPostItem item, BoardContext context)
     {
@@ -392,7 +392,7 @@ public static class LastPostHtmlHelper
     /// The dot between the parts of the meta line.
     /// </summary>
     /// <returns>
-    /// The <see cref="TagBuilder"/>.
+    /// The separator <c>span</c>.
     /// </returns>
     internal static TagBuilder Separator()
     {

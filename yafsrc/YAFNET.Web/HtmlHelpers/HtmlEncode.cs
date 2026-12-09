@@ -27,7 +27,7 @@ namespace YAF.Web.HtmlHelpers;
 using System.Net;
 
 /// <summary>
-/// The html encode html helper.
+/// HTML helpers for encoded texts.
 /// </summary>
 public static class HtmlEncodeHtmlHelper
 {
@@ -37,13 +37,14 @@ public static class HtmlEncodeHtmlHelper
     extension(IHtmlHelper htmlHelper)
     {
         /// <summary>
-        /// The html encode.
+        /// HTML-encodes the value (with the encoder of the forum page) and returns it as HTML, so Razor does not encode
+        /// it a second time.
         /// </summary>
         /// <param name="input">
-        /// The input.
+        /// The value to encode.
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The encoded text, or nothing if <paramref name="input"/> is <c>null</c>.
         /// </returns>
         public IHtmlContent HtmlEncode(object input)
         {

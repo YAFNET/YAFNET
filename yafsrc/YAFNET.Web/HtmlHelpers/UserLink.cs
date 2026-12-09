@@ -27,7 +27,7 @@ namespace YAF.Web.HtmlHelpers;
 using Microsoft.AspNetCore.Mvc;
 
 /// <summary>
-/// The user link html helper.
+/// Renders the link to the profile of a user.
 /// </summary>
 public static class UserLinkHtmlHelper
 {
@@ -37,13 +37,13 @@ public static class UserLinkHtmlHelper
     extension(IHtmlHelper htmlHelper)
     {
         /// <summary>
-        /// The user link.
+        /// Renders the link to the profile of the user with the display or user name, the style and the online status.
         /// </summary>
         /// <param name="user">
         /// The user.
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The link.
         /// </returns>
         public IHtmlContent UserLink(User user)
         {
@@ -51,16 +51,16 @@ public static class UserLinkHtmlHelper
         }
 
         /// <summary>
-        /// The user link.
+        /// Renders the name of a crawler (as text without a link).
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <param name="crawler">
-        /// The crawler.
+        /// The name of the crawler.
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The <c>span</c> with the name of the crawler.
         /// </returns>
         public IHtmlContent UserLink(int userId,
             string crawler)
@@ -69,28 +69,28 @@ public static class UserLinkHtmlHelper
         }
 
         /// <summary>
-        /// Render PageUser Link for the PageUser Link BBCode Module
+        /// Renders the link to the profile of a user (with the hover card), optionally opened in a new window.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <param name="replaceName">
-        /// The replaceName.
+        /// The name shown in the link.
         /// </param>
         /// <param name="suspended">
-        /// The suspended.
+        /// The end of the suspension of the user, or <c>null</c> if the user is not suspended.
         /// </param>
         /// <param name="style">
-        /// The style.
+        /// The style of the user (not decoded).
         /// </param>
         /// <param name="blankTarget">
-        /// The blank target.
+        /// Whether to open the profile in a new window.
         /// </param>
         /// <param name="cssClass">
-        /// The CSS class.
+        /// The CSS classes appended to the classes of the link (start them with a space).
         /// </param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The link.
         /// </returns>
         public IHtmlContent UserLink(int userId,
             string replaceName,
@@ -103,38 +103,40 @@ public static class UserLinkHtmlHelper
         }
 
         /// <summary>
-        /// The user link.
+        /// Renders the link to the profile of a user as a small button: with the online status (if enabled), the style of the user
+        /// (if styled names are enabled) and the user info hover card (if enabled and the user may view profiles). Guests and
+        /// crawlers are rendered as a <c>span</c> with the name and without a link. Renders nothing for the user id <c>-1</c>.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <param name="replaceName">
-        /// The replaceName.
+        /// The name shown in the link.
         /// </param>
         /// <param name="suspended">
-        /// The suspended.
+        /// The end of the suspension of the user, or <c>null</c> if the user is not suspended.
         /// </param>
         /// <param name="style">
-        /// The style.
+        /// The style of the user (not decoded).
         /// </param>
         /// <param name="isGuest">
-        /// The is guest.
+        /// Whether the user is a guest (rendered without a link).
         /// </param>
         /// <param name="enableHoverCard">
-        /// The enable hover card.
+        /// Whether to show the user info hover card.
         /// </param>
         /// <param name="blankTarget">
-        /// The blank Target.
+        /// Whether to open the profile in a new window.
         /// </param>
         /// <param name="cssClassAppend">
-        /// The CSS Class Append.
+        /// The CSS classes appended to the classes of the link (start them with a space).
         /// </param>
         /// <param name="crawlerName">
-        /// The crawler Name.
+        /// The name of a crawler: shown instead of the name, the crawler is rendered without a link.
         /// </param>
-        /// <param name="postFixText"></param>
+        /// <param name="postFixText">The HTML appended to the name in the link (not encoded).</param>
         /// <returns>
-        /// The <see cref="IHtmlContent"/>.
+        /// The link or the <c>span</c>.
         /// </returns>
         public IHtmlContent UserLink(int userId,
             string replaceName,
@@ -248,7 +250,7 @@ public static class UserLinkHtmlHelper
     }
 
     /// <summary>
-    ///  show online icon
+    /// Renders the status dot of the user (suspended, online or offline) with the status as tooltip and hidden text.
     /// </summary>
     /// <param name="context">
     /// The context.
@@ -257,10 +259,10 @@ public static class UserLinkHtmlHelper
     /// The user id.
     /// </param>
     /// <param name="suspended">
-    /// The suspended.
+    /// The end of the suspension of the user, or <c>null</c> if the user is not suspended.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The status <c>span</c>.
     /// </returns>
     private static TagBuilder RenderStatusIcon(BoardContext context, int userId, DateTime? suspended)
     {

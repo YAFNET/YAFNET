@@ -25,7 +25,8 @@
 namespace YAF.Web.ViewFeatures;
 
 /// <summary>
-/// Class PreviousNameAndId. This class cannot be inherited.
+/// Caches the last computed field name and sanitized id of the <c>NameAndIdProvider</c> so that repeated calls
+/// for the same expression don't compute them again.
 /// </summary>
 public sealed class PreviousNameAndId
 {

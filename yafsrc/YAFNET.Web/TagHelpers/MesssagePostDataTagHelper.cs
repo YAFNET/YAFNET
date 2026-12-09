@@ -25,29 +25,30 @@
 namespace YAF.Web.TagHelpers;
 
 /// <summary>
-/// The message post tag helper.
+/// Renders the <c>&lt;messagePostData&gt;</c> tag: a post of a topic (from <c>current-message</c> or <c>paged-message</c>)
+/// with the formatted message, the edit note, the link to the answer and the signature.
 /// </summary>
 [HtmlTargetElement("messagePostData")]
 public class MessagePostDataTagHelper : MessagePostTagHelper
 {
     /// <summary>
-    /// Sets the data row.
+    /// Gets or sets the message of a paged message list; if set, it replaces the current message.
     /// </summary>
-    /// <value>The data row.</value>
+    /// <value>The paged message.</value>
     public PagedMessage PagedMessage { get; set; }
 
     /// <summary>
-    ///   Gets Message.
+    /// Gets the text of the current message, truncated to the maximum post size.
     /// </summary>
     public override string Message => TruncateMessage(this.CurrentMessage.MessageText ?? string.Empty);
 
     /// <summary>
-    ///   Gets Message Id.
+    /// Gets the id of the current message.
     /// </summary>
     public override int? MessageId => this.CurrentMessage.ID;
 
     /// <summary>
-    ///   Gets Signature.
+    /// Gets the signature of the author of the current message, or <c>null</c> if signatures are not shown or empty.
     /// </summary>
     public override string Signature
     {
@@ -65,11 +66,11 @@ public class MessagePostDataTagHelper : MessagePostTagHelper
     }
 
     /// <summary>
-    /// Truncates the message.
+    /// Truncates the message to the maximum post size of the board settings (0 means unlimited).
     /// </summary>
     /// <param name="message">The message.</param>
     /// <returns>
-    /// The truncate message.
+    /// The message, truncated if it is longer than the maximum post size.
     /// </returns>
     public static string TruncateMessage(string message)
     {
@@ -80,7 +81,8 @@ public class MessagePostDataTagHelper : MessagePostTagHelper
     }
 
     /// <summary>
-    /// The process.
+    /// Renders the message in a <c>div class="selectionQuoteable"</c> with the message id: the deleted note, the
+    /// unformatted text or the formatted message (with the edit note and the link to the answer), then the signature.
     /// </summary>
     /// <param name="context">
     /// The context.
@@ -89,7 +91,7 @@ public class MessagePostDataTagHelper : MessagePostTagHelper
     /// The output.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A task that completes when the message is rendered.
     /// </returns>
     public async override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {

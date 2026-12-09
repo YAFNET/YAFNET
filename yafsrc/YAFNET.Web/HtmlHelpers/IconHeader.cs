@@ -25,42 +25,42 @@
 namespace YAF.Web.HtmlHelpers;
 
 /// <summary>
-/// The footer html helper.
+/// Renders a header text with an icon.
 /// </summary>
 public static class IconHeaderHtmlHelper
 {
     /// <summary>
-    /// The footer helper.
+    /// Renders an icon followed by a localized text (e.g. the title of a card).
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
     /// </param>
     /// <param name="iconName">
-    /// The icon Name.
+    /// The name of the icon without the <c>fa-</c> prefix.
     /// </param>
     /// <param name="page">
-    /// The page.
+    /// The page (section) of the localized text.
     /// </param>
     /// <param name="tag">
-    /// The tag.
+    /// The tag of the localized text.
     /// </param>
     /// <param name="iconType">
-    /// The icon Type.
+    /// Additional CSS classes of the icon (default <c>text-primary</c>).
     /// </param>
     /// <param name="iconSize">
-    /// The icon Size.
+    /// The size class of the icon or nothing.
     /// </param>
     /// <param name="param0">
-    /// Parameter 0
+    /// The value for <c>{0}</c> in the text.
     /// </param>
     /// <param name="param1">
-    /// Parameter 1
+    /// The value for <c>{1}</c> in the text.
     /// </param>
     /// <param name="param2">
-    /// Parameter 2
+    /// The value for <c>{2}</c> in the text.
     /// </param>
     /// <returns>
-    /// The <see cref="IHtmlContent"/>.
+    /// The icon and the text.
     /// </returns>
     public static IHtmlContent IconHeader(
         this IHtmlHelper htmlHelper,
