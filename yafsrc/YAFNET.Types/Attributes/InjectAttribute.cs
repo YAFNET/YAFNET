@@ -25,7 +25,8 @@
 namespace YAF.Types.Attributes;
 
 /// <summary>
-/// The inject attribute -- mark a property that needs injection. Must be public.
+/// Marks a property that is filled from the service container by <c>InjectMarked</c>
+/// (e.g. on forum pages and background tasks). The property must be public and writable.
 /// </summary>
 [AttributeUsage(AttributeTargets.Property)]
 public class InjectAttribute : Attribute;

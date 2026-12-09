@@ -27,7 +27,7 @@ namespace YAF.Types.Modals;
 using System.ComponentModel.DataAnnotations;
 
 /// <summary>
-/// Class LoginModal.
+/// The login box (the sign in dialog).
 /// </summary>
 public class LoginModal
 {
@@ -46,8 +46,8 @@ public class LoginModal
     public string Password { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [remember me].
+    /// Gets or sets a value indicating whether the login is kept after the browser is closed.
     /// </summary>
-    /// <value><c>true</c> if [remember me]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the login is kept; otherwise, <c>false</c>.</value>
     public bool RememberMe { get; set; } = true;
 }

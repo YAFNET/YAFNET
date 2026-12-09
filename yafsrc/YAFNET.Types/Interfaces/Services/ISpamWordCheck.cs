@@ -29,12 +29,12 @@ using System.Collections.Generic;
 using YAF.Types.Objects;
 
 /// <summary>
-/// SpamWordCheck Interface
+/// Checks texts for the spam words of the board.
 /// </summary>
 public interface ISpamWordCheck
 {
     /// <summary>
-    /// Gets the spam word items.
+    /// Gets the spam words of the board (cached), as regular expressions.
     /// </summary>
     /// <value>
     /// The spam word items.
@@ -42,12 +42,12 @@ public interface ISpamWordCheck
     IEnumerable<SpamWordCheckItem> SpamWordItems { get; }
 
     /// <summary>
-    /// Checks for spam word.
+    /// Checks if the text contains a spam word.
     /// </summary>
-    /// <param name="searchText">The search text.</param>
-    /// <param name="spamWord">The spam word.</param>
+    /// <param name="searchText">The text to check.</param>
+    /// <param name="spamWord">The text that matched the first spam word found, or an empty string.</param>
     /// <returns>
-    /// Returns if the search Text contains a spam word
+    /// <c>true</c> if the text contains a spam word.
     /// </returns>
     bool CheckForSpamWord(string searchText, out string spamWord);
 }

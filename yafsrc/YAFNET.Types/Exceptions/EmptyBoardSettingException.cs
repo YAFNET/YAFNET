@@ -25,7 +25,7 @@
 namespace YAF.Types.Exceptions;
 
 /// <summary>
-///     The empty board setting exception.
+///     The settings of a board can't be loaded because the board doesn't exist.
 /// </summary>
 public class EmptyBoardSettingException : Exception
 {

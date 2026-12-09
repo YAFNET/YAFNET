@@ -25,7 +25,8 @@
 namespace YAF.Types.Exceptions;
 
 /// <summary>
-///     The no valid DB access provider found exception.
+///     No database access provider is registered for the configured provider name
+///     (e.g. the data provider library is missing).
 /// </summary>
 public class NoValidDbAccessProviderFoundException : Exception
 {

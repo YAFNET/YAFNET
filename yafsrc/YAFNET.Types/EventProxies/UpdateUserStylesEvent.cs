@@ -27,7 +27,7 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The update forum stats event.
+/// The styles of groups or ranks of a board changed: the handler updates the user name styles of all users of the board.
 /// </summary>
 public class UpdateUserStylesEvent : IAmEventAsync
 {

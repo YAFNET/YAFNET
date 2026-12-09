@@ -30,18 +30,18 @@ using System.Threading.Tasks;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The IP Info Service interface.
+/// Gets information about IP addresses (location, AbuseIPDB reports).
 /// </summary>
 public interface IIpInfoService
 {
     /// <summary>
-    /// Get the User IP Locator
+    /// Gets the location of the IP address from the IP locator service of the board settings.
     /// </summary>
     /// <param name="ipAddress">
     ///     The IP Address.
     /// </param>
     /// <returns>
-    /// The <see cref="IpLocator"/>.
+    /// The location, or <c>null</c> if the service is disabled, failed or returned an error.
     /// </returns>
     Task<IpLocator> GetUserIpLocatorAsync(string ipAddress);
 
@@ -49,22 +49,22 @@ public interface IIpInfoService
     /// Gets the AbuseIpDb.com black list.
     /// </summary>
     /// <param name="apiKey">The API key.</param>
-    /// <param name="confidenceMinimum">The confidence minimum.</param>
-    /// <param name="limit">The limit.</param>
+    /// <param name="confidenceMinimum">The minimum abuse confidence score (0-100) of the listed IP addresses.</param>
+    /// <param name="limit">The maximum number of IP addresses.</param>
     /// <param name="cancellationToken">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-    /// <returns>A Task&lt;AbuseIpDbBlackList&gt; representing the asynchronous operation.</returns>
+    /// <returns>The black list.</returns>
     Task<AbuseIpDbBlackList> GetAbuseIpDbBlackListAsync(string apiKey, int confidenceMinimum = 55, int limit = 10,
         CancellationToken cancellationToken = default);
 
     /// <summary>
-    /// Check abuse ipd database as an asynchronous operation.
+    /// Gets the AbuseIpDb.com report of an IP address.
     /// </summary>
     /// <param name="ipAddress">The ip address.</param>
     /// <param name="apiKey">The API key.</param>
     /// <param name="maxAgeInDays">The maxAgeInDays parameter determines how far back in time we go to fetch reports.
     /// The default is 30.</param>
     /// <param name="cancellationToken">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
-    /// <returns>A Task&lt;IpLocator&gt; representing the asynchronous operation.</returns>
+    /// <returns>The report, or <c>null</c> if <paramref name="ipAddress"/> is empty.</returns>
     Task<AbuseIpDbReport> CheckAbuseIpdDbAsync(string ipAddress, string apiKey, int maxAgeInDays = 30,
         CancellationToken cancellationToken = default);
 }

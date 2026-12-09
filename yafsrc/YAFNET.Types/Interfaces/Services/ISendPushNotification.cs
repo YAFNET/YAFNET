@@ -29,18 +29,18 @@ using System.Threading.Tasks;
 using YAF.Types.Models;
 
 /// <summary>
-/// The SendPushNotification Interface
+/// Sends browser push notifications.
 /// </summary>
 public interface ISendPushNotification
 {
     /// <summary>
-    /// Sends the new topic or reply browser push notification.
+    /// Sends the browser push notification of a new topic or a reply to all push subscriptions (devices) of the user.
     /// </summary>
-    /// <param name="user">The user.</param>
-    /// <param name="message">The message.</param>
-    /// <param name="newTopic">if set to <c>true</c> [new topic].</param>
-    /// <param name="subject">The subject.</param>
-    /// <param name="topicLink">The topic link.</param>
+    /// <param name="user">The user who gets the notification.</param>
+    /// <param name="message">The new message.</param>
+    /// <param name="newTopic">If set to <c>true</c> the message starts a new topic, otherwise it is a reply.</param>
+    /// <param name="subject">The subject of the topic.</param>
+    /// <param name="topicLink">The link the notification opens.</param>
     /// <param name="languageFile">The language file of the user.</param>
     Task SendTopicPushNotificationAsync(User user, Message message, bool newTopic, string subject, string topicLink, string languageFile);
 }

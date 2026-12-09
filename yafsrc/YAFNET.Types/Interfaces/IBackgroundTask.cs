@@ -25,7 +25,7 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The background task interface
+/// A task that runs in the background, outside of a request.
 /// </summary>
 public interface IBackgroundTask : IDisposable
 {
@@ -46,12 +46,12 @@ public interface IBackgroundTask : IDisposable
     string TaskDescription { get; }
 
     /// <summary>
-    /// Gets or sets Data
+    /// Gets or sets the data of the task (the base task uses it for the board id).
     /// </summary>
     object Data { get; set; }
 
     /// <summary>
-    /// Gets Started.
+    /// Gets the time (UTC) when the task was started the last time.
     /// </summary>
     DateTime Started
     {
@@ -59,7 +59,7 @@ public interface IBackgroundTask : IDisposable
     }
 
     /// <summary>
-    /// Gets a value indicating whether IsRunning.
+    /// Gets a value indicating whether the task is running.
     /// </summary>
     bool IsRunning
     {
@@ -67,7 +67,7 @@ public interface IBackgroundTask : IDisposable
     }
 
     /// <summary>
-    /// The run.
+    /// Runs the task.
     /// </summary>
     void Run();
 }

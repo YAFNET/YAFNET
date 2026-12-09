@@ -28,7 +28,7 @@ using YAF.Types.Interfaces.Events;
 using YAF.Types.Models.Identity;
 
 /// <summary>
-/// The new user registered event.
+/// A new user confirmed the email address and was approved.
 /// </summary>
 public class NewUserRegisteredEvent : IAmEvent
 {
@@ -36,7 +36,7 @@ public class NewUserRegisteredEvent : IAmEvent
     /// Initializes a new instance of the <see cref="NewUserRegisteredEvent"/> class.
     /// </summary>
     /// <param name="user">
-    /// The user.
+    /// The ASP.NET Identity user.
     /// </param>
     /// <param name="userId">
     /// The user id.
@@ -48,12 +48,12 @@ public class NewUserRegisteredEvent : IAmEvent
     }
 
     /// <summary>
-    /// Gets or sets User.
+    /// Gets or sets the ASP.NET Identity user.
     /// </summary>
     public AspNetUsers User { get; set; }
 
     /// <summary>
-    /// Gets or sets UserId.
+    /// Gets or sets the forum user id.
     /// </summary>
     public int UserId { get; set; }
 }

@@ -25,27 +25,27 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The StopWatch interface.
+/// Measures the time of the current request (shown in the footer).
 /// </summary>
 public interface IStopWatch
 {
     /// <summary>
-    /// Gets Duration.
+    /// Gets the measured time in seconds.
     /// </summary>
     double Duration { get; }
 
     /// <summary>
-    /// The start.
+    /// Starts or continues the measurement.
     /// </summary>
     void Start();
 
     /// <summary>
-    /// The stop.
+    /// Stops the measurement.
     /// </summary>
     void Stop();
 
     /// <summary>
-    /// The reset.
+    /// Stops the measurement and sets the time to zero.
     /// </summary>
     void Reset();
 }

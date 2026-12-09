@@ -27,25 +27,25 @@ namespace YAF.Types.Modals;
 using System.ComponentModel.DataAnnotations;
 
 /// <summary>
-/// Class BannedEmailEditModal.
+/// The dialog to add or edit a banned email address, IP address, name or user agent (the Admin > Banned ... pages).
 /// </summary>
 public class BannedEmailEditModal
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the id of the edited ban (null for a new one).
     /// </summary>
     /// <value>The identifier.</value>
     public int? Id { get; set; }
 
     /// <summary>
-    /// Gets or sets the mask.
+    /// Gets or sets the mask that is banned (the email address, IP address, name or user agent).
     /// </summary>
     /// <value>The mask.</value>
     [Required]
     public string Mask { get; set; }
 
     /// <summary>
-    /// Gets or sets the ban reason.
+    /// Gets or sets the reason of the ban.
     /// </summary>
     /// <value>The ban reason.</value>
     public string BanReason { get; set; }

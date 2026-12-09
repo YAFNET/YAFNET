@@ -27,16 +27,16 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The forum page init event.
+/// Raised first when a forum page handles a request (also when there is no database yet).
 /// </summary>
 public class ForumPageInitEvent : IAmEvent;
 
 /// <summary>
-/// The forum page pre load event.
+/// Raised when a forum page handles a request, before the access checks of the page.
 /// </summary>
 public class ForumPagePreLoadEvent : IAmEvent;
 
 /// <summary>
-/// The forum page post load event.
+/// Raised when a forum page handles a request after the access checks passed, before the page handler runs.
 /// </summary>
 public class ForumPagePostLoadEvent : IAmEvent;

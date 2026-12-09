@@ -28,12 +28,12 @@ using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>
-/// The locatable page extension.
+/// The extension methods of <see cref="ILocatablePage"/>.
 /// </summary>
 public static class ILocatablePageExtensions
 {
     /// <summary>
-    /// The get page.
+    /// Gets the page with the page name (case-insensitive).
     /// </summary>
     /// <param name="locatablePages">
     /// The locatable pages.
@@ -42,7 +42,7 @@ public static class ILocatablePageExtensions
     /// The page name.
     /// </param>
     /// <returns>
-    /// The <see cref="ILocatablePage"/>.
+    /// The page, or <c>null</c> if there is no page with the name.
     /// </returns>
     public static ILocatablePage GetPage(
         this IEnumerable<ILocatablePage> locatablePages,

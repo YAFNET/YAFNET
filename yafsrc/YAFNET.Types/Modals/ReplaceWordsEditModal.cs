@@ -27,25 +27,25 @@ namespace YAF.Types.Modals;
 using System.ComponentModel.DataAnnotations;
 
 /// <summary>
-/// Class ReplaceWordsEditModal.
+/// The dialog to add or edit a replace word (Admin > Replace Words).
 /// </summary>
 public class ReplaceWordsEditModal
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the id of the edited replace word (null for a new one).
     /// </summary>
     /// <value>The identifier.</value>
     public int? Id { get; set; }
 
     /// <summary>
-    /// Gets or sets the bad word.
+    /// Gets or sets the word that is replaced.
     /// </summary>
     /// <value>The bad word.</value>
     [Required]
     public string BadWord { get; set; }
 
     /// <summary>
-    /// Gets or sets the good word.
+    /// Gets or sets the word it is replaced with.
     /// </summary>
     /// <value>The good word.</value>
     public string GoodWord { get; set; }

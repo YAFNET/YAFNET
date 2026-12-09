@@ -25,7 +25,7 @@
 namespace YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The interface for DI classes that handle TEvent
+/// Handles an event. The classes are registered in the dependency injection container and called by <see cref="IRaiseEvent"/>.
 /// </summary>
 /// <typeparam name="TEvent">
 /// The event class that is handled.
@@ -34,12 +34,12 @@ public interface IHandleEvent<in TEvent>
     where TEvent : IAmEvent
 {
     /// <summary>
-    ///     Gets Order.
+    ///     Gets the order in which the handlers of an event are called (lowest first).
     /// </summary>
     int Order { get; }
 
     /// <summary>
-    /// The handle.
+    /// Handles the event.
     /// </summary>
     /// <param name="event">
     ///     The event.

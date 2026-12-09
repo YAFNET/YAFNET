@@ -27,7 +27,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 namespace YAF.Types.Modals;
 
 /// <summary>
-/// Class GroupMedalEditModal.
+/// The dialog to add or edit the medal of a group (Admin > Medals > Edit).
 /// </summary>
 public class GroupMedalEditModal
 {
@@ -50,25 +50,25 @@ public class GroupMedalEditModal
     public int MedalId { get; set; }
 
     /// <summary>
-    /// Gets or sets the group message.
+    /// Gets or sets the message of the medal for the group (empty: the message of the medal).
     /// </summary>
     /// <value>The group message.</value>
     public string GroupMessage { get; set; }
 
     /// <summary>
-    /// Gets or sets the group sort order.
+    /// Gets or sets the sort order of the medal for the group (0 to 255).
     /// </summary>
     /// <value>The group sort order.</value>
     public int GroupSortOrder { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [group hide].
+    /// Gets or sets a value indicating whether the medal is hidden for the group.
     /// </summary>
-    /// <value><c>true</c> if [group hide]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the medal is hidden; otherwise, <c>false</c>.</value>
     public bool GroupHide { get; set; }
 
     /// <summary>
-    /// Gets or sets the group list.
+    /// Gets or sets the groups the user can select.
     /// </summary>
     /// <value>The group list.</value>
     public SelectList GroupList { get; set; }

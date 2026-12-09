@@ -30,7 +30,7 @@ using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Services;
 
 /// <summary>
-/// The read track current user extensions.
+/// The extension methods of <see cref="IReadTrackCurrentUser"/>.
 /// </summary>
 public static class IReadTrackCurrentUserExtensions
 {
@@ -40,7 +40,7 @@ public static class IReadTrackCurrentUserExtensions
     extension(IReadTrackCurrentUser readTrackCurrentUser)
     {
         /// <summary>
-        /// The get forum topic read.
+        /// Gets the time the current user last read the topic: the later of the read time of the topic and of the forum.
         /// </summary>
         /// <param name="forumId">
         /// The forum id.
@@ -49,13 +49,13 @@ public static class IReadTrackCurrentUserExtensions
         /// The topic id.
         /// </param>
         /// <param name="forumReadOverride">
-        /// The forum read override.
+        /// The read time of the forum to use instead of the stored one, or <c>null</c>.
         /// </param>
         /// <param name="topicReadOverride">
-        /// The topic read override.
+        /// The read time of the topic to use instead of the stored one, or <c>null</c>.
         /// </param>
         /// <returns>
-        /// The <see cref="DateTime"/>.
+        /// The last read time.
         /// </returns>
         public DateTime GetForumTopicRead(int forumId,
             int topicId,
@@ -74,7 +74,7 @@ public static class IReadTrackCurrentUserExtensions
         }
 
         /// <summary>
-        /// The set forum read.
+        /// Marks the forums as read now for the current user.
         /// </summary>
         /// <param name="forumIds">
         /// The forum ids.
@@ -85,7 +85,7 @@ public static class IReadTrackCurrentUserExtensions
         }
 
         /// <summary>
-        /// The set topic read.
+        /// Marks the topics as read now for the current user.
         /// </summary>
         /// <param name="topicIds">
         /// The topic ids.

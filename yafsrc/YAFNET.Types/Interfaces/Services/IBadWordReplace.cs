@@ -29,12 +29,12 @@ using System.Collections.Generic;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Interface IBadWordReplace
+/// Replaces the bad words of the board (Admin &gt; Replace Words) in texts.
 /// </summary>
 public interface IBadWordReplace
 {
     /// <summary>
-    ///   Gets ReplaceItems.
+    ///   Gets the replace words of the board (cached), as regular expressions.
     /// </summary>
     IEnumerable<BadWordReplaceItem> ReplaceItems { get; }
 
@@ -46,10 +46,10 @@ public interface IBadWordReplace
     /// The string to search through.
     /// </param>
     /// <returns>
-    /// The replace.
+    /// The text with the replaced words.
     /// </returns>
-    /// <exception cref="Exception">
-    /// <c>Exception</c>.
+    /// <exception cref="FormatException">
+    /// In a debug build, when the regular expression of a bad word fails (in a release build the word is disabled).
     /// </exception>
     string Replace(string searchText);
 

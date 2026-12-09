@@ -27,16 +27,16 @@ namespace YAF.Types.Extensions;
 using System.Collections.Generic;
 
 /// <summary>
-/// The list extensions.
+/// Extension methods for lists.
 /// </summary>
 public static class ListExtensions
 {
     /// <summary>
-    /// Checks if List is Null Or Empty
+    /// Checks whether the list has at least one item.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="source">The source.</param>
-    /// <returns><c>true</c> if Null Or Empty, <c>false</c> otherwise.</returns>
+    /// <typeparam name="T">The type of the items.</typeparam>
+    /// <param name="source">The list (must not be <see langword="null"/>).</param>
+    /// <returns><c>true</c> if the list has items, <c>false</c> if it is empty.</returns>
     public static bool HasItems<T>(this List<T> source)
     {
         return source.Count != 0;

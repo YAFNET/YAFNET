@@ -28,7 +28,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>
-/// The object store extensions.
+/// The extension methods of <see cref="IObjectStore"/>.
 /// </summary>
 public static class IObjectStoreExtensions
 {
@@ -38,16 +38,16 @@ public static class IObjectStoreExtensions
     extension(IObjectStore objectStore)
     {
         /// <summary>
-        /// The get.
+        /// Gets the value of a key as <typeparamref name="T"/>.
         /// </summary>
         /// <param name="originalKey">
-        /// The original key.
+        /// The key.
         /// </param>
         /// <typeparam name="T">
-        /// The Typed Parameter
+        /// The type of the value.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="T"/>.
+        /// The value, or the default of <typeparamref name="T"/> if there is no value or it has another type.
         /// </returns>
         public T Get<T>(string originalKey)
         {
@@ -62,10 +62,10 @@ public static class IObjectStoreExtensions
         }
 
         /// <summary>
-        /// The remote all.
+        /// Removes all values of the type <typeparamref name="T"/>.
         /// </summary>
         /// <typeparam name="T">
-        /// The Typed Parameter
+        /// The type of the values.
         /// </typeparam>
         public void RemoveOf<T>()
         {
@@ -73,13 +73,13 @@ public static class IObjectStoreExtensions
         }
 
         /// <summary>
-        /// The remote all where.
+        /// Removes the values of the type <typeparamref name="T"/> that match the filter.
         /// </summary>
         /// <param name="whereFunc">
-        /// The where function.
+        /// The filter of the keys and values.
         /// </param>
         /// <typeparam name="T">
-        /// The Typed Parameter
+        /// The type of the values.
         /// </typeparam>
         public void RemoveOf<T>(Func<KeyValuePair<string, T>, bool> whereFunc)
         {
@@ -99,7 +99,7 @@ public static class IObjectStoreExtensions
         /// Count of objects in the cache.
         /// </summary>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The number of objects.
         /// </returns>
         public int Count()
         {
@@ -107,13 +107,13 @@ public static class IObjectStoreExtensions
         }
 
         /// <summary>
-        /// Count of T in the cache.
+        /// Count of the objects of the type <typeparamref name="T"/> in the cache.
         /// </summary>
         /// <typeparam name="T">
-        /// The Typed Parameter
+        /// The type of the objects.
         /// </typeparam>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The number of objects.
         /// </returns>
         public int CountOf<T>()
         {
@@ -122,10 +122,10 @@ public static class IObjectStoreExtensions
         }
 
         /// <summary>
-        /// The remote all where.
+        /// Removes the values whose key matches the filter.
         /// </summary>
         /// <param name="whereFunc">
-        /// The where function.
+        /// The filter of the keys.
         /// </param>
         public void Remove(Func<string, bool> whereFunc)
         {

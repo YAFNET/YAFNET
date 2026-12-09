@@ -25,6 +25,6 @@
 namespace YAF.Types.Interfaces.Data;
 
 /// <summary>
-/// The Entity interface.
+/// Marks a class as a database entity (a table) that can be used with an <see cref="IRepository{T}"/>.
 /// </summary>
 public interface IEntity;

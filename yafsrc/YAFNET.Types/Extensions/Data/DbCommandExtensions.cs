@@ -30,23 +30,23 @@ using System.Dynamic;
 using System.Linq;
 
 /// <summary>
-/// The Database command extensions.
+/// Extension methods to add parameters to database commands.
 /// </summary>
 public static class DbCommandExtensions
 {
     /// <param name="cmd">
-    /// The cmd.
+    /// The command.
     /// </param>
     extension(IDbCommand cmd)
     {
         /// <summary>
-        /// Extension method for adding a parameter
+        /// Adds a parameter with the name and value to the command.
         /// </summary>
         /// <param name="name">
-        /// The name.
+        /// The parameter name; if not set, the parameter is named by its position (<c>0</c>, <c>1</c>, ...).
         /// </param>
         /// <param name="item">
-        /// The item.
+        /// The value; <see langword="null"/> is stored as <see cref="DBNull"/>.
         /// </param>
         public void AddParam(string name, object item)
         {
@@ -54,10 +54,11 @@ public static class DbCommandExtensions
         }
 
         /// <summary>
-        /// Extension for adding single parameter named or automatically named by number (0, 1, 2, 3, 4, etc.)
+        /// Adds a single parameter to the command, named by the key or, if the key is not set, by its position (<c>0</c>, <c>1</c>, <c>2</c>, ...).
+        /// <see langword="null"/> is stored as <see cref="DBNull"/>, a <see cref="Guid"/> as string and an <see cref="ExpandoObject"/> as its first value.
         /// </summary>
         /// <param name="param">
-        /// The param.
+        /// The parameter name and value.
         /// </param>
         public void AddParam(KeyValuePair<string, object> param)
         {

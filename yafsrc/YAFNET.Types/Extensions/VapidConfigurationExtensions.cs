@@ -27,16 +27,17 @@ namespace YAF.Types.Extensions;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The VapidConfiguration extensions.
+/// Extension methods for <see cref="VapidConfiguration"/>.
 /// </summary>
 public static class VapidConfigurationExtensions
 {
     /// <summary>
-    /// Determines whether [is pwa enabled].
+    /// Determines whether web push notifications are enabled, i.e. whether the VAPID configuration
+    /// has a private and a public key.
     /// </summary>
-    /// <param name="vapidConfig">The vapid configuration.</param>
+    /// <param name="vapidConfig">The vapid configuration, can be <see langword="null"/>.</param>
     /// <returns>
-    ///   <c>true</c> if [is pwa enabled] [the specified vapid configuration]; otherwise, <c>false</c>.
+    ///   <c>true</c> if both VAPID keys are set; otherwise, <c>false</c>.
     /// </returns>
     public static bool IsPwaEnabled(this VapidConfiguration vapidConfig)
     {

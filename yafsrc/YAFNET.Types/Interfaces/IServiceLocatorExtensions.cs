@@ -27,7 +27,7 @@ namespace YAF.Types.Interfaces;
 using System.Collections.Generic;
 
 /// <summary>
-///     The i service locator extensions.
+///     The generic shortcuts of <see cref="IServiceLocator"/> and <see cref="IHaveServiceLocator"/>.
 /// </summary>
 public static class IServiceLocatorExtensions
 {
@@ -37,12 +37,13 @@ public static class IServiceLocatorExtensions
     extension(IServiceLocator serviceLocator)
     {
         /// <summary>
-        /// The get.
+        /// Gets the service of the type <typeparamref name="TService"/>. An exception is thrown if it is not registered.
         /// </summary>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="TService"/>.
+        /// The service.
         /// </returns>
         public TService Get<TService>()
         {
@@ -50,15 +51,16 @@ public static class IServiceLocatorExtensions
         }
 
         /// <summary>
-        /// The get.
+        /// Gets the service of the type <typeparamref name="TService"/> that is registered with a name. An exception is thrown if it is not registered.
         /// </summary>
         /// <param name="named">
-        /// The named.
+        /// The name the service is registered with.
         /// </param>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="TService"/>.
+        /// The service.
         /// </returns>
         public TService Get<TService>(string named)
         {
@@ -66,14 +68,16 @@ public static class IServiceLocatorExtensions
         }
 
         /// <summary>
-        /// The get.
+        /// Gets the service of the type <typeparamref name="TService"/>, created with the parameters. An exception is thrown if it is not registered.
         /// </summary>
         /// <param name="parameters">
+        /// The parameters for the constructor of the service.
         /// </param>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="TService"/>.
+        /// The service.
         /// </returns>
         public TService Get<TService>(IEnumerable<IServiceLocationParameter> parameters)
         {
@@ -81,17 +85,19 @@ public static class IServiceLocatorExtensions
         }
 
         /// <summary>
-        /// The get.
+        /// Gets the service of the type <typeparamref name="TService"/> that is registered with a name, created with the parameters. An exception is thrown if it is not registered.
         /// </summary>
         /// <param name="named">
-        /// The named.
+        /// The name the service is registered with.
         /// </param>
         /// <param name="parameters">
+        /// The parameters for the constructor of the service.
         /// </param>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="TService"/>.
+        /// The service.
         /// </returns>
         public TService Get<TService>(string named,
             IEnumerable<IServiceLocationParameter> parameters)
@@ -106,12 +112,13 @@ public static class IServiceLocatorExtensions
     extension(IHaveServiceLocator haveLocator)
     {
         /// <summary>
-        /// The get.
+        /// Gets the service of the type <typeparamref name="TService"/>. An exception is thrown if it is not registered.
         /// </summary>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="TService"/>.
+        /// The service.
         /// </returns>
         public TService Get<TService>()
         {
@@ -119,15 +126,16 @@ public static class IServiceLocatorExtensions
         }
 
         /// <summary>
-        /// The get.
+        /// Gets the service of the type <typeparamref name="TService"/> that is registered with a name. An exception is thrown if it is not registered.
         /// </summary>
         /// <param name="named">
-        /// The named.
+        /// The name the service is registered with.
         /// </param>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="TService"/>.
+        /// The service.
         /// </returns>
         public TService Get<TService>(string named)
         {
@@ -135,15 +143,16 @@ public static class IServiceLocatorExtensions
         }
 
         /// <summary>
-        /// The get.
+        /// Gets the service of the type <typeparamref name="TService"/>, created with the parameters. An exception is thrown if it is not registered.
         /// </summary>
         /// <param name="parameters">
-        /// The parameters.
+        /// The parameters for the constructor of the service.
         /// </param>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="TService"/>.
+        /// The service.
         /// </returns>
         public TService Get<TService>(IEnumerable<IServiceLocationParameter> parameters)
         {
@@ -151,18 +160,19 @@ public static class IServiceLocatorExtensions
         }
 
         /// <summary>
-        /// The get.
+        /// Gets the service of the type <typeparamref name="TService"/> that is registered with a name, created with the parameters. An exception is thrown if it is not registered.
         /// </summary>
         /// <param name="named">
-        /// The named.
+        /// The name the service is registered with.
         /// </param>
         /// <param name="parameters">
-        /// The parameters.
+        /// The parameters for the constructor of the service.
         /// </param>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="TService"/>.
+        /// The service.
         /// </returns>
         public TService Get<TService>(string named,
             IEnumerable<IServiceLocationParameter> parameters)
@@ -171,12 +181,13 @@ public static class IServiceLocatorExtensions
         }
 
         /// <summary>
-        /// The get repository.
+        /// Gets the repository of an entity.
         /// </summary>
         /// <typeparam name="T">
+        /// The type of the entity.
         /// </typeparam>
         /// <returns>
-        /// The <see cref="IRepository{T}"/>.
+        /// The repository.
         /// </returns>
         public IRepository<T> GetRepository<T>()
             where T : IEntity
@@ -191,15 +202,16 @@ public static class IServiceLocatorExtensions
     extension(IServiceLocator serviceLocator)
     {
         /// <summary>
-        /// The get.
+        /// Tries to get the service of the type <typeparamref name="TService"/>.
         /// </summary>
         /// <param name="instance">
-        /// The instance.
+        /// Returns the service, or the default of <typeparamref name="TService"/> if it is not registered.
         /// </param>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The try get.
+        /// <c>true</c> if the service is registered.
         /// </returns>
         public bool TryGet<TService>(out TService instance)
         {
@@ -216,17 +228,19 @@ public static class IServiceLocatorExtensions
         }
 
         /// <summary>
-        /// The get.
+        /// Tries to get the service of the type <typeparamref name="TService"/> that is registered with a name.
         /// </summary>
         /// <param name="named">
-        /// The named.
+        /// The name the service is registered with.
         /// </param>
         /// <param name="instance">
+        /// Returns the service, or the default of <typeparamref name="TService"/> if it is not registered.
         /// </param>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The try get.
+        /// <c>true</c> if the service is registered.
         /// </returns>
         public bool TryGet<TService>(string named, out TService instance)
         {
@@ -249,15 +263,16 @@ public static class IServiceLocatorExtensions
     extension(IHaveServiceLocator haveLocator)
     {
         /// <summary>
-        /// The get.
+        /// Tries to get the service of the type <typeparamref name="TService"/>.
         /// </summary>
         /// <param name="instance">
-        /// The instance.
+        /// Returns the service, or the default of <typeparamref name="TService"/> if it is not registered.
         /// </param>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The try get.
+        /// <c>true</c> if the service is registered.
         /// </returns>
         public bool TryGet<TService>(out TService instance)
         {
@@ -265,18 +280,19 @@ public static class IServiceLocatorExtensions
         }
 
         /// <summary>
-        /// The get.
+        /// Tries to get the service of the type <typeparamref name="TService"/> that is registered with a name.
         /// </summary>
         /// <param name="named">
-        /// The named.
+        /// The name the service is registered with.
         /// </param>
         /// <param name="instance">
-        /// The instance.
+        /// Returns the service, or the default of <typeparamref name="TService"/> if it is not registered.
         /// </param>
         /// <typeparam name="TService">
+        /// The type of the service.
         /// </typeparam>
         /// <returns>
-        /// The try get.
+        /// <c>true</c> if the service is registered.
         /// </returns>
         public bool TryGet<TService>(string named, out TService instance)
         {

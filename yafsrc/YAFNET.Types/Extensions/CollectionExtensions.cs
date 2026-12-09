@@ -28,7 +28,7 @@ using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>
-/// The collection extensions.
+/// Extension methods for dictionaries.
 /// </summary>
 public static class CollectionExtensions
 {
@@ -36,13 +36,15 @@ public static class CollectionExtensions
     /// The dictionary.
     /// </param>
     /// <typeparam name="TKey">
+    /// The type of the keys.
     /// </typeparam>
     /// <typeparam name="TValue">
+    /// The type of the values.
     /// </typeparam>
     extension<TKey, TValue>(IDictionary<TKey, TValue> dictionary)
     {
         /// <summary>
-        /// The add or update.
+        /// Adds the value, or replaces the value if the key already exists.
         /// </summary>
         /// <param name="key">
         /// The key.
@@ -57,10 +59,10 @@ public static class CollectionExtensions
         }
 
         /// <summary>
-        /// The add range.
+        /// Adds all entries of another dictionary; existing keys get the value of <paramref name="dictionarySecondary"/>.
         /// </summary>
         /// <param name="dictionarySecondary">
-        /// The dictionary secondary.
+        /// The dictionary with the entries to add.
         /// </param>
         public void AddRange(IDictionary<TKey, TValue> dictionarySecondary)
         {

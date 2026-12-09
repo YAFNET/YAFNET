@@ -25,7 +25,8 @@
 namespace YAF.Types.Attributes;
 
 /// <summary>
-/// The YAF module.
+/// Describes a forum module (a class that is started with the forum); the module name is used as
+/// the description and the id of the module.
 /// </summary>
 [AttributeUsage(AttributeTargets.Class)]
 public class ModuleAttribute : Attribute
@@ -50,17 +51,17 @@ public class ModuleAttribute : Attribute
     }
 
     /// <summary>
-    /// Gets or sets ModuleName.
+    /// Gets or sets the name of the module.
     /// </summary>
     public string ModuleName { get; set; }
 
     /// <summary>
-    /// Gets or sets ModuleAuthor.
+    /// Gets or sets the author of the module.
     /// </summary>
     public string ModuleAuthor { get; set; }
 
     /// <summary>
-    /// Gets or sets ModuleVersion.
+    /// Gets or sets the version number of the module.
     /// </summary>
     public int ModuleVersion { get; set; }
 }

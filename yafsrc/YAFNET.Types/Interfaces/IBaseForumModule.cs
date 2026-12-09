@@ -25,12 +25,12 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The base module interface.
+/// A forum module that is created by the dependency injection container and initialized on every request.
 /// </summary>
 public interface IBaseForumModule : IModuleDefinition, IDisposable
 {
     /// <summary>
-    /// The initialization function.
+    /// Initializes the module (e.g. subscribes to events).
     /// </summary>
     void Init();
 }

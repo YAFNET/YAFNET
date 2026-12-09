@@ -25,7 +25,7 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The I Have localization extensions.
+/// Shortcuts to the texts of the <see cref="IHaveLocalization.Localization"/>.
 /// </summary>
 public static class IHaveLocalizationExtensions
 {
@@ -44,7 +44,7 @@ public static class IHaveLocalizationExtensions
         /// The tag.
         /// </param>
         /// <returns>
-        /// The get text.
+        /// The localized text.
         /// </returns>
         public string GetText(string page,
             string tag)
@@ -53,13 +53,13 @@ public static class IHaveLocalizationExtensions
         }
 
         /// <summary>
-        /// Gets a text localization.
+        /// Gets a text localization of the current page.
         /// </summary>
         /// <param name="tag">
         /// The tag.
         /// </param>
         /// <returns>
-        /// The get text.
+        /// The localized text.
         /// </returns>
         public string GetText(string tag)
         {
@@ -67,16 +67,16 @@ public static class IHaveLocalizationExtensions
         }
 
         /// <summary>
-        /// Gets a text localization using formatting.
+        /// Gets a text localization of the current page and formats it with the arguments.
         /// </summary>
         /// <param name="tag">
         /// The tag.
         /// </param>
         /// <param name="args">
-        /// The args.
+        /// The format arguments.
         /// </param>
         /// <returns>
-        /// The get text formatted.
+        /// The formatted localized text.
         /// </returns>
         public string GetTextFormatted(string tag,
             params object[] args)

@@ -25,21 +25,21 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// Reputation Interface
+/// The reputation of the users.
 /// </summary>
 public interface IReputation
 {
     /// <summary>
-    /// Checks if allow reputation voting.
+    /// Checks if the user can vote again: the last vote is more than 24 hours ago.
     /// </summary>
-    /// <param name="voteDateToCheck">The last vote date to check.</param>
+    /// <param name="voteDateToCheck">The date of the last vote, or <c>null</c>.</param>
     /// <returns>
-    /// Returns if the Users is allowed to Vote
+    /// <c>true</c> if there is no last vote or it is more than 24 hours ago.
     /// </returns>
     bool CheckIfAllowReputationVoting(object voteDateToCheck);
 
     /// <summary>
-    /// Generate The Reputation Bar for the user
+    /// Generates the HTML of the reputation bar of a user.
     /// </summary>
     /// <param name="points">
     /// The points.
@@ -48,28 +48,28 @@ public interface IReputation
     /// The user id.
     /// </param>
     /// <returns>
-    /// Returns the Html String
+    /// The HTML of the progress bar.
     /// </returns>
     string GenerateReputationBar(int points, int userId);
 
     /// <summary>
-    /// Gets the reputation bar text.
+    /// Gets the localized reputation level of a percentage (e.g. "Neutral").
     /// </summary>
     /// <param name="percentage">The percentage.</param>
-    /// <returns>Returns the Text for the Current Value</returns>
+    /// <returns>The localized text of the level.</returns>
     string GetReputationBarText(float percentage);
 
     /// <summary>
-    /// Gets the reputation bar color.
+    /// Gets the CSS background class of the reputation bar for a percentage.
     /// </summary>
     /// <param name="percentage">The percentage.</param>
-    /// <returns>Returns the Color for the Current Value</returns>
+    /// <returns>The CSS class (e.g. <c>bg-success</c>).</returns>
     string GetReputationBarColor(float percentage);
 
     /// <summary>
-    /// Converts the points to percentage.
+    /// Converts the reputation points to the percentage of the bar, using the minimum and maximum of the board settings.
     /// </summary>
     /// <param name="points">The points.</param>
-    /// <returns>Returns the Percentage Value</returns>
+    /// <returns>The percentage (0 - 100).</returns>
     float ConvertPointsToPercentage(int points);
 }

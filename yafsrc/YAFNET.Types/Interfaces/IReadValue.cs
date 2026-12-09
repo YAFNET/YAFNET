@@ -25,10 +25,10 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// Generic I Read Value interface.
+/// Reads a value by key.
 /// </summary>
 /// <typeparam name="T">
-/// Type returned from the configuration.
+/// The type of the values.
 /// </typeparam>
 public interface IReadValue<out T>
 {
@@ -39,7 +39,7 @@ public interface IReadValue<out T>
     /// The key.
     /// </param>
     /// <returns>
-    /// Config value or default(T) if not available.
+    /// The value, or the default of <typeparamref name="T"/> if not available.
     /// </returns>
     T Get(string originalKey);
 }

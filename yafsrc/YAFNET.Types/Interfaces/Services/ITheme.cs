@@ -23,34 +23,34 @@
 namespace YAF.Types.Interfaces.Services;
 
 /// <summary>
-/// The theme interface
+/// The theme (a folder below <c>css/themes</c> in the web root).
 /// </summary>
 public interface ITheme
 {
     /// <summary>
-    ///   Gets the Theme.
+    ///   Gets the folder name of the theme.
     /// </summary>
     string ThemeFile { get; }
 
     /// <summary>
-    /// Gets full path to the given theme file.
+    /// Gets the URL of a file of the theme.
     /// </summary>
     /// <param name="filename">
-    /// Short name of theme file.
+    /// The file name, relative to the theme folder.
     /// </param>
     /// <returns>
-    /// The build theme path.
+    /// The URL of the file.
     /// </returns>
     string BuildThemePath(string filename);
 
     /// <summary>
-    /// Gets mapped path to the given theme file.
+    /// Gets the physical path of a file of the theme.
     /// </summary>
     /// <param name="filename">
-    /// Short name of theme file.
+    /// The file name, relative to the theme folder.
     /// </param>
     /// <returns>
-    /// The build theme path.
+    /// The physical path of the file.
     /// </returns>
     string BuildMappedThemePath(string filename);
 }

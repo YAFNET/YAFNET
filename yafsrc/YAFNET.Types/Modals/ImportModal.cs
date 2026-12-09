@@ -29,12 +29,12 @@ using Microsoft.AspNetCore.Http;
 using System.ComponentModel.DataAnnotations;
 
 /// <summary>
-/// Class ImportModal.
+/// The import dialog of the admin pages (e.g. banned addresses, BB codes, replace words, spam words, users).
 /// </summary>
 public class ImportModal
 {
     /// <summary>
-    /// Gets or sets the import.
+    /// Gets or sets the uploaded file to import.
     /// </summary>
     /// <value>The import.</value>
     [Required]

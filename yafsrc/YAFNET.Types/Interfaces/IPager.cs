@@ -25,22 +25,22 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The Pager interface.
+/// The paging of a list.
 /// </summary>
 public interface IPager
 {
     /// <summary>
-    ///     Gets or sets Count.
+    ///     Gets or sets the number of items of the whole list.
     /// </summary>
     int Count { get; set; }
 
     /// <summary>
-    ///     Gets or sets CurrentPageIndex.
+    ///     Gets or sets the index of the current page (0 based).
     /// </summary>
     int CurrentPageIndex { get; set; }
 
     /// <summary>
-    ///     Gets or sets PageSize.
+    ///     Gets or sets the number of items per page.
     /// </summary>
     int PageSize { get; set; }
 }

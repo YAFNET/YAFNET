@@ -29,25 +29,25 @@ using YAF.Types.Objects;
 namespace YAF.Types.Interfaces.Services;
 
 /// <summary>
-/// Interface IGeoIPCountryService
+/// Gets the country of an IP address from the GeoIP database (<c>GeoIP.dat</c> in the web root).
 /// </summary>
 public interface IGeoIpCountryService
 {
     /// <summary>
-    /// Checks if the Database Exists
+    /// Checks if the GeoIP database file exists.
     /// </summary>
-    /// <returns>System.Boolean.</returns>
+    /// <returns><c>true</c> if the file <c>GeoIP.dat</c> exists in the web root.</returns>
     bool DatabaseExists();
 
     /// <summary>
-    /// Gets the name of the country from the ip address.
+    /// Gets the country of the ip address.
     /// </summary>
     /// <param name="ipAddress">The ip address.</param>
     /// <returns>The country name and code.</returns>
     GeoIpData GetCountry(string ipAddress);
 
     /// <summary>
-    /// Gets the name of the country from the ip address.
+    /// Gets the country of the ip address.
     /// </summary>
     /// <param name="ipAddress">The ip address.</param>
     /// <returns>The country name and code.</returns>

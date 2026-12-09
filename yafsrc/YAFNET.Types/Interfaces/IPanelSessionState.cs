@@ -27,24 +27,24 @@ namespace YAF.Types.Interfaces;
 using YAF.Types.Constants;
 
 /// <summary>
-/// Interface IPanelSessionState
+/// Stores the state (collapsed or expanded) of the collapsible panels of the user in the session and a cookie.
 /// </summary>
 public interface IPanelSessionState
 {
     /// <summary>
-    ///   Gets panel session state.
+    ///   Gets or sets the state of a panel (<see cref="CollapsiblePanelState.None"/> if it is not stored).
     /// </summary>
-    /// <param name = "panelID">panelID</param>
+    /// <param name = "panelID">The panel id.</param>
     CollapsiblePanelState this[string panelID] { get; set; }
 
     /// <summary>
-    /// The toggle panel state.
+    /// Toggles the state of a panel between collapsed and expanded.
     /// </summary>
     /// <param name="panelID">
     /// The panel id.
     /// </param>
     /// <param name="defaultState">
-    /// The default state.
+    /// The state that is toggled when no state is stored for the panel.
     /// </param>
     void TogglePanelState(string panelID, CollapsiblePanelState defaultState);
 }

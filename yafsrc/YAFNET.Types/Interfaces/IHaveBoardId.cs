@@ -25,12 +25,12 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The i have board id.
+/// An object that belongs to a board.
 /// </summary>
 public interface IHaveBoardID
 {
     /// <summary>
-    /// Gets BoardId.
+    /// Gets the id of the board.
     /// </summary>
     int BoardID { get; }
 }

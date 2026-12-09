@@ -30,12 +30,12 @@ namespace YAF.Types;
 public class ServiceLocatorAccess : IHaveServiceLocator
 {
     /// <summary>
-    /// Gets or sets CurrentServiceProvider.
+    /// Gets or sets the service locator of the forum (set when the forum starts).
     /// </summary>
     public static IServiceLocator CurrentServiceProvider { get; set; }
 
     /// <summary>
-    ///   Gets ServiceLocator.
+    ///   Gets the service locator of the forum (<see cref="CurrentServiceProvider"/>).
     /// </summary>
     public IServiceLocator ServiceLocator => CurrentServiceProvider;
 }

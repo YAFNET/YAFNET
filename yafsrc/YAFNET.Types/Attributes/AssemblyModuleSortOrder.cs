@@ -25,7 +25,8 @@
 namespace YAF.Types.Attributes;
 
 /// <summary>
-/// The assembly sort order -- sorts the assembly load order in the modules.
+/// Sets the position of an extension assembly in the load order of the modules: the assemblies are
+/// loaded in descending order of this value, an assembly without the attribute counts as 9999.
 /// </summary>
 [AttributeUsage(AttributeTargets.Assembly)]
 public class AssemblyModuleSortOrderAttribute : Attribute, IHaveSortOrder
@@ -34,7 +35,7 @@ public class AssemblyModuleSortOrderAttribute : Attribute, IHaveSortOrder
     /// Initializes a new instance of the <see cref="AssemblyModuleSortOrderAttribute"/> class.
     /// </summary>
     /// <param name="value">
-    /// The value.
+    /// The sort order of the assembly.
     /// </param>
     public AssemblyModuleSortOrderAttribute(int value)
     {
@@ -42,7 +43,7 @@ public class AssemblyModuleSortOrderAttribute : Attribute, IHaveSortOrder
     }
 
     /// <summary>
-    /// Gets or sets SortOrder.
+    /// Gets or sets the sort order of the assembly.
     /// </summary>
     public int SortOrder { get; protected set; }
 }

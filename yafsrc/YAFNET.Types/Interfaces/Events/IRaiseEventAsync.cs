@@ -27,28 +27,34 @@ using System.Threading.Tasks;
 namespace YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The event raiser interface
+/// Raises async events: calls all <see cref="IHandleEventAsync{TEvent}"/> and <see cref="IFireEventAsync{T}"/> of the event in their order.
 /// </summary>
 public interface IRaiseEventAsync
 {
     /// <summary>
-    /// The raise event.
+    /// Raises the event, the handlers are awaited one after the other. An exception of a handler stops the other handlers and is thrown.
     /// </summary>
     /// <param name="eventObject">
     ///     The event object.
     /// </param>
     /// <typeparam name="T">
+    /// The type of the event.
     /// </typeparam>
+    /// <returns>A task that completes when all handlers are done.</returns>
     Task RaiseAsync<T>(T eventObject) where T : IAmEventAsync;
 
     /// <summary>
-    /// Raise all events using try/catch block.
+    /// Raises the event, an exception of a handler is caught and logged, the other handlers are still called.
     /// </summary>
     /// <typeparam name="T">
+    /// The type of the event.
     /// </typeparam>
     /// <param name="eventObject">
+    /// The event object.
     /// </param>
     /// <param name="logExceptionAction">
+    /// Called with the name of the handler class and the exception, or <c>null</c> to log the exception with the logger.
     /// </param>
+    /// <returns>A task that completes when all handlers are done.</returns>
     Task RaiseIsolatedAsync<T>(T eventObject, Action<string, Exception> logExceptionAction) where T : IAmEventAsync;
 }

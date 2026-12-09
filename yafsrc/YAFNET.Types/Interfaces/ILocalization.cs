@@ -30,32 +30,32 @@ using System.Globalization;
 using YAF.Types.Objects.Language;
 
 /// <summary>
-/// The Localization interface.
+/// Gives access to the texts of the language of the current user (the language files in the <c>languages</c> folder).
 /// </summary>
 public interface ILocalization
 {
     /// <summary>
-    ///   Gets Culture.
+    ///   Gets the culture of the loaded language (loads the translation if needed).
     /// </summary>
     CultureInfo Culture { get; }
 
     /// <summary>
-    ///   Gets LanguageCode.
+    ///   Gets the two letter ISO code of the language (e.g. <c>en</c>).
     /// </summary>
     string LanguageCode { get; }
 
     /// <summary>
-    ///   Gets LanguageFileName.
+    ///   Gets the file name (lower case) of the loaded language file (e.g. <c>english.json</c>).
     /// </summary>
     string LanguageFileName { get; }
 
     /// <summary>
-    ///   Gets or sets What section of the xml is used to translate this page
+    ///   Gets or sets the page (section) of the language file that is used for the texts without a page.
     /// </summary>
     string TransPage { get; set; }
 
     /// <summary>
-    ///   Gets a value indicating whether TranslationLoaded.
+    ///   Gets a value indicating whether the language file is loaded.
     /// </summary>
     bool TranslationLoaded { get; }
 
@@ -94,33 +94,35 @@ public interface ILocalization
     string FormatString(string format, params object[] args);
 
     /// <summary>
-    /// The get nodes using query.
+    /// Gets the resources (texts) of a page of the language file that match the predicate.
     /// </summary>
     /// <param name="page">
     /// The page.
     /// </param>
     /// <param name="predicate">
-    /// The predicate.
+    /// The filter of the resources.
     /// </param>
     /// <returns>
-    /// The Nodes
+    /// The matching resources.
     /// </returns>
     IEnumerable<Resource> GetNodesUsingQuery(
         string page, Func<Resource, bool> predicate);
 
     /// <summary>
-    /// Gets the Text
+    /// Gets the text of the tag from the page <see cref="TransPage"/>.
     /// </summary>
     /// <param name="text">
-    /// The text.
+    /// The tag.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The localized text (see <see cref="GetText(string, string)"/>).
     /// </returns>
     string GetText(string text);
 
     /// <summary>
-    /// Gets the Text
+    /// Gets the text of a page and tag. <c>[b]</c> and <c>[br]</c> are replaced with HTML. A text that is missing in
+    /// the language is taken from the English language file and put in square brackets; a text that is missing there
+    /// too is returned as <c>[PAGE.TAG]</c> and logged.
     /// </summary>
     /// <param name="page">
     /// The page.
@@ -129,12 +131,12 @@ public interface ILocalization
     /// The tag.
     /// </param>
     /// <returns>
-    /// The get text.
+    /// The localized text.
     /// </returns>
     string GetText(string page, string tag);
 
     /// <summary>
-    /// Gets text with a language file.
+    /// Gets the text of a page and tag from another language file (e.g. for an email in the language of the receiver).
     /// </summary>
     /// <param name="page">
     /// The page.
@@ -143,26 +145,26 @@ public interface ILocalization
     /// The tag.
     /// </param>
     /// <param name="languageFile">
-    /// The language File.
+    /// The language file, or empty to use the current language.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The localized text.
     /// </returns>
     string GetText(string page, string tag, string languageFile);
 
     /// <summary>
-    /// Gets the attribute encoded text.
+    /// Gets the text of the tag from the page <see cref="TransPage"/>, encoded for an HTML attribute.
     /// </summary>
     /// <param name="text">
-    /// The text.
+    /// The tag.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The encoded localized text.
     /// </returns>
     string GetAttributeText(string text);
 
     /// <summary>
-    /// Gets the Text
+    /// Gets the text of a page and tag, encoded for an HTML attribute.
     /// </summary>
     /// <param name="page">
     /// The page.
@@ -171,12 +173,12 @@ public interface ILocalization
     /// The tag.
     /// </param>
     /// <returns>
-    /// The get text.
+    /// The encoded localized text.
     /// </returns>
     string GetAttributeText(string page, string tag);
 
     /// <summary>
-    /// Checks if the Text exists
+    /// Checks if the text exists in the language or in the English language file.
     /// </summary>
     /// <param name="page">
     /// The page.
@@ -185,7 +187,7 @@ public interface ILocalization
     /// The tag.
     /// </param>
     /// <returns>
-    /// The get text exists.
+    /// <c>true</c> if the text exists and is not empty.
     /// </returns>
     bool GetTextExists(string page, string tag);
 
@@ -205,43 +207,47 @@ public interface ILocalization
     string GetRawText(string page, string tag);
 
     /// <summary>
-    /// Formats a localized string -- but verifies the parameter count matches
+    /// Gets the text of the tag from the page <see cref="TransPage"/> and formats it with the arguments. A placeholder
+    /// without an argument is replaced with an <c>[INVALID: ...]</c> marker instead of throwing.
     /// </summary>
     /// <param name="text">
-    /// The text.
+    /// The tag.
     /// </param>
     /// <param name="args">
-    /// The args.
+    /// The format arguments.
     /// </param>
     /// <returns>
-    /// The get text formatted.
+    /// The formatted localized text.
     /// </returns>
     string GetTextFormatted(string text, params object[] args);
 
     /// <summary>
-    /// Loads the translation.
+    /// Loads the language file, if no language is loaded yet.
     /// </summary>
     /// <param name="fileName">
-    /// The file name.
+    /// The file name of the language file (e.g. <c>english.json</c>).
     /// </param>
     /// <returns>
-    /// The <see cref="CultureInfo"/>.
+    /// The culture of the loaded language.
     /// </returns>
     CultureInfo LoadTranslation(string fileName);
 
     /// <summary>
-    /// Loads the translation.
+    /// Loads the language of the current user (or of the board, or English), if no language is loaded yet.
     /// </summary>
     /// <returns>
-    /// The <see cref="CultureInfo"/>.
+    /// The culture of the loaded language.
     /// </returns>
     CultureInfo LoadTranslation();
 
     /// <summary>
-    /// Loads the Language file from json
+    /// Loads a language file (without making it the current language).
     /// </summary>
+    /// <param name="fileName">
+    /// The path of the language file.
+    /// </param>
     /// <returns>
-    /// Returns the Language Resource
+    /// The content of the language file.
     /// </returns>
     LanguageResource LoadLanguageFile(string fileName);
 }

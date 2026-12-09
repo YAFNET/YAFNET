@@ -29,27 +29,27 @@ using System.Threading.Tasks;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Interface INotificationClient
+/// The methods the SignalR notification hub calls on the browser of a user.
 /// </summary>
 public interface INotificationClient
 {
     /// <summary>
-    /// Creates new activity notification.
+    /// Tells the client that there is new activity, the page shows the notification icon when <paramref name="alerts"/> is greater than 0.
     /// </summary>
-    /// <param name="alerts">The alerts.</param>
-    /// <returns>Task.</returns>
+    /// <param name="alerts">The number of new notifications.</param>
+    /// <returns>A task that completes when the message is sent.</returns>
     Task NewActivityAsync(int alerts);
 
     /// <summary>
     /// A post was published in a forum the client can read (real-time updates of the pages).
     /// </summary>
     /// <param name="info">The ids of the post.</param>
-    /// <returns>Task.</returns>
+    /// <returns>A task that completes when the message is sent.</returns>
     Task PostPublishedAsync(PostPublishedInfo info);
 
     /// <summary>
     /// The user has unlocked an achievement (the page loads and shows the dialog).
     /// </summary>
-    /// <returns>Task.</returns>
+    /// <returns>A task that completes when the message is sent.</returns>
     Task AchievementUnlockedAsync();
 }

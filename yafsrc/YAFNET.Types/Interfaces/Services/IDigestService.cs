@@ -29,18 +29,19 @@ using MimeKit;
 using YAF.Types.Models;
 
 /// <summary>
-/// The digest interface
+/// Creates the digest mails.
 /// </summary>
 public interface IDigestService
 {
     /// <summary>
-    /// Creates the digest email
+    /// Creates the digest mail of the user: the new topics and the topics with new posts since the last digest
+    /// (the board setting <c>DigestSendEveryXHours</c>).
     /// </summary>
     /// <param name="user">The user.</param>
-    /// <param name="boardAddress">The board address.</param>
-    /// <param name="toEmail">To email.</param>
-    /// <param name="toName">To name.</param>
-    /// <returns>MailMessage.</returns>
+    /// <param name="boardAddress">The sender address of the board.</param>
+    /// <param name="toEmail">The email address of the recipient.</param>
+    /// <param name="toName">The name of the recipient.</param>
+    /// <returns>The mail, or <c>null</c> when there are no new or active topics.</returns>
     MimeMessage CreateDigest(
         User user,
         MailboxAddress boardAddress,

@@ -27,21 +27,21 @@ namespace YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The Repository interface.
+/// The repository of an entity (a table). The queries are extension methods of this interface.
 /// </summary>
 /// <typeparam name="T">
-/// The Type Parameter
+/// The type of the entity.
 /// </typeparam>
 #pragma warning disable S2326
 public interface IRepository<T> : IEntity, IHaveBoardID
 {
     /// <summary>
-    /// Gets the DB access.
+    /// Gets the database access.
     /// </summary>
     IDbAccess DbAccess { get; }
 
     /// <summary>
-    ///     Gets the DB event.
+    ///     Gets the event raiser for the repository events (e.g. to clear caches after a change).
     /// </summary>
     IRaiseEvent DbEvent { get; }
 }

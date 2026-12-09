@@ -27,7 +27,8 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The update forum stats event.
+/// The posts of a forum changed: the handler updates the counts and the last post of the forum
+/// and the counts of its parent forum.
 /// </summary>
 public class UpdateForumStatsEvent : IAmEvent
 {

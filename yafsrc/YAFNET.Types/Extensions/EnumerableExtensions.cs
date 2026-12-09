@@ -28,27 +28,27 @@ using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>
-/// The enumerable extensions.
+/// Extension methods for sequences and arrays.
 /// </summary>
 public static class EnumerableExtensions
 {
-    /// <param name="list"> </param>
-    /// <typeparam name="T"> </typeparam>
+    /// <param name="list"> The sequence. </param>
+    /// <typeparam name="T"> The type of the items. </typeparam>
     extension<T>(IEnumerable<T> list)
     {
         /// <summary>
-        ///     Iterates through a generic list type
+        ///     Runs the action for every item of the sequence.
         /// </summary>
-        /// <param name="action"> </param>
+        /// <param name="action"> The action to run for each item. </param>
         public void ForEach(Action<T> action)
         {
             list.ToList().ForEach(action);
         }
 
         /// <summary>
-        ///     Iterates through a list with a isFirst flag.
+        ///     Runs the action for every item of the sequence, with a flag that is <see langword="true"/> only for the first item.
         /// </summary>
-        /// <param name="action"> </param>
+        /// <param name="action"> The action to run for each item; the second argument tells whether it is the first item. </param>
         public void ForEachFirst(Action<T, bool> action)
         {
             var isFirst = true;
@@ -62,9 +62,9 @@ public static class EnumerableExtensions
         }
 
         /// <summary>
-        ///     Iterates through a list with a index.
+        ///     Runs the action for every item of the sequence, with the zero-based index of the item.
         /// </summary>
-        /// <param name="action"> </param>
+        /// <param name="action"> The action to run for each item and its index. </param>
         public void ForEachIndex(Action<T, int> action)
         {
             var i = 0;
@@ -76,16 +76,16 @@ public static class EnumerableExtensions
         ///     If the <paramref name="list" /> is <see langword="null" /> , an Empty IEnumerable of <typeparamref
         ///      name="T" /> is returned, else <paramref name="list" /> is returned.
         /// </summary>
-        /// <returns> </returns>
+        /// <returns> The sequence, or an empty sequence if it is <see langword="null" />. </returns>
         public IEnumerable<T> IfNullEmpty()
         {
             return list ?? [];
         }
 
         /// <summary>
-        /// Checks if List is Null Or Empty
+        /// Checks whether the sequence is <see langword="null"/> or has no items.
         /// </summary>
-        /// <returns><c>true</c> if Null Or Empty, <c>false</c> otherwise.</returns>
+        /// <returns><c>true</c> if the sequence is <see langword="null"/> or empty, <c>false</c> otherwise.</returns>
         public bool NullOrEmpty()
         {
             if (list is null)
@@ -98,24 +98,24 @@ public static class EnumerableExtensions
     }
 
     /// <param name="array">The array.</param>
-    /// <typeparam name="T"></typeparam>
+    /// <typeparam name="T">The type of the items.</typeparam>
     extension<T>(T[] array)
     {
         /// <summary>
-        /// Existses the specified match.
+        /// Checks whether the array contains an item that matches the predicate.
         /// </summary>
-        /// <param name="match">The match.</param>
-        /// <returns><c>true</c> if XXXX, <c>false</c> otherwise.</returns>
+        /// <param name="match">The predicate.</param>
+        /// <returns><c>true</c> if at least one item matches, <c>false</c> otherwise.</returns>
         public bool Exists(Predicate<T> match)
         {
             return Array.Exists(array, match);
         }
 
         /// <summary>
-        /// Finds the specified match.
+        /// Finds the first item of the array that matches the predicate.
         /// </summary>
-        /// <param name="match">The match.</param>
-        /// <returns>T.</returns>
+        /// <param name="match">The predicate.</param>
+        /// <returns>The first matching item, or the default value of <typeparamref name="T"/> if no item matches.</returns>
         public T Find(Predicate<T> match)
         {
             return Array.Find(array, match);

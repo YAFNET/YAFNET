@@ -27,7 +27,7 @@ namespace YAF.Types.Interfaces;
 using YAF.Types.EventProxies;
 
 /// <summary>
-///     The repository extensions.
+///     Raises the <see cref="RepositoryEvent{T}"/> of a repository after its table was changed.
 /// </summary>
 public static class IRepositoryExtensions
 {
@@ -35,12 +35,12 @@ public static class IRepositoryExtensions
     /// The repository.
     /// </param>
     /// <typeparam name="T">
-    /// The Typed Parameter
+    /// The type of the entity.
     /// </typeparam>
     extension<T>(IRepository<T> repository) where T : class, IEntity
     {
         /// <summary>
-        /// The fire deleted.
+        /// Raises the event that entities were deleted.
         /// </summary>
         public void FireDeleted()
         {
@@ -48,7 +48,7 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// The fire new.
+        /// Raises the event that an entity was added.
         /// </summary>
         public void FireNew()
         {
@@ -56,7 +56,7 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// The fire updated.
+        /// Raises the event that entities were updated.
         /// </summary>
         public void FireUpdated()
         {

@@ -27,12 +27,12 @@ namespace YAF.Types.Interfaces;
 using System.Threading.Tasks;
 
 /// <summary>
-/// Base Replace Rules Interface
+/// A rule that replaces something in a text (e.g. a BB code with HTML).
 /// </summary>
 public interface IReplaceRule
 {
     /// <summary>
-    ///   Gets RuleDescription.
+    ///   Gets the description of the rule (e.g. its regular expression).
     /// </summary>
     string RuleDescription { get; }
 
@@ -43,7 +43,7 @@ public interface IReplaceRule
     /// The text.
     /// </param>
     /// <param name="replacement">
-    /// The replacement.
+    /// The text blocks that are kept out of the text until all rules ran.
     /// </param>
     /// <returns>
     /// The text with the rule applied.

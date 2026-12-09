@@ -25,7 +25,7 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// Interface IHaveSortOrder
+/// An object that has a sort order.
 /// </summary>
 public interface IHaveSortOrder
 {

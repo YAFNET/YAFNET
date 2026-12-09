@@ -25,6 +25,6 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The i have lock object.
+/// Gets a lock object for a key (used by the cache to lock a cache key).
 /// </summary>
 public interface IHaveLockObject : IReadValue<object>;

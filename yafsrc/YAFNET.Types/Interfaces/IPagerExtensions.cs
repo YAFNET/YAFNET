@@ -28,24 +28,24 @@ using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>
-///     The pager extensions.
+///     The extension methods of <see cref="IPager"/>.
 /// </summary>
 public static class IPagerExtensions
 {
     /// <summary>
-    /// Uses the pager to convert the list into a properly skipped and paged list.
+    /// Gets the items of the current page of the pager, and sets the <see cref="IPager.Count"/> of the pager to the number of items of the list.
     /// </summary>
     /// <param name="list">
-    /// The enumerable.
+    /// The whole list.
     /// </param>
     /// <param name="pager">
     /// The pager.
     /// </param>
     /// <typeparam name="T">
-    /// The Typed Parameter
+    /// The type of the items.
     /// </typeparam>
     /// <returns>
-    /// The <see cref="IEnumerable{T}"/>.
+    /// The items of the current page.
     /// </returns>
     public static IList<T> GetPaged<T>(this IList<T> list, IPager pager)
     {
@@ -55,13 +55,13 @@ public static class IPagerExtensions
     }
 
     /// <summary>
-    /// The page count.
+    /// Gets the number of pages of the pager.
     /// </summary>
     /// <param name="pager">
     /// The pager.
     /// </param>
     /// <returns>
-    /// The <see cref="int"/> .
+    /// The number of pages.
     /// </returns>
     public static int PageCount(this IPager pager)
     {
@@ -86,13 +86,13 @@ public static class IPagerExtensions
     }
 
     /// <summary>
-    /// The skip index.
+    /// Gets the number of items before the current page (never negative).
     /// </summary>
     /// <param name="pager">
     /// The pager.
     /// </param>
     /// <returns>
-    /// The <see cref="int"/> .
+    /// The number of items to skip.
     /// </returns>
     public static int SkipIndex(this IPager pager)
     {

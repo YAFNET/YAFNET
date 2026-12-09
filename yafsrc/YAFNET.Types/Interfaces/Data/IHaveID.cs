@@ -25,12 +25,12 @@
 namespace YAF.Types.Interfaces.Data;
 
 /// <summary>
-/// The HaveID interface.
+/// An entity with an integer primary key <c>ID</c>.
 /// </summary>
 public interface IHaveID
 {
     /// <summary>
-    /// Gets or sets the id.
+    /// Gets or sets the id (primary key).
     /// </summary>
     int ID { get; set; }
 }

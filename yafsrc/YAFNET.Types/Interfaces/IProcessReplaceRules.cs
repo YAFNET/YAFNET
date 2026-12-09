@@ -27,7 +27,7 @@ namespace YAF.Types.Interfaces;
 using System.Threading.Tasks;
 
 /// <summary>
-/// Replace Rules Interface
+/// A list of replace rules (e.g. the BB codes) that are applied to a text in the order of their rank.
 /// </summary>
 public interface IProcessReplaceRules
 {
@@ -37,12 +37,13 @@ public interface IProcessReplaceRules
     bool HasRules { get; }
 
     /// <summary>
-    /// The add rule.
+    /// Adds a rule.
     /// </summary>
     /// <param name="newRule">
     /// The new rule.
     /// </param>
     /// <exception cref="ArgumentNullException">
+    /// <paramref name="newRule"/> is <c>null</c>.
     /// </exception>
     void AddRule(IReplaceRule newRule);
 

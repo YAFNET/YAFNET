@@ -29,43 +29,44 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// The Avatars interface.
+/// Gets the avatar URLs of users.
 /// </summary>
 public interface IAvatars
 {
     /// <summary>
-    /// The get avatar url for current user.
+    /// Gets the avatar URL of the current user.
     /// </summary>
     /// <returns>
-    /// Returns the Avatar Url
+    /// The avatar URL.
     /// </returns>
     string GetAvatarUrlForCurrentUser();
 
     /// <summary>
-    /// The get avatar url for user.
+    /// Gets the avatar URL of the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// Returns the Avatar Url
+    /// The avatar URL.
     /// </returns>
     string GetAvatarUrlForUser(User user);
 
     /// <summary>
-    /// The get avatar url for user.
+    /// Gets the avatar URL of a user: the uploaded image (when avatar uploads are allowed), else the avatar path of the
+    /// user (local paths only), else the generated text avatar.
     /// </summary>
     /// <param name="userId">
     /// The user Id.
     /// </param>
     /// <param name="avatarString">
-    /// The avatarString.
+    /// The avatar path of the user (the <c>Avatar</c> column).
     /// </param>
     /// <param name="hasAvatarImage">
-    /// The hasAvatarImage.
+    /// If the user has an uploaded avatar image.
     /// </param>
     /// <returns>
-    /// Returns the Avatar Url
+    /// The avatar URL.
     /// </returns>
     string GetAvatarUrlForUser(int userId, string avatarString, bool hasAvatarImage);
 

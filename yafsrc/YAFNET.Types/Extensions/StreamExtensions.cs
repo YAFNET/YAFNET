@@ -27,7 +27,7 @@ namespace YAF.Types.Extensions;
 using System.IO;
 
 /// <summary>
-/// The stream extensions.
+/// Extension methods to read streams.
 /// </summary>
 public static class StreamExtensions
 {
@@ -37,10 +37,10 @@ public static class StreamExtensions
     extension(Stream theStream)
     {
         /// <summary>
-        /// Converts a Stream to a String.
+        /// Reads the stream from its current position to the end as text (the encoding is detected, UTF-8 by default).
         /// </summary>
         /// <returns>
-        /// The stream to string.
+        /// The text of the stream.
         /// </returns>
         public string AsString()
         {
@@ -49,7 +49,7 @@ public static class StreamExtensions
         }
 
         /// <summary>
-        /// Reads the stream into a byte array.
+        /// Reads the whole stream (from the beginning) into a byte array; the stream must be seekable.
         /// </summary>
         /// <returns>
         /// The byte array.

@@ -25,12 +25,12 @@
 namespace YAF.Types.Interfaces.Data;
 
 /// <summary>
-/// The Database access provider.
+/// Provides the <see cref="IDbAccess"/> of the configured data provider.
 /// </summary>
 public interface IDbAccessProvider : IReadWriteProvider<IDbAccess>
 {
     /// <summary>
-    /// Gets or sets ProviderName.
+    /// Gets or sets the name of the data provider whose <see cref="IDbAccess"/> is used.
     /// </summary>
     string ProviderName { get; set; }
 }

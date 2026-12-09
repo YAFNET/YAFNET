@@ -32,10 +32,11 @@ using System.Threading.Tasks;
 public interface IRepositoryMigration
 {
     /// <summary>
-    /// Migrate Repositories (Database).
+    /// Migrates the database (creates or changes the tables of the repositories).
     /// </summary>
     /// <param name="dbAccess">
     ///     The Database access.
     /// </param>
+    /// <returns>A task that completes when the migration is done.</returns>
     public Task MigrateDatabaseAsync(IDbAccess dbAccess);
 }

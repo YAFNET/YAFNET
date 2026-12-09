@@ -28,18 +28,18 @@ using System.ComponentModel;
 using System.Linq;
 
 /// <summary>
-///     The object extensions.
+///     Extension methods to check and convert objects.
 /// </summary>
 public static class ObjectExtensions
 {
     /// <summary>
-    /// Tests if an object or empty.
+    /// Tests if a value (e.g. a database field) is <see langword="null"/>, <see cref="DBNull"/> or a value whose text is empty or white space.
     /// </summary>
     /// <param name="value">
     /// The value.
     /// </param>
     /// <returns>
-    /// The is <see langword="null"/> or empty database field.
+    /// <see langword="true"/> if the value is <see langword="null"/>, <see cref="DBNull"/> or empty.
     /// </returns>
     public static bool IsNullOrEmptyField(this object value)
     {
@@ -47,12 +47,12 @@ public static class ObjectExtensions
     }
 
     /// <summary>
-    /// The get attribute.
+    /// Gets the first attribute of the type <typeparamref name="TAttribute"/> that is declared on the type (inherited attributes are not searched).
     /// </summary>
     /// <typeparam name="TAttribute">The type of the attribute.</typeparam>
     /// <param name="objectType">The object type.</param>
     /// <returns>
-    /// The <typeparamref name="TAttribute"/>.
+    /// The attribute, or <see langword="null"/> if the type has none.
     /// </returns>
     public static TAttribute GetAttribute<TAttribute>(this Type objectType) where TAttribute : Attribute
     {
@@ -60,14 +60,16 @@ public static class ObjectExtensions
     }
 
     /// <summary>
-    /// Does this instance have this interface?
+    /// Checks whether the instance implements (or is of) the type <typeparamref name="T"/>.
     /// </summary>
     /// <typeparam name="T">
+    /// The interface or type.
     /// </typeparam>
     /// <param name="instance">
+    /// The instance.
     /// </param>
     /// <returns>
-    /// The has interface.
+    /// <see langword="true"/> if <paramref name="instance"/> is a <typeparamref name="T"/>; <see langword="false"/> if not or if it is <see langword="null"/>.
     /// </returns>
     public static bool HasInterface<T>(this object instance)
     {
@@ -78,16 +80,19 @@ public static class ObjectExtensions
     /// Checks if source is in the list provided.
     /// </summary>
     /// <typeparam name="T">
+    /// The type of the values.
     /// </typeparam>
     /// <param name="source">
+    /// The value to look for.
     /// </param>
     /// <param name="list">
+    /// The values to compare with.
     /// </param>
     /// <returns>
-    /// The is in.
+    /// <see langword="true"/> if <paramref name="list"/> contains <paramref name="source"/>.
     /// </returns>
     /// <exception cref="ArgumentNullException">
-    /// <paramref name="source"/>
+    /// <paramref name="list"/>
     ///     is
     ///     <c>null</c>
     ///     .
@@ -98,17 +103,20 @@ public static class ObjectExtensions
     }
 
     /// <param name="instance">
+    /// The value to convert.
     /// </param>
     extension(object instance)
     {
         /// <summary>
-        /// Converts an object to Type using the Convert.ChangeType() call.
+        /// Converts an object to <typeparamref name="T"/> with <see cref="Convert.ChangeType(object, Type, IFormatProvider)"/>
+        /// (a <see cref="Nullable{T}"/> to its underlying type); a class that is not <see cref="IConvertible"/> is cast.
         /// </summary>
         /// <typeparam name="T">
+        /// The type to convert to.
         /// </typeparam>
         /// <param name="provider">The culture of the conversion, the current culture when null.</param>
         /// <returns>
-        /// The <typeparamref name="T"/>.
+        /// The converted value; the default of <typeparamref name="T"/> for <see langword="null"/>, <see cref="DBNull"/> or an empty string.
         /// </returns>
         public T ToType<T>(IFormatProvider provider = null)
         {
@@ -153,15 +161,16 @@ public static class ObjectExtensions
         }
 
         /// <summary>
-        /// The to type or default.
+        /// Converts an object to <typeparamref name="T"/> like <c>ToType</c>, but returns <paramref name="defaultValue"/> if the conversion fails.
         /// </summary>
         /// <param name="defaultValue">
-        /// The default value.
+        /// The value to return if the value can't be converted.
         /// </param>
         /// <typeparam name="T">
+        /// The type to convert to.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="T"/>.
+        /// The converted value, or <paramref name="defaultValue"/> if the conversion failed.
         /// </returns>
         public T ToTypeOrDefault<T>(T defaultValue)
         {

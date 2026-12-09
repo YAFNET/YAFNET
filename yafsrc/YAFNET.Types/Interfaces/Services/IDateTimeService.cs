@@ -25,24 +25,25 @@
 namespace YAF.Types.Interfaces.Services;
 
 /// <summary>
-/// The YAF DateTime Interface
+/// Formats dates for the current user. The methods that take a point in time expect UTC and convert it into the
+/// time zone of the user; the formats are the texts <c>FORMAT_...</c> of the language file, guests get the UTC offset
+/// appended.
 /// </summary>
 public interface IDateTimeService
 {
     /// <summary>
-    ///   Gets the time zone offset
-    ///   for the current user.
+    ///   Gets the time zone offset of the current user, including the board setting <c>ServerTimeCorrection</c>.
     /// </summary>
     TimeSpan TimeOffset { get; }
 
     /// <summary>
-    /// Formats a DateTime value into 7. february 2003
+    /// Formats a DateTime value into 7. february 2003 (the text <c>FORMAT_DATE_LONG</c>).
     /// </summary>
     /// <param name="dateTime">
-    /// The date to be formatted
+    /// The date to be formatted (UTC).
     /// </param>
     /// <returns>
-    /// The format date long.
+    /// The formatted date.
     /// </returns>
     string FormatDateLong(DateTime dateTime);
 
@@ -54,15 +55,15 @@ public interface IDateTimeService
     /// The date to be formatted
     /// </param>
     /// <returns>
-    /// The format date long.
+    /// The formatted date.
     /// </returns>
     string FormatCalendarDate(DateTime date);
 
     /// <summary>
-    /// Formats a DateTime value into 07.03.2003
+    /// Formats a DateTime value into 07.03.2003 (the text <c>FORMAT_DATE_SHORT</c>).
     /// </summary>
     /// <param name="dateTime">
-    /// The date Time.
+    /// The date Time (UTC).
     /// </param>
     /// <returns>
     /// Short formatted date.
@@ -70,64 +71,64 @@ public interface IDateTimeService
     string FormatDateShort(DateTime dateTime);
 
     /// <summary>
-    /// Formats a DateTime value into 07.03.2003 22:32:34
+    /// Formats a DateTime value into 07.03.2003 22:32:34 (the text <c>FORMAT_DATE_TIME_LONG</c>).
     /// </summary>
     /// <param name="dateTime">
-    /// The date Time.
+    /// The date Time (UTC).
     /// </param>
     /// <returns>
-    /// Formatted  <see cref="string"/> of the formatted <see cref="DateTime"/> Object.
+    /// The formatted date and time.
     /// </returns>
     string FormatDateTime(DateTime dateTime);
 
     /// <summary>
-    /// This formats a DateTime into a short string
+    /// Formats a DateTime value into a short date and time (the text <c>FORMAT_DATE_TIME_SHORT</c>).
     /// </summary>
     /// <param name="dateTime">
-    /// The date Time.
+    /// The date Time (UTC).
     /// </param>
     /// <returns>
-    /// The formatted string created from the DateTime object.
+    /// The formatted date and time.
     /// </returns>
     string FormatDateTimeShort(DateTime dateTime);
 
     /// <summary>
-    /// Formats a DateTime value into 07.03.2003 00:00:00 except if
-    ///   the date is yesterday or today -- in which case it says that.
+    /// Formats a DateTime value into a short date and time, except if
+    ///   the date is yesterday or today -- in which case it says that (the texts <c>TodayAt</c> and <c>YesterdayAt</c>).
     /// </summary>
     /// <param name="dateTime">
-    /// The Date Time.
+    /// The Date Time (UTC).
     /// </param>
     /// <returns>
-    /// Formatted string of Date Time object
+    /// The formatted date and time.
     /// </returns>
     string FormatDateTimeTopic(DateTime dateTime);
 
     /// <summary>
-    /// Formats a DateTime value into 22:32:34
+    /// Formats a DateTime value into 22:32:34 (the text <c>FORMAT_TIME</c>).
     /// </summary>
     /// <param name="dateTime">
-    /// The date to be formatted
+    /// The date to be formatted (UTC).
     /// </param>
     /// <returns>
-    /// The format time.
+    /// The formatted time.
     /// </returns>
     string FormatTime(DateTime dateTime);
 
     /// <summary>
-    /// Gets the user DateTime.
+    /// Converts a UTC time into the time zone of the current user.
     /// </summary>
-    /// <param name="dateTime">The Date Time.</param>
-    /// <returns>Returns the user Date Time</returns>
+    /// <param name="dateTime">The Date Time (UTC).</param>
+    /// <returns>The time in the time zone of the user.</returns>
     DateTime GetUserDateTime(DateTime dateTime);
 
     /// <summary>
-    /// Gets the user DateTime.
+    /// Converts a UTC time into the time zone.
     /// </summary>
-    /// <param name="dateTime">The Date Time.</param>
+    /// <param name="dateTime">The Date Time (UTC).</param>
     /// <param name="timeZone">The time zone.</param>
     /// <returns>
-    /// Returns the user Date Time
+    /// The time in the time zone.
     /// </returns>
     DateTime GetUserDateTime(DateTime dateTime, TimeZoneInfo timeZone);
 }

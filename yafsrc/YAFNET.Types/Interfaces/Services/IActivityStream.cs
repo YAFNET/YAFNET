@@ -27,12 +27,12 @@ namespace YAF.Types.Interfaces;
 using YAF.Types.Models;
 
 /// <summary>
-/// Activity Stream Interface
+/// Adds the activities and notifications of the users (the activity stream of the profile and the notification menu).
 /// </summary>
 public interface IActivityStream
 {
     /// <summary>
-    /// Adds the New Topic to the User's ActivityStream
+    /// Adds a new topic of the user to the activity stream of the user.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -44,18 +44,18 @@ public interface IActivityStream
     /// The message unique identifier.
     /// </param>
     /// <param name="topicTitle">
-    /// The topic title.
+    /// The topic title (not stored).
     /// </param>
     /// <param name="message">
-    /// The message.
+    /// The message (not stored).
     /// </param>
     void AddTopicToStream(User user, int topicId, int messageId, string topicTitle, string message);
 
     /// <summary>
-    /// Adds the Watch Reply to the User's ActivityStream
+    /// Adds the notification of a reply in a watched topic.
     /// </summary>
     /// <param name="user">
-    /// The user.
+    /// The user who watches the topic.
     /// </param>
     /// <param name="topicId">
     /// The topic unique identifier.
@@ -64,21 +64,21 @@ public interface IActivityStream
     /// The message unique identifier.
     /// </param>
     /// <param name="topicTitle">
-    /// The topic title.
+    /// The topic title (not stored).
     /// </param>
     /// <param name="message">
-    /// The message.
+    /// The message (not stored).
     /// </param>
     /// <param name="fromUserId">
-    /// The from User Id.
+    /// The id of the author of the reply.
     /// </param>
     void AddWatchReplyToStream(User user, int topicId, int messageId, string topicTitle, string message, int fromUserId);
 
     /// <summary>
-    /// Adds the New Topic to the User's ActivityStream
+    /// Adds the notification of a new topic in a watched forum.
     /// </summary>
     /// <param name="user">
-    /// The user.
+    /// The user who watches the forum.
     /// </param>
     /// <param name="topicId">
     /// The topic unique identifier.
@@ -87,18 +87,18 @@ public interface IActivityStream
     /// The message unique identifier.
     /// </param>
     /// <param name="topicTitle">
-    /// The topic title.
+    /// The topic title (not stored).
     /// </param>
     /// <param name="message">
-    /// The message.
+    /// The message (not stored).
     /// </param>
     /// <param name="fromUserId">
-    /// The from User Id.
+    /// The id of the author of the topic.
     /// </param>
     void AddWatchTopicToStream(User user, int topicId, int messageId, string topicTitle, string message, int fromUserId);
 
     /// <summary>
-    /// Adds the Reply to the User's ActivityStream
+    /// Adds a reply of the user to the activity stream of the user.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -110,18 +110,18 @@ public interface IActivityStream
     /// The message unique identifier.
     /// </param>
     /// <param name="topicTitle">
-    /// The topic title.
+    /// The topic title (not stored).
     /// </param>
     /// <param name="message">
-    /// The message.
+    /// The message (not stored).
     /// </param>
     void AddReplyToStream(User user, int topicId, int messageId, string topicTitle, string message);
 
     /// <summary>
-    /// Add Mention to Users Stream
+    /// Adds the notification that the user was mentioned in a message.
     /// </summary>
     /// <param name="userId">
-    /// The user id.
+    /// The id of the mentioned user.
     /// </param>
     /// <param name="topicId">
     /// The topic id.
@@ -130,32 +130,32 @@ public interface IActivityStream
     /// The message id.
     /// </param>
     /// <param name="fromUserId">
-    /// The from user id.
+    /// The id of the author of the message.
     /// </param>
     void AddMentionToStream(int userId, int topicId, int messageId, int fromUserId);
 
     /// <summary>
-    /// Add Quoting to Users Stream
+    /// Adds the notification that a message of the user was quoted.
     /// </summary>
     /// <param name="userId">
-    /// The user id.
+    /// The id of the quoted user.
     /// </param>
     /// <param name="topicId">
     /// The topic id.
     /// </param>
     /// <param name="messageId">
-    /// The message id.
+    /// The id of the message with the quote.
     /// </param>
     /// <param name="fromUserId">
-    /// The from user id.
+    /// The id of the user who quoted.
     /// </param>
     void AddQuotingToStream(int userId, int topicId, int messageId, int fromUserId);
 
     /// <summary>
-    /// The add thanks received to stream.
+    /// Adds the notification that the user received a reaction (thanks) to a message.
     /// </summary>
     /// <param name="userId">
-    /// The user id.
+    /// The id of the author of the message.
     /// </param>
     /// <param name="topicId">
     /// The topic id.
@@ -164,15 +164,15 @@ public interface IActivityStream
     /// The message id.
     /// </param>
     /// <param name="fromUserId">
-    /// The from user id.
+    /// The id of the user who reacted.
     /// </param>
     void AddThanksReceivedToStream(int userId, int topicId, int messageId, int fromUserId);
 
     /// <summary>
-    /// The add thanks given to stream.
+    /// Adds a given reaction (thanks) to the activity stream of the user (no notification).
     /// </summary>
     /// <param name="userId">
-    /// The user id.
+    /// The id of the user who reacted.
     /// </param>
     /// <param name="topicId">
     /// The topic id.
@@ -181,15 +181,15 @@ public interface IActivityStream
     /// The message id.
     /// </param>
     /// <param name="fromUserId">
-    /// The from user id.
+    /// The id of the author of the message.
     /// </param>
     void AddThanksGivenToStream(int userId, int topicId, int messageId, int fromUserId);
 
     /// <summary>
-    /// Adds the become friends to stream.
+    /// Adds to the activity stream of the user that the user and the other user became buddies.
     /// </summary>
     /// <param name="userId">The user identifier.</param>
-    /// <param name="fromUserId">From user identifier.</param>
+    /// <param name="fromUserId">The id of the other user.</param>
     void AddBecomeFriendsToStream(int userId, int fromUserId);
 
     /// <summary>

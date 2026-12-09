@@ -27,7 +27,7 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The Activity Notification Event
+/// A new activity (notification) was added for a user; the open pages of the user are told about it.
 /// </summary>
 public class ActivityNotificationEvent : IAmEvent
 {
@@ -35,7 +35,7 @@ public class ActivityNotificationEvent : IAmEvent
     /// Initializes a new instance of the <see cref="ActivityNotificationEvent"/> class.
     /// </summary>
     /// <param name="userName">
-    /// The user Name.
+    /// The name of the user who gets the activity.
     /// </param>
     public ActivityNotificationEvent(string userName)
     {
@@ -43,7 +43,7 @@ public class ActivityNotificationEvent : IAmEvent
     }
 
     /// <summary>
-    /// Gets or sets the user name.
+    /// Gets or sets the name of the user who gets the activity.
     /// </summary>
     public string UserName { get; set; }
 }

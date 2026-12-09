@@ -26,16 +26,15 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The read only provider interface.
+/// Provides an instance of <typeparamref name="T"/>.
 /// </summary>
 /// <typeparam name="T">
+/// The type of the instance.
 /// </typeparam>
 public interface IReadOnlyProvider<out T>
 {
     /// <summary>
-    /// The create.
+    /// Gets the instance.
     /// </summary>
-    /// <returns>
-    /// </returns>
     T Instance { get; }
 }

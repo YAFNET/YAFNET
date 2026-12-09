@@ -30,7 +30,8 @@ using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The page load event.
+/// Raised once per request when the board context loads the user and page data; the handlers fill
+/// the data of the event, the board context keeps <see cref="PageData"/>.
 /// </summary>
 public class InitPageLoadEvent : IAmEvent
 {
@@ -51,7 +52,8 @@ public class InitPageLoadEvent : IAmEvent
     public UserRequestData UserRequestData { get; set; }
 
     /// <summary>
-    /// Gets or sets the page load data.
+    /// Gets or sets the page load data: the access data of the page and the current user, category, forum,
+    /// topic and message.
     /// </summary>
     /// <value>The page load data.</value>
     public Tuple<PageLoad, User, Category, Forum, Topic, Message> PageLoadData { get; set; }
@@ -69,7 +71,7 @@ public class InitPageLoadEvent : IAmEvent
     public UserLazyData UserLazyData { get; set; }
 
     /// <summary>
-    /// The page data.
+    /// Gets all data of the event combined in one tuple.
     /// </summary>
     public Tuple<UserRequestData, Tuple<PageLoad, User, Category, Forum, Topic, Message>, UserLazyData, PageQueryData> PageData =>
         new(

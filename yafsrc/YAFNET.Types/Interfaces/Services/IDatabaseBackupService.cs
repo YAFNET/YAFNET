@@ -43,13 +43,13 @@ public interface IDatabaseBackupService
     /// Checks if a database backup can be made (the result is cached for an hour).
     /// </summary>
     /// <param name="refresh">Check again, without the cached result.</param>
-    /// <returns>The <see cref="DbBackupSupport"/>.</returns>
+    /// <returns>If a backup can be made, and the reason when not.</returns>
     Task<DbBackupSupport> GetSupportAsync(bool refresh = false);
 
     /// <summary>
     /// Checks if a database backup can be made (the result is cached for an hour).
     /// </summary>
-    /// <returns>The <see cref="DbBackupSupport"/>.</returns>
+    /// <returns>If a backup can be made, and the reason when not.</returns>
     DbBackupSupport GetSupport();
 
     /// <summary>
@@ -69,13 +69,13 @@ public interface IDatabaseBackupService
     /// Gets the full path of a backup.
     /// </summary>
     /// <param name="name">The file name of the backup.</param>
-    /// <returns>The full path, or null when there is no backup with this name.</returns>
+    /// <returns>The full path, or <c>null</c> when there is no backup with this name.</returns>
     string GetBackupFilePath(string name);
 
     /// <summary>
     /// Deletes a backup.
     /// </summary>
     /// <param name="name">The file name of the backup.</param>
-    /// <returns>If the backup was deleted.</returns>
+    /// <returns><c>true</c> if the backup was deleted.</returns>
     bool DeleteBackup(string name);
 }

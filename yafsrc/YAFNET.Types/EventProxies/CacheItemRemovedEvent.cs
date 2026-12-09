@@ -29,7 +29,7 @@ using System.Runtime.Caching;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The cache item removed event.
+/// An item was removed from the cache (removed, expired or evicted).
 /// </summary>
 public class CacheItemRemovedEvent : IAmEvent
 {
@@ -37,7 +37,7 @@ public class CacheItemRemovedEvent : IAmEvent
     /// Initializes a new instance of the <see cref="CacheItemRemovedEvent"/> class.
     /// </summary>
     /// <param name="arguments">
-    /// The arguments.
+    /// The arguments of the removed callback of the cache.
     /// </param>
     public CacheItemRemovedEvent(CacheEntryRemovedArguments arguments)
     {
@@ -47,17 +47,17 @@ public class CacheItemRemovedEvent : IAmEvent
     }
 
     /// <summary>
-    /// Gets or sets Key.
+    /// Gets or sets the key of the removed item.
     /// </summary>
     public string Key { get; set; }
 
     /// <summary>
-    /// Gets or sets Reason.
+    /// Gets or sets the reason why the item was removed.
     /// </summary>
     public CacheEntryRemovedReason Reason { get; set; }
 
     /// <summary>
-    /// Gets or sets Value.
+    /// Gets or sets the value of the removed item.
     /// </summary>
     public object Value { get; set; }
 }

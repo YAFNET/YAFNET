@@ -27,71 +27,78 @@ namespace YAF.Types.Interfaces;
 using System.Collections.Generic;
 
 /// <summary>
-/// The task module manager Interface.
+/// Manages the background tasks of the application.
 /// </summary>
 public interface ITaskModuleManager
 {
     /// <summary>
-    ///   Gets TaskCount.
+    ///   Gets the number of tasks.
     /// </summary>
     int TaskCount { get; }
 
     /// <summary>
-    ///   Gets the names of all running tasks.
+    ///   Gets the names of all tasks (running or not).
     /// </summary>
+    /// <returns>The names of the tasks.</returns>
     IList<string> GetTaskManagerInstances();
 
     /// <summary>
-    ///   Gets TaskManagerSnapshot.
+    ///   Gets a copy of the tasks by name.
     /// </summary>
     IDictionary<string, IBackgroundTask> TaskManagerSnapshot { get; }
 
     /// <summary>
-    /// Check if a Task is Running.
+    /// Checks if a task is running.
     /// </summary>
     /// <param name="instanceName">
+    /// The name of the task.
     /// </param>
     /// <returns>
-    /// The is task running.
+    /// <c>true</c> if the task exists and is running.
     /// </returns>
     bool IsTaskRunning(string instanceName);
 
     /// <summary>
-    /// Check if Tasks are Running.
+    /// Checks if any of the tasks is running.
     /// </summary>
     /// <param name="instanceName">
+    /// The names of the tasks.
     /// </param>
     /// <returns>
-    /// The are tasks running.
+    /// <c>true</c> if at least one of the tasks is running.
     /// </returns>
     bool AreTasksRunning(string[] instanceName);
 
     /// <summary>
-    /// Start a non-running task
+    /// Starts a task, if no task with the name exists yet.
     /// </summary>
     /// <param name="instanceName">
     /// Unique name of this task
     /// </param>
     /// <param name="startTask">
-    /// Task to run
+    /// The function that creates the task.
     /// </param>
+    /// <returns>
+    /// <c>true</c> if the task was started; <c>false</c> if a task with the name exists or the tasks can't be started yet.
+    /// </returns>
     bool StartTask(string instanceName, Func<IBackgroundTask> startTask);
 
     /// <summary>
-    /// Tries the get task.
+    /// Tries to get a task.
     /// </summary>
     /// <param name="instanceName">Name of the instance.</param>
-    /// <param name="task">The task.</param>
+    /// <param name="task">Returns the task, or <c>null</c> if there is no task with the name.</param>
+    /// <returns><c>true</c> if the task exists.</returns>
     bool TryGetTask(string instanceName, out IBackgroundTask task);
 
     /// <summary>
-    /// The try remove task.
+    /// Removes a task from the list (does not stop it).
     /// </summary>
     /// <param name="instanceName">
     /// The instance name.
     /// </param>
     /// <returns>
-    /// The try remove task.
+    /// <c>true</c> if the task was removed.
     /// </returns>
     bool TryRemoveTask(string instanceName);
 }

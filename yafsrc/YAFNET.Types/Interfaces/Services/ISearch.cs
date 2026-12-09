@@ -30,19 +30,19 @@ using System.Threading.Tasks;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The Search interface
+/// The full text search (a Lucene.NET index of the messages).
 /// </summary>
 public interface ISearch
 {
     /// <summary>
-    /// Optimizes the Search Index
+    /// Commits the pending changes of the search index and closes the index writer.
     /// </summary>
     void Optimize();
 
     /// <summary>
     /// Clears the search Index.
     /// </summary>
-    /// <returns>Returns if clearing was successful</returns>
+    /// <returns><c>true</c> if the index was cleared, <c>false</c> if it could not be written.</returns>
     bool ClearSearchIndex();
 
     /// <summary>
@@ -62,18 +62,18 @@ public interface ISearch
     void DeleteSearchIndexRecordByTopicId(int topicId);
 
     /// <summary>
-    /// Adds the search index
+    /// Adds the messages to the search index.
     /// </summary>
     /// <param name="messageList">
     ///     The message list.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A task that completes when the messages are added.
     /// </returns>
     Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList);
 
     /// <summary>
-    /// The add search index item.
+    /// Adds a message to the search index.
     /// </summary>
     /// <param name="message">
     /// The message.
@@ -87,29 +87,30 @@ public interface ISearch
     /// The message.
     /// </param>
     /// <param name="dispose">
-    /// Dispose IndexWriter after updating?
+    /// If set to <c>true</c> the changes are committed and the index writer is closed after the update.
     /// </param>
     void UpdateSearchIndexItem(SearchMessage message, bool dispose = false);
 
     /// <summary>
-    /// Only Get Number of Search Results (Hits)
+    /// Gets only the number of search results (hits) in the message texts, without the forum access check.
     /// </summary>
     /// <param name="input">
-    /// The input.
+    /// The search query.
     /// </param>
     /// <returns>
-    /// The <see cref="int"/>.
+    /// The number of hits (at most 1000), or 0 when there is no index.
     /// </returns>
     int CountHits(string input);
 
     /// <summary>
-    /// Searches for similar words
+    /// Searches the messages with words of the text (e.g. the similar topics of a topic title), in the forums the
+    /// current user can read.
     /// </summary>
     /// <param name="filter">
-    /// The filter.
+    /// The id of the topic to leave out.
     /// </param>
     /// <param name="input">
-    /// The input.
+    /// The text (no query syntax).
     /// </param>
     /// <param name="fieldName">
     /// Name of the field.
@@ -120,16 +121,17 @@ public interface ISearch
     List<SearchMessage> SearchSimilar(string filter, string input, string fieldName = "");
 
     /// <summary>
-    /// Searches the paged.
+    /// Searches the messages in the forums the current user can read and returns one page of the results.
     /// </summary>
-    /// <param name="forumId">The forum identifier.</param>
-    /// <param name="input">The input.</param>
+    /// <param name="forumId">The forum to search in, or 0 for all forums.</param>
+    /// <param name="input">The search query.</param>
     /// <param name="pageIndex">Index of the page.</param>
     /// <param name="pageSize">Size of the page.</param>
-    /// <param name="fieldName">Name of the field.</param>
+    /// <param name="fieldName">The index field to search in, or an empty string for the message, the topic, the author
+    /// and the tags.</param>
     /// <param name="groupByTopic">Only return the latest matching post of each topic.</param>
     /// <returns>
-    /// Returns the search results
+    /// The messages of the page and the total number of results; no results when the search failed.
     /// </returns>
     Task<Tuple<List<SearchMessage>, int>> SearchPagedAsync(
         int forumId,
@@ -140,13 +142,14 @@ public interface ISearch
         bool groupByTopic = false);
 
     /// <summary>
-    /// Searches the default.
+    /// Searches the messages in the forums the current user can read.
     /// </summary>
-    /// <param name="forumId">The forum identifier.</param>
-    /// <param name="input">The input.</param>
-    /// <param name="fieldName">Name of the field.</param>
+    /// <param name="forumId">The forum to search in, or 0 for all forums.</param>
+    /// <param name="input">The search query.</param>
+    /// <param name="fieldName">The index field to search in, or an empty string for the message, the topic, the author
+    /// and the tags.</param>
     /// <returns>
-    /// Returns the search results
+    /// The messages and the total number of results.
     /// </returns>
     Task<Tuple<List<SearchMessage>, int>> SearchDefaultAsync(int forumId, string input, string fieldName = "");
 }

@@ -25,6 +25,6 @@
 namespace YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// Marker interface for async events
+/// Marker interface for async events. Raise them with <see cref="IRaiseEventAsync"/>, handle them with <see cref="IHandleEventAsync{TEvent}"/>.
 /// </summary>
 public interface IAmEventAsync;

@@ -29,26 +29,30 @@ using Microsoft.AspNetCore.Mvc;
 using YAF.Types.Constants;
 
 /// <summary>
-/// The i permissions.
+/// Checks the view permissions of pages and features (everyone, registered users, admins).
 /// </summary>
 public interface IPermissions
 {
     /// <summary>
-    /// Check View Permissions.
+    /// Checks if the current user has the view permission.
     /// </summary>
     /// <param name="permission">
     /// The permission.
     /// </param>
     /// <returns>
-    /// The check.
+    /// <c>true</c> if the current user has the permission.
     /// </returns>
     bool Check(ViewPermissions permission);
 
     /// <summary>
-    /// The handle request.
+    /// Checks the view permission for the current request.
     /// </summary>
     /// <param name="permission">
     ///     The permission.
     /// </param>
+    /// <returns>
+    /// <c>null</c> if the user has the permission, otherwise the result that sends the user to the login
+    /// (guests on a page for registered users) or to the access denied page.
+    /// </returns>
     IActionResult HandleRequest(ViewPermissions permission);
 }

@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Http;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The Http Context initialize event.
+/// Raised at the start of every request the forum handles (e.g. the background tasks are started with the first one).
 /// </summary>
 public class HttpContextInitEvent : IAmEvent
 {
@@ -45,7 +45,7 @@ public class HttpContextInitEvent : IAmEvent
     }
 
     /// <summary>
-    /// Gets or sets HttpApplication.
+    /// Gets or sets the context of the request.
     /// </summary>
     public HttpContext HttpContext { get; set; }
 }

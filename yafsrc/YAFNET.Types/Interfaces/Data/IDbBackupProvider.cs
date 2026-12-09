@@ -43,7 +43,7 @@ public interface IDbBackupProvider
     /// </summary>
     /// <param name="dbAccess">The database access.</param>
     /// <param name="backupFolder">The backup folder of the application (full path, exists and is writable).</param>
-    /// <returns>The <see cref="DbBackupSupport"/>.</returns>
+    /// <returns>The result of the check: whether a backup is possible, and why not.</returns>
     Task<DbBackupSupport> CheckSupportAsync(IDbAccess dbAccess, string backupFolder);
 
     /// <summary>
@@ -51,6 +51,6 @@ public interface IDbBackupProvider
     /// </summary>
     /// <param name="dbAccess">The database access.</param>
     /// <param name="filePath">The full path of the backup file (in the backup folder of the application).</param>
-    /// <returns>The <see cref="Task"/>.</returns>
+    /// <returns>A task that completes when the backup file is written.</returns>
     Task CreateBackupAsync(IDbAccess dbAccess, string filePath);
 }

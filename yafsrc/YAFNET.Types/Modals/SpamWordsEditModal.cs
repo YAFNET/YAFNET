@@ -27,12 +27,12 @@ namespace YAF.Types.Modals;
 using System.ComponentModel.DataAnnotations;
 
 /// <summary>
-/// Class SpamWordsEditModal.
+/// The dialog to add or edit a spam word (Admin > Spam Words).
 /// </summary>
 public class SpamWordsEditModal
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the id of the edited spam word (null for a new one).
     /// </summary>
     /// <value>The identifier.</value>
     public int? Id { get; set; }

@@ -27,7 +27,7 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The Update User Style Event
+/// The groups of a user changed: the handler updates the style of the user name.
 /// </summary>
 public class UpdateUserStyleEvent : IAmEventAsync
 {

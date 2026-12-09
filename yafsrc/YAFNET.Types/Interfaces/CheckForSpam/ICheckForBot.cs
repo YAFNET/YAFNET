@@ -27,17 +27,17 @@ namespace YAF.Types.Interfaces.CheckForSpam;
 using System.Threading.Tasks;
 
 /// <summary>
-/// Bot Check Interface
+/// Checks a user against a spam or bot service (e.g. StopForumSpam, BotScout or the internal check).
 /// </summary>
 public interface ICheckForBot
 {
     /// <summary>
-    /// Checks if user is a Bot.
+    /// Checks if the user is a known bot or spammer.
     /// </summary>
     /// <param name="ipAddress">The IP Address.</param>
     /// <param name="emailAddress">The email Address.</param>
     /// <param name="userName">Name of the user.</param>
-    /// <returns>Returns Response Text and if User is Bot or Not</returns>
+    /// <returns>The raw response of the service and <c>true</c> in <c>IsBot</c> if the user is a bot.</returns>
     Task<(string ResponseText, bool IsBot)> IsBotAsync(
         string ipAddress,
         string emailAddress,

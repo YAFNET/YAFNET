@@ -25,21 +25,21 @@
 namespace YAF.Types.Modals;
 
 /// <summary>
-/// Class QuickReplyModal.
+/// The quick reply form below the posts of a topic.
 /// </summary>
 public class QuickReplyModal
 {
     /// <summary>
-    /// Gets or sets the quick reply editor.
+    /// Gets or sets the text of the reply.
     /// </summary>
-    /// <value>The quick reply editor.</value>
+    /// <value>The text of the reply.</value>
     /// <remarks>Not [Required]: the reply action answers an empty text with its own (localized) message.</remarks>
     public string QuickReplyEditor { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [topic watch].
+    /// Gets or sets a value indicating whether the user watches the topic (gets notified of new posts).
     /// </summary>
-    /// <value><c>true</c> if [topic watch]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the user watches the topic; otherwise, <c>false</c>.</value>
     public bool TopicWatch { get; set; }
 
     /// <summary>

@@ -30,12 +30,12 @@ using System.Threading.Tasks;
 using YAF.Types.Models;
 
 /// <summary>
-/// The BBCode Interface.
+/// Converts BB code to HTML (and HTML of older versions to BB code) and handles the custom BB codes.
 /// </summary>
 public interface IBBCodeService
 {
     /// <summary>
-    /// Formats the message with Custom BBCodes
+    /// Renders the custom BB codes of the message that use a module class (a <c>BBCodeControl</c>).
     /// </summary>
     /// <param name="message">
     ///     The message.
@@ -44,10 +44,10 @@ public interface IBBCodeService
     ///     The message id.
     /// </param>
     /// <param name="displayUserId">
-    ///     The display user id.
+    ///     The id of the author of the message.
     /// </param>
     /// <returns>
-    /// Returns the formatted Message.
+    /// The formatted message.
     /// </returns>
     Task<string> FormatMessageWithCustomBBCodeAsync(string message, int? messageId, int? displayUserId);
 
@@ -72,13 +72,13 @@ public interface IBBCodeService
     /// The rule Engine.
     /// </param>
     /// <param name="doFormatting">
-    /// The do Formatting.
+    /// If set to <c>true</c> the rules of the formatting BB codes are added.
     /// </param>
     /// <param name="targetBlankOverride">
-    /// The target Blank Override.
+    /// If set to <c>true</c> the links open in a new window (even when the board setting <c>BlankLinks</c> is off).
     /// </param>
     /// <param name="useNoFollow">
-    /// The use No Follow.
+    /// If set to <c>true</c> the links get <c>rel="nofollow"</c>.
     /// </param>
     /// <param name="isEditMode">
     /// Indicates if the formatting is for the Editor.
@@ -92,14 +92,14 @@ public interface IBBCodeService
         bool isEditMode = false);
 
     /// <summary>
-    /// Handles localization for a Custom BBCode Elements using
-    ///   the code [localization=tag]default[/localization]
+    /// Replaces the codes <c>[localization=tag]default[/localization]</c> in the script or CSS of a custom BB code with
+    ///   the text <c>tag</c> of the page <c>BBCODEMODULE</c> (or the default when the text does not exist).
     /// </summary>
     /// <param name="strToLocalize">
     /// The string to Localize
     /// </param>
     /// <returns>
-    /// The localize custom bb code element.
+    /// The localized string.
     /// </returns>
     string LocalizeCustomBBCodeElement(string strToLocalize);
 
@@ -110,41 +110,40 @@ public interface IBBCodeService
     /// Input string containing BBCode to convert to HTML
     /// </param>
     /// <param name="doFormatting">
-    /// The do Formatting.
+    /// If set to <c>true</c> the formatting BB codes are converted too.
     /// </param>
     /// <param name="targetBlankOverride">
-    /// The target Blank Override.
+    /// If set to <c>true</c> the links open in a new window (even when the board setting <c>BlankLinks</c> is off).
     /// </param>
     /// <returns>
-    /// The make html.
+    /// The HTML.
     /// </returns>
     Task<string> MakeHtmlAsync(string inputString, bool doFormatting, bool targetBlankOverride);
 
     /// <summary>
-    /// Helper function that dandles registering "Custom BBCode" JavaScript (if there is any)
-    ///   for all the custom BBCode.
+    /// Adds the display JavaScript and CSS of all custom BB codes (if there is any) to the page.
     /// </summary>
     void RegisterCustomBBCodeInlineElements();
 
     /// <summary>
-    /// Helper function that dandles registering "Custom BBCode" JavaScript (if there is any)
-    ///   for all the custom BBCode. Defining Editor ID make the system also show "Editor JS" (if any).
+    /// Adds the display JavaScript and CSS of all custom BB codes (if there is any) to the page, with an editor id also
+    ///   their editor JavaScript (<c>{editorid}</c> in it is replaced with the id).
     /// </summary>
     /// <param name="editorId">
-    /// The editor ID.
+    /// The editor ID, or <c>null</c> for no editor scripts.
     /// </param>
     void RegisterCustomBBCodeInlineElements(
         string editorId);
 
     /// <summary>
-    ///     Get the list of custom BBCodes.
+    ///     Gets the custom BB codes of the board (cached), in their execution order.
     /// </summary>
-    /// <returns> Returns List with Custom BBCodes </returns>
+    /// <returns> The custom BB codes. </returns>
     IEnumerable<BBCode> GetCustomBBCodes();
 
     /// <summary>
-    ///     Get the list of custom BBCodes.
+    ///     Gets the custom BB codes of the board (cached), in their execution order.
     /// </summary>
-    /// <returns> Returns List with Custom BBCodes </returns>
+    /// <returns> The custom BB codes. </returns>
     Task<IEnumerable<BBCode>> GetCustomBBCodesAsync();
 }

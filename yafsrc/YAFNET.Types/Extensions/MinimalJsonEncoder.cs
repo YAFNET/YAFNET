@@ -37,7 +37,7 @@ using System.Text.Encodings.Web;
 public sealed class MinimalJsonEncoder : JavaScriptEncoder
 {
     /// <summary>
-    /// The encoder.
+    /// The shared instance of the encoder.
     /// </summary>
     public static readonly MinimalJsonEncoder Instance = new();
 

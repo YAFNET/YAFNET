@@ -29,28 +29,28 @@ using System.Threading.Tasks;
 namespace YAF.Types.Interfaces.Services;
 
 /// <summary>
-/// The UserIgnored interface.
+/// The users the current user ignores (their posts are hidden).
 /// </summary>
 public interface IUserIgnored
 {
     /// <summary>
-    /// The is ignored.
+    /// Checks if the current user ignores the user.
     /// </summary>
     /// <param name="ignoredUserId">
     ///     The ignored user id.
     /// </param>
     /// <returns>
-    /// The is ignored.
+    /// <c>true</c> if the current user ignores the user.
     /// </returns>
     Task<bool> IsIgnoredAsync(int ignoredUserId);
 
     /// <summary>
-    /// The clear ignore cache.
+    /// Removes the ignore list of the current user from the session.
     /// </summary>
     void ClearIgnoreCache();
 
     /// <summary>
-    /// The add ignored.
+    /// Adds the user to the ignore list of the current user (nobody can ignore themselves).
     /// </summary>
     /// <param name="ignoredUserId">
     ///     The ignored user id.
@@ -58,7 +58,7 @@ public interface IUserIgnored
     Task AddIgnoredAsync(int ignoredUserId);
 
     /// <summary>
-    /// The remove ignored.
+    /// Removes the user from the ignore list of the current user.
     /// </summary>
     /// <param name="ignoredUserId">
     ///     The ignored user id.
@@ -66,9 +66,9 @@ public interface IUserIgnored
     Task RemoveIgnoredAsync(int ignoredUserId);
 
     /// <summary>
-    ///  Gets the list of ignored user for the specified user.
+    ///  Gets the ids of the users the user ignores (cached in the session).
     /// </summary>
     /// <param name="userId"> The user id. </param>
-    /// <returns> Returns the user ignored list. </returns>
+    /// <returns> The ids of the ignored users. </returns>
     Task<List<int>> UserIgnoredListAsync(int userId);
 }

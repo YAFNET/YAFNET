@@ -25,14 +25,15 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The read and wite provider.
+/// Provides an instance of <typeparamref name="T"/> that can be replaced.
 /// </summary>
 /// <typeparam name="T">
+/// The type of the instance.
 /// </typeparam>
 public interface IReadWriteProvider<T>
 {
     /// <summary>
-    /// Gets or sets the Instance.
+    /// Gets or sets the instance.
     /// </summary>
     T Instance { get; set; }
 }

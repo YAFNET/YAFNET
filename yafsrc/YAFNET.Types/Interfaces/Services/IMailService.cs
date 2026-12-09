@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 using MimeKit;
 
 /// <summary>
-/// The SendMail interface.
+/// Sends the mails of the forum.
 /// </summary>
 public interface IMailService
 {

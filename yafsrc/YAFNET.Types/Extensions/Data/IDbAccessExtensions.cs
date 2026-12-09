@@ -40,7 +40,7 @@ using YAF.Types.Interfaces.Data;
 using YAF.Types.Objects;
 
 /// <summary>
-///     The DBAccess extensions.
+///     Extension methods of <see cref="IDbAccess"/>: connections, ORMLite helpers and the database maintenance functions.
 /// </summary>
 public static class IDbAccessExtensions
 {
@@ -48,10 +48,10 @@ public static class IDbAccessExtensions
     extension(IDbAccess dbAccess)
     {
         /// <summary>
-        /// Creates the connection.
+        /// Creates a connection (not opened) of the provider factory with the connection string of the forum.
         /// </summary>
         /// <returns>
-        /// The <see cref="DbConnection" /> .
+        /// The new, closed <see cref="DbConnection" />.
         /// </returns>
         public DbConnection CreateConnection()
         {
@@ -62,10 +62,10 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Get an open DB connection.
+        /// Creates a connection with the connection string of the forum and opens it.
         /// </summary>
         /// <returns>
-        /// The <see cref="DbConnection"/> .
+        /// The open <see cref="DbConnection"/>; the caller has to dispose it.
         /// </returns>
         public DbConnection CreateConnectionOpen()
         {
@@ -81,10 +81,10 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Get an open DB connection.
+        /// Opens an ORMLite connection with the connection string of the forum and the current dialect provider.
         /// </summary>
         /// <returns>
-        /// The <see cref="DbConnection"/> .
+        /// The open <see cref="IDbConnection"/>; the caller has to dispose it.
         /// </returns>
         public async Task<IDbConnection> CreateConnectionOpenAsync()
         {
@@ -98,9 +98,10 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Resolves the database factory.
+        /// Creates an ORMLite connection factory with the connection string of the forum and the current dialect provider
+        /// (e.g. for the database migrations).
         /// </summary>
-        /// <returns>IDbConnectionFactory.</returns>
+        /// <returns>The new connection factory.</returns>
         public IDbConnectionFactory ResolveDbFactory()
         {
             return  new OrmLiteConnectionFactory(
@@ -109,16 +110,16 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Runs the update command.
+        /// Updates all fields of the entity (the row is found by its primary key).
         /// </summary>
         /// <typeparam name="T">
-        /// The type Parameter
+        /// The entity type.
         /// </typeparam>
         /// <param name="update">
-        /// The update.
+        /// The entity with the new values.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The number of updated rows.
         /// </returns>
         public int Update<T>(T update)
             where T : IEntity
@@ -127,11 +128,11 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Update/Insert entity.
+        /// Updates the row that matches <paramref name="where"/> with the entity, or inserts the entity if no row matches.
         /// </summary>
-        /// <typeparam name="T"></typeparam>
+        /// <typeparam name="T">The entity type.</typeparam>
         /// <param name="entity">The entity.</param>
-        /// <param name="where">The where.</param>
+        /// <param name="where">The condition that finds the existing row.</param>
         public void Upsert<T>(T entity,
             Expression<Func<T, bool>> where)
             where T : IEntity
@@ -140,19 +141,19 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Runs the update command.
+        /// Updates all fields of the entity (the row is found by its primary key).
         /// </summary>
         /// <typeparam name="T">
-        /// The type Parameter
+        /// The entity type.
         /// </typeparam>
         /// <param name="update">
-        /// The update.
+        /// The entity with the new values.
         /// </param>
         /// <param name="token">
         /// The cancellation token
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The number of updated rows.
         /// </returns>
         public Task<int> UpdateAsync<T>(T update, CancellationToken token = default)
             where T : IEntity
@@ -161,9 +162,8 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Update record, updating only fields specified in updateOnly that matches the where condition (if any), E.g:
-        /// Numeric fields generates an increment sql which is useful to increment counters, etc...
-        /// avoiding concurrency conflicts
+        /// Updates only the fields set in <paramref name="updateFields"/> of the rows that match the where condition (if any);
+        /// numeric fields are incremented by the value, which is useful to increment counters without concurrency conflicts, E.g:
         /// 
         ///   db.UpdateAdd(() => new Person { Age = 5 }, where: p => p.LastName == "Hendrix");
         ///   UPDATE "Person" SET "Age" = "Age" + 5 WHERE ("LastName" = 'Hendrix')
@@ -171,11 +171,11 @@ public static class IDbAccessExtensions
         ///   db.UpdateAdd(() => new Person { Age = 5 });
         ///   UPDATE "Person" SET "Age" = "Age" + 5
         /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="updateFields">The update fields.</param>
-        /// <param name="where">The where.</param>
-        /// <param name="commandFilter">The command filter.</param>
-        /// <returns></returns>
+        /// <typeparam name="T">The entity type.</typeparam>
+        /// <param name="updateFields">The fields to update and the values to add (or set).</param>
+        /// <param name="where">The condition of the rows to update; all rows if <see langword="null"/>.</param>
+        /// <param name="commandFilter">An action that can change the command before it runs.</param>
+        /// <returns>The number of updated rows.</returns>
         public int UpdateAdd<T>(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null,
             Action<IDbCommand> commandFilter = null)
@@ -189,9 +189,8 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Update record, updating only fields specified in updateOnly that matches the where condition (if any), E.g:
-        /// Numeric fields generates an increment sql which is useful to increment counters, etc...
-        /// avoiding concurrency conflicts
+        /// Updates only the fields set in <paramref name="updateFields"/> of the rows that match the where condition (if any);
+        /// numeric fields are incremented by the value, which is useful to increment counters without concurrency conflicts, E.g:
         /// 
         ///   db.UpdateAdd(() => new Person { Age = 5 }, where: p => p.LastName == "Hendrix");
         ///   UPDATE "Person" SET "Age" = "Age" + 5 WHERE ("LastName" = 'Hendrix')
@@ -199,11 +198,11 @@ public static class IDbAccessExtensions
         ///   db.UpdateAdd(() => new Person { Age = 5 });
         ///   UPDATE "Person" SET "Age" = "Age" + 5
         /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="updateFields">The update fields.</param>
-        /// <param name="where">The where.</param>
-        /// <param name="commandFilter">The command filter.</param>
-        /// <returns></returns>
+        /// <typeparam name="T">The entity type.</typeparam>
+        /// <param name="updateFields">The fields to update and the values to add (or set).</param>
+        /// <param name="where">The condition of the rows to update; all rows if <see langword="null"/>.</param>
+        /// <param name="commandFilter">An action that can change the command before it runs.</param>
+        /// <returns>The number of updated rows.</returns>
         public Task<int> UpdateAddAsync<T>(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null,
             Action<IDbCommand> commandFilter = null)
@@ -225,10 +224,10 @@ public static class IDbAccessExtensions
         ///   db.UpdateOnly(() => new Person { FirstName = "JJ" });
         ///   UPDATE "Person" SET "FirstName" = 'JJ'
         /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="updateFields">The update fields.</param>
-        /// <param name="where">The where.</param>
-        /// <returns></returns>
+        /// <typeparam name="T">The entity type.</typeparam>
+        /// <param name="updateFields">The fields to update and their new values.</param>
+        /// <param name="where">The condition of the rows to update; all rows if <see langword="null"/>.</param>
+        /// <returns>The number of updated rows.</returns>
         public int UpdateOnly<T>(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null)
             where T : class, IEntity, new()
@@ -248,11 +247,11 @@ public static class IDbAccessExtensions
         ///   db.UpdateOnly(() => new Person { FirstName = "JJ" });
         ///   UPDATE "Person" SET "FirstName" = 'JJ'
         /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="updateFields">The update fields.</param>
-        /// <param name="where">The where.</param>
-        /// <param name="token"></param>
-        /// <returns></returns>
+        /// <typeparam name="T">The entity type.</typeparam>
+        /// <param name="updateFields">The fields to update and their new values.</param>
+        /// <param name="where">The condition of the rows to update; all rows if <see langword="null"/>.</param>
+        /// <param name="token">The cancellation token.</param>
+        /// <returns>The number of updated rows.</returns>
         public Task<int> UpdateOnlyAsync<T>(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null,
             CancellationToken token = default)
@@ -266,9 +265,11 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Checks whether a Table Exists. E.g:
+        /// Checks whether the table of the entity exists. E.g:
         /// <para>db.TableExists&lt;Person&gt;()</para>
         /// </summary>
+        /// <typeparam name="T">The entity type.</typeparam>
+        /// <returns><see langword="true"/> if the table exists.</returns>
         public bool TableExists<T>()
             where T : class, IEntity, new()
         {
@@ -277,9 +278,11 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Checks whether a Table Exists. E.g:
-        /// <para>db.TableExists&lt;Person&gt;()</para>
+        /// Checks whether the table of the entity exists. E.g:
+        /// <para>db.TableExistsAsync&lt;Person&gt;()</para>
         /// </summary>
+        /// <typeparam name="T">The entity type.</typeparam>
+        /// <returns><see langword="true"/> if the table exists.</returns>
         public Task<bool> TableExistsAsync<T>()
             where T : class, IEntity, new()
         {
@@ -288,9 +291,12 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Returns true if the Query returns any records that match the supplied SqlExpression, E.g:
-        /// <para>db.Exists(db.From&lt;Person&gt;().Where(x =&gt; x.Age &lt; 50))</para>
+        /// Checks whether the table has any rows that match the condition, E.g:
+        /// <para>db.Exists&lt;Person&gt;(x =&gt; x.Age &lt; 50)</para>
         /// </summary>
+        /// <typeparam name="T">The entity type.</typeparam>
+        /// <param name="where">The condition; any row if <see langword="null"/>.</param>
+        /// <returns><see langword="true"/> if at least one row matches.</returns>
         public bool Exists<T>(Expression<Func<T, bool>> where = null)
             where T : class, IEntity, new()
         {
@@ -299,9 +305,12 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Returns true if the Query returns any records that match the supplied SqlExpression, E.g:
-        /// <para>db.Exists(db.From&lt;Person&gt;().Where(x =&gt; x.Age &lt; 50))</para>
+        /// Checks whether the table has any rows that match the condition, E.g:
+        /// <para>db.ExistsAsync&lt;Person&gt;(x =&gt; x.Age &lt; 50)</para>
         /// </summary>
+        /// <typeparam name="T">The entity type.</typeparam>
+        /// <param name="where">The condition; any row if <see langword="null"/>.</param>
+        /// <returns><see langword="true"/> if at least one row matches.</returns>
         public Task<bool> ExistsAsync<T>(Expression<Func<T, bool>> where = null)
             where T : class, IEntity, new()
         {
@@ -310,10 +319,10 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// The get database fragmentation info.
+        /// Gets the fragmentation info of the database (the statement of the dialect provider), one line per row with <c>column : value</c> pairs.
         /// </summary>
         /// <returns>
-        /// The <see cref="string"/>.
+        /// The fragmentation info; a <c>Not Supported by ... Server</c> text if the query failed.
         /// </returns>
         public async Task<string> GetDatabaseFragmentationInfoAsync()
         {
@@ -350,7 +359,7 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Gets the size of the database.
+        /// Gets the size of the database (the statement of the dialect provider).
         /// </summary>
         /// <returns>Returns the size of the database</returns>
         public Task<int> GetDatabaseSizeAsync()
@@ -360,10 +369,10 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Gets the current SQL Engine Edition.
+        /// Gets the name and version of the database server.
         /// </summary>
         /// <returns>
-        /// Returns the current SQL Engine Edition.
+        /// The version text, starting with the server name (e.g. <c>MySQL 8.0.36</c>).
         /// </returns>
         public async Task<string> GetSqlVersionAsync()
         {
@@ -376,11 +385,15 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// The shrink database.
+        /// Shrinks the database; on MySQL the forum tables are optimized (<c>OPTIMIZE TABLE</c>) instead.
         /// </summary>
         /// <param name="objectQualifier">
         /// The object Qualifier (the prefix of the forum tables).
         /// </param>
+        /// <returns>
+        /// The result text of the database.
+        /// </returns>
+        /// <exception cref="NotSupportedException">The database has no shrink statement.</exception>
         public Task<string> ShrinkDatabaseAsync(string objectQualifier)
         {
             return dbAccess.ExecuteAsync(
@@ -406,14 +419,15 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Re-Index the Database
+        /// Rebuilds the indexes of the forum tables; on MySQL the forum tables are optimized (<c>OPTIMIZE TABLE</c>) instead.
         /// </summary>
         /// <param name="objectQualifier">
-        /// The object Qualifier.
+        /// The object Qualifier (the prefix of the forum tables).
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        /// The result text of the database.
         /// </returns>
+        /// <exception cref="NotSupportedException">The database has no re-index statement.</exception>
         public Task<string> ReIndexDatabaseAsync(string objectQualifier)
         {
             return dbAccess.ExecuteAsync(
@@ -439,11 +453,15 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Change Database Recovery Mode
+        /// Changes the recovery mode of the database (SQL Server).
         /// </summary>
         /// <param name="recoveryMode">
-        /// The recovery mode.
+        /// The recovery mode: <c>FULL</c>, <c>SIMPLE</c> or <c>BULK_LOGGED</c>.
         /// </param>
+        /// <returns>
+        /// The result text of the database.
+        /// </returns>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="recoveryMode"/> is no recovery mode.</exception>
         /// <exception cref="NotSupportedException">The database has no recovery mode.</exception>
         /// <remarks>
         /// An error of the database (e.g. the user is not allowed to change it) is thrown, it was reported as the
@@ -474,13 +492,13 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// Run the SQL Statement.
+        /// Runs the SQL statement (from the Run SQL page of the host admin).
         /// </summary>
         /// <param name="sql">
         /// The SQL Statement.
         /// </param>
         /// <param name="timeOut">
-        /// The time-Out.
+        /// The command time-out in seconds.
         /// </param>
         /// <returns>
         /// The result: the result sets (at most <see cref="RunSqlResult.MaxRows"/> rows each),
@@ -556,17 +574,18 @@ public static class IDbAccessExtensions
         }
 
         /// <summary>
-        /// The system initialize execute scripts.
+        /// Runs a SQL script in one transaction; the statements are separated by <c>GO</c> lines.
         /// </summary>
         /// <param name="script">
         /// The script.
         /// </param>
         /// <param name="scriptFile">
-        /// The script file.
+        /// The name of the script file (for the error message).
         /// </param>
         /// <param name="timeOut">
-        /// The time-Out.
+        /// The command time-out in seconds.
         /// </param>
+        /// <exception cref="FormatException">A statement failed; the transaction is rolled back, the message has the file, the error and the statement.</exception>
         public void SystemInitializeExecuteScripts(string script,
             string scriptFile,
             int timeOut)

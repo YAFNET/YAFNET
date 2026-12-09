@@ -27,7 +27,7 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The user logout event.
+/// A user signed out (or deleted the own account).
 /// </summary>
 public class UserLogoutEvent : IAmEvent
 {
@@ -43,7 +43,7 @@ public class UserLogoutEvent : IAmEvent
     }
 
     /// <summary>
-    /// Gets or sets UserId.
+    /// Gets or sets the user id.
     /// </summary>
     public int UserId { get; set; }
 }

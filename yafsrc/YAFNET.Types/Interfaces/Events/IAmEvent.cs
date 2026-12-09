@@ -25,6 +25,6 @@
 namespace YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// Marker interface for events
+/// Marker interface for events. Raise them with <see cref="IRaiseEvent"/>, handle them with <see cref="IHandleEvent{TEvent}"/>.
 /// </summary>
 public interface IAmEvent;

@@ -27,13 +27,14 @@ using System.Threading.Tasks;
 namespace YAF.Types.Interfaces.Services;
 
 /// <summary>
-/// The LatestInformation interface.
+/// Gets the information about the latest YAF.NET release.
 /// </summary>
 public interface ILatestInformationService
 {
     /// <summary>
-    /// Gets the latest version information.
+    /// Gets the latest 4.x release of YAF.NET from the GitHub releases.
     /// </summary>
-    /// <returns>Returns the LatestVersionInformation</returns>
+    /// <returns>An object with the properties <c>Version</c>, <c>VersionDate</c> and <c>UpgradeUrl</c> (the download of the
+    /// release for the database provider in use); the object has no properties when the releases could not be read.</returns>
     Task<dynamic> GetLatestVersionAsync();
 }

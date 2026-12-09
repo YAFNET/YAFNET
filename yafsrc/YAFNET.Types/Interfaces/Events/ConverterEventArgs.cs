@@ -25,10 +25,10 @@
 namespace YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The event converter args.
+/// The arguments of the .NET event that an <see cref="IFireEvent{T}"/> raises for a forum event.
 /// </summary>
 /// <typeparam name="T">
-/// The type parameter
+/// The type of the forum event.
 /// </typeparam>
 public class ConverterEventArgs<T> : EventArgs
 {
@@ -44,7 +44,7 @@ public class ConverterEventArgs<T> : EventArgs
     }
 
     /// <summary>
-    ///   Gets or sets EventData.
+    ///   Gets or sets the forum event.
     /// </summary>
     public T EventData { get; set; }
 }

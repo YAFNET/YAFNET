@@ -39,7 +39,7 @@ using YAF.Types.Objects;
 public interface IMailSender
 {
     /// <summary>
-    /// Gets until when the mail server throttles the sending (no connection until then), or null.
+    /// Gets until when the mail server throttles the sending (no connection until then), or <c>null</c>.
     /// </summary>
     DateTimeOffset? PausedUntil { get; }
 

@@ -28,7 +28,7 @@ using System.Collections.Generic;
 using System.Text;
 
 /// <summary>
-/// The bit bool extensions.
+/// Helpers to read and write single bits of an integer bit field as booleans.
 /// </summary>
 public static class BitBoolExtensions
 {
@@ -89,13 +89,13 @@ public static class BitBoolExtensions
     }
 
     /// <summary>
-    /// The to hex string.
+    /// Converts the bytes to a string of upper case hex digits (two per byte, no separators).
     /// </summary>
     /// <param name="hashedBytes">
-    /// The hashed bytes.
+    /// The bytes (e.g. a hash).
     /// </param>
     /// <returns>
-    /// The to hex string.
+    /// The hex string, e.g. <c>000FABFF</c>; an empty string for an empty array.
     /// </returns>
     public static string ToHexString(this byte[] hashedBytes)
     {
@@ -107,13 +107,13 @@ public static class BitBoolExtensions
     }
 
     /// <summary>
-    /// Creates an integer value from an array of booleans.
+    /// Creates an integer bit field from a sequence of booleans; the first item becomes bit 0.
     /// </summary>
     /// <param name="arrayBool">
-    /// array of boolean
+    /// The bit values.
     /// </param>
     /// <returns>
-    /// bit field of the array
+    /// The bit field of the values.
     /// </returns>
     public static int ToIntOfBits(this IEnumerable<bool> arrayBool)
     {

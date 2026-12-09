@@ -30,53 +30,53 @@ using YAF.Types.Constants;
 using YAF.Types.Models;
 
 /// <summary>
-/// Interface ILinkBuilder
+/// Builds the links to the forum pages and the redirects.
 /// </summary>
 public interface ILinkBuilder
 {
     /// <summary>
-    /// Gets full URL to the Root of the Forum
+    /// Gets the absolute URL of the forum start page.
     /// </summary>
     string ForumUrl { get; }
 
     /// <summary>
-    /// The get user profile link.
+    /// Gets the link to the profile of the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The relative URL.
     /// </returns>
     string GetUserProfileLink(User user);
 
     /// <summary>
-    /// The get user profile link.
+    /// Gets the link to the profile of the user.
     /// </summary>
     /// <param name="userId">
     /// The user id.
     /// </param>
     /// <param name="userName">
-    /// The username.
+    /// The name in the URL.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The relative URL.
     /// </returns>
     string GetUserProfileLink(int userId, string userName);
 
     /// <summary>
-    /// The get forum link.
+    /// Gets the link to the topic list of the forum.
     /// </summary>
     /// <param name="forum">
     /// The forum.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The relative URL.
     /// </returns>
     string GetForumLink(Forum forum);
 
     /// <summary>
-    /// The get forum link.
+    /// Gets the link to the topic list of the forum.
     /// </summary>
     /// <param name="forumId">
     /// The forum id.
@@ -85,12 +85,12 @@ public interface ILinkBuilder
     /// The forum name.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The relative URL.
     /// </returns>
     string GetForumLink(int forumId, string forumName);
 
     /// <summary>
-    /// The get category link.
+    /// Gets the link to the category.
     /// </summary>
     /// <param name="categoryId">
     /// The category id.
@@ -99,71 +99,71 @@ public interface ILinkBuilder
     /// The category name.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The relative URL.
     /// </returns>
     string GetCategoryLink(int categoryId, string categoryName);
 
     /// <summary>
-    /// Gets the topic link.
+    /// Gets the link to the topic.
     /// </summary>
     /// <param name="topic">
     /// The topic.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The relative URL.
     /// </returns>
     string GetTopicLink(Topic topic);
 
     /// <summary>
-    /// Gets the topic link.
+    /// Gets the link to the topic.
     /// </summary>
     /// <param name="topicId">
     /// The topic id.
     /// </param>
     /// <param name="topicName">
-    /// The topic name.
+    /// The topic name (the bad words are replaced).
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The relative URL.
     /// </returns>
     string GetTopicLink(int topicId, string topicName);
 
     /// <summary>
-    /// Gets the topic link with post Id.
+    /// Gets the link to a message of the topic.
     /// </summary>
     /// <param name="topic">
     /// The topic.
     /// </param>
     /// <param name="messageId">
-    /// The topic name.
+    /// The message id.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The relative URL.
     /// </returns>
     string GetMessageLink(Topic topic, int messageId);
 
     /// <summary>
-    /// Gets the message link.
+    /// Gets the link to a message.
     /// </summary>
     /// <param name="topicName">
-    /// The topic name.
+    /// The topic name (the bad words are replaced).
     /// </param>
     /// <param name="messageId">
-    /// The topic name.
+    /// The message id.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The relative URL.
     /// </returns>
     string GetMessageLink(string topicName, int messageId);
 
     /// <summary>
-    /// Gets link to the page with given parameters.
+    /// Gets the link to the page.
     /// </summary>
     /// <param name="page">
     /// Page to which to create a link.
     /// </param>
     /// <returns>
-    /// URL to the given page with parameters.
+    /// The relative URL of the page.
     /// </returns>
     string GetLink(ForumPages page);
 
@@ -174,41 +174,43 @@ public interface ILinkBuilder
     /// Page to which to create a link.
     /// </param>
     /// <param name="values">
-    /// The values.
+    /// The route values (an anonymous object, e.g. <c>new { t = topicId, name = topicName }</c>); a <c>name</c> is
+    /// cleaned for the URL.
     /// </param>
     /// <returns>
-    /// URL to the given page with parameters.
+    /// The relative URL to the given page with parameters.
     /// </returns>
     string GetLink(ForumPages page, object values);
 
     /// <summary>
-    /// Gets link to the page with given parameters.
+    /// Gets the absolute link to the page (e.g. for mails).
     /// </summary>
     /// <param name="page">
     /// Page to which to create a link.
     /// </param>
     /// <returns>
-    /// URL to the given page with parameters.
+    /// The absolute URL of the page.
     /// </returns>
     string GetAbsoluteLink(ForumPages page);
 
     /// <summary>
-    /// Gets link to the page with given parameters.
+    /// Gets the absolute link to the page with the given parameters (e.g. for mails).
     /// </summary>
     /// <param name="page">
     /// Page to which to create a link.
     /// </param>
     /// <param name="values">
-    /// The values.
+    /// The route values (an anonymous object).
     /// </param>
     /// <returns>
-    /// URL to the given page with parameters.
+    /// The absolute URL to the given page with parameters.
     /// </returns>
     string GetAbsoluteLink(ForumPages page, object values);
 
     /// <summary>
-    /// Redirects response to the access denied page.
+    /// Redirects to the info page with the access denied message.
     /// </summary>
+    /// <returns>The redirect result.</returns>
     IActionResult AccessDenied();
 
     /// <summary>
@@ -217,6 +219,8 @@ public interface ILinkBuilder
     /// <param name="page">
     /// Page to which to redirect response.
     /// </param>
+    /// <returns>The redirect result; outside a page or controller the response is redirected and an empty result is
+    /// returned.</returns>
     IActionResult Redirect(ForumPages page);
 
     /// <summary>
@@ -226,15 +230,18 @@ public interface ILinkBuilder
     /// Page to which to redirect response.
     /// </param>
     /// <param name="values">
-    /// The values.
+    /// The route values (an anonymous object).
     /// </param>
+    /// <returns>The redirect result; outside a page or controller the response is redirected and an empty result is
+    /// returned.</returns>
     IActionResult Redirect(ForumPages page, object values);
 
     /// <summary>
-    /// Redirects response to the info page.
+    /// Redirects to the info page with the message.
     /// </summary>
     /// <param name="infoMessage">
     /// The info Message.
     /// </param>
+    /// <returns>The redirect result.</returns>
     IActionResult RedirectInfoPage(InfoMessage infoMessage);
 }

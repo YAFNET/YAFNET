@@ -27,7 +27,7 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The update topic last post event.
+/// The posts of a topic changed: the handler updates the last post of the topic.
 /// </summary>
 public class UpdateTopicLastPostEvent : IAmEventAsync
 {

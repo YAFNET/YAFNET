@@ -27,7 +27,7 @@ namespace YAF.Types.Interfaces;
 using System.Collections.Generic;
 
 /// <summary>
-/// The i module manager.
+/// Gives access to all registered modules of a type.
 /// </summary>
 /// <typeparam name="TModule">
 /// The module type of this module manager.
@@ -42,19 +42,21 @@ public interface IModuleManager<out TModule>
     /// The id.
     /// </param>
     /// <param name="getInactive">
-    /// The get Inactive.
+    /// <c>true</c> to also find an inactive module.
     /// </param>
     /// <returns>
+    /// The module, or <c>null</c> if there is no such module.
     /// </returns>
     TModule GetBy(string id, bool getInactive);
 
     /// <summary>
-    /// Get an instance of a module (based on it's id).
+    /// Get an instance of a module (based on it's id), active or not.
     /// </summary>
     /// <param name="id">
     /// The id.
     /// </param>
     /// <returns>
+    /// The module, or <c>null</c> if there is no such module.
     /// </returns>
     TModule GetBy(string id);
 
@@ -62,9 +64,10 @@ public interface IModuleManager<out TModule>
     /// Gets all the instances of the modules.
     /// </summary>
     /// <param name="getInactive">
-    /// The get Inactive.
+    /// <c>true</c> to also get the inactive modules.
     /// </param>
     /// <returns>
+    /// The modules.
     /// </returns>
     IEnumerable<TModule> GetAll(bool getInactive);
 }

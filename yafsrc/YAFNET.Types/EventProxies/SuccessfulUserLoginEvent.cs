@@ -27,7 +27,7 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The user login event.
+/// A user signed in successfully.
 /// </summary>
 public class SuccessfulUserLoginEvent : IAmEvent
 {
@@ -43,7 +43,7 @@ public class SuccessfulUserLoginEvent : IAmEvent
     }
 
     /// <summary>
-    ///   Gets or sets UserId.
+    ///   Gets or sets the user id.
     /// </summary>
     public int UserId { get; set; }
 }

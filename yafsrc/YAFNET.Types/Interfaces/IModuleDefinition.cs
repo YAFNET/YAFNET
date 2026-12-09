@@ -25,22 +25,22 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// the module definition
+/// The definition of a module that is managed by an <see cref="IModuleManager{TModule}"/>.
 /// </summary>
 public interface IModuleDefinition
 {
     /// <summary>
-    ///   Gets a value indicating whether Active.
+    ///   Gets a value indicating whether the module is active.
     /// </summary>
     bool Active { get; }
 
     /// <summary>
-    ///   Gets Description.
+    ///   Gets the description of the module.
     /// </summary>
     string Description { get; }
 
     /// <summary>
-    ///   Gets ModuleId.
+    ///   Gets the unique id of the module.
     /// </summary>
     string ModuleId { get; }
 }

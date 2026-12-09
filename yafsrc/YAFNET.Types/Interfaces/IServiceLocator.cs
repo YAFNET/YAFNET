@@ -27,112 +27,116 @@ namespace YAF.Types.Interfaces;
 using System.Collections.Generic;
 
 /// <summary>
-/// The ScopeServiceLocator interface.
+/// A service locator of a lifetime scope, disposing it ends the scope.
 /// </summary>
 public interface IScopeServiceLocator : IServiceLocator, IDisposable;
 
 /// <summary>
-///     The i service locator.
+///     Resolves the services of the dependency injection container. Use the generic extension methods
+///     (e.g. <c>Get&lt;TService&gt;()</c>) of <see cref="IServiceLocatorExtensions"/>.
 /// </summary>
 public interface IServiceLocator : IServiceProvider
 {
     /// <summary>
-    /// Gets the tag.
+    /// Gets the tag of the lifetime scope.
     /// </summary>
     object Tag { get; }
 
     /// <summary>
-    /// The create scope.
+    /// Creates a new lifetime scope.
     /// </summary>
+    /// <param name="tag">
+    /// The tag of the scope, or <c>null</c>.
+    /// </param>
     /// <returns>
-    /// The <see cref="IScopeServiceLocator"/>.
+    /// The service locator of the new scope, dispose it to end the scope.
     /// </returns>
     IScopeServiceLocator CreateScope(object tag = null);
 
     /// <summary>
-    /// The get.
+    /// Gets the service of a type. An exception is thrown if it is not registered.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <returns>
-    /// The get.
+    /// The service.
     /// </returns>
     object Get(Type serviceType);
 
     /// <summary>
-    /// The get.
+    /// Gets the service of a type, created with the parameters. An exception is thrown if it is not registered.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <param name="parameters">
-    /// The parameters.
+    /// The parameters for the constructor of the service.
     /// </param>
     /// <returns>
-    /// The get.
+    /// The service.
     /// </returns>
     object Get(Type serviceType, IEnumerable<IServiceLocationParameter> parameters);
 
     /// <summary>
-    /// The get.
+    /// Gets the service of a type that is registered with a name. An exception is thrown if it is not registered.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <param name="named">
-    /// The named.
+    /// The name the service is registered with.
     /// </param>
     /// <returns>
-    /// The get.
+    /// The service.
     /// </returns>
     object Get(Type serviceType, string named);
 
     /// <summary>
-    /// The get.
+    /// Gets the service of a type that is registered with a name, created with the parameters. An exception is thrown if it is not registered.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <param name="named">
-    /// The named.
+    /// The name the service is registered with.
     /// </param>
     /// <param name="parameters">
-    /// The parameters.
+    /// The parameters for the constructor of the service.
     /// </param>
     /// <returns>
-    /// The get.
+    /// The service.
     /// </returns>
     object Get(Type serviceType, string named, IEnumerable<IServiceLocationParameter> parameters);
 
     /// <summary>
-    /// The try get.
+    /// Tries to get the service of a type.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <param name="instance">
-    /// The instance.
+    /// Returns the service, or <c>null</c> if it is not registered.
     /// </param>
     /// <returns>
-    /// The try get.
+    /// <c>true</c> if the service is registered.
     /// </returns>
     bool TryGet(Type serviceType, out object instance);
 
     /// <summary>
-    /// The try get.
+    /// Tries to get the service of a type that is registered with a name.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <param name="named">
-    /// The named.
+    /// The name the service is registered with.
     /// </param>
     /// <param name="instance">
-    /// The instance.
+    /// Returns the service, or <c>null</c> if it is not registered.
     /// </param>
     /// <returns>
-    /// The try get.
+    /// <c>true</c> if the service is registered.
     /// </returns>
     bool TryGet(Type serviceType, string named, out object instance);
 }

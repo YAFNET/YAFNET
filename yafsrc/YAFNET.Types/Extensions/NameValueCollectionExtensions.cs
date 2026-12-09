@@ -30,7 +30,7 @@ using System.Collections.Specialized;
 using System.Linq;
 
 /// <summary>
-/// The name value collection extensions.
+/// Extension methods to read values of a <see cref="NameValueCollection"/>.
 /// </summary>
 public static class NameValueCollectionExtensions
 {
@@ -40,13 +40,13 @@ public static class NameValueCollectionExtensions
     extension(NameValueCollection collection)
     {
         /// <summary>
-        /// Gets the first value of <paramref name="paramName"/> in the collection or default (Null).
+        /// Gets the first value of <paramref name="paramName"/> in the collection (comma separated values are split) or default (Null).
         /// </summary>
         /// <param name="paramName">
         /// The parameter Name.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        /// The first value, or <see langword="null"/> if the collection has no value for <paramref name="paramName"/>.
         /// </returns>
         public string GetFirstOrDefault(string paramName)
         {
@@ -54,13 +54,13 @@ public static class NameValueCollectionExtensions
         }
 
         /// <summary>
-        /// Gets the value as an <see cref="IEnumerable"/> handling splitting the string if needed.
+        /// Gets the value of <paramref name="paramName"/> as an <see cref="IEnumerable"/>, split at the commas.
         /// </summary>
         /// <param name="paramName">
         /// The parameter Name.
         /// </param>
         /// <returns>
-        /// Does not return null.
+        /// The values; an empty sequence if the collection has no value for <paramref name="paramName"/> (never <see langword="null"/>).
         /// </returns>
         public IEnumerable<string> GetValueList(string paramName)
         {
@@ -70,13 +70,13 @@ public static class NameValueCollectionExtensions
         }
 
         /// <summary>
-        /// Check if Element Exists in the collection
+        /// Checks whether the collection has a value for <paramref name="paramName"/>.
         /// </summary>
         /// <param name="paramName">
         /// The parameter name.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        /// <see langword="true"/> if the collection has a (non-null) value for the name.
         /// </returns>
         public bool Exists(string paramName)
         {

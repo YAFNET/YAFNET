@@ -27,7 +27,7 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The update user event.
+/// The data of a user changed: the cached moderators and the cached lazy data of the user are cleared.
 /// </summary>
 public class UpdateUserEvent : IAmEvent
 {
@@ -43,7 +43,7 @@ public class UpdateUserEvent : IAmEvent
     }
 
     /// <summary>
-    /// Gets or sets UserId.
+    /// Gets or sets the user id.
     /// </summary>
     public int UserId { get; set; }
 }

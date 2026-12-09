@@ -25,15 +25,17 @@
 namespace YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// Fires an event globally hookable.
+/// An event handler that passes the event on to the .NET event <see cref="HandleEvent"/>, so code can subscribe
+/// to a forum event without a handler class.
 /// </summary>
 /// <typeparam name="T">
+/// The type of the event.
 /// </typeparam>
 public interface IFireEvent<T> : IHandleEvent<T>
     where T : IAmEvent
 {
     /// <summary>
-    ///     The handle event.
+    ///     Occurs when the event is raised.
     /// </summary>
     event EventHandler<ConverterEventArgs<T>> HandleEvent;
 }

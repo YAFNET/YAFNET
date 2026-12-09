@@ -25,7 +25,7 @@
 namespace YAF.Types.Exceptions;
 
 /// <summary>
-/// The no valid guest user for board exception.
+/// The guest user of the board can't be found (e.g. the guest group or the guest user was deleted).
 /// </summary>
 public class NoValidGuestUserForBoardException : Exception
 {

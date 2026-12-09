@@ -27,12 +27,13 @@ using System.Threading.Tasks;
 namespace YAF.Types.Interfaces.Services;
 
 /// <summary>
-/// The Album interface.
+/// Changes and deletes the albums and album images of users.
 /// </summary>
 public interface IAlbum
 {
     /// <summary>
-    /// Deletes the specified album.
+    /// Deletes the album with its images (the files and the database rows); nothing happens when the album is not an
+    /// album of the user.
     /// </summary>
     /// <param name="uploadFolder">
     ///     The Upload folder.
@@ -46,7 +47,8 @@ public interface IAlbum
     Task AlbumDeleteAsync(string uploadFolder, int albumId, int userId);
 
     /// <summary>
-    /// Deletes the specified image.
+    /// Deletes the album image (the file and the database row); nothing happens when the image is not in an album of
+    /// the user.
     /// </summary>
     /// <param name="uploadFolder">
     ///     The Upload folder.
@@ -60,10 +62,10 @@ public interface IAlbum
     Task AlbumImageDeleteAsync(string uploadFolder, int imageId, int userId);
 
     /// <summary>
-    /// Changes the album title.
+    /// Changes the title of an album of the current user.
     /// </summary>
     /// <param name="imageId">
-    /// The Image id.
+    /// The album id (despite the name of the parameter).
     /// </param>
     /// <param name="newTitle">
     /// The New title.
@@ -71,7 +73,7 @@ public interface IAlbum
     void ChangeAlbumTitle(int imageId, string newTitle);
 
     /// <summary>
-    /// Changes the album image caption.
+    /// Changes the caption of an image in an album of the current user.
     /// </summary>
     /// <param name="imageId">
     /// The Image id.

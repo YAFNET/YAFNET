@@ -27,7 +27,7 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The import static data event.
+/// Raised for a board when the install or the upgrade imports the static data (BB code extensions, spam words ...).
 /// </summary>
 public class ImportStaticDataEvent : IAmEvent, IHaveBoardID
 {

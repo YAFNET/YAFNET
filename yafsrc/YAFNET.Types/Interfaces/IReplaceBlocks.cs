@@ -25,29 +25,30 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The i add replace block.
+/// Holds text blocks that are taken out of a text while the replace rules run (e.g. the content of a code block),
+/// a placeholder stands in the text until the blocks are put back.
 /// </summary>
 public interface IReplaceBlocks
 {
     /// <summary>
-    /// The add replacement.
+    /// Adds a text block.
     /// </summary>
     /// <param name="newItem">
-    /// The new item.
+    /// The text block.
     /// </param>
     /// <returns>
-    /// The <see cref="int"/>.
+    /// The index of the block.
     /// </returns>
     int Add(string newItem);
 
     /// <summary>
-    /// Gets the replacement value from the index.
+    /// Gets the placeholder of a block, it is put in the text instead of the block.
     /// </summary>
     /// <param name="index">
-    /// The index.
+    /// The index of the block.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The placeholder.
     /// </returns>
     string Get(int index);
 }

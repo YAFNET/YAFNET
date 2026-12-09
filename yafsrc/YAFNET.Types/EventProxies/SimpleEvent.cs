@@ -43,7 +43,7 @@ public class SimpleEvent : IAmEvent
     }
 
     /// <summary>
-    /// Gets or sets Message.
+    /// Gets or sets the message.
     /// </summary>
     public string Message { get; set; }
 }

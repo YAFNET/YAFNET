@@ -29,18 +29,18 @@ using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 /// <summary>
-/// Class BannedCountryModal.
+/// The dialog to add or edit a banned country (Admin > Banned Countries).
 /// </summary>
 public class BannedCountryModal
 {
     /// <summary>
-    /// Gets or sets the identifier.
+    /// Gets or sets the id of the edited ban (null for a new one).
     /// </summary>
     /// <value>The identifier.</value>
     public int? Id { get; set; }
 
     /// <summary>
-    /// Gets or sets the country.
+    /// Gets or sets the code of the banned country.
     /// </summary>
     /// <value>
     /// The country.
@@ -49,7 +49,7 @@ public class BannedCountryModal
     public string Country { get; set; }
 
     /// <summary>
-    /// Gets or sets the countries.
+    /// Gets or sets the countries the user can select.
     /// </summary>
     /// <value>
     /// The countries.

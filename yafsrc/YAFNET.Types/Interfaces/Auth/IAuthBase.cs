@@ -27,33 +27,33 @@ namespace YAF.Types.Interfaces.Auth;
 using Microsoft.AspNetCore.Http;
 
 /// <summary>
-/// Interface For oAUTH
+/// Defines the login with an external OAuth provider.
 /// </summary>
 public interface IAuthBase
 {
     /// <summary>
     /// Generates the login URL.
     /// </summary>
-    /// <param name="generatePopUpUrl">if set to <c>true</c> [generate pop up URL].</param>
-    /// <param name="connectCurrentUser">if set to <c>true</c> [connect current user].</param>
-    /// <returns>Returns the Login URL</returns>
+    /// <param name="generatePopUpUrl"><c>true</c> to generate the URL for a pop-up window.</param>
+    /// <param name="connectCurrentUser"><c>true</c> to connect the external account with the current user instead of logging in.</param>
+    /// <returns>The login URL of the provider.</returns>
     string GenerateLoginUrl(bool generatePopUpUrl, bool connectCurrentUser = false);
 
     /// <summary>
-    /// Logins the or create user.
+    /// Logs in the user of the external account, creates the user if it does not exist yet.
     /// </summary>
     /// <param name="request">The request.</param>
     /// <param name="parameters">The parameters.</param>
-    /// <param name="message">The message.</param>
-    /// <returns>Returns if Login was successful or not</returns>
+    /// <param name="message">Returns the message for the user (e.g. why the login failed).</param>
+    /// <returns><c>true</c> if the login was successful.</returns>
     bool LoginOrCreateUser(HttpRequest request, string parameters, out string message);
 
     /// <summary>
-    /// Connects the user.
+    /// Connects the external account with the current user.
     /// </summary>
     /// <param name="request">The request.</param>
     /// <param name="parameters">The parameters.</param>
-    /// <param name="message">The message.</param>
-    /// <returns>Returns if the connect was successful or not</returns>
+    /// <param name="message">Returns the message for the user (e.g. why the connect failed).</param>
+    /// <returns><c>true</c> if the connect was successful.</returns>
     bool ConnectUser(HttpRequest request, string parameters, out string message);
 }

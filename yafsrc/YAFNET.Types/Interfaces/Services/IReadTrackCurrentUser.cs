@@ -27,12 +27,13 @@ namespace YAF.Types.Interfaces.Services;
 using System.Threading.Tasks;
 
 /// <summary>
-/// Read Tracking Interface for the Current User
+/// The read tracking of the current user: when forums and topics were read (in the database when the board setting
+/// <c>UseReadTrackingByDatabase</c> is on and the user is no guest, otherwise in the session).
 /// </summary>
 public interface IReadTrackCurrentUser
 {
     /// <summary>
-    /// Gets the Global Last Read DateTime a user Reads a topic or marks a forum as read
+    /// Gets the last time the current user read a topic or marked a forum as read.
     /// </summary>
     /// <value>
     /// The last read.
@@ -40,27 +41,29 @@ public interface IReadTrackCurrentUser
     DateTime LastRead { get; }
 
     /// <summary>
-    /// Returns the last time that the forum was read or marked as Read.
+    /// Gets the last time that the forum was read or marked as read.
     /// </summary>
     /// <param name="forumId">The forum Id of the Forum</param>
-    /// <param name="readTimeOverride">The read time override.</param>
+    /// <param name="readTimeOverride">The read time already loaded from the database (e.g. with the forum list); used
+    /// instead of a database query when the read tracking is in the database.</param>
     /// <returns>
-    /// Returns the DateTime object from the Forum Id.
+    /// The read time, or the minimum SQL date when the forum was never read.
     /// </returns>
     DateTime GetForumRead(int forumId, DateTime? readTimeOverride);
 
     /// <summary>
-    /// Returns the last time that the Topic was read.
+    /// Gets the last time that the topic was read.
     /// </summary>
-    /// <param name="topicId">The topic Id you wish to find the DateTime object for.</param>
-    /// <param name="readTimeOverride">The read time override.</param>
+    /// <param name="topicId">The topic id.</param>
+    /// <param name="readTimeOverride">The read time already loaded from the database (e.g. with the topic list); used
+    /// instead of a database query when the read tracking is in the database.</param>
     /// <returns>
-    /// Returns the DateTime object from the topic Id.
+    /// The read time, or the minimum SQL date when the topic was never read.
     /// </returns>
     DateTime GetTopicRead(int topicId, DateTime? readTimeOverride);
 
     /// <summary>
-    /// Add Or Update The Forum Read DateTime
+    /// Marks the forum as read now.
     /// </summary>
     /// <param name="forumId">
     /// The forum Id of the Forum.
@@ -68,7 +71,7 @@ public interface IReadTrackCurrentUser
     void SetForumRead(int forumId);
 
     /// <summary>
-    /// Add Or Update The topic Read DateTime
+    /// Marks the topic as read now.
     /// </summary>
     /// <param name="topicId">
     /// The topic id to mark read.
@@ -103,7 +106,7 @@ public interface IReadTrackCurrentUser
     /// The first unread post, without it all posts are unread.
     /// </param>
     /// <returns>
-    /// False when the post is not a post of the topic (nothing is changed).
+    /// <c>false</c> when the post is not a post of the topic (nothing is changed).
     /// </returns>
     Task<bool> MarkTopicUnreadAsync(int forumId, int topicId, int? messageId);
 }

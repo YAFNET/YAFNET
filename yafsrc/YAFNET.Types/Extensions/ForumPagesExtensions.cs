@@ -27,7 +27,7 @@ namespace YAF.Types.Extensions;
 using YAF.Types.Constants;
 
 /// <summary>
-/// ForumPages Extensions
+/// Extension methods for <see cref="ForumPages"/>.
 /// </summary>
 public static class ForumPagesExtensions
 {
@@ -50,17 +50,17 @@ public static class ForumPagesExtensions
         /// <summary>
         /// Checks if only the host admin can use the page.
         /// </summary>
-        /// <returns>Returns if it is a host admin page.</returns>
+        /// <returns><see langword="true"/> if the page is one of the <see cref="HostAdminPages"/>.</returns>
         public bool IsHostAdminPage()
         {
             return Array.IndexOf(HostAdminPages, page.ToString()) >= 0;
         }
 
         /// <summary>
-        /// The get page name.
+        /// Gets the path of the page, the underscores of the enum name become slashes.
         /// </summary>
         /// <returns>
-        /// The <see cref="string"/>.
+        /// The page path, e.g. <c>/Admin/Users</c> for <see cref="ForumPages.Admin_Users"/>.
         /// </returns>
         public string GetPageName()
         {

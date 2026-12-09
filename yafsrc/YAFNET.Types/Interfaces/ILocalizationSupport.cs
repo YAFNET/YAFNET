@@ -25,37 +25,37 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The localization support interface
+/// A component that shows a localized text (page, tag and up to three format parameters).
 /// </summary>
 public interface ILocalizationSupport
 {
     /// <summary>
-    /// Gets or sets a value indicating whether EnableBBCode.
+    /// Gets or sets a value indicating whether BB code in the text is enabled.
     /// </summary>
     bool EnableBBCode { get; set; }
 
     /// <summary>
-    /// Gets or sets LocalizedPage.
+    /// Gets or sets the page of the text in the language file.
     /// </summary>
     string LocalizedPage { get; set; }
 
     /// <summary>
-    /// Gets or sets LocalizedTag.
+    /// Gets or sets the tag of the text in the language file.
     /// </summary>
     string LocalizedTag { get; set; }
 
     /// <summary>
-    /// Gets or sets Parameter 0.
+    /// Gets or sets the format parameter <c>{0}</c> of the text.
     /// </summary>
     string Param0 { get; set; }
 
     /// <summary>
-    /// Gets or sets Parameter 1.
+    /// Gets or sets the format parameter <c>{1}</c> of the text.
     /// </summary>
     string Param1 { get; set; }
 
     /// <summary>
-    /// Gets or sets Parameter 2.
+    /// Gets or sets the format parameter <c>{2}</c> of the text.
     /// </summary>
     string Param2 { get; set; }
 }

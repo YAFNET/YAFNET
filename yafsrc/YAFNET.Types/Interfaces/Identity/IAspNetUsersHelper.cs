@@ -37,59 +37,59 @@ using YAF.Types.Models.Identity;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The AspNetUsersHelper interface.
+/// Manages the ASP.NET Identity users and their forum users (find, create, approve, delete, sign in).
 /// </summary>
 public interface IAspNetUsersHelper
 {
     /// <summary>
-    /// Gets the users.
+    /// Gets the identity users as a query.
     /// </summary>
     IQueryable<AspNetUsers> Users { get; }
 
-    /// <summary>Gets the hash/verify passwords</summary>
+    /// <summary>Gets the password hasher that hashes and verifies the passwords.</summary>
     IPasswordHasher<AspNetUsers> PasswordHasher { get; }
 
     /// <summary>
-    /// Enable 2FA for the ASP net user
+    /// Enables the two-factor authentication of the user and saves the key; the other logins of the user end.
     /// </summary>
     /// <param name="aspNetUser">The ASP net user.</param>
     /// <param name="twoFactorKey">The two factor key.</param>
-    /// <returns>Task.</returns>
+    /// <returns>A task that completes when the user is saved.</returns>
     Task SetTwoFactorEnabledAsync(AspNetUsers aspNetUser, string twoFactorKey);
 
     /// <summary>
-    /// Disable 2FA for the ASP net user
+    /// Disables the two-factor authentication of the user and removes the key; the other logins of the user end.
     /// </summary>
     /// <param name="aspNetUser">The ASP net user.</param>
-    /// <param name="twoFactorKey">The two factor key.</param>
-    /// <returns>Task.</returns>
+    /// <param name="twoFactorKey">Not used.</param>
+    /// <returns>A task that completes when the user is saved.</returns>
     Task SetTwoFactorDisabledAsync(AspNetUsers aspNetUser, string twoFactorKey);
 
     /// <summary>
-    /// Gets the guest user for the current board.
+    /// Gets the guest user of the board (cached).
     /// </summary>
     /// <param name="boardId">
     ///     The board Id.
     /// </param>
     /// <exception cref="NoValidGuestUserForBoardException">
-    /// No Valid Guest User Exception
+    /// The board has no guest user.
     /// </exception>
     /// <returns>
-    /// The <see cref="User"/>.
+    /// The guest user.
     /// </returns>
     User GuestUser(int boardId);
 
     /// <summary>
-    /// Gets the guest user for the current board.
+    /// Gets the guest user of the board (cached).
     /// </summary>
     /// <param name="boardId">
     ///     The board Id.
     /// </param>
     /// <exception cref="NoValidGuestUserForBoardException">
-    /// No Valid Guest User Exception
+    /// The board has no guest user.
     /// </exception>
     /// <returns>
-    /// The <see cref="User"/>.
+    /// The guest user.
     /// </returns>
     Task<User> GuestUserAsync(int boardId);
 
@@ -101,28 +101,29 @@ public interface IAspNetUsersHelper
     Task ApproveAllAsync(int boardId);
 
     /// <summary>
-    /// Approves the user.
+    /// Approves the user (the identity user and the forum user) and deletes the pending email verification.
     /// </summary>
     /// <param name="userId">The user id.</param>
     /// <returns>
-    /// The approve user.
+    /// <c>true</c> if the user was approved, <c>false</c> if the user or the identity user does not exist.
     /// </returns>
     Task<bool> ApproveUserAsync(int userId);
 
     /// <summary>
-    /// Deletes all Unapproved Users of the board older then Cut Off DateTime
+    /// Deletes the unapproved users of the board that were created before the cutoff (not the guest and the host admins).
     /// </summary>
     /// <param name="boardId">The board.</param>
     /// <param name="createdCutoff">
-    ///     The created cutoff.
+    ///     The users created before this time are deleted.
     /// </param>
     Task DeleteAllUnapprovedAsync(int boardId, DateTime createdCutoff);
 
     /// <summary>
-    /// De-active all User accounts which are not active for x years
+    /// Locks the accounts of the approved users of the board who have not visited the forum since the cutoff: they are
+    /// unapproved and marked as deleted, their logins end. Admins and the current user are not locked.
     /// </summary>
     /// <param name="createdCutoff">
-    ///     The created cutoff.
+    ///     The users whose last visit is before this time are locked.
     /// </param>
     /// <returns>
     ///     The number of locked accounts.
@@ -130,150 +131,149 @@ public interface IAspNetUsersHelper
     Task<int> LockInactiveAccountsAsync(DateTime createdCutoff);
 
     /// <summary>
-    /// Deletes the user.
+    /// Deletes the user (the forum user, the identity user, the albums and the uploaded avatar).
     /// </summary>
     /// <param name="userId">The user id.</param>
-    /// <param name="isBotAutoDelete">if set to <c>true</c> [is bot automatic delete].</param>
+    /// <param name="isBotAutoDelete">If set to <c>true</c> the log entry says that the spam check deleted the user.</param>
     /// <returns>
-    /// Returns if Deleting was successfully
+    /// <c>true</c> if the user was deleted, <c>false</c> if the user does not exist.
     /// </returns>
     Task<bool> DeleteUserAsync(int userId, bool isBotAutoDelete = false);
 
     /// <summary>
-    /// Deletes and ban's the user.
+    /// Deletes the user with the albums and all messages, and bans the user (when the board setting
+    /// <c>BanBotIpOnDetection</c> is on); used for spam bots.
     /// </summary>
     /// <param name="user">The board user.</param>
-    /// <param name="aspNetUser">The MemberShip User.</param>
+    /// <param name="aspNetUser">The identity user.</param>
     /// <param name="userIpAddress">The user's IP address.</param>
     /// <returns>
-    /// Returns if Deleting was successfully
+    /// <c>true</c> if the user was deleted, <c>false</c> for the guest user or a missing user.
     /// </returns>
     Task<bool> DeleteAndBanUserAsync(User user, AspNetUsers aspNetUser, string userIpAddress);
 
     /// <summary>
-    /// The find users by email.
+    /// Finds the identity users with the email address.
     /// </summary>
     /// <param name="email">
     /// The email.
     /// </param>
     /// <returns>
-    /// Returns the Collection of founded Users
+    /// The users found.
     /// </returns>
     IQueryable<AspNetUsers> FindUsersByEmail(string email);
 
     /// <summary>
-    /// The find users by name.
+    /// Finds the identity users with the user name.
     /// </summary>
     /// <param name="username">
     /// The username.
     /// </param>
     /// <returns>
-    /// Returns the Collection of founded Users
+    /// The users found.
     /// </returns>
     IQueryable<AspNetUsers> FindUsersByName(string username);
 
     /// <summary>
-    /// Gets all users.
+    /// Gets all identity users.
     /// </summary>
     /// <returns>
-    /// The get all users.
+    /// The users as a query.
     /// </returns>
     IQueryable<AspNetUsers> GetAllUsers();
 
     /// <summary>
-    /// get the membership user from the userID
+    /// Gets the identity user of the forum user.
     /// </summary>
     /// <param name="userId">
-    ///     The user identifier.
+    ///     The forum user id.
     /// </param>
     /// <returns>
-    /// The get membership user by id.
+    /// The identity user, or <c>null</c> when the forum user has none.
     /// </returns>
     Task<AspNetUsers> GetMembershipUserByIdAsync(int userId);
 
     /// <summary>
-    /// Method returns MembershipUser
+    /// Gets the identity user of the current request.
     /// </summary>
     /// <returns>
-    /// Returns MembershipUser
+    /// The signed in user, or <c>null</c> when the request is not authenticated.
     /// </returns>
     AspNetUsers GetUser();
 
     /// <summary>
-    /// Method returns MembershipUser
+    /// Gets the identity user of the current request.
     /// </summary>
     /// <returns>
-    /// Returns MembershipUser
+    /// The signed in user, or <c>null</c> when the request is not authenticated.
     /// </returns>
     Task<AspNetUsers> GetUserAsync();
 
     /// <summary>
-    /// Method returns MembershipUser
+    /// Gets the identity user with the id.
     /// </summary>
-    /// <param name="providerKey">The provider key.</param>
+    /// <param name="providerKey">The id of the identity user (the <c>ProviderUserKey</c> of the forum user).</param>
     /// <returns>
-    /// Returns MembershipUser
+    /// The user, or <c>null</c> when not found.
     /// </returns>
     Task<AspNetUsers> GetUserAsync(object providerKey);
 
     /// <summary>
-    /// Method returns MembershipUser
+    /// Gets the identity user with the user name.
     /// </summary>
     /// <param name="username">The username.</param>
     /// <returns>
-    /// Returns MembershipUser
+    /// The user, or <c>null</c> when not found.
     /// </returns>
     Task<AspNetUsers> GetUserByNameAsync(string username);
 
     /// <summary>
-    /// Method returns MembershipUser
+    /// Gets the identity user with the email address.
     /// </summary>
     /// <param name="email">
     ///     The email.
     /// </param>
     /// <returns>
-    /// The <see cref="AspNetUsers"/>.
+    /// The user, or <c>null</c> when not found.
     /// </returns>
     Task<AspNetUsers> GetUserByEmailAsync(string email);
 
     /// <summary>
-    /// Get the UserID from the ProviderUserKey
+    /// Gets the forum user of the identity user.
     /// </summary>
-    /// <param name="providerUserKey">The provider user key.</param>
+    /// <param name="providerUserKey">The provider user key (the id of the identity user).</param>
     /// <param name="currentBoard">
     ///     Get user from Current board, or all boards
     /// </param>
     /// <returns>
-    /// The get user id from provider user key.
+    /// The forum user, or <c>null</c> when not found.
     /// </returns>
     Task<User> GetUserFromProviderUserKeyAsync(string providerUserKey, bool currentBoard = true);
 
     /// <summary>
-    /// Helper function that gets user data from the DB (or cache)
+    /// Gets the provider user key (the id of the identity user) of the forum user.
     /// </summary>
     /// <param name="userId">
     /// The user Id.
     /// </param>
     /// <returns>
-    /// The get user row for id.
+    /// The provider user key.
     /// </returns>
     string GetUserProviderKeyFromUserId(int userId);
 
     /// <summary>
-    /// Simply tells you if the user ID passed is the Guest user
-    /// for the current board
+    /// Checks if the user id is the id of the guest user of the current board.
     /// </summary>
     /// <param name="userId">
     /// ID of user to lookup
     /// </param>
     /// <returns>
-    /// true if the user id is a guest user
+    /// <c>true</c> if the user id is the guest user.
     /// </returns>
     bool IsGuestUser(int userId);
 
     /// <summary>
-    /// Helper function to update a user's email address.
-    /// Syncs with both the YAF DB and Membership Provider.
+    /// Changes the email address of the user, in the identity user and in the forum user.
     /// </summary>
     /// <param name="user">
     ///     The user.
@@ -282,64 +282,64 @@ public interface IAspNetUsersHelper
     ///     The new email.
     /// </param>
     /// <returns>
-    /// The update email.
+    /// Always <c>true</c>.
     /// </returns>
     Task<bool> UpdateEmailAsync(AspNetUsers user, string newEmail);
 
     /// <summary>
-    /// Checks Membership Provider to see if a user
-    /// with the username and email passed exists.
+    /// Checks if an identity user with the user name exists, or (when <paramref name="userName"/> is <c>null</c>)
+    /// with the email address.
     /// </summary>
     /// <param name="userName">Name of the user.</param>
     /// <param name="email">The email.</param>
     /// <returns>
-    /// true if they exist
+    /// <c>true</c> if the user exists.
     /// </returns>
     bool UserExists(string userName, string email);
 
     /// <summary>
-    /// The sign out.
+    /// Signs the current user out.
     /// </summary>
     Task SignOutAsync();
 
     /// <summary>
-    /// The sign in.
+    /// Signs the user in, resets the failed logins and the lockout of the user.
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <param name="isPersistent">
-    ///     The is persistent.
+    ///     If set to <c>true</c> the login cookie is kept for a month.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The redirect to the forum start page.
     /// </returns>
     Task<IActionResult> SignInAsync(AspNetUsers user, bool isPersistent = true);
 
     /// <summary>
-    /// The sign in external.
+    /// Signs the user in after a login with an external provider, resets the failed logins and the lockout of the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The redirect to the forum start page, or to the login page when there is no external login info.
     /// </returns>
     Task<IActionResult> SignInExternalAsync(AspNetUsers user);
 
     /// <summary>
-    /// Returns the roles for the user
+    /// Gets the roles of the user.
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <returns>
-    /// Returns the roles for the user
+    /// The role names.
     /// </returns>
     Task<IList<string>> GetUserRolesAsync(AspNetUsers user);
 
     /// <summary>
-    /// Returns true if the user is in the specified role
+    /// Checks if the user is in the role.
     /// </summary>
     /// <param name="user">
     ///     The user.
@@ -348,12 +348,12 @@ public interface IAspNetUsersHelper
     ///     The role.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if the user is in the role.
     /// </returns>
     Task<bool> IsUserInRoleAsync(AspNetUsers user, string role);
 
     /// <summary>
-    /// Add a user to a role
+    /// Adds the user to the role.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -364,7 +364,7 @@ public interface IAspNetUsersHelper
     void AddToRole(AspNetUsers user, string roleName);
 
     /// <summary>
-    /// The remove from role.
+    /// Removes the user from the role.
     /// </summary>
     /// <param name="user">
     ///     The user.
@@ -373,12 +373,12 @@ public interface IAspNetUsersHelper
     ///     The role.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     Task<IdentityResult> RemoveUserFromRoleAsync(AspNetUsers user, string role);
 
     /// <summary>
-    /// Create a user with the given password
+    /// Creates the identity user with the password.
     /// </summary>
     /// <param name="user">
     ///     The user.
@@ -387,23 +387,23 @@ public interface IAspNetUsersHelper
     ///     The password.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     Task<IdentityResult> CreateUserAsync(AspNetUsers user, string password);
 
     /// <summary>
-    /// Update a user
+    /// Saves the identity user.
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     Task<IdentityResult> UpdateUserAsync(AspNetUsers user);
 
     /// <summary>
-    /// Confirm the user's email with confirmation token
+    /// Confirms the email of the user with the confirmation token.
     /// </summary>
     /// <param name="user">
     ///     The user.
@@ -412,23 +412,23 @@ public interface IAspNetUsersHelper
     ///     The token.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     Task<IdentityResult> ConfirmUserEmailAsync(AspNetUsers user, string token);
 
     /// <summary>
-    /// Generate a password reset token for the user using the UserTokenProvider
+    /// Generates a password reset token for the user.
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The token.
     /// </returns>
     Task<string> GeneratePasswordResetTokenAsync(AspNetUsers user);
 
     /// <summary>
-    /// Reset a user's password using a reset password token
+    /// Resets the password of the user with a password reset token.
     /// </summary>
     /// <param name="user">
     ///     The user.
@@ -440,23 +440,23 @@ public interface IAspNetUsersHelper
     ///     The new Password.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     Task<IdentityResult> ResetPasswordAsync(AspNetUsers user, string token, string newPassword);
 
     /// <summary>
-    /// Get the email confirmation token for the user
+    /// Generates an email confirmation token for the user.
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The token.
     /// </returns>
     Task<string> GenerateEmailConfirmationResetTokenAsync(AspNetUsers user);
 
     /// <summary>
-    /// Change a user password
+    /// Changes the password of the user.
     /// </summary>
     /// <param name="user">
     ///     The user.
@@ -468,34 +468,36 @@ public interface IAspNetUsersHelper
     ///     The new Password.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     Task<IdentityResult> ChangePasswordAsync(AspNetUsers user, string currentPassword, string newPassword);
 
     /// <summary>
-    /// Finds the user.
+    /// Finds the identity user of a login name: the email address, the user name or (when the board setting
+    /// <c>EnableDisplayName</c> is on) the display name.
     /// </summary>
     /// <param name="userName">
     ///     The user Name.
     /// </param>
     /// <returns>
-    /// The <see cref="AspNetUsers"/>.
+    /// The user, or <c>null</c> when not found.
     /// </returns>
     Task<AspNetUsers> ValidateUserAsync(string userName);
 
     /// <summary>
-    /// Gets the board user.
+    /// Gets the forum user with the identity user, the rank and the access.
     /// </summary>
     /// <param name="userId">The user identifier.</param>
-    /// <param name="boardId">The board identifier.</param>
-    /// <param name="includeNonApproved">if set to <c>true</c> [include non approved].</param>
-    /// <returns>Tuple&lt;User, AspNetUsers, Rank, VAccess&gt;.</returns>
+    /// <param name="boardId">The board identifier, or <c>null</c> for the current board.</param>
+    /// <param name="includeNonApproved">If set to <c>true</c> an unapproved user is found too.</param>
+    /// <returns>The user, the identity user (an empty one when the user has none), the rank and the access, or
+    /// <c>null</c> when not found.</returns>
     public Task<Tuple<User, AspNetUsers, Rank, VAccess>> GetBoardUserAsync(int userId,
         int? boardId = null,
         bool includeNonApproved = false);
 
     /// <summary>
-    /// Gets the users paged.
+    /// Gets one page of the users of the board (Admin &gt; Users), filtered.
     /// </summary>
     /// <param name="boardId">The board identifier.</param>
     /// <param name="pageIndex">Index of the page.</param>
@@ -503,13 +505,13 @@ public interface IAspNetUsersHelper
     /// <param name="name">The name.</param>
     /// <param name="email">The email.</param>
     /// <param name="joinedDate">The joined date.</param>
-    /// <param name="onlySuspended">if set to <c>true</c> [only suspended].</param>
+    /// <param name="onlySuspended">If set to <c>true</c> only the suspended users are returned.</param>
     /// <param name="groupId">The group identifier.</param>
     /// <param name="rankId">The rank identifier.</param>
-    /// <param name="includeGuests">Include Guests ?!</param>
+    /// <param name="includeGuests">Include the guest users.</param>
     /// <param name="includeNonApproved">Include the users that are not approved (Admin > Users).</param>
     /// <returns>
-    /// Returns the board users.
+    /// The users of the page.
     /// </returns>
     public List<PagedUser> GetUsersPaged(
         int? boardId,
@@ -525,7 +527,7 @@ public interface IAspNetUsersHelper
         bool includeNonApproved = false);
 
     /// <summary>
-    /// List Members Paged
+    /// Gets one page of the members list (approved users, without guests and deleted users), filtered and sorted.
     /// </summary>
     /// <param name="boardId">
     /// The board id.
@@ -537,10 +539,10 @@ public interface IAspNetUsersHelper
     /// The rank id.
     /// </param>
     /// <param name="startLetter">
-    /// The start letter.
+    /// The first letter of the name, or <see cref="char.MinValue"/> for no letter filter.
     /// </param>
     /// <param name="name">
-    /// The name.
+    /// The text the user name or display name contains (only used without <paramref name="startLetter"/>).
     /// </param>
     /// <param name="pageIndex">
     /// The page index.
@@ -549,26 +551,29 @@ public interface IAspNetUsersHelper
     /// The page size.
     /// </param>
     /// <param name="sortName">
-    /// The sort Name.
+    /// Sort by name: <c>1</c> ascending, <c>2</c> descending, <c>null</c> or <c>0</c> not.
     /// </param>
     /// <param name="sortRank">
-    /// The sort Rank.
+    /// Sort by rank: <c>1</c> ascending, <c>2</c> descending, <c>null</c> or <c>0</c> not.
     /// </param>
     /// <param name="sortJoined">
-    /// The sort Joined.
+    /// Sort by the join date: <c>1</c> ascending, <c>2</c> descending, <c>null</c> or <c>0</c> not.
     /// </param>
     /// <param name="sortPosts">
-    /// The sort Posts.
+    /// Sort by the number of posts: <c>1</c> ascending, <c>2</c> descending, <c>null</c> or <c>0</c> not.
     /// </param>
     /// <param name="sortLastVisit">
-    /// The sort Last Visit.
+    /// Sort by the last visit: <c>1</c> ascending, <c>2</c> descending, <c>null</c> or <c>0</c> not.
     /// </param>
     /// <param name="numPosts">
-    /// The number of Posts.
+    /// The number of posts to filter by, or <c>null</c> for no filter.
     /// </param>
     /// <param name="numPostCompare">
-    /// The number of Post Compare.
+    /// How the number of posts is compared: <c>1</c> equal, <c>2</c> less or equal, <c>3</c> greater or equal.
     /// </param>
+    /// <returns>
+    /// The users of the page.
+    /// </returns>
     public List<PagedUser> ListMembersPaged(
         int? boardId,
         int? groupId,
@@ -586,7 +591,7 @@ public interface IAspNetUsersHelper
         int numPostCompare);
 
     /// <summary>
-    /// Imports all AspNetUsers users in to the YAF DB, if they do not already exist.
+    /// Creates the missing forum users of all identity users (with an email address).
     /// </summary>
     Task ImportAllMembershipUsersAsync();
 }

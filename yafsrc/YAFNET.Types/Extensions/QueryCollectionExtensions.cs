@@ -29,24 +29,24 @@ using System.Linq;
 using Microsoft.AspNetCore.Http;
 
 /// <summary>
-/// The query collection extensions.
+/// Extension methods to read values of the query string.
 /// </summary>
 public static class QueryCollectionExtensions
 {
     /// <summary>
-    /// Gets the first value of <paramref name="paramName"/> in the collection as T or default (Null).
+    /// Gets the first value of <paramref name="paramName"/> in the query string, converted to <typeparamref name="T"/>.
     /// </summary>
     /// <typeparam name="T">
-    /// The typed parameter.
+    /// The type to convert the value to.
     /// </typeparam>
     /// <param name="collection">
-    /// The collection.
+    /// The query string collection.
     /// </param>
     /// <param name="paramName">
     /// The parameter Name.
     /// </param>
     /// <returns>
-    /// The <typeparamref name="T"/>.
+    /// The converted value, or the default of <typeparamref name="T"/> if the parameter is missing.
     /// </returns>
     public static T GetFirstOrDefaultAs<T>(
         this IQueryCollection collection, string paramName)

@@ -25,28 +25,32 @@
 namespace YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The event raiser interface
+/// Raises events: calls all <see cref="IHandleEvent{TEvent}"/> and <see cref="IFireEvent{T}"/> of the event in their order.
 /// </summary>
 public interface IRaiseEvent
 {
     /// <summary>
-    /// The raise event.
+    /// Raises the event. An exception of a handler stops the other handlers and is thrown.
     /// </summary>
     /// <param name="eventObject">
     ///     The event object.
     /// </param>
     /// <typeparam name="T">
+    /// The type of the event.
     /// </typeparam>
     void Raise<T>(T eventObject) where T : IAmEvent;
 
     /// <summary>
-    /// Raise all events using try/catch block.
+    /// Raises the event, an exception of a handler is caught and logged, the other handlers are still called.
     /// </summary>
     /// <typeparam name="T">
+    /// The type of the event.
     /// </typeparam>
     /// <param name="eventObject">
+    /// The event object.
     /// </param>
     /// <param name="logExceptionAction">
+    /// Called with the name of the handler class and the exception, or <c>null</c> to log the exception with the logger.
     /// </param>
     void RaiseIsolated<T>(T eventObject, Action<string, Exception> logExceptionAction) where T : IAmEvent;
 }

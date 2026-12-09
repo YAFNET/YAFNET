@@ -25,13 +25,13 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// Interface for starting tasks
+/// Starts background tasks when the application starts. The classes are registered in the dependency injection container.
 /// </summary>
 public interface IStartTasks
 {
     /// <summary>
-    /// Start various tasks
+    /// Starts the tasks.
     /// </summary>
-    /// <param name="manager"></param>
+    /// <param name="manager">The task manager that starts the tasks.</param>
     void Start(ITaskModuleManager manager);
 }

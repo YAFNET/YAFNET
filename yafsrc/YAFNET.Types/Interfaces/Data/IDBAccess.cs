@@ -30,7 +30,7 @@ using System.Data.Common;
 using System.Threading.Tasks;
 
 /// <summary>
-///     DBAccess Interface
+///     Gives access to the database of a data provider (connections and commands).
 /// </summary>
 public interface IDbAccess
 {
@@ -40,45 +40,47 @@ public interface IDbAccess
     IDbInformation Information { get; }
 
     /// <summary>
-    ///     Gets the current Database provider factory
+    ///     Gets the ADO.NET provider factory of the database.
     /// </summary>
-    /// <returns> </returns>
     DbProviderFactory DbProviderFactory { get; }
 
     /// <summary>
-    /// The execute.
+    /// Runs a function with a command. Without a transaction and an open connection of the command, an
+    /// open connection is created for the call and closed after it.
     /// </summary>
     /// <param name="execFunc">
-    /// The exec func.
+    /// The function that is run with the command.
     /// </param>
     /// <param name="cmd">
-    /// The cmd.
+    /// The command, or <c>null</c> to use a new empty text command.
     /// </param>
     /// <param name="dbTransaction">
-    /// The db transaction.
+    /// The transaction (its connection is used), or <c>null</c>.
     /// </param>
     /// <typeparam name="T">
+    /// The type of the result.
     /// </typeparam>
     /// <returns>
-    /// The <typeparamref name="T"/>.
+    /// The result of <paramref name="execFunc"/>.
     /// </returns>
     T Execute<T>(Func<IDbCommand, T> execFunc, IDbCommand cmd = null, IDbTransaction dbTransaction = null);
 
     /// <summary>
-    /// The execute.
+    /// Runs an async function with a new open connection, the connection is closed after it.
     /// </summary>
     /// <param name="execFunc">
-    /// The exec func.
+    /// The function that is run with the connection.
     /// </param>
     /// <typeparam name="T">
+    /// The type of the result.
     /// </typeparam>
     /// <returns>
-    /// The <typeparamref name="T"/>.
+    /// The result of <paramref name="execFunc"/>.
     /// </returns>
     Task<T> ExecuteAsync<T>(Func<IDbConnection, Task<T>> execFunc);
 
     /// <summary>
-    /// The get command.
+    /// Creates a command (without connection) with the command timeout of the configuration and the parameters.
     /// </summary>
     /// <param name="sql">
     /// The SQL Command.
@@ -87,10 +89,10 @@ public interface IDbAccess
     /// The command type.
     /// </param>
     /// <param name="parameters">
-    /// The parameters.
+    /// The parameters (name and value), or <c>null</c>.
     /// </param>
     /// <returns>
-    /// The <see cref="IDbCommand"/>.
+    /// The new command.
     /// </returns>
     IDbCommand GetCommand(
         string sql,

@@ -29,7 +29,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Http;
 
 /// <summary>
-/// The session extensions.
+/// Extension methods to store objects as JSON in the session.
 /// </summary>
 public static class SessionExtensions
 {
@@ -44,15 +44,16 @@ public static class SessionExtensions
     extension(ISession session)
     {
         /// <summary>
-        /// The get data.
+        /// Gets a value that was stored as JSON with <c>SetData</c>.
         /// </summary>
         /// <param name="key">
         /// The key.
         /// </param>
         /// <typeparam name="T">
+        /// The type of the value.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="T"/>.
+        /// The value, or the default of <typeparamref name="T"/> if the session has no value for the key.
         /// </returns>
         public T GetData<T>(string key)
         {
@@ -62,7 +63,7 @@ public static class SessionExtensions
         }
 
         /// <summary>
-        /// The set data.
+        /// Stores the value as JSON in the session (public fields included).
         /// </summary>
         /// <param name="key">
         /// The key.
@@ -71,6 +72,7 @@ public static class SessionExtensions
         /// The value.
         /// </param>
         /// <typeparam name="T">
+        /// The type of the value.
         /// </typeparam>
         public void SetData<T>(string key, T value)
         {

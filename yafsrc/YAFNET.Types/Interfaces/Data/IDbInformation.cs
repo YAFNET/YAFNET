@@ -27,7 +27,7 @@ namespace YAF.Types.Interfaces.Data;
 using System.Data;
 
 /// <summary>
-/// The Database Information Interface
+/// Describes a database type of a data provider: connection string, provider name and the views it needs.
 /// </summary>
 public interface IDbInformation
 {
@@ -38,40 +38,40 @@ public interface IDbInformation
     public IServiceLocator ServiceLocator { get; }
 
     /// <summary>
-    /// Gets or sets the DB Connection String
+    /// Gets or sets the function that returns the connection string of the database.
     /// </summary>
     Func<string> ConnectionString { get; set; }
 
     /// <summary>
-    /// Gets the DB Provider Name
+    /// Gets the ADO.NET provider name of the database (the name the data provider is registered with).
     /// </summary>
     string ProviderName { get; }
 
     /// <summary>
-    /// Create Table Views
+    /// Creates the access views of the database (e.g. <c>vaccess_group</c>, <c>vaccess_user</c>).
     /// </summary>
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
     /// <param name="dbCommand">
-    /// The database command.
+    /// The database command (its connection is used).
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if the views were created.
     /// </returns>
     bool CreateViews(IDbAccess dbAccess, IDbCommand dbCommand);
 
     /// <summary>
-    /// Create Indexes on Table Views
+    /// Creates the indexes of the access views, if the database supports indexed views.
     /// </summary>
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
     /// <param name="dbCommand">
-    /// The database command.
+    /// The database command (its connection is used).
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if the indexes were created or are not needed.
     /// </returns>
     bool CreateIndexViews(IDbAccess dbAccess, IDbCommand dbCommand);
 }

@@ -28,12 +28,12 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 /// <summary>
-/// The i object store.
+/// A key/value store (e.g. the cache).
 /// </summary>
 public interface IObjectStore : IReadValue<object>, IWriteValue<object>, IRemoveValue
 {
     /// <summary>
-    ///   The this.
+    ///   Gets or sets the value of a key.
     /// </summary>
     /// <param name = "key">
     ///   The key.
@@ -44,8 +44,10 @@ public interface IObjectStore : IReadValue<object>, IWriteValue<object>, IRemove
     /// Gets all the cache elements of type T as a KeyValuePair Enumerable. If T is object, all object types should be returned.
     /// </summary>
     /// <typeparam name="T">
+    /// The type of the values.
     /// </typeparam>
     /// <returns>
+    /// The keys and values.
     /// </returns>
     IEnumerable<KeyValuePair<string, T>> GetAll<T>();
 
@@ -53,14 +55,16 @@ public interface IObjectStore : IReadValue<object>, IWriteValue<object>, IRemove
     /// Gets the cache value if it's in the cache or sets it if it doesn't exist or is expired.
     /// </summary>
     /// <typeparam name="T">
+    /// The type of the value.
     /// </typeparam>
     /// <param name="key">
     /// The key.
     /// </param>
     /// <param name="getValue">
-    /// The get value.
+    /// The function that returns the value when it is not in the cache.
     /// </param>
     /// <returns>
+    /// The cached or the new value.
     /// </returns>
     T GetOrSet<T>(string key, Func<T> getValue);
 
@@ -68,14 +72,16 @@ public interface IObjectStore : IReadValue<object>, IWriteValue<object>, IRemove
     /// Gets the cache value if it's in the cache or sets it if it doesn't exist or is expired.
     /// </summary>
     /// <typeparam name="T">
+    /// The type of the value.
     /// </typeparam>
     /// <param name="key">
     /// The key.
     /// </param>
     /// <param name="getValue">
-    /// The get value.
+    /// The async function that returns the value when it is not in the cache.
     /// </param>
     /// <returns>
+    /// The cached or the new value.
     /// </returns>
     public Task<T> GetOrSetAsync<T>(string key, Func<Task<T>> getValue);
 }

@@ -25,7 +25,7 @@
 namespace YAF.Types.Exceptions;
 
 /// <summary>
-/// No Posts Found For Topic Exception
+/// No posts were found for a topic page; the message contains the query parameters so they can be logged.
 /// </summary>
 public class NoPostsFoundForTopicException : Exception
 {
@@ -39,25 +39,25 @@ public class NoPostsFoundForTopicException : Exception
     /// The current user identifier.
     /// </param>
     /// <param name="updateViewCount">
-    /// The update view count.
+    /// Whether the view count of the topic was to be updated.
     /// </param>
     /// <param name="showDeleted">
-    /// if set to <c>true</c> [show deleted].
+    /// Whether deleted posts were included.
     /// </param>
     /// <param name="sincePostedDate">
-    /// The since posted date.
+    /// The start of the date range of the posts.
     /// </param>
     /// <param name="toPostedDate">
-    /// To posted date.
+    /// The end of the date range of the posts.
     /// </param>
     /// <param name="pageIndex">
-    /// Index of the page.
+    /// The index of the page.
     /// </param>
     /// <param name="pageSize">
-    /// Size of the page.
+    /// The number of posts per page.
     /// </param>
     /// <param name="messagePosition">
-    /// The message position.
+    /// The position of the requested message in the topic.
     /// </param>
     public NoPostsFoundForTopicException(
         int topicId,

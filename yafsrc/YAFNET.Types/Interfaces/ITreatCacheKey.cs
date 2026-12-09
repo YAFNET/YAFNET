@@ -25,17 +25,18 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The i treat cache key.
+/// Changes the cache keys before they are used (e.g. adds the board id, so the boards have their own cache entries).
 /// </summary>
 public interface ITreatCacheKey
 {
     /// <summary>
-    /// The treat.
+    /// Changes the cache key.
     /// </summary>
     /// <param name="key">
     /// The key.
     /// </param>
     /// <returns>
+    /// The key that is used in the cache.
     /// </returns>
     string Treat(string key);
 }

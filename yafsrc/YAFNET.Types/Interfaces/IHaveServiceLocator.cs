@@ -25,12 +25,12 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The i have service locator -- objects that have a reference to the service locator.
+/// An object that has a reference to the service locator.
 /// </summary>
 public interface IHaveServiceLocator
 {
     /// <summary>
-    /// Gets ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     IServiceLocator ServiceLocator { get; }
 }

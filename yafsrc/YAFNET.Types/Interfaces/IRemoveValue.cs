@@ -25,7 +25,7 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// Generic I Remove Value interface.
+/// Removes a value by key.
 /// </summary>
 public interface IRemoveValue
 {

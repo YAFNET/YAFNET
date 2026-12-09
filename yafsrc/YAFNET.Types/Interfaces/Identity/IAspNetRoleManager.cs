@@ -33,61 +33,61 @@ using Microsoft.AspNetCore.Identity;
 using YAF.Types.Models.Identity;
 
 /// <summary>
-/// The AspNetRoleManager interface.
+/// The role manager of ASP.NET Identity (the roles of the forum).
 /// </summary>
 public interface IAspNetRoleManager
 {
     /// <summary>
-    /// Gets the roles.
+    /// Gets the roles as a query.
     /// </summary>
     IQueryable<AspNetRoles> AspNetRoles { get; }
 
     /// <summary>
-    /// The get roles.
+    /// Gets the roles of the user.
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <returns>
-    /// Returns List of Role names
+    /// The role names.
     /// </returns>
     Task<IList<string>> GetRolesAsync(AspNetUsers user);
 
     /// <summary>
-    /// The find by name.
+    /// Finds the role with the name.
     /// </summary>
     /// <param name="roleName">
     ///     The role name.
     /// </param>
     /// <returns>
-    /// The <see cref="AspNetRoles"/>.
+    /// The role, or <c>null</c> when there is no role with this name.
     /// </returns>
     Task<AspNetRoles> FindByRoleNameAsync(string roleName);
 
     /// <summary>
-    /// Create a role
+    /// Creates a role.
     /// </summary>
     /// <param name="role">
     ///     The role.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     Task<IdentityResult> CreateRoleAsync(AspNetRoles role);
 
     /// <summary>
-    /// Delete a role
+    /// Deletes a role.
     /// </summary>
     /// <param name="role">
     ///     The role.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     Task<IdentityResult> DeleteRoleAsync(AspNetRoles role);
 
     /// <summary>
-    /// Rename a role
+    /// Renames a role.
     /// </summary>
     /// <param name="role">
     ///     The role.
@@ -96,18 +96,18 @@ public interface IAspNetRoleManager
     ///     The new role name.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     Task<IdentityResult> RenameRoleAsync(AspNetRoles role, string roleName);
 
     /// <summary>
-    /// Returns true if the role exists
+    /// Checks if the role exists.
     /// </summary>
     /// <param name="roleName">
     ///     The role Name.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if the role exists.
     /// </returns>
     Task<bool> RoleNameExistsAsync(string roleName);
 }

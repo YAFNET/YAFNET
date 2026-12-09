@@ -25,43 +25,44 @@
 namespace YAF.Types.Attributes;
 
 /// <summary>
-/// The service lifetime scope.
+/// The lifetime of a service that is registered with the <see cref="ExportServiceAttribute"/>.
 /// </summary>
 public enum ServiceLifetimeScope
 {
     /// <summary>
-    ///   The singleton.
+    ///   One instance for the whole application.
     /// </summary>
     Singleton,
 
     /// <summary>
-    ///   Externally owned scope -- regular garbage collection
+    ///   Externally owned: the container doesn't dispose the instances, they are left to the garbage collection.
     /// </summary>
     Transient,
 
     /// <summary>
-    ///   The owned by the container lifetime.
+    ///   The instances are owned and disposed by the lifetime scope that created them.
     /// </summary>
     OwnedByContainer,
 
     /// <summary>
-    ///   One instance per container scope
+    ///   One instance per lifetime scope.
     /// </summary>
     InstancePerScope,
 
     /// <summary>
-    ///   One instance per dependency.
+    ///   A new instance for every dependency.
     /// </summary>
     InstancePerDependency,
 
     /// <summary>
-    ///   One instance per context.
+    ///   One instance per request.
     /// </summary>
     InstancePerContext
 }
 
 /// <summary>
-/// The export service attribute.
+/// Registers the class in the service container when the forum starts: as the interfaces it implements
+/// (or only the <see cref="RegisterSpecifiedTypes"/>) with the given lifetime.
 /// </summary>
 [AttributeUsage(AttributeTargets.Class)]
 public class ExportServiceAttribute : Attribute
@@ -73,10 +74,10 @@ public class ExportServiceAttribute : Attribute
     /// The service lifetime scope.
     /// </param>
     /// <param name="named">
-    /// The named.
+    /// The name the service is registered with, or <c>null</c> to register it without a name.
     /// </param>
     /// <param name="registerSpecifiedTypes">
-    /// The register Specified Types.
+    /// The types the class is registered as; none to register it as all interfaces it implements.
     /// </param>
     public ExportServiceAttribute(
         ServiceLifetimeScope serviceLifetimeScope, string named, params Type[] registerSpecifiedTypes)
@@ -93,10 +94,10 @@ public class ExportServiceAttribute : Attribute
     /// The service Lifetime Scope.
     /// </param>
     /// <param name="keyed">
-    /// The keyed.
+    /// The key of the service (stored in <see cref="Keyed"/>, the registration doesn't use it).
     /// </param>
     /// <param name="registerSpecifiedTypes">
-    /// The register Specified Types.
+    /// The types the class is registered as; none to register it as all interfaces it implements.
     /// </param>
     public ExportServiceAttribute(
         ServiceLifetimeScope serviceLifetimeScope, object keyed, params Type[] registerSpecifiedTypes)
@@ -118,22 +119,22 @@ public class ExportServiceAttribute : Attribute
     }
 
     /// <summary>
-    ///   Gets or sets Named.
+    ///   Gets or sets the name the service is registered with (not set: registered without a name).
     /// </summary>
     public string Named { get; set; }
 
     /// <summary>
-    ///   Gets or sets RegisterSpecifiedTypes.
+    ///   Gets or sets the types the class is registered as (empty: all interfaces it implements).
     /// </summary>
     public Type[] RegisterSpecifiedTypes { get; set; }
 
     /// <summary>
-    ///   Gets or sets ServiceLifetimeScope.
+    ///   Gets or sets the lifetime of the service.
     /// </summary>
     public ServiceLifetimeScope ServiceLifetimeScope { get; protected set; }
 
     /// <summary>
-    /// Gets or sets Keyed
+    /// Gets or sets the key of the service. The registration doesn't use it.
     /// </summary>
     public object Keyed { get; set; }
 }

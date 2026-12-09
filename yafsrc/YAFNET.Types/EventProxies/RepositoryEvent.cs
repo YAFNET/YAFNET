@@ -27,31 +27,32 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-///     The repository event type.
+///     The kind of change of a <see cref="RepositoryEvent{T}"/>.
 /// </summary>
 public enum RepositoryEventType
 {
     /// <summary>
-    ///     The new.
+    ///     An entity was added.
     /// </summary>
     New,
 
     /// <summary>
-    ///     The update.
+    ///     An entity was updated.
     /// </summary>
     Update,
 
     /// <summary>
-    ///     The delete.
+    ///     An entity was deleted.
     /// </summary>
     Delete
 }
 
 /// <summary>
-/// The repository event.
+/// Raised by a repository when entities of <typeparamref name="T"/> were added, updated or deleted
+/// (e.g. to clear cached data of that type).
 /// </summary>
 /// <typeparam name="T">
-/// The Typed Parameter
+/// The type of the entity that was changed.
 /// </typeparam>
 #pragma warning disable S2326
 public class RepositoryEvent<T> : IAmEvent

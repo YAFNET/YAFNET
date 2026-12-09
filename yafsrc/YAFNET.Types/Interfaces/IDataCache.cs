@@ -38,23 +38,27 @@ public interface IDataCache : IObjectStore
     /// The key.
     /// </param>
     /// <param name="getValue">
-    /// The get value.
+    /// The function that returns the value when it is not in the cache.
     /// </param>
     /// <param name="timeout">
-    /// The timeout.
+    /// The time after which the value expires.
     /// </param>
+    /// <typeparam name="T">
+    /// The type of the value.
+    /// </typeparam>
     /// <returns>
+    /// The cached or the new value.
     /// </returns>
     T GetOrSet<T>(string key, Func<T> getValue, TimeSpan timeout);
 
     /// <summary>
-    /// Gets or Sets the Data Cache Item.
+    /// Gets the cache value if it's in the cache or sets it with the async function if it doesn't exist or is expired.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
+    /// <typeparam name="T">The type of the value.</typeparam>
     /// <param name="key">The key.</param>
-    /// <param name="getValue">The get value.</param>
-    /// <param name="timeout">The timeout.</param>
-    /// <returns>Task&lt;T&gt;.</returns>
+    /// <param name="getValue">The async function that returns the value when it is not in the cache.</param>
+    /// <param name="timeout">The time after which the value expires.</param>
+    /// <returns>The cached or the new value.</returns>
     Task<T> GetOrSetAsync<T>(string key, Func<Task<T>> getValue, TimeSpan timeout);
 
     /// <summary>
@@ -67,7 +71,7 @@ public interface IDataCache : IObjectStore
     /// The value.
     /// </param>
     /// <param name="timeout">
-    /// The timeout.
+    /// The time after which the value expires.
     /// </param>
     void Set(string key, object value, TimeSpan timeout);
 }

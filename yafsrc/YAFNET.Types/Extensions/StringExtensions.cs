@@ -31,7 +31,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// The string helper.
+/// Extension methods for strings.
 /// </summary>
 public static class StringExtensions
 {
@@ -39,10 +39,11 @@ public static class StringExtensions
     extension(string str)
     {
         /// <summary>
-        /// Converts a string to an escaped JavaString string.
+        /// Escapes a string for a JavaScript string literal: backslashes, single quotes and line breaks are escaped,
+        /// double quotes are replaced by single quotes.
         /// </summary>
         /// <returns>
-        /// The JS string.
+        /// The escaped string; the string itself if it is <see langword="null"/>, empty or white space.
         /// </returns>
         public string ToJsString()
         {
@@ -61,11 +62,11 @@ public static class StringExtensions
         }
 
         /// <summary>
-        /// Fast index of.
+        /// Finds the first occurrence of <paramref name="pattern"/> in the string (ordinal, case-sensitive comparison).
         /// </summary>
-        /// <param name="pattern">The pattern.</param>
+        /// <param name="pattern">The text to search for.</param>
         /// <returns>
-        /// The fast index of.
+        /// The zero-based index of the first occurrence, <c>-1</c> if it was not found, <c>0</c> for an empty pattern.
         /// </returns>
         public int FastIndexOf(string pattern)
         {
@@ -124,20 +125,19 @@ public static class StringExtensions
         }
 
         /// <summary>
-        /// Does an action for each character in the input string. Kind of useless, but in a
-        /// useful way. ;)
+        /// Runs the action for each character of the string.
         /// </summary>
-        /// <param name="forEachAction">For each action.</param>
+        /// <param name="forEachAction">The action to run for each character.</param>
         public void ForEachChar(Action<char> forEachAction)
         {
             str.ForEach(forEachAction);
         }
 
         /// <summary>
-        /// When the string is trimmed, is it <see langword="null" /> or empty?
+        /// Checks whether the string is <see langword="null" />, empty or only white space.
         /// </summary>
         /// <returns>
-        /// The is <see langword="null" /> or empty trimmed.
+        /// <see langword="true" /> if the string is <see langword="null" />, empty or only white space.
         /// </returns>
         public bool IsNotSet()
         {
@@ -145,10 +145,10 @@ public static class StringExtensions
         }
 
         /// <summary>
-        /// When the string is trimmed, is it <see langword="null" /> or empty?
+        /// Checks whether the string has text other than white space.
         /// </summary>
         /// <returns>
-        /// The is <see langword="null" /> or empty trimmed.
+        /// <see langword="true" /> if the string is not <see langword="null" />, not empty and not only white space.
         /// </returns>
         public bool IsSet()
         {
@@ -156,10 +156,10 @@ public static class StringExtensions
         }
 
         /// <summary>
-        /// Removes multiple whitespace characters from a string.
+        /// Replaces each run of white space characters (including line breaks) with a single space.
         /// </summary>
         /// <returns>
-        /// The remove multiple whitespace.
+        /// The string with single spaces; an empty string if the string is not set.
         /// </returns>
         public string RemoveMultipleWhitespace()
         {
@@ -175,7 +175,7 @@ public static class StringExtensions
 
         /// <summary>
         /// Encodes the text for a database column of the given length: the text is shortened until the
-        /// encoded text fits (an encoded character can be longer than the character, e.g. "&amp;" or "&#252;").
+        /// encoded text fits (an encoded character can be longer than the character, e.g. <c>&amp;amp;</c> or <c>&amp;#252;</c>).
         /// </summary>
         /// <param name="encode">The encode function (e.g. html encode).</param>
         /// <param name="maxLength">The length of the column.</param>
@@ -213,14 +213,15 @@ public static class StringExtensions
     }
 
     /// <summary>
-    /// Creates a delimited string an enumerable list of T.
+    /// Joins the items of a sequence to one string, separated by the delimiter.
     /// </summary>
-    /// <typeparam name="T">The typed Parameter</typeparam>
-    /// <param name="objList">The object list.</param>
+    /// <typeparam name="T">The type of the items.</typeparam>
+    /// <param name="objList">The items.</param>
     /// <param name="delimiter">The delimiter.</param>
     /// <returns>
-    /// The list to string.
+    /// The delimited string.
     /// </returns>
+    /// <exception cref="ArgumentNullException"><paramref name="objList"/> is <see langword="null"/>.</exception>
     public static string ToDelimitedString<T>(this IEnumerable<T> objList, string delimiter) where T : IConvertible
     {
         if (objList == null)
@@ -251,12 +252,12 @@ public static class StringExtensions
     extension(string input)
     {
         /// <summary>
-        /// Cleans a string into a proper Regular Expression statement.
+        /// Escapes a string for a regular expression: every character that is no letter, digit, underscore or white space gets a backslash.
         ///   E.g. "[b]Whatever[/b]" will be converted to:
         ///   "\[b\]Whatever\[\/b\]"
         /// </summary>
         /// <returns>
-        /// The <see cref="string"/>.
+        /// The escaped string.
         /// </returns>
         public string ToRegExString()
         {
@@ -276,16 +277,16 @@ public static class StringExtensions
         }
 
         /// <summary>
-        /// Truncates a string with the specified limits and adds (...) to the end if truncated
+        /// Truncates a string to the limit (at the last word boundary) and adds <paramref name="cutOfString"/> to the end if truncated.
         /// </summary>
         /// <param name="inputLimit">
-        /// The input Limit.
+        /// The maximum length of the result, including <paramref name="cutOfString"/>.
         /// </param>
         /// <param name="cutOfString">
-        /// The cut Of String.
+        /// The text that is added to a truncated string.
         /// </param>
         /// <returns>
-        /// truncated string
+        /// The truncated string; <see langword="null"/> if the string is <see langword="null"/>, empty or white space.
         /// </returns>
         public string Truncate(int inputLimit,
             string cutOfString = "...")
@@ -330,9 +331,9 @@ public static class StringExtensions
         }
 
         /// <summary>
-        /// Determines whether [is image name] [the specified input string].
+        /// Determines whether the file name ends with an image extension (png, gif, jpeg, jpg, bmp, webp or svg, case-insensitive).
         /// </summary>
-        /// <returns>Returns if the String is an Image Name</returns>
+        /// <returns><see langword="true"/> if the name ends with an image extension.</returns>
         public bool IsImageName()
         {
             return input.EndsWith("png", StringComparison.InvariantCultureIgnoreCase)
@@ -345,10 +346,10 @@ public static class StringExtensions
         }
 
         /// <summary>
-        /// Converts persian Numbers to english.
+        /// Replaces the Persian digits (۰ to ۹) with the digits 0 to 9.
         /// </summary>
         /// <returns>
-        /// The <see cref="string"/>.
+        /// The string with Latin digits.
         /// </returns>
         public string PersianNumberToEnglish()
         {
@@ -370,10 +371,10 @@ public static class StringExtensions
         }
 
         /// <summary>
-        /// Converts a String Number to GUID.
+        /// Converts an integer number (as string) to a <see cref="Guid"/>: the first four bytes are the bytes of the number, the rest are zero.
         /// </summary>
         /// <returns>
-        /// The <see cref="Guid"/>.
+        /// The <see cref="Guid"/> of the number.
         /// </returns>
         public Guid ToGuid()
         {
@@ -383,20 +384,20 @@ public static class StringExtensions
         }
 
         /// <summary>
-        /// Formats text with arguments.
+        /// Formats the string with the arguments, like <see cref="string.Format(string, object[])"/>.
         /// </summary>
         /// <param name="args">The arguments.</param>
-        /// <returns>string.</returns>
+        /// <returns>The formatted string.</returns>
         public string FormatWith(params object[] args)
         {
             return string.Format(input, args);
         }
 
         /// <summary>
-        /// Starts the with ignore case.
+        /// Checks whether the string starts with <paramref name="startsWith"/> (ordinal, case-insensitive).
         /// </summary>
-        /// <param name="startsWith">The starts with.</param>
-        /// <returns>bool.</returns>
+        /// <param name="startsWith">The start to look for.</param>
+        /// <returns><see langword="true"/> if the string starts with <paramref name="startsWith"/>; <see langword="false"/> if not or if the string is <see langword="null"/>.</returns>
         public bool StartsWithIgnoreCase(string startsWith)
         {
             return input != null
@@ -405,7 +406,7 @@ public static class StringExtensions
     }
 
     /// <summary>
-    /// The slashes
+    /// The slash and the backslash.
     /// </summary>
     private readonly static char[] Slashes = ['/', '\\'];
 
@@ -413,10 +414,10 @@ public static class StringExtensions
     extension(string path)
     {
         /// <summary>
-        /// Trims the end if.
+        /// Removes the trailing <paramref name="chars"/>, without allocating a new string if the path doesn't end with one of them.
         /// </summary>
-        /// <param name="chars">The chars.</param>
-        /// <returns>System.String.</returns>
+        /// <param name="chars">The characters to remove.</param>
+        /// <returns>The path without the trailing characters.</returns>
         [MethodImpl(MethodImplOptions.AggressiveInlining)] //only trim/allocate if need to
         private string TrimEndIf(char[] chars)
         {
@@ -430,10 +431,10 @@ public static class StringExtensions
         }
 
         /// <summary>
-        /// Combines path with other path.
+        /// Combines the path with another path, joined by exactly one <c>/</c> (trailing slashes and backslashes of the path are removed).
         /// </summary>
         /// <param name="otherPath">The other path.</param>
-        /// <returns>System.String.</returns>
+        /// <returns>The combined path; the path itself if <paramref name="otherPath"/> is empty.</returns>
         public string CombineWith(string otherPath)
         {
             path ??= "";
@@ -488,7 +489,7 @@ public static class StringExtensions
         /// <summary>
         /// Appends the trailing slash to a string if the string does not already contain it.
         /// </summary>
-        /// <returns>String with '/'</returns>
+        /// <returns>The string, ending with <c>/</c>.</returns>
         public string AppendTrailingSlash()
         {
             return !path.EndsWith('/') ? $"{path}/" : path;

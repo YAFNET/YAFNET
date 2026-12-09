@@ -25,36 +25,36 @@
 namespace YAF.Types.Modals;
 
 /// <summary>
-/// Class InstallModal.
+/// The input and the results of the steps of the installation wizard.
 /// </summary>
 public class InstallModal
 {
     /// <summary>
-    /// Gets or sets the message.
+    /// Gets or sets the message shown on the current step.
     /// </summary>
     /// <value>The message.</value>
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets the connection information.
+    /// Gets or sets the result text of the database connection test.
     /// </summary>
     /// <value>The connection information.</value>
     public string ConnectionInfo { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [connection success].
+    /// Gets or sets a value indicating whether the database connection test succeeded.
     /// </summary>
-    /// <value><c>true</c> if [connection success]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the connection test succeeded; otherwise, <c>false</c>.</value>
     public bool ConnectionSuccess { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [test email success].
+    /// Gets or sets a value indicating whether the test mail was sent.
     /// </summary>
-    /// <value><c>true</c> if [test email success]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the test mail was sent; otherwise, <c>false</c>.</value>
     public bool TestEmailSuccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the test email information.
+    /// Gets or sets the result text of the mail test.
     /// </summary>
     /// <value>The test email information.</value>
     public string TestEmailInfo { get; set; }

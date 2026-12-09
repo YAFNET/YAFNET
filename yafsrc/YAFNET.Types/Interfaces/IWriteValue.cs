@@ -25,9 +25,10 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// Generic I Write Value.
+/// Writes a value by key.
 /// </summary>
 /// <typeparam name="T">
+/// The type of the values.
 /// </typeparam>
 public interface IWriteValue<in T>
 {

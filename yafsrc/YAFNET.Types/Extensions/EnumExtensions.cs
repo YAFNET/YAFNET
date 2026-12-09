@@ -28,18 +28,18 @@ using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>
-/// The Enumerator Extensions
+/// Extension methods to convert enum values.
 /// </summary>
 public static class EnumExtensions
 {
     /// <summary>
-    /// Gets all items for an Enumerator type.
+    /// Gets all values of an enum type.
     /// </summary>
     /// <typeparam name="T">
-    /// the Typed Parameter
+    /// The enum type.
     /// </typeparam>
     /// <returns>
-    /// Returns all Enumerator Items
+    /// All values of <typeparamref name="T"/>.
     /// </returns>
     public static IEnumerable<T> GetAllItems<T>() where T : struct
     {
@@ -47,16 +47,16 @@ public static class EnumExtensions
     }
 
     /// <summary>
-    /// Converts A Integer to an Enumerator.
+    /// Converts an integer to the enum value with that number.
     /// </summary>
     /// <param name="value">
     /// The value.
     /// </param>
     /// <typeparam name="T">
-    /// The Typed Enumerator.
+    /// The enum type; any other type throws an <see cref="ArgumentNullException"/>.
     /// </typeparam>
     /// <returns>
-    /// Returns the Typed Enumerator.
+    /// The enum value.
     /// </returns>
     public static T ToEnum<T>(this int value)
     {
@@ -75,13 +75,13 @@ public static class EnumExtensions
     extension(string value)
     {
         /// <summary>
-        /// Converts A String to an Enumerator.
+        /// Converts the name (or number) of an enum value to the enum value (case-sensitive).
         /// </summary>
         /// <typeparam name="T">
-        /// The Typed Enumerator.
+        /// The enum type; any other type throws an <see cref="ArgumentNullException"/>.
         /// </typeparam>
         /// <returns>
-        /// Returns the Typed Enumerator.
+        /// The enum value.
         /// </returns>
         public T ToEnum<T>()
         {
@@ -95,16 +95,16 @@ public static class EnumExtensions
         }
 
         /// <summary>
-        /// Converts A String to an Enumerator.
+        /// Converts the name (or number) of an enum value to the enum value.
         /// </summary>
         /// <param name="ignoreCase">
-        /// The ignore Case.
+        /// <see langword="true"/> to ignore the case of the name.
         /// </param>
         /// <typeparam name="T">
-        /// The Typed Enumerator.
+        /// The enum type; any other type throws an <see cref="ArgumentNullException"/>.
         /// </typeparam>
         /// <returns>
-        /// Returns the Typed Enumerator.
+        /// The enum value.
         /// </returns>
         public T ToEnum<T>(bool ignoreCase)
         {
@@ -119,13 +119,13 @@ public static class EnumExtensions
     }
 
     /// <summary>
-    /// Will get the Enumerator value as an integer saving a cast
+    /// Gets the number of the enum value, without a cast.
     /// </summary>
     /// <param name="value">
     /// The value.
     /// </param>
     /// <returns>
-    /// The Integer value.
+    /// The value as integer.
     /// </returns>
     public static int ToInt(this Enum value)
     {

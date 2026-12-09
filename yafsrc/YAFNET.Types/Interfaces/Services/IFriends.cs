@@ -27,20 +27,19 @@ namespace YAF.Types.Interfaces.Services;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The Friends interface.
+/// The buddies (friends) of the current user.
 /// </summary>
 public interface IFriends
 {
     /// <summary>
-    /// Adds a buddy request.
+    /// Adds a buddy request of the current user to the user.
     /// </summary>
     /// <param name="toUserId">
-    /// The to User Id.
+    /// The id of the user who gets the request.
     /// </param>
     /// <returns>
-    /// The name of the second user + whether this request is approved or not. (This request
-    /// is approved without the target user's approval if the target user has sent a buddy request
-    /// to current user too or if the current user is already in the target user's buddy list.
+    /// <c>true</c> if the request is approved at once, because the other user has already sent a request to the
+    /// current user; <c>false</c> if the request waits for the approval (or was not added).
     /// </returns>
     bool AddRequest(int toUserId);
 
@@ -50,31 +49,31 @@ public interface IFriends
     void ApproveAllRequests();
 
     /// <summary>
-    /// Approves a buddy request.
+    /// Approves a buddy request to the current user.
     /// </summary>
     /// <param name="toUser">
-    /// the to user.
+    /// The user who sent the request.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if the request was approved, <c>false</c> if there is no such request.
     /// </returns>
     bool ApproveRequest(BuddyUser toUser);
 
     /// <summary>
-    /// Clears the buddies cache for the current user.
+    /// Clears the cached data of the current user and of the other user.
     /// </summary>
     /// <param name="userId">
-    /// The User Id.
+    /// The id of the other user.
     /// </param>
     void ClearCache(int userId);
 
     /// <summary>
-    /// Denies all buddy requests for the current user.
+    /// Denies the buddy requests to the current user that are older than 14 days.
     /// </summary>
     void DenyAllRequests();
 
     /// <summary>
-    /// Denies a friend request.
+    /// Denies a buddy request to the current user.
     /// </summary>
     /// <param name="fromUserId">
     /// The from User Id.
@@ -82,13 +81,13 @@ public interface IFriends
     void DenyRequest(int fromUserId);
 
     /// <summary>
-    /// determines if the "<paramref name="buddyUserId"/>" and current user are buddies.
+    /// Checks if the user <paramref name="buddyUserId"/> is in the buddy list of the current user.
     /// </summary>
     /// <param name="buddyUserId">
     /// The Buddy User Id.
     /// </param>
     /// <returns>
-    /// true if they are buddies, <see langword="false"/> if not.
+    /// <c>true</c> if the current user has added the user (or it is the current user), <c>false</c> if not.
     /// </returns>
     bool IsBuddy(int buddyUserId);
 

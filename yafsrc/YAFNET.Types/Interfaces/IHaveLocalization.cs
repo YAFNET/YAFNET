@@ -25,12 +25,12 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The i have localization.
+/// An object that has a reference to the localization (the texts of the current language).
 /// </summary>
 public interface IHaveLocalization
 {
     /// <summary>
-    /// Gets Localization.
+    /// Gets the localization.
     /// </summary>
     ILocalization Localization { get; }
 }

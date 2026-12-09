@@ -27,7 +27,7 @@ namespace YAF.Types.Interfaces.Services;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The Reactions interface.
+/// The reactions to messages.
 /// </summary>
 public interface IReactions
 {
@@ -38,7 +38,7 @@ public interface IReactions
     /// The message Id.
     /// </param>
     /// <returns>
-    /// Returns the Reaction Info
+    /// The reaction of the current user and the HTML of the reactions box (with the reaction picker).
     /// </returns>
     ReactionInfo GetReactionInfo(int messageId);
 

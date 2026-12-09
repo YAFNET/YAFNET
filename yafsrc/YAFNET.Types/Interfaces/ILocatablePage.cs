@@ -27,32 +27,32 @@ namespace YAF.Types.Interfaces;
 using YAF.Types.Constants;
 
 /// <summary>
-/// The i locatable page.
+/// A forum page with the flags the access checks of the forum use.
 /// </summary>
 public interface ILocatablePage
 {
     /// <summary>
-    /// Gets a value indicating whether is account page.
+    /// Gets a value indicating whether the page is an account page (login, register...), the access checks of the forum are skipped for it.
     /// </summary>
     bool IsAccountPage { get; }
 
     /// <summary>
-    ///   Gets a value indicating whether IsAdminPage.
+    ///   Gets a value indicating whether the page is an admin page, only admins can open it.
     /// </summary>
     bool IsAdminPage { get; }
 
     /// <summary>
-    ///   Gets a value indicating whether IsHostAdminOnly.
+    ///   Gets a value indicating whether the page is only for host admins.
     /// </summary>
     bool IsHostAdminOnly { get; }
 
     /// <summary>
-    /// Gets a value indicating whether IsRegisteredPage.
+    /// Gets a value indicating whether the page is only for registered users, guests are sent to the login.
     /// </summary>
     bool IsRegisteredPage { get; }
 
     /// <summary>
-    ///   Gets PageName.
+    ///   Gets the forum page this page is.
     /// </summary>
     ForumPages PageName { get; }
 }

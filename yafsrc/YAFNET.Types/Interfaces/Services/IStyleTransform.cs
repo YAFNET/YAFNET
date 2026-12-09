@@ -25,16 +25,18 @@
 namespace YAF.Types.Interfaces.Services;
 
 /// <summary>
-/// The Style Transform interface.
+/// Converts the styles of the user groups and ranks.
 /// </summary>
 public interface IStyleTransform
 {
     /// <summary>
-    /// Decode style by string.
+    /// Gets the CSS color declaration of a style. A style of the form <c>name!css/name!css</c> (the styles of the
+    /// groups or ranks of a user) is reduced to the <c>color</c> declaration of its last part; any other style is
+    /// returned as it is.
     /// </summary>
     /// <param name="style">The style string.</param>
     /// <returns>
-    /// The decode style by string.
+    /// The color declaration, the unchanged style, or an empty string when <paramref name="style"/> is not set.
     /// </returns>
     string Decode(string style);
 }

@@ -29,16 +29,16 @@ using Google.Authenticator;
 using YAF.Types.Models;
 
 /// <summary>
-/// Interface TwoFactorAuthService
+/// Sets up and checks the two-factor authentication (TOTP authenticator apps).
 /// </summary>
 public interface ITwoFactorAuthService
 {
     /// <summary>
-    /// Creates a string that is the YAF Application Version from a long value
+    /// Creates the setup code (QR code and manual entry key) for the authenticator app of the current user.
     /// </summary>
-    /// <param name="twoFactorKey"></param>
+    /// <param name="twoFactorKey">The account secret key.</param>
     /// <returns>
-    /// Application Version String
+    /// The setup code.
     /// </returns>
     SetupCode GenerateSetupCode(string twoFactorKey);
 
@@ -47,13 +47,13 @@ public interface ITwoFactorAuthService
     /// </summary>
     /// <param name="twoFactorKey">Account Secret Key</param>
     /// <param name="inputCode">The PIN from the client</param>
-    /// <returns>True if PIN is currently valid</returns>
+    /// <returns><c>true</c> if the PIN is currently valid.</returns>
     bool ValidatePin(string twoFactorKey, string inputCode);
 
     /// <summary>
-    /// Creates the Account Secret Key.
+    /// Creates a new account secret key for the user.
     /// </summary>
     /// <param name="user">The user.</param>
-    /// <returns>System.String.</returns>
+    /// <returns>The account secret key.</returns>
     string CreateAccountSecretKey(User user);
 }

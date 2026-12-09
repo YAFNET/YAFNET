@@ -27,7 +27,7 @@ using System.Threading.Tasks;
 namespace YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The interface for DI classes that handle async TEvent
+/// Handles an async event. The classes are registered in the dependency injection container and called by <see cref="IRaiseEventAsync"/>.
 /// </summary>
 /// <typeparam name="TEvent">
 /// The event class that is handled.
@@ -36,15 +36,16 @@ public interface IHandleEventAsync<in TEvent>
     where TEvent : IAmEventAsync
 {
     /// <summary>
-    ///     Gets Order.
+    ///     Gets the order in which the handlers of an event are called (lowest first).
     /// </summary>
     int Order { get; }
 
     /// <summary>
-    /// The handle.
+    /// Handles the event.
     /// </summary>
     /// <param name="event">
     ///     The event.
     /// </param>
+    /// <returns>A task that completes when the event is handled.</returns>
     Task HandleAsync(TEvent @event);
 }

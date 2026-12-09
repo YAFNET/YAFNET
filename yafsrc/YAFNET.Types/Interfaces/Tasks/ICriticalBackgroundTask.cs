@@ -25,6 +25,6 @@
 namespace YAF.Types.Interfaces.Tasks;
 
 /// <summary>
-/// Marker interface for a task that is very important and shouldn't be stopped
+/// Marker interface for a background task that is important and can't be stopped.
 /// </summary>
 public interface ICriticalBackgroundTask;

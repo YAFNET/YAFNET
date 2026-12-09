@@ -34,8 +34,8 @@ using Microsoft.AspNetCore.Mvc.Formatters;
 namespace YAF.Types.Attributes;
 
 /// <summary>
-/// Class CamelCaseOutputAttribute.
-/// Implements the <see cref="ActionFilterAttribute" />
+/// Writes the <see cref="ObjectResult"/> answers of a controller or action as JSON with camel case names
+/// (dictionary keys too), null values included and texts not escaped.
 /// </summary>
 /// <seealso cref="ActionFilterAttribute" />
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
@@ -57,9 +57,9 @@ public class CamelCaseOutputAttribute : ActionFilterAttribute
         });
 
     /// <summary>
-    /// Called when [result executing].
+    /// Adds the camel case JSON formatter to the formatters of an <see cref="ObjectResult"/>.
     /// </summary>
-    /// <param name="context">The context.</param>
+    /// <param name="context">The context of the result filter.</param>
     /// <inheritdoc />
     public override void OnResultExecuting(ResultExecutingContext context)
     {

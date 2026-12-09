@@ -29,38 +29,39 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// User Display Name interface.
+/// Gets the names of users and finds users by name (the display name when the board setting
+/// <c>EnableDisplayName</c> is on, otherwise the user name).
 /// </summary>
 public interface IUserDisplayName
 {
     /// <summary>
-    /// Get the Display Name from a <paramref name="userId"/>
+    /// Gets the display name (or the user name) of the user with the id <paramref name="userId"/>.
     /// </summary>
     /// <param name="userId">
     /// The user id.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The name, or <c>null</c> when the user does not exist.
     /// </returns>
     string GetNameById(int userId);
 
     /// <summary>
-    /// Find user
+    /// Finds the users of the board whose name contains the text.
     /// </summary>
-    /// <param name="contains">The contains.</param>
+    /// <param name="contains">The text the name contains.</param>
     /// <returns>
-    /// Returns the Found User
+    /// The users found.
     /// </returns>
     IList<User> FindUserContainsName(string contains);
 
     /// <summary>
-    /// Find User By (Display) Name
+    /// Finds the user of the board with the (display) name.
     /// </summary>
     /// <param name="name">
     /// The name.
     /// </param>
     /// <returns>
-    /// The <see cref="User"/>.
+    /// The user, or <c>null</c> when no user has this name.
     /// </returns>
     User FindUserByName(string name);
 }

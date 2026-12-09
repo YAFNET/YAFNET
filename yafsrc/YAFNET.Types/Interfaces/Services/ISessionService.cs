@@ -31,24 +31,24 @@ using Objects;
 using Objects.Model;
 
 /// <summary>
-/// The YAF Session Interface
+/// The data of the current user that is kept in the session.
 /// </summary>
 public interface ISessionService
 {
     /// <summary>
-    /// Gets or sets the index of the board forums.
+    /// Gets or sets how many times more forums were loaded on the board index ("show more").
     /// </summary>
     /// <value>The index of the board forums.</value>
     public int BoardForumsIndex { get; set; }
 
     /// <summary>
-    /// Gets or sets the forums.
+    /// Gets or sets the forums of the board index that are loaded step by step ("show more").
     /// </summary>
     /// <value>The forums.</value>
     public List<ForumRead> Forums { get; set; }
 
     /// <summary>
-    /// Gets or sets the multi quote ids.
+    /// Gets or sets the messages the user selected to quote together (multi quote).
     /// </summary>
     /// <value>
     /// The multi quote ids.
@@ -56,12 +56,13 @@ public interface ISessionService
     List<MultiQuote> MultiQuoteIds { get; set; }
 
     /// <summary>
-    ///   Gets or sets ForumRead.
+    ///   Gets or sets the read times of the forums (forum id to <see cref="DateTime"/>), when the read tracking is in the
+    ///   session.
     /// </summary>
     Hashtable ForumRead { get; set; }
 
     /// <summary>
-    ///   Gets or sets LastPm.
+    ///   Gets or sets the date of the newest pending buddy request the user was told about.
     /// </summary>
     DateTime LastPendingBuddies { get; set; }
 
@@ -71,36 +72,37 @@ public interface ISessionService
     DateTime LastUnreadPrivate { get; set; }
 
     /// <summary>
-    ///   Gets or sets LastVisit.
+    ///   Gets or sets the time of the previous visit of the user; setting the minimum SQL date removes it.
     /// </summary>
     DateTime? LastVisit { get; set; }
 
     /// <summary>
-    ///   Gets PanelState.
+    ///   Gets the collapsed or expanded state of the panels.
     /// </summary>
     IPanelSessionState PanelState { get; }
 
     /// <summary>
-    /// Gets the page data.
+    /// Gets the page data of the current user (e.g. the messages of the paged list a page loaded).
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <returns>T.</returns>
+    /// <typeparam name="T">The type of the data.</typeparam>
+    /// <returns>The data, or the default of <typeparamref name="T"/> when there is none.</returns>
     public T GetPageData<T>();
 
     /// <summary>
-    /// Sets the page data.
+    /// Sets the page data of the current user.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
+    /// <typeparam name="T">The type of the data.</typeparam>
     /// <param name="newData">The new data.</param>
     public void SetPageData<T>(T newData);
 
     /// <summary>
-    /// Clears the page data.
+    /// Clears the page data of the current user.
     /// </summary>
     public void ClearPageData();
 
     /// <summary>
-    ///   Gets or sets TopicRead.
+    ///   Gets or sets the read times of the topics (topic id to <see cref="DateTime"/>), when the read tracking is in the
+    ///   session.
     /// </summary>
     Hashtable TopicRead { get; set; }
 
@@ -116,7 +118,7 @@ public interface ISessionService
     /// This is the ID of the forum you wish to get the last read date from.
     /// </param>
     /// <returns>
-    /// A DateTime object of when the forum was last read.
+    /// The time the forum was last read, else the last visit, else the minimum SQL date.
     /// </returns>
     DateTime GetForumRead(int forumId);
 
@@ -127,7 +129,7 @@ public interface ISessionService
     /// The topicID you wish to find the DateTime object for.
     /// </param>
     /// <returns>
-    /// The DateTime object from the topic Id.
+    /// The time the topic was last read, else the last visit, else the minimum SQL date.
     /// </returns>
     DateTime GetTopicRead(int topicId);
 

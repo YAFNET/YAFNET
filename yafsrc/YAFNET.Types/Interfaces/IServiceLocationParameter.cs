@@ -25,12 +25,12 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// A service location parameter
+/// A parameter that is passed to the constructor of a service when it is resolved (e.g. a named parameter).
 /// </summary>
 public interface IServiceLocationParameter
 {
     /// <summary>
-    /// Gets or sets Value.
+    /// Gets or sets the value of the parameter.
     /// </summary>
     object Value { get; set; }
 }

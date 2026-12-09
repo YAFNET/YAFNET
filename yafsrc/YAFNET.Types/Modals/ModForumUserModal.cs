@@ -25,7 +25,7 @@
 namespace YAF.Types.Modals;
 
 /// <summary>
-/// Class ModForumUserModal.
+/// The dialog to give a user an access mask in a forum (Moderate > Forums).
 /// </summary>
 public class ModForumUserModal
 {
@@ -49,7 +49,7 @@ public class ModForumUserModal
     public string UserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the access mask identifier.
+    /// Gets or sets the id of the access mask the user gets in the forum.
     /// </summary>
     /// <value>The access mask identifier.</value>
     public int AccessMaskID { get; set; }

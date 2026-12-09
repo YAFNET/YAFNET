@@ -27,7 +27,7 @@ namespace YAF.Types.Modals;
 using System.ComponentModel.DataAnnotations;
 
 /// <summary>
-/// Class UserMedalEditModal.
+/// The dialog to give a user a medal or edit the medal of a user (Admin > Medals > Edit).
 /// </summary>
 public class UserMedalEditModal
 {
@@ -51,22 +51,22 @@ public class UserMedalEditModal
     public string UserName { get; set; }
 
     /// <summary>
-    /// Gets or sets the user message.
+    /// Gets or sets the message of the medal for the user.
     /// </summary>
     /// <value>The user message.</value>
     [StringLength(100)]
     public string UserMessage { get; set; }
 
     /// <summary>
-    /// Gets or sets the user sort order.
+    /// Gets or sets the sort order of the medal for the user (0 to 255).
     /// </summary>
     /// <value>The user sort order.</value>
     public int UserSortOrder { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [user hide].
+    /// Gets or sets a value indicating whether the medal is hidden for the user.
     /// </summary>
-    /// <value><c>true</c> if [user hide]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if the medal is hidden; otherwise, <c>false</c>.</value>
     public bool UserHide { get; set; }
 
     /// <summary>
@@ -76,7 +76,7 @@ public class UserMedalEditModal
     public string MedalName { get; set; }
 
     /// <summary>
-    /// Gets or sets the request verification token.
+    /// Gets or sets the anti forgery token of the form.
     /// </summary>
     /// <value>The request verification token.</value>
     public string __RequestVerificationToken { get; set; }

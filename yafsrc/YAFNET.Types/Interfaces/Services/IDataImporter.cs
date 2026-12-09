@@ -32,74 +32,64 @@ using System.IO;
 using System.Threading.Tasks;
 
 /// <summary>
-/// Interface DataImporter
+/// Imports lists (banned emails, IPs, names and user agents, spam words, BB code extensions) and users.
 /// </summary>
 public interface IDataImporter
 {
     /// <summary>
-    /// Import List of Banned Email Addresses
+    /// Imports a list of banned email addresses (one regular expression per line, lines without <c>@</c>, invalid and
+    /// existing ones are skipped).
     /// </summary>
     /// <param name="boardId">The board id.</param>
     /// <param name="inputStream">The input stream.</param>
     /// <returns>
-    /// Returns the Number of Imported Items.
+    /// The number of imported items.
     /// </returns>
-    /// <exception cref="Exception">
-    /// Import stream is not expected format.
-    /// </exception>
     Task<int> BannedEmailAddressesImportAsync(int boardId, Stream inputStream);
 
     /// <summary>
-    /// Import List of Banned IP Addresses
+    /// Imports a list of banned IP addresses (one IP address or mask like <c>192.168.1.*</c> per line, invalid and
+    /// existing ones are skipped).
     /// </summary>
     /// <param name="boardId">The board id.</param>
-    /// <param name="userId">The user id.</param>
+    /// <param name="userId">The id of the user who imports the list.</param>
     /// <param name="inputStream">The input stream.</param>
     /// <returns>
-    /// Returns the Number of Imported Items.
+    /// The number of imported items.
     /// </returns>
-    /// <exception cref="Exception">
-    /// Import stream is not expected format.
-    /// </exception>
     Task<int> BannedIpAddressesImportAsync(int boardId, int userId, Stream inputStream);
 
     /// <summary>
-    /// Import the most recent Ip Addresses from AbuseIpDb.com
+    /// Imports the IP addresses of the AbuseIPDB.com blacklist as banned IP addresses (existing ones are skipped).
     /// </summary>
     /// <param name="boardId">The board id.</param>
-    /// <param name="userId">The user id.</param>
-    /// <param name="blackListData">The black list data.</param>
-    /// <returns>Returns how many address where imported.</returns>
+    /// <param name="userId">The id of the user who imports the list.</param>
+    /// <param name="blackListData">The blacklist entries.</param>
+    /// <returns>The number of imported addresses.</returns>
     Task<int> BannedIpAddressesImportAsync(int boardId, int userId, List<BlackListEntry> blackListData);
 
     /// <summary>
-    /// Import List of Banned Usernames
+    /// Imports a list of banned user names (one regular expression per line, invalid and existing ones are skipped).
     /// </summary>
     /// <param name="boardId">The board id.</param>
     /// <param name="inputStream">The input stream.</param>
     /// <returns>
-    /// Returns the Number of Imported Items.
+    /// The number of imported items.
     /// </returns>
-    /// <exception cref="Exception">
-    /// Import stream is not expected format.
-    /// </exception>
     Task<int> BannedNamesImportAsync(int boardId, Stream inputStream);
 
     /// <summary>
-    /// Import List of Banned UserAgents
+    /// Imports a list of banned user agents (one regular expression per line, invalid and existing ones are skipped).
     /// </summary>
     /// <param name="boardId">The board id.</param>
     /// <param name="inputStream">The input stream.</param>
     /// <returns>
-    /// Returns the Number of Imported Items.
+    /// The number of imported items.
     /// </returns>
-    /// <exception cref="Exception">
-    /// Import stream is not expected format.
-    /// </exception>
     Task<int> BannedUserAgentsImportAsync(int boardId, Stream inputStream);
 
     /// <summary>
-    /// The bb code extension import.
+    /// Imports the BB code extensions of an XML file.
     /// </summary>
     /// <param name="boardId">
     ///     The board id.
@@ -108,13 +98,13 @@ public interface IDataImporter
     ///     The input stream.
     /// </param>
     /// <returns>
-    /// Returns How Many Extensions where imported.
+    /// The number of imported extensions.
     /// </returns>
     /// <param name="isDefaultFile">
     ///     The file is the BBCodeExtensions.xml of the forum (install, new board, upgrade): an extension the admin
     ///     changed is kept. An import of the admin replaces the extensions.
     /// </param>
-    /// <exception cref="Exception">Import stream is not expected format.
+    /// <exception cref="FormatException">The import stream is not in the expected format.
     /// </exception>
     Task<int> BBCodeExtensionImportAsync(int boardId, Stream inputStream, bool isDefaultFile = false);
 
@@ -124,7 +114,7 @@ public interface IDataImporter
     /// </summary>
     /// <param name="boardId">The board id.</param>
     /// <param name="name">The name of the extension.</param>
-    /// <returns>False if the forum has no extension of that name.</returns>
+    /// <returns><c>false</c> if the forum has no extension of that name.</returns>
     Task<bool> BBCodeExtensionRestoreAsync(int boardId, string name);
 
     /// <summary>
@@ -134,7 +124,8 @@ public interface IDataImporter
     List<string> DefaultBBCodeExtensionNames();
 
     /// <summary>
-    /// Import Users from the InputStream
+    /// Imports users from an XML or CSV file (the CSV file needs the columns <c>Name</c> and <c>Email</c>); existing
+    /// users are skipped.
     /// </summary>
     /// <param name="inputStream">
     ///     The input stream.
@@ -143,18 +134,18 @@ public interface IDataImporter
     ///     Indicates if input Stream is Xml file
     /// </param>
     /// <returns>
-    /// Returns How Many Users where imported.
+    /// The number of imported users.
     /// </returns>
-    /// <exception cref="Exception">
-    /// Import stream is not expected format.
+    /// <exception cref="FormatException">
+    /// The import stream is not in the expected format.
     /// </exception>
     Task<int> ImportingUsersAsync(Stream inputStream, bool isXml);
 
     /// <summary>
-    /// Import List of Spam Words
+    /// Imports the spam words of an XML file (table <c>YafSpamWords</c>, existing words are skipped).
     /// </summary>
     /// <param name="boardId">The board identifier.</param>
     /// <param name="inputStream">The input stream.</param>
-    /// <returns>Returns the Number of Imported Items.</returns>
+    /// <returns>The number of imported items (0 when the file has no spam words table).</returns>
     int SpamWordsImport(int boardId, Stream inputStream);
 }

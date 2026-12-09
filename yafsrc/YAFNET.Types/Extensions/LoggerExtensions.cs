@@ -31,7 +31,9 @@ using YAF.Types.Constants;
 using YAF.Types.Models;
 
 /// <summary>
-///     The logger extensions.
+///     Extension methods to write entries of the forum event log. The event log type, user and source are passed
+///     to the logger as an <see cref="EventLog"/> scope; line breaks in the messages are replaced by underscores
+///     (except in <c>Warn</c>).
 /// </summary>
 public static class LoggerExtensions
 {
@@ -41,7 +43,7 @@ public static class LoggerExtensions
     extension(ILogger logger)
     {
         /// <summary>
-        /// The debug.
+        /// Writes a debug entry (<see cref="EventLogTypes.Debug"/>).
         /// </summary>
         /// <param name="message">
         /// The message.
@@ -59,10 +61,10 @@ public static class LoggerExtensions
         }
 
         /// <summary>
-        /// The error.
+        /// Writes an error entry (<see cref="EventLogTypes.Error"/>) with the exception.
         /// </summary>
         /// <param name="ex">
-        /// The ex.
+        /// The exception.
         /// </param>
         /// <param name="message">
         /// The message.
@@ -80,7 +82,7 @@ public static class LoggerExtensions
         }
 
         /// <summary>
-        /// The info.
+        /// Writes an information entry (<see cref="EventLogTypes.Information"/>).
         /// </summary>
         /// <param name="message">
         /// The message.
@@ -98,7 +100,7 @@ public static class LoggerExtensions
         }
 
         /// <summary>
-        /// Log user deleted.
+        /// Writes a <see cref="EventLogTypes.UserDeleted"/> entry.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
@@ -122,7 +124,7 @@ public static class LoggerExtensions
         }
 
         /// <summary>
-        /// Log spam message detected.
+        /// Writes a <see cref="EventLogTypes.SpamMessageDetected"/> entry.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
@@ -149,7 +151,7 @@ public static class LoggerExtensions
         }
 
         /// <summary>
-        /// Log spam bot detected.
+        /// Writes a <see cref="EventLogTypes.SpamBotDetected"/> entry.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
@@ -174,13 +176,13 @@ public static class LoggerExtensions
         }
 
         /// <summary>
-        /// The log.
+        /// Writes an event log entry of the given type.
         /// </summary>
         /// <param name="message">
         /// The message.
         /// </param>
         /// <param name="eventType">
-        /// The event type.
+        /// The event log type, <see cref="EventLogTypes.Error"/> by default.
         /// </param>
         /// <param name="userId">
         /// The user Id.
@@ -211,19 +213,19 @@ public static class LoggerExtensions
         }
 
         /// <summary>
-        /// The log.
+        /// Writes an event log entry of the given type.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
         /// </param>
         /// <param name="source">
-        /// The source.
+        /// The source: a <see cref="Type"/> (its full name is logged) or any other object (its text is logged); <c>unknown</c> if <see langword="null"/>.
         /// </param>
         /// <param name="description">
         /// The description.
         /// </param>
         /// <param name="eventType">
-        /// The event type.
+        /// The event log type, <see cref="EventLogTypes.Error"/> by default.
         /// </param>
         public void Log(int? userId,
             object source,
@@ -252,13 +254,13 @@ public static class LoggerExtensions
         }
 
         /// <summary>
-        /// The warn.
+        /// Writes a warning entry (<see cref="EventLogTypes.Warning"/>) with a message built by <see cref="string.Format(string, object[])"/>.
         /// </summary>
         /// <param name="format">
-        /// The format.
+        /// The composite format string.
         /// </param>
         /// <param name="args">
-        /// The args.
+        /// The values for the format string.
         /// </param>
         public void Warn(string format, params object[] args)
         {

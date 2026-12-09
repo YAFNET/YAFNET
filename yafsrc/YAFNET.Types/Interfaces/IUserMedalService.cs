@@ -25,14 +25,14 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// Interface IUserMedalService
+/// The medals of the users.
 /// </summary>
 public interface IUserMedalService
 {
     /// <summary>
-    /// Gets all the user medals.
+    /// Gets the HTML of the medals of a user (the medals the user hid are left out).
     /// </summary>
     /// <param name="userId">The user identifier.</param>
-    /// <returns>System.String.</returns>
+    /// <returns>The HTML list of the medal images, or an empty string if the user has no medals.</returns>
     public string GetUserMedals(int userId);
 }

@@ -27,7 +27,8 @@ namespace YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The ban user event.
+/// A user (e.g. a spam bot that tried to register) is to be banned: the handler bans the IP address,
+/// the name and the email address.
 /// </summary>
 public class BanUserEvent : IAmEvent
 {
@@ -38,10 +39,10 @@ public class BanUserEvent : IAmEvent
     /// The user Id.
     /// </param>
     /// <param name="name">
-    /// The name.
+    /// The user name.
     /// </param>
     /// <param name="email">
-    /// The email.
+    /// The email address.
     /// </param>
     /// <param name="ipAddress">
     /// The IP Address.

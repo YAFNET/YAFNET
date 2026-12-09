@@ -31,20 +31,20 @@ using YAF.Types.Models;
 using YAF.Types.Models.Identity;
 
 /// <summary>
-/// The SendNotification Interface
+/// Sends the notification mails (and the notifications of the activity stream) of the forum.
 /// </summary>
 public interface ISendNotification
 {
     /// <summary>
-    /// Sends Notifications to Moderators that Message Needs Approval
+    /// Sends a mail to the moderators of the forum that a message needs approval.
     /// </summary>
     /// <param name="forumId">The forum id.</param>
     /// <param name="newMessageId">The new message id.</param>
-    /// <param name="isSpamMessage">if set to <c>true</c> [is spam message].</param>
+    /// <param name="isSpamMessage">If set to <c>true</c> the message was held back as spam (another mail template).</param>
     Task ToModeratorsThatMessageNeedsApprovalAsync(int forumId, int newMessageId, bool isSpamMessage);
 
     /// <summary>
-    /// Sends Notifications to Moderators that a Message was Reported
+    /// Sends a mail to the moderators of the forum that a message was reported.
     /// </summary>
     /// <param name="pageForumId">
     ///     The page Forum ID.
@@ -53,7 +53,7 @@ public interface ISendNotification
     ///     The reported message id.
     /// </param>
     /// <param name="reporter">
-    ///     The reporter.
+    ///     The id of the user who reported the message.
     /// </param>
     /// <param name="reportText">
     ///     The report Text.
@@ -61,7 +61,7 @@ public interface ISendNotification
     Task ToModeratorsThatMessageWasReportedAsync(int pageForumId, int reportedMessageId, int reporter, string reportText);
 
     /// <summary>
-    /// The to watching users.
+    /// Notifies the users who watch the topic or forum of the message (mail and activity stream).
     /// </summary>
     /// <param name="messageId">
     ///     The message Id.
@@ -69,7 +69,7 @@ public interface ISendNotification
     Task ToWatchingUsersAsync(int messageId);
 
     /// <summary>
-    /// The to watching users.
+    /// Notifies the users who watch the topic or forum of the message and can read the forum (mail and activity stream).
     /// </summary>
     /// <param name="message">
     ///     The new message.
@@ -80,68 +80,67 @@ public interface ISendNotification
     Task ToWatchingUsersAsync(Message message, bool newTopic = false);
 
     /// <summary>
-    /// Send an Email to the Newly Created User with
-    /// his Account Info (Pass, Security Question and Answer)
+    /// Sends a mail to a new user (e.g. an imported user) with the account info (user name, email and password).
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <param name="pass">
-    ///     The pass.
+    ///     The password.
     /// </param>
     /// <param name="templateName">
-    ///     The template Name.
+    ///     The name of the mail template.
     /// </param>
     Task SendRegistrationNotificationToUserAsync(AspNetUsers user, string pass, string templateName);
 
     /// <summary>
-    /// Sends notification that the User was awarded with a Medal
+    /// Sends a mail to the user that the user was awarded a medal.
     /// </summary>
     /// <param name="toUserId">To user id.</param>
     /// <param name="medalName">Name of the medal.</param>
     Task ToUserWithNewMedalAsync(int toUserId, string medalName);
 
     /// <summary>
-    /// Sends the role assignment notification.
+    /// Sends a mail to the user that the user was added to roles.
     /// </summary>
     /// <param name="user">The user (the mail is in the language of the user).</param>
     /// <param name="addedRoles">The added roles.</param>
     Task SendRoleAssignmentNotificationAsync(User user, List<string> addedRoles);
 
     /// <summary>
-    /// Sends the role un assignment notification.
+    /// Sends a mail to the user that the user was removed from roles.
     /// </summary>
     /// <param name="user">The user (the mail is in the language of the user).</param>
     /// <param name="removedRoles">The removed roles.</param>
     Task SendRoleUnAssignmentNotificationAsync(User user, List<string> removedRoles);
 
     /// <summary>
-    /// The send registration notification email.
+    /// Sends a mail about a new user to the addresses of the board setting <c>NotificationOnUserRegisterEmailList</c>.
     /// </summary>
-    /// <param name="user">The user.</param>
-    /// <param name="userId">The user id.</param>
+    /// <param name="user">The new user.</param>
+    /// <param name="userId">The forum user id of the new user.</param>
     Task SendRegistrationNotificationEmailAsync(AspNetUsers user, int userId);
 
     /// <summary>
-    /// Sends a spam bot notification to admins.
+    /// Sends a mail to the members of the admin groups that a new user was detected as a spam bot.
     /// </summary>
-    /// <param name="user">The user.</param>
-    /// <param name="userId">The user id.</param>
+    /// <param name="user">The new user.</param>
+    /// <param name="userId">The forum user id of the new user.</param>
     Task SendSpamBotNotificationToAdminsAsync(AspNetUsers user, int userId);
 
     /// <summary>
-    /// Sends the user welcome notification.
+    /// Sends the welcome mail to a new user.
     /// </summary>
     /// <param name="user">The user.</param>
     Task SendUserWelcomeNotificationAsync(User user);
 
     /// <summary>
-    /// Sends the verification email.
+    /// Saves a new email confirmation token and sends the mail with the verification link.
     /// </summary>
     /// <param name="user">The user.</param>
-    /// <param name="email">The email.</param>
-    /// <param name="userId">The user identifier.</param>
-    /// <param name="newUsername">The new username.</param>
+    /// <param name="email">The address the mail is sent to.</param>
+    /// <param name="userId">The forum user id.</param>
+    /// <param name="newUsername">The name in the address of the mail, or <c>null</c> for the user name.</param>
     Task SendVerificationEmailAsync(
         AspNetUsers user,
         string email,
@@ -149,9 +148,9 @@ public interface ISendNotification
         string newUsername = null);
 
     /// <summary>
-    /// Sends the user a suspension notification.
+    /// Sends a mail to the user that the user was suspended.
     /// </summary>
-    /// <param name="suspendedUntil">The suspended until.</param>
+    /// <param name="suspendedUntil">The end of the suspension.</param>
     /// <param name="suspendReason">The suspend reason.</param>
     /// <param name="user">The user (the mail is in the language of the user).</param>
     Task SendUserSuspensionNotificationAsync(
@@ -160,19 +159,19 @@ public interface ISendNotification
         User user);
 
     /// <summary>
-    /// Sends the user a suspension ended notification.
+    /// Sends a mail to the user that the suspension has ended.
     /// </summary>
     /// <param name="user">The user (the mail is in the language of the user).</param>
     Task SendUserSuspensionEndedNotificationAsync(User user);
 
     /// <summary>
-    /// The send password reset.
+    /// Sends the mail with the password reset link.
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <param name="token">
-    ///     The token.
+    ///     The password reset token.
     /// </param>
     Task SendPasswordResetAsync(AspNetUsers user, string token);
 }

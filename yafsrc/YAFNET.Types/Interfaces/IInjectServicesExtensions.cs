@@ -25,12 +25,12 @@
 namespace YAF.Types.Interfaces;
 
 /// <summary>
-/// The inject services extensions.
+/// The extension methods of <see cref="IInjectServices"/>.
 /// </summary>
 public static class IInjectServicesExtensions
 {
     /// <summary>
-    /// Injects instance with public properties marked with Inject attribute.
+    /// Injects the services into the public properties of the instance that are marked with the <see cref="InjectAttribute"/>.
     /// </summary>
     /// <param name="injectServices">
     /// The inject services.

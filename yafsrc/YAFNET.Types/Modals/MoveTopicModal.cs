@@ -27,26 +27,26 @@ namespace YAF.Types.Modals;
 using System.ComponentModel.DataAnnotations;
 
 /// <summary>
-/// Class MoveTopicModal.
+/// The dialog to move a topic to another forum.
 /// </summary>
 public class MoveTopicModal
 {
     /// <summary>
-    /// Gets or sets the forum list selected.
+    /// Gets or sets the id of the forum the topic is moved to.
     /// </summary>
     /// <value>The forum list selected.</value>
     [Required]
     public int ForumListSelected { get; set; }
 
     /// <summary>
-    /// Gets or sets the link days.
+    /// Gets or sets the number of days the link in the old forum is kept.
     /// </summary>
     /// <value>The link days.</value>
     public int LinkDays { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [leave pointer].
+    /// Gets or sets a value indicating whether a link to the moved topic is left in the old forum.
     /// </summary>
-    /// <value><c>true</c> if [leave pointer]; otherwise, <c>false</c>.</value>
+    /// <value><c>true</c> if a link is left in the old forum; otherwise, <c>false</c>.</value>
     public bool LeavePointer { get; set; }
 }

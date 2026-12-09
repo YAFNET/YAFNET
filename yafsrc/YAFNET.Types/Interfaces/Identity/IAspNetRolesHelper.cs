@@ -31,12 +31,12 @@ using YAF.Types.Models.Identity;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The AspNetRolesHelper interface.
+/// Manages the ASP.NET Identity roles (the forum groups are roles too) and creates the forum users of identity users.
 /// </summary>
 public interface IAspNetRolesHelper
 {
     /// <summary>
-    /// The add user to role.
+    /// Adds the user to the role.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -47,11 +47,11 @@ public interface IAspNetRolesHelper
     void AddUserToRole(AspNetUsers user, string role);
 
     /// <summary>
-    /// Creates the user in the YAF DB from the ASP.NET Membership user information.
-    ///   Also copies the Roles as groups into YAF DB for the current user
+    /// Creates the forum user of the ASP.NET Identity user (the display name is the user name), with the notification
+    ///   defaults of the board, and adds the user to the groups of the roles of the user.
     /// </summary>
     /// <param name="user">
-    ///     Current Membership User
+    ///     The identity user.
     /// </param>
     /// <param name="pageBoardId">
     ///     Current BoardID
@@ -62,11 +62,11 @@ public interface IAspNetRolesHelper
     Task<int?> CreateForumUserAsync(AspNetUsers user, int pageBoardId);
 
     /// <summary>
-    /// Creates the user in the YAF DB from the ASP.NET Membership user information.
-    ///   Also copies the Roles as groups into YAF DB for the current user
+    /// Creates the forum user of the ASP.NET Identity user, with the notification defaults of the board, and adds the
+    ///   user to the groups of the roles of the user.
     /// </summary>
     /// <param name="user">
-    ///     Current Membership User
+    ///     The identity user.
     /// </param>
     /// <param name="displayName">
     ///     The display Name.
@@ -80,7 +80,7 @@ public interface IAspNetRolesHelper
     Task<int?> CreateForumUserAsync(AspNetUsers user, string displayName, int pageBoardId);
 
     /// <summary>
-    /// The create role.
+    /// Creates a role.
     /// </summary>
     /// <param name="roleName">
     ///     The role name.
@@ -88,7 +88,7 @@ public interface IAspNetRolesHelper
     Task CreateRoleAsync(string roleName);
 
     /// <summary>
-    /// The delete role.
+    /// Deletes the role, if it exists.
     /// </summary>
     /// <param name="roleName">
     ///     The role name.
@@ -96,20 +96,20 @@ public interface IAspNetRolesHelper
     Task DeleteRoleAsync(string roleName);
 
     /// <summary>
-    /// Check if the forum user was created.
+    /// Creates the forum user of the identity user (see <see cref="CreateForumUserAsync(AspNetUsers, int)"/>), synchronously.
     /// </summary>
     /// <param name="user">The user.</param>
     /// <param name="pageBoardId">The page board ID.</param>
     /// <returns>
-    /// The did create forum user.
+    /// <c>true</c> if the forum user was created.
     /// </returns>
     bool DidCreateForumUser(AspNetUsers user, int pageBoardId);
 
     /// <summary>
-    /// Gets all roles.
+    /// Gets the names of all roles.
     /// </summary>
     /// <returns>
-    /// Returns all Roles
+    /// The role names.
     /// </returns>
     List<string> GetAllRoles();
 
@@ -120,46 +120,46 @@ public interface IAspNetRolesHelper
     ///     The user.
     /// </param>
     /// <returns>
-    /// Returns all Roles
+    /// The names of the roles of the user.
     /// </returns>
     Task<IList<string>> GetRolesForUserAsync(AspNetUsers user);
 
     /// <summary>
-    /// The get users in role.
+    /// Gets the users in the role.
     /// </summary>
     /// <param name="roleName">
     ///     The role name.
     /// </param>
     /// <returns>
-    /// The <see cref="List{T}"/>.
+    /// The users.
     /// </returns>
     Task<List<AspNetUsers>> GetUsersInRoleAsync(string roleName);
 
     /// <summary>
-    /// Is Member of Group.
+    /// Checks if the list contains the group as a group the user is a member of.
     /// </summary>
     /// <param name="groupName">
     /// The group name.
     /// </param>
     /// <param name="groups">
-    /// The member Groups.
+    /// The groups with the membership of a user.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if the user is a member of the group.
     /// </returns>
     bool IsMemberOfGroup(string groupName, List<GroupMember> groups);
 
     /// <summary>
-    /// Roles the exists.
+    /// Checks if the role exists.
     /// </summary>
     /// <param name="roleName">The role name.</param>
     /// <returns>
-    /// The role exists.
+    /// <c>true</c> if the role exists.
     /// </returns>
     Task<bool> RoleNameExistsAsync(string roleName);
 
     /// <summary>
-    /// Sets up the user roles from the "start" settings for a given group/role
+    /// Adds the user to the roles of the start groups of the board (the groups new users join, guest groups excluded).
     /// </summary>
     /// <param name="pageBoardId">
     ///     Current BoardID
@@ -170,7 +170,8 @@ public interface IAspNetRolesHelper
     Task SetupUserRolesAsync(int pageBoardId, AspNetUsers user);
 
     /// <summary>
-    /// Syncs the ASP.NET roles with YAF group based on YAF (not bi-directional)
+    /// Creates the missing roles of the groups of the board (guest groups excluded); roles are not deleted (not
+    /// bi-directional).
     /// </summary>
     /// <param name="pageBoardId">The page board ID.</param>
     Task SyncRolesAsync(int pageBoardId);

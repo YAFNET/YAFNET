@@ -27,12 +27,12 @@ namespace YAF.Types.Extensions.Data;
 using System.Data;
 
 /// <summary>
-/// The function session extensions.
+/// Extension methods to bind database commands to a transaction.
 /// </summary>
 public static class IDbFunctionSessionExtensions
 {
     /// <summary>
-    /// The setup.
+    /// Sets the connection and the transaction of the command to the ones of <paramref name="dbTransaction"/>.
     /// </summary>
     /// <param name="command">
     /// The command.

@@ -28,19 +28,18 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 /// <summary>
-/// The FormatMessage Interface
+/// Formats the messages (BB code to HTML) and cleans message texts.
 /// </summary>
 public interface IFormatMessage
 {
     /// <summary>
-    /// The method to detect a forbidden BBCode tag from delimited by 'delimiter' list
-    ///   'stringToMatch'
+    /// Finds the BB code tags in the text that are not in the list of allowed BB codes.
     /// </summary>
     /// <param name="stringToClear">
-    /// Input string
+    /// The text to check.
     /// </param>
     /// <param name="stringToMatch">
-    /// String with delimiter
+    /// The allowed BB codes, separated by <paramref name="delimiter"/> (e.g. <c>URL,IMG</c>).
     /// </param>
     /// <param name="delimiter">
     /// The delimiter
@@ -51,15 +50,18 @@ public interface IFormatMessage
     string BBCodeForbiddenDetector(string stringToClear, string stringToMatch, char delimiter);
 
     /// <summary>
-    /// Format message with all bb codes as an asynchronous operation.
+    /// Formats the message for the display: HTML-encodes the text and converts the BB codes (also the custom BB codes),
+    /// the bad words and the emoji short names.
     /// </summary>
     /// <param name="message">The message.</param>
     /// <param name="messageId">The message identifier.</param>
     /// <param name="messageAuthorUserId">The message author user identifier.</param>
-    /// <param name="targetBlankOverride">if set to <c>true</c> [target blank override].</param>
-    /// <param name="messageLastEdited">The message last edited.</param>
+    /// <param name="targetBlankOverride">If set to <c>true</c> the links open in a new window (even when the board
+    /// setting <c>BlankLinks</c> is off).</param>
+    /// <param name="messageLastEdited">The time the message was last edited; links of messages older than the board
+    /// setting <c>DisableNoFollowLinksAfterDay</c> get no <c>nofollow</c>.</param>
     /// <param name="messageFlags">The flags of the message, a message of the html editor of older versions is converted.</param>
-    /// <returns>A Task&lt;System.String&gt; representing the asynchronous operation.</returns>
+    /// <returns>The formatted message (HTML).</returns>
     Task<string> FormatMessageWithAllBBCodesAsync(string message,
         int messageId,
         int? messageAuthorUserId = null,
@@ -68,7 +70,8 @@ public interface IFormatMessage
         MessageFlags messageFlags = null);
 
     /// <summary>
-    /// Format the Syndication Message
+    /// Formats a message for the RSS/Atom feeds: like <see cref="FormatMessageWithAllBBCodesAsync"/>, but the hidden
+    /// content is removed and the spoiler tags are dropped (their content is kept).
     /// </summary>
     /// <param name="message">
     ///     The message.
@@ -83,51 +86,54 @@ public interface IFormatMessage
     Task<string> FormatSyndicationMessageAsync(string message, int messageId, int messageAuthorId, MessageFlags messageFlags = null);
 
     /// <summary>
-    /// Removes nested quotes from the given message body.
+    /// Removes the quotes (<c>[quote]</c>) from the message body, so a quote of the message contains no nested quotes.
     /// </summary>
     /// <param name="body">
-    /// Message body test to remove nested quotes from
+    /// Message body to remove the quotes from
     /// </param>
     /// <returns>
-    /// A version of <paramref name="body"/> that contains no nested quotes.
+    /// A version of <paramref name="body"/> that contains no quotes.
     /// </returns>
     string RemoveNestedQuotes(string body);
 
     /// <summary>
-    /// Removes BBCode Posted Hidden Content
+    /// Removes the hidden content (<c>[hide]</c>, <c>[hide-reply]</c>, <c>[hide-thanks]</c>, <c>[hide-posts]</c>,
+    /// <c>[group-hide]</c> ...) with its tags.
     /// </summary>
     /// <param name="body">
     /// Message body to remove the hidden content from
     /// </param>
     /// <returns>
-    /// The Cleaned body.
+    /// The cleaned body, or an empty string when the check timed out (hidden content is never shown).
     /// </returns>
     string RemoveHiddenBBCodeContent(string body);
 
     /// <summary>
-    /// Removes Custom BBCodes
+    /// Removes the <c>[spoiler]</c> tags, their content is kept.
     /// </summary>
     /// <param name="body">
-    /// Message body to remove the hidden content from
+    /// Message body to remove the tags from
     /// </param>
     /// <returns>
-    /// The Cleaned body.
+    /// The cleaned body.
     /// </returns>
     string RemoveCustomBBCodes(string body);
 
     /// <summary>
-    /// The repair html.
+    /// Prepares the text of a message for the BB code conversion: makes the line breaks <c>\r\n</c> and HTML-encodes the
+    /// text.
     /// </summary>
     /// <param name="html">
-    /// The html.
+    /// The text.
     /// </param>
     /// <returns>
-    /// The repaired html.
+    /// The encoded text.
     /// </returns>
     string RepairHtml(string html);
 
     /// <summary>
-    /// Surrounds a word list with prefix/postfix. Case insensitive.
+    /// Surrounds the words of the list (only words longer than 3 characters) with prefix/postfix, e.g. to highlight the
+    /// search words. Case insensitive.
     /// </summary>
     /// <param name="message">
     /// The message.
@@ -142,7 +148,7 @@ public interface IFormatMessage
     /// The postfix.
     /// </param>
     /// <returns>
-    /// The surround word list.
+    /// The message with the surrounded words.
     /// </returns>
     string SurroundWordList(
         string message, IList<string> wordList, string prefix, string postfix);
