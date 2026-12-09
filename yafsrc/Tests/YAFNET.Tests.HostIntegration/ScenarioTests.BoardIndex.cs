@@ -103,6 +103,27 @@ public partial class ScenarioTests
             OkPage(response, body);
         }
 
+        // the script requests of an index open in another tab don't change the page the member looks at
+        // (the member stays in "users browsing this topic")
+        var topicId = this.Scalar("select TopicID from yaf_Topic where Topic = 'New in the image forum'");
+        var readerId = this.UserId("IndexReader");
+
+        (response, body) = await HtmlForms.GetAsync(member, $"/topic/{topicId}/new-in-the-image-forum");
+
+        OkPage(response, body);
+
+        this.Scalar($"select count(*) from yaf_Active where UserID = {readerId} and TopicID = {topicId}").Should().Be(1, "the member reads the topic");
+
+        foreach (var part in new[] { "/RefreshCategories", "/ShowMore?index=1", "/ActiveDiscussions" })
+        {
+            (response, body) = await HtmlForms.GetAsync(member, part);
+
+            OkPage(response, body);
+
+            this.Scalar($"select count(*) from yaf_Active where UserID = {readerId} and TopicID = {topicId}")
+                .Should().Be(1, $"{part} is a request of the open index, not a visit");
+        }
+
         // a handler the page does not have
         using (var unknown = await member.GetAsync("/NoSuchHandler"))
         {
