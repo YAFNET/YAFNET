@@ -39,7 +39,7 @@ using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The User controller.
+/// The users for the user select boxes and the mentions of the editor.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [CamelCaseOutput]
@@ -49,13 +49,13 @@ using YAF.Types.Objects.Model;
 public class UserController : ForumBaseController
 {
     /// <summary>
-    /// Gets all found Users.
+    /// Gets a page of 15 users of the current board, filtered by the search term. Only admins and forum moderators can call it.
     /// </summary>
     /// <param name="searchTopic">
-    /// The search topic.
+    /// The search term and the page index.
     /// </param>
     /// <returns>
-    /// The <see cref="IActionResult"/>.
+    /// The users as <see cref="SelectPagedOptions"/> (the display name or the user name), or not found for other users.
     /// </returns>
     [ValidateAntiForgeryToken]
     [HttpPost("GetUsers")]
@@ -96,10 +96,13 @@ public class UserController : ForumBaseController
     }
 
     /// <summary>
-    /// Gets the forum user info as JSON string for the hover cards
+    /// Gets the users for the mentions of the editor: up to 20 approved members of the current board whose name starts
+    /// with the search text (at least 3 characters), without the users the current user ignores.
     /// </summary>
+    /// <param name="users">The search text.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The id, name and avatar of each user (an empty list for a search text that is too short), or not found when
+    /// there is no board context or the search failed.
     /// </returns>
     [ValidateAntiForgeryToken]
     [Authorize]

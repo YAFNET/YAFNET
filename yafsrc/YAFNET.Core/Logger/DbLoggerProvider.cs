@@ -31,17 +31,17 @@ using Microsoft.Extensions.Logging;
 using YAF.Types.Interfaces;
 
 /// <summary>
-/// The YAF DB logger provider.
+/// Creates the <see cref="DbLogger"/> instances that write into the event log table of the forum.
 /// </summary>
 public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
 {
     /// <summary>
-    /// The scope provider
+    /// The scope provider.
     /// </summary>
     private IExternalScopeProvider scopeProvider;
 
     /// <summary>
-    /// The settings change token
+    /// The settings change token, disposed with the provider.
     /// </summary>
     protected IDisposable SettingsChangeToken;
 
@@ -64,7 +64,7 @@ public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
     }
 
     /// <summary>
-    /// Releases unmanaged and - optionally - managed resources.
+    /// Disposes the settings change token.
     /// </summary>
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
@@ -84,7 +84,7 @@ public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
     /// Initializes a new instance of the <see cref="DbLoggerProvider"/> class.
     /// </summary>
     /// <param name="injectServices">
-    /// The inject services.
+    /// The service that injects the properties of the created loggers.
     /// </param>
     public DbLoggerProvider(IInjectServices injectServices)
     {
@@ -92,7 +92,7 @@ public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
     }
 
     /// <summary>
-    /// Gets or sets InjectServices.
+    /// Gets or sets the service that injects the properties of the created loggers.
     /// </summary>
     public IInjectServices InjectServices { get; set; }
 
@@ -110,7 +110,7 @@ public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
     }
 
     /// <summary>
-    /// Gets the scope provider.
+    /// Gets the scope provider; a new one is created if none was set.
     /// </summary>
     /// <value>The scope provider.</value>
     internal IExternalScopeProvider ScopeProvider => this.scopeProvider ??= new LoggerExternalScopeProvider();

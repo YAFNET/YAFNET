@@ -38,7 +38,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The Reputation controller.
+/// The reputation vote buttons of the posts: gives the author of a post a reputation point or takes one away.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [Authorize]
@@ -46,8 +46,11 @@ using YAF.Types.Objects.Model;
 public class ReputationController : ForumBaseController
 {
     /// <summary>
-    /// Adds the user reputation.
+    /// Gives the author of a post one reputation point from the current user. The post must be one of the posts of
+    /// the page the user is on (the page data of the session), and the user must be allowed to vote.
     /// </summary>
+    /// <param name="m">The message id.</param>
+    /// <returns>A redirect to the post.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("AddReputation/{m:int}")]
@@ -95,8 +98,11 @@ public class ReputationController : ForumBaseController
     }
 
     /// <summary>
-    /// Removes the user reputation.
+    /// Takes one reputation point from the author of a post. The post must be one of the posts of the page the user
+    /// is on (the page data of the session), and negative votes must be allowed.
     /// </summary>
+    /// <param name="m">The message id.</param>
+    /// <returns>A redirect to the post.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("RemoveReputation/{m:int}")]
@@ -141,11 +147,12 @@ public class ReputationController : ForumBaseController
     }
 
     /// <summary>
-    /// The same rules the post page uses to show the vote buttons, checked again because the request can be sent directly.
+    /// Checks whether the current user can vote for the author of the post: the same rules the post page uses to show
+    /// the vote buttons, checked again because the request can be sent directly.
     /// </summary>
     /// <param name="source">The voted post.</param>
-    /// <param name="voteDown">Down vote.</param>
-    /// <returns>Returns if the current user can vote for the author of the post.</returns>
+    /// <param name="voteDown">If set to <c>true</c> the vote is a down vote.</param>
+    /// <returns><see langword="true"/> if the current user can vote for the author of the post.</returns>
     private async Task<bool> CanVoteAsync(PagedMessage source, bool voteDown)
     {
         var settings = this.PageBoardContext.BoardSettings;

@@ -27,7 +27,8 @@ namespace YAF.Core.Events.Cache;
 using YAF.Types.Attributes;
 
 /// <summary>
-///     The attachment event handle file delete.
+///     Clears the cached data that a new user changes: the lazy data of the user, the active discussions and
+///     the registered users by month.
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
 public class NewUserClearActiveLazyEvent : IHandleEvent<NewUserRegisteredEvent>
@@ -49,12 +50,12 @@ public class NewUserClearActiveLazyEvent : IHandleEvent<NewUserRegisteredEvent>
     public IDataCache DataCache { get; set; }
 
     /// <summary>
-    ///     Gets the order.
+    ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 10000;
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached lazy data of the new user, the active discussions and the registered users by month.
     /// </summary>
     /// <param name="event">
     ///     The event.

@@ -34,7 +34,8 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-/// The Update Search Index task.
+/// Updates the search index with the posts changed since the last update (all posts on the first or a forced update),
+/// every <see cref="BoardSettings.UpdateSearchIndexEveryXHours"/> hours at night or when the update is forced.
 /// </summary>
 public class UpdateSearchIndexTask : LongBackgroundTask
 {
@@ -64,8 +65,9 @@ public class UpdateSearchIndexTask : LongBackgroundTask
     public override string TaskDescription => "Updates the search index.";
 
     /// <summary>
-    /// The run once.
+    /// Updates the search index if it is time; nothing is done during the installation. A failure is logged.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     public async override Task RunOnceAsync()
     {
         try
@@ -120,6 +122,10 @@ public class UpdateSearchIndexTask : LongBackgroundTask
         }
     }
 
+    /// <summary>
+    /// Gets the time of the last search index update from the board settings.
+    /// </summary>
+    /// <returns>The time of the last update, <see cref="DateTime.MinValue"/> if there was none or it can't be read.</returns>
     private static DateTime GetLastSend()
     {
         var lastSend = DateTime.MinValue;
@@ -144,10 +150,13 @@ public class UpdateSearchIndexTask : LongBackgroundTask
     }
 
     /// <summary>
-    /// The is time to update search index.
+    /// Determines whether it is time to update the search index: the update is forced, or the last update is older
+    /// than the configured hours and it is night (before 6 am server time). If so, the time of the update is saved
+    /// (and the forced update is reset).
     /// </summary>
+    /// <param name="lastSend">The time (UTC) of the last update.</param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the search index is to be updated now.
     /// </returns>
     private static bool IsTimeToUpdateSearchIndex(DateTime lastSend)
     {

@@ -141,7 +141,7 @@ public class DraftController : ForumBaseController
     /// </summary>
     /// <param name="forumId">The forum of a new topic.</param>
     /// <param name="topicId">The topic of a reply.</param>
-    /// <returns>Returns if the user can write the draft.</returns>
+    /// <returns><see langword="true"/> if the user can write the draft.</returns>
     private bool CanWrite(out int? forumId, out int? topicId)
     {
         forumId = null;

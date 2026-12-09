@@ -31,30 +31,32 @@ using YAF.Types.Objects;
 namespace YAF.Core.Hubs;
 
 /// <summary>
-/// Class NotificationClient.
+/// Sends the notifications of the <see cref="NotificationHub"/> to the clients from outside the hub (e.g. from an
+/// event handler).
 /// </summary>
 public class NotificationClient
 {
     /// <summary>
-    /// The notification hub
+    /// The context of the notification hub.
     /// </summary>
     private readonly IHubContext<NotificationHub, INotificationClient> notificationHub;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="NotificationClient"/> class.
     /// </summary>
-    /// <param name="hub">The hub.</param>
+    /// <param name="hub">The context of the notification hub.</param>
     public NotificationClient(IHubContext<NotificationHub, INotificationClient> hub)
     {
         this.notificationHub = hub;
     }
 
     /// <summary>
-    /// Sends the activity asynchronous.
+    /// Tells the connections of a user that there is new activity (the page shows the notification icon if
+    /// <paramref name="alerts"/> is greater than zero).
     /// </summary>
     /// <param name="userName">Name of the user.</param>
-    /// <param name="alerts">The alerts.</param>
-    /// <returns>Task.</returns>
+    /// <param name="alerts">The number of new alerts.</param>
+    /// <returns>A task that represents the send.</returns>
     public Task SendActivityAsync(string userName, int alerts)
     {
         return this.notificationHub
@@ -68,7 +70,7 @@ public class NotificationClient
     /// (they joined the group of the forum in <see cref="NotificationHub.SubscribeAsync"/>).
     /// </summary>
     /// <param name="info">The ids of the post.</param>
-    /// <returns>Task.</returns>
+    /// <returns>A task that represents the send.</returns>
     public Task SendPostPublishedAsync(PostPublishedInfo info)
     {
         return this.notificationHub
@@ -81,7 +83,7 @@ public class NotificationClient
     /// Tells the user that new achievements are unlocked (the page loads and shows them).
     /// </summary>
     /// <param name="userName">The name of the user.</param>
-    /// <returns>Task.</returns>
+    /// <returns>A task that represents the send.</returns>
     public Task SendAchievementUnlockedAsync(string userName)
     {
         return this.notificationHub

@@ -36,7 +36,7 @@ using YAF.Types.Attributes;
 using YAF.Types.Objects;
 
 /// <summary>
-/// BBCode Controller
+/// The import dialog of the admin page of the BB code extensions.
 /// Implements the <see cref="ForumBaseController" />
 /// </summary>
 /// <seealso cref="ForumBaseController" />
@@ -49,9 +49,11 @@ using YAF.Types.Objects;
 public class BBCodeController : ForumBaseController
 {
     /// <summary>
-    /// Import
+    /// Imports BB code extensions from an uploaded XML file into the current board. Only admins with access to
+    /// the BB codes page can call it.
     /// </summary>
-    /// <returns>IActionResult.</returns>
+    /// <param name="file">The uploaded XML file.</param>
+    /// <returns>A message for the dialog: the number of imported BB codes, or a warning or error when no file was chosen or the import failed.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Import")]
     public async Task<IActionResult> Import([FromForm] IFormFile file)

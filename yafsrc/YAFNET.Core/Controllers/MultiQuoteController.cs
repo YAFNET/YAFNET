@@ -29,7 +29,7 @@ using YAF.Types.Attributes;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The MultiQuote Button controller.
+/// The multi quote button of the posts: collects the posts that are quoted together in the next reply.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [CamelCaseOutput]
@@ -39,10 +39,10 @@ using YAF.Types.Objects;
 public class MultiQuoteController : ForumBaseController
 {
     /// <summary>
-    /// Handles the multi quote Button.
+    /// Adds a post to the multi quote list of the session, or removes it from the list.
     /// </summary>
     /// <param name="quoteButton">
-    /// The quote Button.
+    /// The button that was clicked: its id, the post and its topic, and whether the post is added (checked) or removed.
     /// </param>
     /// <returns>
     /// Returns the button id, the button shows the selection itself (checked state)

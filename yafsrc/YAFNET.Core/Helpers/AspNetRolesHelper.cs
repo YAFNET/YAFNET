@@ -36,7 +36,8 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The role membership helper.
+/// Manages the ASP.NET Identity roles of the forum (they have the names of the forum groups) and creates the forum
+/// users of identity users.
 /// </summary>
 public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
 {
@@ -52,17 +53,17 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; protected set; }
 
     /// <summary>
-    /// The users.
+    /// Gets the roles.
     /// </summary>
     public IQueryable<AspNetRoles> Roles => this.Get<IAspNetRoleManager>().AspNetRoles;
 
     /// <summary>
-    /// The add user to role.
+    /// Adds the user to the role.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -94,8 +95,9 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Creates the user in the YAF DB from the ASP.NET Membership user information.
-    ///   Also copies the Roles as groups into YAF DB for the current user
+    /// Creates the user in the YAF DB from the ASP.NET Membership user information, with the notification
+    /// defaults of the board. Also copies the Roles as groups into YAF DB for the current user.
+    /// Errors are logged, not thrown.
     /// </summary>
     /// <param name="user">
     ///     Current Membership User
@@ -155,11 +157,12 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The create role.
+    /// Creates the role.
     /// </summary>
     /// <param name="roleName">
     ///     The role name.
     /// </param>
+    /// <returns>A task.</returns>
     public Task CreateRoleAsync(string roleName)
     {
         var role = new AspNetRoles { Name = roleName };
@@ -168,11 +171,12 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The delete role.
+    /// Deletes the role, if it exists.
     /// </summary>
     /// <param name="roleName">
     ///     The role name.
     /// </param>
+    /// <returns>A task.</returns>
     public async Task DeleteRoleAsync(string roleName)
     {
         var role = await this.Get<IAspNetRoleManager>().FindByRoleNameAsync(roleName);
@@ -186,12 +190,12 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Check if the forum user was created.
+    /// Creates the forum user of the identity user, see <see cref="CreateForumUserAsync(AspNetUsers, int)"/>.
     /// </summary>
     /// <param name="user">The user.</param>
     /// <param name="pageBoardId">The page board ID.</param>
     /// <returns>
-    /// The did create forum user.
+    /// <see langword="true"/> if the forum user was created.
     /// </returns>
     public bool DidCreateForumUser(AspNetUsers user, int pageBoardId)
     {
@@ -226,7 +230,7 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The get users in role.
+    /// Gets the users in the role.
     /// </summary>
     /// <param name="roleName">
     ///     The role name.
@@ -240,16 +244,16 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Is Member of Group.
+    /// Checks whether the list of groups contains the group with the name as a group of the user.
     /// </summary>
     /// <param name="groupName">
     /// The group name.
     /// </param>
     /// <param name="groups">
-    /// The member Groups.
+    /// The groups with the membership of the user.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the user is a member of the group.
     /// </returns>
     public bool IsMemberOfGroup(string groupName, List<GroupMember> groups)
     {
@@ -258,11 +262,11 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Roles the exists.
+    /// Checks whether a role with the name exists.
     /// </summary>
     /// <param name="roleName">The role name.</param>
     /// <returns>
-    /// The role exists.
+    /// <see langword="true"/> if the role exists.
     /// </returns>
     public Task<bool> RoleNameExistsAsync(string roleName)
     {
@@ -270,7 +274,8 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Sets up the user roles from the "start" settings for a given group/role
+    /// Adds the user to the roles of the start groups of the board (the groups new users get, not the guest
+    /// group).
     /// </summary>
     /// <param name="pageBoardId">
     ///     Current BoardID
@@ -278,6 +283,7 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     /// <param name="user">
     ///     The user.
     /// </param>
+    /// <returns>A task.</returns>
     public async Task SetupUserRolesAsync(int pageBoardId, AspNetUsers user)
     {
         var groups = await this.GetRepository<Group>()
@@ -293,9 +299,11 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Syncs the ASP.NET roles with YAF group based on YAF (not bi-directional)
+    /// Syncs the ASP.NET roles with YAF group based on YAF (not bi-directional): creates the missing roles of the
+    /// groups of the board (not the guest group).
     /// </summary>
     /// <param name="pageBoardId">The page board ID.</param>
+    /// <returns>A task.</returns>
     public async Task SyncRolesAsync(int pageBoardId)
     {
         var groups = await this.GetRepository<Group>().GetAsync(g => g.BoardID == pageBoardId && (g.Flags & 2) != 2);

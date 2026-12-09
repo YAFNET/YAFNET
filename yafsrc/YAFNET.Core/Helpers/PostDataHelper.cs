@@ -29,22 +29,22 @@ using System;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The post data helper wrapper.
+/// The state of a post in a topic and what the current user can do with it (edit, delete, reply, ...).
 /// </summary>
 public class PostDataHelperWrapper
 {
     /// <summary>
-    /// The _forum flags.
+    /// The flags of the forum of the post.
     /// </summary>
     private ForumFlags forumFlags;
 
     /// <summary>
-    /// The _message flags.
+    /// The flags of the post.
     /// </summary>
     private MessageFlags messageFlags;
 
     /// <summary>
-    /// The _topic flags.
+    /// The flags of the topic of the post.
     /// </summary>
     private TopicFlags topicFlags;
 
@@ -59,7 +59,7 @@ public class PostDataHelperWrapper
     /// Initializes a new instance of the <see cref="PostDataHelperWrapper"/> class.
     /// </summary>
     /// <param name="dataRow">
-    /// The data row.
+    /// The post.
     /// </param>
     public PostDataHelperWrapper(PagedMessage dataRow)
         : this()
@@ -68,7 +68,7 @@ public class PostDataHelperWrapper
     }
 
     /// <summary>
-    /// Gets or sets DataRow.
+    /// Gets or sets the post. Setting it reads the flags of the post, its topic and its forum.
     /// </summary>
     public PagedMessage DataRow {
         get;
@@ -93,12 +93,12 @@ public class PostDataHelperWrapper
     }
 
     /// <summary>
-    /// Gets UserId.
+    /// Gets the user id of the author.
     /// </summary>
     public int UserId => this.DataRow.UserID;
 
     /// <summary>
-    /// The is guest.
+    /// Gets a value indicating whether the post was written by a guest.
     /// </summary>
     public bool IsGuest => this.DataRow.IsGuest;
 
@@ -125,12 +125,14 @@ public class PostDataHelperWrapper
     public bool IsLocked => this.messageFlags is { IsLocked: true };
 
     /// <summary>
-    /// Gets a value indicating whether CanThankPost.
+    /// Gets a value indicating whether the current user can thank the post (it is not the own post).
     /// </summary>
     public bool CanThankPost => this.DataRow.UserID != BoardContext.Current.PageUserID;
 
     /// <summary>
-    /// Gets a value indicating whether CanEditPost.
+    /// Gets a value indicating whether the current user can edit the post: the author (a guest from the same IP
+    /// address) while the post, topic and forum are not locked, or a moderator, with the edit access of the forum;
+    /// or anybody who can edit it as wiki post.
     /// </summary>
     public bool CanEditPost =>
         (!this.PostLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked &&
@@ -151,7 +153,8 @@ public class PostDataHelperWrapper
     public bool CanChangeWiki => WikiPostHelper.CanChangeWiki(BoardContext.Current, this.UserId, this.messageFlags);
 
     /// <summary>
-    /// Gets a value indicating whether PostLocked.
+    /// Gets a value indicating whether the post is locked: it is locked explicitly, or (not for admins) it is older
+    /// than the days of the <c>LockPosts</c> board setting.
     /// </summary>
     public bool PostLocked
     {
@@ -180,12 +183,13 @@ public class PostDataHelperWrapper
     public bool PostDeleted => this.messageFlags.IsDeleted;
 
     /// <summary>
-    /// Gets a value indicating whether PostDeleted.
+    /// Gets a value indicating whether the post is marked as the answer of the topic.
     /// </summary>
     public bool PostIsAnswer => this.messageFlags.IsAnswer;
 
     /// <summary>
-    /// Gets a value indicating whether CanAttach.
+    /// Gets a value indicating whether the current user can attach files to the post: the author while the post,
+    /// topic and forum are not locked, or a moderator, with the upload access of the forum.
     /// </summary>
     public bool CanAttach =>
         (!this.PostLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked &&
@@ -193,7 +197,8 @@ public class PostDataHelperWrapper
         BoardContext.Current.UploadAccess;
 
     /// <summary>
-    /// Gets a value indicating whether CanDeletePost.
+    /// Gets a value indicating whether the current user can delete the post: the author (a guest from the same IP
+    /// address) while the post, topic and forum are not locked, or a moderator, with the delete access of the forum.
     /// </summary>
     public bool CanDeletePost =>
         (!this.PostLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked &&
@@ -203,14 +208,16 @@ public class PostDataHelperWrapper
         BoardContext.Current.ForumDeleteAccess;
 
     /// <summary>
-    /// Gets a value indicating whether CanUnDeletePost.
+    /// Gets a value indicating whether the current user can restore the deleted post: a user who can delete it,
+    /// a post deleted by a moderator only a moderator.
     /// </summary>
     public bool CanUnDeletePost =>
         this.PostDeleted && this.CanDeletePost
                          && (!this.DataRow.IsModeratorChanged || BoardContext.Current.ForumModeratorAccess);
 
     /// <summary>
-    /// Gets a value indicating whether CanReply.
+    /// Gets a value indicating whether the current user can reply to the post: the post, topic and forum are not
+    /// locked (moderators also when they are), with the reply access of the forum.
     /// </summary>
     public bool CanReply =>
         (!this.messageFlags.IsLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked ||

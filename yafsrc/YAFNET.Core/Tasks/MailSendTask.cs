@@ -59,8 +59,9 @@ public class MailSendTask : IntermittentBackgroundTask
     public override string TaskDescription => "Sends the mails of the mail queue";
 
     /// <summary>
-    /// Runs the task.
+    /// Sends the due mails and, once an hour, deletes the old entries of the queue; a failure is logged.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     public async override Task RunOnceAsync()
     {
         try

@@ -38,7 +38,7 @@ using YAF.Types.Objects;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The Notifications controller.
+/// The notifications menu of the current user.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [CamelCaseOutput]
@@ -48,13 +48,14 @@ using YAF.Types.Attributes;
 public class NotifyController : ForumBaseController
 {
     /// <summary>
-    /// Gets the paged attachments.
+    /// Gets a page of the unread notifications of the current user: reactions, mentions, quotes, replies in watched
+    /// forums and topics, and unlocked achievements. Notifications of topics the user can't read (anymore) are left out.
     /// </summary>
     /// <param name="pagedResults">
-    /// The paged Results.
+    /// The page number and the page size (1 to 100).
     /// </param>
     /// <returns>
-    /// Returns the Attachment List as Grid Data Set
+    /// The notifications as rendered dropdown items in the <see cref="GridDataSet.AttachmentList"/>.
     /// </returns>
     [ValidateAntiForgeryToken]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(GridDataSet))]

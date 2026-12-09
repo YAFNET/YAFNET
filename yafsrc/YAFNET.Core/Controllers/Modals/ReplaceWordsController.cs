@@ -41,7 +41,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Replace Words Controller
+/// The dialogs of the admin page of the replace words: import and add or edit.
 /// Implements the <see cref="ForumBaseController" />
 /// </summary>
 /// <seealso cref="ForumBaseController" />
@@ -54,9 +54,13 @@ using YAF.Types.Objects;
 public class ReplaceWordsController : ForumBaseController
 {
     /// <summary>
-    /// Import
+    /// Imports replace words from an uploaded XML file (a <c>YafReplaceWords</c> table with <c>badword</c> and
+    /// <c>goodword</c> columns) into the current board; words that exist already are skipped. Only admins with access
+    /// to the replace words page can call it.
     /// </summary>
-    /// <returns>IActionResult.</returns>
+    /// <param name="file">The uploaded XML file.</param>
+    /// <returns>A message for the dialog: the number of imported words, or a warning or error when no file was chosen,
+    /// the file has the wrong format or the import failed.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Import")]
     public async Task<IActionResult> Import([FromForm] IFormFile file)
@@ -132,10 +136,11 @@ public class ReplaceWordsController : ForumBaseController
     }
 
     /// <summary>
-    /// Add or Edit
+    /// Adds a replace word or changes an existing one. The bad word is a regular expression, HTML is removed from the
+    /// good word. Only admins with access to the replace words page can call it.
     /// </summary>
-    /// <param name="model">The model.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="model">The bad word and the good word (id 0 adds a new one).</param>
+    /// <returns>OK, or a warning message for the dialog when the bad word is no valid regular expression or already exists.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Edit")]
     public async Task<IActionResult> Edit([FromBody] ReplaceWordsEditModal model)

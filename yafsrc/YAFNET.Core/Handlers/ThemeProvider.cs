@@ -25,27 +25,27 @@ namespace YAF.Core.Handlers;
 using System;
 
 /// <summary>
-/// The theme handler.
+/// Provides the theme of the current page, created on first use.
 /// </summary>
 public class ThemeProvider
 {
     /// <summary>
-    ///   The init theme.
+    ///   A value indicating whether the theme is initialized.
     /// </summary>
     private bool initTheme;
 
     /// <summary>
-    ///   The after init.
+    ///   Occurs after the theme was initialized.
     /// </summary>
     public event EventHandler<EventArgs> AfterInit;
 
     /// <summary>
-    ///   The before init.
+    ///   Occurs before the theme is initialized.
     /// </summary>
     public event EventHandler<EventArgs> BeforeInit;
 
     /// <summary>
-    ///   Gets or sets Theme.
+    ///   Gets or sets the theme; it is initialized on first use.
     /// </summary>
     public ITheme Theme
     {
@@ -67,7 +67,9 @@ public class ThemeProvider
     }
 
     /// <summary>
-    /// Sets the theme class up for usage
+    /// Initializes the theme: the theme of the user (if users may choose one), else the theme of the forum, else the
+    /// theme of the board (outside of a request always the theme of the board). An invalid theme falls back to
+    /// <c>yaf</c>. Raises <see cref="BeforeInit"/> and <see cref="AfterInit"/>.
     /// </summary>
     private void InitTheme()
     {

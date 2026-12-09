@@ -58,12 +58,12 @@ public class RemoveDeviceSubscriptionOnLogout : IHaveServiceLocator, IHandleEven
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    ///     Gets the order.
+    ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 10000;
 
     /// <summary>
-    /// The handle.
+    /// Deletes the push subscription of the user for the device of the current request (found by its user agent).
     /// </summary>
     /// <param name="event">
     ///     The event.

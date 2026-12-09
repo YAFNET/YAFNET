@@ -36,7 +36,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF Reaction controller.
+/// The reactions of the members to the posts.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [CamelCaseOutput]
@@ -56,7 +56,8 @@ public class ReactionController : ForumBaseController
     /// The reaction (see <see cref="ReactionType"/>).
     /// </param>
     /// <returns>
-    /// Returns the Reaction Info
+    /// The reactions of the post after the change, or not found for a guest, an unknown reaction, a post the user
+    /// can't read or an own post.
     /// </returns>
     [ValidateAntiForgeryToken]
     [Authorize]

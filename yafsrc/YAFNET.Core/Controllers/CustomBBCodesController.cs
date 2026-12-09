@@ -37,16 +37,17 @@ using YAF.Core.BasePages;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The CustomBBCodes controller.
+/// The custom BB codes of the board for the editor (the editor adds them to its toolbar and commands).
 /// </summary>
 [Route("api/[controller]")]
 public class CustomBBCodes : ForumBaseController
 {
     /// <summary>
-    /// Gets the forum user info as JSON string for the hover cards
+    /// Gets the custom BB codes of the board (without the internal <c>ALBUMIMG</c> and <c>ATTACH</c> codes).
     /// </summary>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The name of each custom BB code and whether it is shown in the toolbar of the editor,
+    /// or not found when there is no board context or the codes could not be loaded.
     /// </returns>
     [CamelCaseOutput]
     [Produces(MediaTypeNames.Application.Json)]

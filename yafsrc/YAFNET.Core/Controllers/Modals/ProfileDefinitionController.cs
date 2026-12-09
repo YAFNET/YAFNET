@@ -35,7 +35,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Profile Definition Controller
+/// The dialog of the admin page of the custom profile fields (profile definitions).
 /// Implements the <see cref="ForumBaseController" />
 /// </summary>
 /// <seealso cref="ForumBaseController" />
@@ -48,10 +48,11 @@ using YAF.Types.Objects;
 public class ProfileDefinitionController : ForumBaseController
 {
     /// <summary>
-    /// Edit Server
+    /// Adds a profile definition or changes an existing one of the current board. Only admins with access to the
+    /// profile definitions page can call it.
     /// </summary>
-    /// <param name="model">The model.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="model">The profile definition (id 0 adds a new one).</param>
+    /// <returns>OK, a warning message for the dialog when the name is missing, or not found when the definition belongs to another board.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Edit")]
     public async Task<IActionResult> Edit([FromBody] EditProfileDefinitionModal model)

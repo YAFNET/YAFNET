@@ -25,15 +25,17 @@
 namespace YAF.Core.Helpers;
 
 /// <summary>
-/// Class StringHelper.
+/// String extension methods.
 /// </summary>
 public static class StringHelper
 {
     /// <summary>
-    /// Gets the abbreviation.
+    /// Gets the abbreviation of a name (e.g. for the generated avatar): the first letters of the first two words,
+    /// the upper case letters of a single word (2 or 3), or the first three letters, in upper case and without
+    /// diacritics.
     /// </summary>
-    /// <param name="data">The data.</param>
-    /// <returns>System.String.</returns>
+    /// <param name="data">The name.</param>
+    /// <returns>The abbreviation, <c>?</c> if the name has no letters that can be written in ASCII.</returns>
     public static string GetAbbreviation(this string data)
     {
         var trimmedData = (data ?? string.Empty).Unidecode().Trim();

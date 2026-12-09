@@ -48,13 +48,13 @@ using YAF.Types.Interfaces.Data;
 using EventLog = YAF.Types.Models.EventLog;
 
 /// <summary>
-///     The YAF Data Base logger.
+///     The logger that writes the entries of the forum into the event log table (Admin &gt; Event Log).
 /// </summary>
 public class DbLogger : ILogger, IHaveServiceLocator
 {
 #if DEBUG
     /// <summary>
-    ///     The is debug.
+    ///     A value indicating whether this is a debug build (then the debug and trace entries are enabled).
     /// </summary>
     private const bool IsDebug = true;
 #else
@@ -73,7 +73,7 @@ public class DbLogger : ILogger, IHaveServiceLocator
     private readonly DbLoggerProvider provider;
 
     /// <summary>
-    ///     The event log type lookup.
+    ///     The enabled state of each event log type, created on first use.
     /// </summary>
     private Dictionary<EventLogTypes, bool> eventLogTypeLookup;
 
@@ -81,7 +81,7 @@ public class DbLogger : ILogger, IHaveServiceLocator
     /// Initializes a new instance of the <see cref="DbLogger"/> class.
     /// </summary>
     /// <param name="loggerProvider">The database logger provider.</param>
-    /// <param name="type">The type.</param>
+    /// <param name="type">The category name of the logger, the default source of the entries.</param>
     public DbLogger(DbLoggerProvider loggerProvider, string type)
     {
         this.provider = loggerProvider;
@@ -97,21 +97,22 @@ public class DbLogger : ILogger, IHaveServiceLocator
     public IRepository<EventLog> EventLogRepository => this.GetRepository<EventLog>();
 
     /// <summary>
-    /// Gets or sets the service locator.
+    /// Gets the service locator of the current board context.
     /// </summary>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    ///     Gets or sets the logging type.
+    ///     Gets or sets the category name of the logger, the default source of the entries.
     /// </summary>
     public string Type { get; set; }
 
     /// <summary>
-    /// The is log type enabled.
+    /// Determines whether entries of an event log type are written. All types are enabled except debug and
+    /// trace, which are only enabled in debug builds.
     /// </summary>
     /// <param name="type">The type.</param>
     /// <returns>
-    /// The <see cref="bool" />.
+    /// <see langword="true"/> if entries of the type are written.
     /// </returns>
     public bool IsLogTypeEnabled(EventLogTypes type)
     {
@@ -136,7 +137,7 @@ public class DbLogger : ILogger, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Whether to log the entry.
+    /// Determines whether entries of a log level are logged (all levels except <see cref="LogLevel.None"/>).
     /// </summary>
     /// <param name="logLevel">Level to be checked.</param>
     /// <returns><c>true</c> if enabled.</returns>
@@ -146,7 +147,8 @@ public class DbLogger : ILogger, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Writes a log entry.
+    /// Writes a log entry for each <see cref="EventLog"/> scope (the logger extensions of the forum begin one with the
+    /// type, user and exception of the entry); an entry without such a scope is not written.
     /// </summary>
     /// <typeparam name="TState">The type of the object to be written.</typeparam>
     /// <param name="logLevel">Entry will be written on this level.</param>
@@ -183,7 +185,9 @@ public class DbLogger : ILogger, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The log.
+    /// Writes an entry into the event log, with the IP address, URL and user agent of the current request. Debug entries
+    /// are only written to the debug output; information, warning and error entries only if the board settings
+    /// log them.
     /// </summary>
     /// <param name="message">
     /// The message.
@@ -359,7 +363,7 @@ public class DbLogger : ILogger, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Initialization of Lookup.
+    /// Creates the lookup of the enabled event log types.
     /// </summary>
     private void InitLookup()
     {

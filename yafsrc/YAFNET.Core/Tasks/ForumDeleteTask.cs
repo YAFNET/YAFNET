@@ -31,12 +31,12 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-/// The forum delete task.
+/// Deletes a forum in the background, or moves its topics to another forum and deletes it.
 /// </summary>
 public class ForumDeleteTask : LongBackgroundTask, ICriticalBackgroundTask
 {
     /// <summary>
-    /// The Blocking Task Names.
+    /// The names of the tasks that must not run while a forum is deleted.
     /// </summary>
     private readonly static string[] BlockingTaskNames = Constants.ForumRebuild.BlockingTaskNames;
 
@@ -57,17 +57,17 @@ public class ForumDeleteTask : LongBackgroundTask, ICriticalBackgroundTask
     public override string TaskDescription => "Deletes the selected forums.";
 
     /// <summary>
-    /// Gets or sets ForumId.
+    /// Gets or sets the id of the forum to delete.
     /// </summary>
     public int ForumId { get; set; }
 
     /// <summary>
-    /// Gets or sets Forum New Id.
+    /// Gets or sets the id of the forum the topics are moved to; <c>-1</c> deletes the topics with the forum.
     /// </summary>
     public int ForumNewId { get; set; }
 
     /// <summary>
-    /// Creates the Forum Delete Task
+    /// Starts the task that deletes a forum with its topics.
     /// </summary>
     /// <param name="boardId">
     /// The board id.
@@ -79,7 +79,7 @@ public class ForumDeleteTask : LongBackgroundTask, ICriticalBackgroundTask
     /// The failure message - is empty if task is launched successfully.
     /// </param>
     /// <returns>
-    /// Returns if Task was Successful
+    /// <see langword="true"/> if the task was started; <see langword="false"/> if there is no task manager or a blocking task is running.
     /// </returns>
     public static bool Start(int boardId, int forumId, out string failureMessage)
     {
@@ -104,22 +104,22 @@ public class ForumDeleteTask : LongBackgroundTask, ICriticalBackgroundTask
     }
 
     /// <summary>
-    /// Creates the Forum Delete Task and moves the Messages to a new Forum
+    /// Starts the task that moves the topics of a forum to another forum and deletes the forum.
     /// </summary>
     /// <param name="boardId">
     /// The board id.
     /// </param>
     /// <param name="forumOldId">
-    /// The forum Old Id.
+    /// The id of the forum to delete.
     /// </param>
     /// <param name="forumNewId">
-    /// The Forum New Id.
+    /// The id of the forum the topics are moved to.
     /// </param>
     /// <param name="failureMessage">
     /// The failure message - is empty if task is launched successfully.
     /// </param>
     /// <returns>
-    /// Returns if Task was Successful
+    /// <see langword="true"/> if the task was started; <see langword="false"/> if there is no task manager or a blocking task is running.
     /// </returns>
     public static bool Start(int boardId, int forumOldId, int forumNewId, out string failureMessage)
     {
@@ -144,8 +144,9 @@ public class ForumDeleteTask : LongBackgroundTask, ICriticalBackgroundTask
     }
 
     /// <summary>
-    /// The run once.
+    /// Deletes the forum, or moves its topics and deletes it; a failure is logged.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     public async override Task RunOnceAsync()
     {
         try

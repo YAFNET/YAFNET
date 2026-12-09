@@ -36,7 +36,7 @@ using YAF.Types.Constants;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The IgnoredUser controller.
+/// The ignore buttons of the posts: adds the author of a post to the ignore list of the current user or removes them from it.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [Authorize]
@@ -44,10 +44,11 @@ using YAF.Types.Objects.Model;
 public class IgnoredUserController : ForumBaseController
 {
     /// <summary>
-    /// Removes the ignored user.
+    /// Removes the author of a post from the ignore list of the current user. The post must be one of the posts
+    /// of the page the user is on (the page data of the session).
     /// </summary>
     /// <param name="m">The message id.</param>
-    /// <returns>IActionResult.</returns>
+    /// <returns>A redirect to the post.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("RemoveIgnoredUser/{m:int}")]
@@ -80,10 +81,11 @@ public class IgnoredUserController : ForumBaseController
     }
 
     /// <summary>
-    /// Adds the ignored user.
+    /// Adds the author of a post to the ignore list of the current user. The post must be one of the posts
+    /// of the page the user is on (the page data of the session).
     /// </summary>
     /// <param name="m">The message id.</param>
-    /// <returns>IActionResult.</returns>
+    /// <returns>A redirect to the post.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("AddIgnoredUser/{m:int}")]

@@ -30,7 +30,7 @@ using YAF.Core.Hubs;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// Activity Notification Event
+/// Tells a user who is online about a new activity (the page shows the notification icon).
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
 public class ActivityNotification : IHaveServiceLocator, IHandleEvent<ActivityNotificationEvent>
@@ -54,15 +54,16 @@ public class ActivityNotification : IHaveServiceLocator, IHandleEvent<ActivityNo
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    ///     Gets the order.
+    ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 10000;
 
     /// <summary>
-    /// The handle.
+    /// Sends the new activity notification to the open pages of the user over the notification hub
+    /// (not awaited).
     /// </summary>
     /// <param name="event">
-    ///     The event.
+    ///     The event with the name of the user.
     /// </param>
     public void Handle(ActivityNotificationEvent @event)
     {

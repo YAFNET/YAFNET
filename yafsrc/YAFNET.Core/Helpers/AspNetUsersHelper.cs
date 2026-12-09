@@ -43,8 +43,8 @@ using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// This is a stop-gap class to help with syncing operations
-/// with users/membership.
+/// Manages the ASP.NET Identity users of the forum and keeps them in sync with the forum users: sign in, approve,
+/// delete, lock, password and email operations, and the paged user lists.
 /// </summary>
 public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
 {
@@ -60,24 +60,24 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; protected set; }
 
     /// <summary>
-    /// The users.
+    /// Gets the identity users.
     /// </summary>
     public IQueryable<AspNetUsers> Users => this.Get<AspNetUsersManager>().AspNetUsers;
 
-    /// <summary>Used to hash/verify passwords</summary>et
+    /// <summary>Gets the password hasher, used to hash/verify passwords.</summary>
     public IPasswordHasher<AspNetUsers> PasswordHasher => this.Get<AspNetUsersManager>().PasswordHasher;
 
     /// <summary>
-    /// Enable 2FA for the ASP net user
+    /// Enables 2FA for the ASP net user with the key of the authenticator app. The other logins of the user end.
     /// </summary>
     /// <param name="aspNetUser">The ASP net user.</param>
     /// <param name="twoFactorKey">The two factor key.</param>
-    /// <returns>Task.</returns>
+    /// <returns>A task.</returns>
     public Task SetTwoFactorEnabledAsync(AspNetUsers aspNetUser, string twoFactorKey)
     {
         aspNetUser.TwoFactorEnabled = true;
@@ -91,11 +91,11 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Disable 2FA for the ASP net user
+    /// Disables 2FA for the ASP net user and removes the key. The other logins of the user end.
     /// </summary>
     /// <param name="aspNetUser">The ASP net user.</param>
-    /// <param name="twoFactorKey">The two factor key.</param>
-    /// <returns>Task.</returns>
+    /// <param name="twoFactorKey">Not used.</param>
+    /// <returns>A task.</returns>
     public Task SetTwoFactorDisabledAsync(AspNetUsers aspNetUser, string twoFactorKey)
     {
         aspNetUser.TwoFactorEnabled = false;
@@ -118,7 +118,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     /// No Valid Guest User Exception
     /// </exception>
     /// <returns>
-    /// The <see cref="User"/>.
+    /// The guest user (cached).
     /// </returns>
     public User GuestUser(int boardId)
     {
@@ -154,7 +154,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     /// No Valid Guest User Exception
     /// </exception>
     /// <returns>
-    /// The <see cref="User"/>.
+    /// The guest user (cached).
     /// </returns>
     public async Task<User> GuestUserAsync(int boardId)
     {
@@ -182,8 +182,10 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
 
     /// <summary>
     /// For the admin function: approve all users. Approves all
-    /// users waiting for approval
+    /// users of the board waiting for approval (not deleted ones).
     /// </summary>
+    /// <param name="boardId">The board id.</param>
+    /// <returns>A task.</returns>
     public async Task ApproveAllAsync(int boardId)
     {
         // the users listed as not approved on the admin page: of this board and not deleted
@@ -197,11 +199,12 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Approves the user.
+    /// Approves the user: the identity user and the forum user, and removes the pending email check.
     /// </summary>
     /// <param name="userId">The user id.</param>
     /// <returns>
-    /// The approve user.
+    /// <see langword="true"/> if the user was approved, <see langword="false"/> if the user or its identity
+    /// does not exist.
     /// </returns>
     public async Task<bool> ApproveUserAsync(int userId)
     {
@@ -240,12 +243,14 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Deletes all Unapproved Users older than Cut Off DateTime
+    /// Deletes all Unapproved Users of the board that registered before the cut off date (not the guest and the
+    /// host admins).
     /// </summary>
     /// <param name="boardId">The board.</param>
     /// <param name="createdCutoff">
     ///     The created cutoff.
     /// </param>
+    /// <returns>A task.</returns>
     public async Task DeleteAllUnapprovedAsync(int boardId, DateTime createdCutoff)
     {
         // the users listed as not approved on the admin page: of this board and not deleted
@@ -265,10 +270,12 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// De-active all PageUser accounts which are not active for x years
+    /// Deactivates the approved accounts of the board whose last visit is before the cut off date: they are
+    /// unapproved and marked as deleted, their logins end. Admins, the guest and the current user are never
+    /// locked.
     /// </summary>
     /// <param name="createdCutoff">
-    ///     The created cutoff.
+    ///     The last visit cut off date.
     /// </param>
     /// <returns>
     ///     The number of locked accounts.
@@ -323,12 +330,12 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Deletes the user.
+    /// Deletes the user: the albums, the uploaded avatar, the identity user and the forum user.
     /// </summary>
     /// <param name="userId">The user id.</param>
-    /// <param name="isBotAutoDelete">if set to <c>true</c> [is bot automatic delete].</param>
+    /// <param name="isBotAutoDelete">If set to <c>true</c> the spam check deleted the user (for the log entry).</param>
     /// <returns>
-    /// Returns if Deleting was successfully
+    /// <see langword="true"/> if the user was deleted, <see langword="false"/> if the user does not exist.
     /// </returns>
     public async Task<bool> DeleteUserAsync(int userId, bool isBotAutoDelete = false)
     {
@@ -386,13 +393,15 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Deletes and ban's the user.
+    /// Deletes a spam bot: bans the user (when the board setting <c>BanBotIpOnDetection</c> is on), deletes the
+    /// albums, the posts, the identity user and the forum user, and signs out the current user if it is the deleted
+    /// one.
     /// </summary>
     /// <param name="user">The board user.</param>
     /// <param name="aspNetUser">The MemberShip User.</param>
     /// <param name="userIpAddress">The user's IP address.</param>
     /// <returns>
-    /// Returns if Deleting was successfully
+    /// <see langword="true"/> if the user was deleted, <see langword="false"/> for the guest or a missing user.
     /// </returns>
     public async Task<bool> DeleteAndBanUserAsync(User user, AspNetUsers aspNetUser, string userIpAddress)
     {
@@ -488,10 +497,10 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets all users.
+    /// Gets all identity users.
     /// </summary>
     /// <returns>
-    /// The get all users.
+    /// The query of all identity users.
     /// </returns>
     public IQueryable<AspNetUsers> GetAllUsers()
     {
@@ -499,13 +508,13 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// get the membership user from the userID
+    /// Gets the identity user of a forum user.
     /// </summary>
     /// <param name="userId">
     ///     The user identifier.
     /// </param>
     /// <returns>
-    /// The get membership user by id.
+    /// The identity user, or null if the forum user has none.
     /// </returns>
     public async Task<AspNetUsers> GetMembershipUserByIdAsync(int userId)
     {
@@ -517,10 +526,10 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Method returns MembershipUser
+    /// Gets the identity user of the current request.
     /// </summary>
     /// <returns>
-    /// Returns MembershipUser
+    /// The identity user, or null if the request is not authenticated.
     /// </returns>
     public AspNetUsers GetUser()
     {
@@ -538,10 +547,10 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Method returns MembershipUser
+    /// Gets the identity user of the current request.
     /// </summary>
     /// <returns>
-    /// Returns MembershipUser
+    /// The identity user, or null if the request is not authenticated.
     /// </returns>
     public async Task<AspNetUsers> GetUserAsync()
     {
@@ -558,11 +567,11 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Method returns MembershipUser
+    /// Gets the identity user by its id (the provider user key of the forum user).
     /// </summary>
     /// <param name="providerKey">The provider key.</param>
     /// <returns>
-    /// Returns MembershipUser
+    /// The identity user, or null if there is none.
     /// </returns>
     public Task<AspNetUsers> GetUserAsync(object providerKey)
     {
@@ -570,11 +579,11 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Method returns MembershipUser
+    /// Gets the identity user by the user name.
     /// </summary>
     /// <param name="username">The username.</param>
     /// <returns>
-    /// Returns MembershipUser
+    /// The identity user, or null if there is none.
     /// </returns>
     public Task<AspNetUsers> GetUserByNameAsync(string username)
     {
@@ -582,13 +591,13 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Method returns MembershipUser
+    /// Gets the identity user by the email address.
     /// </summary>
     /// <param name="email">
     ///     The email.
     /// </param>
     /// <returns>
-    /// The <see cref="AspNetUsers"/>.
+    /// The identity user, or null if there is none.
     /// </returns>
     public Task<AspNetUsers> GetUserByEmailAsync(string email)
     {
@@ -596,14 +605,14 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Get the UserID from the ProviderUserKey
+    /// Gets the forum user of an identity user (by the ProviderUserKey).
     /// </summary>
     /// <param name="providerUserKey">The provider user key.</param>
     /// <param name="currentBoard">
     ///     Get user from Current board, or all boards
     /// </param>
     /// <returns>
-    /// The get user id from provider user key.
+    /// The forum user, or null if there is none.
     /// </returns>
     public Task<User> GetUserFromProviderUserKeyAsync(string providerUserKey, bool currentBoard = true)
     {
@@ -611,13 +620,13 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Helper function that gets user data from the DB (or cache)
+    /// Gets the provider user key (the id of the identity user) of a forum user.
     /// </summary>
     /// <param name="userId">
     /// The user Id.
     /// </param>
     /// <returns>
-    /// The get user row for id.
+    /// The provider user key.
     /// </returns>
     public string GetUserProviderKeyFromUserId(int userId)
     {
@@ -650,7 +659,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     ///     The new email.
     /// </param>
     /// <returns>
-    /// The update email.
+    /// Always <see langword="true"/>.
     /// </returns>
     public async Task<bool> UpdateEmailAsync(AspNetUsers user, string newEmail)
     {
@@ -672,8 +681,8 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Checks Membership Provider to see if a user
-    /// with the username and email passed exists.
+    /// Checks Membership Provider to see if a user with the username exists, or (when no username is given)
+    /// a user with the email.
     /// </summary>
     /// <param name="userName">Name of the user.</param>
     /// <param name="email">The email.</param>
@@ -700,24 +709,25 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The sign out.
+    /// Signs out the current user.
     /// </summary>
+    /// <returns>A task.</returns>
     public Task SignOutAsync()
     {
         return this.Get<SignInManager<AspNetUsers>>().SignOutAsync();
     }
 
     /// <summary>
-    /// The sign in.
+    /// Signs in the user (a persistent login lasts one month) and resets the failed login attempts.
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <param name="isPersistent">
-    ///     The is persistent.
+    ///     Whether the login cookie is kept after the browser is closed.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The redirect to the forum index.
     /// </returns>
     public async Task<IActionResult> SignInAsync(AspNetUsers user, bool isPersistent = true)
     {
@@ -743,13 +753,13 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The sign in external.
+    /// Signs in the user after a login with an external login provider and resets the failed login attempts.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The redirect to the forum index, or to the login page if there is no external login.
     /// </returns>
     public async Task<IActionResult> SignInExternalAsync(AspNetUsers user)
     {
@@ -776,7 +786,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The remove from role.
+    /// Removes the user from the role.
     /// </summary>
     /// <param name="user">
     ///     The user.
@@ -785,7 +795,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     ///     The role.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> RemoveUserFromRoleAsync(AspNetUsers user, string role)
     {
@@ -816,7 +826,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     ///     The role.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the user is in the role.
     /// </returns>
     public Task<bool> IsUserInRoleAsync(AspNetUsers user, string role)
     {
@@ -847,7 +857,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     ///     The password.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> CreateUserAsync(AspNetUsers user, string password)
     {
@@ -861,7 +871,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     ///     The user.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> UpdateUserAsync(AspNetUsers user)
     {
@@ -878,7 +888,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     ///     The token.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> ConfirmUserEmailAsync(AspNetUsers user, string token)
     {
@@ -892,7 +902,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     ///     The user.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The token.
     /// </returns>
     public Task<string> GeneratePasswordResetTokenAsync(AspNetUsers user)
     {
@@ -912,7 +922,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     ///     The new Password.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> ResetPasswordAsync(AspNetUsers user, string token, string newPassword)
     {
@@ -926,7 +936,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     ///     The user.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The token.
     /// </returns>
     public Task<string> GenerateEmailConfirmationResetTokenAsync(AspNetUsers user)
     {
@@ -946,7 +956,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     ///     The new Password.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> ChangePasswordAsync(AspNetUsers user, string currentPassword, string newPassword)
     {
@@ -954,13 +964,14 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Finds the user.
+    /// Finds the user of a login name: by the email address (if the name contains <c>@</c>), by the user name, or
+    /// (if display names are enabled) by the display name. The password is not checked.
     /// </summary>
     /// <param name="userName">
     ///     The user Name.
     /// </param>
     /// <returns>
-    /// The <see cref="AspNetUsers"/>.
+    /// The identity user, or null if there is none.
     /// </returns>
     public async Task<AspNetUsers> ValidateUserAsync(string userName)
     {
@@ -1015,9 +1026,12 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     /// <param name="boardId">
     ///     The board id.
     /// </param>
-    /// <param name="includeNonApproved"></param>
+    /// <param name="includeNonApproved">
+    ///     Whether a user that is not approved is found too.
+    /// </param>
     /// <returns>
-    /// The <see cref="Tuple"/>.
+    /// The forum user, the identity user (an empty one if the user has none), the rank and an access row of the
+    /// user; null if the user is not found.
     /// </returns>
     public async Task<Tuple<User, AspNetUsers, Rank, VAccess>> GetBoardUserAsync(int userId,
         int? boardId = null,
@@ -1063,13 +1077,13 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     /// <param name="boardId">The board identifier.</param>
     /// <param name="pageIndex">Index of the page.</param>
     /// <param name="pageSize">Size of the page.</param>
-    /// <param name="name">The name.</param>
-    /// <param name="email">The email.</param>
-    /// <param name="joinedDate">The joined date.</param>
-    /// <param name="onlySuspended">if set to <c>true</c> [only suspended].</param>
-    /// <param name="groupId">The group identifier.</param>
-    /// <param name="rankId">The rank identifier.</param>
-    /// <param name="includeGuests">Include Guests ?!</param>
+    /// <param name="name">A part of the user name or display name, or null.</param>
+    /// <param name="email">A part of the email address, or null.</param>
+    /// <param name="joinedDate">Only users who joined after this date, or null.</param>
+    /// <param name="onlySuspended">if set to <c>true</c> only suspended users.</param>
+    /// <param name="groupId">Only members of the group, or null.</param>
+    /// <param name="rankId">Only users with the rank, or null.</param>
+    /// <param name="includeGuests">Whether the guest user is included.</param>
     /// <param name="includeNonApproved">Include the users that are not approved (Admin > Users).</param>
     /// <returns>
     /// Returns the board users.
@@ -1210,22 +1224,23 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// List Members Paged
+    /// Lists the members of the board for the members page, paged: approved users with an identity, without the
+    /// guest and the deleted users.
     /// </summary>
     /// <param name="boardId">
     /// The board id.
     /// </param>
     /// <param name="groupId">
-    /// The group id.
+    /// Only members of the group, or null.
     /// </param>
     /// <param name="rankId">
-    /// The rank id.
+    /// Only users with the rank, or null.
     /// </param>
     /// <param name="startLetter">
-    /// The start letter.
+    /// Only names that start with the letter, <see cref="char.MinValue"/> for no letter filter.
     /// </param>
     /// <param name="name">
-    /// The name.
+    /// A part of the user name or display name (used when there is no start letter), or null.
     /// </param>
     /// <param name="pageIndex">
     /// The page index.
@@ -1234,25 +1249,25 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     /// The page size.
     /// </param>
     /// <param name="sortName">
-    /// The sort Name.
+    /// Sorts by name: 1 ascending, 2 descending, null or 0 not.
     /// </param>
     /// <param name="sortRank">
-    /// The sort Rank.
+    /// Sorts by rank: 1 ascending, 2 descending, null or 0 not.
     /// </param>
     /// <param name="sortJoined">
-    /// The sort Joined.
+    /// Sorts by the joined date: 1 ascending, 2 descending, null or 0 not.
     /// </param>
     /// <param name="sortPosts">
-    /// The sort Posts.
+    /// Sorts by the number of posts: 1 ascending, 2 descending, null or 0 not.
     /// </param>
     /// <param name="sortLastVisit">
-    /// The sort Last Visit.
+    /// Sorts by the last visit: 1 ascending, 2 descending, null or 0 not.
     /// </param>
     /// <param name="numPosts">
-    /// The number of Posts.
+    /// The number of posts to compare with, or null.
     /// </param>
     /// <param name="numPostCompare">
-    /// The number of Post Compare.
+    /// How the number of posts is compared: 1 equal, 2 less or equal, 3 greater or equal.
     /// </param>
     /// <returns>
     /// Returns paged members list
@@ -1436,6 +1451,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     /// <summary>
     /// Imports all AspNetUsers users in to the YAF DB, if they do not already exist.
     /// </summary>
+    /// <returns>A task.</returns>
     public async Task ImportAllMembershipUsersAsync()
     {
         // get all users in membership...
@@ -1449,11 +1465,12 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Imports the AspNetUsers user in to the YAF DB.
+    /// Imports the AspNetUsers user in to the YAF DB, if it has no forum user yet: adds it to the roles of the start
+    /// groups and creates the forum user.
     /// </summary>
     /// <param name="user">Current AspNetUsers user</param>
     /// <returns>
-    /// The new forum user Id.
+    /// A task.
     /// </returns>
     private async Task ImportForumUser([NotNull] AspNetUsers user)
     {

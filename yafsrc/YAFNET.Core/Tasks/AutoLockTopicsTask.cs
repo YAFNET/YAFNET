@@ -55,8 +55,9 @@ public class AutoLockTopicsTask : IntermittentBackgroundTask
     public override string TaskDescription => "Locks inactive and solved topics of the forums with an auto-lock setting";
 
     /// <summary>
-    /// Runs the task.
+    /// Locks the topics that are due; a failure is logged.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     public async override Task RunOnceAsync()
     {
         try

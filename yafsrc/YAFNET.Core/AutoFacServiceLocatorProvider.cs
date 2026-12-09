@@ -37,44 +37,45 @@ using NamedParameter = YAF.Types.Objects.NamedParameter;
 using TypedParameter = YAF.Types.Objects.TypedParameter;
 
 /// <summary>
-///     The AutoFac service locator provider.
+///     The service locator of the forum on an Autofac lifetime scope; it also injects the services into the marked
+///     properties of an object.
 /// </summary>
 /// <remarks>
 /// Initializes a new instance of the <see cref="AutoFacServiceLocatorProvider"/> class.
 /// </remarks>
 /// <param name="container">
-/// The container.
+/// The lifetime scope the services are resolved from.
 /// </param>
 public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeServiceLocator, IInjectServices
 {
     /// <summary>
-    ///     The default flags.
+    ///     The binding flags of the properties that can be injected.
     /// </summary>
     private const BindingFlags DefaultFlags = BindingFlags.Public | BindingFlags.SetProperty | BindingFlags.Instance;
 
     /// <summary>
-    ///     The _injection cache.
+    ///     The injectable properties (type, declaring type and setter) by object type and attribute type.
     /// </summary>
     private readonly static ConcurrentDictionary<TypePair, IList<Tuple<Type, Type, Action<object, object>>>> InjectionCache = new();
 
     /// <summary>
-    ///     Gets or sets Container.
+    ///     Gets or sets the lifetime scope the services are resolved from.
     /// </summary>
     public ILifetimeScope Container { get; set; } = container;
 
     /// <summary>
-    /// Gets the tag.
+    /// Gets the tag of the lifetime scope.
     /// </summary>
     public object Tag => this.Container.Tag;
 
     /// <summary>
-    /// The create scope.
+    /// Creates a child lifetime scope and returns its service locator.
     /// </summary>
     /// <param name="tag">
-    /// The tag.
+    /// The tag of the new scope.
     /// </param>
     /// <returns>
-    /// The <see cref="IScopeServiceLocator"/>.
+    /// The service locator of the new scope (dispose it to end the scope).
     /// </returns>
     public IScopeServiceLocator CreateScope(object tag = null)
     {
@@ -96,7 +97,7 @@ public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeSer
     }
 
     /// <summary>
-    /// Releases unmanaged and - optionally - managed resources.
+    /// Disposes the lifetime scope.
     /// </summary>
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
@@ -105,13 +106,13 @@ public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeSer
     }
 
     /// <summary>
-    /// The get.
+    /// Resolves a service.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <returns>
-    /// The get.
+    /// The service.
     /// </returns>
     public object Get(Type serviceType)
     {
@@ -121,19 +122,19 @@ public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeSer
     }
 
     /// <summary>
-    /// The get.
+    /// Resolves a service with parameters for its constructor.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <param name="parameters">
-    /// The parameters.
+    /// The parameters (named or typed).
     /// </param>
     /// <returns>
-    /// The get.
+    /// The service.
     /// </returns>
     /// <exception cref="NotSupportedException">
-    /// <c>NotSupportedException</c>.
+    /// A parameter is neither a named nor a typed parameter.
     /// </exception>
     public object Get(Type serviceType, IEnumerable<IServiceLocationParameter> parameters)
     {
@@ -144,16 +145,16 @@ public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeSer
     }
 
     /// <summary>
-    /// The get.
+    /// Resolves a named service.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <param name="named">
-    /// The named.
+    /// The name of the service.
     /// </param>
     /// <returns>
-    /// The get.
+    /// The service.
     /// </returns>
     public object Get(Type serviceType, string named)
     {
@@ -164,19 +165,19 @@ public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeSer
     }
 
     /// <summary>
-    /// The get.
+    /// Resolves a named service with parameters for its constructor.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <param name="named">
-    /// The named.
+    /// The name of the service.
     /// </param>
     /// <param name="parameters">
-    /// The parameters.
+    /// The parameters (named or typed).
     /// </param>
     /// <returns>
-    /// The get.
+    /// The service.
     /// </returns>
     public object Get(Type serviceType, string named, IEnumerable<IServiceLocationParameter> parameters)
     {
@@ -205,7 +206,8 @@ public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeSer
     }
 
     /// <summary>
-    /// Inject an object with services.
+    /// Injects the services into the public settable properties of an object that are marked with the attribute
+    /// (an <see cref="ILogger"/> property gets a logger for the declaring type).
     /// </summary>
     /// <typeparam name="TAttribute">
     /// TAttribute is the attribute that marks properties to inject to.
@@ -252,16 +254,16 @@ public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeSer
     }
 
     /// <summary>
-    /// The try get.
+    /// Tries to resolve a service.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <param name="instance">
-    /// The instance.
+    /// The service, <see langword="null"/> if it is not registered.
     /// </param>
     /// <returns>
-    /// The try get.
+    /// <see langword="true"/> if the service was resolved.
     /// </returns>
     public bool TryGet(Type serviceType, out object instance)
     {
@@ -271,19 +273,19 @@ public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeSer
     }
 
     /// <summary>
-    /// The try get.
+    /// Tries to resolve a named service.
     /// </summary>
     /// <param name="serviceType">
     /// The service type.
     /// </param>
     /// <param name="named">
-    /// The named.
+    /// The name of the service.
     /// </param>
     /// <param name="instance">
-    /// The instance.
+    /// The service, <see langword="null"/> if it is not registered.
     /// </param>
     /// <returns>
-    /// The try get.
+    /// <see langword="true"/> if the service was resolved.
     /// </returns>
     public bool TryGet(Type serviceType, string named, out object instance)
     {
@@ -294,16 +296,14 @@ public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeSer
     }
 
     /// <summary>
-    /// Convert To AutoFac Parameters
+    /// Converts the service location parameters to Autofac parameters.
     /// </summary>
     /// <param name="parameters">
     /// The parameters.
     /// </param>
+    /// <returns>The Autofac parameters.</returns>
     /// <exception cref="NotSupportedException">
-    /// <c>NotSupportedException</c>.
-    /// </exception>
-    /// <exception cref="NotSupportedException">
-    /// Parameter Type of is not supported.
+    /// A parameter is neither a named nor a typed parameter.
     /// </exception>
     private static List<Parameter> ConvertToAutofacParameters(
         IEnumerable<IServiceLocationParameter> parameters)

@@ -31,7 +31,7 @@ using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models;
 
 /// <summary>
-/// The user helper.
+/// The language and the names of users.
 /// </summary>
 public static class UserHelper
 {
@@ -104,10 +104,10 @@ public static class UserHelper
     }
 
     /// <summary>
-    /// Gets the Guest PageUser Language File based on the current Browser Language
+    /// Gets the language file of a guest by the language of the current culture (the browser language).
     /// </summary>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The language file of the culture, or the language file of the board if there is none.
     /// </returns>
     public static string GetGuestUserLanguageFile()
     {

@@ -33,7 +33,7 @@ using FarsiLibrary.Core.Utils;
 using YAF.Core.Context;
 
 /// <summary>
-/// DateTime Helper
+/// Converts and formats dates and time zones.
 /// </summary>
 public static partial class DateTimeHelper
 {
@@ -85,7 +85,7 @@ public static partial class DateTimeHelper
     }
 
     /// <summary>
-    /// the SQL compatible DateTime Min Value
+    /// Gets the smallest date that all databases can store (the year 1903).
     /// </summary>
     /// <returns>
     /// Returns the SQL compatible DateTime Min Value
@@ -139,10 +139,10 @@ public static partial class DateTimeHelper
     }
 
     /// <summary>
-    /// Gets the time zone by id
+    /// Gets the time zone by id.
     /// </summary>
-    /// <param name="input">The input.</param>
-    /// <returns>Returns the Time Zone Info</returns>
+    /// <param name="input">The time zone id (an old numeric offset is not a time zone).</param>
+    /// <returns>The time zone, or the local time zone of the server if the id is a number or unknown.</returns>
     public static TimeZoneInfo GetTimeZoneInfo(string input)
     {
         if (LocalRegex().IsMatch(input))
@@ -161,11 +161,11 @@ public static partial class DateTimeHelper
     }
 
     /// <summary>
-    /// Gets the time zone offset.
+    /// Gets the base offset of a time zone to UTC (without daylight saving time).
     /// </summary>
-    /// <param name="input">The input.</param>
+    /// <param name="input">The time zone id (the local time zone of the server if it is unknown).</param>
     /// <returns>
-    /// Returns the Offset
+    /// The offset in minutes.
     /// </returns>
     public static int GetTimeZoneOffset(string input)
     {
@@ -184,10 +184,10 @@ public static partial class DateTimeHelper
     }
 
     /// <summary>
-    /// Gets the time zone offset.
+    /// Gets the base offset of a time zone to UTC (without daylight saving time).
     /// </summary>
     /// <param name="timeZoneInfo">The time zone information.</param>
-    /// <returns>Returns the Offset</returns>
+    /// <returns>The offset in minutes.</returns>
     public static int GetTimeZoneOffset(TimeZoneInfo timeZoneInfo)
     {
         // TotalMinutes preserves both the sign and the minutes component of the offset,
@@ -197,7 +197,7 @@ public static partial class DateTimeHelper
     }
 
     /// <summary>
-    /// The date diff day.
+    /// Counts the days between two dates (the times of day are ignored).
     /// </summary>
     /// <param name="startDate">
     /// The start date.
@@ -206,7 +206,7 @@ public static partial class DateTimeHelper
     /// The end date.
     /// </param>
     /// <returns>
-    /// The <see cref="int"/>.
+    /// The number of days, negative if the end date is before the start date.
     /// </returns>
     public static int DateDiffDay(DateTime startDate, DateTime endDate)
     {
@@ -215,10 +215,10 @@ public static partial class DateTimeHelper
 
     /// <summary>
     /// Returns the relative version of the provided DateTime, relative to now. E.g.: "2 days ago", or "in 6 months".
-    /// References: https://stackoverflow.com/a/5427203
+    /// References: <see href="https://stackoverflow.com/a/5427203"/>
     /// </summary>
-    /// <param name="dateTime">The DateTime to compare to Now</param>
-    /// <returns>A friendly string</returns>
+    /// <param name="dateTime">The date (UTC) to compare to now.</param>
+    /// <returns>The localized relative time.</returns>
     public static string ToRelativeTime(this DateTime dateTime)
     {
         var localizer = BoardContext.Current.Get<ILocalization>();

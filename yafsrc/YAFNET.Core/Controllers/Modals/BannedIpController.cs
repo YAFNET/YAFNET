@@ -39,7 +39,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// BannedIp Controller
+/// The dialogs of the admin page of the banned IP addresses: import and add or edit.
 /// Implements the <see cref="ForumBaseController" />
 /// </summary>
 /// <seealso cref="ForumBaseController" />
@@ -52,9 +52,11 @@ using YAF.Types.Objects;
 public class BannedIpController : ForumBaseController
 {
     /// <summary>
-    /// Import
+    /// Imports banned IP addresses from a text file into the current board. Only admins with access to the banned IP addresses page can call it.
     /// </summary>
-    /// <returns>IActionResult.</returns>
+    /// <param name="file">The uploaded file.</param>
+    /// <returns>A message for the dialog: the number of imported entries, or a warning or error when no file was chosen,
+    /// the file type is wrong or the import failed.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Import")]
     public async Task<IActionResult> Import([FromForm]IFormFile file)
@@ -102,10 +104,10 @@ public class BannedIpController : ForumBaseController
     }
 
     /// <summary>
-    /// Add or Edit
+    /// Adds a banned IP address or mask or changes an existing one. Only admins with access to the banned IP addresses page can call it.
     /// </summary>
-    /// <param name="model">The model.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="model">The IP address or mask (e.g. <c>192.168.1.*</c>; id 0 adds a new one) and the ban reason.</param>
+    /// <returns>OK, or a warning message for the dialog when the address is invalid or already exists.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Edit")]
     public IActionResult Edit([FromBody] BannedEmailEditModal model)

@@ -59,7 +59,7 @@ public class PostPublishedAchievements : IHaveServiceLocator, IHandleEvent<PostP
     public int Order => 10000;
 
     /// <summary>
-    /// Handles the event.
+    /// Checks the achievements of the author of the post if achievements are enabled. A failure is only logged.
     /// </summary>
     /// <param name="event">The event.</param>
     public void Handle(PostPublishedEvent @event)

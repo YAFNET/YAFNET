@@ -41,16 +41,19 @@ using YAF.Core.BasePages;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The File Upload controller.
+/// The upload of the attachments from the editor.
 /// </summary>
 [Route("api/[controller]")]
 [EnableRateLimiting("fixed")]
 public class FileUpload : ForumBaseController
 {
     /// <summary>
-    /// Uploads the files
+    /// Uploads a file as attachment of the current user. Needs the upload access of the forum; the file extension must
+    /// be allowed and match the content, and the file must not be larger than the board setting. Larger images are resized
+    /// and saved as WebP. The file is saved in the database or in the uploads folder (board setting).
     /// </summary>
-    /// <returns>ActionResult&lt;List&lt;FilesUploadStatus&gt;&gt;.</returns>
+    /// <param name="file">The uploaded file.</param>
+    /// <returns>The status of the upload: the name, size and id of the new attachment, or the error.</returns>
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(List<FilesUploadStatus>))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpPost("Upload")]

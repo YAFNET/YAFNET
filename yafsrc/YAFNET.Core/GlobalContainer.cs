@@ -25,13 +25,13 @@
 namespace YAF.Core;
 
 /// <summary>
-/// Instance of the Global Container... yes, a God class. It's the best way to do it, though.
+/// Holds the Autofac container of the application, for the code that has no access to the dependency injection.
 /// </summary>
 public static class GlobalContainer
 {
     /// <summary>
-    /// Gets or sets the automatic fac container.
+    /// Gets or sets the Autofac container of the application.
     /// </summary>
-    /// <value>The automatic fac container.</value>
+    /// <value>The Autofac container.</value>
     public static ILifetimeScope AutoFacContainer { get; set; }
 }

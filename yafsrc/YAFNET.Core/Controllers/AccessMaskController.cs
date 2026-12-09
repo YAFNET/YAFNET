@@ -34,7 +34,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF Album controller.
+/// The access masks of the groups on the admin page that edits a group.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [CamelCaseOutput]
@@ -45,10 +45,11 @@ using YAF.Types.Objects;
 public class AccessMaskController : ForumBaseController
 {
     /// <summary>
-    /// Sets the group access mask for the forum
+    /// Sets the access mask of a group for a forum. Only admins can call it; the group, the access mask
+    /// and the forum must belong to the current board.
     /// </summary>
-    /// <param name="pagedResults">The paged results.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="pagedResults">The ids: <c>UserId</c> is the forum id, <c>PageSize</c> the access mask id and <c>PageNumber</c> the group id.</param>
+    /// <returns>OK (also when the user is no admin and nothing was saved), or bad request when an id does not belong to the board.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("SetGroupMask")]
     public async Task<IActionResult> SetGroupMask([FromBody] PagedResults pagedResults)

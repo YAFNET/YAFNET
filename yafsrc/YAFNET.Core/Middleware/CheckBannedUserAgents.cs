@@ -34,12 +34,13 @@ using System.Threading.Tasks;
 using YAF.Types.Models;
 
 /// <summary>
-/// Middleware to Check For Banned User Agents
+/// Middleware that blocks the requests of banned user agents, and requests without a user agent, with
+/// <c>403 Forbidden</c>.
 /// </summary>
 public class CheckBannedUserAgents : IHaveServiceLocator
 {
     /// <summary>
-    /// The request delegate.
+    /// The next middleware.
     /// </summary>
     private readonly RequestDelegate requestDelegate;
 
@@ -47,7 +48,7 @@ public class CheckBannedUserAgents : IHaveServiceLocator
     /// Initializes a new instance of the <see cref="CheckBannedUserAgents"/> class.
     /// </summary>
     /// <param name="next">
-    /// The next.
+    /// The next middleware.
     /// </param>
     /// <param name="serviceLocator">
     /// The service locator.
@@ -59,18 +60,20 @@ public class CheckBannedUserAgents : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The invoke.
+    /// Responds with <c>403 Forbidden</c> if the request has no user agent or its user agent matches a banned
+    /// pattern (logged if <see cref="BoardSettings.LogBannedIP"/> is on), otherwise calls the next middleware.
+    /// If the banned user agents can't be loaded, the request is not blocked.
     /// </summary>
     /// <param name="context">
     /// The context.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A task that represents the processing of the request.
     /// </returns>
     public async Task InvokeAsync(HttpContext context)
     {
@@ -121,11 +124,11 @@ public class CheckBannedUserAgents : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Matches the user agent.
+    /// Matches the user agent with a banned pattern (a regular expression, case is ignored).
     /// </summary>
     /// <param name="userAgent">The user agent.</param>
     /// <param name="pattern">The pattern.</param>
-    /// <returns>bool.</returns>
+    /// <returns><see langword="true"/> if the user agent matches; <see langword="false"/> if not, or if the pattern is invalid or too slow (logged).</returns>
     private bool MachUserAgent(string userAgent, string pattern)
     {
         try

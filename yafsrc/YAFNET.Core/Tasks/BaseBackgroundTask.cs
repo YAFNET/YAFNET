@@ -34,27 +34,27 @@ using Microsoft.Extensions.Logging;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The base background task.
+/// The base class of the background tasks: the name, the board and the running state of a task.
 /// </summary>
 public abstract class BaseBackgroundTask : IBackgroundTask, IHaveServiceLocator
 {
     /// <summary>
-    /// The board id.
+    /// The id of the board the task runs for (the board of the current context when the task is created).
     /// </summary>
     protected int BoardId = BoardContext.Current.Get<ControlSettings>().BoardID;
 
     /// <summary>
-    /// The is running.
+    /// The value of <see cref="IsRunning"/>.
     /// </summary>
     protected bool isRunning;
 
     /// <summary>
-    /// The lock object.
+    /// The lock that guards the running state.
     /// </summary>
     protected readonly Lock LockObject = new ();
 
     /// <summary>
-    /// The started.
+    /// The time (UTC) the task was last started.
     /// </summary>
     protected DateTime started;
 
@@ -87,7 +87,7 @@ public abstract class BaseBackgroundTask : IBackgroundTask, IHaveServiceLocator
     public virtual string TaskDescription { get; set; }
 
     /// <summary>
-    /// Gets or sets BoardID.
+    /// Gets or sets the data of the task: the board id.
     /// </summary>
     public virtual object Data
     {
@@ -97,7 +97,8 @@ public abstract class BaseBackgroundTask : IBackgroundTask, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets a value indicating whether IsRunning.
+    /// Gets or sets a value indicating whether the task is running. Setting it to <see langword="true"/> sets
+    /// <see cref="Started"/>.
     /// </summary>
     public virtual bool IsRunning
     {
@@ -124,12 +125,12 @@ public abstract class BaseBackgroundTask : IBackgroundTask, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets Started.
+    /// Gets the time (UTC) the task was last started.
     /// </summary>
     public virtual DateTime Started => this.started;
 
     /// <summary>
-    /// The run.
+    /// Runs the task once (<see cref="RunOnceAsync"/> is not awaited).
     /// </summary>
     public virtual void Run()
     {
@@ -150,7 +151,7 @@ public abstract class BaseBackgroundTask : IBackgroundTask, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Releases unmanaged and - optionally - managed resources.
+    /// Stops the task: it is no longer running.
     /// </summary>
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
@@ -159,7 +160,8 @@ public abstract class BaseBackgroundTask : IBackgroundTask, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The run once.
+    /// Does the work of the task once.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     public abstract Task RunOnceAsync();
 }

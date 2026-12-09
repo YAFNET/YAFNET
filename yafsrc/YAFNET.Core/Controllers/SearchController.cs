@@ -39,7 +39,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF Search controller.
+/// The search of the forum: the search page and the similar topic titles.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [CamelCaseOutput]
@@ -49,13 +49,13 @@ using YAF.Types.Objects;
 public class SearchController : ForumBaseController
 {
     /// <summary>
-    /// Get similar topic titles
+    /// Gets the topics whose titles are similar to the search term.
     /// </summary>
     /// <param name="searchTopic">
-    /// The search Topic.
+    /// The search term (the title).
     /// </param>
     /// <returns>
-    /// Returns the search Results.
+    /// The similar topics (an empty result when nothing was found).
     /// </returns>
     [ValidateAntiForgeryToken]
     [OutputCache]
@@ -83,13 +83,14 @@ public class SearchController : ForumBaseController
     }
 
     /// <summary>
-    /// Gets the search results.
+    /// Gets a page of the results of the search page: posts, topics (the posts grouped by topic) or forums. Needs the
+    /// search permission of the board settings.
     /// </summary>
     /// <param name="searchTopic">
-    /// The search Topic.
+    /// The search term, the forum, the result type, the page index and the page size (1 to 50).
     /// </param>
     /// <returns>
-    /// Returns the search Results.
+    /// The page of the search results, or not found when the user may not search.
     /// </returns>
     [ValidateAntiForgeryToken]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(SearchGridDataSet))]
@@ -133,7 +134,7 @@ public class SearchController : ForumBaseController
     /// Searches the names of the forums the user can read (forums are not part of the search index).
     /// </summary>
     /// <param name="searchTopic">
-    /// The search Topic.
+    /// The search term, the page index and the page size.
     /// </param>
     /// <returns>
     /// Returns the page of the forums, the category of a forum is the description of the result.

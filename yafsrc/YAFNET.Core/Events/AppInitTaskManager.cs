@@ -32,13 +32,14 @@ using Microsoft.Extensions.Logging;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// Initializes the Application task manager.
+/// The task manager of the application: starts the clean up task and all <see cref="IStartTasks"/> modules
+/// when the first <see cref="HttpContextInitEvent"/> is raised.
 /// </summary>
 [ExportService(ServiceLifetimeScope.Singleton)]
 public class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpContextInitEvent>, IHaveServiceLocator
 {
     /// <summary>
-    ///   The app instance.
+    ///   The http context of the event that initialized the task manager, tasks only start after it is set.
     /// </summary>
     private HttpContext appInstance;
 
@@ -58,12 +59,12 @@ public class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpContex
     }
 
     /// <summary>
-    /// Gets or sets Logger.
+    /// Gets or sets the logger.
     /// </summary>
     public ILogger Logger { get; set; }
 
     /// <summary>
-    ///   Gets Order.
+    ///   Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 5;
 
@@ -73,16 +74,18 @@ public class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpContex
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Start a non-running task -- will set the <see cref="HttpContext"/> instance.
+    /// Starts a task that is not running yet: creates it, injects its services and runs it.
+    /// Nothing is started before the task manager was initialized by the <see cref="HttpContextInitEvent"/>.
     /// </summary>
     /// <param name="instanceName">
     /// Unique name of this task
     /// </param>
     /// <param name="startTask">
-    /// Task to run
+    /// Creates the task to run
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the task was started; <see langword="false"/> if the task manager is not
+    /// initialized yet or a task with this name exists already.
     /// </returns>
     public override bool StartTask(string instanceName, Func<IBackgroundTask> startTask)
     {
@@ -125,7 +128,8 @@ public class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpContex
     }
 
     /// <summary>
-    /// The handle.
+    /// Initializes the task manager with the http context of the event, starts the <see cref="CleanUpTask"/>
+    /// and calls every <see cref="IStartTasks"/> module (a module that fails is logged and skipped).
     /// </summary>
     /// <param name="event">
     ///     The event.

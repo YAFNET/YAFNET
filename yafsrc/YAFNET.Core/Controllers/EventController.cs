@@ -43,9 +43,9 @@ using YAF.Types.Models;
 public class EventController : ForumBaseController
 {
     /// <summary>
-    /// The member goes to the event of the topic, or not anymore.
+    /// Adds the current member to the attendees of the event of the topic, or removes them when they already attend.
     /// </summary>
-    /// <returns>The topic.</returns>
+    /// <returns>A redirect to the topic (to the index when there is no topic).</returns>
     [HttpPost]
     [Authorize]
     [ValidateAntiForgeryToken]
@@ -76,9 +76,9 @@ public class EventController : ForumBaseController
     }
 
     /// <summary>
-    /// The iCalendar file of the event of the topic.
+    /// Gets the iCalendar file of the event of the topic.
     /// </summary>
-    /// <returns>The file.</returns>
+    /// <returns>The <c>.ics</c> file, or not found when the user can't read the topic or the topic has no event.</returns>
     [HttpGet]
     [AllowAnonymous]
     [Route("Ics")]
@@ -114,13 +114,13 @@ public class EventController : ForumBaseController
     }
 
     /// <summary>
-    /// Whether the user can say they go to the event: a member who can read the topic, the event did not end and the
+    /// Determines whether the user can say they go to the event: a member who can read the topic, the event did not end and the
     /// topic is not deleted or locked.
     /// </summary>
     /// <param name="context">The board context (of the topic).</param>
     /// <param name="topicEvent">The event.</param>
     /// <param name="now">The time (UTC).</param>
-    /// <returns>Whether the user can go.</returns>
+    /// <returns><see langword="true"/> if the user can attend the event.</returns>
     public static bool CanAttend(BoardContext context, TopicEvent topicEvent, DateTime now)
     {
         if (context.IsGuest || context.MembershipUser is null || !context.ForumReadAccess

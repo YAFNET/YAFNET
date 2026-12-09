@@ -7,7 +7,7 @@ using System.Security.Cryptography;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// The password generator.
+/// Generates random passwords (with a cryptographic random number generator).
 /// </summary>
 public static class PasswordGenerator
 {
@@ -33,7 +33,8 @@ public static class PasswordGenerator
     /// Length of password required. Should be between 8 and 128
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The password: it contains at least one character of each required kind and never the same character
+    /// more than twice in a row. For a length outside 8 to 128 an error text is returned instead.
     /// </returns>
     public static string GeneratePassword(
         bool includeLowercase,

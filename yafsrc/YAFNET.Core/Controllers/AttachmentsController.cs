@@ -41,18 +41,19 @@ using YAF.Core.BasePages;
 using YAF.Core.Helpers;
 
 /// <summary>
-/// The Attachments controller.
+/// The downloads of the attachments. Only signed links that the forum created are served
+/// (see <see cref="AttachmentLinkHelper"/>), and only to users with download access.
 /// </summary>
 [Route("api/[controller]")]
 public class Attachments : ForumBaseController
 {
     /// <summary>
-    /// Gets the attachment.
+    /// Gets the file of an attachment.
     /// </summary>
     /// <param name="attachmentId">The attachment identifier.</param>
-    /// <param name="editor">if set to <c>true</c> [editor].</param>
+    /// <param name="editor">If set to <c>true</c> the download is counted (the link of the file, not the preview of an image).</param>
     /// <param name="sig">The signature of the link (see <see cref="AttachmentLinkHelper"/>).</param>
-    /// <returns>ActionResult.</returns>
+    /// <returns>The file, or not found when the link is not valid, the attachment does not exist or the user has no download access.</returns>
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpGet("GetAttachment")]
@@ -62,12 +63,12 @@ public class Attachments : ForumBaseController
     }
 
     /// <summary>
-    /// Gets the response attachment.
+    /// Gets the file of an attachment, the same as <see cref="GetAttachment"/>.
     /// </summary>
     /// <param name="attachmentId">The attachment identifier.</param>
-    /// <param name="editor">if set to <c>true</c> [editor].</param>
+    /// <param name="editor">If set to <c>true</c> the download is counted (the link of the file, not the preview of an image).</param>
     /// <param name="sig">The signature of the link (see <see cref="AttachmentLinkHelper"/>).</param>
-    /// <returns>ActionResult.</returns>
+    /// <returns>The file, or not found when the link is not valid, the attachment does not exist or the user has no download access.</returns>
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpGet("GetResponseAttachment")]
@@ -82,7 +83,7 @@ public class Attachments : ForumBaseController
     /// <param name="attachmentId">The attachment identifier.</param>
     /// <param name="editor">if set to <c>true</c> the download is counted.</param>
     /// <param name="signature">The signature of the link.</param>
-    /// <returns>ActionResult.</returns>
+    /// <returns>The file, or not found when the request is refused or the file could not be read.</returns>
     private async Task<ActionResult> GetAttachmentFileAsync(int attachmentId, bool editor, string signature)
     {
         try

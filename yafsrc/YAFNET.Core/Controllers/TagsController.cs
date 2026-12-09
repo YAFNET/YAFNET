@@ -32,7 +32,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF Tags controller.
+/// The topic tags of the board for the tag select boxes.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [CamelCaseOutput]
@@ -42,10 +42,12 @@ using YAF.Types.Objects;
 public class TagsController : ForumBaseController
 {
     /// <summary>
-    /// Get all tags by Board Id
+    /// Gets the tags of the current board: the tags that contain the search term, or a page of 20 tags when there is no search term.
+    /// The value of each option is the tag name.
     /// </summary>
+    /// <param name="searchTopic">The search term and the page index.</param>
     /// <returns>
-    /// Returns list of all tags.
+    /// The matching tags as select options.
     /// </returns>
     [ValidateAntiForgeryToken]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(SearchGridDataSet))]

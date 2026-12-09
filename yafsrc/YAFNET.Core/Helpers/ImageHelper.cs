@@ -30,26 +30,27 @@ using System.IO;
 using SkiaSharp;
 
 /// <summary>
-/// The image helper.
+/// Resizes and encodes images.
 /// </summary>
 public static class ImageHelper
 {
     /// <summary>
-    /// The quality used when encoding images as WebP.
+    /// The quality used when encoding images (WebP and the other lossy formats).
     /// </summary>
     private const int WebpQuality = 90;
 
     /// <summary>
-    /// Returns resized image stream, encoded as WebP.
+    /// Resizes the image to fit into the maximum size (the aspect ratio is kept, a smaller image keeps its size)
+    /// and encodes it as WebP.
     /// </summary>
     /// <param name="image">
     ///     The Image.
     /// </param>
     /// <param name="x">
-    ///     The image width.
+    ///     The maximum width.
     /// </param>
     /// <param name="y">
-    ///     The image height.
+    ///     The maximum height.
     /// </param>
     /// <returns>
     /// A resized image stream.

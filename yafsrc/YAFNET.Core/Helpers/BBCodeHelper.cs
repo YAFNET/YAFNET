@@ -31,7 +31,7 @@ using System.Text.RegularExpressions;
 using System.Web;
 
 /// <summary>
-/// The bb code helper.
+/// Finds, removes and encodes BB codes in message texts.
 /// </summary>
 public static partial class BBCodeHelper
 {
@@ -54,11 +54,14 @@ public static partial class BBCodeHelper
     }
 
     /// <summary>
-    /// The find user quoting.
+    /// Finds the names of the users quoted in the text (<c>[quote=name;messageId]...[/quote]</c>).
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
+    /// <returns>
+    /// The names of the quoted users, as written in the quotes.
+    /// </returns>
     public static List<string> FindUserQuoting(string text)
     {
         var mentions = Regex.Matches(
@@ -71,11 +74,14 @@ public static partial class BBCodeHelper
     }
 
     /// <summary>
-    /// Find all User mentions in the text
+    /// Finds the names of the users mentioned in the text (<c>@[userlink]name[/userlink]</c>).
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
+    /// <returns>
+    /// The names of the mentioned users.
+    /// </returns>
     public static List<string> FindMentions(string text)
     {
         var mentions = Regex.Matches(text, @"@\[userlink\](?<inner>.+?)\[\/userlink\]", RegexOptions.IgnoreCase,
@@ -85,13 +91,13 @@ public static partial class BBCodeHelper
     }
 
     /// <summary>
-    /// Strips BB Code Tags
+    /// Removes everything in square brackets (the BB code tags) from the text.
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <returns>
-    /// The strip bb code.
+    /// The text without the BB code tags.
     /// </returns>
     public static string StripBBCode(string text)
     {
@@ -99,13 +105,13 @@ public static partial class BBCodeHelper
     }
 
     /// <summary>
-    /// Encode Content inside Code Blocks
+    /// HTML encodes the content of the code blocks (<c>[code]...[/code]</c>).
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The text with the encoded code blocks.
     /// </returns>
     public static string EncodeCodeBlocks(string text)
     {
@@ -117,13 +123,14 @@ public static partial class BBCodeHelper
     }
 
     /// <summary>
-    /// Encode Content inside Code Blocks
+    /// HTML decodes the content of the code blocks (<c>[code]...[/code]</c>), the reverse of
+    /// <see cref="EncodeCodeBlocks"/>.
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The text with the decoded code blocks.
     /// </returns>
     public static string DecodeCodeBlocks(string text)
     {

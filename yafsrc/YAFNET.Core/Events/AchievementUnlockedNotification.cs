@@ -54,14 +54,15 @@ public class AchievementUnlockedNotification : IHaveServiceLocator, IHandleEvent
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets the order.
+    /// Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 10000;
 
     /// <summary>
-    /// Handles the event.
+    /// Sends the achievement notification to the open pages of the user over the notification hub.
+    /// The send is not awaited, a failure is only logged.
     /// </summary>
-    /// <param name="event">The event.</param>
+    /// <param name="event">The event with the name of the user.</param>
     public void Handle(AchievementUnlockedEvent @event)
     {
         var logger = this.Get<ILogger<AchievementUnlockedNotification>>();

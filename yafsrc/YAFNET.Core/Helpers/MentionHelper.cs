@@ -78,9 +78,10 @@ public static class MentionHelper
     }
 
     /// <summary>
-    /// Finds the user to notify.
+    /// Finds the user with the name, if the user is to be notified: not a guest, not the author, and with read
+    /// access to the forum.
     /// </summary>
-    /// <param name="name">The name.</param>
+    /// <param name="name">The user name or display name.</param>
     /// <param name="forumId">The forum identifier.</param>
     /// <param name="authorId">The user identifier of the author.</param>
     /// <returns>The user identifier or null.</returns>

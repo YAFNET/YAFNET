@@ -30,16 +30,16 @@ using System.Text.Encodings.Web;
 using Microsoft.AspNetCore.Html;
 
 /// <summary>
-/// Class HtmlContentHelper.
+/// Extension methods for <see cref="IHtmlContent"/>.
 /// </summary>
 public static class HtmlContentHelper
 {
     /// <summary>
-    /// Render Control as String
+    /// Renders the HTML content to a string.
     /// </summary>
     /// <param name="content">The content.</param>
     /// <param name="encoder">The encoder (the default is the encoder of the pages).</param>
-    /// <returns>System.String.</returns>
+    /// <returns>The rendered HTML.</returns>
     public static string RenderToString(this IHtmlContent content, HtmlEncoder encoder = null)
     {
         // the text of the content (names, titles) is encoded like in the pages, the test encoder only

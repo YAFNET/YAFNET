@@ -39,7 +39,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Banned UserAgent Controller
+/// The dialogs of the admin page of the banned user agents: import and add or edit.
 /// Implements the <see cref="ForumBaseController" />
 /// </summary>
 /// <seealso cref="ForumBaseController" />
@@ -52,9 +52,11 @@ using YAF.Types.Objects;
 public class BannedUserAgentController : ForumBaseController
 {
     /// <summary>
-    /// Import
+    /// Imports banned user agents from a text file into the current board. Only admins with access to the banned user agents page can call it.
     /// </summary>
-    /// <returns>IActionResult.</returns>
+    /// <param name="file">The uploaded file.</param>
+    /// <returns>A message for the dialog: the number of imported entries, or a warning or error when no file was chosen,
+    /// the file type is wrong or the import failed.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Import")]
     public async Task<IActionResult> Import([FromForm] IFormFile file)
@@ -101,10 +103,10 @@ public class BannedUserAgentController : ForumBaseController
     }
 
     /// <summary>
-    /// Add or Edit
+    /// Adds a banned user agent or changes an existing one. Only admins with access to the banned user agents page can call it.
     /// </summary>
-    /// <param name="model">The model.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="model">The user agent mask (a regular expression; id 0 adds a new one).</param>
+    /// <returns>OK, or a warning message for the dialog when the mask is no valid regular expression or already exists.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Edit")]
     public IActionResult Edit([FromBody] BannedEmailEditModal model)

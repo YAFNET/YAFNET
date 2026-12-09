@@ -78,7 +78,8 @@ public partial class BoardLogoController : ForumBaseController
     };
 
     /// <summary>
-    /// Uploads the logo.
+    /// Uploads a logo (PNG, JPG, GIF, WebP or a sanitized SVG) and makes it the logo of the board; host admins can
+    /// also create the favicon and the app icons from it. Only admins with access to the board settings can call it.
     /// </summary>
     /// <param name="file">The logo file.</param>
     /// <param name="createAppIcons">Create the favicon and the app icons from the logo.</param>
@@ -280,8 +281,10 @@ public partial class BoardLogoController : ForumBaseController
     }
 
     /// <summary>
-    /// The path of the current logo of the board, null when the file is missing or outside of the logos folder.
+    /// Gets the path of the current logo of the board.
     /// </summary>
+    /// <param name="serviceLocator">The page or controller.</param>
+    /// <returns>The full path, or <see langword="null"/> when there is no logo or the file is missing or outside of the logos folder.</returns>
     private static string CurrentLogoPath(IHaveServiceLocator serviceLocator)
     {
         var logoName = serviceLocator.Get<BoardSettings>().ForumLogo;
@@ -341,7 +344,7 @@ public partial class BoardLogoController : ForumBaseController
     }
 
     /// <summary>
-    /// A file name for the uploaded logo in the logos folder: the name of the upload with only letters, digits,
+    /// Gets a file name for the uploaded logo in the logos folder: the name of the upload with only letters, digits,
     /// dashes and underscores, the extension of its image format and a number when the name is taken.
     /// </summary>
     /// <param name="folder">The logos folder.</param>
@@ -376,8 +379,9 @@ public partial class BoardLogoController : ForumBaseController
     }
 
     /// <summary>
-    /// The characters that are not used in the file name of a logo.
+    /// Gets the regular expression of the characters that are not used in the file name of a logo.
     /// </summary>
+    /// <returns>The regular expression.</returns>
     [GeneratedRegex("[^A-Za-z0-9_-]+")]
     private static partial Regex UnsafeFileNameCharacters();
 }

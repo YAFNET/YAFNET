@@ -29,7 +29,7 @@ using System.Text.RegularExpressions;
 using System.Web;
 
 /// <summary>
-/// URL Rewrite Helper Class
+/// Creates the slugs (the names in the urls) of topics, forums, categories and users.
 /// </summary>
 public static class UrlRewriteHelper
 {
@@ -39,11 +39,13 @@ public static class UrlRewriteHelper
     private const int MaxSlugLength = 80;
 
     /// <summary>
-    /// Cleans the string for URL.
+    /// Creates the slug of a name for the url, by the url rewriting mode of the configuration (<c>Unicode</c> keeps
+    /// the letters of all languages, <c>Translit</c> transliterates them to ASCII, the default removes the
+    /// non-ASCII characters).
     /// </summary>
     /// <param name="inputString">The input String.</param>
     /// <returns>
-    /// The clean string for url.
+    /// The slug in lower case, <c>default</c> if nothing is left.
     /// </returns>
     public static string CleanStringForUrl(string inputString)
     {
@@ -97,11 +99,12 @@ public static class UrlRewriteHelper
     }
 
     /// <summary>
-    /// Formats as default.
+    /// Creates the slug with ASCII characters only: white space and punctuation become dashes, other characters
+    /// are removed.
     /// </summary>
     /// <param name="inputString">The input string.</param>
-    /// <param name="sb">The sb.</param>
-    /// <returns>System.String.</returns>
+    /// <param name="sb">The string builder the slug is written to.</param>
+    /// <returns>The slug.</returns>
     private static string FormatDefault(string inputString, StringBuilder sb)
     {
         inputString.ForEach(
@@ -122,11 +125,11 @@ public static class UrlRewriteHelper
     }
 
     /// <summary>
-    /// Formats the Url in translit format
+    /// Creates the slug from the text transliterated to ASCII: white space and punctuation become dashes.
     /// </summary>
     /// <param name="inputString">The input string.</param>
-    /// <param name="sb">The sb.</param>
-    /// <returns>System.String.</returns>
+    /// <param name="sb">The string builder the slug is written to.</param>
+    /// <returns>The slug.</returns>
     private static string FormatTranslit(string inputString, StringBuilder sb)
     {
         string uniDecode;
@@ -158,11 +161,12 @@ public static class UrlRewriteHelper
     }
 
     /// <summary>
-    /// Formats the Url in Unicode Format.
+    /// Creates the slug with the letters of all languages: white space and punctuation become dashes, symbols and
+    /// combining marks are removed.
     /// </summary>
     /// <param name="inputString">The input string.</param>
-    /// <param name="sb">The sb.</param>
-    /// <returns>System.String.</returns>
+    /// <param name="sb">The string builder the slug is written to.</param>
+    /// <returns>The slug.</returns>
     private static string FormatUnicode(string inputString, StringBuilder sb)
     {
         inputString.ForEach(

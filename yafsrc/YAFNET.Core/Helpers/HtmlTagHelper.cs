@@ -28,7 +28,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// The html tag helper.
+/// Removes and checks HTML tags in texts.
 /// </summary>
 public static class HtmlTagHelper
 {
@@ -47,13 +47,14 @@ public static class HtmlTagHelper
     }
 
     /// <summary>
-    /// The clean html string.
+    /// Replaces the line breaks (<c>&lt;br /&gt;</c>) and the non-breaking spaces with spaces and decodes the
+    /// quotes (<c>&amp;quot;</c>).
     /// </summary>
     /// <param name="text">
     /// The text.
     /// </param>
     /// <returns>
-    /// The clean html string.
+    /// The text with the replacements.
     /// </returns>
     public static string CleanHtmlString(string text)
     {
@@ -69,11 +70,14 @@ public static class HtmlTagHelper
     /// it doesn't have any "extra" features such as javascript in it.
     /// </summary>
     /// <param name="tag">
+    /// The tag without the opening <c>&lt;</c> (e.g. <c>b class="x"</c> or <c>/b</c>).
     /// </param>
     /// <param name="allowedTags">
+    /// The names of the allowed tags.
     /// </param>
     /// <returns>
-    /// The is valid tag.
+    /// <see langword="true"/> if the tag name is allowed and the tag contains no <c>javascript</c>,
+    /// <c>vbscript</c> or <c>onclick</c>.
     /// </returns>
     public static bool IsValidTag(string tag, IEnumerable<string> allowedTags)
     {

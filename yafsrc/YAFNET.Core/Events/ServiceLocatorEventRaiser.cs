@@ -30,12 +30,13 @@ using System.Collections.Generic;
 using Microsoft.Extensions.Logging;
 
 /// <summary>
-/// The service locator event raiser.
+/// Raises events: calls all <see cref="IHandleEvent{T}"/> and <see cref="IFireEvent{T}"/> handlers of the event
+/// that are registered in the service locator, ordered by their <c>Order</c>.
 /// </summary>
 public class ServiceLocatorEventRaiser : IRaiseEvent
 {
     /// <summary>
-    ///     The _service locator.
+    ///     The service locator.
     /// </summary>
     private readonly IServiceLocator _serviceLocator;
 
@@ -60,12 +61,13 @@ public class ServiceLocatorEventRaiser : IRaiseEvent
     public ILogger Logger { get; set; }
 
     /// <summary>
-    /// The event raiser.
+    /// Raises the event: calls the handlers one after the other, an exception of a handler stops the others.
     /// </summary>
     /// <param name="eventObject">
     ///     The event object.
     /// </param>
     /// <typeparam name="T">
+    /// The type of the event.
     /// </typeparam>
     public void Raise<T>(T eventObject) where T : IAmEvent
     {
@@ -76,13 +78,16 @@ public class ServiceLocatorEventRaiser : IRaiseEvent
     }
 
     /// <summary>
-    /// Raise all events using try/catch block.
+    /// Raises the event and isolates the handlers: an exception of a handler is logged and the next handler is called.
     /// </summary>
     /// <typeparam name="T">
+    /// The type of the event.
     /// </typeparam>
     /// <param name="eventObject">
+    /// The event object.
     /// </param>
     /// <param name="logExceptionAction">
+    /// Called with the name of the handler type and the exception; if <see langword="null"/>, the exception is written to the logger.
     /// </param>
     public void RaiseIsolated<T>(T eventObject, Action<string, Exception> logExceptionAction)
         where T : IAmEvent
@@ -110,12 +115,13 @@ public class ServiceLocatorEventRaiser : IRaiseEvent
     }
 
     /// <summary>
-    ///     The get event handlers aggregated and ordered.
+    ///     Gets the handlers of the event (the event handlers and the fire event converters), ordered by their <c>Order</c>.
     /// </summary>
     /// <typeparam name="T">
+    /// The type of the event.
     /// </typeparam>
     /// <returns>
-    ///     The <see cref="IList{T}"/>.
+    ///     The ordered handlers.
     /// </returns>
     private IList<IHandleEvent<T>> GetAggregatedAndOrderedEventHandlers<T>() where T : IAmEvent
     {

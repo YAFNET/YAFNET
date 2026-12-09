@@ -35,7 +35,7 @@ using YAF.Types.Attributes;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Users Import Controller
+/// The import dialog of the admin users page.
 /// Implements the <see cref="ForumBaseController" />
 /// </summary>
 /// <seealso cref="ForumBaseController" />
@@ -48,9 +48,12 @@ using YAF.Types.Objects;
 public class UsersImportController : ForumBaseController
 {
     /// <summary>
-    /// Import
+    /// Imports users from an uploaded XML or CSV file. Only admins with access to the users page can call it,
+    /// and not when the host application manages the accounts.
     /// </summary>
-    /// <returns>IActionResult.</returns>
+    /// <param name="file">The uploaded XML or CSV file.</param>
+    /// <returns>A message for the dialog with the number of imported users, or a warning or error when no file was chosen,
+    /// the format is wrong or the import failed; not found when the host application manages the accounts.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Import")]
     public async Task<IActionResult> ImportAsync([FromForm] IFormFile file)

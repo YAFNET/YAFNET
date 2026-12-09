@@ -29,10 +29,8 @@ using Microsoft.AspNetCore.Authorization;
 using System;
 
 /// <summary>
-/// Class AuthorizationAttribute.
-/// Implements the <see cref="AuthorizeAttribute" />
-/// Implements the <see cref="Microsoft.AspNetCore.Mvc.Filters.IAuthorizationFilter" />
-/// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// Allows a controller or action only for signed-in users; with <see cref="AuthorizationAccess.ModeratorAccess"/> the
+/// user also needs moderator access to the current forum, otherwise the request gets <c>403 Forbidden</c>.
 /// </summary>
 /// <seealso cref="AuthorizeAttribute" />
 /// <seealso cref="Microsoft.AspNetCore.Mvc.Filters.IAuthorizationFilter" />
@@ -41,23 +39,28 @@ using System;
 public class AuthorizationAttribute : AuthorizeAttribute, IAuthorizationFilter, IHaveServiceLocator
 {
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets the service locator of the current board context.
     /// </summary>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
+    /// <summary>
+    /// The access the user needs.
+    /// </summary>
     private readonly AuthorizationAccess authorizationAccess;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AuthorizationAttribute"/> class.
     /// </summary>
-    /// <param name="access">The access.</param>
+    /// <param name="access">The access the user needs.</param>
     public AuthorizationAttribute(AuthorizationAccess access)
     {
         this.authorizationAccess = access;
     }
 
     /// <summary>
-    /// Called early in the filter pipeline to confirm request is authorized.
+    /// Sets the result to <c>403 Forbidden</c> if moderator access is needed and the signed-in user has no moderator
+    /// access to the current forum. A request that is not signed in is left to the authorization of
+    /// <see cref="AuthorizeAttribute"/>.
     /// </summary>
     /// <param name="context">The <see cref="T:Microsoft.AspNetCore.Mvc.Filters.AuthorizationFilterContext" />.</param>
     public void OnAuthorization(AuthorizationFilterContext context)

@@ -31,7 +31,7 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-/// Run when we want to do migration of users in the background...
+/// Prunes the topics of a forum (or of all forums of the board) without a new post for a number of days, in the background.
 /// </summary>
 public class PruneTopicTask : LongBackgroundTask
 {
@@ -52,37 +52,38 @@ public class PruneTopicTask : LongBackgroundTask
     public override string TaskDescription => "Delete old topic(s).";
 
     /// <summary>
-    /// Gets or sets ForumId.
+    /// Gets or sets the id of the forum to prune, <c>0</c> for all forums of the board.
     /// </summary>
     public int ForumId { get; set; }
 
     /// <summary>
-    /// Gets or sets Days.
+    /// Gets or sets the number of days without a new post after which a topic is pruned.
     /// </summary>
     public int Days { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether PermDelete.
+    /// Gets or sets a value indicating whether the topics are erased instead of flagged as deleted.
     /// </summary>
     public bool PermDelete { get; set; }
 
     /// <summary>
-    /// Start Task
+    /// Starts the prune task.
     /// </summary>
     /// <param name="boardId">
     /// The board id.
     /// </param>
     /// <param name="forumId">
-    /// The forum id.
+    /// The forum id, <c>0</c> for all forums of the board.
     /// </param>
     /// <param name="days">
-    /// The days.
+    /// The number of days without a new post.
     /// </param>
     /// <param name="permDelete">
-    /// The perm delete.
+    /// <see langword="true"/> to erase the topics instead of flagging them as deleted.
     /// </param>
     /// <returns>
-    /// The start.
+    /// <see langword="false"/> if there is no task manager, otherwise <see langword="true"/> (also when a prune task
+    /// is running already and no new one was started).
     /// </returns>
     public static bool Start(int boardId, int forumId, int days, bool permDelete)
     {
@@ -99,8 +100,9 @@ public class PruneTopicTask : LongBackgroundTask
     }
 
     /// <summary>
-    /// The run once.
+    /// Prunes the topics and logs the number of pruned topics; a failure is logged.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     public async override Task RunOnceAsync()
     {
         try

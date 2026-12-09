@@ -29,7 +29,7 @@ using System;
 using YAF.Core.Utilities.MinifyUtils;
 
 /// <summary>
-/// The JS and CSS helper.
+/// Minifies JavaScript and CSS.
 /// </summary>
 public static class JsAndCssHelper
 {

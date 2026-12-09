@@ -32,7 +32,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The Medal controller.
+/// The dialog that gives a user an access mask for a forum (the user access list of the forum).
 /// </summary>
 [EnableRateLimiting("fixed")]
 [Produces("application/json")]
@@ -42,10 +42,11 @@ using YAF.Types.Objects;
 public class ModForumUserController : ForumBaseController
 {
     /// <summary>
-    /// Add or Edit the User Medal
+    /// Adds or changes the access mask of a user for a forum. Only admins can call it; the user, the forum
+    /// and the access mask must belong to the current board.
     /// </summary>
-    /// <param name="model">The model.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="model">The user, the forum and the access mask.</param>
+    /// <returns>OK, a warning message for the dialog when no user was chosen, or bad request when an id does not belong to the board.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("EditModForumUser")]
     public IActionResult EditModForumUser([FromBody] ModForumUserModal model)

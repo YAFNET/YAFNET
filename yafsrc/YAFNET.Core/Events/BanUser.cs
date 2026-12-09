@@ -33,7 +33,7 @@ using YAF.Types.Attributes;
 using YAF.Types.Models;
 
 /// <summary>
-/// Ban user (Adds IP/Email/Name to internal Spam Check List)
+/// Bans a spam bot that tried to register: adds its IP address, name and email address to the banned lists.
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
 public class BanUser : IHaveServiceLocator, IHandleEvent<BanUserEvent>
@@ -57,12 +57,13 @@ public class BanUser : IHaveServiceLocator, IHandleEvent<BanUserEvent>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    ///     Gets the order.
+    ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 10000;
 
     /// <summary>
-    /// The handle.
+    /// Bans the IP address of the user (logged if <see cref="BoardSettings.LogBannedIP"/> is on), bans the
+    /// exact name and email address and clears the cache of the banned IP addresses.
     /// </summary>
     /// <param name="event">
     ///     The event.

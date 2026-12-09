@@ -46,10 +46,11 @@ using YAF.Types.Objects;
 public class SubscriptionController : ForumBaseController
 {
     /// <summary>
-    /// Subscribes the device to the push Notifications.
+    /// Subscribes the device of the current user to the push notifications, or updates the existing subscription
+    /// of the device (the device is taken from the user agent).
     /// </summary>
-    /// <param name="deviceSubscription">The device subscription.</param>
-    /// <returns></returns>
+    /// <param name="deviceSubscription">The push subscription of the browser (endpoint and keys).</param>
+    /// <returns>OK, or bad request when push notifications are off, the user is a guest or the subscription is invalid or has an endpoint that is not allowed.</returns>
     [ValidateAntiForgeryToken]
     [OutputCache]
     [ProducesResponseType(StatusCodes.Status200OK)]
@@ -77,10 +78,10 @@ public class SubscriptionController : ForumBaseController
     }
 
     /// <summary>
-    /// Unsubscribe the device for the current user from push Notifications.
+    /// Unsubscribes the device of the current user from the push notifications. The device is taken from the user agent.
     /// </summary>
-    /// <param name="deviceSubscription">The device subscription.</param>
-    /// <returns></returns>
+    /// <param name="deviceSubscription">The push subscription of the browser (not used).</param>
+    /// <returns>OK, or bad request when push notifications are off.</returns>
     [ValidateAntiForgeryToken]
     [OutputCache]
     [ProducesResponseType(StatusCodes.Status200OK)]

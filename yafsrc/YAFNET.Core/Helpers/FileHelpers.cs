@@ -33,18 +33,19 @@ using Microsoft.AspNetCore.Hosting;
 using YAF.Types.Models;
 
 /// <summary>
-///     The file helpers.
+///     Extension methods for the files of attachments.
 /// </summary>
 public static class FileHelpers
 {
     /// <summary>
-    /// Deletes an attachment from the file system. No exceptions are handled in this function.
+    /// Deletes the file of an attachment from the uploads folder (the file name of older versions or the current
+    /// one). No exceptions are handled in this function.
     /// </summary>
     /// <param name="attachment">
     /// The attachment.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if a file was deleted, <see langword="false"/> if the file does not exist.
     /// </returns>
     public static bool DeleteFile(this Attachment attachment)
     {

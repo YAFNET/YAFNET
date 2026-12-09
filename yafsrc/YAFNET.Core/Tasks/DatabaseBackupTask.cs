@@ -67,10 +67,10 @@ public class DatabaseBackupTask : IntermittentBackgroundTask
     /// <summary>
     /// Checks if the backup of the night is due.
     /// </summary>
-    /// <param name="enabled">If the nightly backup is enabled.</param>
+    /// <param name="enabled">A value indicating whether the nightly backup is enabled.</param>
     /// <param name="lastBackup">The time of the last backup (UTC, round-trip format), or empty.</param>
     /// <param name="now">The current server time.</param>
-    /// <returns>If a backup is due.</returns>
+    /// <returns><see langword="true"/> if the backup is enabled, it is night and there was no backup this night.</returns>
     public static bool IsBackupDue(bool enabled, string lastBackup, DateTime now)
     {
         if (!enabled || now.Hour < NightStartHour || now.Hour >= NightEndHour)
@@ -89,8 +89,9 @@ public class DatabaseBackupTask : IntermittentBackgroundTask
     }
 
     /// <summary>
-    /// Creates the backup when it is due.
+    /// Creates the backup when it is due and the database supports backups; a failure is logged.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     public async override Task RunOnceAsync()
     {
         try

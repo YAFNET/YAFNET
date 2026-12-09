@@ -28,7 +28,7 @@ using System;
 using System.Security.Cryptography;
 
 /// <summary>
-/// The hash helper.
+/// Hashes strings, e.g. to verify the passwords of a legacy ASP.NET membership database.
 /// </summary>
 public static class HashHelper
 {
@@ -84,16 +84,16 @@ public static class HashHelper
     /// Salt to be applied to hashing algorithm
     /// </param>
     /// <param name="hashHex">
-    /// The hash Hex.
+    /// If <see langword="true"/> the hash is returned as hex string, otherwise as Base64 string.
     /// </param>
     /// <param name="hashCaseType">
-    /// The hash Case.
+    /// The case of the returned hash string.
     /// </param>
     /// <param name="hashRemoveChars">
-    /// The hash Remove Chars.
+    /// The characters that are removed from the hash string.
     /// </param>
     /// <param name="standardComp">
-    /// The standard Comp.
+    /// Use the ASP.NET membership order of salt and password, see <see cref="GeneratePasswordBuffer"/>.
     /// </param>
     /// <returns>
     /// Hashed String as Hex or Base64

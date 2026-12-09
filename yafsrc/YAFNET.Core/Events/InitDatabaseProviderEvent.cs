@@ -25,7 +25,7 @@
 namespace YAF.Core.Events;
 
 /// <summary>
-/// The init database provider event.
+/// Raised when a database access provider is used for the first time (e.g. to set the SQL dialect of the provider).
 /// </summary>
 public class InitDatabaseProviderEvent : IAmEvent
 {
@@ -33,10 +33,10 @@ public class InitDatabaseProviderEvent : IAmEvent
     /// Initializes a new instance of the <see cref="InitDatabaseProviderEvent"/> class.
     /// </summary>
     /// <param name="providerName">
-    /// The provider name.
+    /// The name of the provider.
     /// </param>
     /// <param name="dbAccess">
-    /// The db access.
+    /// The database access of the provider.
     /// </param>
     public InitDatabaseProviderEvent(string providerName, IDbAccess dbAccess)
     {
@@ -45,12 +45,12 @@ public class InitDatabaseProviderEvent : IAmEvent
     }
 
     /// <summary>
-    /// Gets or sets the db access.
+    /// Gets or sets the database access of the provider.
     /// </summary>
     public IDbAccess DbAccess { get; set; }
 
     /// <summary>
-    /// Gets or sets the provider name.
+    /// Gets or sets the name of the provider.
     /// </summary>
     public string ProviderName { get; set; }
 }

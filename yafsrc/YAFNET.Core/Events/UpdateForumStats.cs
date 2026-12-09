@@ -31,7 +31,7 @@ using YAF.Types.Attributes;
 using YAF.Types.Models;
 
 /// <summary>
-/// The update forum stats.
+/// Updates the statistics (topic and post counts) and the last post of a forum, and the counts of its parent forum.
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
 public class UpdateForumStats : IHaveServiceLocator, IHandleEvent<UpdateForumStatsEvent>
@@ -55,12 +55,12 @@ public class UpdateForumStats : IHaveServiceLocator, IHandleEvent<UpdateForumSta
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    ///     Gets the order.
+    ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 10000;
 
     /// <summary>
-    /// The handle.
+    /// Updates the counts and the last post of the forum and the counts of its parent forum.
     /// </summary>
     /// <param name="event">
     ///     The event.

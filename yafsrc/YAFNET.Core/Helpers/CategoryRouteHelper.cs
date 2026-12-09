@@ -45,6 +45,11 @@ public static class CategoryRouteHelper
     /// When <paramref name="routeOptions"/> is provided, the URL respects
     /// <c>RouteOptions.LowercaseUrls</c> and <c>RouteOptions.AppendTrailingSlash</c>.
     /// </summary>
+    /// <param name="area">The area of the forum, if any.</param>
+    /// <param name="categoryId">The category id.</param>
+    /// <param name="categoryName">The category name (cleaned for the url).</param>
+    /// <param name="routeOptions">The route options of the application, or null.</param>
+    /// <returns>The url path of the category.</returns>
     public static string BuildUrl(string area, int categoryId, string categoryName,
         RouteOptions routeOptions = null)
     {
@@ -72,6 +77,10 @@ public static class CategoryRouteHelper
     /// When <paramref name="routeOptions"/> is provided, the rewrite targets respect
     /// <c>RouteOptions.LowercaseUrls</c> and <c>RouteOptions.AppendTrailingSlash</c>.
     /// </summary>
+    /// <param name="options">The rewrite options.</param>
+    /// <param name="area">The area of the forum, if any.</param>
+    /// <param name="routeOptions">The route options of the application, or null.</param>
+    /// <returns>The rewrite options.</returns>
     public static RewriteOptions AddCategoryRules(RewriteOptions options, string area,
         RouteOptions routeOptions = null)
     {
@@ -103,13 +112,13 @@ public static class CategoryRouteHelper
     }
 
     /// <summary>
-    /// Adds the rewrite options.
+    /// Adds the rewrite rules of the category urls, with and without a page handler at the end.
     /// </summary>
     /// <param name="options">The options.</param>
-    /// <param name="areaSegment">The area segment.</param>
-    /// <param name="indexPage">The index page.</param>
-    /// <param name="trailingSlash">The trailing slash.</param>
-    /// <returns></returns>
+    /// <param name="areaSegment">The area segment (with a slash at the end), or an empty string.</param>
+    /// <param name="indexPage">The name of the index page in the rewritten path.</param>
+    /// <param name="trailingSlash">The slash after the page name, or an empty string.</param>
+    /// <returns>The rewrite options.</returns>
     private static RewriteOptions AddRewriteOptions(RewriteOptions options, string areaSegment, string indexPage,
         string trailingSlash)
     {

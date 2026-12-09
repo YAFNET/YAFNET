@@ -29,7 +29,7 @@ using System.Threading;
 using System.Threading.Tasks;
 
 /// <summary>
-/// The long background task.
+/// A background task that runs once in the background, 50 milliseconds after it was started (by default).
 /// </summary>
 public class LongBackgroundTask : IntermittentBackgroundTask
 {
@@ -43,7 +43,7 @@ public class LongBackgroundTask : IntermittentBackgroundTask
     }
 
     /// <summary>
-    /// Executes the task.
+    /// Runs the task once on the thread pool after the start delay; the task is running until the work is done.
     /// </summary>
     public override void ExecuteTask()
     {

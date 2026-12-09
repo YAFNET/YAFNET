@@ -40,7 +40,7 @@ using YAF.Core.BasePages;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The User Info controller.
+/// The user info of the hover cards that are shown for the user names.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [CamelCaseOutput]
@@ -55,7 +55,8 @@ public class UserInfo : ForumBaseController
     /// The user Id.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The user info (name, avatar, rank, location, posts, online state, medals, ...), or not found when the current user
+    /// may not view profiles or the user does not exist.
     /// </returns>
     [ValidateAntiForgeryToken]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ForumUserInfo))]

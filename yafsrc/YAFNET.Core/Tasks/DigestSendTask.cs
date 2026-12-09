@@ -35,7 +35,8 @@ using MimeKit;
 using YAF.Types.Models;
 
 /// <summary>
-/// The digest send task.
+/// Sends the digest emails of the board to the users who want the digest, when it is time (every
+/// <see cref="BoardSettings.DigestSendEveryXHours"/> hours, at night before 6 am) or when the send is forced.
 /// </summary>
 public class DigestSendTask : LongBackgroundTask
 {
@@ -70,19 +71,22 @@ public class DigestSendTask : LongBackgroundTask
     public TimeProvider TimeProvider { get; set; } = TimeProvider.System;
 
     /// <summary>
-    /// The run once.
+    /// Sends the digest if it is time.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     public override Task RunOnceAsync()
     {
         return this.SendDigestAsync();
     }
 
     /// <summary>
-    /// Determines whether is time to send digest for board.
+    /// Determines whether it is time to send the digest of the board: the digest is allowed, it was not sent in the
+    /// last hours and it is night (in debug builds at any time), or the send is forced. If so, the time of the send
+    /// is saved and the forced send is reset, so the digest is not sent twice.
     /// </summary>
     /// <param name="boardSettings">The board settings.</param>
     /// <returns>
-    /// The is time to send digest for board.
+    /// <see langword="true"/> if the digest is to be sent now.
     /// </returns>
     private bool IsTimeToSendDigestForBoard(BoardSettings boardSettings)
     {
@@ -132,8 +136,9 @@ public class DigestSendTask : LongBackgroundTask
     }
 
     /// <summary>
-    /// The send digest.
+    /// Sends the digest to the users of the board who want it, if it is time; a failure is logged.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     private async Task SendDigestAsync()
     {
         try
@@ -170,10 +175,11 @@ public class DigestSendTask : LongBackgroundTask
     }
 
     /// <summary>
-    /// Sends the digest to users.
+    /// Creates the digest email of each user and queues the emails for sending (a user without provider key is skipped).
     /// </summary>
     /// <param name="usersWithDigest">The users with digest.</param>
     /// <param name="boardSettings">The board settings.</param>
+    /// <returns>A task that represents the work.</returns>
     private async Task SendDigestToUsersAsync(IEnumerable<User> usersWithDigest, BoardSettings boardSettings)
     {
         var mailMessages = new List<MimeMessage>();

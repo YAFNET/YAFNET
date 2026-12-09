@@ -27,8 +27,8 @@ using Microsoft.AspNetCore.SignalR;
 namespace YAF.Core.Hubs;
 
 /// <summary>
-/// Class NameUserIdProvider.
-/// Implements the <see cref="IUserIdProvider" />
+/// Identifies the users of the SignalR connections by their user name, so a notification can be sent to all
+/// connections of a user (<c>Clients.User(userName)</c>).
 /// </summary>
 /// <seealso cref="IUserIdProvider" />
 public class NameUserIdProvider : IUserIdProvider

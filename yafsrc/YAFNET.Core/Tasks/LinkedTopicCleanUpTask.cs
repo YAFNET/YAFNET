@@ -31,7 +31,7 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-/// Does some Linked topic cleaning...
+/// Deletes the expired links of moved topics (every hour).
 /// </summary>
 public class LinkedTopicCleanUpTask : IntermittentBackgroundTask
 {
@@ -62,8 +62,9 @@ public class LinkedTopicCleanUpTask : IntermittentBackgroundTask
     public override string TaskDescription => "Removes all old linked topic(s) that have been moved";
 
     /// <summary>
-    /// The run once.
+    /// Deletes the links of moved topics whose link date is over; a failure is logged.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     public async override Task RunOnceAsync()
     {
         try

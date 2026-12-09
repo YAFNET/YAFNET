@@ -35,14 +35,15 @@ using YAF.Types.Objects;
 using YAF.Types.Objects.Language;
 
 /// <summary>
-/// The static data helper.
+/// The lists of the forms (select list items, mostly localized): languages, cultures, countries, time zones, themes,
+/// ...
 /// </summary>
 public static class StaticDataHelper
 {
     /// <summary>
-    /// Loads the help menu json.
+    /// Loads the menu of the help pages (<c>helpMenu.json</c> in the resources folder).
     /// </summary>
-    /// <returns>List&lt;HelpNavigation&gt;.</returns>
+    /// <returns>The menu entries.</returns>
     public static List<HelpNavigation> LoadHelpMenuJson()
     {
         var json = File.ReadAllText(Path.Combine(BoardContext.Current.Get<BoardInfo>().WebRootPath,
@@ -52,9 +53,9 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// Gets the Friend list modes.
+    /// Gets the modes of the friends page (friends, received requests, sent requests).
     /// </summary>
-    /// <returns>IReadOnlyCollection&lt;SelectListItem&gt;.</returns>
+    /// <returns>The localized modes, the value is the number of the <see cref="FriendMode"/>.</returns>
     public static IReadOnlyCollection<SelectListItem> FriendListModes()
     {
         var modesList = new List<SelectListItem>();
@@ -92,7 +93,7 @@ public static class StaticDataHelper
     /// <summary>
     /// Gets the My Topics Page Topic List Modes.
     /// </summary>
-    /// <returns>IReadOnlyCollection&lt;SelectListItem&gt;.</returns>
+    /// <returns>The localized modes, the value is the number of the <see cref="TopicListMode"/>.</returns>
     public static IReadOnlyCollection<SelectListItem> TopicListModes()
     {
         var localization = BoardContext.Current.Get<ILocalization>();
@@ -114,7 +115,7 @@ public static class StaticDataHelper
     /// Gets the Gender List
     /// </summary>
     /// <returns>
-    /// Returns a Select List with all country names (localized).
+    /// Returns a Select List with all genders (localized), the value is the name of the gender.
     /// </returns>
     public static IReadOnlyCollection<SelectListItem> Gender()
     {
@@ -135,7 +136,7 @@ public static class StaticDataHelper
     /// Gets all country names list(localized).
     /// </summary>
     /// <returns>
-    /// Returns a List with all country names list(localized)
+    /// Returns a List with "none" and all country names (localized, by name), the value is the country code.
     /// </returns>
     public static IReadOnlyCollection<SelectListItem> Countries()
     {
@@ -161,11 +162,11 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// Gets all region names (localized)
+    /// Gets all region names of a country (localized)
     /// </summary>
-    /// <param name="culture">The culture.</param>
+    /// <param name="culture">The country code.</param>
     /// <returns>
-    /// Returns a Data Table with all region names (localized)
+    /// Returns a List with "none" and all region names (localized), the value is the region code.
     /// </returns>
     public static IReadOnlyCollection<SelectListItem> Regions(string culture)
     {
@@ -173,12 +174,12 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// Gets all country names list(localized).
+    /// Gets all region names of a country (localized)
     /// </summary>
     /// <param name="localization">The localization.</param>
-    /// <param name="culture">The culture.</param>
+    /// <param name="culture">The country code.</param>
     /// <returns>
-    /// Returns a Data Table with all country names list(localized)
+    /// Returns a List with "none" and all region names (localized), the value is the region code.
     /// </returns>
     public static IReadOnlyCollection<SelectListItem> Regions(ILocalization localization, string culture)
     {
@@ -193,7 +194,7 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// Gets all Language Files
+    /// Gets all Language Files with how much of them is translated (texts that differ from the english text).
     /// </summary>
     /// <returns>
     /// Returns a List with all Language Files
@@ -280,10 +281,10 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// The cultures IetfLangTags (4-letter).
+    /// Gets the specific cultures (e.g. de-AT) of the languages of the language files.
     /// </summary>
     /// <returns>
-    /// The cultures filtered by first 2 letters in the language tag in a language file
+    /// The cultures filtered by first 2 letters in the language tag in a language file, with the language file
     /// </returns>
     public static IReadOnlyCollection<Culture> Cultures()
     {
@@ -329,8 +330,9 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// Gets the available Languages
+    /// Gets the available Languages: the specific cultures of the languages of the language files.
     /// </summary>
+    /// <returns>The cultures, the text is the native name, the value the language tag (e.g. de-AT).</returns>
     public static IReadOnlyCollection<SelectListItem> Languages()
     {
         var list = new List<SelectListItem>();
@@ -368,10 +370,11 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// The cultures IetfLangTags (4-letter).
+    /// Gets the specific cultures of the languages of the language files, like <see cref="Cultures"/> (the list
+    /// is used to find the language file of a language).
     /// </summary>
     /// <returns>
-    /// The cultures filtered by first 2 letters in the language tag in a language file
+    /// The cultures filtered by first 2 letters in the language tag in a language file, with the language file
     /// </returns>
     public static IReadOnlyCollection<Culture> NeutralCultures()
     {
@@ -418,11 +421,13 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// Gets language tag info from language file tag.
+    /// Gets the default culture of a language file: the first specific culture (e.g. de-DE) of the language of
+    /// the file.
     /// </summary>
     /// <param name="fileName">Name of the file.</param>
     /// <returns>
-    /// A default full 4-letter culture from the existing language file.
+    /// The culture tag, <c>en-US</c> if no file name is given or the file can't be read, null if the file does
+    /// not exist.
     /// </returns>
     public static string CultureDefaultFromFile(string fileName)
     {
@@ -466,10 +471,10 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// Get All Themes
+    /// Gets all themes (the folders in <c>css/themes</c>).
     /// </summary>
     /// <returns>
-    /// Returns a Data Table with all Themes
+    /// Returns a List with all Themes
     /// </returns>
     public static IReadOnlyCollection<SelectListItem> Themes()
     {
@@ -486,10 +491,10 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// Get all time zones.
+    /// Gets all time zones of the system.
     /// </summary>
     /// <returns>
-    /// Returns a Data Table with all time zones.
+    /// Returns a List with all time zones, the value is the time zone id.
     /// </returns>
     public static IReadOnlyCollection<SelectListItem> TimeZones()
     {
@@ -497,11 +502,11 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// Gets all Time Zones
+    /// Gets the list items of time zones.
     /// </summary>
-    /// <param name="getSystemTimeZones">The get system time zones.</param>
+    /// <param name="getSystemTimeZones">The time zones.</param>
     /// <returns>
-    /// Returns a Data Table with all Time Zones
+    /// Returns a List with the time zones, the value is the time zone id.
     /// </returns>
     public static IReadOnlyCollection<SelectListItem> TimeZones(
         IReadOnlyCollection<TimeZoneInfo> getSystemTimeZones)
@@ -515,10 +520,10 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// Gets all topic times.
+    /// Gets the time ranges of the topic lists (all, last day, ... last year).
     /// </summary>
     /// <returns>
-    /// Returns a Data Table with all topic times.
+    /// Returns a List with all topic times (localized), the value is the index of the range.
     /// </returns>
     public static IReadOnlyCollection<SelectListItem> TopicTimes()
     {
@@ -554,7 +559,7 @@ public static class StaticDataHelper
     /// Gets the List with Page Entries to Show
     /// </summary>
     /// <returns>
-    /// Returns List with Page Entries
+    /// Returns List with Page Entries (5, 10, 20, 25 and 50), the value is the number.
     /// </returns>
     public static List<SelectListItem> PageEntries()
     {
@@ -580,7 +585,7 @@ public static class StaticDataHelper
     /// <summary>
     /// Gets the topic priorities.
     /// </summary>
-    /// <returns>IReadOnlyCollection&lt;SelectListItem&gt;.</returns>
+    /// <returns>The localized priorities: normal (0), sticky (1) and announcement (2).</returns>
     public static IReadOnlyCollection<SelectListItem> TopicPriorities()
     {
         var list = new List<SelectListItem>();
@@ -601,8 +606,7 @@ public static class StaticDataHelper
     }
 
     /// <summary>
-    /// Get a string array of the supported image file types.
+    /// Gets the file extensions of the supported image types (without the dot).
     /// </summary>
-    /// <returns>System.String[].</returns>
     public static string[] ImageFormats => ["webp", "jpg", "jpeg", "gif", "png", "bmp"];
 }

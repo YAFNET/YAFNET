@@ -27,23 +27,24 @@ namespace YAF.Core.Helpers;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// Helper for Figuring out the PageUser Agent.
+/// Recognizes search engine spiders by the user agent of the request.
 /// </summary>
 public static partial class UserAgentHelper
 {
     /// <summary>
-    /// Spider Detection Regex
+    /// Gets the regular expression that matches the user agents of search engine spiders (lower case).
     /// </summary>
-    /// <returns>Regex.</returns>
+    /// <returns>The regular expression.</returns>
     [GeneratedRegex("bot|spider|yandex|crawler|appie|robot|atomz")]
     private static partial Regex Spiders();
 
     /// <summary>
-    /// Validates if the user agent is a search engine spider
+    /// Checks whether the user agent is a search engine spider.
     /// </summary>
     /// <param name="userAgent">The user agent.</param>
     /// <returns>
-    /// The is search engine spider.
+    /// <see langword="true"/> if the user agent is set and contains the name of a spider
+    /// (<c>bot</c>, <c>spider</c>, <c>crawler</c>, ...).
     /// </returns>
     public static bool SearchEngineSpiderName(string userAgent)
     {

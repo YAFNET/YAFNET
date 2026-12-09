@@ -40,7 +40,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Quick Reply Controller
+/// The dialogs of the topic page: move topic and quick reply.
 /// Implements the <see cref="ForumBaseController" />
 /// </summary>
 /// <seealso cref="ForumBaseController" />
@@ -52,10 +52,12 @@ using YAF.Types.Objects;
 public class PostsModalController : ForumBaseController
 {
     /// <summary>
-    /// Move Topic
+    /// Moves the current topic to another forum, optionally leaving a link in the old forum. Only moderators of the forum
+    /// can call it, and only into a forum they moderate.
     /// </summary>
-    /// <param name="model">The model.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="model">The target forum and the options of the link in the old forum.</param>
+    /// <returns>The url of the topic list of the old forum, or an error message for the dialog when the target is the
+    /// same forum or the user does not moderate it.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("MoveTopic")]
     [Authorization(AuthorizationAccess.ModeratorAccess)]
@@ -93,10 +95,12 @@ public class PostsModalController : ForumBaseController
     }
 
     /// <summary>
-    /// Quick Reply
+    /// Posts the reply of the quick reply dialog to the current topic, with the same checks as the reply page: the reply
+    /// access, the post size, the flood delay, the limits of new members, the spam check and the moderation of the forum.
     /// </summary>
-    /// <param name="model">The model.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="model">The text of the reply and the watch topic option.</param>
+    /// <returns>The url of the new post, the url of the info page when the post has to be approved, or a message for
+    /// the dialog when the reply is refused.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Reply")]
     public async Task<IActionResult> Reply([FromBody] QuickReplyModal model)
@@ -307,10 +311,11 @@ public class PostsModalController : ForumBaseController
     }
 
     /// <summary>
-    /// Checks if the current user can reply to the current topic.
+    /// Checks if the current user can reply to the current topic: reply access, a topic that is not deleted, and
+    /// locked topics and forums only for moderators.
     /// </summary>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the user can reply.
     /// </returns>
     private bool CanReply()
     {
@@ -332,10 +337,11 @@ public class PostsModalController : ForumBaseController
     }
 
     /// <summary>
-    /// Checks the forum moderate status.
+    /// Checks whether a reply of the current user has to be approved: the user is moderated, or the forum is moderated
+    /// (not only for new topics) and the user has fewer posts than the forum requires.
     /// </summary>
-    /// <param name="forumInfo">The forum information.</param>
-    /// <returns>Returns if the forum needs to be moderated</returns>
+    /// <param name="forumInfo">The forum.</param>
+    /// <returns><see langword="true"/> if the reply has to be approved by a moderator.</returns>
     private bool CheckForumModerateStatus(Forum forumInfo)
     {
         // User Moderate override
@@ -367,7 +373,7 @@ public class PostsModalController : ForumBaseController
     }
 
     /// <summary>
-    /// Updates Watch Topic based on controls/settings for user...
+    /// Watches the topic for the user, or stops watching it, as the option of the dialog says.
     /// </summary>
     /// <param name="userId">
     /// The user Id.
@@ -375,7 +381,8 @@ public class PostsModalController : ForumBaseController
     /// <param name="topicId">
     /// The topic Id.
     /// </param>
-    /// <param name="topicWatch"></param>
+    /// <param name="topicWatch">If set to <c>true</c> the user watches the topic.</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     private async Task UpdateWatchTopicAsync(int userId, int topicId, bool topicWatch)
     {
         var topicWatchedId = await this.GetRepository<WatchTopic>().CheckAsync(userId, topicId);

@@ -38,8 +38,8 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The Notification Hub
-/// Implements the <see cref="Hub" />
+/// The chat hub of the private messages: loads a conversation and sends the private messages to the open pages
+/// of the recipient in real time. Only for signed-in users and only if private messages are allowed.
 /// </summary>
 /// <seealso cref="Hub" />
 [Authorize]
@@ -56,7 +56,7 @@ public class ChatHub : Hub, IHaveServiceLocator
     private readonly static ConcurrentDictionary<string, int> OpenConversations = new();
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="SendNotification"/> class.
+    /// Initializes a new instance of the <see cref="ChatHub"/> class.
     /// </summary>
     /// <param name="serviceLocator">
     /// The service locator.
@@ -67,13 +67,18 @@ public class ChatHub : Hub, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
-    /// <summary>Connects the specified username.</summary>
+    /// <summary>
+    /// Registers the connection of the current user with the conversation that is open in it and sends the messages
+    /// of that conversation (formatted) to the caller (<c>onConnected</c>). Nothing is done for guests or if private
+    /// messages are not allowed.
+    /// </summary>
     /// <param name="avatar">the avatar sent by the client (not used, the avatar of the user is taken)</param>
-    /// <param name="toUserId">The Sender User Id</param>
+    /// <param name="toUserId">The id of the other user of the open conversation; <c>0</c> or less if the page has no open conversation (it only gets the new messages).</param>
+    /// <returns>A task that represents the connect.</returns>
     public async Task ConnectAsync(
         string avatar,
         int toUserId)
@@ -126,10 +131,11 @@ public class ChatHub : Hub, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The on disconnected.
+    /// Removes the connection from the connected users and the open conversations.
     /// </summary>
+    /// <param name="exception">The exception that closed the connection, if any.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A task that represents the disconnect.
     /// </returns>
     public override Task OnDisconnectedAsync(Exception exception)
     {
@@ -140,14 +146,18 @@ public class ChatHub : Hub, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The send private message.
+    /// Saves a private message of the current user and sends it to the connections of the recipient that show the
+    /// conversation (then it is saved as read) and to the caller; the other connections of the recipient get a
+    /// <c>newPrivateMessage</c> notification. If the user is suspended or may not send to the recipient, the caller
+    /// gets <c>privateMessageNotSent</c>.
     /// </summary>
     /// <param name="toUserId">
-    /// The send to user id.
+    /// The id of the recipient.
     /// </param>
     /// <param name="message">
-    /// The message.
+    /// The message (BB code; html is removed).
     /// </param>
+    /// <returns>A task that represents the send.</returns>
     public async Task SendPrivateMessageAsync(int toUserId, string message)
     {
         var fromUserId = this.Context.ConnectionId;
@@ -244,10 +254,10 @@ public class ChatHub : Hub, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Deletes the conversation asynchronous.
+    /// Deletes the conversation of the current user with another user.
     /// </summary>
-    /// <param name="toUserId">To user identifier.</param>
-    /// <returns>Task.</returns>
+    /// <param name="toUserId">The id of the other user of the conversation.</param>
+    /// <returns>A task that represents the delete.</returns>
     public Task DeleteConversationAsync(
         int toUserId)
     {
@@ -262,7 +272,7 @@ public class ChatHub : Hub, IHaveServiceLocator
     /// </summary>
     /// <param name="fromUserId">The from user identifier.</param>
     /// <param name="toUserId">The to user identifier.</param>
-    /// <returns>Returns if the message can be sent.</returns>
+    /// <returns><see langword="true"/> if the message can be sent.</returns>
     private async Task<bool> CanSendToAsync(int fromUserId, int toUserId)
     {
         if (!this.Get<BoardSettings>().AllowPrivateMessages || fromUserId == toUserId)
@@ -301,11 +311,11 @@ public class ChatHub : Hub, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Formats the message with BBCode.
+    /// Formats the message with all BB codes.
     /// </summary>
     /// <param name="inputMessage">The input message.</param>
     /// <param name="authorId">The user id of the author (its attachments are shown).</param>
-    /// <returns>System.Threading.Tasks.Task&lt;System.String&gt;.</returns>
+    /// <returns>The formatted html of the message.</returns>
     private Task<string> FormatMessageAsync(string inputMessage, int authorId)
     {
         return this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(

@@ -35,7 +35,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The Friends controller.
+/// The friend buttons of the posts and the profiles: sends friend requests and removes friends.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [Authorize]
@@ -43,10 +43,11 @@ using YAF.Types.Objects.Model;
 public class FriendsController : ForumBaseController
 {
     /// <summary>
-    /// Adds the friend.
+    /// Sends a friend request to the author of a post (when the author has sent a request to the current user already,
+    /// the two are friends now). The post must be one of the posts of the page the user is on (the page data of the session).
     /// </summary>
     /// <param name="m">The message id.</param>
-    /// <returns>IActionResult.</returns>
+    /// <returns>A redirect to the post, or access denied when the request can't be sent to the author.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("AddFriend/{m:int}")]
@@ -90,10 +91,12 @@ public class FriendsController : ForumBaseController
     }
 
     /// <summary>
-    /// Adds the friend.
+    /// Sends a friend request to a user from the profile page (when the user has sent a request to the current user
+    /// already, the two are friends now).
     /// </summary>
     /// <param name="u">The user id.</param>
-    /// <returns>IActionResult.</returns>
+    /// <returns>A redirect to the profile of the user, to the info page when the user does not exist, or access denied
+    /// when the request can't be sent to the user.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("AddFriendRequest/{u:int}")]
@@ -137,10 +140,10 @@ public class FriendsController : ForumBaseController
     }
 
     /// <summary>
-    /// Removes the friend.
+    /// Removes the author of a post from the friends of the current user. The post must be one of the posts of the page the user is on (the page data of the session).
     /// </summary>
     /// <param name="m">The message id.</param>
-    /// <returns>IActionResult.</returns>
+    /// <returns>A redirect to the post.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("RemoveFriend/{m:int}")]
@@ -176,10 +179,10 @@ public class FriendsController : ForumBaseController
     }
 
     /// <summary>
-    /// Removes the friend.
+    /// Removes a user from the friends of the current user (the button of the profile page).
     /// </summary>
     /// <param name="u">The user id.</param>
-    /// <returns>IActionResult.</returns>
+    /// <returns>A redirect to the profile of the user, or to the info page when the user does not exist.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("RemoveBuddy/{u:int}")]
@@ -221,7 +224,7 @@ public class FriendsController : ForumBaseController
     /// the request can be sent without it).
     /// </summary>
     /// <param name="user">The user.</param>
-    /// <returns>Returns if the request can be sent.</returns>
+    /// <returns><see langword="true"/> if the request can be sent.</returns>
     private bool CanSendFriendRequest(User user)
     {
         return this.PageBoardContext.BoardSettings.EnableBuddyList && !this.PageBoardContext.IsGuest

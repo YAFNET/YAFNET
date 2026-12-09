@@ -54,7 +54,7 @@ public static class PersonalDataHelper
     };
 
     /// <summary>
-    /// The file name of the archive.
+    /// Gets the file name of the archive (<c>forum-data-{name}-{date}.zip</c>).
     /// </summary>
     /// <param name="user">The user.</param>
     /// <param name="now">The time of the export.</param>
@@ -349,8 +349,11 @@ public static class PersonalDataHelper
     }
 
     /// <summary>
-    /// Opens the file of an attachment (stored in the database or in the uploads folder), null when it is missing.
+    /// Gets a function that opens the file of an attachment (stored in the database or in the uploads folder).
     /// </summary>
+    /// <param name="attachment">The attachment.</param>
+    /// <param name="uploadFolder">The full path of the uploads folder.</param>
+    /// <returns>The function that opens the file, null when the file is missing.</returns>
     private static Func<Stream> AttachmentFile(Attachment attachment, string uploadFolder)
     {
         if (attachment.FileData is not null)
@@ -375,8 +378,10 @@ public static class PersonalDataHelper
     }
 
     /// <summary>
-    /// A file name without folders and characters a ZIP tool could misread.
+    /// Makes a file name safe for the archive: without folders and characters a ZIP tool could misread.
     /// </summary>
+    /// <param name="fileName">The file name.</param>
+    /// <returns>The file name with the invalid characters replaced by <c>_</c>.</returns>
     private static string SafeFileName(string fileName)
     {
         var name = Path.GetFileName(fileName ?? string.Empty);
@@ -385,8 +390,10 @@ public static class PersonalDataHelper
     }
 
     /// <summary>
-    /// The extension of the uploaded avatar.
+    /// Gets the file extension of the uploaded avatar.
     /// </summary>
+    /// <param name="contentType">The content type of the avatar.</param>
+    /// <returns>The extension (<c>.jpg</c> for unknown types).</returns>
     private static string AvatarExtension(string contentType)
     {
         return contentType switch

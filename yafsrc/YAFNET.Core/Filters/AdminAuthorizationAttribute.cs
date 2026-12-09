@@ -32,10 +32,8 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-/// Class AdminAuthorizationAttribute.
-/// Implements the <see cref="AuthorizeAttribute" />
-/// Implements the <see cref="Microsoft.AspNetCore.Mvc.Filters.IAuthorizationFilter" />
-/// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// Allows a controller or action only for signed-in admins of the board; with a page, an admin who is no host admin
+/// also needs the access to that admin page. Other signed-in users get <c>403 Forbidden</c>.
 /// </summary>
 /// <seealso cref="AuthorizeAttribute" />
 /// <seealso cref="Microsoft.AspNetCore.Mvc.Filters.IAuthorizationFilter" />
@@ -66,12 +64,13 @@ public class AdminAuthorizationAttribute : AuthorizeAttribute, IAuthorizationFil
     public ForumPages? Page { get; }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets the service locator of the current board context.
     /// </summary>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    /// Called early in the filter pipeline to confirm request is authorized.
+    /// Sets the result to <c>403 Forbidden</c> if the signed-in user is no admin or has no access to the admin page.
+    /// A request that is not signed in is left to the authorization of <see cref="AuthorizeAttribute"/>.
     /// </summary>
     /// <param name="context">The <see cref="T:Microsoft.AspNetCore.Mvc.Filters.AuthorizationFilterContext" />.</param>
     public void OnAuthorization(AuthorizationFilterContext context)
@@ -94,7 +93,7 @@ public class AdminAuthorizationAttribute : AuthorizeAttribute, IAuthorizationFil
     /// <summary>
     /// Checks the access of the admin to the admin page (the host admin has the access to all pages).
     /// </summary>
-    /// <returns>Returns if the admin can use the page.</returns>
+    /// <returns><see langword="true"/> if the admin can use the page (always if no page is set).</returns>
     private bool HasPageAccess()
     {
         if (!this.Page.HasValue || BoardContext.Current.PageUser.UserFlags.IsHostAdmin)

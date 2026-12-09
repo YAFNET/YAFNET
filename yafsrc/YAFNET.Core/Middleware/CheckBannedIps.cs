@@ -33,12 +33,12 @@ using Microsoft.Extensions.Logging;
 using YAF.Types.Models;
 
 /// <summary>
-/// Middleware to Check For Banned IP
+/// Middleware that blocks the requests from banned IP addresses with <c>403 Forbidden</c>.
 /// </summary>
 public class CheckBannedIps : IHaveServiceLocator
 {
     /// <summary>
-    /// The request delegate.
+    /// The next middleware.
     /// </summary>
     private readonly RequestDelegate requestDelegate;
 
@@ -46,7 +46,7 @@ public class CheckBannedIps : IHaveServiceLocator
     /// Initializes a new instance of the <see cref="CheckBannedIps"/> class.
     /// </summary>
     /// <param name="next">
-    /// The next.
+    /// The next middleware.
     /// </param>
     /// <param name="serviceLocator">
     /// The service locator.
@@ -58,18 +58,20 @@ public class CheckBannedIps : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The invoke.
+    /// Responds with <c>403 Forbidden</c> if the client IP address (also behind a reverse proxy) matches a banned
+    /// IP mask (logged if <see cref="BoardSettings.LogBannedIP"/> is on), otherwise calls the next middleware.
+    /// If the banned IP addresses can't be loaded, the request is not blocked.
     /// </summary>
     /// <param name="context">
     /// The context.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A task that represents the processing of the request.
     /// </returns>
     public async Task InvokeAsync(HttpContext context)
     {

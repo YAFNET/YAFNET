@@ -61,13 +61,13 @@ public static class FileHelper
         Constants.RegexTimeout);
 
     /// <summary>
-    /// Validates the name of the file.
+    /// Checks whether the file name contains no characters that are invalid in file names.
     /// </summary>
     /// <param name="fileName">
     /// Name of the file.
     /// </param>
     /// <returns>
-    /// The validate file name.
+    /// <see langword="true"/> if the name is not empty and contains no invalid characters.
     /// </returns>
     public static bool ValidateFileName(string fileName)
     {
@@ -75,13 +75,13 @@ public static class FileHelper
     }
 
     /// <summary>
-    /// Cleans the name of the file.
+    /// Removes the characters that are invalid in file names.
     /// </summary>
     /// <param name="fileName">
     /// Name of the file.
     /// </param>
     /// <returns>
-    /// The clean file name.
+    /// The file name without the invalid characters.
     /// </returns>
     public static string CleanFileName(string fileName)
     {
@@ -89,16 +89,17 @@ public static class FileHelper
     }
 
     /// <summary>
-    /// The add image files.
+    /// Adds the image files to a select list: the file name as text and the url of the file as value.
+    /// Files that are no images (by the extension) are skipped.
     /// </summary>
     /// <param name="list">
-    /// The list.
+    /// The select list.
     /// </param>
     /// <param name="files">
     /// The files.
     /// </param>
     /// <param name="folder">
-    /// The folder.
+    /// The folder of the files, relative to the web root (used for the url).
     /// </param>
     public static void AddImageFiles(
         this List<SelectListItem> list,

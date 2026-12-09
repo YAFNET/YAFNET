@@ -34,7 +34,7 @@ using YAF.Types.Constants;
 using YAF.Types.Models;
 
 /// <summary>
-/// The Poll controller.
+/// The polls of the topics: votes and removes polls.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [Authorize]
@@ -42,10 +42,10 @@ using YAF.Types.Models;
 public class PollController : ForumBaseController
 {
     /// <summary>
-    /// Removes the poll.
+    /// Removes a poll from its topic. Admins, the moderators of the forum of the topic and the creator of the poll can call it.
     /// </summary>
     /// <param name="pollId">The poll identifier.</param>
-    /// <returns>IActionResult.</returns>
+    /// <returns>A redirect to the topic, or to the info page when the poll or its topic does not exist or the user may not remove it.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("RemovePoll/{pollId:int}")]
@@ -90,13 +90,14 @@ public class PollController : ForumBaseController
     }
 
     /// <summary>
-    /// Submit Poll Vote
+    /// Votes for a choice of a poll. Needs the vote access to the forum of the topic; a user votes once per poll, or once
+    /// per choice when the poll allows multiple choices. Locked topics and closed polls take no votes.
     /// </summary>
     /// <param name="choiceId">The choice identifier.</param>
     /// <param name="topicId">The topic identifier.</param>
     /// <param name="pollId">The poll identifier.</param>
-    /// <param name="forumId">The forum identifier.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="forumId">The forum identifier (must be the forum of the topic).</param>
+    /// <returns>A redirect to the topic (with a message), or not found when the ids don't belong together or the user has no access to the forum.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("Vote/{choiceId:int}/{topicId:int}/{pollId:int}/{forumId:int}")]

@@ -159,6 +159,8 @@ public static partial class SvgSanitizer
     /// <summary>
     /// Builds an element again with its allowed attributes and children.
     /// </summary>
+    /// <param name="element">The element of the uploaded image.</param>
+    /// <returns>The clean element.</returns>
     private static XElement CleanElement(XElement element)
     {
         var name = element.Name.LocalName;
@@ -225,8 +227,12 @@ public static partial class SvgSanitizer
     }
 
     /// <summary>
-    /// A link to an element of the image or (for an image element) an embedded PNG, JPEG, GIF or WebP image.
+    /// Checks whether a link points to an element of the image or (for an image element) is an embedded PNG,
+    /// JPEG, GIF or WebP image.
     /// </summary>
+    /// <param name="value">The link (href).</param>
+    /// <param name="image">Whether the link is the link of an image element.</param>
+    /// <returns><see langword="true"/> if the link can be kept.</returns>
     private static bool IsSafeLink(string value, bool image)
     {
         var link = value.Trim();
@@ -236,9 +242,11 @@ public static partial class SvgSanitizer
     }
 
     /// <summary>
-    /// A value (attribute, style attribute or style element) without links to other files, javascript: and
-    /// css that loads other files (@import) or runs code (expression, behavior).
+    /// Checks whether a value (attribute, style attribute or style element) is without links to other files,
+    /// javascript: and css that loads other files (@import) or runs code (expression, behavior).
     /// </summary>
+    /// <param name="value">The value.</param>
+    /// <returns><see langword="true"/> if the value can be kept.</returns>
     private static bool IsSafeValue(string value)
     {
         var lower = value.ToLowerInvariant();

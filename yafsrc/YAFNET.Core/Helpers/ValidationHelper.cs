@@ -29,7 +29,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// The validation helper.
+/// Checks user input: email addresses, urls, numbers, regular expressions and ban masks.
 /// </summary>
 public static class ValidationHelper
 {

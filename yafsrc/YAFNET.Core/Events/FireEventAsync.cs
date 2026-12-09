@@ -29,29 +29,30 @@ namespace YAF.Core.Events;
 using System;
 
 /// <summary>
-/// The event converter.
+/// An event handler that passes the event on to the .NET event <see cref="HandleEvent"/>, so code can
+/// subscribe to a forum event with a delegate.
 /// </summary>
 /// <typeparam name="T">
-/// The Typed Parameter
+/// The type of the event.
 /// </typeparam>
 public class FireEventAsync<T> : IFireEventAsync<T>
     where T : IAmEventAsync
 {
     /// <summary>
-    /// Handle the event with this delegate
+    /// Occurs when the event is raised.
     /// </summary>
     public event EventHandler<ConverterEventArgs<T>> HandleEvent;
 
     /// <summary>
-    ///   Gets Order.
+    ///   Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 10000;
 
     /// <summary>
-    /// The handle.
+    /// Raises <see cref="HandleEvent"/> with the event.
     /// </summary>
     /// <param name="event">The event.</param>
-    /// <returns>Task.</returns>
+    /// <returns>A completed task.</returns>
     public Task HandleAsync(T @event)
     {
         this.HandleEvent?.Invoke(this, new ConverterEventArgs<T>(@event));

@@ -29,41 +29,42 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 
 /// <summary>
-///     The base task module manager.
+///     The base class of the task managers: keeps the background tasks of the application by their names.
 /// </summary>
 public abstract class BaseTaskModuleManager : ITaskModuleManager
 {
     /// <summary>
-    /// The task manager.
+    /// The tasks of the application by their names (shared by all task managers).
     /// </summary>
     protected readonly static ConcurrentDictionary<string, IBackgroundTask> TaskManager = new();
 
     /// <summary>
-    ///     Gets TaskCount.
+    ///     Gets the number of tasks in the task manager.
     /// </summary>
     public virtual int TaskCount => TaskManager.Count;
 
     /// <summary>
-    ///     Gets the names of all running tasks.
+    ///     Gets the names of all tasks in the task manager (they may not be running).
     /// </summary>
+    /// <returns>The names of the tasks.</returns>
     public virtual IList<string> GetTaskManagerInstances()
     {
         return [.. TaskManager.Keys];
     }
 
     /// <summary>
-    ///     Gets TaskManagerSnapshot.
+    ///     Gets a copy of the tasks by their names.
     /// </summary>
     public virtual IDictionary<string, IBackgroundTask> TaskManagerSnapshot => TaskManager.ToDictionary(k => k.Key, v => v.Value);
 
     /// <summary>
-    /// Check if Tasks are Running.
+    /// Checks if one of the tasks is running.
     /// </summary>
     /// <param name="instanceName">
-    /// The instance Names.
+    /// The names of the tasks.
     /// </param>
     /// <returns>
-    /// The tasks are running.
+    /// <see langword="true"/> if at least one of the tasks is running.
     /// </returns>
     public virtual bool AreTasksRunning(string[] instanceName)
     {
@@ -82,13 +83,13 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     }
 
     /// <summary>
-    ///     Check if a Task is Running.
+    ///     Checks if a task is running.
     /// </summary>
     /// <param name="instanceName">
-    /// The instance Name.
+    /// The name of the task.
     /// </param>
     /// <returns>
-    ///     The is task running.
+    ///     <see langword="true"/> if the task exists and is running.
     /// </returns>
     public virtual bool IsTaskRunning(string instanceName)
     {
@@ -102,21 +103,21 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     /// Unique name of this task
     /// </param>
     /// <param name="startTask">
-    /// Task to run
+    /// Creates the task to run
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the task was started.
     /// </returns>
     public abstract bool StartTask(string instanceName, Func<IBackgroundTask> startTask);
 
     /// <summary>
-    /// Check if a task exists in the task manager. May not be running.
+    /// Checks if a task exists in the task manager. It may not be running.
     /// </summary>
     /// <param name="instanceName">
-    /// The instance Name.
+    /// The name of the task.
     /// </param>
     /// <returns>
-    /// The task exists.
+    /// <see langword="true"/> if the task exists.
     /// </returns>
     public virtual bool TaskExists(string instanceName)
     {
@@ -124,16 +125,16 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     }
 
     /// <summary>
-    /// Attempt to get the instance of the task.
+    /// Tries to get a task by its name.
     /// </summary>
     /// <param name="instanceName">
-    /// The instance Name.
+    /// The name of the task.
     /// </param>
     /// <param name="task">
-    /// The task.
+    /// The task, <see langword="null"/> if it does not exist.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the task exists.
     /// </returns>
     public virtual bool TryGetTask(string instanceName, out IBackgroundTask task)
     {
@@ -141,13 +142,13 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     }
 
     /// <summary>
-    /// The try remove task.
+    /// Removes a task from the task manager (the task is not stopped or disposed).
     /// </summary>
     /// <param name="instanceName">
-    /// The instance name.
+    /// The name of the task.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the task was removed.
     /// </returns>
     public virtual bool TryRemoveTask(string instanceName)
     {

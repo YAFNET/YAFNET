@@ -33,15 +33,16 @@ using System.Xml;
 using YAF.Core.BasePages;
 
 /// <summary>
-/// The Feed controller.
+/// The Atom feeds of the forum: the latest posts, the topics of a forum and the posts of a topic.
 /// </summary>
 [Route("api/[controller]")]
 public class Feed : ForumBaseController
 {
     /// <summary>
-    /// Gets the latest posts feed.
+    /// Gets the feed of the latest posts of the board. Needs the feed links and the active discussions to be on and the
+    /// feed access permission of the board settings.
     /// </summary>
-    /// <returns>ActionResult.</returns>
+    /// <returns>The feed, or not found when the feed is off, the user lacks the permission or the feed could not be created.</returns>
     [Produces("application/rss+xml")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -80,10 +81,11 @@ public class Feed : ForumBaseController
     }
 
     /// <summary>
-    /// Gets the topics feed.
+    /// Gets the feed of the topics of a forum. Needs the feed links to be on, read access to the forum and the
+    /// feed access permission of the board settings.
     /// </summary>
     /// <param name="f">The forum identifier.</param>
-    /// <returns>ActionResult.</returns>
+    /// <returns>The feed, or not found when the feed is off, the user lacks the permission or the feed could not be created.</returns>
     [Produces("application/rss+xml")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -121,10 +123,11 @@ public class Feed : ForumBaseController
     }
 
     /// <summary>
-    /// Gets the posts feed.
+    /// Gets the feed of the posts of a topic. Needs the feed links to be on, read access to the forum and the
+    /// feed access permission of the board settings.
     /// </summary>
     /// <param name="t">The topic identifier.</param>
-    /// <returns>ActionResult.</returns>
+    /// <returns>The feed, or not found when the feed is off, the user lacks the permission or the feed could not be created.</returns>
     [Produces("application/rss+xml")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]

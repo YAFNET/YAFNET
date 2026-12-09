@@ -41,16 +41,16 @@ using Types.Models;
 using YAF.Core.BasePages;
 
 /// <summary>
-/// The Albums controller.
+/// The images of the user albums. Only users who may view profiles get them.
 /// </summary>
 [Route("api/[controller]")]
 public class Albums : ForumBaseController
 {
     /// <summary>
-    /// Gets the album image.
+    /// Gets an album image and counts the download.
     /// </summary>
     /// <param name="imageId">The image identifier.</param>
-    /// <returns>The album image</returns>
+    /// <returns>The image, or not found when the user may not view profiles or the image does not exist.</returns>
     [Produces("image/png")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -98,10 +98,10 @@ public class Albums : ForumBaseController
     }
 
     /// <summary>
-    /// Gets the album image preview.
+    /// Gets an album image for a preview (the download is not counted).
     /// </summary>
     /// <param name="imageId">The image identifier.</param>
-    /// <returns>The album image preview</returns>
+    /// <returns>The image, or not found when the user may not view profiles or the image does not exist.</returns>
     [Produces("image/png")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -145,11 +145,11 @@ public class Albums : ForumBaseController
     }
 
     /// <summary>
-    /// Gets the album cover.
+    /// Gets the cover image of an album: the chosen cover image, or a random image of the album when the album has no cover.
     /// </summary>
     /// <param name="albumId">The album identifier.</param>
-    /// <param name="coverId">The cover identifier.</param>
-    /// <returns>The Album Cover Image</returns>
+    /// <param name="coverId">The image id of the cover, 0 for a random image of the album.</param>
+    /// <returns>The image, or not found when the user may not view profiles or there is no image.</returns>
     [Produces("image/png")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -206,7 +206,8 @@ public class Albums : ForumBaseController
     }
 
     /// <summary>
-    /// Only images are served, never files with a text content type (e.g. html uploaded as album image).
+    /// Checks whether an album image can be served: only images are served, never files with a text content type
+    /// (e.g. html uploaded as album image).
     /// </summary>
     /// <param name="image">The album image.</param>
     /// <returns><c>true</c> if the file can be served as image.</returns>
@@ -232,7 +233,7 @@ public class Albums : ForumBaseController
     }
 
     /// <summary>
-    /// The content type an album image is served with: its own type when it is a raster image, otherwise png
+    /// Gets the content type an album image is served with: its own type when it is a raster image, otherwise png
     /// (never e.g. svg or html, which could contain script).
     /// </summary>
     /// <param name="image">The image.</param>

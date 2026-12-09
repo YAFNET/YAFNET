@@ -40,16 +40,18 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The Stats controller.
+/// The statistics of the charts on the admin dashboard.
 /// </summary>
 [Route("api/[controller]")]
 [AdminAuthorization(ForumPages.Admin_Admin)]
 public class Stats : ForumBaseController
 {
     /// <summary>
-    /// Gets the user stats (Countries and Browsers)
+    /// Gets the statistics of the board: the browsers, platforms and countries of the active users, the registrations
+    /// by month, the posts and new topics of the last 30 days and the forums with the most posts in that time.
+    /// Only admins with access to the admin dashboard can call it.
     /// </summary>
-    /// <returns>List with user stats.</returns>
+    /// <returns>The statistics, or not found when they could not be created.</returns>
     [CamelCaseOutput]
     [Produces(MediaTypeNames.Application.Json)]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(UserStats))]
@@ -133,7 +135,7 @@ public class Stats : ForumBaseController
     private const int ActivityDays = 30;
 
     /// <summary>
-    /// The forums with the most posts (the ten first), by the forum ids of the posts.
+    /// Gets the forums with the most posts (the ten first), by the forum ids of the posts.
     /// </summary>
     /// <param name="forumIds">The forum id of every post.</param>
     /// <returns>The names of the forums and their posts.</returns>
@@ -179,7 +181,7 @@ public class Stats : ForumBaseController
     }
 
     /// <summary>
-    /// The first three characters of a month name (some languages have shorter names).
+    /// Gets the first three characters of a month name (some languages have shorter names).
     /// </summary>
     /// <param name="monthName">The month name.</param>
     /// <returns>The short month name.</returns>

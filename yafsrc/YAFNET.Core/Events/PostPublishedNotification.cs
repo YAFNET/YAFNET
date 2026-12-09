@@ -57,12 +57,13 @@ public class PostPublishedNotification : IHaveServiceLocator, IHandleEvent<PostP
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    ///     Gets the order.
+    ///     Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 10000;
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached active discussions and sends the ids of the post to the connections that can read the
+    /// forum, if live updates are enabled. The send is not awaited, a failure is only logged.
     /// </summary>
     /// <param name="event">
     ///     The event.

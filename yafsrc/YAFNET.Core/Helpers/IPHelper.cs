@@ -32,7 +32,7 @@ using System.Net.Sockets;
 using Microsoft.Extensions.Logging;
 
 /// <summary>
-///     The IP Helper Class.
+///     Gets the IP address of the client and checks IP addresses against bans and reserved networks.
 /// </summary>
 public static class IPHelper
 {
@@ -62,11 +62,12 @@ public static class IPHelper
     private readonly static char[] separator = ['/'];
 
     /// <summary>
-    /// Attempts to get an IPv4 from IPv6 address - falls back to IPv6, then localhost.
+    /// Resolves the address or host name (DNS) and prefers the IPv4 address - falls back to IPv6, then localhost.
+    /// A ban mask with <c>*</c> is returned as it is.
     /// </summary>
     /// <param name="inputIpAddress">The input IP Address.</param>
     /// <returns>
-    /// IPv4 address if found, else IPv6 address, else localhost.
+    /// IPv4 address if found, else IPv6 address, else localhost; an empty string if it can't be resolved.
     /// </returns>
     public static string GetIpAddressAsString(string inputIpAddress)
     {
@@ -108,7 +109,7 @@ public static class IPHelper
     extension(HttpRequest httpRequest)
     {
         /// <summary>
-        /// Gets PageUser IP considering X-Forwarded-For and X-Real-IP HTTP headers
+        /// Gets the IP address of the client of the request, see the extension of <see cref="HttpContext"/>.
         /// </summary>
         /// <returns>
         /// Client IP
@@ -124,13 +125,16 @@ public static class IPHelper
         }
     }
 
+    /// <param name="httpContext">The HTTP context.</param>
     extension(HttpContext httpContext)
     {
         /// <summary>
-        /// Gets PageUser IP considering X-Forwarded-For and X-Real-IP HTTP headers
+        /// Gets the IP address of the client: the remote address of the connection (the forwarded headers
+        /// middleware sets it from X-Forwarded-For for trusted proxies), or the X-Real-IP header when the request
+        /// comes from a trusted proxy (see <see cref="ForwardedHeadersHelper.IsTrustedProxy"/>).
         /// </summary>
         /// <returns>
-        /// Client IP
+        /// The client IP address (an IPv4 address mapped to IPv6 as IPv4), an empty string if it is unknown.
         /// </returns>
         /// <see href="http://wiki.nginx.org/HttpRealipModule"/>
         /// <see href="http://en.wikipedia.org/wiki/X-Forwarded-For"/>
@@ -164,10 +168,11 @@ public static class IPHelper
     }
 
     /// <summary>
-    /// Verifies that an IP and mask aren't banned
+    /// Checks whether an IP address matches a ban: the same address, or an IPv4 mask whose <c>*</c> parts match
+    /// any value (e.g. 192.168.1.*). Invalid masks never match.
     /// </summary>
     /// <param name="ban">
-    /// Banned IP
+    /// Banned IP or mask
     /// </param>
     /// <param name="chk">
     /// IP to Check
@@ -275,7 +280,7 @@ public static class IPHelper
     }
 
     /// <summary>
-    /// Converts to byte array.
+    /// Converts a bit array to bytes (the first bit is the lowest bit of the first byte).
     /// </summary>
     /// <param name="bitArray">The bit array.</param>
     /// <returns>Returns the byte array</returns>
@@ -312,12 +317,12 @@ public static class IPHelper
     }
 
     /// <summary>
-    /// Determines whether [is ip address in range] [the specified ip address bytes].
+    /// Checks whether the address is in a network.
     /// </summary>
     /// <param name="ipAddressBytes">The ip address bytes.</param>
-    /// <param name="reservedIpAddress">The reserved ip address.</param>
+    /// <param name="reservedIpAddress">The network in CIDR notation (e.g. <c>10.0.0.0/8</c>).</param>
     /// <returns>
-    /// The <see cref="bool" />.
+    /// <see langword="true"/> if the address is in the network.
     /// </returns>
     /// <see href="http://stackoverflow.com/questions/8230728/is-there-a-function-that-can-take-an-ipaddress-as-string-and-tell-me-if-its-a-no"/>
     private static bool IsIpAddressInRange(byte[] ipAddressBytes, string reservedIpAddress)
@@ -387,13 +392,13 @@ public static class IPHelper
     }
 
     /// <summary>
-    /// Is this ip address non-routable?
+    /// Checks whether the IP address is routable (not in a private, loopback or other reserved network).
     /// </summary>
     /// <param name="ipAddress">
     /// The ip address.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the address is a public IPv4 or IPv6 address.
     /// </returns>
     public static bool IsRoutable(this IPAddress ipAddress)
     {
@@ -413,11 +418,11 @@ public static class IPHelper
     }
 
     /// <summary>
-    /// Shifts the right.
+    /// Shifts the bits of the array to lower indexes and fills the freed bits at the end.
     /// </summary>
     /// <param name="bitArray">The bit array.</param>
-    /// <param name="shiftN">The shift n.</param>
-    /// <param name="fillValue">if set to <c>true</c> [fill value].</param>
+    /// <param name="shiftN">The number of bits to shift.</param>
+    /// <param name="fillValue">The value of the freed bits.</param>
     private static void ShiftRight(BitArray bitArray, int shiftN, bool fillValue)
     {
         for (var i = shiftN; i < bitArray.Count; i++)

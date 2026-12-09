@@ -39,16 +39,16 @@ using Microsoft.AspNetCore.Identity;
 using YAF.Core.BasePages;
 
 /// <summary>
-/// The Albums controller.
+/// The login dialog of the forum (not used when the host application manages the accounts).
 /// </summary>
 [EnableRateLimiting("fixed")]
 [Route("api/[controller]")]
 public class LoginBox : ForumBaseController
 {
     /// <summary>
-    /// Shows the modal.
+    /// Gets the content of the login dialog.
     /// </summary>
-    /// <returns>IActionResult.</returns>
+    /// <returns>The partial view of the login dialog, or not found when the host application manages the accounts.</returns>
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(PartialViewResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpGet("ShowModal")]
@@ -68,10 +68,12 @@ public class LoginBox : ForumBaseController
     }
 
     /// <summary>
-    /// Sign in as an asynchronous operation.
+    /// Signs the user in with the user name and the password of the login dialog. Ten failed attempts lock the account
+    /// for 15 minutes; a user with two factor authentication is sent to the page of the code.
     /// </summary>
-    /// <param name="model">The model.</param>
-    /// <returns>A Task&lt;IActionResult&gt; representing the asynchronous operation.</returns>
+    /// <param name="model">The user name, the password and the "remember me" choice.</param>
+    /// <returns>The result of the sign in, or a redirect to the start page with an error message; not found when the
+    /// host application manages the accounts.</returns>
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(PartialViewResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpPost("SignIn")]
@@ -178,11 +180,11 @@ public class LoginBox : ForumBaseController
     }
 
     /// <summary>
-    /// Sign in user
+    /// Signs in a user whose password was verified, or sends a user with two factor authentication to the page of the code.
     /// </summary>
     /// <param name="user">The user.</param>
-    /// <param name="modal">The modal.</param>
-    /// <returns>A Task&lt;IActionResult&gt; representing the asynchronous operation.</returns>
+    /// <param name="modal">The login data (the "remember me" choice).</param>
+    /// <returns>The result of the sign in, or a redirect to the two factor page.</returns>
     private async Task<IActionResult> SignInAsync(AspNetUsers user, LoginModal modal)
     {
         if (!user.TwoFactorEnabled)

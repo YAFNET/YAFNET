@@ -33,12 +33,13 @@ using System.Threading.Tasks;
 using YAF.Types.Models;
 
 /// <summary>
-/// Middleware to Check For Banned Countries
+/// Middleware that blocks the requests from banned countries with <c>403 Forbidden</c> (only if the GeoIP country
+/// database exists).
 /// </summary>
 public class CheckBannedCountries : IHaveServiceLocator
 {
     /// <summary>
-    /// The request delegate.
+    /// The next middleware.
     /// </summary>
     private readonly RequestDelegate requestDelegate;
 
@@ -46,7 +47,7 @@ public class CheckBannedCountries : IHaveServiceLocator
     /// Initializes a new instance of the <see cref="CheckBannedCountries"/> class.
     /// </summary>
     /// <param name="next">
-    /// The next.
+    /// The next middleware.
     /// </param>
     /// <param name="serviceLocator">
     /// The service locator.
@@ -58,14 +59,17 @@ public class CheckBannedCountries : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Invokes the asynchronous.
+    /// Looks up the country of the client IP address and responds with <c>403 Forbidden</c> if the country is banned
+    /// (logged if <see cref="BoardSettings.LogBannedIP"/> is on), otherwise calls the next middleware. If the banned
+    /// countries can't be loaded or the country is unknown, the request is not blocked.
     /// </summary>
     /// <param name="context">The context.</param>
+    /// <returns>A task that represents the processing of the request.</returns>
     public async Task InvokeAsync(HttpContext context)
     {
         if (!this.Get<IGeoIpCountryService>().DatabaseExists())

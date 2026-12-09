@@ -29,13 +29,13 @@ using System;
 using YAF.Types.Attributes;
 
 /// <summary>
-/// The last visit handler.
+/// Sets the last visit of the session before a forum page loads (it marks the new topics and posts).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
 public class LastVisitEventHandler : IHandleEvent<ForumPagePreLoadEvent>
 {
     /// <summary>
-    /// The context.
+    /// The http context accessor.
     /// </summary>
     private readonly IHttpContextAccessor context;
 
@@ -56,17 +56,18 @@ public class LastVisitEventHandler : IHandleEvent<ForumPagePreLoadEvent>
     }
 
     /// <summary>
-    ///   Gets Order.
+    ///   Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 1000;
 
     /// <summary>
-    /// Gets or sets YAF Session.
+    /// Gets or sets the session service.
     /// </summary>
     public ISessionService YafSession { get; set; }
 
     /// <summary>
-    /// The handle.
+    /// Sets the last visit of the session if it is not set yet: for a user the previous visit of the user, for a
+    /// guest the time in the <c>PreviousVisit</c> cookie (the cookie is set to now for the next visit).
     /// </summary>
     /// <param name="event">
     ///     The event.

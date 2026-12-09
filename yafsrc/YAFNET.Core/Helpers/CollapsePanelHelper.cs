@@ -27,12 +27,13 @@ using System;
 namespace YAF.Core.Helpers;
 
 /// <summary>
-/// The collapse panel helper.
+/// The state of the collapsible panels of the current session.
 /// </summary>
 public static class CollapsePanelHelper
 {
     /// <summary>
-    /// Gets the collapsible panel image url (expanded or collapsed).
+    /// Gets the icon of the toggle button of a collapsible panel. When the session has no state for the panel yet,
+    /// the default state is stored in the session.
     /// </summary>
     /// <param name="panelId">
     /// ID of collapsible panel
@@ -41,7 +42,7 @@ public static class CollapsePanelHelper
     /// Default Panel State
     /// </param>
     /// <returns>
-    /// Image URL
+    /// The icon name: <c>chevron-up</c> if the panel is expanded, otherwise <c>chevron-down</c>.
     /// </returns>
     public static string GetCollapsiblePanelIcon(string panelId, CollapsiblePanelState defaultState)
     {

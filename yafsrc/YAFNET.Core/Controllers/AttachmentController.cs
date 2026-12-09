@@ -33,7 +33,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF Attachment controller.
+/// The attachments of the current user for the editor: the attachment list and the previews of <c>[attach]</c> BB codes.
 /// </summary>
 [CamelCaseOutput]
 [Produces(MediaTypeNames.Application.Json)]
@@ -47,13 +47,14 @@ public class AttachmentController : ForumBaseController
     private const int MaxEditorPreviews = 50;
 
     /// <summary>
-    /// Gets the paged attachments.
+    /// Gets a page of the attachments of the current user for the attachment list of the editor (a click on an
+    /// attachment inserts it). Guests get an empty list.
     /// </summary>
     /// <param name="pagedResults">
-    /// The paged Results.
+    /// The page number and the page size (1 to 100).
     /// </param>
     /// <returns>
-    /// Returns the Attachment List as Grid Data Set
+    /// The attachments as <see cref="GridDataSet"/> with a preview image or a file icon for each.
     /// </returns>
     [ValidateAntiForgeryToken]
     [HttpPost("GetAttachments")]
@@ -117,7 +118,7 @@ public class AttachmentController : ForumBaseController
     }
 
     /// <summary>
-    /// The previews of the attachments ([attach] BBCodes) in the editor: only the user's own attachments,
+    /// Gets the previews of the attachments (<c>[attach]</c> BB codes) in the editor: only the user's own attachments,
     /// a post only shows the attachments of its author (the other ids stay BBCode in the editor).
     /// </summary>
     /// <param name="ids">

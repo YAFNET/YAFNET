@@ -139,7 +139,7 @@ public static class AppIconHelper
     }
 
     /// <summary>
-    /// The part of the logo without its empty border: the rows and columns at the edges that only have the
+    /// Gets the part of the logo without its empty border: the rows and columns at the edges that only have the
     /// color of the top left corner (transparent or e.g. a white background).
     /// </summary>
     /// <param name="logo">The logo.</param>
@@ -202,7 +202,8 @@ public static class AppIconHelper
     /// <param name="corner">The color of the corner.</param>
     /// <param name="start">The index of the first pixel.</param>
     /// <param name="step">The bytes to the next pixel.</param>
-    /// <param name="count">The pixels.</param>
+    /// <param name="count">The number of pixels.</param>
+    /// <returns><see langword="true"/> if all pixels have the color of the corner.</returns>
     private static bool LineIsEmpty(ReadOnlySpan<byte> pixels, SKColor corner, int start, int step, int count)
     {
         for (int n = 0, i = start; n < count; n++, i += step)
@@ -228,6 +229,14 @@ public static class AppIconHelper
     /// <summary>
     /// Draws the part of the logo centered into an image of the size, as big as it fits into the inner box.
     /// </summary>
+    /// <param name="logo">The logo.</param>
+    /// <param name="content">The part of the logo that is drawn, see <see cref="ContentBounds"/>.</param>
+    /// <param name="width">The width of the image.</param>
+    /// <param name="height">The height of the image.</param>
+    /// <param name="innerWidth">The width of the box the logo has to fit into.</param>
+    /// <param name="innerHeight">The height of the box the logo has to fit into.</param>
+    /// <param name="background">The background color.</param>
+    /// <returns>The image (the caller disposes it).</returns>
     private static SKBitmap Render(SKImage logo, SKRectI content, int width, int height, int innerWidth, int innerHeight, SKColor background)
     {
         var bitmap = new SKBitmap(new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Premul));
@@ -256,8 +265,11 @@ public static class AppIconHelper
     }
 
     /// <summary>
-    /// Saves the image as WebP.
+    /// Saves the image as WebP and disposes it.
     /// </summary>
+    /// <param name="folder">The folder.</param>
+    /// <param name="fileName">The file name.</param>
+    /// <param name="image">The image.</param>
     private static void WriteImage(string folder, string fileName, SKBitmap image)
     {
         using (image)
@@ -270,6 +282,9 @@ public static class AppIconHelper
     /// Writes a file into a temporary file first and replaces the old file with it (a browser never gets a half
     /// written file).
     /// </summary>
+    /// <param name="folder">The folder.</param>
+    /// <param name="fileName">The file name.</param>
+    /// <param name="write">Writes the content into the stream of the file.</param>
     private static void WriteFile(string folder, string fileName, Action<Stream> write)
     {
         var path = Path.Combine(folder, fileName);

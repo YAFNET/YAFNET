@@ -27,7 +27,7 @@ namespace YAF.Core.Tasks;
 using System.Threading.Tasks;
 
 /// <summary>
-/// Automatically cleans up the tasks if they are no longer running...
+/// Removes the tasks that are no longer running from the task manager and disposes them (every 500 milliseconds).
 /// </summary>
 public class CleanUpTask : IntermittentBackgroundTask, ICriticalBackgroundTask
 {
@@ -42,7 +42,7 @@ public class CleanUpTask : IntermittentBackgroundTask, ICriticalBackgroundTask
     }
 
     /// <summary>
-    /// Gets or sets TaskManager.
+    /// Gets or sets the task manager to clean up.
     /// </summary>
     public ITaskModuleManager TaskManager { get; set; }
 
@@ -63,8 +63,9 @@ public class CleanUpTask : IntermittentBackgroundTask, ICriticalBackgroundTask
     public override string TaskDescription => "Deletes the completed background tasks.";
 
     /// <summary>
-    /// The run once.
+    /// Removes and disposes the tasks that are not running.
     /// </summary>
+    /// <returns>A completed task.</returns>
     public override Task RunOnceAsync()
     {
         // look for tasks to clean up...

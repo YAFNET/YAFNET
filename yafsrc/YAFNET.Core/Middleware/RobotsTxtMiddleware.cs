@@ -30,10 +30,10 @@ using System.IO;
 using System.Threading.Tasks;
 
 /// <summary>
-/// Class RobotsTxtMiddleware.
-/// Implements the <see cref="IHaveServiceLocator" />
+/// Middleware that serves <c>/robots.txt</c>: the file <c>robots.{environment}.txt</c> or <c>robots.txt</c> of the
+/// resources folder, or a default that allows everything. The sample domain <c>https://www.mydomain.com</c> in the file
+/// is replaced with the base URL of the forum.
 /// </summary>
-/// <seealso cref="IHaveServiceLocator" />
 public class RobotsTxtMiddleware : IHaveServiceLocator
 {
     /// <summary>
@@ -41,22 +41,25 @@ public class RobotsTxtMiddleware : IHaveServiceLocator
     /// </summary>
     private const string Default = "User-Agent: *\nAllow: /";
 
+    /// <summary>
+    /// The name of the hosting environment (e.g. <c>Development</c>).
+    /// </summary>
     private readonly string environmentName;
 
     /// <summary>
-    /// The next.
+    /// The next middleware.
     /// </summary>
     private readonly RequestDelegate next;
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
     /// Initializes a new instance of the <see cref="RobotsTxtMiddleware"/> class.
     /// </summary>
-    /// <param name="next">The next.</param>
+    /// <param name="next">The next middleware.</param>
     /// <param name="environmentName">Name of the environment.</param>
     /// <param name="serviceLocator">The service locator.</param>
     public RobotsTxtMiddleware(RequestDelegate next,
@@ -69,10 +72,10 @@ public class RobotsTxtMiddleware : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Invoke as an asynchronous operation.
+    /// Writes the robots.txt for a <c>/robots.txt</c> request, otherwise calls the next middleware.
     /// </summary>
     /// <param name="context">The context.</param>
-    /// <returns>A Task representing the asynchronous operation.</returns>
+    /// <returns>A task that represents the processing of the request.</returns>
     public async Task InvokeAsync(HttpContext context)
     {
         if (context.Request.Path.StartsWithSegments("/robots.txt"))

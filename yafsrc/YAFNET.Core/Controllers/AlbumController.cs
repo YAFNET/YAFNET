@@ -35,7 +35,8 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF Album controller.
+/// The albums of the current user: changes the album title and the image captions in place, and lists the album
+/// images for the album image list of the editor.
 /// </summary>
 [CamelCaseOutput]
 [Produces(MediaTypeNames.Application.Json)]
@@ -44,8 +45,12 @@ using YAF.Types.Objects;
 public class AlbumController : ForumBaseController
 {
     /// <summary>
-    /// Change the album title.
+    /// Changes the title of an album of the current user (other albums are not changed). The title is saved HTML encoded;
+    /// the placeholder text of an empty title is not saved.
     /// </summary>
+    /// <param name="id">The album id.</param>
+    /// <param name="value">The new title.</param>
+    /// <returns>OK.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("ChangeAlbumTitle")]
     public IActionResult ChangeAlbumTitle([FromForm] int id, [FromForm] string value)
@@ -63,8 +68,12 @@ public class AlbumController : ForumBaseController
     }
 
     /// <summary>
-    /// Change the album image caption.
+    /// Changes the caption of an image in an album of the current user (other images are not changed). The caption is
+    /// saved HTML encoded; the placeholder texts of an empty caption are not saved.
     /// </summary>
+    /// <param name="id">The image id.</param>
+    /// <param name="value">The new caption.</param>
+    /// <returns>OK.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("ChangeImageCaption")]
     public IActionResult ChangeImageCaption([FromForm] int id, [FromForm] string value)
@@ -84,13 +93,14 @@ public class AlbumController : ForumBaseController
     }
 
     /// <summary>
-    /// Gets the paged album images
+    /// Gets a page of the album images of the current user for the album image list of the editor
+    /// (a click on an image inserts it as <c>[albumimg]</c> BB code).
     /// </summary>
     /// <param name="pagedResults">
-    /// The paged Results.
+    /// The page number and the page size (1 to 100).
     /// </param>
     /// <returns>
-    /// Returns the Attachment List as Grid Data Set
+    /// The images as <see cref="GridDataSet"/> with a preview image for each.
     /// </returns>
     [ValidateAntiForgeryToken]
     [HttpPost("GetAlbumImages")]

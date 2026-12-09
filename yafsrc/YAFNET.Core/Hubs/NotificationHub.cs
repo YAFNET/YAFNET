@@ -36,7 +36,6 @@ using YAF.Types.Models;
 /// <summary>
 /// The Notification Hub: the activity notifications of a user and the real-time updates of the pages
 /// (guests connect too, for the real-time updates).
-/// Implements the <see cref="Hub" />
 /// </summary>
 /// <seealso cref="Hub" />
 public class NotificationHub : Hub<INotificationClient>, IHaveServiceLocator
@@ -51,22 +50,22 @@ public class NotificationHub : Hub<INotificationClient>, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The name of the group with the connections that can read a forum.
+    /// Gets the name of the group with the connections that can read a forum.
     /// </summary>
     /// <param name="forumId">The forum id.</param>
     /// <returns>The group name.</returns>
     public static string ForumGroup(int forumId) => $"forum-{forumId}";
 
     /// <summary>
-    /// Sends the new activity notification.
+    /// Sends the new activity notification back to the calling connection.
     /// </summary>
-    /// <param name="alerts">The alerts.</param>
-    /// <returns>Task.</returns>
+    /// <param name="alerts">The number of new alerts.</param>
+    /// <returns>A task that represents the send.</returns>
     public Task SendNewActivityAsync(int alerts)
     {
         return this.Clients
@@ -76,8 +75,9 @@ public class NotificationHub : Hub<INotificationClient>, IHaveServiceLocator
 
     /// <summary>
     /// Subscribes the connection to the real-time updates (new topics and posts) of all forums the user can read.
+    /// Nothing is done if live updates are disabled.
     /// </summary>
-    /// <returns>Task.</returns>
+    /// <returns>A task that represents the subscription.</returns>
     public async Task SubscribeAsync()
     {
         if (!this.Get<BoardSettings>().EnableLiveUpdates)

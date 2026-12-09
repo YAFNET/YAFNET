@@ -4,9 +4,10 @@ using System;
 using System.Threading;
 
 /// <summary>
-/// The safe read write provider.
+/// A thread safe holder of an instance that is created on first use (reads and writes use a reader writer lock).
 /// </summary>
 /// <typeparam name="T">
+/// The type of the instance.
 /// </typeparam>
 public class SafeReadWriteProvider<T> : IReadWriteProvider<T>
     where T : class
@@ -19,7 +20,7 @@ public class SafeReadWriteProvider<T> : IReadWriteProvider<T>
     /// Initializes a new instance of the <see cref="SafeReadWriteProvider{T}"/> class.
     /// </summary>
     /// <param name="create">
-    /// The create.
+    /// The function that creates the instance when it is read and not set yet.
     /// </param>
     public SafeReadWriteProvider(Func<T> create)
     {
@@ -27,7 +28,7 @@ public class SafeReadWriteProvider<T> : IReadWriteProvider<T>
     }
 
     /// <summary>
-    /// Gets or sets the Instance.
+    /// Gets or sets the instance. Reading it creates the instance if it is not set yet.
     /// </summary>
     /// <value>The instance.</value>
     public T Instance

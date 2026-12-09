@@ -33,7 +33,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The YAF Forum controller.
+/// The forums for the forum select boxes (the forums the current user can read, grouped by category).
 /// </summary>
 [EnableRateLimiting("fixed")]
 [CamelCaseOutput]
@@ -42,13 +42,14 @@ using YAF.Types.Objects;
 public class ForumController : ForumBaseController
 {
     /// <summary>
-    /// Gets the topics by forum.
+    /// Gets the forums the current user can see, grouped by category: the forums whose name contains the search term,
+    /// or a page of 20 forums when there is no search term (optionally with an "all forums" option first).
     /// </summary>
     /// <param name="searchTopic">
-    /// The search Topic.
+    /// The search term, the page index and whether the "all forums" option is added.
     /// </param>
     /// <returns>
-    /// The <see cref="SelectPagedOptions"/>.
+    /// The forums as select options grouped by category.
     /// </returns>
     [ValidateAntiForgeryToken]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(SelectPagedGroupOptions))]

@@ -29,27 +29,28 @@ using System;
 using YAF.Core.Services.Localization;
 
 /// <summary>
-/// The localization handler.
+/// Provides the localization of the current page: created on first use for the translation page (or taken from the
+/// current forum page) and created again when the translation page changes.
 /// </summary>
 public class LocalizationProvider
 {
     /// <summary>
-    ///   The localization is Initialized flag.
+    ///   A value indicating whether the localization is initialized.
     /// </summary>
     private bool initLocalization;
 
     /// <summary>
-    ///   The after initializing Event.
+    ///   Occurs after the localization was initialized.
     /// </summary>
     public event EventHandler<EventArgs> AfterInit;
 
     /// <summary>
-    ///   The before initializing Event.
+    ///   Occurs before the localization is initialized.
     /// </summary>
     public event EventHandler<EventArgs> BeforeInit;
 
     /// <summary>
-    ///   Gets or sets Localization.
+    ///   Gets or sets the localization; it is initialized on first use.
     /// </summary>
     public ILocalization Localization
     {
@@ -71,7 +72,8 @@ public class LocalizationProvider
     }
 
     /// <summary>
-    ///   Gets or sets the Current TransPage for Localization
+    ///   Gets or sets the translation page (the page section of the language file); a change initializes the
+    ///   localization again.
     /// </summary>
     public string TranslationPage {
         get;
@@ -93,7 +95,8 @@ public class LocalizationProvider
     } = string.Empty;
 
     /// <summary>
-    /// Set up the localization
+    /// Initializes the localization: takes the one of the current forum page if no translation page is set, otherwise
+    /// creates one for the translation page. Raises <see cref="BeforeInit"/> and <see cref="AfterInit"/>.
     /// </summary>
     protected void InitLocalization()
     {

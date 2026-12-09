@@ -31,7 +31,7 @@ using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
-/// Does some user clean up tasks such as un-suspending users...
+/// Ends the suspension of the users whose suspension is over (every hour).
 /// </summary>
 public class UserCleanUpTask : IntermittentBackgroundTask
 {
@@ -62,8 +62,9 @@ public class UserCleanUpTask : IntermittentBackgroundTask
     public override string TaskDescription => "(Un)suspend users after suspension time is over.";
 
     /// <summary>
-    /// The run once.
+    /// Ends the expired suspensions of the users of all boards; a failure is logged.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     public async override Task RunOnceAsync()
     {
         try
@@ -84,10 +85,11 @@ public class UserCleanUpTask : IntermittentBackgroundTask
     }
 
     /// <summary>
-    /// Cleans up users asynchronous.
+    /// Ends the expired suspensions of the users of a board, sends each user the notification that the suspension
+    /// ended and raises the <see cref="UpdateUserEvent"/>.
     /// </summary>
     /// <param name="boardId">The board identifier.</param>
-    /// <returns>Task.</returns>
+    /// <returns>A task that represents the work.</returns>
     private async Task CleanUpUsersAsync(int boardId)
     {
         // Check for users ...

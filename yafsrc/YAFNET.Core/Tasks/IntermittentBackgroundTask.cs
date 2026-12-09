@@ -29,30 +29,33 @@ using System.Threading;
 using System.Threading.Tasks;
 
 /// <summary>
-/// The intermittent background task.
+/// A background task that runs <see cref="BaseBackgroundTask.RunOnceAsync"/> after a start delay and then again
+/// after every run period, until it is disposed.
 /// </summary>
 public class IntermittentBackgroundTask : BaseBackgroundTask
 {
     /// <summary>
-    /// Gets or sets Start Delay.
+    /// Gets or sets the delay in milliseconds before the first run.
     /// </summary>
     public long StartDelayMs { get; set; }
 
     /// <summary>
-    /// Gets or sets Run Period.
+    /// Gets or sets the time in milliseconds between the runs; zero or less (e.g. <see cref="Timeout.Infinite"/>)
+    /// runs the task only once.
     /// </summary>
     public long RunPeriodMs { get; set; }
 
     /// <summary>
-    /// The run once.
+    /// Does nothing; the derived tasks do their work here.
     /// </summary>
+    /// <returns>A completed task.</returns>
     public override Task RunOnceAsync()
     {
         return Task.CompletedTask;
     }
 
     /// <summary>
-    /// The run.
+    /// Starts the task in the background, if it is not running yet.
     /// </summary>
     public override void Run()
     {
@@ -68,7 +71,8 @@ public class IntermittentBackgroundTask : BaseBackgroundTask
     }
 
     /// <summary>
-    /// Executes the task.
+    /// Starts the loop of the runs on the thread pool: waits the start delay, then runs the task every run period
+    /// while it is running. A failed run is logged and does not stop the task.
     /// </summary>
     public virtual void ExecuteTask()
     {

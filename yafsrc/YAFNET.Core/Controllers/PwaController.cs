@@ -13,7 +13,8 @@ using Constants = WebEssentials.AspNetCore.Pwa.Constants;
 namespace YAF.Core.Controllers;
 
 /// <summary>
-/// A controller for manifest.webmanifest, serviceworker.js and offline.html
+/// Serves the files of the progressive web app: the web manifest (with the name and description of the board),
+/// the service worker script and the offline page.
 /// </summary>
 [Route("/")]
 public class PwaController : Controller
@@ -23,8 +24,10 @@ public class PwaController : Controller
     private readonly JsonSerializerOptions _jsonOptions;
 
     /// <summary>
-    /// Creates an instance of the controller.
+    /// Initializes a new instance of the <see cref="PwaController"/> class.
     /// </summary>
+    /// <param name="options">The options of the progressive web app.</param>
+    /// <param name="customServiceworker">Reads the script of the service worker.</param>
     public PwaController(PwaOptions options, RetrieveCustomServiceworker customServiceworker)
     {
         this._options = options;
@@ -33,8 +36,10 @@ public class PwaController : Controller
     }
 
     /// <summary>
-    /// Serves a service worker based on the provided settings.
+    /// Serves the service worker script; the version, the routes to pre-cache and to ignore and the offline route
+    /// of the options are inserted into the script.
     /// </summary>
+    /// <returns>The JavaScript of the service worker.</returns>
     [Route(Constants.ServiceworkerRoute)]
     [HttpGet]
     public Task<IActionResult> ServiceWorkerAsync()
@@ -59,8 +64,9 @@ public class PwaController : Controller
     }
 
     /// <summary>
-    /// Serves the offline.html file
+    /// Serves the offline page (<c>offline.html</c>) that the service worker shows when there is no connection.
     /// </summary>
+    /// <returns>The HTML of the offline page.</returns>
     [Route(Constants.Offlineroute)]
     [HttpGet]
     public async Task<IActionResult> OfflineAsync()
@@ -75,8 +81,10 @@ public class PwaController : Controller
     }
 
     /// <summary>
-    /// Serves the manifest.json file
+    /// Serves the web manifest with the name and the description of the current board.
     /// </summary>
+    /// <param name="wm">The web manifest of the application.</param>
+    /// <returns>The web manifest as JSON, or not found when there is no web manifest.</returns>
     [Route(Constants.WebManifestRoute)]
     [HttpGet]
     public IActionResult WebManifest([FromServices] WebManifest wm)

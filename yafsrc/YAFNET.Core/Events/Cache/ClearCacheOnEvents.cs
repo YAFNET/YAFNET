@@ -31,7 +31,7 @@ using YAF.Types.Constants;
 using YAF.Types.Models;
 
 /// <summary>
-/// The clear cache on events.
+/// Clears the cached data (and the active access tables) when the data they were built from changes.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
 public class ClearCacheOnEvents : IHaveServiceLocator,
@@ -77,12 +77,12 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// Gets or sets DataCache.
+    /// Gets or sets the data cache.
     /// </summary>
     public IDataCache DataCache { get; set; }
 
     /// <summary>
-    ///   Gets Order.
+    ///   Gets the order in which the handler runs (handlers with lower values run first).
     /// </summary>
     public int Order => 10000;
 
@@ -92,7 +92,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached online users, active discussions and user statistics, so the user is shown as online at once.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -106,7 +106,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached moderators and the cached lazy data of the updated user.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -124,7 +124,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached lazy data of the user and the cached online users.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -137,7 +137,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached medals of all users.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -148,7 +148,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the whole data cache when a user is deleted.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -165,7 +165,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached banned IP addresses.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -176,7 +176,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached banned user agents.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -187,7 +187,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached banned countries.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -198,7 +198,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached replace words.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -209,7 +209,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached spam words.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -220,7 +220,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The custom profile data of the users contains the field definitions (name, shown in the user info).
+    /// Clears the cached custom profile data of all users: it contains the field definitions (name, shown in the user info).
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -232,7 +232,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached moderators and the active access tables.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -244,7 +244,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached custom BB codes, their regular expressions and the cached rule engines that contain them.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -260,7 +260,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached moderators, the active access tables and the cached lazy data of all users.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -279,7 +279,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached lazy data of all users.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -292,7 +292,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached moderators and the active access tables.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -306,7 +306,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached active discussions and moderators.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -327,7 +327,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached active discussions, forum jump lists and moderators and the active access tables.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -345,7 +345,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached board statistics, user statistics and most active users.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -358,7 +358,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the cached board statistics and user statistics.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -370,7 +370,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// The handle.
+    /// Clears the active access tables and the cached medals of all users.
     /// </summary>
     /// <param name="event">
     ///     The event.
@@ -385,7 +385,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// Handles the specified event.
+    /// Clears the active access tables and the cached moderators.
     /// </summary>
     /// <param name="event">The event.</param>
     public void Handle(RepositoryEvent<ForumAccess> @event)
@@ -396,7 +396,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// clear moderators cache
+    /// Clears the cached forum moderators.
     /// </summary>
     private void ClearModeratorsCache()
     {
@@ -404,7 +404,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// clear the medals cache of all users
+    /// Clears the cached medals of all users.
     /// </summary>
     private void ClearMedalsCache()
     {
@@ -412,7 +412,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     }
 
     /// <summary>
-    /// Empty out access table(s)
+    /// Empties the tables of the active users and their access rights, so the access rights are loaded again.
     /// </summary>
     private void ClearAccess()
     {

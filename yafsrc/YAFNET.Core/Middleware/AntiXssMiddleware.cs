@@ -31,23 +31,24 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Builder;
 
 /// <summary>
-/// The anti XSS middleware.
+/// Rejects requests with dangerous markup (cross-site scripting) in the path, the query string or the body with
+/// <c>400 Bad Request</c>. The body of the API, profile, admin and album image requests is not checked.
 /// By https://www.loginradius.com/blog/async/anti-xss-middleware-asp-core/
 /// </summary>
 public class AntiXssMiddleware
 {
     /// <summary>
-    /// The status code.
+    /// The status code of a rejected request.
     /// </summary>
     private const int StatusCode = (int)HttpStatusCode.BadRequest;
 
     /// <summary>
-    /// The next.
+    /// The next middleware.
     /// </summary>
     private readonly RequestDelegate next;
 
     /// <summary>
-    /// The error.
+    /// The error response that is sent for a rejected request.
     /// </summary>
     private ErrorResponse error;
 
@@ -62,10 +63,11 @@ public class AntiXssMiddleware
     }
 
     /// <summary>
-    /// The invoke.
+    /// Checks the path, the query string and (except for the pages that may post markup) the body of the request
+    /// and responds with an error if one of them is dangerous, otherwise calls the next middleware.
     /// </summary>
     /// <param name="context">The context.</param>
-    /// <returns>The <see cref="Task" />.</returns>
+    /// <returns>A task that represents the processing of the request.</returns>
     public async Task InvokeAsync(HttpContext context)
     {
         // Check XSS in URL
@@ -124,10 +126,11 @@ public class AntiXssMiddleware
     }
 
     /// <summary>
-    /// The read request body.
+    /// Reads the request body as UTF-8 text. The body is buffered in memory and rewound, so the next middleware
+    /// can read it again.
     /// </summary>
     /// <param name="context">The context.</param>
-    /// <returns>The <see cref="Task" />.</returns>
+    /// <returns>The content of the request body.</returns>
     private async static Task<string> ReadRequestBodyAsync(HttpContext context)
     {
         var buffer = new MemoryStream();
@@ -144,10 +147,10 @@ public class AntiXssMiddleware
     }
 
     /// <summary>
-    /// The respond with an error.
+    /// Responds with <c>400 Bad Request</c> and an <see cref="ErrorResponse"/> as JSON.
     /// </summary>
     /// <param name="context">The context.</param>
-    /// <returns>The <see cref="Task" />.</returns>
+    /// <returns>A task that represents the writing of the response.</returns>
     private Task RespondWithAnErrorAsync(HttpContext context)
     {
         context.Response.Clear();
@@ -162,7 +165,7 @@ public class AntiXssMiddleware
 }
 
 /// <summary>
-/// Class AntiXssMiddlewareExtension.
+/// Adds the <see cref="AntiXssMiddleware"/> to the request pipeline.
 /// </summary>
 public static class AntiXssMiddlewareExtension
 {
@@ -170,7 +173,7 @@ public static class AntiXssMiddlewareExtension
     /// Uses the anti XSS middleware.
     /// </summary>
     /// <param name="builder">The builder.</param>
-    /// <returns>IApplicationBuilder.</returns>
+    /// <returns>The <paramref name="builder"/>.</returns>
     public static IApplicationBuilder UseAntiXssMiddleware(this IApplicationBuilder builder)
     {
         return builder.UseMiddleware<AntiXssMiddleware>();
@@ -178,7 +181,7 @@ public static class AntiXssMiddlewareExtension
 }
 
 /// <summary>
-/// Class ErrorResponse.
+/// The JSON response of a request that the <see cref="AntiXssMiddleware"/> rejected.
 /// </summary>
 public class ErrorResponse
 {

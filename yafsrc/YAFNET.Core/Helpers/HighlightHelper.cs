@@ -59,7 +59,7 @@ public static partial class HighlightHelper
     };
 
     /// <summary>
-    /// The words of a search input: letters and digits, without the operators of the search (AND, OR, NOT,
+    /// Gets the words of a search input (at most 10): letters and digits, without the operators of the search (AND, OR, NOT,
     /// quotes, wildcards) and without too short words.
     /// </summary>
     /// <param name="searchText">The search input.</param>

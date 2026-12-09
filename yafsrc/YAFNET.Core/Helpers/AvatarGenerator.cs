@@ -417,7 +417,7 @@ public static class AvatarGenerator
     private sealed class SeedRandom
     {
         /// <summary>
-        /// The state.
+        /// The state of the xorshift generator (never 0).
         /// </summary>
         private uint state;
 
@@ -446,13 +446,16 @@ public static class AvatarGenerator
         }
 
         /// <summary>
-        /// A number from 0 to max - 1.
+        /// Gets the next number from 0 to max - 1.
         /// </summary>
+        /// <param name="max">The exclusive upper bound.</param>
+        /// <returns>The number.</returns>
         public int Next(int max) => (int)(this.NextUInt() % (uint)max);
 
         /// <summary>
-        /// The next number.
+        /// Advances the state and returns it as the next number.
         /// </summary>
+        /// <returns>The number.</returns>
         private uint NextUInt()
         {
             this.state ^= this.state << 13;

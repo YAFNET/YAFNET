@@ -36,7 +36,7 @@ using YAF.Core.Helpers;
 using YAF.Types.Models;
 
 /// <summary>
-/// The Avatar controller.
+/// The avatar images that are not files: the generated avatars and the avatars uploaded into the database.
 /// </summary>
 [Route("api/[controller]")]
 public class AvatarController : ForumBaseController
@@ -57,7 +57,7 @@ public class AvatarController : ForumBaseController
     /// Another style than the one of the host settings (the preview of the styles in the host settings).
     /// </param>
     /// <returns>
-    /// The <see cref="ActionResult"/>.
+    /// The SVG image, or not found when the user does not exist.
     /// </returns>
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
@@ -126,13 +126,13 @@ public class AvatarController : ForumBaseController
     }
 
     /// <summary>
-    /// Get response local avatar.
+    /// Gets the uploaded avatar of a user that is stored in the database. Only image content types are served.
     /// </summary>
     /// <param name="userId">
     /// The User Id.
     /// </param>
     /// <returns>
-    /// The <see cref="ActionResult"/>.
+    /// The image, or not found when the user does not exist or has no uploaded avatar.
     /// </returns>
     [HttpGet("GetResponseLocalAvatar")]
     public ActionResult GetResponseLocalAvatar(int userId)

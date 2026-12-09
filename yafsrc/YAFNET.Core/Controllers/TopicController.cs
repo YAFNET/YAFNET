@@ -34,7 +34,7 @@ using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The YAF Topic controller.
+/// The topics for the topic select boxes of the moderators (e.g. the target topic when a post is moved).
 /// </summary>
 [EnableRateLimiting("fixed")]
 [CamelCaseOutput]
@@ -44,13 +44,15 @@ using YAF.Types.Objects.Model;
 public class TopicController : ForumBaseController
 {
     /// <summary>
-    /// Gets the topics by forum.
+    /// Gets the topics of a forum: the topics whose name contains the search term, or a page of 15 topics when there
+    /// is no search term. The current topic, deleted topics and the links of moved topics are left out. Only admins and
+    /// the moderators of the forum can call it.
     /// </summary>
     /// <param name="searchTopic">
-    /// The search Topic.
+    /// The forum, the current topic, the search term and the page index.
     /// </param>
     /// <returns>
-    /// The <see cref="SelectPagedOptions"/>.
+    /// The topics as <see cref="SelectPagedOptions"/>, or not found when the user is no moderator of the forum or the forum belongs to another board.
     /// </returns>
     [ValidateAntiForgeryToken]
     [HttpPost("GetTopics")]

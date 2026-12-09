@@ -36,12 +36,14 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The startup initialize Database.
+/// Middleware that makes sure the forum can run before a request is processed: installs the forum from the
+/// configuration, redirects to the install wizard when the forum is not installed, shows the error page when the
+/// database can't be reached or belongs to a newer version, and upgrades the database when it is older.
 /// </summary>
 public class InitializeDb : IHaveServiceLocator
 {
     /// <summary>
-    /// The request delegate.
+    /// The next middleware.
     /// </summary>
     private readonly RequestDelegate requestDelegate;
 
@@ -65,7 +67,7 @@ public class InitializeDb : IHaveServiceLocator
     /// Initializes a new instance of the <see cref="InitializeDb"/> class.
     /// </summary>
     /// <param name="next">
-    /// The next.
+    /// The next middleware.
     /// </param>
     /// <param name="serviceLocator">
     /// The service locator.
@@ -77,18 +79,20 @@ public class InitializeDb : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The invoke.
+    /// Initializes the forum modules, then checks the installation and the database (not for the install and error
+    /// pages): redirects to the install wizard, to the error page or upgrades the database as needed, otherwise
+    /// calls the next middleware.
     /// </summary>
     /// <param name="context">
     /// The context.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A task that represents the processing of the request.
     /// </returns>
     public async Task InvokeAsync(HttpContext context)
     {
@@ -192,7 +196,7 @@ public class InitializeDb : IHaveServiceLocator
     /// (appsettings.json, user secrets or environment variables), when they are set and no forum is installed.
     /// </summary>
     /// <param name="context">The context.</param>
-    /// <returns>If the forum was installed.</returns>
+    /// <returns><see langword="true"/> if the forum was installed by this request.</returns>
     private async Task<bool> InstallFromConfigurationAsync(HttpContext context)
     {
         var configuration = this.Get<IConfiguration>().GetSection(InstallConfiguration.SectionName)

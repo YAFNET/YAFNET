@@ -56,8 +56,9 @@ public class ScheduledTopicsTask : IntermittentBackgroundTask
     public override string TaskDescription => "Publishes the scheduled topics and ends the priority of topics";
 
     /// <summary>
-    /// Runs the task.
+    /// Ends the expired topic priorities and publishes the due scheduled topics; a failure is logged.
     /// </summary>
+    /// <returns>A task that represents the work.</returns>
     public async override Task RunOnceAsync()
     {
         try

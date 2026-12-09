@@ -32,28 +32,35 @@ using System.Reflection;
 using YAF.Types.Attributes;
 
 /// <summary>
-///     The Enumerator helper.
+///     Lists the values of enumerations.
 /// </summary>
 public static class EnumHelper
 {
     /// <summary>
-    /// Converts an enumerator to a Dictionary
+    /// Converts an enumeration to a dictionary of its values and names.
     /// </summary>
     /// <typeparam name="T">
+    /// The enumeration type (based on <see cref="int"/>).
     /// </typeparam>
     /// <returns>
-    /// Returns the Dictionary
+    /// The values with their names, or the text of their <see cref="StringValueAttribute"/> if they have one.
     /// </returns>
+    /// <exception cref="ArgumentException"><typeparamref name="T"/> is not an enumeration.</exception>
     public static IDictionary<int, string> EnumToDictionary<T>()
     {
         return InternalToDictionary<T, int>();
     }
 
     /// <summary>
-    /// Converts an enumerator to a List
+    /// Converts an enumeration to a list of its values.
     /// </summary>
     /// <typeparam name="T">
+    /// The enumeration type (based on <see cref="int"/>).
     /// </typeparam>
+    /// <returns>
+    /// The values of the enumeration.
+    /// </returns>
+    /// <exception cref="ArgumentException"><typeparamref name="T"/> is not an enumeration.</exception>
     public static List<T> EnumToList<T>()
     {
         var enumType = typeof(T);
@@ -70,14 +77,16 @@ public static class EnumHelper
     }
 
     /// <summary>
-    /// The internal to dictionary.
+    /// Converts an enumeration to a dictionary of its values and names.
     /// </summary>
     /// <typeparam name="TEnum">
+    /// The enumeration type.
     /// </typeparam>
     /// <typeparam name="TValue">
+    /// The underlying type of the enumeration.
     /// </typeparam>
     /// <returns>
-    /// The <see cref="IDictionary{TKey, TValue}"/>.
+    /// The values with their names, or the text of their <see cref="StringValueAttribute"/> if they have one.
     /// </returns>
     private static IDictionary<TValue, string> InternalToDictionary<TEnum, TValue>()
     {

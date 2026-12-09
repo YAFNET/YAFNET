@@ -35,7 +35,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The Medal controller.
+/// The dialogs of the admin page that edits a medal: awards the medal to users and groups.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [CamelCaseOutput]
@@ -46,10 +46,11 @@ using YAF.Types.Objects;
 public class MedalController : ForumBaseController
 {
     /// <summary>
-    /// Add or Edit the User Medal
+    /// Awards the medal to a user, or changes the award when the user has the medal already. A new award sends an email
+    /// to the user when the board setting is on. Only admins with access to the edit medal page can call it.
     /// </summary>
-    /// <param name="model">The model.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="model">The user, the medal and the settings of the award.</param>
+    /// <returns>OK, a warning message for the dialog when no user was chosen, or bad request when the medal or the user does not belong to the board.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("EditUserMedal")]
     public async Task<IActionResult> EditUserMedalAsync([FromBody] UserMedalEditModal model)
@@ -106,10 +107,11 @@ public class MedalController : ForumBaseController
     }
 
     /// <summary>
-    /// Add or Edit the Group Medal
+    /// Awards the medal to a group, or changes the award when the group has the medal already. Only admins with access
+    /// to the edit medal page can call it.
     /// </summary>
-    /// <param name="model">The model.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="model">The group, the medal and the settings of the award.</param>
+    /// <returns>OK, or bad request when the medal or the group does not belong to the board.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("EditGroupMedal")]
     public IActionResult EditGroupMedal([FromBody] GroupMedalEditModal model)
@@ -154,7 +156,7 @@ public class MedalController : ForumBaseController
     /// Checks if the medal belongs to the current board.
     /// </summary>
     /// <param name="medalId">The medal identifier.</param>
-    /// <returns>Returns if the medal belongs to the current board.</returns>
+    /// <returns><see langword="true"/> if the medal belongs to the current board.</returns>
     private bool IsBoardMedal(int medalId)
     {
         return this.GetRepository<Medal>().Exists(m => m.ID == medalId && m.BoardID == this.PageBoardContext.PageBoardID);

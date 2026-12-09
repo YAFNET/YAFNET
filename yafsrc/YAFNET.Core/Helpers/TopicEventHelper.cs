@@ -115,7 +115,7 @@ public static class TopicEventHelper
     }
 
     /// <summary>
-    /// The input of the edit page for a saved event.
+    /// Gets the input of the edit page for a saved event (the times in the time zone of the user).
     /// </summary>
     /// <param name="topicEvent">The event or null.</param>
     /// <param name="timeZone">The time zone of the user.</param>

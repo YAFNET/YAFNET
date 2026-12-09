@@ -46,14 +46,14 @@ using YAF.Core.Helpers;
 public class CrawlerSession : IHaveServiceLocator
 {
     /// <summary>
-    /// The request delegate.
+    /// The next middleware.
     /// </summary>
     private readonly RequestDelegate requestDelegate;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CrawlerSession"/> class.
     /// </summary>
-    /// <param name="next">The next.</param>
+    /// <param name="next">The next middleware.</param>
     /// <param name="serviceLocator">The service locator.</param>
     public CrawlerSession(RequestDelegate next, IServiceLocator serviceLocator)
     {
@@ -62,15 +62,15 @@ public class CrawlerSession : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets or sets ServiceLocator.
+    /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// The invoke.
+    /// Gives a new crawler session a session that only lives for the request, then calls the next middleware.
     /// </summary>
     /// <param name="context">The context.</param>
-    /// <returns>The <see cref="Task"/>.</returns>
+    /// <returns>A task that represents the processing of the request.</returns>
     public Task InvokeAsync(HttpContext context)
     {
         if (this.IsNewCrawlerSession(context))
@@ -82,10 +82,11 @@ public class CrawlerSession : IHaveServiceLocator
     }
 
     /// <summary>
-    /// Is the request one of a crawler without a session (and its session is not kept)?
+    /// Determines whether the request is one of a crawler without a session cookie while
+    /// <see cref="BoardSettings.AbandonSessionsForDontTrack"/> is on.
     /// </summary>
     /// <param name="context">The context.</param>
-    /// <returns>True if the request gets a session only for the request.</returns>
+    /// <returns><see langword="true"/> if the request gets a session only for the request.</returns>
     private bool IsNewCrawlerSession(HttpContext context)
     {
         if (context.Features.Get<ISessionFeature>() is null)

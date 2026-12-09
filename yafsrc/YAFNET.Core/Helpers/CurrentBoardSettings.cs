@@ -29,22 +29,22 @@ namespace YAF.Core.Helpers;
 using System.Runtime.Caching;
 
 /// <summary>
-///     The current board settings.
+///     Provides the settings of the current board, loaded from the database and kept in the memory cache.
 /// </summary>
 public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
 {
     /// <summary>
-    ///     The have board id.
+    ///     Provides the id of the current board.
     /// </summary>
     private readonly IHaveBoardID haveBoardId;
 
     /// <summary>
-    ///     The inject services.
+    ///     Injects the services into the loaded settings.
     /// </summary>
     private readonly IInjectServices injectServices;
 
     /// <summary>
-    ///     The treat cache key.
+    ///     Makes the cache key specific to the board.
     /// </summary>
     private readonly ITreatCacheKey treatCacheKey;
 
@@ -75,7 +75,8 @@ public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
     }
 
     /// <summary>
-    ///     Gets or sets Object.
+    ///     Gets or sets the board settings in the cache. Reading them loads them from the database if they are not
+    ///     cached.
     /// </summary>
     public BoardSettings Instance
     {
@@ -99,7 +100,7 @@ public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
     }
 
     /// <summary>
-    /// Reset Board Settings
+    /// Removes the board settings from the cache, so they are loaded again on the next access.
     /// </summary>
     public void Reset()
     {

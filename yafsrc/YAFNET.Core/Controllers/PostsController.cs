@@ -39,7 +39,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The Posts controller.
+/// The actions of the post buttons: mark as answer, mark as unread and wiki post.
 /// </summary>
 [EnableRateLimiting("fixed")]
 [Authorize]
@@ -47,8 +47,12 @@ using YAF.Types.Objects.Model;
 public class PostsController : ForumBaseController
 {
     /// <summary>
-    /// Remove or Mark Post as Answer
+    /// Marks a post as the answer of its topic (a previous answer is unmarked), or unmarks it when it is the answer.
+    /// Only the starter of the topic can call it, and not for an own post. The post must be one of the posts of the
+    /// page the user is on (the page data of the session).
     /// </summary>
+    /// <param name="m">The message id.</param>
+    /// <returns>A redirect to the post.</returns>
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Route("MarkAsAnswer/{m:int}")]

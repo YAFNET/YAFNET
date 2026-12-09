@@ -33,7 +33,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Banned Country Controller
+/// The dialog of the admin page of the banned countries.
 /// Implements the <see cref="ForumBaseController" />
 /// </summary>
 /// <seealso cref="ForumBaseController" />
@@ -46,10 +46,10 @@ using YAF.Types.Objects;
 public class BannedCountryController : ForumBaseController
 {
     /// <summary>
-    /// Add or Edit
+    /// Adds a banned country or changes an existing one. Only admins with access to the banned countries page can call it.
     /// </summary>
-    /// <param name="model">The model.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="model">The banned country (id 0 adds a new one).</param>
+    /// <returns>OK, or a warning message for the dialog when the country is already banned.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Edit")]
     public IActionResult Edit([FromBody] BannedCountryModal model)

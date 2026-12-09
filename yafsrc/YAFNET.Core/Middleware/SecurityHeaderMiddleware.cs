@@ -35,12 +35,14 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 
 /// <summary>
-/// Class SecurityHeaderMiddleware.
+/// Middleware that adds the security headers of the <see cref="BoardConfiguration"/> (<c>X-Frame-Options</c>,
+/// <c>X-Content-Type-Options</c>, <c>Referrer-Policy</c> and <c>Content-Security-Policy</c>) to the responses of the
+/// pages (not to requests of files with an extension).
 /// </summary>
 public class SecurityHeaderMiddleware
 {
     /// <summary>
-    /// The next.
+    /// The next middleware.
     /// </summary>
     private readonly RequestDelegate next;
 
@@ -62,10 +64,11 @@ public class SecurityHeaderMiddleware
     }
 
     /// <summary>
-    /// Invokes the asynchronous.
+    /// Adds the security headers to the response of a page request and calls the next middleware. The content security
+    /// policy is only added if it is configured, with the base address of the request appended.
     /// </summary>
     /// <param name="context">The context.</param>
-    /// <returns>Task.</returns>
+    /// <returns>A task that represents the processing of the request.</returns>
     public Task InvokeAsync(HttpContext context)
     {
         if (Path.GetExtension(context.Request.Path).IsSet())
@@ -95,7 +98,7 @@ public class SecurityHeaderMiddleware
 }
 
 /// <summary>
-/// Class ASecurityHeaderMiddlewareExtension.
+/// Adds the <see cref="SecurityHeaderMiddleware"/> to the request pipeline.
 /// </summary>
 public static class SecurityHeaderMiddlewareExtension
 {
@@ -104,7 +107,7 @@ public static class SecurityHeaderMiddlewareExtension
     /// </summary>
     /// <param name="builder">The builder.</param>
     /// <param name="boardConfiguration">The board configuration.</param>
-    /// <returns>IApplicationBuilder.</returns>
+    /// <returns>The <paramref name="builder"/>.</returns>
     public static IApplicationBuilder UseSecurityHeader(this IApplicationBuilder builder,
         BoardConfiguration boardConfiguration)
     {
