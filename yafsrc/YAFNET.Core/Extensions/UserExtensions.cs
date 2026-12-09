@@ -37,11 +37,11 @@ public static class UserExtensions
     extension(User user)
     {
         /// <summary>
-        /// Gets The Display Name or User Name,
-        /// depending in Display Name feature is enabled or not
+        /// Gets the display name of the user when the display name feature is enabled in the board settings,
+        /// otherwise the user name.
         /// </summary>
         /// <returns>
-        /// The <see cref="string"/>.
+        /// The display name or the user name.
         /// </returns>
         public string DisplayOrUserName()
         {

@@ -32,7 +32,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 
 /// <summary>
-/// The role store.
+/// The role store of ASP.NET Core Identity: reads and writes the roles in the table <c>AspNetRoles</c>.
 /// </summary>
 public class RoleStore : IQueryableRoleStore<AspNetRoles>,
                          IHaveServiceLocator
@@ -54,19 +54,19 @@ public class RoleStore : IQueryableRoleStore<AspNetRoles>,
     public IServiceLocator ServiceLocator { get; }
 
     /// <summary>
-    /// The roles.
+    /// Gets all roles (loads the whole table <c>AspNetRoles</c>).
     /// </summary>
     public virtual IQueryable<AspNetRoles> Roles => this.GetRepository<AspNetRoles>().GetAll().AsQueryable();
 
     /// <summary>
-    /// Adds a new role.
+    /// Inserts a new role into the table <c>AspNetRoles</c>.
     /// </summary>
     /// <param name="role">
     /// The role.
     /// </param>
-    /// <param name="cancellationToken"></param>
+    /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// Always <see cref="IdentityResult.Success"/>.
     /// </returns>
     public async Task<IdentityResult> CreateAsync(AspNetRoles role, CancellationToken cancellationToken)
     {
@@ -80,14 +80,14 @@ public class RoleStore : IQueryableRoleStore<AspNetRoles>,
     }
 
     /// <summary>
-    /// Update the existing role.
+    /// Updates the existing role in the table <c>AspNetRoles</c>.
     /// </summary>
     /// <param name="role">
     /// The role.
     /// </param>
-    /// <param name="cancellationToken"></param>
+    /// <param name="cancellationToken">The cancellation token.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// <see cref="IdentityResult.Success"/> if a row was updated, otherwise a failed result.
     /// </returns>
     public async Task<IdentityResult> UpdateAsync(AspNetRoles role, CancellationToken cancellationToken)
     {
@@ -101,11 +101,11 @@ public class RoleStore : IQueryableRoleStore<AspNetRoles>,
     }
 
     /// <summary>
-    /// Deletes a role from the store as an asynchronous operation.
+    /// Deletes a role (by its id) from the table <c>AspNetRoles</c>.
     /// </summary>
     /// <param name="role">The role to delete from the store.</param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
-    /// <returns>A <see cref="T:System.Threading.Tasks.Task`1" /> that represents the <see cref="T:Microsoft.AspNetCore.Identity.IdentityResult" /> of the asynchronous query.</returns>
+    /// <returns><see cref="IdentityResult.Success"/> if a row was deleted, otherwise a failed result.</returns>
     public async Task<IdentityResult> DeleteAsync(AspNetRoles role, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(role);
@@ -118,14 +118,14 @@ public class RoleStore : IQueryableRoleStore<AspNetRoles>,
     }
 
     /// <summary>
-    /// The find by id async.
+    /// Finds the role with the id.
     /// </summary>
     /// <param name="roleId">
     /// The role id.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The role, or <c>null</c> if it was not found.
     /// </returns>
     public Task<AspNetRoles> FindByIdAsync(string roleId, CancellationToken cancellationToken)
     {
@@ -135,14 +135,15 @@ public class RoleStore : IQueryableRoleStore<AspNetRoles>,
     }
 
     /// <summary>
-    /// The find by name async.
+    /// Finds the role whose name matches the name (case-insensitive; compared with the column <c>Name</c>,
+    /// not <c>NormalizedName</c>).
     /// </summary>
     /// <param name="normalizedRoleName">
     /// The role name.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The role, or <c>null</c> if it was not found.
     /// </returns>
     public Task<AspNetRoles> FindByNameAsync(string normalizedRoleName, CancellationToken cancellationToken)
     {
@@ -174,7 +175,7 @@ public class RoleStore : IQueryableRoleStore<AspNetRoles>,
     }
 
     /// <summary>
-    /// Sets the name of a role in the store as an asynchronous operation.
+    /// Sets the name of the role object (it is saved with <see cref="UpdateAsync"/>).
     /// </summary>
     /// <param name="role">The role whose name should be set.</param>
     /// <param name="roleName">The name of the role.</param>
@@ -187,7 +188,7 @@ public class RoleStore : IQueryableRoleStore<AspNetRoles>,
     }
 
     /// <summary>
-    /// Get a role's normalized name as an asynchronous operation.
+    /// Gets a role's normalized name; this store returns the <c>Name</c> of the role.
     /// </summary>
     /// <param name="role">The role whose normalized name should be retrieved.</param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
@@ -211,7 +212,7 @@ public class RoleStore : IQueryableRoleStore<AspNetRoles>,
     }
 
     /// <summary>
-    /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+    /// Disposes the store (it holds no resources).
     /// </summary>
     public void Dispose()
     {

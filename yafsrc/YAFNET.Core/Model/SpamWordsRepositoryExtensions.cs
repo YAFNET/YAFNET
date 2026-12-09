@@ -34,12 +34,12 @@ using YAF.Types.Models;
 public static class SpamWordsRepositoryExtensions
 {
     /// <summary>
-    /// Saves changes to a word.
+    /// Adds a spam word or saves changes to a spam word of the board (nothing is changed for the id of a word of another board).
     /// </summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="spamWordId">The spam word identifier.</param>
+    /// <param name="spamWordId">The spam word identifier, or <c>null</c> to add a new word.</param>
     /// <param name="spamWord">The spam word.</param>
-    /// <param name="boardId">The board identifier.</param>
+    /// <param name="boardId">The board identifier (default: the current board).</param>
     /// <returns>False if the word is already a spam word of the board.</returns>
     public async static Task<bool> SaveAsync(
         this IRepository<SpamWords> repository,

@@ -47,13 +47,13 @@ public static class TopicRepositoryExtensions
     extension(IRepository<Topic> repository)
     {
         /// <summary>
-        /// Get the Topic From Message.
+        /// Gets the topic that contains the message.
         /// </summary>
         /// <param name="messageId">
         /// The message id.
         /// </param>
         /// <returns>
-        /// The <see cref="Topic"/>.
+        /// The topic of the message, or <see langword="null"/> when the message doesn't exist.
         /// </returns>
         public Task<Topic> GetTopicFromMessageAsync(int messageId)
         {
@@ -65,7 +65,7 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Attach a Poll to a Topic
+        /// Attaches a poll to a topic.
         /// </summary>
         /// <param name="topicId">
         /// The topic id.
@@ -79,10 +79,11 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Sets the answer message.
+        /// Marks a message as the answer of the topic (replaces the current answer).
         /// </summary>
         /// <param name="topicId">The topic identifier.</param>
         /// <param name="messageId">The message identifier.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task SetAnswerMessageAsync(int topicId,
             int messageId)
         {
@@ -90,19 +91,20 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Removes answer message.
+        /// Removes the answer message of the topic.
         /// </summary>
         /// <param name="topicId">The topic identifier.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task RemoveAnswerMessageAsync(int topicId)
         {
             return repository.UpdateOnlyAsync(() => new Topic { AnswerMessageId = null }, t => t.ID == topicId);
         }
 
         /// <summary>
-        /// Gets the answer message.
+        /// Gets the id of the message that is marked as the answer of the topic.
         /// </summary>
         /// <param name="topicId">The topic identifier.</param>
-        /// <returns>Returns the Answer Message identifier</returns>
+        /// <returns>The answer message id, or <see langword="null"/> when the topic has no answer or doesn't exist.</returns>
         public int? GetAnswerMessage(int topicId)
         {
             var topic = repository.GetById(topicId);
@@ -111,26 +113,27 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Locks/Unlock the topic.
+        /// Locks or unlocks the topic by saving its new flags.
         /// </summary>
         /// <param name="topicId">The topic identifier.</param>
-        /// <param name="flags">The topic flags.</param>
+        /// <param name="flags">The new topic flags (with or without the locked flag).</param>
         public void Lock(int topicId, int flags)
         {
             repository.UpdateOnly(() => new Topic { Flags = flags }, t => t.ID == topicId);
         }
 
         /// <summary>
-        /// Returns topics which have no replies.
+        /// Gets a page of the topics without replies (only the first post) in the forums the user can read,
+        /// the newest first.
         /// </summary>
         /// <param name="pageUserId">
         /// The page user id.
         /// </param>
         /// <param name="sinceDate">
-        /// The since Date.
+        /// Only topics with a last post after this date.
         /// </param>
         /// <param name="toDate">
-        /// The to Date.
+        /// Only topics with a last post before this date.
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -139,10 +142,10 @@ public static class TopicRepositoryExtensions
         /// The page Size.
         /// </param>
         /// <param name="findLastRead">
-        /// Indicates if the Table should contain the last Access Date
+        /// Indicates whether the list should contain the dates the user last read the topic and its forum.
         /// </param>
         /// <returns>
-        /// Returns the List with the Topics
+        /// The unanswered topics of the page.
         /// </returns>
         public List<PagedTopic> ListUnansweredPaged(int pageUserId,
             DateTime sinceDate,
@@ -162,16 +165,17 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists the Active Topics
+        /// Gets a page of the topics with a post in the given period (active topics) in the forums the user can read,
+        /// the newest first.
         /// </summary>
         /// <param name="pageUserId">
         /// The page user id.
         /// </param>
         /// <param name="sinceDate">
-        /// The since Date.
+        /// Only topics with a last post after this date.
         /// </param>
         /// <param name="toDate">
-        /// The to Date.
+        /// Only topics with a last post before this date.
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -180,10 +184,10 @@ public static class TopicRepositoryExtensions
         /// The page Size.
         /// </param>
         /// <param name="findLastRead">
-        /// Indicates if the Table should contain the last Access Date
+        /// Indicates whether the list should contain the dates the user last read the topic and its forum.
         /// </param>
         /// <returns>
-        /// Returns the Active Topics
+        /// The active topics of the page.
         /// </returns>
         public List<PagedTopic> ListActivePaged(int pageUserId,
             DateTime sinceDate,
@@ -202,16 +206,17 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists the topics with posts the user has not read (newer than the read tracking of the topic and its forum)
+        /// Gets a page of the topics with posts the user has not read (newer than the read tracking of the topic and
+        /// its forum) in the forums the user can read.
         /// </summary>
         /// <param name="pageUserId">
         /// The user id.
         /// </param>
         /// <param name="sinceDate">
-        /// The since Date.
+        /// Only topics with a last post after this date.
         /// </param>
         /// <param name="toDate">
-        /// The to Date.
+        /// Only topics with a last post before this date.
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -220,10 +225,10 @@ public static class TopicRepositoryExtensions
         /// The page Size.
         /// </param>
         /// <param name="findLastRead">
-        /// Indicates if the Table should contain the last Access Date
+        /// Indicates whether the list should contain the dates the user last read the topic and its forum.
         /// </param>
         /// <returns>
-        /// Returns the unread topics, the newest first
+        /// The unread topics of the page, the newest first.
         /// </returns>
         public List<PagedTopic> ListUnreadPaged(int pageUserId,
             DateTime sinceDate,
@@ -243,16 +248,16 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// List all Topics Watched by a user
+        /// Gets a page of the topics the user watches (only in forums the user can still read), the newest first.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <param name="sinceDate">
-        /// The since Date.
+        /// Only topics with a last post after this date.
         /// </param>
         /// <param name="toDate">
-        /// The to Date.
+        /// Only topics with a last post before this date.
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -261,10 +266,10 @@ public static class TopicRepositoryExtensions
         /// The page Size.
         /// </param>
         /// <param name="findLastRead">
-        /// Indicates if the Table should contain the last Access Date
+        /// Indicates whether the list should contain the dates the user last read the topic and its forum.
         /// </param>
         /// <returns>
-        /// Returns the List with the Topics Watched by a user
+        /// The watched topics of the page.
         /// </returns>
         public List<PagedTopic> ListWatchedPaged(int userId,
             DateTime sinceDate,
@@ -424,16 +429,16 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets all topics where the page User id has posted
+        /// Gets a page of the topics the user has started, in the forums the user can read, the newest first.
         /// </summary>
         /// <param name="pageUserId">
         /// The page user id.
         /// </param>
         /// <param name="sinceDate">
-        /// The since Date.
+        /// Only topics with a last post after this date.
         /// </param>
         /// <param name="toDate">
-        /// The to Date.
+        /// Only topics with a last post before this date.
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -442,10 +447,10 @@ public static class TopicRepositoryExtensions
         /// The page Size.
         /// </param>
         /// <param name="findLastRead">
-        /// Indicates if the Table should contain the last Access Date
+        /// Indicates whether the list should contain the dates the user last read the topic and its forum.
         /// </param>
         /// <returns>
-        /// Returns the List with the User Topics
+        /// The topics of the user on the page.
         /// </returns>
         public List<PagedTopic> ListByUserPaged(int pageUserId,
             DateTime sinceDate,
@@ -465,7 +470,7 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Create New Topic By Message.
+        /// Creates a new, empty topic (no posts) in the forum with the author and the date of the message.
         /// </summary>
         /// <param name="messageId">
         /// The message Id.
@@ -477,7 +482,7 @@ public static class TopicRepositoryExtensions
         /// The new topic subject.
         /// </param>
         /// <returns>
-        /// Returns the new Topic ID
+        /// The id of the new topic.
         /// </returns>
         public async Task<int> CreateByMessageAsync(int messageId,
             int forumId,
@@ -502,7 +507,8 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Get the Latest Topics for the RSS Feed.
+        /// Gets the latest topics of the board for the RSS feed: the last post of each topic in the active categories
+        /// and the forums the user can read, the newest first.
         /// </summary>
         /// <param name="boardId">
         /// The board Id.
@@ -511,10 +517,10 @@ public static class TopicRepositoryExtensions
         /// The number of posts to retrieve.
         /// </param>
         /// <param name="pageUserId">
-        /// The page UserId id.
+        /// The id of the user whose read access is checked.
         /// </param>
         /// <returns>
-        /// Returns the Latest Topics for the RSS Feed.
+        /// The last post of each topic with its topic and the author of the post.
         /// </returns>
         public List<Tuple<Message, Topic, User>> RssLatest(int boardId,
             int numOfPostsToRetrieve,
@@ -535,19 +541,20 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets all Topics for an RSS Feed of specified forum id.
+        /// Gets the topics of a forum for the RSS feed (topics with posts, only when the user can read the forum),
+        /// the topic with the newest post first.
         /// </summary>
         /// <param name="forumId">
         /// The forum id.
         /// </param>
         /// <param name="pageUserId">
-        /// The page User Id.
+        /// The id of the user whose read access is checked.
         /// </param>
         /// <param name="topicLimit">
-        /// The topic limit.
+        /// The maximum number of topics.
         /// </param>
         /// <returns>
-        /// Returns all Topics for an RSS Feed of specified forum id.
+        /// The topics with their last post.
         /// </returns>
         public List<LatestTopic> RssList(int forumId,
             int pageUserId,
@@ -587,31 +594,31 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Get the Latest Topics
+        /// Gets the latest topics of the board in the active categories and the forums the user can read.
         /// </summary>
         /// <param name="boardId">
         /// The board Id.
         /// </param>
         /// <param name="categoryId">
-        /// The category Id.
+        /// The category Id, 0 for all categories.
         /// </param>
         /// <param name="numOfPostsToRetrieve">
-        /// The number of posts to retrieve.
+        /// The maximum number of topics.
         /// </param>
         /// <param name="pageUserId">
-        /// The page UserId id.
+        /// The id of the user whose read access is checked.
         /// </param>
         /// <param name="showNoCountPosts">
-        /// The show No Count Posts.
+        /// Indicates whether the topics of the forums that don't count posts (test forums) are included.
         /// </param>
         /// <param name="findLastRead">
-        /// Indicates if the Table should contain the last Access Date
+        /// Indicates whether the list should contain the dates the user last read the topic and its forum.
         /// </param>
         /// <param name="sortOrder">
-        /// The sort Order 0 == LastPosted, 1 == Views, 2 == Number of Posts.
+        /// The sort order, always descending: 0 = last post, 1 = views, 2 = number of posts.
         /// </param>
         /// <returns>
-        /// The List of Latest Topics
+        /// The latest topics with their last post.
         /// </returns>
         public List<LatestTopic> Latest(int boardId,
             int categoryId,
@@ -756,7 +763,8 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the paged Topic List
+        /// Gets a page of the normal topics (no announcements or sticky topics) of a forum, when the user can read
+        /// the forum; the topic with the newest post first.
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
@@ -765,7 +773,7 @@ public static class TopicRepositoryExtensions
         /// The user id.
         /// </param>
         /// <param name="sinceDate">
-        /// The since Date.
+        /// Only topics with a last post at or after this date.
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -774,10 +782,10 @@ public static class TopicRepositoryExtensions
         /// The page Size.
         /// </param>
         /// <param name="findLastRead">
-        /// Indicates if the list should contain the last Access Date
+        /// Indicates whether the list should contain the dates the user last read the topic and its forum.
         /// </param>
         /// <returns>
-        /// Returns the paged Topic List
+        /// The topics of the page.
         /// </returns>
         public List<PagedTopic> ListPaged(int forumId,
             int userId,
@@ -796,10 +804,11 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the paged Topic List
+        /// Gets a page of topics that match the criteria, the topic with the newest post first, with the starter,
+        /// the last post and its author, the first post and the total number of matching topics.
         /// </summary>
         /// <param name="userId">
-        /// The user id.
+        /// The user id (for the read tracking and the count of own deleted posts).
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -808,16 +817,16 @@ public static class TopicRepositoryExtensions
         /// The page Size.
         /// </param>
         /// <param name="findLastRead">
-        /// Indicates if the list should contain the last Access Date
+        /// Indicates whether the list should contain the dates the user last read the topic and its forum.
         /// </param>
         /// <param name="whereCriteria">
-        /// The where Criteria.
+        /// The filter on the topic, the access of the user to its forum and its category.
         /// </param>
         /// <param name="onlyUnread">
         /// Only the topics with posts the user has not read (the read tracking in the database).
         /// </param>
         /// <returns>
-        /// Returns the paged Topic List
+        /// The topics of the page.
         /// </returns>
         public List<PagedTopic> ListPaged(int userId,
             int pageIndex,
@@ -987,7 +996,8 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Get the Paged Announcements Topics
+        /// Gets a page of the announcements and sticky topics (priority above 0) of a forum, when the user can read
+        /// the forum.
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
@@ -1002,10 +1012,10 @@ public static class TopicRepositoryExtensions
         /// The page Size.
         /// </param>
         /// <param name="findLastRead">
-        /// Indicates if the list should Contain the last Access Date
+        /// Indicates whether the list should contain the dates the user last read the topic and its forum.
         /// </param>
         /// <returns>
-        /// Returns the Paged Announcements Topics
+        /// The announcements and sticky topics of the page.
         /// </returns>
         public List<PagedTopic> ListAnnouncementsPaged(int forumId,
             int userId,
@@ -1023,10 +1033,10 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// The topic_save.
+        /// Creates a new topic with its first post.
         /// </summary>
         /// <param name="forum">
-        /// The forum.
+        /// The forum of the topic.
         /// </param>
         /// <param name="subject">
         /// The subject.
@@ -1041,31 +1051,31 @@ public static class TopicRepositoryExtensions
         /// The description.
         /// </param>
         /// <param name="message">
-        /// The message.
+        /// The text of the first post.
         /// </param>
         /// <param name="user">
-        /// The user.
+        /// The author.
         /// </param>
         /// <param name="priority">
-        /// The priority.
+        /// The priority (0 = normal topic, above 0 = sticky topic or announcement).
         /// </param>
         /// <param name="userName">
-        /// The user name.
+        /// The user name of the author.
         /// </param>
         /// <param name="userDisplayName">
-        /// The user Display Name.
+        /// The display name of the author.
         /// </param>
         /// <param name="ip">
         /// The IP Address.
         /// </param>
         /// <param name="posted">
-        /// The posted.
+        /// The date of the topic and the post.
         /// </param>
         /// <param name="flags">
-        /// The flags.
+        /// The flags of the first post (the persistent flag is also used for the topic).
         /// </param>
         /// <returns>
-        /// Returns the Topic
+        /// The new topic and its first post.
         /// </returns>
         public async Task<Tuple<Topic, Message>> SaveNewAsync(Forum forum,
             string subject,
@@ -1119,7 +1129,7 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Move the Topic.
+        /// Moves the topic to another forum.
         /// </summary>
         /// <param name="topicId">
         /// The topic id.
@@ -1131,11 +1141,12 @@ public static class TopicRepositoryExtensions
         /// The new Forum Id.
         /// </param>
         /// <param name="showMoved">
-        /// The show moved.
+        /// Indicates whether a link to the moved topic is left in the old forum.
         /// </param>
         /// <param name="linkDays">
-        /// The link Days.
+        /// The number of days the link is shown.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task MoveAsync(int topicId,
             int oldForumId,
             int newForumId,
@@ -1148,7 +1159,8 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Move the Topic.
+        /// Moves the topic to another forum, optionally leaves a link to it in the old forum (an older link to the
+        /// topic is replaced), updates the search index and the statistics of both forums.
         /// </summary>
         /// <param name="topic">
         /// The topic.
@@ -1160,11 +1172,12 @@ public static class TopicRepositoryExtensions
         /// The new Forum Id.
         /// </param>
         /// <param name="showMoved">
-        /// The show moved.
+        /// Indicates whether a link to the moved topic is left in the old forum.
         /// </param>
         /// <param name="linkDays">
-        /// The link Days.
+        /// The number of days the link is shown (1 to 36500).
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task MoveAsync(Topic topic,
             int oldForumId,
             int newForumId,
@@ -1221,7 +1234,7 @@ public static class TopicRepositoryExtensions
         /// The forum id, 0 for all forums of the board.
         /// </param>
         /// <param name="days">
-        /// The days.
+        /// The number of days without a new post (at least 1).
         /// </param>
         /// <param name="permDelete">
         /// Erase the topics instead of flagging them as deleted.
@@ -1281,7 +1294,7 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Delete Topic
+        /// Flags the topic and its posts as deleted (soft delete).
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
@@ -1289,13 +1302,16 @@ public static class TopicRepositoryExtensions
         /// <param name="topicId">
         /// The topic Id.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task DeleteAsync(int forumId, int topicId)
         {
             return repository.DeleteAsync(forumId, topicId, false);
         }
 
         /// <summary>
-        /// Delete Topic
+        /// Deletes the topic: either flags the topic, its links and its posts as deleted (the post counts of the
+        /// authors are updated), or erases the topic with its posts, links, tags, events, activities, drafts, watches
+        /// and read tracking. The search index entries of the topic are removed and the forum statistics updated.
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
@@ -1304,8 +1320,9 @@ public static class TopicRepositoryExtensions
         /// The topic id.
         /// </param>
         /// <param name="eraseTopic">
-        /// The erase topic.
+        /// Erase the topic from the database instead of flagging it as deleted.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task DeleteAsync(int forumId,
             int topicId,
             bool eraseTopic)
@@ -1406,7 +1423,8 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// The check for duplicate topic.
+        /// Checks whether a topic with the same subject (ignoring the case) exists; deleted topics and links to moved
+        /// topics don't count.
         /// </summary>
         /// <param name="topicSubject">
         /// The topic subject.
@@ -1415,7 +1433,7 @@ public static class TopicRepositoryExtensions
         /// The topic id of an edited topic, the topic itself doesn't count.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        /// <see langword="true"/> if another topic has the same subject.
         /// </returns>
         public bool CheckForDuplicate(string topicSubject, int? topicId = null)
         {
@@ -1429,13 +1447,14 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// The find next topic.
+        /// Finds the next topic of the forum: the topic with the next newer last post (deleted topics and links to
+        /// moved topics are skipped).
         /// </summary>
         /// <param name="currentTopic">
         /// The current topic.
         /// </param>
         /// <returns>
-        /// The <see cref="Topic"/>.
+        /// The next topic, or <see langword="null"/> when the current topic has the newest post.
         /// </returns>
         public Topic FindNext(Topic currentTopic)
         {
@@ -1445,13 +1464,14 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// The find previous topic.
+        /// Finds the previous topic of the forum: the topic with the next older last post (deleted topics and links to
+        /// moved topics are skipped).
         /// </summary>
         /// <param name="currentTopic">
         /// The current topic.
         /// </param>
         /// <returns>
-        /// The <see cref="Topic"/>.
+        /// The previous topic, or <see langword="null"/> when the current topic has the oldest post.
         /// </returns>
         public Topic FindPrevious(Topic currentTopic)
         {
@@ -1461,16 +1481,17 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// The simple list.
+        /// Gets the topics (of all boards) with an id in the range from <paramref name="startId"/> to
+        /// <paramref name="startId"/> + <paramref name="limit"/> - 1, ordered by id.
         /// </summary>
         /// <param name="startId">
-        /// The start id.
+        /// The first topic id.
         /// </param>
         /// <param name="limit">
-        /// The limit.
+        /// The size of the id range.
         /// </param>
         /// <returns>
-        /// Returns Topic List
+        /// The topics in the id range.
         /// </returns>
         public List<Topic> SimpleList(int startId = 0,
             int limit = 500)
@@ -1479,10 +1500,11 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Un-encode All Topics and Subjects
+        /// Decodes the subjects of all topics with the function and saves the subjects that changed (errors are
+        /// ignored).
         /// </summary>
         /// <param name="decodeTopicFunc">
-        /// The decode topic function
+        /// The function that decodes a subject.
         /// </param>
         public void UnEncodeAllTopicsSubjects(Func<string, string> decodeTopicFunc)
         {
@@ -1509,16 +1531,16 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Get Deleted Topics
+        /// Gets the topics of the board that are flagged as deleted (in active categories).
         /// </summary>
         /// <param name="boardId">
         /// The board id.
         /// </param>
         /// <param name="filter">
-        /// The filter.
+        /// Only topics whose subject contains this text (not set: all deleted topics).
         /// </param>
         /// <returns>
-        /// Returns the list of Deleted Topics
+        /// The deleted topics with their forum.
         /// </returns>
         public Task<List<Tuple<Forum, Topic>>> GetDeletedTopicsAsync(int boardId,
             string filter)
@@ -1543,13 +1565,13 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Get Deleted Topics paged.
+        /// Gets a page of the topics of the board that are flagged as deleted (in active categories).
         /// </summary>
         /// <param name="boardId">
         /// The board id.
         /// </param>
         /// <param name="filter">
-        /// The filter.
+        /// Only topics whose subject contains this text (not set: all deleted topics).
         /// </param>
         /// <param name="pageIndex">
         /// The page index.
@@ -1557,6 +1579,9 @@ public static class TopicRepositoryExtensions
         /// <param name="pageSize">
         /// The page size.
         /// </param>
+        /// <returns>
+        /// The deleted topics of the page with the total number of deleted topics.
+        /// </returns>
         public List<PagedTopic> GetDeletedTopicsPaged(int boardId,
             string filter,
             int pageIndex,
@@ -1621,11 +1646,13 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Updates the Forum Last Post.
+        /// Updates the last post of the topic (date, message, author and flags) from its newest approved, not deleted
+        /// post; nothing changes when the topic has no such post.
         /// </summary>
         /// <param name="topicId">
         /// The topic Id.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task UpdateLastPostAsync(int topicId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
@@ -1655,13 +1682,13 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Get Topic with References
+        /// Gets the topic with its referenced records loaded.
         /// </summary>
         /// <param name="topicId">
         /// The topic Id.
         /// </param>
         /// <returns>
-        /// Returns topic with references
+        /// The topic, or <see langword="null"/> when it doesn't exist.
         /// </returns>
         public Topic GetTopic(int topicId)
         {

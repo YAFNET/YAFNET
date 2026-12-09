@@ -35,7 +35,8 @@ using System.Threading.Tasks;
 using YAF.Types.Interfaces.Data;
 
 /// <summary>
-///     The repository extensions.
+///     The generic queries of the repositories (select, insert, update, delete); the write methods raise the
+///     repository events.
 /// </summary>
 public static class IRepositoryExtensions
 {
@@ -48,10 +49,10 @@ public static class IRepositoryExtensions
     extension<T>(IRepository<T> repository) where T : class, IEntity, new()
     {
         /// <summary>
-        /// The delete by id.
+        /// Deletes all rows of the table.
         /// </summary>
         /// <returns>
-        /// The <see cref="bool"/> .
+        /// <see langword="true"/> if rows were deleted.
         /// </returns>
         public bool DeleteAll()
         {
@@ -66,13 +67,13 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// The delete.
+        /// Deletes the rows that match the criteria.
         /// </summary>
         /// <param name="criteria">
         /// The criteria.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The number of deleted rows.
         /// </returns>
         public int Delete(Expression<Func<T, bool>> criteria)
         {
@@ -87,7 +88,7 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// The delete.
+        /// Deletes the rows that match the criteria.
         /// </summary>
         /// <param name="criteria">
         /// The criteria.
@@ -96,7 +97,7 @@ public static class IRepositoryExtensions
         /// The cancellation token
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The number of deleted rows.
         /// </returns>
         public async Task<int> DeleteAsync(Expression<Func<T, bool>> criteria,
             CancellationToken token = default)
@@ -121,13 +122,13 @@ public static class IRepositoryExtensions
     extension<T>(IRepository<T> repository) where T : class, IEntity, IHaveID, new()
     {
         /// <summary>
-        /// The delete by id.
+        /// Deletes the entity with the id.
         /// </summary>
         /// <param name="id">
         /// The id.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        /// <see langword="true"/> if one row was deleted.
         /// </returns>
         public bool DeleteById(int id)
         {
@@ -141,13 +142,13 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// The delete by id.
+        /// Deletes the entity with the id.
         /// </summary>
         /// <param name="id">
         /// The id.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        /// <see langword="true"/> if one row was deleted.
         /// </returns>
         public async Task<bool> DeleteByIdAsync(int id)
         {
@@ -161,11 +162,11 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Deletes all typeof `T with ids in the list
+        /// Deletes the entities with the ids.
         /// </summary>
         /// <param name="ids">The ids.</param>
         /// <param name="token">the cancellation token.</param>
-        /// <returns>Returns if deleting was successful or not</returns>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task DeleteByIdsAsync(IEnumerable<int> ids,
             CancellationToken token = default)
         {
@@ -186,13 +187,13 @@ public static class IRepositoryExtensions
     extension<T>(IRepository<T> repository) where T : IEntity, IHaveBoardID, new()
     {
         /// <summary>
-        /// Get all entities by the board Id or current board id if none is specified.
+        /// Gets all entities of the board, or of the current board if none is specified.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
         /// </param>
         /// <returns>
-        /// Returns all entities by the board Id or current board id if none is specified
+        /// The entities of the board.
         /// </returns>
         public IList<T> GetByBoardId(int? boardId = null)
         {
@@ -202,13 +203,13 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Get all entities by the board Id or current board id if none is specified.
+        /// Gets all entities of the board, or of the current board if none is specified.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
         /// </param>
         /// <returns>
-        /// Returns all entities by the board Id or current board id if none is specified
+        /// The entities of the board.
         /// </returns>
         public Task<List<T>> GetByBoardIdAsync(int? boardId = null)
         {
@@ -227,16 +228,17 @@ public static class IRepositoryExtensions
     extension<T>(IRepository<T> repository) where T : class, IEntity, new()
     {
         /// <summary>
-        /// Inserts the entity. Updates the entity with the id if successful.
+        /// Inserts the entity.
         /// </summary>
         /// <param name="entity">
         /// The entity.
         /// </param>
         /// <param name="selectIdentity">
-        /// if set to <c>true</c> [select identity].
+        /// If set to <see langword="true"/>, the id of the new row is returned.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        /// The id of the new row, or the number of inserted rows when <paramref name="selectIdentity"/> is
+        /// <see langword="false"/>.
         /// </returns>
         public int Insert(T entity,
             bool selectIdentity = true)
@@ -251,17 +253,18 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Inserts the entity. Updates the entity with the id if successful.
+        /// Inserts the entity.
         /// </summary>
         /// <param name="entity">
         /// The entity.
         /// </param>
         /// <param name="selectIdentity">
-        /// if set to <c>true</c> [select identity].
+        /// If set to <see langword="true"/>, the id of the new row is returned.
         /// </param>
-        /// <param name="token"></param>
+        /// <param name="token">The cancellation token.</param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        /// The id of the new row, or the number of inserted rows when <paramref name="selectIdentity"/> is
+        /// <see langword="false"/>.
         /// </returns>
         public async Task<int> InsertAsync(T entity,
             bool selectIdentity = true,
@@ -321,12 +324,12 @@ public static class IRepositoryExtensions
     }
 
     /// <summary>
-    /// Update/Insert the specified entity.
+    /// Updates the row that matches the condition with the entity, or inserts the entity if no row matches.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
+    /// <typeparam name="T">The entity type.</typeparam>
     /// <param name="repository">The repository.</param>
     /// <param name="entity">The entity.</param>
-    /// <param name="where">The where.</param>
+    /// <param name="where">The condition that finds the existing row.</param>
     public static void Upsert<T>(
         this IRepository<T> repository,
         T entity,
@@ -340,7 +343,7 @@ public static class IRepositoryExtensions
 
 
     /// <summary>
-    /// Update or Insert entity.
+    /// Updates the entity when it has an id, otherwise inserts it.
     /// </summary>
     /// <typeparam name="T">
     /// The type parameter.
@@ -352,7 +355,7 @@ public static class IRepositoryExtensions
     /// The entity.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/> .
+    /// The id of the entity (of the new row when it was inserted).
     /// </returns>
     public async static Task<int> UpsertAsync<T>(
         this IRepository<T> repository,
@@ -384,13 +387,13 @@ public static class IRepositoryExtensions
     extension<T>(IRepository<T> repository) where T : class, IEntity, new()
     {
         /// <summary>
-        /// The update.
+        /// Updates all fields of the entity (the row is found by its primary key).
         /// </summary>
         /// <param name="entity">
         /// The entity.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        /// <see langword="true"/> if a row was updated.
         /// </returns>
         public bool Update(T entity)
         {
@@ -404,7 +407,7 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// The update.
+        /// Updates all fields of the entity (the row is found by its primary key).
         /// </summary>
         /// <param name="entity">
         /// The entity.
@@ -413,7 +416,7 @@ public static class IRepositoryExtensions
         /// The cancellation token
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        /// The number of updated rows.
         /// </returns>
         public async Task<int> UpdateAsync(T entity,
             CancellationToken token = default)
@@ -437,25 +440,23 @@ public static class IRepositoryExtensions
     extension<T>(IRepository<T> repository) where T : class, IEntity, IHaveID, new()
     {
         /// <summary>
-        /// Update record, updating only fields specified in updateOnly that matches the where condition (if any), E.g:
-        /// Numeric fields generates an increment sql which is useful to increment counters, etc...
-        /// avoiding concurrency conflicts
-        ///   db.UpdateAdd(() =&gt; new Person { Age = 5 }, where: p =&gt; p.LastName == "Hendrix");
-        ///   UPDATE "Person" SET "Age" = "Age" + 5 WHERE ("LastName" = 'Hendrix')
-        ///   db.UpdateAdd(() =&gt; new Person { Age = 5 });
-        ///   UPDATE "Person" SET "Age" = "Age" + 5
+        /// Adds the values of the fields in <paramref name="updateFields"/> to the fields of the rows that match the
+        /// where condition (if any): numeric fields get an increment sql, which is useful to change counters without
+        /// concurrency conflicts, e.g.
+        /// <c>UpdateAdd(() =&gt; new Person { Age = 5 }, p =&gt; p.LastName == "Hendrix")</c> runs
+        /// <c>UPDATE "Person" SET "Age" = "Age" + 5 WHERE ("LastName" = 'Hendrix')</c>.
         /// </summary>
         /// <param name="updateFields">
-        /// The update Fields.
+        /// The fields and the values to add.
         /// </param>
         /// <param name="where">
-        /// The where.
+        /// The where condition (optional).
         /// </param>
         /// <param name="commandFilter">
         /// The command Filter.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        /// The number of updated rows.
         /// </returns>
         public int UpdateAdd(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null,
@@ -465,25 +466,23 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Update record, updating only fields specified in updateOnly that matches the where condition (if any), E.g:
-        /// Numeric fields generates an increment sql which is useful to increment counters, etc...
-        /// avoiding concurrency conflicts
-        ///   db.UpdateAdd(() =&gt; new Person { Age = 5 }, where: p =&gt; p.LastName == "Hendrix");
-        ///   UPDATE "Person" SET "Age" = "Age" + 5 WHERE ("LastName" = 'Hendrix')
-        ///   db.UpdateAdd(() =&gt; new Person { Age = 5 });
-        ///   UPDATE "Person" SET "Age" = "Age" + 5
+        /// Adds the values of the fields in <paramref name="updateFields"/> to the fields of the rows that match the
+        /// where condition (if any): numeric fields get an increment sql, which is useful to change counters without
+        /// concurrency conflicts, e.g.
+        /// <c>UpdateAdd(() =&gt; new Person { Age = 5 }, p =&gt; p.LastName == "Hendrix")</c> runs
+        /// <c>UPDATE "Person" SET "Age" = "Age" + 5 WHERE ("LastName" = 'Hendrix')</c>.
         /// </summary>
         /// <param name="updateFields">
-        /// The update Fields.
+        /// The fields and the values to add.
         /// </param>
         /// <param name="where">
-        /// The where.
+        /// The where condition (optional).
         /// </param>
         /// <param name="commandFilter">
         /// The command Filter.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/> .
+        /// The number of updated rows.
         /// </returns>
         public Task<int> UpdateAddAsync(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null,
@@ -500,17 +499,13 @@ public static class IRepositoryExtensions
     extension<T>(IRepository<T> repository) where T : class, IEntity, new()
     {
         /// <summary>
-        ///  Update only fields in the specified expression that matches the where condition (if any), E.g:
-        /// 
-        ///   db.UpdateOnly(() => new Person { FirstName = "JJ" }, where: p => p.LastName == "Hendrix");
-        ///   UPDATE "Person" SET "FirstName" = 'JJ' WHERE ("LastName" = 'Hendrix')
-        /// 
-        ///   db.UpdateOnly(() => new Person { FirstName = "JJ" });
-        ///   UPDATE "Person" SET "FirstName" = 'JJ'
+        /// Updates only the fields in <paramref name="updateFields"/> of the rows that match the where condition (if any),
+        /// e.g. <c>UpdateOnly(() =&gt; new Person { FirstName = "JJ" }, p =&gt; p.LastName == "Hendrix")</c> runs
+        /// <c>UPDATE "Person" SET "FirstName" = 'JJ' WHERE ("LastName" = 'Hendrix')</c>.
         /// </summary>
         /// <param name="updateFields">The update fields.</param>
-        /// <param name="where">The where.</param>
-        /// <returns></returns>
+        /// <param name="where">The where condition (optional; without it all rows are updated).</param>
+        /// <returns>The number of updated rows.</returns>
         public int UpdateOnly(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null)
         {
@@ -518,17 +513,13 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        ///  Update only fields in the specified expression that matches the where condition (if any), E.g:
-        /// 
-        ///   db.UpdateOnly(() => new Person { FirstName = "JJ" }, where: p => p.LastName == "Hendrix");
-        ///   UPDATE "Person" SET "FirstName" = 'JJ' WHERE ("LastName" = 'Hendrix')
-        /// 
-        ///   db.UpdateOnly(() => new Person { FirstName = "JJ" });
-        ///   UPDATE "Person" SET "FirstName" = 'JJ'
+        /// Updates only the fields in <paramref name="updateFields"/> of the rows that match the where condition (if any),
+        /// e.g. <c>UpdateOnly(() =&gt; new Person { FirstName = "JJ" }, p =&gt; p.LastName == "Hendrix")</c> runs
+        /// <c>UPDATE "Person" SET "FirstName" = 'JJ' WHERE ("LastName" = 'Hendrix')</c>.
         /// </summary>
         /// <param name="updateFields">The update fields.</param>
-        /// <param name="where">The where.</param>
-        /// <returns></returns>
+        /// <param name="where">The where condition (optional; without it all rows are updated).</param>
+        /// <returns>The number of updated rows.</returns>
         public Task<int> UpdateOnlyAsync(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null)
         {
@@ -536,10 +527,10 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Checks whether a Table Exists.
+        /// Checks whether the table of the entity exists.
         /// </summary>
         /// <returns>
-        /// The <see cref="bool"/>.
+        /// <see langword="true"/> if the table exists.
         /// </returns>
         public bool TableExists()
         {
@@ -547,10 +538,10 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Checks whether a Table Exists.
+        /// Checks whether the table of the entity exists.
         /// </summary>
         /// <returns>
-        /// The <see cref="bool"/>.
+        /// <see langword="true"/> if the table exists.
         /// </returns>
         public Task<bool> TableExistsAsync()
         {
@@ -558,16 +549,13 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Returns true if the Query returns any records that match the supplied SqlExpression, E.g:
-        /// <para>
-        /// db.Exists(db.From&lt;Person&gt;().Where(x =&gt; x.Age &lt; 50))
-        /// </para>
+        /// Checks whether any row matches the where condition.
         /// </summary>
         /// <param name="where">
-        /// The where.
+        /// The where condition (optional; without it: whether the table has any row).
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        /// <see langword="true"/> if a row matches.
         /// </returns>
         public bool Exists(Expression<Func<T, bool>> where = null)
         {
@@ -575,16 +563,13 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Returns true if the Query returns any records that match the supplied SqlExpression, E.g:
-        /// <para>
-        /// db.Exists(db.From&lt;Person&gt;().Where(x =&gt; x.Age &lt; 50))
-        /// </para>
+        /// Checks whether any row matches the where condition.
         /// </summary>
         /// <param name="where">
-        /// The where.
+        /// The where condition (optional; without it: whether the table has any row).
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        /// <see langword="true"/> if a row matches.
         /// </returns>
         public Task<bool> ExistsAsync(Expression<Func<T, bool>> where = null)
         {
@@ -592,20 +577,20 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Counts the specified criteria.
+        /// Counts the rows that match the criteria.
         /// </summary>
         /// <param name="criteria">The criteria.</param>
-        /// <returns>Returns the Row Count</returns>
+        /// <returns>The number of rows.</returns>
         public long Count(Expression<Func<T, bool>> criteria)
         {
             return repository.DbAccess.Execute(db => db.Connection.Count(criteria));
         }
 
         /// <summary>
-        /// Counts the specified criteria.
+        /// Counts the rows that match the criteria.
         /// </summary>
         /// <param name="criteria">The criteria.</param>
-        /// <returns>Returns the Row Count</returns>
+        /// <returns>The number of rows.</returns>
         public Task<long> CountAsync(Expression<Func<T, bool>> criteria)
         {
             return repository.DbAccess.ExecuteAsync(db => db.CountAsync(criteria));
@@ -627,10 +612,10 @@ public static class IRepositoryExtensions
         /// The id.
         /// </param>
         /// <param name="includeReference">
-        /// Load References.
+        /// If set to <see langword="true"/>, the references of the entity are loaded too.
         /// </param>
         /// <returns>
-        /// The <typeparamref name="T"/> .
+        /// The entity, or <see langword="null"/> if there is none with this id.
         /// </returns>
         public T GetById(int id, bool includeReference = false)
         {
@@ -645,10 +630,10 @@ public static class IRepositoryExtensions
         /// The id.
         /// </param>
         /// <param name="includeReference">
-        /// Load References.
+        /// If set to <see langword="true"/>, the references of the entity are loaded too.
         /// </param>
         /// <returns>
-        /// The <typeparamref name="T"/> .
+        /// The entity, or <see langword="null"/> if there is none with this id.
         /// </returns>
         public Task<T> GetByIdAsync(int id, bool includeReference = false)
         {
@@ -661,29 +646,30 @@ public static class IRepositoryExtensions
     /// The repository.
     /// </param>
     /// <typeparam name="T">
+    /// The type parameter.
     /// </typeparam>
     extension<T>(IRepository<T> repository) where T : IEntity, new()
     {
         /// <summary>
-        /// Returns results using the supplied primary key ids. E.g:
-        /// <para>
-        /// db.SelectByIds&lt;Person&gt;(new[] { 1, 2, 3 })
-        /// </para>
+        /// Gets the entities with the primary key ids.
         /// </summary>
         /// <param name="idValues">
         /// The id Values.
         /// </param>
+        /// <returns>
+        /// The entities.
+        /// </returns>
         public List<T> GetByIds(IEnumerable idValues)
         {
             return repository.DbAccess.Execute(db => db.Connection.SelectByIds<T>(idValues));
         }
 
         /// <summary>
-        /// Gets a single entity by its ID.
+        /// Gets the first entity that matches the criteria.
         /// </summary>
         /// <param name="criteria">The criteria.</param>
         /// <returns>
-        /// The <typeparamref name="T"/> .
+        /// The entity, or <see langword="null"/> if none matches.
         /// </returns>
         public T GetSingle(Expression<Func<T, bool>> criteria)
         {
@@ -691,12 +677,12 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets a single entity by its ID.
+        /// Gets the first entity that matches the criteria.
         /// </summary>
         /// <param name="criteria">The criteria.</param>
         /// <param name="cancellationToken">The Cancellation token</param>
         /// <returns>
-        /// The <typeparamref name="T"/> .
+        /// The entity, or <see langword="null"/> if none matches.
         /// </returns>
         public Task<T> GetSingleAsync(Expression<Func<T, bool>> criteria, CancellationToken cancellationToken = default)
         {
@@ -709,10 +695,10 @@ public static class IRepositoryExtensions
     extension<T>(IRepository<T> repository) where T : class, IEntity, new()
     {
         /// <summary>
-        /// Gets the list of entities by the criteria.
+        /// Gets the entities that match the criteria.
         /// </summary>
         /// <param name="criteria">The criteria.</param>
-        /// <returns>Returns the list of entities</returns>
+        /// <returns>The entities.</returns>
         public List<T> Get(Expression<Func<T, bool>> criteria)
         {
             ArgumentNullException.ThrowIfNull(criteria);
@@ -721,11 +707,11 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the list of entities by the criteria.
+        /// Gets the entities that match the criteria.
         /// </summary>
         /// <param name="criteria">The criteria.</param>
         /// <param name="cancellationToken">The Cancellation token</param>
-        /// <returns>Returns the list of entities</returns>
+        /// <returns>The entities.</returns>
         public Task<List<T>> GetAsync(Expression<Func<T, bool>> criteria, CancellationToken cancellationToken = default)
         {
             ArgumentNullException.ThrowIfNull(criteria);
@@ -734,10 +720,10 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the list of all entities
+        /// Gets all entities of the table.
         /// </summary>
         /// <returns>
-        /// Returns the list of entities
+        /// The entities.
         /// </returns>
         public List<T> GetAll()
         {
@@ -745,10 +731,10 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the list of all entities
+        /// Gets all entities of the table.
         /// </summary>
         /// <returns>
-        /// Returns the list of entities
+        /// The entities.
         /// </returns>
         public Task<List<T>> GetAllAsync()
         {
@@ -761,13 +747,13 @@ public static class IRepositoryExtensions
     extension<T>(IRepository<T> repository) where T : class, IEntity, IHaveID, new()
     {
         /// <summary>
-        /// Gets the paged list of entities by the criteria.
+        /// Gets a page of the entities that match the criteria, the highest id first.
         /// </summary>
         /// <param name="criteria">The criteria.</param>
-        /// <param name="pageIndex">Index of the page.</param>
+        /// <param name="pageIndex">The index of the page (0 based).</param>
         /// <param name="pageSize">Size of the page.</param>
         /// <returns>
-        /// Returns the list of entities
+        /// The entities of the page.
         /// </returns>
         public List<T> GetPaged(Expression<Func<T, bool>> criteria,
             int? pageIndex = 0,
@@ -783,13 +769,13 @@ public static class IRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the paged list of entities by the criteria.
+        /// Gets a page of the entities that match the criteria, the highest id first.
         /// </summary>
         /// <param name="criteria">The criteria.</param>
-        /// <param name="pageIndex">Index of the page.</param>
+        /// <param name="pageIndex">The index of the page (0 based).</param>
         /// <param name="pageSize">Size of the page.</param>
         /// <returns>
-        /// Returns the list of entities
+        /// The entities of the page.
         /// </returns>
         public Task<List<T>> GetPagedAsync(Expression<Func<T, bool>> criteria,
             int? pageIndex = 0,

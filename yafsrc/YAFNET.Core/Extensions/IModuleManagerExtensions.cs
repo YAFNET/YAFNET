@@ -34,11 +34,11 @@ using System.Collections.Generic;
 public static class IModuleManagerExtensions
 {
     /// <summary>
-    /// Get all active modules.
+    /// Gets all active modules (the inactive modules are left out).
     /// </summary>
     /// <typeparam name="TModule">The type of the module.</typeparam>
     /// <param name="moduleManager">The module Manager.</param>
-    /// <returns>Returns all active modules</returns>
+    /// <returns>The active modules.</returns>
     public static IEnumerable<TModule> GetAll<TModule>(this IModuleManager<TModule> moduleManager)
         where TModule : IModuleDefinition
     {

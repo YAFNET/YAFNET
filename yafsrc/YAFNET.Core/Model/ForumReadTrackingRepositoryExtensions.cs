@@ -39,7 +39,7 @@ public static class ForumReadTrackingRepositoryExtensions
     extension(IRepository<ForumReadTracking> repository)
     {
         /// <summary>
-        /// The add or update.
+        /// Sets the read time of the forum for the user to now (adds the row if there is none).
         /// </summary>
         /// <param name="userId">
         /// The user id.
@@ -92,7 +92,7 @@ public static class ForumReadTrackingRepositoryExtensions
         /// The user id.
         /// </param>
         /// <returns>
-        /// True if exactly one read time was deleted.
+        /// <see langword="true"/> if exactly one read time was deleted.
         /// </returns>
         public bool Delete(int userId)
         {
@@ -102,7 +102,7 @@ public static class ForumReadTrackingRepositoryExtensions
         }
 
         /// <summary>
-        /// The last read.
+        /// Gets the time the user last read the forum.
         /// </summary>
         /// <param name="userId">
         /// The user id.
@@ -111,7 +111,7 @@ public static class ForumReadTrackingRepositoryExtensions
         /// The forum id.
         /// </param>
         /// <returns>
-        /// The <see cref="DateTime"/>.
+        /// The read time, or <see langword="null"/> if the user has no read time for the forum.
         /// </returns>
         public DateTime? LastRead(int userId,
             int forumId)

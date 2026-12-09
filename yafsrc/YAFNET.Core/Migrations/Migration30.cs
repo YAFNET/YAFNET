@@ -50,12 +50,12 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 
 /// <summary>
-/// Version 30 Migrations
+/// Migration 30: creates the ASP.NET Identity tables and moves the users of the old membership into them.
 /// </summary>
 public class Migration30 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
-    /// Migrate Repositories (Database).
+    /// Creates the identity tables (users, roles, claims, logins, user roles) and migrates the users.
     /// </summary>
     /// <param name="dbAccess">
     ///     The Database access.
@@ -99,7 +99,8 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Migrate old Users to Identity.
+    /// Migrates the old users to identity: marks the members of the guest groups as guests when no user is a guest,
+    /// syncs the roles of each board, creates the identity users and drops the old profile columns.
     /// </summary>
     /// <param name="dbAccess">The database access.</param>
     private async Task MigrateLegacyUsersAsync(IDbAccess dbAccess)
@@ -148,7 +149,9 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Migrates the users from table PageUser table and import them in to Identity
+    /// Creates an identity user for each user (not the guest, not without name or email) or links the existing
+    /// identity user with the same email, copies the 1.x password and profile and adds the user to the roles of
+    /// the groups.
     /// </summary>
     /// <param name="users">The users.</param>
     private async Task MigrateUsersFromTableAsync(IList<User> users)
@@ -278,13 +281,13 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Migrates the create user.
+    /// Creates an identity user with a random password and a confirmed email.
     /// </summary>
     /// <param name="name">The name.</param>
     /// <param name="email">The email.</param>
-    /// <param name="approved">The approved.</param>
+    /// <param name="approved">Whether the user is approved.</param>
     /// <returns>
-    /// The migrate create user.
+    /// The result of the creation and the new identity user.
     /// </returns>
     private async Task<(IdentityResult Result, AspNetUsers User)> MigrateCreateUserAsync(
         string name,
@@ -309,7 +312,7 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     /// <value>The service locator.</value>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
@@ -322,7 +325,7 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
 }
 
 /// <summary>
-/// A class which represents the PageUser table.
+/// The User table of 1.x with the old profile columns (before the membership provider).
 /// </summary>
 [Serializable]
 // the profile columns of the users of 1.x (before the membership provider)
@@ -353,7 +356,7 @@ public class LegacyUser : IEntity, IHaveBoardID, IHaveID
     public string Name { get; set; }
 
     /// <summary>
-    /// Gets or sets RealName.
+    /// Gets or sets the real name.
     /// </summary>
     public string RealName { get; set; }
 
@@ -378,7 +381,7 @@ public class LegacyUser : IEntity, IHaveBoardID, IHaveID
     public string Interests { get; set; }
 
     /// <summary>
-    /// Gets or sets Blog.
+    /// Gets or sets the blog (weblog) url.
     /// </summary>
     public string Weblog { get; set; }
 

@@ -38,7 +38,7 @@ public static class BackgroundTaskExtensions
         /// Returns <see langword="true"/> if the background task can be stopped (is non-critical)
         /// </summary>
         /// <returns>
-        /// The <see cref="bool"/>.
+        /// <see langword="true"/> if the task is no <see cref="ICriticalBackgroundTask"/>.
         /// </returns>
         public bool IsStoppable()
         {

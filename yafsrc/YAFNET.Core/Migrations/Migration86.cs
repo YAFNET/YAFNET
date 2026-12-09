@@ -37,12 +37,12 @@ using YAF.Types.Models;
 using System;
 
 /// <summary>
-/// Version 86 Migrations
+/// Migration 86: changes the varchar text columns (BB code scripts, event log, medal, message, message history, private message, custom profile and signature texts) to unlimited text.
 /// </summary>
 public class Migration86 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
-    /// Migrate Repositories (Database).
+    /// Changes the varchar text columns of the tables to unlimited text.
     /// </summary>
     /// <param name="dbAccess">
     ///     The Database access.
@@ -69,7 +69,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
         return Task.CompletedTask;
     }
 
-    /// <summary>Upgrades the BBCode table.</summary>
+    /// <summary>Upgrades the BBCode table: the script, css and regex columns become unlimited text.</summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
     private void UpgradeTable(IRepository<BBCode> repository, IDbCommand dbCommand)
@@ -137,7 +137,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
         }
     }
 
-    /// <summary>Upgrades the EventLog table.</summary>
+    /// <summary>Upgrades the EventLog table: the Description column becomes unlimited text.</summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
     private void UpgradeTable(IRepository<EventLog> repository, IDbCommand dbCommand)
@@ -157,7 +157,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
         }
     }
 
-    /// <summary>Upgrades the Medal table.</summary>
+    /// <summary>Upgrades the Medal table: the Description column becomes unlimited text.</summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
     private static void UpgradeTable(IRepository<Medal> repository, IDbCommand dbCommand)
@@ -177,7 +177,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
         }
     }
 
-    /// <summary>Upgrades the Message table.</summary>
+    /// <summary>Upgrades the Message table: the MessageText column becomes unlimited text.</summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
     private static void UpgradeTable(IRepository<Message> repository, IDbCommand dbCommand)
@@ -197,7 +197,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
         }
     }
 
-    /// <summary>Upgrades the MessageHistory table.</summary>
+    /// <summary>Upgrades the MessageHistory table: the Message column becomes unlimited text.</summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
     private void UpgradeTable(IRepository<MessageHistory> repository, IDbCommand dbCommand)
@@ -217,7 +217,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
         }
     }
 
-    /// <summary>Upgrades the PMessage table.</summary>
+    /// <summary>Upgrades the PMessage table: the Body column becomes unlimited text.</summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
     private static void UpgradeTable(IRepository<PMessage> repository, IDbCommand dbCommand)
@@ -237,7 +237,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
         }
     }
 
-    /// <summary>Upgrades the ProfileCustom table.</summary>
+    /// <summary>Upgrades the ProfileCustom table: the Value column becomes unlimited text.</summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
     private void UpgradeTable(IRepository<ProfileCustom> repository, IDbCommand dbCommand)
@@ -257,7 +257,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
         }
     }
 
-    /// <summary>Upgrades the User table.</summary>
+    /// <summary>Upgrades the User table: the Signature column becomes unlimited text.</summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
     private static void UpgradeTable(IRepository<User> repository, IDbCommand dbCommand)
@@ -278,7 +278,7 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets the ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     /// <value>The service locator.</value>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;

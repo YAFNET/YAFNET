@@ -30,12 +30,12 @@ using YAF.Core.Events;
 using YAF.Types.Objects;
 
 /// <summary>
-///     The Database connection provider base.
+///     Provides the <see cref="IDbAccess"/> of the configured data provider (SQL Server, MySQL, PostgreSQL or SQLite).
 /// </summary>
 public class DbAccessProvider : IDbAccessProvider
 {
     /// <summary>
-    /// The database access safe.
+    /// The thread safe holder of the database access, created on first use.
     /// </summary>
     private readonly SafeReadWriteProvider<IDbAccess> _dbAccessSafe;
 
@@ -48,7 +48,7 @@ public class DbAccessProvider : IDbAccessProvider
     ///     Initializes a new instance of the <see cref="DbAccessProvider" /> class.
     /// </summary>
     /// <param name="dbAccessProviders">
-    ///     The database access providers.
+    ///     The database access implementations, keyed by provider name.
     /// </param>
     /// <param name="serviceLocator">
     ///     The service locator.
@@ -79,12 +79,12 @@ public class DbAccessProvider : IDbAccessProvider
     }
 
     /// <summary>
-    /// Gets or sets the instance of the IDbAccess provider.
+    /// Gets or sets the database access of the provider named in <see cref="ProviderName"/>. The first get raises the
+    /// <see cref="InitDatabaseProviderEvent"/>; setting a database access also sets the provider name.
     /// </summary>
-    /// <returns> </returns>
+    /// <returns>The database access.</returns>
     /// <exception cref="NoValidDbAccessProviderFoundException">
-    ///     <c>NoValidDbAccessProviderFoundException</c>
-    ///     .
+    ///     No database access is registered for the provider name.
     /// </exception>
     public IDbAccess Instance
     {
@@ -103,7 +103,8 @@ public class DbAccessProvider : IDbAccessProvider
     }
 
     /// <summary>
-    ///     Gets or sets ProviderName.
+    ///     Gets or sets the name of the data provider (default: the <c>ConnectionProviderName</c> of the board
+    ///     configuration). Setting it resets the database access.
     /// </summary>
     public string ProviderName
     {

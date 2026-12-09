@@ -35,7 +35,8 @@ namespace YAF.Core.Extensions;
 public static class IEndpointRouteBuilderExtensions
 {
     /// <summary>
-    /// Maps the yaf hubs.
+    /// Maps the SignalR hubs of the forum: the notification hub (<c>/NotificationHub</c>) and the chat hub
+    /// (<c>/ChatHub</c>).
     /// </summary>
     /// <param name="endpoints">The endpoints.</param>
     public static void MapYafHubs(this IEndpointRouteBuilder endpoints)

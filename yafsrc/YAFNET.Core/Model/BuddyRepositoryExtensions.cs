@@ -45,7 +45,9 @@ public static class BuddyRepositoryExtensions
     extension(IRepository<Buddy> repository)
     {
         /// <summary>
-        /// Adds a buddy request. (Should be approved later by "ToUserID")
+        /// Adds a buddy request (to be approved by <paramref name="toUserId"/>); when the other user already sent a
+        /// request to this user, both requests are approved instead. Nothing is added for the user's own id or a
+        /// request that exists.
         /// </summary>
         /// <param name="fromUserId">
         /// The from User Id.
@@ -54,7 +56,7 @@ public static class BuddyRepositoryExtensions
         /// The to User Id.
         /// </param>
         /// <returns>
-        /// The name of the second user + Whether this request is approved or not.
+        /// <see langword="true"/> if the users are friends now (the request was approved).
         /// </returns>
         public bool AddRequest(int fromUserId,
             int toUserId)
@@ -98,16 +100,17 @@ public static class BuddyRepositoryExtensions
         }
 
         /// <summary>
-        /// Approves a buddy request.
+        /// Approves a buddy request and adds the friendship for the other user too (with the "become friends"
+        /// activity of the users who have the activity stream enabled).
         /// </summary>
         /// <param name="fromUser">
-        /// The from User.
+        /// The user who sent the request.
         /// </param>
         /// <param name="toUser">
-        /// The to User.
+        /// The user who approves the request.
         /// </param>
         /// <returns>
-        /// the name of the second user.
+        /// <see langword="true"/> if the request was approved; <see langword="false"/> if there is no such request.
         /// </returns>
         public bool ApproveRequest(BuddyUser fromUser,
             User toUser)
@@ -146,7 +149,7 @@ public static class BuddyRepositoryExtensions
         }
 
         /// <summary>
-        /// Denies a friend request.
+        /// Denies a friend request (deletes it).
         /// </summary>
         /// <param name="fromUserId">
         /// The from User Id.
@@ -161,7 +164,7 @@ public static class BuddyRepositoryExtensions
         }
 
         /// <summary>
-        /// removes a friend request
+        /// Removes the friend request (or friendship entry) of the current user to the user.
         /// </summary>
         /// <param name="toUserId">
         /// The to User Id.
@@ -191,11 +194,11 @@ public static class BuddyRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets all the friends of a certain user.
+        /// Gets the approved friends of the user (approved, not deleted users), ordered by name.
         /// </summary>
-        /// <param name="userId">From user identifier.</param>
+        /// <param name="userId">The user id.</param>
         /// <returns>
-        /// The containing the friend list.
+        /// The friends.
         /// </returns>
         public List<BuddyUser> GetAllFriends(int userId)
         {
@@ -228,11 +231,11 @@ public static class BuddyRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets all pending Received Requests
+        /// Gets the pending buddy requests the user received (from approved, not deleted users), ordered by name.
         /// </summary>
-        /// <param name="userId">From user identifier.</param>
+        /// <param name="userId">The user id.</param>
         /// <returns>
-        /// Returns all pending Received Requests
+        /// The users who sent the requests.
         /// </returns>
         public List<BuddyUser> GetReceivedRequests(int userId)
         {
@@ -264,11 +267,11 @@ public static class BuddyRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets all pending Send Requests
+        /// Gets the pending buddy requests the user sent (to approved, not deleted users), ordered by name.
         /// </summary>
-        /// <param name="userId">From user identifier.</param>
+        /// <param name="userId">The user id.</param>
         /// <returns>
-        /// Returns all pending Send Requests
+        /// The users the requests were sent to.
         /// </returns>
         public List<BuddyUser> GetSendRequests(int userId)
         {

@@ -43,7 +43,8 @@ public static class ActiveAccessRepositoryExtensions
     extension(IRepository<ActiveAccess> repository)
     {
         /// <summary>
-        /// Sets the Page Access for the specified user
+        /// Inserts the active access rows (the access rights per forum from <see cref="VAccess"/>) of the user,
+        /// when the user has no rows yet.
         /// </summary>
         /// <param name="boardId">
         /// The board identifier.
@@ -52,7 +53,7 @@ public static class ActiveAccessRepositoryExtensions
         /// The user identifier.
         /// </param>
         /// <param name="isGuest">
-        /// The is guest.
+        /// A value indicating whether the user is a guest.
         /// </param>
         public void InsertPageAccess(int boardId,
             int userId,
@@ -108,10 +109,11 @@ public static class ActiveAccessRepositoryExtensions
         }
 
         /// <summary>
-        /// Delete all old
+        /// Deletes the active access rows of the users (not guests) that were not active in the last
+        /// <paramref name="activeTime"/> minutes.
         /// </summary>
         /// <param name="activeTime">
-        /// The active Time.
+        /// The active time in minutes.
         /// </param>
         public void Delete(int activeTime)
         {

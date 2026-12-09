@@ -29,13 +29,13 @@ using ServiceStack.DataAnnotations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 1000 Migrations
+/// Migration 1000: removes the private message limit columns from the Group and Rank tables.
 /// </summary>
 [Description("Remove pm limit columns from Group and Rank table")]
 public class Migration1000 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Drops the PMNotification column of the user table and the PMLimit columns of the Rank and Group tables.
     /// </summary>
     public override void Up()
     {

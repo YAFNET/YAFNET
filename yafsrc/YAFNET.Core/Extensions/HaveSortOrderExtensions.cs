@@ -27,17 +27,18 @@ namespace YAF.Core.Extensions;
 using System.Collections.Generic;
 
 /// <summary>
-/// The have sort order extensions.
+/// Extensions for sorting by <see cref="IHaveSortOrder"/>.
 /// </summary>
 public static class HaveSortOrderExtensions
 {
     /// <summary>
-    /// By the optional sort order.
+    /// Sorts the items by their sort order, the highest first; items that don't implement
+    /// <see cref="IHaveSortOrder"/> get the default sort order.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="sortEnumerable">The sort enumerable.</param>
-    /// <param name="defaultSortOrder">The default sort order.</param>
-    /// <returns>IEnumerable&lt;T&gt;.</returns>
+    /// <typeparam name="T">The type of the items.</typeparam>
+    /// <param name="sortEnumerable">The items.</param>
+    /// <param name="defaultSortOrder">The sort order of the items without one.</param>
+    /// <returns>The sorted items.</returns>
     public static IEnumerable<T> ByOptionalSortOrder<T>(
         this IEnumerable<T> sortEnumerable,
         int defaultSortOrder = 1000)

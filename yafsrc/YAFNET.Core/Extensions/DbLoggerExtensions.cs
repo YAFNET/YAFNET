@@ -30,15 +30,15 @@ using Microsoft.Extensions.Logging;
 using YAF.Core.Logger;
 
 /// <summary>
-/// Class DbLoggerExtensions.
+/// Extensions for the <see cref="ILoggingBuilder"/>.
 /// </summary>
 public static class DbLoggerExtensions
 {
     /// <summary>
-    /// Adds the database logger.
+    /// Adds the logger that writes the log entries to the event log table of the forum.
     /// </summary>
-    /// <param name="builder">The builder.</param>
-    /// <returns>ILoggingBuilder.</returns>
+    /// <param name="builder">The logging builder.</param>
+    /// <returns>The logging builder.</returns>
     public static ILoggingBuilder AddDbLogger(this ILoggingBuilder builder)
     {
         builder.Services.AddSingleton<ILoggerProvider, DbLoggerProvider>();

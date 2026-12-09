@@ -43,11 +43,16 @@ public static class MedalRepositoryExtensions
     extension(IRepository<Medal> repository)
     {
         /// <summary>
-        /// Lists users assigned to the medal
+        /// Lists the medals of the user: the medals awarded to the user and to the groups of the user, each medal
+        /// once (the personal award first); a medal is hidden if the medal allows hiding and one of its awards is
+        /// hidden.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
         /// </param>
+        /// <returns>
+        /// The medals of the user (the date awarded is only set for personal awards).
+        /// </returns>
         public List<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int Flags, DateTime DateAwarded)>
             ListUserMedals(int userId)
         {
@@ -112,10 +117,11 @@ public static class MedalRepositoryExtensions
         }
 
         /// <summary>
-        /// The save.
+        /// Adds a new medal or updates an existing one of the board; an existing medal of another board is not
+        /// changed.
         /// </summary>
         /// <param name="medalId">
-        /// The medal Id.
+        /// The medal Id (<see langword="null"/> or 0 for a new medal).
         /// </param>
         /// <param name="name">
         /// The name.
@@ -124,7 +130,7 @@ public static class MedalRepositoryExtensions
         /// The description.
         /// </param>
         /// <param name="message">
-        /// The message.
+        /// The default message of the medal.
         /// </param>
         /// <param name="category">
         /// The category.
@@ -133,10 +139,10 @@ public static class MedalRepositoryExtensions
         /// The medal url.
         /// </param>
         /// <param name="flags">
-        /// The flags.
+        /// The medal flags.
         /// </param>
         /// <param name="boardId">
-        /// The board Id.
+        /// The board Id (default: the current board).
         /// </param>
         public void Save(int? medalId,
             string name,

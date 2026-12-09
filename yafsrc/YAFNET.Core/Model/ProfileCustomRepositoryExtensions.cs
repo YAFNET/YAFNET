@@ -30,12 +30,12 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// The Forum Repository Extensions
+/// The ProfileCustom repository extensions: the values of the custom profile fields of the users.
 /// </summary>
 public static class ProfileCustomRepositoryExtensions
 {
     /// <summary>
-    /// Gets all Custom Profiles by User
+    /// Gets the custom profile field values of a user with their profile field definitions.
     /// </summary>
     /// <param name="repository">
     /// The repository.
@@ -43,6 +43,9 @@ public static class ProfileCustomRepositoryExtensions
     /// <param name="userId">
     /// The user id.
     /// </param>
+    /// <returns>
+    /// The values with their definitions.
+    /// </returns>
     public static List<Tuple<ProfileCustom, ProfileDefinition>> ListByUser(
         this IRepository<ProfileCustom> repository,
         int userId)

@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Routing;
 namespace YAF.Core.Extensions;
 
 /// <summary>
-///     The HttpContextExtensions extensions.
+///     Extensions for the <see cref="HttpContext"/>.
 /// </summary>
 public static class HttpContextExtensions
 {

@@ -34,17 +34,18 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 
 /// <summary>
-/// The passkeys of the users.
+/// The passkeys of the users (table <c>AspNetUserPasskeys</c>; a passkey is found by the SHA-256 hash of its
+/// credential id, the other data of the passkey is stored as JSON).
 /// </summary>
 public partial class UserStore
 {
     /// <summary>
-    /// Adds the passkey to the user or updates it (the sign count and the flags after a sign-in).
+    /// Adds the passkey to the user or updates it (the name, the sign count and the flags after a sign-in).
     /// </summary>
     /// <param name="user">The user.</param>
     /// <param name="passkey">The passkey.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>A task.</returns>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     public async Task AddOrUpdatePasskeyAsync(AspNetUsers user, UserPasskeyInfo passkey, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -133,7 +134,7 @@ public partial class UserStore
     /// <param name="user">The user.</param>
     /// <param name="credentialId">The credential id.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>A task.</returns>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     public Task RemovePasskeyAsync(AspNetUsers user, byte[] credentialId, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -144,7 +145,7 @@ public partial class UserStore
     }
 
     /// <summary>
-    /// The SHA-256 hash of a credential id (hex, lower case).
+    /// Gets the SHA-256 hash of a credential id (hex, lower case).
     /// </summary>
     /// <param name="credentialId">The credential id.</param>
     /// <returns>The hash.</returns>
@@ -157,7 +158,7 @@ public partial class UserStore
     /// Encodes bytes as base64url (no padding), the encoding of credential ids in WebAuthn.
     /// </summary>
     /// <param name="bytes">The bytes.</param>
-    /// <returns>The text.</returns>
+    /// <returns>The base64url text.</returns>
     public static string Base64UrlEncode(byte[] bytes)
     {
         return System.Buffers.Text.Base64Url.EncodeToString(bytes);

@@ -53,7 +53,8 @@ public static class IApplicationBuilderExtensions
     extension(IApplicationBuilder app)
     {
         /// <summary>
-        /// Registers the autofac.
+        /// Stores the Autofac root container of the application in <see cref="GlobalContainer"/> and sets the
+        /// service locator of <see cref="ServiceLocatorAccess"/>.
         /// </summary>
         public void RegisterAutofac()
         {
@@ -63,7 +64,10 @@ public static class IApplicationBuilderExtensions
         }
 
         /// <summary>
-        /// Uses the yaf core.
+        /// Adds the middlewares of the forum to the pipeline of a forum application: forwarded headers, security
+        /// headers, response compression, static files, session, database initialization, the checks of banned
+        /// IPs, user agents and countries, the url rewriting, routing, request localization, authentication,
+        /// authorization, the error pages and the rate limiter.
         /// </summary>
         /// <param name="serviceLocator">The service locator.</param>
         public void UseYafCore(IServiceLocator serviceLocator)
@@ -267,10 +271,10 @@ public static class IApplicationBuilderExtensions
         }
 
         /// <summary>
-        /// Uses the robots text.
+        /// Serves the <c>/robots.txt</c> requests with the <see cref="RobotsTxtMiddleware"/>.
         /// </summary>
-        /// <param name="env">The env.</param>
-        /// <returns>IApplicationBuilder.</returns>
+        /// <param name="env">The web host environment (its name is passed to the middleware).</param>
+        /// <returns>The application builder.</returns>
         public IApplicationBuilder UseRobotsTxt(IWebHostEnvironment env
         )
         {

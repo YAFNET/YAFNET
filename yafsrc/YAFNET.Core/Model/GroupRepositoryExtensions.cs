@@ -42,14 +42,17 @@ public static class GroupRepositoryExtensions
     extension(IRepository<Group> repository)
     {
         /// <summary>
-        /// The list.
+        /// Lists the groups (roles) of the board ordered by sort order, or only the given group.
         /// </summary>
         /// <param name="groupId">
-        /// The group id.
+        /// The id of the group to get (<see langword="null"/> for all groups).
         /// </param>
         /// <param name="boardId">
-        /// The board id.
+        /// The board id (there is no default: without a board id no group is found).
         /// </param>
+        /// <returns>
+        /// The groups.
+        /// </returns>
         public IList<Group> List(int? groupId = null,
             int? boardId = null)
         {
@@ -59,7 +62,7 @@ public static class GroupRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets All Roles by User indicating if User is Member or not
+        /// Gets all groups (roles) of the board ordered by name, with the user id set where the user is a member.
         /// </summary>
         /// <param name="boardId">
         /// The board Id.
@@ -67,6 +70,9 @@ public static class GroupRepositoryExtensions
         /// <param name="userId">
         /// The user Id.
         /// </param>
+        /// <returns>
+        /// The groups; <c>UserID</c> is <see langword="null"/> for the groups the user is no member of.
+        /// </returns>
         public List<GroupMember> Member(int boardId,
             int userId)
         {
@@ -84,10 +90,11 @@ public static class GroupRepositoryExtensions
         }
 
         /// <summary>
-        /// Save or Add new Group
+        /// Adds a new group (role) or updates an existing one of the board; a new group gets the access mask in all
+        /// forums of the board. When the style changes, the styles of the users are updated.
         /// </summary>
         /// <param name="groupId">
-        /// The group Id.
+        /// The group Id (<see langword="null"/> for a new group).
         /// </param>
         /// <param name="boardId">
         /// The board Id.
@@ -99,7 +106,7 @@ public static class GroupRepositoryExtensions
         /// The flags.
         /// </param>
         /// <param name="accessMaskId">
-        /// The access mask id.
+        /// The access mask id a new group gets in all forums (not used for an existing group).
         /// </param>
         /// <param name="style">
         /// The style.
@@ -123,7 +130,7 @@ public static class GroupRepositoryExtensions
         /// Defines number of images allowed for an album.
         /// </param>
         /// <returns>
-        /// Returns the group Id
+        /// The id of the new or updated group.
         /// </returns>
         public async Task<int> SaveAsync(int? groupId,
             int boardId,

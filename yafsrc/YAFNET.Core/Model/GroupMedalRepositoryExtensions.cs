@@ -40,14 +40,18 @@ public static class GroupMedalRepositoryExtensions
     extension(IRepository<GroupMedal> repository)
     {
         /// <summary>
-        /// Lists all Groups assigned to the medal
+        /// Lists the groups the medal is assigned to (ordered by group name and sort order), or only the assignment
+        /// to the given group.
         /// </summary>
         /// <param name="groupId">
-        /// The group Id.
+        /// The group Id (<see langword="null"/> for all groups of the medal).
         /// </param>
         /// <param name="medalId">
         /// The medal Id.
         /// </param>
+        /// <returns>
+        /// The medal, its group assignments and the groups.
+        /// </returns>
         public List<Tuple<Medal, GroupMedal, Group>> List(int? groupId,
             int medalId)
         {

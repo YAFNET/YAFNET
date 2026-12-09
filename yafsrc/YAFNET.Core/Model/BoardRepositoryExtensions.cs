@@ -34,7 +34,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-///     The board repository extensions.
+///     The board repository extensions: create, save, delete boards and read their stats.
 /// </summary>
 public static class BoardRepositoryExtensions
 {
@@ -44,7 +44,8 @@ public static class BoardRepositoryExtensions
     extension(IRepository<Board> repository)
     {
         /// <summary>
-        /// Creates the new Board.
+        /// Creates a new board with its default data: culture and language settings, ranks, achievements, access
+        /// masks, groups, the guest user, the admin user, a test category and forum with their access and a welcome topic.
         /// </summary>
         /// <param name="boardName">
         /// The board name.
@@ -62,22 +63,22 @@ public static class BoardRepositoryExtensions
         /// The language file.
         /// </param>
         /// <param name="userName">
-        /// The username.
+        /// The name of the admin user.
         /// </param>
         /// <param name="userEmail">
-        /// The user email.
+        /// The email of the admin user.
         /// </param>
         /// <param name="userKey">
-        /// The user key.
+        /// The provider user key of the admin user.
         /// </param>
         /// <param name="isHostAdmin">
-        /// The is host admin.
+        /// If set to <c>true</c> the admin user is a host admin.
         /// </param>
         /// <param name="rolePrefix">
-        /// The role prefix.
+        /// The prefix of the names of the administrators and registered users groups.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The id of the new board.
         /// </returns>
         public async Task<int> CreateAsync(string boardName,
             string boardDescription,
@@ -361,16 +362,17 @@ public static class BoardRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the post stats.
+        /// Gets the number of posts, topics and forums of the board, read from the row of the latest approved post
+        /// in an active category. When the board has no such post the stats of <see cref="StatsAsync"/> are returned.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
         /// </param>
         /// <param name="showNoCountPosts">
-        /// The show no count posts.
+        /// If set to <c>false</c> the latest post is not taken from test forums (forums whose posts don't count).
         /// </param>
         /// <returns>
-        /// The <see cref="BoardStat"/>.
+        /// The board stats.
         /// </returns>
         public async Task<BoardStat> PostStatsAsync(int boardId, bool showNoCountPosts)
         {
@@ -439,7 +441,7 @@ public static class BoardRepositoryExtensions
         }
 
         /// <summary>
-        /// Save Board Settings (Name, Culture and Language File)
+        /// Saves the board settings: name, description, culture and language file.
         /// </summary>
         /// <param name="boardId">The board id.</param>
         /// <param name="name">The name.</param>
@@ -459,13 +461,14 @@ public static class BoardRepositoryExtensions
         }
 
         /// <summary>
-        /// The stats.
+        /// Gets the stats of the board: the number of categories, forums, topics, posts (not deleted, in active
+        /// categories) and approved users (no guests, not deleted), and the join date of the first user as board start.
         /// </summary>
         /// <param name="boardId">
         /// The board Id.
         /// </param>
         /// <returns>
-        /// The <see cref="BoardStat"/>.
+        /// The board stats.
         /// </returns>
         public Task<BoardStat> StatsAsync(int boardId)
         {
@@ -536,11 +539,12 @@ public static class BoardRepositoryExtensions
         }
 
         /// <summary>
-        /// The delete board.
+        /// Deletes the board with its forums, users, groups and all other data of the board.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task DeleteBoardAsync(int boardId)
         {
             // --- Delete all forums of the board
@@ -600,7 +604,7 @@ public static class BoardRepositoryExtensions
         /// <summary>
         /// Gets all existing board ids.
         /// </summary>
-        /// <returns>System.Threading.Tasks.Task&lt;System.Collections.Generic.List&lt;System.Int32&gt;&gt;.</returns>
+        /// <returns>The ids of all boards.</returns>
         public Task<List<int>> GetAllBoardIdsAsync()
         {
             return repository.DbAccess.ExecuteAsync(

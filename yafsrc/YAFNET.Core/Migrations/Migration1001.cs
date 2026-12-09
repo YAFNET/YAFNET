@@ -29,13 +29,13 @@ using ServiceStack.DataAnnotations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 1001 Migrations
+/// Migration 1001: adds the Description column to the Board table and the Referer and Country columns to the Active table, and imports the private messages of YAF 3 into the new private message system.
 /// </summary>
 [Description("Adds Description to the board table, and adds the Referer and Country column to the Active table. Imports old PM from YAF 3 in to the new private message system")]
 public class Migration1001 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Adds the new columns and imports the private messages of YAF 3 when their table exists.
     /// </summary>
     public override void Up()
     {

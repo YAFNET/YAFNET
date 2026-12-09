@@ -42,7 +42,7 @@ public static class TopicTagRepositoryExtensions
     extension(IRepository<TopicTag> repository)
     {
         /// <summary>
-        /// Adds Topic Tag
+        /// Adds a tag to a topic.
         /// </summary>
         /// <param name="tagId">
         /// The tag Id.
@@ -56,14 +56,16 @@ public static class TopicTagRepositoryExtensions
         }
 
         /// <summary>
-        /// Add New or existing tags to a topic
+        /// Adds tags to a topic: the tags are trimmed and stripped of HTML, duplicates and common words (from the
+        /// <c>COMMON_WORDS</c> text) are skipped, tags the board doesn't have yet are added to the board.
         /// </summary>
         /// <param name="tagsString">
-        /// The tags as delimited string.
+        /// The tags as comma separated string.
         /// </param>
         /// <param name="topicId">
         /// The topic id.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task AddTagsToTopicAsync(string tagsString, int topicId)
         {
             if (tagsString.IsNotSet())
@@ -118,11 +120,14 @@ public static class TopicTagRepositoryExtensions
         }
 
         /// <summary>
-        /// List all Topic Tags
+        /// Gets the tags of a topic.
         /// </summary>
         /// <param name="topicId">
         /// The topic Id.
         /// </param>
+        /// <returns>
+        /// The topic tags with their tags.
+        /// </returns>
         public List<Tuple<TopicTag, Tag>> List(int topicId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<TopicTag>();
@@ -134,9 +139,10 @@ public static class TopicTagRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists all tags By topic.
+        /// Gets the tags of all topics that have tags, one entry per topic.
         /// </summary>
-        /// <returns>List with all tags as delimited string.</returns>
+        /// <returns>One <see cref="Tag"/> per topic: its <see cref="Tag.ID"/> is the topic id and its
+        /// <see cref="Tag.TagName"/> the comma separated tag names of the topic.</returns>
         public List<Tag> ListAll()
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<TopicTag>();
@@ -159,11 +165,14 @@ public static class TopicTagRepositoryExtensions
         }
 
         /// <summary>
-        /// List all Topic Tags
+        /// Gets the tag names of a topic.
         /// </summary>
         /// <param name="topicId">
         /// The topic Id.
         /// </param>
+        /// <returns>
+        /// The tag names as comma separated string.
+        /// </returns>
         public string ListAsDelimitedString(int topicId)
         {
             return repository.List(topicId).Select(t => t.Item2.TagName).ToDelimitedString(",");

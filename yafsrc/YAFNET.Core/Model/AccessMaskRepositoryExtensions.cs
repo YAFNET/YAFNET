@@ -62,14 +62,15 @@ public static class AccessMaskRepositoryExtensions
     }
 
     /// <summary>
-    /// The save.
+    /// Adds a new access mask or updates an existing one of the board; an existing mask of another board is not changed.
     /// </summary>
     /// <param name="repository">The repository.</param>
     /// <param name="accessMaskId">The access mask id.</param>
     /// <param name="name">The name.</param>
     /// <param name="flags">The Access Mask Flags</param>
     /// <param name="sortOrder">The sort order.</param>
-    /// <param name="boardId">The board id.</param>
+    /// <param name="boardId">The board id (default: the current board).</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     public async static Task SaveAsync(
         this IRepository<AccessMask> repository,
         int? accessMaskId,

@@ -27,7 +27,7 @@ using System;
 namespace YAF.Core.Extensions;
 
 /// <summary>
-///     The HttpRequest extensions.
+///     Extensions for the <see cref="HttpRequest"/>.
 /// </summary>
 public static class HttpRequestExtensions
 {
@@ -35,11 +35,12 @@ public static class HttpRequestExtensions
     extension(HttpRequest request)
     {
         /// <summary>
-        /// Gets the query string or route value.
+        /// Gets a query string value, or the route value of the name when the query string has no such value,
+        /// converted to the type.
         /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="queryName">Name of the query.</param>
-        /// <returns>T.</returns>
+        /// <typeparam name="T">The type of the value.</typeparam>
+        /// <param name="queryName">Name of the query string parameter or route value.</param>
+        /// <returns>The value, or the default of the type when it is missing or invalid.</returns>
         public T GetQueryOrRouteValue<T>(string queryName)
         {
             ArgumentNullException.ThrowIfNull(request);
@@ -69,18 +70,18 @@ public static class HttpRequestExtensions
         }
 
         /// <summary>
-        /// Gets the Base Url from the HttpRequest
+        /// Gets the base url of the request (scheme, host and port when it is not the default port).
         /// </summary>
-        /// <returns>System.Nullable&lt;System.String&gt;.</returns>
+        /// <returns>The base url, e.g. <c>https://example.com/</c>.</returns>
         public string BaseUrl()
         {
             return GetBaseUri(request).AbsoluteUri;
         }
 
         /// <summary>
-        /// Gets the Base Authority from the HttpRequest
+        /// Gets the authority of the request (host and port when it is not the default port).
         /// </summary>
-        /// <returns>System.Nullable&lt;System.String&gt;.</returns>
+        /// <returns>The authority, e.g. <c>example.com:8080</c>.</returns>
         public string BaseAuthority()
         {
             return GetBaseUri(request).Authority;
@@ -91,7 +92,7 @@ public static class HttpRequestExtensions
     /// Gets the base URI for the request.
     /// </summary>
     /// <param name="req">The request.</param>
-    /// <returns>Returns the Uri constructed by the UriBuilder</returns>
+    /// <returns>The base URI (without the default port), or <see langword="null"/> without a request.</returns>
     private static Uri GetBaseUri(HttpRequest req)
     {
         if (req == null)

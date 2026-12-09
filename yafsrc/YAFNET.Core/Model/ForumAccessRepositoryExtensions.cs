@@ -42,7 +42,7 @@ public static class ForumAccessRepositoryExtensions
     extension(IRepository<ForumAccess> repository)
     {
         /// <summary>
-        /// Assign New Role with Initial Access Mask for all forums.
+        /// Gives a new role (group) the access mask in all forums of the current board.
         /// </summary>
         /// <param name="groupId">
         /// The group identifier.
@@ -50,6 +50,9 @@ public static class ForumAccessRepositoryExtensions
         /// <param name="accessMaskId">
         /// The access mask identifier.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task InitialAssignGroupAsync(int groupId,
             int accessMaskId)
         {
@@ -75,11 +78,15 @@ public static class ForumAccessRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists the by groups.
+        /// Lists the forums of the active categories with the access mask the group has in them, ordered by board,
+        /// category and forum sort order.
         /// </summary>
         /// <param name="groupId">
         /// The group identifier.
         /// </param>
+        /// <returns>
+        /// The forums (id, name, parent forum id) and the access mask ids of the group.
+        /// </returns>
         public List<(int ForumID, string ForumName, int? ParentID, int AccessMaskID)> ListByGroups(int groupId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();
@@ -103,11 +110,12 @@ public static class ForumAccessRepositoryExtensions
         }
 
         /// <summary>
-        /// Save Updated Forum Access
+        /// Changes the access mask the group has in the forum.
         /// </summary>
         /// <param name="forumId">The forum identifier.</param>
         /// <param name="groupId">The group identifier.</param>
         /// <param name="accessMaskId">The access mask identifier.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task SaveAsync(int forumId,
             int groupId,
             int accessMaskId)
@@ -121,7 +129,7 @@ public static class ForumAccessRepositoryExtensions
         }
 
         /// <summary>
-        /// Creates new Forum Access
+        /// Gives the group the access mask in the forum (adds a new forum access row).
         /// </summary>
         /// <param name="forumId">
         /// The forum id.
@@ -140,11 +148,14 @@ public static class ForumAccessRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the forum access mask as List
+        /// Gets the access rows of the forum with their groups (the access mask of each group in the forum).
         /// </summary>
         /// <param name="forumId">
         /// The forum id.
         /// </param>
+        /// <returns>
+        /// The forum access rows and their groups.
+        /// </returns>
         public List<Tuple<ForumAccess, Group>> GetForumAccessList(int forumId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();

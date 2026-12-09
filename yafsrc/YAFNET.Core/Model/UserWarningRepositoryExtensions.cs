@@ -136,7 +136,7 @@ public static class UserWarningRepositoryExtensions
     /// <param name="before">The active points before the warning.</param>
     /// <param name="after">The active points after the warning.</param>
     /// <param name="limit">The points that suspend, 0: never.</param>
-    /// <returns>Returns if the user is suspended.</returns>
+    /// <returns><c>true</c> if the warning suspends the user.</returns>
     public static bool ReachesSuspension(int before, int after, int limit)
     {
         return limit > 0 && before < limit && after >= limit;

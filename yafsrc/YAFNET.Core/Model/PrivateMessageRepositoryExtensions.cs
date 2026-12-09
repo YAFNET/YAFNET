@@ -31,7 +31,7 @@ using System.Threading.Tasks;
 using YAF.Types.Models;
 
 /// <summary>
-/// The PrivateMessage Repository Extensions
+/// The PrivateMessage repository extensions: the conversations between two users.
 /// </summary>
 public static class PrivateMessageRepositoryExtensions
 {
@@ -39,11 +39,12 @@ public static class PrivateMessageRepositoryExtensions
     extension(IRepository<PrivateMessage> repository)
     {
         /// <summary>
-        /// Get conversation with user A (userId) and user B (toUserId)
+        /// Gets the conversation of a user with another user (the messages in both directions that the user did not
+        /// delete, oldest first) and marks the messages the user received from the other user as read.
         /// </summary>
-        /// <param name="userId">The from user identifier.</param>
-        /// <param name="toUserId">The to user identifier.</param>
-        /// <returns>Returns the Conversation as List</returns>
+        /// <param name="userId">The user who reads the conversation.</param>
+        /// <param name="toUserId">The other user of the conversation.</param>
+        /// <returns>The messages of the conversation.</returns>
         public async Task<List<PrivateMessage>> GetConversationAsync(int userId,
             int toUserId)
         {
@@ -79,10 +80,12 @@ public static class PrivateMessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Delete the Conversation
+        /// Deletes the conversation for a user: the messages in both directions are flagged as deleted by the user,
+        /// messages deleted by both users are removed from the database.
         /// </summary>
-        /// <param name="userId">The from user identifier.</param>
-        /// <param name="toUserId">The to user identifier.</param>
+        /// <param name="userId">The user who deletes the conversation.</param>
+        /// <param name="toUserId">The other user of the conversation.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task DeleteConversationAsync(int userId,
             int toUserId)
         {
@@ -117,7 +120,7 @@ public static class PrivateMessageRepositoryExtensions
         /// Gets a user list with all users of existing conversations.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
-        /// <returns>Returns the User List</returns>
+        /// <returns>The users the user has a conversation with (without deleted conversations), sorted by name.</returns>
         public async Task<List<User>> GetUserListAsync(int userId)
         {
             var list = await repository.DbAccess.ExecuteAsync(
@@ -152,10 +155,10 @@ public static class PrivateMessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Get latest conversation user as an asynchronous operation.
+        /// Gets the sender of the last unread message the user received (messages the user deleted are skipped).
         /// </summary>
         /// <param name="userId">The user identifier.</param>
-        /// <returns>A Task&lt;User&gt; representing the asynchronous operation.</returns>
+        /// <returns>The sender, or <c>null</c> if the user has no unread messages.</returns>
         public async Task<User> GetLatestConversationUserAsync(int userId)
         {
             var list = await repository.DbAccess.ExecuteAsync(db =>
@@ -183,6 +186,7 @@ public static class PrivateMessageRepositoryExtensions
         /// <param name="days">
         /// The days to delete (at least 1, a lower value would delete all messages)
         /// </param>
+        /// <returns>The number of deleted messages.</returns>
         public Task<int> PruneAllAsync(int boardId, int days)
         {
             days = Math.Max(days, 1);

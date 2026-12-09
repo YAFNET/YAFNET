@@ -28,7 +28,7 @@ using System;
 using System.Runtime.Caching;
 
 /// <summary>
-/// The MemoryCache extensions.
+/// Extensions for the <see cref="MemoryCache"/>.
 /// </summary>
 public static class MemoryCacheExtensions
 {
@@ -38,20 +38,20 @@ public static class MemoryCacheExtensions
     extension(MemoryCache cache)
     {
         /// <summary>
-        /// The get or set.
+        /// Gets the cached value of the key; when there is no value of the type, gets the value from the function
+        /// and caches it.
         /// </summary>
         /// <param name="key">
         /// The key.
         /// </param>
         /// <param name="getValue">
-        /// The get value.
+        /// The function that returns the value to cache.
         /// </param>
         /// <typeparam name="T">
-        /// The typed Parameter
+        /// The type of the value.
         /// </typeparam>
         /// <returns>
-        /// The <typeparamref name="T"/>.
-        /// The typed Parameter
+        /// The cached or the new value.
         /// </returns>
         public T GetOrSet<T>(string key,
             Func<T> getValue)
@@ -72,7 +72,7 @@ public static class MemoryCacheExtensions
         }
 
         /// <summary>
-        /// The set.
+        /// Caches the value under the key; errors are ignored.
         /// </summary>
         /// <param name="key">
         /// The key.
@@ -81,7 +81,7 @@ public static class MemoryCacheExtensions
         /// The value.
         /// </param>
         /// <typeparam name="T">
-        /// The typed Parameter
+        /// The type of the value.
         /// </typeparam>
         public void Set<T>(string key, T value)
         {

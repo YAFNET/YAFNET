@@ -40,7 +40,8 @@ public static class RegistryRepositoryExtensions
     extension(IRepository<Registry> repository)
     {
         /// <summary>
-        /// Update Max User Stats
+        /// Saves the number of active users (distinct IP addresses) of the board and the time as the new maximum,
+        /// when it is higher than the saved maximum.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -69,7 +70,7 @@ public static class RegistryRepositoryExtensions
         }
 
         /// <summary>
-        /// Increment the Denied User Registration Count.
+        /// Increments the number of denied registrations of the current board and saves it.
         /// </summary>
         public void IncrementDeniedRegistrations()
         {
@@ -82,7 +83,7 @@ public static class RegistryRepositoryExtensions
         }
 
         /// <summary>
-        /// Increment the Banned users count.
+        /// Increments the number of banned users of the current board and saves it.
         /// </summary>
         public void IncrementBannedUsers()
         {
@@ -95,7 +96,7 @@ public static class RegistryRepositoryExtensions
         }
 
         /// <summary>
-        /// Increment the reported spammers count.
+        /// Increments the number of reported spammers of the current board and saves it.
         /// </summary>
         public void IncrementReportedSpammers()
         {
@@ -108,22 +109,25 @@ public static class RegistryRepositoryExtensions
         }
 
         /// <summary>
-        /// The list.
+        /// Gets the settings of a board, or the settings that belong to no board.
         /// </summary>
         /// <param name="boardId">
-        /// The board id.
+        /// The board id, or <c>null</c> for the settings that belong to no board.
         /// </param>
+        /// <returns>
+        /// The settings.
+        /// </returns>
         public List<Registry> List(int? boardId = null)
         {
             return repository.Get(r => r.BoardID == boardId);
         }
 
         /// <summary>
-        /// Saves the specified repository.
+        /// Adds or updates a setting (the name is saved in lower case, <c>null</c> is saved as an empty string).
         /// </summary>
         /// <param name="settingName">Name of the setting.</param>
         /// <param name="settingValue">The setting value.</param>
-        /// <param name="boardId">The board identifier.</param>
+        /// <param name="boardId">The board identifier, or <c>null</c> for a setting that belongs to no board.</param>
         public void Save(string settingName,
             object settingValue,
             int? boardId = null)
@@ -150,10 +154,10 @@ public static class RegistryRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the Current YAF DB Version
+        /// Gets the version of the database (not cached).
         /// </summary>
         /// <returns>
-        /// Returns the Current YAF DB Version
+        /// The version, or -1 if there is no version or the registry table can't be read.
         /// </returns>
         public int GetDbVersion()
         {
@@ -181,11 +185,16 @@ public static class RegistryRepositoryExtensions
         }
 
         /// <summary>
-        /// The validate version.
+        /// Compares the version of the database with the version of the application.
         /// </summary>
         /// <param name="appVersion">
         ///     The app version.
         /// </param>
+        /// <returns>
+        /// <see cref="DbVersionType.Upgrade"/> for an older database, <see cref="DbVersionType.Newer"/> for a newer
+        /// database, <see cref="DbVersionType.NewInstall"/> if the version can't be read and
+        /// <see cref="DbVersionType.Current"/> otherwise.
+        /// </returns>
         public DbVersionType ValidateVersion(int appVersion)
         {
             try
@@ -214,9 +223,9 @@ public static class RegistryRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the current YAF DB version.
+        /// Gets the version of the database (cached).
         /// </summary>
-        /// <returns>Returns the YAF DB Version</returns>
+        /// <returns>The version; throws if there is no version.</returns>
         public int GetCurrentVersion()
         {
             return BoardContext.Current.Get<IDataCache>().GetOrSet(
@@ -225,7 +234,7 @@ public static class RegistryRepositoryExtensions
         }
 
         /// <summary>
-        /// Delete old registry Settings
+        /// Deletes settings that are no longer used.
         /// </summary>
         public void DeleteLegacy()
         {

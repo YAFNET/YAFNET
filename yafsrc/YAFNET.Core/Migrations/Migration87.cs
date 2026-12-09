@@ -33,12 +33,12 @@ using YAF.Types.Interfaces.Data;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 87 Migrations
+/// Migration 87: empty remote urls of the forums become null and the language files change from .xml to .json.
 /// </summary>
 public class Migration87 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
-    /// Migrate Repositories (Database).
+    /// Upgrades the Forum, the Registry and the User tables.
     /// </summary>
     /// <param name="dbAccess">
     ///     The Database access.
@@ -62,7 +62,7 @@ public class Migration87 : IRepositoryMigration, IHaveServiceLocator
         return Task.CompletedTask;
     }
 
-    /// <summary>Upgrades the Forum table.</summary>
+    /// <summary>Upgrades the Forum table: an empty remote url becomes <see langword="null"/>.</summary>
     /// <param name="repository">The repository.</param>
     private static void UpgradeTable(IRepository<Forum> repository)
     {
@@ -71,7 +71,7 @@ public class Migration87 : IRepositoryMigration, IHaveServiceLocator
         repository.UpdateOnly(() => new Forum {RemoteURL = null}, f => f.RemoteURL == "");
     }
 
-    /// <summary>Upgrades the Registry table.</summary>
+    /// <summary>Upgrades the Registry table: the language file setting changes from .xml to .json.</summary>
     /// <param name="repository">The repository.</param>
     private static void UpgradeTable(IRepository<Registry> repository)
     {
@@ -88,7 +88,7 @@ public class Migration87 : IRepositoryMigration, IHaveServiceLocator
             });
     }
 
-    /// <summary>Upgrades the Registry table.</summary>
+    /// <summary>Upgrades the User table: the language files of the users change from .xml to .json.</summary>
     /// <param name="repository">The repository.</param>
     private static void UpgradeTable(IRepository<User> repository)
     {
@@ -106,7 +106,7 @@ public class Migration87 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets the ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     /// <value>The service locator.</value>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;

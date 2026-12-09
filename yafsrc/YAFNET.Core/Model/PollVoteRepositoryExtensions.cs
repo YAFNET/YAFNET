@@ -30,7 +30,7 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// The PollVote Repository Extensions
+/// The PollVote repository extensions: the votes of the users in the polls.
 /// </summary>
 public static class PollVoteRepositoryExtensions
 {
@@ -40,7 +40,7 @@ public static class PollVoteRepositoryExtensions
     extension(IRepository<PollVote> repository)
     {
         /// <summary>
-        /// Checks for a vote in the database
+        /// Gets the votes of a user in a poll.
         /// </summary>
         /// <param name="pollId">
         /// The poll Id.
@@ -48,6 +48,9 @@ public static class PollVoteRepositoryExtensions
         /// <param name="userId">
         /// The user id.
         /// </param>
+        /// <returns>
+        /// The votes of the user (empty if the user did not vote).
+        /// </returns>
         public List<PollVote> VoteCheck(int pollId,
             int userId)
         {
@@ -55,11 +58,14 @@ public static class PollVoteRepositoryExtensions
         }
 
         /// <summary>
-        /// Get all Voters for the Current Poll
+        /// Gets all votes of a poll with the users who voted.
         /// </summary>
         /// <param name="pollId">
         /// The poll id.
         /// </param>
+        /// <returns>
+        /// The votes with their users.
+        /// </returns>
         public List<Tuple<PollVote, User>> Voters(int pollId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<PollVote>();
@@ -70,7 +76,8 @@ public static class PollVoteRepositoryExtensions
         }
 
         /// <summary>
-        /// Adds a Vote
+        /// Adds the vote of a user for a choice, unless the user already voted in the poll (or for this choice, when
+        /// the poll allows multiple choices).
         /// </summary>
         /// <param name="choiceId">
         /// The choice id.

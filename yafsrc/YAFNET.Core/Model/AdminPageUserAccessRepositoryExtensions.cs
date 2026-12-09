@@ -39,11 +39,14 @@ public static class AdminPageUserAccessRepositoryExtensions
     extension(IRepository<AdminPageUserAccess> repository)
     {
         /// <summary>
-        /// Lists all Pages
+        /// Lists the admin pages the user has access to.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
+        /// <returns>
+        /// The page access rows of the user, all with read access.
+        /// </returns>
         public IEnumerable<AdminPageUserAccess> List(int userId)
         {
             return repository.Get(a => a.UserID == userId).Select(
@@ -60,7 +63,7 @@ public static class AdminPageUserAccessRepositoryExtensions
         /// The page name.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        /// <see langword="true"/> if the user was given access to the page.
         /// </returns>
         public bool HasAccess(int userId,
             string pageName)
@@ -71,7 +74,7 @@ public static class AdminPageUserAccessRepositoryExtensions
         }
 
         /// <summary>
-        /// The save.
+        /// Gives the user access to the admin page, if the user has no access yet.
         /// </summary>
         /// <param name="userId">
         /// The user id.
@@ -89,7 +92,7 @@ public static class AdminPageUserAccessRepositoryExtensions
         }
 
         /// <summary>
-        /// The delete.
+        /// Removes the access of the user to the admin page.
         /// </summary>
         /// <param name="userId">
         /// The user id.

@@ -37,12 +37,12 @@ using YAF.Types.Interfaces;
 using YAF.Types.Models;
 
 /// <summary>
-///     The Logger extensions.
+///     Extensions for the <see cref="ILogger"/>.
 /// </summary>
 public static class ILoggerExtensions
 {
     /// <summary>
-    /// The log.
+    /// Logs an exception as an event log entry with the user, the source and the url of the request.
     /// </summary>
     /// <param name="logger">
     /// The logger.
@@ -51,13 +51,13 @@ public static class ILoggerExtensions
     /// The user Id.
     /// </param>
     /// <param name="source">
-    /// The source.
+    /// The source of the exception (its text is shortened to 50 characters).
     /// </param>
     /// <param name="exception">
     /// The exception.
     /// </param>
     /// <param name="eventType">
-    /// The event type.
+    /// The event log type.
     /// </param>
     public static void Log(
         this ILogger logger,

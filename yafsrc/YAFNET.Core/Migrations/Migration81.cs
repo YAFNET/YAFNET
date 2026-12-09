@@ -37,12 +37,12 @@ using YAF.Types.Interfaces.Data;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 81 Migrations
+/// Migration 81: removes the old password column of the users and adds the ShowOnRegisterPage column to the profile definitions.
 /// </summary>
 public class Migration81 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
-    /// Migrate Repositories (Database).
+    /// Upgrades the ProfileDefinition and the User tables.
     /// </summary>
     /// <param name="dbAccess">
     ///     The Database access.
@@ -65,7 +65,7 @@ public class Migration81 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Upgrades the table.
+    /// Upgrades the User table: drops the old Password column.
     /// </summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
@@ -80,7 +80,7 @@ public class Migration81 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Upgrades the table.
+    /// Upgrades the ProfileDefinition table: adds the ShowOnRegisterPage column.
     /// </summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
@@ -95,7 +95,7 @@ public class Migration81 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     /// <value>The service locator.</value>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;

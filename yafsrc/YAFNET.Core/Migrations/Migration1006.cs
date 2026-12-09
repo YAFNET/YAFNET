@@ -29,13 +29,13 @@ using ServiceStack.DataAnnotations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 1006 Migrations
+/// Migration 1006: adds the reaction column to the thanks table, the existing thanks are a love.
 /// </summary>
 [Description("Adds the reaction column to the thanks table, the existing thanks are a love.")]
 public class Migration1006 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Adds the Reaction column to the Thanks table if it does not exist.
     /// </summary>
     public override void Up()
     {

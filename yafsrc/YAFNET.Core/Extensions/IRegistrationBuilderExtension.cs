@@ -29,24 +29,27 @@ namespace YAF.Core.Extensions;
 using Autofac.Builder;
 
 /// <summary>
-///     The i registration builder extension.
+///     Extensions for the Autofac <see cref="IRegistrationBuilder{TLimit, TActivatorData, TRegistrationStyle}"/>.
 /// </summary>
 public static class IRegistrationBuilderExtension
 {
     /// <summary>
-    /// The owned by yaf context.
+    /// Registers the component with one instance per request (the request lifetime scope).
     /// </summary>
     /// <typeparam name="TLimit">
+    /// The most specific type the component can be cast to.
     /// </typeparam>
     /// <typeparam name="TActivatorData">
+    /// The activator data type.
     /// </typeparam>
     /// <typeparam name="TRegistrationStyle">
+    /// The registration style.
     /// </typeparam>
     /// <param name="builder">
-    /// The builder.
+    /// The registration builder.
     /// </param>
     /// <returns>
-    /// The instance per yaf context.
+    /// The registration builder.
     /// </returns>
     public static IRegistrationBuilder<TLimit, TActivatorData, TRegistrationStyle>
         InstancePerBoardContext<TLimit, TActivatorData, TRegistrationStyle>(

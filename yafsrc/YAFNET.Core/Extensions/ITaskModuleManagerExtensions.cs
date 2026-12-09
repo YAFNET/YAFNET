@@ -27,7 +27,7 @@ namespace YAF.Core.Extensions;
 using System;
 
 /// <summary>
-/// The i task module manager extensions.
+/// Extensions for the <see cref="ITaskModuleManager"/>.
 /// </summary>
 public static class ITaskModuleManagerExtensions
 {
@@ -37,15 +37,16 @@ public static class ITaskModuleManagerExtensions
     extension(ITaskModuleManager taskModuleManager)
     {
         /// <summary>
-        /// The start.
+        /// Starts a background task named after its type, unless a task of this type is running already.
         /// </summary>
         /// <param name="createTask">
-        /// The create task.
+        /// The function that creates the task.
         /// </param>
         /// <typeparam name="T">
+        /// The type of the task.
         /// </typeparam>
         /// <returns>
-        /// The <see cref="bool"/>.
+        /// <see langword="true"/> if the task was started.
         /// </returns>
         public bool Start<T>(Func<T> createTask)
             where T : IBackgroundTask
@@ -59,15 +60,16 @@ public static class ITaskModuleManagerExtensions
         }
 
         /// <summary>
-        /// The start.
+        /// Starts a new background task of the type with the data, unless a task of this type is running already.
         /// </summary>
         /// <param name="data">
-        /// The data.
+        /// The data of the task.
         /// </param>
         /// <typeparam name="T">
+        /// The type of the task.
         /// </typeparam>
         /// <returns>
-        /// The <see cref="bool"/>.
+        /// <see langword="true"/> if the task was started.
         /// </returns>
         public bool Start<T>(object data)
             where T : IBackgroundTask, new()

@@ -36,36 +36,37 @@ using YAF.Types.Interfaces;
 using DateTime = System.DateTime;
 
 /// <summary>
-/// The syndication item extensions.
+/// Extensions for the items of the RSS/Atom feeds.
 /// </summary>
 public static class SyndicationItemExtensions
 {
     /// <summary>
-    /// The add syndication item.
+    /// Adds a feed item to the list: the bad words of the title, content and summary are replaced, the author is
+    /// the last contributor of the feed.
     /// </summary>
     /// <param name="currentList">
-    /// The current list.
+    /// The list of the feed items.
     /// </param>
     /// <param name="title">
     /// The title.
     /// </param>
     /// <param name="content">
-    /// The content.
+    /// The content (html).
     /// </param>
     /// <param name="summary">
-    /// The summary.
+    /// The summary (html; when not set, the content is used).
     /// </param>
     /// <param name="link">
-    /// The link.
+    /// The link of the item.
     /// </param>
     /// <param name="id">
-    /// The id.
+    /// The id of the item.
     /// </param>
     /// <param name="posted">
-    /// The posted.
+    /// The date the item was posted.
     /// </param>
     /// <param name="feed">
-    /// The feed.
+    /// The feed the item belongs to.
     /// </param>
     public static void AddSyndicationItem(
         this List<SyndicationItem> currentList,
@@ -106,13 +107,14 @@ public static class SyndicationItemExtensions
     }
 
     /// <summary>
-    /// Add a new syndication person.
+    /// Creates a feed person for a user with the display name (or the user name when display names are disabled)
+    /// and the link to the profile of the user.
     /// </summary>
     /// <param name="userEmail">The email.</param>
     /// <param name="userId">The user Id.</param>
-    /// <param name="userName">The user name.</param>
-    /// <param name="userDisplayName"> The user display name.</param>
-    /// <returns>The SyndicationPerson.</returns>
+    /// <param name="userName">The user name (when not set, the name is loaded by the user id).</param>
+    /// <param name="userDisplayName">The user display name (when not set, the name is loaded by the user id).</param>
+    /// <returns>The feed person.</returns>
     public static SyndicationPerson NewSyndicationPerson(
         string userEmail,
         int userId,

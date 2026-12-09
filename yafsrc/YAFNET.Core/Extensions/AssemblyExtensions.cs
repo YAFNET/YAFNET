@@ -36,13 +36,17 @@ using YAF.Types.Attributes;
 public static class AssemblyExtensions
 {
     /// <summary>
-    /// The find classes with attribute.
+    /// Finds the public non-abstract classes of the assemblies that have the attribute (also inherited).
     /// </summary>
     /// <param name="assemblies">
     /// The assemblies.
     /// </param>
     /// <typeparam name="T">
+    /// The type of the attribute.
     /// </typeparam>
+    /// <returns>
+    /// The classes, each once.
+    /// </returns>
     public static IEnumerable<Type> FindClassesWithAttribute<T>(this IEnumerable<Assembly> assemblies)
         where T : Attribute
     {
@@ -61,13 +65,13 @@ public static class AssemblyExtensions
     }
 
     /// <summary>
-    ///     The get assembly sort order.
+    ///     Gets the sort order of the assembly from its <see cref="AssemblyModuleSortOrderAttribute"/>.
     /// </summary>
     /// <param name="assembly">
     ///     The assembly.
     /// </param>
     /// <returns>
-    ///     The get assembly sort order.
+    ///     The sort order, or 9999 when the assembly has no such attribute.
     /// </returns>
     public static int GetAssemblySortOrder(this Assembly assembly)
     {

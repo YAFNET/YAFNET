@@ -43,18 +43,21 @@ using YAF.Types.Interfaces.Data;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 80 Migrations
+/// Migration 80: upgrades a database of an older YAF.NET version to the tables of the current version and removes
+/// the old stored procedures, triggers, functions and tables.
 /// </summary>
 public class Migration80 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
-    /// Gets ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     /// <value>The service locator.</value>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
-    /// Migrate Repositories (Database).
+    /// Removes the legacy full text search, upgrades the tables and the polls, drops the old tables, moves the
+    /// allowed file extensions to the board settings, deletes the stored procedures and triggers, fills the
+    /// display names, creates the views again and drops the scalar functions.
     /// </summary>
     /// <param name="dbAccess">
     ///     The Database access.
@@ -226,9 +229,9 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// The upgrade table active.
+    /// Upgrades the Active table (new and longer columns) and deletes all its rows.
     /// </summary>
-    /// <param name="repository"></param>
+    /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The db command.</param>
     private static void UpgradeTable(IRepository<Active> repository, IDbCommand dbCommand)
     {
@@ -1300,7 +1303,8 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Upgrades the tables polls.
+    /// Upgrades the poll tables: adds the new columns of the polls and choices, drops the old poll foreign keys and
+    /// the poll groups (columns, PollGroupCluster and PollVoteRefuse tables).
     /// </summary>
     /// <param name="dbCommand">The database command.</param>
     public static void UpgradeTablesPolls(IDbCommand dbCommand)
@@ -1424,7 +1428,7 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Deletes all the stored procedures.
+    /// Deletes all the stored procedures of the forum.
     /// </summary>
     /// <param name="dbCommand">The database command.</param>
     private static void DeleteStoredProcedures(IDbCommand dbCommand)
@@ -1448,7 +1452,7 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Deletes the triggers.
+    /// Deletes the triggers of the forum.
     /// </summary>
     /// <param name="dbCommand">The database command.</param>
     private static void DeleteTriggers(IDbCommand dbCommand)
@@ -1471,7 +1475,8 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Initializes the display names.
+    /// Fills the missing display names of the last posters of the forums, the messages and the topics with the
+    /// display names or the names of their users.
     /// </summary>
     /// <param name="dbCommand">The database command.</param>
     private static void InitDisplayNames(IDbCommand dbCommand)
@@ -1514,7 +1519,7 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Removes the legacy full text search.
+    /// Removes the legacy full text search columns of the Message and Topic tables (SQL Server full text index).
     /// </summary>
     /// <param name="dbCommand">The database command.</param>
     private static void RemoveLegacyFullTextSearch(IDbCommand dbCommand)
@@ -1546,7 +1551,7 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Drop indexes on views here
+    /// Drops the indexes of the access views.
     /// </summary>
     /// <param name="dbCommand">The database command.</param>
     private static void DropIndexViews(IDbCommand dbCommand)
@@ -1557,7 +1562,7 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Drops the views.
+    /// Drops the access views.
     /// </summary>
     /// <param name="dbCommand">The database command.</param>
     private static void DropViews(IDbCommand dbCommand)
@@ -1570,7 +1575,7 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Drops the scalar functions.
+    /// Drops the old scalar functions.
     /// </summary>
     /// <param name="dbCommand">The database command.</param>
     private static void DropFunctions(IDbCommand dbCommand)

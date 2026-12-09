@@ -42,11 +42,14 @@ public static class UserGroupRepositoryExtensions
     extension(IRepository<UserGroup> repository)
     {
         /// <summary>
-        /// Gets the User Groups by User Id
+        /// Gets the groups of a user.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
         /// </param>
+        /// <returns>
+        /// The groups.
+        /// </returns>
         public List<Group> List(int userId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserGroup>();
@@ -58,7 +61,7 @@ public static class UserGroupRepositoryExtensions
         }
 
         /// <summary>
-        /// Remove the User Group
+        /// Removes a user from a group.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
@@ -72,7 +75,7 @@ public static class UserGroupRepositoryExtensions
         }
 
         /// <summary>
-        /// Add or Removes the User Group
+        /// Adds a user to a group or removes the user from the group.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
@@ -81,7 +84,7 @@ public static class UserGroupRepositoryExtensions
         /// The group Id.
         /// </param>
         /// <param name="isMember">
-        /// The is Member.
+        /// <c>true</c> to add the user (if not already a member), <c>false</c> to remove the user.
         /// </param>
         public void AddOrRemove(int userId,
             int groupId,
@@ -100,7 +103,8 @@ public static class UserGroupRepositoryExtensions
         }
 
         /// <summary>
-        /// Sets the user roles
+        /// Adds a user to the group with the name of the role; a missing group is created with the forum access of
+        /// the start groups. An empty role removes the user from all groups.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -109,7 +113,7 @@ public static class UserGroupRepositoryExtensions
         /// The user Id.
         /// </param>
         /// <param name="role">
-        /// The role.
+        /// The role (the group name).
         /// </param>
         public void SetRole(int boardId,
             int userId,
@@ -186,13 +190,13 @@ public static class UserGroupRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the User Style from the Groups.
+        /// Gets the style of the first group of the user (by sort order) that has a style.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        /// The style, or <c>null</c> if no group of the user has a style.
         /// </returns>
         public async Task<string> GetGroupStyleForUserAsync(int userId)
         {

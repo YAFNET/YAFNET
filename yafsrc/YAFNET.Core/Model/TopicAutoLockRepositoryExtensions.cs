@@ -46,6 +46,7 @@ public static class TopicAutoLockRepositoryExtensions
     /// </summary>
     private const int ChunkSize = 500;
 
+    /// <param name="repository">The repository.</param>
     extension(IRepository<Topic> repository)
     {
         /// <summary>

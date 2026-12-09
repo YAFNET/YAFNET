@@ -41,13 +41,15 @@ public static class ActivityRepositoryExtensions
     extension(IRepository<Activity> repository)
     {
         /// <summary>
-        /// Gets the Users notifications.
+        /// Gets the notifications of the user (activities of other users and unlocked achievements), the newest
+        /// first, with the other user and the topic; notifications of topics the user can't read (anymore) and of
+        /// achievements that were deleted are left out.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <returns>
-        /// Returns the List of Activity Notifications
+        /// The notifications with the user who caused them and their topic.
         /// </returns>
         public List<Tuple<Activity, User, Topic>> Notifications(int userId)
         {
@@ -84,13 +86,14 @@ public static class ActivityRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the User Timeline.
+        /// Gets the timeline of the user: the activities of the user, the newest first, without received thanks,
+        /// quotes, replies in watched forums and topics and unlocked achievements.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <returns>
-        /// Returns the User Timeline
+        /// The activities with their topic.
         /// </returns>
         public List<Tuple<Activity, Topic>> Timeline(int userId)
         {
@@ -105,7 +108,7 @@ public static class ActivityRepositoryExtensions
         }
 
         /// <summary>
-        /// The update notification.
+        /// Sets the notifications of a message as read for the user.
         /// </summary>
         /// <param name="userId">
         /// The user id.
@@ -165,7 +168,8 @@ public static class ActivityRepositoryExtensions
         }
 
         /// <summary>
-        /// Mark all Notifications as read for the user
+        /// Sets all notifications of the user as read (the cached unread counts are not cleared, the caller raises
+        /// the <see cref="UpdateUserEvent"/>).
         /// </summary>
         /// <param name="userId">
         /// The user id.

@@ -41,10 +41,12 @@ public static class RankRepositoryExtensions
     extension(IRepository<Rank> repository)
     {
         /// <summary>
-        /// Saves or adds a New Rank
+        /// Updates a rank or adds a new rank. A ladder rank without minimum posts gets 0, a rank that is no ladder
+        /// rank gets none; a start rank removes the start flag from the other ranks of the board, and a changed
+        /// style updates the styles of the users.
         /// </summary>
         /// <param name="rankId">
-        /// The rank Id.
+        /// The rank Id, or <c>null</c> to add a new rank.
         /// </param>
         /// <param name="boardId">
         /// The board Id.
@@ -56,7 +58,7 @@ public static class RankRepositoryExtensions
         /// The flags.
         /// </param>
         /// <param name="minPosts">
-        /// The min posts.
+        /// The minimum number of posts of a ladder rank.
         /// </param>
         /// <param name="style">
         /// The style.
@@ -79,6 +81,7 @@ public static class RankRepositoryExtensions
         /// <param name="userAlbumImages">
         /// Defines number of images allowed for an album.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task SaveAsync(int? rankId,
             int boardId,
             string name,
@@ -160,13 +163,13 @@ public static class RankRepositoryExtensions
         }
 
         /// <summary>
-        /// Get the User with the Current Rank
+        /// Gets a user with the rank of the user.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
         /// </param>
         /// <returns>
-        /// The <see cref="Tuple"/>.
+        /// The user and the rank, or <c>null</c> if the user does not exist.
         /// </returns>
         public async Task<Tuple<User, Rank>> GetUserAndRankAsync(int userId)
         {
@@ -180,10 +183,10 @@ public static class RankRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the Style from Current User Rank.
+        /// Gets the style of the rank of a user.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
-        /// <returns>Returns the Style if the Rank has one</returns>
+        /// <returns>The style, or <c>null</c> if the rank has no style.</returns>
         public async Task<string> GetRankStyleForUserAsync(int userId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<Rank>();

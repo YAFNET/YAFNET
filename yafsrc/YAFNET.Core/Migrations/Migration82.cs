@@ -38,12 +38,12 @@ using YAF.Types.Interfaces.Data;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 82 Migrations
+/// Migration 82: removes the upload and download access of the forums from the active access and lets the admin groups upload and download, drops the FavoriteTopic table.
 /// </summary>
 public class Migration82 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
-    /// Migrate Repositories (Database).
+    /// Upgrades the ActiveAccess and the Group tables and drops the FavoriteTopic table.
     /// </summary>
     /// <param name="dbAccess">
     ///     The Database access.
@@ -69,7 +69,7 @@ public class Migration82 : IRepositoryMigration, IHaveServiceLocator
         return Task.CompletedTask;
     }
 
-    /// <summary>Upgrades the Active Access table.</summary>
+    /// <summary>Upgrades the Active Access table: drops the DownloadAccess and UploadAccess columns.</summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
     private static void UpgradeTable(IRepository<ActiveAccess> repository, IDbCommand dbCommand)
@@ -87,7 +87,7 @@ public class Migration82 : IRepositoryMigration, IHaveServiceLocator
         }
     }
 
-    /// <summary>Upgrades the Group table.</summary>
+    /// <summary>Upgrades the Group table: the admin groups get the upload and the download permission.</summary>
     /// <param name="repository">The repository.</param>
     private static void UpgradeTable(IRepository<Group> repository)
     {
@@ -108,7 +108,7 @@ public class Migration82 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     /// <value>The service locator.</value>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;

@@ -29,13 +29,13 @@ using ServiceStack.DataAnnotations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 1003 Migrations
+/// Migration 1003: adds the DeviceSubscription and the BannedCountry tables.
 /// </summary>
 [Description("Adds the DeviceSubscription and the BannedCountry table.")]
 public class Migration1003 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Creates the DeviceSubscription and the BannedCountry tables if they do not exist.
     /// </summary>
     public override void Up()
     {

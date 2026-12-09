@@ -32,7 +32,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The PageLink Extensions
+/// Extensions for the page links (the breadcrumb of a page).
 /// </summary>
 public static class PageLinkExtensions
 {
@@ -40,9 +40,9 @@ public static class PageLinkExtensions
     extension(List<PageLink> pageLinks)
     {
         /// <summary>
-        /// Adds the root.
+        /// Adds the link to the forum index, with the name of the board as title.
         /// </summary>
-        /// <returns>returns the Page links including the root</returns>
+        /// <returns>The page links.</returns>
         public List<PageLink> AddRoot()
         {
             ArgumentNullException.ThrowIfNull(pageLinks);
@@ -55,10 +55,10 @@ public static class PageLinkExtensions
         }
 
         /// <summary>
-        /// Adds the index of the admin.
+        /// Adds the link to the administration index page.
         /// </summary>
         /// <returns>
-        /// Returns the page links.
+        /// The page links.
         /// </returns>
         public List<PageLink> AddAdminIndex()
         {
@@ -72,16 +72,16 @@ public static class PageLinkExtensions
         }
 
         /// <summary>
-        /// Adds the user link to the page links.
+        /// Adds the link to the profile of a user.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <param name="name">
-        /// The name.
+        /// The name that is shown.
         /// </param>
         /// <returns>
-        /// Returns the page links.
+        /// The page links.
         /// </returns>
         public List<PageLink> AddUser(int userId, string name)
         {
@@ -93,13 +93,13 @@ public static class PageLinkExtensions
         }
 
         /// <summary>
-        /// Adds the topic link to the page links.
+        /// Adds the link to a topic; nothing is added without a topic.
         /// </summary>
         /// <param name="topic">
         /// The topic.
         /// </param>
         /// <returns>
-        /// Returns the page links.
+        /// The page links.
         /// </returns>
         public List<PageLink> AddTopic(Topic topic)
         {
@@ -116,13 +116,13 @@ public static class PageLinkExtensions
         }
 
         /// <summary>
-        /// Adds the category link to the page links.
+        /// Adds the link to a category; nothing is added without a category.
         /// </summary>
         /// <param name="category">
         /// The category.
         /// </param>
         /// <returns>
-        /// Returns the Page links including the Category
+        /// The page links.
         /// </returns>
         public List<PageLink> AddCategory(Category category)
         {
@@ -141,16 +141,17 @@ public static class PageLinkExtensions
         }
 
         /// <summary>
-        /// Adds the forum link to the page links.
+        /// Adds the links to the parent forums of a forum, from the top one down, and the link to the forum itself
+        /// when it is the forum of the current page.
         /// </summary>
         /// <param name="forum">
         /// The forum.
         /// </param>
         /// <param name="noForumLink">
-        /// The no forum link.
+        /// If set to <see langword="true"/>, the forum itself is added as text without a link.
         /// </param>
         /// <returns>
-        /// Returns the page links
+        /// The page links.
         /// </returns>
         public List<PageLink> AddForum(Forum forum, bool noForumLink = false)
         {
@@ -197,11 +198,11 @@ public static class PageLinkExtensions
         }
 
         /// <summary>
-        /// Adds new page link.
+        /// Adds a page link.
         /// </summary>
         /// <param name="title">The title.</param>
-        /// <param name="url">The URL.</param>
-        /// <returns>Returns the page links</returns>
+        /// <param name="url">The URL (optional).</param>
+        /// <returns>The page links.</returns>
         public List<PageLink> AddLink(string title, string url = "")
         {
             ArgumentNullException.ThrowIfNull(pageLinks);

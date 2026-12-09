@@ -32,7 +32,7 @@ using YAF.Types.Models;
 public static class TagRepositoryExtensions
 {
     /// <summary>
-    /// Adds New Tag
+    /// Adds a new tag to the board.
     /// </summary>
     /// <param name="repository">
     /// The repository.
@@ -41,7 +41,7 @@ public static class TagRepositoryExtensions
     /// The tag name.
     /// </param>
     /// <param name="boardId">
-    /// The board id.
+    /// The board id (default: the current board).
     /// </param>
     /// <returns>
     /// Returns the new Tag Id.

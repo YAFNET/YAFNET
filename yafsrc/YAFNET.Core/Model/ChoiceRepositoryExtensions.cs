@@ -39,19 +39,19 @@ public static class ChoiceRepositoryExtensions
     extension(IRepository<Choice> repository)
     {
         /// <summary>
-        /// Add new Choice to the Poll
+        /// Adds a new choice (without votes) to the poll.
         /// </summary>
         /// <param name="pollId">
         /// The poll id.
         /// </param>
         /// <param name="choice">
-        /// The choice.
+        /// The text of the choice.
         /// </param>
         /// <param name="objectPath">
-        /// The object path.
+        /// The URL of the image of the choice.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The id of the new choice.
         /// </returns>
         public int AddChoice(int pollId,
             string choice,
@@ -65,16 +65,16 @@ public static class ChoiceRepositoryExtensions
         }
 
         /// <summary>
-        /// Update Choice
+        /// Updates the text and the image of a choice.
         /// </summary>
         /// <param name="choiceId">
         /// The choice id.
         /// </param>
         /// <param name="choice">
-        /// The choice.
+        /// The text of the choice.
         /// </param>
         /// <param name="objectPath">
-        /// The object path.
+        /// The URL of the image of the choice.
         /// </param>
         public void UpdateChoice(int choiceId,
             string choice,
@@ -86,11 +86,14 @@ public static class ChoiceRepositoryExtensions
         }
 
         /// <summary>
-        /// Ads A Vote to the Choice
+        /// Adds a vote to the choice (increments its vote count).
         /// </summary>
         /// <param name="choiceId">
         /// The choice id.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public Task VoteAsync(int choiceId)
         {
             return repository.UpdateAddAsync(() => new Choice { Votes = 1 }, a => a.ID == choiceId);

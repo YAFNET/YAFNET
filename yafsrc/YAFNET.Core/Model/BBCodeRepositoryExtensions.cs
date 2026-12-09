@@ -41,10 +41,11 @@ public static class BBCodeRepositoryExtensions
     extension(IRepository<BBCode> repository)
     {
         /// <summary>
-        /// The save.
+        /// Adds a new BB code (extension) or updates an existing one of the board; an existing BB code of another
+        /// board is not changed.
         /// </summary>
         /// <param name="codeId">
-        /// The b b code id.
+        /// The BB code id (<see langword="null"/> for a new BB code).
         /// </param>
         /// <param name="name">
         /// The name.
@@ -74,20 +75,23 @@ public static class BBCodeRepositoryExtensions
         /// The variables.
         /// </param>
         /// <param name="useModule">
-        /// The use module.
+        /// A value indicating whether the BB code is rendered by the module class.
         /// </param>
         /// <param name="useToolbar">
-        /// Thee use Toolbar
+        /// A value indicating whether the BB code is shown in the toolbar of the editor.
         /// </param>
         /// <param name="moduleClass">
         /// The module class.
         /// </param>
         /// <param name="execOrder">
-        /// The exec order.
+        /// The execution order.
         /// </param>
         /// <param name="boardId">
-        /// The board Id.
+        /// The board Id (default: the current board).
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task SaveAsync(int? codeId,
             string name,
             string description,
@@ -134,17 +138,20 @@ public static class BBCodeRepositoryExtensions
         }
 
         /// <summary>
-        /// Get All BBCodes Paged by Board Id
+        /// Gets a page of the BB codes of the board, ordered by name.
         /// </summary>
         /// <param name="boardId">
         /// The board Id.
         /// </param>
         /// <param name="pageIndex">
-        /// The page index.
+        /// The zero based page index.
         /// </param>
         /// <param name="pageSize">
         /// The page size.
         /// </param>
+        /// <returns>
+        /// The BB codes of the page.
+        /// </returns>
         public List<BBCode> ListPaged(int boardId,
             int? pageIndex = 0,
             int? pageSize = 10000000)

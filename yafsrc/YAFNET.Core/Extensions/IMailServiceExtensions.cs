@@ -31,7 +31,7 @@ using System.Threading.Tasks;
 using MimeKit;
 
 /// <summary>
-///   The YAF send mail extensions.
+///   Extensions for the <see cref="IMailService"/>.
 /// </summary>
 public static class IMailServiceExtensions
 {
@@ -39,7 +39,7 @@ public static class IMailServiceExtensions
     extension(IMailService sendMail)
     {
         /// <summary>
-        /// The send.
+        /// Queues a plain text mail in the mail queue.
         /// </summary>
         /// <param name="fromEmail">The from email.</param>
         /// <param name="toEmail">The to email.</param>
@@ -64,7 +64,7 @@ public static class IMailServiceExtensions
         }
 
         /// <summary>
-        /// The send.
+        /// Queues a mail with a text and an html body in the mail queue.
         /// </summary>
         /// <param name="fromEmail">The from email.</param>
         /// <param name="fromName">The from name.</param>
@@ -104,7 +104,7 @@ public static class IMailServiceExtensions
         }
 
         /// <summary>
-        /// The send.
+        /// Queues a plain text mail in the mail queue.
         /// </summary>
         /// <param name="fromAddress">The from address.</param>
         /// <param name="toAddress">The to address.</param>
@@ -121,7 +121,7 @@ public static class IMailServiceExtensions
         }
 
         /// <summary>
-        /// The send.
+        /// Queues a mail with a text and an html body in the mail queue.
         /// </summary>
         /// <param name="fromAddress">The from address.</param>
         /// <param name="toAddress">The to address.</param>
@@ -178,7 +178,7 @@ public static class IMailServiceExtensions
         }
 
         /// <summary>
-        /// The send.
+        /// Creates a mail message with a text and an html body (the message is not sent).
         /// </summary>
         /// <param name="fromAddress">
         /// The from address.
@@ -199,7 +199,7 @@ public static class IMailServiceExtensions
         /// The body html.
         /// </param>
         /// <returns>
-        /// The <see cref="MimeMessage"/>.
+        /// The mail message.
         /// </returns>
         public MimeMessage CreateMessage(MailboxAddress fromAddress,
             MailboxAddress toAddress,

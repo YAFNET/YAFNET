@@ -40,14 +40,17 @@ public static class UserMedalRepositoryExtensions
     extension(IRepository<UserMedal> repository)
     {
         /// <summary>
-        /// Lists users assigned to the medal
+        /// Gets the users who have the medal, sorted by user name.
         /// </summary>
         /// <param name="userId">
-        /// The user Id.
+        /// The user Id, or <c>null</c> for all users.
         /// </param>
         /// <param name="medalId">
         /// The medal Id.
         /// </param>
+        /// <returns>
+        /// The medal with the user medals and their users.
+        /// </returns>
         public List<Tuple<Medal, UserMedal, User>> List(int? userId,
             int medalId)
         {

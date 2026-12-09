@@ -38,10 +38,11 @@ public static class DeviceSubscriptionRepositoryExtensions
     extension(IRepository<DeviceSubscription> repository)
     {
         /// <summary>
-        /// Adds new push subscription for that user and device, or updates the existing one
+        /// Adds a new push subscription of the current user and the device, or updates the existing one
         /// (the browser renews the subscription with a new endpoint and keys).
         /// </summary>
         /// <param name="deviceSubscription">The device subscription.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task AddSubscriptionAsync(DeviceSubscription deviceSubscription )
         {
             var userId = BoardContext.Current.PageUserID;
@@ -70,9 +71,10 @@ public static class DeviceSubscriptionRepositoryExtensions
         }
 
         /// <summary>
-        /// Deletes the existing push subscription for that user and device (if exist).
+        /// Deletes the push subscription of the current user and the device, if it exists.
         /// </summary>
-        /// <param name="userAgent">The Useragent.</param>
+        /// <param name="userAgent">The device (the key derived from the user agent of the browser).</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task DeleteSubscriptionAsync(string userAgent)
         {
             if (await repository.ExistsAsync(x =>
@@ -86,10 +88,10 @@ public static class DeviceSubscriptionRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the subscriptions by user.
+        /// Gets the push subscriptions (all devices) of the user on the current board.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
-        /// <returns></returns>
+        /// <returns>The push subscriptions.</returns>
         public async Task<List<DeviceSubscription>> GetSubscriptionsByUserAsync(int userId)
         {
             return await repository.GetAsync(d => d.BoardID == repository.BoardID && d.UserID == userId);

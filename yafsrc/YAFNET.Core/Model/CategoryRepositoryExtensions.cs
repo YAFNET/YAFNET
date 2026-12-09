@@ -39,9 +39,9 @@ public static class CategoryRepositoryExtensions
     extension(IRepository<Category> repository)
     {
         /// <summary>
-        /// Gets the highest sort order.
+        /// Gets the highest sort order of the categories of the current board.
         /// </summary>
-        /// <returns>Returns the highest sort order.</returns>
+        /// <returns>The highest sort order.</returns>
         public int GetHighestSortOrder()
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<Category>();
@@ -54,14 +54,17 @@ public static class CategoryRepositoryExtensions
         }
 
         /// <summary>
-        /// List Categories
+        /// Lists the categories of the board ordered by sort order and name, or only the given category.
         /// </summary>
         /// <param name="categoryId">
-        /// The category id.
+        /// The id of the category to get (<see langword="null"/> for all categories).
         /// </param>
         /// <param name="boardId">
-        /// The board id.
+        /// The board id (default: the current board).
         /// </param>
+        /// <returns>
+        /// The categories.
+        /// </returns>
         public List<Category> List(int? categoryId = null,
             int? boardId = null)
         {
@@ -74,7 +77,8 @@ public static class CategoryRepositoryExtensions
         }
 
         /// <summary>
-        /// Save a Category
+        /// Adds a new category or updates an existing one of the board; an existing category of another board is not
+        /// changed.
         /// </summary>
         /// <param name="categoryId">
         /// The category id.
@@ -92,10 +96,10 @@ public static class CategoryRepositoryExtensions
         /// The Category Flags
         /// </param>
         /// <param name="boardId">
-        /// The board id.
+        /// The board id (default: the current board).
         /// </param>
         /// <returns>
-        /// Returns the Category ID of the Updated or new Category
+        /// The id of the new or updated category, 0 if the category belongs to another board.
         /// </returns>
         public async Task<int> SaveAsync(int? categoryId,
             string name,
@@ -125,7 +129,7 @@ public static class CategoryRepositoryExtensions
         }
 
         /// <summary>
-        /// Re-Order all Categories  By Name Ascending
+        /// Sets the sort order of the categories by their name ascending (0, 1, 2, ...) and saves them.
         /// </summary>
         /// <param name="categories">
         /// The categories to be sorted.
@@ -146,7 +150,7 @@ public static class CategoryRepositoryExtensions
         }
 
         /// <summary>
-        /// Re-Order all Categories By Name Descending
+        /// Sets the sort order of the categories by their name descending (0, 1, 2, ...) and saves them.
         /// </summary>
         /// <param name="categories">
         /// The categories to be sorted.

@@ -34,23 +34,23 @@ using FarsiLibrary.Core.Utils;
 public static class CultureExtensions
 {
     /// <summary>
-    /// Instance of Farsi culture
+    /// Gets the Farsi culture (<c>fa-IR</c>).
     /// </summary>
     public static CultureInfo FarsiCulture => field ??= new CultureInfo("fa-IR");
 
     /// <summary>
-    /// Instance of Persian Culture with correct date formatting.
+    /// Gets the Persian culture with correct date formatting.
     /// </summary>
     public static CultureInfo PersianCulture => field ??= new PersianCultureInfo();
 
     /// <summary>
-    /// The is farsi culture.
+    /// Checks if the culture is Farsi (<c>fa</c>, <c>fa-IR</c> or the Persian culture).
     /// </summary>
     /// <param name="culture">
     /// The culture.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the culture is Farsi.
     /// </returns>
     public static bool IsFarsiCulture(this CultureInfo culture)
     {

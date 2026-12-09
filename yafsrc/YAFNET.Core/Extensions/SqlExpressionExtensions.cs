@@ -32,13 +32,13 @@ using System;
 public static class SqlExpressionExtensions
 {
     /// <summary>
-    /// Pages the specified page.
+    /// Limits the expression to the rows of a page; without page or page size the expression is not changed.
     /// </summary>
-    /// <typeparam name="T">The type parameter</typeparam>
+    /// <typeparam name="T">The table type of the expression.</typeparam>
     /// <param name="expression">The expression.</param>
     /// <param name="page">The page (1 based, a page of 0 or less is the first page).</param>
     /// <param name="pageSize">Size of the page.</param>
-    /// <returns>Adds the Limit to the Sql Expression</returns>
+    /// <returns>The expression.</returns>
     /// <exception cref="ArgumentOutOfRangeException">
     /// pageSize - PageSize must be a number greater than 0.
     /// </exception>

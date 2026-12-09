@@ -37,12 +37,12 @@ using YAF.Types.Interfaces.Data;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 84 Migrations
+/// Migration 84: changes the primary key of the TopicTag table to the tag and the topic.
 /// </summary>
 public class Migration84 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
-    /// Migrate Repositories (Database).
+    /// Upgrades the TopicTag table.
     /// </summary>
     /// <param name="dbAccess">
     ///     The Database access.
@@ -62,7 +62,10 @@ public class Migration84 : IRepositoryMigration, IHaveServiceLocator
         return Task.CompletedTask;
     }
 
-    /// <summary>Upgrades the TopicTag table.</summary>
+    /// <summary>
+    /// Upgrades the TopicTag table: the primary key becomes the tag id and the topic id (SQLite: the table is created
+    /// again and the rows are copied).
+    /// </summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
     private static void UpgradeTable(IRepository<TopicTag> repository, IDbCommand dbCommand)
@@ -112,7 +115,7 @@ public class Migration84 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     /// <value>The service locator.</value>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;

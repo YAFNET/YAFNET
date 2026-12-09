@@ -32,7 +32,8 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// The WatchForum Repository Extensions
+/// The WatchForum repository extensions: the forums the users watch (they get notifications of new topics and
+/// posts).
 /// </summary>
 public static class WatchForumRepositoryExtensions
 {
@@ -42,23 +43,7 @@ public static class WatchForumRepositoryExtensions
     extension(IRepository<WatchForum> repository)
     {
         /// <summary>
-        /// Add a new WatchForum
-        /// </summary>
-        /// <param name="userId">
-        /// The user id.
-        /// </param>
-        /// <param name="forumId">
-        /// The forum id.
-        /// </param>
-        public async Task AddAsync(int userId, int forumId)
-        {
-            var watchForum = new WatchForum { ForumID = forumId, UserID = userId, Created = DateTime.UtcNow };
-
-            await repository.InsertAsync(watchForum);
-        }
-
-        /// <summary>
-        /// Checks if Watch Forum Exists and Returns WatchForum ID
+        /// Adds a forum to the watched forums of a user (no check if the user already watches it).
         /// </summary>
         /// <param name="userId">
         /// The user id.
@@ -67,7 +52,26 @@ public static class WatchForumRepositoryExtensions
         /// The forum id.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
+        public async Task AddAsync(int userId, int forumId)
+        {
+            var watchForum = new WatchForum { ForumID = forumId, UserID = userId, Created = DateTime.UtcNow };
+
+            await repository.InsertAsync(watchForum);
+        }
+
+        /// <summary>
+        /// Checks if a user watches a forum.
+        /// </summary>
+        /// <param name="userId">
+        /// The user id.
+        /// </param>
+        /// <param name="forumId">
+        /// The forum id.
+        /// </param>
+        /// <returns>
+        /// The id of the watch, or <c>null</c> if the user does not watch the forum.
         /// </returns>
         public async Task<int?> CheckAsync(int userId, int forumId)
         {
@@ -77,17 +81,20 @@ public static class WatchForumRepositoryExtensions
         }
 
         /// <summary>
-        /// List all Watch Forums by User
+        /// Gets a page of the forums a user watches (with their forums loaded), the newest first.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <param name="pageIndex">
-        /// The page Index.
+        /// The page Index (0 based).
         /// </param>
         /// <param name="pageSize">
         /// The page Size.
         /// </param>
+        /// <returns>
+        /// The watched forums of the page.
+        /// </returns>
         public Task<List<WatchForum>> ListAsync(int userId,
             int pageIndex = 0,
             int pageSize = 10000000)

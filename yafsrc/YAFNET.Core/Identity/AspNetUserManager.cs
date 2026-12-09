@@ -35,7 +35,8 @@ using Microsoft.Extensions.Options;
 using YAF.Core.Membership;
 
 /// <summary>
-/// The asp net users manager.
+/// The user manager of ASP.NET Core Identity for the members of the forum (table <c>AspNetUsers</c>),
+/// stored through the <see cref="UserStore"/>; passwords are hashed with the <see cref="SQLPasswordHasher"/>.
 /// </summary>
 public class AspNetUsersManager : UserManager<AspNetUsers>
 {
@@ -49,7 +50,7 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     /// The options Accessor.
     /// </param>
     /// <param name="passwordHasher">
-    /// The password Hasher.
+    /// The password Hasher (not used, the manager always uses a <see cref="SQLPasswordHasher"/>).
     /// </param>
     /// <param name="userValidators">
     /// The user Validators.
@@ -94,21 +95,21 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// The users.
+    /// Gets all users of the store.
     /// </summary>
     public virtual IQueryable<AspNetUsers> AspNetUsers => base.Users;
 
     /// <summary>
-    /// Remove a user from a role.
+    /// Removes a user from a role.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="role">
-    /// The role.
+    /// The role name.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> RemoveUserFromRoleAsync(AspNetUsers user, string role)
     {
@@ -116,13 +117,13 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Delete a user
+    /// Deletes a user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> DeleteUserAsync(AspNetUsers user)
     {
@@ -130,13 +131,13 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Find a user by id
+    /// Finds a user by id.
     /// </summary>
     /// <param name="userId">
     /// The user Id.
     /// </param>
     /// <returns>
-    /// The <see cref="AspNetUsers"/>.
+    /// The user, or <c>null</c> if it was not found.
     /// </returns>
     public Task<AspNetUsers> FindUserByIdAsync(string userId)
     {
@@ -144,13 +145,13 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Returns the roles for the user
+    /// Gets the names of the roles the user is in.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// Returns the roles for the user
+    /// The role names.
     /// </returns>
     public Task<IList<string>> GetUserRolesAsync(AspNetUsers user)
     {
@@ -158,16 +159,16 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Returns true if the user is in the specified role
+    /// Checks whether the user is in the role.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="role">
-    /// The role.
+    /// The role name.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if the user is in the role.
     /// </returns>
     public Task<bool> IsUserInRoleAsync(AspNetUsers user, string role)
     {
@@ -175,7 +176,7 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Add a user to a role
+    /// Adds a user to a role (blocks until it is done).
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -190,7 +191,7 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Create a user with the given password
+    /// Creates a user with the given password.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -199,7 +200,7 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     /// The password.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> CreateUserAsync(AspNetUsers user, string password)
     {
@@ -207,13 +208,13 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Update a user
+    /// Updates a user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> UpdateUsrAsync(AspNetUsers user)
     {
@@ -221,16 +222,16 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Confirm the user's email with confirmation token
+    /// Confirms the user's email with the confirmation token.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="token">
-    /// The token.
+    /// The email confirmation token.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> ConfirmUserEmailAsync(AspNetUsers user, string token)
     {
@@ -238,13 +239,13 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// The find by name.
+    /// Finds a user by user name.
     /// </summary>
     /// <param name="userName">
     /// The user name.
     /// </param>
     /// <returns>
-    /// The <see cref="AspNetUsers"/>.
+    /// The user, or <c>null</c> if it was not found.
     /// </returns>
     public Task<AspNetUsers> FindUserByNameAsync(string userName)
     {
@@ -252,13 +253,13 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// The find by email.
+    /// Finds a user by email address.
     /// </summary>
     /// <param name="email">
     /// The email.
     /// </param>
     /// <returns>
-    /// The <see cref="AspNetUsers"/>.
+    /// The user, or <c>null</c> if it was not found.
     /// </returns>
     public Task<AspNetUsers> FindUserByEmailAsync(string email)
     {
@@ -266,13 +267,13 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Generate a password reset token for the user using the UserTokenProvider
+    /// Generates a password reset token for the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The password reset token.
     /// </returns>
     public Task<string> GeneratePasswordResTokenAsync(AspNetUsers user)
     {
@@ -280,19 +281,19 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Reset a user's password using a reset password token
+    /// Resets a user's password using a password reset token.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="token">
-    /// The token.
+    /// The password reset token.
     /// </param>
     /// <param name="newPassword">
     /// The new Password.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> ResetUserPasswordAsync(AspNetUsers user, string token, string newPassword)
     {
@@ -300,13 +301,13 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Get the email confirmation token for the user
+    /// Generates an email confirmation token for the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="string"/>.
+    /// The email confirmation token.
     /// </returns>
     public Task<string> GenerateEmailConfirmationResTokenAsync(AspNetUsers user)
     {
@@ -314,7 +315,7 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Change a user password
+    /// Changes the password of a user after checking the current password.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -326,7 +327,7 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     /// The new Password.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> ChangeUserPasswordAsync(AspNetUsers user, string currentPassword, string newPassword)
     {
@@ -334,16 +335,16 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// The add login.
+    /// Adds an external login (e.g. Google, Facebook) to the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="login">
-    /// The login.
+    /// The external login.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> AddUserLoginAsync(AspNetUsers user, UserLoginInfo login)
     {

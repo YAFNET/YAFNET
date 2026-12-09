@@ -29,13 +29,13 @@ using ServiceStack.DataAnnotations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 01 Migrations
+/// Migration 01: creates the initial database.
 /// </summary>
 [Description("Create Initial Database")]
 public class Migration01 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Creates all tables of the forum and the identity tables; on MySQL the Topic table gets the utf8mb4 character set.
     /// </summary>
     public override void Up()
     {

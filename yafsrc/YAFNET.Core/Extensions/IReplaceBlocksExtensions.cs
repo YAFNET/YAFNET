@@ -27,17 +27,17 @@ namespace YAF.Core.Extensions;
 using System.Text.RegularExpressions;
 
 /// <summary>
-/// The i replace blocks extensions.
+/// Extensions for the <see cref="IReplaceBlocks"/>.
 /// </summary>
 public static class IReplaceBlocksExtensions
 {
     /// <summary>
-    /// The _options.
+    /// The options of the regular expressions.
     /// </summary>
     private readonly static RegexOptions _options = RegexOptions.IgnoreCase | RegexOptions.Multiline;
 
     /// <summary>
-    /// The _reg ex html.
+    /// The regular expression that matches an html tag.
     /// </summary>
     private readonly static Regex _regExHtml = new(
         """</?\w+((\s+\w+(\s*=\s*(?:".*?"|'.*?'|[^'">\s]+))?)+\s*|\s*)/?>""",
@@ -50,10 +50,11 @@ public static class IReplaceBlocksExtensions
     extension(IReplaceBlocks replaceBlocks)
     {
         /// <summary>
-        /// Pull replacement blocks from the text
+        /// Replaces the html tags in the text with placeholders and keeps the tags in the replace blocks, so that
+        /// they can be put back later.
         /// </summary>
         /// <param name="strText">
-        /// The str Text.
+        /// The text.
         /// </param>
         public void ReplaceHtmlFromText(ref string strText)
         {
@@ -65,10 +66,11 @@ public static class IReplaceBlocksExtensions
         }
 
         /// <summary>
-        /// The get replacements from text.
+        /// Replaces the html tags in the text with placeholders and keeps the tags in the replace blocks, so that
+        /// they can be put back later.
         /// </summary>
         /// <param name="sb">
-        /// The sb.
+        /// The text.
         /// </param>
         public void ReplaceHtmlFromText(ref StringBuilder sb)
         {

@@ -30,7 +30,7 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-///     The Thanks repository extensions.
+///     The Thanks repository extensions: the thanks (reactions) of users to posts.
 /// </summary>
 public static class ThanksRepositoryExtensions
 {
@@ -40,13 +40,13 @@ public static class ThanksRepositoryExtensions
     extension(IRepository<Thanks> repository)
     {
         /// <summary>
-        /// The thanks from user.
+        /// Gets the number of thanks the user has given.
         /// </summary>
         /// <param name="thanksFromUserId">
-        /// The thanks from user id.
+        /// The id of the user who gave the thanks.
         /// </param>
         /// <returns>
-        /// The <see cref="long"/>.
+        /// The number of thanks given by the user.
         /// </returns>
         public long ThanksFromUser(int thanksFromUserId)
         {
@@ -54,15 +54,13 @@ public static class ThanksRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the number of times and posts that other users have thanked the
-        /// user with the provided userID.
+        /// Gets the number of posts of the user that were thanked and the number of thanks the user has received.
         /// </summary>
         /// <param name="thanksToUserId">
-        /// The thanks To User Id.
+        /// The id of the user who received the thanks.
         /// </param>
         /// <returns>
-        /// Returns the number of times and posts that other users have thanked the
-        /// user with the provided userID.
+        /// The number of thanked posts and the number of thanks received (as text).
         /// </returns>
         public (int Posts, string ThanksReceived) ThanksToUser(int thanksToUserId)
         {
@@ -76,19 +74,19 @@ public static class ThanksRepositoryExtensions
         }
 
         /// <summary>
-        /// Add thanks to the Message
+        /// Adds a thanks (reaction) of a user to a post.
         /// </summary>
         /// <param name="fromUserId">
-        /// The from user id.
+        /// The id of the user who thanks.
         /// </param>
         /// <param name="toUserId">
-        /// The to User Id.
+        /// The id of the author of the post.
         /// </param>
         /// <param name="messageId">
         /// The message id.
         /// </param>
         /// <param name="reaction">
-        /// The reaction.
+        /// The reaction (default <see cref="ReactionType.Love"/>).
         /// </param>
         public void AddMessageThanks(int fromUserId,
             int toUserId,
@@ -110,7 +108,7 @@ public static class ThanksRepositoryExtensions
         /// Changes the reaction of the user to the message.
         /// </summary>
         /// <param name="fromUserId">
-        /// The from user id.
+        /// The id of the user who thanked the post.
         /// </param>
         /// <param name="messageId">
         /// The message id.
@@ -128,15 +126,13 @@ public static class ThanksRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the UserIDs and UserNames who have thanked the message
-        ///   with the provided messageID.
+        /// Gets the thanks of a post with the users who gave them.
         /// </summary>
         /// <param name="messageId">
         /// The message id.
         /// </param>
         /// <returns>
-        /// Returns the UserIDs and UserNames who have thanked the message
-        ///   with the provided messageID.
+        /// The thanks of the post, each with the user who gave it.
         /// </returns>
         public List<Tuple<Thanks, User>> MessageGetThanksList(int messageId)
         {
@@ -148,10 +144,10 @@ public static class ThanksRepositoryExtensions
         }
 
         /// <summary>
-        /// The message remove thanks.
+        /// Removes the thanks of the user from the post.
         /// </summary>
         /// <param name="fromUserId">
-        /// The from user id.
+        /// The id of the user who thanked the post.
         /// </param>
         /// <param name="messageId">
         /// The message id.
@@ -163,7 +159,7 @@ public static class ThanksRepositoryExtensions
         }
 
         /// <summary>
-        /// Has User Thanked the current Message
+        /// Gets a value indicating whether the user has thanked the post.
         /// </summary>
         /// <param name="messageId">
         /// The message Id.
@@ -172,7 +168,7 @@ public static class ThanksRepositoryExtensions
         /// The user id.
         /// </param>
         /// <returns>
-        /// If the User Thanked the Current Message
+        /// <c>true</c> if the user has thanked the post.
         /// </returns>
         public bool ThankedMessage(int messageId,
             int userId)

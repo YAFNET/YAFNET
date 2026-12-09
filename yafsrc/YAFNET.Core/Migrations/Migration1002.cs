@@ -29,13 +29,13 @@ using ServiceStack.DataAnnotations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 1002 Migrations
+/// Migration 1002: adds the Path column to the Active table.
 /// </summary>
 [Description("Adds the path column to the active table")]
 public class Migration1002 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Adds the Path column to the Active table and drops its old Location column.
     /// </summary>
     public override void Up()
     {

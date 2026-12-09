@@ -195,6 +195,9 @@ public static class TopicMergeRepositoryExtensions
     /// <summary>
     /// The watchers of the merged topic watch the other topic.
     /// </summary>
+    /// <param name="sourceId">The merged topic.</param>
+    /// <param name="targetId">The topic it was merged into.</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     private static async Task MoveWatchesAsync(int sourceId, int targetId)
     {
         var watches = BoardContext.Current.GetRepository<WatchTopic>();
@@ -211,6 +214,9 @@ public static class TopicMergeRepositoryExtensions
     /// <summary>
     /// The other topic gets the tags of the merged topic.
     /// </summary>
+    /// <param name="sourceId">The merged topic.</param>
+    /// <param name="targetId">The topic it was merged into.</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     private static async Task MoveTagsAsync(int sourceId, int targetId)
     {
         var tags = BoardContext.Current.GetRepository<TopicTag>();
@@ -228,6 +234,9 @@ public static class TopicMergeRepositoryExtensions
     /// <summary>
     /// The reply drafts of the merged topic are replies to the other topic (a user who has a draft there keeps it).
     /// </summary>
+    /// <param name="sourceId">The merged topic.</param>
+    /// <param name="targetId">The topic it was merged into.</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     private static async Task MoveDraftsAsync(int sourceId, int targetId)
     {
         var drafts = BoardContext.Current.GetRepository<Draft>();

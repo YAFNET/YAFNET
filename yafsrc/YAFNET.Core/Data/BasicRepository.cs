@@ -25,9 +25,11 @@
 namespace YAF.Core.Data;
 
 /// <summary>
-/// The basic repository.
+/// The repository of a table: holds the database access, the board id and the event raisers; the queries are the
+/// extension methods of <see cref="IRepository{T}"/>.
 /// </summary>
 /// <typeparam name="T">
+/// The entity (table) type.
 /// </typeparam>
 public class BasicRepository<T> : IRepository<T>
     where T : IEntity
@@ -36,9 +38,9 @@ public class BasicRepository<T> : IRepository<T>
     /// Initializes a new instance of the <see cref="BasicRepository{T}"/> class.
     /// </summary>
     /// <param name="dbAccess">The database access.</param>
-    /// <param name="raiseEvent">The raise event.</param>
-    /// <param name="raiseAsyncEvent">The raise asynchronous event.</param>
-    /// <param name="haveBoardId">The have board identifier.</param>
+    /// <param name="raiseEvent">The event raiser.</param>
+    /// <param name="raiseAsyncEvent">The asynchronous event raiser.</param>
+    /// <param name="haveBoardId">The source of the current board id.</param>
     public BasicRepository(
         IDbAccess dbAccess,
         IRaiseEvent raiseEvent,
@@ -62,13 +64,13 @@ public class BasicRepository<T> : IRepository<T>
     public IDbAccess DbAccess { get; }
 
     /// <summary>
-    ///     Gets the database event.
+    ///     Gets the event raiser that raises the repository events (new, update, delete).
     /// </summary>
     public IRaiseEvent DbEvent { get; }
 
     /// <summary>
-    /// Gets the database asynchronous event.
+    /// Gets the asynchronous event raiser.
     /// </summary>
-    /// <value>The database asynchronous event.</value>
+    /// <value>The asynchronous event raiser.</value>
     public IRaiseEventAsync DbAsyncEvent { get; }
 }

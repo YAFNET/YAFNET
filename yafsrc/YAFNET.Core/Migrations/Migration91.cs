@@ -29,13 +29,13 @@ using ServiceStack.DataAnnotations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 89 Migrations
+/// Migration 91: removes the Nntp tables and turns off the two-factor authentication of all accounts.
 /// </summary>
 [Description("Remove Nntp tables and reset 2fa for all accounts to false")]
 public class Migration91 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Drops the Nntp tables and turns off the two-factor authentication of all accounts.
     /// </summary>
     public override void Up()
     {

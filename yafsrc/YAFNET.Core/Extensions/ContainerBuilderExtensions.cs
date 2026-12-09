@@ -38,7 +38,8 @@ public static class ContainerBuilderExtensions
     extension(ContainerBuilder builder)
     {
         /// <summary>
-        /// Registers the yaf modules.
+        /// Registers the Autofac modules of the forum (the <see cref="BootstrapModule"/>) and the mail, board and
+        /// VAPID configurations from their options.
         /// </summary>
         public void RegisterYafModules()
         {

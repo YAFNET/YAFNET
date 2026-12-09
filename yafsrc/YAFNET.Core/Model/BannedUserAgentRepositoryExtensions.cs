@@ -32,22 +32,22 @@ using YAF.Types.Models;
 public static class BannedUserAgentRepositoryExtensions
 {
     /// <summary>
-    /// Save or Update Banned Name
+    /// Adds a new user agent ban or changes an existing one of the current board.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
     /// <param name="id">
-    /// The id.
+    /// The id of the ban to change (<see langword="null"/> for a new ban).
     /// </param>
     /// <param name="mask">
-    /// The mask.
+    /// The user agent (mask).
     /// </param>
     /// <param name="boardId">
-    /// The board Id.
+    /// The board Id of a new ban (default: the current board).
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the ban was saved; <see langword="false"/> if another ban of the board has the same user agent.
     /// </returns>
     public static bool Save(
         this IRepository<BannedUserAgent> repository,

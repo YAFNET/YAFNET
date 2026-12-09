@@ -30,7 +30,7 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-///     The Poll repository extensions.
+///     The Poll repository extensions: create, change and remove the polls of topics.
 /// </summary>
 public static class PollRepositoryExtensions
 {
@@ -40,11 +40,14 @@ public static class PollRepositoryExtensions
     extension(IRepository<Poll> repository)
     {
         /// <summary>
-        /// Get the Poll with all Choices
+        /// Gets the poll with all its choices.
         /// </summary>
         /// <param name="pollId">
         /// The poll id.
         /// </param>
+        /// <returns>
+        /// The poll and one of its choices per item (empty when the poll has no choices).
+        /// </returns>
         public List<Tuple<Poll, Choice>> GetPollAndChoices(int pollId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<Poll>();
@@ -55,7 +58,7 @@ public static class PollRepositoryExtensions
         }
 
         /// <summary>
-        /// Remove Poll
+        /// Removes the poll with its votes and choices, and removes it from the topics.
         /// </summary>
         /// <param name="pollId">
         /// The poll Id.
@@ -80,7 +83,7 @@ public static class PollRepositoryExtensions
         }
 
         /// <summary>
-        /// Update an existing Poll
+        /// Updates an existing poll.
         /// </summary>
         /// <param name="pollId">
         /// The poll id.
@@ -89,19 +92,19 @@ public static class PollRepositoryExtensions
         /// The question.
         /// </param>
         /// <param name="closes">
-        /// The closes.
+        /// The date when the poll closes, <c>null</c> for a poll without end.
         /// </param>
         /// <param name="isClosedBounded">
-        /// The is closed bounded.
+        /// If set to <c>true</c> the results are shown only after the poll has closed.
         /// </param>
         /// <param name="allowMultipleChoices">
-        /// The allow multiple choices.
+        /// If set to <c>true</c> the voters can choose more than one choice.
         /// </param>
         /// <param name="showVoters">
-        /// The show voters.
+        /// If set to <c>true</c> the names of the voters are shown with the results.
         /// </param>
         /// <param name="questionPath">
-        /// The question path.
+        /// The address of the image of the question.
         /// </param>
         public void Update(int pollId,
             string question,
@@ -131,31 +134,31 @@ public static class PollRepositoryExtensions
         }
 
         /// <summary>
-        /// Create new Poll
+        /// Creates a new poll.
         /// </summary>
         /// <param name="userId">
-        /// The user Id.
+        /// The id of the user who creates the poll.
         /// </param>
         /// <param name="question">
         /// The question.
         /// </param>
         /// <param name="closes">
-        /// The closes.
+        /// The date when the poll closes, <c>null</c> for a poll without end.
         /// </param>
         /// <param name="isClosedBounded">
-        /// The is closed bounded.
+        /// If set to <c>true</c> the results are shown only after the poll has closed.
         /// </param>
         /// <param name="allowMultipleChoices">
-        /// The allow multiple choices.
+        /// If set to <c>true</c> the voters can choose more than one choice.
         /// </param>
         /// <param name="showVoters">
-        /// The show voters.
+        /// If set to <c>true</c> the names of the voters are shown with the results.
         /// </param>
         /// <param name="questionPath">
-        /// The question path.
+        /// The address of the image of the question.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The id of the new poll.
         /// </returns>
         public int Create(int userId,
             string question,

@@ -32,7 +32,7 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// The WatchTopic Repository Extensions
+/// The WatchTopic repository extensions: the topics the users watch (they get notifications of new posts).
 /// </summary>
 public static class WatchTopicRepositoryExtensions
 {
@@ -40,10 +40,11 @@ public static class WatchTopicRepositoryExtensions
     extension(IRepository<WatchTopic> repository)
     {
         /// <summary>
-        /// Add a new WatchTopic
+        /// Adds a topic to the watched topics of a user (no check if the user already watches it).
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <param name="topicId">The topic identifier.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task AddAsync(int userId, int topicId)
         {
             var watchTopic = new WatchTopic { TopicID = topicId, UserID = userId, Created = DateTime.UtcNow };
@@ -52,7 +53,7 @@ public static class WatchTopicRepositoryExtensions
         }
 
         /// <summary>
-        /// Checks if Watch Topic Exists and Returns WatchTopic ID
+        /// Checks if a user watches a topic.
         /// </summary>
         /// <param name="userId">
         /// The user identifier.
@@ -61,7 +62,7 @@ public static class WatchTopicRepositoryExtensions
         /// The topic identifier.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The id of the watch, or <c>null</c> if the user does not watch the topic.
         /// </returns>
         public async Task<int?> CheckAsync(int userId, int topicId)
         {
@@ -71,17 +72,20 @@ public static class WatchTopicRepositoryExtensions
         }
 
         /// <summary>
-        /// List all Watch Topics by User
+        /// Gets a page of the topics a user watches (with their topics loaded), the newest first.
         /// </summary>
         /// <param name="userId">
         /// The user identifier.
         /// </param>
         /// <param name="pageIndex">
-        /// The page Index.
+        /// The page Index (0 based).
         /// </param>
         /// <param name="pageSize">
         /// The page Size.
         /// </param>
+        /// <returns>
+        /// The watched topics of the page.
+        /// </returns>
         public Task<List<WatchTopic>> ListAsync(int userId,
             int pageIndex = 0,
             int pageSize = 10000000)

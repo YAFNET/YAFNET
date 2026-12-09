@@ -95,13 +95,13 @@ public static class MailQueueRepositoryExtensions
         }
 
         /// <summary>
-        /// The mail server accepted the mail: the content is removed, the mail is kept for the limit per hour and the
-        /// mail queue page.
+        /// Marks the mail as sent (the mail server accepted it): the content is removed, the mail is kept for the
+        /// limit per hour and the mail queue page.
         /// </summary>
         /// <param name="id">The mail id.</param>
         /// <param name="tries">The attempts.</param>
         /// <param name="now">The time (UTC).</param>
-        /// <returns>The task.</returns>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task MarkSentAsync(int id, int tries, DateTime now)
         {
             return repository.UpdateOnlyAsync(
@@ -113,12 +113,12 @@ public static class MailQueueRepositoryExtensions
         }
 
         /// <summary>
-        /// The mail is not sent again.
+        /// Marks the mail as failed: it is not sent again.
         /// </summary>
         /// <param name="id">The mail id.</param>
         /// <param name="tries">The attempts.</param>
         /// <param name="error">The error.</param>
-        /// <returns>The task.</returns>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task MarkFailedAsync(int id, int tries, string error)
         {
             var lastError = error.Truncate(1000);
@@ -129,13 +129,13 @@ public static class MailQueueRepositoryExtensions
         }
 
         /// <summary>
-        /// The mail is sent again at <paramref name="nextAttempt"/>.
+        /// Schedules another attempt to send the mail at <paramref name="nextAttempt"/>.
         /// </summary>
         /// <param name="id">The mail id.</param>
         /// <param name="tries">The attempts.</param>
         /// <param name="nextAttempt">The next attempt (UTC).</param>
         /// <param name="error">The error.</param>
-        /// <returns>The task.</returns>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task RetryLaterAsync(int id, int tries, DateTime nextAttempt, string error)
         {
             var lastError = error.Truncate(1000);
@@ -146,21 +146,22 @@ public static class MailQueueRepositoryExtensions
         }
 
         /// <summary>
-        /// The sender did not try the mail (e.g. after a lost connection): the next sender takes it.
+        /// Releases the lock of a mail the sender did not try (e.g. after a lost connection): the next sender takes it.
         /// </summary>
         /// <param name="id">The mail id.</param>
-        /// <returns>The task.</returns>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task ReleaseAsync(int id)
         {
             return repository.UpdateOnlyAsync(() => new MailQueue { LockedUntil = null }, m => m.ID == id);
         }
 
         /// <summary>
-        /// The mail server throttles the sending: no waiting mail is sent before <paramref name="until"/> (saved in
-        /// the queue, so the pause is kept after a restart and on the other servers of a web farm).
+        /// Pauses the sending when the mail server throttles it: no waiting mail is sent before
+        /// <paramref name="until"/> (saved in the queue, so the pause is kept after a restart and on the other
+        /// servers of a web farm).
         /// </summary>
         /// <param name="until">The end of the pause (UTC).</param>
-        /// <returns>The task.</returns>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task PauseAsync(DateTime until)
         {
             return repository.UpdateOnlyAsync(
@@ -183,7 +184,7 @@ public static class MailQueueRepositoryExtensions
         /// </summary>
         /// <param name="ids">The mail ids (null: all failed and waiting mails).</param>
         /// <param name="now">The time (UTC).</param>
-        /// <returns>The number of mails.</returns>
+        /// <returns>The number of mails that get a new attempt.</returns>
         public Task<int> RetryNowAsync(IList<int> ids, DateTime now)
         {
             if (ids is null)
@@ -206,7 +207,7 @@ public static class MailQueueRepositoryExtensions
         /// </summary>
         /// <param name="sentBefore">The time (UTC).</param>
         /// <param name="failedBefore">The time (UTC).</param>
-        /// <returns>The task.</returns>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task CleanUpAsync(DateTime sentBefore, DateTime failedBefore)
         {
             await repository.DeleteAsync(m => m.Status == Sent && m.SentOn < sentBefore);

@@ -36,7 +36,7 @@ using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The Forum Repository Extensions
+/// The Forum repository extensions: save, list, move and delete forums, and keep their stats up to date.
 /// </summary>
 public static class ForumRepositoryExtensions
 {
@@ -46,16 +46,17 @@ public static class ForumRepositoryExtensions
     extension(IRepository<Forum> repository)
     {
         /// <summary>
-        /// Saves a Forum or if forumId is null creates a new Forum
+        /// Saves a forum, or creates a new forum if <paramref name="forumId"/> is <c>null</c>. When an existing forum
+        /// is moved to another category its sub forums are moved with it.
         /// </summary>
         /// <param name="forumId">
-        /// The forum id.
+        /// The forum id, <c>null</c> for a new forum.
         /// </param>
         /// <param name="categoryId">
         /// The category id.
         /// </param>
         /// <param name="parentId">
-        /// The parent id.
+        /// The id of the parent forum, <c>null</c> or <c>0</c> for a forum without parent.
         /// </param>
         /// <param name="name">
         /// The name.
@@ -67,25 +68,25 @@ public static class ForumRepositoryExtensions
         /// The sort order.
         /// </param>
         /// <param name="locked">
-        /// The locked.
+        /// If set to <c>true</c> the forum is locked.
         /// </param>
         /// <param name="hidden">
-        /// The hidden.
+        /// If set to <c>true</c> the forum is hidden from users without read access.
         /// </param>
         /// <param name="isTest">
-        /// The is test.
+        /// If set to <c>true</c> the forum is a test forum (its posts don't count).
         /// </param>
         /// <param name="moderated">
-        /// The moderated.
+        /// If set to <c>true</c> the posts of the forum are moderated.
         /// </param>
         /// <param name="moderatedPostCount">
-        /// The moderated post count.
+        /// The number of posts after which the posts of a user are no longer moderated, or <c>null</c>.
         /// </param>
         /// <param name="isModeratedNewTopicOnly">
-        /// The is moderated new topic only.
+        /// If set to <c>true</c> only new topics are moderated.
         /// </param>
         /// <param name="remoteUrl">
-        /// The remote url.
+        /// The url of the forum if it is a link to another site, or empty.
         /// </param>
         /// <param name="themeUrl">
         /// The theme url.
@@ -97,7 +98,7 @@ public static class ForumRepositoryExtensions
         /// The styles.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The id of the saved or new forum.
         /// </returns>
         public int Save(int? forumId,
             int categoryId,
@@ -197,13 +198,13 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Checks if selected forum has already sub forums
+        /// Checks if the forum has sub forums.
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        /// <c>true</c> if the forum has at least one sub forum.
         /// </returns>
         public bool IsParentsChecker(int forumId)
         {
@@ -237,13 +238,13 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists all forums by Board Id
+        /// Lists all categories of the board with their forums, sorted by the sort order of the categories and forums.
         /// </summary>
         /// <param name="boardId">
         /// The board Id.
         /// </param>
         /// <returns>
-        /// Returns all Forums for the selected Board Id
+        /// The categories with their forums; a category without forums is listed once with an empty forum.
         /// </returns>
         public List<Tuple<Category,Forum>> ListAll(int boardId)
         {
@@ -258,7 +259,8 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists all forums accessible to a user
+        /// Lists the forums of the active categories of the board that the user can read, without the forums that
+        /// are links to other sites.
         /// </summary>
         /// <param name="boardId">
         /// The board Id.
@@ -267,7 +269,7 @@ public static class ForumRepositoryExtensions
         /// The user Id.
         /// </param>
         /// <returns>
-        /// Returns all forums accessible to a user
+        /// The forums with their category and the access of the user.
         /// </returns>
         public List<Tuple<Forum, Category, ActiveAccess>> ListAllWithAccess(int boardId,
             int userId)
@@ -342,13 +344,13 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists all forums within a given category
+        /// Lists the forums without parent of a category of the current board (only if the category is active).
         /// </summary>
         /// <param name="categoryId">
         /// The category ID.
         /// </param>
         /// <returns>
-        /// Returns Sorted Forums
+        /// The forums, sorted by their sort order.
         /// </returns>
         public List<ForumSorted> ListAllFromCategory(int categoryId)
         {
@@ -377,7 +379,8 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the forum list all sorted, with Access and paged, by search term
+        /// Gets the forums the user can read whose name contains the search term, grouped by category and ordered
+        /// as a tree (for a forum select). The forum list is cached per page user for 5 minutes.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -386,10 +389,10 @@ public static class ForumRepositoryExtensions
         /// The user id.
         /// </param>
         /// <param name="searchTerm">
-        /// Filter Forums by Search Term
+        /// The text the forum names must contain (case is ignored).
         /// </param>
         /// <returns>
-        /// Returns all Sorted Forums
+        /// The matching forums grouped by category.
         /// </returns>
         public List<SelectGroup> ListAllSorted(int boardId,
             int userId,
@@ -405,7 +408,8 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the forum list all sorted, with Access and paged, by search term
+        /// Gets a forum the user can read as a select group of its category (for a forum select). The forum list is
+        /// cached per page user for 5 minutes.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -414,10 +418,10 @@ public static class ForumRepositoryExtensions
         /// The user id.
         /// </param>
         /// <param name="forumId">
-        /// Filter Forums by forum Id
+        /// The id of the forum.
         /// </param>
         /// <returns>
-        /// Return the selected forum as Select Group
+        /// The forum in the group of its category, or an empty list if the user can't read the forum.
         /// </returns>
         public List<SelectGroup> ListAllSorted(int boardId,
             int userId,
@@ -432,7 +436,8 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the forum list all sorted, with Access and paged.
+        /// Gets one page of the forums the user can read, grouped by category and ordered as a tree (for a forum
+        /// select). The forum list is cached per page user for 5 minutes.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -447,10 +452,10 @@ public static class ForumRepositoryExtensions
         /// The page size
         /// </param>
         /// <param name="pager">
-        /// the pager
+        /// Returns the pager with the page index, page size and total number of forums.
         /// </param>
         /// <returns>
-        /// Returns Paged list of forums
+        /// The forums of the page grouped by category.
         /// </returns>
         public List<SelectGroup> ListAllSorted(int boardId,
             int userId,
@@ -472,7 +477,9 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists all forums
+        /// Lists one page of the forums of the active categories of the board for the forum index, with their
+        /// stats, last post, number of viewers and number of sub forums. A forum without read access is listed
+        /// unless it is hidden.
         /// </summary>
         /// <param name="boardId">
         /// The Board ID
@@ -481,13 +488,13 @@ public static class ForumRepositoryExtensions
         /// The user ID.
         /// </param>
         /// <param name="categoryId">
-        /// The category ID.
+        /// The category ID, or <c>null</c> for all categories.
         /// </param>
         /// <param name="parentId">
-        /// The Parent ID.
+        /// The Parent ID, or <c>null</c> for the forums of all levels.
         /// </param>
         /// <param name="findLastRead">
-        /// Indicates if the Table should Contain the last Access Date
+        /// If set to <c>true</c> the last access dates of the user to the forum and to its last topic are read.
         /// </param>
         /// <param name="pageIndex">
         /// The Current Page Index
@@ -496,7 +503,7 @@ public static class ForumRepositoryExtensions
         /// The Number of items to retrieve.
         /// </param>
         /// <returns>
-        /// Returns List of Forum Read
+        /// The forums of the page (each row has the total number of forums).
         /// </returns>
         public async Task<List<ForumRead>> ListReadAsync(int boardId,
             int userId,
@@ -627,13 +634,14 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Deletes a forum
+        /// Deletes a forum with its topics, posts and all other data of the forum; its sub forums become forums
+        /// without parent.
         /// </summary>
         /// <param name="forumId">
         /// The forum ID.
         /// </param>
         /// <returns>
-        /// Indicate that forum has been deleted
+        /// Always <c>true</c>.
         /// </returns>
         public async Task<bool> DeleteAsync(int forumId)
         {
@@ -673,7 +681,8 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Deletes a Forum and Moves the Content to a new Forum
+        /// Deletes a forum and moves its topics, drafts, scheduled topics and user access masks to another forum;
+        /// its sub forums become forums without parent.
         /// </summary>
         /// <param name="oldForumId">
         /// The Current Forum ID
@@ -682,7 +691,7 @@ public static class ForumRepositoryExtensions
         /// The New Forum ID
         /// </param>
         /// <returns>
-        /// Indicates that forum has been deleted
+        /// Always <c>true</c>.
         /// </returns>
         public async Task<bool> MoveAsync(int oldForumId, int newForumId)
         {
@@ -753,7 +762,8 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Return admin view of Categories with Forums/Sub-forums ordered accordingly.
+        /// Lists the forums of the board the user can moderate that have unapproved or reported posts, with the
+        /// number of these posts, sorted by category and forum.
         /// </summary>
         /// <param name="userId">
         /// The User ID
@@ -762,7 +772,7 @@ public static class ForumRepositoryExtensions
         /// The Board ID
         /// </param>
         /// <returns>
-        /// Returns the Moderator List for the Board
+        /// The forums with unapproved or reported posts.
         /// </returns>
         public List<ModerateForum> ModerateList(int userId,
             int boardId)
@@ -836,7 +846,8 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Updates the Forum Stats (Posts and Topics Count).
+        /// Updates the number of posts and topics of the forum, counted from the topics of the forum and of its
+        /// direct sub forums (not deleted, with posts).
         /// </summary>
         /// <param name="forumId">The forum identifier.</param>
         public void UpdateStats(int forumId)
@@ -857,7 +868,8 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Updates the Forum Last Post.
+        /// Updates the last post of the forum to the latest approved, not deleted post of the forum, or clears it
+        /// when there is none.
         /// </summary>
         /// <param name="forumId">The forum identifier.</param>
         public void UpdateLastPost(int forumId)
@@ -901,7 +913,7 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Re-Order all Forums By Name Ascending
+        /// Sets the sort order of the forums by their name, ascending.
         /// </summary>
         /// <param name="forums">
         /// The List of forums to be sorted
@@ -925,7 +937,7 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Re-Order all Forums By Name Descending
+        /// Sets the sort order of the forums by their name, descending.
         /// </summary>
         /// <param name="forums">
         /// The List of forums to be sorted
@@ -949,13 +961,14 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// The SortList.
+        /// Converts the forums of a moderator to sorted forum items with category, link and icon; a sub forum
+        /// name gets a leading dash.
         /// </summary>
         /// <param name="listSource">
-        /// The list source.
+        /// The forums of the moderator.
         /// </param>
         /// <returns>
-        /// Returns the Sorted Moderator List
+        /// The forum items in the order of the source.
         /// </returns>
         public List<ForumSorted> SortModeratorList(IEnumerable<ModeratorsForums> listSource)
         {
@@ -972,13 +985,14 @@ public static class ForumRepositoryExtensions
         }
 
         /// <summary>
-        /// The SortList.
+        /// Groups the forums (ordered as a tree) by category as select groups; the names are html encoded and sub
+        /// forums are indented per level.
         /// </summary>
         /// <param name="listSource">
-        /// The list source.
+        /// The forums with their depth in the tree.
         /// </param>
         /// <returns>
-        /// Returns the Sorted List
+        /// One select group per category with its forums.
         /// </returns>
         private List<SelectGroup> SortList(IEnumerable<(Tuple<Forum, Category, ActiveAccess> Item, int Depth)> listSource)
         {

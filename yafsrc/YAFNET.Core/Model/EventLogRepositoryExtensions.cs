@@ -47,19 +47,20 @@ public static class EventLogRepositoryExtensions
     extension(IRepository<EventLog> repository)
     {
         /// <summary>
-        /// Gets the Event Log (Paged)
+        /// Gets a page of the event log entries of the board in a period (the newest first) with their users;
+        /// the old entries are deleted first (see <c>DeleteOld</c>).
         /// </summary>
         /// <param name="boardId">
-        /// The board id.
+        /// The board id (default: the current board).
         /// </param>
         /// <param name="maxRows">
-        /// The max rows.
+        /// The maximum number of entries that are kept.
         /// </param>
         /// <param name="maxDays">
-        /// The max days.
+        /// The number of days the entries are kept.
         /// </param>
         /// <param name="pageIndex">
-        /// The page index.
+        /// The zero based page index.
         /// </param>
         /// <param name="pageSize">
         /// The page size.
@@ -71,13 +72,13 @@ public static class EventLogRepositoryExtensions
         /// The to date.
         /// </param>
         /// <param name="eventType">
-        /// The event Type.
+        /// Only the entries of this type (<see langword="null"/> for all types).
         /// </param>
         /// <param name="spamOnly">
-        /// The spam Only.
+        /// A value indicating whether only the spam entries (the spam log) are listed.
         /// </param>
         /// <returns>
-        /// Returns a Paged List of the Event Log
+        /// The entries of the page; <c>TotalRows</c> holds the number of all listed entries.
         /// </returns>
         public List<PagedEventLog> ListPaged(int? boardId,
             int maxRows,
@@ -223,13 +224,15 @@ public static class EventLogRepositoryExtensions
         }
 
         /// <summary>
-        /// Delete Old Entries
+        /// Deletes the entries (of all boards) that are older than <paramref name="maxDays"/> days; when there are
+        /// at least <paramref name="maxRows"/> + 50 entries, the oldest entries are deleted down to
+        /// <paramref name="maxRows"/>.
         /// </summary>
         /// <param name="maxRows">
-        /// The max rows.
+        /// The maximum number of entries that are kept.
         /// </param>
         /// <param name="maxDays">
-        /// The max days.
+        /// The number of days the entries are kept.
         /// </param>
         public void DeleteOld(int maxRows,
             int maxDays)

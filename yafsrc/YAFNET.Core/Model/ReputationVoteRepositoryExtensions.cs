@@ -36,7 +36,7 @@ using YAF.Types.Models;
 public static class ReputationVoteRepositoryExtensions
 {
     /// <summary>
-    /// The update or add Reputation Vote.
+    /// Saves the time of a reputation vote of a user for another user (adds the vote or updates its time).
     /// </summary>
     /// <param name="repository">
     /// The repository.
@@ -47,6 +47,7 @@ public static class ReputationVoteRepositoryExtensions
     /// <param name="toUserId">
     /// The to user id.
     /// </param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     public async static Task UpdateOrAddAsync(
         this IRepository<ReputationVote> repository,
         int fromUserId,

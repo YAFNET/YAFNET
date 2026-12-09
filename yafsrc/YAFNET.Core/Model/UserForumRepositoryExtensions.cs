@@ -30,7 +30,7 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// The UserForum Repository Extensions
+/// The UserForum repository extensions: the access masks of single users in forums (e.g. forum moderators).
 /// </summary>
 public static class UserForumRepositoryExtensions
 {
@@ -38,11 +38,11 @@ public static class UserForumRepositoryExtensions
     extension(IRepository<UserForum> repository)
     {
         /// <summary>
-        /// Deletes the specified user identifier.
+        /// Deletes the access of a user in a forum.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <param name="forumId">The forum identifier.</param>
-        /// <returns>Returns if deleting was successful or not</returns>
+        /// <returns><c>true</c> if the access was deleted.</returns>
         public bool Delete(int userId, int forumId)
         {
             var success = repository.DbAccess.Execute(
@@ -52,14 +52,17 @@ public static class UserForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the User (Moderator) Forum List
+        /// Gets the users with an own access in a forum, with their access masks.
         /// </summary>
         /// <param name="userId">
-        /// The user Id.
+        /// The user Id, or <c>null</c> for all users.
         /// </param>
         /// <param name="forumId">
         /// The forum Id.
         /// </param>
+        /// <returns>
+        /// The users with their forum access and access mask.
+        /// </returns>
         public List<Tuple<User, UserForum, AccessMask>> List(int? userId,
             int forumId)
         {
@@ -84,7 +87,7 @@ public static class UserForumRepositoryExtensions
         }
 
         /// <summary>
-        /// Save the User Forum
+        /// Sets the access mask of a user in a forum (adds the access if the user has none in the forum).
         /// </summary>
         /// <param name="userId">
         /// The user id.

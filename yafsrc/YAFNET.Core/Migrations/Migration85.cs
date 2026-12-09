@@ -37,12 +37,12 @@ using YAF.Types.Interfaces.Data;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 85 Migrations
+/// Migration 85: adds the Flags column to the Category table.
 /// </summary>
 public class Migration85 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
-    /// Migrate Repositories (Database).
+    /// Upgrades the Category table.
     /// </summary>
     /// <param name="dbAccess">
     ///     The Database access.
@@ -62,7 +62,7 @@ public class Migration85 : IRepositoryMigration, IHaveServiceLocator
         return Task.CompletedTask;
     }
 
-    /// <summary>Upgrades the Category table.</summary>
+    /// <summary>Upgrades the Category table: adds the Flags column.</summary>
     /// <param name="repository">The repository.</param>
     /// <param name="dbCommand">The database command.</param>
     private static void UpgradeTable(IRepository<Category> repository, IDbCommand dbCommand)
@@ -76,7 +76,7 @@ public class Migration85 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Gets ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     /// <value>The service locator.</value>
     public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;

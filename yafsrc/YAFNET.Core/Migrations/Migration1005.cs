@@ -31,13 +31,13 @@ using ServiceStack.DataAnnotations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 1005 Migrations
+/// Migration 1005: makes the push endpoint of the device subscriptions, the tag name and the report text unlimited text and hides the existing forums from the users without read access.
 /// </summary>
 [Description("Increase the push endpoint of the device subscriptions, the tag name and the report text to unlimited text, hide the existing forums from the users without read access.")]
 public class Migration1005 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Hides the existing forums from the users without read access and widens the endpoint, tag name and report text columns (not on SQLite).
     /// </summary>
     public override void Up()
     {

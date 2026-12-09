@@ -29,13 +29,13 @@ using ServiceStack.DataAnnotations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 1004 Migrations
+/// Migration 1004: removes old board settings.
 /// </summary>
 [Description("Remove old Board Settings")]
 public class Migration1004 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Deletes the old board settings (versionname, lastiplistimport, showmoderatorlist, cdvversion) from the registry.
     /// </summary>
     public override void Up()
     {

@@ -39,11 +39,11 @@ public static class IgnoreUserRepositoryExtensions
     extension(IRepository<IgnoreUser> repository)
     {
         /// <summary>
-        /// Deletes the specified user identifier.
+        /// Removes a user from the ignore list of the user.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
-        /// <param name="ignoreUserId">The ignore user identifier.</param>
-        /// <returns>Returns if deleting was successfully or not</returns>
+        /// <param name="ignoreUserId">The id of the ignored user.</param>
+        /// <returns><see langword="true"/> if the ignored user was removed from the list.</returns>
         public async Task<bool> DeleteAsync(int userId,
             int ignoreUserId)
         {
@@ -58,7 +58,7 @@ public static class IgnoreUserRepositoryExtensions
         }
 
         /// <summary>
-        /// Add Ignored User
+        /// Adds a user to the ignore list of the user, if the user is not on the list yet.
         /// </summary>
         /// <param name="userId">
         /// The user id.
@@ -66,6 +66,9 @@ public static class IgnoreUserRepositoryExtensions
         /// <param name="ignoredUserId">
         /// The ignored user id.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task AddIgnoredUserAsync(int userId,
             int ignoredUserId)
         {
@@ -78,11 +81,14 @@ public static class IgnoreUserRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the List of Ignored Users
+        /// Gets the users the user ignores.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
         /// </param>
+        /// <returns>
+        /// The ignored users.
+        /// </returns>
         public Task<List<User>> IgnoredUsersAsync(int userId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<IgnoreUser>();

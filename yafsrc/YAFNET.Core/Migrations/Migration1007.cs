@@ -30,13 +30,13 @@ using YAF.Core.Helpers;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 1007 Migrations
+/// Migration 1007: adds the board to the event log entries and the achievements.
 /// </summary>
 [Description("Adds the board to the event log entries (the existing entries get the board of their user) and the achievements (the tables and the default achievements of the boards).")]
 public class Migration1007 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Adds the board to the event log entries and the achievements.
     /// </summary>
     public override void Up()
     {

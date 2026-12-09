@@ -30,7 +30,7 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// The TopicRead Repository Extensions
+/// The TopicReadTracking repository extensions: the times the users last read the topics.
 /// </summary>
 public static class TopicReadTrackingRepositoryExtensions
 {
@@ -40,7 +40,7 @@ public static class TopicReadTrackingRepositoryExtensions
     extension(IRepository<TopicReadTracking> repository)
     {
         /// <summary>
-        /// The add or update.
+        /// Sets the read time of a topic for a user to the current time (adds it when the topic has no read time).
         /// </summary>
         /// <param name="userId">
         /// The user id.
@@ -117,7 +117,8 @@ public static class TopicReadTrackingRepositoryExtensions
         /// The user id.
         /// </param>
         /// <returns>
-        /// True if exactly one read time was deleted.
+        /// <c>true</c> if exactly one read time was deleted (a user with read times of several topics gets
+        /// <c>false</c>).
         /// </returns>
         public bool Delete(int userId)
         {
@@ -127,7 +128,7 @@ public static class TopicReadTrackingRepositoryExtensions
         }
 
         /// <summary>
-        /// The last read.
+        /// Gets the time the user last read a topic.
         /// </summary>
         /// <param name="userId">
         /// The user id.
@@ -135,6 +136,9 @@ public static class TopicReadTrackingRepositoryExtensions
         /// <param name="topicId">
         /// The topic id.
         /// </param>
+        /// <returns>
+        /// The read time, or <c>null</c> if the user has no read time for the topic.
+        /// </returns>
         public DateTime? LastRead(int userId,
             int topicId)
         {

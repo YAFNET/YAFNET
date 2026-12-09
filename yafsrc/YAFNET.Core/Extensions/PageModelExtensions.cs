@@ -30,7 +30,7 @@ using System.Linq;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 /// <summary>
-/// The page model extensions.
+/// Extensions for the <see cref="PageModel"/>.
 /// </summary>
 public static class PageModelExtensions
 {
@@ -38,10 +38,10 @@ public static class PageModelExtensions
     extension(PageModel pageModel)
     {
         /// <summary>
-        /// Registers the Java Script block.
+        /// Registers a JavaScript block (in the temp data) that the next rendered page runs on startup.
         /// </summary>
         /// <param name="scriptBlock">The script block.</param>
-        /// <returns>PageModel.</returns>
+        /// <returns>The page model.</returns>
         public PageModel RegisterJsBlock(string scriptBlock)
         {
             var tempData = pageModel.TempData;
@@ -52,16 +52,16 @@ public static class PageModelExtensions
         }
 
         /// <summary>
-        /// The toast message.
+        /// Sets a toast message (in the temp data) that the next rendered page shows.
         /// </summary>
         /// <param name="type">
-        /// The type.
+        /// The message type (e.g. <c>success</c> or <c>warning</c>).
         /// </param>
         /// <param name="body">
-        /// The body.
+        /// The message text.
         /// </param>
         /// <returns>
-        /// The <see cref="PageModel"/>.
+        /// The page model.
         /// </returns>
         public PageModel ToastMessage(string type, string body)
         {
@@ -74,7 +74,7 @@ public static class PageModelExtensions
         }
 
         /// <summary>
-        /// Show BootBox Confirm Modal
+        /// Sets a BootBox confirm dialog (in the temp data) that the next rendered page shows.
         /// </summary>
         /// <param name="title">
         /// The title.
@@ -83,16 +83,16 @@ public static class PageModelExtensions
         /// The text.
         /// </param>
         /// <param name="yes">
-        /// The yes.
+        /// The text of the yes button.
         /// </param>
         /// <param name="no">
-        /// The no.
+        /// The text of the no button.
         /// </param>
         /// <param name="link">
-        /// The link.
+        /// The link that is opened when the user confirms.
         /// </param>
         /// <returns>
-        /// The <see cref="PageModel"/>.
+        /// The page model.
         /// </returns>
         public PageModel ConfirmModal(string title,
             string text,

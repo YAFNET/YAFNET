@@ -27,17 +27,17 @@ namespace YAF.Core.Extensions;
 using System;
 
 /// <summary>
-/// The DateTime extensions.
+/// Extensions for the <see cref="IDateTimeService"/>.
 /// </summary>
 public static class IDateTimeServiceExtensions
 {
     /// <param name="dateTimeInstance">
-    /// The datetime.
+    /// The date time service.
     /// </param>
     extension(IDateTimeService dateTimeInstance)
     {
         /// <summary>
-        /// Format objectDateTime according to the format enum. "[error]" if the value is invalid.
+        /// Formats a date time value in the format of <paramref name="format"/>.
         /// </summary>
         /// <param name="format">
         /// The format.
@@ -46,7 +46,7 @@ public static class IDateTimeServiceExtensions
         /// The object date time.
         /// </param>
         /// <returns>
-        /// Formatted datetime or "[error]" if invalid.
+        /// The formatted date time, or <c>[error]</c> if the value is no date time.
         /// </returns>
         public string Format(DateTimeFormat format,
             object objectDateTime)
@@ -76,13 +76,13 @@ public static class IDateTimeServiceExtensions
         }
 
         /// <summary>
-        /// The format date time topic.
+        /// Formats a date time value (converted with the invariant culture) in the topic format.
         /// </summary>
         /// <param name="objectDateTime">
         /// The object date time.
         /// </param>
         /// <returns>
-        /// The format date time topic.
+        /// The formatted date time, or <c>[error]</c> if the value is no date time.
         /// </returns>
         public string FormatDateTimeTopic(object objectDateTime)
         {

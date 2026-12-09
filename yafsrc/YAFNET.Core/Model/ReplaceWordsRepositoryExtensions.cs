@@ -34,13 +34,13 @@ using YAF.Types.Models;
 public static class ReplaceWordsRepositoryExtensions
 {
     /// <summary>
-    /// Saves changes to a word.
+    /// Adds a replace word or saves changes to a replace word of the board (nothing is changed for the id of a word of another board).
     /// </summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="replaceWordId">The replace word identifier.</param>
+    /// <param name="replaceWordId">The replace word identifier, or <c>null</c> to add a new word.</param>
     /// <param name="badWord">The bad word.</param>
     /// <param name="goodWord">The good word.</param>
-    /// <param name="boardId">The board identifier.</param>
+    /// <param name="boardId">The board identifier (default: the current board).</param>
     /// <returns>False if the bad word is already a replace word of the board.</returns>
     public async static Task<bool> SaveAsync(
         this IRepository<ReplaceWords> repository,

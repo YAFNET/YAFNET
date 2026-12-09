@@ -29,13 +29,13 @@ namespace YAF.Core.Migrations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 92 Migrations
+/// Migration 89: creates the private message table.
 /// </summary>
 [Description("create private message table")]
 public class Migration89 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Creates the private message table if it does not exist.
     /// </summary>
     public override void Up()
     {

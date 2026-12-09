@@ -29,7 +29,7 @@ using Microsoft.Extensions.Hosting;
 namespace YAF.Core.Extensions;
 
 /// <summary>
-///     The IHostBuilder extensions.
+///     Extensions for the <see cref="IHostBuilder"/>.
 /// </summary>
 public static class HostingHostBuilderExtensions
 {
@@ -37,18 +37,18 @@ public static class HostingHostBuilderExtensions
     extension(IHostBuilder hostBuilder)
     {
         /// <summary>
-        /// Use the autofac service provider factory.
+        /// Uses Autofac as the service provider of the host.
         /// </summary>
-        /// <returns>The <see cref="IHostBuilder"/>.</returns>
+        /// <returns>The host builder.</returns>
         public IHostBuilder UseAutofacServiceProviderFactory()
         {
             return hostBuilder.UseServiceProviderFactory(new AutofacServiceProviderFactory());
         }
 
         /// <summary>
-        /// Configure Yaf Logging
+        /// Adds the logger that writes to the event log table of the forum.
         /// </summary>
-        /// <returns>The <see cref="IHostBuilder"/>.</returns>
+        /// <returns>The host builder.</returns>
         public IHostBuilder ConfigureYafLogging()
         {
             return hostBuilder.ConfigureLogging(logging =>

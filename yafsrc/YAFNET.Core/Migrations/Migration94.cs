@@ -27,13 +27,13 @@ namespace YAF.Core.Migrations;
 using ServiceStack.DataAnnotations;
 
 /// <summary>
-/// Version 94 Migrations
+/// Migration 94: increases the length of the profile field interests to 4000 characters.
 /// </summary>
 [Description("Increase user profile field interests to 4000.")]
 public class Migration94 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Widens the Profile_Interests column of the identity users to 4000 characters (not on SQLite).
     /// </summary>
     public override void Up()
     {

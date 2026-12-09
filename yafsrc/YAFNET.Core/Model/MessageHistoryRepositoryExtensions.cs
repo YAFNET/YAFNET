@@ -40,16 +40,18 @@ public static class MessageHistoryRepositoryExtensions
     extension(IRepository<MessageHistory> repository)
     {
         /// <summary>
-        /// Gets the List of all message changes.
+        /// Gets the edit history of the message: the old versions ordered by edit time and the current version as
+        /// the last entry; the old versions of all messages older than <paramref name="daysToClean"/> days are
+        /// deleted first.
         /// </summary>
         /// <param name="messageId">
         /// The Message ID.
         /// </param>
         /// <param name="daysToClean">
-        /// Days to clean.
+        /// The number of days the old versions are kept.
         /// </param>
         /// <returns>
-        /// Returns the List of all message changes.
+        /// The versions of the message with their editors and topic, empty if the message does not exist.
         /// </returns>
         public List<MessageHistoryTopic> List(int messageId,
             int daysToClean)
@@ -126,10 +128,10 @@ public static class MessageHistoryRepositoryExtensions
         }
 
         /// <summary>
-        /// Delete all message variants older then DaysToClean
+        /// Deletes the old versions of all messages that were edited more than <paramref name="daysToClean"/> days ago.
         /// </summary>
         /// <param name="daysToClean">
-        /// The days to clean.
+        /// The number of days the old versions are kept.
         /// </param>
         private void DeleteOlderThen(int daysToClean)
         {

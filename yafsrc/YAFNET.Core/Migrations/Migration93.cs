@@ -29,13 +29,13 @@ using ServiceStack.DataAnnotations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 93 Migrations
+/// Migration 93: adds the UserAgent column to the Active table.
 /// </summary>
 [Description("Add UserAgent column to Active table.")]
 public class Migration93 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Adds the UserAgent column to the Active table if it does not exist.
     /// </summary>
     public override void Up()
     {

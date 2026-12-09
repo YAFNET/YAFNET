@@ -25,16 +25,20 @@
 namespace YAF.Core.Extensions;
 
 /// <summary>
-/// The db access extensions.
+/// Extensions for the database access and its commands.
 /// </summary>
 public static class DbAccessV2Extensions
 {
     /// <summary>
-    /// The replace command text.
+    /// Replaces <c>{databaseOwner}</c> and <c>{objectQualifier}</c> in the command text with the configured database
+    /// owner and object qualifier.
     /// </summary>
     /// <param name="dbCommand">
     /// The db command.
     /// </param>
+    /// <returns>
+    /// The same command.
+    /// </returns>
     public static DbCommand ReplaceCommandText(this DbCommand dbCommand)
     {
         var commandText = dbCommand.CommandText;
@@ -48,16 +52,16 @@ public static class DbAccessV2Extensions
     }
 
     /// <summary>
-    /// Test the DB Connection.
+    /// Tests the database connection by opening a connection.
     /// </summary>
     /// <param name="dbAccess">
     /// The db Access.
     /// </param>
     /// <param name="exceptionMessage">
-    /// outbound ExceptionMessage
+    /// The message of the database exception when the connection failed, otherwise an empty string.
     /// </param>
     /// <returns>
-    /// true if successfully connected
+    /// <see langword="true"/> if the connection could be opened.
     /// </returns>
     public static bool TestConnection(this IDbAccess dbAccess, out string exceptionMessage)
     {

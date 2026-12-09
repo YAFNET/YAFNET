@@ -47,7 +47,7 @@ public static class MessageRepositoryExtensions
     extension(IRepository<Message> repository)
     {
         /// <summary>
-        /// Checks if the User has replied to the specific topic.
+        /// Checks whether the user has a post in the topic (any post, also deleted or unapproved ones).
         /// </summary>
         /// <param name="topicId">
         /// The topic Id.
@@ -56,7 +56,7 @@ public static class MessageRepositoryExtensions
         /// The user id.
         /// </param>
         /// <returns>
-        /// Returns if true or not
+        /// <see langword="true"/> if the user has posted in the topic.
         /// </returns>
         public bool RepliedTopic(int topicId,
             int userId)
@@ -65,13 +65,13 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// The get message.
+        /// Gets the message with its referenced records loaded (e.g. its topic).
         /// </summary>
         /// <param name="messageId">
         /// The message id.
         /// </param>
         /// <returns>
-        /// The <see cref="Tuple"/>.
+        /// The message, or <see langword="null"/> when it doesn't exist.
         /// </returns>
         public Message GetMessage(int messageId)
         {
@@ -79,13 +79,14 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// The get message.
+        /// Gets the message with its topic, its author and its forum (no access check).
         /// </summary>
         /// <param name="messageId">
         /// The message id.
         /// </param>
         /// <returns>
-        /// The <see cref="Tuple"/>.
+        /// The topic, the message, the author and the forum, or <see langword="null"/> when the message doesn't
+        /// exist.
         /// </returns>
         public Tuple<Topic, Message, User, Forum> GetMessageAsTuple(int messageId)
         {
@@ -99,16 +100,17 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the message with access.
+        /// Gets the message with its topic, its author and its forum, when the user can read the forum.
         /// </summary>
         /// <param name="messageId">
         /// The message id.
         /// </param>
         /// <param name="userId">
-        /// The user id.
+        /// The id of the user whose read access is checked.
         /// </param>
         /// <returns>
-        /// The <see cref="Tuple"/>.
+        /// The topic, the message, the author and the forum, or <see langword="null"/> when the message doesn't
+        /// exist or the user can't read it.
         /// </returns>
         public Tuple<Topic, Message, User, Forum> GetMessageWithAccess(int messageId,
             int userId)
@@ -124,13 +126,13 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the deleted posts.
+        /// Gets the posts of the board that are flagged as deleted (in active categories).
         /// </summary>
         /// <param name="boardId">
         /// The board id.
         /// </param>
         /// <returns>
-        /// List of deleted posts.
+        /// The deleted posts with their forum and topic.
         /// </returns>
         public List<Tuple<Forum, Topic, Message>> GetDeletedMessages(int boardId)
         {
@@ -144,7 +146,7 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Get the (paged) deleted posts.
+        /// Gets a page of the posts of the board that are flagged as deleted (in active categories).
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -156,7 +158,7 @@ public static class MessageRepositoryExtensions
         /// The page size.
         /// </param>
         /// <returns>
-        /// List of deleted Topics
+        /// The deleted posts of the page with the total number of deleted posts.
         /// </returns>
         public List<PagedMessage> GetDeletedMessagesPaged(int boardId,
             int pageIndex,
@@ -221,7 +223,8 @@ public static class MessageRepositoryExtensions
     }
 
     /// <summary>
-    /// Gets the Post List Paged
+    /// Gets a page of the approved posts of a topic, in the order they were posted, with their authors, ranks,
+    /// thanks and the reputation vote of the user.
     /// </summary>
     /// <param name="repository">
     /// The repository.
@@ -230,19 +233,19 @@ public static class MessageRepositoryExtensions
     /// The topic id.
     /// </param>
     /// <param name="userId">
-    /// The user Id.
+    /// The id of the user who views the topic (for the thanks and reputation votes of the user).
     /// </param>
     /// <param name="updateViewCount">
-    /// The update view count.
+    /// Indicates whether the view count of the topic is increased.
     /// </param>
     /// <param name="showDeleted">
-    /// The show deleted.
+    /// Indicates whether the posts that are flagged as deleted are included.
     /// </param>
     /// <param name="sincePostedDate">
-    /// The posted date.
+    /// Only posts posted at or after this date.
     /// </param>
     /// <param name="toPostedDate">
-    /// The to Posted Date.
+    /// Only posts posted at or before this date.
     /// </param>
     /// <param name="pageIndex">
     /// The page index.
@@ -251,10 +254,12 @@ public static class MessageRepositoryExtensions
     /// The Page size.
     /// </param>
     /// <param name="messagePosition">
-    /// The message Position.
+    /// The position of a post in the topic; when above 0 the page that contains this post is returned instead of
+    /// <paramref name="pageIndex"/>.
     /// </param>
     /// <returns>
-    /// Returns the Paged Post List
+    /// The posts of the page with the total number of posts and the page index (the last page when the
+    /// requested page is out of range).
     /// </returns>
     public static List<PagedMessage> PostListPaged(
         this IRepository<Message> repository,
@@ -424,11 +429,14 @@ public static class MessageRepositoryExtensions
     extension(IRepository<Message> repository)
     {
         /// <summary>
-        /// Gets the 10 Newest Posts of a Topic
+        /// Gets the 10 newest approved, not deleted posts of a topic, the newest first.
         /// </summary>
         /// <param name="topicId">
         /// The topic id.
         /// </param>
+        /// <returns>
+        /// The posts with their authors.
+        /// </returns>
         public List<Tuple<Message, User>> LastPosts(int topicId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
@@ -441,13 +449,14 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets all the post by a user.
+        /// Gets all posts of a user (also deleted and unapproved ones, of all boards) with their referenced records
+        /// loaded, the newest first.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
         /// </param>
         /// <returns>
-        /// Returns all the post by a user.
+        /// The posts of the user.
         /// </returns>
         public IOrderedEnumerable<Message> GetAllUserMessages(int userId)
         {
@@ -456,20 +465,23 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets all the post by a user. (With Read Access of current Page User)
+        /// Gets the newest approved, not deleted posts of a user in the forums the page user can read.
         /// </summary>
         /// <param name="boardId">
         /// The board Id.
         /// </param>
         /// <param name="userId">
-        /// The user Id.
+        /// The id of the author.
         /// </param>
         /// <param name="pageUserId">
-        /// The page User Id.
+        /// The id of the user whose read access is checked.
         /// </param>
         /// <param name="count">
-        /// The count.
+        /// The maximum number of posts.
         /// </param>
+        /// <returns>
+        /// The posts with their topics and authors, the newest first.
+        /// </returns>
         public List<Tuple<Message, Topic, User>> GetAllUserMessagesWithAccess(int boardId,
             int userId,
             int pageUserId,
@@ -492,17 +504,18 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets all messages by forum as Typed Search Message List.
+        /// Gets the approved, not deleted posts of a forum for the search index (no links to moved topics), the newest
+        /// first.
         /// </summary>
         /// <param name="forumId">
         ///     The forum Id.
         /// </param>
-        /// <param name="topicTags"></param>
+        /// <param name="topicTags">The tags that are passed to each <see cref="SearchMessage"/>.</param>
         /// <param name="changedSince">
         ///     Only the messages posted or edited after this time (utc), or all messages if not set.
         /// </param>
         /// <returns>
-        /// Returns all Messages as Typed Search Message List
+        /// The posts as search messages.
         /// </returns>
         public IEnumerable<SearchMessage> GetAllSearchMessagesByForum(int forumId, List<Tag> topicTags, DateTime? changedSince = null)
         {
@@ -529,7 +542,9 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Approves the message.
+        /// Approves the message: sets the approved flag, increases the post count of the author (not in forums that
+        /// don't count posts) and promotes the author, makes it the last post of its topic and forum, updates the search
+        /// index and raises the events for the forum statistics and the real-time update of the pages.
         /// </summary>
         /// <param name="messageId">
         /// The message identifier.
@@ -537,6 +552,7 @@ public static class MessageRepositoryExtensions
         /// <param name="forumId">
         /// The forum Id.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task ApproveAsync(int messageId, int forumId)
         {
             var message = repository.GetMessage(messageId);
@@ -599,10 +615,11 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Updates the flags.
+        /// Saves new flags of the message.
         /// </summary>
         /// <param name="messageId">The message identifier.</param>
-        /// <param name="flags">The flags.</param>
+        /// <param name="flags">The new flags (bit value of <see cref="MessageFlags"/>).</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task UpdateFlagsAsync(int messageId,
             int flags)
         {
@@ -610,7 +627,8 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Delete Message(s)
+        /// Deletes the message (and its replies when <paramref name="deleteLinked"/> is set), then updates the last
+        /// post of the topic and the forum statistics.
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
@@ -622,20 +640,21 @@ public static class MessageRepositoryExtensions
         /// The message.
         /// </param>
         /// <param name="isModeratorChanged">
-        /// The is moderator changed.
+        /// Indicates whether a moderator deletes the message.
         /// </param>
         /// <param name="deleteReason">
         /// The delete reason.
         /// </param>
         /// <param name="deleteLinked">
-        /// The delete linked.
+        /// Indicates whether the replies to the message are deleted too.
         /// </param>
         /// <param name="eraseMessage">
-        /// Delete Message from Db, only set IsDeleted flag
+        /// Erase the message from the database instead of only setting the deleted flag.
         /// </param>
         /// <param name="isTopicDeleteAction">
-        /// Indicator if we delete the entire topic
+        /// Indicates whether the message is deleted because the whole topic is deleted.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task DeleteAsync(int forumId,
             int topicId,
             Message message,
@@ -663,7 +682,8 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Restore Message(s)
+        /// Restores a deleted message (and its replies when <paramref name="restoreLinked"/> is set), then updates the last post of the topic and the forum
+        /// statistics.
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
@@ -677,6 +697,7 @@ public static class MessageRepositoryExtensions
         /// <param name="restoreLinked">
         /// Restore the replies (quotes) of the message too.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task RestoreAsync(int forumId,
             int topicId,
             Message message,
@@ -694,20 +715,22 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// message move function
+        /// Moves a message to another topic, optionally with its replies; removes the answer of the old topic when it
+        /// was moved, updates the search index, the last posts of both topics and the forum statistics.
         /// </summary>
         /// <param name="oldTopic">
-        /// The old topic.
+        /// The topic of the message.
         /// </param>
         /// <param name="message">
         /// The message.
         /// </param>
         /// <param name="moveToTopicId">
-        /// The move To Topic Id.
+        /// The id of the topic that gets the message.
         /// </param>
         /// <param name="moveAll">
-        /// The move all.
+        /// Indicates whether the replies to the message (and their replies) are moved too.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task MoveAsync(Topic oldTopic,
             Message message,
             int moveToTopicId,
@@ -810,11 +833,14 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// gets list of replies to message
+        /// Gets the approved replies to a message with their referenced records loaded.
         /// </summary>
         /// <param name="messageId">
         /// The message Id.
         /// </param>
+        /// <returns>
+        /// The replies to the message.
+        /// </returns>
         public List<Message> Replies(int messageId)
         {
             return repository.DbAccess.Execute(
@@ -822,20 +848,25 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Finds the first Unread or Newest Message
+        /// Finds the post of the topic that is shown: the given message if it is in the topic, otherwise the first
+        /// post newer than <paramref name="lastRead"/>, otherwise the newest post (or the first post when
+        /// <paramref name="lastRead"/> is not set). Only approved posts are used.
         /// </summary>
         /// <param name="topicId">
         /// The topic Id.
         /// </param>
         /// <param name="messageId">
-        /// The message Id.
+        /// The id of the message to find, or <see langword="null"/>.
         /// </param>
         /// <param name="lastRead">
-        /// The last read.
+        /// The date the user last read the topic (a date before the minimum database date means not set).
         /// </param>
         /// <param name="showDeleted">
-        /// The show Deleted.
+        /// Indicates whether the posts that are flagged as deleted are included.
         /// </param>
+        /// <returns>
+        /// The position of the post among the posts the user sees and its id (id 0 when the topic has no such post).
+        /// </returns>
         public (int MessagePosition, int MessageID) FindUnread(int topicId,
             int? messageId,
             DateTime lastRead,
@@ -975,14 +1006,16 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Copy current Message text over reported Message text.
+        /// Resolves the report of a message: marks the report as resolved by the user and removes the reported flag
+        /// of the message.
         /// </summary>
         /// <param name="messageId">
         /// The message Id.
         /// </param>
         /// <param name="userId">
-        /// The user Id.
+        /// The id of the user who resolves the report.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task ReportResolveAsync(int messageId,
             int userId)
         {
@@ -1003,7 +1036,8 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Saves the new Message
+        /// Saves a new post at the end of the topic: gives the author (not a guest) reputation points, adds the post to
+        /// the search index and approves it when the approved flag is set.
         /// </summary>
         /// <param name="forum">
         /// The forum.
@@ -1012,10 +1046,10 @@ public static class MessageRepositoryExtensions
         /// The topic.
         /// </param>
         /// <param name="user">
-        /// The user.
+        /// The author.
         /// </param>
         /// <param name="message">
-        /// The message.
+        /// The text of the post.
         /// </param>
         /// <param name="guestUserName">
         /// The guest user name.
@@ -1024,16 +1058,16 @@ public static class MessageRepositoryExtensions
         /// The IP Address.
         /// </param>
         /// <param name="posted">
-        /// The posted.
+        /// The date of the post.
         /// </param>
         /// <param name="replyTo">
-        /// The reply to.
+        /// The id of the message this post replies to, or <see langword="null"/>.
         /// </param>
         /// <param name="flags">
         /// The Message flags.
         /// </param>
         /// <returns>
-        /// Returns the Message ID
+        /// The new message (with its id).
         /// </returns>
         public async Task<Message> SaveNewAsync(Forum forum,
             Topic topic,
@@ -1132,11 +1166,14 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// The message_unapproved.
+        /// Gets the posts of a forum that wait for the approval (not deleted, in topics that are not deleted).
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
         /// </param>
+        /// <returns>
+        /// The unapproved posts with their topics and authors.
+        /// </returns>
         public Task<List<Tuple<Topic, Message, User>>> UnapprovedAsync(int forumId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
@@ -1150,34 +1187,36 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Updating the Message (Post)
+        /// Saves an edited post: the previous version is saved in the message history, the approval is set (or
+        /// removed for spam), the topic (priority, subject, description, status, styles) is updated when given and
+        /// the search index is updated.
         /// </summary>
         /// <param name="priority">
-        /// The priority.
+        /// The new priority of the topic, or <see langword="null"/> to keep it.
         /// </param>
         /// <param name="message">
-        /// The message.
+        /// The new text of the post.
         /// </param>
         /// <param name="description">
-        /// The description.
+        /// The description of the topic (saved when <paramref name="subject"/> is set).
         /// </param>
         /// <param name="status">
-        /// The status.
+        /// The status of the topic (saved when <paramref name="subject"/> is set).
         /// </param>
         /// <param name="styles">
-        /// The styles.
+        /// The styles of the topic (saved when <paramref name="subject"/> is set).
         /// </param>
         /// <param name="subject">
-        /// The subject.
+        /// The new subject of the topic, not set to keep the topic unchanged.
         /// </param>
         /// <param name="reasonOfEdit">
         /// The reason of edit.
         /// </param>
         /// <param name="isModeratorChanged">
-        /// The is moderator changed.
+        /// Indicates whether a moderator edited the post.
         /// </param>
         /// <param name="overrideApproval">
-        /// The override approval.
+        /// Indicates whether the post is approved also in a moderated forum.
         /// </param>
         /// <param name="topic">
         /// The Topic
@@ -1197,6 +1236,7 @@ public static class MessageRepositoryExtensions
         /// <param name="isPossibleSpam">
         /// The edit was found as spam: the post is hidden until a moderator approves it.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task UpdateAsync(short? priority,
             string message,
             string description,
@@ -1354,11 +1394,11 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the user last posted date time.
+        /// Gets the date of the newest post of the user.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <param name="ip">Only the posts of this address (all guests are the same user), null for all posts.</param>
-        /// <returns>System.Nullable&lt;System.DateTime&gt;.</returns>
+        /// <returns>The date of the newest post, or <see langword="null"/> when the user has no posts.</returns>
         public DateTime? GetUserLastPosted(int userId, string ip = null)
         {
             // No try/catch here: a genuine DB failure must propagate rather than being treated as
@@ -1382,7 +1422,8 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Delete all messages recursively.
+        /// Deletes the message and, when <paramref name="deleteLinked"/> is set, its replies recursively; the
+        /// messages are removed from the search index.
         /// </summary>
         /// <param name="forum">
         /// The forum.
@@ -1394,20 +1435,21 @@ public static class MessageRepositoryExtensions
         /// The message.
         /// </param>
         /// <param name="isModeratorChanged">
-        /// The is moderator changed.
+        /// Indicates whether a moderator deletes the message.
         /// </param>
         /// <param name="deleteReason">
         /// The delete reason.
         /// </param>
         /// <param name="deleteLinked">
-        /// The delete linked.
+        /// Indicates whether the replies to the message are deleted too.
         /// </param>
         /// <param name="eraseMessages">
-        /// Delete Message from Db, only set IsDeleted flag
+        /// Erase the messages from the database instead of only setting the deleted flag.
         /// </param>
         /// <param name="isTopicDeleteAction">
-        /// Indicator if we delete the entire topic
+        /// Indicates whether the messages are deleted because the whole topic is deleted.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         private async Task DeleteRecursivelyAsync(Forum forum,
             int topicId,
             Message message,
@@ -1463,7 +1505,8 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Restore all messages recursively.
+        /// Restores the message and, when <paramref name="restoreLinked"/> is set, its replies recursively; the
+        /// messages are added to the search index again.
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
@@ -1477,6 +1520,7 @@ public static class MessageRepositoryExtensions
         /// <param name="restoreLinked">
         /// Restore the replies (quotes) of the message too.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         private async Task RestoreRecursivelyAsync(int forumId,
             int topicId,
             Message message,
@@ -1511,6 +1555,7 @@ public static class MessageRepositoryExtensions
         /// deleted.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task UpdateUserPostCountAsync(int userId)
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
@@ -1535,6 +1580,7 @@ public static class MessageRepositoryExtensions
         /// forum the users can't read was still found).
         /// </summary>
         /// <param name="topicId">The topic identifier.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task UpdateSearchIndexOfTopicAsync(int topicId)
         {
             var topic = await BoardContext.Current.GetRepository<Topic>().GetByIdAsync(topicId);
@@ -1554,11 +1600,12 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Adds or updates the message in the search index.
+        /// Adds or updates the message in the search index (errors are logged).
         /// </summary>
         /// <param name="message">The message.</param>
         /// <param name="forumId">The forum identifier.</param>
         /// <param name="flags">The current flags of the message.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         private async Task UpdateSearchIndexAsync(Message message, int forumId, int flags)
         {
             var topic = await BoardContext.Current.GetRepository<Topic>().GetByIdAsync(message.TopicID);
@@ -1599,14 +1646,15 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// moves answers of moved post
+        /// Moves the message and its replies (recursively) to another topic.
         /// </summary>
         /// <param name="message">
         /// The message.
         /// </param>
         /// <param name="moveToTopicId">
-        /// The move to topic.
+        /// The id of the topic that gets the messages.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         private async Task MoveRecursivelyAsync(Message message,
             int moveToTopicId)
         {
@@ -1621,10 +1669,13 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Execute the actual message delete.
+        /// Deletes a single message: clears the last post of the topic and the forum when it is this message, then
+        /// either erases the message with its attachments, activities, reports, thanks, bookmarks and history (an
+        /// empty topic is erased too) or sets its deleted flag; finally the post counts of the author and the topic
+        /// are updated.
         /// </summary>
         /// <param name="forum">
-        /// The forum Id.
+        /// The forum.
         /// </param>
         /// <param name="topicId">
         /// The topic Id.
@@ -1633,17 +1684,19 @@ public static class MessageRepositoryExtensions
         /// The message.
         /// </param>
         /// <param name="isModeratorChanged">
-        /// The is Moderator Changed.
+        /// Indicates whether a moderator deletes the message.
         /// </param>
         /// <param name="deleteReason">
         /// The delete Reason.
         /// </param>
         /// <param name="eraseMessage">
-        /// Delete Message from Db, only set IsDeleted flag
+        /// Erase the message from the database instead of only setting the deleted flag.
         /// </param>
         /// <param name="isTopicDeleteAction">
-        /// Indicator if we delete the entire topic
+        /// Indicates whether the message is deleted because the whole topic is deleted (the positions and the post
+        /// count of the topic are not updated).
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         private async Task DeleteInternalAsync(Forum forum,
             int topicId,
             Message message,
@@ -1789,7 +1842,8 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Execute the actual message delete.
+        /// Restores a single message: removes its deleted flag and delete reason, then updates the post counts of the
+        /// author and the topic.
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
@@ -1800,6 +1854,7 @@ public static class MessageRepositoryExtensions
         /// <param name="message">
         /// The message.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         private async Task RestoreInternalAsync(int forumId,
             int topicId,
             Message message)
@@ -1849,14 +1904,17 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Execute the actual message move.
+        /// Moves a single message to another topic: places it by its date among the posts of the topic (the positions
+        /// of both topics are updated), clears the last post of the topic and the forum when it is this message,
+        /// erases the old topic when it has no posts left and updates the post counts of both topics.
         /// </summary>
         /// <param name="message">
         /// The message.
         /// </param>
         /// <param name="moveToTopicId">
-        /// The move To Topic Id.
+        /// The id of the topic that gets the message.
         /// </param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         private async Task MoveAsync(Message message,
             int moveToTopicId)
         {
@@ -1943,6 +2001,7 @@ public static class MessageRepositoryExtensions
         /// moved or restored with its replies (a topic with 0 posts is not listed anymore).
         /// </summary>
         /// <param name="topicId">The topic identifier.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         private async Task UpdateTopicPostCountAsync(int topicId)
         {
             var numPosts = (await repository.CountAsync(m => m.TopicID == topicId && (m.Flags & 8) != 8)).ToType<int>();

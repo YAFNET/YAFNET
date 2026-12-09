@@ -25,18 +25,19 @@
 namespace YAF.Core.Data;
 
 /// <summary>
-/// Command Text Helpers
+/// Helpers for the text of database commands.
 /// </summary>
 public static class CommandTextHelpers
 {
     /// <summary>
-    /// Gets command text replaced with {databaseOwner} and {objectQualifier}.
+    /// Replaces <c>{databaseOwner}</c> and <c>{objectQualifier}</c> in a command text with the configured database
+    /// owner and object qualifier.
     /// </summary>
     /// <param name="commandText">
-    /// Test to transform.
+    /// The text to transform.
     /// </param>
     /// <returns>
-    /// The get command text replaced.
+    /// The command text with the placeholders replaced.
     /// </returns>
     public static string GetCommandTextReplaced(string commandText)
     {

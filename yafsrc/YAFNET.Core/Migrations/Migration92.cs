@@ -29,13 +29,13 @@ using ServiceStack.DataAnnotations;
 using YAF.Types.Models;
 
 /// <summary>
-/// Version 92 Migrations
+/// Migration 92: removes the DarkMode column from the user table.
 /// </summary>
 [Description("Remove DarkMode column from user table.")]
 public class Migration92 : MigrationBase
 {
     /// <summary>
-    /// Migrations
+    /// Drops the DarkMode column of the user table with its constraint (only when the column has a constraint).
     /// </summary>
     public override void Up()
     {

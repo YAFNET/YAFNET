@@ -53,8 +53,11 @@ public static class CheckEmailRepositoryExtensions
         /// The key of the link.
         /// </param>
         /// <param name="email">
-        /// The email.
+        /// The email address to verify.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public Task SaveAsync(int userId,
             string key,
             string email)
@@ -67,13 +70,14 @@ public static class CheckEmailRepositoryExtensions
         }
 
         /// <summary>
-        /// Very confusingly named function that finds a user record with associated check email and returns a user if it's found.
+        /// Finds the email verification of the key of a link (by the hash of the key, or by the key itself for
+        /// links sent before only hashes were stored); nothing is changed despite the name.
         /// </summary>
         /// <param name="key">
         /// The key of the link.
         /// </param>
         /// <returns>
-        /// The <see cref="CheckEmail"/>.
+        /// The email verification, or <see langword="null"/> if the key is empty or unknown.
         /// </returns>
         public async Task<CheckEmail> UpdateAsync(string key)
         {

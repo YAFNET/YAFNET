@@ -49,26 +49,30 @@ public static class AttachmentRepositoryExtensions
         Constants.RegexTimeout);
 
     /// <summary>
-    /// Gets All User Attachments by Board ID as paged Result
+    /// Gets a page of the attachments of the users of the board (the newest first) with their users, without the
+    /// file data.
     /// </summary>
     /// <typeparam name="T">
-    /// The type parameter.
+    /// The entity type of the repository (only its database access is used).
     /// </typeparam>
     /// <param name="repository">
     /// The repository.
     /// </param>
     /// <param name="count">
-    /// The count.
+    /// Returns the number of all attachments of the board.
     /// </param>
     /// <param name="boardId">
     /// The board Id.
     /// </param>
     /// <param name="pageIndex">
-    /// Index of the page.
+    /// The zero based index of the page.
     /// </param>
     /// <param name="pageSize">
     /// Size of the page.
     /// </param>
+    /// <returns>
+    /// The users and their attachments.
+    /// </returns>
     public static List<Tuple<User, Attachment>> GetByBoardPaged<T>(
         this IRepository<T> repository,
         out int count,
@@ -128,8 +132,11 @@ public static class AttachmentRepositoryExtensions
     extension(IRepository<Attachment> repository)
     {
         /// <summary>
-        /// Gets all Messages with Attachments
+        /// Gets the messages that have attachments (a message is returned once for each of its attachments).
         /// </summary>
+        /// <returns>
+        /// The messages.
+        /// </returns>
         public List<Message> GetMessageAttachments()
         {
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
@@ -206,10 +213,11 @@ public static class AttachmentRepositoryExtensions
         }
 
         /// <summary>
-        /// The delete.
+        /// Deletes the attachment and its file (when stored in the file system); an error deleting the file is
+        /// logged.
         /// </summary>
         /// <param name="attachmentId">
-        /// The board id.
+        /// The attachment id.
         /// </param>
         public void Delete(int attachmentId)
         {
@@ -238,6 +246,9 @@ public static class AttachmentRepositoryExtensions
         /// <param name="where">
         /// The attachments to delete.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task DeleteWithFilesAsync(System.Linq.Expressions.Expression<Func<Attachment, bool>> where)
         {
             foreach (var attachment in await repository.GetAsync(where))
@@ -250,19 +261,20 @@ public static class AttachmentRepositoryExtensions
         /// Increments the download counter.
         /// </summary>
         /// <param name="attachmentId">The attachment identifier.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task IncrementDownloadCounterAsync(int attachmentId)
         {
             return repository.UpdateAddAsync(() => new Attachment { Downloads = 1 }, a => a.ID == attachmentId);
         }
 
         /// <summary>
-        /// The save.
+        /// Adds a new attachment of the user that belongs to no message yet.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <param name="fileName">The file name.</param>
-        /// <param name="bytes">The bytes.</param>
+        /// <param name="bytes">The file size in bytes.</param>
         /// <param name="contentType">The content type.</param>
-        /// <param name="fileData">The file data.</param>
+        /// <param name="fileData">The file data (<see langword="null"/> when the file is stored in the file system).</param>
         /// <returns>Returns the new attachment identifier</returns>
         public int Save(int userId,
             string fileName,

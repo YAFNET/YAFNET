@@ -31,7 +31,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 
 /// <summary>
-/// The asp net role manager.
+/// The role manager of ASP.NET Core Identity for the roles of the forum (table <c>AspNetRoles</c>),
+/// stored through the <see cref="RoleStore"/>.
 /// </summary>
 public class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
 {
@@ -53,18 +54,18 @@ public class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
     }
 
     /// <summary>
-    /// The roles.
+    /// Gets all roles of the store.
     /// </summary>
     public virtual IQueryable<AspNetRoles> AspNetRoles => base.Roles;
 
     /// <summary>
-    /// The get roles.
+    /// Gets the names of the roles the user is in (through the <see cref="AspNetUsersManager"/>).
     /// </summary>
     /// <param name="user">
     ///     The user.
     /// </param>
     /// <returns>
-    /// Returns List of Role names
+    /// The role names.
     /// </returns>
     public Task<IList<string>> GetRolesAsync(AspNetUsers user)
     {
@@ -72,13 +73,13 @@ public class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
     }
 
     /// <summary>
-    /// The find by name.
+    /// Finds the role with the name.
     /// </summary>
     /// <param name="roleName">
     ///     The role name.
     /// </param>
     /// <returns>
-    /// The <see cref="AspNetRoles"/>.
+    /// The role, or <c>null</c> if no role has the name.
     /// </returns>
     public Task<AspNetRoles> FindByRoleNameAsync(string roleName)
     {
@@ -86,13 +87,13 @@ public class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
     }
 
     /// <summary>
-    /// Create a role
+    /// Creates a role.
     /// </summary>
     /// <param name="role">
     ///     The role.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> CreateRoleAsync(AspNetRoles role)
     {
@@ -100,13 +101,13 @@ public class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
     }
 
     /// <summary>
-    /// Delete a role
+    /// Deletes a role.
     /// </summary>
     /// <param name="role">
     ///     The role.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the operation.
     /// </returns>
     public Task<IdentityResult> DeleteRoleAsync(AspNetRoles role)
     {
@@ -114,7 +115,7 @@ public class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
     }
 
     /// <summary>
-    /// Rename a role
+    /// Renames a role and saves it.
     /// </summary>
     /// <param name="role">
     ///     The role.
@@ -123,7 +124,7 @@ public class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
     ///     The new role name.
     /// </param>
     /// <returns>
-    /// The <see cref="IdentityResult"/>.
+    /// The result of the update.
     /// </returns>
     public async Task<IdentityResult> RenameRoleAsync(AspNetRoles role, string roleName)
     {
@@ -133,13 +134,13 @@ public class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
     }
 
     /// <summary>
-    /// Returns true if the role exists
+    /// Checks whether a role with the name exists.
     /// </summary>
     /// <param name="roleName">
     ///     The role Name.
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <c>true</c> if the role exists.
     /// </returns>
     public Task<bool> RoleNameExistsAsync(string roleName)
     {

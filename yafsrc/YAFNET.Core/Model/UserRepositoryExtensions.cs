@@ -39,7 +39,7 @@ using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// The User Repository Extensions
+/// The User repository extensions: create, change, list and delete the users of the forum.
 /// </summary>
 public static class UserRepositoryExtensions
 {
@@ -49,11 +49,15 @@ public static class UserRepositoryExtensions
     extension(IRepository<User> repository)
     {
         /// <summary>
-        /// Upgrade user, i.e. promote rank if conditions allow it
+        /// Promotes the user to the highest ladder rank the number of posts allows, if the user has a ladder rank;
+        /// the user style is updated to the new rank.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task PromoteAsync(int userId)
         {
             // -- Get user and rank information
@@ -97,11 +101,14 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Update all User Styles for the Board.
+        /// Updates the style of all users of the board (see <see cref="UpdateStyleAsync"/>).
         /// </summary>
         /// <param name="boardId">
         /// The board id.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task UpdateStylesAsync(int boardId)
         {
             var users = await repository.GetAsync(u => u.BoardID == boardId);
@@ -113,11 +120,15 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Update User style
+        /// Updates the style of the user: the style of a group of the user, otherwise the style of the rank,
+        /// otherwise no style.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task UpdateStyleAsync(int userId)
         {
             var groupStyle = await BoardContext.Current.GetRepository<UserGroup>().GetGroupStyleForUserAsync(userId);
@@ -135,13 +146,13 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the Members count by Board Id.
+        /// Gets the number of members of the board: approved users, without the guest and deleted users.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
         /// </param>
         /// <returns>
-        /// The <see cref="long"/>.
+        /// The number of members.
         /// </returns>
         public Task<long> BoardMembersAsync(int boardId)
         {
@@ -150,13 +161,13 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the Latest Users (for the last 6 month).
+        /// Gets the 12 newest approved users (no guests) of the board who joined in the last 6 months.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
         /// </param>
         /// <returns>
-        /// The <see cref="User"/>.
+        /// The users, the newest first.
         /// </returns>
         public Task<List<User>> LatestAsync(int boardId)
         {
@@ -173,13 +184,13 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// List the reporters.
+        /// Lists the reports of a post with the users who reported it.
         /// </summary>
         /// <param name="messageId">
         /// The message id.
         /// </param>
         /// <returns>
-        /// Returns the List of Message Reporters
+        /// The reports of the post, each with its reporter.
         /// </returns>
         public Task<List<Tuple<MessageReportedAudit, User>>> MessageReportersAsync(int messageId)
         {
@@ -192,7 +203,7 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// List the reporters.
+        /// Gets the user with the reports the user made for a post.
         /// </summary>
         /// <param name="messageId">
         /// The message id.
@@ -201,7 +212,7 @@ public static class UserRepositoryExtensions
         /// The user id.
         /// </param>
         /// <returns>
-        /// The List of Message Reporters
+        /// The user with each of the reports of the user for the post (empty if the user didn't report it).
         /// </returns>
         public Task<List<Tuple<User, MessageReportedAudit>>> MessageReporterAsync(int messageId,
             int userId)
@@ -215,7 +226,8 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Get the Last Active Members
+        /// Gets the users of the board (without the guest) with the most approved, not deleted posts since the
+        /// start date.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -224,13 +236,13 @@ public static class UserRepositoryExtensions
         /// The guest User Id.
         /// </param>
         /// <param name="startDate">
-        /// The start date.
+        /// The date from which the posts are counted.
         /// </param>
         /// <param name="displayNumber">
-        /// The display number.
+        /// The maximum number of users.
         /// </param>
         /// <returns>
-        /// Returns the Last Active Members
+        /// The users with their number of posts, the most posts first.
         /// </returns>
         public async Task<List<LastActive>> LastActiveAsync(int boardId,
             int guestUserId,
@@ -268,17 +280,20 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Add Reputation Points to the specified user id.
+        /// Adds reputation points to the user and records the vote of the voting user.
         /// </summary>
         /// <param name="userId">
         /// The user ID.
         /// </param>
         /// <param name="fromUserId">
-        /// From user ID.
+        /// The id of the user who gave the points, or <c>null</c> (no vote is recorded).
         /// </param>
         /// <param name="points">
         /// The points.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task AddPointsAsync(int userId,
             int? fromUserId,
             int points)
@@ -292,17 +307,20 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Remove Reputation Points from the specified user id.
+        /// Removes reputation points from the user and records the vote of the voting user.
         /// </summary>
         /// <param name="userId">
         /// The user ID.
         /// </param>
         /// <param name="fromUserId">
-        /// From user ID.
+        /// The id of the user who took the points, or <c>null</c> (no vote is recorded).
         /// </param>
         /// <param name="points">
         /// The points.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task RemovePointsAsync(int userId,
             int? fromUserId,
             int points)
@@ -316,7 +334,7 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Update the User from the Edit User Page
+        /// Saves the board, flags and rank of the user (from the admin edit user page) and updates the user style.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -325,11 +343,14 @@ public static class UserRepositoryExtensions
         /// The user Id.
         /// </param>
         /// <param name="flags">
-        /// The flags.
+        /// The user flags.
         /// </param>
         /// <param name="rankId">
         /// The rank id.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task AdminSaveAsync(int boardId,
             int userId,
             int flags,
@@ -349,22 +370,28 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Approves the User
+        /// Approves the user and sends the welcome notification, if the user is not approved yet.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task ApproveAsync(int userId)
         {
             await repository.ApproveAsync(await repository.GetByIdAsync(userId));
         }
 
         /// <summary>
-        /// Approves the User
+        /// Approves the user and sends the welcome notification, if the user is not approved yet.
         /// </summary>
         /// <param name="user">
         /// The user.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task ApproveAsync(User user)
         {
             var userFlags = user.UserFlags;
@@ -383,7 +410,9 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// The user AspNet.
+        /// Creates the forum user of an ASP.NET Identity user, or updates it when a user with the provider user key
+        /// or the user name exists on the board (approves it if <paramref name="isApproved"/> is set and fills an
+        /// empty display name). A new user gets the start rank of the board.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
@@ -404,13 +433,13 @@ public static class UserRepositoryExtensions
         /// The default page size.
         /// </param>
         /// <param name="isApproved">
-        /// The is approved.
+        /// If set to <c>true</c> the user is approved.
         /// </param>
         /// <param name="existingUser">
-        /// The existing User.
+        /// The existing forum user, or <c>null</c> to look it up by provider user key or user name.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The id of the forum user.
         /// </returns>
         public async Task<int> AspNetAsync(int boardId,
             string userName,
@@ -506,11 +535,15 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Delete the User
+        /// Deletes the user with all the data of the user; the posts, topics and last posts of the user are kept as
+        /// posts of the guest with the name of the user. The guest user can't be deleted.
         /// </summary>
         /// <param name="user">
         /// The user that will be deleted
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task DeleteAsync(User user)
         {
             var guestUserId = BoardContext.Current.GuestUserID;
@@ -607,11 +640,14 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Remove User Avatar
+        /// Removes the avatar of the user; an uploaded avatar file in the uploads folder is deleted.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task DeleteAvatarAsync(int userId)
         {
             var user = await repository.GetByIdAsync(userId);
@@ -640,16 +676,17 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets all Users that Watch that topic or the Forum
+        /// Gets the users who watch the topic or its forum and get notifications: approved, not guests, not deleted
+        /// and not with the notification type "no notification".
         /// </summary>
         /// <param name="topicId">
         /// The topic id.
         /// </param>
         /// <param name="userId">
-        /// The user id.
+        /// The id of the user who is left out (the author of the post).
         /// </param>
         /// <returns>
-        /// List of the Users
+        /// The users, each user once.
         /// </returns>
         public async Task<List<User>> WatchMailListAsync(int topicId,
             int userId)
@@ -697,13 +734,14 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets all Emails from User in Group
+        /// Gets the emails of the users of a group (not the guest group): approved users that are not disabled and
+        /// have an email.
         /// </summary>
         /// <param name="groupId">
         /// The group id.
         /// </param>
         /// <returns>
-        /// Returns all Users Emails from the Group
+        /// The emails of the users of the group.
         /// </returns>
         public Task<List<string>> GroupEmailsAsync(int groupId)
         {
@@ -720,16 +758,16 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the user id from the Provider User Key
+        /// Gets the user by the provider user key (the id of the ASP.NET Identity user).
         /// </summary>
         /// <param name="boardId">
-        /// The board id.
+        /// The board id, or <c>null</c> to search all boards.
         /// </param>
         /// <param name="providerUserKey">
         /// The provider user key.
         /// </param>
         /// <returns>
-        /// Returns the User Id
+        /// The user, or <c>null</c> if not found.
         /// </returns>
         public async Task<User> GetUserByProviderKeyAsync(int? boardId, string providerUserKey)
         {
@@ -739,7 +777,8 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Returns data about albums: allowed number of images and albums
+        /// Gets the number of albums and of images per album the user may have: the highest limits of the groups and
+        /// the rank of the user.
         /// </summary>
         /// <param name="userId">
         /// The userID
@@ -748,7 +787,7 @@ public static class UserRepositoryExtensions
         /// The boardID
         /// </param>
         /// <returns>
-        /// Returns the Stats.
+        /// An object with <c>UserAlbum</c> (number of albums) and <c>UserAlbumImages</c> (number of images).
         /// </returns>
         public async Task<dynamic> MaxAlbumDataAsync(int userId,
             int boardId)
@@ -775,7 +814,8 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Returns data about allowed signature tags and character limits
+        /// Gets the signature limits of the user: the most characters and all BB codes allowed by any group or the
+        /// rank of the user.
         /// </summary>
         /// <param name="userId">
         /// The User Id
@@ -784,7 +824,7 @@ public static class UserRepositoryExtensions
         /// The Board Id
         /// </param>
         /// <returns>
-        /// Returns the Stats
+        /// An object with <c>UsrSigChars</c> (number of characters) and <c>UsrSigBBCodes</c> (comma separated BB codes).
         /// </returns>
         public async Task<dynamic> SignatureDataAsync(int userId,
             int boardId)
@@ -820,7 +860,9 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// To return a rather rarely updated active user data
+        /// Gets the data of the current user that is shown in the menus: the number of posts to moderate, the unread
+        /// notifications, private messages and pending buddy requests, the number of albums and if the user has buddies
+        /// or private conversations.
         /// </summary>
         /// <param name="userId">
         /// The UserID. It is always should have a positive &gt; 0 value.
@@ -829,16 +871,16 @@ public static class UserRepositoryExtensions
         /// The board ID.
         /// </param>
         /// <param name="showPendingBuddies">
-        /// The show Pending Buddies.
+        /// If set to <c>true</c> the pending buddy requests are counted.
         /// </param>
         /// <param name="showUnreadPMs">
-        /// The show Unread PMs.
+        /// If set to <c>true</c> the unread private messages are counted.
         /// </param>
         /// <param name="showUserAlbums">
-        /// The show User Albums.
+        /// If set to <c>true</c> the albums of the user are counted.
         /// </param>
         /// <returns>
-        /// The <see cref="UserLazyData"/>.
+        /// The data of the user.
         /// </returns>
         public Task<UserLazyData> LazyDataAsync(int userId,
             int boardId,
@@ -1018,7 +1060,8 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Update User
+        /// Saves the preferences of the user (time zone, language, culture, theme, hidden, activity, page size) and
+        /// marks the user as dirty.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
@@ -1039,14 +1082,17 @@ public static class UserRepositoryExtensions
         /// The theme File.
         /// </param>
         /// <param name="hideUser">
-        /// The hide User.
+        /// If set to <c>true</c> the user is not shown in the active users.
         /// </param>
         /// <param name="activity">
-        /// The activity.
+        /// If set to <c>true</c> the activity stream of the user is enabled.
         /// </param>
         /// <param name="pageSize">
-        /// The page Size.
+        /// The page Size (from 1 to 100, otherwise 5 is saved).
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public Task SaveAsync(int userId,
             UserFlags flags,
             string timeZone,
@@ -1079,14 +1125,18 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// The update display name.
+        /// Changes the display name of the user and in the forums, topics and posts of the user; nothing is changed
+        /// when the name is empty or the same.
         /// </summary>
         /// <param name="user">
         /// The user.
         /// </param>
         /// <param name="displayName">
-        /// The display name.
+        /// The new display name.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task UpdateDisplayNameAsync(User user,
             string displayName)
         {
@@ -1138,20 +1188,23 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Save the User Avatar
+        /// Saves the avatar of the user: either an avatar url or, when the url is <c>null</c>, the image from the stream.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <param name="avatarUrl">
-        /// The avatar url.
+        /// The avatar url, or <c>null</c> to save the image of the stream.
         /// </param>
         /// <param name="stream">
-        /// The stream.
+        /// The image data, or <c>null</c>.
         /// </param>
         /// <param name="avatarImageType">
-        /// The avatar image type.
+        /// The content type of the avatar image.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task SaveAvatarAsync(int userId,
             string avatarUrl,
             Stream stream,
@@ -1181,20 +1234,23 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Saves the notification type for a user
+        /// Saves the notification settings of the user.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <param name="autoWatchTopics">
-        /// The auto Watch Topics.
+        /// If set to <c>true</c> the user watches the topics the user posts to.
         /// </param>
         /// <param name="notificationType">
         /// The notification type.
         /// </param>
         /// <param name="dailyDigest">
-        /// The daily Digest.
+        /// If set to <c>true</c> the user gets the daily digest.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public Task SaveNotificationAsync(int userId,
             bool autoWatchTopics,
             int? notificationType,
@@ -1211,13 +1267,14 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the List of Administrators
+        /// Gets the administrators of the board: approved, not deleted users (no guests) with admin access, sorted by
+        /// display name.
         /// </summary>
         /// <param name="boardId">
-        /// The board identifier.
+        /// The board identifier, or <c>null</c> for the current board.
         /// </param>
         /// <returns>
-        /// Returns List with all Admin. Users
+        /// The administrators.
         /// </returns>
         public Task<List<User>> ListAdminsAsync(int? boardId = null)
         {
@@ -1234,13 +1291,13 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets all Unapproved Users by Board Id.
+        /// Gets the users of the board that are not approved and not deleted.
         /// </summary>
         /// <param name="boardId">
         /// The board id.
         /// </param>
         /// <returns>
-        /// Returns all Unapproved Users
+        /// The unapproved users.
         /// </returns>
         public Task<List<User>> GetUnApprovedUsersAsync(int boardId)
         {
@@ -1252,6 +1309,7 @@ public static class UserRepositoryExtensions
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <param name="signature">The signature.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task SaveSignatureAsync(int userId,
             string signature)
         {
@@ -1259,22 +1317,24 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Sets the points.
+        /// Sets the reputation points of the user.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <param name="points">The points.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task SetPointsAsync(int userId, int points)
         {
             return repository.UpdateOnlyAsync(() => new User { Points = points }, u => u.ID == userId);
         }
 
         /// <summary>
-        /// Suspends or Un-suspend the User
+        /// Suspends the user, or ends the suspension when <paramref name="suspend"/> is <c>null</c>.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
-        /// <param name="suspend">The suspend date and time.</param>
+        /// <param name="suspend">The date and time until the user is suspended, or <c>null</c>.</param>
         /// <param name="suspendReason">The suspend reason.</param>
-        /// <param name="suspendBy">Suspend by User Id.</param>
+        /// <param name="suspendBy">The id of the user who suspended the user.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task SuspendAsync(int userId,
             DateTime? suspend = null,
             string suspendReason = null,
@@ -1286,24 +1346,27 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Updates Block Flags for the User.
+        /// Updates the block flags of the user (what the user blocks from other users).
         /// </summary>
         /// <param name="userId">
         /// The user Id.
         /// </param>
         /// <param name="flags">
-        /// The flags.
+        /// The block flags.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public Task UpdateBlockFlagsAsync(int userId, int flags)
         {
             return repository.UpdateOnlyAsync(() => new User { BlockFlags = flags }, u => u.ID == userId);
         }
 
         /// <summary>
-        /// Gets the list of recently (last 24 hours) logged-in users.
+        /// Gets the approved users (no guests) of the current board who visited the forum in the last 30 days.
         /// </summary>
         /// <returns>
-        /// The list of users.
+        /// The users, sorted by their last visit (the oldest first).
         /// </returns>
         public async Task<List<ActiveUser>> GetRecentUsersAsync()
         {
@@ -1342,10 +1405,11 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the forum moderators.
+        /// Gets the moderators of the forums of the current board: approved, not disabled users with moderator access
+        /// to a forum through a group or their own access mask.
         /// </summary>
         /// <returns>
-        /// Returns the List of Forum Moderators
+        /// One item per moderator and forum, sorted by user name descending.
         /// </returns>
         public async Task<List<SimpleModerator>> GetForumModeratorsAsync()
         {
@@ -1388,10 +1452,10 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the registered users by month.
+        /// Gets the users of the board who joined in the last two years (730 days), for the registrations by month.
         /// </summary>
         /// <param name="boardId">The board identifier.</param>
-        /// <returns>System.Collections.Generic.List&lt;YAF.Types.Models.User&gt;.</returns>
+        /// <returns>The users who joined in the last two years.</returns>
         public Task<List<User>> GetRegisteredUsersByMonthAsync(int boardId)
         {
             return repository.GetAsync(a => a.BoardID == boardId && a.Joined > DateTime.UtcNow - TimeSpan.FromDays(730));

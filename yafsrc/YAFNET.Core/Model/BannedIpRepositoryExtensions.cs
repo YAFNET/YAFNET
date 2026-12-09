@@ -34,16 +34,16 @@ using YAF.Types.Models;
 public static class BannedIpRepositoryExtensions
 {
     /// <summary>
-    /// Save or Update Banned IP
+    /// Adds a new IP address ban or changes an existing one of the current board.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
     /// <param name="id">
-    /// The id.
+    /// The id of the ban to change (<see langword="null"/> for a new ban).
     /// </param>
     /// <param name="mask">
-    /// The mask.
+    /// The IP mask.
     /// </param>
     /// <param name="reason">
     /// The reason.
@@ -52,10 +52,10 @@ public static class BannedIpRepositoryExtensions
     /// The user id.
     /// </param>
     /// <param name="boardId">
-    /// The board Id.
+    /// The board Id of a new ban (default: the current board).
     /// </param>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// <see langword="true"/> if the ban was saved; <see langword="false"/> if another ban of the board has the same mask.
     /// </returns>
     public static bool Save(
         this IRepository<BannedIP> repository,

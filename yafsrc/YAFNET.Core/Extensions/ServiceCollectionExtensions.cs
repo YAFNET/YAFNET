@@ -53,7 +53,7 @@ using YAF.Types.Objects;
 namespace YAF.Core.Extensions;
 
 /// <summary>
-///     The Service Collection extensions.
+/// Extensions for the <see cref="IServiceCollection"/> that add the services of the forum.
 /// </summary>
 public static class ServiceCollectionExtensionsExtensions
 {
@@ -61,9 +61,11 @@ public static class ServiceCollectionExtensionsExtensions
     extension(IServiceCollection services)
     {
         /// <summary>
-        /// Adds YAF.NET core service extensions.
+        /// Adds the basic services the forum uses: memory cache, user agent parser, oEmbed, session (cookie
+        /// <c>.YAFNET.Session</c>, 4 hours idle time), http context accessor, http client, output cache and the short
+        /// routes of the Razor pages.
         /// </summary>
-        /// <returns>IServiceCollection.</returns>
+        /// <returns>The services.</returns>
         public IServiceCollection AddYafExtensions()
         {
             services.AddMemoryCache();
@@ -93,9 +95,11 @@ public static class ServiceCollectionExtensionsExtensions
         }
 
         /// <summary>
-        /// Adds YAF.NET core service Identity Options.
+        /// Adds the default ASP.NET Core Identity with the forum user manager and roles; the password and user name
+        /// rules come from the board settings, the lockout is 5 minutes after 5 failed attempts. A login cookie that
+        /// can't be checked because the database is gone is rejected.
         /// </summary>
-        /// <returns>IServiceCollection.</returns>
+        /// <returns>The services.</returns>
         public IServiceCollection AddYafIdentityOptions()
         {
             services.Configure<IdentityOptions>(
@@ -147,7 +151,7 @@ public static class ServiceCollectionExtensionsExtensions
         /// without identity options, token providers and authentication schemes. Services that are registered
         /// already are kept.
         /// </summary>
-        /// <returns>IServiceCollection.</returns>
+        /// <returns>The services.</returns>
         public IServiceCollection AddYafIdentityCore()
         {
             // with the role claims, before the default without them is added
@@ -164,20 +168,22 @@ public static class ServiceCollectionExtensionsExtensions
         }
 
         /// <summary>
-        ///  Adds YAF.NET core services to the specified services collection.
+        /// Adds the YAF.NET core services to the services collection, with the forum's own identity.
         /// </summary>
-        /// <param name="configuration"></param>
+        /// <param name="configuration">The configuration of the application (board, mail and VAPID configuration).</param>
         /// <param name="routesToPreCache">A comma separated list of routes to pre-cache when service worker installs in the browser.</param>
-        /// <returns>IServiceCollection.</returns>
+        /// <returns>The services.</returns>
         public IServiceCollection AddYafCore(IConfiguration configuration, string routesToPreCache)
         {
             return services.AddYafCore(configuration, routesToPreCache, useHostIdentity: false);
         }
 
         /// <summary>
-        ///  Adds YAF.NET core services to the specified services collection.
+        /// Adds the YAF.NET core services to the services collection: the controllers and the plugins, SignalR,
+        /// response compression, the progressive web app, the identity, the localization, the configurations and
+        /// the rate limiter.
         /// </summary>
-        /// <param name="configuration"></param>
+        /// <param name="configuration">The configuration of the application (board, mail and VAPID configuration).</param>
         /// <param name="routesToPreCache">A comma separated list of routes to pre-cache when service worker installs in the browser.</param>
         /// <param name="useHostIdentity">
         /// True if the host application sets up ASP.NET Core Identity itself (usually together with
@@ -189,7 +195,7 @@ public static class ServiceCollectionExtensionsExtensions
         /// the forum refreshes and ends sign-ins with it. The IUserStore&lt;AspNetUsers&gt; and
         /// IRoleStore&lt;AspNetRoles&gt; of the host application replace the forum stores.
         /// </param>
-        /// <returns>IServiceCollection.</returns>
+        /// <returns>The services.</returns>
         public IServiceCollection AddYafCore(IConfiguration configuration, string routesToPreCache, bool useHostIdentity)
         {
             var boardConfig = configuration.GetSection("BoardConfiguration").Get<BoardConfiguration>();
@@ -341,9 +347,10 @@ public static class ServiceCollectionExtensionsExtensions
         }
 
         /// <summary>
-        /// Adds the yaf Authentication.
+        /// Adds the cookie authentication of the forum (7 days, sliding expiration, the login and logout pages of
+        /// the account area).
         /// </summary>
-        /// <returns>IServiceCollection.</returns>
+        /// <returns>The services.</returns>
         public IServiceCollection AddYafAuthentication()
         {
             var authenticationBuilder = services.AddAuthentication();
@@ -363,9 +370,10 @@ public static class ServiceCollectionExtensionsExtensions
         }
 
         /// <summary>
-        /// Adds the yaf install languages.
+        /// Configures the request localization with the cultures of the forum languages (default culture
+        /// <c>en-US</c>).
         /// </summary>
-        /// <returns>IServiceCollection.</returns>
+        /// <returns>The services.</returns>
         public IServiceCollection AddYafInstallLanguages()
         {
             services.Configure<RequestLocalizationOptions>(

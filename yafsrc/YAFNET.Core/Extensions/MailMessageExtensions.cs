@@ -29,20 +29,21 @@ namespace YAF.Core.Extensions;
 using MimeKit;
 
 /// <summary>
-/// The mail message extensions.
+/// Extensions for the <see cref="MimeMessage"/>.
 /// </summary>
 public static class MailMessageExtensions
 {
     /// <summary>
-    /// Populates the specified mail message.
+    /// Fills the mail message: adds the recipient and the sender, sets the subject and a body with a text and an
+    /// html part.
     /// </summary>
     /// <param name="mailMessage">The mail message.</param>
     /// <param name="fromAddress">The from address.</param>
     /// <param name="toAddress">The to address.</param>
-    /// <param name="senderAddress">The sender address.</param>
+    /// <param name="senderAddress">The sender address (optional).</param>
     /// <param name="subject">The subject.</param>
-    /// <param name="bodyText">The body text.</param>
-    /// <param name="bodyHtml">The body html.</param>
+    /// <param name="bodyText">The plain text body.</param>
+    /// <param name="bodyHtml">The html body.</param>
     public static void Populate(
         this MimeMessage mailMessage,
         MailboxAddress fromAddress,

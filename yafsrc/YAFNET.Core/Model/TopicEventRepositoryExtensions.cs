@@ -34,6 +34,7 @@ using YAF.Types.Models;
 /// </summary>
 public static class TopicEventRepositoryExtensions
 {
+    /// <param name="repository">The repository.</param>
     extension(IRepository<TopicEvent> repository)
     {
         /// <summary>
@@ -80,7 +81,7 @@ public static class TopicEventRepositoryExtensions
         /// Deletes the event of a topic with its attendees.
         /// </summary>
         /// <param name="topicId">The topic id.</param>
-        /// <returns>A task.</returns>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task DeleteEventAsync(int topicId)
         {
             var topicEvent = repository.GetByTopic(topicId);
@@ -99,7 +100,7 @@ public static class TopicEventRepositoryExtensions
         /// </summary>
         /// <param name="sourceId">The merged topic.</param>
         /// <param name="targetId">The topic it was merged into.</param>
-        /// <returns>A task.</returns>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task MoveEventAsync(int sourceId, int targetId)
         {
             if (repository.GetByTopic(targetId) is not null)
@@ -112,11 +113,11 @@ public static class TopicEventRepositoryExtensions
         }
 
         /// <summary>
-        /// The member goes to the event, or not anymore.
+        /// Adds the member to the attendees of the event, or removes the member if the member is already an attendee.
         /// </summary>
         /// <param name="eventId">The event id.</param>
         /// <param name="userId">The user id.</param>
-        /// <returns>Whether the member goes now.</returns>
+        /// <returns><c>true</c> if the member is an attendee now, <c>false</c> if the member was removed.</returns>
         public async Task<bool> ToggleAttendeeAsync(int eventId, int userId)
         {
             var attendees = BoardContext.Current.GetRepository<EventAttendee>();

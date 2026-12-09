@@ -33,7 +33,9 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 
 /// <summary>
-/// The user store.
+/// The user store of ASP.NET Core Identity: reads and writes the members in the table <c>AspNetUsers</c>,
+/// their roles (<c>AspNetUserRoles</c>), external logins (<c>AspNetUserLogins</c>), claims (<c>AspNetUserClaims</c>)
+/// and passkeys (<c>AspNetUserPasskeys</c>).
 /// </summary>
 public partial class UserStore : IUserEmailStore<AspNetUsers>,
                          IUserPhoneNumberStore<AspNetUsers>,
@@ -63,21 +65,21 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     public IServiceLocator ServiceLocator { get; }
 
     /// <summary>
-    /// The users.
+    /// Gets all users (loads the whole table <c>AspNetUsers</c>).
     /// </summary>
     public virtual IQueryable<AspNetUsers> Users => this.GetRepository<AspNetUsers>().GetAll().AsQueryable();
 
     /// <summary>
-    /// The add login async.
+    /// Adds an external login of the user to the table <c>AspNetUserLogins</c>.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="login">
-    /// The login.
+    /// The external login.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public virtual Task AddLoginAsync(AspNetUsers user, UserLoginInfo login)
     {
@@ -90,13 +92,13 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The find async.
+    /// Finds the user of the external login (table <c>AspNetUserLogins</c>).
     /// </summary>
     /// <param name="login">
-    /// The login.
+    /// The external login.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The user, or <c>null</c> if no user has this login.
     /// </returns>
     public async virtual Task<AspNetUsers> FindAsync(UserLoginInfo login)
     {
@@ -112,13 +114,13 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get logins async.
+    /// Gets the external logins of the user from the table <c>AspNetUserLogins</c>.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The logins of the user.
     /// </returns>
     public async virtual Task<IList<UserLoginInfo>> GetLoginsAsync(AspNetUsers user)
     {
@@ -130,16 +132,16 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The remove login async.
+    /// Deletes the external login of the user from the table <c>AspNetUserLogins</c>.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="login">
-    /// The login.
+    /// The external login.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public virtual Task RemoveLoginAsync(AspNetUsers user, UserLoginInfo login)
     {
@@ -155,7 +157,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// <param name="user">The user.</param>
     /// <param name="login">The login.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>The <see cref="Task"/>.</returns>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     public Task AddLoginAsync(AspNetUsers user, UserLoginInfo login, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -170,7 +172,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// <param name="loginProvider">The login provider.</param>
     /// <param name="providerKey">The key of the user at the provider.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>The <see cref="Task"/>.</returns>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
     public Task RemoveLoginAsync(
         AspNetUsers user,
         string loginProvider,
@@ -213,14 +215,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The create async.
+    /// Inserts the user into the table <c>AspNetUsers</c>.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// Always <see cref="IdentityResult.Success"/>.
     /// </returns>
     public async Task<IdentityResult> CreateAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
@@ -232,14 +234,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The delete async.
+    /// Deletes the user and the passkeys of the user (tables <c>AspNetUsers</c> and <c>AspNetUserPasskeys</c>).
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// Always <see cref="IdentityResult.Success"/>.
     /// </returns>
     public async Task<IdentityResult> DeleteAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
@@ -254,14 +256,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The find by id async.
+    /// Finds the user with the id.
     /// </summary>
     /// <param name="userId">
     /// The user id.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The user, or <c>null</c> if it was not found.
     /// </returns>
     public Task<AspNetUsers> FindByIdAsync(string userId, CancellationToken cancellationToken)
     {
@@ -273,14 +275,15 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The find by name async.
+    /// Finds the user whose user name matches the name (case-insensitive; compared with the column
+    /// <c>UserName</c>).
     /// </summary>
     /// <param name="normalizedUserName">
     /// The user name.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The user, or <c>null</c> if it was not found.
     /// </returns>
     public Task<AspNetUsers> FindByNameAsync(string normalizedUserName, CancellationToken cancellationToken)
     {
@@ -292,14 +295,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The update async.
+    /// Saves the user in the table <c>AspNetUsers</c>.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// Always <see cref="IdentityResult.Success"/>.
     /// </returns>
     public async Task<IdentityResult> UpdateAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
@@ -311,7 +314,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
+    /// Disposes the store (it holds no resources).
     /// </summary>
     public void Dispose()
     {
@@ -329,7 +332,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The add claim async.
+    /// Saves the user and adds the claim to the table <c>AspNetUserClaims</c>.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -338,7 +341,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// The claim.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public async virtual Task AddClaimAsync(AspNetUsers user, Claim claim)
     {
@@ -351,13 +354,13 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get claims async.
+    /// Gets the claims of the user from the table <c>AspNetUserClaims</c>.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The claims of the user.
     /// </returns>
     public async virtual Task<IList<Claim>> GetClaimsAsync(AspNetUsers user)
     {
@@ -368,7 +371,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The remove claim async.
+    /// Deletes the claim (same type and value) of the user from the table <c>AspNetUserClaims</c> and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -377,7 +380,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// The claim.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public async virtual Task RemoveClaimAsync(AspNetUsers user, Claim claim)
     {
@@ -388,7 +391,8 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The add to role async.
+    /// Adds the user to the role (table <c>AspNetUserRoles</c>) and saves the user; nothing happens if no role
+    /// has the name (case-insensitive).
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -398,7 +402,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public async Task AddToRoleAsync(AspNetUsers user, string roleName, CancellationToken cancellationToken)
     {
@@ -421,14 +425,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get roles async.
+    /// Gets the names of the roles the user is in (tables <c>AspNetUserRoles</c> and <c>AspNetRoles</c>).
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The role names.
     /// </returns>
     public async Task<IList<string>> GetRolesAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
@@ -448,7 +452,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The is in role async.
+    /// Checks whether the user is in the role (the role name is compared case-insensitive).
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -458,7 +462,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// <c>true</c> if the user is in the role; <c>false</c> if not or if the role does not exist.
     /// </returns>
     public async Task<bool> IsInRoleAsync(AspNetUsers user, string roleName, CancellationToken cancellationToken)
     {
@@ -479,11 +483,11 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// Get users in role as an asynchronous operation.
+    /// Gets the users in the role (the role name is compared case-insensitive).
     /// </summary>
     /// <param name="roleName">The name of the role whose membership should be returned.</param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
-    /// <returns>A Task&lt;IList`1&gt; representing the asynchronous operation.</returns>
+    /// <returns>The users in the role, an empty list if the role does not exist.</returns>
     public async Task<IList<AspNetUsers>> GetUsersInRoleAsync(string roleName, CancellationToken cancellationToken)
     {
         cancellationToken.ThrowIfCancellationRequested();
@@ -507,7 +511,8 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The remove from role async.
+    /// Removes the user from the role (table <c>AspNetUserRoles</c>) and saves the user; nothing happens if no
+    /// role has the name (case-insensitive).
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -517,7 +522,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public async Task RemoveFromRoleAsync(AspNetUsers user, string roleName, CancellationToken cancellationToken)
     {
@@ -540,14 +545,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get password hash async.
+    /// Gets the password hash of the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The password hash.
     /// </returns>
     public Task<string> GetPasswordHashAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
@@ -555,14 +560,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The has password async.
+    /// Gets a value indicating whether the user has a password hash.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// <c>true</c> if the user has a password.
     /// </returns>
     public Task<bool> HasPasswordAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
@@ -570,7 +575,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The set password hash async.
+    /// Sets the password hash of the user and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -580,7 +585,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public Task SetPasswordHashAsync(AspNetUsers user, string passwordHash, CancellationToken cancellationToken)
     {
@@ -590,13 +595,13 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get security stamp async.
+    /// Gets the security stamp of the user (without creating one).
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The security stamp.
     /// </returns>
     public virtual Task<string> GetSecurityStampAsync(AspNetUsers user)
     {
@@ -604,7 +609,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The set security stamp async.
+    /// Sets the security stamp of the user and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -613,7 +618,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// The stamp.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public virtual Task SetSecurityStampAsync(AspNetUsers user, string stamp)
     {
@@ -648,7 +653,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// <param name="user">The user.</param>
     /// <param name="stamp">The stamp.</param>
     /// <param name="cancellationToken">The cancellation token.</param>
-    /// <returns>Task.</returns>
+    /// <returns>A completed <see cref="Task"/>.</returns>
     public Task SetSecurityStampAsync(AspNetUsers user, string stamp, CancellationToken cancellationToken)
     {
         user.SecurityStamp = stamp;
@@ -666,14 +671,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The find by email async.
+    /// Finds the user whose email matches the email (case-insensitive; compared with the column <c>Email</c>).
     /// </summary>
     /// <param name="normalizedEmail">
     /// The email.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The user, or <c>null</c> if it was not found.
     /// </returns>
     public Task<AspNetUsers> FindByEmailAsync(string normalizedEmail, CancellationToken cancellationToken)
     {
@@ -685,14 +690,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get email async.
+    /// Gets the email of the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The email.
     /// </returns>
     public Task<string> GetEmailAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
@@ -700,14 +705,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get email confirmed async.
+    /// Gets a value indicating whether the email of the user is confirmed.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// <c>true</c> if the email is confirmed.
     /// </returns>
     public Task<bool> GetEmailConfirmedAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
@@ -715,7 +720,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The set email async.
+    /// Sets the email of the user and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -725,7 +730,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public Task SetEmailAsync(AspNetUsers user, string email, CancellationToken cancellationToken)
     {
@@ -735,17 +740,17 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The set email confirmed async.
+    /// Sets whether the email of the user is confirmed and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="confirmed">
-    /// The confirmed.
+    /// <c>true</c> if the email is confirmed.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public Task SetEmailConfirmedAsync(AspNetUsers user, bool confirmed, CancellationToken cancellationToken)
     {
@@ -755,14 +760,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get phone number async.
+    /// Gets the phone number of the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The phone number.
     /// </returns>
     public Task<string> GetPhoneNumberAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
@@ -770,14 +775,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get phone number confirmed async.
+    /// Gets a value indicating whether the phone number of the user is confirmed.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// <c>true</c> if the phone number is confirmed.
     /// </returns>
     public Task<bool> GetPhoneNumberConfirmedAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
@@ -785,7 +790,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The set phone number async.
+    /// Sets the phone number of the user and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -795,7 +800,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public Task SetPhoneNumberAsync(AspNetUsers user, string phoneNumber, CancellationToken cancellationToken)
     {
@@ -805,17 +810,17 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The set phone number confirmed async.
+    /// Sets whether the phone number of the user is confirmed and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="confirmed">
-    /// The confirmed.
+    /// <c>true</c> if the phone number is confirmed.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public Task SetPhoneNumberConfirmedAsync(AspNetUsers user, bool confirmed, CancellationToken cancellationToken)
     {
@@ -825,14 +830,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get two factor enabled async.
+    /// Gets a value indicating whether two-factor authentication is enabled for the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// <c>true</c> if two-factor authentication is enabled.
     /// </returns>
     public Task<bool> GetTwoFactorEnabledAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
@@ -840,17 +845,17 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The set two factor enabled async.
+    /// Enables or disables two-factor authentication for the user and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="enabled">
-    /// The enabled.
+    /// <c>true</c> to enable two-factor authentication.
     /// </param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public Task SetTwoFactorEnabledAsync(AspNetUsers user, bool enabled, CancellationToken cancellationToken)
     {
@@ -860,13 +865,13 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get access failed count async.
+    /// Gets the number of failed logins of the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The number of failed logins.
     /// </returns>
     public virtual Task<int> GetAccessFailedCountAsync(AspNetUsers user)
     {
@@ -874,13 +879,13 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get lockout enabled async.
+    /// Gets a value indicating whether the user can be locked out.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// <c>true</c> if lockout is enabled for the user.
     /// </returns>
     public virtual Task<bool> GetLockoutEnabledAsync(AspNetUsers user)
     {
@@ -888,13 +893,13 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The get lockout end date async.
+    /// Gets the end of the lockout of the user (column <c>LockoutEndDateUtc</c>).
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The end of the lockout (UTC), or the default <see cref="DateTimeOffset"/> if the user is not locked out.
     /// </returns>
     public virtual Task<DateTimeOffset> GetLockoutEndDateAsync(AspNetUsers user)
     {
@@ -905,13 +910,13 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The increment access failed count async.
+    /// Increments the number of failed logins of the user and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The new number of failed logins.
     /// </returns>
     public async virtual Task<int> IncrementAccessFailedCountAsync(AspNetUsers user)
     {
@@ -923,13 +928,13 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The reset access failed count async.
+    /// Resets the number of failed logins of the user to 0 and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public virtual Task ResetAccessFailedCountAsync(AspNetUsers user)
     {
@@ -938,16 +943,16 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The set lockout enabled async.
+    /// Sets whether the user can be locked out and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="enabled">
-    /// The enabled.
+    /// <c>true</c> to enable lockout for the user.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public virtual Task SetLockoutEnabledAsync(AspNetUsers user, bool enabled)
     {
@@ -956,16 +961,16 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The set lockout end date async.
+    /// Sets the end of the lockout of the user (column <c>LockoutEndDateUtc</c>) and saves the user.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="lockoutEnd">
-    /// The lockout end.
+    /// The end of the lockout.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A <see cref="Task"/> representing the asynchronous operation.
     /// </returns>
     public virtual Task SetLockoutEndDateAsync(AspNetUsers user, DateTimeOffset lockoutEnd)
     {
@@ -996,23 +1001,24 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// Gets the normalized user name for the specified <paramref name="user" />.
+    /// Gets the normalized user name for the specified <paramref name="user" />; this store returns the
+    /// lowercase user name of the column <c>LoweredUserName</c>.
     /// </summary>
     /// <param name="user">The user whose normalized name should be retrieved.</param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
-    /// <returns>The <see cref="T:System.Threading.Tasks.Task" /> that represents the asynchronous operation, containing the normalized user name for the specified <paramref name="user" />.</returns>
+    /// <returns>The normalized user name.</returns>
     public Task<string> GetNormalizedUserNameAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
         return Task.FromResult(user.LoweredUserName);
     }
 
     /// <summary>
-    /// Sets the given normalized name for the specified <paramref name="user" />.
+    /// Sets the normalized name of the user object; the value is not stored in the database.
     /// </summary>
     /// <param name="user">The user whose name should be set.</param>
     /// <param name="normalizedName">The normalized name to set.</param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
-    /// <returns>The <see cref="T:System.Threading.Tasks.Task" /> that represents the asynchronous operation.</returns>
+    /// <returns>A completed <see cref="Task"/>.</returns>
     public Task SetNormalizedUserNameAsync(AspNetUsers user, string normalizedName, CancellationToken cancellationToken)
     {
         user.NormalizedUserName = normalizedName;
@@ -1020,12 +1026,12 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// Sets the given <paramref name="userName" /> for the specified <paramref name="user" />.
+    /// Sets the given <paramref name="userName" /> on the user object (it is saved with <see cref="UpdateAsync"/>).
     /// </summary>
     /// <param name="user">The user whose name should be set.</param>
     /// <param name="userName">The user name to set.</param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
-    /// <returns>The <see cref="T:System.Threading.Tasks.Task" /> that represents the asynchronous operation.</returns>
+    /// <returns>A completed <see cref="Task"/>.</returns>
     public Task SetUserNameAsync(AspNetUsers user, string userName, CancellationToken cancellationToken)
     {
         user.UserName = userName;
@@ -1033,23 +1039,24 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// Returns the normalized email for the specified <paramref name="user" />.
+    /// Gets the normalized email for the specified <paramref name="user" />; this store returns the
+    /// lowercase email of the column <c>LoweredEmail</c>.
     /// </summary>
     /// <param name="user">The user whose email address to retrieve.</param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
-    /// <returns>The task object containing the results of the asynchronous lookup operation, the normalized email address if any associated with the specified user.</returns>
+    /// <returns>The normalized email.</returns>
     public Task<string> GetNormalizedEmailAsync(AspNetUsers user, CancellationToken cancellationToken)
     {
         return Task.FromResult(user.LoweredEmail);
     }
 
     /// <summary>
-    /// Sets the normalized email for the specified <paramref name="user" />.
+    /// Sets the normalized email of the user object; the value is not stored in the database.
     /// </summary>
     /// <param name="user">The user whose email address to set.</param>
     /// <param name="normalizedEmail">The normalized email to set for the specified <paramref name="user" />.</param>
     /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
-    /// <returns>The task object representing the asynchronous operation.</returns>
+    /// <returns>A completed <see cref="Task"/>.</returns>
     public Task SetNormalizedEmailAsync(AspNetUsers user, string normalizedEmail, CancellationToken cancellationToken)
     {
         user.NormalizedEmail = normalizedEmail;
@@ -1057,16 +1064,16 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
-    /// The update user.
+    /// Saves the user in the table <c>AspNetUsers</c>.
     /// </summary>
     /// <param name="user">
     /// The user.
     /// </param>
     /// <param name="cancellationToken">
-    /// The cancellation token
+    /// The cancellation token.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// The number of updated rows.
     /// </returns>
     private Task<int> UpdateUserAsync(AspNetUsers user, CancellationToken cancellationToken = default)
     {

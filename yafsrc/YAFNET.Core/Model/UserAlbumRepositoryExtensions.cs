@@ -32,7 +32,7 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// The UserAlbum Repository Extensions
+/// The UserAlbum repository extensions: the photo albums of the users.
 /// </summary>
 public static class UserAlbumRepositoryExtensions
 {
@@ -42,20 +42,22 @@ public static class UserAlbumRepositoryExtensions
     extension(IRepository<UserAlbum> repository)
     {
         /// <summary>
-        /// Lists all the albums associated with the UserID or gets all the
-        ///   specifications for the specified album id.
+        /// Lists all albums of the user, the latest updated first.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
         /// </param>
+        /// <returns>
+        /// The albums of the user.
+        /// </returns>
         public List<UserAlbum> ListByUser(int userId)
         {
             return [.. repository.Get(userAlbum => userAlbum.UserID == userId).OrderByDescending(u => u.Updated)];
         }
 
         /// <summary>
-        /// Lists all the albums associated with the UserID or gets all the
-        ///   specifications for the specified album id.
+        /// Lists one page of the albums of the user (paged by id, the newest first); the albums of the page are sorted
+        /// by their update date, the latest first.
         /// </summary>
         /// <param name="userId">
         /// The user Id.
@@ -66,19 +68,22 @@ public static class UserAlbumRepositoryExtensions
         /// <param name="pageSize">
         /// The page Size.
         /// </param>
+        /// <returns>
+        /// The albums of the page.
+        /// </returns>
         public List<UserAlbum> ListByUserPaged(int userId, int pageIndex, int pageSize)
         {
             return [.. repository.GetPaged(userAlbum => userAlbum.UserID == userId, pageIndex, pageSize).OrderByDescending(u => u.Updated)];
         }
 
         /// <summary>
-        /// The get title.
+        /// Gets the title of the album.
         /// </summary>
         /// <param name="albumId">
         /// The album id.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        /// The title of the album.
         /// </returns>
         public string GetTitle(int albumId)
         {
@@ -86,24 +91,27 @@ public static class UserAlbumRepositoryExtensions
         }
 
         /// <summary>
-        /// The delete cover.
+        /// Removes the image as cover from the albums that use it.
         /// </summary>
         /// <param name="imageId">
         /// The image id.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public Task DeleteCoverAsync(int imageId)
         {
             return repository.UpdateOnlyAsync(() => new UserAlbum { CoverImageID = null }, u => u.CoverImageID == imageId);
         }
 
         /// <summary>
-        /// The count user album.
+        /// Gets the number of albums of the user.
         /// </summary>
         /// <param name="userId">
         /// The user id.
         /// </param>
         /// <returns>
-        /// The <see cref="long"/>.
+        /// The number of albums of the user.
         /// </returns>
         public long CountUserAlbum(int userId)
         {
@@ -111,7 +119,7 @@ public static class UserAlbumRepositoryExtensions
         }
 
         /// <summary>
-        /// The update title.
+        /// Changes the title of the album.
         /// </summary>
         /// <param name="albumId">
         /// The album id.
@@ -128,13 +136,13 @@ public static class UserAlbumRepositoryExtensions
         }
 
         /// <summary>
-        /// The update cover.
+        /// Changes the cover image of the album.
         /// </summary>
         /// <param name="albumId">
         /// The album id.
         /// </param>
         /// <param name="coverImageId">
-        /// The cover image id.
+        /// The id of the cover image, <c>null</c> to remove the cover.
         /// </param>
         public void UpdateCover(int albumId,
             int? coverImageId)
@@ -145,7 +153,7 @@ public static class UserAlbumRepositoryExtensions
         }
 
         /// <summary>
-        /// The save.
+        /// Creates a new album for the user.
         /// </summary>
         /// <param name="userId">
         /// The user id.
@@ -154,10 +162,10 @@ public static class UserAlbumRepositoryExtensions
         /// The title.
         /// </param>
         /// <param name="coverImageId">
-        /// The cover image id.
+        /// The id of the cover image, or <c>null</c>.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        /// The id of the new album.
         /// </returns>
         public int Save(int userId,
             string title,

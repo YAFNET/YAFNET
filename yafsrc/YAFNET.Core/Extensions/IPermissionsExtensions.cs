@@ -29,21 +29,21 @@ using YAF.Types.Models;
 namespace YAF.Core.Extensions;
 
 /// <summary>
-/// The i permissions extensions.
+/// Extensions for the <see cref="IPermissions"/>.
 /// </summary>
 public static class IPermissionsExtensions
 {
     /// <summary>
-    /// The check.
+    /// Checks if the current user has a view permission.
     /// </summary>
     /// <param name="permissions">
     /// The permissions.
     /// </param>
     /// <param name="permission">
-    /// The permission.
+    /// The view permission as number (see <see cref="ViewPermissions"/>).
     /// </param>
     /// <returns>
-    /// The check.
+    /// <see langword="true"/> if the current user has the permission.
     /// </returns>
     public static bool Check(this IPermissions permissions, int permission)
     {
@@ -66,7 +66,7 @@ public static class IPermissionsExtensions
     /// The user who has the value.
     /// </param>
     /// <returns>
-    /// Returns if the value is shown.
+    /// <see langword="true"/> if the value is shown.
     /// </returns>
     public static bool CanViewProfileField(this IPermissions permissions, ProfileDefinition definition, int userId)
     {

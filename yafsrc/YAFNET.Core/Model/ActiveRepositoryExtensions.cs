@@ -40,11 +40,15 @@ public static class ActiveRepositoryExtensions
     extension(IRepository<Active> repository)
     {
         /// <summary>
-        /// Lists the forum.
+        /// Lists the users that are browsing the forum (each user once, ordered by name, with the number of their
+        /// sessions in the forum).
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
         /// </param>
+        /// <returns>
+        /// The active users of the forum.
+        /// </returns>
         public List<ActiveUser> ListForum(int forumId)
         {
             return repository.DbAccess.Execute(
@@ -96,11 +100,15 @@ public static class ActiveRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists the topic.
+        /// Lists the users that are browsing the topic (each user once, ordered by name, with the number of their
+        /// sessions in the topic).
         /// </summary>
         /// <param name="topicId">
         /// The topic id.
         /// </param>
+        /// <returns>
+        /// The active users of the topic.
+        /// </returns>
         public List<ActiveUser> ListTopic(int topicId)
         {
             return repository.DbAccess.Execute(
@@ -153,17 +161,23 @@ public static class ActiveRepositoryExtensions
         }
 
         /// <summary>
-        /// The list.
+        /// Lists the active sessions of the registered users of the board (and of the crawlers when
+        /// <paramref name="showCrawlers"/> is set) with the names of the forum and topic they are in, the last
+        /// active first; the sessions and active access rows that were inactive for longer than
+        /// <paramref name="activeTime"/> minutes are deleted first.
         /// </summary>
         /// <param name="showCrawlers">
-        /// The show crawlers.
+        /// A value indicating whether the sessions of crawlers are listed too.
         /// </param>
         /// <param name="activeTime">
-        /// The active time.
+        /// The active time in minutes.
         /// </param>
         /// <param name="boardId">
-        /// The board Id.
+        /// The board Id (default: the current board).
         /// </param>
+        /// <returns>
+        /// The active sessions.
+        /// </returns>
         public List<ActiveUser> List(bool showCrawlers,
             int activeTime,
             int? boardId = null)
@@ -246,16 +260,17 @@ public static class ActiveRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists the active user.
+        /// Gets a page of the active sessions of the current board (the last active first) with the names of the
+        /// forum and topic they are in and whether <paramref name="userId"/> can read that forum.
         /// </summary>
         /// <param name="userId">
-        /// The user Id.
+        /// The id of the user who views the list.
         /// </param>
         /// <param name="showGuests">
-        /// The show Guests.
+        /// A value indicating whether guest sessions are listed.
         /// </param>
         /// <param name="showCrawlers">
-        /// The show crawlers.
+        /// A value indicating whether crawler sessions are listed.
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -272,6 +287,9 @@ public static class ActiveRepositoryExtensions
         /// <param name="hideHidden">
         /// Without the hidden users, the user who views the list sees the own session.
         /// </param>
+        /// <returns>
+        /// The active sessions of the page; <c>UserCount</c> holds the total number of listed sessions.
+        /// </returns>
         public List<ActiveUser> ListUsersPaged(int userId,
             bool showGuests,
             bool showCrawlers,
@@ -389,13 +407,14 @@ public static class ActiveRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the Active User Stats.
+        /// Counts the active sessions of the board.
         /// </summary>
         /// <param name="boardId">
         /// The board Id.
         /// </param>
         /// <returns>
-        /// Returns the Active User Stats.
+        /// The number of sessions without hidden users, of registered members (not hidden), of guests and of
+        /// hidden members.
         /// </returns>
         public (int ActiveUsers, int ActiveMembers, int ActiveGuests, int ActiveHidden) Stats(int boardId)
         {
@@ -452,10 +471,10 @@ public static class ActiveRepositoryExtensions
         }
 
         /// <summary>
-        /// Delete all old
+        /// Deletes the sessions that were not active in the last <paramref name="activeTime"/> minutes.
         /// </summary>
         /// <param name="activeTime">
-        /// The active Time.
+        /// The active time in minutes.
         /// </param>
         private void DeleteActive(int activeTime)
         {

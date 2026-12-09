@@ -43,11 +43,15 @@ public static class MessageReportedRepositoryExtensions
     extension(IRepository<MessageReported> repository)
     {
         /// <summary>
-        /// Retrieve all reported messages with the correct forumID argument.
+        /// Gets the reported messages of the forum (not deleted messages of not deleted topics that are flagged as
+        /// reported) with their authors, topics and number of reports.
         /// </summary>
         /// <param name="forumId">
         /// The forum Id.
         /// </param>
+        /// <returns>
+        /// The reported messages.
+        /// </returns>
         public Task<List<ReportedMessage>> ListReportedAsync(int forumId)
         {
             return repository.DbAccess.ExecuteAsync(
@@ -96,13 +100,14 @@ public static class MessageReportedRepositoryExtensions
         }
 
         /// <summary>
-        /// Save reported message back to the database.
+        /// Reports a message: stores the reported text of the message (on the first report), adds the report of the
+        /// user to the audit (or counts it to the user's earlier report) and flags the message as reported.
         /// </summary>
         /// <param name="message">
-        /// The Message
+        /// The reported message.
         /// </param>
         /// <param name="userId">
-        /// The user Id.
+        /// The id of the user who reports the message.
         /// </param>
         /// <param name="reportedDateTime">
         /// The reported date time.
@@ -110,6 +115,9 @@ public static class MessageReportedRepositoryExtensions
         /// <param name="reportText">
         /// The report text.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public async Task ReportAsync(Message message,
             int userId,
             DateTime reportedDateTime,
@@ -170,11 +178,14 @@ public static class MessageReportedRepositoryExtensions
         }
 
         /// <summary>
-        /// Copy current Message text over reported Message text.
+        /// Replaces the stored reported text of the message with its current text.
         /// </summary>
         /// <param name="message">
         /// The message.
         /// </param>
+        /// <returns>
+        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// </returns>
         public Task ReportCopyOverAsync(Message message)
         {
             return repository.UpdateOnlyAsync(() => new MessageReported { Message = message.MessageText }, m => m.ID == message.ID);

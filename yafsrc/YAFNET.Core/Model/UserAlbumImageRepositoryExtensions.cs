@@ -32,7 +32,7 @@ using System.Collections.Generic;
 using YAF.Types.Models;
 
 /// <summary>
-/// The UserAlbumImage Repository Extensions
+/// The UserAlbumImage repository extensions: the images of the user albums.
 /// </summary>
 public static class UserAlbumImageRepositoryExtensions
 {
@@ -42,24 +42,27 @@ public static class UserAlbumImageRepositoryExtensions
     extension(IRepository<UserAlbumImage> repository)
     {
         /// <summary>
-        /// Gets the number of images on the album with AlbumID.
+        /// Gets the number of images of an album.
         /// </summary>
         /// <param name="albumId">
         /// The album Id.
         /// </param>
+        /// <returns>
+        /// The number of images.
+        /// </returns>
         public long CountAlbumImages(int albumId)
         {
             return repository.Count(albumImage => albumImage.AlbumID == albumId);
         }
 
         /// <summary>
-        /// Lists all the images associated with the Album Id.
+        /// Gets the images of an album, the newest first.
         /// </summary>
         /// <param name="albumId">
         /// The album Id.
         /// </param>
         /// <returns>
-        /// a Data table containing the image(s).
+        /// The images.
         /// </returns>
         public List<UserAlbumImage> List(int albumId)
         {
@@ -67,7 +70,7 @@ public static class UserAlbumImageRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists all the images associated with the Album Id.
+        /// Gets a page of the images of an album (the images of the page are sorted the newest first).
         /// </summary>
         /// <param name="albumId">
         /// The album Id.
@@ -79,7 +82,7 @@ public static class UserAlbumImageRepositoryExtensions
         /// The page Size.
         /// </param>
         /// <returns>
-        /// a Data table containing the image(s).
+        /// The images of the page.
         /// </returns>
         public List<UserAlbumImage> ListPaged(int albumId,
             int pageIndex,
@@ -89,14 +92,13 @@ public static class UserAlbumImageRepositoryExtensions
         }
 
         /// <summary>
-        /// Lists all the images associated with the AlbumID or
-        ///   the image with the ImageID.
+        /// Gets an image with its album.
         /// </summary>
         /// <param name="imageId">
         /// The image Id.
         /// </param>
         /// <returns>
-        /// a Data table containing the image(s).
+        /// The image and its album, or <c>null</c> if the image does not exist.
         /// </returns>
         public async Task<Tuple<UserAlbumImage, UserAlbum>> GetImageAsync(int imageId)
         {
@@ -109,13 +111,13 @@ public static class UserAlbumImageRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the paged list of all users Album Images
+        /// Gets a page of the images of all albums of a user, the newest first.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
-        /// <param name="pageIndex">Index of the page.</param>
+        /// <param name="pageIndex">Index of the page (0 based).</param>
         /// <param name="pageSize">Size of the page.</param>
         /// <returns>
-        /// Returns the list of entities
+        /// The images of the page.
         /// </returns>
         public List<UserAlbumImage> GetUserAlbumImagesPaged(int userId,
             int pageIndex = 0,
@@ -131,11 +133,11 @@ public static class UserAlbumImageRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the user album image count.
+        /// Gets the number of images in all albums of a user.
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <returns>
-        /// Returns the list of entities
+        /// The number of images.
         /// </returns>
         public int GetUserAlbumImageCount(int userId)
         {
@@ -148,16 +150,17 @@ public static class UserAlbumImageRepositoryExtensions
         }
 
         /// <summary>
-        /// Increments the image's download times.
+        /// Increments the download count of an image.
         /// </summary>
         /// <param name="imageId">The image identifier.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public Task IncrementDownloadAsync(int imageId)
         {
             return repository.UpdateAddAsync(() => new UserAlbumImage { Downloads = 1 }, u => u.ID == imageId);
         }
 
         /// <summary>
-        /// Inserts/Saves a user image.
+        /// Adds an image to an album (the image is always inserted, also when an image id is given).
         /// </summary>
         /// <param name="imageId">
         /// The image Id.
@@ -172,7 +175,7 @@ public static class UserAlbumImageRepositoryExtensions
         /// the file name of the new image.
         /// </param>
         /// <param name="bytes">
-        /// the size of the new image.
+        /// the size of the new image in bytes.
         /// </param>
         /// <param name="contentType">
         /// the content type.

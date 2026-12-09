@@ -36,13 +36,17 @@ using PasswordVerificationResult = Microsoft.AspNetCore.Identity.PasswordVerific
 
 #pragma warning disable S101
 /// <summary>
-/// The SQL password hasher.
+/// The password hasher of the forum: the ASP.NET Core Identity hashes, and the passwords that were migrated from the
+/// legacy membership provider (stored as <c>password|format|salt</c>), which are verified with the legacy
+/// settings and then need a rehash.
 /// </summary>
 [SuppressMessage("ReSharper", "InconsistentNaming")]
 public class SQLPasswordHasher : PasswordHasher<AspNetUsers>
 {
     /// <summary>
-    /// The verify hashed password.
+    /// Verifies the provided password against the stored hash. A migrated legacy password (clear text, MD5 of
+    /// YAF.NET 1.x or a hash of the membership provider) gives <see cref="PasswordVerificationResult.SuccessRehashNeeded"/>
+    /// when it matches; encrypted legacy passwords and unknown formats always fail.
     /// </summary>
     /// <param name="user">
     /// The user.
@@ -54,7 +58,7 @@ public class SQLPasswordHasher : PasswordHasher<AspNetUsers>
     /// The provided password.
     /// </param>
     /// <returns>
-    /// The <see cref="Microsoft.AspNetCore.Identity.PasswordVerificationResult"/>.
+    /// The result of the verification.
     /// </returns>
     public override PasswordVerificationResult VerifyHashedPassword(AspNetUsers user, string hashedPassword, string providedPassword)
     {
@@ -109,8 +113,10 @@ public class SQLPasswordHasher : PasswordHasher<AspNetUsers>
     }
 
     /// <summary>
-    /// The MD5 hash (hex) of the password, the passwords of YAF.NET 1.x before the membership provider.
+    /// Gets the MD5 hash (hex) of the password, the passwords of YAF.NET 1.x before the membership provider.
     /// </summary>
+    /// <param name="password">The password.</param>
+    /// <returns>The hash as upper case hex.</returns>
 #pragma warning disable S4790 // only to verify the passwords of old versions, they are replaced at the login
     private static string Md5Hex(string password) => Convert.ToHexString(MD5.HashData(Encoding.UTF8.GetBytes(password)));
 #pragma warning restore S4790
@@ -147,7 +153,7 @@ public class SQLPasswordHasher : PasswordHasher<AspNetUsers>
     /// <param name="provided">The provided value.</param>
     /// <param name="stored">The stored value.</param>
     /// <param name="ignoreCase">Ignore the case (only for hex hashes).</param>
-    /// <returns>Returns if both are equal.</returns>
+    /// <returns><c>true</c> if both are equal; <c>false</c> if not or if one of them is <c>null</c>.</returns>
     private static bool FixedTimeEquals(string provided, string stored, bool ignoreCase)
     {
         if (provided is null || stored is null)
