@@ -101,6 +101,28 @@ public class ButtonHelperTests
         content.Should().Contain("5 new", "the text of the current page");
     }
 
+    [Test]
+    public void The_Title_With_A_Parameter_Is_The_Text_Of_The_Given_Page()
+    {
+        // the tag exists on two pages (the forum finds the first one when it is missing on the current page)
+        this.board.Localization.Add("HELP_BBCODES", "EMAIL_TITLE", "E-mail address");
+        this.board.Localization.Add("POSTS", "EMAIL_TITLE", "Send {0} an Email");
+        this.board.Localization.Add("DEFAULT", "PAGES_TITLE", "{0} pages");
+
+        var (output, _) = this.Render(
+            new ButtonHelper(this.Locator(), Substitute.For<IHtmlHelper>())
+            {
+                TitleLocalizedPage = "POSTS", TitleLocalizedTag = "EMAIL_TITLE", TitleParam0 = "Bob"
+            });
+
+        output.Attributes["title"].Value.ToString().Should().Be("Send Bob an Email");
+
+        (output, _) = this.Render(
+            new ButtonHelper(this.Locator(), Substitute.For<IHtmlHelper>()) { TitleLocalizedTag = "PAGES_TITLE", TitleParam0 = "4" });
+
+        output.Attributes["title"].Value.ToString().Should().Be("4 pages", "the text of the current page");
+    }
+
     private IServiceLocator Locator() => this.board.Resolve<IServiceLocator>();
 
     private (TagHelperOutput Output, string Content) Render(ButtonHelper helper)

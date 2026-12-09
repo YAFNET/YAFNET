@@ -125,6 +125,7 @@ YetAnotherForum.NET Changelog
 * Startup: a database of a newer version (e.g. a backup of a newer release) was used as the current version, the pages failed with server errors of missing or changed columns; the error page now says that the database belongs to a newer version and how to go on. The error page also shows the message when the database can't be reached (it was never shown)
 * Posts: the code of a code block that was not saved encoded was shown as html, scripts in it ran (a [code] block in a post of the html editor of older versions, or in the board announcement); the code is always shown as text
 * Admin > Banned IPs: an IP banned by the spam system showed the guest (bot at the registration) or the deleted bot as the user who reported it; the automatic bans have no reporter now, only the bans an admin adds show the admin
+* Team, profile: the tooltip of the button "Email" was "E-mail address" (the text of another help page) instead of "Send <name> an Email"; a button title with a name (title-param0) uses the text of its own page (title-localized-page), like the text of the button
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
