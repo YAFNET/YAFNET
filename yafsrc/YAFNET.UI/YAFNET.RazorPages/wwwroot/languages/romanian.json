@@ -15032,10 +15032,6 @@
         "@name": "POSTS",
         "Resource": [
           {
-            "@tag": "AD_SIGNATURE",
-            "#text": "Reclame"
-          },
-          {
             "@tag": "AD_USERNAME",
             "#text": "Sponsor"
           },

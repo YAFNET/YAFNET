@@ -15032,10 +15032,6 @@
         "@name": "POSTS",
         "Resource": [
           {
-            "@tag": "AD_SIGNATURE",
-            "#text": "广告"
-          },
-          {
             "@tag": "AD_USERNAME",
             "#text": "赞助商"
           },
