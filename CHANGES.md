@@ -112,6 +112,7 @@ YetAnotherForum.NET Changelog
 * App icons: one start screen of the installed app (iPad Pro 12.9" in landscape) was linked with the wrong rel="appleStartupImage" instead of apple-touch-startup-image, iOS did not use it
 * Posts: posts written with the HTML editor of older versions (IsHtml, in an upgraded forum) were shown as HTML code (the tags as text); they are converted to BBCode when they are shown (also in the search results, the feeds, the print page and the moderation pages), so their scripts and attributes are never rendered; the conversion (also used to edit and quote such posts) now handles <i>, <strike>, <del>, <blockquote> and images without a description, entities like &amp; were shown as text, the line breaks of the HTML source became empty lines and &nbsp; joined two words; the previews of new posts are never treated as HTML
 * Registration: with "Disable registrations" on, the register page was denied, but a direct post to it (with the anti forgery token of another page) still created the account; the register page is an account page and skipped the check, which now runs before it for every request of the register page
+* Board index: "load more" could leave out forums and show others twice when forums (or categories) have the same sort order (e.g. all 0), each page was ordered by the sort orders only and the database could return the tied forums in another order for each page (seen on PostgreSQL); the IDs break the ties now
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

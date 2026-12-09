@@ -582,7 +582,9 @@ public static class ForumRepositoryExtensions
                     var countTotalSql = countTotalExpression
                         .Select(Sql.Count($"{countTotalExpression.Column<Forum>(x => x.ID, true)}")).ToSelectStatement();
 
-                    expression.OrderBy<Category>(a => a.SortOrder).ThenBy<Forum>(b => b.SortOrder).Page(pageIndex + 1, pageSize);
+                    // the ids break the ties of the sort orders, otherwise the pages can overlap and leave out forums
+                    expression.OrderBy<Category>(a => a.SortOrder).ThenBy<Category>(a => a.ID).ThenBy<Forum>(b => b.SortOrder)
+                        .ThenBy<Forum>(b => b.ID).Page(pageIndex + 1, pageSize);
 
                     expression.Select<Category, Forum, ActiveAccess, Topic, User>(
                         (a, b, x, t, lastUser) => new
