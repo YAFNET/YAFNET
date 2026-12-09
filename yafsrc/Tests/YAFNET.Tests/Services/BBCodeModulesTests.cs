@@ -158,6 +158,29 @@ public class BBCodeModulesTests
         (await this.FormatAsync("[hide-thanks=1]secret[/hide-thanks]")).Should().Contain("secret");
     }
 
+    [Test]
+    [Description("Hide-reply shows the content to a member who replied in the topic of the message, also outside the topic (e.g. in the search results)")]
+    public async Task Hide_Reply_Uses_The_Topic_Of_The_Message_Test()
+    {
+        this.AddCode("HIDE-REPLY", @"\[hide-reply\](?<inner>(.|\n)*?)\[\/hide-reply\]", typeof(HideReplyModule));
+        this.AddCode("HIDE-REPLY-THANKS", @"\[hide-reply-thanks\](?<inner>(.|\n)*?)\[\/hide-reply-thanks\]", typeof(HideReplyThanksModule));
+
+        var topic = this.db.AddTopic(this.db.AddForum(), this.author);
+        var authorsPost = this.db.AddMessage(topic, this.author);
+
+        // no topic on the current page
+        this.board.Current.PageTopicID.Should().Be(0);
+
+        (await this.FormatAsync("[hide-reply]secret[/hide-reply]", authorsPost)).Should().NotContain("secret", "the reader did not reply");
+        (await this.FormatAsync("[hide-reply-thanks]secret[/hide-reply-thanks]", authorsPost)).Should().NotContain("secret", "the reader did not reply");
+
+        // the reader replied
+        this.db.AddMessage(topic, this.reader);
+
+        (await this.FormatAsync("[hide-reply]secret[/hide-reply]", authorsPost)).Should().Contain("secret");
+        (await this.FormatAsync("[hide-reply-thanks]secret[/hide-reply-thanks]", authorsPost)).Should().Contain("secret");
+    }
+
     [TestCase("Editors", "Editors", true)]
     [TestCase("Editors", "editors", true)]
     [TestCase("Editors; Admins", "Admins", true)]
@@ -215,9 +238,9 @@ public class BBCodeModulesTests
         html.Should().StartWith("before ").And.EndWith(" after");
     }
 
-    private Task<string> FormatAsync(string message)
+    private Task<string> FormatAsync(string message, int messageId = 1)
     {
-        return this.board.Resolve<IBBCodeService>().FormatMessageWithCustomBBCodeAsync(message, 1, this.author);
+        return this.board.Resolve<IBBCodeService>().FormatMessageWithCustomBBCodeAsync(message, messageId, this.author);
     }
 
     private void AddCode(string name, string search, Type module, string variables = null)

@@ -129,6 +129,7 @@ YetAnotherForum.NET Changelog
 * Quick search: a search text with & or # (e.g. "C#", "Q&A") was cut at that character, a + became a space; the text is url encoded
 * Help: the entry "Index" of the help menu had aria-expanded="True"/"False" (screen readers only know true/false); it has the lowercase values like the other entries
 * Footer (debug build): the debug information closed one div too much, the footer and the page layout were closed early; the stray </div> is removed
+* BB codes [hide-reply] and [hide-reply-thanks]: outside the topic (search results, the last posts of a profile) the content stayed hidden for a member who had replied in the topic; the reply is checked in the topic of the message
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

@@ -31,8 +31,8 @@ namespace YAF.Web.BBCodes;
 public class HideReplyThanksModule : BBCodeControl
 {
     /// <summary>
-    /// Renders the hidden content for admins, the author and the users who replied to the current topic or thanked
-    /// the post; guests and other users see an alert instead.
+    /// Renders the hidden content for admins, the author and the users who replied to the topic of the message
+    /// (also outside the topic, e.g. in the search results) or thanked the post; guests and other users see an alert instead.
     /// </summary>
     /// <param name="stringBuilder">
     ///     The string builder the HTML is appended to.
@@ -77,7 +77,7 @@ public class HideReplyThanksModule : BBCodeControl
 
         if (this.DisplayUserID == userId ||
             this.GetRepository<Thanks>().ThankedMessage(messageId.ToType<int>(), userId) ||
-            this.GetRepository<Message>().RepliedTopic(PageContext.PageTopicID, userId))
+            this.GetRepository<Message>().RepliedTopic(this.MessageTopicId(), userId))
         {
             // Show hidden content if user is the poster or have thanked the poster.
             shownContent = hiddenContent;
