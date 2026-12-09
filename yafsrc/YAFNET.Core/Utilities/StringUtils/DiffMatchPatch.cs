@@ -82,7 +82,7 @@ internal static class CompatibilityExtensions
     }
 }
 
-/**-
+/*-
      * The data structure representing a diff is a List of Diff objects:
      * {Diff(Operation.DELETE, "Hello"), Diff(Operation.INSERT, "Goodbye"),
      *  Diff(Operation.EQUAL, " world.")}
