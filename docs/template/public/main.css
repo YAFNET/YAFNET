@@ -1,0 +1,17 @@
+/* YAF.NET logo in the navbar: the logo carries the name, so the text of the brand is hidden */
+.navbar-brand {
+  font-size: 0;
+}
+
+.navbar-brand #logo {
+  width: auto;
+  height: 40px;
+  margin-right: 0;
+}
+
+/* the dark blue and red of the logo need a light background in the dark theme */
+[data-bs-theme="dark"] .navbar-brand #logo {
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px 6px;
+}

@@ -44,14 +44,16 @@
         "exclude": [
           "_site/**",
           "obj/**",
-          "README.md"
+          "README.md",
+          "template/**"
         ]
       }
     ],
     "output": "_site",
     "template": [
       "default",
-      "modern"
+      "modern",
+      "template"
     ],
     "globalMetadata": {
       "_appName": "YAF.NET",
@@ -61,7 +63,16 @@
       "_gitContribute": {
         "repo": "https://github.com/YAFNET/YAFNET",
         "branch": "master"
+      },
+      "_appLogoPath": "images/logo.svg",
+      "_appFaviconPath": "images/favicon.ico"
+    },
+    "resource": [
+      {
+        "files": [
+          "images/**"
+        ]
       }
-    }
+    ]
   }
 }
