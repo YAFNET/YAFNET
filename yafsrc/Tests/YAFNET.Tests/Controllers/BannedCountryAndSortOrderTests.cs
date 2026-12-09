@@ -30,6 +30,8 @@ using YAF.Core.Controllers.Modals;
 using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Tests.TestInfrastructure;
+using YAF.Types.Constants;
+using YAF.Types.EventProxies;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
 using YAF.Types.Modals;
@@ -91,6 +93,10 @@ public class BannedCountryAndSortOrderTests
 
         // saving an entry unchanged is fine
         controller.Edit(new BannedCountryModal { Id = austria.ID, Country = "CH" }).Should().BeOfType<OkResult>();
+
+        // the change raises the update event, it clears the cached list of the banned countries
+        this.board.Events.OfType<RepositoryEvent<BannedCountry>>().Select(e => e.RepositoryEventType).Should()
+            .Contain(RepositoryEventType.Update);
     }
 
     [Test]

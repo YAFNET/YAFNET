@@ -67,6 +67,9 @@ public static class BannedCountryRepositoryExtensions
                 () => new BannedCountry { Country = mask },
                 b => b.ID == id.Value && b.BoardID == repository.BoardID);
 
+            // UpdateOnly raises no event, the cached list of the banned countries must be refreshed
+            repository.FireUpdated();
+
             return true;
         }
 

@@ -137,6 +137,7 @@ YetAnotherForum.NET Changelog
 * Moderation: approving an older post that waited for the approval made it the last post of the topic although newer posts were shown (wrong last post and date in the topic list, the topic moved down); the last post of the topic stays the newest approved post
 * Message history: the current version of a post edited by another user (e.g. a moderator) showed the author as the user who edited it; it shows the user who edited the post last
 * Private messages: My Messages did not always open the conversation of the newest unread message (the sender found last by the database was used, without an order); it opens the conversation with the sender of the newest unread message
+* Banned countries: after an admin changed the country of a ban, the forum still blocked the old country and let the new one in until the application was restarted (the cached list was not cleared); the change is used at once
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
