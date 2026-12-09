@@ -123,7 +123,7 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Gets or sets the signature of the author (BB code).
+    /// Gets or sets the signature of the author (BB code); if not set, the signature of the current message is shown.
     /// </summary>
     public virtual string Signature { get; set; }
 
@@ -197,7 +197,8 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Renders the signature (HTML removed, all BB codes formatted) below the message.
+    /// Renders the signature (the <see cref="Signature"/>, otherwise the signature of the current message) below the
+    /// message, formatted like in all other places (see <see cref="IFormatMessage.FormatSignatureAsync"/>).
     /// </summary>
     /// <param name="output">
     ///     The output.
@@ -214,10 +215,10 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
 
         body.AddCssClass("card-body");
 
-        this.Signature = Core.Helpers.HtmlTagHelper.StripHtml(this.Signature);
-
-        var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
-            this.Signature, this.CurrentMessage.ID, this.DisplayUserId);
+        var formattedMessage = await this.Get<IFormatMessage>().FormatSignatureAsync(
+            this.Signature.IsSet() ? this.Signature : this.CurrentMessage?.Signature,
+            this.CurrentMessage?.ID ?? 0,
+            this.DisplayUserId);
 
         body.InnerHtml.AppendHtml(formattedMessage);
 

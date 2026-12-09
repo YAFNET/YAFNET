@@ -154,6 +154,22 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
+    /// Formats a signature for the display; all places that show a signature (below the posts of a topic, the
+    /// signature previews) use this method, so a signature looks the same everywhere. The signature is formatted like
+    /// a message: the text is HTML encoded (e.g. <c>1 &lt; 2</c> is shown as typed, HTML tags as text), the BB codes,
+    /// the bad words and the emoji short names are converted.
+    /// </summary>
+    /// <param name="signature">The signature (BB code); <c>null</c> is formatted as an empty signature.</param>
+    /// <param name="messageId">The id of the post the signature is shown below (<c>0</c> e.g. for a preview).</param>
+    /// <param name="signatureUserId">The id of the user the signature belongs to (for the custom BB codes and the
+    /// attachments).</param>
+    /// <returns>The formatted signature (HTML).</returns>
+    public Task<string> FormatSignatureAsync(string signature, int messageId, int? signatureUserId)
+    {
+        return this.FormatMessageWithAllBBCodesAsync(signature ?? string.Empty, messageId, signatureUserId);
+    }
+
+    /// <summary>
     /// Formats a message with the BB code rules (without the custom BB codes): HTML encoding, bad words, BB codes
     /// and emoticons.
     /// </summary>

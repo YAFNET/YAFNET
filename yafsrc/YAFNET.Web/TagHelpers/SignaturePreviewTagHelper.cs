@@ -68,7 +68,8 @@ public class SignaturePreviewTagHelper : TagHelper, IHaveServiceLocator, IHaveLo
     }
 
     /// <summary>
-    /// Renders the signature (HTML removed, all BB codes formatted) in a <c>div class="card card-message-signature"</c>.
+    /// Renders the signature in a <c>div class="card card-message-signature"</c>, formatted like below the posts of a
+    /// topic (see <see cref="IFormatMessage.FormatSignatureAsync"/>).
     /// </summary>
     /// <param name="output">
     ///     The output.
@@ -84,8 +85,8 @@ public class SignaturePreviewTagHelper : TagHelper, IHaveServiceLocator, IHaveLo
 
         cardBody.AddCssClass("card-body");
 
-        var signatureRendered = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
-            Core.Helpers.HtmlTagHelper.StripHtml(this.Signature), 0, this.DisplayUserID);
+        var signatureRendered = await this.Get<IFormatMessage>().FormatSignatureAsync(
+            this.Signature, 0, this.DisplayUserID);
 
         cardBody.InnerHtml.AppendHtml(
             signatureRendered);
