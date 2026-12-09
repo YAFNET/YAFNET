@@ -138,6 +138,7 @@ YetAnotherForum.NET Changelog
 * Message history: the current version of a post edited by another user (e.g. a moderator) showed the author as the user who edited it; it shows the user who edited the post last
 * Private messages: My Messages did not always open the conversation of the newest unread message (the sender found last by the database was used, without an order); it opens the conversation with the sender of the newest unread message
 * Banned countries: after an admin changed the country of a ban, the forum still blocked the old country and let the new one in until the application was restarted (the cached list was not cleared); the change is used at once
+* Roles: the users of a role (e.g. moved from the old "Registered" role by the upgrade) were found by loading all users of the database into the memory; only the users of the role are loaded
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

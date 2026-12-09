@@ -501,13 +501,14 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
             return [];
         }
 
-        var userRoles = await this.GetRepository<AspNetUserRoles>().GetAsync(
-                            r => r.RoleId == role.Id,
-                            cancellationToken: cancellationToken);
+        // only the users of the role are loaded (not the whole users table)
+        var expression = OrmLiteConfig.DialectProvider.SqlExpression<AspNetUsers>();
 
-        var userIds = userRoles.Select(r => r.UserId).ToHashSet();
+        expression.Join<AspNetUserRoles>((u, r) => r.UserId == u.Id)
+            .Where<AspNetUserRoles>(r => r.RoleId == role.Id);
 
-        return [.. this.Users.AsEnumerable().Where(u => userIds.Contains(u.Id))];
+        return await this.GetRepository<AspNetUsers>().DbAccess.ExecuteAsync(
+                   db => db.SelectAsync(expression, cancellationToken));
     }
 
     /// <summary>
