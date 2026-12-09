@@ -1260,7 +1260,8 @@ public static class JavaScriptBlocks
     }
 
     /// <summary>
-    /// Gets the <c>quickSearch</c> function that opens the search page with the text of the quick search field.
+    /// Gets the <c>quickSearch</c> function that opens the search page with the text of the quick search field
+    /// (url encoded, so a &amp; or # stays part of the search).
     /// </summary>
     /// <param name="url">
     /// The url of the search page.
@@ -1277,7 +1278,7 @@ public static class JavaScriptBlocks
                       if (searchInput.length) {
                           var url = "{{JsEncode(url)}}";
                   
-                          window.location.replace(url + "?search=" + searchInput);
+                          window.location.replace(url + "?search=" + encodeURIComponent(searchInput));
                       }
                   }
                   """;

@@ -170,6 +170,15 @@ public class JavaScriptBlocksTests
             .And.NotContain("document.location.href");
     }
 
+    [Test]
+    [Description("The quick search encodes the search text for the url (a & or # in it ended the parameter)")]
+    public void QuickSearch_Encodes_The_Search_Text_Test()
+    {
+        var script = JavaScriptBlocks.DoQuickSearchJs("/Search");
+
+        script.Should().Contain("\"?search=\" + encodeURIComponent(searchInput)");
+    }
+
     private static TestCaseData Case(string name, Func<string> block)
     {
         return new TestCaseData(block).SetArgDisplayNames(name);
