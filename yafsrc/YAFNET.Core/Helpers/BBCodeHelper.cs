@@ -105,7 +105,8 @@ public static partial class BBCodeHelper
     }
 
     /// <summary>
-    /// HTML encodes the content of the code blocks (<c>[code]...[/code]</c>).
+    /// HTML encodes the content of the code blocks (<c>[code]...[/code]</c> and <c>[code=language]...[/code]</c>);
+    /// the text outside of them is kept.
     /// </summary>
     /// <param name="text">
     /// The text.
@@ -115,16 +116,14 @@ public static partial class BBCodeHelper
     /// </returns>
     public static string EncodeCodeBlocks(string text)
     {
-        var regex = CodeBlockRegex();
-
-        return regex.Replace(
+        return CodeBlockRegex().Replace(
             text,
-            match => $"]{HttpUtility.HtmlEncode(match.Groups["inner"].Value)}[/code]");
+            match => $"{match.Groups["open"].Value}{HttpUtility.HtmlEncode(match.Groups["inner"].Value)}[/code]");
     }
 
     /// <summary>
-    /// HTML decodes the content of the code blocks (<c>[code]...[/code]</c>), the reverse of
-    /// <see cref="EncodeCodeBlocks"/>.
+    /// HTML decodes the content of the code blocks (<c>[code]...[/code]</c> and <c>[code=language]...[/code]</c>),
+    /// the reverse of <see cref="EncodeCodeBlocks"/>; the text outside of them is kept.
     /// </summary>
     /// <param name="text">
     /// The text.
@@ -134,20 +133,15 @@ public static partial class BBCodeHelper
     /// </returns>
     public static string DecodeCodeBlocks(string text)
     {
-        var regex = new Regex(
-            @"\](?<inner>(.*?))\[/code\]",
-            RegexOptions.IgnoreCase | RegexOptions.Singleline,
-            Constants.RegexTimeout);
-
-        return regex.Replace(
+        return CodeBlockRegex().Replace(
             text,
-            match => $"]{HttpUtility.HtmlDecode(match.Groups["inner"].Value)}[/code]");
+            match => $"{match.Groups["open"].Value}{HttpUtility.HtmlDecode(match.Groups["inner"].Value)}[/code]");
     }
 
     /// <summary>
-    /// Regex for the code block
+    /// Regex for the code block: the opening tag (with the language) and the content up to the closing tag.
     /// </summary>
     /// <returns>Regex.</returns>
-    [GeneratedRegex(@"\](?<inner>(.*?))\[/code\]", RegexOptions.IgnoreCase | RegexOptions.Singleline, "de-DE")]
+    [GeneratedRegex(@"(?<open>\[code(=[^\]]*)?\])(?<inner>.*?)\[/code\]", RegexOptions.IgnoreCase | RegexOptions.Singleline)]
     private static partial Regex CodeBlockRegex();
 }

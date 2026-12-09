@@ -174,4 +174,16 @@ public class TextHelperTests
         encoded.Should().Be("<b>outside</b> [code]&lt;script&gt;a &amp;&amp; b&lt;/script&gt;[/code]");
         BBCodeHelper.DecodeCodeBlocks(encoded).Should().Be(message);
     }
+
+    [Test]
+    [Description("Only the content of the code blocks is encoded, not the text before them after another tag (it showed &amp; and &quot;)")]
+    public void Encode_CodeBlocks_Keeps_Text_Before_Test()
+    {
+        const string message = "[b]Tom & Jerry \"x\"[/b] text [CODE=cs;2]a < b[/CODE] and [i]1 & 2[/i] [code]<p>[/code]";
+
+        var encoded = BBCodeHelper.EncodeCodeBlocks(message);
+
+        encoded.Should().Be("[b]Tom & Jerry \"x\"[/b] text [CODE=cs;2]a &lt; b[/code] and [i]1 & 2[/i] [code]&lt;p&gt;[/code]");
+        BBCodeHelper.DecodeCodeBlocks(encoded).Should().Be(message.Replace("[/CODE]", "[/code]"));
+    }
 }
