@@ -138,4 +138,34 @@ public class Migration1008Tests
         connection.Select<PollVote>(v => v.PollID == 1 && v.UserID == 2).Select(v => v.ChoiceID)
             .Should().BeEquivalentTo([3, 4]);
     }
+
+    [Test]
+    [Description("The setting AllowUsersHidePollResults saved under its old name keeps its value under the new name, a value saved under the new name is kept, a second run changes nothing")]
+    public void Renames_The_Hide_Poll_Results_Setting_Test()
+    {
+        using var connection = this.db.Open();
+
+        const string OldName = "allowviewpollvotesifnopollacces";
+        const string NewName = "allowusershidepollresults";
+
+        connection.Delete<Registry>(r => r.Name == OldName || r.Name == NewName);
+
+        // the board turned the setting off (old name), the settings without a board have both names
+        connection.InsertAll(
+            [
+                new Registry { BoardID = TestDatabase.BoardId, Name = OldName, Value = "False" },
+                new Registry { BoardID = null, Name = OldName, Value = "True" },
+                new Registry { BoardID = null, Name = NewName, Value = "False" }
+            ]);
+
+        for (var run = 0; run < 2; run++)
+        {
+            new Migration1008 { Db = connection }.Up();
+
+            connection.Count<Registry>(r => r.Name == OldName).Should().Be(0, "the old name is deleted");
+
+            connection.Select<Registry>(r => r.Name == NewName).Select(r => (r.BoardID, r.Value)).Should()
+                .BeEquivalentTo([((int?)TestDatabase.BoardId, "False"), ((int?)null, "False")]);
+        }
+    }
 }

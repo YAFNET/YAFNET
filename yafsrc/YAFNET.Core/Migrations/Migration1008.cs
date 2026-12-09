@@ -37,10 +37,10 @@ using YAF.Types.Models.Identity;
 /// <summary>
 /// Migration 1008: removes the unique poll votes of YAF.NET 3.x, adds the missing keys of old SQL Server databases and
 /// the tables and columns of the drafts, bookmarks, warnings, user notes, canned replies, mail queue, scheduled topics,
-/// topic events, passkeys, the auto-lock of topics and the view permission of custom profile fields, and deletes the
-/// one-sided friendships.
+/// topic events, passkeys, the auto-lock of topics and the view permission of custom profile fields, deletes the
+/// one-sided friendships and saves the board setting AllowUsersHidePollResults under its own name.
 /// </summary>
-[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics, the auto-lock of topics (forum settings), the events of topics, the passkeys of the users and the notes of the moderators about users, the canned replies and the mail queue, the view permission of the custom profile fields, deletes the friendships that were only removed for one of the two members.")]
+[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics, the auto-lock of topics (forum settings), the events of topics, the passkeys of the users and the notes of the moderators about users, the canned replies and the mail queue, the view permission of the custom profile fields, deletes the friendships that were only removed for one of the two members, renames the board setting AllowViewPollVotesIfNoPollAcces to AllowUsersHidePollResults (the value is kept).")]
 public class Migration1008 : MigrationBase
 {
     /// <summary>
@@ -58,6 +58,7 @@ public class Migration1008 : MigrationBase
     {
         this.DropPollVoteUnique();
         this.DeleteOneSidedFriendships();
+        this.RenameHidePollResultsSetting();
 
         // the saved drafts of new topics and replies, the bookmarked posts, the warnings of the users, the scheduled
         // topics and the end of the priority of a topic
@@ -97,6 +98,34 @@ public class Migration1008 : MigrationBase
         {
             this.AddMissingKeysOfOldVersions();
         }
+    }
+
+    /// <summary>
+    /// The board setting AllowUsersHidePollResults (the creator of a poll can hide its results) was saved under the
+    /// old name "AllowViewPollVotesIfNoPollAcces" (the same setting, the same meaning of the value): the value of
+    /// every board is saved under the name of the setting (a value already saved under the new name is kept) and the
+    /// old row is deleted.
+    /// </summary>
+    private void RenameHidePollResultsSetting()
+    {
+        const string OldName = "allowviewpollvotesifnopollacces";
+        const string NewName = "allowusershidepollresults";
+
+        var oldRows = this.Db.Select<Registry>(r => r.Name.ToLower() == OldName);
+
+        foreach (var row in oldRows)
+        {
+            var exists = row.BoardID.HasValue
+                             ? this.Db.Exists<Registry>(r => r.Name.ToLower() == NewName && r.BoardID == row.BoardID.Value)
+                             : this.Db.Exists<Registry>(r => r.Name.ToLower() == NewName && r.BoardID == null);
+
+            if (!exists)
+            {
+                this.Db.Insert(new Registry { BoardID = row.BoardID, Name = NewName, Value = row.Value });
+            }
+        }
+
+        this.Db.Delete<Registry>(r => r.Name.ToLower() == OldName);
     }
 
     /// <summary>
