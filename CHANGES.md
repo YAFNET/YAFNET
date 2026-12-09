@@ -133,6 +133,7 @@ YetAnotherForum.NET Changelog
 * Developer: the comment about the diff list (DiffMatchPatch) was a documentation comment and was merged into the documentation of the enum Operation; it is a normal comment
 * BB code [hide]: the heading "Hidden Content" of the hidden content was always English; it is the new text BBCODEMODULE.HIDDENMOD_TITLE of the language (translated in all languages)
 * Topics: with several boards, a new topic (or an edited subject) was refused as a duplicate when a topic of another board had the same subject (duplicate topic check on); only the topics of the own board count now
+* Posts: the replies of an erased post (deleted for good) still pointed to the erased post, a later delete or move of the first post with its linked posts left them behind; the replies of an erased post become replies of the first post of the topic (like 1.9)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

@@ -281,6 +281,36 @@ public class TopicMessageTests
     }
 
     [Test]
+    [Description("Erasing a message makes its replies replies of the first message")]
+    public async Task Erase_Message_Keeps_Replies_Linked_Test()
+    {
+        var now = DateTime.UtcNow;
+        var (topic, first) = await this.PostTopicAsync("Topic", "first", posted: now.AddMinutes(-3));
+        var second = await this.ReplyAsync(topic, "second", replyTo: first.ID, posted: now.AddMinutes(-2));
+        var third = await this.ReplyAsync(topic, "third", replyTo: second.ID, posted: now.AddMinutes(-1));
+
+        await this.DeleteAsync(topic, second, erase: true);
+
+        (await this.Messages.GetByIdAsync(third.ID)).ReplyTo.Should().Be(first.ID);
+        this.Messages.Replies(first.ID).Should().ContainSingle().Which.ID.Should().Be(third.ID);
+    }
+
+    [Test]
+    [Description("Erasing the first message makes its replies replies of the new first message")]
+    public async Task Erase_First_Message_Keeps_Replies_Linked_Test()
+    {
+        var now = DateTime.UtcNow;
+        var (topic, first) = await this.PostTopicAsync("Topic", "first", posted: now.AddMinutes(-3));
+        var second = await this.ReplyAsync(topic, "second", replyTo: first.ID, posted: now.AddMinutes(-2));
+        var third = await this.ReplyAsync(topic, "third", replyTo: first.ID, posted: now.AddMinutes(-1));
+
+        await this.DeleteAsync(topic, first, erase: true);
+
+        (await this.Messages.GetByIdAsync(second.ID)).ReplyTo.Should().BeNull("it is the first message now");
+        (await this.Messages.GetByIdAsync(third.ID)).ReplyTo.Should().Be(second.ID);
+    }
+
+    [Test]
     [Description("Erasing the only message erases the topic too")]
     public async Task Erase_Last_Message_Deletes_Topic_Test()
     {
