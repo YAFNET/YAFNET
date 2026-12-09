@@ -155,7 +155,7 @@ public static class PrivateMessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Gets the sender of the last unread message the user received (messages the user deleted are skipped).
+        /// Gets the sender of the newest unread message the user received (messages the user deleted are skipped).
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <returns>The sender, or <c>null</c> if the user has no unread messages.</returns>
@@ -170,6 +170,10 @@ public static class PrivateMessageRepositoryExtensions
                     (Sql.TableAlias(from.Flags, "from") & 1) != 1);
 
                 expression.Join<User>((from, u) => u.ID == Sql.TableAlias(from.FromUserId, "from"));
+
+                // the newest message last
+                expression.OrderBy(from => Sql.TableAlias(from.Created, "from"))
+                    .ThenBy(from => Sql.TableAlias(from.ID, "from"));
 
                 expression.Select<User>(u => u);
 

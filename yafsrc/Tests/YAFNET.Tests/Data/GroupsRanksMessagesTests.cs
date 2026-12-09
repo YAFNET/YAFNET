@@ -314,6 +314,19 @@ public class GroupsRanksMessagesTests
     }
 
     [Test]
+    [Description("The latest unread sender is the sender of the newest message, not the user found last")]
+    public async Task PrivateMessage_Latest_Conversation_User_Order_Test()
+    {
+        var now = DateTime.UtcNow;
+
+        // the newer message was saved first
+        this.AddPm(this.bob, this.alice, "newer", now);
+        this.AddPm(this.carol, this.alice, "older", now.AddMinutes(-5));
+
+        (await this.Messages.GetLatestConversationUserAsync(this.alice)).ID.Should().Be(this.bob);
+    }
+
+    [Test]
     [Description("Pruning removes private messages older than the given days")]
     public async Task PrivateMessage_Prune_Test()
     {

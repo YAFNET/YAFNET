@@ -136,6 +136,7 @@ YetAnotherForum.NET Changelog
 * Posts: the replies of an erased post (deleted for good) still pointed to the erased post, a later delete or move of the first post with its linked posts left them behind; the replies of an erased post become replies of the first post of the topic (like 1.9)
 * Moderation: approving an older post that waited for the approval made it the last post of the topic although newer posts were shown (wrong last post and date in the topic list, the topic moved down); the last post of the topic stays the newest approved post
 * Message history: the current version of a post edited by another user (e.g. a moderator) showed the author as the user who edited it; it shows the user who edited the post last
+* Private messages: My Messages did not always open the conversation of the newest unread message (the sender found last by the database was used, without an order); it opens the conversation with the sender of the newest unread message
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
