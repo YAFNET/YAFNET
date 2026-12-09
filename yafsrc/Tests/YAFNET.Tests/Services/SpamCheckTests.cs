@@ -211,6 +211,21 @@ public class SpamCheckTests
     }
 
     [Test]
+    [Description("The ip ban of the spam system has no user who reported it (not the bot, not the guest at the registration)")]
+    public void AutoBan_Ip_Has_No_Reporter_Test()
+    {
+        new BanUser(this.board.Resolve<IServiceLocator>()).Handle(
+            new BanUserEvent(1, "ann", "a.b@spam.example", "203.0.113.10"));
+
+        using var connection = this.board.Database.Open();
+
+        var ban = connection.Single<BannedIP>(b => b.Mask == "203.0.113.10");
+
+        ban.Should().NotBeNull();
+        ban.UserID.Should().BeNull();
+    }
+
+    [Test]
     [Description("Auto-banning a bot with regex characters in its name still bans it")]
     public async Task AutoBan_Special_Characters_Test()
     {

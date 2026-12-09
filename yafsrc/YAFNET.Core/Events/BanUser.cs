@@ -70,11 +70,13 @@ public class BanUser : IHaveServiceLocator, IHandleEvent<BanUserEvent>
     /// </param>
     public void Handle(BanUserEvent @event)
     {
+        // the ban is added by the spam system: there is no user who reported it (the user id of the event is the bot
+        // or, at the registration, the guest)
         this.GetRepository<BannedIP>().Save(
             null,
             @event.IpAddress,
             $"A spam Bot who was trying to register was banned by IP {@event.IpAddress}",
-            @event.UserId);
+            null);
 
         if (this.Get<BoardSettings>().LogBannedIP)
         {
