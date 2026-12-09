@@ -1,4 +1,7 @@
-- name: Articles
+- name: Guide
+  href: wiki/
+  homepage: wiki/Home.md
+- name: Developers
   href: articles/
 - name: API
   href: api/

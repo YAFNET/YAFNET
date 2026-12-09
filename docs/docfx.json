@@ -44,8 +44,9 @@
         "exclude": [
           "_site/**",
           "obj/**",
-          "README.md",
-          "template/**"
+          "template/**",
+          "scripts/**",
+          "README.md"
         ]
       }
     ],
@@ -57,7 +58,7 @@
     ],
     "globalMetadata": {
       "_appName": "YAF.NET",
-      "_appTitle": "YAF.NET API",
+      "_appTitle": "YAF.NET Documentation",
       "_appFooter": "YetAnotherForum.NET &middot; Apache License 2.0",
       "_enableSearch": true,
       "_gitContribute": {
@@ -73,6 +74,11 @@
           "images/**"
         ]
       }
-    ]
+    ],
+    "fileMetadata": {
+      "_disableContribution": {
+        "wiki/**": true
+      }
+    }
   }
 }

@@ -2,16 +2,9 @@
 
 ## Run the forum
 
-The quickest way is Docker: the images are on Docker Hub as [`yafnet/yafnet`](https://hub.docker.com/r/yafnet/yafnet),
-the `yafsrc` folder has a Docker Compose file for each database provider:
-
-```bash
-cd yafsrc
-docker compose -f docker-compose-SqlServer.yml up -d
-```
-
-Open <http://localhost:8001>, the installation wizard creates the database tables and the admin account. The
-[GitHub wiki](https://github.com/YAFNET/YAFNET/wiki) describes the installation on IIS and Linux and the upgrades.
+The [guide](../wiki/Home.md) explains how to run the forum with [Docker](../wiki/Docker.md), on
+[IIS](../wiki/Installation-YAF.NET-v4.x.x.md) or [Linux with nginx](../wiki/Hosting-on-Linux-with-nginx.md) and how
+to [add it to an existing ASP.NET Core application](../wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application.md).
 
 ## Build from source
 
@@ -44,11 +37,14 @@ page) and the service locator (`this.Get<IService>()`).
 ## Build this documentation
 
 The site is built with [DocFX](https://dotnet.github.io/docfx/) from the `docs` folder; the API pages are generated
-from the compiled libraries and their XML comments. From the repository root:
+from the compiled libraries and their XML comments, the guide from the [GitHub wiki](https://github.com/YAFNET/YAFNET/wiki).
+From the repository root (with the wiki cloned next to the repository):
 
 ```bash
 dotnet build yafsrc/YAFNET.Web/YAFNET.Web.csproj -c Release -o docs/obj/bin -p:CopyLocalLockFileAssemblies=true
 dotnet build yafsrc/YAFNET.UI/YAFNET.UI.Chat/YAFNET.UI.Chat.csproj -c Release -o docs/obj/bin -p:CopyLocalLockFileAssemblies=true
+
+node docs/scripts/import-wiki.mjs ../YAFNET.wiki   # the wiki pages into docs/wiki
 
 dotnet tool install -g docfx
 docfx docs/docfx.json --serve           # http://localhost:8080
