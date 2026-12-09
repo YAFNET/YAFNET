@@ -62,6 +62,11 @@ public partial class ScenarioTests
 
         body.Should().Contain("The &lt;details&gt;", "the details are shown as text").And.Contain("Plain &lt;text&gt;");
 
+        // the badge of the exception source follows the theme of the browser (also "auto", the system setting),
+        // the server doesn't choose a light or dark color
+        body.Should().Contain("""<span class="badge bg-body-tertiary text-body-emphasis border m-1"><i class="fa-solid fa-code me-1"></i>Source</span>""")
+            .And.NotContain("text-bg-dark m-1").And.NotContain("text-bg-light m-1");
+
         // the filter by type
         foreach (var type in new[] { "1000", "0", "-1" })
         {

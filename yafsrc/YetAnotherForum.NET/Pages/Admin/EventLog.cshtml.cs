@@ -110,10 +110,8 @@ public class EventLogModel : AdminPage
             var addressLink = this.HtmlEncode(
                 string.Format(this.PageBoardContext.BoardSettings.IPInfoPageURL, Value(json, "UserIP")));
 
-            var textBgColor = this.PageBoardContext.PageUser.DarkMode ? "text-bg-dark" : "text-bg-light";
-
             var exceptionSource = Value(json, "ExceptionSource").IsSet() ?
-                                      $"""<span class="badge {textBgColor} m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode(Value(json, "ExceptionSource"))}</span>"""
+                                      $"""<span class="badge bg-body-tertiary text-body-emphasis border m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode(Value(json, "ExceptionSource"))}</span>"""
                                       : "";
 
             // the url of the request (path, query string) can contain any text

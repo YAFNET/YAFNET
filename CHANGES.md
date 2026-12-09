@@ -151,6 +151,7 @@ YetAnotherForum.NET Changelog
 * Events: the calendar file (.ics) of an event folded long lines after 75 characters instead of 75 octets, a topic name or location with umlauts or emojis gave too long lines and an emoji at the fold was split into two broken characters; the lines are folded at 75 octets without splitting a character
 * Admin > Prune: starting a prune while another prune task was still running (e.g. started by another admin after the page was opened) said "Prune Task Scheduled" although no task was started; the page says that a prune task is running and a new one can be started when it is finished
 * Notifications: the notifications of deleted topics, of topics in forums the user can't read (anymore) and of deleted achievements were left out after the paging, the pages of the notification list were short or empty and the total counted the hidden ones; they are left out before the paging and the count
+* Admin > Event Log: with the theme "auto" (the system setting) the badge of the exception source always had the dark colors, the server took "auto" for dark; the badge follows the theme shown by the browser
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
