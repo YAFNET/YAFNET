@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dotnet/docfx/main/schemas/docfx.schema.json",
+  "metadata": [
+    {
+      "src": [
+        {
+          "src": "obj/bin",
+          "files": [
+            "YAF.Types.dll",
+            "YAF.Configuration.dll",
+            "YAF.Core.dll",
+            "YAF.Web.dll",
+            "YAFNET.UI.Chat.dll"
+          ]
+        }
+      ],
+      "dest": "api",
+      "namespaceLayout": "nested",
+      "memberLayout": "samePage",
+      "enumSortOrder": "declaringOrder",
+      "references": [
+        {
+          "src": "obj/bin",
+          "files": [
+            "*.dll"
+          ],
+          "exclude": [
+            "YAF.Types.dll",
+            "YAF.Configuration.dll",
+            "YAF.Core.dll",
+            "YAF.Web.dll",
+            "YAFNET.UI.Chat.dll"
+          ]
+        }
+      ]
+    }
+  ],
+  "build": {
+    "content": [
+      {
+        "files": [
+          "**/*.{md,yml}"
+        ],
+        "exclude": [
+          "_site/**",
+          "obj/**",
+          "README.md"
+        ]
+      }
+    ],
+    "output": "_site",
+    "template": [
+      "default",
+      "modern"
+    ],
+    "globalMetadata": {
+      "_appName": "YAF.NET",
+      "_appTitle": "YAF.NET API",
+      "_appFooter": "YetAnotherForum.NET &middot; Apache License 2.0",
+      "_enableSearch": true,
+      "_gitContribute": {
+        "repo": "https://github.com/YAFNET/YAFNET",
+        "branch": "master"
+      }
+    }
+  }
+}

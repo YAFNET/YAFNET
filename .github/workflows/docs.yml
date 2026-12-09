@@ -1,0 +1,63 @@
+name: API documentation
+
+# Builds the DocFX site from docs/ and the compiled libraries and publishes it to GitHub Pages
+# (Settings > Pages > Source: GitHub Actions).
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'docs/**'
+      - 'yafsrc/YAFNET.Types/**'
+      - 'yafsrc/YAFNET.Configuration/**'
+      - 'yafsrc/YAFNET.Core/**'
+      - 'yafsrc/YAFNET.Web/**'
+      - 'yafsrc/YAFNET.UI/YAFNET.UI.Chat/**'
+      - '.github/workflows/docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '11.0.x'
+
+      # the API pages are read from the assemblies (DocFX skips the members of C# 14 extension blocks in the source)
+      - name: Build the libraries
+        run: |
+          dotnet build yafsrc/YAFNET.Web/YAFNET.Web.csproj -c Release -o docs/obj/bin -p:CopyLocalLockFileAssemblies=true
+          dotnet build yafsrc/YAFNET.UI/YAFNET.UI.Chat/YAFNET.UI.Chat.csproj -c Release -o docs/obj/bin -p:CopyLocalLockFileAssemblies=true
+
+      - name: Build the site
+        run: |
+          dotnet tool install -g docfx
+          docfx docs/docfx.json
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
