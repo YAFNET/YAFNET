@@ -198,6 +198,32 @@ public class ModerationRepositoryTests
     }
 
     [Test]
+    [Description("The current version of a message edited by another user shows that user, not the author")]
+    public void MessageHistory_List_Current_Editor_Test()
+    {
+        var messageId = this.db.AddMessage(
+            this.topic,
+            this.alice,
+            "edited by bob",
+            configure: m =>
+            {
+                m.Edited = DateTime.UtcNow;
+                m.EditedBy = this.bob;
+            });
+
+        var current = this.Repository<MessageHistory>().List(messageId, 10).Should().ContainSingle().Subject;
+
+        current.EditedBy.Should().Be(this.bob);
+        current.Name.Should().Be("Bob");
+
+        var unedited = this.Repository<MessageHistory>().List(this.db.AddMessage(this.topic, this.alice, "original"), 10)
+            .Should().ContainSingle().Subject;
+
+        unedited.EditedBy.Should().Be(this.alice);
+        unedited.Name.Should().Be("Alice");
+    }
+
+    [Test]
     [Description("A message that was never edited has no history, only the current message")]
     public void MessageHistory_List_Unedited_Message_Test()
     {
