@@ -26,6 +26,7 @@ See a live YAF.NET forum in action at the [community support forum](https://yeta
 - [Screenshots](#screenshots)
 - [Support](#support)
 - [Contributing](#contributing)
+- [Accessibility](#accessibility)
 - [Security](#security)
 - [License](#license)
 
@@ -228,6 +229,10 @@ public class MenuItems : IForumMenuItemProvider
 ## Contributing
 
 Bug fixes, features, translations and documentation are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and send a pull request. Everyone taking part in the project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Accessibility
+
+YAF.NET aims for WCAG 2.2 level AA. See [ACCESSIBILITY.md](ACCESSIBILITY.md) for how it is checked, the known limitations, what the admins of a forum control and how to report a barrier.
 
 ## Security
 

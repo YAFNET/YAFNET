@@ -1,0 +1,84 @@
+name: "♿ Accessibility"
+description: Something in YAF.NET can't be used with a keyboard, a screen reader, zoom or other assistive technology.
+labels: ["Bug", "accessibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for telling us about a barrier! See [ACCESSIBILITY.md](https://github.com/YAFNET/YAFNET/blob/master/ACCESSIBILITY.md) for what we aim for and what the admins of a forum control themselves (e.g. the colors of roles and ranks).
+        **One barrier per issue**, please.
+
+  - type: input
+    id: page
+    attributes:
+      label: Page or feature
+      description: Where is the barrier? A link if the forum is public.
+      placeholder: e.g. the reply page, the user menu, Admin > Users
+    validations:
+      required: true
+
+  - type: textarea
+    id: barrier
+    attributes:
+      label: What is the barrier?
+      description: What did you try to do, and what stopped you or made it hard?
+      placeholder: e.g. "With the keyboard I can't reach the Send button of the quick reply" or "NVDA reads the button only as 'button'"
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen instead?
+      description: Optional, if you know it (e.g. a WCAG success criterion like 2.1.1 Keyboard).
+
+  - type: input
+    id: assistive-technology
+    attributes:
+      label: Assistive technology
+      description: Screen reader, magnifier, voice control, keyboard only, zoom level...
+      placeholder: e.g. NVDA 2025.3, VoiceOver on iOS 26, keyboard only, 200 % zoom
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+      placeholder: e.g. Firefox 146 on Windows 11
+    validations:
+      required: true
+
+  - type: dropdown
+    id: edition
+    attributes:
+      label: YAF.NET edition
+      options:
+        - YAF.NET 4.x (ASP.NET Core)
+        - YAF.NET 3.x (ASP.NET WebForms)
+        - YAF.NET 3.x DNN module
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: YAF.NET version
+      description: Shown in the footer of the forum and in Admin > Dashboard.
+      placeholder: e.g. 4.1.1
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Color mode
+      options:
+        - Light
+        - Dark
+        - Both
+        - Don't know
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Screenshots, a recording, a changed theme or custom CSS, anything else that might help.
