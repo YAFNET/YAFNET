@@ -171,6 +171,7 @@ YetAnotherForum.NET Changelog
 * Documentation site: the build showed 15 warnings "Duplicate parameter found in comments", the compiler merges the comments of the extension blocks with the same declaration (IRepositoryExtensions, MessageRepositoryExtensions, IServiceLocatorExtensions) and the parameter of the receiver was documented in each block; it is documented on the first block only, the build has no warnings
 * Dark mode: the outline buttons in gray (e.g. "Unread Topics", "Watch all forums" and "Mark all forums as read" on the start page) had too little contrast to their background (3.95:1, at least 4.5:1 is needed to be readable for everyone); their text is lighter now
 * Images in posts: screen readers read every image as "UserPostedImage", the description of an image ([img=url]description[/img]) was put on the link around the image instead of the image; the description is the alternative text of the image now, an image without a description is read as "Posted image" in the language of the reader (new text COMMON POSTED_IMAGE in all languages), also the images that the WYSIWYG editor saved with their address as the description
+* Board logo: screen readers read the logo at the top of every page (the link to the start page) as "board logo"; its alternative text is the name of the board now
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
