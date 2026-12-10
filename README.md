@@ -35,6 +35,10 @@ YAF v3.x.x is also available as a DNN Module, you can download it on the [GitHub
 
 YAF v3.x.x is also available as mojoPortal integration [GitHub Project Page](https://github.com/YAFNET/YAFNET-mojoPortal)
 
+### Contributing
+
+Bug fixes, translations and documentation are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and send a pull request. Everyone taking part in the project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ### Screen Shots
 
 ![mainscreen](https://raw.githubusercontent.com/YAFNET/YAFNET/master/yafsrc/YetAnotherForum.NET/wwwroot/assets/main.webp)
