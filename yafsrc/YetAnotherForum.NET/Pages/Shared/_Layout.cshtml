@@ -18,6 +18,18 @@
 @{
     var forumCss = Current.CurrentForumPage.IsAdminPage ? "forum-admin.min" : "forum.min";
     var pageName = Current.CurrentForumPage.PageName.ToString();
+
+    // the logo for the dark mode: the file "<logo>-dark.<extension>" next to the board logo (e.g. YAFLogo-dark.svg)
+    var logosFolder = Current.Get<BoardFolders>().Logos;
+    var forumLogo = Current.BoardSettings.ForumLogo;
+    var darkLogo = string.IsNullOrEmpty(forumLogo)
+                       ? null
+                       : $"{System.IO.Path.GetFileNameWithoutExtension(forumLogo)}-dark{System.IO.Path.GetExtension(forumLogo)}";
+
+    if (darkLogo != null && !System.IO.File.Exists(System.IO.Path.Combine(Current.Get<BoardInfo>().WebRootPath, logosFolder, darkLogo)))
+    {
+        darkLogo = null;
+    }
 }
 
 <!DOCTYPE html>
@@ -41,7 +53,11 @@
 <body id="YafBody" data-live-updates="@(Current.BoardSettings.EnableLiveUpdates ? "true" : null)"
       data-relative-time="@(Current.BoardSettings.ShowRelativeTime ? DateTimeHelper.GetRelativeTimeTextsJson() : null)">
     <a title="@Html.Raw(Current.Get<ILocalization>().GetText("TOOLBAR", "FORUM_TITLE"))" href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.Index))" class="d-block w-50">
-    <img alt="board logo" src="@Html.Raw($"/{Current.Get<BoardFolders>().Logos}/{Current.BoardSettings.ForumLogo}")" class="my-3 img-fluid" fetchpriority="high" />
+    <img alt="board logo" src="@Html.Raw($"/{logosFolder}/{forumLogo}")" class="my-3 img-fluid@(darkLogo != null ? " board-logo-light" : null)" fetchpriority="high" />
+    @if (darkLogo != null)
+    {
+        <img alt="board logo" src="@Html.Raw($"/{logosFolder}/{darkLogo}")" class="my-3 img-fluid board-logo-dark" loading="lazy" />
+    }
 </a>
 <div class="yafnet" data-text-decrease="@(Current.Get<ILocalization>().GetText("COMMON", "DECREASE"))" data-text-increase="@(Current.Get<ILocalization>().GetText("COMMON", "INCREASE"))" data-text-prev-page="@(Current.Get<ILocalization>().GetText("COMMON", "GOTOPREVPAGE_TT"))" data-text-next-page="@(Current.Get<ILocalization>().GetText("COMMON", "GOTONEXTPAGE_TT"))">
     <div class="page-@pageName">

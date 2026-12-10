@@ -1,0 +1,14 @@
+﻿// The board logo for the dark mode (the file "<logo>-dark.<extension>" next to the board logo, see _Layout.cshtml)
+.board-logo-dark {
+    display: none;
+}
+
+[data-bs-theme=dark] {
+    .board-logo-light {
+        display: none;
+    }
+
+    .board-logo-dark {
+        display: inline;
+    }
+}

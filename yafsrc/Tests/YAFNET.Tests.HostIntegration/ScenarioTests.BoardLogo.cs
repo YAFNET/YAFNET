@@ -260,6 +260,65 @@ public partial class ScenarioTests
         settings.Should().Contain("id=\"UploadLogo\"");
     }
 
+    [Test]
+    public async Task The_Dark_Logo_Is_Shown_In_The_Dark_Mode()
+    {
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var logos = Path.Combine(this.Host.App.Environment.WebRootPath, "images", "Logos");
+        var noDarkLogo = Path.Combine(logos, "NoDarkLogo.svg");
+
+        File.Copy(Path.Combine(logos, "YAFLogo.svg"), noDarkLogo, true);
+
+        try
+        {
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings",
+                "Save",
+                new Dictionary<string, string> { ["Input.BoardLogo"] = "YAFLogo.svg" });
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+
+            // YAFLogo-dark.svg next to YAFLogo.svg: both images, the css shows one of them
+            var page = await admin.GetStringAsync("/");
+
+            page.Should().Contain("class=\"my-3 img-fluid board-logo-light\"");
+            page.Should().Contain("/YAFLogo-dark.svg\" class=\"my-3 img-fluid board-logo-dark\"");
+
+            // the dark logo is no logo of its own in the list of the board settings
+            var settings = await admin.GetStringAsync("/Admin/Settings");
+
+            settings.Should().Contain("<option value=\"YAFLogo.svg\"");
+            settings.Should().Contain("<option value=\"NoDarkLogo.svg\"");
+            settings.Should().NotContain("<option value=\"YAFLogo-dark.svg\"");
+
+            // a logo without a dark logo: one image
+            (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings",
+                "Save",
+                new Dictionary<string, string> { ["Input.BoardLogo"] = "NoDarkLogo.svg" });
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+
+            page = await admin.GetStringAsync("/");
+
+            page.Should().Contain("/NoDarkLogo.svg\" class=\"my-3 img-fluid\"");
+            page.Should().NotContain("board-logo-dark\"");
+        }
+        finally
+        {
+            await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings",
+                "Save",
+                new Dictionary<string, string> { ["Input.BoardLogo"] = "YAFLogo.svg" });
+
+            File.Delete(noDarkLogo);
+        }
+    }
+
     /// <summary>
     /// A logo: a red bar on a transparent background.
     /// </summary>

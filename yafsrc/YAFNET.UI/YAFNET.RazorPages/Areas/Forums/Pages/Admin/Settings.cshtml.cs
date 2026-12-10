@@ -387,6 +387,18 @@ public class SettingsModel : AdminPage
         {
             var files = dir.GetFiles("*.*").ToList();
 
+            // the logo for the dark mode ("<logo>-dark.<extension>") is shown with its logo and is no logo of its own
+            var names = files.Select(file => file.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            files.RemoveAll(
+                file =>
+                    {
+                        var name = Path.GetFileNameWithoutExtension(file.Name);
+
+                        return name.EndsWith("-dark", StringComparison.OrdinalIgnoreCase)
+                               && names.Contains($"{name[..^"-dark".Length]}{file.Extension}");
+                    });
+
             list.AddImageFiles(files, this.Get<BoardFolders>().Logos);
         }
 

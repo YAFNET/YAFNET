@@ -9,9 +9,7 @@
   margin-right: 0;
 }
 
-/* the dark blue and red of the logo need a light background in the dark theme */
+/* the logo with the light colors in the dark theme */
 [data-bs-theme="dark"] .navbar-brand #logo {
-  background: #fff;
-  border-radius: 6px;
-  padding: 2px 6px;
+  content: url("../images/logo-dark.svg");
 }
