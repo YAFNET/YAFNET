@@ -22,12 +22,13 @@ Automated tests find only a part of the problems (missing names and labels, cont
 - Pages in the language of the member, with the language set on the page (`lang`), also right-to-left languages.
 - A light and a dark mode, which follow the setting of the operating system or the choice of the member.
 - Two editors for posts: the WYSIWYG editor and a plain text editor with BB codes (Admin > Board Settings), the plain one is often easier to use with a screen reader.
+- A link "Skip to main content" as the first stop of the Tab key on every page, and the content of the page is the main landmark.
+- Images in posts: the description of `[img=https://example.com/photo.jpg]A red bicycle[/img]` is the alternative text of the image, an image without one is read as "Posted image".
 - Relative times ("5 minutes ago") have the full date and time in their tooltip.
 
 ## Known limitations
 
 - **Charts** of the admin dashboard (registrations, posts, browsers, platforms, countries) are drawn on a `canvas` and have no text alternative yet; screen readers can't read them.
-- **Images in posts** get a generic alternative text, the description of `[img=...]description[/img]` is not used for it yet.
 - **Content from other sites** (videos and other media of the media BB code, link previews, images from other sites) is as accessible as the site it comes from.
 
 ## What the admins of a forum control
