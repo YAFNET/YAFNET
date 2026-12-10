@@ -39,6 +39,10 @@ YAF v3.x.x is also available as mojoPortal integration [GitHub Project Page](htt
 
 Bug fixes, translations and documentation are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and send a pull request. Everyone taking part in the project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
+### Accessibility
+
+See [ACCESSIBILITY.md](ACCESSIBILITY.md) for the state of YAF.NET 3.x, what the admins of a forum control and how to report a barrier.
+
 ### Screen Shots
 
 ![mainscreen](https://raw.githubusercontent.com/YAFNET/YAFNET/master/yafsrc/YetAnotherForum.NET/wwwroot/assets/main.webp)
