@@ -227,7 +227,8 @@
 			</div>
 			@if (!Model.Tasks.NullOrEmpty())
 			{
-				<ul class="list-group list-group-flush task-list"
+				@* scrolls when there are many tasks: the keyboard can focus it to scroll *@
+				<ul class="list-group list-group-flush task-list" tabindex="0" aria-label="@Model.GetText("ADMIN_TASKMANAGER", "TITLE")"
 				    data-server-now="@AdminModel.StartedTimestamp(DateTime.UtcNow)">
 					@foreach (var task in Model.Tasks)
 					{
