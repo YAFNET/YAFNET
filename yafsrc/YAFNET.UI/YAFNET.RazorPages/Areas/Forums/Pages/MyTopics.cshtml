@@ -42,10 +42,10 @@
     </div>
 
     @* the lists: a tab sets the list and its default time (active: since the last visit, the others: all) *@
-    <ul class="nav nav-pills my-topics-tabs mb-3" role="tablist">
+    <ul class="nav nav-pills my-topics-tabs mb-3">
         @foreach (var item in modes)
         {
-            <li class="nav-item" role="presentation">
+            <li class="nav-item">
                 <button type="submit"
                         id="@($"MyTopicsTab{(int)item.Mode}")"
                         class="nav-link @(item.Mode == mode ? "active" : string.Empty)"

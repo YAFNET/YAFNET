@@ -173,6 +173,7 @@ YetAnotherForum.NET Changelog
 * Images in posts: screen readers read every image as "UserPostedImage", the description of an image ([img=url]description[/img]) was put on the link around the image instead of the image; the description is the alternative text of the image now, an image without a description is read as "Posted image" in the language of the reader (new text COMMON POSTED_IMAGE in all languages), also the images that the WYSIWYG editor saved with their address as the description
 * Board logo: screen readers read the logo at the top of every page (the link to the start page) as "board logo"; its alternative text is the name of the board now
 * Keyboard and screen reader users had to go through the whole header and its menus on every page to reach the content: the first Tab of a page shows the new link "Skip to main content", which jumps to the content; the content of the pages is the main area (landmark) of the page for screen readers (new text COMMON SKIP_TO_CONTENT in all languages)
+* My Topics: screen readers announced the buttons Active Topics, Unread Topics, Favorite Topics... as a list of tabs without tabs (the list had the role of a tab list, the buttons not of tabs); they are a list of buttons that open the lists, the current one is marked
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
