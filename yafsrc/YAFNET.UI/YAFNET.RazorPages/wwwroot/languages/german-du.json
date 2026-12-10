@@ -10107,6 +10107,10 @@
             "#text": "Absenden"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Eingefügtes Bild"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Bereitgestellt von"
           },

@@ -10111,6 +10111,10 @@
             "#text": "Invia"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Immagine pubblicata"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Powered by"
           },

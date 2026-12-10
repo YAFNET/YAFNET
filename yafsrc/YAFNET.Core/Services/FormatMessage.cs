@@ -232,7 +232,7 @@ public partial class FormatMessage : IFormatMessage, IHaveServiceLocator
         message = this.Get<IBadWordReplace>().ReplaceHtml(message);
 
         // process...
-        message = await ruleEngine.ProcessAsync(message);
+        message = this.Get<IBBCodeService>().LocalizePostedImageAlt(await ruleEngine.ProcessAsync(message));
 
         // Format Emoticons
         try

@@ -10111,6 +10111,10 @@
             "#text": "Send"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Publisert bilde"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Drevet av"
           },

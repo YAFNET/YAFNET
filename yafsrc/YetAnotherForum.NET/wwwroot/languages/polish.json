@@ -10111,6 +10111,10 @@
             "#text": "Wyślij"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Opublikowany obraz"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Oparte na"
           },

@@ -10111,6 +10111,10 @@
             "#text": "Skelbti"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Paskelbtas paveikslėlis"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Veikia su"
           },

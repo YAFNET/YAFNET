@@ -10111,6 +10111,10 @@
                     "#text": "Post"
                 },
                 {
+                    "@tag": "POSTED_IMAGE",
+                    "#text": "Posted image"
+                },
+                {
                     "@tag": "POWERED_BY",
                     "#text": "Powered by"
                 },

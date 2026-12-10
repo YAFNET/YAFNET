@@ -10111,6 +10111,10 @@
             "#text": "Lähetä"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Lähetetty kuva"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Toteutus:"
           },

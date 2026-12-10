@@ -10111,6 +10111,10 @@
             "#text": "Publicar"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Imagem publicada"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Desenvolvido com"
           },

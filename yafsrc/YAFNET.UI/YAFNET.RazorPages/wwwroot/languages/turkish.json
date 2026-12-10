@@ -10111,6 +10111,10 @@
             "#text": "Gönder"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Paylaşılan resim"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Hazırlayan:"
           },
