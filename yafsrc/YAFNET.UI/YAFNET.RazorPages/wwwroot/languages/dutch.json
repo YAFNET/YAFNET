@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Indien aangevinkt, wordt de bibliotheek \"Time Ago\" in de browser gebruikt om gebruikers \"relatieve tijden\" te tonen in plaats van UTC- of onnauwkeurige servertijden."
+            "#text": "Indien aangevinkt, worden datums getoond als relatieve tijden (bijv. \"5 minuten geleden\") die in de browser worden bijgewerkt zonder de pagina opnieuw te laden, anders als datum en tijd."
           },
           {
             "@tag": "SHOW_RENDERTIME",

@@ -1,5 +1,6 @@
 ﻿import * as Utilities from '../forum/utilities';
 import { Modal } from 'bootstrap';
+import { createTimeAgo } from '../forum/relativeTime';
 
 const _global = (window /* browser */ || global /* node */) as any;
 
@@ -348,11 +349,21 @@ function getSearchResultsData(pageNumber: number): void {
                 <div class="search-result-meta">
                     <a class="search-result-forum" title="${forum}" href="${dataItem.forumUrl}"><i class="fas fa-comments me-1"></i>${dataItem.forumName}</a>
                     <span class="search-result-author">${by} ${author}</span>
-                    <span class="search-result-date"><i class="far fa-clock me-1"></i>${dataItem.posted}</span>
+                    <span class="search-result-date"><i class="far fa-clock me-1"></i></span>
                     ${tags}
                 </div>
                 ${dataItem.description ? `<div class="search-result-description">${dataItem.description}</div>` : ''}
                 <div class="search-result-message messageContent">${dataItem.message}</div>`;
+
+						// the time like the server renders it (a relative time is updated)
+						const date = item.querySelector('.search-result-date')!;
+
+						if (dataItem.postedTime) {
+							date.append(createTimeAgo(dataItem.postedTime, dataItem.posted,
+								new Date(dataItem.postedTime).toLocaleString(document.documentElement.lang || undefined)));
+						} else {
+							date.insertAdjacentHTML('beforeend', dataItem.posted);
+						}
 
 						list.appendChild(item);
 					});

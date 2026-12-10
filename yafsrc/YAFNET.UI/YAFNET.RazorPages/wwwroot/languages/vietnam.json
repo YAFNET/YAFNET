@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Nếu chọn, thư viện \"Time Ago\" phía máy khách sẽ được dùng để hiển thị \"thời gian tương đối\" cho người dùng thay vì thời gian UTC hoặc thời gian không chính xác từ máy chủ."
+            "#text": "Nếu chọn, ngày giờ được hiển thị dưới dạng thời gian tương đối (ví dụ \"5 phút trước\") và được cập nhật trong trình duyệt mà không cần tải lại trang, nếu không thì hiển thị dưới dạng ngày và giờ."
           },
           {
             "@tag": "SHOW_RENDERTIME",

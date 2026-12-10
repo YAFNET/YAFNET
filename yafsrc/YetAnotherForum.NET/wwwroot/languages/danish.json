@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Hvis markeret, bruges klientbiblioteket \"Time Ago\" til at vise \"relative tider\" for brugere i stedet for UTC og/eller upræcise servertider."
+            "#text": "Hvis markeret, vises datoer som relative tider (f.eks. \"5 minutter siden\"), der opdateres i browseren uden at genindlæse siden, ellers som dato og klokkeslæt."
           },
           {
             "@tag": "SHOW_RENDERTIME",

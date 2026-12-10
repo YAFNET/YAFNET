@@ -623,6 +623,7 @@ public class LuceneSearchTests
         var hit = results.Single();
         hit.MessageId.Should().Be(1);
         hit.Posted.Should().Be("some day");
+        hit.PostedTime.Should().BeNull();
     }
 
     [Test]
@@ -728,6 +729,7 @@ public class LuceneSearchTests
             var hit = (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item1.Single();
 
             hit.Posted.Should().Be("2026-11-28T10:38:35.0000000Z");
+            hit.PostedTime.Should().Be("2026-11-28T10:38:35.000Z", "the browser updates the relative time with it");
         }
         finally
         {

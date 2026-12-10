@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Je-li zaškrtnuto, použije se na straně klienta knihovna „Time Ago“ k zobrazení relativních časů místo UTC nebo nepřesných časů serveru."
+            "#text": "Je-li zaškrtnuto, data se zobrazují jako relativní časy (např. „před 5 minutami“), které se v prohlížeči aktualizují bez načtení stránky, jinak jako datum a čas."
           },
           {
             "@tag": "SHOW_RENDERTIME",

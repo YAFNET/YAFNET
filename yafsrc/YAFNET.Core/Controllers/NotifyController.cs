@@ -119,9 +119,10 @@ public class NotifyController : ForumBaseController
                     var message = string.Empty;
                     var icon = string.Empty;
 
-                    var created = this.PageBoardContext.BoardSettings.ShowRelativeTime
-                                      ? activity.Created.ToRelativeTime()
-                                      : this.Get<IDateTimeService>().FormatDateTime(activity.Created);
+                    // the browser updates the relative time
+                    var created = activity.Created.ToTimeAgoHtml(
+                        this.Get<IDateTimeService>().FormatDateTime(activity.Created),
+                        this.PageBoardContext.BoardSettings.ShowRelativeTime);
 
                     if (activity.ActivityFlags.UnlockedAchievement)
                     {

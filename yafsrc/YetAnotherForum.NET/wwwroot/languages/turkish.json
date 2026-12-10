@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "İşaretlenirse, kullanıcılara UTC veya kusurlu sunucu tarafı zamanları yerine \"göreceli zamanları\" göstermek için istemci tarafı \"Time Ago\" kütüphanesi kullanılacaktır."
+            "#text": "İşaretlenirse, tarihler sayfa yeniden yüklenmeden tarayıcıda güncellenen göreceli zamanlar (ör. \"5 dakika önce\") olarak, aksi takdirde tarih ve saat olarak gösterilir."
           },
           {
             "@tag": "SHOW_RENDERTIME",

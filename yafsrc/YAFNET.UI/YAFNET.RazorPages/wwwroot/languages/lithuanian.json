@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Jei pažymėta, kliento pusės biblioteka „Time Ago“ naudotojams rodys santykinį laiką vietoj UTC ir (arba) netikslaus serverio laiko."
+            "#text": "Jei pažymėta, datos rodomos kaip santykinis laikas (pvz., „prieš 5 minutes“), kuris atnaujinamas naršyklėje neperkraunant puslapio, kitu atveju – kaip data ir laikas."
           },
           {
             "@tag": "SHOW_RENDERTIME",

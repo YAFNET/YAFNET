@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Si está marcado, se usa la biblioteca \"Time Ago\" del navegador para mostrar a los usuarios \"tiempos relativos\" en lugar de horas UTC o imprecisas del servidor."
+            "#text": "Si está marcado, las fechas se muestran como tiempos relativos (p. ej. \"hace 5 minutos\") que se actualizan en el navegador sin recargar la página; de lo contrario, como fecha y hora."
           },
           {
             "@tag": "SHOW_RENDERTIME",

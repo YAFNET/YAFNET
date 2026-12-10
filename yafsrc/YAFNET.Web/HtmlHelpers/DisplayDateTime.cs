@@ -30,8 +30,9 @@ namespace YAF.Web.HtmlHelpers;
 public static class DisplayDateTimeHtmlHelper
 {
     /// <summary>
-    /// Renders the date and time as <c>&lt;abbr class="timeago"&gt;</c> with the formatted date in the tooltip; the text is
-    /// the relative time (e.g. <c>5 minutes ago</c>) if the board shows relative times, otherwise the formatted date.
+    /// Renders the date and time as <c>&lt;abbr class="timeago"&gt;</c> with the formatted date in the tooltip and the time
+    /// in <c>data-time</c>; the text is the relative time (e.g. <c>5 minutes ago</c>) if the board shows relative times
+    /// (the browser updates it), otherwise the formatted date.
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
@@ -50,26 +51,12 @@ public static class DisplayDateTimeHtmlHelper
         DateTimeFormat format,
         object dateTime)
     {
-        var content = new HtmlContentBuilder();
-
         var context = BoardContext.Current;
 
         var formattedDatetime = context.Get<IDateTimeService>().Format(format, dateTime);
 
-        var timeTag = new TagBuilder(HtmlTag.Abbr);
-
-        timeTag.AddCssClass("timeago");
-
-        timeTag.MergeAttribute(HtmlAttribute.Title, formattedDatetime);
-        timeTag.MergeAttribute("data-bs-toggle", "tooltip");
-        timeTag.MergeAttribute("data-bs-html", "true");
-
-        timeTag.InnerHtml.AppendHtml(
-            context.BoardSettings.ShowRelativeTime
-                ? AsDateTime(dateTime).ToRelativeTime()
-                : formattedDatetime);
-
-        return content.AppendHtml(timeTag);
+        return new HtmlString(
+            AsDateTime(dateTime).ToTimeAgoHtml(formattedDatetime, context.BoardSettings.ShowRelativeTime));
     }
 
     /// <summary>

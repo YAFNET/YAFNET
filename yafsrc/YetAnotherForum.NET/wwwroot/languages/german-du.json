@@ -6659,7 +6659,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Wenn aktiviert, wird die Bibliothek \"Time Ago\" im Browser verwendet, um Benutzern \"relative Zeiten\" statt UTC- oder ungenauer Serverzeiten anzuzeigen."
+            "#text": "Wenn aktiviert, werden Daten als relative Zeiten (z. B. \"vor 5 Minuten\") angezeigt, die im Browser ohne Neuladen der Seite aktualisiert werden, sonst als Datum und Uhrzeit."
           },
           {
             "@tag": "SHOW_RENDERTIME",

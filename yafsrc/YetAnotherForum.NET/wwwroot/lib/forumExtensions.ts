@@ -14,6 +14,7 @@ import './forum/modals';
 import './forum/notificationHub';
 import './forum/contextMenu';
 import './forum/achievements';
+import { initRelativeTimes } from './forum/relativeTime';
 
 const _global = (window /* browser */ || global /* node */) as any;
 
@@ -23,6 +24,9 @@ _global.bootbox = bootbox;
 
 // Generic Functions
 document.addEventListener('DOMContentLoaded', () => {
+	// the relative times (e.g. "5 minutes ago") are updated without a reload
+	initRelativeTimes();
+
 	// handle scroll position on form submit
 	document.querySelectorAll<HTMLButtonElement>('button[type="submit"]').forEach(button => {
 		if (button.closest('form')) {

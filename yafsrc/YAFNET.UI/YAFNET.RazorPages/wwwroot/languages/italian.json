@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Se questa opzione è selezionata, verrà utilizzata la libreria \"Time Ago\" lato client per mostrare agli utenti gli \"orari relativi\" invece degli orari UTC o imperfetti lato server."
+            "#text": "Se questa opzione è selezionata, le date vengono mostrate come orari relativi (ad es. \"5 minuti fa\") aggiornati nel browser senza ricaricare la pagina, altrimenti come data e ora."
           },
           {
             "@tag": "SHOW_RENDERTIME",

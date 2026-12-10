@@ -1,4 +1,5 @@
 ﻿import * as signalR from '@microsoft/signalr';
+import { createTimeAgo } from '../forum/relativeTime';
 
 const chatHub = new signalR.HubConnectionBuilder().withUrl('/chatHub').configureLogging(signalR.LogLevel.Error).build();
 
@@ -41,12 +42,14 @@ chatHub.on('sendPrivateMessage', (toUserId: number, message: string, avatar: str
 
 	const isOwn = fromUserId === undefined ? currentUserId() !== toUserId : fromUserId === currentUserId();
 
-	addMessage(ctrId, message, dateTime, created ?? new Date().toISOString(), isOwn,
+	const time = created ?? new Date().toISOString();
+
+	addMessage(ctrId, message, dateTime, time, isOwn,
 		fromUserId ?? (isOwn ? currentUserId() : toUserId), decodeHtml(avatar));
 
 	scrollToEnd(ctrId);
 
-	updateConversation(toUserId, message, dateTime, isOwn);
+	updateConversation(toUserId, message, dateTime, time, isOwn);
 });
 
 // the message was not sent (the other user does not accept private messages from the user):
@@ -183,8 +186,9 @@ function moveToTop(li: HTMLElement): void {
 	}
 }
 
-// shows the new message as preview of the conversation (in the list) and moves it on top of the list
-function updateConversation(userId: number, message: string, dateTime: string, isOwn: boolean): void {
+// shows the new message as preview of the conversation (in the list) and moves it on top of the list,
+// the time like the server renders it (a relative time is updated)
+function updateConversation(userId: number, message: string, dateTime: string, created: string, isOwn: boolean): void {
 	const li = document.getElementById(`${userId}`);
 
 	if (!li?.classList.contains('chat-list-user')) {
@@ -223,7 +227,7 @@ function updateConversation(userId: number, message: string, dateTime: string, i
 			info.querySelector('.name')?.parentElement?.append(time);
 		}
 
-		time.textContent = dateTime;
+		time.replaceChildren(createTimeAgo(created, dateTime, fullFormat.format(new Date(created))));
 	}
 
 	moveToTop(li);

@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Ak je začiarknuté, na strane klienta sa použije knižnica „Time Ago“ na zobrazenie relatívnych časov namiesto UTC alebo nepresných časov servera."
+            "#text": "Ak je začiarknuté, dátumy sa zobrazujú ako relatívne časy (napr. „pred 5 minútami“), ktoré sa v prehliadači aktualizujú bez opätovného načítania stránky, inak ako dátum a čas."
           },
           {
             "@tag": "SHOW_RENDERTIME",

@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Om krysset är markerat kommer biblioteket \"Time Ago\" på klientsidan att användas för att visa \"relativa tider\" för användarna i stället för UTC-tider och/eller ofullkomliga tider på serversidan."
+            "#text": "Om markerat visas datum som relativa tider (t.ex. \"för 5 minuter sedan\") som uppdateras i webbläsaren utan att sidan laddas om, annars som datum och tid."
           },
           {
             "@tag": "SHOW_RENDERTIME",

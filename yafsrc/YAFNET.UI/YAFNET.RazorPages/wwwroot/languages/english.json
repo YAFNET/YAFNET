@@ -6651,7 +6651,7 @@
                 },
                 {
                     "@tag": "SHOW_RELATIVE_TIME_HELP",
-                    "#text": "If checked, client-side \"Time Ago\" library will be used to show \"relative times\" to users instead of UTC and or imperfect server-side times."
+                    "#text": "If checked, dates are shown as relative times (e.g. \"5 minutes ago\") that are updated in the browser without reloading the page, otherwise as date and time."
                 },
                 {
                     "@tag": "SHOW_RENDERTIME",

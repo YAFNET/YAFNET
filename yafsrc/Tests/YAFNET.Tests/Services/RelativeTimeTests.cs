@@ -24,6 +24,8 @@
 
 namespace YAF.Tests.Services;
 
+using System.Globalization;
+
 using YAF.Tests.TestInfrastructure;
 
 /// <summary>
@@ -110,5 +112,64 @@ public class RelativeTimeTests
         this.board.Localization.TransPage = "COUNTRY";
 
         DateTime.UtcNow.AddSeconds(-30.2).ToRelativeTime().Should().Be("30 seconds ago");
+    }
+
+    [Test]
+    [Description("The browser gets the time as ISO 8601 UTC, also in a culture with other digits and separators")]
+    public void ToIsoUtc_Test()
+    {
+        var culture = CultureInfo.CurrentCulture;
+
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("fa-IR");
+
+            new DateTime(2026, 12, 10, 14, 3, 5, 120, DateTimeKind.Unspecified).ToIsoUtc()
+                .Should().Be("2026-12-10T14:03:05.120Z");
+            new DateTime(2026, 12, 10, 14, 3, 5, DateTimeKind.Utc).ToIsoUtc()
+                .Should().Be("2026-12-10T14:03:05.000Z");
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = culture;
+        }
+    }
+
+    [Test]
+    [Description("The time is rendered with the time for the browser, the relative text and the formatted date in the tooltip")]
+    public void ToTimeAgoHtml_Relative_Test()
+    {
+        var time = DateTime.UtcNow.AddSeconds(-10 * 60 - 0.2);
+
+        var html = time.ToTimeAgoHtml("<strong>Today</strong> at 10:00", true);
+
+        html.Should().Be(
+            $"""<abbr class="timeago" data-time="{time.ToIsoUtc()}" title="&lt;strong&gt;Today&lt;/strong&gt; at 10:00" data-bs-toggle="tooltip" data-bs-html="true">10 minutes ago</abbr>""");
+    }
+
+    [Test]
+    [Description("Without relative times the text is the formatted date (html)")]
+    public void ToTimeAgoHtml_Date_Test()
+    {
+        var html = new DateTime(2026, 12, 10, 14, 3, 0).ToTimeAgoHtml("<strong>Today</strong> at 14:03", false);
+
+        html.Should().Contain("data-time=\"2026-12-10T14:03:00.000Z\"").And.EndWith("><strong>Today</strong> at 14:03</abbr>");
+    }
+
+    [Test]
+    [Description("The browser gets all texts of RELATIVE_TIME and the server time, the texts of the current page are not used")]
+    public void GetRelativeTimeTextsJson_Test()
+    {
+        this.board.Localization.Add("POSTS", "SS", "wrong");
+
+        var texts = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(
+            DateTimeHelper.GetRelativeTimeTextsJson());
+
+        texts.Should().HaveCount(16);
+        texts["SS"].Should().Be("{0} seconds");
+        texts["PAST"].Should().Be("{0} ago");
+        texts["NOW"].Should().Be("Right now");
+        DateTime.Parse(texts["now"], CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal)
+            .Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromSeconds(10));
     }
 }

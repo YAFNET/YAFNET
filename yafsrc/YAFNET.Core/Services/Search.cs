@@ -800,6 +800,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         }
 
         string posted;
+        string postedTime = null;
 
         // the time is stored in the invariant culture (not the one of the browser, e.g. German could not read it)
         if (DateTime.TryParse(
@@ -811,6 +812,8 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
             posted = this.Get<BoardSettings>().ShowRelativeTime
                          ? postedDateTime.ToRelativeTime()
                          : this.Get<IDateTimeService>().Format(DateTimeFormat.BothTopic, postedDateTime);
+
+            postedTime = postedDateTime.ToIsoUtc();
         }
         else
         {
@@ -822,6 +825,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
             Message = message,
             Flags = flags,
             Posted = posted,
+            PostedTime = postedTime,
             UserName = HttpUtility.HtmlEncode(doc.Get("Author")),
             UserId = doc.Get("UserId").ToType<int>(),
             TopicId = doc.Get("TopicId").ToType<int>(),

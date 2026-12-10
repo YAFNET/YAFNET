@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Kui see on märgitud, kasutatakse kliendipoolset teeki „Time Ago“, et näidata kasutajatele suhtelist aega UTC ja/või ebatäpse serveriaja asemel."
+            "#text": "Kui see on märgitud, näidatakse kuupäevi suhtelise ajana (nt „5 minutit tagasi“), mida uuendatakse brauseris ilma lehte uuesti laadimata, muidu kuupäeva ja kellaajana."
           },
           {
             "@tag": "SHOW_RENDERTIME",

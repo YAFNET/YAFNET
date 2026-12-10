@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Si cette case est cochée, la bibliothèque « Time Ago » côté client affichera des « heures relatives » au lieu des heures UTC ou des heures imparfaites côté serveur."
+            "#text": "Si cette case est cochée, les dates sont affichées en temps relatif (par ex. « il y a 5 minutes ») et mises à jour dans le navigateur sans recharger la page, sinon en date et heure."
           },
           {
             "@tag": "SHOW_RENDERTIME",

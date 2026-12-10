@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Dacă este bifat, biblioteca „Time Ago” din browser va afișa utilizatorilor timpul relativ în locul orei UTC și/sau al orei imperfecte de pe server."
+            "#text": "Dacă este bifat, datele sunt afișate ca timp relativ (de ex. „acum 5 minute”), actualizat în browser fără reîncărcarea paginii, altfel ca dată și oră."
           },
           {
             "@tag": "SHOW_RENDERTIME",

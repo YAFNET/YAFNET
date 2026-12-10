@@ -113,6 +113,15 @@ public class SearchMessage
     public string Posted { get; set; }
 
     /// <summary>
+    /// Gets or sets the posted date as ISO 8601 UTC time, the browser updates the relative time with it;
+    /// <c>null</c> if the stored date can't be read.
+    /// </summary>
+    /// <value>
+    /// The posted date (UTC).
+    /// </value>
+    public string PostedTime { get; set; }
+
+    /// <summary>
     /// Gets or sets the name of the user.
     /// </summary>
     /// <value>

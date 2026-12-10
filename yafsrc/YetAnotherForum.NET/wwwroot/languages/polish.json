@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Jeśli zaznaczone, biblioteka \"Time Ago\" po stronie klienta będzie pokazywać użytkownikom czas względny zamiast czasu UTC lub niedokładnego czasu serwera."
+            "#text": "Jeśli zaznaczone, daty są wyświetlane jako czas względny (np. \"5 minut temu\"), aktualizowany w przeglądarce bez przeładowania strony, w przeciwnym razie jako data i godzina."
           },
           {
             "@tag": "SHOW_RENDERTIME",

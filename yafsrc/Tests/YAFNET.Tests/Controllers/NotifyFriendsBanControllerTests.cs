@@ -90,6 +90,9 @@ public class NotifyFriendsBanControllerTests
                 b.RegisterType<ServiceLocatorEventRaiser>().As<IRaiseEvent>();
                 b.RegisterType<ClearCacheOnEvents>().AsImplementedInterfaces();
                 b.RegisterInstance(this.achievementService).As<IAchievementService>();
+
+                // the formatted date is the tooltip of the time
+                b.RegisterInstance(Substitute.For<IDateTimeService>()).As<IDateTimeService>();
             },
             useDatabase: true);
 

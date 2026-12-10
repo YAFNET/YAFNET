@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Hvis avkrysset, brukes biblioteket \"Time Ago\" på klientsiden til å vise relative tider til brukerne i stedet for UTC og/eller unøyaktige tider fra serveren."
+            "#text": "Hvis avkrysset, vises datoer som relative tider (f.eks. \"for 5 minutter siden\") som oppdateres i nettleseren uten å laste inn siden på nytt, ellers som dato og klokkeslett."
           },
           {
             "@tag": "SHOW_RENDERTIME",

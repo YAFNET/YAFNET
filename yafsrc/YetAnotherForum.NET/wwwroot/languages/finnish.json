@@ -6667,7 +6667,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Jos valittu, selaimessa toimivaa \"Time Ago\" -kirjastoa käytetään näyttämään käyttäjille suhteellisia aikoja UTC-aikojen tai epätarkkojen palvelinaikojen sijaan."
+            "#text": "Jos valittu, päivämäärät näytetään suhteellisina aikoina (esim. \"5 minuuttia sitten\"), jotka päivittyvät selaimessa ilman sivun uudelleenlatausta, muuten päivämääränä ja kellonaikana."
           },
           {
             "@tag": "SHOW_RENDERTIME",
