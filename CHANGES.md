@@ -169,6 +169,7 @@ YetAnotherForum.NET Changelog
 * Members: on PostgreSQL a letter of the letter bar listed only the names that start with the capital letter ("A" didn't list "alice"), also on SQLite for the letters that aren't ASCII (e.g. "Б" didn't list "борис"); the names are listed in both cases
 * Chat: the build of YAFNET.UI.Chat failed on Linux and macOS (the webpack command node_modules\.bin\webpack has Windows backslashes, "node_modules.binwebpack: not found"), the documentation workflow failed; webpack is run through node with a path for all systems, the workflow restores the npm packages of the chat
 * Documentation site: the build showed 15 warnings "Duplicate parameter found in comments", the compiler merges the comments of the extension blocks with the same declaration (IRepositoryExtensions, MessageRepositoryExtensions, IServiceLocatorExtensions) and the parameter of the receiver was documented in each block; it is documented on the first block only, the build has no warnings
+* Dark mode: the outline buttons in gray (e.g. "Unread Topics", "Watch all forums" and "Mark all forums as read" on the start page) had too little contrast to their background (3.95:1, at least 4.5:1 is needed to be readable for everyone); their text is lighter now
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

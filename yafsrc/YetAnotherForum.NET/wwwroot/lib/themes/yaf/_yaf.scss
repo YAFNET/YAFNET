@@ -140,4 +140,9 @@ $yaf-logo-gradient: linear-gradient(90deg, $blue, $indigo, $red);
       --#{$prefix}btn-border-color: var(--#{$prefix}#{$color}-text-emphasis);
     }
   }
+
+  // the text emphasis gray of secondary is too dark on the tertiary background (e.g. the buttons of the start page)
+  .btn-outline-secondary {
+    --#{$prefix}btn-color: var(--#{$prefix}secondary-color);
+  }
 }
