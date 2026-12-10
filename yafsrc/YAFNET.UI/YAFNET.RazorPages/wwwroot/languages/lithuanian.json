@@ -10155,6 +10155,10 @@
             "#text": "Puslapio dydžio pasirinkimas"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Pereiti prie pagrindinio turinio"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Pateikti"
           },

@@ -10155,6 +10155,10 @@
             "#text": "Numero di voci per pagina"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Vai al contenuto principale"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Invia"
           },

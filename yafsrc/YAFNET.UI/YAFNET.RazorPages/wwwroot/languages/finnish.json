@@ -10155,6 +10155,10 @@
             "#text": "Sivun koon valinta"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Siirry pääsisältöön"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Lähetä"
           },

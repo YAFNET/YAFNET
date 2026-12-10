@@ -10155,6 +10155,10 @@
             "#text": "Valg af sidestørrelse"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Gå til hovedindholdet"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Indsend"
           },

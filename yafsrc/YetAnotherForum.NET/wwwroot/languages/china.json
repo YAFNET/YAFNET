@@ -10155,6 +10155,10 @@
             "#text": "每页条数选择"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "跳到主要内容"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "提交"
           },

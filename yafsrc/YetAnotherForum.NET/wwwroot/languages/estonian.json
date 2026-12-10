@@ -10155,6 +10155,10 @@
             "#text": "Lehe suurusvalik"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Liigu põhisisu juurde"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Saada"
           },

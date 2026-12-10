@@ -10155,6 +10155,10 @@
             "#text": "Lựa chọn kích thước trang"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Chuyển đến nội dung chính"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Gửi"
           },

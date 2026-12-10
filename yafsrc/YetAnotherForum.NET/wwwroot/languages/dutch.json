@@ -10155,6 +10155,10 @@
             "#text": "Items per pagina"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Naar de hoofdinhoud"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Versturen"
           },

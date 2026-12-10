@@ -10155,6 +10155,10 @@
             "#text": "Sélection de la taille de la page"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Aller au contenu principal"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Envoyer"
           },

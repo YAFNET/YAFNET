@@ -10155,6 +10155,10 @@
             "#text": "Sayfa Boyutu Seçimi"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Ana içeriğe geç"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Gönder"
           },

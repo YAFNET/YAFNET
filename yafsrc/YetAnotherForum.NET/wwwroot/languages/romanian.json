@@ -10155,6 +10155,10 @@
             "#text": "Selectarea dimensiunii paginii"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Salt la conținutul principal"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Trimiteți"
           },

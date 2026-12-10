@@ -10155,6 +10155,10 @@
             "#text": "Výběr velikosti stránky"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Přeskočit na hlavní obsah"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Odeslat"
           },

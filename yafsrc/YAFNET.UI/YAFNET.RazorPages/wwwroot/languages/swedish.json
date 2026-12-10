@@ -10155,6 +10155,10 @@
             "#text": "Val av sidstorlek"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Hoppa till huvudinnehållet"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Skicka"
           },

@@ -52,6 +52,8 @@
 </head>
 <body id="YafBody" data-live-updates="@(Current.BoardSettings.EnableLiveUpdates ? "true" : null)"
       data-relative-time="@(Current.BoardSettings.ShowRelativeTime ? DateTimeHelper.GetRelativeTimeTextsJson() : null)">
+    @* keyboard and screen reader users jump over the header and the menus, shown when it has the focus *@
+    <a href="#yaf-main" class="visually-hidden-focusable position-absolute top-0 start-0 z-3 m-2 px-3 py-2 rounded bg-body text-body shadow">@Html.LocalizedText("COMMON", "SKIP_TO_CONTENT")</a>
     <a title="@Html.Raw(Current.Get<ILocalization>().GetText("TOOLBAR", "FORUM_TITLE"))" href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.Index))" class="d-block w-50">
     <img alt="@Current.BoardSettings.Name" src="@Html.Raw($"/{logosFolder}/{forumLogo}")" class="my-3 img-fluid@(darkLogo != null ? " board-logo-light" : null)" fetchpriority="high" />
     @if (darkLogo != null)
@@ -187,15 +189,17 @@
 
         <breadcrumb></breadcrumb>
 
-        @if (Current.Get<BoardSettings>().BoardAnnouncement.IsSet())
-        {
-            @await Html.PartialAsync("_BoardAnnouncement")
-        }
-            
-        @await Html.PartialAsync("_GuestMessage")
+        <main id="yaf-main">
+            @if (Current.Get<BoardSettings>().BoardAnnouncement.IsSet())
+            {
+                @await Html.PartialAsync("_BoardAnnouncement")
+            }
 
-        @RenderBody()
-        
+            @await Html.PartialAsync("_GuestMessage")
+
+            @RenderBody()
+        </main>
+
         <!-- Modal placeholder -->
         <div id="modal-placeholder"></div>
 
