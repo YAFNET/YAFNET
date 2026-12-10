@@ -25,6 +25,7 @@ See a live YAF.NET forum in action at the [community support forum](https://yeta
 - [Plugins: custom pages and menu links](#plugins-custom-pages-and-menu-links)
 - [Screenshots](#screenshots)
 - [Support](#support)
+- [Contributing](#contributing)
 - [Security](#security)
 - [License](#license)
 
@@ -223,6 +224,10 @@ public class MenuItems : IForumMenuItemProvider
 - Ask questions and get help from the community at the [YAF.NET support forum](https://yetanotherforum.net/Forums).
 - Report bugs and request features in the [issue tracker](https://github.com/YAFNET/YAFNET/issues).
 - Read the [wiki](https://github.com/YAFNET/YAFNET/wiki) for documentation.
+
+## Contributing
+
+Bug fixes, features, translations and documentation are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and send a pull request. Everyone taking part in the project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Security
 
