@@ -43,6 +43,8 @@
         text-overflow: ellipsis;
         white-space: nowrap;
         font-weight: 600;
+        // at least 24px high, the size of a target that can be hit with a finger or a shaky hand (WCAG 2.5.8)
+        line-height: 1.5rem;
         text-decoration: none;
 
         &:hover {

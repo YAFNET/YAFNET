@@ -175,6 +175,7 @@ YetAnotherForum.NET Changelog
 * Keyboard and screen reader users had to go through the whole header and its menus on every page to reach the content: the first Tab of a page shows the new link "Skip to main content", which jumps to the content; the content of the pages is the main area (landmark) of the page for screen readers (new text COMMON SKIP_TO_CONTENT in all languages)
 * My Topics: screen readers announced the buttons Active Topics, Unread Topics, Favorite Topics... as a list of tabs without tabs (the list had the role of a tab list, the buttons not of tabs); they are a list of buttons that open the lists, the current one is marked
 * Admin > Dashboard: the list of the background tasks scrolls when there are many tasks, but it could not be scrolled with the keyboard; it can be focused with Tab and scrolled with the arrow keys now
+* Forum list, topic list and active discussions: the link to the topic of the last post was only 21 pixels high and close to the other links, hard to hit on a touch screen or with a shaky hand; it is 24 pixels high now (the minimum size of WCAG 2.2)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
