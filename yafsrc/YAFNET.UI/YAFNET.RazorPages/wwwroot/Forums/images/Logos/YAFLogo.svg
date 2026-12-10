@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="380" height="109.4" viewBox="0 0 521 150" role="img" aria-label="YAF.NET">
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="79.46" viewBox="0 0 521 150" role="img" aria-label="YAF.NET">
 <title>YAF.NET</title>
 <defs>
 <mask id="yaf-logo-gap-1" maskUnits="userSpaceOnUse" x="-10" y="-10" width="172" height="170"><rect x="-10" y="-10" width="172" height="170" fill="#fff"/><g transform="translate(0 4)"><path d="M22,30 H78 A14,14 0 0 1 92,44 V78 A14,14 0 0 1 78,92 H44 L22,112 L28,92 H22 A14,14 0 0 1 8,78 V44 A14,14 0 0 1 22,30 Z" transform="rotate(-6 50 61)" fill="#000" stroke="#000" stroke-width="15" stroke-linejoin="round"/><path d="M80,58 H128 A14,14 0 0 1 142,72 V102 A14,14 0 0 1 128,116 H126 L132,134 L108,116 H80 A14,14 0 0 1 66,102 V72 A14,14 0 0 1 80,58 Z" transform="rotate(7 104 87)" fill="#000" stroke="#000" stroke-width="15" stroke-linejoin="round"/></g></mask>
