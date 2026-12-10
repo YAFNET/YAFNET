@@ -8174,6 +8174,10 @@
             "#text": "Send"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Indsat billede"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Drevet af"
           },

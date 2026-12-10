@@ -8174,6 +8174,10 @@
             "#text": "Publicați"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Imagine publicată"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Realizat cu"
           },

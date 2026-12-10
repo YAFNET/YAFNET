@@ -8162,6 +8162,10 @@
             "#text": "نشر"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "صورة منشورة"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "بدعم من"
           },

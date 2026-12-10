@@ -8174,6 +8174,10 @@
             "#text": "Odeslat"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Vložený obrázek"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Powered by "
           },

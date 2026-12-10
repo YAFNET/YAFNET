@@ -8174,6 +8174,10 @@
             "#text": "发表"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "发布的图片"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "技术支持"
           },

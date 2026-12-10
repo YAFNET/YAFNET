@@ -104,6 +104,19 @@ public interface IBBCode
     string LocalizeCustomBBCodeElement(string strToLocalize);
 
     /// <summary>
+    /// Replaces the placeholder of the alternative text of the images without a description (<c>[img]url[/img]</c>)
+    /// with the text <c>POSTED_IMAGE</c> of the page <c>COMMON</c> in the language of the reader (the replace rules
+    /// are cached for all languages).
+    /// </summary>
+    /// <param name="html">
+    /// The html of the message.
+    /// </param>
+    /// <returns>
+    /// The html with the localized alternative texts.
+    /// </returns>
+    string LocalizePostedImageAlt(string html);
+
+    /// <summary>
     /// Converts a string containing BBCode to the equivalent HTML string.
     /// </summary>
     /// <param name="inputString">

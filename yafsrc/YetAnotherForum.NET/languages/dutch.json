@@ -8166,6 +8166,10 @@
             "#text": "Plaatsen"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Geplaatste afbeelding"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Mogelijk gemaakt door"
           },

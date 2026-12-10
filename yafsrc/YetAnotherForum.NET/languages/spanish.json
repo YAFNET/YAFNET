@@ -8166,6 +8166,10 @@
             "#text": "Publicar"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Imagen publicada"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Con la tecnología de"
           },

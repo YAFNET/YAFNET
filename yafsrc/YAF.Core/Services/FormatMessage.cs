@@ -227,6 +227,8 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
         // process...
         ruleEngine.Process(ref message);
 
+        message = this.Get<IBBCode>().LocalizePostedImageAlt(message);
+
         // Format Emoticons
         message = EmojiOne.ShortNameToUnicode(message, true);
 

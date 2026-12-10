@@ -158,6 +158,30 @@ public class PostRenderingTests
     }
 
     [Test]
+    [Description("The description of an image is its alternative text, an image without one gets the text COMMON.POSTED_IMAGE")]
+    public void Image_Alternative_Text_Test()
+    {
+        var withDescription = this.Format("[img=https://example.com/bike.png]A red bicycle[/img]");
+        withDescription.Should().Contain("<img src=\"https://example.com/bike.png\" alt=\"A red bicycle\"")
+            .And.NotContain("UserPostedImage");
+        System.Text.RegularExpressions.Regex.IsMatch(withDescription, "<a [^>]*alt=").Should()
+            .BeFalse("a link has no alt attribute");
+
+        var postedImage = System.Net.WebUtility.HtmlEncode(this.board.Resolve<ILocalization>().GetText("COMMON", "POSTED_IMAGE"));
+
+        this.Format("[img]https://example.com/bike.png[/img]").Should()
+            .Contain($"<img src=\"https://example.com/bike.png\" alt=\"{postedImage}\"").And.NotContain("yaf-posted-image");
+
+        // the WYSIWYG editor saves an image without a description with its address as the description
+        this.Format("[img=https://example.com/bike.png]https://example.com/bike.png[/img]").Should()
+            .Contain($"<img src=\"https://example.com/bike.png\" alt=\"{postedImage}\"");
+
+        // without a message (e.g. the preview of a signature)
+        this.board.Resolve<IBBCode>().MakeHtml("[img]https://example.com/bike.png[/img]", true, false)
+            .Should().Contain($"alt=\"{postedImage}\"").And.NotContain("yaf-posted-image");
+    }
+
+    [Test]
     [Description("Code blocks keep their content encoded (posts are saved with BBCodeHelper.EncodeCodeBlocks)")]
     public void Code_Test()
     {
