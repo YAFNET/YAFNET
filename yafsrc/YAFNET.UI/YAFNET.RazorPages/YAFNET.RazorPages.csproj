@@ -102,8 +102,6 @@ if (ReleaseNotes.Length > 30000)
 	  <PrivateAssets>all</PrivateAssets>
 	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	</PackageReference>
-	<!-- the YAFNET 4.1.1 packages still pull in 10.0.15 (GHSA-ffhp-5cmr-mj35); remove with the next YAFNET release -->
-	<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.16" />
 	<PackageReference Include="YAFNET.Core" Version="4.1.1" />
 	<PackageReference Include="YAFNET.Types" Version="4.1.1" />
 	<PackageReference Include="YAFNET.Web" Version="4.1.1" />

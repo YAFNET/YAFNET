@@ -176,7 +176,7 @@ YetAnotherForum.NET Changelog
 * My Topics: screen readers announced the buttons Active Topics, Unread Topics, Favorite Topics... as a list of tabs without tabs (the list had the role of a tab list, the buttons not of tabs); they are a list of buttons that open the lists, the current one is marked
 * Admin > Dashboard: the list of the background tasks scrolls when there are many tasks, but it could not be scrolled with the keyboard; it can be focused with Tab and scrolled with the arrow keys now
 * Forum list, topic list and active discussions: the link to the topic of the last post was only 21 pixels high and close to the other links, hard to hit on a touch screen or with a shaky hand; it is 24 pixels high now (the minimum size of WCAG 2.2)
-* Build: the restore of the SQL Server projects, YAFNET.RazorPages and YAFNET.UI.Chat failed (warnings are errors) because of the high severity vulnerability GHSA-jhxf-6qff-p2jg of Microsoft.Bcl.Cryptography 10.0.15 (from Microsoft.Data.SqlClient 8.0.0) and GHSA-ffhp-5cmr-mj35 of Microsoft.AspNetCore.Mvc.NewtonsoftJson 10.0.15 (from the YAFNET 4.1.1 packages); the projects reference the patched versions 10.0.16
+* Build: the restore of the SQL Server projects failed (warnings are errors) because of the high severity vulnerability GHSA-jhxf-6qff-p2jg of Microsoft.Bcl.Cryptography 10.0.15 (from Microsoft.Data.SqlClient 8.0.0); the projects reference the patched version 10.0.16
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
