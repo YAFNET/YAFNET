@@ -33,8 +33,8 @@ public static class TopicContainerHtmlHelper
 {
     /// <summary>
     /// Renders the row of a topic in the topic list: the topic icon, the status badge (moved, poll, sticky,
-    /// announcement), the new posts badge, the linked name, the replies and views, a pager to the pages of the
-    /// topic, the description, the topic starter (with a button to mark a read topic as unread) and the last post.
+    /// announcement), the linked name with the new posts badge, the description, the topic starter with the links to
+    /// the pages of the topic (and a button to mark a read topic as unread), the replies and views and the last post.
     /// </summary>
     /// <param name="htmlHelper">
     /// The html helper.
@@ -43,7 +43,10 @@ public static class TopicContainerHtmlHelper
     /// The Paged Topic
     /// </param>
     /// <param name="isLastItem">
-    /// Whether it is the last topic of the list (rendered without the bottom border).
+    /// Not used anymore (the rows are separated by the style sheet), kept for existing views.
+    /// </param>
+    /// <param name="lastPosterAvatars">
+    /// The avatar urls of the last posters (see IAvatars.GetAvatarUrlsForUsers), no avatar when null.
     /// </param>
     /// <returns>
     /// The row of the topic.
@@ -51,7 +54,8 @@ public static class TopicContainerHtmlHelper
     public static IHtmlContent TopicContainer(
         this IHtmlHelper htmlHelper,
         PagedTopic topic,
-        bool isLastItem)
+        bool isLastItem,
+        IReadOnlyDictionary<int, string> lastPosterAvatars = null)
     {
         var content = new HtmlContentBuilder();
 
@@ -63,26 +67,39 @@ public static class TopicContainerHtmlHelper
             topic.LastForumAccess ?? DateTimeHelper.SqlDbMinTime(),
             topic.LastTopicAccess ?? DateTimeHelper.SqlDbMinTime());
 
+        var isUnread = topic.LastMessageID.HasValue && topic.LastPosted > lastRead;
+
         var mainDiv = new TagBuilder(HtmlTag.Div);
 
-        mainDiv.AddCssClass(isLastItem ? "row" : "row border-bottom mb-3 pb-3");
+        mainDiv.AddCssClass("topic-row");
+
+        if (isUnread)
+        {
+            mainDiv.AddCssClass("topic-unread");
+        }
+
+        if (topic.TopicMovedID.HasValue)
+        {
+            mainDiv.AddCssClass("topic-moved");
+        }
+        else if (topic.Priority is 1 or 2)
+        {
+            // sticky topics and announcements stand out a little
+            mainDiv.AddCssClass(topic.Priority == 2 ? "topic-announcement" : "topic-sticky");
+        }
 
         // the real-time updates replace the row of the topic
         mainDiv.MergeAttribute("data-topic-id", topic.TopicID.ToString(CultureInfo.InvariantCulture));
 
-        var titleColumn = new TagBuilder(HtmlTag.Div);
-
-        titleColumn.AddCssClass("col-md-8 topic-main");
-
-        // the icon has its own column, the title, the counts, the description and the starter wrap next to it
+        // the icon, the title with the description and the starter, the counts and the last post are the columns
         var topicBody = new TagBuilder(HtmlTag.Div);
 
-        topicBody.AddCssClass("topic-body");
+        topicBody.AddCssClass("topic-main");
 
         // h3: the topic list follows the h2 of the page header (and the h3 of the sub forums)
         var header = new TagBuilder(HtmlTag.H3);
 
-        header.AddCssClass("h5");
+        header.AddCssClass("h5 topic-heading");
 
         var topicIcon = new TagBuilder(HtmlTag.A);
 
@@ -97,7 +114,7 @@ public static class TopicContainerHtmlHelper
 
         topicIcon.InnerHtml.AppendHtml(GetTopicIcon(topic, lastRead, htmlHelper));
 
-        titleColumn.InnerHtml.AppendHtml(topicIcon);
+        mainDiv.InnerHtml.AppendHtml(topicIcon);
 
         var priorityMessage = RenderPriorityMessage(topic, htmlHelper);
 
@@ -114,63 +131,19 @@ public static class TopicContainerHtmlHelper
 
         topicLink.InnerHtml.AppendHtml(FormatTopicName(topic, htmlHelper));
 
-        if (topic.LastMessageID.HasValue && topic.LastPosted > lastRead)
+        header.InnerHtml.AppendHtml(topicLink);
+
+        // after the name: the names of the topics start at the same place
+        if (isUnread)
         {
             var success = new TagBuilder(HtmlTag.Span);
 
-            success.AddCssClass("badge text-bg-success me-1");
+            success.AddCssClass("badge text-bg-success topic-new-badge");
 
             success.InnerHtml.Append(context.Get<ILocalization>().GetText("NEW_POSTS"));
 
             header.InnerHtml.AppendHtml(success);
         }
-
-        header.InnerHtml.AppendHtml(topicLink);
-
-        if (!topic.TopicMovedID.HasValue)
-        {
-            // Render Replies & Views
-            var repliesLabel = new TagBuilder(HtmlTag.Span);
-
-            repliesLabel.AddCssClass("badge text-light-emphasis bg-light-subtle ms-1 me-1");
-
-            repliesLabel.MergeAttribute(HtmlAttribute.Title, context.Get<ILocalization>().GetText("MODERATE", "REPLIES"));
-
-            repliesLabel.MergeAttribute("data-bs-toggle", "tooltip");
-
-            repliesLabel.InnerHtml.AppendHtml(htmlHelper.Icon("comment", " ", "far"));
-            repliesLabel.InnerHtml.Append(FormatReplies(topic));
-
-            header.InnerHtml.AppendHtml(repliesLabel);
-
-            var viewsLabel = new TagBuilder(HtmlTag.Span);
-
-            viewsLabel.AddCssClass("badge text-light-emphasis bg-light-subtle");
-
-            viewsLabel.MergeAttribute(HtmlAttribute.Title, context.Get<ILocalization>().GetText("MODERATE", "VIEWS"));
-            viewsLabel.MergeAttribute("data-bs-toggle", "tooltip");
-
-            viewsLabel.InnerHtml.AppendHtml(htmlHelper.Icon("eye", " ", "far"));
-            viewsLabel.InnerHtml.Append(FormatViews(topic));
-
-            header.InnerHtml.AppendHtml(viewsLabel);
-        }
-
-        // Render Pager
-        var actualPostCount = topic.Replies + 1;
-
-        if (context.BoardSettings.ShowDeletedMessages)
-        {
-            // add deleted posts not included in replies...
-            actualPostCount += topic.NumPostsDeleted;
-        }
-
-        header.InnerHtml.AppendHtml(
-            CreatePostPager(
-                topic,
-                actualPostCount,
-                context.BoardSettings.PostsPerPage,
-                topic.LinkTopicID));
 
         topicBody.InnerHtml.AppendHtml(header);
 
@@ -183,22 +156,122 @@ public static class TopicContainerHtmlHelper
 
         var starter = RenderTopicStarter(htmlHelper, topic, context);
 
+        // the links to the pages of the topic follow the starter
+        var actualPostCount = topic.Replies + 1;
+
+        if (context.BoardSettings.ShowDeletedMessages)
+        {
+            // add deleted posts not included in replies...
+            actualPostCount += topic.NumPostsDeleted;
+        }
+
+        starter.InnerHtml.AppendHtml(
+            CreatePostPager(
+                topic,
+                actualPostCount,
+                context.BoardSettings.PostsPerPage,
+                topic.LinkTopicID));
+
         // a read topic can be marked as unread again (the script of the list sends it, the row shows it as unread)
-        if (!context.IsGuest && topic.LastMessageID.HasValue && !topic.TopicMovedID.HasValue && topic.LastPosted <= lastRead)
+        if (!context.IsGuest && topic.LastMessageID.HasValue && !topic.TopicMovedID.HasValue && !isUnread)
         {
             starter.InnerHtml.AppendHtml(RenderMarkUnreadButton(htmlHelper, topic, context));
         }
 
-        topicBody.InnerHtml.AppendHtml(starter);
+        // the starter and the counts share a line on small screens, the counts are a column on wide screens
+        var footer = new TagBuilder(HtmlTag.Div);
 
-        titleColumn.InnerHtml.AppendHtml(topicBody);
+        footer.AddCssClass("topic-footer");
 
-        mainDiv.InnerHtml.AppendHtml(titleColumn);
+        footer.InnerHtml.AppendHtml(starter);
+
+        if (!topic.TopicMovedID.HasValue)
+        {
+            footer.InnerHtml.AppendHtml(RenderStats(htmlHelper, topic, context));
+        }
+
+        topicBody.InnerHtml.AppendHtml(footer);
+
+        mainDiv.InnerHtml.AppendHtml(topicBody);
 
         // No Last Post
         return !topic.LastMessageID.HasValue
             ? content.AppendHtml(mainDiv)
-            : RenderLastPost(htmlHelper, topic, mainDiv, content);
+            : RenderLastPost(htmlHelper, topic, mainDiv, content, lastPosterAvatars);
+    }
+
+    /// <summary>
+    /// Gets the avatar urls of the last posters of the topics, with one query.
+    /// </summary>
+    /// <param name="topics">The topics of the list (can be null).</param>
+    /// <returns>The avatar urls by user id.</returns>
+    public static IReadOnlyDictionary<int, string> GetLastPosterAvatars(IEnumerable<PagedTopic> topics)
+    {
+        return BoardContext.Current.Get<IAvatars>().GetAvatarUrlsForUsers(
+            (topics ?? []).Where(topic => topic.LastMessageID.HasValue && topic.LastUserID.HasValue)
+            .Select(topic => topic.LastUserID.Value));
+    }
+
+    /// <summary>
+    /// Renders the replies and the views of the topic: a column with the numbers on wide screens, a line below the
+    /// topic on small screens.
+    /// </summary>
+    /// <param name="htmlHelper">The HTML helper.</param>
+    /// <param name="topic">The topic.</param>
+    /// <param name="context">The context.</param>
+    /// <returns>The <c>div</c> with the counts.</returns>
+    private static TagBuilder RenderStats(IHtmlHelper htmlHelper, PagedTopic topic, BoardContext context)
+    {
+        var localization = context.Get<ILocalization>();
+
+        var stats = new TagBuilder(HtmlTag.Div);
+
+        stats.AddCssClass("topic-stats");
+
+        stats.InnerHtml.AppendHtml(
+            RenderStat(htmlHelper, "comment", FormatReplies(topic), localization.GetText("MODERATE", "REPLIES")));
+        stats.InnerHtml.AppendHtml(
+            RenderStat(htmlHelper, "eye", FormatViews(topic), localization.GetText("MODERATE", "VIEWS")));
+
+        return stats;
+    }
+
+    /// <summary>
+    /// Renders one count of the topic: the icon, the number and its label.
+    /// </summary>
+    /// <param name="htmlHelper">The HTML helper.</param>
+    /// <param name="icon">The icon.</param>
+    /// <param name="value">The formatted number.</param>
+    /// <param name="label">The label (Replies, Views).</param>
+    /// <returns>The <c>span</c> with the count.</returns>
+    private static TagBuilder RenderStat(IHtmlHelper htmlHelper, string icon, string value, string label)
+    {
+        var stat = new TagBuilder(HtmlTag.Span);
+
+        stat.AddCssClass("topic-stat");
+
+        stat.MergeAttribute(HtmlAttribute.Title, label);
+
+        stat.InnerHtml.AppendHtml(htmlHelper.Icon(icon, string.Empty, "far", marginEnd: false));
+
+        var number = new TagBuilder(HtmlTag.Span);
+
+        number.AddCssClass("topic-stat-value");
+
+        number.InnerHtml.AppendHtml(value);
+
+        stat.InnerHtml.AppendHtml(number);
+
+        // hidden on small screens (the icon says it), screen readers always read it
+        var text = new TagBuilder(HtmlTag.Span);
+
+        text.AddCssClass("topic-stat-label");
+
+        text.InnerHtml.Append(label);
+
+        stat.InnerHtml.AppendHtml(text);
+
+        return stat;
     }
 
     /// <summary>
@@ -208,12 +281,20 @@ public static class TopicContainerHtmlHelper
     /// <param name="topic">The topic.</param>
     /// <param name="mainDiv">The row of the topic.</param>
     /// <param name="content">The content the row is added to.</param>
+    /// <param name="lastPosterAvatars">The avatar urls of the last posters, no avatar when null.</param>
     /// <returns>The content.</returns>
-    private static IHtmlContentBuilder RenderLastPost(IHtmlHelper htmlHelper, PagedTopic topic, TagBuilder mainDiv, HtmlContentBuilder content)
+    private static IHtmlContentBuilder RenderLastPost(
+        IHtmlHelper htmlHelper,
+        PagedTopic topic,
+        TagBuilder mainDiv,
+        HtmlContentBuilder content,
+        IReadOnlyDictionary<int, string> lastPosterAvatars)
     {
         var lastPostColumn = new TagBuilder(HtmlTag.Div);
 
-        lastPostColumn.AddCssClass("col-md-4");
+        lastPostColumn.AddCssClass("topic-last-post");
+
+        var userId = topic.LastUserID!.Value;
 
         // the topic is the row itself, the new posts badge is next to its name
         lastPostColumn.InnerHtml.AppendHtml(
@@ -224,11 +305,12 @@ public static class TopicContainerHtmlHelper
                     TopicName = topic.Subject,
                     ShowTopic = false,
                     MessageID = topic.LastMessageID,
-                    UserID = topic.LastUserID!.Value,
+                    UserID = userId,
                     UserName = topic.LastUserName,
                     UserDisplayName = topic.LastUserDisplayName,
                     UserStyle = topic.LastUserStyle,
                     UserSuspended = topic.LastUserSuspended,
+                    AvatarUrl = lastPosterAvatars?.GetValueOrDefault(userId),
                     Posted = topic.LastPosted!.Value
                 }));
 
@@ -307,9 +389,9 @@ public static class TopicContainerHtmlHelper
 
     private static void RenderTopicDescription(string topicDescription, TagBuilder titleColumn)
     {
-        var descriptionHeader = new TagBuilder(HtmlTag.H6);
+        var descriptionHeader = new TagBuilder(HtmlTag.Div);
 
-        descriptionHeader.AddCssClass("card-subtitle text-body-secondary");
+        descriptionHeader.AddCssClass("topic-description");
 
         descriptionHeader.InnerHtml.Append(topicDescription);
 
@@ -430,7 +512,7 @@ public static class TopicContainerHtmlHelper
         {
             priorityLabel.InnerHtml.AppendHtml(htmlHelper.IconHeader("arrows-alt", "ICONLEGEND", "MOVED", "", " "));
 
-            priorityLabel.AddCssClass("badge text-bg-secondary me-1");
+            priorityLabel.AddCssClass("badge text-bg-secondary topic-status");
 
             return priorityLabel;
         }
@@ -439,7 +521,7 @@ public static class TopicContainerHtmlHelper
         {
             priorityLabel.InnerHtml.AppendHtml(htmlHelper.IconHeader("poll-h", "ICONLEGEND", "POLL", "", " "));
 
-            priorityLabel.AddCssClass("badge text-bg-secondary me-1");
+            priorityLabel.AddCssClass("badge text-bg-secondary topic-status");
 
             return priorityLabel;
         }
@@ -450,14 +532,14 @@ public static class TopicContainerHtmlHelper
                 priorityLabel.InnerHtml.AppendHtml(
                     htmlHelper.IconHeader("thumbtack", "ICONLEGEND", "STICKY", "", " "));
 
-                priorityLabel.AddCssClass("badge text-bg-warning me-1");
+                priorityLabel.AddCssClass("badge text-bg-warning topic-status");
 
                 return priorityLabel;
             case 2:
                 priorityLabel.InnerHtml.AppendHtml(
                     htmlHelper.IconHeader("bullhorn", "ICONLEGEND", "ANNOUNCEMENT", "", " "));
 
-                priorityLabel.AddCssClass("badge text-bg-primary me-1");
+                priorityLabel.AddCssClass("badge text-bg-primary topic-status");
 
                 return priorityLabel;
         }
@@ -577,11 +659,13 @@ public static class TopicContainerHtmlHelper
 
         var buttonGroup = new TagBuilder(HtmlTag.Nav);
 
-        buttonGroup.AddCssClass("ms-2 d-inline-flex");
+        buttonGroup.AddCssClass("topic-pages");
+
+        buttonGroup.MergeAttribute(HtmlAttribute.AriaLabel, context.Get<ILocalization>().GetText("COMMON", "PAGES"));
 
         var pagination = new TagBuilder(HtmlTag.Ul);
 
-        pagination.AddCssClass("pagination pagination-sm m-0");
+        pagination.AddCssClass("pagination pagination-sm");
 
         if (pageCount > numToDisplay)
         {

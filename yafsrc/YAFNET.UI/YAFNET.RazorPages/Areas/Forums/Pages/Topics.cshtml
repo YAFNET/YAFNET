@@ -14,6 +14,9 @@
 
 @{
     var totalTopics = Model.Topics.NullOrEmpty() ? 0 : Model.Topics.FirstOrDefault().TotalRows;
+
+    // the avatars of the last posters, with one query
+    var lastPosterAvatars = TopicContainerHtmlHelper.GetLastPosterAvatars(Model.Announcements.Concat(Model.Topics));
 }
 
 <div class="topics-header">
@@ -195,12 +198,12 @@
 
         @foreach (var topic in Model.Announcements)
         {
-            @Html.TopicContainer(topic, false)
+            @Html.TopicContainer(topic, false, lastPosterAvatars)
         }
 
         @foreach (var topic in Model.Topics)
         {
-            @Html.TopicContainer(topic, false)
+            @Html.TopicContainer(topic, false, lastPosterAvatars)
         }
 
         <div id="topicsLoadMoreSentinel" class="text-center py-3">

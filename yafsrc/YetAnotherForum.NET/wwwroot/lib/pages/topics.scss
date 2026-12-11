@@ -1,90 +1,316 @@
 // Topics (Topic List) Page
 .page-Topics, .page-MyTopics {
 
-    .topic-list {
+    // a topic: the icon, the title with the description and the starter, the counts and the last post
+    .topic-row {
+        position: relative;
+        display: grid;
+        // small screens: the last post below the topic
+        grid-template-columns: 2.75rem minmax(0, 1fr);
+        grid-template-areas:
+            "icon main"
+            ".    last";
+        column-gap: .75rem;
+        align-items: start;
+        padding: .85rem .75rem;
+        transition: background-color .15s ease;
 
-        > .row {
-            padding: .85rem .25rem;
+        + .topic-row {
+            border-top: 1px solid var(--bs-border-color-translucent, var(--bs-border-color));
+        }
+
+        &:hover {
+            background: var(--bs-tertiary-bg);
+        }
+
+        // sticky topics and announcements stand out a little
+        &.topic-sticky {
+            background: rgba(var(--bs-warning-rgb), .06);
+        }
+
+        &.topic-announcement {
+            background: rgba(var(--bs-primary-rgb), .05);
+        }
+
+        &.topic-sticky:hover,
+        &.topic-announcement:hover {
+            background: var(--bs-tertiary-bg);
+        }
+
+        // topics with new posts: a bar at the start and a bolder title
+        &.topic-unread::before {
+            content: "";
+            position: absolute;
+            inset-block: .6rem;
+            inset-inline-start: 0;
+            width: 3px;
+            border-radius: 3px;
+            background: var(--bs-success);
+        }
+
+        &.topic-moved {
+            .topic-title {
+                font-weight: 400;
+                font-style: italic;
+            }
+        }
+    }
+
+    .topic-icon-legend-popvover {
+        grid-area: icon;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        background: var(--bs-tertiary-bg);
+
+        .fa-stack {
+            margin: 0 !important;
+            font-size: 1.15rem;
+        }
+    }
+
+    .topic-main {
+        grid-area: main;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    // the starter and the counts: one line on small screens (the counts wrap below when it is too narrow)
+    .topic-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .25rem .75rem;
+        margin-top: .15rem;
+    }
+
+    .topic-heading {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: .25rem .5rem;
+        // the first line in the middle of the icon
+        grid-area: heading;
+        min-height: 1.75rem;
+        margin: .1rem 0 .2rem;
+        font-size: 1.05rem;
+        line-height: 1.35;
+
+        .badge {
+            font-size: .7rem;
+            font-weight: 600;
+
+            i {
+                margin-right: .25rem !important;
+            }
+        }
+    }
+
+    .topic-title {
+        font-weight: 500;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .topic-unread .topic-title {
+        font-weight: 700;
+    }
+
+    .topic-description {
+        grid-area: desc;
+        margin-bottom: .2rem;
+        font-size: .875rem;
+        color: var(--bs-secondary-color);
+    }
+
+    .topic-starter-meta {
+        grid-area: meta;
+        flex: 0 1 auto;
+        min-width: 0;
+        row-gap: .25rem;
+    }
+
+    // the pages of a long topic, after the starter
+    .topic-pages {
+        display: inline-flex;
+        margin-inline-start: .25rem;
+
+        .pagination {
             margin: 0;
-            transition: background-color .15s ease;
-
-            &:hover {
-                background: var(--bs-tertiary-bg);
-            }
+            gap: .2rem;
         }
 
-        h3 {
+        .page-link {
+            min-width: 1.5rem;
+            padding: 0 .35rem;
+            border-radius: var(--bs-border-radius-sm) !important;
+            font-size: .75rem;
+            // at least 24px high (WCAG 2.5.8)
+            line-height: 1.5rem;
+            text-align: center;
+        }
+    }
+
+    // marks a read topic as unread (at the end of the starter line, as quiet as the line)
+    .topic-mark-unread {
+        margin-inline-start: 0;
+        padding: 0 .25rem;
+        font-size: inherit;
+        line-height: 1.5rem;
+        color: var(--bs-secondary-color);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--bs-link-hover-color);
+        }
+    }
+
+    // replies and views: a line below the topic on small screens
+    .topic-stats {
+        grid-area: stats;
+        display: flex;
+        gap: .75rem;
+        margin-inline-start: auto;
+        font-size: .8125rem;
+        color: var(--bs-secondary-color);
+    }
+
+    .topic-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        white-space: nowrap;
+    }
+
+    .topic-stat-value {
+        font-variant-numeric: tabular-nums;
+        color: var(--bs-body-color);
+    }
+
+    // the icon says it on small screens, screen readers read it always
+    .topic-stat-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    // the last post in one line without the box and the avatar on small screens, below the topic
+    .topic-last-post {
+        grid-area: last;
+        min-width: 0;
+        margin-top: .4rem;
+
+        .last-post {
+            padding: 0;
+            border: 0;
+            background: none;
+        }
+
+        .last-post-avatar {
+            display: none;
+        }
+
+        .last-post-body {
             display: flex;
-            align-items: center;
             flex-wrap: wrap;
-            gap: .4rem .5rem;
-            margin-bottom: .25rem;
+            align-items: center;
+            gap: 0 .35rem;
+        }
+    }
 
-            .badge {
-                font-weight: 500;
-            }
+    // more room for the topics on small screens
+    @media (max-width: 767.98px) {
+        .topic-list {
+            padding-inline: .25rem;
         }
 
-        .topic-main {
-            display: flex;
-            align-items: flex-start;
-            gap: .6rem;
+        .topic-row {
+            padding-inline: .5rem;
+        }
+    }
+
+    // wide screens: the counts and the last post are columns
+    @media (min-width: 768px) {
+        .topic-row {
+            // the title, the description and the starter are the rows of the topic column
+            grid-template-columns: 2.75rem minmax(0, 1fr) 5.5rem minmax(15rem, 32%);
+            grid-template-rows: auto auto 1fr;
+            grid-template-areas:
+                "icon heading stats last"
+                "icon desc    stats last"
+                "icon meta    stats last";
         }
 
-        .topic-body {
-            flex: 1 1 auto;
+        .topic-main,
+        .topic-footer {
+            display: contents;
+        }
+
+        .topic-heading,
+        .topic-description,
+        .topic-starter-meta {
             min-width: 0;
-            overflow-wrap: anywhere;
-            // the title in the middle of the icon
-            padding-top: .45rem;
+        }
+
+        // the mark unread button at the end of the starter line
+        .topic-mark-unread {
+            margin-inline-start: auto;
         }
 
         .topic-icon-legend-popvover {
-            flex: 0 0 auto;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 2.75rem;
-            height: 2.75rem;
-            background: var(--bs-tertiary-bg);
+            align-self: start;
+        }
 
-            .fa-stack {
-                margin: 0 !important;
-                font-size: 1.15rem;
+        .topic-stats {
+            flex-direction: column;
+            align-self: center;
+            gap: .15rem;
+            margin: 0;
+        }
+
+        .topic-stat {
+            gap: .35rem;
+
+            i {
+                width: 1rem;
+                text-align: center;
             }
         }
 
-        .topic-title {
-            text-decoration: none;
+        .topic-stat-value {
+            min-width: 2rem;
             font-weight: 600;
+        }
 
-            &:hover {
-                text-decoration: underline;
+        .topic-last-post {
+            align-self: center;
+            margin-top: 0;
+
+            .last-post-avatar {
+                display: block;
+            }
+
+            .last-post-body {
+                display: block;
+            }
+
+            .last-post {
+                padding: .5rem .65rem;
+                border: 1px solid var(--bs-border-color-translucent, var(--bs-border-color));
+                background-color: var(--bs-tertiary-bg);
             }
         }
 
-        .pagination-sm {
-            .page-link {
-                margin: 0 .1rem;
-            }
-        }
-
-        .topic-starter-meta {
-            margin-top: .15rem;
-        }
-
-        // marks a read topic as unread (at the end of the starter line, as quiet as the line)
-        .topic-mark-unread {
-            margin-inline-start: auto;
-            padding: 0 .25rem;
-            font-size: inherit;
-            line-height: 1;
-            color: var(--bs-secondary-color);
-
-            &:hover,
-            &:focus-visible {
-                color: var(--bs-link-hover-color);
-            }
+        .topic-row:hover .topic-last-post .last-post {
+            background-color: var(--bs-body-bg);
         }
     }
 }

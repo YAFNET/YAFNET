@@ -9,6 +9,9 @@
     var mode = Model.Input.TopicModeValue.ToEnum<TopicListMode>();
     var totalTopics = Model.TopicList.NullOrEmpty() ? 0 : Model.TopicList.FirstOrDefault().TotalRows;
 
+    // the avatars of the last posters, with one query
+    var lastPosterAvatars = TopicContainerHtmlHelper.GetLastPosterAvatars(Model.TopicList);
+
     // the tabs of the lists (the text of the tab and the title of the page)
     var modes = new[]
     {
@@ -95,7 +98,7 @@
             {
                 @foreach (var topic in Model.TopicList)
                 {
-                    @Html.TopicContainer(topic, false)
+                    @Html.TopicContainer(topic, false, lastPosterAvatars)
                 }
             }
             else

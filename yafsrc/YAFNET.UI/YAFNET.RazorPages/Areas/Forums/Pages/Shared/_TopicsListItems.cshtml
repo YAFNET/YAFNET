@@ -2,7 +2,12 @@
 @using YAF.Types.Objects.Model
 @model List<PagedTopic>
 
+@{
+    // the avatars of the last posters, with one query
+    var lastPosterAvatars = TopicContainerHtmlHelper.GetLastPosterAvatars(Model);
+}
+
 @foreach (var topic in Model)
 {
-    @Html.TopicContainer(topic, false)
+    @Html.TopicContainer(topic, false, lastPosterAvatars)
 }

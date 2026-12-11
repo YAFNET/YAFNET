@@ -113,17 +113,11 @@
 
 // below each other on small screens
 @media (max-width: 767.98px) {
-    .forum-row,
-    .topic-list > .row {
+    .forum-row {
         .last-post {
             height: auto;
             margin-top: .5rem;
         }
-    }
-
-    // below the text of the topic, next to the icon column
-    .topic-list > .row .last-post {
-        margin-left: 3.35rem;
     }
 }
 

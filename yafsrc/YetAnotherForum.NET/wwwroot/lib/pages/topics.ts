@@ -20,7 +20,7 @@ function initTopicRowWidgets(
 }
 
 /**
- * The button of a read topic marks it as unread: the row shows the topic as unread (icon and badge of the new posts),
+ * The button of a read topic marks it as unread: the row shows the topic as unread (icon, bar and badge of the new posts),
  * opening the topic later jumps to its first post. A click on a row that is added later works too.
  * @param button The button of the row.
  */
@@ -46,14 +46,16 @@ function markUnread(button: HTMLButtonElement): void {
 
 		row?.querySelector('.topic-icon-legend-popvover .fa-stack-2x')?.classList.replace('text-secondary', 'text-success');
 
+		row?.classList.add('topic-unread');
+
 		const title = row?.querySelector('.topic-title');
 
-		if (title && !title.previousElementSibling?.classList.contains('text-bg-success')) {
+		if (title && !row?.querySelector('.topic-new-badge')) {
 			const badge = document.createElement('span');
 
-			badge.className = 'badge text-bg-success me-1';
+			badge.className = 'badge text-bg-success topic-new-badge';
 			badge.textContent = button.dataset.newText ?? '';
-			title.before(badge);
+			title.after(badge);
 		}
 
 		bootstrap.Tooltip.getInstance(button)?.dispose();
