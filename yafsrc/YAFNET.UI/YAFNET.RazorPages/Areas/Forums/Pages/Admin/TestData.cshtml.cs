@@ -777,6 +777,12 @@ public class TestDataModel : AdminPage
             return 0;
         }
 
+        // no forum is selected (the forums are only listed after a category was selected, it failed with an error)
+        if (forum is null)
+        {
+            return 0;
+        }
+
         if (messagesToCreate < 0)
         {
             return 0;

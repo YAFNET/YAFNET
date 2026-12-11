@@ -345,6 +345,7 @@ YetAnotherForum.NET Changelog
 * Admin > Re-Index on SQLite: re-index and shrink only changed the vacuum mode, they now rebuild the indexes (REINDEX) and remove the unused space (VACUUM)
 * Admin > Re-Index: a failed change of the recovery mode (e.g. missing rights, a database without recovery modes) was shown as a success
 * Admin > Re-Index on SQL Server: the recovery mode could not be changed for a database name with a - or a space, the name is quoted (and only the recovery modes are accepted)
+* Admin > Test Data: topics without a selected forum failed with an error (the forums are only listed after a category was selected); no topics are created then
 * Admin > Test Data: messages without a selected topic failed with an error (the topics of the forum were not loaded)
 * Admin > Test Data: forums of the categories of another board failed with an error (the start access mask of the current board was searched in that board)
 * Admin > Test Data: the priority of the topics (sticky, announcement) was never used
