@@ -156,7 +156,7 @@
         }
     }
 
-    // marks a read topic as unread (at the end of the starter line, as quiet as the line)
+    // marks a read topic as unread (right after the time and the pages, as quiet as the line)
     .topic-mark-unread {
         margin-inline-start: 0;
         padding: 0 .25rem;
@@ -258,11 +258,6 @@
         .topic-description,
         .topic-starter-meta {
             min-width: 0;
-        }
-
-        // the mark unread button at the end of the starter line
-        .topic-mark-unread {
-            margin-inline-start: auto;
         }
 
         .topic-icon-legend-popvover {
