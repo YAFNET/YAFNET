@@ -14,7 +14,7 @@
   <ItemGroup>
     <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
-    <PackageReference Include="Microsoft.Playwright" Version="1.65.2" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.66.0" />
     <PackageReference Include="MimeKit" Version="4.18.2" />
 	  <PackageReference Include="NUnit" Version="5.0.0" />
 	  <PackageReference Include="SmtpServer" Version="11.1.0" />
