@@ -23,6 +23,7 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using System.Diagnostics;
 using System.Text.RegularExpressions;
 
 using YAF.Tests.HostIntegration.TestInfrastructure;
@@ -52,5 +53,71 @@ public partial class ScenarioTests
         var footer = body[start..end];
 
         Regex.Matches(footer, "<div[ >]").Count.Should().Be(Regex.Matches(footer, "</div>").Count, footer);
+    }
+
+    [Test]
+    [Description("The page generation time of the footer measures the rendering of the page: it contains a slow menu, "
+                 + "is not longer than the whole request, and the next request starts again from zero")]
+    public async Task The_Footer_Shows_The_Page_Generation_Time()
+    {
+        var delay = TimeSpan.FromMilliseconds(400);
+
+        // the plugin menu is rendered by the layout, after the page started the stop watch and before the footer
+        this.PluginMenuItems.Items = () =>
+            {
+                Thread.Sleep(delay);
+                return [];
+            };
+
+        using var guest = this.Host.CreateBrowser();
+
+        double slow;
+        TimeSpan request;
+
+        try
+        {
+            var watch = Stopwatch.StartNew();
+
+            var (response, body) = await HtmlForms.GetAsync(guest, "/");
+
+            watch.Stop();
+            request = watch.Elapsed;
+
+            OkPage(response, body);
+
+            slow = GenerationTime(body);
+        }
+        finally
+        {
+            this.PluginMenuItems.Items = null;
+        }
+
+        slow.Should().BeGreaterThanOrEqualTo(delay.TotalSeconds, "the time of the slow menu is measured");
+        slow.Should().BeLessThanOrEqualTo(
+            Math.Round(request.TotalSeconds, 3, MidpointRounding.AwayFromZero),
+            "the page is rendered within the request");
+
+        var (fastResponse, fastBody) = await HtmlForms.GetAsync(guest, "/");
+
+        OkPage(fastResponse, fastBody);
+
+        GenerationTime(fastBody).Should().BeLessThan(
+            delay.TotalSeconds,
+            "every request has its own stop watch, the time of the slow request is not added");
+    }
+
+    /// <summary>
+    /// Returns the page generation time of the footer in seconds ("This page was generated in 0.123 seconds.").
+    /// </summary>
+    /// <param name="body">The html of the page.</param>
+    private static double GenerationTime(string body)
+    {
+        var match = Regex.Match(body, @"This page was generated in ([\d.,]+)[.,](\d{3}) seconds\.");
+
+        match.Success.Should().BeTrue("the footer shows the page generation time");
+
+        var seconds = int.Parse(match.Groups[1].Value.Replace(",", string.Empty).Replace(".", string.Empty));
+
+        return seconds + int.Parse(match.Groups[2].Value) / 1000.0;
     }
 }
