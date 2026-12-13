@@ -242,12 +242,6 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
                              ? HttpUtility.HtmlDecode(this.CurrentMessage.DeleteReason)
                              : this.GetText("EDIT_REASON_NA");
 
-        // if message was deleted then write that instead of real body
-        if (!this.MessageFlags.IsDeleted)
-        {
-            return;
-        }
-
         var alert = new TagBuilder(HtmlTag.Div);
 
         alert.AddCssClass("alert alert-danger post-deleted-note mb-0");
@@ -491,7 +485,8 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
             output.Content.AppendHtml(formattedMessage);
 
             // Render Go to Answer Message
-            if (this.CurrentMessage.AnswerMessageId.HasValue && this.CurrentMessage.Position.Equals(0))
+            if (this.CurrentMessage.AnswerMessageId.HasValue && this.CurrentMessage.Position.Equals(0)
+                && this.ShowAnswerMessageLink)
             {
                 this.RenderAnswerMessage(output, this.CurrentMessage.AnswerMessageId.Value);
             }
