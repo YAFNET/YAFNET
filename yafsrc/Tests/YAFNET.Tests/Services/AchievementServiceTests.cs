@@ -29,6 +29,8 @@ using System.Threading.Tasks;
 
 using Autofac;
 
+using NSubstitute;
+
 using YAF.Core.Events;
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -176,6 +178,44 @@ public class AchievementServiceTests
         new PostPublishedAchievements(this.board.Current.ServiceLocator).Handle(new PostPublishedEvent(1, topic, message, true));
 
         this.service.GetUserAchievements(this.alice).Select(u => u.AchievementID).Should().Equal(achievement);
+    }
+
+    [Test]
+    [Description("A published post checks nothing when the achievements are off or the post is gone, a failed check is only logged")]
+    public void Published_Post_Without_Check_Test()
+    {
+        this.AddAchievement(AchievementType.Posts, 1);
+
+        var topic = this.db.AddTopic(this.db.AddForum(), this.alice);
+        var message = this.db.AddMessage(topic, this.alice);
+        this.SetPosts(this.alice, 1);
+
+        var handler = new PostPublishedAchievements(this.board.Current.ServiceLocator);
+
+        this.board.BoardSettings.EnableAchievements = false;
+        handler.Handle(new PostPublishedEvent(1, topic, message, true));
+
+        this.board.BoardSettings.EnableAchievements = true;
+        handler.Handle(new PostPublishedEvent(1, topic, 999999, true));
+
+        this.service.GetUserAchievements(this.alice).Should().BeEmpty();
+
+        // the post is saved: a failure of the check does not end the request
+        var failing = Substitute.For<IAchievementService>();
+        failing.CheckUserAsync(Arg.Any<int>()).Returns<Task<List<Achievement>>>(_ => throw new InvalidOperationException("check failed"));
+
+        using var other = new TestBoardContext(b => b.RegisterInstance(failing).As<IAchievementService>(), useDatabase: true);
+
+        other.BoardSettings.EnableAchievements = true;
+
+        var carol = other.Database.AddUser("Carol");
+        var otherMessage = other.Database.AddMessage(other.Database.AddTopic(other.Database.AddForum(), carol), carol);
+
+        FluentActions.Invoking(
+                () => new PostPublishedAchievements(other.Current.ServiceLocator).Handle(new PostPublishedEvent(1, 1, otherMessage, true)))
+            .Should().NotThrow();
+
+        failing.ReceivedWithAnyArgs(1).CheckUserAsync(default);
     }
 
     [Test]
