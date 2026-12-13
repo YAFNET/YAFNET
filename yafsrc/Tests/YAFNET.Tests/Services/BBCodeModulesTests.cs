@@ -65,6 +65,8 @@ public class BBCodeModulesTests
 
     private readonly List<string> readerRoles = [];
 
+    private readonly IAspNetUsersHelper users = Substitute.For<IAspNetUsersHelper>();
+
     private TestBoardContext board;
 
     private TestDatabase db;
@@ -87,6 +89,9 @@ public class BBCodeModulesTests
                 roles.GetRolesForUserAsync(Arg.Any<AspNetUsers>())
                     .Returns(_ => Task.FromResult<IList<string>>(this.readerRoles));
                 b.RegisterInstance(roles).As<IAspNetRolesHelper>();
+
+                // the accounts of the user link
+                b.RegisterInstance(this.users).As<IAspNetUsersHelper>();
             },
             useDatabase: true);
 
@@ -251,6 +256,25 @@ public class BBCodeModulesTests
         var html = await this.FormatAsync($"before [attach]{id}[/attach] [albumimg]{id}[/albumimg] after");
 
         html.Should().StartWith("before ").And.EndWith(" after");
+    }
+
+    [Test]
+    [Description("The user link shows a known user with a link (also with a leading @), the plain name of an account without a forum user and nothing for a too long name")]
+    public async Task User_Link_Test()
+    {
+        this.AddCode("USERLINK", @"\[userlink\](?<inner>.+?)\[\/userlink\]", typeof(UserLinkBBCodeModule));
+
+        this.db.AddUser("Known", u => u.ProviderUserKey = "key-known");
+        this.users.GetUserByNameAsync("Known").Returns(new AspNetUsers { Id = "key-known", UserName = "Known" });
+        this.users.GetUserByNameAsync("Orphan").Returns(new AspNetUsers { Id = "key-orphan", UserName = "Orphan" });
+        this.board.LinkBuilder.GetUserProfileLink(Arg.Any<int>(), "Known").Returns("/profile/known");
+
+        var html = await this.FormatAsync("[userlink]@Known[/userlink]");
+
+        html.Should().Contain("href=\"/profile/known\"").And.Contain("@Known").And.Contain("text-bg-secondary", "another user");
+
+        (await this.FormatAsync("[userlink]Orphan[/userlink]")).Should().Be("Orphan", "an account without a forum user is a name");
+        (await this.FormatAsync($"[userlink]{new string('x', 51)}[/userlink]")).Should().BeEmpty("a name is at most 50 characters");
     }
 
     private Task<string> FormatAsync(string message, int messageId = 1)
