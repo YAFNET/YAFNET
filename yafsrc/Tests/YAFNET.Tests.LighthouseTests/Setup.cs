@@ -24,6 +24,7 @@
 
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 
 using LighthousePlaywright.Net;
 using LighthousePlaywright.Net.Objects;
@@ -83,20 +84,44 @@ public class Setup
 
         var reportName = $"lighthouse-{(storageState is null ? string.Empty : "user-")}{(path.Length == 0 ? "Index" : new string([.. path.Select(c => char.IsLetterOrDigit(c) ? c : '-')]))}";
 
+        var reportDirectory = Path.Combine(AppContext.BaseDirectory, "lighthouse");
+
         var lh = new Lighthouse(new Options
         {
             Reports = new Reports
             {
                 Name = reportName,
+                Directory = reportDirectory,
                 Formats = new Formats
                 {
-                    Html = true
+                    Html = true,
+                    Json = true
                 }
             }
         });
 
-        var res = await lh.RunAsync(
-            new AuditRequest($"{this.TestSettings.TestForumUrl}{path}") { StorageState = storageState });
+        var jsonReport = Path.Combine(reportDirectory, $"{reportName}.json");
+
+        // no stale report of an earlier run
+        File.Delete(jsonReport);
+
+        AuditResult res;
+
+        try
+        {
+            res = await lh.RunAsync(
+                new AuditRequest($"{this.TestSettings.TestForumUrl}{path}") { StorageState = storageState });
+        }
+        catch (Exception)
+        {
+            // when the page could not be loaded (e.g. the server answered with an error) all scores are 0 and
+            // playwright-lighthouse fails with "Some thresholds are not matching", the report has the real reason
+            await FailOnRuntimeErrorAsync(jsonReport, path);
+
+            throw;
+        }
+
+        await FailOnRuntimeErrorAsync(jsonReport, path);
 
         await TestContext.Progress.WriteLineAsync(
             $"{reportName}: Performance {res.Performance}, Accessibility {res.Accessibility}, Best Practices {res.BestPractices}, SEO {res.Seo}");
@@ -114,5 +139,33 @@ public class Setup
 
             Assert.That(res.Performance, Is.GreaterThanOrEqualTo(MinPerformanceScore), $"Performance of /{path}");
         }
+    }
+
+    /// <summary>
+    /// Fails the test with the runtime error of the lighthouse json report, lighthouse sets it when the page
+    /// could not be audited (e.g. the server answered with an error). Does nothing when the audit ran.
+    /// </summary>
+    /// <param name="reportFile">The json report file.</param>
+    /// <param name="path">The audited url, relative to the forum url.</param>
+    private static async Task FailOnRuntimeErrorAsync(string reportFile, string path)
+    {
+        if (!File.Exists(reportFile))
+        {
+            return;
+        }
+
+        await using var stream = File.OpenRead(reportFile);
+
+        using var report = await JsonDocument.ParseAsync(stream);
+
+        if (!report.RootElement.TryGetProperty("runtimeError", out var error) || error.ValueKind != JsonValueKind.Object)
+        {
+            return;
+        }
+
+        var code = error.TryGetProperty("code", out var c) ? c.GetString() : null;
+        var message = error.TryGetProperty("message", out var m) ? m.GetString() : null;
+
+        Assert.Fail($"Lighthouse could not audit /{path}: {code} - {message}");
     }
 }
