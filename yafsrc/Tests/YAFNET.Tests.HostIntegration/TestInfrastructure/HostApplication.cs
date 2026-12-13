@@ -247,10 +247,12 @@ public sealed class HostApplication : IAsyncDisposable
     /// middlewares only run for the forum requests (<c>UseYafCoreForArea</c>), false for <c>UseYafCore</c>.
     /// </param>
     /// <param name="configureContainer">Registrations of the test that replace forum services.</param>
+    /// <param name="configuration">Configuration values of the test, they replace the values of the host.</param>
     public async static Task<HostApplication> StartAsync(
         HostIdentityMode mode,
         bool areaScoped = false,
-        Action<ContainerBuilder> configureContainer = null)
+        Action<ContainerBuilder> configureContainer = null,
+        IDictionary<string, string> configuration = null)
     {
         DeleteOldContentRoots();
 
@@ -287,6 +289,11 @@ public sealed class HostApplication : IAsyncDisposable
                 ["BoardConfiguration:RateLimiterPermitLimit"] = "1000",
                 ["BoardConfiguration:HostManagesAccounts"] = (mode != HostIdentityMode.Forum).ToString()
             });
+
+        if (configuration != null)
+        {
+            builder.Configuration.AddInMemoryCollection(configuration);
+        }
 
         builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
 

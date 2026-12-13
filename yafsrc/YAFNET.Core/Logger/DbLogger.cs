@@ -174,12 +174,21 @@ public class DbLogger : ILogger, IHaveServiceLocator
 
                     var eventEntry = value.ToType<EventLog>();
 
-                    this.WriteLog(
-                        state.ToString(),
-                        eventEntry.EventType,
-                        eventEntry.UserID,
-                        eventEntry.Source,
-                        eventEntry.Exception);
+                    try
+                    {
+                        this.WriteLog(
+                            state.ToString(),
+                            eventEntry.EventType,
+                            eventEntry.UserID,
+                            eventEntry.Source,
+                            eventEntry.Exception);
+                    }
+                    catch (Exception ex)
+                    {
+                        // a logger must not fail the request: without the database (e.g. the server is not
+                        // reachable) the entry is only written by the other loggers
+                        Debug.WriteLine($"The event log entry could not be written: {ex.Message}", nameof(DbLogger));
+                    }
                 },
             state);
     }

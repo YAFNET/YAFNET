@@ -9,13 +9,14 @@
 }
 
 <!DOCTYPE html>
-<html>
+@* the language of the page is set by the page, not by the tag helper of the forum: it fails without the database *@
+<!html lang="@Model.Language" dir="@Model.Direction">
 <head>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<meta name="robots" content="noindex" />
 	<title>@Model.ErrorCode - @Model.Title</title>
-	<link rel="stylesheet" href="@Html.Raw($"{BoardContext.Current.Get<ITheme>().BuildThemePath("bootstrap-forum.min.css")}")" asp-append-version="true" />
+	<link rel="stylesheet" href="@Model.ThemeStyleSheet" asp-append-version="true" />
 	@* the icons (font awesome) *@
 	<link rel="stylesheet" href="~/css/forum.min.css" asp-append-version="true" />
 
@@ -72,4 +73,4 @@
 </main>
 	<script src="~/js/forumExtensions.min.js" asp-append-version="true"></script>
 </body>
-</html>
+</!html>

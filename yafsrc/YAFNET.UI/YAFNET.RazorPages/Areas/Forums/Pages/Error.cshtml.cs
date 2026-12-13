@@ -39,6 +39,10 @@ using YAF.Types.Extensions;
 /// The error page: the errors of the forum and the status codes without a page (e.g. 404, 403 or the 429 of
 /// the rate limiter) are executed again on it.
 /// </summary>
+/// <remarks>
+/// No <see cref="ForumPage"/>: a forum page loads the user and page data from the database when it is created,
+/// the error page must also be shown when the database can not be reached (the startup error).
+/// </remarks>
 [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
 // a failed post is executed again on this page, it only shows the error and changes nothing
 #pragma warning disable S4502
@@ -47,8 +51,13 @@ using YAF.Types.Extensions;
 // the page of a request the rate limiter refused (429) is executed again with the same limit: it was refused too
 // and the browser showed its own empty error page
 [DisableRateLimiting]
-public class ErrorModel : ForumPage
+public class ErrorModel : PageModel, IHaveServiceLocator
 {
+    /// <summary>
+    /// The logger.
+    /// </summary>
+    private readonly ILogger<ErrorModel> logger;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="ErrorModel"/> class.
     /// </summary>
@@ -56,8 +65,43 @@ public class ErrorModel : ForumPage
     /// The logger.
     /// </param>
     public ErrorModel(ILogger<ErrorModel> logger)
-        : base("Error", ForumPages.Error)
     {
+        this.logger = logger;
+    }
+
+    /// <summary>
+    /// Gets the services of the forum (the page is a page of the forum, also for the forum middlewares of an
+    /// application that runs the forum in its own pipeline).
+    /// </summary>
+    public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
+
+    /// <summary>
+    /// Gets the two letter code of the language of the page (English when the forum can not read the language).
+    /// </summary>
+    public string Language => GetCulture()?.TwoLetterISOLanguageName ?? "en";
+
+    /// <summary>
+    /// Gets the text direction of the page, <c>rtl</c> for a right-to-left language, otherwise <c>null</c>.
+    /// </summary>
+    public string Direction => GetCulture()?.TextInfo.IsRightToLeft == true ? "rtl" : null;
+
+    /// <summary>
+    /// Gets the url of the style sheet of the theme (the theme of the board or the user, the default theme when the
+    /// forum can not read it).
+    /// </summary>
+    public string ThemeStyleSheet
+    {
+        get
+        {
+            try
+            {
+                return BoardContext.Current.Get<ITheme>().BuildThemePath("bootstrap-forum.min.css");
+            }
+            catch (Exception)
+            {
+                return "/css/themes/yaf/bootstrap-forum.min.css";
+            }
+        }
     }
 
     /// <summary>
@@ -122,13 +166,30 @@ public class ErrorModel : ForumPage
     {
         try
         {
-            var text = this.GetText("INFO", tag);
+            var text = BoardContext.Current.Get<ILocalization>().GetText("INFO", tag);
 
             return text.IsSet() ? text : english;
         }
         catch (Exception)
         {
             return english;
+        }
+    }
+
+    /// <summary>
+    /// Gets the culture of the language of the page, <c>null</c> when the forum can not read it (e.g. without the
+    /// database).
+    /// </summary>
+    /// <returns>The culture or <c>null</c>.</returns>
+    private static System.Globalization.CultureInfo GetCulture()
+    {
+        try
+        {
+            return BoardContext.Current.Get<ILocalization>().Culture;
+        }
+        catch (Exception)
+        {
+            return null;
         }
     }
 
@@ -228,7 +289,7 @@ public class ErrorModel : ForumPage
 
         var error = exceptionHandlerPathFeature.Error;
 
-        this.Get<ILogger<ErrorModel>>().Error(error, error.Message);
+        this.logger.Error(error, error.Message);
 
         // the message and the stack trace show internals (paths, sql, settings): only the host admins see
         // them, the others a general message (the error is in the event log)
