@@ -125,4 +125,47 @@ public class ForumUserInfo
     /// The medals.
     /// </value>
     public string Medals { get; set; }
+
+    /// <summary>
+    /// Gets or sets the label of the posts ("Posts").
+    /// </summary>
+    /// <value>
+    /// The label of the posts.
+    /// </value>
+    public string PostsText { get; set; }
+
+    /// <summary>
+    /// Gets or sets the label of the points ("Reputation"), not set when the reputation is off.
+    /// </summary>
+    /// <value>
+    /// The label of the points.
+    /// </value>
+    public string PointsText { get; set; }
+
+    /// <summary>
+    /// Gets or sets the online status text ("User is Online", "User is Offline"), not set when the board doesn't
+    /// show the online status.
+    /// </summary>
+    /// <value>
+    /// The online status text.
+    /// </value>
+    public string StatusText { get; set; }
+
+    /// <summary>
+    /// Gets or sets the HTML of the achievements the user shows (the trophies), not set without featured achievements
+    /// or when the achievements are off.
+    /// </summary>
+    /// <value>
+    /// The trophies.
+    /// </value>
+    public string Achievements { get; set; }
+
+    /// <summary>
+    /// Gets or sets the text with the achievement points of the user (e.g. "120 points"), not set when the
+    /// achievements are off.
+    /// </summary>
+    /// <value>
+    /// The achievement points text.
+    /// </value>
+    public string AchievementPoints { get; set; }
 }

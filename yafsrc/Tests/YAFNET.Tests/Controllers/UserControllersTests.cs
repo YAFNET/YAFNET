@@ -62,6 +62,8 @@ public class UserControllersTests
 
     private IPermissions permissions;
 
+    private IAchievementService achievements;
+
     private int alice;
 
     private int bob;
@@ -71,6 +73,9 @@ public class UserControllersTests
     {
         this.permissions = Substitute.For<IPermissions>();
         this.permissions.Check(Arg.Any<ViewPermissions>()).Returns(true);
+
+        this.achievements = Substitute.For<IAchievementService>();
+        this.achievements.GetFeatured(Arg.Any<int>()).Returns([]);
 
         var dateTime = Substitute.For<IDateTimeService>();
         dateTime.FormatDateLong(Arg.Any<DateTime>()).Returns("1 January 2026");
@@ -94,6 +99,7 @@ public class UserControllersTests
                 b.RegisterInstance(dateTime).As<IDateTimeService>();
                 b.RegisterInstance(Substitute.For<IAvatars>()).As<IAvatars>();
                 b.RegisterInstance(Substitute.For<IUserMedalService>()).As<IUserMedalService>();
+                b.RegisterInstance(this.achievements).As<IAchievementService>();
                 b.RegisterInstance(Substitute.For<IUrlHelper>()).As<IUrlHelper>();
                 var ignored = Substitute.For<IUserIgnored>();
                 ignored.UserIgnoredListAsync(Arg.Any<int>()).Returns([]);
@@ -129,6 +135,48 @@ public class UserControllersTests
         info.Joined.Should().Contain("1 January 2026");
 
         (await this.GetUserInfoAsync(this.bob)).Name.Should().Be("Bob &lt;b&gt;");
+    }
+
+    [Test]
+    [Description("The hover card has the labels of the counts, the online status and the trophies the user shows (names encoded)")]
+    public async Task UserInfo_Card_Texts_And_Trophies_Test()
+    {
+        this.board.BoardSettings.EnableUserReputation = true;
+        this.board.BoardSettings.ShowUserOnlineStatus = true;
+        this.board.BoardSettings.EnableAchievements = true;
+
+        this.achievements.GetUserPoints(this.alice).Returns(1200);
+        this.achievements.GetFeatured(this.alice).Returns(
+            [
+                new AchievementInfo { Name = "<b>Star</b>", Icon = "no-such-icon", RarityClass = "rarity-epic" }
+            ]);
+
+        var info = await this.GetUserInfoAsync(this.alice);
+
+        info.PostsText.Should().NotBeNullOrEmpty();
+        info.PointsText.Should().NotBeNullOrEmpty();
+        info.StatusText.Should().NotBeNullOrEmpty();
+        info.AchievementPoints.Should().NotBeNullOrEmpty();
+        this.achievements.Received().GetUserPoints(this.alice);
+        info.Achievements.Should().Contain("&lt;b&gt;Star&lt;/b&gt;").And.NotContain("<b>", "the name of the achievement is encoded")
+            .And.Contain("rarity-epic")
+            .And.Contain($"fa-{AchievementIcons.Default}", "an unknown icon is replaced");
+
+        // without featured achievements no trophies, without the settings no texts
+        info = await this.GetUserInfoAsync(this.bob);
+
+        info.Achievements.Should().BeNull();
+
+        this.board.BoardSettings.EnableUserReputation = false;
+        this.board.BoardSettings.ShowUserOnlineStatus = false;
+        this.board.BoardSettings.EnableAchievements = false;
+
+        info = await this.GetUserInfoAsync(this.alice);
+
+        info.PointsText.Should().BeNull();
+        info.StatusText.Should().BeNull();
+        info.AchievementPoints.Should().BeNull();
+        info.Achievements.Should().BeNull();
     }
 
     [Test]

@@ -18,6 +18,7 @@
 @use "forum/quick-reply.scss";
 @use "forum/similar-topics.scss";
 @use "forum/bbcode-attach.scss";
+@use "forum/user-card.scss";
 
 @use "pages/user-profile.scss";
 @use "pages/forum-index.scss";
@@ -187,16 +188,6 @@
     font-size: 200px !important;
     direction: ltr;
     cursor: pointer;
-}
-
-// user medals
-.popover-user {
-    .list-inline {
-        img {
-            max-height: 16px;
-            max-width: 16px;
-        }
-    }
 }
 
 .user-card {

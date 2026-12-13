@@ -134,12 +134,49 @@ public class UserInfo : ForumBaseController
                                    Joined =
                                        $"{this.GetText("PROFILE", "JOINED")} {this.Get<IDateTimeService>().FormatDateLong(user.Item1.Joined)}",
                                    Online = userIsOnline,
-                                   Medals = this.Get<IUserMedalService>().GetUserMedals(userId)
+                                   Medals = this.Get<IUserMedalService>().GetUserMedals(userId),
+                                   PostsText = this.GetText("POSTS", "POSTS")
                                };
 
             if (this.Get<BoardSettings>().EnableUserReputation)
             {
                 userInfo.Points = (user.Item1.Points > 0 ? "+" : string.Empty) + user.Item1.Points;
+                userInfo.PointsText = this.GetText("POSTS", "REPUTATION");
+            }
+
+            // the card shows the status like the dot of the user link
+            if (this.Get<BoardSettings>().ShowUserOnlineStatus)
+            {
+                userInfo.StatusText = this.GetText("POSTS", userIsOnline ? "USERONLINESTATUS" : "USEROFFLINESTATUS");
+            }
+
+            if (this.Get<BoardSettings>().EnableAchievements)
+            {
+                var achievements = this.Get<IAchievementService>();
+
+                userInfo.AchievementPoints = string.Format(
+                    this.GetText("ACHIEVEMENTS", "POINTS"),
+                    achievements.GetUserPoints(userId).ToString("N0"));
+
+                // the achievements the user shows (in the profile and with the posts), like the trophies of the post
+                var featured = achievements.GetFeatured(userId);
+
+                if (featured.Count > 0)
+                {
+                    var trophies = new StringBuilder();
+
+                    featured.ForEach(
+                        achievement =>
+                        {
+                            var name = HttpUtility.HtmlEncode(achievement.Name);
+                            var icon = AchievementIcons.IsValid(achievement.Icon) ? achievement.Icon : AchievementIcons.Default;
+
+                            trophies.Append(
+                                $"<li><span class=\"achievement-trophy achievement-trophy-sm {HttpUtility.HtmlAttributeEncode(achievement.RarityClass)}\" aria-hidden=\"true\"><i class=\"fas fa-{icon}\"></i></span><span class=\"user-card-trophy-name\">{name}</span></li>");
+                        });
+
+                    userInfo.Achievements = $"<ul class=\"user-card-trophies\">{trophies}</ul>";
+                }
             }
 
             return this.Ok(userInfo);
