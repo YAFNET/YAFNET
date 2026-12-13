@@ -34,6 +34,7 @@ using Microsoft.AspNetCore.Mvc.Routing;
 
 using NSubstitute;
 
+using YAF.Core.Extensions;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
@@ -201,5 +202,23 @@ public class SyndicationFeedsTests
         var feed = await this.feeds.GetPostsFeedAsync(topic);
 
         feed.Items.Select(i => ((TextSyndicationContent)i.Content).Text).Should().NotContain("secret deleted text");
+    }
+
+    [TestCase(true, "Display", "Display", Description = "the display name")]
+    [TestCase(false, "Display", "alice", Description = "the user name when the display names are off")]
+    [TestCase(true, null, "Loaded", Description = "a missing display name is loaded")]
+    [TestCase(false, "Display", "Loaded", null, Description = "a missing user name is loaded")]
+    [Description("The person of a feed item has the display name or the user name and the link to the profile")]
+    public void Feed_Person_Name_Test(bool displayNames, string displayName, string expected, string userName = "alice")
+    {
+        this.board.BoardSettings.EnableDisplayName = displayNames;
+
+        this.board.Resolve<IUserDisplayName>().GetNameById(this.alice).Returns("Loaded");
+
+        var person = SyndicationItemExtensions.NewSyndicationPerson("a@example.com", this.alice, userName, displayName);
+
+        person.Name.Should().Be(expected);
+        person.Email.Should().Be("a@example.com");
+        person.Uri.Should().Be("https://forum.example.com/user");
     }
 }
