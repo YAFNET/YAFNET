@@ -156,6 +156,7 @@ public class AppIconHelperTests
     [TestCase("logo.svg", ".webp", ExpectedResult = "logo.webp")]
     [TestCase("äöü.jpg", ".jpg", ExpectedResult = "logo.jpg")]
     [TestCase("", ".gif", ExpectedResult = "logo.gif")]
+    [TestCase("a-very-long-name-of-a-logo-file-that-has-more-than-fifty-characters.png", ".png", ExpectedResult = "a-very-long-name-of-a-logo-file-that-has-more-than.png")]
     public string The_Logo_Gets_A_Safe_File_Name(string uploadName, string extension)
     {
         return BoardLogoController.GetLogoFileName(this.folder, uploadName, extension);
