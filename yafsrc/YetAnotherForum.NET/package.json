@@ -3,7 +3,6 @@
 	"author": "Ingo Herbote",
 	"homepage": "https://www.yetanotherforum.net/",
 	"version": "4.1.1",
-	"versionNuget": "4.1.0",
 	"private": true,
 	"license": "Apache-2.0",
 	"devDependencies": {
