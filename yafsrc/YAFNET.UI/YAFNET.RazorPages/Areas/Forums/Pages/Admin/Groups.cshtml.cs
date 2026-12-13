@@ -87,38 +87,6 @@ public class GroupsModel : AdminPage
     private readonly StringCollection availableRoles = [];
 
     /// <summary>
-    /// Format string color.
-    /// </summary>
-    /// <param name="item">
-    /// The item.
-    /// </param>
-    /// <returns>
-    /// Set values  are rendered green if true, and if not red
-    /// </returns>
-    public string GetItemColorString(string item)
-    {
-        // show enabled flag red
-        return item.IsSet() ? "badge text-bg-success" : "badge text-bg-danger";
-    }
-
-    /// <summary>
-    /// Get status of provider role VS YAF roles.
-    /// </summary>
-    /// <param name="currentRow">
-    /// Data row which contains data about role.
-    /// </param>
-    /// <returns>
-    /// String "Linked" when role is linked to YAF roles, "Un-linkable" otherwise.
-    /// </returns>
-    public string GetLinkedStatus(Group currentRow)
-    {
-        // check whether role is Guests role, which can't be linked
-        return currentRow.GroupFlags.IsGuest
-                   ? this.GetText("ADMIN_GROUPS", "UNLINKABLE")
-                   : this.GetText("ADMIN_GROUPS", "LINKED");
-    }
-
-    /// <summary>
     /// Handles page load event.
     /// </summary>
     public async Task OnGetAsync()
