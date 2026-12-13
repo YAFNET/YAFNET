@@ -45,6 +45,11 @@ public abstract class ForumHostTests
     protected FakeOEmbed OEmbed { get; } = new();
 
     /// <summary>
+    /// Gets the menu links of a test plugin (none until a test sets them).
+    /// </summary>
+    protected FakeMenuItemProvider PluginMenuItems { get; } = new();
+
+    /// <summary>
     /// Gets the running application with the installed forum.
     /// </summary>
     protected HostApplication Host { get; private set; }
@@ -58,6 +63,7 @@ public abstract class ForumHostTests
                 {
                     builder.RegisterInstance(this.Mails).As<IMailService>();
                     builder.RegisterInstance(this.OEmbed).As<OEmbed.Core.Interfaces.IOEmbed>();
+                    builder.RegisterInstance(this.PluginMenuItems).As<YAF.Core.Plugins.IForumMenuItemProvider>();
                 });
 
         using var browser = this.Host.CreateBrowser();

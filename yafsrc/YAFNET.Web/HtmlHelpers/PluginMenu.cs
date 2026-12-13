@@ -25,6 +25,8 @@
 namespace YAF.Web.HtmlHelpers;
 
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
+using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Logging;
 
@@ -171,7 +173,29 @@ public static class PluginMenuHtmlHelper
 
         routeValues["area"] = area.IsSet() ? area : null;
 
+        // the link generator does not return null for a page that does not exist, it builds a link to another
+        // endpoint with the page as query value (e.g. /?page=%2FMyPage)
+        if (!PageExists(context, item.Page, area))
+        {
+            return null;
+        }
+
         return context.Get<LinkGenerator>().GetPathByPage(httpContext, item.Page, values: routeValues);
+    }
+
+    /// <summary>
+    /// Checks if the Razor page exists in the area.
+    /// </summary>
+    /// <param name="context">The board context.</param>
+    /// <param name="page">The page, e.g. <c>/MyPage</c>.</param>
+    /// <param name="area">The area, empty for none.</param>
+    /// <returns>True if the page exists.</returns>
+    private static bool PageExists(BoardContext context, string page, string area)
+    {
+        return context.Get<IActionDescriptorCollectionProvider>().ActionDescriptors.Items
+            .OfType<PageActionDescriptor>()
+            .Any(descriptor => string.Equals(descriptor.ViewEnginePath, page, StringComparison.OrdinalIgnoreCase) &&
+                               string.Equals(descriptor.AreaName ?? string.Empty, area ?? string.Empty, StringComparison.OrdinalIgnoreCase));
     }
 
     /// <summary>
