@@ -29,7 +29,8 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// The page of one post (/Post/{id}): a forum the guests can't read, a topic whose posts wait for the approval
-/// (the poster and another member), a topic whose posts are all deleted, and the multi quote of another topic.
+/// (the poster and another member), a topic whose posts are all deleted (also on the page of the topic), and the multi
+/// quote of another topic (also on the page of a topic).
 /// </summary>
 public partial class ScenarioTests
 {
@@ -111,9 +112,18 @@ public partial class ScenarioTests
 
         (await InfoAsync(poster, deleted, "post-page-deleted-topic")).Should().EndWith("/Info/6", "the deleted posts are not shown");
 
-        // the missing posts are logged by the page
-        this.Scalar("select count(*) from yaf_EventLog where Source = 'YAF.Pages.PostModel' and Description like '%No posts were found for topic%'")
-            .Should().Be(1, "the error is logged with the name of the page");
+        // the same on the page of the topic
+        using (var topicPage = await poster.GetAsync($"/topic/{this.TopicOf((int)deleted)}/post-page-deleted-topic"))
+        {
+            topicPage.Headers.Location!.OriginalString.Should().EndWith("/Info/6", "the topic has no posts to show");
+        }
+
+        // the missing posts are logged by each page with its own name
+        foreach (var source in new[] { "YAF.Pages.PostModel", "YAF.Pages.PostsModel" })
+        {
+            this.Scalar($"select count(*) from yaf_EventLog where Source = '{source}' and Description like '%No posts were found for topic%'")
+                .Should().Be(1, source);
+        }
 
         // the logged error is expected
         this.errorsBefore = this.EventLogErrors();
@@ -156,5 +166,23 @@ public partial class ScenarioTests
         (_, page) = await HtmlForms.GetAsync(member, $"/Post/{first}/topic");
 
         Checkbox(page).Should().NotBeEmpty().And.NotContain("checked", "the multi quote of the other topic was cleared");
+
+        // the same on the page of a topic
+        using (var add = await PostJsonAsync(
+                   member,
+                   page,
+                   "/api/MultiQuote/HandleMultiQuote",
+                   new { ButtonId = $"button{first}", IsMultiQuoteButton = true, MessageId = first, TopicId = this.TopicOf((int)first) }))
+        {
+            add.StatusCode.Should().Be(HttpStatusCode.OK);
+        }
+
+        (response, body) = await HtmlForms.GetAsync(member, $"/Posts/{this.TopicOf((int)other)}/topic");
+
+        OkPage(response, body);
+
+        (_, page) = await HtmlForms.GetAsync(member, $"/Posts/{this.TopicOf((int)first)}/topic");
+
+        Checkbox(page).Should().NotBeEmpty().And.NotContain("checked", "the topic page cleared the multi quote of the other topic");
     }
 }
