@@ -103,4 +103,51 @@ public partial class ScenarioTests
                     : $"update yaf_Registry set Value = '{before}' where Name = 'timezone' and BoardID = 1; select 1");
         }
     }
+
+    [Test]
+    [Description("Without the choice of the theme and the language the admin can not change them either")]
+    public async Task Admin_Settings_Of_A_User_Keep_Theme_And_Language_When_Users_Can_Not_Choose()
+    {
+        var userId = await this.RegisterAsync("SettingsFixed");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        const string Setting = "select Value from yaf_Registry where BoardID is null and lower(Name) = '{0}'";
+
+        var themeBefore = this.Value(string.Format(Setting, "allowusertheme"))?.ToString();
+        var languageBefore = this.Value(string.Format(Setting, "allowuserlanguage"))?.ToString();
+
+        this.Scalar($"update yaf_User set ThemeFile = 'own-theme', LanguageFile = 'own.json', Culture = 'de-DE' where UserID = {userId}; select 1");
+
+        try
+        {
+            await this.HostSettingsAsync(
+                admin,
+                new Dictionary<string, string> { ["Input.AllowUserTheme"] = "false", ["Input.AllowUserLanguage"] = "false" });
+
+            await this.OpenEditUserAsync(userId, admin);
+
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                $"/Admin/EditUser/UsersSettings?userId={userId}",
+                "Save",
+                new Dictionary<string, string> { ["Input.Theme"] = "other", ["Input.Language"] = "en-US" });
+
+            OkPage(response, body);
+
+            this.Value($"select ThemeFile from yaf_User where UserID = {userId}").Should().Be("own-theme");
+            this.Value($"select LanguageFile from yaf_User where UserID = {userId}").Should().Be("own.json");
+            this.Value($"select Culture from yaf_User where UserID = {userId}").Should().Be("de-DE");
+        }
+        finally
+        {
+            await this.HostSettingsAsync(
+                admin,
+                new Dictionary<string, string>
+                {
+                    ["Input.AllowUserTheme"] = string.Equals(themeBefore, "true", StringComparison.OrdinalIgnoreCase) ? "true" : "false",
+                    ["Input.AllowUserLanguage"] = string.Equals(languageBefore, "true", StringComparison.OrdinalIgnoreCase) ? "true" : "false"
+                });
+        }
+    }
 }
