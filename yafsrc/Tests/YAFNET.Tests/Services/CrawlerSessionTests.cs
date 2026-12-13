@@ -99,7 +99,7 @@ public class CrawlerSessionTests
         session.Set("b", [2]);
         session.Set("a", [3]);
 
-        session.Keys.Should().BeEquivalentTo(["a", "b"]);
+        session.Keys.Should().BeEquivalentTo("a", "b");
 
         session.Remove("a");
         session.TryGetValue("a", out _).Should().BeFalse();
