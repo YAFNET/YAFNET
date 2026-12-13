@@ -17,7 +17,7 @@
 		"grunt-sass": "^4.1.0",
 		"grunt-shell": "^4.0.0",
 		"grunt-webpack": "^8.0.0",
-		"postcss": "^8.5.34",
+		"postcss": "^8.5.35",
 		"sass": "^1.109.0",
 		"simple-webp-converter": "^1.2.0",
 		"terser-webpack-plugin": "^5.6.1",
