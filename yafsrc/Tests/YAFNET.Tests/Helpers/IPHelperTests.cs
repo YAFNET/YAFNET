@@ -120,6 +120,7 @@ public class IPHelperTests
     [TestCase("fc00::1", false)]
     [TestCase("fd12:3456::1", false)]
     [TestCase("2001:db8::1", false)]
+    [TestCase("::ffff:8.8.8.8", false, Description = "an IPv4 address mapped to IPv6")]
     [Description("IsRoutable rejects private, loopback, link-local and documentation ranges")]
     public void IsRoutable_Test(string ip, bool expected)
     {
