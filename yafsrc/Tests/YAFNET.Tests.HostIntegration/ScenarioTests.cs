@@ -49,6 +49,12 @@ public partial class ScenarioTests : ForumHostTests
     [TearDown]
     public void NoNewErrors()
     {
+        // a failed test keeps its own message (a failure of the tear down would replace it)
+        if (TestContext.CurrentContext.Result.Outcome.Status == NUnit.Framework.Interfaces.TestStatus.Failed)
+        {
+            return;
+        }
+
         this.EventLogErrors().Except(this.errorsBefore).Should().BeEmpty("the action logs no error");
     }
 
