@@ -202,19 +202,8 @@ public class EventLogModel : AdminPage
     /// <returns>The icon name and the color (a theme color like danger).</returns>
     public static (string Icon, string Color) GetTypeIcon(int type)
     {
-        EventLogTypes eventType;
-
-        try
-        {
-            // find out of what type event log entry is
-            eventType = type.ToEnum<EventLogTypes>();
-        }
-        catch (Exception)
-        {
-            eventType = EventLogTypes.Information;
-        }
-
-        return eventType switch
+        // an unknown type gets the icon of the default branch
+        return (EventLogTypes)type switch
         {
             EventLogTypes.Error => ("radiation", "danger"),
             EventLogTypes.Debug or EventLogTypes.Warning or EventLogTypes.Trace or EventLogTypes.SqlError => (
