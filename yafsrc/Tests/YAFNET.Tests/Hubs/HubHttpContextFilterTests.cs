@@ -61,6 +61,34 @@ public class HubHttpContextFilterTests
     /// Long polling: the hub method runs without http context and gets the context of its connection with a session.
     /// </summary>
     [Test]
+    [Description("The session of a long polling connection keeps its values in memory")]
+    public async Task Connection_Session_Keeps_Its_Values_Test()
+    {
+        var session = new HubConnectionSessionFeature("connection-1").Session;
+
+        session.IsAvailable.Should().BeTrue();
+        session.Id.Should().Be("connection-1");
+
+        await session.LoadAsync();
+
+        session.Set("a", [1]);
+        session.Set("b", [2]);
+        session.Set("a", [3]);
+
+        session.TryGetValue("a", out var value).Should().BeTrue();
+        value.Should().Equal(3);
+        session.Keys.Should().BeEquivalentTo("a", "b");
+
+        session.Remove("b");
+        session.TryGetValue("b", out _).Should().BeFalse();
+
+        session.Clear();
+        session.Keys.Should().BeEmpty();
+
+        await session.CommitAsync();
+    }
+
+    [Test]
     [Description("A hub method of a long polling connection gets the http context of its connection, with a session")]
     public async Task Long_Polling_Hub_Method_Gets_The_Connection_Context_Test()
     {
