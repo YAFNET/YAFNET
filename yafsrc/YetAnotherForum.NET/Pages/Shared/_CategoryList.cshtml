@@ -109,107 +109,14 @@
                  id="@Html.Raw($"categoryPanel{category.CategoryID}")">
                     @foreach (var forum in forums)
                     {
-                        var lastRead = Current.Get<IReadTrackCurrentUser>().GetForumTopicRead(forum.ForumID, forum.LastTopicID, forum.LastForumAccess ?? DateTimeHelper.SqlDbMinTime(), forum.LastTopicAccess ?? DateTimeHelper.SqlDbMinTime());
-
-                        <div class="row forum-row align-items-start" data-forum-id="@forum.ForumID">
-                            <div class="@Html.Raw(forum.RemoteURL.IsNotSet() ? "col-md-8 row-menu" : "col row-menu")">
-                                <h3 class="h5">
-                                    @Html.GetForumIcon(forum, lastRead)
-
-                                    @Html.GetForumLink(forum)
-
-                                    @if (forum.Viewing > 0)
-                                    {
-                                        <span class="badge text-light-emphasis bg-light-subtle">
-                                            @Html.Icon("eye", "", "far")
-                                            @forum.Viewing
-                                        </span>
-                                    }
-
-                                    @if (forum.RemoteURL.IsNotSet() && forum.ReadAccess)
-                                    {
-                                        <span class="badge text-light-emphasis bg-light-subtle me-1"
-                                              title="@Html.LocalizedText("DEFAULT", "TOPICS")"
-                                              data-bs-toggle="tooltip">
-                                            @Html.Icon("comments", "", "far")
-                                            @Html.Raw(forum.RemoteURL.IsNotSet() ? $"{forum.Topics:N0}" : "-")
-                                        </span>
-                                        <span class="badge text-light-emphasis bg-light-subtle"
-                                              title="@Html.LocalizedText("DEFAULT", "POSTS")"
-                                              data-bs-toggle="tooltip">
-                                            @Html.Icon("comment", "", "far")
-                                            @Html.Raw(forum.RemoteURL.IsNotSet() ? $"{forum.Posts:N0}" : "-")
-                                        </span>
-                                    }
-                                </h3>
-                                @if (forum.Description.IsSet())
-                                {
-                                    <div class="h6 card-subtitle text-body-secondary mb-1">
-                                        @forum.Description
-                                    </div>
-                                }
-								
-                                @if (Current.IsAdmin)
-                                {
-	                                <div class="dropdown-menu context-menu" aria-labelledby="context menu">
-		                                <a button-style="None"
-		                                   class="dropdown-item"
-		                                   asp-page="@ForumPages.Admin_EditForum.GetPageName()"
-		                                   asp-route-c="@Html.Raw(forum.ForumID)"
-		                                   text-localized-page="COMMON"
-		                                   text-localized-tag="EDIT"
-		                                   title-localized-tag="EDIT"
-		                                   title-localized-page="COMMON"
-		                                   Icon="edit">
-		                                </a>
-                                
-	                                </div>
-                                }
-
-                                @if (forum.SubForums > 0)
-                                {
-                                    <div class="card card-subforums my-1 bg-body-tertiary">
-                                        <div class="card-body ps-2 py-1">
-                                            <ul class="list-inline d-flex flex-wrap align-items-center gap-2 m-0">
-                                                <li class="list-inline-item">
-                                                    <span class="fw-bold small text-secondary">
-                                                        @Html.LocalizedText("TOPICS", "SUBFORUMS"):
-                                                    </span>
-                                                </li>
-
-                                                @foreach (var subForum in Html.GetSubForums(forum))
-                                                {
-                                                    <li class="list-inline-item">
-                                                        @Html.Icon("comments", "text-secondary")
-                                                        @Html.GetSubForumLink(subForum)
-                                                    </li>
-                                                }
-
-                                                @if (Html.GetSubForums(forum).Count() >= Current.BoardSettings.SubForumsInForumList)
-                                                {
-	                                                <li class="list-inline-item">
-                                                        @if (forum.ReadAccess)
-                                                        {
-                                                            <a href="@(BoardContext.Current.Get<ILinkBuilder>().GetForumLink(forum.ForumID, forum.Forum))">...</a>
-                                                        }
-                                                        else
-                                                        {
-                                                            @Html.Raw("...")
-                                                        }
-	                                                </li>
-                                                }
-                                            </ul>
-                                        </div>
-                                    </div>
-                                }
-                            </div>
-                            @if (forum.RemoteURL.IsNotSet())
+                        @await Html.PartialAsync(
+                            "_ForumRow",
+                            forum,
+                            new ViewDataDictionary(ViewData)
                             {
-                                <div class="col-md-4">
-                                    @Html.ForumLastPost(forum, lastPosterAvatars)
-                                </div>
-                            }
-                        </div>
+                                ["LastPosterAvatars"] = lastPosterAvatars,
+                                ["SubForums"] = forum.SubForums > 0 ? Html.GetSubForums(forum).ToList() : new List<ForumRead>()
+                            })
                     }
                 </div>
             </div>

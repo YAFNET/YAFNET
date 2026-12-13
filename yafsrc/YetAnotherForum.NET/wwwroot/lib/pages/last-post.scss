@@ -111,16 +111,6 @@
     opacity: .6;
 }
 
-// below each other on small screens
-@media (max-width: 767.98px) {
-    .forum-row {
-        .last-post {
-            height: auto;
-            margin-top: .5rem;
-        }
-    }
-}
-
 // the active discussions: the list item is the box
 .active-discussions {
     .card-header {

@@ -104,46 +104,58 @@
         }
     }
 
+    // a forum (like a topic of the topic list): the icon, the name with the description and the sub forums,
+    // the topics and posts and the last post
     .forum-row {
-        padding: .85rem .25rem;
+        position: relative;
+        display: grid;
+        // small screens: the last post below the forum
+        grid-template-columns: 2.75rem minmax(0, 1fr);
+        grid-template-areas:
+            "icon main"
+            ".    last";
+        column-gap: .75rem;
+        align-items: start;
+        padding: .85rem .75rem;
         transition: background-color .15s ease;
-        margin: 0;
-
-        &:hover {
-            background: var(--bs-tertiary-bg);
-        }
 
         + .forum-row {
             border-top: 1px solid var(--bs-border-color-translucent, var(--bs-border-color));
         }
 
-        h3 {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: .5rem;
-            margin-bottom: .25rem;
-
-            a {
-                text-decoration: none;
-
-                &:hover {
-                    text-decoration: underline;
-                }
-            }
-
-            .badge {
-                font-weight: 500;
-            }
+        &:hover {
+            background: var(--bs-tertiary-bg);
         }
+
+        // forums with new posts: a bar at the start and a bolder name
+        &.forum-unread::before {
+            content: "";
+            position: absolute;
+            inset-block: .6rem;
+            inset-inline-start: 0;
+            width: 3px;
+            border-radius: 3px;
+            background: var(--bs-success);
+        }
+    }
+
+    .forum-icon {
+        grid-area: icon;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
 
         .forum-icon-legend-popvover {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 2.75rem;
-            height: 2.75rem;
+            width: 100%;
+            height: 100%;
             background: var(--bs-tertiary-bg);
+            // a btn-link, the icon is no text link
+            text-decoration: none;
 
             i, .fa-stack {
                 margin: 0 !important;
@@ -156,14 +168,234 @@
         .forum_customimage_nonewposts {
             width: 2.75rem;
             height: 2.75rem;
+            border-radius: var(--bs-border-radius);
+            object-fit: cover;
         }
     }
 
-    .card-subforums {
-        box-shadow: none;
+    .forum-main {
+        grid-area: main;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
 
-        .card-body {
-            padding: .35rem .75rem !important;
+    .forum-heading {
+        grid-area: heading;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: .25rem .5rem;
+        // the first line in the middle of the icon
+        min-height: 1.75rem;
+        margin: .1rem 0 .2rem;
+        font-size: 1.05rem;
+        line-height: 1.35;
+
+        .badge {
+            font-size: .7rem;
+            font-weight: 600;
+
+            i {
+                margin-right: .25rem !important;
+            }
+        }
+    }
+
+    .forum-title a {
+        font-weight: 500;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .forum-unread .forum-title a {
+        font-weight: 700;
+    }
+
+    .forum-no-access .forum-title {
+        font-weight: 500;
+        color: var(--bs-secondary-color);
+    }
+
+    .forum-no-access-text {
+        font-size: .8125rem;
+        font-weight: 400;
+    }
+
+    .forum-description {
+        grid-area: desc;
+        margin-bottom: .2rem;
+        font-size: .875rem;
+        color: var(--bs-secondary-color);
+    }
+
+    // the sub forums: one quiet line, like the starter of a topic
+    .forum-subforums {
+        grid-area: subs;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .15rem .5rem;
+        min-width: 0;
+        font-size: .8125rem;
+        color: var(--bs-secondary-color);
+    }
+
+    .forum-subforums-list {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .15rem .75rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: inline-flex;
+            align-items: center;
+            // at least 24px high (WCAG 2.5.8)
+            min-height: 1.5rem;
+        }
+
+        i {
+            margin-right: .3rem !important;
+            font-size: .75rem;
+        }
+
+        a {
+            margin: 0;
+            font-size: inherit;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    // topics and posts: a line below the forum on small screens
+    .forum-stats {
+        grid-area: stats;
+        display: flex;
+        gap: .75rem;
+        margin-top: .15rem;
+        font-size: .8125rem;
+        color: var(--bs-secondary-color);
+    }
+
+    .forum-stat {
+        display: inline-flex;
+        align-items: center;
+        gap: .3rem;
+        white-space: nowrap;
+    }
+
+    .forum-stat-value {
+        font-variant-numeric: tabular-nums;
+        color: var(--bs-body-color);
+    }
+
+    // the icon says it on small screens, screen readers read it always
+    .forum-stat-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+    }
+
+    // the last post in one line without the box and the avatar on small screens, below the forum
+    .forum-last-post {
+        grid-area: last;
+        min-width: 0;
+        margin-top: .4rem;
+
+        .last-post {
+            height: auto;
+            padding: 0;
+            border: 0;
+            background: none;
+        }
+
+        .last-post-avatar {
+            display: none;
+        }
+    }
+
+    // more room for the forums on small screens
+    @media (max-width: 767.98px) {
+        .forum-row {
+            padding-inline: .5rem;
+        }
+    }
+
+    // wide screens: the counts and the last post are columns
+    @media (min-width: 768px) {
+        .forum-row {
+            // the name, the description and the sub forums are the rows of the forum column
+            grid-template-columns: 2.75rem minmax(0, 1fr) 5.5rem minmax(15rem, 32%);
+            grid-template-rows: auto auto 1fr;
+            grid-template-areas:
+                "icon heading stats last"
+                "icon desc    stats last"
+                "icon subs    stats last";
+        }
+
+        .forum-main {
+            display: contents;
+        }
+
+        .forum-heading,
+        .forum-description,
+        .forum-subforums {
+            min-width: 0;
+        }
+
+        .forum-icon {
+            align-self: start;
+        }
+
+        .forum-stats {
+            flex-direction: column;
+            align-self: center;
+            gap: .15rem;
+            margin: 0;
+        }
+
+        .forum-stat {
+            gap: .35rem;
+
+            i {
+                width: 1rem;
+                text-align: center;
+            }
+        }
+
+        .forum-stat-value {
+            min-width: 2rem;
+            font-weight: 600;
+        }
+
+        .forum-last-post {
+            align-self: center;
+            margin-top: 0;
+
+            .last-post-avatar {
+                display: block;
+            }
+
+            .last-post {
+                padding: .5rem .65rem;
+                border: 1px solid var(--bs-border-color-translucent, var(--bs-border-color));
+                background-color: var(--bs-tertiary-bg);
+            }
+        }
+
+        .forum-row:hover .forum-last-post .last-post {
+            background-color: var(--bs-body-bg);
         }
     }
 }

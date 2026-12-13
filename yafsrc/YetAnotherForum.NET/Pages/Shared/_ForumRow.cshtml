@@ -1,0 +1,145 @@
+﻿@using YAF.Core.Context
+@using YAF.Core.Helpers
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Types.Interfaces.Services
+@using YAF.Web.HtmlHelpers
+
+@model YAF.Types.Objects.Model.ForumRead
+
+@inject BoardContext Current
+
+@*
+    A forum in the forum list (board index, category, sub forums of a forum), like a topic of the topic list: the icon,
+    the name with the description and the sub forums, the topics and posts as their own column (a line below the
+    description on small screens) and the last post with the avatar of the poster.
+    ViewData: "LastPosterAvatars" (the avatar urls of the last posters), "SubForums" (the sub forums shown in the row).
+*@
+
+@{
+    var forum = Model;
+
+    var localization = Current.Get<ILocalization>();
+
+    var lastPosterAvatars = ViewData["LastPosterAvatars"] as IReadOnlyDictionary<int, string>;
+    var subForums = ViewData["SubForums"] as List<YAF.Types.Objects.Model.ForumRead> ?? [];
+
+    var lastRead = Current.Get<IReadTrackCurrentUser>().GetForumTopicRead(
+        forum.ForumID,
+        forum.LastTopicID,
+        forum.LastForumAccess ?? DateTimeHelper.SqlDbMinTime(),
+        forum.LastTopicAccess ?? DateTimeHelper.SqlDbMinTime());
+
+    // like the icon: the new posts of a forum without read access are not shown
+    var isUnread = forum.ReadAccess && forum.LastPosted.HasValue && forum.LastPosted > lastRead;
+
+    var isLink = forum.RemoteURL.IsSet();
+
+    var rowClass = "forum-row row-menu";
+
+    if (isUnread)
+    {
+        rowClass += " forum-unread";
+    }
+
+    if (forum.ForumFlags.IsLocked)
+    {
+        rowClass += " forum-locked";
+    }
+
+    if (!forum.ReadAccess)
+    {
+        rowClass += " forum-no-access";
+    }
+}
+
+<div class="@rowClass" data-forum-id="@forum.ForumID">
+    <div class="forum-icon">
+        @Html.GetForumIcon(forum, lastRead)
+    </div>
+
+    <div class="forum-main">
+        @* h3: the forum list follows the h2 of the page header *@
+        <h3 class="h5 forum-heading">
+            @if (forum.ReadAccess)
+            {
+                <span class="forum-title">@Html.GetForumLink(forum)</span>
+            }
+            else
+            {
+                <span class="forum-title">
+                    @Html.HtmlEncode(forum.Forum)
+                    <span class="forum-no-access-text">@localization.GetText("DEFAULT", "NO_FORUM_ACCESS")</span>
+                </span>
+            }
+
+            @if (forum.Viewing > 0)
+            {
+                var viewing = localization.GetTextFormatted("VIEWING", forum.Viewing);
+
+                <span class="badge text-light-emphasis bg-light-subtle forum-viewing"
+                      title="@viewing"
+                      data-bs-toggle="tooltip">
+                    @Html.Icon("eye", "", "far")@forum.Viewing
+                    <span class="visually-hidden">@viewing</span>
+                </span>
+            }
+        </h3>
+
+        @if (forum.Description.IsSet())
+        {
+            <div class="forum-description">
+                @forum.Description
+            </div>
+        }
+
+        @await Html.PartialAsync(
+            "_ForumSubForumList",
+            subForums,
+            new ViewDataDictionary(ViewData) { ["ParentForum"] = forum })
+
+        @if (!isLink && forum.ReadAccess)
+        {
+            var topicsLabel = localization.GetText("DEFAULT", "TOPICS");
+            var postsLabel = localization.GetText("DEFAULT", "POSTS");
+
+            @* the topics and posts: a line below the forum on small screens, a column on wide screens *@
+            <div class="forum-stats">
+                <span class="forum-stat" title="@topicsLabel">
+                    @Html.Icon("comments", string.Empty, "far", marginEnd: false)
+                    <span class="forum-stat-value">@($"{forum.Topics:N0}")</span>
+                    <span class="forum-stat-label">@topicsLabel</span>
+                </span>
+                <span class="forum-stat" title="@postsLabel">
+                    @Html.Icon("comment", string.Empty, "far", marginEnd: false)
+                    <span class="forum-stat-value">@($"{forum.Posts:N0}")</span>
+                    <span class="forum-stat-label">@postsLabel</span>
+                </span>
+            </div>
+        }
+    </div>
+
+    @if (!isLink)
+    {
+        <div class="forum-last-post">
+            @Html.ForumLastPost(forum, lastPosterAvatars)
+        </div>
+    }
+
+    @if (Current.IsAdmin)
+    {
+        <div class="dropdown-menu context-menu" aria-labelledby="context menu">
+            <a button-style="None"
+               class="dropdown-item"
+               asp-page="@ForumPages.Admin_EditForum.GetPageName()"
+               asp-route-c="@Html.Raw(forum.ForumID)"
+               text-localized-page="COMMON"
+               text-localized-tag="EDIT"
+               title-localized-tag="EDIT"
+               title-localized-page="COMMON"
+               Icon="edit">
+            </a>
+        </div>
+    }
+</div>
