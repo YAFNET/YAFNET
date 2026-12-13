@@ -181,6 +181,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit user: the page loaded all eleven tabs at once (the signature editor and the selects of every tab were created with the page), it was slow and blocked the browser for more than half a second (Lighthouse performance 0.84 to 0.95); now only the open tab is loaded and the others when they are opened the first time, as intended; the selects of the Profile and Avatar tabs were only created by chance (by the script of another tab)
 * Plugins: a menu link of a plugin to a page that does not exist was shown with a wrong address (the start page with the page name as query value, e.g. /?page=%2FMyPage) and marked as the active link on the start page; such links are left out, as documented
 * Error page: when the forum could not reach its database (e.g. the database server was not running) the error page that should show the reason failed itself with an error of its own (it loaded the user and the settings of the page from the database), the visitor saw a raw exception; the page is shown with the reason now, and the event log no longer fails a request when it can not write its entry
+* Post page (/Post/{id}): its event log entries (e.g. "No posts were found for topic") were written with the name of the topic page (YAF.Pages.PostsModel) instead of its own
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

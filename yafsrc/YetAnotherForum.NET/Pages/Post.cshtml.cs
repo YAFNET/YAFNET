@@ -47,7 +47,7 @@ using YAF.Types.Objects.Model;
 public class PostModel : ForumPage
 {
     /// <summary>
-    ///   Initializes a new instance of the <see cref = "PostsModel" /> class.
+    ///   Initializes a new instance of the <see cref = "PostModel" /> class.
     /// </summary>
     public PostModel()
         : base("POSTS", ForumPages.Posts)
@@ -257,7 +257,7 @@ public class PostModel : ForumPage
                 this.Size,
                 messagePosition);
 
-            this.Get<ILogger<PostsModel>>().Error(topicException, "No posts were found for topic");
+            this.Get<ILogger<PostModel>>().Error(topicException, "No posts were found for topic");
 
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
@@ -317,7 +317,7 @@ public class PostModel : ForumPage
         }
         catch (Exception x)
         {
-            this.Get<ILogger<PostsModel>>().Log(this.PageBoardContext.PageUserID, this, x);
+            this.Get<ILogger<PostModel>>().Log(this.PageBoardContext.PageUserID, this, x);
         }
 
         return 0;

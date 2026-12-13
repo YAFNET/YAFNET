@@ -1,0 +1,160 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+namespace YAF.Tests.HostIntegration;
+
+using System.Text.RegularExpressions;
+
+using YAF.Tests.HostIntegration.TestInfrastructure;
+
+/// <summary>
+/// The page of one post (/Post/{id}): a forum the guests can't read, a topic whose posts wait for the approval
+/// (the poster and another member), a topic whose posts are all deleted, and the multi quote of another topic.
+/// </summary>
+public partial class ScenarioTests
+{
+    [Test]
+    public async Task Post_Page_Of_A_Forum_Closed_To_Guests_Asks_The_Guest_To_Sign_In()
+    {
+        await this.RegisterAsync("PostPageReader");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var firstForum = this.Scalar("select min(ForumID) from yaf_Forum");
+        var noAccess = this.Scalar("select AccessMaskID from yaf_AccessMask where BoardID = 1 and Name = 'No Access'").ToString();
+        var guests = this.Scalar("select GroupID from yaf_Group where BoardID = 1 and Name = 'Guests'").ToString();
+
+        var values = new Dictionary<string, string> { ["Input.Name"] = "Members post forum", ["Input.Description"] = "Members only" };
+
+        var (_, editor) = await HtmlForms.GetAsync(admin, $"/Admin/EditForum/true/{firstForum}");
+
+        foreach (Match access in Regex.Matches(editor, @"<input[^>]*name=""AccessList\[(?<i>\d+)\]\.GroupID""[^>]*>"))
+        {
+            if (Regex.Match(access.Value, @"value=""(?<g>\d+)""").Groups["g"].Value == guests)
+            {
+                values[$"AccessList[{access.Groups["i"].Value}].AccessMaskID"] = noAccess;
+            }
+        }
+
+        var (created, createdBody) = await HtmlForms.SubmitAsync(admin, $"/Admin/EditForum/true/{firstForum}", "Save", values);
+
+        OkPage(created, createdBody);
+
+        var forumId = this.Scalar("select ForumID from yaf_Forum where Name = 'Members post forum'");
+
+        var messageId = await this.PostTopicInForumAsync(HostApplication.AdminName, forumId, "Members post topic");
+
+        using var guest = this.Host.CreateBrowser();
+
+        using (var response = await guest.GetAsync($"/post/{messageId}/members-post-topic"))
+        {
+            response.Headers.Location!.OriginalString.Should().Contain("Login", "a guest is asked to sign in");
+        }
+
+        using var member = await this.SignInAsync("PostPageReader");
+
+        var (page, body) = await HtmlForms.GetAsync(member, $"/post/{messageId}/members-post-topic");
+
+        OkPage(page, body);
+        body.Should().Contain("The text of Members post topic", "a member can read the forum");
+    }
+
+    [Test]
+    public async Task Post_Page_Of_A_Topic_Without_Visible_Posts_Shows_An_Info()
+    {
+        await this.RegisterAsync("PostPagePoster");
+        await this.RegisterAsync("PostPageOther");
+
+        var forumId = this.Scalar("select min(ForumID) from yaf_Forum");
+
+        var waiting = await this.PostTopicInForumAsync("PostPagePoster", forumId, "Post page waiting topic");
+        var deleted = await this.PostTopicInForumAsync("PostPageOther", forumId, "Post page deleted topic");
+
+        // the post waits for the approval of a moderator, the other post is deleted (the topic is not)
+        this.Scalar($"update yaf_Message set Flags = Flags & ~16 where MessageID = {waiting}; select 1");
+        this.Scalar($"update yaf_Message set Flags = Flags | 8 where MessageID = {deleted}; select 1");
+
+        using var poster = await this.SignInAsync("PostPagePoster");
+        using var other = await this.SignInAsync("PostPageOther");
+
+        async Task<string> InfoAsync(HttpClient browser, long messageId, string slug)
+        {
+            using var response = await browser.GetAsync($"/post/{messageId}/{slug}");
+
+            response.StatusCode.Should().Be(HttpStatusCode.Redirect);
+
+            return response.Headers.Location!.OriginalString;
+        }
+
+        (await InfoAsync(poster, waiting, "post-page-waiting-topic")).Should().EndWith("/Info/1", "the poster is told that the post is moderated");
+        (await InfoAsync(other, waiting, "post-page-waiting-topic")).Should().EndWith("/Info/6", "the post is not shown to another member");
+
+        (await InfoAsync(poster, deleted, "post-page-deleted-topic")).Should().EndWith("/Info/6", "the deleted posts are not shown");
+
+        // the missing posts are logged by the page
+        this.Scalar("select count(*) from yaf_EventLog where Source = 'YAF.Pages.PostModel' and Description like '%No posts were found for topic%'")
+            .Should().Be(1, "the error is logged with the name of the page");
+
+        // the logged error is expected
+        this.errorsBefore = this.EventLogErrors();
+    }
+
+    [Test]
+    public async Task Post_Page_Clears_The_Multi_Quote_Of_Another_Topic()
+    {
+        await this.RegisterAsync("PostPageQuoter");
+
+        var forumId = this.Scalar("select min(ForumID) from yaf_Forum");
+
+        var first = await this.PostTopicInForumAsync(HostApplication.AdminName, forumId, "Post page quote topic");
+        var other = await this.PostTopicInForumAsync(HostApplication.AdminName, forumId, "Post page other topic");
+
+        using var member = await this.SignInAsync("PostPageQuoter");
+
+        var (_, page) = await HtmlForms.GetAsync(member, $"/Post/{first}/topic");
+
+        using (var add = await PostJsonAsync(
+                   member,
+                   page,
+                   "/api/MultiQuote/HandleMultiQuote",
+                   new { ButtonId = $"button{first}", IsMultiQuoteButton = true, MessageId = first, TopicId = this.TopicOf((int)first) }))
+        {
+            add.StatusCode.Should().Be(HttpStatusCode.OK);
+        }
+
+        string Checkbox(string html) => Regex.Match(html, $@"<input[^>]*id=""multiQuote{first}""[^>]*>").Value;
+
+        (_, page) = await HtmlForms.GetAsync(member, $"/Post/{first}/topic");
+
+        Checkbox(page).Should().Contain("checked", "the post is selected for the multi quote");
+
+        // the post of another topic: the selection of the first topic is cleared
+        var (response, body) = await HtmlForms.GetAsync(member, $"/Post/{other}/topic");
+
+        OkPage(response, body);
+
+        (_, page) = await HtmlForms.GetAsync(member, $"/Post/{first}/topic");
+
+        Checkbox(page).Should().NotBeEmpty().And.NotContain("checked", "the multi quote of the other topic was cleared");
+    }
+}
