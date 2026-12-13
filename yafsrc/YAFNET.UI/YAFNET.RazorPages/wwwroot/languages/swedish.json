@@ -6170,6 +6170,14 @@
             "#text": "Nya medlemmar kan inte ladda upp bilagor."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Visa begränsningarna:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Nya medlemmar ser sina begränsningar och när de upphör högst upp på sidorna (de kan dölja meddelandet till nästa besök)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Ny till antal inlägg:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Som ny medlem kan du ännu inte lägga upp länkar eller bilder från andra webbplatser. Ta bort dem."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Dölj till nästa besök"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Begränsningarna upphör när du har {0} inlägg (du har {1}), men inte före {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Begränsningarna upphör den {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Begränsningarna upphör när du har {0} inlägg (du har {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Ny medlem"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Lägg inte upp länkar eller bilder från andra webbplatser än, ett inlägg med en länk avvisas. Det gäller även din signatur."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Inga länkar än"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Det här är ingen varning, och du har inte gjort något fel. Alla nya medlemmar ser det här meddelandet."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Du kan skicka privata meddelanden till andra medlemmar när du inte längre är ny."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Inga privata meddelanden än"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Du kan skriva {0} ämnen och svar på 24 timmar. Just nu har du {1} kvar."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} inlägg per dag"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Välkommen, {0}! Så länge du är ny gäller några begränsningar"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Du kan ladda upp filer till dina inlägg när du inte längre är ny."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Inga bilagor än"
           },
           {
             "@tag": "POSTS_PER_DAY",

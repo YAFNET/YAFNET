@@ -6170,6 +6170,14 @@
             "#text": "Uued liikmed ei saa manuseid üles laadida."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Näita piiranguid:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Uued liikmed näevad lehtede ülaosas oma piiranguid ja nende lõppu (nad saavad teate järgmise külastuseni peita)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Uus kuni postitusi:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Uue liikmena ei saa sa veel postitada linke ega pilte teistelt saitidelt. Palun eemalda need."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Peida järgmise külastuseni"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Piirangud lõpevad, kui sul on {0} postitust (sul on {1}), kuid mitte enne {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Piirangud lõpevad {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Piirangud lõpevad, kui sul on {0} postitust (sul on {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Uus liige"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Palun ära postita veel linke ega pilte teistelt saitidelt, lingiga postitus lükatakse tagasi. See kehtib ka sinu allkirja kohta."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Veel linke ei saa"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "See ei ole hoiatus ja sa ei teinud midagi valesti. Iga uus liige näeb seda teadet."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Saad teistele liikmetele privaatsõnumeid saata, kui sa pole enam uus."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Veel privaatsõnumeid ei saa"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Saad kirjutada {0} teemat ja vastust 24 tunni jooksul. Praegu on alles {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} postitust päevas"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Tere tulemast, {0}! Kuni oled uus, kehtivad mõned piirangud"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Saad oma postitustele faile üles laadida, kui sa pole enam uus."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Veel manuseid ei saa"
           },
           {
             "@tag": "POSTS_PER_DAY",

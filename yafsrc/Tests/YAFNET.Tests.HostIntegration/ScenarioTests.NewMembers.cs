@@ -105,6 +105,86 @@ public partial class ScenarioTests
         }
     }
 
+    [Test]
+    public async Task New_Member_Sees_The_Limits_Notice()
+    {
+        await this.RegisterAsync("NoticeNewcomer");
+
+        var userId = this.Scalar("select UserID from yaf_User where Name = 'NoticeNewcomer'");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        await this.HostSettingsAsync(
+            admin,
+            new Dictionary<string, string>
+            {
+                ["Input.NewMemberPosts"] = "3",
+                ["Input.NewMemberPostsPerDay"] = "2",
+                ["Input.NewMemberNoLinks"] = "true"
+            });
+
+        try
+        {
+            using var member = await this.SignInAsync("NoticeNewcomer");
+
+            // the notice names the limits that are on and when they end
+            var (_, page) = await HtmlForms.GetAsync(member, "/");
+
+            page.Should().Contain("id=\"NewMemberNotice\"");
+            page.Should().Contain("Welcome, NoticeNewcomer! A few limits apply while you are new");
+            page.Should().Contain("data-limit=\"links\"");
+            page.Should().Contain("data-limit=\"posts\"");
+            page.Should().Contain("Right now 2 are left.");
+            page.Should().NotContain("data-limit=\"pm\"");
+            page.Should().NotContain("data-limit=\"uploads\"");
+            page.Should().Contain("The limits end when you have 3 posts (you have 0).");
+
+            // the admin is never new
+            (_, page) = await HtmlForms.GetAsync(admin, "/");
+
+            page.Should().NotContain("id=\"NewMemberNotice\"");
+
+            // closed by the member: hidden until the browser is closed, the cookie of another user does not hide it
+            page = await GetWithCookieAsync(member, $"YAF-NewMemberNotice={userId}");
+
+            page.Should().NotContain("id=\"NewMemberNotice\"");
+
+            page = await GetWithCookieAsync(member, $"YAF-NewMemberNotice={userId + 1000}");
+
+            page.Should().Contain("id=\"NewMemberNotice\"");
+
+            // the host setting switches it off
+            await this.HostSettingsAsync(admin, new Dictionary<string, string> { ["Input.NewMemberShowNotice"] = "false" });
+
+            (_, page) = await HtmlForms.GetAsync(member, "/");
+
+            page.Should().NotContain("id=\"NewMemberNotice\"");
+        }
+        finally
+        {
+            await this.HostSettingsAsync(
+                admin,
+                new Dictionary<string, string>
+                {
+                    ["Input.NewMemberPosts"] = "0",
+                    ["Input.NewMemberPostsPerDay"] = "0",
+                    ["Input.NewMemberNoLinks"] = "false",
+                    ["Input.NewMemberShowNotice"] = "true"
+                });
+        }
+    }
+
+    private static async Task<string> GetWithCookieAsync(HttpClient browser, string cookie)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/");
+
+        request.Headers.Add("Cookie", cookie);
+
+        using var response = await browser.SendAsync(request);
+
+        return await response.Content.ReadAsStringAsync();
+    }
+
     private static Task<(HttpResponseMessage Response, string Body)> PostTopicAsync(
         HttpClient browser,
         long forumId,

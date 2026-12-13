@@ -818,6 +818,11 @@ public class HostSettingsInputModel
     public bool NewMemberNoUploads { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether new members see a notice with their limits at the top of the pages.
+    /// </summary>
+    public bool NewMemberShowNotice { get; set; }
+
+    /// <summary>
     /// Gets or sets the warning points that suspend a user.
     /// </summary>
     [System.ComponentModel.DataAnnotations.Range(0, 1000)]

@@ -6170,6 +6170,14 @@
             "#text": "I nuovi membri non possono caricare allegati."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Mostra i limiti:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "I nuovi membri vedono i loro limiti e quando finiscono in cima alle pagine (possono nascondere l'avviso fino alla prossima visita)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Nuovo fino a messaggi:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Come nuovo membro non puoi ancora pubblicare link o immagini di altri siti. Rimuovili, per favore."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Nascondi fino alla prossima visita"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "I limiti finiscono quando avrai {0} messaggi (ne hai {1}), ma non prima del {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "I limiti finiscono il {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "I limiti finiscono quando avrai {0} messaggi (ne hai {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Nuovo membro"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Per favore non pubblicare ancora link o immagini di altri siti, un messaggio che ne contiene uno viene rifiutato. Vale anche per la tua firma."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Ancora niente link"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Non è un avvertimento e non hai fatto niente di sbagliato. Ogni nuovo membro vede questo avviso."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Potrai inviare messaggi privati agli altri membri quando non sarai più nuovo."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Ancora niente messaggi privati"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Puoi scrivere {0} discussioni e risposte in 24 ore. In questo momento te ne restano {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} messaggi al giorno"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Benvenuto, {0}! Finché sei nuovo valgono alcuni limiti"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Potrai caricare file nei tuoi messaggi quando non sarai più nuovo."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Ancora niente allegati"
           },
           {
             "@tag": "POSTS_PER_DAY",

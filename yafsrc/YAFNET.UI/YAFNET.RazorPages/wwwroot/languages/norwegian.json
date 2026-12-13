@@ -6170,6 +6170,14 @@
             "#text": "Nye medlemmer kan ikke laste opp vedlegg."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Vis begrensningene:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Nye medlemmer ser begrensningene sine og når de slutter øverst på sidene (de kan skjule meldingen til neste besøk)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Ny til antall innlegg:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Som nytt medlem kan du ennå ikke legge ut lenker eller bilder fra andre nettsteder. Fjern dem."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Skjul til neste besøk"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Begrensningene slutter når du har {0} innlegg (du har {1}), men ikke før {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Begrensningene slutter {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Begrensningene slutter når du har {0} innlegg (du har {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Nytt medlem"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Ikke legg ut lenker eller bilder fra andre nettsteder ennå, et innlegg med en lenke blir avvist. Det gjelder også signaturen din."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Ingen lenker ennå"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Dette er ingen advarsel, og du har ikke gjort noe galt. Alle nye medlemmer ser denne meldingen."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Du kan sende private meldinger til andre medlemmer når du ikke lenger er ny."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Ingen private meldinger ennå"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Du kan skrive {0} emner og svar på 24 timer. Akkurat nå har du {1} igjen."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} innlegg per dag"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Velkommen, {0}! Så lenge du er ny, gjelder noen få begrensninger"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Du kan laste opp filer til innleggene dine når du ikke lenger er ny."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Ingen vedlegg ennå"
           },
           {
             "@tag": "POSTS_PER_DAY",

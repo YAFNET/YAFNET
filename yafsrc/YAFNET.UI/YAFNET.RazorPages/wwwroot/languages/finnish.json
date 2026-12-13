@@ -6170,6 +6170,14 @@
             "#text": "Uudet jäsenet eivät voi ladata liitteitä."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Näytä rajoitukset:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Uudet jäsenet näkevät sivujen yläosassa rajoituksensa ja milloin ne päättyvät (he voivat piilottaa ilmoituksen seuraavaan käyntiin asti)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Uusi kunnes viestejä:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Uutena jäsenenä et voi vielä lähettää linkkejä tai muiden sivustojen kuvia. Poista ne."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Piilota seuraavaan käyntiin asti"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Rajoitukset päättyvät, kun sinulla on {0} viestiä (sinulla on {1}), mutta ei ennen {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Rajoitukset päättyvät {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Rajoitukset päättyvät, kun sinulla on {0} viestiä (sinulla on {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Uusi jäsen"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Älä vielä lähetä linkkejä tai kuvia muilta sivustoilta, linkin sisältävä viesti hylätään. Tämä koskee myös allekirjoitustasi."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Ei vielä linkkejä"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Tämä ei ole varoitus, etkä ole tehnyt mitään väärin. Jokainen uusi jäsen näkee tämän ilmoituksen."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Voit lähettää yksityisviestejä muille jäsenille, kun et ole enää uusi."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Ei vielä yksityisviestejä"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Voit kirjoittaa {0} aihetta ja vastausta 24 tunnissa. Juuri nyt jäljellä on {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} viestiä päivässä"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Tervetuloa, {0}! Uutena jäsenenä sinua koskevat muutamat rajoitukset"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Voit ladata tiedostoja viesteihisi, kun et ole enää uusi."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Ei vielä liitteitä"
           },
           {
             "@tag": "POSTS_PER_DAY",

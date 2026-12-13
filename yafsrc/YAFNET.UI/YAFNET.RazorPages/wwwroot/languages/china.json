@@ -6170,6 +6170,14 @@
             "#text": "新会员不能上传附件。"
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "显示限制："
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "新成员会在页面顶部看到自己的限制以及结束时间（他们可以将提示隐藏到下次访问）。"
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "帖子数少于："
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "作为新会员，您暂时不能发布链接或其他网站的图片。请将其删除。"
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "隐藏到下次访问"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "当你有 {0} 个帖子时限制结束（你现在有 {1} 个），但不早于 {2}。"
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "限制于 {0} 结束。"
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "当你有 {0} 个帖子时限制结束（你现在有 {1} 个）。"
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "新成员"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "请暂时不要发布其他网站的链接或图片，包含链接的帖子会被拒绝。这也适用于你的签名。"
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "暂时不能发链接"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "这不是警告，你没有做错任何事。每位新成员都会看到这条提示。"
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "当你不再是新成员后，就可以给其他成员发送私信。"
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "暂时不能发私信"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "你在 24 小时内可以发表 {0} 个主题和回复。现在还剩 {1} 个。"
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "每天 {0} 帖"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "欢迎，{0}！在你还是新成员期间，有一些限制"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "当你不再是新成员后，就可以为帖子上传文件。"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "暂时不能上传附件"
           },
           {
             "@tag": "POSTS_PER_DAY",

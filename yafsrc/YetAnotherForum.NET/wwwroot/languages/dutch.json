@@ -6170,6 +6170,14 @@
             "#text": "Nieuwe leden kunnen geen bijlagen uploaden."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Beperkingen tonen:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Nieuwe leden zien bovenaan de pagina's hun beperkingen en wanneer die eindigen (ze kunnen de melding verbergen tot hun volgende bezoek)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Nieuw tot aantal berichten:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Als nieuw lid kun je nog geen links of afbeeldingen van andere sites plaatsen. Verwijder ze alsjeblieft."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Verbergen tot het volgende bezoek"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "De beperkingen eindigen als je {0} berichten hebt (je hebt er {1}), maar niet vóór {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "De beperkingen eindigen op {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "De beperkingen eindigen als je {0} berichten hebt (je hebt er {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Nieuw lid"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Plaats nog geen links of afbeeldingen van andere sites, een bericht met een link wordt geweigerd. Dat geldt ook voor je handtekening."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Nog geen links"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Dit is geen waarschuwing en je hebt niets verkeerd gedaan. Elk nieuw lid ziet deze melding."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Je kunt andere leden privéberichten sturen zodra je niet meer nieuw bent."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Nog geen privéberichten"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Je kunt {0} onderwerpen en reacties in 24 uur schrijven. Op dit moment heb je er nog {1} over."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} berichten per dag"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Welkom, {0}! Zolang je nieuw bent, gelden er een paar beperkingen"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Je kunt bestanden bij je berichten uploaden zodra je niet meer nieuw bent."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Nog geen bijlagen"
           },
           {
             "@tag": "POSTS_PER_DAY",

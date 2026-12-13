@@ -121,14 +121,73 @@ public static class NewMemberHelper
             return null;
         }
 
+        return PostsLastDay(context) >= settings.NewMemberPostsPerDay
+                   ? string.Format(context.Get<ILocalization>().GetText("NEW_MEMBER", "POSTS_PER_DAY"), settings.NewMemberPostsPerDay)
+                   : null;
+    }
+
+    /// <summary>
+    /// Gets the posts (topics and replies) the current user wrote in the last 24 hours.
+    /// </summary>
+    /// <param name="context">The board context.</param>
+    /// <returns>The number of posts.</returns>
+    public static int PostsLastDay(BoardContext context)
+    {
         var userId = context.PageUserID;
         var since = DateTime.UtcNow.AddDays(-1);
 
-        var posts = context.GetRepository<Message>().Count(m => m.UserID == userId && m.Posted > since);
+        return (int)context.GetRepository<Message>().Count(m => m.UserID == userId && m.Posted > since);
+    }
 
-        return posts >= settings.NewMemberPostsPerDay
-                   ? string.Format(context.Get<ILocalization>().GetText("NEW_MEMBER", "POSTS_PER_DAY"), settings.NewMemberPostsPerDay)
-                   : null;
+    /// <summary>
+    /// Gets a value indicating whether the board limits new members at all (a limit is switched on).
+    /// </summary>
+    /// <param name="settings">The board settings.</param>
+    /// <returns>Whether a limit is on.</returns>
+    public static bool HasLimits(BoardSettings settings)
+    {
+        return settings.NewMemberNoLinks || settings.NewMemberPostsPerDay > 0 || settings.NewMemberNoPrivateMessages
+               || settings.NewMemberNoUploads;
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the notice about the limits is shown to the current user (a new member of a
+    /// board with limits and the notice switched on).
+    /// </summary>
+    /// <param name="context">The board context.</param>
+    /// <returns>Whether the notice is shown.</returns>
+    public static bool ShowNotice(BoardContext context)
+    {
+        return context.BoardSettings.NewMemberShowNotice && HasLimits(context.BoardSettings) && IsNewMember(context);
+    }
+
+    /// <summary>
+    /// Gets the posts a new member still needs (0: the posts no longer make the member new).
+    /// </summary>
+    /// <param name="user">The user.</param>
+    /// <param name="settings">The board settings.</param>
+    /// <returns>The posts that are missing.</returns>
+    public static int PostsMissing(User user, BoardSettings settings)
+    {
+        return settings.NewMemberPosts > 0 ? Math.Max(0, settings.NewMemberPosts - user.NumPosts) : 0;
+    }
+
+    /// <summary>
+    /// Gets the time (utc) the days of a new member end, or null when the days no longer make the member new.
+    /// </summary>
+    /// <param name="user">The user.</param>
+    /// <param name="settings">The board settings.</param>
+    /// <returns>The end of the days.</returns>
+    public static DateTime? NewUntil(User user, BoardSettings settings)
+    {
+        if (settings.NewMemberDays <= 0)
+        {
+            return null;
+        }
+
+        var end = user.Joined.AddDays(settings.NewMemberDays);
+
+        return end > DateTime.UtcNow ? end : null;
     }
 
     /// <summary>

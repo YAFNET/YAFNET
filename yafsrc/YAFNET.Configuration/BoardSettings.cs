@@ -1883,6 +1883,16 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets a value indicating whether new members see a notice with their limits at the top of the pages.
+    /// </summary>
+    public bool NewMemberShowNotice
+    {
+        get => this.Registry.GetValue("NewMemberShowNotice", true);
+
+        set => this.Registry.SetValue("NewMemberShowNotice", value);
+    }
+
+    /// <summary>
     /// Gets or sets the warning points that suspend a user (0: warnings never suspend).
     /// </summary>
     public int WarningSuspendPoints

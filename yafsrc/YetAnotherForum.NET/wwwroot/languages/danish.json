@@ -6170,6 +6170,14 @@
             "#text": "Nye medlemmer kan ikke uploade vedhæftede filer."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Vis begrænsningerne:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Nye medlemmer ser øverst på siderne deres begrænsninger, og hvornår de slutter (de kan skjule beskeden indtil næste besøg)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Ny indtil antal indlæg:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Som nyt medlem kan du endnu ikke poste links eller billeder fra andre sider. Fjern dem venligst."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Skjul indtil næste besøg"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Begrænsningerne slutter, når du har {0} indlæg (du har {1}), men ikke før {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Begrænsningerne slutter den {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Begrænsningerne slutter, når du har {0} indlæg (du har {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Nyt medlem"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Lad være med at poste links eller billeder fra andre sider endnu, et indlæg med et link bliver afvist. Det gælder også din signatur."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Ingen links endnu"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Dette er ikke en advarsel, og du har ikke gjort noget forkert. Alle nye medlemmer ser denne besked."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Du kan sende private beskeder til andre medlemmer, når du ikke længere er ny."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Ingen private beskeder endnu"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Du kan skrive {0} emner og svar på 24 timer. Lige nu har du {1} tilbage."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} indlæg om dagen"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Velkommen, {0}! Så længe du er ny, gælder der nogle få begrænsninger"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Du kan uploade filer til dine indlæg, når du ikke længere er ny."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Ingen vedhæftede filer endnu"
           },
           {
             "@tag": "POSTS_PER_DAY",

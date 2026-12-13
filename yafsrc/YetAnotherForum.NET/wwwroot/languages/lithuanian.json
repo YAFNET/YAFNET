@@ -6170,6 +6170,14 @@
             "#text": "Nauji nariai negali įkelti priedų."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Rodyti apribojimus:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Nauji nariai puslapių viršuje mato savo apribojimus ir kada jie baigsis (pranešimą jie gali paslėpti iki kito apsilankymo)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Naujas iki pranešimų:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Kaip naujas narys dar negalite skelbti nuorodų ar paveikslėlių iš kitų svetainių. Prašome juos pašalinti."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Slėpti iki kito apsilankymo"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Apribojimai baigsis, kai turėsite {0} įrašų (turite {1}), bet ne anksčiau nei {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Apribojimai baigsis {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Apribojimai baigsis, kai turėsite {0} įrašų (turite {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Naujas narys"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Kol kas neskelbkite nuorodų ar paveikslėlių iš kitų svetainių, įrašas su nuoroda atmetamas. Tai galioja ir jūsų parašui."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Kol kas jokių nuorodų"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Tai nėra įspėjimas ir jūs nieko blogo nepadarėte. Šį pranešimą mato kiekvienas naujas narys."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Asmenines žinutes kitiems nariams galėsite siųsti, kai nebebūsite naujas."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Kol kas jokių asmeninių žinučių"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Per 24 valandas galite parašyti {0} temas ir atsakymus. Šiuo metu liko {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} įrašai per dieną"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Sveiki, {0}! Kol esate naujas, galioja keli apribojimai"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Failus prie savo įrašų galėsite įkelti, kai nebebūsite naujas."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Kol kas jokių priedų"
           },
           {
             "@tag": "POSTS_PER_DAY",

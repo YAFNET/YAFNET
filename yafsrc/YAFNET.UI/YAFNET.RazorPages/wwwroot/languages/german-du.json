@@ -6162,6 +6162,14 @@
             "#text": "Neue Mitglieder können keine Anhänge hochladen."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Grenzen anzeigen:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Neue Mitglieder sehen oben auf den Seiten ihre Grenzen und wann sie enden (sie können den Hinweis bis zum nächsten Besuch ausblenden)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Neu bis Beiträge:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Als neues Mitglied kannst du noch keine Links oder Bilder von anderen Seiten posten. Bitte entferne sie."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Bis zum nächsten Besuch ausblenden"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Die Grenzen enden, wenn du {0} Beiträge hast (du hast {1}), aber nicht vor dem {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Die Grenzen enden am {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Die Grenzen enden, wenn du {0} Beiträge hast (du hast {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Neues Mitglied"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Bitte poste noch keine Links oder Bilder von anderen Seiten, ein Beitrag damit wird abgelehnt. Das gilt auch für deine Signatur."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Noch keine Links"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Das ist keine Verwarnung, und du hast nichts falsch gemacht. Jedes neue Mitglied sieht diesen Hinweis."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Du kannst anderen Mitgliedern private Nachrichten schicken, sobald du nicht mehr neu bist."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Noch keine privaten Nachrichten"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Du kannst {0} Themen und Antworten in 24 Stunden schreiben. Gerade sind noch {1} übrig."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} Beiträge am Tag"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Willkommen, {0}! Solange du neu bist, gelten ein paar Grenzen"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Du kannst Dateien zu deinen Beiträgen hochladen, sobald du nicht mehr neu bist."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Noch keine Dateianhänge"
           },
           {
             "@tag": "POSTS_PER_DAY",

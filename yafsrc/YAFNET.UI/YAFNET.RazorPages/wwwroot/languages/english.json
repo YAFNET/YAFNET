@@ -6162,6 +6162,14 @@
                     "#text": "New members can not upload attachments."
                 },
                 {
+                    "@tag": "NEW_MEMBER_NOTICE",
+                    "#text": "Show the limits:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_NOTICE_HELP",
+                    "#text": "New members see their limits and when they end at the top of the pages (they can hide the notice until their next visit)."
+                },
+                {
                     "@tag": "NEW_MEMBER_POSTS",
                     "#text": "New until posts:"
                 },
@@ -14665,6 +14673,66 @@
                 {
                     "@tag": "NO_LINKS",
                     "#text": "As a new member you can not post links or images from other sites yet. Please remove them."
+                },
+                {
+                    "@tag": "NOTICE_CLOSE",
+                    "#text": "Hide until the next visit"
+                },
+                {
+                    "@tag": "NOTICE_ENDS_BOTH",
+                    "#text": "The limits end when you have {0} posts (you have {1}), but not before {2}."
+                },
+                {
+                    "@tag": "NOTICE_ENDS_DAYS",
+                    "#text": "The limits end on {0}."
+                },
+                {
+                    "@tag": "NOTICE_ENDS_POSTS",
+                    "#text": "The limits end when you have {0} posts (you have {1})."
+                },
+                {
+                    "@tag": "NOTICE_KICKER",
+                    "#text": "New member"
+                },
+                {
+                    "@tag": "NOTICE_LINKS",
+                    "#text": "Please don't post links or images from other sites yet, a post with one is refused. That also goes for your signature."
+                },
+                {
+                    "@tag": "NOTICE_LINKS_TITLE",
+                    "#text": "No links yet"
+                },
+                {
+                    "@tag": "NOTICE_NO_WARNING",
+                    "#text": "This isn't a warning, and you didn't do anything wrong. Every new member sees this."
+                },
+                {
+                    "@tag": "NOTICE_PM",
+                    "#text": "You can send private messages to other members once you are no longer new."
+                },
+                {
+                    "@tag": "NOTICE_PM_TITLE",
+                    "#text": "No private messages yet"
+                },
+                {
+                    "@tag": "NOTICE_POSTS",
+                    "#text": "You can write {0} topics and replies in 24 hours. Right now {1} are left."
+                },
+                {
+                    "@tag": "NOTICE_POSTS_TITLE",
+                    "#text": "{0} posts a day"
+                },
+                {
+                    "@tag": "NOTICE_TITLE",
+                    "#text": "Welcome, {0}! A few limits apply while you are new"
+                },
+                {
+                    "@tag": "NOTICE_UPLOADS",
+                    "#text": "You can upload files to your posts once you are no longer new."
+                },
+                {
+                    "@tag": "NOTICE_UPLOADS_TITLE",
+                    "#text": "No attachments yet"
                 },
                 {
                     "@tag": "POSTS_PER_DAY",

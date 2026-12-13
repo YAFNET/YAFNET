@@ -1,0 +1,111 @@
+﻿@using YAF.Core.Context
+@using YAF.Core.Extensions
+@using YAF.Core.Helpers
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Types.Interfaces.Services
+@using YAF.Web.HtmlHelpers
+
+@inject BoardContext Current
+
+@*
+    The limits of a new member (host settings "New members") at the top of every page, so the member knows them before
+    a post is refused. Closing it hides it until the browser is closed (a session cookie with the user id).
+*@
+@{
+    const string CookieName = "YAF-NewMemberNotice";
+
+    var hidden = Context.Request.Cookies.TryGetValue(CookieName, out var closedBy)
+                 && closedBy == Current.PageUserID.ToString();
+
+    if (hidden || !NewMemberHelper.ShowNotice(Current))
+    {
+        return;
+    }
+
+    var settings = Current.BoardSettings;
+    var user = Current.PageUser;
+    var localization = Current.Get<ILocalization>();
+
+    string Text(string tag, params object[] args) =>
+        args.Length == 0
+            ? localization.GetText("NEW_MEMBER", tag)
+            : string.Format(localization.GetText("NEW_MEMBER", tag), args);
+
+    var postsMissing = NewMemberHelper.PostsMissing(user, settings);
+    var newUntil = NewMemberHelper.NewUntil(user, settings);
+    var untilText = newUntil.HasValue
+                        ? Html.Encode(Current.Get<IDateTimeService>().FormatDateLong(newUntil.Value))
+                        : null;
+
+    // the limits end with the posts and the days, a member who is new by both needs both
+    string ends;
+
+    if (postsMissing == 0)
+    {
+        ends = Text("NOTICE_ENDS_DAYS", untilText);
+    }
+    else if (untilText == null)
+    {
+        ends = Text("NOTICE_ENDS_POSTS", settings.NewMemberPosts, user.NumPosts);
+    }
+    else
+    {
+        ends = Text("NOTICE_ENDS_BOTH", settings.NewMemberPosts, user.NumPosts, untilText);
+    }
+
+    var postsLeft = settings.NewMemberPostsPerDay > 0
+                        ? Math.Max(0, settings.NewMemberPostsPerDay - NewMemberHelper.PostsLastDay(Current))
+                        : 0;
+}
+
+<section class="new-member-notice" id="NewMemberNotice" aria-labelledby="NewMemberNoticeTitle"
+         data-cookie="@CookieName" data-user="@Current.PageUserID">
+    <div class="new-member-notice-header">
+        <span class="new-member-notice-icon" aria-hidden="true">@Html.Icon("shield-halved", marginEnd: false)</span>
+        <div class="new-member-notice-heading">
+            <div class="new-member-notice-kicker">@Html.Raw(Text("NOTICE_KICKER"))</div>
+            <div class="new-member-notice-title" id="NewMemberNoticeTitle">
+                @Html.Raw(Text("NOTICE_TITLE", Html.Encode(user.DisplayOrUserName())))
+            </div>
+        </div>
+        <button type="button" class="btn-close new-member-notice-close"
+                aria-label="@localization.GetText("NEW_MEMBER", "NOTICE_CLOSE")"
+                title="@localization.GetText("NEW_MEMBER", "NOTICE_CLOSE")"
+                onclick="document.cookie=this.closest('section').dataset.cookie+'='+this.closest('section').dataset.user+';path=/;SameSite=Lax';this.closest('section').remove()">
+        </button>
+    </div>
+    <ul class="new-member-notice-limits">
+        @if (settings.NewMemberNoLinks)
+        {
+            <li class="new-member-notice-limit" data-limit="links">
+                <div class="new-member-notice-limit-title">@Html.Icon("link-slash")@Html.Raw(Text("NOTICE_LINKS_TITLE"))</div>
+                <p>@Html.Raw(Text("NOTICE_LINKS"))</p>
+            </li>
+        }
+        @if (settings.NewMemberPostsPerDay > 0)
+        {
+            <li class="new-member-notice-limit" data-limit="posts">
+                <div class="new-member-notice-limit-title">@Html.Icon("hourglass-half")@Html.Raw(Text("NOTICE_POSTS_TITLE", settings.NewMemberPostsPerDay))</div>
+                <p>@Html.Raw(Text("NOTICE_POSTS", settings.NewMemberPostsPerDay, postsLeft))</p>
+            </li>
+        }
+        @if (settings.NewMemberNoPrivateMessages)
+        {
+            <li class="new-member-notice-limit" data-limit="pm">
+                <div class="new-member-notice-limit-title">@Html.Icon("envelope")@Html.Raw(Text("NOTICE_PM_TITLE"))</div>
+                <p>@Html.Raw(Text("NOTICE_PM"))</p>
+            </li>
+        }
+        @if (settings.NewMemberNoUploads)
+        {
+            <li class="new-member-notice-limit" data-limit="uploads">
+                <div class="new-member-notice-limit-title">@Html.Icon("paperclip")@Html.Raw(Text("NOTICE_UPLOADS_TITLE"))</div>
+                <p>@Html.Raw(Text("NOTICE_UPLOADS"))</p>
+            </li>
+        }
+    </ul>
+    <p class="new-member-notice-footer">
+        @Html.Icon("circle-check", "text-success", marginEnd: false)<span>@Html.Raw(Text("NOTICE_NO_WARNING")) @Html.Raw(ends)</span>
+    </p>
+</section>

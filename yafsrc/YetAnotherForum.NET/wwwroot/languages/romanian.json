@@ -6170,6 +6170,14 @@
             "#text": "Membrii noi nu pot încărca atașamente."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Afișează limitele:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Membrii noi își văd limitele și când se încheie în partea de sus a paginilor (pot ascunde mesajul până la următoarea vizită)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Nou până la mesaje:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Ca membru nou nu puteți încă publica linkuri sau imagini de pe alte site-uri. Vă rugăm să le eliminați."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Ascunde până la următoarea vizită"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Limitele se încheie când ai {0} mesaje (ai {1}), dar nu înainte de {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Limitele se încheie pe {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Limitele se încheie când ai {0} mesaje (ai {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Membru nou"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Te rugăm să nu publici încă linkuri sau imagini de pe alte site-uri, un mesaj cu un link este respins. Asta se aplică și semnăturii tale."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Încă fără linkuri"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Acesta nu este un avertisment și nu ai greșit cu nimic. Fiecare membru nou vede acest mesaj."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Poți trimite mesaje private altor membri după ce nu mai ești nou."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Încă fără mesaje private"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Poți scrie {0} subiecte și răspunsuri în 24 de ore. Acum mai ai {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} mesaje pe zi"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Bun venit, {0}! Cât timp ești nou, se aplică câteva limite"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Poți încărca fișiere la mesajele tale după ce nu mai ești nou."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Încă fără atașamente"
           },
           {
             "@tag": "POSTS_PER_DAY",

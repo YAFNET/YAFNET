@@ -6170,6 +6170,14 @@
             "#text": "Noví uživatelé nemohou nahrávat přílohy."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Zobrazit omezení:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Noví členové vidí v horní části stránek svá omezení a kdy skončí (upozornění mohou skrýt do příští návštěvy)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Nový do počtu příspěvků:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Jako nový uživatel zatím nemůžete vkládat odkazy ani obrázky z jiných webů. Odstraňte je prosím."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Skrýt do příští návštěvy"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Omezení skončí, až budete mít {0} příspěvků (máte {1}), ale ne dříve než {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Omezení skončí {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Omezení skončí, až budete mít {0} příspěvků (máte {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Nový člen"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Zatím prosím nepřidávejte odkazy ani obrázky z jiných webů, příspěvek s odkazem bude odmítnut. Platí to i pro váš podpis."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Zatím bez odkazů"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Toto není varování a nic jste neudělali špatně. Toto upozornění vidí každý nový člen."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Soukromé zprávy ostatním členům budete moci posílat, jakmile už nebudete nový."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Zatím bez soukromých zpráv"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Za 24 hodin můžete napsat {0} témat a odpovědí. Právě teď vám zbývá {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} příspěvků denně"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Vítejte, {0}! Dokud jste nový, platí několik omezení"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Soubory ke svým příspěvkům budete moci nahrávat, jakmile už nebudete nový."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Zatím bez příloh"
           },
           {
             "@tag": "POSTS_PER_DAY",

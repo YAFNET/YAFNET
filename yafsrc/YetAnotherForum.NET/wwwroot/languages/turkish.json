@@ -6170,6 +6170,14 @@
             "#text": "Yeni üyeler ek yükleyemez."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Sınırları göster:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Yeni üyeler sayfaların üstünde sınırlarını ve ne zaman sona erdiklerini görür (bildirimi bir sonraki ziyaretlerine kadar gizleyebilirler)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "İleti sayısına kadar yeni:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Yeni bir üye olarak henüz başka sitelerden bağlantı veya resim paylaşamazsınız. Lütfen bunları kaldırın."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Bir sonraki ziyarete kadar gizle"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Sınırlar {0} mesajın olduğunda sona erer (şu an {1}), ancak {2} tarihinden önce değil."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Sınırlar {0} tarihinde sona erer."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Sınırlar {0} mesajın olduğunda sona erer (şu an {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Yeni üye"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Lütfen henüz başka sitelerden bağlantı veya resim paylaşma, bağlantı içeren bir mesaj reddedilir. Bu imzan için de geçerlidir."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Henüz bağlantı yok"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Bu bir uyarı değil ve yanlış bir şey yapmadın. Her yeni üye bu bildirimi görür."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Artık yeni olmadığında diğer üyelere özel mesaj gönderebilirsin."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Henüz özel mesaj yok"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "24 saatte {0} konu ve cevap yazabilirsin. Şu anda {1} hakkın kaldı."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "Günde {0} mesaj"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Hoş geldin, {0}! Yeni olduğun sürece birkaç sınır geçerli"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Artık yeni olmadığında mesajlarına dosya yükleyebilirsin."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Henüz ek yok"
           },
           {
             "@tag": "POSTS_PER_DAY",

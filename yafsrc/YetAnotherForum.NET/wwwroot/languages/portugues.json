@@ -6170,6 +6170,14 @@
             "#text": "Os novos membros não podem carregar anexos."
           },
           {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Mostrar os limites:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Os novos membros veem os seus limites e quando terminam no topo das páginas (podem ocultar o aviso até à próxima visita)."
+          },
+          {
             "@tag": "NEW_MEMBER_POSTS",
             "#text": "Novo até mensagens:"
           },
@@ -14665,6 +14673,66 @@
           {
             "@tag": "NO_LINKS",
             "#text": "Como novo membro ainda não pode publicar ligações nem imagens de outros sites. Remova-as, por favor."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Ocultar até à próxima visita"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Os limites terminam quando tiver {0} mensagens (tem {1}), mas não antes de {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Os limites terminam a {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Os limites terminam quando tiver {0} mensagens (tem {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Novo membro"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Por favor, não publique ainda links nem imagens de outros sites, uma mensagem com um link é recusada. Isto também vale para a sua assinatura."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Ainda sem links"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Isto não é um aviso e não fez nada de errado. Todos os novos membros veem esta mensagem."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Pode enviar mensagens privadas a outros membros assim que deixar de ser novo."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Ainda sem mensagens privadas"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Pode escrever {0} tópicos e respostas em 24 horas. Neste momento restam {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} mensagens por dia"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Bem-vindo, {0}! Enquanto for novo, aplicam-se alguns limites"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Pode carregar ficheiros nas suas mensagens assim que deixar de ser novo."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Ainda sem anexos"
           },
           {
             "@tag": "POSTS_PER_DAY",
