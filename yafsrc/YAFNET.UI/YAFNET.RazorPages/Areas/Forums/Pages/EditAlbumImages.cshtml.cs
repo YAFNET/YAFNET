@@ -31,7 +31,6 @@ using System.Net;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
 
@@ -215,11 +214,6 @@ public class EditAlbumImagesModel : ForumPageRegistered
         }
         catch (Exception x)
         {
-            if (x is ThreadAbortException)
-            {
-                return await this.BindDataAsync(null);
-            }
-
             this.Get<ILogger<EditAlbumImagesModel>>().Log(this.PageBoardContext.PageUserID, this, x);
 
             this.PageBoardContext.Notify(x.Message, MessageTypes.danger);
@@ -453,17 +447,7 @@ public class EditAlbumImagesModel : ForumPageRegistered
                 return albumId;
             }
 
-            long allStats;
-
-            try
-            {
-                allStats = this.GetRepository<UserAlbumImage>().CountAlbumImages(
-                    albumId.Value);
-            }
-            catch (Exception )
-            {
-                allStats = 0;
-            }
+            var allStats = this.GetRepository<UserAlbumImage>().CountAlbumImages(albumId.Value);
 
             // Images count. If we reached limit then we exit.
             if (allStats >= usrAlbumImagesAllowed)
