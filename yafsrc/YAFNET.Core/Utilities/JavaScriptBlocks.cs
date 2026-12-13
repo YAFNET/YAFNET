@@ -267,200 +267,75 @@ public static class JavaScriptBlocks
                    
                    let page = params.p ? params.p : 1;
                                
+                   // the page of each tab
+                   const tabPages = {
+                       "#View1": "UsersInfo",
+                       "#View2": "UsersGroups",
+                       "#View3": "UsersProfile",
+                       "#View4": "UsersAvatar",
+                       "#View5": "UsersSignature",
+                       "#View6": "UsersPoints",
+                       "#View7": "UsersChangePass",
+                       "#View8": "UsersSuspend",
+                       "#View9": "UsersKill",
+                       "#View10": "UsersSettings",
+                       "#View11": "UsersAttachments"
+                   };
+                   
+                   // the tabs that are loaded or loading, a second request replaced the content of the tab (and the changes made in it)
+                   const loadedTabs = new Set();
+                   
                    function loadTab(tabName) {
-                       var tab = document.getElementById(tabName.substring(1))
-                       switch (tabName) {
-                       case "#View1":
-                           if (tab.innerHTML.length === 0) {
-                               fetch("{{areaPath}}/Admin/EditUser/UsersInfo?userId=" + editUserId,
-                                       {
-                                           method: "GET",
-                                           headers: {
-                                               'RequestVerificationToken': document
-                                                   .querySelector('input[name="__RequestVerificationToken"]').value
-                                           }
-                                       }).then(res => res.text())
-                                   .then(response => {
-                                       tab.innerHTML = response;
-                                       loadSelectMenus();
-                                   }).catch(function(error) {
-                                       errorLog(error);
-                                   });
-                           }
-                           break;
-                       case "#View2":
-                           if (tab.innerHTML.length === 0) {
-                               fetch("{{areaPath}}/Admin/EditUser/UsersGroups?userId=" + editUserId,
-                                       {
-                                           method: "GET",
-                                           headers: {
-                                               'RequestVerificationToken': document
-                                                   .querySelector('input[name="__RequestVerificationToken"]').value
-                                           }
-                                       }).then(res => res.text())
-                                   .then(response => {
-                                       tab.innerHTML = response;
-                                   });
-                           }
-                           break;
-                       case "#View3":
-                           if (tab.innerHTML.length === 0) {
-                               fetch("{{areaPath}}/Admin/EditUser/UsersProfile?userId=" + editUserId,
-                                       {
-                                           method: "GET",
-                                           headers: {
-                                               'RequestVerificationToken': document
-                                                   .querySelector('input[name="__RequestVerificationToken"]').value
-                                           }
-                                       }).then(res => res.text())
-                                   .then(response => {
-                                       tab.innerHTML = response;
-                                   });
-                           }
-                           break;
-                       case "#View4":
-                           if (tab.innerHTML.length === 0) {
-                               fetch("{{areaPath}}/Admin/EditUser/UsersAvatar?userId=" + editUserId,
-                                       {
-                                           method: "GET",
-                                           headers: {
-                                               'RequestVerificationToken': document
-                                                   .querySelector('input[name="__RequestVerificationToken"]').value
-                                           }
-                                       }).then(res => res.text())
-                                   .then(response => {
-                                       tab.innerHTML = response;
-                                   });
-                           }
-                           break;
-                       case "#View5":
-                           if (tab.innerHTML.length === 0) {
-                               fetch("{{areaPath}}/Admin/EditUser/UsersSignature?userId=" + editUserId,
-                                       {
-                                           method: "GET",
-                                           headers: {
-                                               'RequestVerificationToken': document
-                                                   .querySelector('input[name="__RequestVerificationToken"]').value
-                                           }
-                                       }).then(res => res.text())
-                                   .then(response => {
-                                       tab.innerHTML = response;
-                                       
-                                       let editorScript = document.createElement('script');
-                                      
-                                       editorScript.innerHTML = '{{editorJs}}';
-                                      
-                                       document.body.appendChild(editorScript);
-                                   });
-                           }
-                           break;
-                       case "#View6":
-                           if (tab.innerHTML.length === 0) {
-                               fetch("{{areaPath}}/Admin/EditUser/UsersPoints?userId=" + editUserId,
-                                       {
-                                           method: "GET",
-                                           headers: {
-                                               'RequestVerificationToken': document
-                                                   .querySelector('input[name="__RequestVerificationToken"]').value
-                                           }
-                                       }).then(res => res.text())
-                                   .then(response => {
-                                       tab.innerHTML = response;
-                                   });
-                           }
-                           break;
-                       case "#View7":
-                           if (tab.innerHTML.length === 0) {
-                               fetch("{{areaPath}}/Admin/EditUser/UsersChangePass?userId=" + editUserId,
-                                       {
-                                           method: "GET",
-                                           headers: {
-                                               'RequestVerificationToken': document
-                                                   .querySelector('input[name="__RequestVerificationToken"]').value
-                                           }
-                                       }).then(res => res.text())
-                                   .then(response => {
-                                       tab.innerHTML = response;
-                                   });
-                           }
-                           break;
-                       case "#View8":
-                           if (tab.innerHTML.length === 0) {
-                               fetch("{{areaPath}}/Admin/EditUser/UsersSuspend?userId=" + editUserId,
-                                       {
-                                           method: "GET",
-                                           headers: {
-                                               'RequestVerificationToken': document
-                                                   .querySelector('input[name="__RequestVerificationToken"]').value
-                                           }
-                                       }).then(res => res.text())
-                                   .then(response => {
-                                       tab.innerHTML = response;
-                                   });
-                           }
-                           break;
-                       case "#View9":
-                           if (tab.innerHTML.length === 0) {
-                               fetch("{{areaPath}}/Admin/EditUser/UsersKill?userId=" + editUserId,
-                                       {
-                                           method: "GET",
-                                           headers: {
-                                               'RequestVerificationToken': document
-                                                   .querySelector('input[name="__RequestVerificationToken"]').value
-                                           }
-                                       }).then(res => res.text())
-                                   .then(response => {
-                                       tab.innerHTML = response;
-                                   });
-                           }
-                           break;
-                       case "#View10":
-                           if (tab.innerHTML.length === 0) {
-                               fetch("{{areaPath}}/Admin/EditUser/UsersSettings?userId=" + editUserId,
-                                       {
-                                           method: "GET",
-                                           headers: {
-                                               'RequestVerificationToken': document
-                                                   .querySelector('input[name="__RequestVerificationToken"]').value
-                                           }
-                                       }).then(res => res.text())
-                                   .then(response => {
-                                       tab.innerHTML = response;
-                                       
-                                       loadSelectMenus();
-                                   });
-                           }
-                           break;
-                       case "#View11":
-                           if (tab.innerHTML.length === 0) {
-                               fetch("{{areaPath}}/Admin/EditUser/UsersAttachments?userId=" + editUserId + "&p=" + page,
-                                       {
-                                           method: "GET",
-                                           headers: {
-                                               'RequestVerificationToken': document
-                                                   .querySelector('input[name="__RequestVerificationToken"]').value
-                                           }
-                                       }).then(res => res.text())
-                                   .then(response => {
-                                       tab.innerHTML = response;
-                                   });
-                           }
-                           break;
+                       const tab = document.getElementById(tabName.substring(1));
+                   
+                       if (!tab || !tabPages[tabName] || loadedTabs.has(tabName)) {
+                           return;
                        }
-                       
-                       loadSelectMenus();
+                   
+                       loadedTabs.add(tabName);
+                   
+                       let url = "{{areaPath}}/Admin/EditUser/" + tabPages[tabName] + "?userId=" + editUserId;
+                   
+                       if (tabName === "#View11") {
+                           url += "&p=" + page;
+                       }
+                   
+                       fetch(url,
+                               {
+                                   method: "GET",
+                                   headers: {
+                                       'RequestVerificationToken': document
+                                           .querySelector('input[name="__RequestVerificationToken"]').value
+                                   }
+                               }).then(res => res.text())
+                           .then(response => {
+                               tab.innerHTML = response;
+                   
+                               if (tabName === "#View5") {
+                                   let editorScript = document.createElement('script');
+                   
+                                   editorScript.innerHTML = '{{editorJs}}';
+                   
+                                   document.body.appendChild(editorScript);
+                               }
+                   
+                               // the selects and tooltips of the tab
+                               if (tab.querySelector('.select2-select, .select2-image-select, [data-bs-toggle="tooltip"]')) {
+                                   loadSelectMenus();
+                               }
+                           }).catch(function(error) {
+                               loadedTabs.delete(tabName);
+                               errorLog(error);
+                           });
                    }
                    
                    document.addEventListener("DOMContentLoaded", function () {
                        loadTab(currentTab);
                    
-                       document.querySelectorAll("button[data-bs-toggle=\"tab").forEach(button => {
-                           var tab = button.dataset.bsTarget;
-
-                           // the current tab is already loading, a second request replaced its content (and the changes made in it)
-                           if (tab !== currentTab) {
-                               loadTab(tab);
-                           }
+                       // the other tabs are loaded when they are shown the first time, loading all tabs with the page
+                       // (the signature editor, the selects) blocked the page for a long time
+                       document.querySelectorAll('button[data-bs-toggle="tab"]').forEach(button => {
+                           button.addEventListener("show.bs.tab", () => loadTab(button.dataset.bsTarget));
                        });
                    });
                    """;

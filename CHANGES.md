@@ -178,6 +178,7 @@ YetAnotherForum.NET Changelog
 * Admin > Dashboard: the list of the background tasks scrolls when there are many tasks, but it could not be scrolled with the keyboard; it can be focused with Tab and scrolled with the arrow keys now
 * Forum list, topic list and active discussions: the link to the topic of the last post was only 21 pixels high and close to the other links, hard to hit on a touch screen or with a shaky hand; it is 24 pixels high now (the minimum size of WCAG 2.2)
 * Build: the restore of the SQL Server projects failed (warnings are errors) because of the high severity vulnerability GHSA-jhxf-6qff-p2jg of Microsoft.Bcl.Cryptography 10.0.15 (from Microsoft.Data.SqlClient 8.0.0); the projects reference the patched version 10.0.16
+* Admin > Edit user: the page loaded all eleven tabs at once (the signature editor and the selects of every tab were created with the page), it was slow and blocked the browser for more than half a second (Lighthouse performance 0.84 to 0.95); now only the open tab is loaded and the others when they are opened the first time, as intended; the selects of the Profile and Avatar tabs were only created by chance (by the script of another tab)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
