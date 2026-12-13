@@ -162,6 +162,15 @@ public partial class ScenarioTests
 
             OkPage(response, body);
 
+            // the other topic is read, then the whole forum is marked as read
+            (response, body) = await HtmlForms.GetAsync(sessionReader, $"/Posts/{otherId}/topic");
+
+            OkPage(response, body);
+
+            (response, body) = await HtmlForms.SubmitAsync(sessionReader, $"/forum/{forumId}/forum", "MarkRead");
+
+            OkPage(response, body);
+
             var form = await AntiforgeryAsync(sessionReader, $"/Posts/{topicId}/topic");
 
             using (var marked = await sessionReader.PostAsync($"/Posts/MarkUnread/{topicId}?m={reply}", new FormUrlEncodedContent(form)))
@@ -173,6 +182,7 @@ public partial class ScenarioTests
 
             OkPage(response, body);
             body.Should().Contain("Unread marker topic", "the session keeps the read time");
+            body.Should().NotContain("Unread other topic", "the other topic stays read with the forum");
         }
         finally
         {
