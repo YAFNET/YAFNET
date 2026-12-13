@@ -56,11 +56,6 @@ public class RegisterModel : AccountPage
     }
 
     /// <summary>
-    ///   Gets a value indicating whether IsProtected.
-    /// </summary>
-    public override bool IsProtected => false;
-
-    /// <summary>
     /// Gets or sets the message after the registration (shown instead of the form, only in the answer of the
     /// registration: kept in the temp data it was shown again on the next visit of the register page).
     /// </summary>
@@ -105,11 +100,6 @@ public class RegisterModel : AccountPage
     public async Task<IActionResult> OnGetAsync()
     {
         this.Input = new RegisterInputModel();
-
-        if (this.PageBoardContext.BoardSettings.DisableRegistrations)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.AccessDenied);
-        }
 
         await this.LoadCustomProfileAsync();
 

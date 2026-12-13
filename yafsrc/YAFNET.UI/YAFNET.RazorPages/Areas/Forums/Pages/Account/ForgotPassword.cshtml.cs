@@ -75,11 +75,6 @@ public class ForgotPasswordModel : AccountPage
     }
 
     /// <summary>
-    ///   Gets a value indicating whether IsProtected.
-    /// </summary>
-    public override bool IsProtected => false;
-
-    /// <summary>
     /// Gets or sets the input.
     /// </summary>
     [BindProperty]

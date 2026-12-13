@@ -51,11 +51,6 @@ public class AuthorizeModel : AccountPage
     }
 
     /// <summary>
-    ///   Gets a value indicating whether IsProtected.
-    /// </summary>
-    public override bool IsProtected => false;
-
-    /// <summary>
     /// Gets or sets the validation code.
     /// </summary>
     /// <value>The validation code.</value>
