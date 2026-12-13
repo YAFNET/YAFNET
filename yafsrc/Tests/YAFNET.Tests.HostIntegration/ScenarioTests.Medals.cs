@@ -183,5 +183,19 @@ public partial class ScenarioTests
         OkPage(response, body);
 
         this.Scalar($"select count(*) from yaf_GroupMedal where MedalID = {medalId}").Should().Be(0, Shorten(body));
+
+        // deleted with its awards
+        this.Scalar($"insert into yaf_UserMedal (MedalID, UserID, Hide, SortOrder, DateAwarded) values ({medalId}, {userId}, 0, 1, CURRENT_TIMESTAMP); select 1");
+
+        (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            "/Admin/Medals",
+            "Delete",
+            button: b => b.GetAttribute("formaction")?.Contains($"medalId={medalId}", StringComparison.OrdinalIgnoreCase) == true);
+
+        OkPage(response, body);
+
+        this.Scalar($"select count(*) from yaf_Medal where MedalID = {medalId}").Should().Be(0, Shorten(body));
+        this.Scalar($"select count(*) from yaf_UserMedal where MedalID = {medalId}").Should().Be(0, "the awards are deleted");
     }
 }
