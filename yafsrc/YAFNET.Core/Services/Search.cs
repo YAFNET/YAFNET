@@ -740,22 +740,15 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// </summary>
     /// <param name="highlighter">The highlighter.</param>
     /// <param name="analyzer">The analyzer.</param>
-    /// <param name="doc">The document.</param>
-    /// <param name="userAccessList">The user access list.</param>
+    /// <param name="doc">The document (one the user can see).</param>
     /// <returns>
     /// Returns the Search Message
     /// </returns>
     private async Task<SearchMessage> MapSearchDocumentToDataAsync(
         Highlighter highlighter,
         Analyzer analyzer,
-        Document doc,
-        List<VAccess> userAccessList)
+        Document doc)
     {
-        if (!CanSeeDocument(doc, userAccessList))
-        {
-            return null;
-        }
-
         var flags = doc.Get("Flags").ToType<int>();
 
         var message = doc.Get("Message");
@@ -917,7 +910,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
         foreach (var doc in visible.Skip(pageSize * pageIndex).Take(pageSize))
         {
-            results.Add(await this.MapSearchDocumentToDataAsync(highlighter, analyzer, doc, userAccessList));
+            results.Add(await this.MapSearchDocumentToDataAsync(highlighter, analyzer, doc));
         }
 
         return new Tuple<List<SearchMessage>, int>(results, visible.Count);
