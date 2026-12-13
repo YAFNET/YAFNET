@@ -27,7 +27,8 @@ using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// Admin > Run SQL: the host admin sees the rows of a query (the object qualifier is replaced), the error of a
-/// wrong statement and the records an update changed; a board admin who may open the page is refused.
+/// wrong statement and the records an update changed; a board admin who may open the page is refused (also the
+/// database page, which works on all boards too).
 /// </summary>
 public partial class ScenarioTests
 {
@@ -52,21 +53,26 @@ public partial class ScenarioTests
 
         body.Should().Contain("record(s) affected.");
 
-        // a board admin who may open the page
+        // a board admin who may open the pages
         var userId = await this.RegisterAsync("BoardAdminRunSql");
 
         this.Scalar(
             $"""
              insert into yaf_UserGroup (UserID, GroupID) values ({userId}, {this.AdministratorsGroupId()});
              insert into yaf_AdminPageUserAccess (UserID, PageName) values ({userId}, 'Admin_RunSql');
+             insert into yaf_AdminPageUserAccess (UserID, PageName) values ({userId}, 'Admin_ReIndex');
              select 1
              """);
 
         using var boardAdmin = await this.SignInAsync("BoardAdminRunSql");
-        using var response = await boardAdmin.GetAsync(Page);
 
-        response.StatusCode.Should().Be(HttpStatusCode.Redirect);
-        response.Headers.Location!.OriginalString.Should().StartWith("/Info/", "only the host admin runs sql");
+        foreach (var page in new[] { Page, "/Admin/ReIndex" })
+        {
+            using var response = await boardAdmin.GetAsync(page);
+
+            response.StatusCode.Should().Be(HttpStatusCode.Redirect, page);
+            response.Headers.Location!.OriginalString.Should().StartWith("/Info/", $"only the host admin opens {page}");
+        }
 
         async Task<string> RunSqlAsync(HttpClient client, string sql)
         {
