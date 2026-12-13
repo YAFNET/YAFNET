@@ -83,6 +83,33 @@ public class CrawlerSessionTests
         value.Should().Equal(Encoding.UTF8.GetBytes("list"));
     }
 
+    [Test]
+    [Description("The session of a crawler request keeps its values only in memory: nothing to load or save, its own id")]
+    public async Task Request_Session_Keeps_The_Values_Of_The_Request_Test()
+    {
+        var session = new CrawlerSession.RequestSession();
+
+        session.IsAvailable.Should().BeTrue();
+        Guid.TryParse(session.Id, out _).Should().BeTrue();
+        session.Id.Should().NotBe(new CrawlerSession.RequestSession().Id, "every request has its own session");
+
+        await session.LoadAsync();
+
+        session.Set("a", [1]);
+        session.Set("b", [2]);
+        session.Set("a", [3]);
+
+        session.Keys.Should().BeEquivalentTo(["a", "b"]);
+
+        session.Remove("a");
+        session.TryGetValue("a", out _).Should().BeFalse();
+
+        session.Clear();
+        session.Keys.Should().BeEmpty();
+
+        await session.CommitAsync();
+    }
+
     [TestCase(false, Crawler, false, Description = "the setting is off")]
     [TestCase(true, Browser, false, Description = "a browser")]
     [TestCase(true, Crawler, true, Description = "a crawler that keeps its session cookie")]
