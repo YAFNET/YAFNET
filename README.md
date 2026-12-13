@@ -106,7 +106,7 @@ dotnet user-secrets set "BoardConfiguration:Install:AdminPassword" "..." --proje
 
 The values are only used while no forum is installed: remove the password after the first start. If a value is missing or the install fails, the error is logged and the install wizard is shown.
 
-More documentation can be found in the [GitHub wiki](https://github.com/YAFNET/YAFNET/wiki).
+More documentation can be found in the [GitHub wiki](https://yafnet.github.io/YAFNET/).
 
 ## Building from source
 
@@ -224,7 +224,7 @@ public class MenuItems : IForumMenuItemProvider
 
 - Ask questions and get help from the community at the [YAF.NET support forum](https://yetanotherforum.net/Forums).
 - Report bugs and request features in the [issue tracker](https://github.com/YAFNET/YAFNET/issues).
-- Read the [wiki](https://github.com/YAFNET/YAFNET/wiki) for documentation.
+- Read the [wiki](https://yafnet.github.io/YAFNET/) for documentation.
 
 ## Contributing
 
