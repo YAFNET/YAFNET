@@ -353,12 +353,7 @@ public class EditAlbumImagesModel : ForumPageRegistered
         {
             var filePath = item.FileName.Trim();
 
-            if (filePath.IsNotSet() || item.Length == 0)
-            {
-                return false;
-            }
-
-            if (item.ContentType.Contains("text", StringComparison.CurrentCultureIgnoreCase))
+            if (filePath.IsNotSet())
             {
                 return false;
             }
@@ -373,6 +368,13 @@ public class EditAlbumImagesModel : ForumPageRegistered
             if (Array.IndexOf(imageExtensions, extension) == -1)
             {
                 this.PageBoardContext.Notify(this.GetTextFormatted("FILEERROR", this.HtmlEncode(extension)), MessageTypes.warning);
+                return false;
+            }
+
+            // an empty file or a text file with the name of an image (the page was shown again without a message)
+            if (item.Length == 0 || item.ContentType.Contains("text", StringComparison.CurrentCultureIgnoreCase))
+            {
+                this.PageBoardContext.Notify(this.GetText("EDIT_AVATAR", "INVALID_FILE"), MessageTypes.warning);
                 return false;
             }
         }

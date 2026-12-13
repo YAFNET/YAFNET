@@ -182,6 +182,7 @@ YetAnotherForum.NET Changelog
 * Plugins: a menu link of a plugin to a page that does not exist was shown with a wrong address (the start page with the page name as query value, e.g. /?page=%2FMyPage) and marked as the active link on the start page; such links are left out, as documented
 * Error page: when the forum could not reach its database (e.g. the database server was not running) the error page that should show the reason failed itself with an error of its own (it loaded the user and the settings of the page from the database), the visitor saw a raw exception; the page is shown with the reason now, and the event log no longer fails a request when it can not write its entry
 * Post page (/Post/{id}): its event log entries (e.g. "No posts were found for topic") were written with the name of the topic page (YAF.Pages.PostsModel) instead of its own
+* Album images: the upload of a text file (e.g. notes.txt) or of an empty image file showed the page again without any message, now the file is refused with a message ('txt' is not an allowed file type / not a proper image file)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
