@@ -153,6 +153,66 @@ public partial class ScenarioTests
         (await File.ReadAllBytesAsync(favicon)).Should().Equal(before, "the icons stay");
     }
 
+    [Test]
+    public async Task The_App_Icons_That_Can_Not_Be_Written_Are_Reported()
+    {
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        const string Failed = "The favicon and the app icons could not be created, see the event log.";
+
+        var oldLogo = this.Value("select Value from yaf_Registry where lower(Name) = 'forumlogo' and BoardID = 1")?.ToString();
+
+        // a folder with the name of an icon: the icon can not be written
+        var icon = Path.Combine(this.Host.App.Environment.WebRootPath, "assets", "apple-icon-180.webp");
+        var saved = $"{icon}.saved";
+
+        File.Move(icon, saved);
+        Directory.CreateDirectory(icon);
+
+        try
+        {
+            // the upload saves the logo, the icons fail
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings/UploadLogo",
+                form: "form",
+                values: new Dictionary<string, string> { ["CreateAppIcons"] = "true", ["AppIconBackground"] = "#ffffff" },
+                files: new Dictionary<string, HtmlForms.FormFile> { ["file"] = new("icons-fail.png", LogoPng(100, 100), "image/png") });
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+            body.Should().Contain("/Admin/Settings", "the logo is saved, the page is loaded again");
+
+            // the page shows the message
+            (await admin.GetStringAsync("/Admin/Settings")).Should().Contain("The logo was uploaded").And.Contain(Failed);
+
+            // the icons from the current logo
+            (response, body) = await HtmlForms.SubmitDialogAsync(
+                admin,
+                "/Admin/Settings/CreateIcons",
+                new Dictionary<string, string> { ["AppIconBackground"] = "#000000" });
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+            body.Should().Contain(Failed);
+
+            this.Scalar("select count(*) from yaf_EventLog where Description like '%Creating the app icons failed%'")
+                .Should().BeGreaterThanOrEqualTo(2, "the errors are logged");
+
+            // the errors of the test
+            this.errorsBefore = this.EventLogErrors();
+        }
+        finally
+        {
+            Directory.Delete(icon);
+            File.Move(saved, icon);
+
+            await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/Settings",
+                "Save",
+                new Dictionary<string, string> { ["Input.BoardLogo"] = oldLogo ?? "YAFLogo.svg" });
+        }
+    }
+
     /// <summary>
     /// A png image with a red area.
     /// </summary>
