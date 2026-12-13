@@ -109,6 +109,49 @@ public class MailServiceTests
     }
 
     [Test]
+    [Description("A mail server with a login: the right password sends the mails, a wrong one is a temporary error of every mail")]
+    public async Task Sender_Logs_In_Test()
+    {
+        using var server = new FakeSmtpServer(password: "secret");
+
+        (await SendAsync(Sender(server.Port, password: "secret"), Mail("first@example.com")))
+            .Select(r => r.Outcome).Should().Equal(MailSendOutcome.Sent);
+
+        (await SendAsync(Sender(server.Port, password: "wrong"), Mail("second@example.com"), Mail("third@example.com")))
+            .Should().HaveCount(2).And.OnlyContain(r => r.Outcome == MailSendOutcome.Temporary && r.Error != null);
+
+        server.Delivered.Should().Equal("first@example.com");
+    }
+
+    [Test]
+    [Description("The connection is lost while a mail is sent: the mail is tried again later, the other mails are not tried")]
+    public async Task Sender_Connection_Lost_Test()
+    {
+        using var server = new FakeSmtpServer(dropAt: 1);
+
+        var results = await SendAsync(
+            Sender(server.Port),
+            Mail("first@example.com"),
+            Mail("second@example.com"),
+            Mail("third@example.com"));
+
+        results.Select(r => r.Outcome).Should().Equal(MailSendOutcome.Sent, MailSendOutcome.Temporary);
+        server.Delivered.Should().Equal("first@example.com");
+    }
+
+    [Test]
+    [Description("No mails: no connection; an unknown error is temporary")]
+    public async Task Sender_Without_Mails_Test()
+    {
+        using var server = new FakeSmtpServer();
+
+        (await SendAsync(Sender(server.Port))).Should().BeEmpty();
+        server.Connections.Should().Be(0);
+
+        SmtpMailSender.Classify(new NotSupportedException()).Should().Be(MailSendOutcome.Temporary);
+    }
+
+    [Test]
     [Description("A mail server that is not reachable: every mail gets the temporary error (they are sent again later)")]
     public async Task Sender_Server_Not_Reachable_Test()
     {
@@ -264,9 +307,14 @@ public class MailServiceTests
         return [.. connection.Select<MailQueue>().OrderBy(m => m.ID)];
     }
 
-    private static SmtpMailSender Sender(int port, TimeProvider clock = null)
+    private static SmtpMailSender Sender(int port, TimeProvider clock = null, string password = null)
     {
-        return new SmtpMailSender(Options.Create(new MailConfiguration { Host = "127.0.0.1", Port = port }))
+        var config = new MailConfiguration
+                     {
+                         Host = "127.0.0.1", Port = port, UserName = password is null ? null : "forum", Password = password
+                     };
+
+        return new SmtpMailSender(Options.Create(config))
                {
                    TimeProvider = clock ?? TimeProvider.System
                };

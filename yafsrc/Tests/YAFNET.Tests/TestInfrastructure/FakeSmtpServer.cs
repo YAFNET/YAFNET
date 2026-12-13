@@ -34,7 +34,8 @@ using System.Threading.Tasks;
 
 /// <summary>
 /// A small smtp server: it refuses some recipients for good (550) or for now (450), and refuses the sender after
-/// a number of mails (the throttling of a hoster). It accepts any number of connections.
+/// a number of mails (the throttling of a hoster). It can ask for a login (AUTH PLAIN) and close the connection
+/// without an answer at a mail. It accepts any number of connections.
 /// </summary>
 public sealed class FakeSmtpServer : IDisposable
 {
@@ -48,6 +49,10 @@ public sealed class FakeSmtpServer : IDisposable
 
     private readonly string throttleResponse;
 
+    private readonly string password;
+
+    private readonly int dropAt;
+
     private readonly ConcurrentQueue<string> delivered = new();
 
     private int connections;
@@ -56,8 +61,12 @@ public sealed class FakeSmtpServer : IDisposable
         IEnumerable<string> refused = null,
         IEnumerable<string> busy = null,
         int throttleAfter = int.MaxValue,
-        string throttleResponse = "421 You have exceeded your session messaging limits, closing session")
+        string throttleResponse = "421 You have exceeded your session messaging limits, closing session",
+        string password = null,
+        int dropAt = -1)
     {
+        this.password = password;
+        this.dropAt = dropAt;
         this.refused = new HashSet<string>(refused ?? [], StringComparer.OrdinalIgnoreCase);
         this.busy = new HashSet<string>(busy ?? [], StringComparer.OrdinalIgnoreCase);
         this.throttleAfter = throttleAfter;
@@ -140,7 +149,27 @@ public sealed class FakeSmtpServer : IDisposable
 
                 if (command.StartsWith("EHLO") || command.StartsWith("HELO"))
                 {
-                    await writer.WriteLineAsync("250 localhost");
+                    await writer.WriteLineAsync(this.password is null ? "250 localhost" : "250-localhost\r\n250 AUTH PLAIN");
+                }
+                else if (command.StartsWith("AUTH PLAIN"))
+                {
+                    // the credentials with the command or in the next line: \0user\0password
+                    var credentials = line.Length > 11 ? line[11..] : null;
+
+                    if (credentials is null)
+                    {
+                        await writer.WriteLineAsync("334 ");
+                        credentials = await reader.ReadLineAsync();
+                    }
+
+                    var password = Encoding.UTF8.GetString(Convert.FromBase64String(credentials!)).Split('\0')[^1];
+
+                    await writer.WriteLineAsync(password == this.password ? "235 ok" : "535 authentication failed");
+                }
+                else if (command.StartsWith("MAIL") && this.delivered.Count == this.dropAt)
+                {
+                    // the connection is lost
+                    break;
                 }
                 else if (command.StartsWith("MAIL") && this.delivered.Count >= this.throttleAfter)
                 {
