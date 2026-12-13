@@ -27,6 +27,7 @@ namespace YAF.Tests.Extensions;
 using YAF.Types.Constants;
 using YAF.Types.Flags;
 using YAF.Types.Models;
+using YAF.Types.Models.Identity;
 using YAF.Types.Objects.Model;
 
 /// <summary>
@@ -136,5 +137,24 @@ public class UserMessageModelTests
         message.MessageFlags.IsBBCode.Should().BeTrue();
         message.MessageFlags = new MessageFlags(0) { IsDeleted = true };
         message.Flags.Should().Be((int)MessageFlags.Flags.IsDeleted);
+    }
+
+    [Test]
+    [Description("A new login (also with a name or an id) gets an id, is not approved and has no lockout and no birthday yet")]
+    public void AspNetUsers_Constructors_Test()
+    {
+        var named = new AspNetUsers("alice");
+
+        named.UserName.Should().Be("alice");
+        Guid.TryParse(named.Id, out _).Should().BeTrue("a new user gets a new id");
+        named.IsApproved.Should().BeFalse();
+        named.LastLockoutDate!.Value.Year.Should().Be(1903);
+        named.Profile_Birthday!.Value.Year.Should().Be(1903);
+
+        var withId = new AspNetUsers("id-1", "bob");
+
+        withId.Id.Should().Be("id-1");
+        withId.UserName.Should().Be("bob");
+        new AspNetUsers().Id.Should().NotBe(named.Id);
     }
 }
