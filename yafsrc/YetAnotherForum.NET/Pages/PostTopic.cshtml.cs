@@ -232,7 +232,7 @@ public class PostTopicModel : ForumPage
     /// <summary>
     /// Handles the Load event of the Page control.
     /// </summary>
-    public async Task<IActionResult> OnGetAsync()
+    public IActionResult OnGet()
     {
         this.Input = new PostTopicInputModel {
             Persistent = true
@@ -244,16 +244,7 @@ public class PostTopicModel : ForumPage
             this.Input.From = this.PageBoardContext.PageUser.DisplayOrUserName();
         }
 
-        if (this.PageBoardContext.PageForumID == 0)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
-        }
-
-        if (!this.PageBoardContext.ForumPostAccess)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
+        // the forum and the post access are checked by OnPageHandlerExecuting
         this.Input.Priority = 0;
 
         // update options...
@@ -262,18 +253,7 @@ public class PostTopicModel : ForumPage
             return this.Page();
         }
 
-        if (this.PageBoardContext.PageTopicID > 0)
-        {
-            var check = await this.GetRepository<WatchTopic>().CheckAsync(
-                this.PageBoardContext.PageUserID,
-                this.PageBoardContext.PageTopicID);
-
-            this.Input.TopicWatch = check.HasValue;
-        }
-        else
-        {
-            this.Input.TopicWatch = this.PageBoardContext.PageUser.AutoWatchTopics;
-        }
+        this.Input.TopicWatch = this.PageBoardContext.PageUser.AutoWatchTopics;
 
         // the draft the user saved in this forum
         var draft = this.GetRepository<Draft>().GetTopicDraft(
@@ -300,7 +280,7 @@ public class PostTopicModel : ForumPage
     protected async Task<Message> PostReplyHandleNewTopicAsync()
     {
         // Check if Forum is Moderated
-        var isForumModerated = this.CheckForumModerateStatus(this.PageBoardContext.PageForum, true);
+        var isForumModerated = this.CheckForumModerateStatus(this.PageBoardContext.PageForum);
 
         // If Forum is Moderated
         if (isForumModerated)
@@ -567,14 +547,13 @@ public class PostTopicModel : ForumPage
     }
 
     /// <summary>
-    /// Checks the forum moderate status.
+    /// Checks the forum moderate status of a new topic.
     /// </summary>
     /// <param name="forumInfo">The forum information.</param>
-    /// <param name="isNewTopic">if set to <c>true</c> [is new topic].</param>
     /// <returns>
     /// Returns if the forum needs to be moderated
     /// </returns>
-    private bool CheckForumModerateStatus(Forum forumInfo, bool isNewTopic)
+    private bool CheckForumModerateStatus(Forum forumInfo)
     {
         // User Moderate override
         if (this.PageBoardContext.PageUser.UserFlags.Moderated)
@@ -585,11 +564,6 @@ public class PostTopicModel : ForumPage
         var forumModerated = forumInfo.ForumFlags.IsModerated;
 
         if (!forumModerated)
-        {
-            return false;
-        }
-
-        if (forumInfo.IsModeratedNewTopicOnly && !isNewTopic)
         {
             return false;
         }
