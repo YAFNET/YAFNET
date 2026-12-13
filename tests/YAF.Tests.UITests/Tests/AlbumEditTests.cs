@@ -117,11 +117,13 @@ public class AlbumEditTests : ForumTestBase
 
         var albumId = await this.CreateAlbumAsync($"Refused {Guid.NewGuid():N}".Substring(0, 20), images: 1);
 
-        // a text file and a file with another extension
-        foreach (var file in new[]
+        // a text file, a file with another extension and an empty image: refused with a message (the text file and
+        // the empty image showed the page again without a message)
+        foreach (var (file, message) in new[]
                      {
-                         new FilePayload { Name = "notes.txt", MimeType = "text/plain", Buffer = [65, 66] },
-                         new FilePayload { Name = "program.exe", MimeType = "application/octet-stream", Buffer = [77, 90] }
+                         (new FilePayload { Name = "notes.txt", MimeType = "text/plain", Buffer = [65, 66] }, "is not an allowed file type for upload."),
+                         (new FilePayload { Name = "program.exe", MimeType = "application/octet-stream", Buffer = [77, 90] }, "is not an allowed file type for upload."),
+                         (new FilePayload { Name = "empty.png", MimeType = "image/png", Buffer = [] }, "The file uploaded is not a proper image file.")
                      })
         {
             await this.GotoAsync($"EditAlbumImages?a={albumId}");
@@ -129,6 +131,7 @@ public class AlbumEditTests : ForumTestBase
             await this.ClickAndWaitAsync(this.Control("Upload"));
 
             (await this.Control("ImageDelete").CountAsync()).Should().Be(1, file.Name);
+            (await this.Page.ContentAsync()).Should().Contain(message, file.Name);
         }
 
         await this.GotoAsync($"EditAlbumImages?a={albumId}");
@@ -311,6 +314,7 @@ public class AlbumEditTests : ForumTestBase
                 new FilePayload { Name = "text.png", MimeType = "text/plain", Buffer = [65, 66, 67] });
             await this.ClickAndWaitAsync(this.Control("Upload"));
             (await this.Page.InnerTextAsync("body")).Should().NotContain("text.png");
+            (await this.Page.ContentAsync()).Should().Contain("The file uploaded is not a proper image file.");
 
             // another page fills the album, then the first page uploads
             var other = await this.Context.NewPageAsync();

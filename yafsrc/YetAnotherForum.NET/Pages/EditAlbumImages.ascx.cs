@@ -374,12 +374,7 @@ public partial class EditAlbumImages : ForumPageRegistered
     {
         var filePath = uploadedFile.PostedFile.FileName.Trim();
 
-        if (filePath.IsNotSet() || uploadedFile.PostedFile.ContentLength == 0)
-        {
-            return false;
-        }
-
-        if (uploadedFile.PostedFile.ContentType.ToLower().Contains("text"))
+        if (filePath.IsNotSet())
         {
             return false;
         }
@@ -393,13 +388,21 @@ public partial class EditAlbumImages : ForumPageRegistered
 
         // If we don't get a match from the db, then the extension is not allowed
         // also, check to see an image is being uploaded.
-        if (Array.IndexOf(imageExtensions, extension) != -1)
+        if (Array.IndexOf(imageExtensions, extension) == -1)
         {
-            return true;
+            this.PageBoardContext.Notify(this.GetTextFormatted("FILEERROR", extension), MessageTypes.warning);
+            return false;
         }
 
-        this.PageBoardContext.Notify(this.GetTextFormatted("FILEERROR", extension), MessageTypes.warning);
-        return false;
+        // an empty file or a text file with the name of an image (the page was shown again without a message)
+        if (uploadedFile.PostedFile.ContentLength == 0
+            || uploadedFile.PostedFile.ContentType.ToLower().Contains("text"))
+        {
+            this.PageBoardContext.Notify(this.GetText("EDIT_AVATAR", "INVALID_FILE"), MessageTypes.warning);
+            return false;
+        }
+
+        return true;
     }
 
     /// <summary>
