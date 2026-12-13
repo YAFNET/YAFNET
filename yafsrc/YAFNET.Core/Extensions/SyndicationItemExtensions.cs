@@ -53,9 +53,6 @@ public static class SyndicationItemExtensions
     /// <param name="content">
     /// The content (html).
     /// </param>
-    /// <param name="summary">
-    /// The summary (html; when not set, the content is used).
-    /// </param>
     /// <param name="link">
     /// The link of the item.
     /// </param>
@@ -72,7 +69,6 @@ public static class SyndicationItemExtensions
         this List<SyndicationItem> currentList,
         string title,
         string content,
-        string summary,
         string link,
         string id,
         DateTime posted,
@@ -90,18 +86,11 @@ public static class SyndicationItemExtensions
         si.Authors.Add(
             new SyndicationPerson(string.Empty, feed.Contributors[^1].Name, string.Empty));
         si.SourceFeed = feed;
-        if (summary.IsNotSet())
-        {
-            si.Summary = new TextSyndicationContent(
-                BoardContext.Current.Get<IBadWordReplace>().ReplaceHtml(content),
-                TextSyndicationContentKind.Html);
-        }
-        else
-        {
-            si.Summary = new TextSyndicationContent(
-                BoardContext.Current.Get<IBadWordReplace>().ReplaceHtml(summary),
-                TextSyndicationContentKind.Html);
-        }
+
+        // the summary is the content
+        si.Summary = new TextSyndicationContent(
+            BoardContext.Current.Get<IBadWordReplace>().ReplaceHtml(content),
+            TextSyndicationContentKind.Html);
 
         currentList.Add(si);
     }
