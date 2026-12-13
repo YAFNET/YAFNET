@@ -65,6 +65,12 @@ jobs:
       - name: Install Node Packages
         working-directory: ./yafsrc/YetAnotherForum.NET
         run: npm install
+      - name: Install the PostgreSQL client tools 18
+        # the backup in the upgrade tests runs pg_dump, which must not be older than the server (postgres:18 container)
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-18
+          echo "/usr/lib/postgresql/18/bin" >> "$GITHUB_PATH"
       - name: Upgrade tests
         working-directory: ./
         run: >-
