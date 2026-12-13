@@ -179,6 +179,42 @@ public class ChoicesTagHelperTests
             .Should().Throw<InvalidOperationException>();
     }
 
+    [Test]
+    [Description("A select in a partial view with a field prefix: the name and id get the prefix (an indexer without a dot), the same field again is read from the cache of the request, an own id stays")]
+    public void GenerateSelect_Adds_The_Field_Prefix_To_The_Name_And_Id()
+    {
+        var viewContext = this.ViewContext();
+
+        viewContext.ViewData.TemplateInfo.HtmlFieldPrefix = "Input";
+
+        var helper = new ChoicesTagHelper(this.generator, this.metadataProvider);
+
+        SelectListItem[] items = [new("A", "a")];
+
+        TagBuilder Select(string expression, object attributes = null) =>
+            helper.GenerateSelect(viewContext, null, null, expression, items, null, false, attributes);
+
+        var first = Select("Tags");
+
+        first.Attributes["name"].Should().Be("Input.Tags");
+        first.Attributes["id"].Should().Be("Input_Tags");
+
+        // the same field again (the name and the id of the last field are cached)
+        var again = Select("Tags");
+
+        again.Attributes["name"].Should().Be("Input.Tags");
+        again.Attributes["id"].Should().Be("Input_Tags");
+
+        Select("[0]").Attributes["name"].Should().Be("Input[0]", "an indexer is added without a dot");
+
+        var ownId = Select("Size", new { id = "page-size" });
+
+        ownId.Attributes["id"].Should().Be("page-size", "an own id is kept");
+        ownId.Attributes["name"].Should().Be("Input.Size");
+
+        Select(string.Empty).Attributes["name"].Should().Be("Input", "without an expression the prefix is the name");
+    }
+
     private static TagHelperContext Context(params TagHelperAttribute[] attributes) =>
         new("select", [.. attributes], new Dictionary<object, object>(), "test");
 
