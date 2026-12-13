@@ -54,6 +54,12 @@ public abstract class ForumHostTests
     /// </summary>
     protected HostApplication Host { get; private set; }
 
+    /// <summary>
+    /// Gets a value indicating whether the host handles errors like the published forum (the error page of the
+    /// forum) instead of the developer exception page.
+    /// </summary>
+    protected virtual bool ProductionErrors => false;
+
     [OneTimeSetUp]
     public async Task StartForumHost()
     {
@@ -64,7 +70,8 @@ public abstract class ForumHostTests
                     builder.RegisterInstance(this.Mails).As<IMailService>();
                     builder.RegisterInstance(this.OEmbed).As<OEmbed.Core.Interfaces.IOEmbed>();
                     builder.RegisterInstance(this.PluginMenuItems).As<YAF.Core.Plugins.IForumMenuItemProvider>();
-                });
+                },
+            productionErrors: this.ProductionErrors);
 
         using var browser = this.Host.CreateBrowser();
 

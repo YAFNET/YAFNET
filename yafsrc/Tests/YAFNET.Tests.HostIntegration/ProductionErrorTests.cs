@@ -1,0 +1,80 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+namespace YAF.Tests.HostIntegration;
+
+using YAF.Tests.HostIntegration.TestInfrastructure;
+
+/// <summary>
+/// The error page of the published forum (the exception handler of Program.cs outside of development): a guest
+/// sees a general message and a link to try the page again (only for a GET), the host admin also the message and the
+/// stack trace of the error, the error is in the event log.
+/// </summary>
+[TestFixture]
+[NonParallelizable]
+public class ProductionErrorTests : ForumHostTests
+{
+    /// <inheritdoc />
+    protected override bool ProductionErrors => true;
+
+    [Test]
+    public async Task Error_Page_Shows_The_Details_Only_To_The_Host_Admin()
+    {
+        const string General = "Something went wrong while processing your request.";
+
+        using var guest = this.Host.CreateBrowser();
+
+        using (var response = await guest.GetAsync(HostApplication.ThrowPage))
+        {
+            var body = await response.Content.ReadAsStringAsync();
+
+            response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+            body.Should().Contain(General).And.NotContain(HostApplication.ThrowMessage, "a guest sees no internals");
+            body.Should().Contain($"href=\"{HostApplication.ThrowPage}\"", "the page can be loaded again");
+            body.Should().NotContain("class=\"stacktrace");
+        }
+
+        // a post is not sent again by a link
+        using (var response = await guest.PostAsync(HostApplication.ThrowPage, null))
+        {
+            var body = await response.Content.ReadAsStringAsync();
+
+            response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+            body.Should().Contain(General).And.NotContain($"href=\"{HostApplication.ThrowPage}\"");
+        }
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        using (var response = await admin.GetAsync(HostApplication.ThrowPage))
+        {
+            var body = await response.Content.ReadAsStringAsync();
+
+            response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
+            body.Should().Contain(HostApplication.ThrowMessage, "the host admin sees the message");
+            body.Should().Contain("class=\"stacktrace").And.Contain("HostApplication", "and the stack trace");
+        }
+
+        this.Scalar($"select count(*) from yaf_EventLog where Description like '%{HostApplication.ThrowMessage}%'")
+            .Should().Be(3, "every error is logged");
+    }
+}

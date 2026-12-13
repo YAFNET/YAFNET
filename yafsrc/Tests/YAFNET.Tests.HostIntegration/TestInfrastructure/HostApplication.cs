@@ -234,6 +234,16 @@ public sealed class HostApplication : IAsyncDisposable
     public const string SitePage = "/site";
 
     /// <summary>
+    /// A page of the host application that fails with an <see cref="InvalidOperationException"/>.
+    /// </summary>
+    public const string ThrowPage = "/host/throw";
+
+    /// <summary>
+    /// The message of the error of <see cref="ThrowPage"/>.
+    /// </summary>
+    public const string ThrowMessage = "The test page failed on purpose";
+
+    /// <summary>
     /// The header the middleware of the host adds to the forum requests.
     /// </summary>
     public const string ForumRequestHeader = "X-Host-Forum-Request";
@@ -248,11 +258,16 @@ public sealed class HostApplication : IAsyncDisposable
     /// </param>
     /// <param name="configureContainer">Registrations of the test that replace forum services.</param>
     /// <param name="configuration">Configuration values of the test, they replace the values of the host.</param>
+    /// <param name="productionErrors">
+    /// True for the error handling of the published forum (the error page of the forum, like Program.cs outside of
+    /// development), false for the developer exception page with the details of an error.
+    /// </param>
     public async static Task<HostApplication> StartAsync(
         HostIdentityMode mode,
         bool areaScoped = false,
         Action<ContainerBuilder> configureContainer = null,
-        IDictionary<string, string> configuration = null)
+        IDictionary<string, string> configuration = null,
+        bool productionErrors = false)
     {
         DeleteOldContentRoots();
 
@@ -361,7 +376,14 @@ public sealed class HostApplication : IAsyncDisposable
             await scope.ServiceProvider.GetRequiredService<HostDbContext>().Database.EnsureCreatedAsync();
         }
 
-        app.UseDeveloperExceptionPage();
+        if (productionErrors)
+        {
+            app.UseExceptionHandler("/Error");
+        }
+        else
+        {
+            app.UseDeveloperExceptionPage();
+        }
 
         app.RegisterAutofac();
 
@@ -394,6 +416,12 @@ public sealed class HostApplication : IAsyncDisposable
 
         // a page of the host, the culture is the one of the host
         app.MapGet(SitePage, () => Results.Text(CultureInfo.CurrentUICulture.Name));
+
+        // a request that fails with an error (GET and POST)
+        app.MapMethods(
+            ThrowPage,
+            [HttpMethods.Get, HttpMethods.Post],
+            new Func<IResult>(() => throw new InvalidOperationException(ThrowMessage)));
 
         app.MapRazorPages();
 
