@@ -370,35 +370,10 @@ public class EditAvatarModel : ProfilePage
             this.Get<IWebHostEnvironment>().WebRootPath,
             this.Get<BoardFolders>().Uploads);
 
-        var extensionOld = Path.GetExtension(this.Upload.FileName);
-
-        var fileName = Path.Combine(uploadFolderPath, this.Upload.FileName.Replace(extensionOld, ".webp"));
-
-        var pos = fileName.LastIndexOfAny(['/', '\\']);
-
-        if (pos >= 0)
-        {
-            fileName = fileName[(pos + 1)..];
-        }
-
-        // filename can be only 255 characters long (due to table column)
-        if (fileName.Length > 255)
-        {
-            fileName = fileName[^255..];
-        }
-
-        var newFileName = $"{this.PageBoardContext.PageUserID}{Path.GetExtension(fileName)}";
+        // the avatar is always saved as webp, named after the user (the name of the uploaded file is not used)
+        var newFileName = $"{this.PageBoardContext.PageUserID}.webp";
 
         var filePath = Path.Combine(uploadFolderPath, newFileName);
-
-        // Validate that the requested file stays inside the base directory (both full paths: the folder of a board
-        // has a "/", the file was compared with its own full path and the upload failed on Windows)
-        var folderFullPath = Path.GetFullPath(uploadFolderPath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-
-        if (!Path.GetFullPath(filePath).StartsWith(folderFullPath, StringComparison.OrdinalIgnoreCase))
-        {
-            throw new UnauthorizedAccessException("Access denied.");
-        }
 
         // Delete old avatar
         if (System.IO.File.Exists(filePath))
