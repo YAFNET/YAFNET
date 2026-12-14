@@ -42,7 +42,7 @@
 		"codemirror": "^6.0.2",
 		"flag-icons": "^7.8.0",
 		"long-press-event": "^2.5.2",
-		"md.bootstrappersiandatetimepicker": "^5.0.1",
+		"md.bootstrappersiandatetimepicker": "^5.1.0",
 		"prismjs": "^1.30.0",
 		"scss": "^0.2.4",
 		"sortablejs": "^1.15.7",
