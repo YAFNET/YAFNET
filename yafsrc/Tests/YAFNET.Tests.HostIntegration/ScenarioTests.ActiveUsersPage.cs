@@ -23,6 +23,8 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using Microsoft.AspNetCore.TestHost;
+
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
@@ -102,5 +104,44 @@ public partial class ScenarioTests
         (response, _) = await HtmlForms.GetAsync(visitor, "/ActiveUsers");
 
         response.RequestMessage!.RequestUri!.AbsolutePath.Should().NotStartWithEquivalentOf("/ActiveUsers");
+    }
+
+    [Test]
+    public async Task A_Guest_Is_Active_From_The_Second_Request()
+    {
+        // a bot that keeps no cookies starts a new session with every request: it is no active user
+        var botAddress = System.Net.IPAddress.Parse("203.0.113.7");
+
+        using (var bot = new HttpClient(
+                   this.Host.App.GetTestServer().CreateHandler(context => context.Connection.RemoteIpAddress = botAddress))
+               {
+                   BaseAddress = new Uri("https://localhost/")
+               })
+        {
+            bot.DefaultRequestHeaders.UserAgent.ParseAdd(
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36");
+
+            for (var i = 0; i < 3; i++)
+            {
+                (await bot.GetAsync("/")).EnsureSuccessStatusCode();
+            }
+        }
+
+        this.Scalar("select count(*) from yaf_Active where IP = '203.0.113.7'").Should().Be(0);
+
+        // a browser gets the session cookie with the first page and is an active user with the next one
+        using var guest = this.Host.CreateBrowser(System.Net.IPAddress.Parse("203.0.113.8"));
+
+        var (visit, visitBody) = await HtmlForms.GetAsync(guest, "/");
+
+        OkPage(visit, visitBody);
+        visit.Headers.TryGetValues("Set-Cookie", out var cookies).Should().BeTrue();
+        cookies.Should().Contain(c => c.StartsWith(".YAFNET.Session="));
+        this.Scalar("select count(*) from yaf_Active where IP = '203.0.113.8'").Should().Be(0);
+
+        (visit, visitBody) = await HtmlForms.GetAsync(guest, "/");
+
+        OkPage(visit, visitBody);
+        this.Scalar("select count(*) from yaf_Active where IP = '203.0.113.8'").Should().Be(1);
     }
 }

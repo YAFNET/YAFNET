@@ -26,10 +26,12 @@ namespace YAF.Tests.Services;
 
 using Autofac;
 
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Options;
 
 using NSubstitute;
 
@@ -54,6 +56,8 @@ using YAF.Types.Objects;
 [NonParallelizable]
 public class LoadPageFromDatabaseTests
 {
+    private const string SessionCookie = ".YAFNET.Session";
+
     private TestBoardContext board;
 
     private TestDatabase db;
@@ -84,6 +88,8 @@ public class LoadPageFromDatabaseTests
                 b.RegisterInstance(aspNetUsers).As<IAspNetUsersHelper>();
                 b.RegisterInstance(this.roles).As<IAspNetRolesHelper>();
                 b.RegisterInstance(this.geoIp).As<IGeoIpCountryService>();
+                b.RegisterInstance(Options.Create(new SessionOptions { Cookie = { Name = SessionCookie } }))
+                    .As<IOptions<SessionOptions>>();
             },
             useDatabase: true);
 
@@ -103,6 +109,9 @@ public class LoadPageFromDatabaseTests
 
         this.board.HttpContext.Request.Path = "/";
         this.board.HttpContext.Connection.RemoteIpAddress = System.Net.IPAddress.Loopback;
+
+        // a guest that sends the session cookie back (from the second request on the guest is an active user)
+        this.board.HttpContext.Request.Headers.Cookie = $"{SessionCookie}=abc";
     }
 
     [TearDown]
@@ -184,7 +193,7 @@ public class LoadPageFromDatabaseTests
     [TestCase("", false)]
     public void Dark_Mode_Cookie_Test(string cookie, bool darkMode)
     {
-        this.board.HttpContext.Request.Headers.Cookie = $"YAF-Theme={cookie}";
+        this.board.HttpContext.Request.Headers.Cookie = $"{SessionCookie}=abc; YAF-Theme={cookie}";
         var @event = this.NewEvent();
 
         this.Handler().Handle(@event);
@@ -254,6 +263,65 @@ public class LoadPageFromDatabaseTests
 
         this.board.Current.GetRepository<Active>().GetSingle(a => a.SessionID == this.board.HttpContext.Session.Id)
             .ForumPage.Should().BeNullOrEmpty();
+    }
+
+    [Test]
+    [Description("The first request of a guest (no session cookie) is no active user: bots that keep no cookies start a new session with every request")]
+    public void First_Guest_Request_Is_Not_Active_Test()
+    {
+        this.board.HttpContext.Request.Headers.Cookie = "YAF-Theme=dark";
+
+        var @event = this.NewEvent(topicId: this.topic);
+
+        this.Handler().Handle(@event);
+
+        @event.PageLoadData.Item2.ID.Should().Be(this.guest);
+        @event.PageLoadData.Item1.ReadAccess.Should().BeTrue();
+        this.board.Current.GetRepository<Active>().Get(_ => true).Should().BeEmpty();
+    }
+
+    [Test]
+    [Description("A guest that sends the session cookie back is an active user")]
+    public void Returning_Guest_Request_Is_Active_Test()
+    {
+        this.Handler().Handle(this.NewEvent(topicId: this.topic));
+
+        var active = this.board.Current.GetRepository<Active>()
+            .GetSingle(a => a.SessionID == this.board.HttpContext.Session.Id);
+
+        active.UserID.Should().Be(this.guest);
+        active.TopicID.Should().Be(this.topic);
+    }
+
+    [Test]
+    [Description("A signed in user is an active user from the first request on (no session cookie yet)")]
+    public void First_Request_Of_Signed_In_User_Is_Active_Test()
+    {
+        this.board.HttpContext.Request.Headers.Cookie = string.Empty;
+        this.LoginAlice();
+
+        this.Handler().Handle(this.NewEvent(forumId: this.forum));
+
+        this.board.Current.GetRepository<Active>()
+            .GetSingle(a => a.SessionID == this.board.HttpContext.Session.Id).UserID.Should().Be(this.alice);
+    }
+
+    [Test]
+    [Description("A search engine is an active user from the first request on (it is found by the browser and the address)")]
+    public void First_Request_Of_Crawler_Is_Active_Test()
+    {
+        this.board.HttpContext.Request.Headers.Cookie = string.Empty;
+
+        var @event = this.NewEvent();
+        @event.UserRequestData.IsSearchEngine = true;
+
+        this.Handler().Handle(@event);
+
+        var active = this.board.Current.GetRepository<Active>()
+            .GetSingle(a => a.SessionID == this.board.HttpContext.Session.Id);
+
+        active.UserID.Should().Be(this.guest);
+        new ActiveFlags(active.Flags).IsCrawler.Should().BeTrue();
     }
 
     private LoadPageFromDatabase Handler(IEnumerable<EndpointDataSource> endpoints = null)

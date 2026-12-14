@@ -31,7 +31,9 @@ using System.Collections.Generic;
 using Microsoft.AspNetCore.Routing;
 
 using Microsoft.AspNetCore.Http.Extensions;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 using YAF.Types.Attributes;
 using YAF.Types.Models;
@@ -180,7 +182,8 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
                     @event.PageQueryData.TopicID,
                     @event.PageQueryData.MessageID,
                     @event.UserRequestData.IsSearchEngine,
-                    @event.UserRequestData.DontTrack,
+                    @event.UserRequestData.DontTrack
+                    || this.IsFirstGuestRequest(context, userKey, @event.UserRequestData.IsSearchEngine),
                     IsBackgroundRequest(context));
 
                 // if the user doesn't exist create the user...
@@ -277,6 +280,28 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
             // (a redirect can't be returned from here, the page would continue with missing data)
             throw;
         }
+    }
+
+    /// <summary>
+    /// A guest is an active user from the second request on, when the browser sends the session cookie back: a bot
+    /// that keeps no cookies (e.g. a headless browser behind changing proxy addresses) would start a new session
+    /// with every request and fill the active users with guests that are no visitors. Signed in users and search
+    /// engines (they are found by the browser and the address) are tracked from the first request.
+    /// </summary>
+    /// <param name="context">The context of the request.</param>
+    /// <param name="userKey">The key of the signed in user, null for a guest.</param>
+    /// <param name="isCrawler">Whether the request comes from a search engine crawler.</param>
+    /// <returns><see langword="true"/> if the request is the first request of a guest (no session cookie).</returns>
+    private bool IsFirstGuestRequest(HttpContext context, string userKey, bool isCrawler)
+    {
+        if (userKey != null || isCrawler)
+        {
+            return false;
+        }
+
+        var cookieName = this.Get<IOptions<SessionOptions>>().Value.Cookie.Name;
+
+        return !context.Request.Cookies.ContainsKey(cookieName);
     }
 
     /// <summary>
