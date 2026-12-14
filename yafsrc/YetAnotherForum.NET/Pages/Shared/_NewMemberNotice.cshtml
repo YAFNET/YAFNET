@@ -69,7 +69,7 @@
                 @Html.Raw(Text("NOTICE_TITLE", Html.Encode(user.DisplayOrUserName())))
             </div>
         </div>
-        <button type="button" class="btn-close new-member-notice-close"
+        <button type="button" class="btn-close"
                 aria-label="@localization.GetText("NEW_MEMBER", "NOTICE_CLOSE")"
                 title="@localization.GetText("NEW_MEMBER", "NOTICE_CLOSE")"
                 onclick="document.cookie=this.closest('section').dataset.cookie+'='+this.closest('section').dataset.user+';path=/;SameSite=Lax';this.closest('section').remove()">

@@ -50,18 +50,6 @@
     overflow-wrap: anywhere;
 }
 
-// a round close button (no background color: the dark mode inverts the button with a filter)
-.new-member-notice-close {
-    flex: 0 0 auto;
-    align-self: flex-start;
-    width: 1.75rem;
-    height: 1.75rem;
-    padding: 0;
-    border: 1px solid var(--bs-border-color);
-    border-radius: 50%;
-    background-size: .6rem;
-}
-
 .new-member-notice-limits {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
