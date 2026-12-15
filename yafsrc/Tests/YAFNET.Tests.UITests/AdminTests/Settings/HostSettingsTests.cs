@@ -576,7 +576,7 @@ public class HostSettingsTests(ComposeScenario scenario) : DatabaseTestBase(scen
                 // the button is on another tab
                 await page.RunAndWaitForNextPageAsync(() => button.EvaluateAsync("b => b.form.requestSubmit(b)"));
 
-                Assert.That(await page.ContentAsync(), Does.Contain("The cache was cleared."), "No message after the cache was cleared");
+                Assert.That(await page.ContentAsync(), Does.Contain("The cache of all boards was cleared."), "No message after the cache was cleared");
                 Assert.That(await page.Locator("#Input_SearchPermissions option").CountAsync(), Is.GreaterThan(0), "The select of the search permissions is empty");
                 Assert.That(await page.Locator("#Input_SpamServiceType option").CountAsync(), Is.GreaterThan(0), "The select of the spam service is empty");
             });
