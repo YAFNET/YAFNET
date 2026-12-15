@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Não pode eliminar esta categoria porque tem pelo menos um fórum atribuído.\\nPara mover fóruns, clique em \"Editar\" e altere a categoria atribuída ao fórum."
+            "#text": "Não pode eliminar esta categoria porque tem pelo menos um fórum atribuído. Para mover fóruns, clique em \"Editar\" e altere a categoria atribuída ao fórum."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Tem a certeza de que quer alterar o modo de recuperação da base de dados?\\nA operação pode tornar a BD inacessível e demorar algum tempo.\\nFAÇA-O APENAS SE SOUBER O QUE ESTÁ A FAZER!"
+            "#text": "Tem a certeza de que quer alterar o modo de recuperação da base de dados? A operação pode tornar a BD inacessível e demorar algum tempo. FAÇA-O APENAS SE SOUBER O QUE ESTÁ A FAZER!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "Falha no envio do e-mail.\\n\\n{0}"
+            "#text": "Falha no envio do e-mail. {0}"
           },
           {
             "@tag": "MESSAGE",

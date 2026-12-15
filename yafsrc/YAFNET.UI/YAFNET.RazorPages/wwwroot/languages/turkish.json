@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Bu kategoriye en az bir forum atanmış olduğu için kategoriyi silemezsiniz.\\nForumları taşımak için \"Düzenle\"ye tıklayın ve forumun atandığı kategoriyi değiştirin."
+            "#text": "Bu kategoriye en az bir forum atanmış olduğu için kategoriyi silemezsiniz. Forumları taşımak için \"Düzenle\"ye tıklayın ve forumun atandığı kategoriyi değiştirin."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Veritabanı kurtarma modunuzu değiştirmek istediğinizden emin misiniz? \\nBu işlem veritabanını erişilemez hale getirebilir ve biraz zaman alabilir.\\nBUNU SADECE NE YAPTIĞINIZI BİLİYORSANIZ YAPIN!"
+            "#text": "Veritabanı kurtarma modunuzu değiştirmek istediğinizden emin misiniz? Bu işlem veritabanını erişilemez hale getirebilir ve biraz zaman alabilir. BUNU SADECE NE YAPTIĞINIZI BİLİYORSANIZ YAPIN!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "E-posta gönderilememiştir.\\n\\n{0}"
+            "#text": "E-posta gönderilememiştir. {0}"
           },
           {
             "@tag": "MESSAGE",

@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Tuto kategorii nemůžete smazat, protože je k ní přiřazeno alespoň jedno fórum.\\nChcete-li fóra přesunout, klikněte na „Upravit“ a změňte kategorii, do které je fórum přiřazeno."
+            "#text": "Tuto kategorii nemůžete smazat, protože je k ní přiřazeno alespoň jedno fórum. Chcete-li fóra přesunout, klikněte na „Upravit“ a změňte kategorii, do které je fórum přiřazeno."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Opravdu chcete změnit režim obnovy databáze?\\nOperace může způsobit, že databáze bude nedostupná a může chvíli trvat.\\nUDĚLEJTE TO POUZE V PŘÍPADĚ, ŽE VÍTE, CO DĚLÁTE!"
+            "#text": "Opravdu chcete změnit režim obnovy databáze? Operace může způsobit, že databáze bude nedostupná a může chvíli trvat. UDĚLEJTE TO POUZE V PŘÍPADĚ, ŽE VÍTE, CO DĚLÁTE!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "E-mail se nepodařilo odeslat.\\n\\n{0}"
+            "#text": "E-mail se nepodařilo odeslat. {0}"
           },
           {
             "@tag": "MESSAGE",

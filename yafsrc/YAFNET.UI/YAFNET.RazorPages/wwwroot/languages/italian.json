@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Non puoi eliminare questa categoria perché ha almeno un forum assegnato.\\nPer spostare i forum fai clic su \"Modifica\" e cambia la categoria a cui è assegnato il forum."
+            "#text": "Non puoi eliminare questa categoria perché ha almeno un forum assegnato. Per spostare i forum fai clic su \"Modifica\" e cambia la categoria a cui è assegnato il forum."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Vuoi davvero cambiare la modalità di recupero del database?\\nL'operazione può rendere il database inaccessibile e richiedere un po' di tempo.\\nFALLO SOLO SE SAI COSA STAI FACENDO!"
+            "#text": "Vuoi davvero cambiare la modalità di recupero del database? L'operazione può rendere il database inaccessibile e richiedere un po' di tempo. FALLO SOLO SE SAI COSA STAI FACENDO!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "Invio dell'e-mail non riuscito.\\n\\n{0}"
+            "#text": "Invio dell'e-mail non riuscito. {0}"
           },
           {
             "@tag": "MESSAGE",

@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Nu puteți șterge această categorie, deoarece are cel puțin un forum asociat.\\nPentru a muta forumurile, faceți clic pe „Editați” și schimbați categoria la care este asociat forumul."
+            "#text": "Nu puteți șterge această categorie, deoarece are cel puțin un forum asociat. Pentru a muta forumurile, faceți clic pe „Editați” și schimbați categoria la care este asociat forumul."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Sunteți sigur că doriți să schimbați modul de recuperare a bazei de date?\\nOperațiunea poate face ca baza de date să fie inaccesibilă și poate dura puțin timp.\\nFĂCEȚI ACEST LUCRU DOAR DACĂ ȘTIȚI CE FACEȚI!"
+            "#text": "Sunteți sigur că doriți să schimbați modul de recuperare a bazei de date? Operațiunea poate face ca baza de date să fie inaccesibilă și poate dura puțin timp. FĂCEȚI ACEST LUCRU DOAR DACĂ ȘTIȚI CE FACEȚI!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "Trimiterea e-mailului nu a reușit.\\n\\n{0}"
+            "#text": "Trimiterea e-mailului nu a reușit. {0}"
           },
           {
             "@tag": "MESSAGE",

@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Du kannst diese Kategorie nicht löschen, da ihr mindestens ein Forum zugeordnet ist.\\nUm Foren zu verschieben, klicke auf \"Bearbeiten\" und ändere die Kategorie des Forums."
+            "#text": "Du kannst diese Kategorie nicht löschen, da ihr mindestens ein Forum zugeordnet ist. Um Foren zu verschieben, klicke auf \"Bearbeiten\" und ändere die Kategorie des Forums."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Bist du sicher, dass du den Wiederherstellungsmodus der Datenbank ändern möchtest?\\nDer Vorgang kann die Datenbank unzugänglich machen und eine Weile dauern.\\nMACH DAS NUR, WENN DU WEISST, WAS DU TUST!"
+            "#text": "Bist du sicher, dass du den Wiederherstellungsmodus der Datenbank ändern möchtest? Der Vorgang kann die Datenbank unzugänglich machen und eine Weile dauern. MACH DAS NUR, WENN DU WEISST, WAS DU TUST!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "Die E-Mail konnte nicht gesendet werden.\\n\\n{0}"
+            "#text": "Die E-Mail konnte nicht gesendet werden. {0}"
           },
           {
             "@tag": "MESSAGE",

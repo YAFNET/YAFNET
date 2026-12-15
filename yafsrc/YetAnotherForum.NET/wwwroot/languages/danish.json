@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Du kan ikke slette denne kategori, da mindst ét forum er tilknyttet den.\\nFor at flytte fora skal du klikke på \"Rediger\" og ændre den kategori, forummet er tilknyttet."
+            "#text": "Du kan ikke slette denne kategori, da mindst ét forum er tilknyttet den. For at flytte fora skal du klikke på \"Rediger\" og ændre den kategori, forummet er tilknyttet."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Er du sikker på, at du vil ændre din databasegendannelsestilstand?\\nHandlingen kan gøre DB utilgængelig og kan tage lidt tid.\\nGØR KUN DETTE HVIS DU VED, HVAD DU GØR!"
+            "#text": "Er du sikker på, at du vil ændre din databasegendannelsestilstand? Handlingen kan gøre DB utilgængelig og kan tage lidt tid. GØR KUN DETTE HVIS DU VED, HVAD DU GØR!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "Det lykkedes ikke at sende e-mailen.\\n\\n{0}"
+            "#text": "Det lykkedes ikke at sende e-mailen. {0}"
           },
           {
             "@tag": "MESSAGE",

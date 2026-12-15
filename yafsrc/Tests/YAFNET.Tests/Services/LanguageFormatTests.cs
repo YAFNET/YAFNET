@@ -77,6 +77,36 @@ public partial class LanguageFormatTests
     }
 
     [Test]
+    [Description("No text has a written \\n (backslash n): the messages and dialogs show the text as it is, e.g. \"Failed to send email.\\n\\nThe mail server ...\"")]
+    public void Texts_Have_No_Written_Line_Breaks_Test()
+    {
+        var root = FindSourceRoot();
+
+        if (root is null)
+        {
+            Assert.Ignore("The source code is not available next to the tests.");
+        }
+
+        var errors = new List<string>();
+
+        foreach (var folder in new[]
+                                 {
+                                     Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages"),
+                                     Path.Combine(root, "YAFNET.UI", "YAFNET.RazorPages", "wwwroot", "languages")
+                                 }.Where(Directory.Exists))
+        {
+            foreach (var file in Directory.EnumerateFiles(folder, "*.json"))
+            {
+                errors.AddRange(
+                    ReadTexts(file).Where(t => t.Value.Contains(@"\n"))
+                        .Select(t => $"{Path.GetRelativePath(root, file)}: {t.Key} \"{t.Value}\""));
+            }
+        }
+
+        errors.Should().BeEmpty();
+    }
+
+    [Test]
     [Description("The date and time formats of all languages show the date (they were translated as words, e.g. Russian showed \"Дюймовый\" instead of the date)")]
     public void Date_Formats_Show_The_Date_Test()
     {

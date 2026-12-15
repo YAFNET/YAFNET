@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Bạn không thể xóa chuyên mục này vì có ít nhất một diễn đàn thuộc chuyên mục.\\nĐể chuyển diễn đàn, nhấp vào \"Sửa\" và thay đổi chuyên mục của diễn đàn."
+            "#text": "Bạn không thể xóa chuyên mục này vì có ít nhất một diễn đàn thuộc chuyên mục. Để chuyển diễn đàn, nhấp vào \"Sửa\" và thay đổi chuyên mục của diễn đàn."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Bạn có chắc chắn muốn thay đổi chế độ khôi phục cơ sở dữ liệu không?\\nThao tác này có thể khiến cơ sở dữ liệu không truy cập được và có thể mất một lúc.\\nCHỈ LÀM VIỆC NÀY NẾU BẠN BIẾT MÌNH ĐANG LÀM GÌ!"
+            "#text": "Bạn có chắc chắn muốn thay đổi chế độ khôi phục cơ sở dữ liệu không? Thao tác này có thể khiến cơ sở dữ liệu không truy cập được và có thể mất một lúc. CHỈ LÀM VIỆC NÀY NẾU BẠN BIẾT MÌNH ĐANG LÀM GÌ!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "Không gửi được email.\\n\\n{0}"
+            "#text": "Không gửi được email. {0}"
           },
           {
             "@tag": "MESSAGE",

@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Nie można usunąć tej kategorii, ponieważ ma przypisane co najmniej jedno forum.\\nAby przenieść fora, kliknij \"Edytuj\" i zmień kategorię, do której forum jest przypisane."
+            "#text": "Nie można usunąć tej kategorii, ponieważ ma przypisane co najmniej jedno forum. Aby przenieść fora, kliknij \"Edytuj\" i zmień kategorię, do której forum jest przypisane."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Czy na pewno chcesz zmienić tryb odzyskiwania bazy danych?\\nOperacja może uniemożliwić dostęp do bazy danych i chwilę potrwać.\\nRÓB TO TYLKO WTEDY, GDY WIESZ, CO ROBISZ!"
+            "#text": "Czy na pewno chcesz zmienić tryb odzyskiwania bazy danych? Operacja może uniemożliwić dostęp do bazy danych i chwilę potrwać. RÓB TO TYLKO WTEDY, GDY WIESZ, CO ROBISZ!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "Nie udało się wysłać e-maila.\\n\\n{0}"
+            "#text": "Nie udało się wysłać e-maila. {0}"
           },
           {
             "@tag": "MESSAGE",

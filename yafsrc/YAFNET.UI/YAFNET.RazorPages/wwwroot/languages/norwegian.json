@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Du kan ikke slette denne kategorien fordi minst ett forum hører til den.\\nFor å flytte forum klikker du på \"Rediger\" og endrer kategorien forumet hører til."
+            "#text": "Du kan ikke slette denne kategorien fordi minst ett forum hører til den. For å flytte forum klikker du på \"Rediger\" og endrer kategorien forumet hører til."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Er du sikker på at du vil endre gjenopprettingsmodusen for databasen?\\nOperasjonen kan gjøre databasen utilgjengelig og kan ta litt tid.\\nGJØR DETTE BARE HVIS DU VET HVA DU GJØR!"
+            "#text": "Er du sikker på at du vil endre gjenopprettingsmodusen for databasen? Operasjonen kan gjøre databasen utilgjengelig og kan ta litt tid. GJØR DETTE BARE HVIS DU VET HVA DU GJØR!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "Klarte ikke å sende e-posten.\\n\\n{0}"
+            "#text": "Klarte ikke å sende e-posten. {0}"
           },
           {
             "@tag": "MESSAGE",

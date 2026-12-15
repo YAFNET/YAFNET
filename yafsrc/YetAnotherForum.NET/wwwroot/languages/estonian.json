@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Seda kategooriat ei saa kustutada, kuna sellele on määratud vähemalt üks foorum.\\nFoorumite teisaldamiseks klõpsake „Muuda“ ja muutke foorumi kategooriat."
+            "#text": "Seda kategooriat ei saa kustutada, kuna sellele on määratud vähemalt üks foorum. Foorumite teisaldamiseks klõpsake „Muuda“ ja muutke foorumi kategooriat."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Kas olete kindel, et soovite andmebaasi taasterežiimi muuta?\\nToiming võib muuta andmebaasi kättesaamatuks ja võib võtta veidi aega.\\nTEHKE SEDA AINULT SIIS, KUI TEATE, MIDA TEETE!"
+            "#text": "Kas olete kindel, et soovite andmebaasi taasterežiimi muuta? Toiming võib muuta andmebaasi kättesaamatuks ja võib võtta veidi aega. TEHKE SEDA AINULT SIIS, KUI TEATE, MIDA TEETE!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "E-kirja saatmine ebaõnnestus.\\n\\n{0}"
+            "#text": "E-kirja saatmine ebaõnnestus. {0}"
           },
           {
             "@tag": "MESSAGE",

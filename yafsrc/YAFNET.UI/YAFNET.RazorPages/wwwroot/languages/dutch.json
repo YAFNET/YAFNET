@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Je kunt deze categorie niet verwijderen, omdat er minstens één forum aan is toegewezen.\\nOm forums te verplaatsen, klik je op \"Bewerken\" en wijzig je de categorie van het forum."
+            "#text": "Je kunt deze categorie niet verwijderen, omdat er minstens één forum aan is toegewezen. Om forums te verplaatsen, klik je op \"Bewerken\" en wijzig je de categorie van het forum."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Weet je zeker dat je de herstelmodus van de database wilt wijzigen?\\nDeze actie kan de database ontoegankelijk maken en kan enige tijd duren.\\nDOE DIT ALLEEN ALS JE WEET WAT JE DOET!"
+            "#text": "Weet je zeker dat je de herstelmodus van de database wilt wijzigen? Deze actie kan de database ontoegankelijk maken en kan enige tijd duren. DOE DIT ALLEEN ALS JE WEET WAT JE DOET!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "Verzenden van e-mail mislukt.\\n\\n{0}"
+            "#text": "Verzenden van e-mail mislukt. {0}"
           },
           {
             "@tag": "MESSAGE",

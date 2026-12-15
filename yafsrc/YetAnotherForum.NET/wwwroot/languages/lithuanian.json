@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Šios kategorijos ištrinti negalima, nes jai priskirtas bent vienas forumas.\\nNorėdami perkelti forumus, spustelėkite „Redaguoti“ ir pakeiskite forumo kategoriją."
+            "#text": "Šios kategorijos ištrinti negalima, nes jai priskirtas bent vienas forumas. Norėdami perkelti forumus, spustelėkite „Redaguoti“ ir pakeiskite forumo kategoriją."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Ar tikrai norite pakeisti duomenų bazės atkūrimo režimą?\\nDėl šios operacijos DB gali tapti neprieinama ir tai gali šiek tiek užtrukti.\\nDARYKITE TAI TIK TADA, JEI ŽINOTE, KĄ DAROTE!"
+            "#text": "Ar tikrai norite pakeisti duomenų bazės atkūrimo režimą? Dėl šios operacijos DB gali tapti neprieinama ir tai gali šiek tiek užtrukti. DARYKITE TAI TIK TADA, JEI ŽINOTE, KĄ DAROTE!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "Nepavyko išsiųsti el. laiško.\\n\\n{0}"
+            "#text": "Nepavyko išsiųsti el. laiško. {0}"
           },
           {
             "@tag": "MESSAGE",

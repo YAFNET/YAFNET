@@ -4789,7 +4789,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "No puede eliminar esta categoría porque tiene al menos un foro asignado.\\nPara mover los foros, haga clic en \"Editar\" y cambie la categoría a la que está asignado el foro."
+            "#text": "No puede eliminar esta categoría porque tiene al menos un foro asignado. Para mover los foros, haga clic en \"Editar\" y cambie la categoría a la que está asignado el foro."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -7688,7 +7688,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "¿Seguro que quiere cambiar el modo de recuperación de la base de datos?\\nLa operación puede dejar la BD inaccesible y tardar un poco.\\n¡HÁGALO SOLO SI SABE LO QUE ESTÁ HACIENDO!"
+            "#text": "¿Seguro que quiere cambiar el modo de recuperación de la base de datos? La operación puede dejar la BD inaccesible y tardar un poco. ¡HÁGALO SOLO SI SABE LO QUE ESTÁ HACIENDO!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -12289,7 +12289,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "No se pudo enviar el correo.\\n\\n{0}"
+            "#text": "No se pudo enviar el correo. {0}"
           },
           {
             "@tag": "MESSAGE",
