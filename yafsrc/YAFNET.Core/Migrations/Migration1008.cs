@@ -38,9 +38,9 @@ using YAF.Types.Models.Identity;
 /// Migration 1008: removes the unique poll votes of YAF.NET 3.x, adds the missing keys of old SQL Server databases and
 /// the tables and columns of the drafts, bookmarks, warnings, user notes, canned replies, mail queue, scheduled topics,
 /// topic events, passkeys, the auto-lock of topics and the view permission of custom profile fields, deletes the
-/// one-sided friendships and saves the board setting AllowUsersHidePollResults under its own name.
+/// one-sided friendships, saves the board setting AllowUsersHidePollResults under its own name and converts the MySQL tables to utf8mb4.
 /// </summary>
-[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics, the auto-lock of topics (forum settings), the events of topics, the passkeys of the users and the notes of the moderators about users, the canned replies and the mail queue, the view permission of the custom profile fields, deletes the friendships that were only removed for one of the two members, renames the board setting AllowViewPollVotesIfNoPollAcces to AllowUsersHidePollResults (the value is kept).")]
+[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics, the auto-lock of topics (forum settings), the events of topics, the passkeys of the users and the notes of the moderators about users, the canned replies and the mail queue, the view permission of the custom profile fields, deletes the friendships that were only removed for one of the two members, renames the board setting AllowViewPollVotesIfNoPollAcces to AllowUsersHidePollResults (the value is kept), converts the MySQL tables to the character set utf8mb4 (texts with emoji).")]
 public class Migration1008 : MigrationBase
 {
     /// <summary>
@@ -97,6 +97,12 @@ public class Migration1008 : MigrationBase
         if (this.Db.GetDialectProvider().Kind == DbKind.SqlServer)
         {
             this.AddMissingKeysOfOldVersions();
+        }
+
+        if (OrmLiteConfig.DialectProvider.SQLServerName() == "MySQL")
+        {
+            // the string columns were utf8mb3 (NVARCHAR), a text with an emoji could not be saved
+            Migration01.ConvertToUtf8Mb4(this.Db, this.MigrationLog);
         }
     }
 

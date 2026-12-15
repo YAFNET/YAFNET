@@ -101,6 +101,20 @@ public partial class UpgradeTests
         state.Topics.Should().Contain(seed.TopicSubject);
         state.Messages.Should().Contain(seed.TopicMessages);
 
+        if (databaseType == DatabaseType.MySql)
+        {
+            // NVARCHAR is utf8mb3 in MySQL: a text with an emoji could not be saved
+            var otherCharacterSets = await database.QueryAsync(
+                """
+                select TABLE_NAME, COLUMN_NAME, COLLATION_NAME from information_schema.COLUMNS
+                where TABLE_SCHEMA = DATABASE() and CHARACTER_SET_NAME is not null
+                and (CHARACTER_SET_NAME <> 'utf8mb4' or COLLATION_NAME <> 'utf8mb4_unicode_ci')
+                """);
+
+            otherCharacterSets.Select(c => $"{c[0]}.{c[1]} {c[2]}").Should()
+                .BeEmpty("the upgrade converts every table to utf8mb4");
+        }
+
         // the upgrade renames the files of the attachments (user and attachment id)
         foreach (var attachment in attachments)
         {

@@ -35,6 +35,9 @@ public class YafMySqlDialectProvider : MySqlDialectProvider
     public YafMySqlDialectProvider()
     {
         this.NamingStrategy = new YafNamingStrategyBaseOverride();
+
+        // utf8mb4 instead of NVARCHAR (utf8mb3)
+        this.RegisterConverter<string>(new YafMySqlStringConverter());
     }
 
     /// <summary>

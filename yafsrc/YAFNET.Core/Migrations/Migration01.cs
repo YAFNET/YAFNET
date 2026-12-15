@@ -24,6 +24,11 @@
 
 namespace YAF.Core.Migrations;
 
+using System;
+using System.Data;
+using System.Linq;
+using System.Text;
+
 using ServiceStack.DataAnnotations;
 
 using YAF.Types.Models;
@@ -35,7 +40,7 @@ using YAF.Types.Models;
 public class Migration01 : MigrationBase
 {
     /// <summary>
-    /// Creates all tables of the forum and the identity tables; on MySQL the Topic table gets the utf8mb4 character set.
+    /// Creates all tables of the forum and the identity tables; on MySQL all tables get the utf8mb4 character set.
     /// </summary>
     public override void Up()
     {
@@ -120,5 +125,108 @@ public class Migration01 : MigrationBase
 
         this.Db.ExecuteSql($"ALTER TABLE {this.Db.GetTableName<Topic>()} CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;");
         this.Db.ExecuteSql($"ALTER TABLE {this.Db.GetTableName<Topic>()} MODIFY Topic TEXT CHARSET utf8mb4;");
+
+        ConvertToUtf8Mb4(this.Db, this.MigrationLog);
+    }
+
+    /// <summary>
+    /// MySQL: every table of the forum gets the character set utf8mb4 (collation utf8mb4_unicode_ci, as the topics).
+    /// The string columns were created as NVARCHAR, which is always utf8mb3 in MySQL and MariaDB: a text with an
+    /// emoji or another character outside of the Basic Multilingual Plane (e.g. a topic name in the subject of a
+    /// mail, a user name, a description) could not be saved ("Incorrect string value"). Only the tables with a
+    /// column of another character set or collation are converted. A column that a foreign key uses can not be
+    /// changed (also not with FOREIGN_KEY_CHECKS = 0 in MariaDB): the foreign keys on string columns (the user and
+    /// role ids of the identity tables) are dropped before and added again after the conversion. A table that can not
+    /// be converted (e.g. two values of a unique column are equal in the new collation) is kept and named in the log
+    /// of the migration.
+    /// </summary>
+    /// <param name="db">The database.</param>
+    /// <param name="log">The log of the migration.</param>
+    internal static void ConvertToUtf8Mb4(IDbConnection db, StringBuilder log)
+    {
+        // the tables of the forum start with the object qualifier (e.g. yaf_)
+        var topicTable = db.GetTableName<Topic>();
+        var prefix = $"{topicTable[..^nameof(Topic).Length].Replace("_", "\\_")}%";
+
+        var tables = db.Column<string>(
+            """
+            SELECT DISTINCT TABLE_NAME FROM information_schema.COLUMNS
+            WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME LIKE @prefix AND CHARACTER_SET_NAME IS NOT NULL
+            AND (CHARACTER_SET_NAME <> 'utf8mb4' OR COLLATION_NAME <> 'utf8mb4_unicode_ci')
+            """,
+            new { prefix });
+
+        if (tables.Count == 0)
+        {
+            return;
+        }
+
+        // the foreign keys on string columns, with the columns in the order of the key
+        var keys = db.Select<(string Table, string Name, string Column, string ReferencedTable, string ReferencedColumn, string UpdateRule, string DeleteRule)>(
+            """
+            SELECT k.TABLE_NAME, k.CONSTRAINT_NAME, k.COLUMN_NAME, k.REFERENCED_TABLE_NAME, k.REFERENCED_COLUMN_NAME,
+                   r.UPDATE_RULE, r.DELETE_RULE
+            FROM information_schema.KEY_COLUMN_USAGE k
+            JOIN information_schema.REFERENTIAL_CONSTRAINTS r
+                ON r.CONSTRAINT_SCHEMA = k.CONSTRAINT_SCHEMA AND r.CONSTRAINT_NAME = k.CONSTRAINT_NAME
+                AND r.TABLE_NAME = k.TABLE_NAME
+            JOIN information_schema.COLUMNS c
+                ON c.TABLE_SCHEMA = k.TABLE_SCHEMA AND c.TABLE_NAME = k.TABLE_NAME AND c.COLUMN_NAME = k.COLUMN_NAME
+            WHERE k.TABLE_SCHEMA = DATABASE() AND k.TABLE_NAME LIKE @prefix AND k.REFERENCED_TABLE_NAME IS NOT NULL
+            AND c.CHARACTER_SET_NAME IS NOT NULL
+            ORDER BY k.TABLE_NAME, k.CONSTRAINT_NAME, k.ORDINAL_POSITION
+            """,
+            new { prefix })
+            .GroupBy(k => (k.Table, k.Name))
+            .Select(
+                g => (
+                    g.Key.Table,
+                    g.Key.Name,
+                    Columns: string.Join(", ", g.Select(k => $"`{k.Column}`")),
+                    ReferencedTable: g.First().ReferencedTable,
+                    ReferencedColumns: string.Join(", ", g.Select(k => $"`{k.ReferencedColumn}`")),
+                    g.First().UpdateRule,
+                    g.First().DeleteRule))
+            .ToList();
+
+        db.ExecuteSql("SET FOREIGN_KEY_CHECKS = 0;");
+
+        try
+        {
+            foreach (var key in keys)
+            {
+                db.ExecuteSql($"ALTER TABLE `{key.Table}` DROP FOREIGN KEY `{key.Name}`;");
+            }
+
+            foreach (var table in tables)
+            {
+                try
+                {
+                    db.ExecuteSql($"ALTER TABLE `{table}` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;");
+                }
+                catch (Exception ex)
+                {
+                    log.AppendLine($"The table {table} could not be converted to utf8mb4: {ex.Message}");
+                }
+            }
+
+            foreach (var key in keys)
+            {
+                try
+                {
+                    db.ExecuteSql(
+                        $"ALTER TABLE `{key.Table}` ADD CONSTRAINT `{key.Name}` FOREIGN KEY ({key.Columns}) REFERENCES `{key.ReferencedTable}` ({key.ReferencedColumns}) ON UPDATE {key.UpdateRule} ON DELETE {key.DeleteRule};");
+                }
+                catch (Exception ex)
+                {
+                    // e.g. one of the two tables could not be converted
+                    log.AppendLine($"The foreign key {key.Name} could not be added again: {ex.Message}");
+                }
+            }
+        }
+        finally
+        {
+            db.ExecuteSql("SET FOREIGN_KEY_CHECKS = 1;");
+        }
     }
 }
