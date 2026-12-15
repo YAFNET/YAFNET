@@ -81,6 +81,31 @@ public static class PageExtensions
             return System.Text.RegularExpressions.Regex.Match(href, @"/forum/(\d+)/").Groups[1].Value;
         }
 
+        /// <summary>
+        /// Checks as the given user that the member is not in the friend list (a removed friendship ends for both
+        /// members).
+        /// </summary>
+        /// <param name="testSettings">The test settings.</param>
+        /// <param name="userName">The user name.</param>
+        /// <param name="password">The password.</param>
+        /// <param name="friendName">The name of the member that must not be listed.</param>
+        public async Task AssertNotFriendAsync(TestConfig testSettings, string userName, string password, string friendName)
+        {
+            Assert.That(
+                await page.LoginUserAsync(
+                    testSettings,
+                    userName,
+                    password), Is.True,
+                "Login failed");
+
+            await page.GotoAsync($"{testSettings.TestForumUrl}MyFriends");
+
+            Assert.That(
+                await page.Locator(".friend-card", new PageLocatorOptions { HasText = friendName }).CountAsync(),
+                Is.Zero,
+                $"{friendName} is still listed as a friend of {userName}");
+        }
+
         public async Task RemoveFriendRequestAsync(TestConfig testSettings, string userName, string password)
         {
             // Log user in first!

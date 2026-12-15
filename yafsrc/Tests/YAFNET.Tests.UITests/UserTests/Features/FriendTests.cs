@@ -79,8 +79,9 @@ public class FriendTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                     // Remove Friend Request
                     await page.RemoveFriendRequestAsync(this.TestSettings, this.TestSettings.TestUserName,
                         this.TestSettings.TestUserPassword);
-                    await page.RemoveFriendRequestAsync(this.TestSettings, this.TestSettings.AdminUserName,
-                        this.TestSettings.AdminPassword);
+                    // the friendship ended for both members
+                    await page.AssertNotFriendAsync(this.TestSettings, this.TestSettings.AdminUserName,
+                        this.TestSettings.AdminPassword, this.TestSettings.TestUserName);
                 });
     }
 
@@ -187,8 +188,9 @@ public class FriendTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                     // Remove Friend Request
                     await page.RemoveFriendRequestAsync(this.TestSettings, this.TestSettings.TestUserName,
                         this.TestSettings.TestUserPassword);
-                    await page.RemoveFriendRequestAsync(this.TestSettings, this.TestSettings.AdminUserName,
-                        this.TestSettings.AdminPassword);
+                    // the friendship ended for both members
+                    await page.AssertNotFriendAsync(this.TestSettings, this.TestSettings.AdminUserName,
+                        this.TestSettings.AdminPassword, this.TestSettings.TestUserName);
                 });
     }
 }
