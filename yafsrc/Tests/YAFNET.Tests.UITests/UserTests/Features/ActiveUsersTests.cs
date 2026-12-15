@@ -126,7 +126,11 @@ public class ActiveUsersTests(ComposeScenario scenario) : DatabaseTestBase(scena
 
                 guests.Add(guestContext);
 
-                await (await guestContext.NewPageAsync()).GotoAsync(this.TestSettings.TestForumUrl);
+                // a guest is an active user from the second request on (with the session cookie)
+                var guestPage = await guestContext.NewPageAsync();
+
+                await guestPage.GotoAsync(this.TestSettings.TestForumUrl);
+                await guestPage.GotoAsync(this.TestSettings.TestForumUrl);
             }
 
             await this.Fixture.Context.GotoPageAsync(
@@ -140,7 +144,9 @@ public class ActiveUsersTests(ComposeScenario scenario) : DatabaseTestBase(scena
                                 this.TestSettings.TestUserPassword), Is.True,
                             "Login failed");
 
-                        await page.GotoAsync($"{this.TestSettings.TestForumUrl}active-users/0");
+                        // the guest list: the list of all users shows no guests by default
+                        // (ShowGuestsInDetailedActiveList), it has only one page
+                        await page.GotoAsync($"{this.TestSettings.TestForumUrl}active-users/2");
 
                         await page.SubmitAndWaitAsync(
                             page.Locator(".pagination .page-link", new PageLocatorOptions { HasTextRegex = new System.Text.RegularExpressions.Regex(@"^\s*2\s*$") }).First);
