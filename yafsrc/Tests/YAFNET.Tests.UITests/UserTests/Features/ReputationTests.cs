@@ -139,7 +139,8 @@ public class ReputationTests(ComposeScenario scenario) : DatabaseTestBase(scenar
                         await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = this.TestSettings.TestUserName, Exact = true }).First.ClickAsync();
                         await page.GetByRole(AriaRole.Tab, new PageGetByRoleOptions { Name = "User Reputation" }).ClickAsync();
                         await page.GetByRole(AriaRole.Spinbutton, new PageGetByRoleOptions { Name = "Set Points:" }).FillAsync("400");
-                        await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "GO" }).Nth(1).ClickAsync();
+                        // each field has its own form, the second "GO" adds the points of the empty field "Add Points"
+                        await page.SubmitAndWaitAsync(page.Locator("button[formaction*='SetUserPoints']"));
                     }
 
                     // Now Login with TestUser
