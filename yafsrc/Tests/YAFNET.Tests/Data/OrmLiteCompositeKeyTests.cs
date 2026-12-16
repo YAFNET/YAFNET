@@ -29,6 +29,7 @@ using System.Linq;
 
 using ServiceStack.DataAnnotations;
 using ServiceStack.OrmLite;
+using ServiceStack.OrmLite.MySql;
 
 using YAF.Tests.TestInfrastructure;
 
@@ -64,6 +65,17 @@ public class OrmLiteCompositeKeyTests
 
         connection.Delete(new CompositeRow { UserID = 1, AchievementID = 2, Seen = false }).Should().Be(1);
         connection.Select<CompositeRow>().Select(x => x.AchievementID).Should().Equal(1);
+    }
+
+    [Test]
+    [Description("MySQL: AddCompositePrimaryKey() names the table once (it was written twice, an error of the upgrade of yaf_Active)")]
+    public void MySql_Add_Composite_Primary_Key_Test()
+    {
+        var dialect = MySqlDialect.Provider;
+        var modelDef = typeof(CompositeRow).GetModelMetadata();
+
+        dialect.GetAddCompositePrimaryKey("forum", modelDef, "AchievementID", "UserID").Should().Be(
+            $"ALTER TABLE {dialect.GetQuotedTableName(modelDef)} ADD PRIMARY KEY (`AchievementID`, `UserID`)");
     }
 
     [CompositePrimaryKey(nameof(AchievementID), nameof(UserID))]

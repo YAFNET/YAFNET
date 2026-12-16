@@ -1542,14 +1542,8 @@ public abstract class MySqlDialectProviderBase<TDialect> : OrmLiteDialectProvide
     public override string GetAddCompositePrimaryKey(string database, ModelDefinition modelDef, string fieldNameA,
         string fieldNameB)
     {
-        var sb = StringBuilderCache.Allocate();
-
-        var tableName = $"{database}.{base.NamingStrategy.GetTableName(modelDef.ModelName)}";
-
-        sb.Append($"alter table {tableName}");
-        sb.Append($"{this.NamingStrategy.GetTableName(modelDef)} ADD PRIMARY KEY ({fieldNameA},{fieldNameB})");
-
-        return StringBuilderCache.ReturnAndFree(sb);
+        // the table of the connection's database (the name of the table was written twice, an error)
+        return $"ALTER TABLE {this.GetQuotedTableName(modelDef)} ADD PRIMARY KEY ({this.GetQuotedColumnName(fieldNameA)}, {this.GetQuotedColumnName(fieldNameB)})";
     }
 
     /// <summary>
