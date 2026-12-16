@@ -345,12 +345,12 @@ internal static class RowMaterializer
 
             // the converter must only read the value with reader.GetValue() and convert it like the core converters
             var converterType = converter.GetType();
-            if (DeclaringType(converterType, nameof(OrmLiteConverter.GetValue)) != typeof(OrmLiteConverter))
+            if (DeclaringType(converterType, nameof(OrmLiteConverter.GetValue), typeof(IDataReader), typeof(int), typeof(object[])) != typeof(OrmLiteConverter))
             {
                 return null;
             }
 
-            var fromDbValue = DeclaringType(converterType, nameof(OrmLiteConverter.FromDbValue));
+            var fromDbValue = DeclaringType(converterType, nameof(OrmLiteConverter.FromDbValue), typeof(Type), typeof(object));
 
             var read = TypedRead(underlying, columnType, fromDbValue, reader, index);
             if (read == null)
@@ -456,7 +456,11 @@ internal static class RowMaterializer
             type == typeof(int) || type == typeof(long) || type == typeof(short) || type == typeof(byte)
             || type == typeof(sbyte) || type == typeof(ushort) || type == typeof(uint) || type == typeof(ulong);
 
-        private static Type DeclaringType(Type converterType, string method) =>
-            converterType.GetMethod(method, BindingFlags.Public | BindingFlags.Instance)?.DeclaringType;
+        /// <summary>
+        /// The class that declares the override of a converter method, by its parameters: a name alone is ambiguous
+        /// for converters with overloads, e.g. FromDbValue(object) of DateTimeConverter.
+        /// </summary>
+        private static Type DeclaringType(Type converterType, string method, params Type[] parameterTypes) =>
+            converterType.GetMethod(method, BindingFlags.Public | BindingFlags.Instance, parameterTypes)?.DeclaringType;
     }
 }

@@ -27,6 +27,7 @@ namespace YAF.Tests.Data;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 
 using ServiceStack.DataAnnotations;
 using ServiceStack.OrmLite;
@@ -171,6 +172,58 @@ public class RowMaterializerTests
         (fast?.GetType()).Should().Be(slow?.GetType());
     }
 
+    [Test]
+    [Description("A field whose converter has overloads of FromDbValue() (DateOnly) does not cost the other fields their compiled read")]
+    public void Converter_With_Overloads_Keeps_The_Compiled_Read_Test()
+    {
+        using var connection = this.db.Open();
+        connection.CreateTable<MaterializerDay>();
+        connection.Insert(new MaterializerDay { Name = "day", Day = new DateOnly(2026, 12, 16) });
+
+        var fast = Read(() => connection.Select<MaterializerDay>(x => x.Id > 0));
+        var slow = Read(() => connection.Select<MaterializerDay>(x => x.Id > 0), disabled: true);
+
+        fast.Should().BeEquivalentTo(slow);
+        fast[0].Day.Should().Be(new DateOnly(2026, 12, 16));
+
+        CompiledFields<MaterializerDay>().Should().Contain([nameof(MaterializerDay.Id), nameof(MaterializerDay.Name)]);
+    }
+
+    /// <summary>
+    /// The fields the compiled readers of a model read typed (the rest is read by the converters), found by reflection
+    /// as RowMaterializer is internal: the rows are the same either way, only this tells whether the fast path is used.
+    /// </summary>
+    private static List<string> CompiledFields<T>()
+    {
+        const BindingFlags Private = BindingFlags.NonPublic | BindingFlags.Instance;
+
+        var materializer = typeof(OrmLiteConfig).Assembly.GetType("ServiceStack.OrmLite.RowMaterializer", throwOnError: true)!;
+        var plans = (System.Collections.IEnumerable)materializer.GetField("Plans", BindingFlags.NonPublic | BindingFlags.Static)!
+            .GetValue(null)!;
+
+        var fields = new List<string>();
+        foreach (var entry in plans)
+        {
+            var holder = entry.GetType().GetProperty("Value")!.GetValue(entry)!;
+            var plan = holder.GetType().GetField("plan", Private)!.GetValue(holder);
+            if (plan == null || (Type)plan.GetType().GetProperty("ModelType")!.GetValue(plan) != typeof(T))
+            {
+                continue;
+            }
+
+            var fastIndexes = (int[])plan.GetType().GetProperty("FastIndexes")!.GetValue(plan)!;
+            foreach (var mapping in (Tuple<FieldDefinition, int, IOrmLiteConverter>[])entry.GetType().GetProperty("Key")!.GetValue(entry)!)
+            {
+                if (fastIndexes.Contains(mapping.Item2))
+                {
+                    fields.Add(mapping.Item1.Name);
+                }
+            }
+        }
+
+        return fields;
+    }
+
     private static List<T> Read<T>(Func<List<T>> read, bool disabled = false)
     {
         OrmLiteConfig.DisableRowMaterializer = disabled;
@@ -232,6 +285,17 @@ public class RowMaterializerTests
         public DateTime? MaybeWhen { get; set; }
 
         public Shade Colour { get; set; }
+    }
+
+    [Alias("MaterializerDay")]
+    public class MaterializerDay
+    {
+        [AutoIncrement]
+        public int Id { get; set; }
+
+        public string Name { get; set; }
+
+        public DateOnly Day { get; set; }
     }
 
     public class MaterializerSummary
