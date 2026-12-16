@@ -227,6 +227,7 @@ YetAnotherForum.NET Changelog
 * OrmLite SQL Server and PostgreSQL: AlterColumn() of a column with a default or of a primary key is valid SQL (ALTER COLUMN had the DEFAULT, PRIMARY KEY or IDENTITY of the column definition, PostgreSQL TYPE serial and DROP NOT NULL for a primary key)
 * OrmLite SQL Server: Contains() or Sql.In() of a list of more than 2100 integers is valid (each was a parameter, SQL Server allows 2100); a list of more than 1000 integers has the numbers in the SQL
 * OrmLite PostgreSQL: ChangeColumnName() is valid SQL (RENAME COLUMN was combined with ALTER COLUMN TYPE in one ALTER TABLE, which PostgreSQL does not allow)
+* OrmLite SQL Server 2012: CREATE TABLE has the [Sequence] of an [AutoIncrement] key (it was IDENTITY) and the name of a [Default(WithConstraint = ...)] (it was left out)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

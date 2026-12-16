@@ -80,6 +80,26 @@ public class OrmLiteSqlServerDdlTests
         SqlServer2012Dialect.Provider.SqlExpression<AlterRow>().Where(x => names.Contains(x.Name)).Params.Count.Should().Be(1500);
     }
 
+    [Test]
+    [Description("CREATE TABLE has the [Sequence] of a key (it was IDENTITY) and the name of a default constraint (it was left out)")]
+    public void Create_Table_With_Sequence_And_Named_Default_Test()
+    {
+        var sql = SqlServer2012Dialect.Provider.ToCreateTableStatement(typeof(SequenceRow));
+
+        sql.Should().Contain("DEFAULT NEXT VALUE FOR").And.NotContain("IDENTITY");
+        sql.Should().Contain("CONSTRAINT \"DF_SequenceRow_Count\" DEFAULT (5)");
+    }
+
+    public class SequenceRow
+    {
+        [AutoIncrement]
+        [Sequence("SequenceRowSeq")]
+        public long Id { get; set; }
+
+        [Default(5, WithConstraint = "DF_SequenceRow_Count")]
+        public int Count { get; set; }
+    }
+
     public class AlterRow
     {
         [AutoIncrement]

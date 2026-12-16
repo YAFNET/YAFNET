@@ -277,7 +277,7 @@ public class SqlServer2012OrmLiteDialectProvider : SqlServerOrmLiteDialectProvid
 
             if (fieldDef.AutoIncrement)
             {
-                sql.Append(" ").Append(this.AutoIncrementDefinition);
+                sql.Append(" ").Append(this.GetAutoIncrementDefinition(fieldDef));
             }
         }
         else
@@ -359,7 +359,7 @@ public class SqlServer2012OrmLiteDialectProvider : SqlServerOrmLiteDialectProvid
 
                 if (fieldDef.AutoIncrement)
                 {
-                    sql.Append(" ").Append(this.AutoIncrementDefinition);
+                    sql.Append(" ").Append(this.GetAutoIncrementDefinition(fieldDef));
                 }
             }
             else
@@ -376,6 +376,12 @@ public class SqlServer2012OrmLiteDialectProvider : SqlServerOrmLiteDialectProvid
         var defaultValue = this.GetDefaultValue(fieldDef);
         if (!string.IsNullOrEmpty(defaultValue))
         {
+            // the name of the default constraint as in the single column definition (it was left out)
+            if (fieldDef.DefaultValueConstraint != null)
+            {
+                sql.Append(" CONSTRAINT ").Append(this.GetQuotedName(fieldDef.DefaultValueConstraint));
+            }
+
             sql.AppendFormat(this.DefaultValueFormat, defaultValue);
         }
 
