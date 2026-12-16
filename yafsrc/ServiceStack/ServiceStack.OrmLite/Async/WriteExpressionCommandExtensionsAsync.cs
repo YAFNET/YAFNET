@@ -339,10 +339,10 @@ internal static class WriteExpressionCommandExtensionsAsync
             var q = dbCmd.CreateQuery<T>();
             var whereSql = q.Where(where).WhereExpression;
             q.CopyParamsTo(dbCmd);
-            dbCmd.PrepareUpdateAnonSql<T>(dbCmd.GetDialectProvider(), updateOnly, whereSql);
-            commandFilter?.Invoke(dbCmd);
+            var hadRowVersion = dbCmd.PrepareUpdateAnonSql<T>(dbCmd.GetDialectProvider(), updateOnly, whereSql);
 
-            return dbCmd.ExecNonQueryAsync(token);
+            // an outdated RowVersion throws an OptimisticConcurrencyException, as in the sync Update()
+            return dbCmd.UpdateAndVerifyAsync<T>(commandFilter, hadRowVersion, token);
         }
 
         /// <summary>
