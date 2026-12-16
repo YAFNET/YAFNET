@@ -244,8 +244,6 @@ internal static class OrmLiteWriteCommandExtensionsAsync
             IDbTransaction dbTrans = null;
 
             var count = 0;
-            dbCmd.Transaction ??= dbTrans = dbCmd.Connection.BeginTransaction();
-
             var dialectProvider = dbCmd.GetDialectProvider();
 
             var hadRowVersion = dialectProvider.PrepareParameterizedUpdateStatement<T>(dbCmd);
@@ -255,6 +253,9 @@ internal static class OrmLiteWriteCommandExtensionsAsync
             }
 
             dbCmd.AddFilterToWhere(typeof(T));
+
+            // after the return for a model without columns to update, which kept the transaction open
+            dbCmd.Transaction ??= dbTrans = dbCmd.Connection.BeginTransaction();
 
             using (dbTrans)
             {
@@ -804,8 +805,6 @@ internal static class OrmLiteWriteCommandExtensionsAsync
         {
             IDbTransaction dbTrans = null;
 
-            dbCmd.Transaction ??= dbTrans = dbCmd.Connection.BeginTransaction();
-
             var dialectProvider = dbCmd.GetDialectProvider();
 
             var modelDef = typeof(T).GetModelDefinition();
@@ -816,6 +815,9 @@ internal static class OrmLiteWriteCommandExtensionsAsync
 
             dialectProvider.PrepareParameterizedInsertStatement<T>(dbCmd,
                 insertFields: dbCmd.WithRuleFields<T>(fieldsWithoutDefaults, forInsert: true));
+
+            // the transaction is disposed by the using below, also when the statement couldn't be prepared
+            dbCmd.Transaction ??= dbTrans = dbCmd.Connection.BeginTransaction();
 
             using (dbTrans)
             {

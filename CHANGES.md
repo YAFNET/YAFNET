@@ -222,6 +222,7 @@ YetAnotherForum.NET Changelog
 * OrmLite SQL Server: a query with TagWith() and Take() is valid (TOP was added to the comment of the tag: SELECT TOP 1 SELECT)
 * OrmLite: RowCount() of a query with Skip() and Take() counts the rows of the page like RowCountAsync(); it counted all rows
 * OrmLite PostgreSQL: a bool column with the default "true" is DEFAULT TRUE; only "1" was TRUE, "true" was FALSE
+* OrmLite: UpdateAllAsync() of a model without columns to update and InsertUsingDefaultsAsync() whose statement could not be prepared do not leave their transaction open (the table stayed locked for other connections)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
