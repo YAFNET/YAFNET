@@ -431,18 +431,12 @@ public abstract class SqliteOrmLiteDialectProviderBase : OrmLiteDialectProviderB
         string columnName,
         TableRef tableRef)
     {
+        // the schema of SQLite is in the name of the table (UnquotedTable())
         var tableName = this.UnquotedTable(tableRef);
-        var sql =
-            "select type from pragma_table_info(@tableName) where name= @columnName;"
-                .SqlFmt(tableName, columnName);
 
-        var schema = this.GetSchemaName(tableRef);
-        if (schema != null)
-        {
-            sql += " AND TABLE_SCHEMA = @schema";
-        }
-
-        return db.SqlScalar<string>(sql, new { tableName, columnName, schema });
+        return db.SqlScalar<string>(
+            "select type from pragma_table_info(@tableName) where name = @columnName;",
+            new { tableName, columnName });
     }
 
     /// <summary>

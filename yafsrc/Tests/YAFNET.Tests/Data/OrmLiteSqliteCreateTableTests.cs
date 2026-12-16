@@ -66,6 +66,26 @@ public class OrmLiteSqliteCreateTableTests
         connection.Insert(new SqliteLongRow { Name = "b" }, selectIdentity: true).Should().Be(2);
     }
 
+    [Test]
+    [Description("ColumnDataType() of a table with a [Schema] is the type of the column (an AND TABLE_SCHEMA after the end of the statement was an error, SQLite has the schema in the table name)")]
+    public void Column_Data_Type_Of_Table_With_Schema_Test()
+    {
+        using var db = new TestDatabase();
+        using var connection = db.Open();
+        connection.CreateTable<SqliteSchemaRow>();
+
+        connection.ColumnDataType<SqliteSchemaRow>(x => x.Name).Should().Be("NVARCHAR(20)");
+    }
+
+    [Schema("forum")]
+    public class SqliteSchemaRow
+    {
+        public int Id { get; set; }
+
+        [StringLength(20)]
+        public string Name { get; set; }
+    }
+
     public class SqliteVersionedRow
     {
         [PrimaryKey]
