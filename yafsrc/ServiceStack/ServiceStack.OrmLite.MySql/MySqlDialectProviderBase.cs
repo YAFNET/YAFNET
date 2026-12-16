@@ -515,7 +515,8 @@ public abstract class MySqlDialectProviderBase<TDialect> : OrmLiteDialectProvide
     /// <returns>System.String.</returns>
     public override string GetQuotedValue(string paramValue)
     {
-        return "'" + paramValue.Replace("\\", "\\\\").Replace("'", @"\'") + "'";
+        // a quote is doubled, \' doesn't escape it in the sql_mode NO_BACKSLASH_ESCAPES and ended the string there
+        return "'" + paramValue.Replace("\\", "\\\\").Replace("'", "''") + "'";
     }
 
     /// <summary>
