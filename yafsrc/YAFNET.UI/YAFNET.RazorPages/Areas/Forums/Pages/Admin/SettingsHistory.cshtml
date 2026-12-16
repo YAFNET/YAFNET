@@ -1,0 +1,136 @@
+@page "{p:int=1}/{handler?}"
+@using YAF.Core.Services
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Web.HtmlHelpers
+@model SettingsHistoryModel
+
+<div class="settings-history">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h4 mb-0">
+            @Html.Icon("clock-rotate-left")@Html.LocalizedText("ADMIN_SETTINGSHISTORY", "TITLE")
+        </h2>
+        <form method="get" class="d-flex gap-2" id="SettingsSearch" role="search">
+            <input type="search" class="form-control form-control-sm" name="q" value="@Model.Q" maxlength="100"
+                   aria-label="@Html.LocalizedText("ADMIN_SETTINGSHISTORY", "SEARCH")"
+                   placeholder="@Html.LocalizedText("ADMIN_SETTINGSHISTORY", "SEARCH")" />
+            <button type="submit" class="btn btn-sm btn-outline-secondary text-nowrap">
+                @Html.Icon("magnifying-glass")@Html.LocalizedText("ADMIN_SETTINGSHISTORY", "FIND")
+            </button>
+        </form>
+    </div>
+
+    <p class="text-body-secondary small">@Html.LocalizedText("ADMIN_SETTINGSHISTORY", "INFO")</p>
+
+    @if (Model.Versions.Count == 0)
+    {
+        <div class="card mb-3" id="NoVersions">
+            <div class="card-body">
+                <empty icon="clock-rotate-left"
+                       header-text-page="ADMIN_SETTINGSHISTORY" header-text-tag="NO_VERSIONS_HEADER"
+                       message-text-page="ADMIN_SETTINGSHISTORY" message-text-tag="@(Model.Q.IsSet() ? "NO_MATCH" : "NO_VERSIONS")">
+                </empty>
+            </div>
+        </div>
+    }
+    else
+    {
+        @foreach (var (version, changes) in Model.Versions)
+        {
+            var user = version.UserID.HasValue ? Model.Users.GetValueOrDefault(version.UserID.Value) : null;
+            var reverted = version.RevertOf.HasValue ? Model.Reverted.GetValueOrDefault(version.RevertOf.Value) : null;
+
+            <div class="card mb-3 settings-version" id="@($"Version{version.ID}")">
+                <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <strong>@Html.DisplayDateTime(DateTimeFormat.BothTopic, version.Created)</strong>
+                        @if (user is not null)
+                        {
+                            @Html.UserLink(user)
+                        }
+                        @if (version.Source.IsSet())
+                        {
+                            <span class="badge bg-body-tertiary text-body-secondary border">@Model.SourceName(version.Source)</span>
+                        }
+                        @if (Model.Boards.TryGetValue(version.BoardID, out var boardName))
+                        {
+                            <span class="badge bg-secondary-subtle text-secondary-emphasis border">@Html.Icon("globe")@boardName</span>
+                        }
+                        @if (version.RevertOf.HasValue)
+                        {
+                            <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle" id="@($"RevertOf{version.ID}")">
+                                @Html.Icon("rotate-left")@Html.LocalizedText("ADMIN_SETTINGSHISTORY", "ROLLBACK")
+                                @if (reverted is not null)
+                                {
+                                    <a class="link-info-emphasis" href="#@($"Version{reverted.ID}")">@Html.DisplayDateTime(DateTimeFormat.BothTopic, reverted.Created)</a>
+                                }
+                            </span>
+                        }
+                    </div>
+                    <form method="post" class="m-0">
+                        <input type="hidden" name="q" value="@Model.Q" />
+                        <button button-style="OutlineSecondary"
+                                button-size="Small"
+                                asp-page-handler="Revert"
+                                asp-route-id="@version.ID"
+                                id="@($"Undo{version.ID}")"
+                                Icon="rotate-left"
+                                text-localized-page="ADMIN_SETTINGSHISTORY"
+                                text-localized-tag="UNDO"></button>
+                    </form>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0 settings-changes">
+                        <thead>
+                            <tr>
+                                <th scope="col">@Html.LocalizedText("ADMIN_SETTINGSHISTORY", "SETTING")</th>
+                                <th scope="col">@Html.LocalizedText("ADMIN_SETTINGSHISTORY", "BEFORE")</th>
+                                <th scope="col">@Html.LocalizedText("ADMIN_SETTINGSHISTORY", "AFTER")</th>
+                                @if (changes.Count > 1)
+                                {
+                                    <th scope="col"><span class="visually-hidden">@Html.LocalizedText("ADMIN_SETTINGSHISTORY", "RESTORE")</span></th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var change in changes)
+                            {
+                                <tr data-setting="@change.Name">
+                                    <td>
+                                        <div class="fw-semibold">@SettingsHistoryModel.Label(change.Name)</div>
+                                        <div class="small text-body-secondary font-monospace">@change.Name</div>
+                                    </td>
+                                    <td class="settings-old">@Html.Raw(Model.DisplayValue(change.Name, change.OldValue))</td>
+                                    <td class="settings-new">@Html.Raw(Model.DisplayValue(change.Name, change.NewValue))</td>
+                                    @if (changes.Count > 1)
+                                    {
+                                        <td class="text-end">
+                                            <form method="post" class="m-0">
+                                                <input type="hidden" name="q" value="@Model.Q" />
+                                                <input type="hidden" name="name" value="@change.Name" />
+                                                <button button-style="OutlineSecondary"
+                                                        button-size="Small"
+                                                        asp-page-handler="Revert"
+                                                        asp-route-id="@version.ID"
+                                                        Icon="rotate-left"
+                                                        text-localized-page="ADMIN_SETTINGSHISTORY"
+                                                        text-localized-tag="RESTORE"></button>
+                                            </form>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        @if (Model.Count > SettingsHistoryModel.PageSize)
+        {
+            <div class="d-flex justify-content-end mb-3">
+                <pager page-size="@SettingsHistoryModel.PageSize" use-submit="false" count="@Model.Count"></pager>
+            </div>
+        }
+    }
+</div>

@@ -438,7 +438,7 @@ public class HostSettingsModel : AdminPage
         var avatarStyleChanged = this.PageBoardContext.BoardSettings.AvatarStyle != oldAvatarStyle;
 
         // save the settings to the database
-        this.Get<BoardSettingsService>().SaveRegistry(this.PageBoardContext.BoardSettings);
+        this.Get<BoardSettingsService>().SaveRegistry(this.PageBoardContext.BoardSettings, nameof(ForumPages.Admin_HostSettings));
 
         if (avatarStyleChanged && this.HttpContext.RequestServices.GetService(typeof(IOutputCacheStore)) is IOutputCacheStore outputCache)
         {

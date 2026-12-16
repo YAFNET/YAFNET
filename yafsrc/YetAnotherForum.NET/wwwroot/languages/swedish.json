@@ -815,6 +815,10 @@
             "#text": "Kör en SQL-fråga"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Tittar på inställningshistoriken"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Visar/redigerar skräppostloggen"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Efter"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Före"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "tom"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Sök"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "dold"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Historik"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Varje sparning av värdinställningarna, foruminställningarna och forummeddelandet som ändrade ett värde, de senaste först. Ångra en hel sparning eller återställ ett enskilt värde: en inställning som ändrades igen senare behåller sitt värde. Lösenord och nycklar visas inte."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Ingen ändring av en inställning matchar sökningen."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Historiken börjar med nästa sparning av inställningarna som ändrar ett värde."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Inga ändringar ännu"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Återställ"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} inställningar fick tillbaka sitt gamla värde."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Ångrat:"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Sök efter en inställning"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Inställning"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Inte återställda eftersom de ändrades igen senare: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Inställningshistorik"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Ångra"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Kör SQL-fråga"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Inställningshistorik"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

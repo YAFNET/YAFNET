@@ -74,7 +74,7 @@ public static class AdminMenuHtmlHelper
 
         // Admin - Settings Menu
         if (context.PageUser.UserFlags.IsHostAdmin || pagesAccess.Exists(
-                x => x.PageName is "Admin_BoardAnnouncement" or "Admin_Settings" or "Admin_Forums" or "Admin_ReplaceWords" or "Admin_BBCodes"))
+                x => x.PageName is "Admin_BoardAnnouncement" or "Admin_Settings" or "Admin_SettingsHistory" or "Admin_Forums" or "Admin_ReplaceWords" or "Admin_BBCodes"))
         {
             content.AppendHtml(RenderAdminSettings(pagesAccess, context));
         }
@@ -193,7 +193,7 @@ public static class AdminMenuHtmlHelper
                 "dropdown-item dropdown-toggle subdropdown-toggle",
                 context.Get<ILocalization>().GetText("ADMINMENU", "SETTINGS"),
                 "#",
-                context.CurrentForumPage.PageName is ForumPages.Admin_BoardAnnouncement or ForumPages.Admin_Settings
+                context.CurrentForumPage.PageName is ForumPages.Admin_BoardAnnouncement or ForumPages.Admin_Settings or ForumPages.Admin_SettingsHistory
                     or ForumPages.Admin_Forums or ForumPages.Admin_EditForum or ForumPages.Admin_EditCategory or
                     ForumPages.Admin_ReplaceWords or ForumPages.Admin_BBCodes or ForumPages.Admin_EditBBCode,
                 true,
@@ -227,6 +227,19 @@ public static class AdminMenuHtmlHelper
                     context.CurrentForumPage.PageName == ForumPages.Admin_Settings,
                     false,
                     "cogs"));
+        }
+
+        // Admin Settings History
+        if (context.PageUser.UserFlags.IsHostAdmin || pagesAccess.Any(x => x.PageName == "Admin_SettingsHistory"))
+        {
+            list.InnerHtml.AppendHtml(
+                RenderMenuItem(
+                    "dropdown-item",
+                    context.Get<ILocalization>().GetText("ADMINMENU", "ADMIN_SETTINGSHISTORY"),
+                    context.Get<ILinkBuilder>().GetLink(ForumPages.Admin_SettingsHistory),
+                    context.CurrentForumPage.PageName == ForumPages.Admin_SettingsHistory,
+                    false,
+                    "clock-rotate-left"));
         }
 
         // Admin Forums

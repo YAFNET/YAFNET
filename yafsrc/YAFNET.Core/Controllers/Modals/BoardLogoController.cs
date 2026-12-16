@@ -214,7 +214,7 @@ public partial class BoardLogoController : ForumBaseController
 
         boardSettings.ForumLogo = fileName;
 
-        this.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+        this.Get<BoardSettingsService>().SaveRegistry(boardSettings, nameof(ForumPages.Admin_Settings));
 
         return this.GetText("ADMIN_BOARDSETTINGS", "MSG_LOGO_UPLOADED");
     }

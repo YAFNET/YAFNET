@@ -815,6 +815,10 @@
             "#text": "运行 SQL 查询"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "正在查看设置历史"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "查看/编辑垃圾邮件日志"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "之后"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "之前"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "空"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "查找"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "已隐藏"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "历史"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "每次保存主机设置、论坛设置和论坛公告时更改了值的记录，最新的在前。可以撤销整次保存或恢复单个值：之后再次更改过的设置会保留其值。密码和密钥不会显示。"
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "没有与搜索匹配的设置更改。"
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "历史记录从下一次更改了值的设置保存开始。"
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "尚无更改"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "恢复"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} 项设置已恢复为原来的值。"
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "撤销自"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "搜索设置"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "设置"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "未恢复，因为之后又被更改过：{0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "设置历史"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "撤销"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "运行 SQL 查询"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "设置历史"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

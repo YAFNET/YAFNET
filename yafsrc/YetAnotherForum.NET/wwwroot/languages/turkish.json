@@ -815,6 +815,10 @@
             "#text": "SQL sorgusunu çalıştırır"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Ayar geçmişini görüntülüyor"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Spam günlüğünü görüntüleme/düzenleme"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Sonra"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Önce"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "boş"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Ara"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "gizli"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Geçmiş"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Ana bilgisayar ayarlarının, forum ayarlarının ve forum duyurusunun bir değeri değiştiren her kaydı, en yeniler önce. Kaydın tamamını geri alın veya tek bir değeri geri yükleyin: daha sonra yeniden değiştirilen bir ayar değerini korur. Parolalar ve anahtarlar gösterilmez."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Aramayla eşleşen bir ayar değişikliği yok."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Geçmiş, ayarların bir değeri değiştiren bir sonraki kaydıyla başlar."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Henüz değişiklik yok"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Geri yükle"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} ayar eski değerine döndü."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Geri alınan:"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Ayar ara"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Ayar"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Daha sonra yeniden değiştirildikleri için geri yüklenmedi: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Ayar geçmişi"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Geri al"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "SQL Sorgusu Çalıştır"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Ayar geçmişi"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

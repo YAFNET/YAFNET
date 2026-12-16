@@ -18,6 +18,13 @@
         <h2 class="h4 mb-0 text-break">
             @Html.Icon("cogs")@Html.LocalizedText("ADMIN_BOARDSETTINGS", "TITLE")
         </h2>
+        <a asp-page="@ForumPages.Admin_SettingsHistory.GetPageName()"
+           button-style="OutlineSecondary"
+           button-size="Small"
+           Icon="clock-rotate-left"
+           id="SettingsHistoryLink"
+           text-localized-page="ADMIN_SETTINGSHISTORY"
+           text-localized-tag="HISTORY"></a>
     </div>
 
     <div class="row justify-content-center">

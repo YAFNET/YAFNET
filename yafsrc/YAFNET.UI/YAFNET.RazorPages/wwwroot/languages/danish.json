@@ -815,6 +815,10 @@
             "#text": "Kører SQL-forespørgsel"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Ser indstillingshistorikken"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Viser/redigerer spamloggen"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Efter"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Før"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "tom"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Søg"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "skjult"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Historik"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Hver gemning af værtsindstillingerne, forumindstillingerne og forummeddelelsen, der ændrede en værdi, de nyeste først. Fortryd en hel gemning eller gendan en enkelt værdi: en indstilling, der blev ændret igen senere, beholder sin værdi. Adgangskoder og nøgler vises ikke."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Ingen ændring af en indstilling matcher søgningen."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Historikken begynder med den næste gemning af indstillingerne, der ændrer en værdi."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Ingen ændringer endnu"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Gendan"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} indstillinger fik deres gamle værdi tilbage."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Fortrydelse af"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Søg efter en indstilling"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Indstilling"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Ikke gendannet, fordi de blev ændret igen senere: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Indstillingshistorik"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Fortryd"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Kør SQL-forespørgsel"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Indstillingshistorik"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

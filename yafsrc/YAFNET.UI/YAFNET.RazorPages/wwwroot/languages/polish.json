@@ -815,6 +815,10 @@
             "#text": "Wysyła zapytanie do bazy SQL"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Przegląda historię ustawień"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Przegląda/edytuje dziennik spamu"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Po"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Przed"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "puste"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Szukaj"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "ukryte"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Historia"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Każde zapisanie ustawień hosta, ustawień forum i ogłoszenia forum, które zmieniło jakąś wartość, najnowsze najpierw. Cofnij całe zapisanie lub przywróć pojedynczą wartość: ustawienie zmienione ponownie później zachowuje swoją wartość. Hasła i klucze nie są wyświetlane."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Żadna zmiana ustawienia nie pasuje do wyszukiwania."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Historia zaczyna się od następnego zapisania ustawień, które zmienia wartość."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Brak zmian"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Przywróć"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} ustawień odzyskało poprzednią wartość."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Cofnięcie z"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Szukaj ustawienia"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Ustawienie"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Nie przywrócono, ponieważ zostały później ponownie zmienione: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Historia ustawień"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Cofnij"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Uruchom zapytanie SQL"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Historia ustawień"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

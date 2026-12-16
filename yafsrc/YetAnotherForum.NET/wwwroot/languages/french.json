@@ -815,6 +815,10 @@
             "#text": "Exécute une requête SQL"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Consulte l'historique des paramètres"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Consulte/modifie le journal des spams"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Après"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Avant"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "vide"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Rechercher"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "masqué"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Historique"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Chaque enregistrement des paramètres de l'hôte, des paramètres du forum et de l'annonce du forum qui a modifié une valeur, les plus récents d'abord. Annulez un enregistrement entier ou restaurez une seule valeur : un paramètre modifié de nouveau par la suite garde sa valeur. Les mots de passe et les clés ne sont pas affichés."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Aucune modification de paramètre ne correspond à la recherche."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "L'historique commence au prochain enregistrement des paramètres qui modifie une valeur."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Aucune modification pour l'instant"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Restaurer"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} paramètres ont retrouvé leur ancienne valeur."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Annulation de"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Rechercher un paramètre"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Paramètre"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Non restaurés car ils ont été modifiés de nouveau par la suite : {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Historique des paramètres"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Annuler"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Exécuter une requête SQL"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Historique des paramètres"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

@@ -108,8 +108,17 @@ public class BoardSettingsService : IHaveServiceLocator
     ///     Saves the whole setting registry to the database and resets the cached board settings.
     /// </summary>
     /// <param name="boardSettings">The board settings.</param>
-    public void SaveRegistry(BoardSettings boardSettings)
+    /// <param name="source">
+    /// The settings page the settings are saved on (the name of the forum page): the changed values are kept in the
+    /// <see cref="SettingsHistory"/>. <see langword="null"/> for the settings the forum changes itself.
+    /// </param>
+    public void SaveRegistry(BoardSettings boardSettings, string source = null)
     {
+        if (source is not null)
+        {
+            this.Get<SettingsHistory>().Record(boardSettings, source, BoardContext.Current?.PageUser?.ID);
+        }
+
         // loop through all values and commit them to the DB
         boardSettings.Registry.Keys.ForEach(
             key => this.GetRepository<Registry>().Save(key, boardSettings.Registry[key]));

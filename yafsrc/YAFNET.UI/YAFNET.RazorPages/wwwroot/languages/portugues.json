@@ -815,6 +815,10 @@
             "#text": "Executa consulta SQL"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Vê o histórico de definições"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Vê/edita o registo de spam"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Depois"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Antes"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "vazio"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Procurar"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "oculto"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Histórico"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Cada gravação das definições do anfitrião, das definições do fórum e do anúncio do fórum que alterou um valor, as mais recentes primeiro. Anule uma gravação inteira ou reponha um único valor: uma definição alterada de novo mais tarde mantém o seu valor. As palavras-passe e as chaves não são mostradas."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Nenhuma alteração de definição corresponde à pesquisa."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "O histórico começa na próxima gravação das definições que altere um valor."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Ainda sem alterações"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Repor"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} definições recuperaram o valor anterior."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Anulação de"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Procurar uma definição"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Definição"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Não repostas porque foram alteradas de novo mais tarde: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Histórico de definições"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Anular"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Executar consulta SQL"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Histórico de definições"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

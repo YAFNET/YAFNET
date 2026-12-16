@@ -815,6 +815,10 @@
             "#text": "Führt eine SQL-Abfrage aus"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Sieht sich den Einstellungsverlauf an"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Betrachtet/bearbeitet das Spam-Protokoll"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Nachher"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Vorher"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "leer"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Suchen"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "verborgen"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Verlauf"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Jedes Speichern der Host-Einstellungen, der Board-Einstellungen und der Board-Ankündigung, das einen Wert geändert hat, das neueste zuerst. Mach ein ganzes Speichern rückgängig oder stell einen einzelnen Wert wieder her: eine Einstellung, die später noch einmal geändert wurde, behält ihren Wert. Passwörter und Schlüssel werden nicht angezeigt."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Keine Änderung einer Einstellung passt zur Suche."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Der Verlauf beginnt mit dem nächsten Speichern der Einstellungen, das einen Wert ändert."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Noch keine Änderungen"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Wiederherstellen"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} Einstellungen haben ihren alten Wert zurück."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Rückgängig gemacht:"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Einstellung suchen"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Einstellung"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Nicht wiederhergestellt, weil sie später noch einmal geändert wurden: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Einstellungsverlauf"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Rückgängig machen"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "SQL-Abfrage ausführen"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Einstellungsverlauf"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

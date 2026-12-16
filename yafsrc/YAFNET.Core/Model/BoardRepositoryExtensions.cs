@@ -580,6 +580,17 @@ public static class BoardRepositoryExtensions
             await BoardContext.Current.GetRepository<Rank>().DeleteAsync(x => x.BoardID == boardId);
             await BoardContext.Current.GetRepository<CannedReply>().DeleteAsync(x => x.BoardID == boardId);
             await BoardContext.Current.GetRepository<ModerationAction>().DeleteAsync(x => x.BoardID == boardId);
+
+            var settingsVersions = (await BoardContext.Current.GetRepository<SettingsVersion>().GetAsync(x => x.BoardID == boardId))
+                .Select(x => x.ID).ToList();
+
+            if (settingsVersions.Count > 0)
+            {
+                await BoardContext.Current.GetRepository<SettingsChange>()
+                    .DeleteAsync(x => settingsVersions.Contains(x.SettingsVersionID));
+                await BoardContext.Current.GetRepository<SettingsVersion>().DeleteAsync(x => x.BoardID == boardId);
+            }
+
             await BoardContext.Current.GetRepository<AccessMask>().DeleteAsync(x => x.BoardID == boardId);
             await BoardContext.Current.GetRepository<BBCode>().DeleteAsync(x => x.BoardID == boardId);
             await BoardContext.Current.GetRepository<Medal>().DeleteAsync(x => x.BoardID == boardId);

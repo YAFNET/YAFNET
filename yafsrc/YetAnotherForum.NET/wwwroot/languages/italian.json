@@ -815,6 +815,10 @@
             "#text": "Esegue la query SQL"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Visualizza la cronologia delle impostazioni"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Visualizza/modifica il registro dello spam"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Dopo"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Prima"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "vuoto"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Cerca"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "nascosto"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Cronologia"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Ogni salvataggio delle impostazioni dell'host, delle impostazioni del forum e dell'annuncio del forum che ha modificato un valore, i più recenti prima. Annulla un intero salvataggio o ripristina un singolo valore: un'impostazione modificata di nuovo in seguito mantiene il suo valore. Password e chiavi non vengono mostrate."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Nessuna modifica di impostazione corrisponde alla ricerca."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "La cronologia inizia con il prossimo salvataggio delle impostazioni che modifica un valore."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Nessuna modifica finora"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Ripristina"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} impostazioni hanno ripreso il loro valore precedente."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Annullamento di"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Cerca un'impostazione"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Impostazione"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Non ripristinate perché modificate di nuovo in seguito: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Cronologia impostazioni"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Annulla"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Esegui query SQL"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Cronologia impostazioni"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

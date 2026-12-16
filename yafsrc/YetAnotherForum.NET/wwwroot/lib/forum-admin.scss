@@ -1638,3 +1638,43 @@
         transform: none;
     }
 }
+
+// Admin settings history
+.settings-history {
+    .settings-changes {
+        table-layout: fixed;
+        min-width: 40rem;
+
+        th:nth-child(1) {
+            width: 30%;
+        }
+
+        th:nth-child(2),
+        th:nth-child(3) {
+            width: 30%;
+        }
+
+        td {
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .settings-value {
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    pre.settings-value {
+        max-height: 12rem;
+        overflow: auto;
+        font-size: .8125rem;
+        padding: .375rem .5rem;
+        border-radius: var(--bs-border-radius-sm);
+        background-color: var(--bs-tertiary-bg);
+    }
+
+    .settings-old .settings-value {
+        text-decoration: line-through;
+        text-decoration-color: rgba(var(--bs-danger-rgb), .5);
+    }
+}

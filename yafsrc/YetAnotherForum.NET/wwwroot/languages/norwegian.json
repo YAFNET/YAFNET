@@ -815,6 +815,10 @@
             "#text": "Kjører SQL-spørring"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Ser på innstillingshistorikken"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Viser/redigerer spamloggen"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Etter"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Før"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "tom"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Søk"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "skjult"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Historikk"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Hver lagring av vertsinnstillingene, foruminnstillingene og forumkunngjøringen som endret en verdi, de nyeste først. Angre en hel lagring eller gjenopprett én enkelt verdi: en innstilling som ble endret igjen senere, beholder verdien sin. Passord og nøkler vises ikke."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Ingen endring av en innstilling samsvarer med søket."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Historikken starter med neste lagring av innstillingene som endrer en verdi."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Ingen endringer ennå"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Gjenopprett"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} innstillinger fikk tilbake den gamle verdien."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Angret:"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Søk etter en innstilling"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Innstilling"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Ikke gjenopprettet fordi de ble endret igjen senere: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Innstillingshistorikk"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Angre"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Kjør SQL-spørring"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Innstillingshistorikk"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

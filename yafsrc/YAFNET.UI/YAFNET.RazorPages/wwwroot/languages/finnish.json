@@ -815,6 +815,10 @@
             "#text": "Suorittaa SQL-kyselyn"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Katsoo asetusten historiaa"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Katselee/muokkaa roskapostilokia"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Jälkeen"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Ennen"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "tyhjä"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Hae"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "piilotettu"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Historia"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Jokainen isännän asetusten, foorumin asetusten ja foorumin tiedotteen tallennus, joka muutti jotain arvoa, uusimmat ensin. Peru koko tallennus tai palauta yksittäinen arvo: myöhemmin uudelleen muutettu asetus säilyttää arvonsa. Salasanoja ja avaimia ei näytetä."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Mikään asetuksen muutos ei vastaa hakua."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Historia alkaa seuraavasta asetusten tallennuksesta, joka muuttaa jotain arvoa."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Ei vielä muutoksia"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Palauta"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} asetusta sai vanhan arvonsa takaisin."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Peruttu:"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Hae asetusta"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Asetus"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Ei palautettu, koska niitä muutettiin myöhemmin uudelleen: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Asetusten historia"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Peru"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Suorita SQL-kysely"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Asetusten historia"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

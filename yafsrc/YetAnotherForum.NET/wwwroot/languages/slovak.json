@@ -815,6 +815,10 @@
             "#text": "Spustí dotaz SQL"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Prezerá históriu nastavení"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Prezerá/upravuje denník spamu"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Po"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Pred"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "prázdne"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Hľadať"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "skryté"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "História"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Každé uloženie nastavení hostiteľa, nastavení fóra a oznámenia fóra, ktoré zmenilo hodnotu, najnovšie navrchu. Vráťte celé uloženie alebo obnovte jednu hodnotu: nastavenie, ktoré bolo neskôr znova zmenené, si svoju hodnotu ponechá. Heslá a kľúče sa nezobrazujú."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Hľadaniu nezodpovedá žiadna zmena nastavenia."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "História začína ďalším uložením nastavení, ktoré zmení hodnotu."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Zatiaľ žiadne zmeny"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Obnoviť"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} nastavení získalo späť pôvodnú hodnotu."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Vrátenie"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Hľadať nastavenie"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Nastavenie"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Neobnovené, pretože boli neskôr znova zmenené: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "História nastavení"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Vrátiť späť"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Spustiť SQL dopyt"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "História nastavení"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

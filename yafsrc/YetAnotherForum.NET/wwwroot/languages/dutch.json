@@ -815,6 +815,10 @@
             "#text": "Voert een SQL-query uit"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Bekijkt de instellingengeschiedenis"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Bekijkt/bewerkt het spamlogboek"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Na"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Voor"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "leeg"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Zoeken"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "verborgen"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Geschiedenis"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Elke keer dat de hostinstellingen, de foruminstellingen of de forummededeling werden opgeslagen en een waarde veranderde, de nieuwste eerst. Maak een hele opslag ongedaan of herstel één waarde: een instelling die later opnieuw is gewijzigd, behoudt haar waarde. Wachtwoorden en sleutels worden niet getoond."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Geen wijziging van een instelling komt overeen met de zoekopdracht."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "De geschiedenis begint bij de volgende keer dat de instellingen worden opgeslagen met een gewijzigde waarde."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Nog geen wijzigingen"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Herstellen"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} instellingen hebben hun oude waarde terug."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Ongedaan gemaakt:"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Instelling zoeken"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Instelling"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Niet hersteld omdat ze later opnieuw zijn gewijzigd: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Instellingengeschiedenis"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Ongedaan maken"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "SQL-query uitvoeren"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Instellingengeschiedenis"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

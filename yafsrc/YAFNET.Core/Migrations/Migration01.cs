@@ -96,6 +96,8 @@ public class Migration01 : MigrationBase
         this.Db.CreateTable<UserNote>();
         this.Db.CreateTable<CannedReply>();
         this.Db.CreateTable<ModerationAction>();
+        this.Db.CreateTable<SettingsVersion>();
+        this.Db.CreateTable<SettingsChange>();
         this.Db.CreateTable<MailQueue>();
         this.Db.CreateTable<ScheduledTopic>();
         this.Db.CreateTable<TopicEvent>();

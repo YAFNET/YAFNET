@@ -815,6 +815,10 @@
             "#text": "Rulează o interogare SQL"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Vizualizează istoricul setărilor"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Vizualizează/modifică jurnalul de spam"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "După"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Înainte"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "gol"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Caută"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "ascuns"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Istoric"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Fiecare salvare a setărilor gazdei, a setărilor forumului și a anunțului forumului care a modificat o valoare, cele mai noi primele. Anulează o salvare întreagă sau restaurează o singură valoare: o setare modificată din nou ulterior își păstrează valoarea. Parolele și cheile nu sunt afișate."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Nicio modificare a unei setări nu corespunde căutării."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Istoricul începe cu următoarea salvare a setărilor care modifică o valoare."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Nicio modificare încă"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Restaurează"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} setări și-au recăpătat valoarea veche."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Anularea din"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Caută o setare"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Setare"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Nerestaurate, deoarece au fost modificate din nou ulterior: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Istoricul setărilor"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Anulează"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Rulați o interogare SQL"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Istoricul setărilor"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

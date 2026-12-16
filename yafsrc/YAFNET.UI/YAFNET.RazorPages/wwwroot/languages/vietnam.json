@@ -815,6 +815,10 @@
             "#text": "Chạy truy vấn SQL"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Đang xem lịch sử cài đặt"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Xem / chỉnh sửa nhật ký spam"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Sau"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Trước"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "trống"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Tìm"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "ẩn"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Lịch sử"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Mỗi lần lưu cài đặt máy chủ, cài đặt diễn đàn và thông báo diễn đàn có thay đổi giá trị, mới nhất trước. Hoàn tác cả lần lưu hoặc khôi phục một giá trị: cài đặt đã được thay đổi lại sau đó sẽ giữ giá trị của nó. Mật khẩu và khóa không được hiển thị."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Không có thay đổi cài đặt nào khớp với tìm kiếm."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Lịch sử bắt đầu từ lần lưu cài đặt tiếp theo có thay đổi giá trị."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Chưa có thay đổi"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Khôi phục"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} cài đặt đã trở về giá trị cũ."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Hoàn tác của"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Tìm cài đặt"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Cài đặt"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Không khôi phục vì đã được thay đổi lại sau đó: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Lịch sử cài đặt"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Hoàn tác"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Chạy truy vấn SQL"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Lịch sử cài đặt"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

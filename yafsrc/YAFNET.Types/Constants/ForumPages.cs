@@ -670,6 +670,11 @@ public enum ForumPages
     Admin_AccessCheck,
 
     /// <summary>
+    /// The Admin settings history page (the changes of the settings, with rollback).
+    /// </summary>
+    Admin_SettingsHistory,
+
+    /// <summary>
     /// A page of a plugin (it has no page name of its own, see the ForumPage constructor without a page).
     /// </summary>
     Custom

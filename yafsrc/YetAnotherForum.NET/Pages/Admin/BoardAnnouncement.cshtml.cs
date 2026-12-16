@@ -134,7 +134,7 @@ public class BoardAnnouncementModel : AdminPage
         boardSettings.BoardAnnouncementType = this.Input.BoardAnnouncementType;
 
         // save the settings to the database
-        this.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+        this.Get<BoardSettingsService>().SaveRegistry(boardSettings, nameof(ForumPages.Admin_BoardAnnouncement));
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_BoardAnnouncement);
     }
@@ -164,7 +164,7 @@ public class BoardAnnouncementModel : AdminPage
         boardSettings.BoardAnnouncementType = "info";
 
         // save the settings to the database
-        this.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+        this.Get<BoardSettingsService>().SaveRegistry(boardSettings, nameof(ForumPages.Admin_BoardAnnouncement));
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_BoardAnnouncement);
     }

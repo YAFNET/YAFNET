@@ -815,6 +815,10 @@
             "#text": "Käivitab SQL päringu"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Vaatab seadete ajalugu"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Vaatab/muudab rämpsposti logi"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Pärast"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Enne"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "tühi"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Otsi"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "peidetud"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Ajalugu"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Iga hosti seadete, foorumi seadete ja foorumi teadaande salvestus, mis muutis mõnda väärtust, uusimad eespool. Tühista terve salvestus või taasta üks väärtus: hiljem uuesti muudetud seade jääb oma väärtusega. Paroole ja võtmeid ei näidata."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Otsingule ei vasta ükski seade muudatus."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Ajalugu algab järgmise seadete salvestusega, mis muudab mõnda väärtust."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Muudatusi veel pole"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Taasta"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} seadet said tagasi oma vana väärtuse."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Tagasivõtt:"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Otsi seadet"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Seade"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Ei taastatud, sest neid muudeti hiljem uuesti: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Seadete ajalugu"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Võta tagasi"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Käivita SQL-päring"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Seadete ajalugu"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

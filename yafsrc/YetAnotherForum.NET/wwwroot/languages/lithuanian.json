@@ -815,6 +815,10 @@
             "#text": "Vykdo SQL užklausą"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Peržiūri nustatymų istoriją"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Peržiūri / redaguoja šlamšto žurnalą"
           },
@@ -8264,6 +8268,83 @@
         ]
       },
       {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Po"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Prieš"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "tuščia"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Ieškoti"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "paslėpta"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Istorija"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Kiekvienas pagrindinio kompiuterio nustatymų, forumo nustatymų ir forumo pranešimo išsaugojimas, pakeitęs kurią nors reikšmę, naujausi viršuje. Atšaukite visą išsaugojimą arba atkurkite vieną reikšmę: vėliau vėl pakeistas nustatymas išlaiko savo reikšmę. Slaptažodžiai ir raktai nerodomi."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Paieškos neatitinka joks nustatymo pakeitimas."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Istorija prasideda nuo kito nustatymų išsaugojimo, kuris pakeičia reikšmę."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Pakeitimų dar nėra"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Atkurti"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} nustatymai atgavo senąją reikšmę."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Atšaukta:"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Ieškoti nustatymo"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Nustatymas"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Neatkurta, nes vėliau vėl pakeista: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Nustatymų istorija"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Atšaukti"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_SPAMLOG",
         "Resource": [
           {
@@ -8906,6 +8987,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Vykdyti SQL užklausą"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Nustatymų istorija"
           },
           {
             "@tag": "ADMIN_SPAMLOG",

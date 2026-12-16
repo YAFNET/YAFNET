@@ -815,6 +815,10 @@
                     "#text": "Runs SQL query"
                 },
                 {
+                    "@tag": "ADMIN_SETTINGSHISTORY",
+                    "#text": "Views the settings history"
+                },
+                {
                     "@tag": "ADMIN_SPAMLOG",
                     "#text": "Views/edits the spam log"
                 },
@@ -8264,6 +8268,83 @@
             ]
         },
         {
+            "@name": "ADMIN_SETTINGSHISTORY",
+            "Resource": [
+                {
+                    "@tag": "AFTER",
+                    "#text": "After"
+                },
+                {
+                    "@tag": "BEFORE",
+                    "#text": "Before"
+                },
+                {
+                    "@tag": "EMPTY_VALUE",
+                    "#text": "empty"
+                },
+                {
+                    "@tag": "FIND",
+                    "#text": "Find"
+                },
+                {
+                    "@tag": "HIDDEN",
+                    "#text": "hidden"
+                },
+                {
+                    "@tag": "HISTORY",
+                    "#text": "History"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "Every save of the host settings, the board settings and the board announcement that changed a value, the newest first. Undo a whole save or restore a single value: a setting that was changed again later keeps its value. Passwords and keys are not shown."
+                },
+                {
+                    "@tag": "NO_MATCH",
+                    "#text": "No change of a setting matches the search."
+                },
+                {
+                    "@tag": "NO_VERSIONS",
+                    "#text": "The history starts with the next save of the settings that changes a value."
+                },
+                {
+                    "@tag": "NO_VERSIONS_HEADER",
+                    "#text": "No changes yet"
+                },
+                {
+                    "@tag": "RESTORE",
+                    "#text": "Restore"
+                },
+                {
+                    "@tag": "RESTORED",
+                    "#text": "{0} settings got their old value back."
+                },
+                {
+                    "@tag": "ROLLBACK",
+                    "#text": "Undo of"
+                },
+                {
+                    "@tag": "SEARCH",
+                    "#text": "Search a setting"
+                },
+                {
+                    "@tag": "SETTING",
+                    "#text": "Setting"
+                },
+                {
+                    "@tag": "SKIPPED",
+                    "#text": "Not restored because they were changed again later: {0}"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Settings History"
+                },
+                {
+                    "@tag": "UNDO",
+                    "#text": "Undo"
+                }
+            ]
+        },
+        {
             "@name": "ADMIN_SPAMLOG",
             "Resource": [
                 {
@@ -8906,6 +8987,10 @@
                 {
                     "@tag": "ADMIN_RUNSQL",
                     "#text": "Run SQL Query"
+                },
+                {
+                    "@tag": "ADMIN_SETTINGSHISTORY",
+                    "#text": "Settings History"
                 },
                 {
                     "@tag": "ADMIN_SPAMLOG",
