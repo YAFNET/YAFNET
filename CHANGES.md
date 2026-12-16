@@ -212,6 +212,7 @@ YetAnotherForum.NET Changelog
 * SQL Server: with a database owner (DatabaseOwner) that is not the default schema of the user of the connection string, the upgrade failed where it drops a column with a default value (OrmLite looked for the constraint of the default in the default schema and did not drop it)
 * OrmLite: ColumnAsync(), ColumnDistinctAsync(), LookupAsync(), DictionaryAsync(), KeyValuePairsAsync(), SqlListAsync(), SqlColumnAsync() and SqlScalarAsync() of a query keep its Skip() and Take() like the sync methods (they returned all rows)
 * OrmLite: a NULL read as a value type (e.g. an int) by ColumnDistinct(), ColumnLazy(), Lookup(), Dictionary(), KeyValuePairs() and the async Column, ColumnDistinct, Lookup, Dictionary, KeyValuePairs, SqlList and Select of a value type is its default like in Column(); it threw a NullReferenceException
+* OrmLite SQLite: CREATE TABLE has the rules of SQLite for its columns: a row of a table with a RowVersion can be inserted (the column had no default, NOT NULL failed) and a long [AutoIncrement] primary key is INTEGER (BIGINT PRIMARY KEY AUTOINCREMENT was an error)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

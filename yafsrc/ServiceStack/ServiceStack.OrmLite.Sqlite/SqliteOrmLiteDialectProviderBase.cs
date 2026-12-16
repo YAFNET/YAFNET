@@ -920,19 +920,38 @@ public abstract class SqliteOrmLiteDialectProviderBase : OrmLiteDialectProviderB
     /// <returns>System.String.</returns>
     public override string GetColumnDefinition(FieldDefinition fieldDef)
     {
-        // http://www.sqlite.org/lang_createtable.html#rowid
-        var ret = base.GetColumnDefinition(fieldDef);
+        return WithSqliteRules(fieldDef, base.GetColumnDefinition(fieldDef));
+    }
+
+    /// <summary>
+    /// Gets the column definition of CREATE TABLE, with the rules of SQLite as <see cref="GetColumnDefinition(FieldDefinition)"/>
+    /// (a long primary key was BIGINT, which can't be AUTOINCREMENT, and a RowVersion had no default, an insert failed).
+    /// </summary>
+    /// <param name="fieldDef">The field definition.</param>
+    /// <param name="modelDef">The model definition.</param>
+    /// <returns>System.String.</returns>
+    public override string GetColumnDefinition(FieldDefinition fieldDef, ModelDefinition modelDef)
+    {
+        return WithSqliteRules(fieldDef, base.GetColumnDefinition(fieldDef, modelDef));
+    }
+
+    /// <summary>
+    /// The rules of SQLite for a column definition: a primary key of an integer type is INTEGER, the alias of the rowid
+    /// (http://www.sqlite.org/lang_createtable.html#rowid), a RowVersion starts at 1 (the trigger of the table increments it).
+    /// </summary>
+    private static string WithSqliteRules(FieldDefinition fieldDef, string definition)
+    {
+        if (definition == null)
+        {
+            return null;
+        }
+
         if (fieldDef.IsSinglePrimaryKey)
         {
-            return ret.Replace(" BIGINT ", " INTEGER ");
+            return definition.Replace(" BIGINT ", " INTEGER ");
         }
 
-        if (fieldDef.IsRowVersion)
-        {
-            return ret + " DEFAULT 1";
-        }
-
-        return ret;
+        return fieldDef.IsRowVersion ? definition + " DEFAULT 1" : definition;
     }
 
     /// <summary>
