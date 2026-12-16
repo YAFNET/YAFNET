@@ -92,6 +92,14 @@ public class OrmLiteExpressionTests
         this.Ids(x => x.Id == 4 || (flag ? x.Id == 1 : x.Id == 2)).Should().Equal(1, 4);
     }
 
+    [Test]
+    [Description("An enum on the left of a comparison is its value like on the right (it was its quoted text and found nothing)")]
+    public void Enum_On_The_Left_Test()
+    {
+        this.Ids(x => ExpressionKind.B == x.Kind).Should().Equal(2, 4);
+        this.Ids(x => x.Kind == ExpressionKind.B).Should().Equal(2, 4);
+    }
+
     private int[] Ids(System.Linq.Expressions.Expression<System.Func<ExpressionRow, bool>> where) =>
         [.. this.connection.Select(where).Select(x => x.Id).Order()];
 

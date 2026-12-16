@@ -3716,7 +3716,8 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
             {
                 if (left is not PartialSqlString)
                 {
-                    left = this.DialectProvider.GetQuotedValue(left, rightEnum.EnumType);
+                    // the value of the enum like a value on the right (it was its quoted text, 'B' sent as a param)
+                    left = this.GetValue(left, rightEnum.EnumType);
                 }
             }
             else if (left is not PartialSqlString && right is not PartialSqlString)
