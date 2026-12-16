@@ -26,6 +26,7 @@
 namespace YAF.Tests.Data;
 
 using System.Linq;
+using System.Threading.Tasks;
 
 using ServiceStack.DataAnnotations;
 using ServiceStack.OrmLite;
@@ -64,6 +65,29 @@ public class OrmLitePagingTests
 
         connection.Select(connection.From<PagedRow>().OrderBy(x => x.Id).Take(0)).Should().BeEmpty();
         connection.Select(connection.From<PagedRow>().OrderBy(x => x.Id).Skip(1).Take(0)).Should().BeEmpty();
+    }
+
+    [Test]
+    [Description("The async reads of a column, a lookup, a dictionary or a list of a query keep its paging, as the sync ones do (they returned all rows)")]
+    public async Task Async_Reads_Keep_The_Paging_Test()
+    {
+        using var db = new TestDatabase();
+        using var connection = db.Open();
+        connection.CreateTable<PagedRow>();
+        connection.InsertAll(Enumerable.Range(1, 5).Select(i => new PagedRow { Id = i }));
+
+        SqlExpression<PagedRow> Query() => connection.From<PagedRow>().OrderBy(x => x.Id).Skip(1).Take(2);
+
+        (await connection.ColumnAsync<int>(Query().Select(x => x.Id))).Should().Equal(2, 3);
+        (await connection.ColumnDistinctAsync<int>(Query().Select(x => x.Id))).Should().BeEquivalentTo([2, 3]);
+        (await connection.LookupAsync<int, int>(Query().Select(x => new { x.Id, Id2 = x.Id }))).Keys.Should().BeEquivalentTo([2, 3]);
+        (await connection.DictionaryAsync<int, int>(Query().Select(x => new { x.Id, Id2 = x.Id }))).Keys.Should().BeEquivalentTo([2, 3]);
+        (await connection.KeyValuePairsAsync<int, int>(Query().Select(x => new { x.Id, Id2 = x.Id }))).Select(x => x.Key).Should().Equal(2, 3);
+        (await connection.SqlListAsync<PagedRow>(Query())).Select(x => x.Id).Should().Equal(2, 3);
+        (await connection.SqlColumnAsync<int>(Query().Select(x => x.Id))).Should().Equal(2, 3);
+        (await connection.SqlScalarAsync<int>(Query().Select(x => x.Id))).Should().Be(2);
+
+        connection.Column<int>(Query().Select(x => x.Id)).Should().Equal(2, 3);
     }
 
     public class PagedRow

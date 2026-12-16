@@ -210,6 +210,7 @@ YetAnotherForum.NET Changelog
 * MySQL: the upgrade of an old version that changed the key of the active users (yaf_Active) or of the topic tags failed or left the table without a primary key (OrmLite wrote the name of the table twice into ALTER TABLE ... ADD PRIMARY KEY)
 * A user with the name or display name "null" was not found, e.g. could not log in (OrmLite wrote the text "null" of a comparison into the SQL as NULL)
 * SQL Server: with a database owner (DatabaseOwner) that is not the default schema of the user of the connection string, the upgrade failed where it drops a column with a default value (OrmLite looked for the constraint of the default in the default schema and did not drop it)
+* OrmLite: ColumnAsync(), ColumnDistinctAsync(), LookupAsync(), DictionaryAsync(), KeyValuePairsAsync(), SqlListAsync(), SqlColumnAsync() and SqlScalarAsync() of a query keep its Skip() and Take() like the sync methods (they returned all rows)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

@@ -331,7 +331,7 @@ public static class OrmLiteReadApiAsync
         /// <returns>Task&lt;List&lt;T&gt;&gt;.</returns>
         public Task<List<T>> ColumnAsync<T>(ISqlExpression query, CancellationToken token = default)
         {
-            return dbConn.Exec(dbCmd => dbCmd.ColumnAsync<T>(query.ToSelectStatement(QueryType.Scalar), query.Params, token));
+            return dbConn.Exec(dbCmd => dbCmd.ColumnAsync<T>(query.ToSelectStatement(QueryType.Select), query.Params, token));
         }
 
         /// <summary>
@@ -371,7 +371,7 @@ public static class OrmLiteReadApiAsync
         /// <returns>Task&lt;HashSet&lt;T&gt;&gt;.</returns>
         public Task<HashSet<T>> ColumnDistinctAsync<T>(ISqlExpression query, CancellationToken token = default)
         {
-            return dbConn.Exec(dbCmd => dbCmd.ColumnDistinctAsync<T>(query.ToSelectStatement(QueryType.Scalar), query.Params, token));
+            return dbConn.Exec(dbCmd => dbCmd.ColumnDistinctAsync<T>(query.ToSelectStatement(QueryType.Select), query.Params, token));
         }
 
         /// <summary>
@@ -412,7 +412,7 @@ public static class OrmLiteReadApiAsync
         /// <returns>Task&lt;Dictionary&lt;K, List&lt;V&gt;&gt;&gt;.</returns>
         public Task<Dictionary<K, List<V>>> LookupAsync<K, V>(ISqlExpression sqlExpression, CancellationToken token = default)
         {
-            return dbConn.Exec(dbCmd => dbCmd.LookupAsync<K, V>(sqlExpression.ToSelectStatement(QueryType.Scalar), sqlExpression.Params, token));
+            return dbConn.Exec(dbCmd => dbCmd.LookupAsync<K, V>(sqlExpression.ToSelectStatement(QueryType.Select), sqlExpression.Params, token));
         }
 
         /// <summary>
@@ -455,7 +455,7 @@ public static class OrmLiteReadApiAsync
         /// <returns>Task&lt;Dictionary&lt;K, V&gt;&gt;.</returns>
         public Task<Dictionary<K, V>> DictionaryAsync<K, V>(ISqlExpression query, CancellationToken token = default)
         {
-            return dbConn.Exec(dbCmd => dbCmd.DictionaryAsync<K, V>(query.ToSelectStatement(QueryType.Scalar), query.Params, token));
+            return dbConn.Exec(dbCmd => dbCmd.DictionaryAsync<K, V>(query.ToSelectStatement(QueryType.Select), query.Params, token));
         }
 
         /// <summary>
@@ -498,7 +498,7 @@ public static class OrmLiteReadApiAsync
         /// <returns>Task&lt;List&lt;KeyValuePair&lt;K, V&gt;&gt;&gt;.</returns>
         public Task<List<KeyValuePair<K, V>>> KeyValuePairsAsync<K, V>(ISqlExpression query, CancellationToken token = default)
         {
-            return dbConn.Exec(dbCmd => dbCmd.KeyValuePairsAsync<K, V>(query.ToSelectStatement(QueryType.Scalar), query.Params, token));
+            return dbConn.Exec(dbCmd => dbCmd.KeyValuePairsAsync<K, V>(query.ToSelectStatement(QueryType.Select), query.Params, token));
         }
 
         /// <summary>
@@ -603,7 +603,7 @@ public static class OrmLiteReadApiAsync
         /// <returns>Task&lt;List&lt;T&gt;&gt;.</returns>
         public Task<List<T>> SqlListAsync<T>(ISqlExpression sqlExpression, CancellationToken token = default)
         {
-            return dbConn.Exec(dbCmd => dbCmd.SqlListAsync<T>(sqlExpression.ToSelectStatement(QueryType.Scalar), sqlExpression.Params, token));
+            return dbConn.Exec(dbCmd => dbCmd.SqlListAsync<T>(sqlExpression.ToSelectStatement(QueryType.Select), sqlExpression.Params, token));
         }
 
         /// <summary>
@@ -671,7 +671,7 @@ public static class OrmLiteReadApiAsync
         /// <returns>Task&lt;List&lt;T&gt;&gt;.</returns>
         public Task<List<T>> SqlColumnAsync<T>(ISqlExpression sqlExpression, CancellationToken token = default)
         {
-            return dbConn.Exec(dbCmd => dbCmd.SqlColumnAsync<T>(sqlExpression.ToSelectStatement(QueryType.Scalar), sqlExpression.Params, token));
+            return dbConn.Exec(dbCmd => dbCmd.SqlColumnAsync<T>(sqlExpression.ToSelectStatement(QueryType.Select), sqlExpression.Params, token));
         }
 
         /// <summary>
@@ -726,7 +726,7 @@ public static class OrmLiteReadApiAsync
         /// <returns>Task&lt;T&gt;.</returns>
         public Task<T> SqlScalarAsync<T>(ISqlExpression sqlExpression, CancellationToken token = default)
         {
-            return dbConn.Exec(dbCmd => dbCmd.SqlScalarAsync<T>(sqlExpression.ToSelectStatement(QueryType.Scalar), sqlExpression.Params, token));
+            return dbConn.Exec(dbCmd => dbCmd.SqlScalarAsync<T>(sqlExpression.ToSelectStatement(QueryType.Select), sqlExpression.Params, token));
         }
 
         /// <summary>
