@@ -211,6 +211,7 @@ YetAnotherForum.NET Changelog
 * A user with the name or display name "null" was not found, e.g. could not log in (OrmLite wrote the text "null" of a comparison into the SQL as NULL)
 * SQL Server: with a database owner (DatabaseOwner) that is not the default schema of the user of the connection string, the upgrade failed where it drops a column with a default value (OrmLite looked for the constraint of the default in the default schema and did not drop it)
 * OrmLite: ColumnAsync(), ColumnDistinctAsync(), LookupAsync(), DictionaryAsync(), KeyValuePairsAsync(), SqlListAsync(), SqlColumnAsync() and SqlScalarAsync() of a query keep its Skip() and Take() like the sync methods (they returned all rows)
+* OrmLite: a NULL read as a value type (e.g. an int) by ColumnDistinct(), ColumnLazy(), Lookup(), Dictionary(), KeyValuePairs() and the async Column, ColumnDistinct, Lookup, Dictionary, KeyValuePairs, SqlList and Select of a value type is its default like in Column(); it threw a NullReferenceException
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

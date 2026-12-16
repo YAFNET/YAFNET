@@ -527,15 +527,7 @@ internal static class OrmLiteReadCommandExtensionsAsync
     /// <returns>A Task&lt;List`1&gt; representing the asynchronous operation.</returns>
     internal async static Task<List<T>> ColumnAsync<T>(this IDataReader reader, IOrmLiteDialectProvider dialectProvider, CancellationToken token)
     {
-        var ret = await dialectProvider.ReaderEach(reader, () =>
-        {
-            var value = dialectProvider.FromDbValue(reader, 0, typeof(T));
-            return value == DBNull.Value ? default(T) : value;
-        }, token).ConfigAwait();
-
-        var columnValues = new List<T>();
-        ret.Each(o => columnValues.Add((T)o));
-        return columnValues;
+        return await dialectProvider.ReaderEach(reader, () => dialectProvider.ReadColumnValue<T>(reader, 0), token).ConfigAwait();
     }
 
     /// <summary>
@@ -567,15 +559,7 @@ internal static class OrmLiteReadCommandExtensionsAsync
     /// <returns>A Task&lt;HashSet`1&gt; representing the asynchronous operation.</returns>
     internal async static Task<HashSet<T>> ColumnDistinctAsync<T>(this IDataReader reader, IOrmLiteDialectProvider dialectProvider, CancellationToken token)
     {
-        var ret = await dialectProvider.ReaderEach(reader, () =>
-        {
-            var value = dialectProvider.FromDbValue(reader, 0, typeof(T));
-            return value == DBNull.Value ? default(T) : value;
-        }, token).ConfigAwait();
-
-        var columnValues = new HashSet<T>();
-        ret.Each(o => columnValues.Add((T)o));
-        return columnValues;
+        return [.. await dialectProvider.ReaderEach(reader, () => dialectProvider.ReadColumnValue<T>(reader, 0), token).ConfigAwait()];
     }
 
     /// <summary>
@@ -613,8 +597,8 @@ internal static class OrmLiteReadCommandExtensionsAsync
 
         return dialectProvider.ReaderEach(reader, () =>
         {
-            var key = (K)dialectProvider.FromDbValue(reader, 0, typeof(K));
-            var value = (V)dialectProvider.FromDbValue(reader, 1, typeof(V));
+            var key = dialectProvider.ReadColumnValue<K>(reader, 0);
+            var value = dialectProvider.ReadColumnValue<V>(reader, 1);
 
             if (!lookup.TryGetValue(key, out var values))
             {
@@ -661,8 +645,8 @@ internal static class OrmLiteReadCommandExtensionsAsync
 
         return dialectProvider.ReaderEach(reader, () =>
         {
-            var key = (K)dialectProvider.FromDbValue(reader, 0, typeof(K));
-            var value = (V)dialectProvider.FromDbValue(reader, 1, typeof(V));
+            var key = dialectProvider.ReadColumnValue<K>(reader, 0);
+            var value = dialectProvider.ReadColumnValue<V>(reader, 1);
             map.Add(key, value);
         }, map, token);
     }
@@ -702,8 +686,8 @@ internal static class OrmLiteReadCommandExtensionsAsync
 
         return dialectProvider.ReaderEach(reader, () =>
         {
-            var key = (K)dialectProvider.FromDbValue(reader, 0, typeof(K));
-            var value = (V)dialectProvider.FromDbValue(reader, 1, typeof(V));
+            var key = dialectProvider.ReadColumnValue<K>(reader, 0);
+            var value = dialectProvider.ReadColumnValue<V>(reader, 1);
             to.Add(new KeyValuePair<K, V>(key, value));
         }, to, token);
     }

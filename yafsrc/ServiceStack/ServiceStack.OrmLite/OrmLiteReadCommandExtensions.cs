@@ -1167,15 +1167,7 @@ public static class OrmLiteReadCommandExtensions
             using var reader = dbCmd.ExecuteReader();
             while (reader.Read())
             {
-                var value = dialectProvider.FromDbValue(reader, 0, typeof(T));
-                if (value == DBNull.Value)
-                {
-                    yield return default;
-                }
-                else
-                {
-                    yield return (T)value;
-                }
+                yield return dialectProvider.ReadColumnValue<T>(reader, 0);
             }
         }
 
@@ -1334,6 +1326,20 @@ public static class OrmLiteReadCommandExtensions
     }
 
     /// <summary>
+    /// Reads the value of a column as <typeparamref name="T"/>: a NULL is the default of the type (0 for an int).
+    /// </summary>
+    /// <typeparam name="T">The type of the value.</typeparam>
+    /// <param name="dialectProvider">The dialect provider.</param>
+    /// <param name="reader">The reader.</param>
+    /// <param name="index">The index of the column.</param>
+    /// <returns>The value.</returns>
+    internal static T ReadColumnValue<T>(this IOrmLiteDialectProvider dialectProvider, IDataReader reader, int index)
+    {
+        var value = dialectProvider.FromDbValue(reader, index, typeof(T));
+        return value == null || value == DBNull.Value ? default : (T)value;
+    }
+
+    /// <summary>
     /// Columns the specified dialect provider.
     /// </summary>
     /// <typeparam name="T"></typeparam>
@@ -1346,14 +1352,7 @@ public static class OrmLiteReadCommandExtensions
 
         while (reader.Read())
         {
-            var value = dialectProvider.FromDbValue(reader, 0, typeof(T));
-
-            if (value == DBNull.Value || value == null)
-            {
-                value = default(T);
-            }
-
-            columValues.Add((T)value);
+            columValues.Add(dialectProvider.ReadColumnValue<T>(reader, 0));
         }
 
         return columValues;
@@ -1400,13 +1399,7 @@ public static class OrmLiteReadCommandExtensions
         var columValues = new HashSet<T>();
         while (reader.Read())
         {
-            var value = dialectProvider.FromDbValue(reader, 0, typeof(T));
-            if (value == DBNull.Value)
-            {
-                value = default(T);
-            }
-
-            columValues.Add((T)value);
+            columValues.Add(dialectProvider.ReadColumnValue<T>(reader, 0));
         }
 
         return columValues;
@@ -1442,8 +1435,8 @@ public static class OrmLiteReadCommandExtensions
 
         while (reader.Read())
         {
-            var key = (K)dialectProvider.FromDbValue(reader, 0, typeof(K));
-            var value = (V)dialectProvider.FromDbValue(reader, 1, typeof(V));
+            var key = dialectProvider.ReadColumnValue<K>(reader, 0);
+            var value = dialectProvider.ReadColumnValue<V>(reader, 1);
 
             if (!lookup.TryGetValue(key, out var values))
             {
@@ -1492,8 +1485,8 @@ public static class OrmLiteReadCommandExtensions
 
         while (reader.Read())
         {
-            var key = (K)dialectProvider.FromDbValue(reader, 0, typeof(K));
-            var value = (V)dialectProvider.FromDbValue(reader, 1, typeof(V));
+            var key = dialectProvider.ReadColumnValue<K>(reader, 0);
+            var value = dialectProvider.ReadColumnValue<V>(reader, 1);
 
             map.Add(key, value);
         }
@@ -1539,8 +1532,8 @@ public static class OrmLiteReadCommandExtensions
 
         while (reader.Read())
         {
-            var key = (K)dialectProvider.FromDbValue(reader, 0, typeof(K));
-            var value = (V)dialectProvider.FromDbValue(reader, 1, typeof(V));
+            var key = dialectProvider.ReadColumnValue<K>(reader, 0);
+            var value = dialectProvider.ReadColumnValue<V>(reader, 1);
 
             to.Add(new KeyValuePair<K, V>(key, value));
         }

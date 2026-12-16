@@ -146,8 +146,7 @@ public static class OrmLiteReadApiAsyncStream
         while (await dialectProvider.ReadAsync(reader, token).ConfigAwait())
         {
             token.ThrowIfCancellationRequested();
-            var value = dialectProvider.FromDbValue(reader, 0, typeof(T));
-            yield return value == DBNull.Value ? default : (T)value;
+            yield return dialectProvider.ReadColumnValue<T>(reader, 0);
         }
     }
 }
