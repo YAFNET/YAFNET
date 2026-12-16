@@ -59,8 +59,11 @@ public class SqlServerDateTimeConverter : DateTimeConverter
     /// <param name="reader">The reader.</param>
     /// <param name="columnIndex">The index of the column.</param>
     /// <returns>The date.</returns>
+    /// <remarks>Declared here on purpose: the compiled row reader uses ReadValue() only if it is declared by the class that declares FromDbValue().</remarks>
+#pragma warning disable S1185
     public override DateTime ReadValue(IDataReader reader, int columnIndex)
     {
         return base.ReadValue(reader, columnIndex);
     }
+#pragma warning restore S1185
 }
