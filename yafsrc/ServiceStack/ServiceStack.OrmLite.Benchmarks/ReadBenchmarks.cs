@@ -5,7 +5,6 @@ using BenchmarkDotNet.Configs;
 
 using Dapper;
 
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
@@ -61,7 +60,7 @@ public class ReadBenchmarks
     [Benchmark(Baseline = true), BenchmarkCategory("ById")]
     public Topic? ById_Dapper()
     {
-        using var c = new SqliteConnection(this.data.OrmConnectionString);
+        using var c = this.data.RawConnection();
         return c.QueryFirstOrDefault<Topic>("SELECT * FROM \"Topic\" WHERE \"Id\" = @id", new { id = this.NextId() });
     }
 
@@ -106,9 +105,9 @@ public class ReadBenchmarks
     [Benchmark(Baseline = true), BenchmarkCategory("Page20")]
     public List<Topic> Page20_Dapper()
     {
-        using var c = new SqliteConnection(this.data.OrmConnectionString);
+        using var c = this.data.RawConnection();
         return c.Query<Topic>(
-            "SELECT * FROM \"Topic\" WHERE \"ForumId\" = @f ORDER BY \"LastPosted\" DESC LIMIT 20",
+            BenchDb.Top20("SELECT * FROM \"Topic\" WHERE \"ForumId\" = @f ORDER BY \"LastPosted\" DESC"),
             new { f = this.NextForum() }).AsList();
     }
 
@@ -139,9 +138,9 @@ public class ReadBenchmarks
     [Benchmark(Baseline = true), BenchmarkCategory("Join20")]
     public List<TopicRow> Join20_Dapper()
     {
-        using var c = new SqliteConnection(this.data.OrmConnectionString);
+        using var c = this.data.RawConnection();
         return c.Query<TopicRow>(
-            "SELECT t.\"Id\", t.\"Title\", t.\"LastPosted\", t.\"NumPosts\", m.\"Name\" AS \"MemberName\" FROM \"Topic\" t INNER JOIN \"Member\" m ON t.\"MemberId\" = m.\"Id\" WHERE t.\"ForumId\" = @f ORDER BY t.\"LastPosted\" DESC LIMIT 20",
+            BenchDb.Top20("SELECT t.\"Id\", t.\"Title\", t.\"LastPosted\", t.\"NumPosts\", m.\"Name\" AS \"MemberName\" FROM \"Topic\" t INNER JOIN \"Member\" m ON t.\"MemberId\" = m.\"Id\" WHERE t.\"ForumId\" = @f ORDER BY t.\"LastPosted\" DESC"),
             new { f = this.NextForum() }).AsList();
     }
 
@@ -191,7 +190,7 @@ public class ReadBenchmarks
     [Benchmark(Baseline = true), BenchmarkCategory("Count")]
     public long Count_Dapper()
     {
-        using var c = new SqliteConnection(this.data.OrmConnectionString);
+        using var c = this.data.RawConnection();
         return c.ExecuteScalar<long>("SELECT COUNT(*) FROM \"Topic\" WHERE \"ForumId\" = @f", new { f = this.NextForum() });
     }
 
@@ -215,7 +214,7 @@ public class ReadBenchmarks
     [Benchmark(Baseline = true), BenchmarkCategory("All500")]
     public List<Topic> All500_Dapper()
     {
-        using var c = new SqliteConnection(this.data.OrmConnectionString);
+        using var c = this.data.RawConnection();
         return c.Query<Topic>("SELECT * FROM \"Topic\" WHERE \"Id\" <= 500").AsList();
     }
 
@@ -237,9 +236,9 @@ public class ReadBenchmarks
     [Benchmark(Baseline = true), BenchmarkCategory("Page20Async")]
     public async Task<List<Topic>> Page20Async_Dapper()
     {
-        await using var c = new SqliteConnection(this.data.OrmConnectionString);
+        await using var c = this.data.RawConnection();
         return (await c.QueryAsync<Topic>(
-            "SELECT * FROM \"Topic\" WHERE \"ForumId\" = @f ORDER BY \"LastPosted\" DESC LIMIT 20",
+            BenchDb.Top20("SELECT * FROM \"Topic\" WHERE \"ForumId\" = @f ORDER BY \"LastPosted\" DESC"),
             new { f = this.NextForum() })).AsList();
     }
 

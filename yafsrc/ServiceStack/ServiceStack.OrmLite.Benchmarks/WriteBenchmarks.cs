@@ -5,7 +5,6 @@ using BenchmarkDotNet.Configs;
 
 using Dapper;
 
-using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
@@ -44,9 +43,9 @@ public class WriteBenchmarks
     public long Insert_Dapper()
     {
         var t = NewTopic(this.i++);
-        using var c = new SqliteConnection(this.data.OrmConnectionString);
+        using var c = this.data.RawConnection();
         return c.ExecuteScalar<long>(
-            "INSERT INTO \"Topic\" (\"ForumId\",\"MemberId\",\"Title\",\"Description\",\"Posted\",\"LastPosted\",\"Views\",\"NumPosts\",\"Flags\") VALUES (@ForumId,@MemberId,@Title,@Description,@Posted,@LastPosted,@Views,@NumPosts,@Flags); SELECT last_insert_rowid()",
+            "INSERT INTO \"Topic\" (\"ForumId\",\"MemberId\",\"Title\",\"Description\",\"Posted\",\"LastPosted\",\"Views\",\"NumPosts\",\"Flags\") VALUES (@ForumId,@MemberId,@Title,@Description,@Posted,@LastPosted,@Views,@NumPosts,@Flags); " + BenchDb.LastInsertId,
             t);
     }
 
@@ -73,7 +72,7 @@ public class WriteBenchmarks
     public int UpdateOnly_Dapper()
     {
         var id = this.NextId();
-        using var c = new SqliteConnection(this.data.OrmConnectionString);
+        using var c = this.data.RawConnection();
         return c.Execute("UPDATE \"Topic\" SET \"Views\" = @v WHERE \"Id\" = @id", new { v = this.i, id });
     }
 
