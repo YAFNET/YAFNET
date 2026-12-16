@@ -81,6 +81,17 @@ public class OrmLiteExpressionTests
         this.Ids(x => x.Id <= ids.Length).Should().Equal(1, 2);
     }
 
+    [Test]
+    [Description("A ternary of conditions in && and || is the condition it chose (it threw an InvalidCastException)")]
+    public void Ternary_In_And_Test()
+    {
+        var flag = true;
+
+        this.Ids(x => (flag ? x.Id > 1 : x.Id < 3) && x.Id != 2).Should().Equal(3, 4);
+        this.Ids(x => x.Id != 2 && (!flag ? x.Id > 1 : x.Id < 3)).Should().Equal(1);
+        this.Ids(x => x.Id == 4 || (flag ? x.Id == 1 : x.Id == 2)).Should().Equal(1, 4);
+    }
+
     private int[] Ids(System.Linq.Expressions.Expression<System.Func<ExpressionRow, bool>> where) =>
         [.. this.connection.Select(where).Select(x => x.Id).Order()];
 

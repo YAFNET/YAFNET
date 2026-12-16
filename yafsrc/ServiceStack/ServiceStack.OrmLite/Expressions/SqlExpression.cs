@@ -3617,6 +3617,17 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
                 right = this.Visit(b.Right);
             }
 
+            // the condition a ternary (flag ? x.A > 1 : x.B < 3) chose is SQL text, not a bool
+            if (left is string leftSql)
+            {
+                left = new PartialSqlString(leftSql);
+            }
+
+            if (right is string rightSql)
+            {
+                right = new PartialSqlString(rightSql);
+            }
+
             if (left is not PartialSqlString && right is not PartialSqlString)
             {
                 var result = this.EvaluateValue(this.PreEvaluateBinary(b, left, right));

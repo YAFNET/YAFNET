@@ -216,6 +216,7 @@ YetAnotherForum.NET Changelog
 * OrmLite: UpdateAsync(object, where) with an outdated RowVersion throws an OptimisticConcurrencyException like Update(object, where); it updated no row without an error
 * OrmLite: a query with !list.Contains(x.Column) of an empty list returns every row (NOT (x IN (NULL)) returned none), like !Sql.In() did
 * OrmLite: the minus of a column (-x.Id < -2) and the length of an array of a value (x.Id <= ids.Length) are in the SQL; they were left out
+* OrmLite: a ternary of conditions in && or || (x => (flag ? x.A > 1 : x.B < 3) && x.C != 2) is the condition it chose; it threw an InvalidCastException
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
