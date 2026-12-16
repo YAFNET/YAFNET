@@ -81,14 +81,43 @@ public class SqliteNativeDateTimeConverter : DateTimeConverter
     /// <returns>System.Object.</returns>
     public override object FromDbValue(Type fieldType, object value)
     {
-        var dateTime = (DateTime)value;
+        return this.FromDbNativeDateTime((DateTime)value);
+    }
 
+    /// <summary>
+    /// Any column: GetValue() reads every column with reader.GetDateTime().
+    /// </summary>
+    /// <param name="columnType">The type of the column.</param>
+    /// <returns><c>true</c>.</returns>
+    public override bool CanRead(Type columnType)
+    {
+        return true;
+    }
+
+    /// <summary>
+    /// The compiled row reader reads the date typed: reader.GetDateTime() and FromDbValue(), without boxing (a date that GetDateTime() cannot read is read again by GetValue()).
+    /// </summary>
+    /// <param name="reader">The reader.</param>
+    /// <param name="columnIndex">The index of the column.</param>
+    /// <returns>The date.</returns>
+    public override DateTime ReadValue(IDataReader reader, int columnIndex)
+    {
+        return this.FromDbNativeDateTime(reader.GetDateTime(columnIndex));
+    }
+
+    /// <summary>
+    /// The date of the database with the kind of the DateStyle: local for Unspecified.
+    /// </summary>
+    /// <param name="dateTime">The date of the database.</param>
+    /// <returns>The date.</returns>
+    private DateTime FromDbNativeDateTime(DateTime dateTime)
+    {
         if (this.DateStyle == DateTimeKind.Unspecified)
         {
             dateTime = DateTime.SpecifyKind(dateTime, DateTimeKind.Local);
         }
 
-        return base.FromDbValue(dateTime);
+        return this.FromDbDateTime(dateTime);
     }
 
     /// <summary>
@@ -184,8 +213,27 @@ public class SqliteCoreDateTimeConverter : SqliteNativeDateTimeConverter
     /// <returns>System.Object.</returns>
     public override object FromDbValue(Type fieldType, object value)
     {
-        var dateTime = (DateTime)value;
+        return this.FromDbCoreDateTime((DateTime)value);
+    }
 
+    /// <summary>
+    /// The compiled row reader reads the date typed: reader.GetDateTime() and FromDbValue(), without boxing.
+    /// </summary>
+    /// <param name="reader">The reader.</param>
+    /// <param name="columnIndex">The index of the column.</param>
+    /// <returns>The date.</returns>
+    public override DateTime ReadValue(IDataReader reader, int columnIndex)
+    {
+        return this.FromDbCoreDateTime(reader.GetDateTime(columnIndex));
+    }
+
+    /// <summary>
+    /// The date of the database with the kind of the DateStyle.
+    /// </summary>
+    /// <param name="dateTime">The date of the database.</param>
+    /// <returns>The date.</returns>
+    private DateTime FromDbCoreDateTime(DateTime dateTime)
+    {
         switch (this.DateStyle)
         {
             case DateTimeKind.Utc:
@@ -260,8 +308,27 @@ public class SqliteDataDateTimeConverter : SqliteCoreDateTimeConverter
     /// <returns>System.Object.</returns>
     public override object FromDbValue(Type fieldType, object value)
     {
-        var dateTime = (DateTime)value;
+        return this.FromDbDataDateTime((DateTime)value);
+    }
 
+    /// <summary>
+    /// The compiled row reader reads the date typed: reader.GetDateTime() and FromDbValue(), without boxing.
+    /// </summary>
+    /// <param name="reader">The reader.</param>
+    /// <param name="columnIndex">The index of the column.</param>
+    /// <returns>The date.</returns>
+    public override DateTime ReadValue(IDataReader reader, int columnIndex)
+    {
+        return this.FromDbDataDateTime(reader.GetDateTime(columnIndex));
+    }
+
+    /// <summary>
+    /// The date of the database with the kind of the DateStyle.
+    /// </summary>
+    /// <param name="dateTime">The date of the database.</param>
+    /// <returns>The date.</returns>
+    private DateTime FromDbDataDateTime(DateTime dateTime)
+    {
         switch (this.DateStyle)
         {
             // a date without a time zone (e.g. CURRENT_TIMESTAMP) is UTC

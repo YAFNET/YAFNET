@@ -20,8 +20,9 @@ using ServiceStack.OrmLite.Converters;
 /// <summary>
 /// Reads the plain columns of a row (numbers, strings, bools, Guids) with the typed getters of the reader
 /// (GetInt32(), GetString()...) and assigns them to the properties without boxing, in one compiled delegate
-/// for each cached column mapping. A field whose converter reads or converts the value itself (dates, enums,
-/// JSON, dialect specific converters...) is read like before by its converter.
+/// for each cached column mapping, and the dates with the typed read of their converters (IOrmLiteTypedValueReader).
+/// A field whose converter reads or converts the value itself (enums, JSON, dialect specific converters...)
+/// is read like before by its converter.
 /// The column types of each result set are checked against the plan once, a result set with other column types,
 /// or a row that fails, is read the generic way.
 /// </summary>
@@ -343,19 +344,23 @@ internal static class RowMaterializer
                 return null;
             }
 
-            // the converter must only read the value with reader.GetValue() and convert it like the core converters
-            var converterType = converter.GetType();
-            if (DeclaringType(converterType, nameof(OrmLiteConverter.GetValue), typeof(IDataReader), typeof(int), typeof(object[])) != typeof(OrmLiteConverter))
-            {
-                return null;
-            }
-
-            var fromDbValue = DeclaringType(converterType, nameof(OrmLiteConverter.FromDbValue), typeof(Type), typeof(object));
-
-            var read = TypedRead(underlying, columnType, fromDbValue, reader, index);
+            var read = ConverterRead(converter, underlying, columnType, reader, index);
             if (read == null)
             {
-                return null;
+                // the converter must only read the value with reader.GetValue() and convert it like the core converters
+                var converterType = converter.GetType();
+                if (DeclaringType(converterType, nameof(OrmLiteConverter.GetValue), typeof(IDataReader), typeof(int), typeof(object[])) != typeof(OrmLiteConverter))
+                {
+                    return null;
+                }
+
+                var fromDbValue = DeclaringType(converterType, nameof(OrmLiteConverter.FromDbValue), typeof(Type), typeof(object));
+
+                read = TypedRead(underlying, columnType, fromDbValue, reader, index);
+                if (read == null)
+                {
+                    return null;
+                }
             }
 
             if (read.Type != propertyType)
@@ -375,6 +380,47 @@ internal static class RowMaterializer
             var isNull = Expression.Call(reader, IsDBNullMethod, Expression.Constant(index));
 
             return Expression.Assign(target, Expression.Condition(isNull, nullValue, read));
+        }
+
+        /// <summary>
+        /// converter.ReadValue(reader, index) of a converter that reads the values of the field typed (dates),
+        /// see <see cref="IOrmLiteTypedValueReader{T}"/>, or null.
+        /// </summary>
+        private static Expression ConverterRead(IOrmLiteConverter converter, Type fieldType, Type columnType, ParameterExpression reader, int index)
+        {
+            var readerType = typeof(IOrmLiteTypedValueReader<>).MakeGenericType(fieldType);
+            if (!readerType.IsInstanceOfType(converter))
+            {
+                return null;
+            }
+
+            var converterType = converter.GetType();
+            var readValue = converterType.GetMethod(
+                nameof(IOrmLiteTypedValueReader<int>.ReadValue),
+                BindingFlags.Public | BindingFlags.Instance,
+                [typeof(IDataReader), typeof(int)]);
+            if (readValue == null || readValue.ReturnType != fieldType)
+            {
+                return null;
+            }
+
+            // ReadValue() reads what GetValue() and FromDbValue() of its class read: a subclass must not override them
+            foreach (var method in converterType.GetMethods(BindingFlags.Public | BindingFlags.Instance))
+            {
+                if (method.Name is nameof(OrmLiteConverter.GetValue) or nameof(OrmLiteConverter.FromDbValue)
+                    && !method.DeclaringType!.IsAssignableFrom(readValue.DeclaringType))
+                {
+                    return null;
+                }
+            }
+
+            var canRead = readerType.GetMethod(nameof(IOrmLiteTypedValueReader<int>.CanRead))!;
+            if (!(bool)canRead.Invoke(converter, [columnType])!)
+            {
+                return null;
+            }
+
+            return Expression.Call(Expression.Constant(converter, converterType), readValue, reader, Expression.Constant(index));
         }
 
         /// <summary>

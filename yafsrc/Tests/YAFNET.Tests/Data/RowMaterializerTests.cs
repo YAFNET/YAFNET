@@ -189,6 +189,55 @@ public class RowMaterializerTests
         CompiledFields<MaterializerDay>().Should().Contain([nameof(MaterializerDay.Id), nameof(MaterializerDay.Name)]);
     }
 
+    [Test]
+    [Description("The dates are read typed by their converter, with the values and kinds the converter gives for each DateStyle")]
+    public void Dates_Are_Read_Typed_With_The_Kind_Of_The_Converter_Test(
+        [Values(DateTimeKind.Unspecified, DateTimeKind.Utc, DateTimeKind.Local)] DateTimeKind dateStyle)
+    {
+        using var connection = this.db.Open();
+        var converter = connection.GetDialectProvider().GetDateTimeConverter();
+        var style = converter.DateStyle;
+
+        try
+        {
+            converter.DateStyle = dateStyle;
+
+            var fast = Read(() => connection.Select<MaterializerRow>(x => x.Id > 0));
+            var slow = Read(() => connection.Select<MaterializerRow>(x => x.Id > 0), disabled: true);
+
+            fast.Select(r => (r.When, r.When.Kind, r.MaybeWhen, r.MaybeWhen?.Kind))
+                .Should().Equal(slow.Select(r => (r.When, r.When.Kind, r.MaybeWhen, r.MaybeWhen?.Kind)));
+            fast[1].MaybeWhen.Should().BeNull();
+        }
+        finally
+        {
+            converter.DateStyle = style;
+        }
+
+        CompiledFields<MaterializerRow>().Should().Contain([nameof(MaterializerRow.When), nameof(MaterializerRow.MaybeWhen)]);
+    }
+
+    [Test]
+    [Description("NULL in the date column of a non-nullable DateTime (LEFT JOIN without a match) gives its default, also after the first time")]
+    public void Null_In_Date_Column_Of_Non_Nullable_DateTime_Test()
+    {
+        using var connection = this.db.Open();
+
+        var table = connection.GetQuotedTableName<MaterializerRow>();
+        var sql = $"SELECT a.\"Id\", b.\"When\" AS \"When\" FROM {table} a "
+                  + $"LEFT JOIN {table} b ON b.\"Id\" = a.\"Id\" AND a.\"Id\" <> 2 ORDER BY a.\"Id\"";
+
+        var slow = Read(() => connection.Select<MaterializerDated>(sql), disabled: true);
+
+        for (var i = 0; i < 3; i++)
+        {
+            var rows = connection.Select<MaterializerDated>(sql);
+
+            rows.Select(r => r.When).Should().Equal(slow.Select(r => r.When));
+            rows[1].When.Should().Be(default);
+        }
+    }
+
     /// <summary>
     /// The fields the compiled readers of a model read typed (the rest is read by the converters), found by reflection
     /// as RowMaterializer is internal: the rows are the same either way, only this tells whether the fast path is used.
@@ -296,6 +345,13 @@ public class RowMaterializerTests
         public string Name { get; set; }
 
         public DateOnly Day { get; set; }
+    }
+
+    public class MaterializerDated
+    {
+        public int Id { get; set; }
+
+        public DateTime When { get; set; }
     }
 
     public class MaterializerSummary

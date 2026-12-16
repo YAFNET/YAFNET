@@ -6,6 +6,7 @@
 // ***********************************************************************
 
 using System;
+using System.Data;
 
 using ServiceStack.OrmLite.Converters;
 
@@ -50,5 +51,16 @@ public class SqlServerDateTimeConverter : DateTimeConverter
         }
 
         return base.FromDbValue(fieldType, value);
+    }
+
+    /// <summary>
+    /// The compiled row reader reads a DateTime column typed: FromDbValue() only differs from the base for a string.
+    /// </summary>
+    /// <param name="reader">The reader.</param>
+    /// <param name="columnIndex">The index of the column.</param>
+    /// <returns>The date.</returns>
+    public override DateTime ReadValue(IDataReader reader, int columnIndex)
+    {
+        return base.ReadValue(reader, columnIndex);
     }
 }
