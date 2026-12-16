@@ -868,11 +868,15 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
 
         var tableName = this.GetQuotedTableName(modelDef);
 
+        // the constraint is in the schema of the table, not the default schema of the user
+        var schema = this.NamingStrategy.GetSchemaName(modelDef);
+        var objectName = string.IsNullOrEmpty(schema) ? name : $"{schema}.{name}";
+
         sb.Append("IF ");
         sb.AppendFormat(
             "OBJECTPROPERTY(OBJECT_ID(N'{0}'), 'IsConstraint') = 1",
-            name);
-        sb.Append("BEGIN");
+            objectName.Replace("'", "''"));
+        sb.Append(" BEGIN");
         sb.AppendFormat("  ALTER TABLE {1} DROP constraint {0}", name, tableName);
         sb.Append(" END");
 
