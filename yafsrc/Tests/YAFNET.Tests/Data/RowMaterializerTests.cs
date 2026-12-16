@@ -238,6 +238,28 @@ public class RowMaterializerTests
         }
     }
 
+    [Test]
+    [Description("A SQLite column can hold another storage class in each row (5 as INTEGER, 5.5 as REAL in a DECIMAL column), the later rows are read with their own type")]
+    public void Column_Type_Changes_From_Row_To_Row_Test()
+    {
+        using var connection = this.db.Open();
+
+        connection.Insert(new MaterializerRow { Price = 5, Ratio = 4, When = new DateTime(2026, 1, 1) });
+        connection.Insert(new MaterializerRow { Price = 5.5m, Ratio = 4.25, When = new DateTime(2026, 1, 1) });
+
+        var q = connection.From<MaterializerRow>().Where(x => x.Id > 3).OrderBy(x => x.Id);
+
+        for (var i = 0; i < 2; i++)
+        {
+            var fast = Read(() => connection.Select(q));
+            var slow = Read(() => connection.Select(q), disabled: true);
+
+            fast.Select(r => r.Price).Should().Equal(5m, 5.5m);
+            fast.Select(r => r.Ratio).Should().Equal(4d, 4.25d);
+            fast.Should().BeEquivalentTo(slow, o => o.WithStrictOrdering());
+        }
+    }
+
     /// <summary>
     /// The fields the compiled readers of a model read typed (the rest is read by the converters), found by reflection
     /// as RowMaterializer is internal: the rows are the same either way, only this tells whether the fast path is used.

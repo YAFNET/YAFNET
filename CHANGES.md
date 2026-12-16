@@ -233,6 +233,7 @@ YetAnotherForum.NET Changelog
 * OrmLite MySQL: a quote in a text value written into the SQL is doubled ('O''Brien'); \' did not escape it with the sql_mode NO_BACKSLASH_ESCAPES, the text ended there
 * OrmLite: UpsertAsync(obj, references) of a new row with the default id inserts it without reading id 0 first (one SELECT less per new row) and throws in StrictMode when no row was updated, like Upsert()
 * OrmLite: the anonymous params of SqlColumnAsync(), Column(), Scalar(), ExecuteSql() and the other queries with a dictionary of params are converted like the params of a typed query; an enum stored as its name was sent as its number and found no row (e.g. with Microsoft.Data.Sqlite)
+* OrmLite SQLite: the compiled row reader checks the column types of each row: a SQLite column has the type of the value of the row, a DECIMAL column holds 5 as INTEGER and 5.5 as REAL, and a later row of 5.5 was read as 5 on Microsoft.Data.Sqlite
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

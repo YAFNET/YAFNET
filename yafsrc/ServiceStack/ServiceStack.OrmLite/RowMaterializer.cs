@@ -23,8 +23,8 @@ using ServiceStack.OrmLite.Converters;
 /// for each cached column mapping, and the dates with the typed read of their converters (IOrmLiteTypedValueReader).
 /// A field whose converter reads or converts the value itself (enums, JSON, dialect specific converters...)
 /// is read like before by its converter.
-/// The column types of each result set are checked against the plan once, a result set with other column types,
-/// or a row that fails, is read the generic way.
+/// The column types of each result set are checked against the plan once (on SQLite for each row, its columns have
+/// the type of the value of the row), a result set or row with other column types, or a row that fails, is read the generic way.
 /// </summary>
 internal static class RowMaterializer
 {
@@ -82,6 +82,11 @@ internal static class RowMaterializer
             && ReferenceEquals(check.Reader, reader))
         {
             plan = check.Plan;
+
+            if (check.EachRow && plan != null && !plan.Fits(reader))
+            {
+                return false;
+            }
         }
         else
         {
@@ -91,14 +96,19 @@ internal static class RowMaterializer
             }
 
             plan = holder.Get(reader);
-            if (plan != null && !plan.Fits(reader))
-            {
-                plan = null;
-            }
+
+            // a SQLite column has the type of the value of each row (5 is an INTEGER, 5.5 a REAL in a DECIMAL column)
+            var eachRow = dialectProvider.Kind == DbKind.Sqlite;
+            var fits = plan != null && plan.Fits(reader);
 
             if (values != null)
             {
-                last = new LastCheck(values, indexCache, reader, plan);
+                last = new LastCheck(values, indexCache, reader, fits || eachRow ? plan : null, eachRow);
+            }
+
+            if (!fits)
+            {
+                return false;
             }
         }
 
@@ -160,7 +170,7 @@ internal static class RowMaterializer
     /// <summary>
     /// The last plan check of a thread.
     /// </summary>
-    private sealed class LastCheck(object[] values, object indexCache, IDataReader reader, Plan plan)
+    private sealed class LastCheck(object[] values, object indexCache, IDataReader reader, Plan plan, bool eachRow)
     {
         public readonly object[] Values = values;
 
@@ -169,6 +179,11 @@ internal static class RowMaterializer
         public readonly IDataReader Reader = reader;
 
         public readonly Plan Plan = plan;
+
+        /// <summary>
+        /// Whether the column types are checked for each row (SQLite).
+        /// </summary>
+        public readonly bool EachRow = eachRow;
     }
 
     /// <summary>
