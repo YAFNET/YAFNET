@@ -599,6 +599,10 @@
             "#text": "Avab aktiivsete kasutajate loetelu"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Kontrollib liikme ligipääsu"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Avab juurdepääsumaskid"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Kuvatav nimi"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Administraatori roll: halduslehed on avatud, foorumid vajavad ligipääsumaske nagu iga liikme puhul."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Kontrolli rolli"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Kontrolli liiget"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Ligipääs foorumis {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Ei saa manuseid alla laadida (ükski roll ei luba seda)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Saab manuseid alla laadida (roll lubab seda)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Muuda foorumit"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Muuda rolli"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Muuda liiget"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Foorum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Andis"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vaata, mida liige või rolli liikmed igas foorumis teha saavad ja miks. Foorumis on liikmel kõik tema rollide ligipääsumaskide ja tema enda ligipääsumaskide õigused kokku. Klõpsa foorumil, et näha, milline mask iga õiguse annab."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Lukus"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Foorum on lukus: uued teemad ja vastused vajavad moderaatori ligipääsu."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Foorum on modereeritud: uued postitused ootavad moderaatori kinnitust."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Uus liige: kehtivad uute liikmete piirangud (Hosti seaded > Funktsioonid)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Konto pole veel kinnitatud: liige ei saa sisse logida."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Ükski ligipääsumask seda ei anna."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Liikmel pole ühtegi rolli: ligipääs ühelegi foorumile puudub."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Ühelgi liikme rollil pole selles foorumis ligipääsumaski ja liikmel pole siin oma maski: foorum on liikmele nähtamatu. Anna rollile ligipääsumask lehel Muuda foorumit."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Rollil pole selles foorumis ligipääsumaski: foorum on selle liikmetele nähtamatu, kui teine roll või oma mask ei anna neile ligipääsu."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Õigus"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Saab lugeda {0} foorumit {1}-st."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Tulemus"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Roll"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Rollid"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Ainult see roll: liikme teised rollid ja tema enda ligipääsumaskid võivad anda rohkem õigusi."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Näita, miks"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Oma ligipääsumask: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Peatatud kuni {0}: liige ei saa postitada, vastata ega sõnumeid saata."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Ligipääsu kontroll"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Ei saa faile üles laadida (ükski roll ei luba seda)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Saab faile üles laadida (roll lubab seda)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Liige"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Selle nimega liiget pole."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Kasutajanimi või kuvatav nimi"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Ligipääsu kontroll"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Juurdepääsumaskid"

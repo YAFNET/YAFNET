@@ -1,6 +1,7 @@
 @page "{i=0}/{handler?}"
 @using YAF.Types.Constants
 @using YAF.Types.Extensions
+@using YAF.Types.Interfaces
 @using YAF.Web.HtmlHelpers
 @model EditGroupModel
 
@@ -19,6 +20,16 @@
                 @Html.LocalizedText("ADMIN_GROUPS", "NEW_ROLE")
             }
         </h2>
+        @if (Model.Input.Id > 0)
+        {
+            <a button-style="OutlineSecondary"
+               button-size="Small"
+               href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Admin_AccessCheck, new { g = Model.Input.Id }))"
+               Icon="user-check"
+               id="AccessCheckLink"
+               text-localized-tag="TITLE"
+               text-localized-page="ADMIN_ACCESSCHECK"></a>
+        }
     </div>
 
     <div class="row justify-content-center">

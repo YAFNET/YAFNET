@@ -599,6 +599,10 @@
             "#text": "Katselee aktiivisten käyttäjien luetteloa"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Tarkistaa jäsenen käyttöoikeudet"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Katselee käyttöoikeusmaskeja"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Näyttönimi"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Ylläpitäjän rooli: ylläpitosivut ovat auki, alueet tarvitsevat käyttöoikeusmaskit kuten jokaisella jäsenellä."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Tarkista rooli"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Tarkista jäsen"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Käyttöoikeudet alueella {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Ei voi ladata liitteitä (mikään rooli ei salli sitä)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Voi ladata liitteitä (rooli sallii sen)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Muokkaa aluetta"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Muokkaa roolia"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Muokkaa jäsentä"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Alue"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Antaja"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Katso, mitä jäsen tai roolin jäsenet voivat tehdä kullakin alueella ja miksi. Alueella jäsenellä on kaikki hänen roolien käyttöoikeusmaskien ja hänen omien käyttöoikeusmaskiensa oikeudet yhteensä. Napsauta aluetta nähdäksesi, mikä maski antaa minkäkin oikeuden."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Lukittu"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Alue on lukittu: uudet aiheet ja vastaukset vaativat valvojan oikeudet."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Alue on valvottu: uudet viestit odottavat valvojan hyväksyntää."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Uusi jäsen: uusien jäsenten rajoitukset ovat voimassa (Isännän asetukset > Ominaisuudet)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Tiliä ei ole vielä hyväksytty: jäsen ei voi kirjautua sisään."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Mikään käyttöoikeusmaski ei anna sitä."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Jäsenellä ei ole roolia: ei pääsyä millekään alueelle."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Millään jäsenen roolilla ei ole käyttöoikeusmaskia tällä alueella eikä jäsenellä ole täällä omaa maskia: alue on jäsenelle näkymätön. Anna roolille käyttöoikeusmaski kohdassa Muokkaa aluetta."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Roolilla ei ole käyttöoikeusmaskia tällä alueella: alue on sen jäsenille näkymätön, ellei toinen rooli tai oma maski anna heille pääsyä."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Oikeus"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Voi lukea {0}/{1} aluetta."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Tulos"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Rooli"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Roolit"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Vain tämä rooli: jäsenen muut roolit ja hänen omat käyttöoikeusmaskinsa voivat antaa lisää oikeuksia."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Näytä miksi"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Oma käyttöoikeusmaski: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Estetty {0} asti: jäsen ei voi kirjoittaa viestejä, vastata eikä lähettää yksityisviestejä."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Käyttöoikeuksien tarkistus"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Ei voi ladata tiedostoja (mikään rooli ei salli sitä)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Voi ladata tiedostoja (rooli sallii sen)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Jäsen"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Tällä nimellä ei ole jäsentä."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Käyttäjänimi tai näyttönimi"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Käyttöoikeuksien tarkistus"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Käyttöoikeusmaskit"

@@ -599,6 +599,10 @@
             "#text": "Betrachtet die Liste der aktiven Benutzer"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Prüft den Zugriff eines Mitglieds"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Betrachtet Zugriffsmasken"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Anzeigename"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Administrator-Gruppe: Die Administrationsseiten sind offen, die Foren brauchen Zugriffsmasken wie für jedes Mitglied."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Gruppe prüfen"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Mitglied prüfen"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Zugriff in {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Kann keine Anhänge herunterladen (keine Gruppe erlaubt es)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Kann Anhänge herunterladen (eine Gruppe erlaubt es)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Forum bearbeiten"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Gruppe bearbeiten"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Mitglied bearbeiten"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Gegeben durch"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Sieh, was ein Mitglied oder die Mitglieder einer Gruppe in jedem Forum tun können, und warum. In einem Forum hat ein Mitglied alle Rechte der Zugriffsmasken seiner Gruppen und seiner eigenen Zugriffsmasken zusammen. Klicke auf ein Forum, um zu sehen, welche Maske welches Recht gibt."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Gesperrt"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Das Forum ist gesperrt: Neue Themen und Antworten brauchen den Moderatorzugriff."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Das Forum ist moderiert: Neue Beiträge warten auf die Freigabe durch einen Moderator."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Neues Mitglied: Die Einschränkungen für neue Mitglieder gelten (Host-Einstellungen > Funktionen)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Das Konto ist noch nicht freigegeben: Das Mitglied kann sich nicht anmelden."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Keine Zugriffsmaske gibt es."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Das Mitglied hat keine Gruppe: kein Zugriff auf ein Forum."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Keine Gruppe des Mitglieds hat eine Zugriffsmaske in diesem Forum und das Mitglied hat hier keine eigene Maske: Das Forum ist für das Mitglied unsichtbar. Gib einer Gruppe eine Zugriffsmaske unter Forum bearbeiten."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Die Gruppe hat keine Zugriffsmaske in diesem Forum: Das Forum ist für ihre Mitglieder unsichtbar, außer eine andere Gruppe oder eine eigene Maske gibt ihnen Zugriff."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Recht"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Kann {0} von {1} Foren lesen."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Ergebnis"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Gruppe"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Gruppen"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Nur diese Gruppe: Die anderen Gruppen eines Mitglieds und seine eigenen Zugriffsmasken können weitere Rechte geben."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Zeigen, warum"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Eigene Zugriffsmaske: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Gesperrt bis {0}: Das Mitglied kann keine Beiträge schreiben, nicht antworten und keine Nachrichten senden."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Zugriffsprüfung"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Kann keine Dateien hochladen (keine Gruppe erlaubt es)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Kann Dateien hochladen (eine Gruppe erlaubt es)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Mitglied"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Es gibt kein Mitglied mit diesem Namen."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Benutzername oder Anzeigename"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Zugriffsprüfung"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Zugriffsmasken"

@@ -599,6 +599,10 @@
             "#text": "Vizualizează lista utilizatorilor activi"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Verifică accesul unui membru"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Vizualizează măștile de acces"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Nume afișat"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Rol de administrator: paginile de administrare sunt deschise, forumurile au nevoie de măști de acces ca pentru orice membru."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Verifică rolul"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Verifică membrul"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Acces în {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Nu poate descărca atașamente (niciun rol nu permite acest lucru)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Poate descărca atașamente (un rol permite acest lucru)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Editează forumul"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Editează rolul"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Editează membrul"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Acordat de"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vezi ce poate face un membru sau membrii unui rol în fiecare forum și de ce. Într-un forum, un membru are toate permisiunile măștilor de acces ale rolurilor sale și ale propriilor măști de acces la un loc. Dă clic pe un forum pentru a vedea ce mască oferă fiecare permisiune."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Blocat"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Forumul este blocat: subiectele și răspunsurile noi necesită acces de moderator."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Forumul este moderat: mesajele noi așteaptă aprobarea unui moderator."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Membru nou: se aplică limitele pentru membrii noi (Setări gazdă > Funcționalități)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Contul nu este încă aprobat: membrul nu se poate autentifica."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Nicio mască de acces nu o acordă."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Membrul nu are niciun rol: nu are acces la niciun forum."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Niciun rol al membrului nu are o mască de acces în acest forum, iar membrul nu are aici o mască proprie: forumul este invizibil pentru membru. Dă unui rol o mască de acces în Editează forumul."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Rolul nu are o mască de acces în acest forum: forumul este invizibil pentru membrii săi, dacă un alt rol sau o mască proprie nu le dă acces."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Permisiune"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Poate citi {0} din {1} forumuri."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Rezultat"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Rol"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Roluri"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Doar acest rol: celelalte roluri ale unui membru și propriile sale măști de acces pot oferi mai multe permisiuni."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Arată de ce"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Mască de acces proprie: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Suspendat până la {0}: membrul nu poate publica, răspunde sau trimite mesaje."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Verificare acces"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Nu poate încărca fișiere (niciun rol nu permite acest lucru)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Poate încărca fișiere (un rol permite acest lucru)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Membru"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Nu există niciun membru cu acest nume."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Nume de utilizator sau nume afișat"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Verificare acces"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Măști de acces"

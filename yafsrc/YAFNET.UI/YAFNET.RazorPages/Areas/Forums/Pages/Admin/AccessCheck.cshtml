@@ -1,0 +1,266 @@
+@page "{handler?}"
+
+@model YAF.Pages.Admin.AccessCheckModel
+@using YAF.Core.Helpers
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Types.Flags
+@using YAF.Types.Interfaces
+@using YAF.Types.Interfaces.Services
+@using YAF.Web.HtmlHelpers
+
+@{
+    var explanation = Model.Explanation;
+    var user = explanation?.User;
+}
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h2 class="h4 mb-0">
+        @Html.Icon("universal-access")@Html.LocalizedText("ADMIN_ACCESSCHECK", "TITLE")
+    </h2>
+</div>
+
+<p class="text-body-secondary small">@Html.LocalizedText("ADMIN_ACCESSCHECK", "INFO")</p>
+
+<form method="post" class="card mb-3 access-check-form">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label" asp-for="UserName">@Html.LocalizedText("ADMIN_ACCESSCHECK", "USER")</label>
+                <div class="input-group">
+                    <input asp-for="UserName" class="form-control" maxlength="255"
+                           placeholder="@Html.LocalizedText("ADMIN_ACCESSCHECK", "USER_PLACEHOLDER")" />
+                    <button button-style="Primary"
+                            asp-page-handler="CheckUser"
+                            Icon="user-check"
+                            text-localized-page="ADMIN_ACCESSCHECK" text-localized-tag="CHECK_USER">
+                    </button>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" asp-for="GroupId">@Html.LocalizedText("ADMIN_ACCESSCHECK", "ROLE")</label>
+                <div class="input-group">
+                    <select asp-for="GroupId" asp-items="Model.GroupList" class="form-select"></select>
+                    <button button-style="OutlineSecondary"
+                            asp-page-handler="CheckGroup"
+                            Icon="users"
+                            text-localized-page="ADMIN_ACCESSCHECK" text-localized-tag="CHECK_ROLE">
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@if (explanation is not null)
+{
+    <div class="card mb-3" id="AccessSummary">
+        <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span class="fw-semibold">
+                @if (user is not null)
+                {
+                    @Html.Icon("user")@Model.UserName
+                }
+                else
+                {
+                    @Html.Icon("users")@explanation.Groups[0].Name
+                }
+            </span>
+            @if (user is not null)
+            {
+                <a button-style="OutlineSecondary" button-size="Small" Icon="user-edit"
+                   href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Admin_EditUser, new { u = user.ID, tab = "View2" }))"
+                   text-localized-page="ADMIN_ACCESSCHECK" text-localized-tag="EDIT_USER"></a>
+            }
+            else
+            {
+                <a button-style="OutlineSecondary" button-size="Small" Icon="edit"
+                   href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Admin_EditGroup, new { i = explanation.Groups[0].ID }))"
+                   text-localized-page="ADMIN_ACCESSCHECK" text-localized-tag="EDIT_ROLE"></a>
+            }
+        </div>
+        <div class="card-body">
+            @if (user is not null)
+            {
+                <div class="mb-2">
+                    <span class="text-body-secondary me-1">@Html.LocalizedText("ADMIN_ACCESSCHECK", "ROLES"):</span>
+                    @foreach (var group in explanation.Groups)
+                    {
+                        <a class="badge text-bg-secondary text-decoration-none me-1 access-role"
+                           href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Admin_AccessCheck, new { g = group.ID }))">@group.Name</a>
+                    }
+                </div>
+            }
+            <ul class="access-notes list-unstyled mb-0 small">
+                <li id="AccessReadable">
+                    @Html.Icon("eye", "text-body-secondary")@Model.GetTextFormatted("READABLE", explanation.ReadableForums, explanation.Forums.Count)
+                </li>
+                @if (user is not null && explanation.Groups.Count == 0)
+                {
+                    <li class="text-danger-emphasis" id="AccessNoRoles">@Html.Icon("triangle-exclamation")@Html.LocalizedText("ADMIN_ACCESSCHECK", "NO_ROLES")</li>
+                }
+                @if (user is null)
+                {
+                    <li>@Html.Icon("circle-info", "text-body-secondary")@Html.LocalizedText("ADMIN_ACCESSCHECK", "ROLE_ONLY")</li>
+                }
+                @if (explanation.IsAdmin)
+                {
+                    <li id="AccessAdmin">@Html.Icon("user-shield", "text-body-secondary")@Html.LocalizedText("ADMIN_ACCESSCHECK", "ADMIN_ROLE")</li>
+                }
+                @if (user?.Suspended is { } suspended && suspended > DateTime.UtcNow)
+                {
+                    <li class="text-danger-emphasis" id="AccessSuspended">
+                        @Html.Icon("user-clock")@Model.GetTextFormatted("SUSPENDED", Model.Get<IDateTimeService>().FormatDateTimeShort(suspended))
+                    </li>
+                }
+                @if (user is not null && !user.UserFlags.IsApproved && !user.UserFlags.IsGuest)
+                {
+                    <li class="text-danger-emphasis" id="AccessNotApproved">@Html.Icon("user-lock")@Html.LocalizedText("ADMIN_ACCESSCHECK", "NOT_APPROVED")</li>
+                }
+                @if (Model.IsNewMember)
+                {
+                    <li class="text-warning-emphasis" id="AccessNewMember">@Html.Icon("seedling")@Html.LocalizedText("ADMIN_ACCESSCHECK", "NEW_MEMBER")</li>
+                }
+                <li id="AccessUpload">
+                    @Html.Icon(explanation.UploadAccess ? "upload" : "ban", "text-body-secondary")@Html.LocalizedText("ADMIN_ACCESSCHECK", explanation.UploadAccess ? "UPLOAD_YES" : "UPLOAD_NO")
+                </li>
+                <li id="AccessDownload">
+                    @Html.Icon(explanation.DownloadAccess ? "download" : "ban", "text-body-secondary")@Html.LocalizedText("ADMIN_ACCESSCHECK", explanation.DownloadAccess ? "DOWNLOAD_YES" : "DOWNLOAD_NO")
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    @if (Model.Selected is { } selected)
+    {
+        <div class="card mb-3 border-primary-subtle" id="ForumDetail">
+            <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span class="fw-semibold text-break">@Html.Icon("comments")@Model.GetTextFormatted("DETAILS_TITLE", selected.Forum.Name)</span>
+                <a button-style="OutlineSecondary" button-size="Small" Icon="edit"
+                   href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Admin_EditForum, new { copy = false, fa = selected.Forum.ID }))"
+                   text-localized-page="ADMIN_ACCESSCHECK" text-localized-tag="EDIT_FORUM"></a>
+            </div>
+            <div class="card-body">
+                @if (selected.Sources.Count == 0)
+                {
+                    <alert type="warning" id="AccessNoSources">
+                        @Html.Icon("eye-slash")@Html.LocalizedText("ADMIN_ACCESSCHECK", user is not null ? "NO_SOURCES" : "NO_SOURCES_ROLE")
+                    </alert>
+                }
+                @if (selected.LockedForUser)
+                {
+                    <alert type="info" id="AccessLocked">@Html.Icon("lock")@Html.LocalizedText("ADMIN_ACCESSCHECK", "LOCKED_NOTE")</alert>
+                }
+                @if (selected.Forum.ForumFlags.IsModerated && !selected.Has(AccessFlags.Flags.ModeratorAccess))
+                {
+                    <alert type="info" id="AccessModerated">@Html.Icon("user-check")@Html.LocalizedText("ADMIN_ACCESSCHECK", "MODERATED_NOTE")</alert>
+                }
+
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0 access-detail">
+                        <thead>
+                            <tr>
+                                <th scope="col">@Html.LocalizedText("ADMIN_ACCESSCHECK", "PERMISSION")</th>
+                                <th scope="col">@Html.LocalizedText("ADMIN_ACCESSCHECK", "RESULT")</th>
+                                <th scope="col">@Html.LocalizedText("ADMIN_ACCESSCHECK", "GRANTED_BY")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var permission in ForumPermissions.All)
+                            {
+                                var granted = selected.Has(permission);
+                                var sources = selected.GrantedBy(permission);
+
+                                <tr data-permission="@permission">
+                                    <th scope="row" class="fw-normal">@Model.PermissionName(permission)</th>
+                                    <td>
+                                        @if (granted)
+                                        {
+                                            <span class="badge text-bg-success">@Html.LocalizedText("COMMON", "YES")</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge text-bg-secondary">@Html.LocalizedText("COMMON", "NO")</span>
+                                        }
+                                    </td>
+                                    <td class="small">
+                                        @if (sources.Count == 0)
+                                        {
+                                            <span class="text-body-secondary">@Html.LocalizedText("ADMIN_ACCESSCHECK", "NOT_GRANTED")</span>
+                                        }
+                                        @foreach (var source in sources)
+                                        {
+                                            <a class="access-source d-inline-block me-2"
+                                               href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Admin_EditAccessMask, new { i = source.AccessMaskId }))">
+                                                @(source.GroupId.HasValue
+                                                      ? Model.GetTextFormatted("SOURCE_ROLE", source.GroupName, source.AccessMaskName)
+                                                      : Model.GetTextFormatted("SOURCE_USER", source.AccessMaskName))
+                                            </a>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="card mb-3">
+        <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0 access-matrix" id="AccessMatrix">
+                <thead>
+                    <tr>
+                        <th scope="col">@Html.LocalizedText("ADMIN_ACCESSCHECK", "FORUM")</th>
+                        @foreach (var permission in ForumPermissions.All)
+                        {
+                            <th scope="col" class="text-center" title="@Model.PermissionName(permission)">@Model.PermissionShortName(permission)</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var category in explanation.Forums.GroupBy(f => f.Category.ID))
+                    {
+                        <tr class="table-light access-category">
+                            <th colspan="@(ForumPermissions.All.Count + 1)" scope="colgroup">@Html.Icon("folder", "text-body-secondary")@category.First().Category.Name</th>
+                        </tr>
+                        @foreach (var forum in category)
+                        {
+                            var route = new Dictionary<string, string>(Model.RouteValues) { ["f"] = forum.Forum.ID.ToString() };
+
+                            <tr class="@(Model.Selected?.Forum.ID == forum.Forum.ID ? "table-primary" : null)" data-forum-id="@forum.Forum.ID">
+                                <th scope="row" class="fw-normal">
+                                    <a class="text-break access-forum @(forum.Depth > 0 ? "ms-3" : null)"
+                                       href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Admin_AccessCheck, route))#ForumDetail"
+                                       title="@Html.LocalizedText("ADMIN_ACCESSCHECK", "SHOW_DETAILS")">@forum.Forum.Name</a>
+                                    @if (forum.Forum.ForumFlags.IsLocked)
+                                    {
+                                        <span class="badge text-bg-secondary ms-1" title="@Html.LocalizedText("ADMIN_ACCESSCHECK", "LOCKED_NOTE")">@Html.Icon("lock")@Html.LocalizedText("ADMIN_ACCESSCHECK", "LOCKED")</span>
+                                    }
+                                </th>
+                                @foreach (var permission in ForumPermissions.All)
+                                {
+                                    var granted = forum.Has(permission);
+
+                                    <td class="text-center" data-granted="@(granted ? "true" : "false")">
+                                        @if (granted)
+                                        {
+                                            <i class="fas fa-check text-success" aria-hidden="true"></i>
+                                            <span class="visually-hidden">@Html.LocalizedText("COMMON", "YES")</span>
+                                        }
+                                        else
+                                        {
+                                            <i class="fas fa-minus text-body-tertiary" aria-hidden="true"></i>
+                                            <span class="visually-hidden">@Html.LocalizedText("COMMON", "NO")</span>
+                                        }
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

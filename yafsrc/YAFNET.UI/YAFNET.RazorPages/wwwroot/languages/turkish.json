@@ -599,6 +599,10 @@
             "#text": "Aktif kullanıcılar listesini görüntülüyor"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Bir üyenin erişimini kontrol ediyor"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Erişim maskelerini görüntülüyor"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Görünen Ad"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Yönetici rolü: yönetim sayfaları açık, forumlar her üyede olduğu gibi erişim maskesi gerektirir."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Rolü kontrol et"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Üyeyi kontrol et"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "{0} içindeki erişim"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Ekleri indiremez (hiçbir rol izin vermiyor)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Ekleri indirebilir (bir rol izin veriyor)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Forumu düzenle"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Rolü düzenle"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Üyeyi düzenle"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Veren"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Bir üyenin veya bir rolün üyelerinin her forumda neler yapabildiğini ve nedenini görün. Bir forumda üye, rollerinin erişim maskelerinin ve kendi erişim maskelerinin tüm izinlerine birlikte sahiptir. Hangi maskenin hangi izni verdiğini görmek için bir foruma tıklayın."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Kilitli"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Forum kilitli: yeni konular ve yanıtlar moderatör erişimi gerektirir."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Forum denetimli: yeni gönderiler bir moderatörün onayını bekler."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Yeni üye: yeni üyeler için sınırlar geçerlidir (Sunucu Ayarları > Özellikler)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Hesap henüz onaylanmadı: üye giriş yapamaz."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Hiçbir erişim maskesi bu izni vermiyor."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Üyenin rolü yok: hiçbir foruma erişimi yok."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Üyenin hiçbir rolünün bu forumda erişim maskesi yok ve üyenin burada kendi maskesi de yok: forum üye için görünmez. Forumu düzenle bölümünde bir role erişim maskesi verin."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Rolün bu forumda erişim maskesi yok: başka bir rol veya kendi maskeleri erişim vermedikçe forum üyelerine görünmez."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "İzin"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "{1} forumdan {0} tanesini okuyabilir."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Sonuç"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Rol"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Roller"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Yalnızca bu rol: üyenin diğer rolleri ve kendi erişim maskeleri daha fazla izin verebilir."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Nedenini göster"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Kendi erişim maskesi: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "{0} tarihine kadar askıya alındı: üye gönderi yazamaz, yanıt veremez ve mesaj gönderemez."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Erişim Kontrolü"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Dosya yükleyemez (hiçbir rol izin vermiyor)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Dosya yükleyebilir (bir rol izin veriyor)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Üye"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Bu ada sahip bir üye yok."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Kullanıcı adı veya görünen ad"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Erişim Kontrolü"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Erişim Maskeleri"

@@ -599,6 +599,10 @@
             "#text": "Consulte la liste des utilisateurs actifs"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Vérifie l'accès d'un membre"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Consulte les masques d'accès"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Nom affiché"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Rôle d'administrateur : les pages d'administration sont ouvertes, les forums ont besoin de masques d'accès comme pour tout membre."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Vérifier le rôle"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Vérifier le membre"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Accès dans {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Ne peut pas télécharger les pièces jointes (aucun rôle ne le permet)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Peut télécharger les pièces jointes (un rôle le permet)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Modifier le forum"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Modifier le rôle"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Modifier le membre"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Donnée par"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Voyez ce qu'un membre ou les membres d'un rôle peuvent faire dans chaque forum, et pourquoi. Dans un forum, un membre a toutes les permissions des masques d'accès de ses rôles et de ses propres masques d'accès réunies. Cliquez sur un forum pour voir quel masque donne chaque permission."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Verrouillé"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Le forum est verrouillé : les nouveaux sujets et les réponses nécessitent l'accès modérateur."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Le forum est modéré : les nouveaux messages attendent l'approbation d'un modérateur."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nouveau membre : les limites des nouveaux membres s'appliquent (Paramètres de l'hôte > Fonctionnalités)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Le compte n'est pas encore approuvé : le membre ne peut pas se connecter."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Aucun masque d'accès ne la donne."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Le membre n'a aucun rôle : aucun accès à un forum."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Aucun rôle du membre n'a de masque d'accès dans ce forum et le membre n'a pas de masque propre ici : le forum est invisible pour le membre. Donnez un masque d'accès à un rôle dans Modifier le forum."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Le rôle n'a pas de masque d'accès dans ce forum : le forum est invisible pour ses membres, sauf si un autre rôle ou un masque propre leur donne accès."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Permission"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Peut lire {0} forums sur {1}."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Résultat"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Rôle"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Rôles"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Ce rôle seulement : les autres rôles d'un membre et ses propres masques d'accès peuvent donner plus de permissions."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Afficher pourquoi"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0} : {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Masque d'accès propre : {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Suspendu jusqu'au {0} : le membre ne peut ni publier, ni répondre, ni envoyer de messages."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Vérification d'accès"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Ne peut pas envoyer de fichiers (aucun rôle ne le permet)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Peut envoyer des fichiers (un rôle le permet)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Membre"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Il n'y a aucun membre avec ce nom."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Nom d'utilisateur ou nom affiché"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Vérification d'accès"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Masques d'accès"

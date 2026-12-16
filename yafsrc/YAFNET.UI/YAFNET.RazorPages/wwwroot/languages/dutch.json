@@ -599,6 +599,10 @@
             "#text": "Bekijkt de lijst met actieve gebruikers"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Controleert de toegang van een lid"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Bekijkt toegangsmaskers"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Weergavenaam"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Beheerdersrol: de beheerpagina's zijn open, de forums hebben toegangsmaskers nodig zoals voor elk lid."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Rol controleren"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Lid controleren"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Toegang in {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Kan geen bijlagen downloaden (geen rol staat het toe)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Kan bijlagen downloaden (een rol staat het toe)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Forum bewerken"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Rol bewerken"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Lid bewerken"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Gegeven door"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Bekijk wat een lid of de leden van een rol in elk forum kunnen doen, en waarom. In een forum heeft een lid alle rechten van de toegangsmaskers van zijn rollen en van zijn eigen toegangsmaskers samen. Klik op een forum om te zien welk masker elk recht geeft."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Gesloten"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Het forum is gesloten: nieuwe onderwerpen en antwoorden vereisen moderatortoegang."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Het forum wordt gemodereerd: nieuwe berichten wachten op goedkeuring door een moderator."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nieuw lid: de beperkingen voor nieuwe leden gelden (Hostinstellingen > Functies)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Het account is nog niet goedgekeurd: het lid kan niet inloggen."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Geen toegangsmasker geeft het."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Het lid heeft geen rol: geen toegang tot een forum."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Geen enkele rol van het lid heeft een toegangsmasker in dit forum en het lid heeft hier geen eigen masker: het forum is onzichtbaar voor het lid. Geef een rol een toegangsmasker bij Forum bewerken."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "De rol heeft geen toegangsmasker in dit forum: het forum is onzichtbaar voor zijn leden, tenzij een andere rol of een eigen masker hun toegang geeft."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Recht"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Kan {0} van {1} forums lezen."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Resultaat"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Rol"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Rollen"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Alleen deze rol: de andere rollen van een lid en zijn eigen toegangsmaskers kunnen meer rechten geven."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Toon waarom"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Eigen toegangsmasker: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Geschorst tot {0}: het lid kan geen berichten plaatsen, reageren of berichten sturen."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Toegangscontrole"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Kan geen bestanden uploaden (geen rol staat het toe)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Kan bestanden uploaden (een rol staat het toe)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Lid"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Er is geen lid met deze naam."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Gebruikersnaam of weergavenaam"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Toegangscontrole"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Toegangsmaskers"

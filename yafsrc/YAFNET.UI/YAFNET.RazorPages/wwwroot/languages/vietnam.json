@@ -599,6 +599,10 @@
             "#text": "Đang xem danh sách người dùng đang hoạt động"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Đang kiểm tra quyền truy cập của thành viên"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Đang xem mặt nạ truy cập"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Tên hiển thị"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Vai trò quản trị viên: các trang quản trị được mở, các diễn đàn vẫn cần mặt nạ truy cập như với mọi thành viên."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Kiểm tra vai trò"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Kiểm tra thành viên"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Quyền truy cập trong {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Không thể tải tệp đính kèm (không vai trò nào cho phép)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Có thể tải tệp đính kèm (một vai trò cho phép)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Sửa diễn đàn"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Sửa vai trò"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Sửa thành viên"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Diễn đàn"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Được cấp bởi"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Xem một thành viên hoặc các thành viên của một vai trò có thể làm gì trong mỗi diễn đàn và tại sao. Trong một diễn đàn, thành viên có tất cả quyền của các mặt nạ truy cập thuộc vai trò của họ và các mặt nạ truy cập riêng của họ cộng lại. Nhấp vào một diễn đàn để xem mặt nạ nào cấp từng quyền."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Đã khóa"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Diễn đàn đã bị khóa: chủ đề và trả lời mới cần quyền điều hành."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Diễn đàn được kiểm duyệt: bài viết mới chờ người điều hành duyệt."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Thành viên mới: áp dụng giới hạn cho thành viên mới (Cài đặt máy chủ > Tính năng)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Tài khoản chưa được duyệt: thành viên không thể đăng nhập."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Không mặt nạ truy cập nào cấp quyền này."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Thành viên không có vai trò nào: không có quyền vào diễn đàn nào."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Không vai trò nào của thành viên có mặt nạ truy cập trong diễn đàn này và thành viên không có mặt nạ riêng ở đây: diễn đàn bị ẩn với thành viên. Hãy gán mặt nạ truy cập cho một vai trò trong Sửa diễn đàn."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Vai trò không có mặt nạ truy cập trong diễn đàn này: diễn đàn bị ẩn với các thành viên của nó, trừ khi vai trò khác hoặc mặt nạ riêng cấp quyền."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Quyền"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Có thể đọc {0} trên {1} diễn đàn."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Kết quả"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Vai trò"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Vai trò"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Chỉ vai trò này: các vai trò khác của thành viên và mặt nạ truy cập riêng của họ có thể cấp thêm quyền."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Xem lý do"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Mặt nạ truy cập riêng: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Bị đình chỉ đến {0}: thành viên không thể đăng bài, trả lời hoặc gửi tin nhắn."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kiểm tra quyền truy cập"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Không thể tải tệp lên (không vai trò nào cho phép)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Có thể tải tệp lên (một vai trò cho phép)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Thành viên"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Không có thành viên nào với tên này."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Tên người dùng hoặc tên hiển thị"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Kiểm tra quyền truy cập"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Mặt nạ truy cập"

@@ -599,6 +599,10 @@
             "#text": "Prezerá zoznam aktívnych používateľov"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Kontroluje prístup člena"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Prezerá masky prístupu"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Zobrazované meno"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Rola správcu: stránky administrácie sú otvorené, fóra potrebujú prístupové masky ako pri každom členovi."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Skontrolovať rolu"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Skontrolovať člena"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Prístup v {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Nemôže sťahovať prílohy (žiadna rola to nepovoľuje)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Môže sťahovať prílohy (povoľuje to rola)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Upraviť fórum"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Upraviť rolu"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Upraviť člena"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Fórum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Udelil"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Pozrite sa, čo môže člen alebo členovia roly robiť v každom fóre a prečo. Vo fóre má člen všetky oprávnenia z prístupových masiek svojich rolí a zo svojich vlastných prístupových masiek spolu. Kliknite na fórum a uvidíte, ktorá maska dáva ktoré oprávnenie."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Zamknuté"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Fórum je zamknuté: nové témy a odpovede vyžadujú prístup moderátora."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Fórum je moderované: nové príspevky čakajú na schválenie moderátorom."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nový člen: platia obmedzenia pre nových členov (Nastavenia hostiteľa > Funkcie)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Účet ešte nie je schválený: člen sa nemôže prihlásiť."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Žiadna prístupová maska ho nedáva."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Člen nemá žiadnu rolu: nemá prístup k žiadnemu fóru."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Žiadna rola člena nemá v tomto fóre prístupovú masku a člen tu nemá vlastnú masku: fórum je pre člena neviditeľné. Dajte role prístupovú masku v Upraviť fórum."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Rola nemá v tomto fóre prístupovú masku: fórum je pre jej členov neviditeľné, ak im prístup nedá iná rola alebo vlastná maska."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Oprávnenie"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Môže čítať {0} z {1} fór."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Výsledok"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Rola"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Roly"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Iba táto rola: ďalšie roly člena a jeho vlastné prístupové masky môžu dať viac oprávnení."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Zobraziť prečo"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Vlastná prístupová maska: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Pozastavený do {0}: člen nemôže písať príspevky, odpovedať ani posielať správy."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kontrola prístupu"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Nemôže nahrávať súbory (žiadna rola to nepovoľuje)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Môže nahrávať súbory (povoľuje to rola)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Člen"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Člen s týmto menom neexistuje."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Používateľské meno alebo zobrazované meno"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Kontrola prístupu"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Prístupové masky"

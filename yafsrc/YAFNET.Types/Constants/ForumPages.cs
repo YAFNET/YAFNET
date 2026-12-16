@@ -655,6 +655,11 @@ public enum ForumPages
     Admin_MailQueue,
 
     /// <summary>
+    /// The Admin access check page (what a user or a role can do in the forums, and why).
+    /// </summary>
+    Admin_AccessCheck,
+
+    /// <summary>
     /// A page of a plugin (it has no page name of its own, see the ForumPage constructor without a page).
     /// </summary>
     Custom

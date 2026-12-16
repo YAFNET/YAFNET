@@ -599,6 +599,10 @@
             "#text": "Vê a lista de utilizadores ativos"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Verifica o acesso de um membro"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Vê as máscaras de acesso"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Nome de apresentação"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Função de administrador: as páginas de administração estão abertas, os fóruns precisam de máscaras de acesso como para qualquer membro."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Verificar função"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Verificar membro"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Acesso em {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Não pode transferir anexos (nenhuma função o permite)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Pode transferir anexos (uma função permite-o)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Editar fórum"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Editar função"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Editar membro"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Fórum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Dado por"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Veja o que um membro ou os membros de uma função podem fazer em cada fórum, e porquê. Num fórum, um membro tem todas as permissões das máscaras de acesso das suas funções e das suas próprias máscaras de acesso em conjunto. Clique num fórum para ver que máscara dá cada permissão."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Bloqueado"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "O fórum está bloqueado: novos tópicos e respostas precisam do acesso de moderador."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "O fórum é moderado: as novas mensagens aguardam a aprovação de um moderador."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Novo membro: aplicam-se os limites para novos membros (Definições do anfitrião > Funcionalidades)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "A conta ainda não foi aprovada: o membro não pode iniciar sessão."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Nenhuma máscara de acesso a dá."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "O membro não tem nenhuma função: sem acesso a nenhum fórum."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Nenhuma função do membro tem uma máscara de acesso neste fórum e o membro não tem aqui uma máscara própria: o fórum é invisível para o membro. Dê uma máscara de acesso a uma função em Editar fórum."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "A função não tem uma máscara de acesso neste fórum: o fórum é invisível para os seus membros, a menos que outra função ou uma máscara própria lhes dê acesso."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Permissão"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Pode ler {0} de {1} fóruns."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Resultado"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Função"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Funções"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Apenas esta função: as outras funções de um membro e as suas próprias máscaras de acesso podem dar mais permissões."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Mostrar porquê"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Máscara de acesso própria: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Suspenso até {0}: o membro não pode publicar, responder nem enviar mensagens."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Verificação de acesso"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Não pode carregar ficheiros (nenhuma função o permite)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Pode carregar ficheiros (uma função permite-o)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Membro"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Não existe nenhum membro com este nome."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Nome de utilizador ou nome de exibição"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Verificação de acesso"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Máscaras de acesso"

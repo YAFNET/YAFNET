@@ -104,6 +104,12 @@
 					   text-localized-tag="VIEW_PROFILE"
 					   text-localized-page="ADMIN_EDITUSER"></a>
 				}
+				<a button-style="OutlineSecondary"
+				   href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Admin_AccessCheck, new { u = user.ID }))"
+				   Icon="user-check"
+				   id="AccessCheckLink"
+				   text-localized-tag="TITLE"
+				   text-localized-page="ADMIN_ACCESSCHECK"></a>
 				<a button-style="Secondary"
 				   asp-page="@ForumPages.Admin_Users.GetPageName()"
 				   Icon="users"

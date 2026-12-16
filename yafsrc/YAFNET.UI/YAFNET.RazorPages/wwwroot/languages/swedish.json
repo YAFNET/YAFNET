@@ -599,6 +599,10 @@
             "#text": "Visar listan över aktiva användare"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Kontrollerar en medlems åtkomst"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Visar åtkomstmasker"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Visningsnamn"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Administratörsroll: administrationssidorna är öppna, forumen behöver åtkomstmasker som för alla medlemmar."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Kontrollera roll"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Kontrollera medlem"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Åtkomst i {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Kan inte ladda ner bilagor (ingen roll tillåter det)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Kan ladda ner bilagor (en roll tillåter det)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Redigera forum"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Redigera roll"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Redigera medlem"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Ges av"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Se vad en medlem eller medlemmarna i en roll kan göra i varje forum, och varför. I ett forum har en medlem alla rättigheter från åtkomstmaskerna för sina roller och från sina egna åtkomstmasker tillsammans. Klicka på ett forum för att se vilken mask som ger varje rättighet."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Låst"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Forumet är låst: nya ämnen och svar kräver moderatoråtkomst."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Forumet är modererat: nya inlägg väntar på godkännande av en moderator."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Ny medlem: begränsningarna för nya medlemmar gäller (Värdinställningar > Funktioner)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Kontot är inte godkänt ännu: medlemmen kan inte logga in."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Ingen åtkomstmask ger den."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Medlemmen har ingen roll: ingen åtkomst till något forum."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Ingen av medlemmens roller har en åtkomstmask i det här forumet och medlemmen har ingen egen mask här: forumet är osynligt för medlemmen. Ge en roll en åtkomstmask under Redigera forum."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Rollen har ingen åtkomstmask i det här forumet: forumet är osynligt för dess medlemmar, om inte en annan roll eller en egen mask ger dem åtkomst."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Rättighet"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Kan läsa {0} av {1} forum."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Resultat"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Roll"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Roller"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Bara den här rollen: medlemmens andra roller och egna åtkomstmasker kan ge fler rättigheter."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Visa varför"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Egen åtkomstmask: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Avstängd till {0}: medlemmen kan inte skriva inlägg, svara eller skicka meddelanden."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Åtkomstkontroll"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Kan inte ladda upp filer (ingen roll tillåter det)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Kan ladda upp filer (en roll tillåter det)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Medlem"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Det finns ingen medlem med det här namnet."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Användarnamn eller visningsnamn"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Åtkomstkontroll"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Åtkomstmasker"

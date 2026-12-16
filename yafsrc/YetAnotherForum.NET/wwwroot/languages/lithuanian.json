@@ -599,6 +599,10 @@
             "#text": "Peržiūri aktyvių naudotojų sąrašą"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Tikrina nario prieigą"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Peržiūri prieigos kaukes"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Rodomas vardas"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Administratoriaus vaidmuo: administravimo puslapiai atviri, forumams reikia prieigos kaukių kaip ir kiekvienam nariui."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Tikrinti vaidmenį"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Tikrinti narį"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Prieiga forume {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Negali atsisiųsti priedų (to neleidžia joks vaidmuo)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Gali atsisiųsti priedus (tai leidžia vaidmuo)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Redaguoti forumą"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Redaguoti vaidmenį"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Redaguoti narį"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forumas"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Suteikė"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Pažiūrėkite, ką narys ar vaidmens nariai gali daryti kiekviename forume ir kodėl. Forume narys turi visas savo vaidmenų prieigos kaukių ir savo asmeninių prieigos kaukių teises kartu. Spustelėkite forumą, kad pamatytumėte, kuri kaukė suteikia kiekvieną teisę."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Užrakintas"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Forumas užrakintas: naujoms temoms ir atsakymams reikia moderatoriaus prieigos."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Forumas moderuojamas: nauji įrašai laukia moderatoriaus patvirtinimo."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Naujas narys: galioja naujų narių apribojimai (Serverio nustatymai > Funkcijos)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Paskyra dar nepatvirtinta: narys negali prisijungti."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Jokia prieigos kaukė jos nesuteikia."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Narys neturi vaidmens: neturi prieigos prie jokio forumo."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Nė vienas nario vaidmuo neturi prieigos kaukės šiame forume, o narys čia neturi asmeninės kaukės: forumas nariui nematomas. Suteikite vaidmeniui prieigos kaukę puslapyje „Redaguoti forumą“."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Vaidmuo neturi prieigos kaukės šiame forume: forumas jo nariams nematomas, nebent prieigą suteikia kitas vaidmuo ar asmeninė kaukė."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Teisė"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Gali skaityti {0} iš {1} forumų."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Rezultatas"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Vaidmuo"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Vaidmenys"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Tik šis vaidmuo: kiti nario vaidmenys ir jo asmeninės prieigos kaukės gali suteikti daugiau teisių."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Rodyti kodėl"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Asmeninė prieigos kaukė: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Sustabdytas iki {0}: narys negali rašyti įrašų, atsakyti ar siųsti žinučių."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Prieigos patikra"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Negali įkelti failų (to neleidžia joks vaidmuo)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Gali įkelti failus (tai leidžia vaidmuo)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Narys"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Nario tokiu vardu nėra."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Vartotojo vardas arba rodomas vardas"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Prieigos patikra"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Prieigos kaukės"

@@ -599,6 +599,10 @@
             "#text": "Przegląda listę aktywnych użytkowników"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Sprawdza dostęp użytkownika"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Przegląda maski uprawnień"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Nazwa użytkownika"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Rola administratora: strony administracji są otwarte, fora wymagają masek dostępu jak dla każdego użytkownika."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Sprawdź rolę"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Sprawdź użytkownika"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Dostęp w {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Nie może pobierać załączników (żadna rola na to nie pozwala)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Może pobierać załączniki (pozwala na to rola)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Edytuj forum"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Edytuj rolę"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Edytuj użytkownika"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Nadane przez"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Zobacz, co użytkownik lub członkowie roli mogą robić w każdym forum i dlaczego. W forum użytkownik ma wszystkie uprawnienia masek dostępu swoich ról i swoich własnych masek dostępu razem. Kliknij forum, aby zobaczyć, która maska daje które uprawnienie."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Zamknięte"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Forum jest zamknięte: nowe tematy i odpowiedzi wymagają dostępu moderatora."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Forum jest moderowane: nowe posty czekają na zatwierdzenie przez moderatora."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nowy użytkownik: obowiązują ograniczenia dla nowych użytkowników (Ustawienia hosta > Funkcje)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Konto nie zostało jeszcze zatwierdzone: użytkownik nie może się zalogować."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Żadna maska dostępu go nie daje."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Użytkownik nie ma żadnej roli: brak dostępu do jakiegokolwiek forum."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Żadna rola użytkownika nie ma maski dostępu w tym forum, a użytkownik nie ma tu własnej maski: forum jest dla niego niewidoczne. Nadaj roli maskę dostępu w Edytuj forum."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Rola nie ma maski dostępu w tym forum: forum jest niewidoczne dla jej członków, chyba że inna rola lub własna maska daje im dostęp."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Uprawnienie"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Może czytać {0} z {1} forów."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Wynik"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Rola"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Role"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Tylko ta rola: inne role użytkownika i jego własne maski dostępu mogą dać więcej uprawnień."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Pokaż dlaczego"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Własna maska dostępu: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Zawieszony do {0}: użytkownik nie może pisać postów, odpowiadać ani wysyłać wiadomości."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Sprawdzanie dostępu"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Nie może przesyłać plików (żadna rola na to nie pozwala)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Może przesyłać pliki (pozwala na to rola)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Użytkownik"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Nie ma użytkownika o tej nazwie."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Nazwa użytkownika lub nazwa wyświetlana"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Sprawdzanie dostępu"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Maski uprawnień"

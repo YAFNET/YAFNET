@@ -599,6 +599,10 @@
             "#text": "Viser listen over aktive brugere"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Kontrollerer et medlems adgang"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Viser adgangsmasker"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Visningsnavn"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Administratorrolle: administrationssiderne er åbne, fora kræver adgangsmasker som for alle medlemmer."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Tjek rolle"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Tjek medlem"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Adgang i {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Kan ikke downloade vedhæftninger (ingen rolle tillader det)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Kan downloade vedhæftninger (en rolle tillader det)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Rediger forum"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Rediger rolle"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Rediger medlem"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Givet af"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Se, hvad et medlem eller medlemmerne af en rolle kan gøre i hvert forum, og hvorfor. I et forum har et medlem alle rettigheder fra adgangsmaskerne for medlemmets roller og fra medlemmets egne adgangsmasker tilsammen. Klik på et forum for at se, hvilken maske der giver hver rettighed."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Låst"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Forummet er låst: nye emner og svar kræver moderatoradgang."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Forummet er modereret: nye indlæg venter på godkendelse af en moderator."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nyt medlem: begrænsningerne for nye medlemmer gælder (Værtsindstillinger > Funktioner)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Kontoen er ikke godkendt endnu: medlemmet kan ikke logge ind."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Ingen adgangsmaske giver den."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Medlemmet har ingen rolle: ingen adgang til noget forum."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Ingen af medlemmets roller har en adgangsmaske i dette forum, og medlemmet har ingen egen maske her: forummet er usynligt for medlemmet. Giv en rolle en adgangsmaske under Rediger forum."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Rollen har ingen adgangsmaske i dette forum: forummet er usynligt for dens medlemmer, medmindre en anden rolle eller en egen maske giver dem adgang."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Rettighed"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Kan læse {0} af {1} fora."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Resultat"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Rolle"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Roller"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Kun denne rolle: medlemmets andre roller og egne adgangsmasker kan give flere rettigheder."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Vis hvorfor"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Egen adgangsmaske: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Suspenderet indtil {0}: medlemmet kan ikke skrive indlæg, svare eller sende beskeder."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Adgangstjek"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Kan ikke uploade filer (ingen rolle tillader det)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Kan uploade filer (en rolle tillader det)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Medlem"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Der er intet medlem med dette navn."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Brugernavn eller visningsnavn"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Adgangstjek"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Adgangsmasker"

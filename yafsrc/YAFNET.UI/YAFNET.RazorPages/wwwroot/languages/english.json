@@ -599,6 +599,10 @@
                     "#text": "Views Active Users list"
                 },
                 {
+                    "@tag": "ADMIN_ACCESSCHECK",
+                    "#text": "Checks the access of a member"
+                },
+                {
                     "@tag": "ADMIN_ACCESSMASKS",
                     "#text": "Views access masks"
                 },
@@ -1194,6 +1198,159 @@
                 {
                     "@tag": "USERNAME",
                     "#text": "Display Name"
+                }
+            ]
+        },
+        {
+            "@name": "ADMIN_ACCESSCHECK",
+            "Resource": [
+                {
+                    "@tag": "ADMIN_ROLE",
+                    "#text": "Administrator role: the administration pages are open, the forums need access masks like for every member."
+                },
+                {
+                    "@tag": "CHECK_ROLE",
+                    "#text": "Check role"
+                },
+                {
+                    "@tag": "CHECK_USER",
+                    "#text": "Check member"
+                },
+                {
+                    "@tag": "DETAILS_TITLE",
+                    "#text": "Access in {0}"
+                },
+                {
+                    "@tag": "DOWNLOAD_NO",
+                    "#text": "Can not download attachments (no role allows it)."
+                },
+                {
+                    "@tag": "DOWNLOAD_YES",
+                    "#text": "Can download attachments (a role allows it)."
+                },
+                {
+                    "@tag": "EDIT_FORUM",
+                    "#text": "Edit forum"
+                },
+                {
+                    "@tag": "EDIT_ROLE",
+                    "#text": "Edit role"
+                },
+                {
+                    "@tag": "EDIT_USER",
+                    "#text": "Edit member"
+                },
+                {
+                    "@tag": "FORUM",
+                    "#text": "Forum"
+                },
+                {
+                    "@tag": "GRANTED_BY",
+                    "#text": "Given by"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "See what a member or the members of a role can do in each forum, and why. In a forum a member has all permissions of the access masks of the member's roles and of the member's own access masks together. Click a forum to see which mask gives each permission."
+                },
+                {
+                    "@tag": "LOCKED",
+                    "#text": "Locked"
+                },
+                {
+                    "@tag": "LOCKED_NOTE",
+                    "#text": "The forum is locked: new topics and replies need the moderator access."
+                },
+                {
+                    "@tag": "MODERATED_NOTE",
+                    "#text": "The forum is moderated: new posts wait for the approval of a moderator."
+                },
+                {
+                    "@tag": "NEW_MEMBER",
+                    "#text": "New member: the limits for new members apply (Host Settings > Features)."
+                },
+                {
+                    "@tag": "NOT_APPROVED",
+                    "#text": "The account is not approved yet: the member can not sign in."
+                },
+                {
+                    "@tag": "NOT_GRANTED",
+                    "#text": "No access mask gives it."
+                },
+                {
+                    "@tag": "NO_ROLES",
+                    "#text": "The member has no role: no access to any forum."
+                },
+                {
+                    "@tag": "NO_SOURCES",
+                    "#text": "No role of the member has an access mask in this forum and the member has no own access mask here: the forum is invisible to the member. Give a role an access mask in Edit forum."
+                },
+                {
+                    "@tag": "NO_SOURCES_ROLE",
+                    "#text": "The role has no access mask in this forum: the forum is invisible to its members, unless another role or an own access mask gives them access."
+                },
+                {
+                    "@tag": "PERMISSION",
+                    "#text": "Permission"
+                },
+                {
+                    "@tag": "READABLE",
+                    "#text": "Can read {0} of {1} forums."
+                },
+                {
+                    "@tag": "RESULT",
+                    "#text": "Result"
+                },
+                {
+                    "@tag": "ROLE",
+                    "#text": "Role"
+                },
+                {
+                    "@tag": "ROLES",
+                    "#text": "Roles"
+                },
+                {
+                    "@tag": "ROLE_ONLY",
+                    "#text": "Only this role: the other roles of a member and the own access masks of the member can give more permissions."
+                },
+                {
+                    "@tag": "SHOW_DETAILS",
+                    "#text": "Show why"
+                },
+                {
+                    "@tag": "SOURCE_ROLE",
+                    "#text": "{0}: {1}"
+                },
+                {
+                    "@tag": "SOURCE_USER",
+                    "#text": "Own access mask: {0}"
+                },
+                {
+                    "@tag": "SUSPENDED",
+                    "#text": "Suspended until {0}: the member can not post, reply or send messages."
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Access Check"
+                },
+                {
+                    "@tag": "UPLOAD_NO",
+                    "#text": "Can not upload files (no role allows it)."
+                },
+                {
+                    "@tag": "UPLOAD_YES",
+                    "#text": "Can upload files (a role allows it)."
+                },
+                {
+                    "@tag": "USER",
+                    "#text": "Member"
+                },
+                {
+                    "@tag": "USER_NOT_FOUND",
+                    "#text": "There is no member with this name."
+                },
+                {
+                    "@tag": "USER_PLACEHOLDER",
+                    "#text": "User name or display name"
                 }
             ]
         },
@@ -8570,6 +8727,10 @@
         {
             "@name": "ADMINMENU",
             "Resource": [
+                {
+                    "@tag": "ADMIN_ACCESSCHECK",
+                    "#text": "Access Check"
+                },
                 {
                     "@tag": "ADMIN_ACCESSMASKS",
                     "#text": "Access Masks"

@@ -599,6 +599,10 @@
             "#text": "查看活跃用户列表"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "正在检查会员的访问权限"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "查看访问掩码"
           },
@@ -1194,6 +1198,159 @@
           {
             "@tag": "USERNAME",
             "#text": "显示名称"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "管理员角色：可以打开管理页面，论坛仍像对每个会员一样需要访问掩码。"
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "检查角色"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "检查会员"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "{0} 中的访问权限"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "无法下载附件（没有角色允许）。"
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "可以下载附件（某个角色允许）。"
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "编辑论坛"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "编辑角色"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "编辑会员"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "论坛"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "授予者"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "查看会员或某个角色的会员在每个论坛中可以做什么以及原因。在一个论坛中，会员拥有其所有角色的访问掩码和其自身访问掩码的全部权限。点击论坛可查看每项权限由哪个掩码授予。"
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "已锁定"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "论坛已锁定：发布新主题和回复需要版主权限。"
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "论坛需要审核：新帖子需等待版主批准。"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "新会员：适用新会员的限制（主机设置 > 功能）。"
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "该帐户尚未获批准：会员无法登录。"
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "没有访问掩码授予此权限。"
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "该会员没有角色：无法访问任何论坛。"
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "该会员的任何角色在此论坛中都没有访问掩码，会员在此也没有自身的访问掩码：该论坛对会员不可见。请在“编辑论坛”中为某个角色设置访问掩码。"
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "该角色在此论坛中没有访问掩码：除非其他角色或自身的访问掩码授予访问权限，否则该论坛对其会员不可见。"
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "权限"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "可以阅读 {1} 个论坛中的 {0} 个。"
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "结果"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "角色"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "角色"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "仅此角色：会员的其他角色和其自身的访问掩码可以授予更多权限。"
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "显示原因"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}：{1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "自身访问掩码：{0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "暂停至 {0}：该会员无法发帖、回复或发送消息。"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "访问权限检查"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "无法上传文件（没有角色允许）。"
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "可以上传文件（某个角色允许）。"
+          },
+          {
+            "@tag": "USER",
+            "#text": "会员"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "没有使用此名称的会员。"
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "用户名或显示名称"
           }
         ]
       },
@@ -8570,6 +8727,10 @@
       {
         "@name": "ADMINMENU",
         "Resource": [
+          {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "访问权限检查"
+          },
           {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "访问掩码"
