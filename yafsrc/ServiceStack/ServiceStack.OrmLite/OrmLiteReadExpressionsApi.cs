@@ -508,14 +508,6 @@ public static class OrmLiteReadExpressionsApi
                 return dbConn.Exec(dbCmd => dbCmd.SqlList<T>(expression.SelectInto<T>(QueryType.Select), anonType));
             }
 
-            if (expression.Params != null && expression.Params.Count != 0)
-            {
-                return dbConn.Exec(
-                    dbCmd => dbCmd.SqlList<T>(
-                        expression.SelectInto<T>(QueryType.Select),
-                        expression.Params.ToDictionary(param => param.ParameterName, param => param.Value)));
-            }
-
             return dbConn.Exec(
                 dbCmd => dbCmd.SqlList<T>(expression.SelectInto<T>(QueryType.Select), expression.Params));
         }
