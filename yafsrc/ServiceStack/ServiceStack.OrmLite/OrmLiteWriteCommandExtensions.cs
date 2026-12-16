@@ -517,6 +517,12 @@ public static class OrmLiteWriteCommandExtensions
                                                       object objWithProperties, IDataReader reader,
                                                       Tuple<FieldDefinition, int, IOrmLiteConverter>[] indexCache, object[] values)
     {
+        if (RowMaterializer.TryPopulate(dialectProvider, objWithProperties, reader, indexCache, values))
+        {
+            OrmLiteConfig.PopulatedObjectFilter?.Invoke(objWithProperties);
+            return;
+        }
+
         values = PopulateValues(reader, values, dialectProvider);
 
         var dbNullFilter = OrmLiteConfig.OnDbNullFilter;

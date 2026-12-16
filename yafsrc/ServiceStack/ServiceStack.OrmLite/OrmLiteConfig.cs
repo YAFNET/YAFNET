@@ -498,6 +498,12 @@ public static class OrmLiteConfig
     public static bool DeoptimizeReader { get; set; }
 
     /// <summary>
+    /// Read every field of a row with its converter (reader.GetValue()) instead of reading the numbers, strings,
+    /// bools and Guids with the typed getters of the reader in a compiled delegate
+    /// </summary>
+    public static bool DisableRowMaterializer { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether [skip foreign keys].
     /// </summary>
     /// <value><c>true</c> if [skip foreign keys]; otherwise, <c>false</c>.</value>

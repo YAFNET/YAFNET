@@ -1355,6 +1355,7 @@ public static class OrmLiteUtils
                 }
 
                 indexFieldsCache[cacheKey] = new IndexFieldsEntry(columnNames, result);
+                RowMaterializer.Register(result, modelDefinition);
             }
 
             return result;
