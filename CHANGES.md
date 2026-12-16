@@ -220,6 +220,7 @@ YetAnotherForum.NET Changelog
 * OrmLite: an enum on the left of a comparison (Kind.B == x.Kind) is its value like on the right; it was its quoted text and found nothing
 * OrmLite: % is the operator of SQL Server (MOD() does not exist there) and ^ (bitwise exclusive or) is # on PostgreSQL (^ is its power) and (a | b) - (a & b) on SQLite (^ was an error)
 * OrmLite SQL Server: a query with TagWith() and Take() is valid (TOP was added to the comment of the tag: SELECT TOP 1 SELECT)
+* OrmLite: RowCount() of a query with Skip() and Take() counts the rows of the page like RowCountAsync(); it counted all rows
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

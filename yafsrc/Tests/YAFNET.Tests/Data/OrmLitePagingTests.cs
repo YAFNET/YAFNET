@@ -90,6 +90,22 @@ public class OrmLitePagingTests
         connection.Column<int>(Query().Select(x => x.Id)).Should().Equal(2, 3);
     }
 
+    [Test]
+    [Description("RowCount() counts the rows of the query with its paging like RowCountAsync() (it counted all rows)")]
+    public async Task Row_Count_Of_Paged_Query_Test()
+    {
+        using var db = new TestDatabase();
+        using var connection = db.Open();
+        connection.CreateTable<PagedRow>();
+        connection.InsertAll(Enumerable.Range(1, 5).Select(i => new PagedRow { Id = i }));
+
+        connection.RowCount(connection.From<PagedRow>().OrderBy(x => x.Id).Skip(1).Take(2)).Should().Be(2);
+        (await connection.RowCountAsync(connection.From<PagedRow>().OrderBy(x => x.Id).Skip(1).Take(2))).Should().Be(2);
+        connection.RowCount(connection.From<PagedRow>().Where(x => x.Id > 1)).Should().Be(4);
+        SqlServer2012Dialect.Provider.SqlExpression<PagedRow>().OrderBy(x => x.Id).Skip(1).Take(2).Clone().OrderBy()
+            .ToSelectStatement(ServiceStack.OrmLite.QueryType.Select).Should().Contain("OFFSET 1 ROWS FETCH NEXT 2 ROWS ONLY");
+    }
+
     public class PagedRow
     {
         [PrimaryKey]

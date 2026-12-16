@@ -496,7 +496,8 @@ internal static class ReadExpressionCommandExtensions
         {
             //ORDER BY throws when used in sub selects in SQL Server. Removing OrderBy() clause since it doesn't impact results
             var countExpr = expression.Clone().OrderBy();
-            return dbCmd.Scalar<long>(dbCmd.GetDialectProvider().ToRowCountStatement(countExpr.ToSelectStatement(QueryType.Scalar)), countExpr.Params);
+            // the rows of the query with its paging, as RowCountAsync() counts them (Scalar left out its Skip() and Take())
+            return dbCmd.Scalar<long>(dbCmd.GetDialectProvider().ToRowCountStatement(countExpr.ToSelectStatement(QueryType.Select)), countExpr.Params);
         }
 
         /// <summary>
