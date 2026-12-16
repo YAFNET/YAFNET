@@ -31,6 +31,26 @@ public static class OrmLiteCompiledQueryApi
     });
 
     /// <summary>
+    /// Returns the results of a compiled query with its arguments as another model, e.g. the columns of a join. E.g:
+    /// <para>db.Select&lt;OrderRow, Order&gt;(query.Bind(db, customerId))</para>
+    /// </summary>
+    public static List<Into> Select<Into, From>(this IDbConnection dbConn, BoundQuery<From> query) => dbConn.Exec(dbCmd =>
+    {
+        var sql = query.SelectInto<Into>(QueryType.Select);
+        return dbCmd.ExprConvertToList<Into>(sql, query.Params);
+    });
+
+    /// <summary>
+    /// Returns the results of a compiled query with its arguments as another model, e.g. the columns of a join
+    /// </summary>
+    public static Task<List<Into>> SelectAsync<Into, From>(this IDbConnection dbConn, BoundQuery<From> query, CancellationToken token = default) =>
+        dbConn.Exec(dbCmd =>
+        {
+            var sql = query.SelectInto<Into>(QueryType.Select);
+            return dbCmd.ExprConvertToListAsync<Into>(sql, query.Params, null, token);
+        });
+
+    /// <summary>
     /// Returns the first result of a compiled query with its arguments
     /// </summary>
     public static T Single<T>(this IDbConnection dbConn, BoundQuery<T> query) => dbConn.Exec(dbCmd =>
