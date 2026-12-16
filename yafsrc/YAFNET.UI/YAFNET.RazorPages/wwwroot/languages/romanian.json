@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Când urmăriți un subiect sau un forum, sunteți notificat despre postările noi: în notificările forumului și (în funcție de <a href=\"[[help:mailsettings]]\">preferințele de notificare</a>) prin e-mail și notificare push.</p>\r\n<ul>\r\n<li><strong>Un subiect:</strong> faceți clic pe <strong>[[POSTS.TOOLS]]</strong> sub titlul subiectului și pe <strong>[[POSTS.WATCHTOPIC]]</strong>. Puteți activa și <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> când scrieți o postare.</li>\r\n<li><strong>Un forum:</strong> faceți clic pe <strong>[[TOPICS.WATCHFORUM]]</strong> în bara de deasupra listei de subiecte. Sunteți notificat despre subiectele noi din acest forum.</li>\r\n<li><strong>Toate forumurile:</strong> faceți clic pe <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> pe pagina de start.</li>\r\n</ul>\r\n<p>Pentru a nu mai urmări, faceți clic pe <strong>[[POSTS.UNWATCHTOPIC]]</strong> sau <strong>[[TOPICS.UNWATCHFORUM]]</strong>. În <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> găsiți toate <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> și <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, selectați-le pe unele și faceți clic pe <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> pentru a nu le mai urmări.</p>"
+            "#text": "<p>Când urmăriți un subiect sau un forum, sunteți notificat despre postările noi: în notificările forumului și (în funcție de <a href=\"[[help:mailsettings]]\">preferințele de notificare</a>) prin e-mail și notificare push.</p>\r\n<ul>\r\n<li><strong>Un subiect:</strong> faceți clic pe <strong>[[POSTS.TOOLS]]</strong> sub titlul subiectului și pe <strong>[[POSTS.WATCHTOPIC]]</strong>. Puteți activa și <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> când scrieți o postare.</li>\r\n<li><strong>Un forum:</strong> faceți clic pe <strong>[[TOPICS.WATCHFORUM]]</strong> în bara de deasupra listei de subiecte. Sunteți notificat despre subiectele noi din acest forum.</li>\r\n<li><strong>Toate forumurile:</strong> faceți clic pe <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> pe pagina de start.</li>\r\n</ul>\r\n<p>Pentru a nu mai urmări, faceți clic pe <strong>[[POSTS.UNWATCHTOPIC]]</strong> sau <strong>[[TOPICS.UNWATCHFORUM]]</strong>. În <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> găsiți toate <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> și <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, selectați-le pe unele și faceți clic pe <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> pentru a nu le mai urmări.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Cât timp sunteți autentificat și online, browserul păstrează o copie a subiectelor pe care le urmăriți (cele cu cele mai noi mesaje), ca să le puteți citi fără conexiune: deschideți subiectul ca de obicei sau orice pagină a forumului pentru lista subiectelor salvate. Puteți salva și orice alt subiect cu <strong>[[OFFLINE.SAVE]]</strong> din instrumentele lui. Un text scris offline rămâne pe dispozitiv și este salvat ca ciornă imediat ce sunteți din nou online; îl publicați din ciornele dvs. Când vă deconectați, subiectele salvate sunt eliminate din browser.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Subiect:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Sunteți offline: aceasta este copia salvată pe {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Sunteți offline. Aceste subiecte sunt salvate pe acest dispozitiv:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Sunteți offline: textul rămâne pe acest dispozitiv și este salvat ca ciornă când sunteți din nou online."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Elimină de pe acest dispozitiv"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Subiectul a fost eliminat de pe acest dispozitiv."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Încercați din nou"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Salvează pentru citire offline"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Subiectul este salvat pe acest dispozitiv: îl puteți citi fără conexiune."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Textul scris offline este acum salvat ca ciornă (Ciornele mele)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Salvat pentru citire offline"
           }
         ]
       },

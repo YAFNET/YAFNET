@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>כשאתם עוקבים אחר דיון או פורום, אתם מקבלים התראה על הודעות חדשות: בהתראות של הפורום, ו(בהתאם ל<a href=\"[[help:mailsettings]]\">העדפות ההתראות</a> שלכם) בדוא״ל ובהתראת דחיפה.</p>\r\n<ul>\r\n<li><strong>דיון:</strong> לחצו על <strong>[[POSTS.TOOLS]]</strong> מתחת לכותרת הדיון ועל <strong>[[POSTS.WATCHTOPIC]]</strong>. אפשר גם להפעיל את <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> כשאתם כותבים הודעה.</li>\r\n<li><strong>פורום:</strong> לחצו על <strong>[[TOPICS.WATCHFORUM]]</strong> בסרגל שמעל רשימת הדיונים. תקבלו התראה על דיונים חדשים בפורום הזה.</li>\r\n<li><strong>כל הפורומים:</strong> לחצו על <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> בדף הבית.</li>\r\n</ul>\r\n<p>כדי להפסיק לעקוב, לחצו על <strong>[[POSTS.UNWATCHTOPIC]]</strong> או על <strong>[[TOPICS.UNWATCHFORUM]]</strong>. ב<strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> תמצאו את כל <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ו<strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, בחרו חלק מהם ולחצו על <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> כדי להפסיק לעקוב אחריהם.</p>"
+            "#text": "<p>כשאתם עוקבים אחר דיון או פורום, אתם מקבלים התראה על הודעות חדשות: בהתראות של הפורום, ו(בהתאם ל<a href=\"[[help:mailsettings]]\">העדפות ההתראות</a> שלכם) בדוא״ל ובהתראת דחיפה.</p>\r\n<ul>\r\n<li><strong>דיון:</strong> לחצו על <strong>[[POSTS.TOOLS]]</strong> מתחת לכותרת הדיון ועל <strong>[[POSTS.WATCHTOPIC]]</strong>. אפשר גם להפעיל את <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> כשאתם כותבים הודעה.</li>\r\n<li><strong>פורום:</strong> לחצו על <strong>[[TOPICS.WATCHFORUM]]</strong> בסרגל שמעל רשימת הדיונים. תקבלו התראה על דיונים חדשים בפורום הזה.</li>\r\n<li><strong>כל הפורומים:</strong> לחצו על <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> בדף הבית.</li>\r\n</ul>\r\n<p>כדי להפסיק לעקוב, לחצו על <strong>[[POSTS.UNWATCHTOPIC]]</strong> או על <strong>[[TOPICS.UNWATCHFORUM]]</strong>. ב<strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> תמצאו את כל <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ו<strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, בחרו חלק מהם ולחצו על <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> כדי להפסיק לעקוב אחריהם.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>כשאתה מחובר לחשבון ולרשת, הדפדפן שומר עותק של הנושאים שאתה עוקב אחריהם (אלה עם ההודעות החדשות ביותר), כדי שתוכל לקרוא אותם ללא חיבור: פתח את הנושא כרגיל, או כל עמוד בפורום כדי לקבל את רשימת הנושאים השמורים. אפשר גם לשמור כל נושא אחר בעזרת <strong>[[OFFLINE.SAVE]]</strong> בכלים שלו. טקסט שאתה כותב במצב לא מקוון נשאר במכשיר ונשמר כטיוטה ברגע שאתה מחובר שוב; אתה מפרסם אותו מהטיוטות שלך. כשאתה מתנתק, הנושאים השמורים מוסרים מהדפדפן.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "דיון:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "אינך מחובר: זהו העותק שנשמר ב-{0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "אינך מחובר. הנושאים האלה שמורים במכשיר זה:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "אינך מחובר: הטקסט נשמר במכשיר זה ויישמר כטיוטה כשתחזור להיות מחובר."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "הסר ממכשיר זה"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "הנושא הוסר ממכשיר זה."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "נסה שוב"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "שמור לקריאה במצב לא מקוון"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "הנושא נשמר במכשיר זה: אפשר לקרוא אותו ללא חיבור."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "הטקסט שכתבת במצב לא מקוון נשמר כעת כטיוטה (הטיוטות שלי)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "נשמר לקריאה במצב לא מקוון"
           }
         ]
       },

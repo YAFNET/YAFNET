@@ -14,6 +14,7 @@ import './forum/modals';
 import './forum/notificationHub';
 import './forum/contextMenu';
 import './forum/achievements';
+import './forum/offline';
 import { initRelativeTimes } from './forum/relativeTime';
 
 const _global = (window /* browser */ || global /* node */) as any;
@@ -55,7 +56,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // a form that the browser does not send keeps its button (it stayed disabled, the form could not be sent again)
             const form = (loginButton as HTMLButtonElement).form;
 
-            if (form && !form.checkValidity()) {
+            // offline the post page keeps the text instead of sending it (see drafts.ts)
+            if (form && !form.checkValidity() || !navigator.onLine) {
                 return;
             }
 

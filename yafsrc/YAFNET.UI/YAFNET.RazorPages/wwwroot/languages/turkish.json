@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Bir konuyu veya forumu izlediğinizde yeni mesajlardan haberdar edilirsiniz: forumun bildirimlerinde ve (<a href=\"[[help:mailsettings]]\">bildirim tercihlerinize</a> bağlı olarak) e-postayla ve anlık bildirimle.</p>\r\n<ul>\r\n<li><strong>Bir konu:</strong> konunun başlığının altındaki <strong>[[POSTS.TOOLS]]</strong> ve ardından <strong>[[POSTS.WATCHTOPIC]]</strong> öğesine tıklayın. Bir mesaj yazarken <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> seçeneğini de açabilirsiniz.</li>\r\n<li><strong>Bir forum:</strong> konu listesinin üstündeki çubukta <strong>[[TOPICS.WATCHFORUM]]</strong> öğesine tıklayın. Bu forumdaki yeni konulardan haberdar edilirsiniz.</li>\r\n<li><strong>Tüm forumlar:</strong> başlangıç sayfasında <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> öğesine tıklayın.</li>\r\n</ul>\r\n<p>İzlemeyi bırakmak için <strong>[[POSTS.UNWATCHTOPIC]]</strong> veya <strong>[[TOPICS.UNWATCHFORUM]]</strong> öğesine tıklayın. <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> sayfasında tüm <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ve <strong>[[SUBSCRIPTIONS.TOPICS]]</strong> listelerini bulursunuz; izlemeyi bırakmak için bazılarını seçin ve <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> düğmesine tıklayın.</p>"
+            "#text": "<p>Bir konuyu veya forumu izlediğinizde yeni mesajlardan haberdar edilirsiniz: forumun bildirimlerinde ve (<a href=\"[[help:mailsettings]]\">bildirim tercihlerinize</a> bağlı olarak) e-postayla ve anlık bildirimle.</p>\r\n<ul>\r\n<li><strong>Bir konu:</strong> konunun başlığının altındaki <strong>[[POSTS.TOOLS]]</strong> ve ardından <strong>[[POSTS.WATCHTOPIC]]</strong> öğesine tıklayın. Bir mesaj yazarken <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> seçeneğini de açabilirsiniz.</li>\r\n<li><strong>Bir forum:</strong> konu listesinin üstündeki çubukta <strong>[[TOPICS.WATCHFORUM]]</strong> öğesine tıklayın. Bu forumdaki yeni konulardan haberdar edilirsiniz.</li>\r\n<li><strong>Tüm forumlar:</strong> başlangıç sayfasında <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> öğesine tıklayın.</li>\r\n</ul>\r\n<p>İzlemeyi bırakmak için <strong>[[POSTS.UNWATCHTOPIC]]</strong> veya <strong>[[TOPICS.UNWATCHFORUM]]</strong> öğesine tıklayın. <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> sayfasında tüm <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ve <strong>[[SUBSCRIPTIONS.TOPICS]]</strong> listelerini bulursunuz; izlemeyi bırakmak için bazılarını seçin ve <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Oturum açmış ve çevrimiçi olduğunuz sürece tarayıcınız takip ettiğiniz konuların (en yeni mesajlara sahip olanların) bir kopyasını saklar, böylece onları bağlantı olmadan okuyabilirsiniz: konuyu her zamanki gibi açın veya kayıtlı konuların listesi için forumun herhangi bir sayfasını açın. Başka herhangi bir konuyu da araçlarındaki <strong>[[OFFLINE.SAVE]]</strong> ile kaydedebilirsiniz. Çevrimdışıyken yazdığınız metin cihazınızda kalır ve yeniden çevrimiçi olduğunuzda taslak olarak kaydedilir; onu taslaklarınızdan gönderirsiniz. Oturumu kapattığınızda kayıtlı konular tarayıcıdan kaldırılır.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Konu:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Çevrimdışısınız: bu, {0} tarihinde kaydedilen kopyadır."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Çevrimdışısınız. Bu konular bu cihazda kayıtlı:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Çevrimdışısınız: metin bu cihazda tutulur ve yeniden çevrimiçi olduğunuzda taslak olarak kaydedilir."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Bu cihazdan kaldır"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Konu bu cihazdan kaldırıldı."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Tekrar dene"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Çevrimdışı okumak için kaydet"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Konu bu cihaza kaydedildi: bağlantı olmadan okuyabilirsiniz."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Çevrimdışıyken yazdığınız metin artık taslak olarak kaydedildi (Taslaklarım)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Çevrimdışı okumak için kaydedildi"
           }
         ]
       },

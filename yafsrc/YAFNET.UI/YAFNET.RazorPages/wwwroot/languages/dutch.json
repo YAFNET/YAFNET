@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Als je een topic of een forum volgt, krijg je een melding bij nieuwe berichten: in de meldingen van het forum, en (afhankelijk van je <a href=\"[[help:mailsettings]]\">meldingsvoorkeuren</a>) per e-mail en pushmelding.</p>\r\n<ul>\r\n<li><strong>Een topic:</strong> klik onder de titel van het topic op <strong>[[POSTS.TOOLS]]</strong> en op <strong>[[POSTS.WATCHTOPIC]]</strong>. Je kunt ook <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> aanzetten als je een bericht schrijft.</li>\r\n<li><strong>Een forum:</strong> klik op <strong>[[TOPICS.WATCHFORUM]]</strong> in de balk boven de topiclijst. Je krijgt een melding bij nieuwe topics in dit forum.</li>\r\n<li><strong>Alle forums:</strong> klik op <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> op de startpagina.</li>\r\n</ul>\r\n<p>Om te stoppen met volgen, klik je op <strong>[[POSTS.UNWATCHTOPIC]]</strong> of <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Bij <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> vind je alle <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> en <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, selecteer er een paar en klik op <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> om ze niet meer te volgen.</p>"
+            "#text": "<p>Als je een topic of een forum volgt, krijg je een melding bij nieuwe berichten: in de meldingen van het forum, en (afhankelijk van je <a href=\"[[help:mailsettings]]\">meldingsvoorkeuren</a>) per e-mail en pushmelding.</p>\r\n<ul>\r\n<li><strong>Een topic:</strong> klik onder de titel van het topic op <strong>[[POSTS.TOOLS]]</strong> en op <strong>[[POSTS.WATCHTOPIC]]</strong>. Je kunt ook <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> aanzetten als je een bericht schrijft.</li>\r\n<li><strong>Een forum:</strong> klik op <strong>[[TOPICS.WATCHFORUM]]</strong> in de balk boven de topiclijst. Je krijgt een melding bij nieuwe topics in dit forum.</li>\r\n<li><strong>Alle forums:</strong> klik op <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> op de startpagina.</li>\r\n</ul>\r\n<p>Om te stoppen met volgen, klik je op <strong>[[POSTS.UNWATCHTOPIC]]</strong> of <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Bij <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> vind je alle <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> en <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, selecteer er een paar en klik op <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> om ze niet meer te volgen.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Zolang je bent aangemeld en online, bewaart je browser een kopie van de onderwerpen die je volgt (die met de nieuwste berichten), zodat je ze zonder verbinding kunt lezen: open het onderwerp zoals gewoonlijk, of een willekeurige pagina van het forum voor de lijst met opgeslagen onderwerpen. Je kunt ook elk ander onderwerp opslaan met <strong>[[OFFLINE.SAVE]]</strong> in de hulpmiddelen ervan. Een tekst die je offline schrijft, blijft op je apparaat en wordt als concept opgeslagen zodra je weer online bent; je plaatst hem vanuit je concepten. Wanneer je je afmeldt, worden de opgeslagen onderwerpen uit de browser verwijderd.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Topic:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Je bent offline: dit is de kopie die is opgeslagen op {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Je bent offline. Deze onderwerpen zijn op dit apparaat opgeslagen:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Je bent offline: de tekst blijft op dit apparaat en wordt als concept opgeslagen zodra je weer online bent."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Verwijderen van dit apparaat"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Het onderwerp is van dit apparaat verwijderd."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Opnieuw proberen"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Opslaan om offline te lezen"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Het onderwerp is op dit apparaat opgeslagen: je kunt het zonder verbinding lezen."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "De tekst die je offline schreef, is nu als concept opgeslagen (Mijn concepten)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Opgeslagen om offline te lezen"
           }
         ]
       },

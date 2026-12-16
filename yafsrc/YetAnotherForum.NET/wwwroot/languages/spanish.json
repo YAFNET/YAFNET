@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Cuando sigue un tema o un foro, se le avisa de los mensajes nuevos: en las notificaciones del foro y (según sus <a href=\"[[help:mailsettings]]\">preferencias de notificación</a>) por correo electrónico y notificación push.</p>\r\n<ul>\r\n<li><strong>Un tema:</strong> haga clic en <strong>[[POSTS.TOOLS]]</strong> debajo del título del tema y en <strong>[[POSTS.WATCHTOPIC]]</strong>. También puede activar <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> al escribir un mensaje.</li>\r\n<li><strong>Un foro:</strong> haga clic en <strong>[[TOPICS.WATCHFORUM]]</strong> en la barra sobre la lista de temas. Se le avisa de los temas nuevos de este foro.</li>\r\n<li><strong>Todos los foros:</strong> haga clic en <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> en la página de inicio.</li>\r\n</ul>\r\n<p>Para dejar de seguir, haga clic en <strong>[[POSTS.UNWATCHTOPIC]]</strong> o <strong>[[TOPICS.UNWATCHFORUM]]</strong>. En <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> encuentra todos los <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> y <strong>[[SUBSCRIPTIONS.TOPICS]]</strong> seguidos: seleccione algunos y haga clic en <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> para dejar de seguirlos.</p>"
+            "#text": "<p>Cuando sigue un tema o un foro, se le avisa de los mensajes nuevos: en las notificaciones del foro y (según sus <a href=\"[[help:mailsettings]]\">preferencias de notificación</a>) por correo electrónico y notificación push.</p>\r\n<ul>\r\n<li><strong>Un tema:</strong> haga clic en <strong>[[POSTS.TOOLS]]</strong> debajo del título del tema y en <strong>[[POSTS.WATCHTOPIC]]</strong>. También puede activar <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> al escribir un mensaje.</li>\r\n<li><strong>Un foro:</strong> haga clic en <strong>[[TOPICS.WATCHFORUM]]</strong> en la barra sobre la lista de temas. Se le avisa de los temas nuevos de este foro.</li>\r\n<li><strong>Todos los foros:</strong> haga clic en <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> en la página de inicio.</li>\r\n</ul>\r\n<p>Para dejar de seguir, haga clic en <strong>[[POSTS.UNWATCHTOPIC]]</strong> o <strong>[[TOPICS.UNWATCHFORUM]]</strong>. En <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> encuentra todos los <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> y <strong>[[SUBSCRIPTIONS.TOPICS]]</strong> seguidos: seleccione algunos y haga clic en <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> para dejar de seguirlos.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Mientras tenga la sesión iniciada y esté en línea, su navegador guarda una copia de los temas que sigue (los que tienen los mensajes más recientes), para que pueda leerlos sin conexión: abra el tema como de costumbre, o cualquier página del foro para ver la lista de temas guardados. También puede guardar cualquier otro tema con <strong>[[OFFLINE.SAVE]]</strong> en sus herramientas. Un texto que escriba sin conexión se queda en su dispositivo y se guarda como borrador en cuanto vuelva a estar en línea; lo publica desde sus borradores. Al cerrar la sesión, los temas guardados se quitan del navegador.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Tema:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "No tiene conexión: esta es la copia guardada el {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "No tiene conexión. Estos temas están guardados en este dispositivo:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "No tiene conexión: el texto se conserva en este dispositivo y se guarda como borrador cuando vuelva a estar en línea."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Quitar de este dispositivo"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "El tema se ha quitado de este dispositivo."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Reintentar"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Guardar para leer sin conexión"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "El tema se ha guardado en este dispositivo: puede leerlo sin conexión."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "El texto que escribió sin conexión se ha guardado como borrador (Mis borradores)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Guardado para leer sin conexión"
           }
         ]
       },

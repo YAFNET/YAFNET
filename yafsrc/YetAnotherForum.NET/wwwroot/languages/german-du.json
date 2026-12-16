@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Wenn du ein Thema oder ein Forum abonnierst, wirst du über neue Beiträge benachrichtigt: in den Benachrichtigungen des Forums und (je nach deinen <a href=\"[[help:mailsettings]]\">Benachrichtigungseinstellungen</a>) per E-Mail und Push-Benachrichtigung.</p>\r\n<ul>\r\n<li><strong>Ein Thema:</strong> Klicke unter dem Titel des Themas auf <strong>[[POSTS.TOOLS]]</strong> und auf <strong>[[POSTS.WATCHTOPIC]]</strong>. Du kannst auch <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> einschalten, wenn du einen Beitrag schreibst.</li>\r\n<li><strong>Ein Forum:</strong> Klicke in der Leiste über der Themenliste auf <strong>[[TOPICS.WATCHFORUM]]</strong>. Du wirst über neue Themen in diesem Forum benachrichtigt.</li>\r\n<li><strong>Alle Foren:</strong> Klicke auf der Startseite auf <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>.</li>\r\n</ul>\r\n<p>Um ein Abonnement zu beenden, klicke auf <strong>[[POSTS.UNWATCHTOPIC]]</strong> oder <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Unter <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> findest du alle <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> und <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, wähle einige aus und klicke auf <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, um sie nicht mehr zu abonnieren.</p>"
+            "#text": "<p>Wenn du ein Thema oder ein Forum abonnierst, wirst du über neue Beiträge benachrichtigt: in den Benachrichtigungen des Forums und (je nach deinen <a href=\"[[help:mailsettings]]\">Benachrichtigungseinstellungen</a>) per E-Mail und Push-Benachrichtigung.</p>\r\n<ul>\r\n<li><strong>Ein Thema:</strong> Klicke unter dem Titel des Themas auf <strong>[[POSTS.TOOLS]]</strong> und auf <strong>[[POSTS.WATCHTOPIC]]</strong>. Du kannst auch <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> einschalten, wenn du einen Beitrag schreibst.</li>\r\n<li><strong>Ein Forum:</strong> Klicke in der Leiste über der Themenliste auf <strong>[[TOPICS.WATCHFORUM]]</strong>. Du wirst über neue Themen in diesem Forum benachrichtigt.</li>\r\n<li><strong>Alle Foren:</strong> Klicke auf der Startseite auf <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>.</li>\r\n</ul>\r\n<p>Um ein Abonnement zu beenden, klicke auf <strong>[[POSTS.UNWATCHTOPIC]]</strong> oder <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Unter <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> findest du alle <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> und <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, wähle einige aus und klicke auf <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, um sie nicht mehr zu abonnieren.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Solange Sie angemeldet und online sind, behält Ihr Browser eine Kopie der Themen, die Sie beobachten (die mit den neuesten Beiträgen), damit Sie sie ohne Verbindung lesen können: Öffnen Sie das Thema wie gewohnt, oder eine beliebige Seite des Forums für die Liste der gespeicherten Themen. Jedes andere Thema können Sie mit <strong>[[OFFLINE.SAVE]]</strong> in seinen Werkzeugen speichern. Ein Text, den Sie offline schreiben, bleibt auf Ihrem Gerät und wird als Entwurf gespeichert, sobald Sie wieder online sind; Sie veröffentlichen ihn aus Ihren Entwürfen. Wenn Sie sich abmelden, werden die gespeicherten Themen aus dem Browser entfernt.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Thema:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Sie sind offline: dies ist die am {0} gespeicherte Kopie."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Sie sind offline. Diese Themen sind auf diesem Gerät gespeichert:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Sie sind offline: der Text bleibt auf diesem Gerät und wird als Entwurf gespeichert, sobald Sie wieder online sind."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Von diesem Gerät entfernen"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Das Thema wurde von diesem Gerät entfernt."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Erneut versuchen"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Zum Offline-Lesen speichern"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Das Thema ist auf diesem Gerät gespeichert: Sie können es ohne Verbindung lesen."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Der Text, den Sie offline geschrieben haben, ist jetzt als Entwurf gespeichert (Meine Entwürfe)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Zum Offline-Lesen gespeichert"
           }
         ]
       },

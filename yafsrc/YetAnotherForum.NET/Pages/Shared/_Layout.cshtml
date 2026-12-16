@@ -224,6 +224,26 @@
     </div>
 </div>
 
+@* reading offline: the watched topics are saved in the browser, a text written offline is saved as a draft later *@
+@if (!Current.IsGuest)
+{
+    var localization = Current.Get<ILocalization>();
+
+    <div id="OfflineReading" hidden
+         data-user-id="@Current.PageUserID"
+         data-topics-url="@Url.Action("Topics", "Offline")"
+         data-title="@localization.GetText("OFFLINE", "TITLE")"
+         data-info="@localization.GetText("OFFLINE", "INFO")"OFFLINE", "NONE")"
+         data-copy="@localization.GetText("OFFLINE", "COPY")"
+         data-retry="@localization.GetText("OFFLINE", "RETRY")"
+         data-save="@localization.GetText("OFFLINE", "SAVE")"
+         data-remove="@localization.GetText("OFFLINE", "REMOVE")"
+         data-saved="@localization.GetText("OFFLINE", "SAVED")"
+         data-removed="@localization.GetText("OFFLINE", "REMOVED")"
+         data-kept="@localization.GetText("OFFLINE", "KEPT")"
+         data-synced="@localization.GetText("OFFLINE", "SYNCED")"></div>
+}
+
 <script src="~/js/forumExtensions.min.js" asp-append-version="true"></script>
 
 

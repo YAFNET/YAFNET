@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Kai stebite temą ar forumą, gaunate pranešimus apie naujus įrašus: forumo pranešimuose ir (priklausomai nuo jūsų <a href=\"[[help:mailsettings]]\">pranešimų nustatymų</a>) el. paštu bei tiesioginiais pranešimais.</p>\r\n<ul>\r\n<li><strong>Temą:</strong> po temos pavadinimu spustelėkite <strong>[[POSTS.TOOLS]]</strong> ir <strong>[[POSTS.WATCHTOPIC]]</strong>. Rašydami pranešimą taip pat galite įjungti <strong>[[POSTMESSAGE.TOPICWATCH]]</strong>.</li>\r\n<li><strong>Forumą:</strong> juostoje virš temų sąrašo spustelėkite <strong>[[TOPICS.WATCHFORUM]]</strong>. Gausite pranešimus apie naujas temas šiame forume.</li>\r\n<li><strong>Visus forumus:</strong> pradžios puslapyje spustelėkite <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>.</li>\r\n</ul>\r\n<p>Norėdami nebestebėti, spustelėkite <strong>[[POSTS.UNWATCHTOPIC]]</strong> arba <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Skiltyje <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> rasite visus <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ir <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, pažymėkite kai kuriuos ir spustelėkite <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, kad nustotumėte juos stebėti.</p>"
+            "#text": "<p>Kai stebite temą ar forumą, gaunate pranešimus apie naujus įrašus: forumo pranešimuose ir (priklausomai nuo jūsų <a href=\"[[help:mailsettings]]\">pranešimų nustatymų</a>) el. paštu bei tiesioginiais pranešimais.</p>\r\n<ul>\r\n<li><strong>Temą:</strong> po temos pavadinimu spustelėkite <strong>[[POSTS.TOOLS]]</strong> ir <strong>[[POSTS.WATCHTOPIC]]</strong>. Rašydami pranešimą taip pat galite įjungti <strong>[[POSTMESSAGE.TOPICWATCH]]</strong>.</li>\r\n<li><strong>Forumą:</strong> juostoje virš temų sąrašo spustelėkite <strong>[[TOPICS.WATCHFORUM]]</strong>. Gausite pranešimus apie naujas temas šiame forume.</li>\r\n<li><strong>Visus forumus:</strong> pradžios puslapyje spustelėkite <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>.</li>\r\n</ul>\r\n<p>Norėdami nebestebėti, spustelėkite <strong>[[POSTS.UNWATCHTOPIC]]</strong> arba <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Skiltyje <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> rasite visus <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ir <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, pažymėkite kai kuriuos ir spustelėkite <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, kad nustotumėte juos stebėti.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Kol esate prisijungę prie paskyros ir tinklo, naršyklė saugo temų, kurias stebite (su naujausiais įrašais), kopiją, kad galėtumėte jas skaityti be ryšio: atidarykite temą kaip įprasta arba bet kurį forumo puslapį, kad pamatytumėte išsaugotų temų sąrašą. Bet kurią kitą temą galite išsaugoti jos įrankiuose pasirinkę <strong>[[OFFLINE.SAVE]]</strong>. Neprisijungus parašytas tekstas lieka jūsų įrenginyje ir išsaugomas kaip juodraštis, kai tik vėl prisijungiate; jį paskelbiate iš savo juodraščių. Atsijungus išsaugotos temos pašalinamos iš naršyklės.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Tema:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Esate neprisijungę: tai kopija, išsaugota {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Esate neprisijungę. Šios temos išsaugotos šiame įrenginyje:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Esate neprisijungę: tekstas lieka šiame įrenginyje ir bus išsaugotas kaip juodraštis, kai vėl prisijungsite."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Pašalinti iš šio įrenginio"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Tema pašalinta iš šio įrenginio."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Bandyti dar kartą"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Išsaugoti skaityti neprisijungus"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Tema išsaugota šiame įrenginyje: galite ją skaityti be ryšio."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Tekstas, kurį parašėte neprisijungę, dabar išsaugotas kaip juodraštis (Mano juodraščiai)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Išsaugota skaityti neprisijungus"
           }
         ]
       },

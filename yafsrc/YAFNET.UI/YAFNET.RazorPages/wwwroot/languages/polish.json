@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Gdy obserwujesz temat lub forum, dostajesz powiadomienia o nowych postach: w powiadomieniach forum oraz (w zależności od twoich <a href=\"[[help:mailsettings]]\">ustawień powiadomień</a>) e-mailem i jako powiadomienie push.</p>\r\n<ul>\r\n<li><strong>Temat:</strong> kliknij <strong>[[POSTS.TOOLS]]</strong> pod tytułem tematu, a następnie <strong>[[POSTS.WATCHTOPIC]]</strong>. Możesz też włączyć <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> podczas pisania postu.</li>\r\n<li><strong>Forum:</strong> kliknij <strong>[[TOPICS.WATCHFORUM]]</strong> na pasku nad listą tematów. Dostajesz powiadomienia o nowych tematach na tym forum.</li>\r\n<li><strong>Wszystkie fora:</strong> kliknij <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> na stronie głównej.</li>\r\n</ul>\r\n<p>Aby przestać obserwować, kliknij <strong>[[POSTS.UNWATCHTOPIC]]</strong> lub <strong>[[TOPICS.UNWATCHFORUM]]</strong>. W <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> znajdziesz wszystkie <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> i <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, zaznacz wybrane i kliknij <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, aby przestać je obserwować.</p>"
+            "#text": "<p>Gdy obserwujesz temat lub forum, dostajesz powiadomienia o nowych postach: w powiadomieniach forum oraz (w zależności od twoich <a href=\"[[help:mailsettings]]\">ustawień powiadomień</a>) e-mailem i jako powiadomienie push.</p>\r\n<ul>\r\n<li><strong>Temat:</strong> kliknij <strong>[[POSTS.TOOLS]]</strong> pod tytułem tematu, a następnie <strong>[[POSTS.WATCHTOPIC]]</strong>. Możesz też włączyć <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> podczas pisania postu.</li>\r\n<li><strong>Forum:</strong> kliknij <strong>[[TOPICS.WATCHFORUM]]</strong> na pasku nad listą tematów. Dostajesz powiadomienia o nowych tematach na tym forum.</li>\r\n<li><strong>Wszystkie fora:</strong> kliknij <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> na stronie głównej.</li>\r\n</ul>\r\n<p>Aby przestać obserwować, kliknij <strong>[[POSTS.UNWATCHTOPIC]]</strong> lub <strong>[[TOPICS.UNWATCHFORUM]]</strong>. W <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> znajdziesz wszystkie <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> i <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, zaznacz wybrane i kliknij <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, aby przestać je obserwować.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Gdy jesteś zalogowany i online, przeglądarka przechowuje kopię obserwowanych tematów (tych z najnowszymi postami), dzięki czemu możesz je czytać bez połączenia: otwórz temat jak zwykle albo dowolną stronę forum, aby zobaczyć listę zapisanych tematów. Każdy inny temat możesz zapisać za pomocą <strong>[[OFFLINE.SAVE]]</strong> w jego narzędziach. Tekst napisany offline zostaje na urządzeniu i jest zapisywany jako wersja robocza, gdy tylko znów będziesz online; publikujesz go ze swoich wersji roboczych. Po wylogowaniu zapisane tematy są usuwane z przeglądarki.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Temat:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Jesteś offline: to kopia zapisana {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Jesteś offline. Te tematy są zapisane na tym urządzeniu:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Jesteś offline: tekst zostaje na tym urządzeniu i zostanie zapisany jako wersja robocza, gdy znów będziesz online."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Usuń z tego urządzenia"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Temat został usunięty z tego urządzenia."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Spróbuj ponownie"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Zapisz do czytania offline"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Temat został zapisany na tym urządzeniu: możesz go czytać bez połączenia."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Tekst napisany offline został zapisany jako wersja robocza (Moje wersje robocze)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Zapisane do czytania offline"
           }
         ]
       },

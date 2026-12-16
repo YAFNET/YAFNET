@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>När du bevakar ett ämne eller ett forum får du en avisering om nya inlägg: bland forumets aviseringar och (beroende på dina <a href=\"[[help:mailsettings]]\">aviseringsinställningar</a>) via e-post och push-avisering.</p>\r\n<ul>\r\n<li><strong>Ett ämne:</strong> klicka på <strong>[[POSTS.TOOLS]]</strong> under ämnets rubrik och på <strong>[[POSTS.WATCHTOPIC]]</strong>. Du kan också slå på <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> när du skriver ett inlägg.</li>\r\n<li><strong>Ett forum:</strong> klicka på <strong>[[TOPICS.WATCHFORUM]]</strong> i fältet ovanför ämneslistan. Du får aviseringar om nya ämnen i det forumet.</li>\r\n<li><strong>Alla forum:</strong> klicka på <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> på startsidan.</li>\r\n</ul>\r\n<p>För att sluta bevaka klickar du på <strong>[[POSTS.UNWATCHTOPIC]]</strong> eller <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Under <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> hittar du alla <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> och <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, markera några och klicka på <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> för att sluta bevaka dem.</p>"
+            "#text": "<p>När du bevakar ett ämne eller ett forum får du en avisering om nya inlägg: bland forumets aviseringar och (beroende på dina <a href=\"[[help:mailsettings]]\">aviseringsinställningar</a>) via e-post och push-avisering.</p>\r\n<ul>\r\n<li><strong>Ett ämne:</strong> klicka på <strong>[[POSTS.TOOLS]]</strong> under ämnets rubrik och på <strong>[[POSTS.WATCHTOPIC]]</strong>. Du kan också slå på <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> när du skriver ett inlägg.</li>\r\n<li><strong>Ett forum:</strong> klicka på <strong>[[TOPICS.WATCHFORUM]]</strong> i fältet ovanför ämneslistan. Du får aviseringar om nya ämnen i det forumet.</li>\r\n<li><strong>Alla forum:</strong> klicka på <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> på startsidan.</li>\r\n</ul>\r\n<p>För att sluta bevaka klickar du på <strong>[[POSTS.UNWATCHTOPIC]]</strong> eller <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Under <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> hittar du alla <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> och <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, markera några och klicka på <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> för att sluta bevaka dem.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>När du är inloggad och online sparar webbläsaren en kopia av ämnena du bevakar (de med de senaste inläggen), så att du kan läsa dem utan anslutning: öppna ämnet som vanligt, eller valfri sida i forumet för att få listan över sparade ämnen. Du kan också spara vilket annat ämne som helst med <strong>[[OFFLINE.SAVE]]</strong> i dess verktyg. En text du skriver offline stannar på enheten och sparas som utkast så snart du är online igen; du publicerar den från dina utkast. När du loggar ut tas de sparade ämnena bort från webbläsaren.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Ämne:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Du är offline: det här är kopian som sparades {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Du är offline. De här ämnena är sparade på den här enheten:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Du är offline: texten sparas på den här enheten och sparas som utkast när du är online igen."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Ta bort från den här enheten"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Ämnet togs bort från den här enheten."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Försök igen"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Spara för läsning offline"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Ämnet är sparat på den här enheten: du kan läsa det utan anslutning."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Texten du skrev offline är nu sparad som utkast (Mina utkast)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Sparat för läsning offline"
           }
         ]
       },

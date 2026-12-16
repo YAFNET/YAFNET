@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Quando segui una discussione o un forum, vieni avvisato dei nuovi messaggi: nelle notifiche del forum e (a seconda delle tue <a href=\"[[help:mailsettings]]\">preferenze di notifica</a>) via e-mail e notifica push.</p>\r\n<ul>\r\n<li><strong>Una discussione:</strong> clicca su <strong>[[POSTS.TOOLS]]</strong> sotto il titolo della discussione e poi su <strong>[[POSTS.WATCHTOPIC]]</strong>. Puoi anche attivare <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> quando scrivi un messaggio.</li>\r\n<li><strong>Un forum:</strong> clicca su <strong>[[TOPICS.WATCHFORUM]]</strong> nella barra sopra l’elenco delle discussioni. Vieni avvisato delle nuove discussioni in questo forum.</li>\r\n<li><strong>Tutti i forum:</strong> clicca su <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> nella pagina iniziale.</li>\r\n</ul>\r\n<p>Per smettere di seguire, clicca su <strong>[[POSTS.UNWATCHTOPIC]]</strong> o <strong>[[TOPICS.UNWATCHFORUM]]</strong>. In <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> trovi tutti i <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> e tutte le <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>: selezionane alcuni e clicca su <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> per smettere di seguirli.</p>"
+            "#text": "<p>Quando segui una discussione o un forum, vieni avvisato dei nuovi messaggi: nelle notifiche del forum e (a seconda delle tue <a href=\"[[help:mailsettings]]\">preferenze di notifica</a>) via e-mail e notifica push.</p>\r\n<ul>\r\n<li><strong>Una discussione:</strong> clicca su <strong>[[POSTS.TOOLS]]</strong> sotto il titolo della discussione e poi su <strong>[[POSTS.WATCHTOPIC]]</strong>. Puoi anche attivare <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> quando scrivi un messaggio.</li>\r\n<li><strong>Un forum:</strong> clicca su <strong>[[TOPICS.WATCHFORUM]]</strong> nella barra sopra l’elenco delle discussioni. Vieni avvisato delle nuove discussioni in questo forum.</li>\r\n<li><strong>Tutti i forum:</strong> clicca su <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> nella pagina iniziale.</li>\r\n</ul>\r\n<p>Per smettere di seguire, clicca su <strong>[[POSTS.UNWATCHTOPIC]]</strong> o <strong>[[TOPICS.UNWATCHFORUM]]</strong>. In <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> trovi tutti i <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> e tutte le <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>: selezionane alcuni e clicca su <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> per smettere di seguirli.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Mentre sei connesso al tuo account e online, il browser conserva una copia delle discussioni che segui (quelle con i messaggi più recenti), così puoi leggerle senza connessione: apri la discussione come al solito, oppure una qualsiasi pagina del forum per avere l'elenco delle discussioni salvate. Puoi anche salvare qualsiasi altra discussione con <strong>[[OFFLINE.SAVE]]</strong> nei suoi strumenti. Un testo scritto offline resta sul tuo dispositivo e viene salvato come bozza appena sei di nuovo online; lo pubblichi dalle tue bozze. Quando esci, le discussioni salvate vengono rimosse dal browser.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Discussione:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Sei offline: questa è la copia salvata il {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Sei offline. Queste discussioni sono salvate su questo dispositivo:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Sei offline: il testo resta su questo dispositivo e viene salvato come bozza quando sei di nuovo online."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Rimuovi da questo dispositivo"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "La discussione è stata rimossa da questo dispositivo."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Riprova"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Salva per la lettura offline"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "La discussione è salvata su questo dispositivo: puoi leggerla senza connessione."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Il testo che hai scritto offline è ora salvato come bozza (Le mie bozze)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Salvato per la lettura offline"
           }
         ]
       },

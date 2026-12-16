@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Kun seuraat aihetta tai aluetta, saat ilmoituksen uusista viesteistä: foorumin ilmoituksissa ja (<a href=\"[[help:mailsettings]]\">ilmoitusasetuksistasi</a> riippuen) sähköpostilla ja push-ilmoituksena.</p>\r\n<ul>\r\n<li><strong>Aihe:</strong> napsauta aiheen otsikon alla <strong>[[POSTS.TOOLS]]</strong> ja sitten <strong>[[POSTS.WATCHTOPIC]]</strong>. Voit myös ottaa käyttöön valinnan <strong>[[POSTMESSAGE.TOPICWATCH]]</strong>, kun kirjoitat viestiä.</li>\r\n<li><strong>Alue:</strong> napsauta aiheluettelon yläpuolella olevassa palkissa <strong>[[TOPICS.WATCHFORUM]]</strong>. Saat ilmoituksen tämän alueen uusista aiheista.</li>\r\n<li><strong>Kaikki alueet:</strong> napsauta etusivulla <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>.</li>\r\n</ul>\r\n<p>Lopettaaksesi seuraamisen napsauta <strong>[[POSTS.UNWATCHTOPIC]]</strong> tai <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Sivulla <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> löydät kaikki kohdat <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ja <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, valitse niistä haluamasi ja napsauta <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> lopettaaksesi niiden seuraamisen.</p>"
+            "#text": "<p>Kun seuraat aihetta tai aluetta, saat ilmoituksen uusista viesteistä: foorumin ilmoituksissa ja (<a href=\"[[help:mailsettings]]\">ilmoitusasetuksistasi</a> riippuen) sähköpostilla ja push-ilmoituksena.</p>\r\n<ul>\r\n<li><strong>Aihe:</strong> napsauta aiheen otsikon alla <strong>[[POSTS.TOOLS]]</strong> ja sitten <strong>[[POSTS.WATCHTOPIC]]</strong>. Voit myös ottaa käyttöön valinnan <strong>[[POSTMESSAGE.TOPICWATCH]]</strong>, kun kirjoitat viestiä.</li>\r\n<li><strong>Alue:</strong> napsauta aiheluettelon yläpuolella olevassa palkissa <strong>[[TOPICS.WATCHFORUM]]</strong>. Saat ilmoituksen tämän alueen uusista aiheista.</li>\r\n<li><strong>Kaikki alueet:</strong> napsauta etusivulla <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>.</li>\r\n</ul>\r\n<p>Lopettaaksesi seuraamisen napsauta <strong>[[POSTS.UNWATCHTOPIC]]</strong> tai <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Sivulla <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> löydät kaikki kohdat <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ja <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, valitse niistä haluamasi ja napsauta <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> lopettaaksesi niiden seuraamisen.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Kun olet kirjautuneena ja verkossa, selaimesi säilyttää kopion seuraamistasi aiheista (uusimmat viestit sisältävistä), joten voit lukea niitä ilman yhteyttä: avaa aihe tavalliseen tapaan tai mikä tahansa foorumin sivu nähdäksesi tallennettujen aiheiden luettelon. Voit myös tallentaa minkä tahansa muun aiheen sen työkaluista kohdasta <strong>[[OFFLINE.SAVE]]</strong>. Offline-tilassa kirjoittamasi teksti säilyy laitteellasi ja tallennetaan luonnokseksi heti, kun olet taas verkossa; lähetät sen luonnoksistasi. Kun kirjaudut ulos, tallennetut aiheet poistetaan selaimesta.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Aihe:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Olet offline-tilassa: tämä on kopio, joka tallennettiin {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Olet offline-tilassa. Nämä aiheet on tallennettu tälle laitteelle:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Olet offline-tilassa: teksti säilyy tällä laitteella ja tallennetaan luonnokseksi, kun olet taas verkossa."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Poista tältä laitteelta"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Aihe poistettiin tältä laitteelta."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Yritä uudelleen"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Tallenna offline-lukemista varten"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Aihe on tallennettu tälle laitteelle: voit lukea sen ilman yhteyttä."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Offline-tilassa kirjoittamasi teksti on nyt tallennettu luonnokseksi (Omat luonnokset)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Tallennettu offline-lukemista varten"
           }
         ]
       },

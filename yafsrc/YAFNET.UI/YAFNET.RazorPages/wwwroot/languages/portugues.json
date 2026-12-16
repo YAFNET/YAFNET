@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Quando segue um tópico ou um fórum, é notificado sobre novas mensagens: nas notificações do fórum e (dependendo das suas <a href=\"[[help:mailsettings]]\">preferências de notificação</a>) por e-mail e notificação push.</p>\r\n<ul>\r\n<li><strong>Um tópico:</strong> clique em <strong>[[POSTS.TOOLS]]</strong> por baixo do título do tópico e em <strong>[[POSTS.WATCHTOPIC]]</strong>. Também pode ativar <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> ao escrever uma mensagem.</li>\r\n<li><strong>Um fórum:</strong> clique em <strong>[[TOPICS.WATCHFORUM]]</strong> na barra por cima da lista de tópicos. É notificado sobre novos tópicos neste fórum.</li>\r\n<li><strong>Todos os fóruns:</strong> clique em <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> na página inicial.</li>\r\n</ul>\r\n<p>Para deixar de seguir, clique em <strong>[[POSTS.UNWATCHTOPIC]]</strong> ou <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Em <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> encontra todos os <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> e <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, selecione alguns e clique em <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> para deixar de os seguir.</p>"
+            "#text": "<p>Quando segue um tópico ou um fórum, é notificado sobre novas mensagens: nas notificações do fórum e (dependendo das suas <a href=\"[[help:mailsettings]]\">preferências de notificação</a>) por e-mail e notificação push.</p>\r\n<ul>\r\n<li><strong>Um tópico:</strong> clique em <strong>[[POSTS.TOOLS]]</strong> por baixo do título do tópico e em <strong>[[POSTS.WATCHTOPIC]]</strong>. Também pode ativar <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> ao escrever uma mensagem.</li>\r\n<li><strong>Um fórum:</strong> clique em <strong>[[TOPICS.WATCHFORUM]]</strong> na barra por cima da lista de tópicos. É notificado sobre novos tópicos neste fórum.</li>\r\n<li><strong>Todos os fóruns:</strong> clique em <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> na página inicial.</li>\r\n</ul>\r\n<p>Para deixar de seguir, clique em <strong>[[POSTS.UNWATCHTOPIC]]</strong> ou <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Em <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> encontra todos os <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> e <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, selecione alguns e clique em <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> para deixar de os seguir.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Enquanto tiver sessão iniciada e estiver online, o seu navegador guarda uma cópia dos tópicos que segue (os que têm as mensagens mais recentes), para que os possa ler sem ligação: abra o tópico como de costume, ou qualquer página do fórum para obter a lista dos tópicos guardados. Também pode guardar qualquer outro tópico com <strong>[[OFFLINE.SAVE]]</strong> nas suas ferramentas. Um texto escrito offline fica no seu dispositivo e é guardado como rascunho assim que voltar a estar online; publica-o a partir dos seus rascunhos. Ao terminar sessão, os tópicos guardados são removidos do navegador.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Tópico:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Está offline: esta é a cópia guardada em {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Está offline. Estes tópicos estão guardados neste dispositivo:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Está offline: o texto fica neste dispositivo e é guardado como rascunho quando voltar a estar online."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Remover deste dispositivo"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "O tópico foi removido deste dispositivo."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Tentar novamente"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Guardar para leitura offline"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "O tópico foi guardado neste dispositivo: pode lê-lo sem ligação."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "O texto que escreveu offline foi guardado como rascunho (Os meus rascunhos)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Guardado para leitura offline"
           }
         ]
       },

@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Když sledujete téma nebo fórum, dostáváte upozornění na nové příspěvky: v upozorněních fóra a (v závislosti na vašich <a href=\"[[help:mailsettings]]\">předvolbách upozornění</a>) e-mailem a push oznámením.</p>\r\n<ul>\r\n<li><strong>Téma:</strong> klikněte na <strong>[[POSTS.TOOLS]]</strong> pod názvem tématu a na <strong>[[POSTS.WATCHTOPIC]]</strong>. Můžete také zapnout <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> při psaní příspěvku.</li>\r\n<li><strong>Fórum:</strong> klikněte na <strong>[[TOPICS.WATCHFORUM]]</strong> na liště nad seznamem témat. Dostanete upozornění na nová témata v tomto fóru.</li>\r\n<li><strong>Všechna fóra:</strong> klikněte na <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> na úvodní stránce.</li>\r\n</ul>\r\n<p>Sledování ukončíte kliknutím na <strong>[[POSTS.UNWATCHTOPIC]]</strong> nebo <strong>[[TOPICS.UNWATCHFORUM]]</strong>. V <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> najdete všechna sledovaná <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> a <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, vyberte některá a klikněte na <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, abyste je přestali sledovat.</p>"
+            "#text": "<p>Když sledujete téma nebo fórum, dostáváte upozornění na nové příspěvky: v upozorněních fóra a (v závislosti na vašich <a href=\"[[help:mailsettings]]\">předvolbách upozornění</a>) e-mailem a push oznámením.</p>\r\n<ul>\r\n<li><strong>Téma:</strong> klikněte na <strong>[[POSTS.TOOLS]]</strong> pod názvem tématu a na <strong>[[POSTS.WATCHTOPIC]]</strong>. Můžete také zapnout <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> při psaní příspěvku.</li>\r\n<li><strong>Fórum:</strong> klikněte na <strong>[[TOPICS.WATCHFORUM]]</strong> na liště nad seznamem témat. Dostanete upozornění na nová témata v tomto fóru.</li>\r\n<li><strong>Všechna fóra:</strong> klikněte na <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> na úvodní stránce.</li>\r\n</ul>\r\n<p>Sledování ukončíte kliknutím na <strong>[[POSTS.UNWATCHTOPIC]]</strong> nebo <strong>[[TOPICS.UNWATCHFORUM]]</strong>. V <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> najdete všechna sledovaná <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> a <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, vyberte některá a klikněte na <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, abyste je přestali sledovat.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Když jste přihlášeni a online, prohlížeč uchovává kopii témat, která sledujete (s nejnovějšími příspěvky), takže je můžete číst bez připojení: otevřete téma jako obvykle, nebo libovolnou stránku fóra a uvidíte seznam uložených témat. Jakékoli jiné téma můžete uložit pomocí <strong>[[OFFLINE.SAVE]]</strong> v jeho nástrojích. Text napsaný offline zůstane ve vašem zařízení a uloží se jako koncept, jakmile budete opět online; odešlete ho ze svých konceptů. Po odhlášení se uložená témata z prohlížeče odstraní.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Téma:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Jste offline: toto je kopie uložená {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Jste offline. Tato témata jsou uložena v tomto zařízení:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Jste offline: text zůstane v tomto zařízení a uloží se jako koncept, jakmile budete opět online."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Odebrat z tohoto zařízení"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Téma bylo odebráno z tohoto zařízení."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Zkusit znovu"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Uložit pro čtení offline"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Téma je uloženo v tomto zařízení: můžete ho číst bez připojení."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Text, který jste napsali offline, je nyní uložen jako koncept (Moje koncepty)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Uloženo pro čtení offline"
           }
         ]
       },

@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Lorsque vous suivez un sujet ou un forum, vous êtes informé des nouveaux messages : dans les notifications du forum et (selon vos <a href=\"[[help:mailsettings]]\">préférences de notification</a>) par e-mail et par notification push.</p>\r\n<ul>\r\n<li><strong>Un sujet :</strong> cliquez sur <strong>[[POSTS.TOOLS]]</strong> sous le titre du sujet, puis sur <strong>[[POSTS.WATCHTOPIC]]</strong>. Vous pouvez aussi activer <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> lorsque vous écrivez un message.</li>\r\n<li><strong>Un forum :</strong> cliquez sur <strong>[[TOPICS.WATCHFORUM]]</strong> dans la barre au-dessus de la liste des sujets. Vous êtes informé des nouveaux sujets de ce forum.</li>\r\n<li><strong>Tous les forums :</strong> cliquez sur <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> sur la page d’accueil.</li>\r\n</ul>\r\n<p>Pour arrêter le suivi, cliquez sur <strong>[[POSTS.UNWATCHTOPIC]]</strong> ou <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Dans <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong>, vous trouvez tous les <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> et <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, sélectionnez-en et cliquez sur <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> pour ne plus les suivre.</p>"
+            "#text": "<p>Lorsque vous suivez un sujet ou un forum, vous êtes informé des nouveaux messages : dans les notifications du forum et (selon vos <a href=\"[[help:mailsettings]]\">préférences de notification</a>) par e-mail et par notification push.</p>\r\n<ul>\r\n<li><strong>Un sujet :</strong> cliquez sur <strong>[[POSTS.TOOLS]]</strong> sous le titre du sujet, puis sur <strong>[[POSTS.WATCHTOPIC]]</strong>. Vous pouvez aussi activer <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> lorsque vous écrivez un message.</li>\r\n<li><strong>Un forum :</strong> cliquez sur <strong>[[TOPICS.WATCHFORUM]]</strong> dans la barre au-dessus de la liste des sujets. Vous êtes informé des nouveaux sujets de ce forum.</li>\r\n<li><strong>Tous les forums :</strong> cliquez sur <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> sur la page d’accueil.</li>\r\n</ul>\r\n<p>Pour arrêter le suivi, cliquez sur <strong>[[POSTS.UNWATCHTOPIC]]</strong> ou <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Dans <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong>, vous trouvez tous les <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> et <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, sélectionnez-en et cliquez sur <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> pour ne plus les suivre.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Tant que vous êtes connecté et en ligne, votre navigateur conserve une copie des sujets que vous suivez (ceux avec les messages les plus récents), pour que vous puissiez les lire sans connexion : ouvrez le sujet comme d'habitude, ou n'importe quelle page du forum pour obtenir la liste des sujets enregistrés. Vous pouvez aussi enregistrer n'importe quel autre sujet avec <strong>[[OFFLINE.SAVE]]</strong> dans ses outils. Un texte écrit hors ligne reste sur votre appareil et est enregistré comme brouillon dès que vous êtes de nouveau en ligne ; vous le publiez depuis vos brouillons. Quand vous vous déconnectez, les sujets enregistrés sont retirés du navigateur.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Sujet&nbsp;:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Vous êtes hors ligne : ceci est la copie enregistrée le {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vous êtes hors ligne. Ces sujets sont enregistrés sur cet appareil :"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Vous êtes hors ligne : le texte est conservé sur cet appareil et enregistré comme brouillon dès que vous êtes de nouveau en ligne."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Retirer de cet appareil"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Le sujet a été retiré de cet appareil."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Réessayer"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Enregistrer pour la lecture hors ligne"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Le sujet est enregistré sur cet appareil : vous pouvez le lire sans connexion."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Le texte que vous avez écrit hors ligne est maintenant enregistré comme brouillon (Mes brouillons)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Enregistré pour la lecture hors ligne"
           }
         ]
       },

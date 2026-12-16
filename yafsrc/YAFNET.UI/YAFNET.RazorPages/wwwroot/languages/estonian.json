@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Kui jälgite teemat või foorumit, teavitatakse teid uutest postitustest: foorumi teavitustes ja (olenevalt teie <a href=\"[[help:mailsettings]]\">teavituste eelistustest</a>) e-posti ja tõuketeavituse teel.</p>\r\n<ul>\r\n<li><strong>Teema:</strong> klõpsake teema pealkirja all <strong>[[POSTS.TOOLS]]</strong> ja <strong>[[POSTS.WATCHTOPIC]]</strong>. Postituse kirjutamisel saate ka sisse lülitada valiku <strong>[[POSTMESSAGE.TOPICWATCH]]</strong>.</li>\r\n<li><strong>Foorum:</strong> klõpsake teemade loendi kohal olevas ribas <strong>[[TOPICS.WATCHFORUM]]</strong>. Teid teavitatakse selle foorumi uutest teemadest.</li>\r\n<li><strong>Kõik foorumid:</strong> klõpsake avalehel <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>.</li>\r\n</ul>\r\n<p>Jälgimise lõpetamiseks klõpsake <strong>[[POSTS.UNWATCHTOPIC]]</strong> või <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Jaotisest <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> leiate kõik <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ja <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, valige mõned ja klõpsake <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, et nende jälgimine lõpetada.</p>"
+            "#text": "<p>Kui jälgite teemat või foorumit, teavitatakse teid uutest postitustest: foorumi teavitustes ja (olenevalt teie <a href=\"[[help:mailsettings]]\">teavituste eelistustest</a>) e-posti ja tõuketeavituse teel.</p>\r\n<ul>\r\n<li><strong>Teema:</strong> klõpsake teema pealkirja all <strong>[[POSTS.TOOLS]]</strong> ja <strong>[[POSTS.WATCHTOPIC]]</strong>. Postituse kirjutamisel saate ka sisse lülitada valiku <strong>[[POSTMESSAGE.TOPICWATCH]]</strong>.</li>\r\n<li><strong>Foorum:</strong> klõpsake teemade loendi kohal olevas ribas <strong>[[TOPICS.WATCHFORUM]]</strong>. Teid teavitatakse selle foorumi uutest teemadest.</li>\r\n<li><strong>Kõik foorumid:</strong> klõpsake avalehel <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>.</li>\r\n</ul>\r\n<p>Jälgimise lõpetamiseks klõpsake <strong>[[POSTS.UNWATCHTOPIC]]</strong> või <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Jaotisest <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> leiate kõik <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ja <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, valige mõned ja klõpsake <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, et nende jälgimine lõpetada.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Kui olete sisse logitud ja võrgus, hoiab brauser koopiat teemadest, mida jälgite (uusimate postitustega teemad), et saaksite neid lugeda ilma ühenduseta: avage teema nagu tavaliselt või mis tahes foorumi leht, et näha salvestatud teemade loendit. Saate salvestada ka mis tahes muu teema, kasutades selle tööriistades valikut <strong>[[OFFLINE.SAVE]]</strong>. Võrguühenduseta kirjutatud tekst jääb teie seadmesse ja salvestatakse mustandina kohe, kui olete taas võrgus; postitate selle oma mustanditest. Väljalogimisel eemaldatakse salvestatud teemad brauserist.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Teema:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Te olete võrguühenduseta: see on koopia, mis salvestati {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Te olete võrguühenduseta. Need teemad on sellesse seadmesse salvestatud:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Te olete võrguühenduseta: tekst jääb sellesse seadmesse ja salvestatakse mustandina, kui olete taas võrgus."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Eemalda sellest seadmest"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Teema eemaldati sellest seadmest."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Proovi uuesti"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Salvesta võrguühenduseta lugemiseks"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Teema on sellesse seadmesse salvestatud: saate seda lugeda ilma ühenduseta."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Võrguühenduseta kirjutatud tekst on nüüd salvestatud mustandina (Minu mustandid)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Salvestatud võrguühenduseta lugemiseks"
           }
         ]
       },

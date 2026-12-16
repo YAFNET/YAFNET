@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Когато следите тема или форум, получавате известия за нови публикации: в известията на форума и (в зависимост от вашите <a href=\"[[help:mailsettings]]\">предпочитания за известия</a>) по имейл и чрез насочени известия.</p>\r\n<ul>\r\n<li><strong>Тема:</strong> щракнете върху <strong>[[POSTS.TOOLS]]</strong> под заглавието на темата и върху <strong>[[POSTS.WATCHTOPIC]]</strong>. Можете също да включите <strong>[[POSTMESSAGE.TOPICWATCH]]</strong>, когато пишете публикация.</li>\r\n<li><strong>Форум:</strong> щракнете върху <strong>[[TOPICS.WATCHFORUM]]</strong> в лентата над списъка с теми. Получавате известия за нови теми в този форум.</li>\r\n<li><strong>Всички форуми:</strong> щракнете върху <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> на началната страница.</li>\r\n</ul>\r\n<p>За да спрете следенето, щракнете върху <strong>[[POSTS.UNWATCHTOPIC]]</strong> или <strong>[[TOPICS.UNWATCHFORUM]]</strong>. В <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> ще намерите всички <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> и <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, изберете някои и щракнете върху <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, за да спрете следенето им.</p>"
+            "#text": "<p>Когато следите тема или форум, получавате известия за нови публикации: в известията на форума и (в зависимост от вашите <a href=\"[[help:mailsettings]]\">предпочитания за известия</a>) по имейл и чрез насочени известия.</p>\r\n<ul>\r\n<li><strong>Тема:</strong> щракнете върху <strong>[[POSTS.TOOLS]]</strong> под заглавието на темата и върху <strong>[[POSTS.WATCHTOPIC]]</strong>. Можете също да включите <strong>[[POSTMESSAGE.TOPICWATCH]]</strong>, когато пишете публикация.</li>\r\n<li><strong>Форум:</strong> щракнете върху <strong>[[TOPICS.WATCHFORUM]]</strong> в лентата над списъка с теми. Получавате известия за нови теми в този форум.</li>\r\n<li><strong>Всички форуми:</strong> щракнете върху <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> на началната страница.</li>\r\n</ul>\r\n<p>За да спрете следенето, щракнете върху <strong>[[POSTS.UNWATCHTOPIC]]</strong> или <strong>[[TOPICS.UNWATCHFORUM]]</strong>. В <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> ще намерите всички <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> и <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, изберете някои и щракнете върху <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, за да спрете следенето им.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Докато сте влезли и онлайн, браузърът ви пази копие на темите, които следите (тези с най-новите публикации), за да можете да ги четете без връзка: отворете темата както обикновено или която и да е страница на форума, за да видите списъка със запазените теми. Можете да запазите и всяка друга тема с <strong>[[OFFLINE.SAVE]]</strong> в инструментите ѝ. Текст, който пишете офлайн, остава на устройството ви и се запазва като чернова веднага щом сте онлайн; публикувате го от черновите си. Когато излезете, запазените теми се премахват от браузъра.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Тема:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Вие сте офлайн: това е копието, запазено на {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Вие сте офлайн. Тези теми са запазени на това устройство:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Вие сте офлайн: текстът се пази на това устройство и ще бъде запазен като чернова, когато отново сте онлайн."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Премахни от това устройство"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Темата е премахната от това устройство."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Опитайте отново"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Запази за четене офлайн"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Темата е запазена на това устройство: можете да я четете без връзка."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Текстът, който написахте офлайн, вече е запазен като чернова (Моите чернови)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Запазено за четене офлайн"
           }
         ]
       },

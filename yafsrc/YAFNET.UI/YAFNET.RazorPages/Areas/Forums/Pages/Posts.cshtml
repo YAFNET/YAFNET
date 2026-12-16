@@ -298,6 +298,20 @@
                        class="dropdown-item"
                        href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.PrintTopic, new { t = Model.PageBoardContext.PageTopicID }))"></a>
 
+                    @* saves the print view of the topic for reading offline (shown by the script when the service worker runs) *@
+                    @if (!Model.PageBoardContext.IsGuest)
+                    {
+                        <button type="button" class="dropdown-item d-none" id="OfflineSave"
+                                data-offline-id="@Model.PageBoardContext.PageTopicID"
+                                data-offline-name="@Model.PageBoardContext.PageTopic.TopicName"
+                                data-offline-forum="@Model.PageBoardContext.PageForum.Name"
+                                data-offline-last-posted="@((Model.PageBoardContext.PageTopic.LastPosted ?? Model.PageBoardContext.PageTopic.Posted).ToString("o"))"
+                                data-offline-url="@Html.Raw(Model.Get<ILinkBuilder>().GetTopicLink(Model.PageBoardContext.PageTopic))"
+                                data-offline-print-url="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.PrintTopic, new { t = Model.PageBoardContext.PageTopicID }))">
+                            @Html.Icon("cloud-arrow-down")<span data-offline-text></span>
+                        </button>
+                    }
+
                     @if (Model.PageBoardContext.BoardSettings.ShowAtomLink && Model.Get<IPermissions>().Check(Model.PageBoardContext.BoardSettings.PostsFeedAccess))
                     {
                         <a text-localized-tag="ATOMTOPIC" text-localized-page="POSTS"

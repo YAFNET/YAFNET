@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Когда вы отслеживаете тему или форум, вы получаете уведомления о новых сообщениях: в уведомлениях форума и (в зависимости от ваших <a href=\"[[help:mailsettings]]\">настроек уведомлений</a>) по электронной почте и в виде push-уведомлений.</p>\r\n<ul>\r\n<li><strong>Тема:</strong> нажмите <strong>[[POSTS.TOOLS]]</strong> под заголовком темы и <strong>[[POSTS.WATCHTOPIC]]</strong>. Также можно включить <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> при написании сообщения.</li>\r\n<li><strong>Форум:</strong> нажмите <strong>[[TOPICS.WATCHFORUM]]</strong> на панели над списком тем. Вы будете получать уведомления о новых темах в этом форуме.</li>\r\n<li><strong>Все форумы:</strong> нажмите <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> на главной странице.</li>\r\n</ul>\r\n<p>Чтобы прекратить отслеживание, нажмите <strong>[[POSTS.UNWATCHTOPIC]]</strong> или <strong>[[TOPICS.UNWATCHFORUM]]</strong>. В разделе <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> вы найдёте все <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> и <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, выберите нужные и нажмите <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, чтобы прекратить их отслеживание.</p>"
+            "#text": "<p>Когда вы отслеживаете тему или форум, вы получаете уведомления о новых сообщениях: в уведомлениях форума и (в зависимости от ваших <a href=\"[[help:mailsettings]]\">настроек уведомлений</a>) по электронной почте и в виде push-уведомлений.</p>\r\n<ul>\r\n<li><strong>Тема:</strong> нажмите <strong>[[POSTS.TOOLS]]</strong> под заголовком темы и <strong>[[POSTS.WATCHTOPIC]]</strong>. Также можно включить <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> при написании сообщения.</li>\r\n<li><strong>Форум:</strong> нажмите <strong>[[TOPICS.WATCHFORUM]]</strong> на панели над списком тем. Вы будете получать уведомления о новых темах в этом форуме.</li>\r\n<li><strong>Все форумы:</strong> нажмите <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> на главной странице.</li>\r\n</ul>\r\n<p>Чтобы прекратить отслеживание, нажмите <strong>[[POSTS.UNWATCHTOPIC]]</strong> или <strong>[[TOPICS.UNWATCHFORUM]]</strong>. В разделе <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> вы найдёте все <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> и <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, выберите нужные и нажмите <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, чтобы прекратить их отслеживание.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Пока вы вошли в систему и находитесь в сети, браузер хранит копию тем, за которыми вы следите (с самыми новыми сообщениями), чтобы вы могли читать их без подключения: откройте тему как обычно или любую страницу форума, чтобы увидеть список сохранённых тем. Любую другую тему можно сохранить с помощью <strong>[[OFFLINE.SAVE]]</strong> в её инструментах. Текст, написанный офлайн, остаётся на устройстве и сохраняется как черновик, как только вы снова в сети; вы публикуете его из своих черновиков. При выходе сохранённые темы удаляются из браузера.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Тема:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Вы не в сети: это копия, сохранённая {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Вы не в сети. Эти темы сохранены на этом устройстве:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Вы не в сети: текст сохраняется на этом устройстве и будет сохранён как черновик, когда вы снова будете в сети."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Удалить с этого устройства"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Тема удалена с этого устройства."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Повторить"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Сохранить для чтения офлайн"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Тема сохранена на этом устройстве: её можно читать без подключения."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Текст, написанный офлайн, теперь сохранён как черновик (Мои черновики)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Сохранено для чтения офлайн"
           }
         ]
       },

@@ -13875,7 +13875,7 @@
                 },
                 {
                     "@tag": "SUBSCRIPTIONSCONTENT",
-                    "#text": "<p>When you watch a topic or a forum, you are notified about new posts: in the notifications of the forum, and (depending on your <a href=\"[[help:mailsettings]]\">notification preferences</a>) by e-mail and push notification.</p>\r\n<ul>\r\n<li><strong>A topic:</strong> click <strong>[[POSTS.TOOLS]]</strong> below the title of the topic and <strong>[[POSTS.WATCHTOPIC]]</strong>. You can also switch on <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> when you write a post.</li>\r\n<li><strong>A forum:</strong> click <strong>[[TOPICS.WATCHFORUM]]</strong> in the bar above the topic list. You are notified about new topics in this forum.</li>\r\n<li><strong>All forums:</strong> click <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> on the start page.</li>\r\n</ul>\r\n<p>To stop watching, click <strong>[[POSTS.UNWATCHTOPIC]]</strong> or <strong>[[TOPICS.UNWATCHFORUM]]</strong>. In <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> you find all <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> and <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, select some and click <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> to stop watching them.</p>"
+                    "#text": "<p>When you watch a topic or a forum, you are notified about new posts: in the notifications of the forum, and (depending on your <a href=\"[[help:mailsettings]]\">notification preferences</a>) by e-mail and push notification.</p>\r\n<ul>\r\n<li><strong>A topic:</strong> click <strong>[[POSTS.TOOLS]]</strong> below the title of the topic and <strong>[[POSTS.WATCHTOPIC]]</strong>. You can also switch on <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> when you write a post.</li>\r\n<li><strong>A forum:</strong> click <strong>[[TOPICS.WATCHFORUM]]</strong> in the bar above the topic list. You are notified about new topics in this forum.</li>\r\n<li><strong>All forums:</strong> click <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> on the start page.</li>\r\n</ul>\r\n<p>To stop watching, click <strong>[[POSTS.UNWATCHTOPIC]]</strong> or <strong>[[TOPICS.UNWATCHFORUM]]</strong>. In <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> you find all <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> and <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, select some and click <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> to stop watching them.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>While you are signed in and online, your browser keeps a copy of the topics you watch (the ones with the newest posts), so you can read them without a connection: open a topic as usual, or any page of the forum to get the list of the saved topics. You can also save any other topic with <strong>[[OFFLINE.SAVE]]</strong> in its tools. A text you write while you are offline stays on your device and is saved as a draft as soon as you are online again; you post it from your drafts. When you sign out, the saved topics are removed from the browser.</p>"
                 },
                 {
                     "@tag": "SUBSCRIPTIONSTITLE",
@@ -15503,6 +15503,51 @@
                 {
                     "@tag": "POSTS_PER_DAY",
                     "#text": "As a new member you can write {0} posts in 24 hours. Please try again later."
+                }
+            ]
+        },
+        {
+            "@name": "OFFLINE",
+            "Resource": [
+                {
+                    "@tag": "COPY",
+                    "#text": "You are offline: this is the copy saved on {0}."
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "You are offline. These topics are saved on this device:"
+                },
+                {
+                    "@tag": "KEPT",
+                    "#text": "You are offline: the text is kept on this device and saved as a draft when you are online again."
+                },
+                {
+                    "@tag": "REMOVE",
+                    "#text": "Remove from this device"
+                },
+                {
+                    "@tag": "REMOVED",
+                    "#text": "The topic was removed from this device."
+                },
+                {
+                    "@tag": "RETRY",
+                    "#text": "Try again"
+                },
+                {
+                    "@tag": "SAVE",
+                    "#text": "Save for reading offline"
+                },
+                {
+                    "@tag": "SAVED",
+                    "#text": "The topic is saved on this device: you can read it without a connection."
+                },
+                {
+                    "@tag": "SYNCED",
+                    "#text": "The text you wrote offline is saved as a draft now (My Drafts)."
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Saved for reading offline"
                 }
             ]
         },

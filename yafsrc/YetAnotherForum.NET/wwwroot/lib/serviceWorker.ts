@@ -10,6 +10,10 @@ declare const self: ServiceWorkerGlobalScope;
 var CACHE_NAME = '{version}';
 var offlineUrl = '{offlineRoute}';
 
+// The topics saved for reading offline (see lib/forum/offline.ts): kept when the service worker is updated
+const offlineCache = 'yaf-offline-topics';
+const offlineIndexUrl = '/offline/index.json';
+
 // Offline page when the pre-cached offline page is missing, styled like the YAF theme
 // (keep in sync with WebEssentials.PWA/ServiceWorker/Files/offline.html)
 const offlineHtml = `<!DOCTYPE html>
@@ -60,7 +64,7 @@ self.addEventListener('activate', (event) => {
         caches.keys().then((cacheNames) => {
             return Promise.all(
                 cacheNames.map((cacheName) => {
-                    if (cacheName !== CACHE_NAME) {
+                    if (cacheName !== CACHE_NAME && cacheName !== offlineCache) {
                         return caches.delete(cacheName);
                     }
                 })
@@ -117,6 +121,13 @@ async function offlineFallback(request: Request, isNavigation: boolean): Promise
     // For page navigations, always fall back to the pre-cached offline page rather than a
     // stale cached copy of the request itself.
     if (isNavigation) {
+        // a topic saved for reading offline, or the list of the saved topics
+        const saved = await savedTopicPage(request) ?? await savedTopicsPage();
+
+        if (saved) {
+	        return saved;
+        }
+
         const offlinePage = await caches.match(offlineUrl);
 
         if (offlinePage) {
@@ -148,6 +159,125 @@ async function offlineFallback(request: Request, isNavigation: boolean): Promise
 		        'Content-Type': 'text/plain'
 	        })
         });
+}
+
+/** The saved topics and the texts of the offline pages (written by lib/forum/offline.ts). */
+interface OfflineIndex {
+	lang: string;
+	dir: string;
+	texts: Record<string, string>;
+	topics: { id: number; name: string; forum: string; url: string; savedAt: string }[];
+}
+
+async function readOfflineIndex(): Promise<OfflineIndex | null> {
+	const cache = await caches.open(offlineCache);
+	const response = await cache.match(offlineIndexUrl);
+
+	if (!response) {
+		return null;
+	}
+
+	try {
+		return await response.json() as OfflineIndex;
+	} catch {
+		return null;
+	}
+}
+
+function escapeHtml(text: string): string {
+	return (text ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+}
+
+function formatTime(iso: string, lang: string): string {
+	try {
+		return new Date(iso).toLocaleString(lang || undefined, { dateStyle: 'medium', timeStyle: 'short' });
+	} catch {
+		return iso;
+	}
+}
+
+/** The saved copy of a topic (its address or the one of its print view), with a notice when it was saved. */
+async function savedTopicPage(request: Request): Promise<Response | null> {
+	const match = /\/(?:topic|PrintTopic)\/(\d+)(?:[\/?#]|$)/i.exec(new URL(request.url).pathname);
+
+	if (!match) {
+		return null;
+	}
+
+	const cache = await caches.open(offlineCache);
+	const copy = await cache.match(`/offline/topic/${match[1]}`);
+
+	if (!copy) {
+		return null;
+	}
+
+	const index = await readOfflineIndex();
+	const topic = index?.topics.find(t => t.id === Number(match[1]));
+
+	let html = await copy.text();
+
+	const notice = index && topic
+		? `<div class="alert alert-warning rounded-0 mb-0 text-center offline-copy" role="status">${escapeHtml(index.texts.copy.replace('{0}', formatTime(topic.savedAt, index.lang)))}</div>`
+		: '';
+
+	const body = html.search(/<body[^>]*>/i);
+
+	if (body >= 0 && notice) {
+		const end = html.indexOf('>', body) + 1;
+		html = html.slice(0, end) + notice + html.slice(end);
+	}
+
+	return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
+/** The list of the saved topics when the page that was opened is not saved. */
+async function savedTopicsPage(): Promise<Response | null> {
+	const index = await readOfflineIndex();
+
+	if (!index || index.topics.length === 0) {
+		return null;
+	}
+
+	const style = /<style>[\s\S]*?<\/style>/.exec(offlineHtml)?.[0] ?? '';
+
+	const items = index.topics
+		.slice()
+		.sort((a, b) => a.name.localeCompare(b.name))
+		.map(t => `<li><a href="${escapeHtml(t.url)}">${escapeHtml(t.name)}</a><span>${escapeHtml(t.forum)} · ${escapeHtml(formatTime(t.savedAt, index.lang))}</span></li>`)
+		.join('');
+
+	const html = `<!DOCTYPE html>
+<html lang="${escapeHtml(index.lang)}" dir="${escapeHtml(index.dir || 'ltr')}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>${escapeHtml(index.texts.title)}</title>
+${style}
+<style>
+main{max-width:40rem;text-align:start}
+ul{list-style:none;margin:0 0 1.5rem;padding:0}
+li{padding:.6rem 0;border-top:1px solid var(--yaf-card-border)}
+li a{display:block;font-weight:600;color:var(--yaf-primary);text-decoration:none}
+li a:hover{text-decoration:underline}
+li span{font-size:.875rem;color:var(--yaf-secondary-color)}
+</style>
+</head>
+<body>
+<main>
+<h1>${escapeHtml(index.texts.title)}</h1>
+<p>${escapeHtml(index.texts.info)}</p>
+<ul>${items}</ul>
+<button type="button" onclick="location.reload()">${escapeHtml(index.texts.retry)}</button>
+</main>
+</body>
+</html>`;
+
+	return new Response(html, {
+		status: 503,
+		statusText: 'Service Unavailable',
+		headers: { 'Content-Type': 'text/html; charset=utf-8' }
+	});
 }
 
 // Handle push notifications

@@ -3,6 +3,8 @@
  * data-draft-save-url), the server shows a saved draft again when the page is opened.
  */
 
+import { forgetOfflineDraft, keepOfflineDraft } from './offlineDrafts';
+
 const _global = (window /* browser */ || global /* node */) as any;
 
 /** The time after the last change before the draft is saved. */
@@ -55,6 +57,13 @@ class DraftForm {
 		form.addEventListener('submit', (event: SubmitEvent) => {
 			const action = event.submitter?.getAttribute('formaction') ?? '';
 
+			// offline the text can not be posted: it is kept and saved as a draft when the user is online again
+			if (!navigator.onLine && !/handler=Cancel/i.test(action)) {
+				event.preventDefault();
+				this.keepOffline(this.values());
+				return;
+			}
+
 			if (/handler=Preview/i.test(action)) {
 				this.save(true);
 			} else {
@@ -64,7 +73,14 @@ class DraftForm {
 
 		// the quick reply posts with a button (the button of the dialog is below the form)
 		(form.closest('.modal') ?? form).querySelectorAll<HTMLElement>('[data-bs-save]').forEach(button => {
-			button.addEventListener('click', () => this.stop());
+			button.addEventListener('click', () => {
+				if (!navigator.onLine) {
+					this.keepOffline(this.values());
+					return;
+				}
+
+				this.stop();
+			});
 		});
 
 		this.discardButton?.addEventListener('click', (event) => {
@@ -175,12 +191,28 @@ class DraftForm {
 		this.post(this.saveUrl, values, leaving).then(text => {
 			this.saved = serialized;
 			this.hasDraft = true;
+			forgetOfflineDraft(this.saveUrl);
 			this.showStatus(text, true);
-		}).catch(() => {
-			// not saved (e.g. offline): the next change tries again
+		}).catch(error => {
+			// offline (no answer): the text is kept in the browser and saved as a draft later, the next change
+			// tries again
+			if (!navigator.onLine || error instanceof TypeError) {
+				this.keepOffline(values);
+			}
 		}).finally(() => {
 			this.saving = false;
 		});
+	}
+
+	/** Keeps the text in the browser while the user is offline (saved as a draft later, see offline.ts). */
+	private keepOffline(values: DraftValues): void {
+		if (this.isEmpty(values)) {
+			return;
+		}
+
+		keepOfflineDraft(this.saveUrl, values);
+
+		this.showStatus(document.getElementById('OfflineReading')?.dataset.kept ?? '', false);
 	}
 
 	private discard(): void {

@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Når du holder øje med et emne eller et forum, får du besked om nye indlæg: i forummets notifikationer og (afhængigt af dine <a href=\"[[help:mailsettings]]\">indstillinger for notifikationer</a>) pr. e-mail og push-notifikation.</p>\r\n<ul>\r\n<li><strong>Et emne:</strong> klik på <strong>[[POSTS.TOOLS]]</strong> under emnets titel og på <strong>[[POSTS.WATCHTOPIC]]</strong>. Du kan også slå <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> til, når du skriver et indlæg.</li>\r\n<li><strong>Et forum:</strong> klik på <strong>[[TOPICS.WATCHFORUM]]</strong> i bjælken over emnelisten. Du får besked om nye emner i dette forum.</li>\r\n<li><strong>Alle fora:</strong> klik på <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> på forsiden.</li>\r\n</ul>\r\n<p>For at holde op med at holde øje skal du klikke på <strong>[[POSTS.UNWATCHTOPIC]]</strong> eller <strong>[[TOPICS.UNWATCHFORUM]]</strong>. I <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> finder du alle <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> og <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, vælg nogle, og klik på <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> for ikke længere at holde øje med dem.</p>"
+            "#text": "<p>Når du holder øje med et emne eller et forum, får du besked om nye indlæg: i forummets notifikationer og (afhængigt af dine <a href=\"[[help:mailsettings]]\">indstillinger for notifikationer</a>) pr. e-mail og push-notifikation.</p>\r\n<ul>\r\n<li><strong>Et emne:</strong> klik på <strong>[[POSTS.TOOLS]]</strong> under emnets titel og på <strong>[[POSTS.WATCHTOPIC]]</strong>. Du kan også slå <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> til, når du skriver et indlæg.</li>\r\n<li><strong>Et forum:</strong> klik på <strong>[[TOPICS.WATCHFORUM]]</strong> i bjælken over emnelisten. Du får besked om nye emner i dette forum.</li>\r\n<li><strong>Alle fora:</strong> klik på <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> på forsiden.</li>\r\n</ul>\r\n<p>For at holde op med at holde øje skal du klikke på <strong>[[POSTS.UNWATCHTOPIC]]</strong> eller <strong>[[TOPICS.UNWATCHFORUM]]</strong>. I <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> finder du alle <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> og <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, vælg nogle, og klik på <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> for ikke længere at holde øje med dem.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Mens du er logget ind og online, gemmer din browser en kopi af de emner, du følger (dem med de nyeste indlæg), så du kan læse dem uden forbindelse: åbn emnet som normalt, eller en hvilken som helst side i forummet for at se listen over gemte emner. Du kan også gemme et hvilket som helst andet emne med <strong>[[OFFLINE.SAVE]]</strong> i dets værktøjer. En tekst, du skriver offline, bliver på din enhed og gemmes som kladde, så snart du er online igen; du sender den fra dine kladder. Når du logger ud, fjernes de gemte emner fra browseren.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Emne:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Du er offline: dette er kopien, der blev gemt {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Du er offline. Disse emner er gemt på denne enhed:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Du er offline: teksten gemmes på denne enhed og gemmes som kladde, når du er online igen."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Fjern fra denne enhed"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Emnet er fjernet fra denne enhed."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Prøv igen"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Gem til offline læsning"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Emnet er gemt på denne enhed: du kan læse det uden forbindelse."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Teksten, du skrev offline, er nu gemt som kladde (Mine kladder)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Gemt til offline læsning"
           }
         ]
       },

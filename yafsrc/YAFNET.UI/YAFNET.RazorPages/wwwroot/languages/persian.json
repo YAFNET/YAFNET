@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>وقتی یک موضوع یا انجمن را پیگیری می‌کنید، از پست‌های جدید باخبر می‌شوید: در اعلان‌های انجمن و (بسته به <a href=\"[[help:mailsettings]]\">تنظیمات اعلان‌ها</a> که انتخاب کرده‌اید) با ایمیل و اعلان پوش.</p>\r\n<ul>\r\n<li><strong>یک موضوع:</strong> روی <strong>[[POSTS.TOOLS]]</strong> زیر عنوان موضوع و سپس <strong>[[POSTS.WATCHTOPIC]]</strong> کلیک کنید. هنگام نوشتن یک پست هم می‌توانید <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> را روشن کنید.</li>\r\n<li><strong>یک انجمن:</strong> روی <strong>[[TOPICS.WATCHFORUM]]</strong> در نوار بالای فهرست موضوع‌ها کلیک کنید. از موضوع‌های جدید این انجمن باخبر می‌شوید.</li>\r\n<li><strong>همه‌ی انجمن‌ها:</strong> روی <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> در صفحه‌ی اصلی کلیک کنید.</li>\r\n</ul>\r\n<p>برای توقف پیگیری، روی <strong>[[POSTS.UNWATCHTOPIC]]</strong> یا <strong>[[TOPICS.UNWATCHFORUM]]</strong> کلیک کنید. در <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> همه‌ی <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> و <strong>[[SUBSCRIPTIONS.TOPICS]]</strong> را پیدا می‌کنید، چند مورد را انتخاب کنید و روی <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> کلیک کنید تا پیگیری آن‌ها متوقف شود.</p>"
+            "#text": "<p>وقتی یک موضوع یا انجمن را پیگیری می‌کنید، از پست‌های جدید باخبر می‌شوید: در اعلان‌های انجمن و (بسته به <a href=\"[[help:mailsettings]]\">تنظیمات اعلان‌ها</a> که انتخاب کرده‌اید) با ایمیل و اعلان پوش.</p>\r\n<ul>\r\n<li><strong>یک موضوع:</strong> روی <strong>[[POSTS.TOOLS]]</strong> زیر عنوان موضوع و سپس <strong>[[POSTS.WATCHTOPIC]]</strong> کلیک کنید. هنگام نوشتن یک پست هم می‌توانید <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> را روشن کنید.</li>\r\n<li><strong>یک انجمن:</strong> روی <strong>[[TOPICS.WATCHFORUM]]</strong> در نوار بالای فهرست موضوع‌ها کلیک کنید. از موضوع‌های جدید این انجمن باخبر می‌شوید.</li>\r\n<li><strong>همه‌ی انجمن‌ها:</strong> روی <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> در صفحه‌ی اصلی کلیک کنید.</li>\r\n</ul>\r\n<p>برای توقف پیگیری، روی <strong>[[POSTS.UNWATCHTOPIC]]</strong> یا <strong>[[TOPICS.UNWATCHFORUM]]</strong> کلیک کنید. در <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> همه‌ی <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> و <strong>[[SUBSCRIPTIONS.TOPICS]]</strong> را پیدا می‌کنید، چند مورد را انتخاب کنید و روی <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> کلیک کنید تا پیگیری آن‌ها متوقف شود.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>وقتی وارد شده‌اید و آنلاین هستید، مرورگر نسخه‌ای از موضوعاتی را که دنبال می‌کنید (با جدیدترین پست‌ها) نگه می‌دارد تا بتوانید بدون اتصال آن‌ها را بخوانید: موضوع را مثل همیشه باز کنید، یا هر صفحه‌ای از انجمن را تا فهرست موضوعات ذخیره‌شده را ببینید. هر موضوع دیگری را هم می‌توانید با <strong>[[OFFLINE.SAVE]]</strong> در ابزارهای آن ذخیره کنید. متنی که آفلاین می‌نویسید روی دستگاه شما می‌ماند و به محض آنلاین شدن به‌عنوان پیش‌نویس ذخیره می‌شود؛ آن را از پیش‌نویس‌های خود ارسال می‌کنید. هنگام خروج، موضوعات ذخیره‌شده از مرورگر حذف می‌شوند.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "موضوع:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "شما آفلاین هستید: این نسخه ذخیره‌شده در {0} است."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "شما آفلاین هستید. این موضوعات روی این دستگاه ذخیره شده‌اند:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "شما آفلاین هستید: متن روی این دستگاه نگه داشته می‌شود و وقتی دوباره آنلاین شوید به‌عنوان پیش‌نویس ذخیره می‌شود."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "حذف از این دستگاه"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "موضوع از این دستگاه حذف شد."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "تلاش دوباره"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "ذخیره برای خواندن آفلاین"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "موضوع روی این دستگاه ذخیره شد: می‌توانید آن را بدون اتصال بخوانید."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "متنی که آفلاین نوشتید اکنون به‌عنوان پیش‌نویس ذخیره شد (پیش‌نویس‌های من)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "ذخیره‌شده برای خواندن آفلاین"
           }
         ]
       },

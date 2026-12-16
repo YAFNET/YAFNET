@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Khi bạn theo dõi một chủ đề hoặc một diễn đàn, bạn sẽ được thông báo về các bài viết mới: trong thông báo của diễn đàn, và (tùy theo <a href=\"[[help:mailsettings]]\">tùy chọn thông báo</a> của bạn) qua email và thông báo đẩy.</p>\r\n<ul>\r\n<li><strong>Một chủ đề:</strong> nhấp vào <strong>[[POSTS.TOOLS]]</strong> bên dưới tiêu đề của chủ đề rồi <strong>[[POSTS.WATCHTOPIC]]</strong>. Bạn cũng có thể bật <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> khi viết bài.</li>\r\n<li><strong>Một diễn đàn:</strong> nhấp vào <strong>[[TOPICS.WATCHFORUM]]</strong> trên thanh phía trên danh sách chủ đề. Bạn sẽ được thông báo về các chủ đề mới trong diễn đàn này.</li>\r\n<li><strong>Tất cả diễn đàn:</strong> nhấp vào <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> trên trang chủ.</li>\r\n</ul>\r\n<p>Để ngừng theo dõi, hãy nhấp vào <strong>[[POSTS.UNWATCHTOPIC]]</strong> hoặc <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Trong <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong>, bạn tìm thấy tất cả <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> và <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, hãy chọn một số mục và nhấp vào <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> để ngừng theo dõi chúng.</p>"
+            "#text": "<p>Khi bạn theo dõi một chủ đề hoặc một diễn đàn, bạn sẽ được thông báo về các bài viết mới: trong thông báo của diễn đàn, và (tùy theo <a href=\"[[help:mailsettings]]\">tùy chọn thông báo</a> của bạn) qua email và thông báo đẩy.</p>\r\n<ul>\r\n<li><strong>Một chủ đề:</strong> nhấp vào <strong>[[POSTS.TOOLS]]</strong> bên dưới tiêu đề của chủ đề rồi <strong>[[POSTS.WATCHTOPIC]]</strong>. Bạn cũng có thể bật <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> khi viết bài.</li>\r\n<li><strong>Một diễn đàn:</strong> nhấp vào <strong>[[TOPICS.WATCHFORUM]]</strong> trên thanh phía trên danh sách chủ đề. Bạn sẽ được thông báo về các chủ đề mới trong diễn đàn này.</li>\r\n<li><strong>Tất cả diễn đàn:</strong> nhấp vào <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> trên trang chủ.</li>\r\n</ul>\r\n<p>Để ngừng theo dõi, hãy nhấp vào <strong>[[POSTS.UNWATCHTOPIC]]</strong> hoặc <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Trong <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong>, bạn tìm thấy tất cả <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> và <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, hãy chọn một số mục và nhấp vào <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> để ngừng theo dõi chúng.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Khi bạn đã đăng nhập và trực tuyến, trình duyệt giữ một bản sao các chủ đề bạn theo dõi (những chủ đề có bài viết mới nhất), để bạn có thể đọc chúng mà không cần kết nối: mở chủ đề như bình thường, hoặc bất kỳ trang nào của diễn đàn để xem danh sách các chủ đề đã lưu. Bạn cũng có thể lưu bất kỳ chủ đề nào khác bằng <strong>[[OFFLINE.SAVE]]</strong> trong công cụ của chủ đề đó. Văn bản bạn viết khi ngoại tuyến được giữ trên thiết bị và được lưu thành bản nháp ngay khi bạn trực tuyến trở lại; bạn đăng nó từ các bản nháp của mình. Khi bạn đăng xuất, các chủ đề đã lưu sẽ bị xóa khỏi trình duyệt.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Chủ đề:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Bạn đang ngoại tuyến: đây là bản sao đã lưu vào {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Bạn đang ngoại tuyến. Các chủ đề này đã được lưu trên thiết bị:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Bạn đang ngoại tuyến: văn bản được giữ trên thiết bị này và sẽ được lưu thành bản nháp khi bạn trực tuyến trở lại."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Xóa khỏi thiết bị này"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Chủ đề đã bị xóa khỏi thiết bị này."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Thử lại"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Lưu để đọc ngoại tuyến"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Chủ đề đã được lưu trên thiết bị này: bạn có thể đọc mà không cần kết nối."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Văn bản bạn viết khi ngoại tuyến hiện đã được lưu thành bản nháp (Bản nháp của tôi)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Đã lưu để đọc ngoại tuyến"
           }
         ]
       },

@@ -60,6 +60,7 @@ public class ControllerSecurityTests
         "Stats.GetUserStats",
         "UserController.GetMentionUsers",
         "UserInfo.GetUserInfo",
+        "OfflineController.Topics",
         "PwaController.ServiceWorkerAsync", "PwaController.OfflineAsync", "PwaController.WebManifest"
     ];
 

@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Når du overvåker et emne eller et forum, blir du varslet om nye innlegg: i forumets varsler og (avhengig av <a href=\"[[help:mailsettings]]\">varslingsinnstillingene</a> dine) via e-post og push-varsel.</p>\r\n<ul>\r\n<li><strong>Et emne:</strong> klikk på <strong>[[POSTS.TOOLS]]</strong> under tittelen på emnet og på <strong>[[POSTS.WATCHTOPIC]]</strong>. Du kan også slå på <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> når du skriver et innlegg.</li>\r\n<li><strong>Et forum:</strong> klikk på <strong>[[TOPICS.WATCHFORUM]]</strong> i linjen over emnelisten. Du blir varslet om nye emner i dette forumet.</li>\r\n<li><strong>Alle forum:</strong> klikk på <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> på startsiden.</li>\r\n</ul>\r\n<p>For å slutte å overvåke klikker du på <strong>[[POSTS.UNWATCHTOPIC]]</strong> eller <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Under <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> finner du alle forum og emner du overvåker under <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> og <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, velg noen og klikk på <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> for å slutte å overvåke dem.</p>"
+            "#text": "<p>Når du overvåker et emne eller et forum, blir du varslet om nye innlegg: i forumets varsler og (avhengig av <a href=\"[[help:mailsettings]]\">varslingsinnstillingene</a> dine) via e-post og push-varsel.</p>\r\n<ul>\r\n<li><strong>Et emne:</strong> klikk på <strong>[[POSTS.TOOLS]]</strong> under tittelen på emnet og på <strong>[[POSTS.WATCHTOPIC]]</strong>. Du kan også slå på <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> når du skriver et innlegg.</li>\r\n<li><strong>Et forum:</strong> klikk på <strong>[[TOPICS.WATCHFORUM]]</strong> i linjen over emnelisten. Du blir varslet om nye emner i dette forumet.</li>\r\n<li><strong>Alle forum:</strong> klikk på <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> på startsiden.</li>\r\n</ul>\r\n<p>For å slutte å overvåke klikker du på <strong>[[POSTS.UNWATCHTOPIC]]</strong> eller <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Under <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> finner du alle forum og emner du overvåker under <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> og <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, velg noen og klikk på <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> for å slutte å overvåke dem.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Mens du er logget inn og på nett, beholder nettleseren en kopi av emnene du følger (de med de nyeste innleggene), slik at du kan lese dem uten tilkobling: åpne emnet som vanlig, eller en hvilken som helst side i forumet for listen over lagrede emner. Du kan også lagre et hvilket som helst annet emne med <strong>[[OFFLINE.SAVE]]</strong> i verktøyene. En tekst du skriver uten nett, blir på enheten og lagres som utkast så snart du er på nett igjen; du publiserer den fra utkastene dine. Når du logger ut, fjernes de lagrede emnene fra nettleseren.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Emne:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Du er frakoblet: dette er kopien som ble lagret {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Du er frakoblet. Disse emnene er lagret på denne enheten:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Du er frakoblet: teksten beholdes på denne enheten og lagres som utkast når du er på nett igjen."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Fjern fra denne enheten"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Emnet ble fjernet fra denne enheten."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Prøv igjen"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Lagre for lesing uten nett"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Emnet er lagret på denne enheten: du kan lese det uten tilkobling."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Teksten du skrev uten nett er nå lagret som utkast (Mine utkast)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Lagret for lesing uten nett"
           }
         ]
       },

@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>订阅主题或论坛后，有新帖子时你会收到通知：在论坛的通知中，以及（取决于你的<a href=\"[[help:mailsettings]]\">通知偏好</a>）通过电子邮件和推送通知。</p>\r\n<ul>\r\n<li><strong>主题：</strong>点击主题标题下方的<strong>[[POSTS.TOOLS]]</strong>，然后点击<strong>[[POSTS.WATCHTOPIC]]</strong>。你也可以在撰写帖子时开启<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>。</li>\r\n<li><strong>论坛：</strong>点击主题列表上方工具栏中的<strong>[[TOPICS.WATCHFORUM]]</strong>。该论坛有新主题时你会收到通知。</li>\r\n<li><strong>所有论坛：</strong>点击首页上的<strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>。</li>\r\n</ul>\r\n<p>要取消订阅，请点击<strong>[[POSTS.UNWATCHTOPIC]]</strong>或<strong>[[TOPICS.UNWATCHFORUM]]</strong>。在<strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong>中可以找到所有<strong>[[SUBSCRIPTIONS.FORUMS]]</strong>和<strong>[[SUBSCRIPTIONS.TOPICS]]</strong>，选中其中一些并点击<strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>即可取消订阅。</p>"
+            "#text": "<p>订阅主题或论坛后，有新帖子时你会收到通知：在论坛的通知中，以及（取决于你的<a href=\"[[help:mailsettings]]\">通知偏好</a>）通过电子邮件和推送通知。</p>\r\n<ul>\r\n<li><strong>主题：</strong>点击主题标题下方的<strong>[[POSTS.TOOLS]]</strong>，然后点击<strong>[[POSTS.WATCHTOPIC]]</strong>。你也可以在撰写帖子时开启<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>。</li>\r\n<li><strong>论坛：</strong>点击主题列表上方工具栏中的<strong>[[TOPICS.WATCHFORUM]]</strong>。该论坛有新主题时你会收到通知。</li>\r\n<li><strong>所有论坛：</strong>点击首页上的<strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>。</li>\r\n</ul>\r\n<p>要取消订阅，请点击<strong>[[POSTS.UNWATCHTOPIC]]</strong>或<strong>[[TOPICS.UNWATCHFORUM]]</strong>。在<strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong>中可以找到所有<strong>[[SUBSCRIPTIONS.FORUMS]]</strong>和<strong>[[SUBSCRIPTIONS.TOPICS]]</strong>，选中其中一些并点击<strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>即可取消订阅。</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>当您已登录且在线时，浏览器会保存您关注的主题（最新帖子的主题）的副本，以便在没有网络连接时阅读：像平常一样打开主题，或打开论坛的任意页面查看已保存主题的列表。您也可以通过主题工具中的 <strong>[[OFFLINE.SAVE]]</strong> 保存任何其他主题。离线时编写的文本会保留在您的设备上，并在您重新联网后立即保存为草稿，然后您可以从草稿中发布。退出登录时，已保存的主题会从浏览器中删除。</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "主题："
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "您处于离线状态：这是 {0} 保存的副本。"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "您处于离线状态。以下主题已保存在此设备上："
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "您处于离线状态：文本保留在此设备上，恢复联网后将保存为草稿。"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "从此设备中删除"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "该主题已从此设备中删除。"
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "重试"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "保存以供离线阅读"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "该主题已保存在此设备上：您可以在没有网络连接时阅读。"
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "您离线时编写的文本现已保存为草稿（我的草稿）。"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "已保存供离线阅读"
           }
         ]
       },

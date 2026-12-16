@@ -13875,7 +13875,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>عندما تتابع موضوعًا أو منتدى، تُبلَّغ بالمشاركات الجديدة: في إشعارات المنتدى، و(بحسب <a href=\"[[help:mailsettings]]\">تفضيلات الإشعارات</a> لديك) بالبريد الإلكتروني والإشعارات الفورية.</p>\r\n<ul>\r\n<li><strong>موضوع:</strong> انقر على <strong>[[POSTS.TOOLS]]</strong> أسفل عنوان الموضوع ثم على <strong>[[POSTS.WATCHTOPIC]]</strong>. ويمكنك أيضًا تفعيل <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> عند كتابة مشاركة.</li>\r\n<li><strong>منتدى:</strong> انقر على <strong>[[TOPICS.WATCHFORUM]]</strong> في الشريط فوق قائمة المواضيع. تُبلَّغ بالمواضيع الجديدة في هذا المنتدى.</li>\r\n<li><strong>جميع المنتديات:</strong> انقر على <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> في الصفحة الرئيسية.</li>\r\n</ul>\r\n<p>لإيقاف المتابعة، انقر على <strong>[[POSTS.UNWATCHTOPIC]]</strong> أو <strong>[[TOPICS.UNWATCHFORUM]]</strong>. وفي <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> تجد جميع <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> و<strong>[[SUBSCRIPTIONS.TOPICS]]</strong>، حدّد بعضها وانقر على <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> لإيقاف متابعتها.</p>"
+            "#text": "<p>عندما تتابع موضوعًا أو منتدى، تُبلَّغ بالمشاركات الجديدة: في إشعارات المنتدى، و(بحسب <a href=\"[[help:mailsettings]]\">تفضيلات الإشعارات</a> لديك) بالبريد الإلكتروني والإشعارات الفورية.</p>\r\n<ul>\r\n<li><strong>موضوع:</strong> انقر على <strong>[[POSTS.TOOLS]]</strong> أسفل عنوان الموضوع ثم على <strong>[[POSTS.WATCHTOPIC]]</strong>. ويمكنك أيضًا تفعيل <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> عند كتابة مشاركة.</li>\r\n<li><strong>منتدى:</strong> انقر على <strong>[[TOPICS.WATCHFORUM]]</strong> في الشريط فوق قائمة المواضيع. تُبلَّغ بالمواضيع الجديدة في هذا المنتدى.</li>\r\n<li><strong>جميع المنتديات:</strong> انقر على <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> في الصفحة الرئيسية.</li>\r\n</ul>\r\n<p>لإيقاف المتابعة، انقر على <strong>[[POSTS.UNWATCHTOPIC]]</strong> أو <strong>[[TOPICS.UNWATCHFORUM]]</strong>. وفي <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> تجد جميع <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> و<strong>[[SUBSCRIPTIONS.TOPICS]]</strong>، حدّد بعضها وانقر على <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> لإيقاف متابعتها.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>عندما تكون مسجلًا ومتصلًا، يحتفظ متصفحك بنسخة من المواضيع التي تتابعها (ذات أحدث المشاركات)، فتستطيع قراءتها دون اتصال: افتح الموضوع كالمعتاد، أو أي صفحة في المنتدى لتظهر قائمة المواضيع المحفوظة. يمكنك أيضًا حفظ أي موضوع آخر بواسطة <strong>[[OFFLINE.SAVE]]</strong> في أدواته. النص الذي تكتبه دون اتصال يبقى على جهازك ويُحفظ كمسودة فور عودة الاتصال، ثم تنشره من مسوداتك. عند تسجيل الخروج تُزال المواضيع المحفوظة من المتصفح.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -17506,6 +17506,51 @@
           {
             "@tag": "TOPIC",
             "#text": "الموضوع:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "أنت غير متصل: هذه هي النسخة المحفوظة في {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "أنت غير متصل. هذه المواضيع محفوظة على هذا الجهاز:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "أنت غير متصل: يُحتفظ بالنص على هذا الجهاز ويُحفظ كمسودة عند عودة الاتصال."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "إزالة من هذا الجهاز"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "تمت إزالة الموضوع من هذا الجهاز."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "حاول مرة أخرى"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "حفظ للقراءة دون اتصال"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "تم حفظ الموضوع على هذا الجهاز: يمكنك قراءته دون اتصال."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "تم حفظ النص الذي كتبته دون اتصال كمسودة الآن (مسوداتي)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "محفوظ للقراءة دون اتصال"
           }
         ]
       },
