@@ -25,7 +25,10 @@
 
 namespace YAF.Tests.Data;
 
+using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 
 using ServiceStack.DataAnnotations;
 using ServiceStack.OrmLite;
@@ -65,6 +68,51 @@ public class OrmLiteCompositeKeyTests
 
         connection.Delete(new CompositeRow { UserID = 1, AchievementID = 2, Seen = false }).Should().Be(1);
         connection.Select<CompositeRow>().Select(x => x.AchievementID).Should().Equal(1);
+    }
+
+    [Test]
+    [Description("Save(), SaveAll(), Upsert(), UpsertAll() and UpdateOnly(dictionary) find the row by the whole key: a new row with the first key value of another row is inserted, an existing row is updated alone")]
+    public async Task Save_And_Upsert_Find_The_Row_By_The_Whole_Key_Test()
+    {
+        using var db = new TestDatabase();
+        using var connection = db.Open();
+        connection.CreateTable<CompositeRow>();
+        connection.Insert(new CompositeRow { UserID = 1, AchievementID = 1, Seen = false });
+        connection.Insert(new CompositeRow { UserID = 1, AchievementID = 2, Seen = false });
+
+        string Rows() => string.Join(",", connection.Select<CompositeRow>().OrderBy(x => x.UserID).ThenBy(x => x.AchievementID)
+            .Select(x => $"{x.UserID}/{x.AchievementID}{(x.Seen ? "+" : "-")}"));
+
+        connection.Save(new CompositeRow { UserID = 1, AchievementID = 3, Seen = false }).Should().BeTrue();
+        connection.Save(new CompositeRow { UserID = 1, AchievementID = 1, Seen = true }).Should().BeFalse();
+        Rows().Should().Be("1/1+,1/2-,1/3-");
+
+        (await connection.UpsertAsync(new CompositeRow { UserID = 1, AchievementID = 4, Seen = true }, references: false)).Should().BeTrue();
+        (await connection.UpsertAsync(new CompositeRow { UserID = 1, AchievementID = 2, Seen = true }, references: false)).Should().BeFalse();
+        Rows().Should().Be("1/1+,1/2+,1/3-,1/4+");
+
+        connection.SaveAll([new CompositeRow { UserID = 1, AchievementID = 3, Seen = true }, new CompositeRow { UserID = 1, AchievementID = 5 }])
+            .Should().Be(1);
+        (await connection.UpsertAllAsync<CompositeRow>([new CompositeRow { UserID = 1, AchievementID = 5, Seen = true }, new CompositeRow { UserID = 2, AchievementID = 1 }]))
+            .Should().Be(1);
+        Rows().Should().Be("1/1+,1/2+,1/3+,1/4+,1/5+,2/1-");
+
+        connection.Upsert(new CompositeRow { UserID = 1, AchievementID = 1, Seen = false });
+        connection.Upsert(new CompositeRow { UserID = 1, AchievementID = 6, Seen = true });
+        await connection.UpsertAsync(new CompositeRow { UserID = 1, AchievementID = 2, Seen = false }, CancellationToken.None);
+        await connection.UpsertAsync(new CompositeRow { UserID = 2, AchievementID = 2, Seen = true }, CancellationToken.None);
+        Rows().Should().Be("1/1-,1/2-,1/3+,1/4+,1/5+,1/6+,2/1-,2/2+");
+
+        connection.UpsertAll([new CompositeRow { UserID = 1, AchievementID = 3, Seen = false }, new CompositeRow { UserID = 3, AchievementID = 1 }]);
+        Rows().Should().Be("1/1-,1/2-,1/3-,1/4+,1/5+,1/6+,2/1-,2/2+,3/1-");
+
+        connection.UpdateOnlyFields<CompositeRow>(new Dictionary<string, object> { { "UserID", 1 }, { "AchievementID", 4 }, { "Seen", false } }, commandFilter: null)
+            .Should().Be(1);
+        Rows().Should().Be("1/1-,1/2-,1/3-,1/4-,1/5+,1/6+,2/1-,2/2+,3/1-");
+
+        connection.Upsert(new CompositeRow { UserID = 4, AchievementID = 1, Seen = true }, x => x.UserID == 4 && x.AchievementID == 1);
+        connection.Upsert(new CompositeRow { UserID = 3, AchievementID = 1, Seen = true }, x => x.UserID == 3 && x.AchievementID == 1);
+        Rows().Should().Be("1/1-,1/2-,1/3-,1/4-,1/5+,1/6+,2/1-,2/2+,3/1+,4/1+");
     }
 
     [Test]

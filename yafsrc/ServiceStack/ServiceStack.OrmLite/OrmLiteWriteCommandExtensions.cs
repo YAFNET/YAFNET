@@ -1186,13 +1186,13 @@ public static class OrmLiteWriteCommandExtensions
             return;
         }
 
-        if (fields.Count == 1 && fields[0].IsRowVersion)
+        if (fields.Count == 1 && fields[0].IsRowVersion && !modelDef.HasCompositePrimaryKey)
         {
             fields[0].SetValue(obj, dbCmd.GetRowVersion(modelDef, id));
             return;
         }
 
-        var row = dbCmd.SingleById<T>(id);
+        var row = modelDef.HasCompositePrimaryKey ? dbCmd.SingleByKey(obj) : dbCmd.SingleById<T>(id);
         if (row != null)
         {
             CopyFields(row, obj, fields);
@@ -1706,7 +1706,8 @@ public static class OrmLiteWriteCommandExtensions
         /// </summary>
         internal OrmLiteBatch CreateUpsertBatch<T>(ModelDefinition modelDef)
         {
-            if (modelDef.FieldDefinitions.All(x => !x.IsPrimaryKey))
+            // the upsert statements of the dialects find the row by one key field, a composite key is upserted row by row
+            if (modelDef.FieldDefinitions.All(x => !x.IsPrimaryKey) || modelDef.HasCompositePrimaryKey)
             {
                 return null;
             }
@@ -1758,10 +1759,11 @@ public static class OrmLiteWriteCommandExtensions
             }
 
             // A single upsert statement can't filter the row it updates in every RDBMS, or use different values for
-            // its insert and update, so a filtered existence check is followed by an insert or a filtered update
+            // its insert and update, so a filtered existence check is followed by an insert or a filtered update;
+            // the upsert statements of the dialects find the row by one key field, not by a composite key
             var dialectProvider = dbCmd.GetDialectProvider();
             if (dialectProvider is not IOrmLiteUpsertDialectProvider { SupportsUpsert: true } upsertProvider
-                || dbCmd.HasFilters<T>() || dbCmd.HasWriteRules<T>())
+                || dbCmd.HasFilters<T>() || dbCmd.HasWriteRules<T>() || modelDef.HasCompositePrimaryKey)
             {
                 dbCmd.UpsertUsingSave(obj, modelDef, primaryKey, updateFieldDefs);
                 return;
@@ -1923,10 +1925,10 @@ public static class OrmLiteWriteCommandExtensions
         {
             dbCmd.SetUpdateRuleValues<T>(obj, updateFieldDefs.Map(x => x.Name));
 
-            var updateFields = new Dictionary<string, object>
-            {
-                [primaryKey.Name] = primaryKey.GetValue(obj)
-            };
+            var modelDef = ModelDefinition<T>.Definition;
+            var updateFields = modelDef.HasCompositePrimaryKey
+                ? modelDef.GetPrimaryKeyValues(obj)
+                : new Dictionary<string, object> { [primaryKey.Name] = primaryKey.GetValue(obj) };
             foreach (var fieldDef in updateFieldDefs)
             {
                 updateFields[fieldDef.Name] = fieldDef.GetValue(obj);
@@ -1948,7 +1950,7 @@ public static class OrmLiteWriteCommandExtensions
             ModelDefinition modelDef, FieldDefinition primaryKey, List<FieldDefinition> updateFieldDefs)
         {
             var id = primaryKey.GetValue(obj);
-            if (dbCmd.ExistsById<T>(id))
+            if (modelDef.HasCompositePrimaryKey ? dbCmd.SingleByKey(obj) != null : dbCmd.ExistsById<T>(id))
             {
                 if (updateFieldDefs.Count > 0)
                 {
@@ -1988,9 +1990,12 @@ public static class OrmLiteWriteCommandExtensions
         {
             var modelDef = typeof(T).GetModelDefinition();
             var id = modelDef.GetPrimaryKey(obj);
-            var existingRow = id != null && !id.Equals(id.GetType().GetDefaultValue())
-                ? dbCmd.SingleById<T>(id)
-                : default;
+            // the row of a composite key is found by all its fields (the first one is in other rows too)
+            var existingRow = modelDef.HasCompositePrimaryKey
+                ? dbCmd.SingleByKey(obj)
+                : id != null && !id.Equals(id.GetType().GetDefaultValue())
+                    ? dbCmd.SingleById<T>(id)
+                    : default;
 
             if (Equals(existingRow, default(T)))
             {
@@ -2007,7 +2012,7 @@ public static class OrmLiteWriteCommandExtensions
                     dbCmd.Insert(obj, commandFilter: null);
                 }
 
-                modelDef.RowVersion?.SetValue(obj, dbCmd.GetRowVersion(modelDef, id));
+                modelDef.RowVersion?.SetValue(obj, dbCmd.GetRowVersionOf(modelDef, obj, id));
 
                 return true;
             }
@@ -2018,7 +2023,7 @@ public static class OrmLiteWriteCommandExtensions
                 throw new OptimisticConcurrencyException("No rows were inserted or updated");
             }
 
-            modelDef.RowVersion?.SetValue(obj, dbCmd.GetRowVersion(modelDef, id));
+            modelDef.RowVersion?.SetValue(obj, dbCmd.GetRowVersionOf(modelDef, obj, id));
 
             return false;
         }
@@ -2044,11 +2049,16 @@ public static class OrmLiteWriteCommandExtensions
             var firstRowId = modelDef.GetPrimaryKey(firstRow);
             var defaultIdValue = firstRowId?.GetType().GetDefaultValue();
 
-            var idMap = defaultIdValue != null
+            // the rows of a composite key are found by all its fields, one by one
+            var existingRows = modelDef.HasCompositePrimaryKey ? saveRows.Map(x => dbCmd.SingleByKey(x) != null) : null;
+
+            var idMap = existingRows != null
+                ? []
+                : defaultIdValue != null
                 ? saveRows.Where(x => !defaultIdValue.Equals(modelDef.GetPrimaryKey(x))).ToSafeDictionary(x => modelDef.GetPrimaryKey(x))
                 : saveRows.Where(x => modelDef.GetPrimaryKey(x) != null).ToSafeDictionary(x => modelDef.GetPrimaryKey(x));
 
-            var existingRowsMap = dbCmd.SelectByIds<T>(idMap.Keys).ToDictionary(x => modelDef.GetPrimaryKey(x));
+            var existingRowsMap = idMap.Count == 0 ? [] : dbCmd.SelectByIds<T>(idMap.Keys).ToDictionary(x => modelDef.GetPrimaryKey(x));
 
             var rowsAdded = 0;
 
@@ -2062,10 +2072,11 @@ public static class OrmLiteWriteCommandExtensions
                 // Row versions are read back after each row is saved
                 using var batch = modelDef.RowVersion == null ? OrmLiteBatch.TryCreate(dbCmd) : null;
                 var batchInserts = batch != null && !modelDef.HasAutoIncrementId && !dialect.HasInsertReturnValues(modelDef);
-                foreach (var row in saveRows)
+                for (var i = 0; i < saveRows.Count; i++)
                 {
+                    var row = saveRows[i];
                     var id = modelDef.GetPrimaryKey(row);
-                    if (id != defaultIdValue && existingRowsMap.ContainsKey(id))
+                    if (existingRows?[i] ?? (id != defaultIdValue && existingRowsMap.ContainsKey(id)))
                     {
                         if (batch != null)
                         {
@@ -2103,7 +2114,10 @@ public static class OrmLiteWriteCommandExtensions
                         rowsAdded++;
                     }
 
-                    modelDef.RowVersion?.SetValue(row, dbCmd.GetRowVersion(modelDef, id));
+                    if (modelDef.RowVersion != null)
+                    {
+                        modelDef.RowVersion.SetValue(row, dbCmd.GetRowVersionOf(modelDef, row, id));
+                    }
                 }
                 batch?.Flush();
 
@@ -2129,6 +2143,36 @@ public static class OrmLiteWriteCommandExtensions
         internal void SaveAllReferences<T>(T instance)
         {
             SaveAllReferences(dbCmd, ModelDefinition<T>.Definition, instance);
+        }
+
+        /// <summary>
+        /// The row with the primary key of the object, found by all fields of a composite primary key.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="obj">The object.</param>
+        /// <returns>The row or <c>null</c>.</returns>
+        internal T SingleByKey<T>(T obj)
+        {
+            return dbCmd.SetFilters<T>(ModelDefinition<T>.Definition.GetPrimaryKeyValues(obj), excludeDefaults: false).ConvertTo<T>();
+        }
+
+        /// <summary>
+        /// The row version of the row of the object, of a composite primary key read from its row.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="modelDef">The model definition.</param>
+        /// <param name="obj">The object.</param>
+        /// <param name="id">The value of the primary key.</param>
+        /// <returns>The row version.</returns>
+        internal object GetRowVersionOf<T>(ModelDefinition modelDef, T obj, object id)
+        {
+            if (!modelDef.HasCompositePrimaryKey)
+            {
+                return dbCmd.GetRowVersion(modelDef, id);
+            }
+
+            var row = dbCmd.SingleByKey(obj);
+            return row == null ? modelDef.RowVersion.ColumnType.GetDefaultValue() : modelDef.RowVersion.GetValue(row);
         }
     }
 

@@ -138,6 +138,31 @@ public class ModelDefinition
     public FieldDefinition PrimaryKey => this.FieldDefinitions.First(x => x.IsPrimaryKey);
 
     /// <summary>
+    /// Gets a value indicating whether the model has a composite primary key ([CompositePrimaryKey]): its row is
+    /// found by all its primary key fields, <see cref="PrimaryKey"/> is only the first of them.
+    /// </summary>
+    public bool HasCompositePrimaryKey => this.CompositePrimaryKeys.Count != 0;
+
+    /// <summary>
+    /// The values of all primary key fields of the instance, by field name.
+    /// </summary>
+    /// <param name="instance">The instance.</param>
+    /// <returns>The values.</returns>
+    public Dictionary<string, object> GetPrimaryKeyValues(object instance)
+    {
+        var values = new Dictionary<string, object>();
+        foreach (var fieldDef in this.FieldDefinitions)
+        {
+            if (fieldDef.IsPrimaryKey)
+            {
+                values[fieldDef.Name] = fieldDef.GetValue(instance);
+            }
+        }
+
+        return values;
+    }
+
+    /// <summary>
     /// Gets the primary key.
     /// </summary>
     /// <param name="instance">The instance.</param>

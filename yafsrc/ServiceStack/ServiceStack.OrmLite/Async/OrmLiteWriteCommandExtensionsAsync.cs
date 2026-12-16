@@ -971,10 +971,11 @@ internal static class OrmLiteWriteCommandExtensionsAsync
             }
 
             // A single upsert statement can't filter the row it updates in every RDBMS, or use different values for
-            // its insert and update, so a filtered existence check is followed by an insert or a filtered update
+            // its insert and update, so a filtered existence check is followed by an insert or a filtered update;
+            // the upsert statements of the dialects find the row by one key field, not by a composite key
             var dialectProvider = dbCmd.GetDialectProvider();
             if (dialectProvider is not IOrmLiteUpsertDialectProvider { SupportsUpsert: true } upsertProvider
-                || dbCmd.HasFilters<T>() || dbCmd.HasWriteRules<T>())
+                || dbCmd.HasFilters<T>() || dbCmd.HasWriteRules<T>() || modelDef.HasCompositePrimaryKey)
             {
                 await dbCmd.UpsertUsingSaveAsync(obj, modelDef, primaryKey, updateFieldDefs, token).ConfigAwait();
                 return;
@@ -1038,13 +1039,15 @@ internal static class OrmLiteWriteCommandExtensionsAsync
                 return;
             }
 
-            if (fields.Count == 1 && fields[0].IsRowVersion)
+            if (fields.Count == 1 && fields[0].IsRowVersion && !modelDef.HasCompositePrimaryKey)
             {
                 fields[0].SetValue(obj, await dbCmd.GetRowVersionAsync(modelDef, id, token).ConfigAwait());
                 return;
             }
 
-            var row = await dbCmd.SingleByIdAsync<T>(id, token).ConfigAwait();
+            var row = modelDef.HasCompositePrimaryKey
+                ? await dbCmd.SingleByKeyAsync(obj, token).ConfigAwait()
+                : await dbCmd.SingleByIdAsync<T>(id, token).ConfigAwait();
             if (row != null)
             {
                 OrmLiteWriteCommandExtensions.CopyFields(row, obj, fields);
@@ -1133,7 +1136,9 @@ internal static class OrmLiteWriteCommandExtensionsAsync
             CancellationToken token)
         {
             var id = primaryKey.GetValue(obj);
-            if (await dbCmd.ExistsByIdAsync<T>(id, token).ConfigAwait())
+            if (modelDef.HasCompositePrimaryKey
+                    ? await dbCmd.SingleByKeyAsync(obj, token).ConfigAwait() != null
+                    : await dbCmd.ExistsByIdAsync<T>(id, token).ConfigAwait())
             {
                 if (updateFieldDefs.Count > 0)
                 {
@@ -1166,10 +1171,13 @@ internal static class OrmLiteWriteCommandExtensionsAsync
 
             var modelDef = typeof(T).GetModelDefinition();
             var id = modelDef.GetPrimaryKey(obj);
-            // a new row with the default id (0) is inserted without reading it first, like Save()
-            var existingRow = id != null && !id.Equals(id.GetType().GetDefaultValue())
-                ? await dbCmd.SingleByIdAsync<T>(id, token).ConfigAwait()
-                : default;
+            // a new row with the default id (0) is inserted without reading it first, like Save(), the row of a
+            // composite key is found by all its fields (the first one is in other rows too)
+            var existingRow = modelDef.HasCompositePrimaryKey
+                ? await dbCmd.SingleByKeyAsync(obj, token).ConfigAwait()
+                : id != null && !id.Equals(id.GetType().GetDefaultValue())
+                    ? await dbCmd.SingleByIdAsync<T>(id, token).ConfigAwait()
+                    : default;
 
             if (Equals(existingRow, default(T)))
             {
@@ -1186,7 +1194,7 @@ internal static class OrmLiteWriteCommandExtensionsAsync
                     await dbCmd.InsertAsync(obj, commandFilter: null, selectIdentity: false, enableIdentityInsert: false, token: token).ConfigAwait();
                 }
 
-                modelDef.RowVersion?.SetValue(obj, await dbCmd.GetRowVersionAsync(modelDef, id, token).ConfigAwait());
+                modelDef.RowVersion?.SetValue(obj, await dbCmd.GetRowVersionOfAsync(modelDef, obj, id, token).ConfigAwait());
 
                 return true;
             }
@@ -1197,7 +1205,7 @@ internal static class OrmLiteWriteCommandExtensionsAsync
                 throw new OptimisticConcurrencyException("No rows were inserted or updated");
             }
 
-            modelDef.RowVersion?.SetValue(obj, await dbCmd.GetRowVersionAsync(modelDef, id, token).ConfigAwait());
+            modelDef.RowVersion?.SetValue(obj, await dbCmd.GetRowVersionOfAsync(modelDef, obj, id, token).ConfigAwait());
 
             return false;
         }
@@ -1226,11 +1234,26 @@ internal static class OrmLiteWriteCommandExtensionsAsync
             var firstRowId = modelDef.GetPrimaryKey(firstRow);
             var defaultIdValue = firstRowId?.GetType().GetDefaultValue();
 
-            var idMap = defaultIdValue != null
+            // the rows of a composite key are found by all its fields, one by one
+            List<bool> existingRows = null;
+            if (modelDef.HasCompositePrimaryKey)
+            {
+                existingRows = new List<bool>(saveRows.Count);
+                foreach (var row in saveRows)
+                {
+                    existingRows.Add(await dbCmd.SingleByKeyAsync(row, token).ConfigAwait() != null);
+                }
+            }
+
+            var idMap = existingRows != null
+                ? []
+                : defaultIdValue != null
                 ? saveRows.Where(x => !defaultIdValue.Equals(modelDef.GetPrimaryKey(x))).ToSafeDictionary(x => modelDef.GetPrimaryKey(x))
                 : saveRows.Where(x => modelDef.GetPrimaryKey(x) != null).ToSafeDictionary(x => modelDef.GetPrimaryKey(x));
 
-            var existingRowsMap = (await dbCmd.SelectByIdsAsync<T>(idMap.Keys, token).ConfigAwait()).ToDictionary(x => modelDef.GetPrimaryKey(x));
+            var existingRowsMap = idMap.Count == 0
+                ? []
+                : (await dbCmd.SelectByIdsAsync<T>(idMap.Keys, token).ConfigAwait()).ToDictionary(x => modelDef.GetPrimaryKey(x));
 
             var rowsAdded = 0;
 
@@ -1248,10 +1271,11 @@ internal static class OrmLiteWriteCommandExtensionsAsync
                 // Row versions are read back after each row is saved
                 using var batch = modelDef.RowVersion == null ? OrmLiteBatch.TryCreate(dbCmd) : null;
                 var batchInserts = batch != null && !modelDef.HasAutoIncrementId && !dialectProvider.HasInsertReturnValues(modelDef);
-                foreach (var row in saveRows)
+                for (var i = 0; i < saveRows.Count; i++)
                 {
+                    var row = saveRows[i];
                     var id = modelDef.GetPrimaryKey(row);
-                    if (id != defaultIdValue && existingRowsMap.ContainsKey(id))
+                    if (existingRows?[i] ?? (id != defaultIdValue && existingRowsMap.ContainsKey(id)))
                     {
                         if (batch != null)
                         {
@@ -1297,7 +1321,7 @@ internal static class OrmLiteWriteCommandExtensionsAsync
                         rowsAdded++;
                     }
 
-                    modelDef.RowVersion?.SetValue(row, await dbCmd.GetRowVersionAsync(modelDef, id, token).ConfigAwait());
+                    modelDef.RowVersion?.SetValue(row, await dbCmd.GetRowVersionOfAsync(modelDef, row, id, token).ConfigAwait());
                 }
                 if (batch != null)
                 {
@@ -1320,6 +1344,39 @@ internal static class OrmLiteWriteCommandExtensionsAsync
         internal async Task SaveAllReferencesAsync<T>(T instance, CancellationToken token)
         {
             await SaveAllReferencesAsync(dbCmd, ModelDefinition<T>.Definition, instance, token).ConfigAwait();
+        }
+
+        /// <summary>
+        /// The row with the primary key of the object, found by all fields of a composite primary key.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="obj">The object.</param>
+        /// <param name="token">The cancellation token.</param>
+        /// <returns>The row or <c>null</c>.</returns>
+        internal Task<T> SingleByKeyAsync<T>(T obj, CancellationToken token)
+        {
+            return dbCmd.SetFilters<T>(ModelDefinition<T>.Definition.GetPrimaryKeyValues(obj), excludeDefaults: false)
+                .ConvertToAsync<T>(null, token);
+        }
+
+        /// <summary>
+        /// The row version of the row of the object, of a composite primary key read from its row.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="modelDef">The model definition.</param>
+        /// <param name="obj">The object.</param>
+        /// <param name="id">The value of the primary key.</param>
+        /// <param name="token">The cancellation token.</param>
+        /// <returns>The row version.</returns>
+        internal async Task<object> GetRowVersionOfAsync<T>(ModelDefinition modelDef, T obj, object id, CancellationToken token)
+        {
+            if (!modelDef.HasCompositePrimaryKey)
+            {
+                return await dbCmd.GetRowVersionAsync(modelDef, id, token).ConfigAwait();
+            }
+
+            var row = await dbCmd.SingleByKeyAsync(obj, token).ConfigAwait();
+            return row == null ? modelDef.RowVersion.ColumnType.GetDefaultValue() : modelDef.RowVersion.GetValue(row);
         }
     }
 

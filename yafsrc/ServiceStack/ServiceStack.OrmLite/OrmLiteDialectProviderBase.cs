@@ -1717,7 +1717,9 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
             ?? throw new NotSupportedException($"'{typeof(T).Name}' does not have a primary key");
         var updateFieldDefs = OrmLiteWriteCommandExtensions.GetUpsertUpdateFieldDefinitions(modelDef, updateOnly);
 
-        if (!this.SupportsUpsert || db.Exec(dbCmd => dbCmd.HasFilters<T>() || dbCmd.HasWriteRules<T>()))
+        // the upsert statements find the row by one key field, a composite key is upserted row by row
+        if (!this.SupportsUpsert || modelDef.HasCompositePrimaryKey
+            || db.Exec(dbCmd => dbCmd.HasFilters<T>() || dbCmd.HasWriteRules<T>()))
         {
             return null;
         }
@@ -3112,7 +3114,9 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
 
         foreach (var fieldDef in modelDef.FieldDefinitions)
         {
-            if (fieldDef.ShouldSkipUpdate() || fieldDef.IsPrimaryKey || fieldDef.AutoIncrement)
+            // the fields of a composite key are inserted (the row is new), but not updated
+            var insertOnly = fieldDef.IsPrimaryKey && modelDef.HasCompositePrimaryKey && !fieldDef.AutoIncrement;
+            if (!insertOnly && (fieldDef.ShouldSkipUpdate() || fieldDef.IsPrimaryKey || fieldDef.AutoIncrement))
             {
                 continue;
             }
@@ -3129,20 +3133,22 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
 
                 sbColumnNames.Append(this.GetQuotedColumnName(fieldDef));
 
-
-                if (sql.Length > 0)
-                {
-                    sql.Append(", ");
-                }
-
-                sql.Append(this.GetQuotedColumnName(fieldDef));
-
-                sql.Append('=');
-
                 // set column values
                 var updateValue = this.GetUpdateParam(dbCmd, value, fieldDef);
 
-                sql.Append(updateValue);
+                if (!insertOnly)
+                {
+                    if (sql.Length > 0)
+                    {
+                        sql.Append(", ");
+                    }
+
+                    sql.Append(this.GetQuotedColumnName(fieldDef));
+
+                    sql.Append('=');
+
+                    sql.Append(updateValue);
+                }
 
                 if (sbColumnValues.Length > 0)
                 {
