@@ -360,14 +360,20 @@ internal static class WriteExpressionCommandExtensions
 
         if (idValue == null)
         {
-            var caseInsensitiveMap =
-                new Dictionary<string, object>(updateFields, StringComparer.InvariantCultureIgnoreCase);
-            idValue = caseInsensitiveMap.TryRemove(pkField.Name, out nameValue)
-                          ? nameValue
-                          : pkField.Alias != null && caseInsensitiveMap.TryRemove(pkField.Alias, out aliasValue)
-                              ? aliasValue
-                              : new NotSupportedException(
-                                  $"UpdateOnly<{typeof(T).Name}> requires a '{pkField.Name}' Primary Key Value");
+            // the key in another case is removed from the fields (it was removed from a copy and updated too), a
+            // missing key throws (the exception was the value of the key)
+            var key = updateFields.Keys.FirstOrDefault(
+                          k => k.Equals(pkField.Name, StringComparison.OrdinalIgnoreCase)
+                               || pkField.Alias != null && k.Equals(pkField.Alias, StringComparison.OrdinalIgnoreCase));
+
+            if (key == null || updateFields[key] == null)
+            {
+                throw new NotSupportedException(
+                    $"UpdateOnly<{typeof(T).Name}> requires a '{pkField.Name}' Primary Key Value");
+            }
+
+            idValue = updateFields[key];
+            updateFields.Remove(key);
         }
 
         if (modelDef.RowVersion == null || !updateFields.TryGetValue(ModelDefinition.RowVersionName, out var rowVersion))
