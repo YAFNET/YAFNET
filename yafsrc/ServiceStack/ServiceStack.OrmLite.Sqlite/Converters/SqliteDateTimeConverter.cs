@@ -170,6 +170,35 @@ public class SqliteNativeDateTimeConverter : DateTimeConverter
 public class SqliteCoreDateTimeConverter : SqliteNativeDateTimeConverter
 {
     /// <summary>
+    /// The format of System.Data.SQLite (ISO8601) for UTC dates.
+    /// </summary>
+    protected const string UtcFormat = "yyyy-MM-dd HH:mm:ss.FFFFFFFK";
+
+    /// <summary>
+    /// The format of System.Data.SQLite (ISO8601) for local and unspecified dates.
+    /// </summary>
+    protected const string Format = "yyyy-MM-dd HH:mm:ss.FFFFFFF";
+
+    /// <summary>
+    /// The date as SQL text (e.g. BulkInsert), the same text that a parameter of the date stores: the value of ToDbValue()
+    /// in the format of System.Data.SQLite. A UTC date was written without its time zone and fractions and read back
+    /// shifted by the time zone of the server.
+    /// </summary>
+    /// <param name="fieldType">Type of the field.</param>
+    /// <param name="value">The value.</param>
+    /// <returns>The quoted date.</returns>
+    public override string ToQuotedString(Type fieldType, object value)
+    {
+        var dbValue = this.ToDbValue(fieldType, value);
+
+        var text = dbValue as string ?? (dbValue is DateTime dateTime
+                                             ? dateTime.ToString(dateTime.Kind == DateTimeKind.Utc ? UtcFormat : Format, CultureInfo.InvariantCulture)
+                                             : Convert.ToString(dbValue, CultureInfo.InvariantCulture));
+
+        return this.DialectProvider.GetQuotedValue(text, typeof(string));
+    }
+
+    /// <summary>
     /// Parameterized value in parameterized queries
     /// </summary>
     /// <param name="fieldType">Type of the field.</param>
@@ -277,16 +306,6 @@ public class SqliteCoreDateTimeConverter : SqliteNativeDateTimeConverter
 /// <seealso cref="SqliteCoreDateTimeConverter" />
 public class SqliteDataDateTimeConverter : SqliteCoreDateTimeConverter
 {
-    /// <summary>
-    /// The format of System.Data.SQLite (ISO8601) for UTC dates.
-    /// </summary>
-    private const string UtcFormat = "yyyy-MM-dd HH:mm:ss.FFFFFFFK";
-
-    /// <summary>
-    /// The format of System.Data.SQLite (ISO8601) for local and unspecified dates.
-    /// </summary>
-    private const string Format = "yyyy-MM-dd HH:mm:ss.FFFFFFF";
-
     /// <summary>
     /// The value of the parameter, the date as text.
     /// </summary>

@@ -204,6 +204,7 @@ YetAnotherForum.NET Changelog
 * Album images: the upload of a text file (e.g. notes.txt) or of an empty image file showed the page again without any message, now the file is refused with a message ('txt' is not an allowed file type / not a proper image file)
 * PostgreSQL: the member search, the user list of a mention (@name) and the filter of the deleted topics found a text only with the same upper and lower case letters (OrmLite searched with LIKE, which is case sensitive on PostgreSQL, it uses ILIKE now)
 * SQL Server: a search for a text with a [ (e.g. "[SOLVED]" in the filter of the deleted topics or in the member search) also found texts that only had one of its letters (the [ of the text was not escaped and started a set of characters of LIKE)
+* SQLite: a date written with a bulk insert was read back shifted by the time zone of the server and without its fractions of a second (System.Data.SQLite) or without its fractions (Microsoft.Data.Sqlite), e.g. "Mark as unread" of a topic kept the other topics of the forum read until an hour earlier on a server in Central Europe, so their posts of that hour were unread again; OrmLite writes a date into the SQL text as it stores the date of a parameter
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
