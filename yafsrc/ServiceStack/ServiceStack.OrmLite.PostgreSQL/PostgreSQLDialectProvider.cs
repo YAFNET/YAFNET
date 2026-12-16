@@ -1543,17 +1543,14 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
     /// <returns>System.String.</returns>
     public override string ToAlterColumnStatement(TableRef tableRef, FieldDefinition fieldDef)
     {
-        var columnDefinition = this.GetColumnDefinition(fieldDef);
         var modelName = this.QuoteTable(tableRef);
 
-        var parts = columnDefinition.SplitOnFirst(' ');
-        var columnName = parts[0];
-        var columnType = parts[1];
+        // the type of the column only: the DEFAULT or PRIMARY KEY of its definition was in TYPE, an error, and an
+        // [AutoIncrement] column is serial, which isn't a type
+        var columnName = this.GetQuotedColumnName(fieldDef);
+        var columnType = this.GetFieldTypeDefinition(fieldDef);
 
-        var notNull = columnDefinition.Contains("NOT NULL");
-
-        var nullLiteral = notNull ? " NOT NULL" : " NULL";
-        columnType = columnType.Replace(nullLiteral, string.Empty);
+        var notNull = !fieldDef.IsNullable || fieldDef.IsPrimaryKey;
 
         var nullSql = notNull
             ? "SET NOT NULL"

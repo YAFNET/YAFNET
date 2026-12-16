@@ -47,6 +47,28 @@ public class OrmLitePostgreSqlDdlTests
             .And.Contain("\"text_false\" BOOLEAN NOT NULL DEFAULT (FALSE)");
     }
 
+    [Test]
+    [Description("AlterColumn() has the type of the column in TYPE (its DEFAULT (5) or serial PRIMARY KEY was in it, an error) and a primary key stays NOT NULL")]
+    public void Alter_Column_Test()
+    {
+        var dialect = PostgreSqlDialect.Provider;
+        var modelDef = typeof(PostgreSqlAlterRow).GetModelMetadata();
+
+        dialect.ToAlterColumnStatement(new TableRef(modelDef), modelDef.GetFieldDefinition("Count")).Replace("\n", " ")
+            .Should().Contain("ALTER COLUMN \"count\" TYPE INTEGER,").And.Contain("ALTER COLUMN \"count\" SET NOT NULL");
+        dialect.ToAlterColumnStatement(new TableRef(modelDef), modelDef.GetFieldDefinition("Id")).Replace("\n", " ")
+            .Should().Contain("ALTER COLUMN \"id\" TYPE INTEGER,").And.Contain("ALTER COLUMN \"id\" SET NOT NULL");
+    }
+
+    public class PostgreSqlAlterRow
+    {
+        [AutoIncrement]
+        public int Id { get; set; }
+
+        [Default(5)]
+        public int Count { get; set; }
+    }
+
     public class BoolDefaultRow
     {
         [PrimaryKey]

@@ -224,6 +224,7 @@ YetAnotherForum.NET Changelog
 * OrmLite PostgreSQL: a bool column with the default "true" is DEFAULT TRUE; only "1" was TRUE, "true" was FALSE
 * OrmLite: UpdateAllAsync() of a model without columns to update and InsertUsingDefaultsAsync() whose statement could not be prepared do not leave their transaction open (the table stayed locked for other connections)
 * OrmLite: UpdateOnlyFields() of a dictionary with its primary key in another case (id) does not update the key column too, and a dictionary without the primary key throws a NotSupportedException (the exception was used as the value of the key)
+* OrmLite SQL Server and PostgreSQL: AlterColumn() of a column with a default or of a primary key is valid SQL (ALTER COLUMN had the DEFAULT, PRIMARY KEY or IDENTITY of the column definition, PostgreSQL TYPE serial and DROP NOT NULL for a primary key)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

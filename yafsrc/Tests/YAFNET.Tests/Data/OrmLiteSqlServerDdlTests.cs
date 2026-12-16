@@ -47,6 +47,33 @@ public class OrmLiteSqlServerDdlTests
             .And.Contain($"ALTER TABLE {dialect.GetQuotedTableName(typeof(SchemaRow).GetModelMetadata())} DROP constraint DF_SchemaRow_Name");
     }
 
+    [Test]
+    [Description("AlterColumn() has the type, collation and NULL of the column only (DEFAULT (5) or PRIMARY KEY IDENTITY was a syntax error of ALTER COLUMN)")]
+    public void Alter_Column_Test()
+    {
+        var dialect = SqlServer2012Dialect.Provider;
+        var modelDef = typeof(AlterRow).GetModelMetadata();
+
+        dialect.ToAlterColumnStatement(new TableRef(modelDef), modelDef.GetFieldDefinition(nameof(AlterRow.Count)))
+            .Should().EndWith("ALTER COLUMN \"Count\" INTEGER NOT NULL;");
+        dialect.ToAlterColumnStatement(new TableRef(modelDef), modelDef.GetFieldDefinition(nameof(AlterRow.Id)))
+            .Should().EndWith("ALTER COLUMN \"Id\" INTEGER NOT NULL;");
+        dialect.ToAlterColumnStatement(new TableRef(modelDef), modelDef.GetFieldDefinition(nameof(AlterRow.Name)))
+            .Should().EndWith("ALTER COLUMN \"Name\" VARCHAR(20) NULL;");
+    }
+
+    public class AlterRow
+    {
+        [AutoIncrement]
+        public int Id { get; set; }
+
+        [Default(5)]
+        public int Count { get; set; }
+
+        [StringLength(20)]
+        public string Name { get; set; }
+    }
+
     [Schema("forum")]
     public class SchemaRow
     {

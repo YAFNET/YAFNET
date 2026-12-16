@@ -932,8 +932,27 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
     /// <returns>System.String.</returns>
     public override string ToAlterColumnStatement(TableRef tableRef, FieldDefinition fieldDef)
     {
-        return
-            $"ALTER TABLE {this.QuoteTable(tableRef)} ALTER COLUMN {this.GetColumnDefinition(fieldDef)};";
+        if (fieldDef.IsRowVersion || fieldDef.IsGenerated || fieldDef.IsRowStart || fieldDef.IsRowEnd)
+        {
+            return $"ALTER TABLE {this.QuoteTable(tableRef)} ALTER COLUMN {this.GetColumnDefinition(fieldDef)};";
+        }
+
+        // ALTER COLUMN has the type, the collation and the NULL of the column only: a DEFAULT, PRIMARY KEY, IDENTITY
+        // or UNIQUE of the column definition is an error there
+        var sql = StringBuilderCache.Allocate();
+        sql.Append($"ALTER TABLE {this.QuoteTable(tableRef)} ALTER COLUMN {this.GetQuotedColumnName(fieldDef)} {this.GetFieldTypeDefinition(fieldDef)}");
+
+        var collation = fieldDef.FieldType == typeof(string)
+                            ? fieldDef.PropertyInfo?.FirstAttribute<SqlServerCollateAttribute>()?.Collation
+                            : null;
+        if (!string.IsNullOrEmpty(collation))
+        {
+            sql.Append($" COLLATE {collation}");
+        }
+
+        sql.Append(fieldDef.IsNullable && !fieldDef.IsPrimaryKey ? " NULL;" : " NOT NULL;");
+
+        return StringBuilderCache.ReturnAndFree(sql);
     }
 
     /// <summary>
