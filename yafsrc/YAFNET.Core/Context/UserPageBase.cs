@@ -315,6 +315,11 @@ public abstract class UserPageBase
     public int UnlockedAchievements => this.PageData.Item3.UnlockedAchievements;
 
     /// <summary>
+    /// Gets the number of unread notifications of moderation actions and decided appeals.
+    /// </summary>
+    public int Moderation => this.PageData.Item3.Moderation;
+
+    /// <summary>
     ///   Gets the number of private messages that are unread
     /// </summary>
     public int UnreadPrivate => this.PageData.Item3.UnreadPrivate;

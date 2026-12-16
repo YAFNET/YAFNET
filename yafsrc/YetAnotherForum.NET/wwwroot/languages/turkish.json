@@ -1003,8 +1003,16 @@
             "#text": "Mesaj geçmişini görüntüle"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "İtirazlara karar veriyor"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Hazır yanıtları yönetiyor"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Moderasyon günlüğünü görüntülüyor"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Forumlar Listesindeki Alt Forumların miktarı."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "İtiraz için gün sayısı"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Bir üyenin bir moderasyon işlemine (silinen, kilitlenen, taşınan veya düzenlenen bir mesaj ya da konu, bir uyarı, bir uzaklaştırma) kaç gün içinde itiraz edebileceği. İtiraza başka bir moderatör karar verir. 0: itiraz yok."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "İşlemci Çekirdekleri:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Bir kullanıcının madalyaları gönderiler sayfasında görünür olmalı mı?"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Moderasyon günlüğünü göster"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Moderasyon günlüğünü kimin göreceği (bağlantı Ekip sayfasındadır): moderatörlerin, üyenin okuyabildiği forumlardaki mesaj ve konularla ne yaptığı. Moderatörler onu her zaman görür. Her üye kendi mesajları ve hesabıyla ilgili işlemleri görür ve bunlara itiraz edebilir."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Moderasyon günlüğünde moderatörlerin adlarını göster"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Kapalı: üyeler ad yerine \"Bir moderatör\" görür (itiraz yanıtlarında da). Moderatörler ve yöneticiler adları her zaman görür."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatörler başlıkta <strong>[[TOOLBAR.MODERATE]]</strong> öğesini görür. Sayfa, moderatörlüğünü yaptığınız forumları <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ve <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> sayısıyla birlikte listeler.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderasyonlu forumlarda (ve mesajlarının kontrol edilmesi gereken üyeler için) yeni mesajlar yalnızca bir moderatör onayladıktan sonra gösterilir. Mesajı kontrol edin ve <strong>[[MODERATE_FORUM.APPROVE]]</strong> düğmesine tıklayın veya mesajı silin. Birçok mesajı tek seferde işlemek için onları seçin (veya <strong>[[MODERATE.SELECT_ALL]]</strong>) ve <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> veya <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong> düğmesine tıklayın.</p>\r\n<p>Her mesajın yanında yazarını görürsünüz: mesaj sayısı, ne zamandan beri üye olduğu, <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> rozeti (bkz. <a href=\"[[help:newmembers]]\">Yeni Üyeler İçin Sınırlar</a>), <a href=\"[[help:modtools]]\">moderatör notlarının</a> sayısı ve IP adreslerini görebiliyorsanız mesajın IP adresi.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Liste bildirilen mesajları nedenleri ve bildirenlerle birlikte gösterir. Mesajı (ve düzenlendiyse geçmişini) okuyun, gerekirse önlem alın (mesajı düzenleyin veya silin, yazarla konuşun) ve <strong>[[MODERATE_FORUM.RESOLVED]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Konuları yönetme</h3>\r\n<ul>\r\n<li>Bir konuda <strong>[[POSTS.MANAGE_TOPIC]]</strong>, <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ve <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> seçeneklerini sunar. Taşınan bir konu, eski forumda birkaç gün boyunca bir bağlantı bırakabilir.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> konunun tüm iletilerini başka bir konuya (moderatörlüğünü yaptığınız başka bir forumdaki bir konuya da) tarihlerine göre sıralı olarak taşır; izleyiciler, etiketler ve cevap taslakları da onlarla birlikte gider ve birleştirilen konu birkaç gün boyunca diğer konuya bir bağlantı olarak kalabilir.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> konunun iletilerini listeler: seçilen iletiler yeni bir konuya veya başka bir konuya taşınır, ilk ileti yerinde kalır. Bir iletinin menüsündeki <strong>[[SPLITTOPIC.FROM_HERE]]</strong> o iletiyi ve sonraki iletileri seçer.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> bir forumun tüm konularını listeler: birkaçını seçin ve tek seferde kilitleyin, taşıyın veya silin.</li>\r\n<li>Sabit konular ve duyurular ilk mesajı düzenlerken <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile, kalıcı konular (otomatik temizlikte kaldırılmazlar) <strong>[[POSTMESSAGE.PERSISTENCY]]</strong> ile ayarlanır. Yeni konular daha sonra yayımlanabilir, bkz. <a href=\"[[help:drafts]]\">Taslaklar ve Zamanlanmış Konular</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Mesajları yönetme</h3>\r\n<ul>\r\n<li>Diğer üyelerin mesajlarını düzenleyebilir ve silebilirsiniz. Bir mesajı silerken <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ona verilen cevapları da siler.</li>\r\n<li>Bir mesajın menüsündeki <strong>[[BUTTON.BUTTON_MOVE]]</strong> mesajı başka bir konuya taşır veya yeni bir konuya ayırır (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Bir mesajın menüsündeki <strong>[[WARNUSER.TITLE]]</strong> yazarını uyarır, bkz. <a href=\"[[help:warnings]]\">Uyarılar</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong>, cevap yazabilen tüm üyelerin iletiyi düzenlemesine izin verir, bkz. <a href=\"[[help:wiki]]\">Wiki İletileri</a>.</li>\r\n<li><a href=\"[[help:history]]\">Mesaj geçmişinde</a> bir mesajın önceki bir sürümünü geri yükleyebilirsiniz.</li>\r\n<li>Kilitli konularda cevap verebilir ve düzenleme yapabilirsiniz; mesajlarınız istenmeyen içerik açısından kontrol edilmez.</li>\r\n</ul>\r\n<p>Sık verdiğiniz cevaplar ve üyeler hakkındaki notlar <a href=\"[[help:modtools]]\">Hazır Yanıtlar ve Moderatör Notları</a> bölümünde anlatılır.</p>\r\n<p class=\"text-body-secondary small\">Ayarlara bağlı olarak moderatörler mesajların IP adreslerini de görür. Üyeler yöneticiler tarafından düzenlenir, askıya alınır ve yasaklanır.</p>"
+            "#text": "<p>Moderatörler başlıkta <strong>[[TOOLBAR.MODERATE]]</strong> öğesini görür. Sayfa, moderatörlüğünü yaptığınız forumları <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ve <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> sayısıyla birlikte listeler.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderasyonlu forumlarda (ve mesajlarının kontrol edilmesi gereken üyeler için) yeni mesajlar yalnızca bir moderatör onayladıktan sonra gösterilir. Mesajı kontrol edin ve <strong>[[MODERATE_FORUM.APPROVE]]</strong> düğmesine tıklayın veya mesajı silin. Birçok mesajı tek seferde işlemek için onları seçin (veya <strong>[[MODERATE.SELECT_ALL]]</strong>) ve <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> veya <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong> düğmesine tıklayın.</p>\r\n<p>Her mesajın yanında yazarını görürsünüz: mesaj sayısı, ne zamandan beri üye olduğu, <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> rozeti (bkz. <a href=\"[[help:newmembers]]\">Yeni Üyeler İçin Sınırlar</a>), <a href=\"[[help:modtools]]\">moderatör notlarının</a> sayısı ve IP adreslerini görebiliyorsanız mesajın IP adresi.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Liste bildirilen mesajları nedenleri ve bildirenlerle birlikte gösterir. Mesajı (ve düzenlendiyse geçmişini) okuyun, gerekirse önlem alın (mesajı düzenleyin veya silin, yazarla konuşun) ve <strong>[[MODERATE_FORUM.RESOLVED]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Konuları yönetme</h3>\r\n<ul>\r\n<li>Bir konuda <strong>[[POSTS.MANAGE_TOPIC]]</strong>, <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ve <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> seçeneklerini sunar. Taşınan bir konu, eski forumda birkaç gün boyunca bir bağlantı bırakabilir.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> konunun tüm iletilerini başka bir konuya (moderatörlüğünü yaptığınız başka bir forumdaki bir konuya da) tarihlerine göre sıralı olarak taşır; izleyiciler, etiketler ve cevap taslakları da onlarla birlikte gider ve birleştirilen konu birkaç gün boyunca diğer konuya bir bağlantı olarak kalabilir.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> konunun iletilerini listeler: seçilen iletiler yeni bir konuya veya başka bir konuya taşınır, ilk ileti yerinde kalır. Bir iletinin menüsündeki <strong>[[SPLITTOPIC.FROM_HERE]]</strong> o iletiyi ve sonraki iletileri seçer.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> bir forumun tüm konularını listeler: birkaçını seçin ve tek seferde kilitleyin, taşıyın veya silin.</li>\r\n<li>Sabit konular ve duyurular ilk mesajı düzenlerken <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile, kalıcı konular (otomatik temizlikte kaldırılmazlar) <strong>[[POSTMESSAGE.PERSISTENCY]]</strong> ile ayarlanır. Yeni konular daha sonra yayımlanabilir, bkz. <a href=\"[[help:drafts]]\">Taslaklar ve Zamanlanmış Konular</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Mesajları yönetme</h3>\r\n<ul>\r\n<li>Diğer üyelerin mesajlarını düzenleyebilir ve silebilirsiniz. Bir mesajı silerken <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ona verilen cevapları da siler.</li>\r\n<li>Bir mesajın menüsündeki <strong>[[BUTTON.BUTTON_MOVE]]</strong> mesajı başka bir konuya taşır veya yeni bir konuya ayırır (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Bir mesajın menüsündeki <strong>[[WARNUSER.TITLE]]</strong> yazarını uyarır, bkz. <a href=\"[[help:warnings]]\">Uyarılar</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong>, cevap yazabilen tüm üyelerin iletiyi düzenlemesine izin verir, bkz. <a href=\"[[help:wiki]]\">Wiki İletileri</a>.</li>\r\n<li><a href=\"[[help:history]]\">Mesaj geçmişinde</a> bir mesajın önceki bir sürümünü geri yükleyebilirsiniz.</li>\r\n<li>Kilitli konularda cevap verebilir ve düzenleme yapabilirsiniz; mesajlarınız istenmeyen içerik açısından kontrol edilmez.</li>\r\n</ul>\r\n<p>Sık verdiğiniz cevaplar ve üyeler hakkındaki notlar <a href=\"[[help:modtools]]\">Hazır Yanıtlar ve Moderatör Notları</a> bölümünde anlatılır.</p>\r\n<p class=\"text-body-secondary small\">Ayarlara bağlı olarak moderatörler mesajların IP adreslerini de görür. Üyeler yöneticiler tarafından düzenlenir, askıya alınır ve yasaklanır.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Diğer üyelerin mesajları, konuları ve hesapları hakkındaki kararlarınız <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> içine yazılır ve üye bir bildirim alır. Üyeler bunlara itiraz edebilir. Açık itirazlar <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> sayfasındadır (sayıları <strong>[[TOOLBAR.MODERATE]]</strong> sayfasında görünür). Bir itiraza kararı veren moderatör değil, forumun başka bir moderatörü karar verir; uzaklaştırmalara bir yönetici. Üye için bir yanıtla kabul edin veya reddedin (reddetmek için yanıt gereklidir).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Yöneticiler</strong> forumu işletir: forumları oluşturur, kimin neyi yapabileceğine karar verir, özellikleri ayarlar ve üyeleri yönetir.</p>\r\n<p><strong>Moderatörler</strong> bir veya daha fazla forumla ilgilenir: tartışmaları konu dahilinde ve dostane tutar, bildirilen mesajları inceler, moderasyonlu forumlarda mesajları onaylar ve gerektiğinde konuları ve mesajları düzenler, taşır, kilitler veya siler. Kuralları çiğneyen üyeleri de uyarabilirler, bkz. <a href=\"[[help:warnings]]\">Uyarılar</a>. Bir forumun moderatörleri konu listesinin üstünde gösterilir (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p><strong>[[TOOLBAR.TEAM]]</strong> sayfası tüm yöneticileri ve moderatörleri listeler (forum gösteriyorsa). Bir mesajla ilgili sorununuz varsa <a href=\"[[help:report]]\">onu bildirin</a>. Diğer sorular için bir moderatöre veya yöneticiye özel mesajla ulaşın.</p>\r\n<p>Moderatörlerin nasıl çalıştığı <a href=\"[[help:moderating]]\">Moderatör Rehberi</a> bölümünde anlatılır.</p>"
+            "#text": "<p><strong>Yöneticiler</strong> forumu işletir: forumları oluşturur, kimin neyi yapabileceğine karar verir, özellikleri ayarlar ve üyeleri yönetir.</p>\r\n<p><strong>Moderatörler</strong> bir veya daha fazla forumla ilgilenir: tartışmaları konu dahilinde ve dostane tutar, bildirilen mesajları inceler, moderasyonlu forumlarda mesajları onaylar ve gerektiğinde konuları ve mesajları düzenler, taşır, kilitler veya siler. Kuralları çiğneyen üyeleri de uyarabilirler, bkz. <a href=\"[[help:warnings]]\">Uyarılar</a>. Bir forumun moderatörleri konu listesinin üstünde gösterilir (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p><strong>[[TOOLBAR.TEAM]]</strong> sayfası tüm yöneticileri ve moderatörleri listeler (forum gösteriyorsa). Bir mesajla ilgili sorununuz varsa <a href=\"[[help:report]]\">onu bildirin</a>. Diğer sorular için bir moderatöre veya yöneticiye özel mesajla ulaşın.</p>\r\n<p>Moderatörlerin nasıl çalıştığı <a href=\"[[help:moderating]]\">Moderatör Rehberi</a> bölümünde anlatılır.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Bir moderatörün bir mesaj, bir konu veya bir üyenin hesabı hakkındaki her kararı <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> içine yazılır (bağlantı <strong>[[TOOLBAR.TEAM]]</strong> sayfasındadır): silinen, geri yüklenen, kilitlenen, taşınan, birleştirilen, bölünen ve düzenlenen mesaj ve konular, uyarılar ve uzaklaştırmalar, nedeniyle birlikte. Uyarılar ve uzaklaştırmalar yalnızca üyeye ve moderatörlere gösterilir.</p>\r\n<p><strong>[[MODERATION_LOG.MINE]]</strong> sekmesi mesajlarınız, konularınız ve hesabınızla ilgili kararları listeler ve her biri için bildirim alırsınız. Bir karar yanlışsa <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> düğmesine tıklayın ve nedenini yazın. Başka bir moderatör itirazı okur ve kabul eder ya da reddeder: kabul edilen itiraz silinen mesajı veya konuyu geri yükler, konunun kilidini açar, uyarıyı kaldırır veya uzaklaştırmayı sona erdirir. Yanıtla birlikte bir bildirim alırsınız.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Kabul et"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "İtiraz kabul edildi."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "{0} konusunda bir mesajı sildi"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "{0} konusunu sildi"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "{0} konusunda bir mesajı düzenledi"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "{0} konusunu kilitledi"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "{0} konusunu {1} ile birleştirdi"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Bir mesajı {0} konusundan {1} konusuna taşıdı"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "{0} konusunu {1} forumuna taşıdı"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "{0} konusunda bir mesajı geri yükledi"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Mesajları {0} konusundan {1} konusuna taşıdı"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "{1} tarihine kadar uzaklaştırıldı"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "{0} konusunun kilidini açtı"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Uzaklaştırmayı sonlandırdı"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "{0} konusundaki bir mesaj için uyarı ({1} puan)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Tümü"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Yanıt"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Üye yanıtınızı okur. Bir itirazı reddetmek için gereklidir."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "İtirazı reddetmek için lütfen bir yanıt yazın."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "İtiraz"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Üyeler bu kararlara itiraz etti. İtirazı okuyun, ardından kabul edin veya reddedin: üye yanıtınızla birlikte bir bildirim alır. Kendi kararlarınıza yapılan itirazlara başka bir moderatör veya bir yönetici karar verir."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "İtirazlar"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "İtiraz kabul edildi"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "İtiraz et"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Bu karara (artık) itiraz edemezsiniz."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Lütfen kararın neden yanlış olduğunu yazın."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Başka bir moderatör itirazınızı okur ve karar verir. Yalnızca bir kez itiraz edebilirsiniz."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Mesajınız, konunuz veya hesabınızla ilgili bir karar yanlışsa {0} gün içinde itiraz edebilirsiniz: başka bir moderatör kararı yeniden inceler."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Karar neden yanlıştı?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "İtiraz açık"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "İtiraz reddedildi"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "İtirazı gönder"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "İtirazınız gönderildi. Karar verildiğinde bildirim alacaksınız."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Bir moderatör"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Karar ver"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Henüz hiçbir moderatör burada bir işlem yapmadı."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Gösterilecek bir şey yok"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Hiçbir moderatör mesajlarınız, konularınız veya hesabınızla ilgili bir işlem yapmadı."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Moderatörlerin mesajlar, konular ve hesaplarla yaptıkları, en yeniler önce."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "İtirazı kabul etmek mesajı veya konuyu değiştirmez: gerekirse kendiniz geri taşıyın veya düzenleyin."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Üye"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Benimle ilgili"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderatör"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Karar vermeniz gereken itiraz yok."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Açık itiraz yok"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Açık itirazlar"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "{0} açık itiraza daha başka bir moderatör karar verir (kendi kararlarınız veya moderatörü olmadığınız forumlar)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Sizin kararınız"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Neden"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Reddet"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "İtiraz reddedildi."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moderasyon Günlüğü"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "İtirazı kabul etmek kararı geri alır: mesaj veya konu geri yüklenir, konunun kilidi açılır, uyarı kaldırılır veya uzaklaştırma sona erer."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "İtirazınız kabul edildi: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "İtirazınız reddedildi: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Bildirim yok"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Bahsetmeler, alıntılar, teşekkürler ve izlenen konulara gelen cevaplar burada gösterilir."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderasyon"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderasyon: {0}"
           },
           {
             "@tag": "SHOW_ALL",

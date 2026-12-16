@@ -1003,8 +1003,16 @@
             "#text": "מציג היסטוריית הודעות"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "מכריע בערעורים"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "מנהל את התשובות המוכנות"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "צופה ביומן הניהול"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "מספר תת-הפורומים ברשימת הפורומים."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "ימים לערעור"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "כמה ימים חבר יכול לערער על פעולת ניהול (הודעה או נושא שנמחקו, ננעלו, הועברו או נערכו, אזהרה, השעיה). מנהל אחר מכריע בערעור. 0: אין ערעורים."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "ליבות מעבד:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "האם המדליות של משתמש יוצגו בדף הדיון."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "הצג את יומן הניהול ל"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "מי רואה את יומן הניהול (הקישור נמצא בדף הצוות): מה המנהלים עשו בהודעות ובנושאים בפורומים שהחבר יכול לקרוא. המנהלים רואים אותו תמיד. כל חבר רואה את הפעולות שנוגעות להודעות ולחשבון שלו ויכול לערער עליהן."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "הצג את שמות המנהלים ביומן הניהול"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "כבוי: החברים רואים \"מנהל\" במקום השם (גם בתשובות לערעורים). מנהלים ומנהלי מערכת רואים תמיד את השמות."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>מנחים רואים את <strong>[[TOOLBAR.MODERATE]]</strong> בסרגל העליון. הדף מפרט את הפורומים שאתם מנחים עם מספר <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ו<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>בפורומים מפוקחים (ולחברים שההודעות שלהם חייבות להיבדק) הודעות חדשות מוצגות רק אחרי שמנחה אישר אותן. בדקו את ההודעה ולחצו על <strong>[[MODERATE_FORUM.APPROVE]]</strong> או מחקו אותה. כדי לטפל בהודעות רבות בבת אחת, בחרו אותן (או <strong>[[MODERATE.SELECT_ALL]]</strong>) ולחצו על <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> או <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>ליד כל הודעה מוצג הכותב שלה: מספר ההודעות, ממתי הכותב חבר, התג <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (ראו <a href=\"[[help:newmembers]]\">מגבלות לחברים חדשים</a>), מספר <a href=\"[[help:modtools]]\">הערות המנחים</a>, ואם אתם יכולים לראות כתובות IP, כתובת ה־IP של ההודעה.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>הרשימה מציגה את ההודעות שדווחו עם הסיבות ועם מי שדיווח עליהן. קראו את ההודעה (ואת ההיסטוריה שלה, אם היא נערכה), פעלו אם צריך (ערכו או מחקו את ההודעה, דברו עם הכותב) ולחצו על <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">ניהול דיונים</h3>\r\n<ul>\r\n<li>בתוך דיון, <strong>[[POSTS.MANAGE_TOPIC]]</strong> מציע <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ו<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. דיון שהועבר יכול להשאיר קישור בפורום הישן לכמה ימים.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> מעביר את כל ההודעות של הדיון לדיון אחר (גם בפורום אחר שאתם מנחים), ממוינות לפי תאריך; העוקבים, התגיות וטיוטות התגובה עוברים איתן, והדיון הממוזג יכול להישאר כקישור לדיון האחר לכמה ימים.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> מפרט את ההודעות של הדיון: ההודעות שנבחרו מועברות לדיון חדש או לדיון אחר, וההודעה הראשונה נשארת. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> בתפריט של הודעה בוחר אותה ואת ההודעות שאחריה.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> מפרט את כל הדיונים של פורום: בחרו כמה מהם ונעלו, העבירו או מחקו אותם בבת אחת.</li>\r\n<li>דיונים נעוצים והכרזות נקבעים ב<strong>[[POSTMESSAGE.PRIORITY]]</strong> כשעורכים את ההודעה הראשונה, ודיונים קבועים (שאינם מוסרים בניקוי האוטומטי) ב<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. אפשר לפרסם דיונים חדשים מאוחר יותר, ראו <a href=\"[[help:drafts]]\">טיוטות ודיונים מתוזמנים</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">ניהול הודעות</h3>\r\n<ul>\r\n<li>אתם יכולים לערוך ולמחוק הודעות של חברים אחרים. כשאתם מוחקים הודעה, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> מוחק גם את התגובות אליה.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> בתפריט של הודעה מעביר אותה לדיון אחר או מפצל אותה לדיון חדש (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> בתפריט של הודעה מזהיר את כותבה, ראו <a href=\"[[help:warnings]]\">אזהרות</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> מאפשר לכל החברים שיכולים להגיב לערוך את ההודעה, ראו <a href=\"[[help:wiki]]\">הודעות ויקי</a>.</li>\r\n<li>ב<a href=\"[[help:history]]\">היסטוריית ההודעה</a> אפשר לשחזר גרסה קודמת של הודעה.</li>\r\n<li>אתם יכולים להגיב ולערוך בדיונים נעולים, וההודעות שלכם אינן נבדקות לאיתור ספאם.</li>\r\n</ul>\r\n<p>תשובות שאתם נותנים לעתים קרובות והערות על חברים מוסברות ב<a href=\"[[help:modtools]]\">תשובות מוכנות והערות מנחים</a>.</p>\r\n<p class=\"text-body-secondary small\">בהתאם להגדרות, מנחים רואים גם את כתובות ה־IP של הודעות. עריכה, השעיה וחסימה של חברים נעשות על ידי המנהלים.</p>"
+            "#text": "<p>מנחים רואים את <strong>[[TOOLBAR.MODERATE]]</strong> בסרגל העליון. הדף מפרט את הפורומים שאתם מנחים עם מספר <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ו<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>בפורומים מפוקחים (ולחברים שההודעות שלהם חייבות להיבדק) הודעות חדשות מוצגות רק אחרי שמנחה אישר אותן. בדקו את ההודעה ולחצו על <strong>[[MODERATE_FORUM.APPROVE]]</strong> או מחקו אותה. כדי לטפל בהודעות רבות בבת אחת, בחרו אותן (או <strong>[[MODERATE.SELECT_ALL]]</strong>) ולחצו על <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> או <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>ליד כל הודעה מוצג הכותב שלה: מספר ההודעות, ממתי הכותב חבר, התג <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (ראו <a href=\"[[help:newmembers]]\">מגבלות לחברים חדשים</a>), מספר <a href=\"[[help:modtools]]\">הערות המנחים</a>, ואם אתם יכולים לראות כתובות IP, כתובת ה־IP של ההודעה.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>הרשימה מציגה את ההודעות שדווחו עם הסיבות ועם מי שדיווח עליהן. קראו את ההודעה (ואת ההיסטוריה שלה, אם היא נערכה), פעלו אם צריך (ערכו או מחקו את ההודעה, דברו עם הכותב) ולחצו על <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">ניהול דיונים</h3>\r\n<ul>\r\n<li>בתוך דיון, <strong>[[POSTS.MANAGE_TOPIC]]</strong> מציע <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ו<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. דיון שהועבר יכול להשאיר קישור בפורום הישן לכמה ימים.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> מעביר את כל ההודעות של הדיון לדיון אחר (גם בפורום אחר שאתם מנחים), ממוינות לפי תאריך; העוקבים, התגיות וטיוטות התגובה עוברים איתן, והדיון הממוזג יכול להישאר כקישור לדיון האחר לכמה ימים.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> מפרט את ההודעות של הדיון: ההודעות שנבחרו מועברות לדיון חדש או לדיון אחר, וההודעה הראשונה נשארת. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> בתפריט של הודעה בוחר אותה ואת ההודעות שאחריה.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> מפרט את כל הדיונים של פורום: בחרו כמה מהם ונעלו, העבירו או מחקו אותם בבת אחת.</li>\r\n<li>דיונים נעוצים והכרזות נקבעים ב<strong>[[POSTMESSAGE.PRIORITY]]</strong> כשעורכים את ההודעה הראשונה, ודיונים קבועים (שאינם מוסרים בניקוי האוטומטי) ב<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. אפשר לפרסם דיונים חדשים מאוחר יותר, ראו <a href=\"[[help:drafts]]\">טיוטות ודיונים מתוזמנים</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">ניהול הודעות</h3>\r\n<ul>\r\n<li>אתם יכולים לערוך ולמחוק הודעות של חברים אחרים. כשאתם מוחקים הודעה, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> מוחק גם את התגובות אליה.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> בתפריט של הודעה מעביר אותה לדיון אחר או מפצל אותה לדיון חדש (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> בתפריט של הודעה מזהיר את כותבה, ראו <a href=\"[[help:warnings]]\">אזהרות</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> מאפשר לכל החברים שיכולים להגיב לערוך את ההודעה, ראו <a href=\"[[help:wiki]]\">הודעות ויקי</a>.</li>\r\n<li>ב<a href=\"[[help:history]]\">היסטוריית ההודעה</a> אפשר לשחזר גרסה קודמת של הודעה.</li>\r\n<li>אתם יכולים להגיב ולערוך בדיונים נעולים, וההודעות שלכם אינן נבדקות לאיתור ספאם.</li>\r\n</ul>\r\n<p>תשובות שאתם נותנים לעתים קרובות והערות על חברים מוסברות ב<a href=\"[[help:modtools]]\">תשובות מוכנות והערות מנחים</a>.</p>\r\n<p class=\"text-body-secondary small\">בהתאם להגדרות, מנחים רואים גם את כתובות ה־IP של הודעות. עריכה, השעיה וחסימה של חברים נעשות על ידי המנהלים.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>ההחלטות שלך לגבי הודעות, נושאים וחשבונות של חברים אחרים נרשמות ב<a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, והחבר מקבל התראה. חברים יכולים לערער עליהן. הערעורים הפתוחים נמצאים ב<a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (מספרם מופיע בדף <strong>[[TOOLBAR.MODERATE]]</strong>). בערעור מכריע מנהל אחר של הפורום, לא המנהל שקיבל את ההחלטה; בהשעיות מכריע מנהל מערכת. קבל או דחה אותו עם תשובה לחבר (תשובה נדרשת לדחייה).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>מנהלים</strong> מפעילים את הפורום: הם יוצרים את הפורומים, מחליטים מי רשאי לעשות מה, מגדירים את התכונות ומנהלים את החברים.</p>\r\n<p><strong>מנחים</strong> אחראים על פורום אחד או יותר: הם שומרים על הדיונים ענייניים וידידותיים, בודקים הודעות שדווחו, מאשרים הודעות בפורומים מפוקחים, ועורכים, מעבירים, נועלים או מוחקים דיונים והודעות כשצריך. הם יכולים גם להזהיר חברים שמפרים את הכללים, ראו <a href=\"[[help:warnings]]\">אזהרות</a>. המנחים של פורום מוצגים מעל רשימת הדיונים שלו (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>הדף <strong>[[TOOLBAR.TEAM]]</strong> מפרט את כל המנהלים והמנחים (אם הפורום מציג אותו). אם יש לכם בעיה עם הודעה, <a href=\"[[help:report]]\">דווחו עליה</a>. בשאלות אחרות פנו למנחה או למנהל בהודעה פרטית.</p>\r\n<p>איך מנחים עובדים מוסבר ב<a href=\"[[help:moderating]]\">מדריך למנחים</a>.</p>"
+            "#text": "<p><strong>מנהלים</strong> מפעילים את הפורום: הם יוצרים את הפורומים, מחליטים מי רשאי לעשות מה, מגדירים את התכונות ומנהלים את החברים.</p>\r\n<p><strong>מנחים</strong> אחראים על פורום אחד או יותר: הם שומרים על הדיונים ענייניים וידידותיים, בודקים הודעות שדווחו, מאשרים הודעות בפורומים מפוקחים, ועורכים, מעבירים, נועלים או מוחקים דיונים והודעות כשצריך. הם יכולים גם להזהיר חברים שמפרים את הכללים, ראו <a href=\"[[help:warnings]]\">אזהרות</a>. המנחים של פורום מוצגים מעל רשימת הדיונים שלו (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>הדף <strong>[[TOOLBAR.TEAM]]</strong> מפרט את כל המנהלים והמנחים (אם הפורום מציג אותו). אם יש לכם בעיה עם הודעה, <a href=\"[[help:report]]\">דווחו עליה</a>. בשאלות אחרות פנו למנחה או למנהל בהודעה פרטית.</p>\r\n<p>איך מנחים עובדים מוסבר ב<a href=\"[[help:moderating]]\">מדריך למנחים</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>כל החלטה של מנהל לגבי הודעה, נושא או חשבון של חבר נרשמת ב<a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (הקישור נמצא בדף <strong>[[TOOLBAR.TEAM]]</strong>): הודעות ונושאים שנמחקו, שוחזרו, ננעלו, הועברו, מוזגו, פוצלו ונערכו, אזהרות והשעיות, יחד עם הסיבה. אזהרות והשעיות מוצגות רק לחבר ולמנהלים.</p>\r\n<p>הלשונית <strong>[[MODERATION_LOG.MINE]]</strong> מציגה את ההחלטות לגבי ההודעות, הנושאים והחשבון שלך, ועל כל אחת מהן תקבל התראה. אם החלטה הייתה שגויה, לחץ על <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> וכתוב מדוע. מנהל אחר קורא את הערעור ומקבל או דוחה אותו: ערעור שהתקבל משחזר את ההודעה או הנושא שנמחקו, פותח את הנושא, מסיר את האזהרה או מסיים את ההשעיה. תקבל התראה עם התשובה.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "קבל"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "הערעור התקבל."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "מחק הודעה ב-{0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "מחק את הנושא {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "ערך הודעה ב-{0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "נעל את הנושא {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "מיזג את הנושא {0} לתוך {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "העביר הודעה מ-{0} אל {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "העביר את הנושא {0} לפורום {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "שחזר הודעה ב-{0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "העביר הודעות מ-{0} אל {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "מושעה עד {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "פתח את הנושא {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "סיים את ההשעיה"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "אזהרה על הודעה ב-{0} ({1} נקודות)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "הכול"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "תשובה"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "החבר קורא את התשובה שלך. היא נדרשת כדי לדחות ערעור."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "נא לכתוב תשובה כדי לדחות את הערעור."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "ערעור"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "חברים ערערו על ההחלטות האלה. קרא את הערעור ואז קבל או דחה אותו: החבר מקבל התראה עם התשובה שלך. בערעורים על ההחלטות שלך מכריע מנהל אחר או מנהל מערכת."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "ערעורים"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "ערעור התקבל"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "ערער"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "לא ניתן לערער (עוד) על החלטה זו."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "נא לכתוב מדוע ההחלטה הייתה שגויה."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "מנהל אחר קורא את הערעור שלך ומכריע. ניתן לערער פעם אחת בלבד."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "אם החלטה לגבי ההודעה, הנושא או החשבון שלך הייתה שגויה, באפשרותך לערער עליה תוך {0} ימים: מנהל אחר יבחן אותה שוב."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "מדוע ההחלטה הייתה שגויה?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "ערעור פתוח"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "ערעור נדחה"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "שלח ערעור"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "הערעור שלך נשלח. תקבל התראה כשתתקבל הכרעה."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "מנהל"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "הכרע"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "אף מנהל עדיין לא עשה כאן דבר."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "אין מה להציג"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "אף מנהל לא עשה דבר בהודעות, בנושאים או בחשבון שלך."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "מה המנהלים עשו בהודעות, בנושאים ובחשבונות, החדשים ביותר ראשונים."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "קבלת הערעור אינה משנה את ההודעה או הנושא: העבר או ערוך אותם בחזרה בעצמך במידת הצורך."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "חבר"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "נוגע אליי"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "מנהל"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "אין ערעורים שעליך להכריע בהם."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "אין ערעורים פתוחים"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "ערעורים פתוחים"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "על {0} ערעורים פתוחים נוספים מכריע מנהל אחר (ההחלטות שלך או פורומים שאינך מנהל)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "ההחלטה שלך"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "סיבה"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "דחה"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "הערעור נדחה."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "יומן ניהול"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "קבלת הערעור מבטלת את ההחלטה: ההודעה או הנושא משוחזרים, הנושא נפתח, האזהרה מוסרת או ההשעיה מסתיימת."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "הערעור שלך התקבל: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "הערעור שלך נדחה: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "אין התראות"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "אזכורים, ציטוטים, תודות ותגובות בדיונים במעקב מוצגים כאן."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "ניהול"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "ניהול: {0}"
           },
           {
             "@tag": "SHOW_ALL",

@@ -20,6 +20,18 @@
                Icon="reply-all"
                text-localized-page="CANNED_REPLIES"
                text-localized-tag="TITLE"></a>
+            <a asp-page="@ForumPages.ModerationLog.GetPageName()"
+               button-style="OutlineSecondary"
+               button-size="Small"
+               Icon="scale-balanced"
+               id="ModerationLogLink"
+               text-localized-page="MODERATION_LOG"
+               text-localized-tag="TITLE"></a>
+            <a class="badge text-decoration-none @(Model.Appeals > 0 ? "bg-info-subtle text-info-emphasis border border-info-subtle" : "bg-body-tertiary text-body-secondary border")"
+               id="AppealsTotal"
+               asp-page="@ForumPages.Moderate_Appeals.GetPageName()">
+                @Html.Icon("scale-balanced")@Html.LocalizedText("MODERATION_LOG", "APPEALS_TITLE"): @Model.Appeals
+            </a>
             <span class="badge @(unapproved > 0 ? "bg-warning-subtle text-warning-emphasis border border-warning-subtle" : "bg-body-tertiary text-body-secondary border")"
                   id="UnapprovedTotal">
                 @Html.Icon("hourglass-half")@Html.LocalizedText("MODERATE_DEFAULT", "UNAPPROVED"): @unapproved
@@ -31,7 +43,7 @@
         </div>
     </div>
 
-    @if (unapproved + reported == 0)
+    @if (unapproved + reported + Model.Appeals == 0)
     {
         <div class="card mb-3" id="NothingToModerate">
             <div class="card-body">
@@ -39,6 +51,26 @@
                        header-text-page="MODERATE_DEFAULT" header-text-tag="EMPTY_HEADER"
                        message-text-page="MODERATE" message-text-tag="NOMODERATION">
                 </empty>
+            </div>
+        </div>
+    }
+
+    @if (Model.Appeals > 0)
+    {
+        <div class="card mb-3 border-info-subtle" id="OpenAppeals">
+            <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <span>
+                    @Html.Icon("scale-balanced", "text-info")
+                    <strong>@Html.LocalizedText("MODERATION_LOG", "APPEALS_TITLE")</strong>
+                    <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle ms-1">@Model.Appeals</span>
+                </span>
+                <a asp-page="@ForumPages.Moderate_Appeals.GetPageName()"
+                   button-style="Primary"
+                   button-size="Small"
+                   Icon="gavel"
+                   id="DecideAppeals"
+                   text-localized-page="MODERATION_LOG"
+                   text-localized-tag="DECIDE"></a>
             </div>
         </div>
     }

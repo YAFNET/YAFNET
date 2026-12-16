@@ -1003,8 +1003,16 @@
             "#text": "Ver historial de mensajes"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Resuelve apelaciones"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Gestiona las respuestas predefinidas"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Ve el registro de moderación"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "El número de subforos en la lista de foros."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Días para apelar"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Cuántos días puede un miembro apelar una acción de moderación (un mensaje o tema eliminado, cerrado, movido o editado, una advertencia, una suspensión). Otro moderador resuelve la apelación. 0: sin apelaciones."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Núcleos del procesador:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "¿Mostrar en la página del tema las medallas de un usuario?"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Mostrar el registro de moderación a"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Quién ve el registro de moderación (el enlace está en la página del equipo): lo que hicieron los moderadores con mensajes y temas en los foros que el miembro puede leer. Los moderadores siempre lo ven. Cada miembro ve las acciones sobre sus propios mensajes y su cuenta y puede apelarlas."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Mostrar los nombres de los moderadores en el registro de moderación"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Desactivado: los miembros ven \"Un moderador\" en lugar del nombre (también en las respuestas a las apelaciones). Los moderadores y administradores siempre ven los nombres."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Los moderadores ven <strong>[[TOOLBAR.MODERATE]]</strong> en la cabecera. La página enumera los foros que modera con el número de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> y de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>En los foros moderados (y para los miembros cuyos mensajes deben revisarse) los mensajes nuevos solo se muestran después de que un moderador los haya aprobado. Revise el mensaje y haga clic en <strong>[[MODERATE_FORUM.APPROVE]]</strong> o elimínelo. Para tratar muchos mensajes a la vez, selecciónelos (o <strong>[[MODERATE.SELECT_ALL]]</strong>) y haga clic en <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> o <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Junto a cada mensaje ve a su autor: el número de mensajes, desde cuándo es miembro, la insignia <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (vea <a href=\"[[help:newmembers]]\">Límites para miembros nuevos</a>), el número de <a href=\"[[help:modtools]]\">notas de moderadores</a> y, si puede ver direcciones IP, la dirección IP del mensaje.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La lista muestra los mensajes denunciados con los motivos y quién los denunció. Lea el mensaje (y su historial, si fue editado), actúe si es necesario (edite o elimine el mensaje, hable con el autor) y haga clic en <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionar temas</h3>\r\n<ul>\r\n<li>En un tema, <strong>[[POSTS.MANAGE_TOPIC]]</strong> ofrece <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> y <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un tema movido puede dejar un enlace en el foro anterior durante algunos días.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> mueve todos los mensajes del tema a otro tema (también en otro foro que modere), ordenados por fecha; los seguidores, las etiquetas y los borradores de respuesta van con ellos, y el tema fusionado puede quedar durante algunos días como enlace al otro tema.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> enumera los mensajes del tema: los mensajes seleccionados se mueven a un tema nuevo o a otro tema, el primer mensaje se queda. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> en el menú de un mensaje selecciona ese mensaje y los siguientes.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumera todos los temas de un foro: seleccione varios y ciérrelos, muévalos o elimínelos a la vez.</li>\r\n<li>Los temas fijos y los anuncios se establecen con <strong>[[POSTMESSAGE.PRIORITY]]</strong> al editar el primer mensaje, los temas persistentes (no se eliminan con la limpieza automática) con <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Los temas nuevos se pueden publicar más tarde, vea <a href=\"[[help:drafts]]\">Borradores y temas programados</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionar mensajes</h3>\r\n<ul>\r\n<li>Puede editar y eliminar los mensajes de otros miembros. Al eliminar un mensaje, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina también las respuestas a él.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> en el menú de un mensaje lo mueve a otro tema o lo separa en un tema nuevo (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> en el menú de un mensaje advierte a su autor, vea <a href=\"[[help:warnings]]\">Advertencias</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> permite que todos los miembros que pueden responder editen el mensaje, vea <a href=\"[[help:wiki]]\">Mensajes wiki</a>.</li>\r\n<li>En el <a href=\"[[help:history]]\">historial de mensajes</a> puede restaurar una versión anterior de un mensaje.</li>\r\n<li>Puede responder y editar en temas cerrados, y sus mensajes no se revisan en busca de spam.</li>\r\n</ul>\r\n<p>Las respuestas que da a menudo y las notas sobre los miembros se explican en <a href=\"[[help:modtools]]\">Respuestas predefinidas y notas de moderadores</a>.</p>\r\n<p class=\"text-body-secondary small\">Según la configuración, los moderadores también ven las direcciones IP de los mensajes. Los miembros los editan, suspenden y expulsan los administradores.</p>"
+            "#text": "<p>Los moderadores ven <strong>[[TOOLBAR.MODERATE]]</strong> en la cabecera. La página enumera los foros que modera con el número de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> y de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>En los foros moderados (y para los miembros cuyos mensajes deben revisarse) los mensajes nuevos solo se muestran después de que un moderador los haya aprobado. Revise el mensaje y haga clic en <strong>[[MODERATE_FORUM.APPROVE]]</strong> o elimínelo. Para tratar muchos mensajes a la vez, selecciónelos (o <strong>[[MODERATE.SELECT_ALL]]</strong>) y haga clic en <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> o <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Junto a cada mensaje ve a su autor: el número de mensajes, desde cuándo es miembro, la insignia <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (vea <a href=\"[[help:newmembers]]\">Límites para miembros nuevos</a>), el número de <a href=\"[[help:modtools]]\">notas de moderadores</a> y, si puede ver direcciones IP, la dirección IP del mensaje.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La lista muestra los mensajes denunciados con los motivos y quién los denunció. Lea el mensaje (y su historial, si fue editado), actúe si es necesario (edite o elimine el mensaje, hable con el autor) y haga clic en <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionar temas</h3>\r\n<ul>\r\n<li>En un tema, <strong>[[POSTS.MANAGE_TOPIC]]</strong> ofrece <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> y <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un tema movido puede dejar un enlace en el foro anterior durante algunos días.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> mueve todos los mensajes del tema a otro tema (también en otro foro que modere), ordenados por fecha; los seguidores, las etiquetas y los borradores de respuesta van con ellos, y el tema fusionado puede quedar durante algunos días como enlace al otro tema.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> enumera los mensajes del tema: los mensajes seleccionados se mueven a un tema nuevo o a otro tema, el primer mensaje se queda. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> en el menú de un mensaje selecciona ese mensaje y los siguientes.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumera todos los temas de un foro: seleccione varios y ciérrelos, muévalos o elimínelos a la vez.</li>\r\n<li>Los temas fijos y los anuncios se establecen con <strong>[[POSTMESSAGE.PRIORITY]]</strong> al editar el primer mensaje, los temas persistentes (no se eliminan con la limpieza automática) con <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Los temas nuevos se pueden publicar más tarde, vea <a href=\"[[help:drafts]]\">Borradores y temas programados</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionar mensajes</h3>\r\n<ul>\r\n<li>Puede editar y eliminar los mensajes de otros miembros. Al eliminar un mensaje, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina también las respuestas a él.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> en el menú de un mensaje lo mueve a otro tema o lo separa en un tema nuevo (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> en el menú de un mensaje advierte a su autor, vea <a href=\"[[help:warnings]]\">Advertencias</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> permite que todos los miembros que pueden responder editen el mensaje, vea <a href=\"[[help:wiki]]\">Mensajes wiki</a>.</li>\r\n<li>En el <a href=\"[[help:history]]\">historial de mensajes</a> puede restaurar una versión anterior de un mensaje.</li>\r\n<li>Puede responder y editar en temas cerrados, y sus mensajes no se revisan en busca de spam.</li>\r\n</ul>\r\n<p>Las respuestas que da a menudo y las notas sobre los miembros se explican en <a href=\"[[help:modtools]]\">Respuestas predefinidas y notas de moderadores</a>.</p>\r\n<p class=\"text-body-secondary small\">Según la configuración, los moderadores también ven las direcciones IP de los mensajes. Los miembros los editan, suspenden y expulsan los administradores.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Tus decisiones sobre los mensajes, temas y cuentas de otros miembros se registran en el <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, y el miembro recibe una notificación. Los miembros pueden apelarlas. Las apelaciones abiertas están en <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (su número aparece en la página <strong>[[TOOLBAR.MODERATE]]</strong>). Una apelación la resuelve otro moderador del foro, no el moderador que tomó la decisión; las suspensiones, un administrador. Acéptala o recházala con una respuesta para el miembro (para rechazarla hace falta una respuesta).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Los administradores</strong> dirigen el foro: crean los foros, deciden quién puede hacer qué, configuran las funciones y gestionan los miembros.</p>\r\n<p><strong>Los moderadores</strong> se ocupan de uno o varios foros: mantienen las discusiones en el tema y en un tono amable, revisan los mensajes denunciados, aprueban mensajes en los foros moderados, y editan, mueven, cierran o eliminan temas y mensajes cuando es necesario. También pueden advertir a los miembros que infringen las normas, vea <a href=\"[[help:warnings]]\">Advertencias</a>. Los moderadores de un foro se muestran encima de su lista de temas (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>La página <strong>[[TOOLBAR.TEAM]]</strong> enumera todos los administradores y moderadores (si el foro la muestra). Si tiene un problema con un mensaje, <a href=\"[[help:report]]\">denúncielo</a>. Para otras preguntas, póngase en contacto con un moderador o un administrador por mensaje privado.</p>\r\n<p>Cómo trabajan los moderadores se explica en la <a href=\"[[help:moderating]]\">Guía del moderador</a>.</p>"
+            "#text": "<p><strong>Los administradores</strong> dirigen el foro: crean los foros, deciden quién puede hacer qué, configuran las funciones y gestionan los miembros.</p>\r\n<p><strong>Los moderadores</strong> se ocupan de uno o varios foros: mantienen las discusiones en el tema y en un tono amable, revisan los mensajes denunciados, aprueban mensajes en los foros moderados, y editan, mueven, cierran o eliminan temas y mensajes cuando es necesario. También pueden advertir a los miembros que infringen las normas, vea <a href=\"[[help:warnings]]\">Advertencias</a>. Los moderadores de un foro se muestran encima de su lista de temas (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>La página <strong>[[TOOLBAR.TEAM]]</strong> enumera todos los administradores y moderadores (si el foro la muestra). Si tiene un problema con un mensaje, <a href=\"[[help:report]]\">denúncielo</a>. Para otras preguntas, póngase en contacto con un moderador o un administrador por mensaje privado.</p>\r\n<p>Cómo trabajan los moderadores se explica en la <a href=\"[[help:moderating]]\">Guía del moderador</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Cada decisión de un moderador sobre un mensaje, un tema o la cuenta de un miembro se registra en el <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (el enlace está en la página <strong>[[TOOLBAR.TEAM]]</strong>): mensajes y temas eliminados, restaurados, cerrados, movidos, fusionados, divididos y editados, advertencias y suspensiones, con el motivo. Las advertencias y suspensiones solo se muestran al miembro y a los moderadores.</p>\r\n<p>La pestaña <strong>[[MODERATION_LOG.MINE]]</strong> muestra las decisiones sobre tus mensajes, temas y tu cuenta, y recibes una notificación por cada una. Si una decisión fue incorrecta, haz clic en <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> y escribe por qué. Otro moderador lee la apelación y la acepta o la rechaza: una apelación aceptada restaura el mensaje o tema eliminado, abre el tema, retira la advertencia o termina la suspensión. Recibes una notificación con la respuesta.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Aceptar"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "La apelación fue aceptada."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Eliminó un mensaje en {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Eliminó el tema {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Editó un mensaje en {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Cerró el tema {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Fusionó el tema {0} con {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Movió un mensaje de {0} a {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Movió el tema {0} al foro {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Restauró un mensaje en {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Movió mensajes de {0} a {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Suspendido hasta {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Abrió el tema {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Terminó la suspensión"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Advertencia por un mensaje en {0} ({1} puntos)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Todos"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Respuesta"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "El miembro lee tu respuesta. Es obligatoria para rechazar una apelación."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Escribe una respuesta para rechazar la apelación."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Apelación"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Los miembros apelaron estas decisiones. Lee la apelación y acéptala o recházala: el miembro recibe una notificación con tu respuesta. Las apelaciones contra tus propias decisiones las resuelve otro moderador o un administrador."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Apelaciones"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Apelación aceptada"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Apelar"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Esta decisión no se puede apelar (o ya no)."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Escribe por qué la decisión fue incorrecta."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Otro moderador lee tu apelación y decide. Solo puedes apelar una vez."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Si una decisión sobre tu mensaje, tema o cuenta fue incorrecta, puedes apelarla en un plazo de {0} días: otro moderador la revisa de nuevo."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "¿Por qué fue incorrecta la decisión?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Apelación abierta"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Apelación rechazada"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Enviar apelación"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Tu apelación fue enviada. Recibirás una notificación cuando se resuelva."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Un moderador"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Resolver"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Ningún moderador ha hecho nada aquí todavía."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Nada que mostrar"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Ningún moderador ha hecho nada con tus mensajes, temas o tu cuenta."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Lo que hicieron los moderadores con mensajes, temas y cuentas, los más recientes primero."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Aceptar la apelación no cambia el mensaje ni el tema: muévelo o edítalo de vuelta tú mismo si hace falta."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Miembro"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Sobre mí"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderador"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "No hay apelaciones que debas resolver."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "No hay apelaciones abiertas"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Apelaciones abiertas"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Otras {0} apelaciones abiertas las resuelve otro moderador (tus propias decisiones o foros que no moderas)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Tu decisión"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Motivo"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Rechazar"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "La apelación fue rechazada."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Registro de moderación"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Aceptar la apelación anula la decisión: el mensaje o tema se restaura, el tema se abre, la advertencia se retira o la suspensión termina."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Tu apelación fue aceptada: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Tu apelación fue rechazada: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "No hay notificaciones"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Aquí se muestran menciones, citas, agradecimientos y respuestas a temas vigilados."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderación"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderación: {0}"
           },
           {
             "@tag": "SHOW_ALL",

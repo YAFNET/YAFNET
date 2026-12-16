@@ -13,6 +13,14 @@
     var achievements = Model.Exists(a => a.Item1.ActivityFlags.UnlockedAchievement)
                            ? BoardContext.Current.Get<IAchievementService>().GetBoardAchievements(BoardContext.Current.PageBoardID).ToDictionary(a => a.ID)
                            : [];
+
+    // the moderation actions of the notifications about moderation and appeals
+    var moderationIds = Model.Where(a => a.Item1.ModerationActionID.HasValue).Select(a => a.Item1.ModerationActionID.Value)
+        .Distinct().ToList();
+
+    var moderation = moderationIds.Count > 0
+                         ? BoardContext.Current.GetRepository<ModerationAction>().GetByIds(moderationIds).ToDictionary(a => a.ID)
+                         : [];
 }
 
 @foreach (var activity in Model)
@@ -20,6 +28,52 @@
     var message = string.Empty;
     var icon = string.Empty;
     var notify = activity.Item1.Notification ? "text-success" : "text-secondary";
+
+    if (activity.Item1.ActivityFlags.ModerationAction || activity.Item1.ActivityFlags.AppealDecided)
+    {
+        if (!activity.Item1.ModerationActionID.HasValue || !moderation.TryGetValue(activity.Item1.ModerationActionID.Value, out var moderationAction))
+        {
+            continue;
+        }
+
+        var decided = activity.Item1.ActivityFlags.AppealDecided;
+        var moderationTopic = activity.Item3 is { ID: > 0 } ? activity.Item3 : null;
+        var moderationLink = $"{BoardContext.Current.Get<ILinkBuilder>().GetLink(ForumPages.ModerationLog, new { mine = true })}#Action{moderationAction.ID}";
+        var description = ModerationLogHelper.Describe(BoardContext.Current, moderationAction, moderationTopic, false);
+        var moderationKey = ModerationLogHelper.NotificationTag(decided, moderationAction);
+
+        <li class="list-group-item list-group-item-action notification-row" data-moderation="@moderationAction.ID">
+            <div class="d-flex w-100 justify-content-between align-items-start flex-wrap">
+                <div>
+                    <span class="fa-stack">
+                        <i class="@($"fas fa-circle fa-stack-2x {(activity.Item1.Notification ? "text-info" : "text-secondary")}")"></i>
+                        <i class="@($"fas fa-{(decided ? "scale-balanced" : ModerationLogHelper.Icon((ModerationActionType)moderationAction.Action))} fa-stack-1x fa-inverse")"></i>
+                    </span>
+
+                    @Html.Raw(string.Format(BoardContext.Current.Get<ILocalization>().GetText("NOTIFICATION", moderationKey), $"<a href=\"{moderationLink}\">{description}</a>"))
+                </div>
+
+                @if (activity.Item1.Notification)
+                {
+                    <button button-style="Secondary"
+                            button-size="Small"
+                            text-localized-tag="MARK_ASREAD"
+                            asp-page-handler="MarkModerationRead"
+                            asp-route-id="@moderationAction.ID"
+                            Icon="glasses">
+                    </button>
+                }
+            </div>
+            <div class="mt-2">
+                <span class="badge text-light-emphasis bg-light-subtle">
+                    @Html.Icon("calendar-day")
+                    @Html.DisplayDateTime(DateTimeFormat.Both, activity.Item1.Created)
+                </span>
+            </div>
+        </li>
+
+        continue;
+    }
 
     if (activity.Item1.ActivityFlags.UnlockedAchievement)
     {

@@ -308,6 +308,16 @@ public class EditMessageModel : ForumPage
             this.PageBoardContext.PageUserID,
             isPossibleSpamMessage);
 
+        if (isModeratorChanged)
+        {
+            await this.Get<IModerationLog>().AddAsync(
+                ModerationActionType.EditPost,
+                this.PageBoardContext.PageMessage.UserID,
+                this.PageBoardContext.PageTopic,
+                this.PageBoardContext.PageMessage.ID,
+                this.Input.ReasonEditor);
+        }
+
         // the end of the priority (sticky or announcement), with the priority field
         if (this.PageBoardContext.ForumPriorityAccess)
         {

@@ -64,6 +64,10 @@
                                             @Html.Icon("trophy")@Html.LocalizedText("ACHIEVEMENTS", "ACHIEVEMENTS")
                                         </label>
                                     }
+                                    <input asp-for="Moderation" class="btn-check" autocomplete="off" />
+                                    <label asp-for="Moderation" class="btn btn-sm btn-outline-secondary rounded-pill filter-chip">
+                                        @Html.Icon("scale-balanced")@Html.LocalizedText("NOTIFICATION", "MODERATION")
+                                    </label>
                                 </div>
                                 <button type="submit"
                                         asp-page-handler="Reset"

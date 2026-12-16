@@ -122,6 +122,12 @@ public class MergeTopicModel : ForumPageRegistered
             this.Input.LeavePointer && this.PageBoardContext.BoardSettings.ShowMoved,
             this.Input.LinkDays);
 
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.MergeTopic,
+            source.UserID,
+            source,
+            details: target.TopicName);
+
         this.PageBoardContext.SessionNotify(this.GetText("MERGED"), MessageTypes.success);
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Posts, new { t = target.ID, name = target.TopicName });

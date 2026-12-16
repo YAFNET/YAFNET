@@ -85,6 +85,12 @@ public class Activity : IEntity, IHaveID
     public int? AchievementID { get; set; }
 
     /// <summary>
+    /// Gets or sets the moderation action the notification is about (activities
+    /// <see cref="ActivityFlags.ModerationAction"/> and <see cref="ActivityFlags.AppealDecided"/>).
+    /// </summary>
+    public int? ModerationActionID { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the activity is an unread notification.
     /// </summary>
     [Default(typeof(bool), "0")]

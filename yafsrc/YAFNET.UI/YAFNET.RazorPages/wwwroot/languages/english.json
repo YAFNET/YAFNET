@@ -1003,8 +1003,16 @@
                     "#text": "Views a message history"
                 },
                 {
+                    "@tag": "MODERATE_APPEALS",
+                    "#text": "Decides appeals"
+                },
+                {
                     "@tag": "MODERATE_CANNEDREPLIES",
                     "#text": "Manages the canned replies"
+                },
+                {
+                    "@tag": "MODERATIONLOG",
+                    "#text": "Views the moderation log"
                 },
                 {
                     "@tag": "MOD_FORUMUSER",
@@ -5367,6 +5375,14 @@
                     "#text": "The number of Sub Forums In Forums List."
                 },
                 {
+                    "@tag": "APPEAL_DAYS",
+                    "#text": "Days to appeal"
+                },
+                {
+                    "@tag": "APPEAL_DAYS_HELP",
+                    "#text": "How many days a member can appeal against a moderation action (a deleted, locked, moved or edited post or topic, a warning, a suspension). Another moderator decides the appeal. 0: no appeals."
+                },
+                {
                     "@tag": "APP_CORES",
                     "#text": "Processor Cores:"
                 },
@@ -6785,6 +6801,22 @@
                 {
                     "@tag": "SHOW_MEDALS_HELP",
                     "#text": "Should medals of a user be visible on the posts page."
+                },
+                {
+                    "@tag": "SHOW_MODERATION_LOG",
+                    "#text": "Show the moderation log to"
+                },
+                {
+                    "@tag": "SHOW_MODERATION_LOG_HELP",
+                    "#text": "Who sees the moderation log (the link is on the Team page): what the moderators did with posts and topics in the forums the member can read. Moderators always see it. Every member sees the actions about the own posts and account and can appeal against them."
+                },
+                {
+                    "@tag": "SHOW_MODERATOR_NAMES",
+                    "#text": "Show the names of the moderators in the moderation log"
+                },
+                {
+                    "@tag": "SHOW_MODERATOR_NAMES_HELP",
+                    "#text": "Off: the members see \"A moderator\" instead of the name (also in the answers to appeals). Moderators and administrators always see the names."
                 },
                 {
                     "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
                 },
                 {
                     "@tag": "MODERATINGCONTENT",
-                    "#text": "<p>Moderators see <strong>[[TOOLBAR.MODERATE]]</strong> in the header. The page lists the forums you moderate with the number of <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> and <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderated forums (and for members whose posts must be checked) new posts are only shown after a moderator approved them. Check the post and click <strong>[[MODERATE_FORUM.APPROVE]]</strong> or delete it. To handle many posts at once, select them (or <strong>[[MODERATE.SELECT_ALL]]</strong>) and click <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> or <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Next to each post you see its author: the number of posts, since when the author is a member, the badge <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (see <a href=\"[[help:newmembers]]\">Limits for New Members</a>), the number of <a href=\"[[help:modtools]]\">moderator notes</a> and, if you can see IP addresses, the IP address of the post.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>The list shows the reported posts with the reasons and who reported them. Read the post (and its history, if it was edited), take action if needed (edit or delete the post, talk to the author) and click <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Managing topics</h3>\r\n<ul>\r\n<li>In a topic, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offers <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> and <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. A moved topic can leave a link in the old forum for some days.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> moves all posts of the topic into another topic (also in another forum you moderate), sorted by their dates; the watchers, tags and reply drafts go with them, and the merged topic can stay as a link to the other topic for some days.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> lists the posts of the topic: the selected posts are moved to a new topic or to another topic, the first post stays. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in the menu of a post selects that post and the following posts.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lists all topics of a forum: select several and lock, move or delete them at once.</li>\r\n<li>Sticky topics and announcements are set with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when you edit the first post, persistent topics (they are not removed by the automatic cleanup) with <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. New topics can be published later, see <a href=\"[[help:drafts]]\">Drafts and Scheduled Topics</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Managing posts</h3>\r\n<ul>\r\n<li>You can edit and delete the posts of other members. When you delete a post, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> also deletes the replies to it.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in the menu of a post moves it to another topic or splits it into a new topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> in the menu of a post warns its author, see <a href=\"[[help:warnings]]\">Warnings</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> lets all members who can reply edit the post, see <a href=\"[[help:wiki]]\">Wiki Posts</a>.</li>\r\n<li>In the <a href=\"[[help:history]]\">message history</a> you can restore an earlier version of a post.</li>\r\n<li>You can reply and edit in locked topics, and your posts are not checked for spam.</li>\r\n</ul>\r\n<p>Answers you give often and notes about members are explained in <a href=\"[[help:modtools]]\">Canned Replies and Moderator Notes</a>.</p>\r\n<p class=\"text-body-secondary small\">Depending on the settings, moderators also see the IP addresses of posts. Members are edited, suspended and banned by the administrators.</p>"
+                    "#text": "<p>Moderators see <strong>[[TOOLBAR.MODERATE]]</strong> in the header. The page lists the forums you moderate with the number of <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> and <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderated forums (and for members whose posts must be checked) new posts are only shown after a moderator approved them. Check the post and click <strong>[[MODERATE_FORUM.APPROVE]]</strong> or delete it. To handle many posts at once, select them (or <strong>[[MODERATE.SELECT_ALL]]</strong>) and click <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> or <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Next to each post you see its author: the number of posts, since when the author is a member, the badge <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (see <a href=\"[[help:newmembers]]\">Limits for New Members</a>), the number of <a href=\"[[help:modtools]]\">moderator notes</a> and, if you can see IP addresses, the IP address of the post.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>The list shows the reported posts with the reasons and who reported them. Read the post (and its history, if it was edited), take action if needed (edit or delete the post, talk to the author) and click <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Managing topics</h3>\r\n<ul>\r\n<li>In a topic, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offers <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> and <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. A moved topic can leave a link in the old forum for some days.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> moves all posts of the topic into another topic (also in another forum you moderate), sorted by their dates; the watchers, tags and reply drafts go with them, and the merged topic can stay as a link to the other topic for some days.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> lists the posts of the topic: the selected posts are moved to a new topic or to another topic, the first post stays. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in the menu of a post selects that post and the following posts.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lists all topics of a forum: select several and lock, move or delete them at once.</li>\r\n<li>Sticky topics and announcements are set with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when you edit the first post, persistent topics (they are not removed by the automatic cleanup) with <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. New topics can be published later, see <a href=\"[[help:drafts]]\">Drafts and Scheduled Topics</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Managing posts</h3>\r\n<ul>\r\n<li>You can edit and delete the posts of other members. When you delete a post, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> also deletes the replies to it.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in the menu of a post moves it to another topic or splits it into a new topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> in the menu of a post warns its author, see <a href=\"[[help:warnings]]\">Warnings</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> lets all members who can reply edit the post, see <a href=\"[[help:wiki]]\">Wiki Posts</a>.</li>\r\n<li>In the <a href=\"[[help:history]]\">message history</a> you can restore an earlier version of a post.</li>\r\n<li>You can reply and edit in locked topics, and your posts are not checked for spam.</li>\r\n</ul>\r\n<p>Answers you give often and notes about members are explained in <a href=\"[[help:modtools]]\">Canned Replies and Moderator Notes</a>.</p>\r\n<p class=\"text-body-secondary small\">Depending on the settings, moderators also see the IP addresses of posts. Members are edited, suspended and banned by the administrators.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Your decisions about the posts, topics and accounts of other members are written to the <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, and the member gets a notification. Members can appeal against them. The open appeals are on <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (their number is on the <strong>[[TOOLBAR.MODERATE]]</strong> page). An appeal is decided by another moderator of the forum, not by the moderator who made the decision; suspensions by an administrator. Accept or reject it with an answer for the member (an answer is needed to reject it).</p>"
                 },
                 {
                     "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
                 },
                 {
                     "@tag": "MODSADMINSCONTENT",
-                    "#text": "<p><strong>Administrators</strong> run the forum: they create the forums, decide who may do what, set up the features and manage the members.</p>\r\n<p><strong>Moderators</strong> take care of one or more forums: they keep the discussions on topic and friendly, check reported posts, approve posts in moderated forums, and edit, move, lock or delete topics and posts when needed. They can also warn members who break the rules, see <a href=\"[[help:warnings]]\">Warnings</a>. The moderators of a forum are shown above its topic list (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>The <strong>[[TOOLBAR.TEAM]]</strong> page lists all administrators and moderators (if the forum shows it). If you have a problem with a post, <a href=\"[[help:report]]\">report it</a>. For other questions contact a moderator or administrator by private message.</p>\r\n<p>How moderators work is explained in the <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>"
+                    "#text": "<p><strong>Administrators</strong> run the forum: they create the forums, decide who may do what, set up the features and manage the members.</p>\r\n<p><strong>Moderators</strong> take care of one or more forums: they keep the discussions on topic and friendly, check reported posts, approve posts in moderated forums, and edit, move, lock or delete topics and posts when needed. They can also warn members who break the rules, see <a href=\"[[help:warnings]]\">Warnings</a>. The moderators of a forum are shown above its topic list (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>The <strong>[[TOOLBAR.TEAM]]</strong> page lists all administrators and moderators (if the forum shows it). If you have a problem with a post, <a href=\"[[help:report]]\">report it</a>. For other questions contact a moderator or administrator by private message.</p>\r\n<p>How moderators work is explained in the <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Every decision of a moderator about a post, a topic or the account of a member is written to the <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (the link is on the <strong>[[TOOLBAR.TEAM]]</strong> page): deleted, restored, locked, moved, merged, split and edited posts and topics, warnings and suspensions, with the reason. Warnings and suspensions are only shown to the member and the moderators.</p>\r\n<p>The tab <strong>[[MODERATION_LOG.MINE]]</strong> lists the decisions about your posts, topics and account, and you get a notification for each. If a decision was wrong, click <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> and write why. Another moderator reads the appeal and accepts or rejects it: an accepted appeal restores the deleted post or topic, unlocks the topic, removes the warning or ends the suspension. You get a notification with the answer.</p>"
                 },
                 {
                     "@tag": "MODSADMINSTITLE",
@@ -14622,6 +14654,223 @@
                 {
                     "@tag": "UNAPPROVED",
                     "#text": "Unapproved Posts"
+                }
+            ]
+        },
+        {
+            "@name": "MODERATION_LOG",
+            "Resource": [
+                {
+                    "@tag": "ACCEPT",
+                    "#text": "Accept"
+                },
+                {
+                    "@tag": "ACCEPTED_DONE",
+                    "#text": "The appeal was accepted."
+                },
+                {
+                    "@tag": "ACTION_DELETEPOST",
+                    "#text": "Deleted a post in {0}"
+                },
+                {
+                    "@tag": "ACTION_DELETETOPIC",
+                    "#text": "Deleted the topic {0}"
+                },
+                {
+                    "@tag": "ACTION_EDITPOST",
+                    "#text": "Edited a post in {0}"
+                },
+                {
+                    "@tag": "ACTION_LOCKTOPIC",
+                    "#text": "Locked the topic {0}"
+                },
+                {
+                    "@tag": "ACTION_MERGETOPIC",
+                    "#text": "Merged the topic {0} into {1}"
+                },
+                {
+                    "@tag": "ACTION_MOVEPOST",
+                    "#text": "Moved a post from {0} to {1}"
+                },
+                {
+                    "@tag": "ACTION_MOVETOPIC",
+                    "#text": "Moved the topic {0} to the forum {1}"
+                },
+                {
+                    "@tag": "ACTION_RESTOREPOST",
+                    "#text": "Restored a post in {0}"
+                },
+                {
+                    "@tag": "ACTION_SPLITTOPIC",
+                    "#text": "Moved posts from {0} to {1}"
+                },
+                {
+                    "@tag": "ACTION_SUSPEND",
+                    "#text": "Suspended until {1}"
+                },
+                {
+                    "@tag": "ACTION_UNLOCKTOPIC",
+                    "#text": "Unlocked the topic {0}"
+                },
+                {
+                    "@tag": "ACTION_UNSUSPEND",
+                    "#text": "Ended the suspension"
+                },
+                {
+                    "@tag": "ACTION_WARN",
+                    "#text": "Warned for a post in {0} ({1} points)"
+                },
+                {
+                    "@tag": "ALL",
+                    "#text": "All"
+                },
+                {
+                    "@tag": "ANSWER",
+                    "#text": "Answer"
+                },
+                {
+                    "@tag": "ANSWER_HELP",
+                    "#text": "The member reads your answer. It is needed to reject an appeal."
+                },
+                {
+                    "@tag": "ANSWER_MISSING",
+                    "#text": "Please write an answer to reject the appeal."
+                },
+                {
+                    "@tag": "APPEAL",
+                    "#text": "Appeal"
+                },
+                {
+                    "@tag": "APPEALS_INFO",
+                    "#text": "Members appealed against these decisions. Read the appeal, then accept or reject it: the member gets a notification with your answer. Appeals against your own decisions are decided by another moderator or an administrator."
+                },
+                {
+                    "@tag": "APPEALS_TITLE",
+                    "#text": "Appeals"
+                },
+                {
+                    "@tag": "APPEAL_ACCEPTED",
+                    "#text": "Appeal accepted"
+                },
+                {
+                    "@tag": "APPEAL_BUTTON",
+                    "#text": "Appeal"
+                },
+                {
+                    "@tag": "APPEAL_CLOSED",
+                    "#text": "You can't appeal against this decision (anymore)."
+                },
+                {
+                    "@tag": "APPEAL_EMPTY",
+                    "#text": "Please write why the decision was wrong."
+                },
+                {
+                    "@tag": "APPEAL_HELP",
+                    "#text": "Another moderator reads your appeal and decides. You can appeal only once."
+                },
+                {
+                    "@tag": "APPEAL_INFO",
+                    "#text": "If a decision about your post, topic or account was wrong, you can appeal against it within {0} days: another moderator looks at it again."
+                },
+                {
+                    "@tag": "APPEAL_LABEL",
+                    "#text": "Why was the decision wrong?"
+                },
+                {
+                    "@tag": "APPEAL_OPEN",
+                    "#text": "Appeal open"
+                },
+                {
+                    "@tag": "APPEAL_REJECTED",
+                    "#text": "Appeal rejected"
+                },
+                {
+                    "@tag": "APPEAL_SEND",
+                    "#text": "Send appeal"
+                },
+                {
+                    "@tag": "APPEAL_SENT",
+                    "#text": "Your appeal was sent. You get a notification when it is decided."
+                },
+                {
+                    "@tag": "A_MODERATOR",
+                    "#text": "A moderator"
+                },
+                {
+                    "@tag": "DECIDE",
+                    "#text": "Decide"
+                },
+                {
+                    "@tag": "NO_ACTIONS",
+                    "#text": "No moderator has done anything here yet."
+                },
+                {
+                    "@tag": "NO_ACTIONS_HEADER",
+                    "#text": "Nothing to show"
+                },
+                {
+                    "@tag": "NO_ACTIONS_MINE",
+                    "#text": "No moderator has done anything with your posts, topics or account."
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "What the moderators did with posts, topics and accounts, the newest first."
+                },
+                {
+                    "@tag": "MANUAL_NOTE",
+                    "#text": "Accepting the appeal doesn't change the post or topic: move or edit it back yourself if needed."
+                },
+                {
+                    "@tag": "MEMBER",
+                    "#text": "Member"
+                },
+                {
+                    "@tag": "MINE",
+                    "#text": "Concerning me"
+                },
+                {
+                    "@tag": "MODERATOR",
+                    "#text": "Moderator"
+                },
+                {
+                    "@tag": "NO_APPEALS",
+                    "#text": "There are no appeals for you to decide."
+                },
+                {
+                    "@tag": "NO_APPEALS_HEADER",
+                    "#text": "No open appeals"
+                },
+                {
+                    "@tag": "OPEN_APPEALS",
+                    "#text": "Open appeals"
+                },
+                {
+                    "@tag": "OTHER_APPEALS",
+                    "#text": "{0} more open appeals are decided by another moderator (your own decisions or forums you don't moderate)."
+                },
+                {
+                    "@tag": "OWN_DECISION",
+                    "#text": "Your decision"
+                },
+                {
+                    "@tag": "REASON",
+                    "#text": "Reason"
+                },
+                {
+                    "@tag": "REJECT",
+                    "#text": "Reject"
+                },
+                {
+                    "@tag": "REJECTED_DONE",
+                    "#text": "The appeal was rejected."
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Moderation Log"
+                },
+                {
+                    "@tag": "UNDO_NOTE",
+                    "#text": "Accepting the appeal undoes the decision: the post or topic is restored, the topic unlocked, the warning removed or the suspension ended."
                 }
             ]
         },
@@ -17126,12 +17375,28 @@
             "@name": "NOTIFICATION",
             "Resource": [
                 {
+                    "@tag": "APPEAL_ACCEPTED_MSG",
+                    "#text": "Your appeal was accepted: {0}"
+                },
+                {
+                    "@tag": "APPEAL_REJECTED_MSG",
+                    "#text": "Your appeal was rejected: {0}"
+                },
+                {
                     "@tag": "EMPTY_HEADER",
                     "#text": "No notifications"
                 },
                 {
                     "@tag": "EMPTY_MESSAGE",
                     "#text": "Mentions, quotes, thanks and replies to watched topics are shown here."
+                },
+                {
+                    "@tag": "MODERATION",
+                    "#text": "Moderation"
+                },
+                {
+                    "@tag": "MODERATION_MSG",
+                    "#text": "Moderation: {0}"
                 },
                 {
                     "@tag": "SHOW_ALL",

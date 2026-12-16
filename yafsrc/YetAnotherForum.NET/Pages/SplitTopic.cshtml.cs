@@ -190,6 +190,12 @@ public class SplitTopicModel : ForumPageRegistered
 
         var topic = await this.GetRepository<Topic>().GetByIdAsync(topicId);
 
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.SplitTopic,
+            this.PageBoardContext.PageTopic.UserID,
+            this.PageBoardContext.PageTopic,
+            details: topic?.TopicName);
+
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Posts, new { t = topicId, name = topic.TopicName });
     }
 

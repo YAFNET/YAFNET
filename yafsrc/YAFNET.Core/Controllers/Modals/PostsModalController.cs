@@ -87,6 +87,14 @@ public class PostsModalController : ForumBaseController
             model.LeavePointer,
             model.LinkDays);
 
+        var newForum = await this.GetRepository<Forum>().GetByIdAsync(model.ForumListSelected);
+
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.MoveTopic,
+            this.PageBoardContext.PageTopic.UserID,
+            this.PageBoardContext.PageTopic,
+            details: newForum?.Name);
+
         return this.Ok(
             this.Get<ILinkBuilder>().GetLink(
                 ForumPages.Topics,

@@ -190,6 +190,11 @@ public enum ForumPages
     Moderate_CannedReplies,
 
     /// <summary>
+    /// The open appeals of the members against moderation actions.
+    /// </summary>
+    Moderate_Appeals,
+
+    /// <summary>
     /// The page to send an email to a user.
     /// </summary>
     Email,
@@ -208,6 +213,11 @@ public enum ForumPages
     /// The Team page.
     /// </summary>
     Team,
+
+    /// <summary>
+    /// The moderation log (and the appeals of the member).
+    /// </summary>
+    ModerationLog,
 
     /// <summary>
     /// The page that confirms the email address of a new account.

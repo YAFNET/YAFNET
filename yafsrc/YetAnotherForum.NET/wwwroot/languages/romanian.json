@@ -1003,8 +1003,16 @@
             "#text": "Vizualizează istoricul unei postări"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Decide contestații"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Gestionează răspunsurile predefinite"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Vizualizează jurnalul de moderare"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Numărul de subforumuri din lista de forumuri."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Zile pentru contestație"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Câte zile poate contesta un membru o acțiune de moderare (un mesaj sau subiect șters, blocat, mutat sau editat, un avertisment, o suspendare). Un alt moderator decide contestația. 0: fără contestații."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Nuclee de procesor:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Dacă medaliile unui utilizator sunt vizibile pe pagina subiectului."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Afișează jurnalul de moderare pentru"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Cine vede jurnalul de moderare (linkul este pe pagina echipei): ce au făcut moderatorii cu mesajele și subiectele din forumurile pe care membrul le poate citi. Moderatorii îl văd întotdeauna. Fiecare membru vede acțiunile privind propriile mesaje și propriul cont și le poate contesta."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Afișează numele moderatorilor în jurnalul de moderare"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Dezactivat: membrii văd „Un moderator” în locul numelui (și în răspunsurile la contestații). Moderatorii și administratorii văd întotdeauna numele."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorii văd <strong>[[TOOLBAR.MODERATE]]</strong> în antet. Pagina enumeră forumurile pe care le moderați, cu numărul de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> și <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>În forumurile moderate (și pentru membrii ale căror postări trebuie verificate), postările noi sunt afișate doar după ce un moderator le-a aprobat. Verificați postarea și faceți clic pe <strong>[[MODERATE_FORUM.APPROVE]]</strong> sau ștergeți-o. Pentru a gestiona mai multe postări deodată, selectați-le (sau <strong>[[MODERATE.SELECT_ALL]]</strong>) și faceți clic pe <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> sau <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Lângă fiecare postare vedeți autorul ei: numărul de postări, de când este membru, insigna <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (consultați <a href=\"[[help:newmembers]]\">Limite pentru membrii noi</a>), numărul de <a href=\"[[help:modtools]]\">note ale moderatorilor</a> și, dacă puteți vedea adresele IP, adresa IP a postării.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista afișează postările raportate, cu motivele și cu cine le-a raportat. Citiți postarea (și istoricul ei, dacă a fost editată), luați măsuri dacă este nevoie (editați sau ștergeți postarea, discutați cu autorul) și faceți clic pe <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionarea subiectelor</h3>\r\n<ul>\r\n<li>Într-un subiect, <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferă <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> și <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un subiect mutat poate lăsa un link în forumul vechi timp de câteva zile.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> mută toate mesajele subiectului în alt subiect (și într-un alt forum pe care îl moderați), sortate după dată; cei care urmăresc subiectul, etichetele și ciornele de răspuns se mută împreună cu ele, iar subiectul unit poate rămâne câteva zile ca link către celălalt subiect.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> enumeră mesajele subiectului: mesajele selectate sunt mutate într-un subiect nou sau în alt subiect, primul mesaj rămâne. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> din meniul unui mesaj selectează acel mesaj și pe cele următoare.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumeră toate subiectele unui forum: selectați mai multe și blocați-le, mutați-le sau ștergeți-le deodată.</li>\r\n<li>Subiectele fixate și anunțurile se setează cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când editați prima postare, subiectele persistente (nu sunt eliminate de curățarea automată) cu <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Subiectele noi pot fi publicate mai târziu, consultați <a href=\"[[help:drafts]]\">Ciorne și subiecte programate</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionarea postărilor</h3>\r\n<ul>\r\n<li>Puteți edita și șterge postările altor membri. Când ștergeți o postare, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> șterge și răspunsurile la aceasta.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> din meniul unei postări o mută în alt subiect sau o separă într-un subiect nou (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> din meniul unei postări avertizează autorul ei, consultați <a href=\"[[help:warnings]]\">Avertismente</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> le permite tuturor membrilor care pot răspunde să editeze postarea, consultați <a href=\"[[help:wiki]]\">Mesaje wiki</a>.</li>\r\n<li>În <a href=\"[[help:history]]\">istoricul postării</a> puteți restaura o versiune anterioară a unei postări.</li>\r\n<li>Puteți răspunde și edita în subiectele blocate, iar postările dumneavoastră nu sunt verificate pentru spam.</li>\r\n</ul>\r\n<p>Răspunsurile pe care le dați des și notele despre membri sunt explicate în <a href=\"[[help:modtools]]\">Răspunsuri predefinite și notele moderatorilor</a>.</p>\r\n<p class=\"text-body-secondary small\">În funcție de setări, moderatorii văd și adresele IP ale postărilor. Membrii sunt editați, suspendați și interziși de administratori.</p>"
+            "#text": "<p>Moderatorii văd <strong>[[TOOLBAR.MODERATE]]</strong> în antet. Pagina enumeră forumurile pe care le moderați, cu numărul de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> și <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>În forumurile moderate (și pentru membrii ale căror postări trebuie verificate), postările noi sunt afișate doar după ce un moderator le-a aprobat. Verificați postarea și faceți clic pe <strong>[[MODERATE_FORUM.APPROVE]]</strong> sau ștergeți-o. Pentru a gestiona mai multe postări deodată, selectați-le (sau <strong>[[MODERATE.SELECT_ALL]]</strong>) și faceți clic pe <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> sau <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Lângă fiecare postare vedeți autorul ei: numărul de postări, de când este membru, insigna <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (consultați <a href=\"[[help:newmembers]]\">Limite pentru membrii noi</a>), numărul de <a href=\"[[help:modtools]]\">note ale moderatorilor</a> și, dacă puteți vedea adresele IP, adresa IP a postării.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista afișează postările raportate, cu motivele și cu cine le-a raportat. Citiți postarea (și istoricul ei, dacă a fost editată), luați măsuri dacă este nevoie (editați sau ștergeți postarea, discutați cu autorul) și faceți clic pe <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionarea subiectelor</h3>\r\n<ul>\r\n<li>Într-un subiect, <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferă <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> și <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un subiect mutat poate lăsa un link în forumul vechi timp de câteva zile.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> mută toate mesajele subiectului în alt subiect (și într-un alt forum pe care îl moderați), sortate după dată; cei care urmăresc subiectul, etichetele și ciornele de răspuns se mută împreună cu ele, iar subiectul unit poate rămâne câteva zile ca link către celălalt subiect.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> enumeră mesajele subiectului: mesajele selectate sunt mutate într-un subiect nou sau în alt subiect, primul mesaj rămâne. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> din meniul unui mesaj selectează acel mesaj și pe cele următoare.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumeră toate subiectele unui forum: selectați mai multe și blocați-le, mutați-le sau ștergeți-le deodată.</li>\r\n<li>Subiectele fixate și anunțurile se setează cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când editați prima postare, subiectele persistente (nu sunt eliminate de curățarea automată) cu <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Subiectele noi pot fi publicate mai târziu, consultați <a href=\"[[help:drafts]]\">Ciorne și subiecte programate</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionarea postărilor</h3>\r\n<ul>\r\n<li>Puteți edita și șterge postările altor membri. Când ștergeți o postare, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> șterge și răspunsurile la aceasta.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> din meniul unei postări o mută în alt subiect sau o separă într-un subiect nou (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> din meniul unei postări avertizează autorul ei, consultați <a href=\"[[help:warnings]]\">Avertismente</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> le permite tuturor membrilor care pot răspunde să editeze postarea, consultați <a href=\"[[help:wiki]]\">Mesaje wiki</a>.</li>\r\n<li>În <a href=\"[[help:history]]\">istoricul postării</a> puteți restaura o versiune anterioară a unei postări.</li>\r\n<li>Puteți răspunde și edita în subiectele blocate, iar postările dumneavoastră nu sunt verificate pentru spam.</li>\r\n</ul>\r\n<p>Răspunsurile pe care le dați des și notele despre membri sunt explicate în <a href=\"[[help:modtools]]\">Răspunsuri predefinite și notele moderatorilor</a>.</p>\r\n<p class=\"text-body-secondary small\">În funcție de setări, moderatorii văd și adresele IP ale postărilor. Membrii sunt editați, suspendați și interziși de administratori.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Deciziile tale privind mesajele, subiectele și conturile altor membri sunt înregistrate în <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, iar membrul primește o notificare. Membrii le pot contesta. Contestațiile deschise se află în <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (numărul lor apare pe pagina <strong>[[TOOLBAR.MODERATE]]</strong>). O contestație este decisă de un alt moderator al forumului, nu de moderatorul care a luat decizia; suspendările de un administrator. Accept-o sau respinge-o cu un răspuns pentru membru (pentru respingere este necesar un răspuns).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Administratorii</strong> conduc forumul: creează forumurile, decid cine ce poate face, configurează funcțiile și gestionează membrii.</p>\r\n<p><strong>Moderatorii</strong> se ocupă de unul sau mai multe forumuri: păstrează discuțiile la subiect și prietenoase, verifică postările raportate, aprobă postările din forumurile moderate și editează, mută, blochează sau șterg subiecte și postări atunci când este nevoie. De asemenea, pot avertiza membrii care încalcă regulile, consultați <a href=\"[[help:warnings]]\">Avertismente</a>. Moderatorii unui forum sunt afișați deasupra listei lui de subiecte (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Pagina <strong>[[TOOLBAR.TEAM]]</strong> enumeră toți administratorii și moderatorii (dacă forumul o afișează). Dacă aveți o problemă cu o postare, <a href=\"[[help:report]]\">raportați-o</a>. Pentru alte întrebări contactați un moderator sau un administrator prin mesaj privat.</p>\r\n<p>Cum lucrează moderatorii este explicat în <a href=\"[[help:moderating]]\">Ghidul moderatorului</a>.</p>"
+            "#text": "<p><strong>Administratorii</strong> conduc forumul: creează forumurile, decid cine ce poate face, configurează funcțiile și gestionează membrii.</p>\r\n<p><strong>Moderatorii</strong> se ocupă de unul sau mai multe forumuri: păstrează discuțiile la subiect și prietenoase, verifică postările raportate, aprobă postările din forumurile moderate și editează, mută, blochează sau șterg subiecte și postări atunci când este nevoie. De asemenea, pot avertiza membrii care încalcă regulile, consultați <a href=\"[[help:warnings]]\">Avertismente</a>. Moderatorii unui forum sunt afișați deasupra listei lui de subiecte (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Pagina <strong>[[TOOLBAR.TEAM]]</strong> enumeră toți administratorii și moderatorii (dacă forumul o afișează). Dacă aveți o problemă cu o postare, <a href=\"[[help:report]]\">raportați-o</a>. Pentru alte întrebări contactați un moderator sau un administrator prin mesaj privat.</p>\r\n<p>Cum lucrează moderatorii este explicat în <a href=\"[[help:moderating]]\">Ghidul moderatorului</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Fiecare decizie a unui moderator privind un mesaj, un subiect sau contul unui membru este înregistrată în <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (linkul este pe pagina <strong>[[TOOLBAR.TEAM]]</strong>): mesaje și subiecte șterse, restaurate, blocate, mutate, unite, împărțite și editate, avertismente și suspendări, cu motivul. Avertismentele și suspendările sunt afișate doar membrului și moderatorilor.</p>\r\n<p>Fila <strong>[[MODERATION_LOG.MINE]]</strong> afișează deciziile privind mesajele, subiectele și contul tău, iar pentru fiecare primești o notificare. Dacă o decizie a fost greșită, fă clic pe <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> și scrie de ce. Un alt moderator citește contestația și o acceptă sau o respinge: o contestație acceptată restaurează mesajul sau subiectul șters, deblochează subiectul, elimină avertismentul sau încheie suspendarea. Primești o notificare cu răspunsul.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Acceptă"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Contestația a fost acceptată."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "A șters un mesaj din {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "A șters subiectul {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "A editat un mesaj din {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "A blocat subiectul {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "A unit subiectul {0} cu {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "A mutat un mesaj din {0} în {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "A mutat subiectul {0} în forumul {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "A restaurat un mesaj din {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "A mutat mesaje din {0} în {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Suspendat până la {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "A deblocat subiectul {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "A încheiat suspendarea"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Avertisment pentru un mesaj din {0} ({1} puncte)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Toate"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Răspuns"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Membrul citește răspunsul tău. Este necesar pentru a respinge o contestație."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Te rugăm să scrii un răspuns pentru a respinge contestația."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Contestație"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Membrii au contestat aceste decizii. Citește contestația, apoi accept-o sau respinge-o: membrul primește o notificare cu răspunsul tău. Contestațiile împotriva propriilor tale decizii sunt decise de un alt moderator sau de un administrator."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Contestații"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Contestație acceptată"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Contestă"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Nu (mai) poți contesta această decizie."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Te rugăm să scrii de ce decizia a fost greșită."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Un alt moderator citește contestația și decide. Poți contesta o singură dată."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Dacă o decizie privind mesajul, subiectul sau contul tău a fost greșită, o poți contesta în {0} zile: un alt moderator o analizează din nou."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "De ce a fost decizia greșită?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Contestație deschisă"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Contestație respinsă"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Trimite contestația"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Contestația ta a fost trimisă. Vei primi o notificare când va fi decisă."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Un moderator"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Decide"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Niciun moderator nu a făcut încă nimic aici."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Nimic de afișat"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Niciun moderator nu a făcut nimic cu mesajele, subiectele sau contul tău."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Ce au făcut moderatorii cu mesaje, subiecte și conturi, cele mai noi primele."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Acceptarea contestației nu modifică mesajul sau subiectul: mută-l sau editează-l înapoi tu însuți dacă e nevoie."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Membru"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Despre mine"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderator"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Nu există contestații pe care să le decizi."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Nicio contestație deschisă"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Contestații deschise"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Încă {0} contestații deschise sunt decise de un alt moderator (propriile tale decizii sau forumuri pe care nu le moderezi)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Decizia ta"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Motiv"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Respinge"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Contestația a fost respinsă."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Jurnal de moderare"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Acceptarea contestației anulează decizia: mesajul sau subiectul este restaurat, subiectul deblocat, avertismentul eliminat sau suspendarea încheiată."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Contestația ta a fost acceptată: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Contestația ta a fost respinsă: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Nicio notificare"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Aici apar mențiunile, citatele, mulțumirile și răspunsurile la subiectele urmărite."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderare"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderare: {0}"
           },
           {
             "@tag": "SHOW_ALL",

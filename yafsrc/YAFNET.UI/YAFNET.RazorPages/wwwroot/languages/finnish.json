@@ -1003,8 +1003,16 @@
             "#text": "Katselee viestin muokkaushistoriaa"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Ratkaisee valituksia"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Hallitsee valmisvastauksia"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Katsoo moderointilokia"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Alueluettelossa näytettävien ala-alueiden määrä."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Valitusaika (päiviä)"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Kuinka monta päivää jäsen voi valittaa moderointitoimesta (poistettu, lukittu, siirretty tai muokattu viesti tai aihe, varoitus, jäähy). Valituksen ratkaisee toinen moderaattori. 0: ei valituksia."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Prosessoriytimet:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Näytetäänkö käyttäjän mitalit aiheen sivulla."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Näytä moderointiloki"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Kuka näkee moderointilokin (linkki on tiimisivulla): mitä moderaattorit tekivät viesteille ja aiheille alueilla, joita jäsen voi lukea. Moderaattorit näkevät sen aina. Jokainen jäsen näkee omiin viesteihinsä ja tiliinsä liittyvät toimet ja voi valittaa niistä."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Näytä moderaattorien nimet moderointilokissa"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Pois: jäsenet näkevät nimen sijaan \"Moderaattori\" (myös valitusten vastauksissa). Moderaattorit ja ylläpitäjät näkevät nimet aina."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderaattorit näkevät otsakkeessa kohdan <strong>[[TOOLBAR.MODERATE]]</strong>. Sivulla luetellaan alueet, joita moderoit, sekä kohtien <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> määrät.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderoiduilla alueilla (ja jäsenillä, joiden viestit on tarkistettava) uudet viestit näytetään vasta, kun moderaattori on hyväksynyt ne. Tarkista viesti ja napsauta <strong>[[MODERATE_FORUM.APPROVE]]</strong> tai poista se. Kun haluat käsitellä monta viestiä kerralla, valitse ne (tai <strong>[[MODERATE.SELECT_ALL]]</strong>) ja napsauta <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> tai <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Jokaisen viestin vieressä näet tietoja sen kirjoittajasta: viestien määrän, milloin hän on liittynyt jäseneksi, merkin <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (katso <a href=\"[[help:newmembers]]\">Uusien jäsenten rajoitukset</a>), <a href=\"[[help:modtools]]\">moderaattorien muistiinpanojen</a> määrän sekä viestin IP-osoitteen, jos voit nähdä IP-osoitteet.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Luettelossa näkyvät raportoidut viestit syineen ja raportoijineen. Lue viesti (ja sen historia, jos sitä on muokattu), ryhdy tarvittaessa toimiin (muokkaa tai poista viesti, keskustele kirjoittajan kanssa) ja napsauta <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Aiheiden hallinta</h3>\r\n<ul>\r\n<li>Aiheessa valikko <strong>[[POSTS.MANAGE_TOPIC]]</strong> tarjoaa valinnat <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Siirretty aihe voi jättää vanhalle alueelle linkin muutamaksi päiväksi.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> siirtää kaikki aiheen viestit toiseen aiheeseen (myös toisella alueella, jota moderoit) päivämäärän mukaan lajiteltuina; seuraajat, tunnisteet ja vastausluonnokset siirtyvät niiden mukana, ja yhdistetty aihe voi jäädä muutamaksi päiväksi linkiksi toiseen aiheeseen.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> luettelee aiheen viestit: valitut viestit siirretään uuteen aiheeseen tai toiseen aiheeseen, ensimmäinen viesti jää paikalleen. Viestin valikon <strong>[[SPLITTOPIC.FROM_HERE]]</strong> valitsee kyseisen viestin ja sitä seuraavat viestit.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> luettelee alueen kaikki aiheet: valitse useita ja lukitse, siirrä tai poista ne kerralla.</li>\r\n<li>Kiinnitetyt aiheet ja tiedotteet asetetaan kohdassa <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun muokkaat ensimmäistä viestiä, pysyvät aiheet (automaattinen siivous ei poista niitä) kohdassa <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Uudet aiheet voidaan julkaista myöhemmin, katso <a href=\"[[help:drafts]]\">Luonnokset ja ajastetut aiheet</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Viestien hallinta</h3>\r\n<ul>\r\n<li>Voit muokata ja poistaa muiden jäsenten viestejä. Kun poistat viestin, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> poistaa myös siihen kirjoitetut vastaukset.</li>\r\n<li>Viestin valikon <strong>[[BUTTON.BUTTON_MOVE]]</strong> siirtää viestin toiseen aiheeseen tai erottaa sen uudeksi aiheeksi (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Viestin valikon <strong>[[WARNUSER.TITLE]]</strong> varoittaa sen kirjoittajaa, katso <a href=\"[[help:warnings]]\">Varoitukset</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> antaa kaikkien jäsenten, jotka voivat vastata, muokata viestiä, katso <a href=\"[[help:wiki]]\">Wiki-viestit</a>.</li>\r\n<li><a href=\"[[help:history]]\">Viestihistoriassa</a> voit palauttaa viestin aiemman version.</li>\r\n<li>Voit vastata ja muokata lukituissa aiheissa, eikä viesteistäsi tarkisteta roskapostia.</li>\r\n</ul>\r\n<p>Usein antamistasi vastauksista ja jäseniä koskevista muistiinpanoista kerrotaan ohjeessa <a href=\"[[help:modtools]]\">Valmisvastaukset ja moderaattorien muistiinpanot</a>.</p>\r\n<p class=\"text-body-secondary small\">Asetuksista riippuen moderaattorit näkevät myös viestien IP-osoitteet. Jäsenten tietojen muokkaamisesta, jäsenten jäädyttämisestä ja porttikielloista huolehtivat ylläpitäjät.</p>"
+            "#text": "<p>Moderaattorit näkevät otsakkeessa kohdan <strong>[[TOOLBAR.MODERATE]]</strong>. Sivulla luetellaan alueet, joita moderoit, sekä kohtien <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> määrät.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderoiduilla alueilla (ja jäsenillä, joiden viestit on tarkistettava) uudet viestit näytetään vasta, kun moderaattori on hyväksynyt ne. Tarkista viesti ja napsauta <strong>[[MODERATE_FORUM.APPROVE]]</strong> tai poista se. Kun haluat käsitellä monta viestiä kerralla, valitse ne (tai <strong>[[MODERATE.SELECT_ALL]]</strong>) ja napsauta <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> tai <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Jokaisen viestin vieressä näet tietoja sen kirjoittajasta: viestien määrän, milloin hän on liittynyt jäseneksi, merkin <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (katso <a href=\"[[help:newmembers]]\">Uusien jäsenten rajoitukset</a>), <a href=\"[[help:modtools]]\">moderaattorien muistiinpanojen</a> määrän sekä viestin IP-osoitteen, jos voit nähdä IP-osoitteet.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Luettelossa näkyvät raportoidut viestit syineen ja raportoijineen. Lue viesti (ja sen historia, jos sitä on muokattu), ryhdy tarvittaessa toimiin (muokkaa tai poista viesti, keskustele kirjoittajan kanssa) ja napsauta <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Aiheiden hallinta</h3>\r\n<ul>\r\n<li>Aiheessa valikko <strong>[[POSTS.MANAGE_TOPIC]]</strong> tarjoaa valinnat <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Siirretty aihe voi jättää vanhalle alueelle linkin muutamaksi päiväksi.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> siirtää kaikki aiheen viestit toiseen aiheeseen (myös toisella alueella, jota moderoit) päivämäärän mukaan lajiteltuina; seuraajat, tunnisteet ja vastausluonnokset siirtyvät niiden mukana, ja yhdistetty aihe voi jäädä muutamaksi päiväksi linkiksi toiseen aiheeseen.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> luettelee aiheen viestit: valitut viestit siirretään uuteen aiheeseen tai toiseen aiheeseen, ensimmäinen viesti jää paikalleen. Viestin valikon <strong>[[SPLITTOPIC.FROM_HERE]]</strong> valitsee kyseisen viestin ja sitä seuraavat viestit.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> luettelee alueen kaikki aiheet: valitse useita ja lukitse, siirrä tai poista ne kerralla.</li>\r\n<li>Kiinnitetyt aiheet ja tiedotteet asetetaan kohdassa <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun muokkaat ensimmäistä viestiä, pysyvät aiheet (automaattinen siivous ei poista niitä) kohdassa <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Uudet aiheet voidaan julkaista myöhemmin, katso <a href=\"[[help:drafts]]\">Luonnokset ja ajastetut aiheet</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Viestien hallinta</h3>\r\n<ul>\r\n<li>Voit muokata ja poistaa muiden jäsenten viestejä. Kun poistat viestin, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> poistaa myös siihen kirjoitetut vastaukset.</li>\r\n<li>Viestin valikon <strong>[[BUTTON.BUTTON_MOVE]]</strong> siirtää viestin toiseen aiheeseen tai erottaa sen uudeksi aiheeksi (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Viestin valikon <strong>[[WARNUSER.TITLE]]</strong> varoittaa sen kirjoittajaa, katso <a href=\"[[help:warnings]]\">Varoitukset</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> antaa kaikkien jäsenten, jotka voivat vastata, muokata viestiä, katso <a href=\"[[help:wiki]]\">Wiki-viestit</a>.</li>\r\n<li><a href=\"[[help:history]]\">Viestihistoriassa</a> voit palauttaa viestin aiemman version.</li>\r\n<li>Voit vastata ja muokata lukituissa aiheissa, eikä viesteistäsi tarkisteta roskapostia.</li>\r\n</ul>\r\n<p>Usein antamistasi vastauksista ja jäseniä koskevista muistiinpanoista kerrotaan ohjeessa <a href=\"[[help:modtools]]\">Valmisvastaukset ja moderaattorien muistiinpanot</a>.</p>\r\n<p class=\"text-body-secondary small\">Asetuksista riippuen moderaattorit näkevät myös viestien IP-osoitteet. Jäsenten tietojen muokkaamisesta, jäsenten jäädyttämisestä ja porttikielloista huolehtivat ylläpitäjät.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Päätöksesi muiden jäsenten viesteistä, aiheista ja tileistä kirjataan <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, ja jäsen saa ilmoituksen. Jäsenet voivat valittaa niistä. Avoimet valitukset ovat sivulla <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (niiden määrä näkyy sivulla <strong>[[TOOLBAR.MODERATE]]</strong>). Valituksen ratkaisee alueen toinen moderaattori, ei päätöksen tehnyt moderaattori; jäähyt ratkaisee ylläpitäjä. Hyväksy tai hylkää se ja kirjoita vastaus jäsenelle (hylkäämiseen tarvitaan vastaus).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Ylläpitäjät</strong> pyörittävät foorumia: he luovat alueet, päättävät kuka saa tehdä mitä, ottavat toimintoja käyttöön ja hallinnoivat jäseniä.</p>\r\n<p><strong>Moderaattorit</strong> huolehtivat yhdestä tai useammasta alueesta: he pitävät keskustelut aiheessa ja ystävällisinä, tarkistavat raportoidut viestit, hyväksyvät viestit moderoiduilla alueilla sekä muokkaavat, siirtävät, lukitsevat tai poistavat aiheita ja viestejä tarvittaessa. He voivat myös varoittaa jäseniä, jotka rikkovat sääntöjä, katso <a href=\"[[help:warnings]]\">Varoitukset</a>. Alueen moderaattorit näytetään sen aiheluettelon yläpuolella (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Sivulla <strong>[[TOOLBAR.TEAM]]</strong> luetellaan kaikki ylläpitäjät ja moderaattorit (jos foorumi näyttää sen). Jos sinulla on ongelma jonkin viestin kanssa, <a href=\"[[help:report]]\">raportoi se</a>. Muissa kysymyksissä ota yhteyttä moderaattoriin tai ylläpitäjään yksityisviestillä.</p>\r\n<p>Moderaattorien työstä kerrotaan <a href=\"[[help:moderating]]\">Moderaattorin oppaassa</a>.</p>"
+            "#text": "<p><strong>Ylläpitäjät</strong> pyörittävät foorumia: he luovat alueet, päättävät kuka saa tehdä mitä, ottavat toimintoja käyttöön ja hallinnoivat jäseniä.</p>\r\n<p><strong>Moderaattorit</strong> huolehtivat yhdestä tai useammasta alueesta: he pitävät keskustelut aiheessa ja ystävällisinä, tarkistavat raportoidut viestit, hyväksyvät viestit moderoiduilla alueilla sekä muokkaavat, siirtävät, lukitsevat tai poistavat aiheita ja viestejä tarvittaessa. He voivat myös varoittaa jäseniä, jotka rikkovat sääntöjä, katso <a href=\"[[help:warnings]]\">Varoitukset</a>. Alueen moderaattorit näytetään sen aiheluettelon yläpuolella (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Sivulla <strong>[[TOOLBAR.TEAM]]</strong> luetellaan kaikki ylläpitäjät ja moderaattorit (jos foorumi näyttää sen). Jos sinulla on ongelma jonkin viestin kanssa, <a href=\"[[help:report]]\">raportoi se</a>. Muissa kysymyksissä ota yhteyttä moderaattoriin tai ylläpitäjään yksityisviestillä.</p>\r\n<p>Moderaattorien työstä kerrotaan <a href=\"[[help:moderating]]\">Moderaattorin oppaassa</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Jokainen moderaattorin päätös viestistä, aiheesta tai jäsenen tilistä kirjataan <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (linkki on sivulla <strong>[[TOOLBAR.TEAM]]</strong>): poistetut, palautetut, lukitut, siirretyt, yhdistetyt, jaetut ja muokatut viestit ja aiheet, varoitukset ja jäähyt syineen. Varoitukset ja jäähyt näytetään vain jäsenelle itselleen ja moderaattoreille.</p>\r\n<p>Välilehti <strong>[[MODERATION_LOG.MINE]]</strong> näyttää viestejäsi, aiheitasi ja tiliäsi koskevat päätökset, ja saat jokaisesta ilmoituksen. Jos päätös oli väärä, napsauta <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> ja kirjoita miksi. Toinen moderaattori lukee valituksen ja hyväksyy tai hylkää sen: hyväksytty valitus palauttaa poistetun viestin tai aiheen, avaa aiheen, poistaa varoituksen tai päättää jäähyn. Saat ilmoituksen vastauksesta.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Hyväksy"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Valitus hyväksyttiin."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Poisti viestin aiheesta {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Poisti aiheen {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Muokkasi viestiä aiheessa {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Lukitsi aiheen {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Yhdisti aiheen {0} aiheeseen {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Siirsi viestin aiheesta {0} aiheeseen {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Siirsi aiheen {0} alueelle {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Palautti viestin aiheeseen {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Siirsi viestejä aiheesta {0} aiheeseen {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Jäähyllä {1} asti"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Avasi aiheen {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Päätti jäähyn"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Varoitus viestistä aiheessa {0} ({1} pistettä)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Kaikki"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Vastaus"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Jäsen lukee vastauksesi. Se tarvitaan valituksen hylkäämiseen."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Kirjoita vastaus hylätäksesi valituksen."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Valitus"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Jäsenet ovat valittaneet näistä päätöksistä. Lue valitus ja hyväksy tai hylkää se: jäsen saa ilmoituksen vastauksestasi. Omista päätöksistäsi tehdyt valitukset ratkaisee toinen moderaattori tai ylläpitäjä."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Valitukset"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Valitus hyväksytty"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Valita"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Tästä päätöksestä ei voi (enää) valittaa."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Kirjoita, miksi päätös oli väärä."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Toinen moderaattori lukee valituksesi ja ratkaisee sen. Voit valittaa vain kerran."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Jos viestiäsi, aihettasi tai tiliäsi koskeva päätös oli väärä, voit valittaa siitä {0} päivän kuluessa: toinen moderaattori katsoo sen uudelleen."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Miksi päätös oli väärä?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Valitus avoinna"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Valitus hylätty"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Lähetä valitus"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Valituksesi lähetettiin. Saat ilmoituksen, kun se on ratkaistu."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Moderaattori"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Ratkaise"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Kukaan moderaattori ei ole vielä tehnyt täällä mitään."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Ei näytettävää"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Kukaan moderaattori ei ole tehnyt mitään viesteillesi, aiheillesi tai tilillesi."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Mitä moderaattorit tekivät viesteille, aiheille ja tileille, uusimmat ensin."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Valituksen hyväksyminen ei muuta viestiä tai aihetta: siirrä tai muokkaa se tarvittaessa itse takaisin."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Jäsen"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Minua koskevat"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderaattori"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Sinulla ei ole ratkaistavia valituksia."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Ei avoimia valituksia"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Avoimet valitukset"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Vielä {0} avointa valitusta ratkaisee toinen moderaattori (omat päätöksesi tai alueet, joita et moderoi)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Oma päätöksesi"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Syy"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Hylkää"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Valitus hylättiin."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moderointiloki"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Valituksen hyväksyminen peruu päätöksen: viesti tai aihe palautetaan, aihe avataan, varoitus poistetaan tai jäähy päättyy."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Valituksesi hyväksyttiin: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Valituksesi hylättiin: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Ei ilmoituksia"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Maininnat, lainaukset, kiitokset ja vastaukset seurattuihin aiheisiin näkyvät täällä."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderointi"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderointi: {0}"
           },
           {
             "@tag": "SHOW_ALL",

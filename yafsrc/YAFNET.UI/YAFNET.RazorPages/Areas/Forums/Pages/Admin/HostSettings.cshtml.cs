@@ -163,6 +163,11 @@ public class HostSettingsModel : AdminPage
     public List<SelectListItem> ShowTeamToList { get; set; }
 
     /// <summary>
+    /// Gets or sets who sees the moderation log.
+    /// </summary>
+    public List<SelectListItem> ShowModerationLogToList { get; set; }
+
+    /// <summary>
     /// Gets or sets the list of who can see the calendar.
     /// </summary>
     public List<SelectListItem> ShowCalendarToList { get; set; }
@@ -475,6 +480,7 @@ public class HostSettingsModel : AdminPage
         this.SearchPermissionsList = dropDownLists;
         this.ShowHelpToList = dropDownLists;
         this.ShowTeamToList = dropDownLists;
+        this.ShowModerationLogToList = dropDownLists;
         this.ShowCalendarToList = dropDownLists;
         this.ShowShareTopicToList = dropDownLists;
 

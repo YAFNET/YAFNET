@@ -26,6 +26,7 @@ namespace YAF.Pages;
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc.Filters;
@@ -135,6 +136,20 @@ public class WarnUserModel : ForumPageRegistered
             this.Input.Reason,
             points,
             expireDays);
+
+        var warningId = (await this.GetRepository<UserWarning>().GetAsync(
+                             w => w.UserID == this.Author.ID && w.MessageID == message.ID
+                                                             && w.WarnedBy == this.PageBoardContext.PageUserID))
+            .Max(w => (int?)w.ID);
+
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.Warn,
+            this.Author.ID,
+            this.PageBoardContext.PageTopic,
+            message.ID,
+            this.Input.Reason,
+            points.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            warningId);
 
         this.Get<ILogger<WarnUserModel>>().Log(
             this.PageBoardContext.PageUserID,
@@ -264,6 +279,12 @@ public class WarnUserModel : ForumPageRegistered
         var reason = this.GetTextFormatted("SUSPEND_REASON", activePoints);
 
         await this.GetRepository<User>().SuspendAsync(this.Author.ID, until, reason, this.PageBoardContext.PageUserID);
+
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.Suspend,
+            this.Author.ID,
+            reason: reason,
+            details: until.ToString("o", System.Globalization.CultureInfo.InvariantCulture));
 
         if (this.PageBoardContext.BoardSettings.LogUserSuspendedUnsuspended)
         {

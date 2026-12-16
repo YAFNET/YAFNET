@@ -357,7 +357,7 @@ public class PostsModel : ForumPage
     /// <summary>
     /// The unlock topic click.
     /// </summary>
-    public IActionResult OnPostUnlockTopic()
+    public async Task<IActionResult> OnPostUnlockTopicAsync()
     {
         if (!this.PageBoardContext.ForumModeratorAccess)
         {
@@ -369,6 +369,11 @@ public class PostsModel : ForumPage
         flags.IsLocked = false;
 
         this.GetRepository<Topic>().Lock(this.PageBoardContext.PageTopicID, flags.BitValue);
+
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.UnlockTopic,
+            this.PageBoardContext.PageTopic.UserID,
+            this.PageBoardContext.PageTopic);
 
         this.PageBoardContext.SessionNotify(this.GetText("INFO_TOPIC_UNLOCKED"), MessageTypes.info);
 
@@ -483,7 +488,13 @@ public class PostsModel : ForumPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        await this.GetRepository<Topic>().DeleteAsync(this.PageBoardContext.PageForumID, this.PageBoardContext.PageTopicID, true);
+        // like the delete in the moderation of the forum: the topic can be restored (Admin > Restore, an appeal)
+        await this.GetRepository<Topic>().DeleteAsync(this.PageBoardContext.PageForumID, this.PageBoardContext.PageTopicID);
+
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.DeleteTopic,
+            this.PageBoardContext.PageTopic.UserID,
+            this.PageBoardContext.PageTopic);
 
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Topics,
@@ -505,7 +516,7 @@ public class PostsModel : ForumPage
     /// <summary>
     /// The lock topic click.
     /// </summary>
-    public IActionResult OnPostLockTopic()
+    public async Task<IActionResult> OnPostLockTopicAsync()
     {
         if (!this.PageBoardContext.ForumModeratorAccess)
         {
@@ -518,6 +529,11 @@ public class PostsModel : ForumPage
         flags.IsLocked = true;
 
         this.GetRepository<Topic>().Lock(this.PageBoardContext.PageTopicID, flags.BitValue);
+
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.LockTopic,
+            this.PageBoardContext.PageTopic.UserID,
+            this.PageBoardContext.PageTopic);
 
         this.PageBoardContext.SessionNotify(this.GetText("INFO_TOPIC_LOCKED"), MessageTypes.info);
 

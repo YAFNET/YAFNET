@@ -1003,8 +1003,16 @@
             "#text": "Betrachtet einen Bearbeitungsverlauf"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Entscheidet Einsprüche"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Verwaltet die Textbausteine"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Sieht sich das Moderationsprotokoll an"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Die Anzahl der Unterforen in der Forenliste."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Tage für einen Einspruch"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Wie viele Tage ein Mitglied Einspruch gegen eine Moderationsaktion einlegen kann (ein gelöschter, gesperrter, verschobener oder bearbeiteter Beitrag oder ein Thema, eine Verwarnung, eine Sperre). Ein anderer Moderator entscheidet über den Einspruch. 0: keine Einsprüche."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Prozessorkerne:"
           },
@@ -6793,6 +6809,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Ob die Medaillen eines Benutzers auf der Seite eines Themas angezeigt werden."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Moderationsprotokoll anzeigen für"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Wer das Moderationsprotokoll sieht (der Link ist auf der Team-Seite): was die Moderatoren mit Beiträgen und Themen in den Foren gemacht haben, die das Mitglied lesen kann. Moderatoren sehen es immer. Jedes Mitglied sieht die Aktionen zu den eigenen Beiträgen und dem eigenen Konto und kann Einspruch dagegen einlegen."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Namen der Moderatoren im Moderationsprotokoll anzeigen"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Aus: die Mitglieder sehen „Ein Moderator“ statt des Namens (auch in den Antworten auf Einsprüche). Moderatoren und Administratoren sehen die Namen immer."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatoren sehen in der Kopfzeile <strong>[[TOOLBAR.MODERATE]]</strong>. Die Seite listet die Foren auf, die du moderierst, mit der Anzahl der <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> und <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderierten Foren (und bei Mitgliedern, deren Beiträge geprüft werden müssen) werden neue Beiträge erst angezeigt, nachdem ein Moderator sie freigegeben hat. Prüfe den Beitrag und klicke auf <strong>[[MODERATE_FORUM.APPROVE]]</strong> oder lösche ihn. Um viele Beiträge auf einmal freizugeben oder zu löschen, wähle sie aus (oder <strong>[[MODERATE.SELECT_ALL]]</strong>) und klicke auf <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> oder <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Neben jedem Beitrag siehst du seinen Autor: die Anzahl seiner Beiträge, seit wann er Mitglied ist, das Abzeichen <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (siehe <a href=\"[[help:newmembers]]\">Einschränkungen für neue Mitglieder</a>), die Anzahl der <a href=\"[[help:modtools]]\">Moderatorennotizen</a> und, wenn du IP-Adressen sehen darfst, die IP-Adresse des Beitrags.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Die Liste zeigt die gemeldeten Beiträge mit den Gründen und wer sie gemeldet hat. Lies den Beitrag (und seinen Verlauf, wenn er bearbeitet wurde), handle bei Bedarf (Beitrag bearbeiten oder löschen, mit dem Autor sprechen) und klicke auf <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Themen verwalten</h3>\r\n<ul>\r\n<li>In einem Thema bietet <strong>[[POSTS.MANAGE_TOPIC]]</strong> die Optionen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> und <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ein verschobenes Thema kann für einige Tage einen Link im alten Forum hinterlassen.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> verschiebt alle Beiträge des Themas in ein anderes Thema (auch in einem anderen Forum, das du moderierst), nach Datum sortiert; die Abonnenten, Tags und Antwortentwürfe gehen mit, und das zusammengeführte Thema kann für einige Tage als Link auf das andere Thema stehen bleiben.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> listet die Beiträge des Themas auf: Die ausgewählten Beiträge werden in ein neues oder ein anderes Thema verschoben, der erste Beitrag bleibt. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> im Menü eines Beitrags wählt diesen und die folgenden Beiträge aus.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listet alle Themen eines Forums auf: Wähle mehrere aus und schließe, verschiebe oder lösche sie auf einmal.</li>\r\n<li>Fixierte Themen und Ankündigungen legst du mit <strong>[[POSTMESSAGE.PRIORITY]]</strong> fest, wenn du den ersten Beitrag bearbeitest, dauerhafte Themen (sie werden von der automatischen Bereinigung nicht entfernt) mit <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Neue Themen können später veröffentlicht werden, siehe <a href=\"[[help:drafts]]\">Entwürfe und geplante Themen</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Beiträge verwalten</h3>\r\n<ul>\r\n<li>Du kannst die Beiträge anderer Mitglieder bearbeiten und löschen. Wenn du einen Beitrag löschst, löscht <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> auch die Antworten darauf.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> im Menü eines Beitrags verschiebt ihn in ein anderes Thema oder trennt ihn in ein neues Thema ab (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> im Menü eines Beitrags verwarnt seinen Autor, siehe <a href=\"[[help:warnings]]\">Verwarnungen</a>.</li>\r\n<li>Mit <strong>[[POSTS.WIKI_MAKE]]</strong> können alle Mitglieder, die antworten dürfen, den Beitrag bearbeiten, siehe <a href=\"[[help:wiki]]\">Wiki-Beiträge</a>.</li>\r\n<li>Im <a href=\"[[help:history]]\">Nachrichtenverlauf</a> kannst du eine frühere Version eines Beitrags wiederherstellen.</li>\r\n<li>Du kannst in geschlossenen Themen antworten und bearbeiten, und deine Beiträge werden nicht auf Spam geprüft.</li>\r\n</ul>\r\n<p>Antworten, die du oft gibst, und Notizen über Mitglieder werden unter <a href=\"[[help:modtools]]\">Textbausteine und Moderatorennotizen</a> erklärt.</p>\r\n<p class=\"text-body-secondary small\">Je nach Einstellungen sehen Moderatoren auch die IP-Adressen der Beiträge. Mitglieder werden von den Administratoren bearbeitet, gesperrt und verbannt.</p>"
+            "#text": "<p>Moderatoren sehen in der Kopfzeile <strong>[[TOOLBAR.MODERATE]]</strong>. Die Seite listet die Foren auf, die du moderierst, mit der Anzahl der <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> und <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderierten Foren (und bei Mitgliedern, deren Beiträge geprüft werden müssen) werden neue Beiträge erst angezeigt, nachdem ein Moderator sie freigegeben hat. Prüfe den Beitrag und klicke auf <strong>[[MODERATE_FORUM.APPROVE]]</strong> oder lösche ihn. Um viele Beiträge auf einmal freizugeben oder zu löschen, wähle sie aus (oder <strong>[[MODERATE.SELECT_ALL]]</strong>) und klicke auf <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> oder <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Neben jedem Beitrag siehst du seinen Autor: die Anzahl seiner Beiträge, seit wann er Mitglied ist, das Abzeichen <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (siehe <a href=\"[[help:newmembers]]\">Einschränkungen für neue Mitglieder</a>), die Anzahl der <a href=\"[[help:modtools]]\">Moderatorennotizen</a> und, wenn du IP-Adressen sehen darfst, die IP-Adresse des Beitrags.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Die Liste zeigt die gemeldeten Beiträge mit den Gründen und wer sie gemeldet hat. Lies den Beitrag (und seinen Verlauf, wenn er bearbeitet wurde), handle bei Bedarf (Beitrag bearbeiten oder löschen, mit dem Autor sprechen) und klicke auf <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Themen verwalten</h3>\r\n<ul>\r\n<li>In einem Thema bietet <strong>[[POSTS.MANAGE_TOPIC]]</strong> die Optionen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> und <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ein verschobenes Thema kann für einige Tage einen Link im alten Forum hinterlassen.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> verschiebt alle Beiträge des Themas in ein anderes Thema (auch in einem anderen Forum, das du moderierst), nach Datum sortiert; die Abonnenten, Tags und Antwortentwürfe gehen mit, und das zusammengeführte Thema kann für einige Tage als Link auf das andere Thema stehen bleiben.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> listet die Beiträge des Themas auf: Die ausgewählten Beiträge werden in ein neues oder ein anderes Thema verschoben, der erste Beitrag bleibt. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> im Menü eines Beitrags wählt diesen und die folgenden Beiträge aus.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listet alle Themen eines Forums auf: Wähle mehrere aus und schließe, verschiebe oder lösche sie auf einmal.</li>\r\n<li>Fixierte Themen und Ankündigungen legst du mit <strong>[[POSTMESSAGE.PRIORITY]]</strong> fest, wenn du den ersten Beitrag bearbeitest, dauerhafte Themen (sie werden von der automatischen Bereinigung nicht entfernt) mit <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Neue Themen können später veröffentlicht werden, siehe <a href=\"[[help:drafts]]\">Entwürfe und geplante Themen</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Beiträge verwalten</h3>\r\n<ul>\r\n<li>Du kannst die Beiträge anderer Mitglieder bearbeiten und löschen. Wenn du einen Beitrag löschst, löscht <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> auch die Antworten darauf.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> im Menü eines Beitrags verschiebt ihn in ein anderes Thema oder trennt ihn in ein neues Thema ab (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> im Menü eines Beitrags verwarnt seinen Autor, siehe <a href=\"[[help:warnings]]\">Verwarnungen</a>.</li>\r\n<li>Mit <strong>[[POSTS.WIKI_MAKE]]</strong> können alle Mitglieder, die antworten dürfen, den Beitrag bearbeiten, siehe <a href=\"[[help:wiki]]\">Wiki-Beiträge</a>.</li>\r\n<li>Im <a href=\"[[help:history]]\">Nachrichtenverlauf</a> kannst du eine frühere Version eines Beitrags wiederherstellen.</li>\r\n<li>Du kannst in geschlossenen Themen antworten und bearbeiten, und deine Beiträge werden nicht auf Spam geprüft.</li>\r\n</ul>\r\n<p>Antworten, die du oft gibst, und Notizen über Mitglieder werden unter <a href=\"[[help:modtools]]\">Textbausteine und Moderatorennotizen</a> erklärt.</p>\r\n<p class=\"text-body-secondary small\">Je nach Einstellungen sehen Moderatoren auch die IP-Adressen der Beiträge. Mitglieder werden von den Administratoren bearbeitet, gesperrt und verbannt.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Deine Entscheidungen über die Beiträge, Themen und Konten anderer Mitglieder werden im <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> festgehalten, und das Mitglied bekommt eine Benachrichtigung. Mitglieder können dagegen Einspruch einlegen. Die offenen Einsprüche findest du unter <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (ihre Anzahl steht auf der Seite <strong>[[TOOLBAR.MODERATE]]</strong>). Über einen Einspruch entscheidet ein anderer Moderator des Forums, nicht der Moderator, der die Entscheidung getroffen hat; über Sperren ein Administrator. Nimm ihn an oder lehne ihn ab, mit einer Antwort für das Mitglied (zum Ablehnen ist eine Antwort nötig).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Administratoren</strong> betreiben das Forum: Sie erstellen die Foren, entscheiden, wer was darf, richten die Funktionen ein und verwalten die Mitglieder.</p>\r\n<p><strong>Moderatoren</strong> kümmern sich um ein oder mehrere Foren: Sie sorgen dafür, dass die Diskussionen beim Thema und freundlich bleiben, prüfen gemeldete Beiträge, geben Beiträge in moderierten Foren frei und bearbeiten, verschieben, schließen oder löschen Themen und Beiträge, wenn nötig. Sie können auch Mitglieder verwarnen, die gegen die Regeln verstoßen, siehe <a href=\"[[help:warnings]]\">Verwarnungen</a>. Die Moderatoren eines Forums werden über seiner Themenliste angezeigt (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Die Seite <strong>[[TOOLBAR.TEAM]]</strong> listet alle Administratoren und Moderatoren auf (wenn das Forum sie anzeigt). Wenn du ein Problem mit einem Beitrag hast, <a href=\"[[help:report]]\">melde ihn</a>. Bei anderen Fragen wende dich per privater Nachricht an einen Moderator oder Administrator.</p>\r\n<p>Wie Moderatoren arbeiten, erklärt der <a href=\"[[help:moderating]]\">Leitfaden für Moderatoren</a>.</p>"
+            "#text": "<p><strong>Administratoren</strong> betreiben das Forum: Sie erstellen die Foren, entscheiden, wer was darf, richten die Funktionen ein und verwalten die Mitglieder.</p>\r\n<p><strong>Moderatoren</strong> kümmern sich um ein oder mehrere Foren: Sie sorgen dafür, dass die Diskussionen beim Thema und freundlich bleiben, prüfen gemeldete Beiträge, geben Beiträge in moderierten Foren frei und bearbeiten, verschieben, schließen oder löschen Themen und Beiträge, wenn nötig. Sie können auch Mitglieder verwarnen, die gegen die Regeln verstoßen, siehe <a href=\"[[help:warnings]]\">Verwarnungen</a>. Die Moderatoren eines Forums werden über seiner Themenliste angezeigt (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Die Seite <strong>[[TOOLBAR.TEAM]]</strong> listet alle Administratoren und Moderatoren auf (wenn das Forum sie anzeigt). Wenn du ein Problem mit einem Beitrag hast, <a href=\"[[help:report]]\">melde ihn</a>. Bei anderen Fragen wende dich per privater Nachricht an einen Moderator oder Administrator.</p>\r\n<p>Wie Moderatoren arbeiten, erklärt der <a href=\"[[help:moderating]]\">Leitfaden für Moderatoren</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Jede Entscheidung eines Moderators über einen Beitrag, ein Thema oder das Konto eines Mitglieds wird im <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> festgehalten (der Link ist auf der Seite <strong>[[TOOLBAR.TEAM]]</strong>): gelöschte, wiederhergestellte, gesperrte, verschobene, zusammengeführte, geteilte und bearbeitete Beiträge und Themen, Verwarnungen und Sperren, mit dem Grund. Verwarnungen und Sperren sehen nur das Mitglied und die Moderatoren.</p>\r\n<p>Der Reiter <strong>[[MODERATION_LOG.MINE]]</strong> listet die Entscheidungen über deine Beiträge, Themen und dein Konto auf, und du bekommst für jede eine Benachrichtigung. Wenn eine Entscheidung falsch war, klick auf <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> und schreib, warum. Ein anderer Moderator liest den Einspruch und nimmt ihn an oder lehnt ihn ab: ein angenommener Einspruch stellt den gelöschten Beitrag oder das Thema wieder her, entsperrt das Thema, entfernt die Verwarnung oder beendet die Sperre. Du bekommst eine Benachrichtigung mit der Antwort.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Annehmen"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Der Einspruch wurde angenommen."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Hat einen Beitrag in {0} gelöscht"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Hat das Thema {0} gelöscht"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Hat einen Beitrag in {0} bearbeitet"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Hat das Thema {0} gesperrt"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Hat das Thema {0} mit {1} zusammengeführt"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Hat einen Beitrag von {0} nach {1} verschoben"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Hat das Thema {0} in das Forum {1} verschoben"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Hat einen Beitrag in {0} wiederhergestellt"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Hat Beiträge von {0} nach {1} verschoben"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Gesperrt bis {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Hat das Thema {0} entsperrt"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Hat die Sperre beendet"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Verwarnung für einen Beitrag in {0} ({1} Punkte)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Alle"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Antwort"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Das Mitglied liest deine Antwort. Um einen Einspruch abzulehnen, ist sie nötig."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Bitte schreib eine Antwort, um den Einspruch abzulehnen."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Einspruch"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Mitglieder haben gegen diese Entscheidungen Einspruch eingelegt. Lies den Einspruch und nimm ihn an oder lehne ihn ab: das Mitglied bekommt eine Benachrichtigung mit deiner Antwort. Über Einsprüche gegen deine eigenen Entscheidungen entscheidet ein anderer Moderator oder ein Administrator."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Einsprüche"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Einspruch angenommen"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Einspruch einlegen"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Gegen diese Entscheidung kannst du (nicht mehr) Einspruch einlegen."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Bitte schreib, warum die Entscheidung falsch war."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Ein anderer Moderator liest deinen Einspruch und entscheidet. Du kannst nur einmal Einspruch einlegen."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Wenn eine Entscheidung über deinen Beitrag, dein Thema oder dein Konto falsch war, kannst du innerhalb von {0} Tagen Einspruch einlegen: ein anderer Moderator sieht sie sich noch einmal an."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Warum war die Entscheidung falsch?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Einspruch offen"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Einspruch abgelehnt"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Einspruch senden"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Dein Einspruch wurde gesendet. Du bekommst eine Benachrichtigung, wenn darüber entschieden wurde."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Ein Moderator"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Entscheiden"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Hier hat noch kein Moderator etwas gemacht."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Nichts anzuzeigen"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Kein Moderator hat etwas mit deinen Beiträgen, Themen oder deinem Konto gemacht."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Was die Moderatoren mit Beiträgen, Themen und Konten gemacht haben, die neuesten zuerst."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Das Annehmen des Einspruchs ändert den Beitrag oder das Thema nicht: verschiebe oder bearbeite ihn bei Bedarf selbst zurück."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Mitglied"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Zu mir"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderator"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Es gibt keine Einsprüche, über die du entscheiden musst."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Keine offenen Einsprüche"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Offene Einsprüche"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Über {0} weitere offene Einsprüche entscheidet ein anderer Moderator (deine eigenen Entscheidungen oder Foren, die du nicht moderierst)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Deine Entscheidung"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Grund"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Ablehnen"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Der Einspruch wurde abgelehnt."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moderationsprotokoll"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Wenn du den Einspruch annimmst, wird die Entscheidung rückgängig gemacht: der Beitrag oder das Thema wird wiederhergestellt, das Thema entsperrt, die Verwarnung entfernt oder die Sperre beendet."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Dein Einspruch wurde angenommen: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Dein Einspruch wurde abgelehnt: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Keine Benachrichtigungen"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Erwähnungen, Zitate, Danksagungen und Antworten in abonnierten Themen werden hier angezeigt."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderation"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderation: {0}"
           },
           {
             "@tag": "SHOW_ALL",

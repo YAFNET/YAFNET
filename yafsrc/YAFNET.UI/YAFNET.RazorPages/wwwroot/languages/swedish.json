@@ -1003,8 +1003,16 @@
             "#text": "Visar redigeringshistoriken för ett inlägg"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Avgör överklaganden"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Hanterar standardsvaren"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Tittar på modereringsloggen"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Antalet underforum i listan över forum."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Dagar att överklaga"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Hur många dagar en medlem kan överklaga en modereringsåtgärd (ett raderat, låst, flyttat eller redigerat inlägg eller ämne, en varning, en avstängning). En annan moderator avgör överklagandet. 0: inga överklaganden."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Processorkärnor:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Ska användarens medaljer visas på ämnessidan?"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Visa modereringsloggen för"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Vem som ser modereringsloggen (länken finns på teamsidan): vad moderatorerna har gjort med inlägg och ämnen i forumen som medlemmen kan läsa. Moderatorer ser den alltid. Varje medlem ser åtgärderna som gäller de egna inläggen och kontot och kan överklaga dem."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Visa moderatorernas namn i modereringsloggen"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Av: medlemmarna ser \"En moderator\" i stället för namnet (även i svaren på överklaganden). Moderatorer och administratörer ser alltid namnen."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidhuvudet. Sidan listar de forum som du modererar med antalet <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> och <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererade forum (och för medlemmar vars inlägg måste granskas) visas nya inlägg först när en moderator har godkänt dem. Granska inlägget och klicka på <strong>[[MODERATE_FORUM.APPROVE]]</strong> eller radera det. För att hantera många inlägg på en gång markerar du dem (eller <strong>[[MODERATE.SELECT_ALL]]</strong>) och klickar på <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> eller <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Bredvid varje inlägg ser du dess författare: antalet inlägg, sedan när författaren är medlem, märket <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (se <a href=\"[[help:newmembers]]\">Begränsningar för nya medlemmar</a>), antalet <a href=\"[[help:modtools]]\">moderatoranteckningar</a> och, om du kan se IP-adresser, inläggets IP-adress.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listan visar de anmälda inläggen med anledningarna och vem som anmälde dem. Läs inlägget (och dess historik, om det har redigerats), vidta åtgärder vid behov (redigera eller radera inlägget, prata med skribenten) och klicka på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hantera ämnen</h3>\r\n<ul>\r\n<li>I ett ämne erbjuder <strong>[[POSTS.MANAGE_TOPIC]]</strong> alternativen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> och <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ett flyttat ämne kan lämna en länk kvar i det gamla forumet under några dagar.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flyttar alla inlägg i ämnet till ett annat ämne (även i ett annat forum som du modererar), sorterade efter datum; bevakarna, taggarna och svarsutkasten följer med, och det sammanslagna ämnet kan finnas kvar som en länk till det andra ämnet under några dagar.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> listar inläggen i ämnet: de valda inläggen flyttas till ett nytt ämne eller till ett annat ämne, det första inlägget stannar kvar. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menyn för ett inlägg väljer det inlägget och de följande inläggen.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listar alla ämnen i ett forum: markera flera och lås, flytta eller radera dem på en gång.</li>\r\n<li>Klistrade ämnen och tillkännagivanden ställs in med <strong>[[POSTMESSAGE.PRIORITY]]</strong> när du redigerar det första inlägget, beständiga ämnen (de tas inte bort av den automatiska rensningen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nya ämnen kan publiceras senare, se <a href=\"[[help:drafts]]\">Utkast och schemalagda ämnen</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hantera inlägg</h3>\r\n<ul>\r\n<li>Du kan redigera och radera andra medlemmars inlägg. När du raderar ett inlägg raderar <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> även svaren på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i ett inläggs meny flyttar det till ett annat ämne eller delar ut det till ett nytt ämne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> i menyn för ett inlägg varnar dess författare, se <a href=\"[[help:warnings]]\">Varningar</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> låter alla medlemmar som kan svara redigera inlägget, se <a href=\"[[help:wiki]]\">Wikiinlägg</a>.</li>\r\n<li>I <a href=\"[[help:history]]\">meddelandehistoriken</a> kan du återställa en tidigare version av ett inlägg.</li>\r\n<li>Du kan svara och redigera i låsta ämnen, och dina inlägg kontrolleras inte för spam.</li>\r\n</ul>\r\n<p>Svar som du ofta ger och anteckningar om medlemmar förklaras i <a href=\"[[help:modtools]]\">Standardsvar och moderatoranteckningar</a>.</p>\r\n<p class=\"text-body-secondary small\">Beroende på inställningarna ser moderatorer även inläggens IP-adresser. Medlemmar redigeras, stängs av och bannlyses av administratörerna.</p>"
+            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidhuvudet. Sidan listar de forum som du modererar med antalet <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> och <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererade forum (och för medlemmar vars inlägg måste granskas) visas nya inlägg först när en moderator har godkänt dem. Granska inlägget och klicka på <strong>[[MODERATE_FORUM.APPROVE]]</strong> eller radera det. För att hantera många inlägg på en gång markerar du dem (eller <strong>[[MODERATE.SELECT_ALL]]</strong>) och klickar på <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> eller <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Bredvid varje inlägg ser du dess författare: antalet inlägg, sedan när författaren är medlem, märket <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (se <a href=\"[[help:newmembers]]\">Begränsningar för nya medlemmar</a>), antalet <a href=\"[[help:modtools]]\">moderatoranteckningar</a> och, om du kan se IP-adresser, inläggets IP-adress.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listan visar de anmälda inläggen med anledningarna och vem som anmälde dem. Läs inlägget (och dess historik, om det har redigerats), vidta åtgärder vid behov (redigera eller radera inlägget, prata med skribenten) och klicka på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hantera ämnen</h3>\r\n<ul>\r\n<li>I ett ämne erbjuder <strong>[[POSTS.MANAGE_TOPIC]]</strong> alternativen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> och <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ett flyttat ämne kan lämna en länk kvar i det gamla forumet under några dagar.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flyttar alla inlägg i ämnet till ett annat ämne (även i ett annat forum som du modererar), sorterade efter datum; bevakarna, taggarna och svarsutkasten följer med, och det sammanslagna ämnet kan finnas kvar som en länk till det andra ämnet under några dagar.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> listar inläggen i ämnet: de valda inläggen flyttas till ett nytt ämne eller till ett annat ämne, det första inlägget stannar kvar. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menyn för ett inlägg väljer det inlägget och de följande inläggen.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listar alla ämnen i ett forum: markera flera och lås, flytta eller radera dem på en gång.</li>\r\n<li>Klistrade ämnen och tillkännagivanden ställs in med <strong>[[POSTMESSAGE.PRIORITY]]</strong> när du redigerar det första inlägget, beständiga ämnen (de tas inte bort av den automatiska rensningen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nya ämnen kan publiceras senare, se <a href=\"[[help:drafts]]\">Utkast och schemalagda ämnen</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hantera inlägg</h3>\r\n<ul>\r\n<li>Du kan redigera och radera andra medlemmars inlägg. När du raderar ett inlägg raderar <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> även svaren på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i ett inläggs meny flyttar det till ett annat ämne eller delar ut det till ett nytt ämne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> i menyn för ett inlägg varnar dess författare, se <a href=\"[[help:warnings]]\">Varningar</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> låter alla medlemmar som kan svara redigera inlägget, se <a href=\"[[help:wiki]]\">Wikiinlägg</a>.</li>\r\n<li>I <a href=\"[[help:history]]\">meddelandehistoriken</a> kan du återställa en tidigare version av ett inlägg.</li>\r\n<li>Du kan svara och redigera i låsta ämnen, och dina inlägg kontrolleras inte för spam.</li>\r\n</ul>\r\n<p>Svar som du ofta ger och anteckningar om medlemmar förklaras i <a href=\"[[help:modtools]]\">Standardsvar och moderatoranteckningar</a>.</p>\r\n<p class=\"text-body-secondary small\">Beroende på inställningarna ser moderatorer även inläggens IP-adresser. Medlemmar redigeras, stängs av och bannlyses av administratörerna.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Dina beslut om andra medlemmars inlägg, ämnen och konton skrivs i <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, och medlemmen får en avisering. Medlemmar kan överklaga dem. De öppna överklagandena finns under <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (antalet står på sidan <strong>[[TOOLBAR.MODERATE]]</strong>). Ett överklagande avgörs av en annan moderator i forumet, inte av moderatorn som fattade beslutet; avstängningar av en administratör. Godkänn eller avslå det med ett svar till medlemmen (ett svar krävs för att avslå).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Administratörer</strong> driver forumet: de skapar forumen, bestämmer vem som får göra vad, konfigurerar funktionerna och hanterar medlemmarna.</p>\r\n<p><strong>Moderatorer</strong> tar hand om ett eller flera forum: de håller diskussionerna till ämnet och vänliga, granskar anmälda inlägg, godkänner inlägg i modererade forum och redigerar, flyttar, låser eller raderar ämnen och inlägg vid behov. De kan också varna medlemmar som bryter mot reglerna, se <a href=\"[[help:warnings]]\">Varningar</a>. Ett forums moderatorer visas ovanför dess ämneslista (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Sidan <strong>[[TOOLBAR.TEAM]]</strong> listar alla administratörer och moderatorer (om forumet visar den). Om du har problem med ett inlägg, <a href=\"[[help:report]]\">anmäl det</a>. Vid andra frågor kontaktar du en moderator eller administratör via privat meddelande.</p>\r\n<p>Hur moderatorer arbetar förklaras i <a href=\"[[help:moderating]]\">Moderatorguiden</a>.</p>"
+            "#text": "<p><strong>Administratörer</strong> driver forumet: de skapar forumen, bestämmer vem som får göra vad, konfigurerar funktionerna och hanterar medlemmarna.</p>\r\n<p><strong>Moderatorer</strong> tar hand om ett eller flera forum: de håller diskussionerna till ämnet och vänliga, granskar anmälda inlägg, godkänner inlägg i modererade forum och redigerar, flyttar, låser eller raderar ämnen och inlägg vid behov. De kan också varna medlemmar som bryter mot reglerna, se <a href=\"[[help:warnings]]\">Varningar</a>. Ett forums moderatorer visas ovanför dess ämneslista (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Sidan <strong>[[TOOLBAR.TEAM]]</strong> listar alla administratörer och moderatorer (om forumet visar den). Om du har problem med ett inlägg, <a href=\"[[help:report]]\">anmäl det</a>. Vid andra frågor kontaktar du en moderator eller administratör via privat meddelande.</p>\r\n<p>Hur moderatorer arbetar förklaras i <a href=\"[[help:moderating]]\">Moderatorguiden</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Varje beslut en moderator fattar om ett inlägg, ett ämne eller en medlems konto skrivs i <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (länken finns på sidan <strong>[[TOOLBAR.TEAM]]</strong>): raderade, återställda, låsta, flyttade, sammanslagna, delade och redigerade inlägg och ämnen, varningar och avstängningar, med anledningen. Varningar och avstängningar visas bara för medlemmen och moderatorerna.</p>\r\n<p>Fliken <strong>[[MODERATION_LOG.MINE]]</strong> visar besluten om dina inlägg, ämnen och ditt konto, och du får en avisering för vart och ett. Om ett beslut var fel klickar du på <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> och skriver varför. En annan moderator läser överklagandet och godkänner eller avslår det: ett godkänt överklagande återställer det raderade inlägget eller ämnet, låser upp ämnet, tar bort varningen eller avslutar avstängningen. Du får en avisering med svaret.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Godkänn"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Överklagandet godkändes."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Raderade ett inlägg i {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Raderade ämnet {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Redigerade ett inlägg i {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Låste ämnet {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Slog ihop ämnet {0} med {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Flyttade ett inlägg från {0} till {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Flyttade ämnet {0} till forumet {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Återställde ett inlägg i {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Flyttade inlägg från {0} till {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Avstängd till {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Låste upp ämnet {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Avslutade avstängningen"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Varning för ett inlägg i {0} ({1} poäng)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Alla"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Svar"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Medlemmen läser ditt svar. Det krävs för att avslå ett överklagande."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Skriv ett svar för att avslå överklagandet."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Överklagande"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Medlemmar har överklagat dessa beslut. Läs överklagandet och godkänn eller avslå det: medlemmen får en avisering med ditt svar. Överklaganden av dina egna beslut avgörs av en annan moderator eller en administratör."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Överklaganden"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Överklagande godkänt"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Överklaga"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Du kan inte (längre) överklaga detta beslut."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Skriv varför beslutet var fel."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "En annan moderator läser ditt överklagande och avgör det. Du kan bara överklaga en gång."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Om ett beslut om ditt inlägg, ämne eller konto var fel kan du överklaga det inom {0} dagar: en annan moderator tittar på det igen."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Varför var beslutet fel?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Överklagande öppet"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Överklagande avslaget"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Skicka överklagande"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Ditt överklagande har skickats. Du får en avisering när det har avgjorts."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "En moderator"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Avgör"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Ingen moderator har gjort något här ännu."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Inget att visa"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Ingen moderator har gjort något med dina inlägg, ämnen eller ditt konto."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vad moderatorerna har gjort med inlägg, ämnen och konton, de senaste först."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Att godkänna överklagandet ändrar inte inlägget eller ämnet: flytta eller redigera tillbaka det själv vid behov."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Medlem"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Om mig"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderator"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Det finns inga överklaganden för dig att avgöra."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Inga öppna överklaganden"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Öppna överklaganden"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Ytterligare {0} öppna överklaganden avgörs av en annan moderator (dina egna beslut eller forum du inte modererar)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Ditt beslut"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Anledning"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Avslå"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Överklagandet avslogs."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Modereringslogg"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Godkänns överklagandet ångras beslutet: inlägget eller ämnet återställs, ämnet låses upp, varningen tas bort eller avstängningen avslutas."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Ditt överklagande godkändes: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Ditt överklagande avslogs: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Inga aviseringar"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Omnämnanden, citat, tack och svar i bevakade ämnen visas här."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderering"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderering: {0}"
           },
           {
             "@tag": "SHOW_ALL",

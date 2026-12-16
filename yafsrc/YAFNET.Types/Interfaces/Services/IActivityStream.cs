@@ -198,4 +198,12 @@ public interface IActivityStream
     /// <param name="user">The user who has unlocked the achievement.</param>
     /// <param name="achievementId">The achievement id.</param>
     void AddAchievementToStream(User user, int achievementId);
+
+    /// <summary>
+    /// Adds the notification of a moderation action about the user, or of the decision of the appeal of the user.
+    /// </summary>
+    /// <param name="user">The user the action concerns.</param>
+    /// <param name="action">The moderation action.</param>
+    /// <param name="decided">The appeal was decided (<c>false</c>: a moderator did something).</param>
+    void AddModerationToStream(User user, ModerationAction action, bool decided);
 }

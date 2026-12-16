@@ -1003,8 +1003,16 @@
             "#text": "يعرض سجل تعديلات مشاركة"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "يبت في الطعون"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "يدير الردود الجاهزة"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "يشاهد سجل الإشراف"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "عدد المنتديات الفرعية في قائمة المنتديات."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "أيام تقديم الطعن"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "عدد الأيام التي يمكن للعضو خلالها الطعن في إجراء إشرافي (مشاركة أو موضوع محذوف أو مقفل أو منقول أو معدل، تحذير، إيقاف). يبت مشرف آخر في الطعن. 0: لا طعون."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "أنوية المعالج:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "هل تظهر أوسمة المستخدم في صفحة المشاركات."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "إظهار سجل الإشراف لـ"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "من يرى سجل الإشراف (الرابط في صفحة الفريق): ما فعله المشرفون بالمشاركات والمواضيع في المنتديات التي يمكن للعضو قراءتها. يراه المشرفون دائمًا. يرى كل عضو الإجراءات المتعلقة بمشاركاته وحسابه ويمكنه الطعن فيها."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "إظهار أسماء المشرفين في سجل الإشراف"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "معطل: يرى الأعضاء \"مشرف\" بدلًا من الاسم (وكذلك في الردود على الطعون). يرى المشرفون والمديرون الأسماء دائمًا."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>يرى المشرفون <strong>[[TOOLBAR.MODERATE]]</strong> في الشريط العلوي. تسرد الصفحة المنتديات التي تشرف عليها مع عدد <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> و<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>في المنتديات الخاضعة للإشراف (وللأعضاء الذين يجب مراجعة مشاركاتهم) لا تظهر المشاركات الجديدة إلا بعد موافقة مشرف عليها. راجع المشاركة وانقر على <strong>[[MODERATE_FORUM.APPROVE]]</strong> أو احذفها. لمعالجة مشاركات كثيرة دفعة واحدة، حدّدها (أو <strong>[[MODERATE.SELECT_ALL]]</strong>) وانقر على <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> أو <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>بجانب كل مشاركة ترى كاتبها: عدد مشاركاته، ومنذ متى هو عضو، والشارة <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (راجع <a href=\"[[help:newmembers]]\">حدود الأعضاء الجدد</a>)، وعدد <a href=\"[[help:modtools]]\">ملاحظات المشرفين</a>، وعنوان IP للمشاركة إذا كان بإمكانك رؤية عناوين IP.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>تعرض القائمة المشاركات المُبلَّغ عنها مع الأسباب ومن أبلغ عنها. اقرأ المشاركة (وسجلها إذا كانت قد عُدّلت)، واتخذ إجراءً إذا لزم الأمر (عدّل المشاركة أو احذفها، أو تحدّث مع كاتبها) وانقر على <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">إدارة المواضيع</h3>\r\n<ul>\r\n<li>في الموضوع، يوفر <strong>[[POSTS.MANAGE_TOPIC]]</strong> الخيارات <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong> و<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> و<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. ويمكن للموضوع المنقول أن يترك رابطًا في المنتدى القديم لبضعة أيام.</li><li>ينقل <strong>[[MERGETOPIC.TITLE]]</strong> جميع مشاركات الموضوع إلى موضوع آخر (حتى في منتدى آخر تشرف عليه)، مرتبةً حسب تواريخها؛ وينتقل معها متابعو الموضوع ووسومه ومسودات الردود، ويمكن أن يبقى الموضوع المدموج رابطًا إلى الموضوع الآخر لبضعة أيام.</li><li>يسرد <strong>[[SPLITTOPIC.TITLE]]</strong> مشاركات الموضوع: تُنقل المشاركات المحددة إلى موضوع جديد أو إلى موضوع آخر، وتبقى المشاركة الأولى. يحدد <strong>[[SPLITTOPIC.FROM_HERE]]</strong> في قائمة المشاركة تلك المشاركة والمشاركات التالية لها.</li>\r\n<li>يسرد <strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> جميع مواضيع المنتدى: حدّد عدة مواضيع واقفلها أو انقلها أو احذفها دفعة واحدة.</li>\r\n<li>تُعيَّن المواضيع المثبتة والإعلانات من <strong>[[POSTMESSAGE.PRIORITY]]</strong> عند تعديل المشاركة الأولى، والمواضيع الدائمة (التي لا يزيلها التنظيف التلقائي) من <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. ويمكن نشر المواضيع الجديدة لاحقًا، راجع <a href=\"[[help:drafts]]\">المسودات والمواضيع المجدولة</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">إدارة المشاركات</h3>\r\n<ul>\r\n<li>يمكنك تعديل مشاركات الأعضاء الآخرين وحذفها. عند حذف مشاركة، يحذف <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> الردود عليها أيضًا.</li>\r\n<li>ينقل <strong>[[BUTTON.BUTTON_MOVE]]</strong> في قائمة المشاركة المشاركةَ إلى موضوع آخر أو يفصلها في موضوع جديد (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>، <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>يحذّر <strong>[[WARNUSER.TITLE]]</strong> في قائمة المشاركة كاتبها، راجع <a href=\"[[help:warnings]]\">التحذيرات</a>.</li>\r\n<li>يتيح <strong>[[POSTS.WIKI_MAKE]]</strong> لجميع الأعضاء الذين يستطيعون الرد تعديل المشاركة، راجع <a href=\"[[help:wiki]]\">مشاركات الويكي</a>.</li>\r\n<li>في <a href=\"[[help:history]]\">سجل المشاركة</a> يمكنك استعادة نسخة سابقة من المشاركة.</li>\r\n<li>يمكنك الرد والتعديل في المواضيع المقفلة، ولا تُفحص مشاركاتك بحثًا عن الرسائل المزعجة.</li>\r\n</ul>\r\n<p>الإجابات التي تقدمها كثيرًا والملاحظات عن الأعضاء مشروحة في <a href=\"[[help:modtools]]\">الردود الجاهزة وملاحظات المشرفين</a>.</p>\r\n<p class=\"text-body-secondary small\">بحسب الإعدادات، يرى المشرفون أيضًا عناوين IP للمشاركات. أما تعديل الأعضاء وإيقافهم وحظرهم فيتولاه المديرون.</p>"
+            "#text": "<p>يرى المشرفون <strong>[[TOOLBAR.MODERATE]]</strong> في الشريط العلوي. تسرد الصفحة المنتديات التي تشرف عليها مع عدد <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> و<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>في المنتديات الخاضعة للإشراف (وللأعضاء الذين يجب مراجعة مشاركاتهم) لا تظهر المشاركات الجديدة إلا بعد موافقة مشرف عليها. راجع المشاركة وانقر على <strong>[[MODERATE_FORUM.APPROVE]]</strong> أو احذفها. لمعالجة مشاركات كثيرة دفعة واحدة، حدّدها (أو <strong>[[MODERATE.SELECT_ALL]]</strong>) وانقر على <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> أو <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>بجانب كل مشاركة ترى كاتبها: عدد مشاركاته، ومنذ متى هو عضو، والشارة <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (راجع <a href=\"[[help:newmembers]]\">حدود الأعضاء الجدد</a>)، وعدد <a href=\"[[help:modtools]]\">ملاحظات المشرفين</a>، وعنوان IP للمشاركة إذا كان بإمكانك رؤية عناوين IP.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>تعرض القائمة المشاركات المُبلَّغ عنها مع الأسباب ومن أبلغ عنها. اقرأ المشاركة (وسجلها إذا كانت قد عُدّلت)، واتخذ إجراءً إذا لزم الأمر (عدّل المشاركة أو احذفها، أو تحدّث مع كاتبها) وانقر على <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">إدارة المواضيع</h3>\r\n<ul>\r\n<li>في الموضوع، يوفر <strong>[[POSTS.MANAGE_TOPIC]]</strong> الخيارات <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong> و<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> و<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. ويمكن للموضوع المنقول أن يترك رابطًا في المنتدى القديم لبضعة أيام.</li><li>ينقل <strong>[[MERGETOPIC.TITLE]]</strong> جميع مشاركات الموضوع إلى موضوع آخر (حتى في منتدى آخر تشرف عليه)، مرتبةً حسب تواريخها؛ وينتقل معها متابعو الموضوع ووسومه ومسودات الردود، ويمكن أن يبقى الموضوع المدموج رابطًا إلى الموضوع الآخر لبضعة أيام.</li><li>يسرد <strong>[[SPLITTOPIC.TITLE]]</strong> مشاركات الموضوع: تُنقل المشاركات المحددة إلى موضوع جديد أو إلى موضوع آخر، وتبقى المشاركة الأولى. يحدد <strong>[[SPLITTOPIC.FROM_HERE]]</strong> في قائمة المشاركة تلك المشاركة والمشاركات التالية لها.</li>\r\n<li>يسرد <strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> جميع مواضيع المنتدى: حدّد عدة مواضيع واقفلها أو انقلها أو احذفها دفعة واحدة.</li>\r\n<li>تُعيَّن المواضيع المثبتة والإعلانات من <strong>[[POSTMESSAGE.PRIORITY]]</strong> عند تعديل المشاركة الأولى، والمواضيع الدائمة (التي لا يزيلها التنظيف التلقائي) من <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. ويمكن نشر المواضيع الجديدة لاحقًا، راجع <a href=\"[[help:drafts]]\">المسودات والمواضيع المجدولة</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">إدارة المشاركات</h3>\r\n<ul>\r\n<li>يمكنك تعديل مشاركات الأعضاء الآخرين وحذفها. عند حذف مشاركة، يحذف <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> الردود عليها أيضًا.</li>\r\n<li>ينقل <strong>[[BUTTON.BUTTON_MOVE]]</strong> في قائمة المشاركة المشاركةَ إلى موضوع آخر أو يفصلها في موضوع جديد (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>، <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>يحذّر <strong>[[WARNUSER.TITLE]]</strong> في قائمة المشاركة كاتبها، راجع <a href=\"[[help:warnings]]\">التحذيرات</a>.</li>\r\n<li>يتيح <strong>[[POSTS.WIKI_MAKE]]</strong> لجميع الأعضاء الذين يستطيعون الرد تعديل المشاركة، راجع <a href=\"[[help:wiki]]\">مشاركات الويكي</a>.</li>\r\n<li>في <a href=\"[[help:history]]\">سجل المشاركة</a> يمكنك استعادة نسخة سابقة من المشاركة.</li>\r\n<li>يمكنك الرد والتعديل في المواضيع المقفلة، ولا تُفحص مشاركاتك بحثًا عن الرسائل المزعجة.</li>\r\n</ul>\r\n<p>الإجابات التي تقدمها كثيرًا والملاحظات عن الأعضاء مشروحة في <a href=\"[[help:modtools]]\">الردود الجاهزة وملاحظات المشرفين</a>.</p>\r\n<p class=\"text-body-secondary small\">بحسب الإعدادات، يرى المشرفون أيضًا عناوين IP للمشاركات. أما تعديل الأعضاء وإيقافهم وحظرهم فيتولاه المديرون.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>تُسجَّل قراراتك بشأن مشاركات ومواضيع وحسابات الأعضاء الآخرين في <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>، ويتلقى العضو إشعارًا. يمكن للأعضاء الطعن فيها. الطعون المفتوحة موجودة في <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (عددها في صفحة <strong>[[TOOLBAR.MODERATE]]</strong>). يبت في الطعن مشرف آخر للمنتدى، وليس المشرف الذي اتخذ القرار؛ ويبت مدير في الإيقافات. اقبله أو ارفضه مع رد للعضو (الرد مطلوب للرفض).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>المديرون</strong> يديرون المنتدى: ينشئون المنتديات، ويقررون من يحق له فعل ماذا، ويُعدّون الميزات، ويديرون الأعضاء.</p>\r\n<p><strong>المشرفون</strong> يعتنون بمنتدى أو أكثر: يحافظون على النقاشات ضمن الموضوع وودية، ويراجعون المشاركات المُبلَّغ عنها، ويوافقون على المشاركات في المنتديات الخاضعة للإشراف، ويعدّلون المواضيع والمشاركات أو ينقلونها أو يقفلونها أو يحذفونها عند الحاجة. ويمكنهم أيضًا تحذير الأعضاء الذين يخالفون القواعد، راجع <a href=\"[[help:warnings]]\">التحذيرات</a>. يظهر مشرفو المنتدى فوق قائمة مواضيعه (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>تسرد صفحة <strong>[[TOOLBAR.TEAM]]</strong> جميع المديرين والمشرفين (إذا كان المنتدى يعرضها). إذا واجهت مشكلة مع مشاركة، <a href=\"[[help:report]]\">أبلغ عنها</a>. ولأسئلة أخرى تواصل مع مشرف أو مدير برسالة خاصة.</p>\r\n<p>طريقة عمل المشرفين مشروحة في <a href=\"[[help:moderating]]\">دليل المشرف</a>.</p>"
+            "#text": "<p><strong>المديرون</strong> يديرون المنتدى: ينشئون المنتديات، ويقررون من يحق له فعل ماذا، ويُعدّون الميزات، ويديرون الأعضاء.</p>\r\n<p><strong>المشرفون</strong> يعتنون بمنتدى أو أكثر: يحافظون على النقاشات ضمن الموضوع وودية، ويراجعون المشاركات المُبلَّغ عنها، ويوافقون على المشاركات في المنتديات الخاضعة للإشراف، ويعدّلون المواضيع والمشاركات أو ينقلونها أو يقفلونها أو يحذفونها عند الحاجة. ويمكنهم أيضًا تحذير الأعضاء الذين يخالفون القواعد، راجع <a href=\"[[help:warnings]]\">التحذيرات</a>. يظهر مشرفو المنتدى فوق قائمة مواضيعه (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>تسرد صفحة <strong>[[TOOLBAR.TEAM]]</strong> جميع المديرين والمشرفين (إذا كان المنتدى يعرضها). إذا واجهت مشكلة مع مشاركة، <a href=\"[[help:report]]\">أبلغ عنها</a>. ولأسئلة أخرى تواصل مع مشرف أو مدير برسالة خاصة.</p>\r\n<p>طريقة عمل المشرفين مشروحة في <a href=\"[[help:moderating]]\">دليل المشرف</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>يُسجَّل كل قرار يتخذه مشرف بشأن مشاركة أو موضوع أو حساب عضو في <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (الرابط في صفحة <strong>[[TOOLBAR.TEAM]]</strong>): المشاركات والمواضيع المحذوفة والمستعادة والمقفلة والمنقولة والمدمجة والمقسمة والمعدلة، والتحذيرات والإيقافات، مع السبب. لا تظهر التحذيرات والإيقافات إلا للعضو والمشرفين.</p>\r\n<p>يعرض التبويب <strong>[[MODERATION_LOG.MINE]]</strong> القرارات المتعلقة بمشاركاتك ومواضيعك وحسابك، وتتلقى إشعارًا بكل منها. إذا كان القرار خاطئًا، فانقر <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> واكتب السبب. يقرأ مشرف آخر الطعن ويقبله أو يرفضه: الطعن المقبول يستعيد المشاركة أو الموضوع المحذوف، أو يفتح الموضوع، أو يزيل التحذير، أو ينهي الإيقاف. ستتلقى إشعارًا بالرد.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "قبول"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "تم قبول الطعن."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "حذف مشاركة في {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "حذف الموضوع {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "عدّل مشاركة في {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "أقفل الموضوع {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "دمج الموضوع {0} في {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "نقل مشاركة من {0} إلى {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "نقل الموضوع {0} إلى المنتدى {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "استعاد مشاركة في {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "نقل مشاركات من {0} إلى {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "موقوف حتى {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "فتح الموضوع {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "أنهى الإيقاف"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "حذّر بسبب مشاركة في {0} ({1} نقاط)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "الكل"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "الرد"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "يقرأ العضو ردك. وهو مطلوب لرفض الطعن."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "يرجى كتابة رد لرفض الطعن."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "الطعن"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "طعن الأعضاء في هذه القرارات. اقرأ الطعن ثم اقبله أو ارفضه: يتلقى العضو إشعارًا بردك. يبت في الطعون على قراراتك مشرف آخر أو مدير."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "الطعون"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "تم قبول الطعن"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "طعن"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "لا يمكنك الطعن في هذا القرار (بعد الآن)."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "يرجى كتابة سبب خطأ القرار."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "يقرأ مشرف آخر طعنك ويبت فيه. يمكنك الطعن مرة واحدة فقط."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "إذا كان قرار بشأن مشاركتك أو موضوعك أو حسابك خاطئًا، يمكنك الطعن فيه خلال {0} يومًا: ينظر فيه مشرف آخر من جديد."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "لماذا كان القرار خاطئًا؟"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "الطعن مفتوح"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "تم رفض الطعن"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "إرسال الطعن"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "تم إرسال طعنك. ستتلقى إشعارًا عند البت فيه."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "مشرف"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "البت"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "لم يقم أي مشرف بأي إجراء هنا بعد."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "لا شيء لعرضه"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "لم يقم أي مشرف بأي إجراء على مشاركاتك أو مواضيعك أو حسابك."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "ما فعله المشرفون بالمشاركات والمواضيع والحسابات، الأحدث أولًا."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "قبول الطعن لا يغير المشاركة أو الموضوع: انقلها أو عدّلها بنفسك إذا لزم الأمر."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "العضو"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "ما يخصني"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "المشرف"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "لا توجد طعون عليك البت فيها."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "لا توجد طعون مفتوحة"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "طعون مفتوحة"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "{0} طعون مفتوحة أخرى يبت فيها مشرف آخر (قراراتك أو منتديات لا تشرف عليها)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "قرارك"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "السبب"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "رفض"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "تم رفض الطعن."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "سجل الإشراف"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "قبول الطعن يلغي القرار: تتم استعادة المشاركة أو الموضوع، أو فتح الموضوع، أو إزالة التحذير، أو إنهاء الإيقاف."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "تم قبول طعنك: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "تم رفض طعنك: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "لا توجد إشعارات"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "تظهر هنا الإشارات والاقتباسات والشكر والردود في المواضيع المتابَعة."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "الإشراف"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "الإشراف: {0}"
           },
           {
             "@tag": "SHOW_ALL",

@@ -1003,8 +1003,16 @@
             "#text": "Consulte l'historique d'un message"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Statue sur des recours"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Gère les réponses types"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Consulte le journal de modération"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Le nombre de sous-forums dans la liste des forums."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Jours pour faire un recours"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Pendant combien de jours un membre peut faire un recours contre une action de modération (un message ou un sujet supprimé, verrouillé, déplacé ou modifié, un avertissement, une suspension). Un autre modérateur statue sur le recours. 0 : pas de recours."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Cœurs de processeur :"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Les médailles d'un utilisateur doivent-elles être visibles sur la page des messages ?"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Afficher le journal de modération à"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Qui voit le journal de modération (le lien est sur la page de l'équipe) : ce que les modérateurs ont fait des messages et des sujets dans les forums que le membre peut lire. Les modérateurs le voient toujours. Chaque membre voit les actions concernant ses propres messages et son compte et peut faire un recours contre elles."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Afficher les noms des modérateurs dans le journal de modération"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Désactivé : les membres voient « Un modérateur » au lieu du nom (aussi dans les réponses aux recours). Les modérateurs et les administrateurs voient toujours les noms."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Les modérateurs voient <strong>[[TOOLBAR.MODERATE]]</strong> dans l’en-tête. La page liste les forums que vous modérez avec le nombre de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> et de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Dans les forums modérés (et pour les membres dont les messages doivent être vérifiés), les nouveaux messages ne sont affichés qu’après avoir été approuvés par un modérateur. Vérifiez le message et cliquez sur <strong>[[MODERATE_FORUM.APPROVE]]</strong> ou supprimez-le. Pour traiter plusieurs messages à la fois, sélectionnez-les (ou <strong>[[MODERATE.SELECT_ALL]]</strong>) et cliquez sur <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> ou <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>À côté de chaque message, vous voyez son auteur : son nombre de messages, depuis quand il est membre, le badge <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (voir <a href=\"[[help:newmembers]]\">Limites pour les nouveaux membres</a>), le nombre de <a href=\"[[help:modtools]]\">notes des modérateurs</a> et, si vous pouvez voir les adresses IP, l’adresse IP du message.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La liste affiche les messages signalés avec les raisons et les personnes qui les ont signalés. Lisez le message (et son historique s’il a été modifié), agissez si nécessaire (modifiez ou supprimez le message, parlez à l’auteur) et cliquez sur <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gérer les sujets</h3>\r\n<ul>\r\n<li>Dans un sujet, <strong>[[POSTS.MANAGE_TOPIC]]</strong> propose <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> et <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un sujet déplacé peut laisser un lien dans l’ancien forum pendant quelques jours.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> déplace tous les messages du sujet dans un autre sujet (aussi dans un autre forum que vous modérez), triés par date ; les abonnements, les mots-clés et les brouillons de réponse les suivent, et le sujet fusionné peut rester quelques jours comme lien vers l’autre sujet.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> liste les messages du sujet : les messages sélectionnés sont déplacés vers un nouveau sujet ou vers un autre sujet, le premier message reste. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> dans le menu d’un message sélectionne ce message et les suivants.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liste tous les sujets d’un forum : sélectionnez-en plusieurs et verrouillez-les, déplacez-les ou supprimez-les d’un coup.</li>\r\n<li>Les sujets épinglés et les annonces se définissent avec <strong>[[POSTMESSAGE.PRIORITY]]</strong> lorsque vous modifiez le premier message, les sujets persistants (ils ne sont pas supprimés par le nettoyage automatique) avec <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Les nouveaux sujets peuvent être publiés plus tard, voir <a href=\"[[help:drafts]]\">Brouillons et sujets programmés</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gérer les messages</h3>\r\n<ul>\r\n<li>Vous pouvez modifier et supprimer les messages des autres membres. Lorsque vous supprimez un message, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> supprime aussi les réponses à ce message.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> dans le menu d’un message le déplace vers un autre sujet ou le sépare dans un nouveau sujet (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> dans le menu d’un message avertit son auteur, voir <a href=\"[[help:warnings]]\">Avertissements</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> permet à tous les membres pouvant répondre de modifier le message, voir <a href=\"[[help:wiki]]\">Messages wiki</a>.</li>\r\n<li>Dans l’<a href=\"[[help:history]]\">historique des messages</a>, vous pouvez restaurer une version précédente d’un message.</li>\r\n<li>Vous pouvez répondre et modifier dans les sujets verrouillés, et vos messages ne sont pas vérifiés contre le spam.</li>\r\n</ul>\r\n<p>Les réponses que vous donnez souvent et les notes sur les membres sont expliquées dans <a href=\"[[help:modtools]]\">Réponses types et notes des modérateurs</a>.</p>\r\n<p class=\"text-body-secondary small\">Selon les paramètres, les modérateurs voient aussi les adresses IP des messages. Les membres sont modifiés, suspendus et bannis par les administrateurs.</p>"
+            "#text": "<p>Les modérateurs voient <strong>[[TOOLBAR.MODERATE]]</strong> dans l’en-tête. La page liste les forums que vous modérez avec le nombre de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> et de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Dans les forums modérés (et pour les membres dont les messages doivent être vérifiés), les nouveaux messages ne sont affichés qu’après avoir été approuvés par un modérateur. Vérifiez le message et cliquez sur <strong>[[MODERATE_FORUM.APPROVE]]</strong> ou supprimez-le. Pour traiter plusieurs messages à la fois, sélectionnez-les (ou <strong>[[MODERATE.SELECT_ALL]]</strong>) et cliquez sur <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> ou <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>À côté de chaque message, vous voyez son auteur : son nombre de messages, depuis quand il est membre, le badge <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (voir <a href=\"[[help:newmembers]]\">Limites pour les nouveaux membres</a>), le nombre de <a href=\"[[help:modtools]]\">notes des modérateurs</a> et, si vous pouvez voir les adresses IP, l’adresse IP du message.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La liste affiche les messages signalés avec les raisons et les personnes qui les ont signalés. Lisez le message (et son historique s’il a été modifié), agissez si nécessaire (modifiez ou supprimez le message, parlez à l’auteur) et cliquez sur <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gérer les sujets</h3>\r\n<ul>\r\n<li>Dans un sujet, <strong>[[POSTS.MANAGE_TOPIC]]</strong> propose <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> et <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un sujet déplacé peut laisser un lien dans l’ancien forum pendant quelques jours.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> déplace tous les messages du sujet dans un autre sujet (aussi dans un autre forum que vous modérez), triés par date ; les abonnements, les mots-clés et les brouillons de réponse les suivent, et le sujet fusionné peut rester quelques jours comme lien vers l’autre sujet.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> liste les messages du sujet : les messages sélectionnés sont déplacés vers un nouveau sujet ou vers un autre sujet, le premier message reste. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> dans le menu d’un message sélectionne ce message et les suivants.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liste tous les sujets d’un forum : sélectionnez-en plusieurs et verrouillez-les, déplacez-les ou supprimez-les d’un coup.</li>\r\n<li>Les sujets épinglés et les annonces se définissent avec <strong>[[POSTMESSAGE.PRIORITY]]</strong> lorsque vous modifiez le premier message, les sujets persistants (ils ne sont pas supprimés par le nettoyage automatique) avec <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Les nouveaux sujets peuvent être publiés plus tard, voir <a href=\"[[help:drafts]]\">Brouillons et sujets programmés</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gérer les messages</h3>\r\n<ul>\r\n<li>Vous pouvez modifier et supprimer les messages des autres membres. Lorsque vous supprimez un message, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> supprime aussi les réponses à ce message.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> dans le menu d’un message le déplace vers un autre sujet ou le sépare dans un nouveau sujet (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> dans le menu d’un message avertit son auteur, voir <a href=\"[[help:warnings]]\">Avertissements</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> permet à tous les membres pouvant répondre de modifier le message, voir <a href=\"[[help:wiki]]\">Messages wiki</a>.</li>\r\n<li>Dans l’<a href=\"[[help:history]]\">historique des messages</a>, vous pouvez restaurer une version précédente d’un message.</li>\r\n<li>Vous pouvez répondre et modifier dans les sujets verrouillés, et vos messages ne sont pas vérifiés contre le spam.</li>\r\n</ul>\r\n<p>Les réponses que vous donnez souvent et les notes sur les membres sont expliquées dans <a href=\"[[help:modtools]]\">Réponses types et notes des modérateurs</a>.</p>\r\n<p class=\"text-body-secondary small\">Selon les paramètres, les modérateurs voient aussi les adresses IP des messages. Les membres sont modifiés, suspendus et bannis par les administrateurs.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Vos décisions concernant les messages, les sujets et les comptes d'autres membres sont inscrites dans le <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, et le membre reçoit une notification. Les membres peuvent faire un recours contre elles. Les recours ouverts se trouvent sous <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (leur nombre figure sur la page <strong>[[TOOLBAR.MODERATE]]</strong>). Un recours est tranché par un autre modérateur du forum, pas par le modérateur qui a pris la décision ; les suspensions par un administrateur. Acceptez-le ou rejetez-le avec une réponse pour le membre (une réponse est obligatoire pour le rejeter).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Les administrateurs</strong> gèrent le forum : ils créent les forums, décident qui peut faire quoi, configurent les fonctions et gèrent les membres.</p>\r\n<p><strong>Les modérateurs</strong> s’occupent d’un ou de plusieurs forums : ils veillent à ce que les discussions restent dans le sujet et cordiales, examinent les messages signalés, approuvent les messages dans les forums modérés, et modifient, déplacent, verrouillent ou suppriment des sujets et des messages si nécessaire. Ils peuvent aussi avertir les membres qui enfreignent les règles, voir <a href=\"[[help:warnings]]\">Avertissements</a>. Les modérateurs d’un forum sont indiqués au-dessus de sa liste de sujets (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>La page <strong>[[TOOLBAR.TEAM]]</strong> liste tous les administrateurs et modérateurs (si le forum l’affiche). Si vous avez un problème avec un message, <a href=\"[[help:report]]\">signalez-le</a>. Pour d’autres questions, contactez un modérateur ou un administrateur par message privé.</p>\r\n<p>Le travail des modérateurs est expliqué dans le <a href=\"[[help:moderating]]\">Guide du modérateur</a>.</p>"
+            "#text": "<p><strong>Les administrateurs</strong> gèrent le forum : ils créent les forums, décident qui peut faire quoi, configurent les fonctions et gèrent les membres.</p>\r\n<p><strong>Les modérateurs</strong> s’occupent d’un ou de plusieurs forums : ils veillent à ce que les discussions restent dans le sujet et cordiales, examinent les messages signalés, approuvent les messages dans les forums modérés, et modifient, déplacent, verrouillent ou suppriment des sujets et des messages si nécessaire. Ils peuvent aussi avertir les membres qui enfreignent les règles, voir <a href=\"[[help:warnings]]\">Avertissements</a>. Les modérateurs d’un forum sont indiqués au-dessus de sa liste de sujets (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>La page <strong>[[TOOLBAR.TEAM]]</strong> liste tous les administrateurs et modérateurs (si le forum l’affiche). Si vous avez un problème avec un message, <a href=\"[[help:report]]\">signalez-le</a>. Pour d’autres questions, contactez un modérateur ou un administrateur par message privé.</p>\r\n<p>Le travail des modérateurs est expliqué dans le <a href=\"[[help:moderating]]\">Guide du modérateur</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Chaque décision d'un modérateur concernant un message, un sujet ou le compte d'un membre est inscrite dans le <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (le lien est sur la page <strong>[[TOOLBAR.TEAM]]</strong>) : messages et sujets supprimés, restaurés, verrouillés, déplacés, fusionnés, scindés et modifiés, avertissements et suspensions, avec la raison. Les avertissements et les suspensions ne sont visibles que par le membre et les modérateurs.</p>\r\n<p>L'onglet <strong>[[MODERATION_LOG.MINE]]</strong> liste les décisions concernant vos messages, vos sujets et votre compte, et vous recevez une notification pour chacune. Si une décision était erronée, cliquez sur <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> et expliquez pourquoi. Un autre modérateur lit le recours et l'accepte ou le rejette : un recours accepté restaure le message ou le sujet supprimé, déverrouille le sujet, retire l'avertissement ou lève la suspension. Vous recevez une notification avec la réponse.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Accepter"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Le recours a été accepté."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "A supprimé un message dans {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "A supprimé le sujet {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "A modifié un message dans {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "A verrouillé le sujet {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "A fusionné le sujet {0} dans {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "A déplacé un message de {0} vers {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "A déplacé le sujet {0} vers le forum {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "A restauré un message dans {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "A déplacé des messages de {0} vers {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Suspendu jusqu'au {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "A déverrouillé le sujet {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "A levé la suspension"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Avertissement pour un message dans {0} ({1} points)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Tout"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Réponse"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Le membre lit votre réponse. Elle est obligatoire pour rejeter un recours."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Veuillez écrire une réponse pour rejeter le recours."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Recours"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Des membres ont fait un recours contre ces décisions. Lisez le recours, puis acceptez-le ou rejetez-le : le membre reçoit une notification avec votre réponse. Les recours contre vos propres décisions sont tranchés par un autre modérateur ou un administrateur."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Recours"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Recours accepté"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Faire un recours"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Vous ne pouvez (plus) faire de recours contre cette décision."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Veuillez écrire pourquoi la décision était erronée."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Un autre modérateur lit votre recours et statue. Vous ne pouvez faire qu'un seul recours."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Si une décision concernant votre message, votre sujet ou votre compte était erronée, vous pouvez faire un recours dans les {0} jours : un autre modérateur la réexamine."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Pourquoi la décision était-elle erronée ?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Recours ouvert"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Recours rejeté"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Envoyer le recours"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Votre recours a été envoyé. Vous recevrez une notification lorsqu'il aura été statué."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Un modérateur"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Statuer"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Aucun modérateur n'a encore rien fait ici."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Rien à afficher"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Aucun modérateur n'a rien fait de vos messages, sujets ou de votre compte."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Ce que les modérateurs ont fait des messages, des sujets et des comptes, les plus récents d'abord."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Accepter le recours ne modifie pas le message ou le sujet : déplacez-le ou modifiez-le vous-même si nécessaire."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Membre"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Me concernant"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Modérateur"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Vous n'avez aucun recours à trancher."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Aucun recours ouvert"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Recours ouverts"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "{0} autres recours ouverts sont tranchés par un autre modérateur (vos propres décisions ou des forums que vous ne modérez pas)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Votre décision"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Raison"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Rejeter"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Le recours a été rejeté."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Journal de modération"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Accepter le recours annule la décision : le message ou le sujet est restauré, le sujet déverrouillé, l'avertissement retiré ou la suspension levée."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Votre recours a été accepté : {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Votre recours a été rejeté : {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Aucune notification"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Les mentions, citations, remerciements et réponses aux sujets surveillés apparaissent ici."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Modération"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Modération : {0}"
           },
           {
             "@tag": "SHOW_ALL",

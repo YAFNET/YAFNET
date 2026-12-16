@@ -201,6 +201,14 @@ public class DeleteMessageModel : ForumPage
             this.DeleteAllPosts && isModerator,
             this.EraseMessage && this.PageBoardContext.IsAdmin);
 
+        // the moderation log (not the own post)
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.DeletePost,
+            this.PageBoardContext.PageMessage.UserID,
+            this.PageBoardContext.PageTopic,
+            this.PageBoardContext.PageMessage.ID,
+            this.ReasonEditor);
+
         var topic = await this.GetRepository<Topic>().GetByIdAsync(this.PageBoardContext.PageMessage.TopicID);
 
         // If topic has been deleted, redirect to topic list for active forum, else show remaining posts for topic
@@ -231,6 +239,12 @@ public class DeleteMessageModel : ForumPage
             this.PageBoardContext.PageMessage.TopicID,
             this.PageBoardContext.PageMessage,
             this.PageBoardContext.ForumModeratorAccess || this.PageBoardContext.IsAdmin);
+
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.RestorePost,
+            this.PageBoardContext.PageMessage.UserID,
+            this.PageBoardContext.PageTopic,
+            this.PageBoardContext.PageMessage.ID);
 
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Post,

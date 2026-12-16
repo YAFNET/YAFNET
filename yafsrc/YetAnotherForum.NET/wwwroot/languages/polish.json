@@ -1003,8 +1003,16 @@
             "#text": "Przegląda historię wiadomości"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Rozpatruje odwołania"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Zarządza gotowymi odpowiedziami"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Przegląda dziennik moderacji"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Liczba podforów na liście forów."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Dni na odwołanie"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Przez ile dni użytkownik może odwołać się od działania moderacji (usunięty, zamknięty, przeniesiony lub edytowany post albo temat, ostrzeżenie, zawieszenie). O odwołaniu decyduje inny moderator. 0: brak odwołań."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Rdzenie procesora:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Czy medale użytkownika mają być widoczne na stronie tematu."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Pokazuj dziennik moderacji"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Kto widzi dziennik moderacji (link jest na stronie zespołu): co moderatorzy zrobili z postami i tematami w forach, które użytkownik może czytać. Moderatorzy widzą go zawsze. Każdy użytkownik widzi działania dotyczące własnych postów i konta i może się od nich odwołać."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Pokazuj nazwy moderatorów w dzienniku moderacji"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Wyłączone: użytkownicy widzą „Moderator” zamiast nazwy (także w odpowiedziach na odwołania). Moderatorzy i administratorzy zawsze widzą nazwy."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorzy widzą <strong>[[TOOLBAR.MODERATE]]</strong> w nagłówku. Strona wymienia fora, które moderujesz, z liczbą <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> i <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Na forach moderowanych (oraz w przypadku użytkowników, których posty muszą być sprawdzane) nowe posty są pokazywane dopiero po zatwierdzeniu przez moderatora. Sprawdź post i kliknij <strong>[[MODERATE_FORUM.APPROVE]]</strong> albo go usuń. Aby obsłużyć wiele postów naraz, zaznacz je (lub użyj opcji <strong>[[MODERATE.SELECT_ALL]]</strong>) i kliknij <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> lub <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Obok każdego postu widzisz jego autora: liczbę postów, od kiedy jest użytkownikiem forum, odznakę <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (zobacz <a href=\"[[help:newmembers]]\">Ograniczenia dla nowych użytkowników</a>), liczbę <a href=\"[[help:modtools]]\">notatek moderatorów</a> oraz, jeśli możesz widzieć adresy IP, adres IP postu.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista pokazuje zgłoszone posty z powodami i tym, kto je zgłosił. Przeczytaj post (i jego historię, jeśli był edytowany), podejmij działania w razie potrzeby (edytuj lub usuń post, porozmawiaj z autorem) i kliknij <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zarządzanie tematami</h3>\r\n<ul>\r\n<li>W temacie <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferuje <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> i <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Przeniesiony temat może zostawić link w starym forum na kilka dni.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> przenosi wszystkie posty tematu do innego tematu (także na innym forum, które moderujesz), posortowane według daty; obserwujący, tagi i wersje robocze odpowiedzi przechodzą razem z nimi, a scalony temat może przez kilka dni pozostać jako link do drugiego tematu.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> wymienia posty tematu: zaznaczone posty zostają przeniesione do nowego lub innego tematu, pierwszy post pozostaje. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> w menu posta zaznacza ten post i wszystkie kolejne.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> wymienia wszystkie tematy forum: zaznacz kilka i zamknij, przenieś lub usuń je naraz.</li>\r\n<li>Tematy przyklejone i ogłoszenia ustawiasz za pomocą <strong>[[POSTMESSAGE.PRIORITY]]</strong> podczas edycji pierwszego postu, tematy trwałe (nie są usuwane przez automatyczne czyszczenie) za pomocą <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nowe tematy można opublikować później, zobacz <a href=\"[[help:drafts]]\">Wersje robocze i zaplanowane tematy</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Zarządzanie postami</h3>\r\n<ul>\r\n<li>Możesz edytować i usuwać posty innych użytkowników. Przy usuwaniu postu <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> usuwa też odpowiedzi na niego.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> w menu postu przenosi go do innego tematu lub wydziela do nowego tematu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> w menu postu ostrzega jego autora, zobacz <a href=\"[[help:warnings]]\">Ostrzeżenia</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> pozwala edytować post wszystkim użytkownikom, którzy mogą odpowiadać, zobacz <a href=\"[[help:wiki]]\">Posty wiki</a>.</li>\r\n<li>W <a href=\"[[help:history]]\">historii postu</a> możesz przywrócić wcześniejszą wersję postu.</li>\r\n<li>Możesz odpowiadać i edytować w zamkniętych tematach, a twoje posty nie są sprawdzane pod kątem spamu.</li>\r\n</ul>\r\n<p>Często udzielane odpowiedzi i notatki o użytkownikach opisuje temat <a href=\"[[help:modtools]]\">Gotowe odpowiedzi i notatki moderatorów</a>.</p>\r\n<p class=\"text-body-secondary small\">W zależności od ustawień moderatorzy widzą też adresy IP postów. Użytkowników edytują, zawieszają i banują administratorzy.</p>"
+            "#text": "<p>Moderatorzy widzą <strong>[[TOOLBAR.MODERATE]]</strong> w nagłówku. Strona wymienia fora, które moderujesz, z liczbą <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> i <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Na forach moderowanych (oraz w przypadku użytkowników, których posty muszą być sprawdzane) nowe posty są pokazywane dopiero po zatwierdzeniu przez moderatora. Sprawdź post i kliknij <strong>[[MODERATE_FORUM.APPROVE]]</strong> albo go usuń. Aby obsłużyć wiele postów naraz, zaznacz je (lub użyj opcji <strong>[[MODERATE.SELECT_ALL]]</strong>) i kliknij <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> lub <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Obok każdego postu widzisz jego autora: liczbę postów, od kiedy jest użytkownikiem forum, odznakę <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (zobacz <a href=\"[[help:newmembers]]\">Ograniczenia dla nowych użytkowników</a>), liczbę <a href=\"[[help:modtools]]\">notatek moderatorów</a> oraz, jeśli możesz widzieć adresy IP, adres IP postu.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista pokazuje zgłoszone posty z powodami i tym, kto je zgłosił. Przeczytaj post (i jego historię, jeśli był edytowany), podejmij działania w razie potrzeby (edytuj lub usuń post, porozmawiaj z autorem) i kliknij <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zarządzanie tematami</h3>\r\n<ul>\r\n<li>W temacie <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferuje <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> i <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Przeniesiony temat może zostawić link w starym forum na kilka dni.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> przenosi wszystkie posty tematu do innego tematu (także na innym forum, które moderujesz), posortowane według daty; obserwujący, tagi i wersje robocze odpowiedzi przechodzą razem z nimi, a scalony temat może przez kilka dni pozostać jako link do drugiego tematu.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> wymienia posty tematu: zaznaczone posty zostają przeniesione do nowego lub innego tematu, pierwszy post pozostaje. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> w menu posta zaznacza ten post i wszystkie kolejne.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> wymienia wszystkie tematy forum: zaznacz kilka i zamknij, przenieś lub usuń je naraz.</li>\r\n<li>Tematy przyklejone i ogłoszenia ustawiasz za pomocą <strong>[[POSTMESSAGE.PRIORITY]]</strong> podczas edycji pierwszego postu, tematy trwałe (nie są usuwane przez automatyczne czyszczenie) za pomocą <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nowe tematy można opublikować później, zobacz <a href=\"[[help:drafts]]\">Wersje robocze i zaplanowane tematy</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Zarządzanie postami</h3>\r\n<ul>\r\n<li>Możesz edytować i usuwać posty innych użytkowników. Przy usuwaniu postu <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> usuwa też odpowiedzi na niego.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> w menu postu przenosi go do innego tematu lub wydziela do nowego tematu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> w menu postu ostrzega jego autora, zobacz <a href=\"[[help:warnings]]\">Ostrzeżenia</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> pozwala edytować post wszystkim użytkownikom, którzy mogą odpowiadać, zobacz <a href=\"[[help:wiki]]\">Posty wiki</a>.</li>\r\n<li>W <a href=\"[[help:history]]\">historii postu</a> możesz przywrócić wcześniejszą wersję postu.</li>\r\n<li>Możesz odpowiadać i edytować w zamkniętych tematach, a twoje posty nie są sprawdzane pod kątem spamu.</li>\r\n</ul>\r\n<p>Często udzielane odpowiedzi i notatki o użytkownikach opisuje temat <a href=\"[[help:modtools]]\">Gotowe odpowiedzi i notatki moderatorów</a>.</p>\r\n<p class=\"text-body-secondary small\">W zależności od ustawień moderatorzy widzą też adresy IP postów. Użytkowników edytują, zawieszają i banują administratorzy.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Twoje decyzje dotyczące postów, tematów i kont innych użytkowników są zapisywane w <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, a użytkownik otrzymuje powiadomienie. Użytkownicy mogą się od nich odwołać. Otwarte odwołania znajdują się w <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (ich liczba jest na stronie <strong>[[TOOLBAR.MODERATE]]</strong>). O odwołaniu decyduje inny moderator forum, nie moderator, który podjął decyzję; o zawieszeniach administrator. Przyjmij je lub odrzuć z odpowiedzią dla użytkownika (do odrzucenia odpowiedź jest wymagana).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Administratorzy</strong> prowadzą forum: tworzą fora, decydują, kto co może robić, konfigurują funkcje i zarządzają użytkownikami.</p>\r\n<p><strong>Moderatorzy</strong> opiekują się jednym lub kilkoma forami: dbają, aby dyskusje trzymały się tematu i były przyjazne, sprawdzają zgłoszone posty, zatwierdzają posty na forach moderowanych oraz w razie potrzeby edytują, przenoszą, zamykają lub usuwają tematy i posty. Mogą też ostrzegać użytkowników, którzy łamią regulamin, zobacz <a href=\"[[help:warnings]]\">Ostrzeżenia</a>. Moderatorzy forum są pokazani nad jego listą tematów (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Strona <strong>[[TOOLBAR.TEAM]]</strong> wymienia wszystkich administratorów i moderatorów (jeśli forum ją pokazuje). Jeśli masz problem z jakimś postem, <a href=\"[[help:report]]\">zgłoś go</a>. W innych sprawach skontaktuj się z moderatorem lub administratorem przez prywatną wiadomość.</p>\r\n<p>Jak pracują moderatorzy, wyjaśnia <a href=\"[[help:moderating]]\">Poradnik moderatora</a>.</p>"
+            "#text": "<p><strong>Administratorzy</strong> prowadzą forum: tworzą fora, decydują, kto co może robić, konfigurują funkcje i zarządzają użytkownikami.</p>\r\n<p><strong>Moderatorzy</strong> opiekują się jednym lub kilkoma forami: dbają, aby dyskusje trzymały się tematu i były przyjazne, sprawdzają zgłoszone posty, zatwierdzają posty na forach moderowanych oraz w razie potrzeby edytują, przenoszą, zamykają lub usuwają tematy i posty. Mogą też ostrzegać użytkowników, którzy łamią regulamin, zobacz <a href=\"[[help:warnings]]\">Ostrzeżenia</a>. Moderatorzy forum są pokazani nad jego listą tematów (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Strona <strong>[[TOOLBAR.TEAM]]</strong> wymienia wszystkich administratorów i moderatorów (jeśli forum ją pokazuje). Jeśli masz problem z jakimś postem, <a href=\"[[help:report]]\">zgłoś go</a>. W innych sprawach skontaktuj się z moderatorem lub administratorem przez prywatną wiadomość.</p>\r\n<p>Jak pracują moderatorzy, wyjaśnia <a href=\"[[help:moderating]]\">Poradnik moderatora</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Każda decyzja moderatora dotycząca postu, tematu lub konta użytkownika jest zapisywana w <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (link jest na stronie <strong>[[TOOLBAR.TEAM]]</strong>): usunięte, przywrócone, zamknięte, przeniesione, scalone, podzielone i edytowane posty i tematy, ostrzeżenia i zawieszenia, wraz z powodem. Ostrzeżenia i zawieszenia widzą tylko użytkownik i moderatorzy.</p>\r\n<p>Karta <strong>[[MODERATION_LOG.MINE]]</strong> pokazuje decyzje dotyczące Twoich postów, tematów i konta, a o każdej otrzymujesz powiadomienie. Jeśli decyzja była błędna, kliknij <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> i napisz dlaczego. Inny moderator przeczyta odwołanie i je przyjmie lub odrzuci: przyjęte odwołanie przywraca usunięty post lub temat, odblokowuje temat, usuwa ostrzeżenie lub kończy zawieszenie. Otrzymasz powiadomienie z odpowiedzią.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Przyjmij"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Odwołanie zostało przyjęte."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Usunął post w {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Usunął temat {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Edytował post w {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Zamknął temat {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Scalił temat {0} z {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Przeniósł post z {0} do {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Przeniósł temat {0} do forum {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Przywrócił post w {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Przeniósł posty z {0} do {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Zawieszony do {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Odblokował temat {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Zakończył zawieszenie"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Ostrzeżenie za post w {0} ({1} pkt)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Wszystkie"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Odpowiedź"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Użytkownik przeczyta Twoją odpowiedź. Jest wymagana, aby odrzucić odwołanie."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Napisz odpowiedź, aby odrzucić odwołanie."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Odwołanie"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Użytkownicy odwołali się od tych decyzji. Przeczytaj odwołanie, a następnie je przyjmij lub odrzuć: użytkownik otrzyma powiadomienie z Twoją odpowiedzią. O odwołaniach od Twoich własnych decyzji decyduje inny moderator lub administrator."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Odwołania"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Odwołanie przyjęte"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Odwołaj się"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Nie możesz (już) odwołać się od tej decyzji."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Napisz, dlaczego decyzja była błędna."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Inny moderator przeczyta Twoje odwołanie i podejmie decyzję. Możesz odwołać się tylko raz."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Jeśli decyzja dotycząca Twojego postu, tematu lub konta była błędna, możesz się od niej odwołać w ciągu {0} dni: inny moderator przyjrzy się jej ponownie."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Dlaczego decyzja była błędna?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Odwołanie otwarte"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Odwołanie odrzucone"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Wyślij odwołanie"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Twoje odwołanie zostało wysłane. Otrzymasz powiadomienie, gdy zostanie rozpatrzone."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Moderator"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Rozstrzygnij"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Żaden moderator nic tu jeszcze nie zrobił."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Brak danych"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Żaden moderator nic nie zrobił z Twoimi postami, tematami ani kontem."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Co moderatorzy zrobili z postami, tematami i kontami, najnowsze najpierw."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Przyjęcie odwołania nie zmienia postu ani tematu: w razie potrzeby przenieś go lub edytuj z powrotem samodzielnie."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Użytkownik"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Dotyczące mnie"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderator"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Nie ma odwołań do rozpatrzenia przez Ciebie."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Brak otwartych odwołań"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Otwarte odwołania"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "O kolejnych {0} otwartych odwołaniach decyduje inny moderator (Twoje własne decyzje lub fora, których nie moderujesz)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Twoja decyzja"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Powód"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Odrzuć"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Odwołanie zostało odrzucone."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Dziennik moderacji"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Przyjęcie odwołania cofa decyzję: post lub temat zostaje przywrócony, temat odblokowany, ostrzeżenie usunięte lub zawieszenie zakończone."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Twoje odwołanie zostało przyjęte: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Twoje odwołanie zostało odrzucone: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Brak powiadomień"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Tutaj są wyświetlane wzmianki, cytaty, podziękowania i odpowiedzi w obserwowanych tematach."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderacja"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderacja: {0}"
           },
           {
             "@tag": "SHOW_ALL",

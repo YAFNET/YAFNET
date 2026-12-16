@@ -638,6 +638,9 @@ public static class UserRepositoryExtensions
             await BoardContext.Current.GetRepository<UserWarning>().DeleteAsync(x => x.UserID == user.ID);
             await BoardContext.Current.GetRepository<UserNote>().DeleteAsync(x => x.UserID == user.ID);
 
+            // the moderation actions about the user (the actions of a deleted moderator stay in the log)
+            await BoardContext.Current.GetRepository<ModerationAction>().DeleteAsync(x => x.UserID == user.ID);
+
             // the mails to the user that are not sent yet or failed (not when another user has the address)
             if (user.Email.IsSet()
                 && !await BoardContext.Current.GetRepository<User>()
@@ -997,6 +1000,15 @@ public static class UserRepositoryExtensions
                 var countAchievementsSql = countAchievementsExpression.Select(Sql.Count("1"))
                     .ToMergedParamsSelectStatement();
 
+                // -- count moderation actions and decided appeals
+                var countModerationExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+
+                countModerationExpression.Where(a => a.UserID == userId && a.Notification &&
+                                                     ((a.Flags & 131072) == 131072 || (a.Flags & 262144) == 262144));
+
+                var countModerationSql = countModerationExpression.Select(Sql.Count("1"))
+                    .ToMergedParamsSelectStatement();
+
                 // -- count Watch Topics
                 var countWatchTopicsExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
 
@@ -1085,6 +1097,7 @@ public static class UserRepositoryExtensions
                     Mention = Sql.Custom($"({countMentionSql})"),
                     Quoted = Sql.Custom($"({countQuotedSql})"),
                     UnlockedAchievements = Sql.Custom($"({countAchievementsSql})"),
+                    Moderation = Sql.Custom($"({countModerationSql})"),
                     UnreadPrivate = Sql.Custom($"({countUnreadSql})"),
                     LastUnreadPrivate = Sql.Custom($"({lastUnreadSql})"),
                     PendingBuddies = Sql.Custom($"({countBuddiesSql})"),

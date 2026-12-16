@@ -1035,6 +1035,29 @@
 			<input type="number" class="form-control" min="0" max="3650" asp-for="Input.WarningExpireDays"/>
 		</div>
 	</div>
+	<div class="row" id="ModerationLogSettings">
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.ShowModerationLogTo"
+			       localized-tag="SHOW_MODERATION_LOG"></label>
+			<select class="form-select" asp-for="Input.ShowModerationLogTo" asp-items="Model.ShowModerationLogToList">
+			</select>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.ShowModeratorNamesInLog"
+			       localized-tag="SHOW_MODERATOR_NAMES"></label>
+			<div class="form-check form-switch">
+				<input type="checkbox" class="form-check-input" asp-for="Input.ShowModeratorNamesInLog"/>
+			</div>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.AppealDays"
+			       localized-tag="APPEAL_DAYS"></label>
+			<input type="number" class="form-control" min="0" max="365" asp-for="Input.AppealDays"/>
+		</div>
+	</div>
 		</div>
 	</div>
 	<div class="card mb-3 host-section" id="Section_notification">

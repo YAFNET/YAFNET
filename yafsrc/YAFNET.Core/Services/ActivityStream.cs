@@ -412,4 +412,33 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
 
         this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
     }
+
+    /// <summary>
+    /// Adds the notification of a moderation action about the user, or of the decision of the appeal of the user
+    /// (without the moderator: the board decides whether the members see the names of the moderators).
+    /// </summary>
+    /// <param name="user">The user the action concerns.</param>
+    /// <param name="action">The moderation action.</param>
+    /// <param name="decided">The appeal was decided (<c>false</c>: a moderator did something).</param>
+    public void AddModerationToStream(User user, ModerationAction action, bool decided)
+    {
+        var flags = new ActivityFlags { ModerationAction = !decided, AppealDecided = decided };
+
+        var activity = new Activity
+                           {
+                               Flags = flags.BitValue,
+                               ModerationActionID = action.ID,
+                               TopicID = action.TopicID,
+                               MessageID = action.MessageID,
+                               UserID = user.ID,
+                               Notification = true,
+                               Created = DateTime.UtcNow
+                           };
+
+        this.GetRepository<Activity>().Insert(activity);
+
+        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+
+        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
+    }
 }

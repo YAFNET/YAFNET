@@ -1003,8 +1003,16 @@
             "#text": "Xem lịch sử chỉnh sửa bài viết"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Đang xét khiếu nại"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Quản lý các trả lời mẫu"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Đang xem nhật ký kiểm duyệt"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Số diễn đàn con hiển thị trong danh sách diễn đàn."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Số ngày để khiếu nại"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Số ngày thành viên có thể khiếu nại một thao tác kiểm duyệt (bài viết hoặc chủ đề bị xóa, khóa, di chuyển hoặc sửa, cảnh cáo, đình chỉ). Một người kiểm duyệt khác sẽ quyết định khiếu nại. 0: không cho khiếu nại."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Lõi bộ xử lý:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Có hiển thị huy chương của người dùng trên trang bài viết hay không."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Hiển thị nhật ký kiểm duyệt cho"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Ai xem được nhật ký kiểm duyệt (liên kết nằm trên trang Đội ngũ): những gì người kiểm duyệt đã làm với bài viết và chủ đề trong các diễn đàn mà thành viên có thể đọc. Người kiểm duyệt luôn xem được. Mỗi thành viên xem được các thao tác liên quan đến bài viết và tài khoản của mình và có thể khiếu nại."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Hiển thị tên người kiểm duyệt trong nhật ký kiểm duyệt"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Tắt: thành viên thấy \"Một người kiểm duyệt\" thay vì tên (kể cả trong câu trả lời khiếu nại). Người kiểm duyệt và quản trị viên luôn thấy tên."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Người điều hành thấy <strong>[[TOOLBAR.MODERATE]]</strong> ở phần đầu trang. Trang này liệt kê các diễn đàn bạn điều hành cùng với số <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> và <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Trong các diễn đàn có kiểm duyệt (và với những thành viên có bài viết phải được kiểm tra), bài viết mới chỉ được hiển thị sau khi người điều hành phê duyệt. Hãy kiểm tra bài viết và nhấp vào <strong>[[MODERATE_FORUM.APPROVE]]</strong> hoặc xóa nó. Để xử lý nhiều bài viết cùng lúc, hãy chọn chúng (hoặc <strong>[[MODERATE.SELECT_ALL]]</strong>) và nhấp vào <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> hoặc <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Bên cạnh mỗi bài viết, bạn thấy thông tin về tác giả: số bài viết, thời điểm tác giả trở thành thành viên, huy hiệu <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (xem <a href=\"[[help:newmembers]]\">Giới hạn cho thành viên mới</a>), số <a href=\"[[help:modtools]]\">ghi chú của người điều hành</a> và, nếu bạn được xem địa chỉ IP, địa chỉ IP của bài viết.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Danh sách hiển thị các bài viết bị báo cáo kèm lý do và người báo cáo. Hãy đọc bài viết (và lịch sử của nó, nếu đã được sửa), xử lý nếu cần (sửa hoặc xóa bài viết, trao đổi với tác giả) và nhấp vào <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quản lý chủ đề</h3>\r\n<ul>\r\n<li>Trong một chủ đề, <strong>[[POSTS.MANAGE_TOPIC]]</strong> cung cấp <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> và <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Một chủ đề đã di chuyển có thể để lại liên kết trong diễn đàn cũ trong vài ngày.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> chuyển tất cả bài viết của chủ đề sang chủ đề khác (kể cả trong một diễn đàn khác mà bạn điều hành), sắp xếp theo ngày; người theo dõi, thẻ và bản nháp trả lời cũng được chuyển theo, và chủ đề đã gộp có thể được giữ lại trong vài ngày dưới dạng liên kết đến chủ đề kia.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> liệt kê các bài viết của chủ đề: các bài viết đã chọn được chuyển sang một chủ đề mới hoặc sang chủ đề khác, bài viết đầu tiên được giữ lại. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> trong menu của một bài viết sẽ chọn bài viết đó và các bài viết sau nó.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liệt kê tất cả chủ đề của một diễn đàn: chọn nhiều chủ đề và khóa, di chuyển hoặc xóa chúng cùng lúc.</li>\r\n<li>Chủ đề ghim và chủ đề thông báo được thiết lập bằng <strong>[[POSTMESSAGE.PRIORITY]]</strong> khi bạn sửa bài viết đầu tiên, chủ đề lâu dài (không bị xóa bởi tính năng dọn dẹp tự động) bằng <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Chủ đề mới có thể được đăng vào lúc khác, xem <a href=\"[[help:drafts]]\">Bản nháp và chủ đề đã lên lịch</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Quản lý bài viết</h3>\r\n<ul>\r\n<li>Bạn có thể sửa và xóa bài viết của các thành viên khác. Khi bạn xóa một bài viết, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> cũng xóa các câu trả lời cho bài viết đó.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> trong menu của một bài viết di chuyển bài viết sang chủ đề khác hoặc tách nó thành một chủ đề mới (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> trong menu của một bài viết sẽ cảnh cáo tác giả, xem <a href=\"[[help:warnings]]\">Cảnh cáo</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> cho phép mọi thành viên có thể trả lời sửa bài viết, xem <a href=\"[[help:wiki]]\">Bài viết wiki</a>.</li>\r\n<li>Trong <a href=\"[[help:history]]\">lịch sử bài viết</a>, bạn có thể khôi phục một phiên bản trước của bài viết.</li>\r\n<li>Bạn có thể trả lời và sửa bài trong các chủ đề bị khóa, và bài viết của bạn không bị kiểm tra thư rác.</li>\r\n</ul>\r\n<p>Các câu trả lời bạn thường dùng và ghi chú về thành viên được giải thích trong <a href=\"[[help:modtools]]\">Trả lời mẫu và ghi chú của người điều hành</a>.</p>\r\n<p class=\"text-body-secondary small\">Tùy theo cài đặt, người điều hành cũng thấy địa chỉ IP của các bài viết. Việc chỉnh sửa, tạm ngưng và cấm thành viên do quản trị viên thực hiện.</p>"
+            "#text": "<p>Người điều hành thấy <strong>[[TOOLBAR.MODERATE]]</strong> ở phần đầu trang. Trang này liệt kê các diễn đàn bạn điều hành cùng với số <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> và <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Trong các diễn đàn có kiểm duyệt (và với những thành viên có bài viết phải được kiểm tra), bài viết mới chỉ được hiển thị sau khi người điều hành phê duyệt. Hãy kiểm tra bài viết và nhấp vào <strong>[[MODERATE_FORUM.APPROVE]]</strong> hoặc xóa nó. Để xử lý nhiều bài viết cùng lúc, hãy chọn chúng (hoặc <strong>[[MODERATE.SELECT_ALL]]</strong>) và nhấp vào <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> hoặc <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Bên cạnh mỗi bài viết, bạn thấy thông tin về tác giả: số bài viết, thời điểm tác giả trở thành thành viên, huy hiệu <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (xem <a href=\"[[help:newmembers]]\">Giới hạn cho thành viên mới</a>), số <a href=\"[[help:modtools]]\">ghi chú của người điều hành</a> và, nếu bạn được xem địa chỉ IP, địa chỉ IP của bài viết.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Danh sách hiển thị các bài viết bị báo cáo kèm lý do và người báo cáo. Hãy đọc bài viết (và lịch sử của nó, nếu đã được sửa), xử lý nếu cần (sửa hoặc xóa bài viết, trao đổi với tác giả) và nhấp vào <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quản lý chủ đề</h3>\r\n<ul>\r\n<li>Trong một chủ đề, <strong>[[POSTS.MANAGE_TOPIC]]</strong> cung cấp <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> và <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Một chủ đề đã di chuyển có thể để lại liên kết trong diễn đàn cũ trong vài ngày.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> chuyển tất cả bài viết của chủ đề sang chủ đề khác (kể cả trong một diễn đàn khác mà bạn điều hành), sắp xếp theo ngày; người theo dõi, thẻ và bản nháp trả lời cũng được chuyển theo, và chủ đề đã gộp có thể được giữ lại trong vài ngày dưới dạng liên kết đến chủ đề kia.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> liệt kê các bài viết của chủ đề: các bài viết đã chọn được chuyển sang một chủ đề mới hoặc sang chủ đề khác, bài viết đầu tiên được giữ lại. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> trong menu của một bài viết sẽ chọn bài viết đó và các bài viết sau nó.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liệt kê tất cả chủ đề của một diễn đàn: chọn nhiều chủ đề và khóa, di chuyển hoặc xóa chúng cùng lúc.</li>\r\n<li>Chủ đề ghim và chủ đề thông báo được thiết lập bằng <strong>[[POSTMESSAGE.PRIORITY]]</strong> khi bạn sửa bài viết đầu tiên, chủ đề lâu dài (không bị xóa bởi tính năng dọn dẹp tự động) bằng <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Chủ đề mới có thể được đăng vào lúc khác, xem <a href=\"[[help:drafts]]\">Bản nháp và chủ đề đã lên lịch</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Quản lý bài viết</h3>\r\n<ul>\r\n<li>Bạn có thể sửa và xóa bài viết của các thành viên khác. Khi bạn xóa một bài viết, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> cũng xóa các câu trả lời cho bài viết đó.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> trong menu của một bài viết di chuyển bài viết sang chủ đề khác hoặc tách nó thành một chủ đề mới (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> trong menu của một bài viết sẽ cảnh cáo tác giả, xem <a href=\"[[help:warnings]]\">Cảnh cáo</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> cho phép mọi thành viên có thể trả lời sửa bài viết, xem <a href=\"[[help:wiki]]\">Bài viết wiki</a>.</li>\r\n<li>Trong <a href=\"[[help:history]]\">lịch sử bài viết</a>, bạn có thể khôi phục một phiên bản trước của bài viết.</li>\r\n<li>Bạn có thể trả lời và sửa bài trong các chủ đề bị khóa, và bài viết của bạn không bị kiểm tra thư rác.</li>\r\n</ul>\r\n<p>Các câu trả lời bạn thường dùng và ghi chú về thành viên được giải thích trong <a href=\"[[help:modtools]]\">Trả lời mẫu và ghi chú của người điều hành</a>.</p>\r\n<p class=\"text-body-secondary small\">Tùy theo cài đặt, người điều hành cũng thấy địa chỉ IP của các bài viết. Việc chỉnh sửa, tạm ngưng và cấm thành viên do quản trị viên thực hiện.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Các quyết định của bạn về bài viết, chủ đề và tài khoản của thành viên khác được ghi vào <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, và thành viên sẽ nhận thông báo. Thành viên có thể khiếu nại. Các khiếu nại đang mở nằm ở <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (số lượng hiển thị trên trang <strong>[[TOOLBAR.MODERATE]]</strong>). Khiếu nại do một người kiểm duyệt khác của diễn đàn quyết định, không phải người đã ra quyết định; khiếu nại về đình chỉ do quản trị viên quyết định. Hãy chấp nhận hoặc từ chối kèm câu trả lời cho thành viên (bắt buộc khi từ chối).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Quản trị viên</strong> vận hành diễn đàn: họ tạo các diễn đàn, quyết định ai được làm gì, thiết lập các tính năng và quản lý thành viên.</p>\r\n<p><strong>Người điều hành</strong> phụ trách một hoặc nhiều diễn đàn: họ giữ cho các cuộc thảo luận đúng chủ đề và thân thiện, kiểm tra các bài viết bị báo cáo, phê duyệt bài viết trong các diễn đàn có kiểm duyệt, và sửa, di chuyển, khóa hoặc xóa chủ đề và bài viết khi cần. Họ cũng có thể cảnh cáo những thành viên vi phạm nội quy, xem <a href=\"[[help:warnings]]\">Cảnh cáo</a>. Người điều hành của một diễn đàn được hiển thị phía trên danh sách chủ đề của diễn đàn đó (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Trang <strong>[[TOOLBAR.TEAM]]</strong> liệt kê tất cả quản trị viên và người điều hành (nếu diễn đàn hiển thị trang này). Nếu bạn gặp vấn đề với một bài viết, hãy <a href=\"[[help:report]]\">báo cáo bài viết đó</a>. Với các câu hỏi khác, hãy liên hệ với người điều hành hoặc quản trị viên qua tin nhắn riêng.</p>\r\n<p>Cách người điều hành làm việc được giải thích trong <a href=\"[[help:moderating]]\">Hướng dẫn cho người điều hành</a>.</p>"
+            "#text": "<p><strong>Quản trị viên</strong> vận hành diễn đàn: họ tạo các diễn đàn, quyết định ai được làm gì, thiết lập các tính năng và quản lý thành viên.</p>\r\n<p><strong>Người điều hành</strong> phụ trách một hoặc nhiều diễn đàn: họ giữ cho các cuộc thảo luận đúng chủ đề và thân thiện, kiểm tra các bài viết bị báo cáo, phê duyệt bài viết trong các diễn đàn có kiểm duyệt, và sửa, di chuyển, khóa hoặc xóa chủ đề và bài viết khi cần. Họ cũng có thể cảnh cáo những thành viên vi phạm nội quy, xem <a href=\"[[help:warnings]]\">Cảnh cáo</a>. Người điều hành của một diễn đàn được hiển thị phía trên danh sách chủ đề của diễn đàn đó (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Trang <strong>[[TOOLBAR.TEAM]]</strong> liệt kê tất cả quản trị viên và người điều hành (nếu diễn đàn hiển thị trang này). Nếu bạn gặp vấn đề với một bài viết, hãy <a href=\"[[help:report]]\">báo cáo bài viết đó</a>. Với các câu hỏi khác, hãy liên hệ với người điều hành hoặc quản trị viên qua tin nhắn riêng.</p>\r\n<p>Cách người điều hành làm việc được giải thích trong <a href=\"[[help:moderating]]\">Hướng dẫn cho người điều hành</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Mọi quyết định của người kiểm duyệt về một bài viết, một chủ đề hoặc tài khoản của thành viên đều được ghi vào <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (liên kết nằm trên trang <strong>[[TOOLBAR.TEAM]]</strong>): bài viết và chủ đề bị xóa, khôi phục, khóa, di chuyển, gộp, tách và sửa, cảnh cáo và đình chỉ, kèm lý do. Cảnh cáo và đình chỉ chỉ hiển thị cho chính thành viên đó và người kiểm duyệt.</p>\r\n<p>Thẻ <strong>[[MODERATION_LOG.MINE]]</strong> liệt kê các quyết định về bài viết, chủ đề và tài khoản của bạn, và bạn nhận được thông báo cho từng quyết định. Nếu một quyết định sai, hãy nhấn <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> và viết lý do. Một người kiểm duyệt khác sẽ đọc khiếu nại và chấp nhận hoặc từ chối: khiếu nại được chấp nhận sẽ khôi phục bài viết hoặc chủ đề bị xóa, mở khóa chủ đề, gỡ cảnh cáo hoặc kết thúc đình chỉ. Bạn sẽ nhận thông báo kèm câu trả lời.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Chấp nhận"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Khiếu nại đã được chấp nhận."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Đã xóa một bài viết trong {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Đã xóa chủ đề {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Đã sửa một bài viết trong {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Đã khóa chủ đề {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Đã gộp chủ đề {0} vào {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Đã chuyển một bài viết từ {0} sang {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Đã chuyển chủ đề {0} sang diễn đàn {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Đã khôi phục một bài viết trong {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Đã chuyển các bài viết từ {0} sang {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Bị đình chỉ đến {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Đã mở khóa chủ đề {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Đã kết thúc đình chỉ"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Cảnh cáo vì một bài viết trong {0} ({1} điểm)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Tất cả"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Trả lời"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Thành viên sẽ đọc câu trả lời của bạn. Bắt buộc phải có khi từ chối khiếu nại."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Vui lòng viết câu trả lời để từ chối khiếu nại."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Khiếu nại"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Các thành viên đã khiếu nại những quyết định này. Hãy đọc khiếu nại rồi chấp nhận hoặc từ chối: thành viên sẽ nhận thông báo kèm câu trả lời của bạn. Khiếu nại về quyết định của chính bạn do người kiểm duyệt khác hoặc quản trị viên giải quyết."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Khiếu nại"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Khiếu nại được chấp nhận"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Khiếu nại"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Bạn không thể khiếu nại quyết định này (nữa)."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Vui lòng viết lý do vì sao quyết định sai."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Một người kiểm duyệt khác sẽ đọc khiếu nại và quyết định. Bạn chỉ có thể khiếu nại một lần."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Nếu một quyết định về bài viết, chủ đề hoặc tài khoản của bạn là sai, bạn có thể khiếu nại trong vòng {0} ngày: một người kiểm duyệt khác sẽ xem xét lại."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Vì sao quyết định này sai?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Khiếu nại đang mở"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Khiếu nại bị từ chối"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Gửi khiếu nại"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Khiếu nại của bạn đã được gửi. Bạn sẽ nhận thông báo khi có quyết định."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Một người kiểm duyệt"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Quyết định"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Chưa có người kiểm duyệt nào thực hiện thao tác ở đây."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Không có gì để hiển thị"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Chưa có người kiểm duyệt nào thao tác với bài viết, chủ đề hoặc tài khoản của bạn."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Những gì người kiểm duyệt đã làm với bài viết, chủ đề và tài khoản, mới nhất trước."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Chấp nhận khiếu nại không thay đổi bài viết hoặc chủ đề: hãy tự di chuyển hoặc sửa lại nếu cần."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Thành viên"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Liên quan đến tôi"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Người kiểm duyệt"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Không có khiếu nại nào để bạn quyết định."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Không có khiếu nại đang mở"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Khiếu nại đang mở"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Còn {0} khiếu nại đang mở khác do người kiểm duyệt khác quyết định (quyết định của chính bạn hoặc diễn đàn bạn không kiểm duyệt)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Quyết định của bạn"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Lý do"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Từ chối"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Khiếu nại đã bị từ chối."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Nhật ký kiểm duyệt"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Chấp nhận khiếu nại sẽ hủy quyết định: bài viết hoặc chủ đề được khôi phục, chủ đề được mở khóa, cảnh cáo bị gỡ hoặc đình chỉ kết thúc."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Khiếu nại của bạn đã được chấp nhận: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Khiếu nại của bạn đã bị từ chối: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Không có thông báo"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Lượt đề cập, trích dẫn, lời cảm ơn và trả lời trong chủ đề đang theo dõi được hiển thị ở đây."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Kiểm duyệt"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Kiểm duyệt: {0}"
           },
           {
             "@tag": "SHOW_ALL",

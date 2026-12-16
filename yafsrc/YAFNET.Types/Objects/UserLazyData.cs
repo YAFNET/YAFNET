@@ -86,6 +86,11 @@ public class UserLazyData
     public int UnlockedAchievements { get; set; }
 
     /// <summary>
+    /// Gets or sets the unread notifications of moderation actions and decided appeals.
+    /// </summary>
+    public int Moderation { get; set; }
+
+    /// <summary>
     /// Gets or sets the number of unread private messages.
     /// </summary>
     public int UnreadPrivate { get; set; }

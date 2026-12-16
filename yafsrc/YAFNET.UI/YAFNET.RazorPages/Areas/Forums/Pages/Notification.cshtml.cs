@@ -100,6 +100,12 @@ public class NotificationModel : ForumPageRegistered
     public bool UnlockedAchievement { get; set; } = true;
 
     /// <summary>
+    /// Gets or sets a value indicating whether the moderation actions and decided appeals are shown.
+    /// </summary>
+    [BindProperty]
+    public bool Moderation { get; set; } = true;
+
+    /// <summary>
     /// Gets or sets the number of the unread notifications (all, not only the filtered).
     /// </summary>
     public int UnreadCount { get; set; }
@@ -159,6 +165,7 @@ public class NotificationModel : ForumPageRegistered
         this.WatchTopicReply = true;
         this.BecomeFriends = true;
         this.UnlockedAchievement = true;
+        this.Moderation = true;
 
         this.BindData();
     }
@@ -185,6 +192,17 @@ public class NotificationModel : ForumPageRegistered
     }
 
     /// <summary>
+    /// Marks the notifications of a moderation action as read.
+    /// </summary>
+    /// <param name="id">The moderation action id.</param>
+    public void OnPostMarkModerationRead(int id)
+    {
+        this.GetRepository<Activity>().UpdateModerationNotification(this.PageBoardContext.PageUserID, id);
+
+        this.BindData();
+    }
+
+    /// <summary>
     /// Loads more Notifications for infinite scrolling, also used to (re-)apply the filter checkboxes via AJAX.
     /// </summary>
     /// <param name="pageIndex">
@@ -199,6 +217,8 @@ public class NotificationModel : ForumPageRegistered
     /// <param name="watchForumReply">Filter: watch forum reply.</param>
     /// <param name="watchTopicReply">Filter: watch topic reply.</param>
     /// <param name="becomeFriends">Filter: become friends.</param>
+    /// <param name="unlockedAchievement">Filter: unlocked achievements.</param>
+    /// <param name="moderation">Filter: moderation actions and decided appeals.</param>
     public IActionResult OnGetLoadMoreNotifications(
         int pageIndex,
         int size,
@@ -208,7 +228,8 @@ public class NotificationModel : ForumPageRegistered
         bool watchForumReply,
         bool watchTopicReply,
         bool becomeFriends,
-        bool unlockedAchievement = true)
+        bool unlockedAchievement = true,
+        bool moderation = true)
     {
         // the values come from the client (the page offers at most 50 entries)
         // "page" is the route value of the razor page (its path), the query value of the page index is "pageIndex"
@@ -216,7 +237,7 @@ public class NotificationModel : ForumPageRegistered
         size = Math.Clamp(size, 1, 100);
 
         var stream = this.GetFilteredNotifications(
-            wasMentioned, receivedThanks, wasQuoted, watchForumReply, watchTopicReply, becomeFriends, unlockedAchievement);
+            wasMentioned, receivedThanks, wasQuoted, watchForumReply, watchTopicReply, becomeFriends, unlockedAchievement, moderation);
 
         var paged = stream.Skip(page * size).Take(size).ToList();
 
@@ -237,7 +258,8 @@ public class NotificationModel : ForumPageRegistered
         bool watchForumReply,
         bool watchTopicReply,
         bool becomeFriends,
-        bool unlockedAchievement)
+        bool unlockedAchievement,
+        bool moderation)
     {
         var stream = this.GetRepository<Activity>().Notifications(this.PageBoardContext.PageUserID);
 
@@ -276,6 +298,11 @@ public class NotificationModel : ForumPageRegistered
             stream.RemoveAll(a => a.Item1.ActivityFlags.UnlockedAchievement);
         }
 
+        if (!moderation)
+        {
+            stream.RemoveAll(a => a.Item1.ActivityFlags.ModerationAction || a.Item1.ActivityFlags.AppealDecided);
+        }
+
         stream.RemoveAll(a => a.Item1.ActivityFlags.GivenThanks);
 
         return stream;
@@ -288,9 +315,9 @@ public class NotificationModel : ForumPageRegistered
     {
         var stream = this.GetFilteredNotifications(
             this.WasMentioned, this.ReceivedThanks, this.WasQuoted, this.WatchForumReply, this.WatchTopicReply, this.BecomeFriends,
-            this.UnlockedAchievement);
+            this.UnlockedAchievement, this.Moderation);
 
-        this.UnreadCount = this.GetFilteredNotifications(true, true, true, true, true, true, true)
+        this.UnreadCount = this.GetFilteredNotifications(true, true, true, true, true, true, true, true)
             .Count(a => a.Item1.Notification);
 
         this.Notifications =

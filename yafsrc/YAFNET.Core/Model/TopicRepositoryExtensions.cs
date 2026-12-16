@@ -1294,6 +1294,31 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
+        /// Restores a deleted topic with its first post and the links of the moved topic in the old forums.
+        /// </summary>
+        /// <param name="topic">The deleted topic.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        public async Task RestoreAsync(Topic topic)
+        {
+            var firstMessage = await BoardContext.Current.GetRepository<Message>()
+                .GetSingleAsync(m => m.TopicID == topic.ID && m.Position == 0);
+
+            if (firstMessage != null)
+            {
+                await BoardContext.Current.GetRepository<Message>().RestoreAsync(topic.ForumID, topic.ID, firstMessage);
+            }
+
+            var flags = topic.TopicFlags;
+
+            flags.IsDeleted = false;
+
+            await repository.UpdateOnlyAsync(() => new Topic { Flags = flags.BitValue }, t => t.ID == topic.ID);
+
+            // the links of the moved topic in the old forums were deleted with it
+            await repository.UpdateOnlyAsync(() => new Topic { Flags = flags.BitValue }, t => t.TopicMovedID == topic.ID);
+        }
+
+        /// <summary>
         /// Flags the topic and its posts as deleted (soft delete).
         /// </summary>
         /// <param name="forumId">

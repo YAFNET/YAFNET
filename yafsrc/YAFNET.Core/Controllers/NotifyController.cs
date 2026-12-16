@@ -70,7 +70,16 @@ public class NotifyController : ForumBaseController
 
         // the (unread) notifications of another user and of the unlocked achievements, the newest first
         var allActivities = this.GetRepository<Activity>().GetPaged(
-            a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536) && a.Notification);
+            a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536
+                                        || (a.Flags & 131072) == 131072 || (a.Flags & 262144) == 262144) && a.Notification);
+
+        // the moderation actions of the notifications about moderation and appeals
+        var moderationIds = allActivities.Where(a => a.ModerationActionID.HasValue)
+            .Select(a => a.ModerationActionID.Value).Distinct().ToList();
+
+        var moderation = moderationIds.Count > 0
+                             ? this.GetRepository<ModerationAction>().GetByIds(moderationIds).ToDictionary(a => a.ID)
+                             : [];
 
         var achievements = allActivities.Exists(a => a.ActivityFlags.UnlockedAchievement)
                                ? this.Get<IAchievementService>().GetBoardAchievements(this.PageBoardContext.PageBoardID)
@@ -94,6 +103,12 @@ public class NotifyController : ForumBaseController
         var visibleActivities = allActivities.Where(
             activity =>
                 {
+                    if (activity.ActivityFlags.ModerationAction || activity.ActivityFlags.AppealDecided)
+                    {
+                        return activity.ModerationActionID.HasValue
+                               && moderation.ContainsKey(activity.ModerationActionID.Value);
+                    }
+
                     if (activity.ActivityFlags.UnlockedAchievement)
                     {
                         return activity.AchievementID.HasValue
@@ -123,6 +138,21 @@ public class NotifyController : ForumBaseController
                     var created = activity.Created.ToTimeAgoHtml(
                         this.Get<IDateTimeService>().FormatDateTime(activity.Created),
                         this.PageBoardContext.BoardSettings.ShowRelativeTime);
+
+                    if (activity.ActivityFlags.ModerationAction || activity.ActivityFlags.AppealDecided)
+                    {
+                        attachmentItems.Add(
+                            new AttachmentItem
+                                {
+                                    FileName = this.RenderModerationNotification(
+                                        activity,
+                                        moderation[activity.ModerationActionID.Value],
+                                        topics.GetValueOrDefault(activity.TopicID ?? 0),
+                                        created)
+                                });
+
+                        return;
+                    }
 
                     if (activity.ActivityFlags.UnlockedAchievement)
                     {
@@ -238,6 +268,42 @@ public class NotifyController : ForumBaseController
                         PageSize = pageSize,
                         AttachmentList = attachmentItems
                     }));
+    }
+
+    /// <summary>
+    /// Renders the notification of a moderation action or of a decided appeal (the link to the entry in the
+    /// moderation log of the user).
+    /// </summary>
+    /// <param name="activity">The notification.</param>
+    /// <param name="action">The moderation action.</param>
+    /// <param name="topic">The topic of the action as it is now.</param>
+    /// <param name="created">The time of the notification.</param>
+    /// <returns>The dropdown item.</returns>
+    private string RenderModerationNotification(Activity activity, ModerationAction action, Topic topic, string created)
+    {
+        var decided = activity.ActivityFlags.AppealDecided;
+
+        var key = ModerationLogHelper.NotificationTag(decided, action);
+
+        var message = string.Format(
+            this.Get<ILocalization>().GetText("NOTIFICATION", key),
+            ModerationLogHelper.Describe(this.PageBoardContext, action, topic, false));
+
+        var icon = decided ? "scale-balanced" : ModerationLogHelper.Icon((ModerationActionType)action.Action);
+
+        var link = $"{this.Get<ILinkBuilder>().GetLink(ForumPages.ModerationLog, new { mine = true })}#Action{action.ID}";
+
+        return $"""
+                <a href="{link}" class="dropdown-item text-wrap">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0 me-2"><span class="fa-stack"><i class="fas fa-circle fa-stack-2x text-info"></i><i class="fas fa-{icon} fa-stack-1x fa-inverse"></i></span></div>
+                        <div class="flex-grow-1">
+                            <p class="mb-1 small">{message}</p>
+                            <p class="mb-0 small text-body-secondary"><i class="fas fa-clock me-1"></i>{created}</p>
+                        </div>
+                    </div>
+                </a>
+                """;
     }
 
     /// <summary>

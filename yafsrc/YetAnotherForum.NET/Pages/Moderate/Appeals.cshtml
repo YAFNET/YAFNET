@@ -1,0 +1,113 @@
+@page "{handler?}"
+@using YAF.Core.Helpers
+@using YAF.Core.Services
+@using YAF.Types.Extensions
+@using YAF.Types.Models
+@using YAF.Web.HtmlHelpers
+@model YAF.Pages.Moderate.AppealsModel
+
+<div class="moderate-appeals">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h4 mb-0">
+            @Html.Icon("scale-balanced")@Html.LocalizedText("MODERATION_LOG", "APPEALS_TITLE")
+            <span class="badge text-bg-secondary align-middle ms-1" id="AppealCount">@Model.Appeals.Count</span>
+        </h2>
+        <a asp-page="@ForumPages.ModerationLog.GetPageName()"
+           button-style="OutlineSecondary"
+           button-size="Small"
+           Icon="list"
+           text-localized-page="MODERATION_LOG"
+           text-localized-tag="TITLE"></a>
+    </div>
+
+    <p class="text-body-secondary">@Html.LocalizedText("MODERATION_LOG", "APPEALS_INFO")</p>
+
+    @if (Model.Appeals.Count == 0)
+    {
+        <div class="card mb-3" id="NoAppeals">
+            <div class="card-body">
+                <empty icon="check"
+                       header-text-page="MODERATION_LOG" header-text-tag="NO_APPEALS_HEADER"
+                       message-text-page="MODERATION_LOG" message-text-tag="NO_APPEALS">
+                </empty>
+            </div>
+        </div>
+    }
+
+    @foreach (var action in Model.Appeals)
+    {
+        var type = (ModerationActionType)action.Action;
+        var topic = action.TopicID.HasValue ? Model.Topics.GetValueOrDefault(action.TopicID.Value) : null;
+        var member = action.UserID.HasValue ? Model.Users.GetValueOrDefault(action.UserID.Value) : null;
+        var moderator = Model.Users.GetValueOrDefault(action.ModeratorID);
+
+        <div class="card mb-3 moderate-appeal" id="@($"Appeal{action.ID}")" data-action="@type">
+            <div class="card-header d-flex flex-wrap justify-content-between gap-2">
+                <span>
+                    @Html.Icon(ModerationLogHelper.Icon(type), "text-secondary")
+                    @Html.Raw(ModerationLogHelper.Describe(Model.PageBoardContext, action, topic))
+                </span>
+                <span class="small text-body-secondary">@Html.DisplayDateTime(DateTimeFormat.BothTopic, action.Created)</span>
+            </div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-sm-3">@Html.LocalizedText("MODERATION_LOG", "MEMBER")</dt>
+                    <dd class="col-sm-9">@(member is null ? "—" : Html.UserLink(member))</dd>
+                    <dt class="col-sm-3">@Html.LocalizedText("MODERATION_LOG", "MODERATOR")</dt>
+                    <dd class="col-sm-9">
+                        @(moderator is null ? "—" : Html.UserLink(moderator))
+                        @if (action.ModeratorID == Model.PageBoardContext.PageUserID)
+                        {
+                            <span class="badge bg-body-tertiary text-body-secondary border ms-1" id="@($"OwnDecision{action.ID}")">
+                                @Html.LocalizedText("MODERATION_LOG", "OWN_DECISION")
+                            </span>
+                        }
+                    </dd>
+                    <dt class="col-sm-3">@Html.LocalizedText("MODERATION_LOG", "REASON")</dt>
+                    <dd class="col-sm-9">@(action.Reason.IsSet() ? action.Reason : "—")</dd>
+                    <dt class="col-sm-3">@Html.LocalizedText("MODERATION_LOG", "APPEAL")</dt>
+                    <dd class="col-sm-9 moderate-appeal-text">
+                        @action.AppealText
+                        @if (action.Appealed.HasValue)
+                        {
+                            <div class="small text-body-secondary">@Html.DisplayDateTime(DateTimeFormat.BothTopic, action.Appealed.Value)</div>
+                        }
+                    </dd>
+                </dl>
+
+                <div class="alert @(ModerationLog.IsUndoable(type) ? "alert-info" : "alert-secondary") mt-3 mb-3 py-2" role="note">
+                    @Html.Icon("circle-info")@Html.LocalizedText("MODERATION_LOG", ModerationLog.IsUndoable(type) ? "UNDO_NOTE" : "MANUAL_NOTE")
+                </div>
+
+                <form method="post">
+                    <label class="form-label" for="@($"Answer{action.ID}")">@Html.LocalizedText("MODERATION_LOG", "ANSWER")</label>
+                    <textarea class="form-control" rows="2" maxlength="1000" name="answer" id="@($"Answer{action.ID}")"></textarea>
+                    <div class="form-text">@Html.LocalizedText("MODERATION_LOG", "ANSWER_HELP")</div>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                        <button button-style="Success"
+                                button-size="Small"
+                                asp-page-handler="Accept"
+                                asp-route-id="@action.ID"
+                                Icon="check"
+                                text-localized-page="MODERATION_LOG"
+                                text-localized-tag="ACCEPT"></button>
+                        <button button-style="Danger"
+                                button-size="Small"
+                                asp-page-handler="Reject"
+                                asp-route-id="@action.ID"
+                                Icon="xmark"
+                                text-localized-page="MODERATION_LOG"
+                                text-localized-tag="REJECT"></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    }
+
+    @if (Model.Others > 0)
+    {
+        <p class="text-body-secondary" id="OtherAppeals">
+            @Html.Icon("circle-info")@Model.GetTextFormatted("OTHER_APPEALS", Model.Others)
+        </p>
+    }
+</div>

@@ -141,10 +141,20 @@ public class ActivityFlags : FlagsBase
         /// <summary>
         /// The user has unlocked an achievement (AchievementID).
         /// </summary>
-        UnlockedAchievement = 65536
+        UnlockedAchievement = 65536,
+
+        /// <summary>
+        /// A moderator did something with a post, a topic or the account of the user (ModerationActionID).
+        /// </summary>
+        ModerationAction = 131072,
+
+        /// <summary>
+        /// The appeal of the user against a moderation action was decided (ModerationActionID).
+        /// </summary>
+        AppealDecided = 262144
 
         /* for future use
-          xxxxxxxx = 131072
+          xxxxxxxx = 524288
                */
     }
 
@@ -257,5 +267,27 @@ public class ActivityFlags : FlagsBase
         get => this[16];
 
         set => this[16] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether a moderator did something with a post, a topic or the account of the user.
+    /// </summary>
+    public virtual bool ModerationAction
+    {
+        // int value 131072
+        get => this[17];
+
+        set => this[17] = value;
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the appeal of the user against a moderation action was decided.
+    /// </summary>
+    public virtual bool AppealDecided
+    {
+        // int value 262144
+        get => this[18];
+
+        set => this[18] = value;
     }
 }

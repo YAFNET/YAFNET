@@ -1003,8 +1003,16 @@
             "#text": "Peržiūri pranešimo istoriją"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Sprendžia apeliacijas"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Tvarko paruoštus atsakymus"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Peržiūri moderavimo žurnalą"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Kiek poforumių rodoma forumų sąraše."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Dienos apeliacijai"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Kiek dienų narys gali apskųsti moderavimo veiksmą (ištrintą, užrakintą, perkeltą ar redaguotą įrašą ar temą, įspėjimą, suspendavimą). Apeliaciją sprendžia kitas moderatorius. 0: be apeliacijų."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Procesoriaus branduoliai:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Ar naudotojo medaliai turėtų būti matomi pranešimų puslapyje."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Rodyti moderavimo žurnalą"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Kas mato moderavimo žurnalą (nuoroda yra komandos puslapyje): ką moderatoriai padarė su įrašais ir temomis forumuose, kuriuos narys gali skaityti. Moderatoriai jį mato visada. Kiekvienas narys mato veiksmus, susijusius su savo įrašais ir paskyra, ir gali juos apskųsti."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Rodyti moderatorių vardus moderavimo žurnale"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Išjungta: nariai mato „Moderatorius“ vietoje vardo (taip pat atsakymuose į apeliacijas). Moderatoriai ir administratoriai vardus mato visada."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatoriai antraštėje mato <strong>[[TOOLBAR.MODERATE]]</strong>. Puslapyje išvardyti jūsų moderuojami forumai su <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ir <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> skaičiumi.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderuojamuose forumuose (ir narių, kurių pranešimus reikia tikrinti, atveju) nauji pranešimai rodomi tik po to, kai juos patvirtina moderatorius. Patikrinkite pranešimą ir spustelėkite <strong>[[MODERATE_FORUM.APPROVE]]</strong> arba jį ištrinkite. Norėdami tvarkyti daug pranešimų iš karto, pažymėkite juos (arba <strong>[[MODERATE.SELECT_ALL]]</strong>) ir spustelėkite <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> arba <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Šalia kiekvieno pranešimo matote informaciją apie jo autorių: pranešimų skaičių, nuo kada autorius yra narys, ženkliuką <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (žr. <a href=\"[[help:newmembers]]\">Naujų narių apribojimai</a>), <a href=\"[[help:modtools]]\">moderatorių pastabų</a> skaičių ir, jei galite matyti IP adresus, pranešimo IP adresą.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Sąraše rodomi pranešti įrašai su priežastimis ir tuo, kas apie juos pranešė. Perskaitykite pranešimą (ir jo istoriją, jei jis buvo redaguotas), prireikus imkitės veiksmų (redaguokite ar ištrinkite pranešimą, pasikalbėkite su autoriumi) ir spustelėkite <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Temų tvarkymas</h3>\r\n<ul>\r\n<li>Temoje <strong>[[POSTS.MANAGE_TOPIC]]</strong> siūlo <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ir <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Perkelta tema senajame forume kelias dienas gali palikti nuorodą.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> perkelia visus temos pranešimus į kitą temą (taip pat kitame jūsų moderuojamame forume), surikiuotus pagal datą; kartu perkeliami stebėtojai, žymos ir atsakymų juodraščiai, o sujungta tema kelias dienas gali likti kaip nuoroda į kitą temą.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> išvardija temos pranešimus: pasirinkti pranešimai perkeliami į naują arba kitą temą, pirmasis pranešimas lieka. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> pranešimo meniu pasirenka tą pranešimą ir po jo einančius.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> išvardija visas forumo temas: pažymėkite kelias ir iš karto jas užrakinkite, perkelkite ar ištrinkite.</li>\r\n<li>Prisegtos temos ir skelbimai nustatomi su <strong>[[POSTMESSAGE.PRIORITY]]</strong> redaguojant pirmąjį pranešimą, nuolatinės temos (automatinis valymas jų nepašalina) – su <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Naujas temas galima paskelbti vėliau, žr. <a href=\"[[help:drafts]]\">Juodraščiai ir suplanuotos temos</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Pranešimų tvarkymas</h3>\r\n<ul>\r\n<li>Galite redaguoti ir trinti kitų narių pranešimus. Kai trinate pranešimą, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ištrina ir atsakymus į jį.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> pranešimo meniu perkelia jį į kitą temą arba atskiria į naują temą (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> pranešimo meniu įspėja jo autorių, žr. <a href=\"[[help:warnings]]\">Įspėjimai</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> leidžia visiems nariams, galintiems atsakyti, redaguoti pranešimą, žr. <a href=\"[[help:wiki]]\">Wiki pranešimai</a>.</li>\r\n<li><a href=\"[[help:history]]\">Pranešimo istorijoje</a> galite atkurti ankstesnę pranešimo versiją.</li>\r\n<li>Galite atsakyti ir redaguoti užrakintose temose, o jūsų pranešimai netikrinami dėl šlamšto.</li>\r\n</ul>\r\n<p>Dažnai teikiami atsakymai ir pastabos apie narius paaiškinti skyriuje <a href=\"[[help:modtools]]\">Paruošti atsakymai ir moderatorių pastabos</a>.</p>\r\n<p class=\"text-body-secondary small\">Priklausomai nuo nustatymų, moderatoriai taip pat mato pranešimų IP adresus. Narius redaguoja, sustabdo ir užblokuoja administratoriai.</p>"
+            "#text": "<p>Moderatoriai antraštėje mato <strong>[[TOOLBAR.MODERATE]]</strong>. Puslapyje išvardyti jūsų moderuojami forumai su <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ir <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> skaičiumi.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderuojamuose forumuose (ir narių, kurių pranešimus reikia tikrinti, atveju) nauji pranešimai rodomi tik po to, kai juos patvirtina moderatorius. Patikrinkite pranešimą ir spustelėkite <strong>[[MODERATE_FORUM.APPROVE]]</strong> arba jį ištrinkite. Norėdami tvarkyti daug pranešimų iš karto, pažymėkite juos (arba <strong>[[MODERATE.SELECT_ALL]]</strong>) ir spustelėkite <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> arba <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Šalia kiekvieno pranešimo matote informaciją apie jo autorių: pranešimų skaičių, nuo kada autorius yra narys, ženkliuką <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (žr. <a href=\"[[help:newmembers]]\">Naujų narių apribojimai</a>), <a href=\"[[help:modtools]]\">moderatorių pastabų</a> skaičių ir, jei galite matyti IP adresus, pranešimo IP adresą.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Sąraše rodomi pranešti įrašai su priežastimis ir tuo, kas apie juos pranešė. Perskaitykite pranešimą (ir jo istoriją, jei jis buvo redaguotas), prireikus imkitės veiksmų (redaguokite ar ištrinkite pranešimą, pasikalbėkite su autoriumi) ir spustelėkite <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Temų tvarkymas</h3>\r\n<ul>\r\n<li>Temoje <strong>[[POSTS.MANAGE_TOPIC]]</strong> siūlo <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ir <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Perkelta tema senajame forume kelias dienas gali palikti nuorodą.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> perkelia visus temos pranešimus į kitą temą (taip pat kitame jūsų moderuojamame forume), surikiuotus pagal datą; kartu perkeliami stebėtojai, žymos ir atsakymų juodraščiai, o sujungta tema kelias dienas gali likti kaip nuoroda į kitą temą.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> išvardija temos pranešimus: pasirinkti pranešimai perkeliami į naują arba kitą temą, pirmasis pranešimas lieka. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> pranešimo meniu pasirenka tą pranešimą ir po jo einančius.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> išvardija visas forumo temas: pažymėkite kelias ir iš karto jas užrakinkite, perkelkite ar ištrinkite.</li>\r\n<li>Prisegtos temos ir skelbimai nustatomi su <strong>[[POSTMESSAGE.PRIORITY]]</strong> redaguojant pirmąjį pranešimą, nuolatinės temos (automatinis valymas jų nepašalina) – su <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Naujas temas galima paskelbti vėliau, žr. <a href=\"[[help:drafts]]\">Juodraščiai ir suplanuotos temos</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Pranešimų tvarkymas</h3>\r\n<ul>\r\n<li>Galite redaguoti ir trinti kitų narių pranešimus. Kai trinate pranešimą, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ištrina ir atsakymus į jį.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> pranešimo meniu perkelia jį į kitą temą arba atskiria į naują temą (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> pranešimo meniu įspėja jo autorių, žr. <a href=\"[[help:warnings]]\">Įspėjimai</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> leidžia visiems nariams, galintiems atsakyti, redaguoti pranešimą, žr. <a href=\"[[help:wiki]]\">Wiki pranešimai</a>.</li>\r\n<li><a href=\"[[help:history]]\">Pranešimo istorijoje</a> galite atkurti ankstesnę pranešimo versiją.</li>\r\n<li>Galite atsakyti ir redaguoti užrakintose temose, o jūsų pranešimai netikrinami dėl šlamšto.</li>\r\n</ul>\r\n<p>Dažnai teikiami atsakymai ir pastabos apie narius paaiškinti skyriuje <a href=\"[[help:modtools]]\">Paruošti atsakymai ir moderatorių pastabos</a>.</p>\r\n<p class=\"text-body-secondary small\">Priklausomai nuo nustatymų, moderatoriai taip pat mato pranešimų IP adresus. Narius redaguoja, sustabdo ir užblokuoja administratoriai.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Jūsų sprendimai dėl kitų narių įrašų, temų ir paskyrų įrašomi į <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, o narys gauna pranešimą. Nariai gali juos apskųsti. Atviros apeliacijos yra puslapyje <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (jų skaičius rodomas puslapyje <strong>[[TOOLBAR.MODERATE]]</strong>). Apeliaciją sprendžia kitas forumo moderatorius, o ne sprendimą priėmęs moderatorius; dėl suspendavimų sprendžia administratorius. Priimkite arba atmeskite ją su atsakymu nariui (norint atmesti, atsakymas būtinas).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Administratoriai</strong> valdo forumą: jie kuria forumus, sprendžia, kas ką gali daryti, nustato funkcijas ir tvarko narius.</p>\r\n<p><strong>Moderatoriai</strong> prižiūri vieną ar kelis forumus: jie rūpinasi, kad diskusijos neišeitų iš temos ir būtų draugiškos, tikrina praneštus įrašus, tvirtina pranešimus moderuojamuose forumuose ir prireikus redaguoja, perkelia, užrakina ar ištrina temas ir pranešimus. Jie taip pat gali įspėti taisykles pažeidžiančius narius, žr. <a href=\"[[help:warnings]]\">Įspėjimai</a>. Forumo moderatoriai rodomi virš jo temų sąrašo (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Puslapyje <strong>[[TOOLBAR.TEAM]]</strong> išvardyti visi administratoriai ir moderatoriai (jei forumas jį rodo). Jei kyla problemų dėl pranešimo, <a href=\"[[help:report]]\">praneškite apie jį</a>. Kitais klausimais kreipkitės į moderatorių ar administratorių privačia žinute.</p>\r\n<p>Kaip dirba moderatoriai, paaiškinta <a href=\"[[help:moderating]]\">Moderatoriaus vadove</a>.</p>"
+            "#text": "<p><strong>Administratoriai</strong> valdo forumą: jie kuria forumus, sprendžia, kas ką gali daryti, nustato funkcijas ir tvarko narius.</p>\r\n<p><strong>Moderatoriai</strong> prižiūri vieną ar kelis forumus: jie rūpinasi, kad diskusijos neišeitų iš temos ir būtų draugiškos, tikrina praneštus įrašus, tvirtina pranešimus moderuojamuose forumuose ir prireikus redaguoja, perkelia, užrakina ar ištrina temas ir pranešimus. Jie taip pat gali įspėti taisykles pažeidžiančius narius, žr. <a href=\"[[help:warnings]]\">Įspėjimai</a>. Forumo moderatoriai rodomi virš jo temų sąrašo (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Puslapyje <strong>[[TOOLBAR.TEAM]]</strong> išvardyti visi administratoriai ir moderatoriai (jei forumas jį rodo). Jei kyla problemų dėl pranešimo, <a href=\"[[help:report]]\">praneškite apie jį</a>. Kitais klausimais kreipkitės į moderatorių ar administratorių privačia žinute.</p>\r\n<p>Kaip dirba moderatoriai, paaiškinta <a href=\"[[help:moderating]]\">Moderatoriaus vadove</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Kiekvienas moderatoriaus sprendimas dėl įrašo, temos ar nario paskyros įrašomas į <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (nuoroda yra puslapyje <strong>[[TOOLBAR.TEAM]]</strong>): ištrinti, atkurti, užrakinti, perkelti, sujungti, padalyti ir redaguoti įrašai bei temos, įspėjimai ir suspendavimai, su priežastimi. Įspėjimai ir suspendavimai rodomi tik nariui ir moderatoriams.</p>\r\n<p>Skirtukas <strong>[[MODERATION_LOG.MINE]]</strong> rodo sprendimus dėl jūsų įrašų, temų ir paskyros, o apie kiekvieną gaunate pranešimą. Jei sprendimas buvo neteisingas, spustelėkite <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> ir parašykite kodėl. Kitas moderatorius perskaito apeliaciją ir ją priima arba atmeta: priimta apeliacija atkuria ištrintą įrašą ar temą, atrakina temą, pašalina įspėjimą arba baigia suspendavimą. Gaunate pranešimą su atsakymu.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Priimti"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Apeliacija priimta."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Ištrynė įrašą temoje {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Ištrynė temą {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Redagavo įrašą temoje {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Užrakino temą {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Sujungė temą {0} su {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Perkėlė įrašą iš {0} į {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Perkėlė temą {0} į forumą {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Atkūrė įrašą temoje {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Perkėlė įrašus iš {0} į {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Suspenduotas iki {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Atrakino temą {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Baigė suspendavimą"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Įspėjimas už įrašą temoje {0} ({1} taškai)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Visi"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Atsakymas"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Narys skaitys jūsų atsakymą. Jis būtinas norint atmesti apeliaciją."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Norėdami atmesti apeliaciją, parašykite atsakymą."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Apeliacija"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Nariai apskundė šiuos sprendimus. Perskaitykite apeliaciją ir ją priimkite arba atmeskite: narys gaus pranešimą su jūsų atsakymu. Apeliacijas dėl jūsų pačių sprendimų sprendžia kitas moderatorius arba administratorius."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Apeliacijos"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Apeliacija priimta"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Apskųsti"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Šio sprendimo apskųsti (nebe)galite."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Parašykite, kodėl sprendimas buvo neteisingas."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Kitas moderatorius perskaito jūsų apeliaciją ir priima sprendimą. Apskųsti galite tik vieną kartą."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Jei sprendimas dėl jūsų įrašo, temos ar paskyros buvo neteisingas, galite jį apskųsti per {0} d.: kitas moderatorius jį peržiūrės iš naujo."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Kodėl sprendimas buvo neteisingas?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Apeliacija atvira"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Apeliacija atmesta"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Siųsti apeliaciją"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Jūsų apeliacija išsiųsta. Gausite pranešimą, kai ji bus išspręsta."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Moderatorius"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Spręsti"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Joks moderatorius čia dar nieko nepadarė."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Nėra ką rodyti"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Joks moderatorius nieko nepadarė su jūsų įrašais, temomis ar paskyra."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Ką moderatoriai padarė su įrašais, temomis ir paskyromis, naujausi viršuje."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Priėmus apeliaciją įrašas ar tema nepasikeičia: jei reikia, perkelkite arba redaguokite atgal patys."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Narys"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Susiję su manimi"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderatorius"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Nėra apeliacijų, kurias turėtumėte išspręsti."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Atvirų apeliacijų nėra"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Atviros apeliacijos"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Dar {0} atvirų apeliacijų sprendžia kitas moderatorius (jūsų pačių sprendimai arba forumai, kurių nemoderuojate)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Jūsų sprendimas"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Priežastis"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Atmesti"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Apeliacija atmesta."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moderavimo žurnalas"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Priėmus apeliaciją sprendimas atšaukiamas: įrašas ar tema atkuriami, tema atrakinama, įspėjimas pašalinamas arba suspendavimas baigiamas."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Jūsų apeliacija priimta: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Jūsų apeliacija atmesta: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Pranešimų nėra"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Čia rodomi paminėjimai, citatos, padėkos ir atsakymai stebimose temose."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderavimas"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderavimas: {0}"
           },
           {
             "@tag": "SHOW_ALL",

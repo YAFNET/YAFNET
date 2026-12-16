@@ -119,6 +119,13 @@ public class MoveMessageModel : ForumPageRegistered
             topicId,
             true);
 
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.MovePost,
+            this.PageBoardContext.PageMessage.UserID,
+            this.PageBoardContext.PageTopic,
+            this.PageBoardContext.PageMessage.ID,
+            details: this.Input.TopicSubject);
+
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Topics,
             new {f = this.PageBoardContext.PageForumID, name = this.PageBoardContext.PageForum.Name});
@@ -151,6 +158,13 @@ public class MoveMessageModel : ForumPageRegistered
             this.PageBoardContext.PageMessage,
             moveTopicId,
             true);
+
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.MovePost,
+            this.PageBoardContext.PageMessage.UserID,
+            this.PageBoardContext.PageTopic,
+            this.PageBoardContext.PageMessage.ID,
+            details: topic.TopicName);
 
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Post,

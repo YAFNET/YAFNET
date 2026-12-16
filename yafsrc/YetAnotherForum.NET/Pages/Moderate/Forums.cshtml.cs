@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 Bjï¿½rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -242,14 +242,24 @@ public class ForumsModel : ModerateForumPage
                 return this.PageBoardContext.Notify(this.GetText("MODERATE", "NOTHING"), MessageTypes.warning);
             }
 
-            foreach (var x in list)
+            var newForum = await this.GetRepository<Forum>().GetByIdAsync(this.Input.ForumListSelected);
+
+            foreach (var topicId in list.Select(x => x.TopicID))
             {
+                var topic = await this.GetRepository<Topic>().GetByIdAsync(topicId);
+
                 await this.GetRepository<Topic>().MoveAsync(
-                    x.TopicID,
+                    topicId,
                     this.PageBoardContext.PageForumID,
                     this.Input.ForumListSelected,
                     this.Input.LeavePointer,
                     this.Input.LinkDays);
+
+                await this.Get<IModerationLog>().AddAsync(
+                    ModerationActionType.MoveTopic,
+                    topic.UserID,
+                    topic,
+                    details: newForum?.Name);
             }
 
             this.BindData();
@@ -266,18 +276,18 @@ public class ForumsModel : ModerateForumPage
     /// Locks the selected topics.
     /// </summary>
     /// <returns>The <see cref="IActionResult"/>.</returns>
-    public IActionResult OnPostLockTopics()
+    public Task<IActionResult> OnPostLockTopicsAsync()
     {
-        return this.SetLocked(true);
+        return this.SetLockedAsync(true);
     }
 
     /// <summary>
     /// Unlocks the selected topics.
     /// </summary>
     /// <returns>The <see cref="IActionResult"/>.</returns>
-    public IActionResult OnPostUnlockTopics()
+    public Task<IActionResult> OnPostUnlockTopicsAsync()
     {
-        return this.SetLocked(false);
+        return this.SetLockedAsync(false);
     }
 
     /// <summary>
@@ -294,9 +304,13 @@ public class ForumsModel : ModerateForumPage
             return this.PageBoardContext.Notify(this.GetText("MODERATE", "NOTHING"), MessageTypes.warning);
         }
 
-        foreach (var x in list)
+        foreach (var topicId in list.Select(x => x.TopicID))
         {
-            await this.GetRepository<Topic>().DeleteAsync(this.PageBoardContext.PageForumID, x.TopicID);
+            var topic = await this.GetRepository<Topic>().GetByIdAsync(topicId);
+
+            await this.GetRepository<Topic>().DeleteAsync(this.PageBoardContext.PageForumID, topicId);
+
+            await this.Get<IModerationLog>().AddAsync(ModerationActionType.DeleteTopic, topic.UserID, topic);
         }
 
         this.PageBoardContext.SessionNotify(this.GetText("moderate", "deleted"), MessageTypes.success);
@@ -309,7 +323,7 @@ public class ForumsModel : ModerateForumPage
     /// </summary>
     /// <param name="locked">Lock (true) or unlock (false).</param>
     /// <returns>The <see cref="IActionResult"/>.</returns>
-    private IActionResult SetLocked(bool locked)
+    private async Task<IActionResult> SetLockedAsync(bool locked)
     {
         var list = this.SelectedForumTopics();
 
@@ -324,7 +338,7 @@ public class ForumsModel : ModerateForumPage
 
         foreach (var item in list)
         {
-            var topic = this.GetRepository<Topic>().GetById(item.TopicID);
+            var topic = await this.GetRepository<Topic>().GetByIdAsync(item.TopicID);
             var flags = topic.TopicFlags;
 
             if (flags.IsLocked == locked)
@@ -335,6 +349,11 @@ public class ForumsModel : ModerateForumPage
             flags.IsLocked = locked;
 
             this.GetRepository<Topic>().Lock(topic.ID, flags.BitValue);
+
+            await this.Get<IModerationLog>().AddAsync(
+                locked ? ModerationActionType.LockTopic : ModerationActionType.UnlockTopic,
+                topic.UserID,
+                topic);
 
             count++;
         }

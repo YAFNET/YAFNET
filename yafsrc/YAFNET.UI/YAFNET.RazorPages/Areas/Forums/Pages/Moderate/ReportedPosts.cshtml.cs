@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 Bjï¿½rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -147,6 +147,12 @@ public class ReportedPostsModel : ModerateForumPage
             string.Empty,
             true,
             true);
+
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.DeletePost,
+            message.UserID,
+            await this.GetRepository<Topic>().GetByIdAsync(message.TopicID),
+            message.ID);
 
         // tell user message was deleted
         this.PageBoardContext.SessionNotify(this.GetText("DELETED"), MessageTypes.info);

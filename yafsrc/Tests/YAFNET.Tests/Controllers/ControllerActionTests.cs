@@ -95,6 +95,7 @@ public class ControllerActionTests
                 b.RegisterInstance(this.aspNetUsers).As<IAspNetUsersHelper>();
                 b.RegisterInstance(Substitute.For<IUserDisplayName>()).As<IUserDisplayName>();
                 b.RegisterType<ActivityStream>().As<IActivityStream>();
+                b.RegisterType<ModerationLog>().As<IModerationLog>();
                 b.RegisterType<Reactions>().As<IReactions>();
                 b.RegisterType<AchievementService>().As<IAchievementService>();
                 b.RegisterType<PollService>().AsSelf();

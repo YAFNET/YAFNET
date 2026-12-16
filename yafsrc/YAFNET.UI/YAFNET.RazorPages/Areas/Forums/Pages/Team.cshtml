@@ -88,6 +88,17 @@
 <div class="info-page team-page">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
         <h2 class="h4 mb-0">@Html.Icon("users")@Html.LocalizedText("TEAM", "TITLE")</h2>
+        @if (Model.PageBoardContext.IsAdmin || Model.PageBoardContext.IsModeratorInAnyForum
+             || Model.Get<IPermissions>().Check(Model.PageBoardContext.BoardSettings.ShowModerationLogTo))
+        {
+            <a asp-page="@ForumPages.ModerationLog.GetPageName()"
+               button-style="OutlineSecondary"
+               button-size="Small"
+               Icon="scale-balanced"
+               id="ModerationLogLink"
+               text-localized-page="MODERATION_LOG"
+               text-localized-tag="TITLE"></a>
+        }
     </div>
 
     <section class="mb-4" id="TeamAdmins">

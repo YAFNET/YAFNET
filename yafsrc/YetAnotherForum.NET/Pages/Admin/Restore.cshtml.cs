@@ -153,29 +153,7 @@ public class RestoreModel : AdminPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        var getFirstMessage = await this.GetRepository<Message>()
-            .GetSingleAsync(m => m.TopicID == topicId && m.Position == 0);
-
-        if (getFirstMessage != null)
-        {
-            await this.GetRepository<Message>().RestoreAsync(
-                topic.ForumID,
-                topicId,
-                getFirstMessage);
-        }
-
-        var flags = topic.TopicFlags;
-
-        flags.IsDeleted = false;
-
-        await this.GetRepository<Topic>().UpdateOnlyAsync(
-            () => new Topic { Flags = flags.BitValue },
-            t => t.ID == topicId);
-
-        // the links of the moved topic in the old forums were deleted with it
-        await this.GetRepository<Topic>().UpdateOnlyAsync(
-            () => new Topic { Flags = flags.BitValue },
-            t => t.TopicMovedID == topicId);
+        await this.GetRepository<Topic>().RestoreAsync(topic);
 
         this.BindData(p, p2);
 

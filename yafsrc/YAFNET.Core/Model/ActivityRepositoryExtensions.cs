@@ -57,7 +57,8 @@ public static class ActivityRepositoryExtensions
 
             // the notifications of another user (the user is shown) and of the unlocked achievements (no other user)
             expression.LeftJoin<User>((a, u) => u.ID == a.FromUserID).LeftJoin<Topic>((a, t) => t.ID == a.TopicID.Value)
-                .Where<Activity>(a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536))
+                .Where<Activity>(a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536
+                                                             || (a.Flags & 131072) == 131072 || (a.Flags & 262144) == 262144))
                 .OrderByDescending(a => a.Created);
 
             var notifications = repository.DbAccess.Execute(db => db.Connection.SelectMulti<Activity, User, Topic>(expression));
@@ -67,8 +68,10 @@ public static class ActivityRepositoryExtensions
             var readableForums = BoardContext.Current.GetRepository<VAccess>()
                 .Get(v => v.UserID == userId && v.ReadAccess > 0).Select(v => v.ForumID).ToHashSet();
 
+            // (not the notifications of moderation actions: they show the deleted topics of the user too)
             notifications.RemoveAll(
-                n => n.Item1.TopicID.HasValue && (n.Item3 is null || n.Item3.ID == 0 || n.Item3.TopicFlags.IsDeleted
+                n => n.Item1.TopicID.HasValue && !n.Item1.ActivityFlags.ModerationAction
+                                              && !n.Item1.ActivityFlags.AppealDecided && (n.Item3 is null || n.Item3.ID == 0 || n.Item3.TopicFlags.IsDeleted
                                                   || !readableForums.Contains(n.Item3.ForumID)));
 
             // the achievement is shown: only achievements that (still) exist
@@ -101,7 +104,8 @@ public static class ActivityRepositoryExtensions
 
             expression.LeftJoin<Topic>((a, t) => t.ID == a.TopicID).Where<Activity>(
                 a => a.UserID == userId && (a.Flags & 1024) != 1024 && (a.Flags & 4096) != 4096
-                     && (a.Flags & 8192) != 8192 && (a.Flags & 16384) != 16384 && (a.Flags & 65536) != 65536)
+                     && (a.Flags & 8192) != 8192 && (a.Flags & 16384) != 16384 && (a.Flags & 65536) != 65536
+                     && (a.Flags & 131072) != 131072 && (a.Flags & 262144) != 262144)
             .OrderByDescending(a => a.Created);
 
             return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Activity, Topic>(expression));
@@ -145,6 +149,35 @@ public static class ActivityRepositoryExtensions
 
             // clear the cached unread counts after the update
             BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
+        }
+
+        /// <summary>
+        /// Sets the notifications of moderation actions and decided appeals as read for the user (all of them, or the
+        /// ones of an action).
+        /// </summary>
+        /// <param name="userId">
+        /// The user id.
+        /// </param>
+        /// <param name="actionId">
+        /// The moderation action, <c>null</c> for all.
+        /// </param>
+        public void UpdateModerationNotification(int userId,
+            int? actionId = null)
+        {
+            var updated = actionId.HasValue
+                              ? repository.UpdateOnly(
+                                  () => new Activity { Notification = false },
+                                  a => a.UserID == userId && a.ModerationActionID == actionId.Value && a.Notification)
+                              : repository.UpdateOnly(
+                                  () => new Activity { Notification = false },
+                                  a => a.UserID == userId && a.Notification && ((a.Flags & 131072) == 131072
+                                       || (a.Flags & 262144) == 262144));
+
+            if (updated > 0)
+            {
+                // clear the cached unread counts after the update
+                BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
+            }
         }
 
         /// <summary>

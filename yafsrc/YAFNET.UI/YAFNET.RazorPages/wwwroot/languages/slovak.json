@@ -1003,8 +1003,16 @@
             "#text": "Prezerá históriu úprav príspevku"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Rozhoduje odvolania"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Spravuje pripravené odpovede"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Prezerá protokol moderovania"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Počet podfór v zozname fór."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Dni na odvolanie"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Koľko dní sa člen môže odvolať proti akcii moderovania (zmazaný, zamknutý, presunutý alebo upravený príspevok či téma, varovanie, pozastavenie). O odvolaní rozhoduje iný moderátor. 0: bez odvolaní."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Jadrá procesora:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Či majú byť na stránke témy viditeľné medaily používateľa."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Zobraziť protokol moderovania"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Kto vidí protokol moderovania (odkaz je na stránke Tím): čo moderátori urobili s príspevkami a témami vo fórach, ktoré člen môže čítať. Moderátori ho vidia vždy. Každý člen vidí akcie týkajúce sa jeho vlastných príspevkov a účtu a môže sa proti nim odvolať."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Zobraziť mená moderátorov v protokole moderovania"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Vypnuté: členovia vidia „Moderátor“ namiesto mena (aj v odpovediach na odvolania). Moderátori a správcovia vidia mená vždy."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderátori vidia v hlavičke <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádza fóra, ktoré moderujete, s počtom <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórach (a pri členoch, ktorých príspevky sa musia kontrolovať) sa nové príspevky zobrazia až po schválení moderátorom. Skontrolujte príspevok a kliknite na <strong>[[MODERATE_FORUM.APPROVE]]</strong> alebo ho vymažte. Ak chcete spracovať veľa príspevkov naraz, označte ich (alebo <strong>[[MODERATE.SELECT_ALL]]</strong>) a kliknite na <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> alebo <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Pri každom príspevku vidíte jeho autora: počet príspevkov, odkedy je členom, odznak <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (pozrite <a href=\"[[help:newmembers]]\">Obmedzenia pre nových členov</a>), počet <a href=\"[[help:modtools]]\">poznámok moderátorov</a> a ak môžete vidieť IP adresy, aj IP adresu príspevku.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Zoznam zobrazuje nahlásené príspevky s dôvodmi a s tým, kto ich nahlásil. Prečítajte si príspevok (a jeho históriu, ak bol upravený), v prípade potreby zakročte (upravte alebo vymažte príspevok, porozprávajte sa s autorom) a kliknite na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa tém</h3>\r\n<ul>\r\n<li>V téme ponúka <strong>[[POSTS.MANAGE_TOPIC]]</strong> možnosti <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Presunutá téma môže na niekoľko dní zanechať odkaz v pôvodnom fóre.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> presunie všetky príspevky témy do inej témy (aj v inom fóre, ktoré moderujete), zoradené podľa dátumu; presunú sa s nimi aj sledujúci, štítky a koncepty odpovedí a zlúčená téma môže na niekoľko dní zostať ako odkaz na druhú tému.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> zobrazí príspevky témy: vybrané príspevky sa presunú do novej alebo inej témy, prvý príspevok zostane. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> v ponuke príspevku vyberie tento príspevok a všetky nasledujúce.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všetky témy fóra: označte niekoľko z nich a naraz ich zamknite, presuňte alebo vymažte.</li>\r\n<li>Pripnuté témy a oznámenia sa nastavujú pomocou <strong>[[POSTMESSAGE.PRIORITY]]</strong> pri úprave prvého príspevku, trvalé témy (automatické čistenie ich neodstráni) pomocou <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nové témy možno zverejniť neskôr, pozrite <a href=\"[[help:drafts]]\">Koncepty a naplánované témy</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa príspevkov</h3>\r\n<ul>\r\n<li>Môžete upravovať a mazať príspevky iných členov. Keď vymažete príspevok, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> vymaže aj odpovede naň.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v menu príspevku ho presunie do inej témy alebo ho oddelí do novej témy (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> v ponuke príspevku upozorní jeho autora, pozrite <a href=\"[[help:warnings]]\">Upozornenia od moderátorov</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> umožní všetkým členom, ktorí môžu odpovedať, upravovať príspevok, pozrite <a href=\"[[help:wiki]]\">Wiki príspevky</a>.</li>\r\n<li>V <a href=\"[[help:history]]\">histórii príspevku</a> môžete obnoviť predchádzajúcu verziu príspevku.</li>\r\n<li>Môžete odpovedať a upravovať aj v zamknutých témach a vaše príspevky sa nekontrolujú na spam.</li>\r\n</ul>\r\n<p>Odpovede, ktoré dávate často, a poznámky o členoch vysvetľuje <a href=\"[[help:modtools]]\">Pripravené odpovede a poznámky moderátorov</a>.</p>\r\n<p class=\"text-body-secondary small\">Podľa nastavení vidia moderátori aj IP adresy príspevkov. Členov upravujú, pozastavujú a zakazujú administrátori.</p>"
+            "#text": "<p>Moderátori vidia v hlavičke <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádza fóra, ktoré moderujete, s počtom <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórach (a pri členoch, ktorých príspevky sa musia kontrolovať) sa nové príspevky zobrazia až po schválení moderátorom. Skontrolujte príspevok a kliknite na <strong>[[MODERATE_FORUM.APPROVE]]</strong> alebo ho vymažte. Ak chcete spracovať veľa príspevkov naraz, označte ich (alebo <strong>[[MODERATE.SELECT_ALL]]</strong>) a kliknite na <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> alebo <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Pri každom príspevku vidíte jeho autora: počet príspevkov, odkedy je členom, odznak <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (pozrite <a href=\"[[help:newmembers]]\">Obmedzenia pre nových členov</a>), počet <a href=\"[[help:modtools]]\">poznámok moderátorov</a> a ak môžete vidieť IP adresy, aj IP adresu príspevku.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Zoznam zobrazuje nahlásené príspevky s dôvodmi a s tým, kto ich nahlásil. Prečítajte si príspevok (a jeho históriu, ak bol upravený), v prípade potreby zakročte (upravte alebo vymažte príspevok, porozprávajte sa s autorom) a kliknite na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa tém</h3>\r\n<ul>\r\n<li>V téme ponúka <strong>[[POSTS.MANAGE_TOPIC]]</strong> možnosti <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Presunutá téma môže na niekoľko dní zanechať odkaz v pôvodnom fóre.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> presunie všetky príspevky témy do inej témy (aj v inom fóre, ktoré moderujete), zoradené podľa dátumu; presunú sa s nimi aj sledujúci, štítky a koncepty odpovedí a zlúčená téma môže na niekoľko dní zostať ako odkaz na druhú tému.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> zobrazí príspevky témy: vybrané príspevky sa presunú do novej alebo inej témy, prvý príspevok zostane. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> v ponuke príspevku vyberie tento príspevok a všetky nasledujúce.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všetky témy fóra: označte niekoľko z nich a naraz ich zamknite, presuňte alebo vymažte.</li>\r\n<li>Pripnuté témy a oznámenia sa nastavujú pomocou <strong>[[POSTMESSAGE.PRIORITY]]</strong> pri úprave prvého príspevku, trvalé témy (automatické čistenie ich neodstráni) pomocou <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nové témy možno zverejniť neskôr, pozrite <a href=\"[[help:drafts]]\">Koncepty a naplánované témy</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa príspevkov</h3>\r\n<ul>\r\n<li>Môžete upravovať a mazať príspevky iných členov. Keď vymažete príspevok, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> vymaže aj odpovede naň.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v menu príspevku ho presunie do inej témy alebo ho oddelí do novej témy (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> v ponuke príspevku upozorní jeho autora, pozrite <a href=\"[[help:warnings]]\">Upozornenia od moderátorov</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> umožní všetkým členom, ktorí môžu odpovedať, upravovať príspevok, pozrite <a href=\"[[help:wiki]]\">Wiki príspevky</a>.</li>\r\n<li>V <a href=\"[[help:history]]\">histórii príspevku</a> môžete obnoviť predchádzajúcu verziu príspevku.</li>\r\n<li>Môžete odpovedať a upravovať aj v zamknutých témach a vaše príspevky sa nekontrolujú na spam.</li>\r\n</ul>\r\n<p>Odpovede, ktoré dávate často, a poznámky o členoch vysvetľuje <a href=\"[[help:modtools]]\">Pripravené odpovede a poznámky moderátorov</a>.</p>\r\n<p class=\"text-body-secondary small\">Podľa nastavení vidia moderátori aj IP adresy príspevkov. Členov upravujú, pozastavujú a zakazujú administrátori.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Vaše rozhodnutia o príspevkoch, témach a účtoch iných členov sa zapisujú do <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> a člen dostane oznámenie. Členovia sa proti nim môžu odvolať. Otvorené odvolania nájdete v <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (ich počet je na stránke <strong>[[TOOLBAR.MODERATE]]</strong>). O odvolaní rozhoduje iný moderátor fóra, nie moderátor, ktorý rozhodnutie urobil; o pozastaveniach správca. Prijmite ho alebo zamietnite s odpoveďou pre člena (na zamietnutie je odpoveď povinná).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Administrátori</strong> spravujú fórum: vytvárajú fóra, rozhodujú, kto smie čo robiť, nastavujú funkcie a spravujú členov.</p>\r\n<p><strong>Moderátori</strong> sa starajú o jedno alebo viac fór: dbajú na to, aby diskusie zostali pri téme a priateľské, kontrolujú nahlásené príspevky, schvaľujú príspevky v moderovaných fórach a podľa potreby upravujú, presúvajú, zamykajú alebo mažú témy a príspevky. Môžu tiež upozorniť členov, ktorí porušujú pravidlá, pozrite <a href=\"[[help:warnings]]\">Upozornenia od moderátorov</a>. Moderátori fóra sú uvedení nad jeho zoznamom tém (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Stránka <strong>[[TOOLBAR.TEAM]]</strong> uvádza všetkých administrátorov a moderátorov (ak ju fórum zobrazuje). Ak máte problém s príspevkom, <a href=\"[[help:report]]\">nahláste ho</a>. S inými otázkami sa obráťte na moderátora alebo administrátora súkromnou správou.</p>\r\n<p>Ako pracujú moderátori, vysvetľuje <a href=\"[[help:moderating]]\">Príručka moderátora</a>.</p>"
+            "#text": "<p><strong>Administrátori</strong> spravujú fórum: vytvárajú fóra, rozhodujú, kto smie čo robiť, nastavujú funkcie a spravujú členov.</p>\r\n<p><strong>Moderátori</strong> sa starajú o jedno alebo viac fór: dbajú na to, aby diskusie zostali pri téme a priateľské, kontrolujú nahlásené príspevky, schvaľujú príspevky v moderovaných fórach a podľa potreby upravujú, presúvajú, zamykajú alebo mažú témy a príspevky. Môžu tiež upozorniť členov, ktorí porušujú pravidlá, pozrite <a href=\"[[help:warnings]]\">Upozornenia od moderátorov</a>. Moderátori fóra sú uvedení nad jeho zoznamom tém (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Stránka <strong>[[TOOLBAR.TEAM]]</strong> uvádza všetkých administrátorov a moderátorov (ak ju fórum zobrazuje). Ak máte problém s príspevkom, <a href=\"[[help:report]]\">nahláste ho</a>. S inými otázkami sa obráťte na moderátora alebo administrátora súkromnou správou.</p>\r\n<p>Ako pracujú moderátori, vysvetľuje <a href=\"[[help:moderating]]\">Príručka moderátora</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Každé rozhodnutie moderátora o príspevku, téme alebo účte člena sa zapisuje do <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (odkaz je na stránke <strong>[[TOOLBAR.TEAM]]</strong>): zmazané, obnovené, zamknuté, presunuté, zlúčené, rozdelené a upravené príspevky a témy, varovania a pozastavenia, s dôvodom. Varovania a pozastavenia vidí len dotknutý člen a moderátori.</p>\r\n<p>Karta <strong>[[MODERATION_LOG.MINE]]</strong> uvádza rozhodnutia o vašich príspevkoch, témach a účte a o každom dostanete oznámenie. Ak bolo rozhodnutie nesprávne, kliknite na <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> a napíšte prečo. Iný moderátor si odvolanie prečíta a prijme alebo zamietne ho: prijaté odvolanie obnoví zmazaný príspevok alebo tému, odomkne tému, odstráni varovanie alebo ukončí pozastavenie. Dostanete oznámenie s odpoveďou.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Prijať"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Odvolanie bolo prijaté."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Zmazal príspevok v {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Zmazal tému {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Upravil príspevok v {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Zamkol tému {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Zlúčil tému {0} do {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Presunul príspevok z {0} do {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Presunul tému {0} do fóra {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Obnovil príspevok v {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Presunul príspevky z {0} do {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Pozastavené do {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Odomkol tému {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Ukončil pozastavenie"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Varovanie za príspevok v {0} ({1} bodov)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Všetko"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Odpoveď"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Člen si vašu odpoveď prečíta. Na zamietnutie odvolania je povinná."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Na zamietnutie odvolania napíšte, prosím, odpoveď."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Odvolanie"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Členovia sa proti týmto rozhodnutiam odvolali. Prečítajte si odvolanie a potom ho prijmite alebo zamietnite: člen dostane oznámenie s vašou odpoveďou. O odvolaniach proti vašim vlastným rozhodnutiam rozhoduje iný moderátor alebo správca."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Odvolania"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Odvolanie prijaté"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Odvolať sa"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Proti tomuto rozhodnutiu sa (už) nemôžete odvolať."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Napíšte, prosím, prečo bolo rozhodnutie nesprávne."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Iný moderátor si vaše odvolanie prečíta a rozhodne. Odvolať sa môžete len raz."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Ak bolo rozhodnutie o vašom príspevku, téme alebo účte nesprávne, môžete sa do {0} dní odvolať: iný moderátor ho posúdi znova."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Prečo bolo rozhodnutie nesprávne?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Odvolanie otvorené"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Odvolanie zamietnuté"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Odoslať odvolanie"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Vaše odvolanie bolo odoslané. Po rozhodnutí dostanete oznámenie."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Moderátor"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Rozhodnúť"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Zatiaľ tu žiadny moderátor nič neurobil."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Nie je čo zobraziť"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Žiadny moderátor nič neurobil s vašimi príspevkami, témami ani účtom."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Čo moderátori urobili s príspevkami, témami a účtami, najnovšie navrchu."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Prijatie odvolania príspevok ani tému nezmení: v prípade potreby ho presuňte alebo upravte späť sami."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Člen"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Týkajúce sa mňa"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderátor"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Nemáte žiadne odvolania na rozhodnutie."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Žiadne otvorené odvolania"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Otvorené odvolania"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "O ďalších {0} otvorených odvolaniach rozhoduje iný moderátor (vaše vlastné rozhodnutia alebo fóra, ktoré nemoderujete)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Vaše rozhodnutie"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Dôvod"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Zamietnuť"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Odvolanie bolo zamietnuté."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Protokol moderovania"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Prijatie odvolania rozhodnutie zruší: príspevok alebo téma sa obnoví, téma sa odomkne, varovanie sa odstráni alebo pozastavenie skončí."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Vaše odvolanie bolo prijaté: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Vaše odvolanie bolo zamietnuté: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Žiadne upozornenia"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Tu sa zobrazujú zmienky, citácie, poďakovania a odpovede v sledovaných témach."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderovanie"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderovanie: {0}"
           },
           {
             "@tag": "SHOW_ALL",

@@ -272,6 +272,12 @@ public class UsersModel : AdminPage
         {
             await this.GetRepository<User>().SuspendAsync(user.ID, suspend, reason, this.PageBoardContext.PageUserID);
 
+            await this.Get<IModerationLog>().AddAsync(
+                ModerationActionType.Suspend,
+                user.ID,
+                reason: reason,
+                details: suspend.ToString("o", System.Globalization.CultureInfo.InvariantCulture));
+
             if (this.PageBoardContext.BoardSettings.LogUserSuspendedUnsuspended)
             {
                 this.Get<ILogger<UsersModel>>().Log(
@@ -304,6 +310,8 @@ public class UsersModel : AdminPage
         foreach (var user in users.Select(u => u.Item1).Where(u => u.Suspended.HasValue))
         {
             await this.GetRepository<User>().SuspendAsync(user.ID);
+
+            await this.Get<IModerationLog>().AddAsync(ModerationActionType.Unsuspend, user.ID);
 
             if (this.PageBoardContext.BoardSettings.LogUserSuspendedUnsuspended)
             {

@@ -1003,8 +1003,16 @@
             "#text": "Bekijkt een bewerkingsgeschiedenis"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Beslist over bezwaren"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Beheert de standaardantwoorden"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Bekijkt het moderatielogboek"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Het aantal subforums in de lijst met forums."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Dagen om bezwaar te maken"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Hoeveel dagen een lid bezwaar kan maken tegen een moderatieactie (een verwijderd, gesloten, verplaatst of bewerkt bericht of onderwerp, een waarschuwing, een schorsing). Een andere moderator beslist over het bezwaar. 0: geen bezwaren."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Processorkernen:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Of de medailles van een gebruiker zichtbaar zijn op de topicpagina."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Moderatielogboek tonen aan"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Wie het moderatielogboek ziet (de link staat op de teampagina): wat de moderators deden met berichten en onderwerpen in de forums die het lid kan lezen. Moderators zien het altijd. Elk lid ziet de acties over de eigen berichten en het eigen account en kan er bezwaar tegen maken."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "De namen van de moderators in het moderatielogboek tonen"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Uit: de leden zien \"Een moderator\" in plaats van de naam (ook in de antwoorden op bezwaren). Moderators en beheerders zien de namen altijd."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderators zien <strong>[[TOOLBAR.MODERATE]]</strong> in de kopbalk. De pagina toont de forums die je modereert met het aantal <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> en <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In gemodereerde forums (en voor leden van wie de berichten moeten worden gecontroleerd) worden nieuwe berichten pas getoond nadat een moderator ze heeft goedgekeurd. Controleer het bericht en klik op <strong>[[MODERATE_FORUM.APPROVE]]</strong> of verwijder het. Om veel berichten tegelijk af te handelen, selecteer je ze (of <strong>[[MODERATE.SELECT_ALL]]</strong>) en klik je op <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> of <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Naast elk bericht zie je de auteur: het aantal berichten, sinds wanneer de auteur lid is, de badge <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (zie <a href=\"[[help:newmembers]]\">Beperkingen voor nieuwe leden</a>), het aantal <a href=\"[[help:modtools]]\">moderatornotities</a> en, als je IP-adressen kunt zien, het IP-adres van het bericht.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>De lijst toont de gemelde berichten met de redenen en wie ze heeft gemeld. Lees het bericht (en de geschiedenis, als het is bewerkt), onderneem zo nodig actie (het bericht bewerken of verwijderen, met de auteur praten) en klik op <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Topics beheren</h3>\r\n<ul>\r\n<li>In een topic biedt <strong>[[POSTS.MANAGE_TOPIC]]</strong> de opties <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> en <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Een verplaatst topic kan enkele dagen een link in het oude forum achterlaten.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> verplaatst alle berichten van het topic naar een ander topic (ook in een ander forum dat je modereert), gesorteerd op datum; de volgers, tags en conceptantwoorden gaan mee, en het samengevoegde topic kan enkele dagen blijven staan als link naar het andere topic.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> toont de berichten van het topic: de geselecteerde berichten worden naar een nieuw topic of naar een ander topic verplaatst, het eerste bericht blijft staan. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in het menu van een bericht selecteert dat bericht en de volgende berichten.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> toont alle topics van een forum: selecteer er meerdere en sluit, verplaats of verwijder ze in één keer.</li>\r\n<li>Vastgezette topics en mededelingen stel je in met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als je het eerste bericht bewerkt, permanente topics (ze worden niet verwijderd door de automatische opschoning) met <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nieuwe topics kunnen later worden gepubliceerd, zie <a href=\"[[help:drafts]]\">Concepten en geplande topics</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Berichten beheren</h3>\r\n<ul>\r\n<li>Je kunt de berichten van andere leden bewerken en verwijderen. Als je een bericht verwijdert, verwijdert <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ook de antwoorden erop.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in het menu van een bericht verplaatst het naar een ander topic of splitst het af naar een nieuw topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> in het menu van een bericht waarschuwt de auteur, zie <a href=\"[[help:warnings]]\">Waarschuwingen</a>.</li>\r\n<li>Met <strong>[[POSTS.WIKI_MAKE]]</strong> kunnen alle leden die kunnen reageren het bericht bewerken, zie <a href=\"[[help:wiki]]\">Wiki-berichten</a>.</li>\r\n<li>In de <a href=\"[[help:history]]\">berichtgeschiedenis</a> kun je een eerdere versie van een bericht herstellen.</li>\r\n<li>Je kunt antwoorden en bewerken in gesloten topics, en je berichten worden niet op spam gecontroleerd.</li>\r\n</ul>\r\n<p>Antwoorden die je vaak geeft en notities over leden worden uitgelegd in <a href=\"[[help:modtools]]\">Standaardantwoorden en moderatornotities</a>.</p>\r\n<p class=\"text-body-secondary small\">Afhankelijk van de instellingen zien moderators ook de IP-adressen van berichten. Leden worden bewerkt, geschorst en verbannen door de beheerders.</p>"
+            "#text": "<p>Moderators zien <strong>[[TOOLBAR.MODERATE]]</strong> in de kopbalk. De pagina toont de forums die je modereert met het aantal <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> en <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In gemodereerde forums (en voor leden van wie de berichten moeten worden gecontroleerd) worden nieuwe berichten pas getoond nadat een moderator ze heeft goedgekeurd. Controleer het bericht en klik op <strong>[[MODERATE_FORUM.APPROVE]]</strong> of verwijder het. Om veel berichten tegelijk af te handelen, selecteer je ze (of <strong>[[MODERATE.SELECT_ALL]]</strong>) en klik je op <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> of <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Naast elk bericht zie je de auteur: het aantal berichten, sinds wanneer de auteur lid is, de badge <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (zie <a href=\"[[help:newmembers]]\">Beperkingen voor nieuwe leden</a>), het aantal <a href=\"[[help:modtools]]\">moderatornotities</a> en, als je IP-adressen kunt zien, het IP-adres van het bericht.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>De lijst toont de gemelde berichten met de redenen en wie ze heeft gemeld. Lees het bericht (en de geschiedenis, als het is bewerkt), onderneem zo nodig actie (het bericht bewerken of verwijderen, met de auteur praten) en klik op <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Topics beheren</h3>\r\n<ul>\r\n<li>In een topic biedt <strong>[[POSTS.MANAGE_TOPIC]]</strong> de opties <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> en <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Een verplaatst topic kan enkele dagen een link in het oude forum achterlaten.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> verplaatst alle berichten van het topic naar een ander topic (ook in een ander forum dat je modereert), gesorteerd op datum; de volgers, tags en conceptantwoorden gaan mee, en het samengevoegde topic kan enkele dagen blijven staan als link naar het andere topic.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> toont de berichten van het topic: de geselecteerde berichten worden naar een nieuw topic of naar een ander topic verplaatst, het eerste bericht blijft staan. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in het menu van een bericht selecteert dat bericht en de volgende berichten.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> toont alle topics van een forum: selecteer er meerdere en sluit, verplaats of verwijder ze in één keer.</li>\r\n<li>Vastgezette topics en mededelingen stel je in met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als je het eerste bericht bewerkt, permanente topics (ze worden niet verwijderd door de automatische opschoning) met <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nieuwe topics kunnen later worden gepubliceerd, zie <a href=\"[[help:drafts]]\">Concepten en geplande topics</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Berichten beheren</h3>\r\n<ul>\r\n<li>Je kunt de berichten van andere leden bewerken en verwijderen. Als je een bericht verwijdert, verwijdert <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ook de antwoorden erop.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in het menu van een bericht verplaatst het naar een ander topic of splitst het af naar een nieuw topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> in het menu van een bericht waarschuwt de auteur, zie <a href=\"[[help:warnings]]\">Waarschuwingen</a>.</li>\r\n<li>Met <strong>[[POSTS.WIKI_MAKE]]</strong> kunnen alle leden die kunnen reageren het bericht bewerken, zie <a href=\"[[help:wiki]]\">Wiki-berichten</a>.</li>\r\n<li>In de <a href=\"[[help:history]]\">berichtgeschiedenis</a> kun je een eerdere versie van een bericht herstellen.</li>\r\n<li>Je kunt antwoorden en bewerken in gesloten topics, en je berichten worden niet op spam gecontroleerd.</li>\r\n</ul>\r\n<p>Antwoorden die je vaak geeft en notities over leden worden uitgelegd in <a href=\"[[help:modtools]]\">Standaardantwoorden en moderatornotities</a>.</p>\r\n<p class=\"text-body-secondary small\">Afhankelijk van de instellingen zien moderators ook de IP-adressen van berichten. Leden worden bewerkt, geschorst en verbannen door de beheerders.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Je beslissingen over berichten, onderwerpen en accounts van andere leden worden vastgelegd in het <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, en het lid krijgt een melding. Leden kunnen er bezwaar tegen maken. De open bezwaren staan onder <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (het aantal staat op de pagina <strong>[[TOOLBAR.MODERATE]]</strong>). Over een bezwaar beslist een andere moderator van het forum, niet de moderator die de beslissing nam; over schorsingen een beheerder. Aanvaard of wijs het af met een antwoord voor het lid (voor een afwijzing is een antwoord verplicht).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Beheerders</strong> runnen het forum: ze maken de forums aan, bepalen wie wat mag, stellen de functies in en beheren de leden.</p>\r\n<p><strong>Moderators</strong> zorgen voor een of meer forums: ze houden de discussies bij het onderwerp en vriendelijk, bekijken gemelde berichten, keuren berichten goed in gemodereerde forums, en bewerken, verplaatsen, sluiten of verwijderen topics en berichten als dat nodig is. Ze kunnen ook leden waarschuwen die de regels overtreden, zie <a href=\"[[help:warnings]]\">Waarschuwingen</a>. De moderators van een forum worden boven de topiclijst getoond (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>De pagina <strong>[[TOOLBAR.TEAM]]</strong> toont alle beheerders en moderators (als het forum die toont). Heb je een probleem met een bericht, <a href=\"[[help:report]]\">meld het dan</a>. Neem voor andere vragen via een privébericht contact op met een moderator of beheerder.</p>\r\n<p>Hoe moderators werken, staat in de <a href=\"[[help:moderating]]\">Handleiding voor moderators</a>.</p>"
+            "#text": "<p><strong>Beheerders</strong> runnen het forum: ze maken de forums aan, bepalen wie wat mag, stellen de functies in en beheren de leden.</p>\r\n<p><strong>Moderators</strong> zorgen voor een of meer forums: ze houden de discussies bij het onderwerp en vriendelijk, bekijken gemelde berichten, keuren berichten goed in gemodereerde forums, en bewerken, verplaatsen, sluiten of verwijderen topics en berichten als dat nodig is. Ze kunnen ook leden waarschuwen die de regels overtreden, zie <a href=\"[[help:warnings]]\">Waarschuwingen</a>. De moderators van een forum worden boven de topiclijst getoond (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>De pagina <strong>[[TOOLBAR.TEAM]]</strong> toont alle beheerders en moderators (als het forum die toont). Heb je een probleem met een bericht, <a href=\"[[help:report]]\">meld het dan</a>. Neem voor andere vragen via een privébericht contact op met een moderator of beheerder.</p>\r\n<p>Hoe moderators werken, staat in de <a href=\"[[help:moderating]]\">Handleiding voor moderators</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Elke beslissing van een moderator over een bericht, een onderwerp of het account van een lid wordt vastgelegd in het <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (de link staat op de pagina <strong>[[TOOLBAR.TEAM]]</strong>): verwijderde, herstelde, gesloten, verplaatste, samengevoegde, gesplitste en bewerkte berichten en onderwerpen, waarschuwingen en schorsingen, met de reden. Waarschuwingen en schorsingen worden alleen aan het lid en de moderators getoond.</p>\r\n<p>Het tabblad <strong>[[MODERATION_LOG.MINE]]</strong> toont de beslissingen over jouw berichten, onderwerpen en account, en je krijgt voor elke beslissing een melding. Was een beslissing verkeerd, klik dan op <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> en schrijf waarom. Een andere moderator leest het bezwaar en aanvaardt of wijst het af: een aanvaard bezwaar herstelt het verwijderde bericht of onderwerp, heropent het onderwerp, verwijdert de waarschuwing of beëindigt de schorsing. Je krijgt een melding met het antwoord.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Aanvaarden"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Het bezwaar is aanvaard."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Bericht verwijderd in {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Onderwerp {0} verwijderd"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Bericht bewerkt in {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Onderwerp {0} gesloten"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Onderwerp {0} samengevoegd met {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Bericht verplaatst van {0} naar {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Onderwerp {0} verplaatst naar het forum {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Bericht hersteld in {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Berichten verplaatst van {0} naar {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Geschorst tot {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Onderwerp {0} heropend"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Schorsing beëindigd"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Waarschuwing voor een bericht in {0} ({1} punten)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Alle"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Antwoord"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Het lid leest je antwoord. Het is verplicht om een bezwaar af te wijzen."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Schrijf een antwoord om het bezwaar af te wijzen."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Bezwaar"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Leden hebben bezwaar gemaakt tegen deze beslissingen. Lees het bezwaar en aanvaard of wijs het af: het lid krijgt een melding met je antwoord. Over bezwaren tegen je eigen beslissingen beslist een andere moderator of een beheerder."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Bezwaren"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Bezwaar aanvaard"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Bezwaar maken"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Je kunt (niet meer) bezwaar maken tegen deze beslissing."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Schrijf waarom de beslissing verkeerd was."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Een andere moderator leest je bezwaar en beslist. Je kunt maar één keer bezwaar maken."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Als een beslissing over je bericht, onderwerp of account verkeerd was, kun je binnen {0} dagen bezwaar maken: een andere moderator bekijkt het opnieuw."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Waarom was de beslissing verkeerd?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Bezwaar open"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Bezwaar afgewezen"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Bezwaar versturen"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Je bezwaar is verstuurd. Je krijgt een melding zodra erover beslist is."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Een moderator"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Beslissen"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Geen enkele moderator heeft hier al iets gedaan."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Niets te tonen"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Geen enkele moderator heeft iets gedaan met je berichten, onderwerpen of account."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Wat de moderators deden met berichten, onderwerpen en accounts, de nieuwste eerst."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Het aanvaarden van het bezwaar verandert het bericht of onderwerp niet: verplaats of bewerk het zo nodig zelf terug."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Lid"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Over mij"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderator"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Er zijn geen bezwaren waarover jij moet beslissen."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Geen open bezwaren"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Open bezwaren"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Over nog {0} open bezwaren beslist een andere moderator (je eigen beslissingen of forums die je niet modereert)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Jouw beslissing"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Reden"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Afwijzen"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Het bezwaar is afgewezen."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moderatielogboek"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Het aanvaarden van het bezwaar maakt de beslissing ongedaan: het bericht of onderwerp wordt hersteld, het onderwerp geopend, de waarschuwing verwijderd of de schorsing beëindigd."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Je bezwaar is aanvaard: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Je bezwaar is afgewezen: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Geen meldingen"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Vermeldingen, citaten, bedankjes en reacties in gevolgde topics worden hier getoond."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderatie"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderatie: {0}"
           },
           {
             "@tag": "SHOW_ALL",

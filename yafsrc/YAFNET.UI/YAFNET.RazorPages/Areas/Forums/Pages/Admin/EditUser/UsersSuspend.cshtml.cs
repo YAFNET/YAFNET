@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 Bjï¿½rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -107,6 +107,11 @@ public class UsersSuspendModel : AdminPage
         // un-suspend user
         await this.GetRepository<User>().SuspendAsync(this.Input.UserId);
 
+        if (this.EditUser.Item1.Suspended.HasValue)
+        {
+            await this.Get<IModerationLog>().AddAsync(ModerationActionType.Unsuspend, this.Input.UserId);
+        }
+
         if (this.PageBoardContext.BoardSettings.LogUserSuspendedUnsuspended)
         {
             this.Get<ILogger<UsersSuspendModel>>().Log(
@@ -199,6 +204,12 @@ public class UsersSuspendModel : AdminPage
             suspend,
             this.Input.SuspendedReason,
             this.PageBoardContext.PageUserID);
+
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.Suspend,
+            this.Input.UserId,
+            reason: this.Input.SuspendedReason,
+            details: suspend.ToString("o", System.Globalization.CultureInfo.InvariantCulture));
 
         // like the removal of a suspension only with the setting (it was always logged)
         if (this.PageBoardContext.BoardSettings.LogUserSuspendedUnsuspended)

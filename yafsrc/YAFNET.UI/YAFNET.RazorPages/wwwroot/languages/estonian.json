@@ -1003,8 +1003,16 @@
             "#text": "Avab postituse ajaloo"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Otsustab vaidlustusi"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Haldab valmisvastuseid"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Vaatab modereerimise logi"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Alamfoorumite arv foorumite loendis."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Päevi vaidlustamiseks"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Mitu päeva saab liige modereerimise toimingu vaidlustada (kustutatud, lukustatud, teisaldatud või muudetud postitus või teema, hoiatus, peatamine). Vaidlustuse üle otsustab teine moderaator. 0: vaidlustusi pole."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Protsessori tuumad:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Kas kasutaja medalid peaksid olema postituste lehel nähtavad."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Modereerimise logi näidatakse"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Kes näeb modereerimise logi (link on meeskonna lehel): mida moderaatorid tegid postituste ja teemadega foorumites, mida liige saab lugeda. Moderaatorid näevad seda alati. Iga liige näeb toiminguid oma postituste ja konto kohta ning saab need vaidlustada."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Näita moderaatorite nimesid modereerimise logis"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Väljas: liikmed näevad nime asemel „Moderaator“ (ka vaidlustuste vastustes). Moderaatorid ja administraatorid näevad nimesid alati."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderaatorid näevad päises kirjet <strong>[[TOOLBAR.MODERATE]]</strong>. Leht loetleb foorumid, mida modereerite, koos arvuga <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Modereeritud foorumites (ja liikmete puhul, kelle postitusi tuleb kontrollida) näidatakse uusi postitusi alles pärast seda, kui moderaator on need kinnitanud. Kontrollige postitust ja klõpsake <strong>[[MODERATE_FORUM.APPROVE]]</strong> või kustutage see. Paljude postituste korraga käsitlemiseks valige need (või <strong>[[MODERATE.SELECT_ALL]]</strong>) ja klõpsake <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> või <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Iga postituse kõrval näete selle autori andmeid: postituste arv, mis ajast autor on liige, märk <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (vt <a href=\"[[help:newmembers]]\">Uute liikmete piirangud</a>), <a href=\"[[help:modtools]]\">moderaatorite märkmete</a> arv ja, kui te näete IP-aadresse, postituse IP-aadress.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Loend näitab teatatud postitusi koos põhjuste ja teatajatega. Lugege postitus läbi (ja selle ajalugu, kui seda on muudetud), tegutsege vajadusel (muutke või kustutage postitus, rääkige autoriga) ja klõpsake <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Teemade haldamine</h3>\r\n<ul>\r\n<li>Teemas pakub <strong>[[POSTS.MANAGE_TOPIC]]</strong> valikuid <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Teisaldatud teema võib vanasse foorumisse mõneks päevaks lingi jätta.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> teisaldab kõik teema postitused teise teemasse (ka teises foorumis, mida modereerite), kuupäeva järgi sorteeritult; jälgijad, sildid ja vastuste mustandid liiguvad koos nendega ning liidetud teema võib mõneks päevaks jääda lingiks teisele teemale.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> loetleb teema postitused: valitud postitused teisaldatakse uude või teise teemasse, esimene postitus jääb alles. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> postituse menüüs valib selle postituse ja järgnevad postitused.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> loetleb kõik foorumi teemad: valige mitu ja lukustage, teisaldage või kustutage need korraga.</li>\r\n<li>Kleebitud teemad ja teadaanded määratakse esimese postituse muutmisel valikuga <strong>[[POSTMESSAGE.PRIORITY]]</strong>, püsivad teemad (automaatne puhastus neid ei eemalda) valikuga <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Uusi teemasid saab avaldada ka hiljem, vt <a href=\"[[help:drafts]]\">Mustandid ja ajastatud teemad</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Postituste haldamine</h3>\r\n<ul>\r\n<li>Saate muuta ja kustutada teiste liikmete postitusi. Postituse kustutamisel kustutab <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ka sellele antud vastused.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> postituse menüüs teisaldab selle teise teemasse või eraldab uueks teemaks (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> postituse menüüs hoiatab selle autorit, vt <a href=\"[[help:warnings]]\">Hoiatused</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> võimaldab kõigil liikmetel, kes saavad vastata, postitust muuta, vt <a href=\"[[help:wiki]]\">Vikipostitused</a>.</li>\r\n<li><a href=\"[[help:history]]\">Postituse ajaloos</a> saate taastada postituse varasema versiooni.</li>\r\n<li>Saate vastata ja muuta ka lukustatud teemades ning teie postitusi ei kontrollita rämpsposti suhtes.</li>\r\n</ul>\r\n<p>Sageli antavaid vastuseid ja märkmeid liikmete kohta selgitatakse jaotises <a href=\"[[help:modtools]]\">Valmisvastused ja moderaatorite märkmed</a>.</p>\r\n<p class=\"text-body-secondary small\">Olenevalt seadetest näevad moderaatorid ka postituste IP-aadresse. Liikmeid muudavad, peatavad ja keelustavad administraatorid.</p>"
+            "#text": "<p>Moderaatorid näevad päises kirjet <strong>[[TOOLBAR.MODERATE]]</strong>. Leht loetleb foorumid, mida modereerite, koos arvuga <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Modereeritud foorumites (ja liikmete puhul, kelle postitusi tuleb kontrollida) näidatakse uusi postitusi alles pärast seda, kui moderaator on need kinnitanud. Kontrollige postitust ja klõpsake <strong>[[MODERATE_FORUM.APPROVE]]</strong> või kustutage see. Paljude postituste korraga käsitlemiseks valige need (või <strong>[[MODERATE.SELECT_ALL]]</strong>) ja klõpsake <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> või <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Iga postituse kõrval näete selle autori andmeid: postituste arv, mis ajast autor on liige, märk <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (vt <a href=\"[[help:newmembers]]\">Uute liikmete piirangud</a>), <a href=\"[[help:modtools]]\">moderaatorite märkmete</a> arv ja, kui te näete IP-aadresse, postituse IP-aadress.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Loend näitab teatatud postitusi koos põhjuste ja teatajatega. Lugege postitus läbi (ja selle ajalugu, kui seda on muudetud), tegutsege vajadusel (muutke või kustutage postitus, rääkige autoriga) ja klõpsake <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Teemade haldamine</h3>\r\n<ul>\r\n<li>Teemas pakub <strong>[[POSTS.MANAGE_TOPIC]]</strong> valikuid <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Teisaldatud teema võib vanasse foorumisse mõneks päevaks lingi jätta.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> teisaldab kõik teema postitused teise teemasse (ka teises foorumis, mida modereerite), kuupäeva järgi sorteeritult; jälgijad, sildid ja vastuste mustandid liiguvad koos nendega ning liidetud teema võib mõneks päevaks jääda lingiks teisele teemale.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> loetleb teema postitused: valitud postitused teisaldatakse uude või teise teemasse, esimene postitus jääb alles. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> postituse menüüs valib selle postituse ja järgnevad postitused.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> loetleb kõik foorumi teemad: valige mitu ja lukustage, teisaldage või kustutage need korraga.</li>\r\n<li>Kleebitud teemad ja teadaanded määratakse esimese postituse muutmisel valikuga <strong>[[POSTMESSAGE.PRIORITY]]</strong>, püsivad teemad (automaatne puhastus neid ei eemalda) valikuga <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Uusi teemasid saab avaldada ka hiljem, vt <a href=\"[[help:drafts]]\">Mustandid ja ajastatud teemad</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Postituste haldamine</h3>\r\n<ul>\r\n<li>Saate muuta ja kustutada teiste liikmete postitusi. Postituse kustutamisel kustutab <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ka sellele antud vastused.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> postituse menüüs teisaldab selle teise teemasse või eraldab uueks teemaks (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> postituse menüüs hoiatab selle autorit, vt <a href=\"[[help:warnings]]\">Hoiatused</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> võimaldab kõigil liikmetel, kes saavad vastata, postitust muuta, vt <a href=\"[[help:wiki]]\">Vikipostitused</a>.</li>\r\n<li><a href=\"[[help:history]]\">Postituse ajaloos</a> saate taastada postituse varasema versiooni.</li>\r\n<li>Saate vastata ja muuta ka lukustatud teemades ning teie postitusi ei kontrollita rämpsposti suhtes.</li>\r\n</ul>\r\n<p>Sageli antavaid vastuseid ja märkmeid liikmete kohta selgitatakse jaotises <a href=\"[[help:modtools]]\">Valmisvastused ja moderaatorite märkmed</a>.</p>\r\n<p class=\"text-body-secondary small\">Olenevalt seadetest näevad moderaatorid ka postituste IP-aadresse. Liikmeid muudavad, peatavad ja keelustavad administraatorid.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Sinu otsused teiste liikmete postituste, teemade ja kontode kohta kirjutatakse <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> ning liige saab teavituse. Liikmed saavad neid vaidlustada. Avatud vaidlustused on lehel <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (nende arv on lehel <strong>[[TOOLBAR.MODERATE]]</strong>). Vaidlustuse otsustab foorumi teine moderaator, mitte otsuse teinud moderaator; peatamised otsustab administraator. Võta see vastu või lükka tagasi koos vastusega liikmele (tagasilükkamiseks on vastus kohustuslik).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Administraatorid</strong> haldavad foorumit: nad loovad foorumeid, otsustavad, kes mida teha tohib, seadistavad funktsioone ja haldavad liikmeid.</p>\r\n<p><strong>Moderaatorid</strong> hoolitsevad ühe või mitme foorumi eest: nad hoolitsevad, et arutelud püsiksid teemas ja sõbralikud, kontrollivad teatatud postitusi, kinnitavad postitusi modereeritud foorumites ning vajadusel muudavad, teisaldavad, lukustavad või kustutavad teemasid ja postitusi. Nad saavad ka hoiatada liikmeid, kes reegleid rikuvad, vt <a href=\"[[help:warnings]]\">Hoiatused</a>. Foorumi moderaatoreid näidatakse selle teemade loendi kohal (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Leht <strong>[[TOOLBAR.TEAM]]</strong> loetleb kõik administraatorid ja moderaatorid (kui foorum seda näitab). Kui teil on postitusega probleem, <a href=\"[[help:report]]\">teatage sellest</a>. Muude küsimustega pöörduge privaatsõnumi teel moderaatori või administraatori poole.</p>\r\n<p>Moderaatorite tööd selgitab <a href=\"[[help:moderating]]\">Moderaatori juhend</a>.</p>"
+            "#text": "<p><strong>Administraatorid</strong> haldavad foorumit: nad loovad foorumeid, otsustavad, kes mida teha tohib, seadistavad funktsioone ja haldavad liikmeid.</p>\r\n<p><strong>Moderaatorid</strong> hoolitsevad ühe või mitme foorumi eest: nad hoolitsevad, et arutelud püsiksid teemas ja sõbralikud, kontrollivad teatatud postitusi, kinnitavad postitusi modereeritud foorumites ning vajadusel muudavad, teisaldavad, lukustavad või kustutavad teemasid ja postitusi. Nad saavad ka hoiatada liikmeid, kes reegleid rikuvad, vt <a href=\"[[help:warnings]]\">Hoiatused</a>. Foorumi moderaatoreid näidatakse selle teemade loendi kohal (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Leht <strong>[[TOOLBAR.TEAM]]</strong> loetleb kõik administraatorid ja moderaatorid (kui foorum seda näitab). Kui teil on postitusega probleem, <a href=\"[[help:report]]\">teatage sellest</a>. Muude küsimustega pöörduge privaatsõnumi teel moderaatori või administraatori poole.</p>\r\n<p>Moderaatorite tööd selgitab <a href=\"[[help:moderating]]\">Moderaatori juhend</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Iga moderaatori otsus postituse, teema või liikme konto kohta kirjutatakse <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (link on lehel <strong>[[TOOLBAR.TEAM]]</strong>): kustutatud, taastatud, lukustatud, teisaldatud, liidetud, jagatud ja muudetud postitused ja teemad, hoiatused ja peatamised koos põhjusega. Hoiatusi ja peatamisi näevad ainult liige ise ja moderaatorid.</p>\r\n<p>Vahekaart <strong>[[MODERATION_LOG.MINE]]</strong> näitab otsuseid sinu postituste, teemade ja konto kohta ning iga otsuse kohta saad teavituse. Kui otsus oli vale, klõpsa <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> ja kirjuta, miks. Teine moderaator loeb vaidlustuse ning võtab selle vastu või lükkab tagasi: vastu võetud vaidlustus taastab kustutatud postituse või teema, avab teema, eemaldab hoiatuse või lõpetab peatamise. Saad teavituse koos vastusega.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Võta vastu"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Vaidlustus võeti vastu."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Kustutas postituse teemas {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Kustutas teema {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Muutis postitust teemas {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Lukustas teema {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Liitis teema {0} teemaga {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Teisaldas postituse teemast {0} teemasse {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Teisaldas teema {0} foorumisse {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Taastas postituse teemas {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Teisaldas postitused teemast {0} teemasse {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Peatatud kuni {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Avas teema {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Lõpetas peatamise"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Hoiatus postituse eest teemas {0} ({1} punkti)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Kõik"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Vastus"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Liige loeb sinu vastust. See on vaidlustuse tagasilükkamiseks kohustuslik."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Vaidlustuse tagasilükkamiseks kirjuta palun vastus."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Vaidlustus"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Liikmed vaidlustasid need otsused. Loe vaidlustus läbi ning võta see vastu või lükka tagasi: liige saab teavituse sinu vastusega. Sinu enda otsuste vaidlustusi otsustab teine moderaator või administraator."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Vaidlustused"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Vaidlustus vastu võetud"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Vaidlusta"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Seda otsust ei saa (enam) vaidlustada."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Palun kirjuta, miks otsus oli vale."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Teine moderaator loeb sinu vaidlustuse läbi ja otsustab. Vaidlustada saab ainult üks kord."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Kui otsus sinu postituse, teema või konto kohta oli vale, saad selle {0} päeva jooksul vaidlustada: teine moderaator vaatab selle uuesti üle."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Miks oli otsus vale?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Vaidlustus avatud"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Vaidlustus tagasi lükatud"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Saada vaidlustus"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Sinu vaidlustus saadeti. Saad teavituse, kui see on otsustatud."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Moderaator"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Otsusta"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Ükski moderaator pole siin veel midagi teinud."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Pole midagi näidata"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Ükski moderaator pole sinu postituste, teemade ega kontoga midagi teinud."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Mida moderaatorid tegid postituste, teemade ja kontodega, uusimad eespool."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Vaidlustuse vastuvõtmine postitust ega teemat ei muuda: vajadusel teisalda või muuda see ise tagasi."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Liige"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Minu kohta"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderaator"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Sul pole ühtegi vaidlustust otsustada."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Avatud vaidlustusi pole"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Avatud vaidlustused"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Veel {0} avatud vaidlustust otsustab teine moderaator (sinu enda otsused või foorumid, mida sa ei modereeri)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Sinu otsus"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Põhjus"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Lükka tagasi"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Vaidlustus lükati tagasi."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Modereerimise logi"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Vaidlustuse vastuvõtmine tühistab otsuse: postitus või teema taastatakse, teema avatakse, hoiatus eemaldatakse või peatamine lõpetatakse."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Sinu vaidlustus võeti vastu: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Sinu vaidlustus lükati tagasi: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Teavitusi pole"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Siin kuvatakse mainimised, tsitaadid, tänud ja vastused jälgitavates teemades."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Modereerimine"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Modereerimine: {0}"
           },
           {
             "@tag": "SHOW_ALL",

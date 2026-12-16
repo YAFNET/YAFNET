@@ -1923,6 +1923,38 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets who sees the moderation log (a <see cref="Types.Constants.ViewPermissions"/> value; moderators always see it, every member
+    /// sees the actions about the member).
+    /// </summary>
+    public int ShowModerationLogTo
+    {
+        get => this.Registry.GetValue("ShowModerationLogTo", 1);
+
+        set => this.Registry.SetValue("ShowModerationLogTo", value);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the moderation log shows the names of the moderators to the members
+    /// (moderators always see them).
+    /// </summary>
+    public bool ShowModeratorNamesInLog
+    {
+        get => this.Registry.GetValue("ShowModeratorNamesInLog", false);
+
+        set => this.Registry.SetValue("ShowModeratorNamesInLog", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the days a member can appeal against a moderation action (0: no appeals).
+    /// </summary>
+    public int AppealDays
+    {
+        get => this.Registry.GetValue("AppealDays", 14);
+
+        set => this.Registry.SetValue("AppealDays", value);
+    }
+
+    /// <summary>
     /// Gets or sets the file extensions (comma separated, stored in lower case) that can be uploaded as attachments.
     /// </summary>
     public string AllowedFileExtensions

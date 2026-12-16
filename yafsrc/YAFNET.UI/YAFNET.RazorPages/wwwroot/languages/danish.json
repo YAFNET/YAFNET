@@ -1003,8 +1003,16 @@
             "#text": "Viser historikken for et indlæg"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Afgør klager"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Administrerer standardsvarene"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Ser moderationsloggen"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -5375,6 +5383,14 @@
             "#text": "Antallet af underfora i foralisten."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Dage til at klage"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Hvor mange dage et medlem kan klage over en moderationshandling (et slettet, låst, flyttet eller redigeret indlæg eller emne, en advarsel, en suspendering). En anden moderator afgør klagen. 0: ingen klager."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Processorkerner:"
           },
@@ -6801,6 +6817,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Skal en brugers medaljer være synlige på emnesiden?"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Vis moderationsloggen for"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Hvem der ser moderationsloggen (linket er på holdsiden): hvad moderatorerne har gjort med indlæg og emner i de fora, medlemmet kan læse. Moderatorer ser den altid. Hvert medlem ser handlingerne om egne indlæg og egen konto og kan klage over dem."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Vis moderatorernes navne i moderationsloggen"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Fra: medlemmerne ser \"En moderator\" i stedet for navnet (også i svarene på klager). Moderatorer og administratorer ser altid navnene."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -13267,7 +13299,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidehovedet. Siden viser de fora, du modererer, med antallet af <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> og <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererede fora (og for medlemmer, hvis indlæg skal kontrolleres) vises nye indlæg først, når en moderator har godkendt dem. Kontroller indlægget, og klik på <strong>[[MODERATE_FORUM.APPROVE]]</strong>, eller slet det. For at behandle mange indlæg på én gang skal du vælge dem (eller <strong>[[MODERATE.SELECT_ALL]]</strong>) og klikke på <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> eller <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Ved siden af hvert indlæg ser du dets forfatter: antallet af indlæg, hvor længe forfatteren har været medlem, mærket <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (se <a href=\"[[help:newmembers]]\">Begrænsninger for nye medlemmer</a>), antallet af <a href=\"[[help:modtools]]\">moderatornoter</a> og, hvis du kan se IP-adresser, indlæggets IP-adresse.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listen viser de anmeldte indlæg med begrundelserne og hvem der har anmeldt dem. Læs indlægget (og dets historik, hvis det er redigeret), grib ind om nødvendigt (rediger eller slet indlægget, tal med forfatteren), og klik på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Administrer emner</h3>\r\n<ul>\r\n<li>I et emne tilbyder <strong>[[POSTS.MANAGE_TOPIC]]</strong> mulighederne <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> og <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Et flyttet emne kan efterlade et link i det gamle forum i nogle dage.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flytter alle indlæg i emnet til et andet emne (også i et andet forum, du modererer), sorteret efter dato; dem, der holder øje med emnet, tags og svarkladder følger med, og det flettede emne kan blive stående som et link til det andet emne i nogle dage.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> viser emnets indlæg: de valgte indlæg flyttes til et nyt emne eller til et andet emne, det første indlæg bliver. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menuen for et indlæg vælger dette indlæg og de følgende indlæg.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> viser alle emner i et forum: vælg flere, og lås, flyt eller slet dem på én gang.</li>\r\n<li>Fastgjorte emner og meddelelser indstilles med <strong>[[POSTMESSAGE.PRIORITY]]</strong>, når du redigerer det første indlæg, permanente emner (de fjernes ikke ved den automatiske oprydning) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nye emner kan udgives senere, se <a href=\"[[help:drafts]]\">Kladder og planlagte emner</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Administrer indlæg</h3>\r\n<ul>\r\n<li>Du kan redigere og slette andre medlemmers indlæg. Når du sletter et indlæg, sletter <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> også svarene på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i menuen ved et indlæg flytter det til et andet emne eller udskiller det til et nyt emne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> i menuen for et indlæg advarer forfatteren, se <a href=\"[[help:warnings]]\">Advarsler</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> lader alle medlemmer, der kan svare, redigere indlægget, se <a href=\"[[help:wiki]]\">Wiki-indlæg</a>.</li>\r\n<li>I <a href=\"[[help:history]]\">beskedhistorikken</a> kan du gendanne en tidligere version af et indlæg.</li>\r\n<li>Du kan svare og redigere i låste emner, og dine indlæg kontrolleres ikke for spam.</li>\r\n</ul>\r\n<p>De svar, du ofte giver, og noter om medlemmer er forklaret i <a href=\"[[help:modtools]]\">Standardsvar og moderatornoter</a>.</p>\r\n<p class=\"text-body-secondary small\">Afhængigt af indstillingerne ser moderatorer også indlæggenes IP-adresser. Medlemmer redigeres, suspenderes og udelukkes af administratorerne.</p>"
+            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidehovedet. Siden viser de fora, du modererer, med antallet af <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> og <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererede fora (og for medlemmer, hvis indlæg skal kontrolleres) vises nye indlæg først, når en moderator har godkendt dem. Kontroller indlægget, og klik på <strong>[[MODERATE_FORUM.APPROVE]]</strong>, eller slet det. For at behandle mange indlæg på én gang skal du vælge dem (eller <strong>[[MODERATE.SELECT_ALL]]</strong>) og klikke på <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> eller <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Ved siden af hvert indlæg ser du dets forfatter: antallet af indlæg, hvor længe forfatteren har været medlem, mærket <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (se <a href=\"[[help:newmembers]]\">Begrænsninger for nye medlemmer</a>), antallet af <a href=\"[[help:modtools]]\">moderatornoter</a> og, hvis du kan se IP-adresser, indlæggets IP-adresse.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listen viser de anmeldte indlæg med begrundelserne og hvem der har anmeldt dem. Læs indlægget (og dets historik, hvis det er redigeret), grib ind om nødvendigt (rediger eller slet indlægget, tal med forfatteren), og klik på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Administrer emner</h3>\r\n<ul>\r\n<li>I et emne tilbyder <strong>[[POSTS.MANAGE_TOPIC]]</strong> mulighederne <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> og <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Et flyttet emne kan efterlade et link i det gamle forum i nogle dage.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flytter alle indlæg i emnet til et andet emne (også i et andet forum, du modererer), sorteret efter dato; dem, der holder øje med emnet, tags og svarkladder følger med, og det flettede emne kan blive stående som et link til det andet emne i nogle dage.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> viser emnets indlæg: de valgte indlæg flyttes til et nyt emne eller til et andet emne, det første indlæg bliver. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menuen for et indlæg vælger dette indlæg og de følgende indlæg.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> viser alle emner i et forum: vælg flere, og lås, flyt eller slet dem på én gang.</li>\r\n<li>Fastgjorte emner og meddelelser indstilles med <strong>[[POSTMESSAGE.PRIORITY]]</strong>, når du redigerer det første indlæg, permanente emner (de fjernes ikke ved den automatiske oprydning) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nye emner kan udgives senere, se <a href=\"[[help:drafts]]\">Kladder og planlagte emner</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Administrer indlæg</h3>\r\n<ul>\r\n<li>Du kan redigere og slette andre medlemmers indlæg. Når du sletter et indlæg, sletter <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> også svarene på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i menuen ved et indlæg flytter det til et andet emne eller udskiller det til et nyt emne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> i menuen for et indlæg advarer forfatteren, se <a href=\"[[help:warnings]]\">Advarsler</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> lader alle medlemmer, der kan svare, redigere indlægget, se <a href=\"[[help:wiki]]\">Wiki-indlæg</a>.</li>\r\n<li>I <a href=\"[[help:history]]\">beskedhistorikken</a> kan du gendanne en tidligere version af et indlæg.</li>\r\n<li>Du kan svare og redigere i låste emner, og dine indlæg kontrolleres ikke for spam.</li>\r\n</ul>\r\n<p>De svar, du ofte giver, og noter om medlemmer er forklaret i <a href=\"[[help:modtools]]\">Standardsvar og moderatornoter</a>.</p>\r\n<p class=\"text-body-secondary small\">Afhængigt af indstillingerne ser moderatorer også indlæggenes IP-adresser. Medlemmer redigeres, suspenderes og udelukkes af administratorerne.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Dine beslutninger om andre medlemmers indlæg, emner og konti skrives i <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, og medlemmet får en notifikation. Medlemmer kan klage over dem. De åbne klager findes under <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (antallet står på siden <strong>[[TOOLBAR.MODERATE]]</strong>). En klage afgøres af en anden moderator i forummet, ikke af den moderator, der traf beslutningen; suspenderinger af en administrator. Godkend eller afvis den med et svar til medlemmet (et svar er påkrævet for at afvise).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13279,7 +13311,7 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Administratorer</strong> driver forummet: de opretter foraene, bestemmer, hvem der må hvad, sætter funktionerne op og administrerer medlemmerne.</p>\r\n<p><strong>Moderatorer</strong> tager sig af et eller flere fora: de holder diskussionerne til emnet og venlige, kontrollerer anmeldte indlæg, godkender indlæg i modererede fora og redigerer, flytter, låser eller sletter emner og indlæg, når det er nødvendigt. De kan også advare medlemmer, der overtræder reglerne, se <a href=\"[[help:warnings]]\">Advarsler</a>. Et forums moderatorer vises over dets emneliste (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Siden <strong>[[TOOLBAR.TEAM]]</strong> viser alle administratorer og moderatorer (hvis forummet viser den). Hvis du har et problem med et indlæg, så <a href=\"[[help:report]]\">anmeld det</a>. Ved andre spørgsmål kan du kontakte en moderator eller administrator med en privat besked.</p>\r\n<p>Hvordan moderatorer arbejder, er forklaret i <a href=\"[[help:moderating]]\">Vejledning for moderatorer</a>.</p>"
+            "#text": "<p><strong>Administratorer</strong> driver forummet: de opretter foraene, bestemmer, hvem der må hvad, sætter funktionerne op og administrerer medlemmerne.</p>\r\n<p><strong>Moderatorer</strong> tager sig af et eller flere fora: de holder diskussionerne til emnet og venlige, kontrollerer anmeldte indlæg, godkender indlæg i modererede fora og redigerer, flytter, låser eller sletter emner og indlæg, når det er nødvendigt. De kan også advare medlemmer, der overtræder reglerne, se <a href=\"[[help:warnings]]\">Advarsler</a>. Et forums moderatorer vises over dets emneliste (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Siden <strong>[[TOOLBAR.TEAM]]</strong> viser alle administratorer og moderatorer (hvis forummet viser den). Hvis du har et problem med et indlæg, så <a href=\"[[help:report]]\">anmeld det</a>. Ved andre spørgsmål kan du kontakte en moderator eller administrator med en privat besked.</p>\r\n<p>Hvordan moderatorer arbejder, er forklaret i <a href=\"[[help:moderating]]\">Vejledning for moderatorer</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Enhver beslutning, en moderator træffer om et indlæg, et emne eller et medlems konto, skrives i <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (linket er på siden <strong>[[TOOLBAR.TEAM]]</strong>): slettede, gendannede, låste, flyttede, flettede, opdelte og redigerede indlæg og emner, advarsler og suspenderinger, med begrundelsen. Advarsler og suspenderinger vises kun for medlemmet og moderatorerne.</p>\r\n<p>Fanen <strong>[[MODERATION_LOG.MINE]]</strong> viser beslutningerne om dine indlæg, emner og din konto, og du får en notifikation for hver. Hvis en beslutning var forkert, så klik på <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> og skriv hvorfor. En anden moderator læser klagen og godkender eller afviser den: en godkendt klage gendanner det slettede indlæg eller emne, låser emnet op, fjerner advarslen eller afslutter suspenderingen. Du får en notifikation med svaret.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
@@ -14626,6 +14658,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Godkend"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Klagen blev godkendt."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Slettede et indlæg i {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Slettede emnet {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Redigerede et indlæg i {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Låste emnet {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Flettede emnet {0} ind i {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Flyttede et indlæg fra {0} til {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Flyttede emnet {0} til forummet {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Gendannede et indlæg i {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Flyttede indlæg fra {0} til {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Suspenderet indtil {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Låste emnet {0} op"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Afsluttede suspenderingen"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Advarsel for et indlæg i {0} ({1} point)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Alle"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Svar"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Medlemmet læser dit svar. Det er påkrævet for at afvise en klage."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Skriv venligst et svar for at afvise klagen."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Klage"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Medlemmer har klaget over disse beslutninger. Læs klagen, og godkend eller afvis den: medlemmet får en notifikation med dit svar. Klager over dine egne beslutninger afgøres af en anden moderator eller en administrator."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Klager"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Klage godkendt"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Klag"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Du kan ikke (længere) klage over denne beslutning."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Skriv venligst, hvorfor beslutningen var forkert."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "En anden moderator læser din klage og afgør den. Du kan kun klage én gang."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Hvis en beslutning om dit indlæg, emne eller din konto var forkert, kan du klage over den inden for {0} dage: en anden moderator ser på den igen."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Hvorfor var beslutningen forkert?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Klage åben"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Klage afvist"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Send klage"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Din klage er sendt. Du får en notifikation, når den er afgjort."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "En moderator"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Afgør"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Ingen moderator har gjort noget her endnu."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Intet at vise"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Ingen moderator har gjort noget med dine indlæg, emner eller din konto."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Hvad moderatorerne har gjort med indlæg, emner og konti, de nyeste først."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Godkendelse af klagen ændrer ikke indlægget eller emnet: flyt eller ret det selv tilbage, hvis det er nødvendigt."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Medlem"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Om mig"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderator"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Der er ingen klager, som du skal afgøre."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Ingen åbne klager"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Åbne klager"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "{0} andre åbne klager afgøres af en anden moderator (dine egne beslutninger eller fora, du ikke modererer)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Din beslutning"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Begrundelse"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Afvis"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Klagen blev afvist."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moderationslog"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Godkendes klagen, fortrydes beslutningen: indlægget eller emnet gendannes, emnet låses op, advarslen fjernes eller suspenderingen ophører."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14909,12 +15158,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Din klage blev godkendt: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Din klage blev afvist: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Ingen notifikationer"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Omtaler, citater, tak og svar i emner, du holder øje med, vises her."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderation"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderation: {0}"
           },
           {
             "@tag": "SHOW_ALL",
