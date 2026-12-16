@@ -695,6 +695,10 @@
             "#text": "Katselee foorumin asetuksia"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Katsoo yhteisön tilaa"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Poistaa alueita"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Kyllä"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Ikä"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Alle päivä"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 päivää"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 päivää"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 päivää"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Yli 30 päivää"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Vastattu"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Ennen: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Verrattuna edeltäneisiin {0} päivään"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} päivää"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} päivää"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Aika ensimmäiseen vastaukseen"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Alue"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Alueet"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} h"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Miten yhteisöllä meni viimeisten {0} päivän aikana verrattuna sitä edeltäneisiin {0} päivään: uudet aiheet ja saivatko ne vastauksen, vastausta yhä odottavat aiheet sekä vakiokirjoittajat, jotka ovat lakanneet kirjoittamasta."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Vakiokirjoittajat, jotka lopettivat kirjoittamisen"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Jäsenet, jotka kirjoittivat edeltäneiden {1} päivän aikana vähintään {0} viestiä eivätkä sen jälkeen yhtään. Henkilökohtainen viesti voi tuoda heidät takaisin."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Viimeisin viesti"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Viimeisin käynti"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Jäsen"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Uudet jäsenet"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Uudet aiheet"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Kaikki edellisen jakson vakiokirjoittajat kirjoittavat yhä."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Ei uusia aiheita viimeisten {0} päivän aikana."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Jokainen viimeisten {0} päivän aihe sai vastauksen."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0}/{1} aihetta"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Ajanjakso"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Aktiiviset kirjoittajat"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Viestejä ennen"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Vastaukset"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Viesti"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Yhteisön tila"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Aiheet"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Ilman vastausta"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Vastaamattomat aiheet iän mukaan"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Avoimet aiheet koko ajalta"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Odottaneet pisimpään ensimmäistä vastausta"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Vastattu 24 tunnissa"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Foorumin asetukset"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Yhteisön tila"
           },
           {
             "@tag": "ADMIN_DIGEST",

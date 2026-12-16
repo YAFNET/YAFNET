@@ -695,6 +695,10 @@
             "#text": "Vê as definições do fórum"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Vê a saúde da comunidade"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Elimina fóruns"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Sim"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Idade"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Menos de um dia"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 dias"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 dias"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 dias"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Mais de 30 dias"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Respondidos"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Antes: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Em comparação com os {0} dias anteriores"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} dias"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} dias"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Tempo até à primeira resposta"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Fórum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Fóruns"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} h"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Como correu a comunidade nos últimos {0} dias, em comparação com os {0} dias anteriores: os novos tópicos e se receberam resposta, os tópicos que ainda esperam uma e os participantes habituais que deixaram de publicar."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Habituais que deixaram de publicar"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Membros que escreveram pelo menos {0} mensagens nos {1} dias anteriores e nenhuma desde então. Uma mensagem pessoal pode trazê-los de volta."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Última mensagem"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Última visita"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Membro"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Novos membros"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Novos tópicos"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Todos os habituais do período anterior continuam a publicar."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Nenhum tópico novo nos últimos {0} dias."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Todos os tópicos dos últimos {0} dias receberam resposta."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} de {1} tópicos"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Período"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Participantes ativos"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Mensagens antes"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Respostas"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Mensagem"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Saúde da comunidade"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Tópicos"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Sem resposta"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Tópicos sem resposta, por idade"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Tópicos abertos de sempre"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Há mais tempo à espera de uma primeira resposta"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Respondidos em 24 horas"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Definições do quadro"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Saúde da comunidade"
           },
           {
             "@tag": "ADMIN_DIGEST",

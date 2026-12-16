@@ -695,6 +695,10 @@
             "#text": "Pano ayarlarını görüntülüyor"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Topluluk sağlığını görüntülüyor"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Forumu Sil"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Evet"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Yaş"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Bir günden az"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 gün"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 gün"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 gün"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "30 günden fazla"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Yanıtlanan"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Önce: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Önceki {0} günle karşılaştırıldığında"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} gün"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} gün"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "İlk yanıta kadar geçen süre"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Forumlar"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} sa"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Topluluğun son {0} günde, önceki {0} günle karşılaştırıldığında nasıl olduğu: yeni konular ve yanıt alıp almadıkları, hâlâ yanıt bekleyen konular ve yazmayı bırakan düzenli yazarlar."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Yazmayı bırakan düzenli yazarlar"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Önceki {1} günde en az {0} mesaj yazıp o zamandan beri hiç yazmayan üyeler. Kişisel bir mesaj onları geri getirebilir."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Son mesaj"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Son ziyaret"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Üye"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} dk"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Yeni üyeler"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Yeni konular"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Önceki dönemin tüm düzenli yazarları hâlâ yazıyor."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Son {0} günde yeni konu yok."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Son {0} günün her konusu yanıt aldı."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{1} konudan {0}"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Dönem"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Aktif yazarlar"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Önceki mesajlar"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Yanıtlar"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Mesaj"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Topluluk sağlığı"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Konular"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Yanıtsız"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Yaşa göre yanıtsız konular"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Tüm zamanların açık konuları"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "İlk yanıtı en uzun süredir bekleyenler"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "24 saat içinde yanıtlanan"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Pano Ayarları"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Topluluk sağlığı"
           },
           {
             "@tag": "ADMIN_DIGEST",

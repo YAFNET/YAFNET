@@ -695,6 +695,10 @@
             "#text": "Bekijkt de boardinstellingen"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Bekijkt de gezondheid van de community"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Verwijdert forums"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Ja"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Leeftijd"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Minder dan een dag"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 dagen"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 dagen"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 dagen"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Meer dan 30 dagen"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Beantwoord"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Ervoor: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Vergeleken met de {0} dagen ervoor"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} dagen"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} dagen"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Tijd tot het eerste antwoord"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Forums"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} u"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Hoe de community het deed in de afgelopen {0} dagen, vergeleken met de {0} dagen ervoor: de nieuwe onderwerpen en of ze een antwoord kregen, de onderwerpen die er nog op wachten en de vaste schrijvers die zijn gestopt met posten."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Vaste schrijvers die zijn gestopt met posten"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Leden die in de {1} dagen ervoor minstens {0} berichten schreven en sindsdien geen. Een persoonlijk bericht kan ze terugbrengen."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Laatste bericht"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Laatste bezoek"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Lid"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Nieuwe leden"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Nieuwe onderwerpen"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Alle vaste schrijvers van de vorige periode posten nog steeds."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Geen nieuwe onderwerpen in de afgelopen {0} dagen."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Elk onderwerp van de afgelopen {0} dagen kreeg een antwoord."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} van {1} onderwerpen"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Periode"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Actieve schrijvers"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Berichten ervoor"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Antwoorden"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Bericht"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Gezondheid van de community"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Onderwerpen"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Zonder antwoord"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Onderwerpen zonder antwoord, naar leeftijd"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Open onderwerpen van altijd"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Wachten het langst op een eerste antwoord"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Binnen 24 uur beantwoord"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Boardinstellingen"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Gezondheid van de community"
           },
           {
             "@tag": "ADMIN_DIGEST",

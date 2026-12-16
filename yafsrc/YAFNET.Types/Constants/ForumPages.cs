@@ -675,6 +675,11 @@ public enum ForumPages
     Admin_SettingsHistory,
 
     /// <summary>
+    /// The Admin community health page (topics waiting for a reply, time to the first reply, lapsing regulars).
+    /// </summary>
+    Admin_CommunityHealth,
+
+    /// <summary>
     /// A page of a plugin (it has no page name of its own, see the ForumPage constructor without a page).
     /// </summary>
     Custom

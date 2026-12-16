@@ -695,6 +695,10 @@
             "#text": "Viser tavleinnstillinger"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Ser på fellesskapets helse"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Sletter forum"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Ja"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Alder"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Under en dag"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 dager"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 dager"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 dager"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Over 30 dager"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Besvart"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Før: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Sammenlignet med de {0} dagene før"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} dager"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} dager"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Tid til første svar"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} t"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Hvordan fellesskapet har gjort det de siste {0} dagene sammenlignet med de {0} dagene før: de nye emnene og om de fikk svar, emnene som fortsatt venter på svar, og de faste skribentene som har sluttet å skrive."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Faste skribenter som har sluttet å skrive"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Medlemmer som skrev minst {0} innlegg i de {1} dagene før og ingen siden. En personlig melding kan få dem tilbake."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Siste innlegg"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Siste besøk"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Medlem"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Nye medlemmer"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Nye emner"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Alle faste skribenter fra perioden før skriver fortsatt."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Ingen nye emner de siste {0} dagene."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Alle emner fra de siste {0} dagene har fått svar."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} av {1} emner"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Periode"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Aktive skribenter"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Innlegg før"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Svar"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Melding"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Fellesskapets helse"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Emner"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Uten svar"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Emner uten svar etter alder"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Åpne emner fra hele tiden"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Venter lengst på et første svar"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Besvart innen 24 timer"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Tavleinnstillinger"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Fellesskapets helse"
           },
           {
             "@tag": "ADMIN_DIGEST",

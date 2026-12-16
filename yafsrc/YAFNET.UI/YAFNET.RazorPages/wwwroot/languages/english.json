@@ -695,6 +695,10 @@
                     "#text": "Views board settings"
                 },
                 {
+                    "@tag": "ADMIN_COMMUNITYHEALTH",
+                    "#text": "Views the community health"
+                },
+                {
                     "@tag": "ADMIN_DELETEFORUM",
                     "#text": "Deletes forums"
                 },
@@ -3032,6 +3036,171 @@
                 {
                     "@tag": "YES",
                     "#text": "Yes"
+                }
+            ]
+        },
+        {
+            "@name": "ADMIN_COMMUNITYHEALTH",
+            "Resource": [
+                {
+                    "@tag": "AGE",
+                    "#text": "Age"
+                },
+                {
+                    "@tag": "AGE_0",
+                    "#text": "Less than a day"
+                },
+                {
+                    "@tag": "AGE_1",
+                    "#text": "1–3 days"
+                },
+                {
+                    "@tag": "AGE_2",
+                    "#text": "3–7 days"
+                },
+                {
+                    "@tag": "AGE_3",
+                    "#text": "7–30 days"
+                },
+                {
+                    "@tag": "AGE_4",
+                    "#text": "More than 30 days"
+                },
+                {
+                    "@tag": "ANSWERED",
+                    "#text": "Answered"
+                },
+                {
+                    "@tag": "BEFORE",
+                    "#text": "Before: {0}"
+                },
+                {
+                    "@tag": "COMPARED",
+                    "#text": "Compared with the {0} days before"
+                },
+                {
+                    "@tag": "DAYS",
+                    "#text": "{0} days"
+                },
+                {
+                    "@tag": "DAYS_PERIOD",
+                    "#text": "{0} days"
+                },
+                {
+                    "@tag": "FIRST_REPLY",
+                    "#text": "Time to the first reply"
+                },
+                {
+                    "@tag": "FORUM",
+                    "#text": "Forum"
+                },
+                {
+                    "@tag": "FORUMS",
+                    "#text": "Forums"
+                },
+                {
+                    "@tag": "HOURS",
+                    "#text": "{0} h"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "How the community did in the last {0} days, compared with the {0} days before: the new topics and whether they got a reply, the topics still waiting for one and the regular posters who stopped posting."
+                },
+                {
+                    "@tag": "LAPSING",
+                    "#text": "Regulars who stopped posting"
+                },
+                {
+                    "@tag": "LAPSING_INFO",
+                    "#text": "Members who wrote at least {0} posts in the {1} days before and none since. A personal message can bring them back."
+                },
+                {
+                    "@tag": "LAST_POST",
+                    "#text": "Last post"
+                },
+                {
+                    "@tag": "LAST_VISIT",
+                    "#text": "Last visit"
+                },
+                {
+                    "@tag": "MEMBER",
+                    "#text": "Member"
+                },
+                {
+                    "@tag": "MINUTES",
+                    "#text": "{0} min"
+                },
+                {
+                    "@tag": "NEW_MEMBERS",
+                    "#text": "New members"
+                },
+                {
+                    "@tag": "NEW_TOPICS",
+                    "#text": "New topics"
+                },
+                {
+                    "@tag": "NO_LAPSING",
+                    "#text": "All regulars of the period before are still posting."
+                },
+                {
+                    "@tag": "NO_TOPICS",
+                    "#text": "No new topics in the last {0} days."
+                },
+                {
+                    "@tag": "NO_WAITING",
+                    "#text": "Every topic of the last {0} days got a reply."
+                },
+                {
+                    "@tag": "OF_TOPICS",
+                    "#text": "{0} of {1} topics"
+                },
+                {
+                    "@tag": "PERIOD",
+                    "#text": "Period"
+                },
+                {
+                    "@tag": "POSTERS",
+                    "#text": "Active posters"
+                },
+                {
+                    "@tag": "POSTS_BEFORE",
+                    "#text": "Posts before"
+                },
+                {
+                    "@tag": "REPLIES",
+                    "#text": "Replies"
+                },
+                {
+                    "@tag": "SEND_MESSAGE",
+                    "#text": "Message"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Community Health"
+                },
+                {
+                    "@tag": "TOPICS",
+                    "#text": "Topics"
+                },
+                {
+                    "@tag": "UNANSWERED",
+                    "#text": "Without a reply"
+                },
+                {
+                    "@tag": "UNANSWERED_BY_AGE",
+                    "#text": "Topics without a reply, by age"
+                },
+                {
+                    "@tag": "UNANSWERED_DETAIL",
+                    "#text": "Open topics of all time"
+                },
+                {
+                    "@tag": "WAITING",
+                    "#text": "Waiting longest for a first reply"
+                },
+                {
+                    "@tag": "WITHIN_DAY",
+                    "#text": "Answered within 24 hours"
                 }
             ]
         },
@@ -8899,6 +9068,10 @@
                 {
                     "@tag": "ADMIN_BOARDSETTINGS",
                     "#text": "Board Settings"
+                },
+                {
+                    "@tag": "ADMIN_COMMUNITYHEALTH",
+                    "#text": "Community Health"
                 },
                 {
                     "@tag": "ADMIN_DIGEST",

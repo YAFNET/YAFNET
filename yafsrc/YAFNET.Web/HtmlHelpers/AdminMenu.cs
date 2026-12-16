@@ -72,6 +72,19 @@ public static class AdminMenuHtmlHelper
                 false,
                 "tachometer-alt"));
 
+        // Admin Community Health
+        if (context.PageUser.UserFlags.IsHostAdmin || pagesAccess.Exists(x => x.PageName == "Admin_CommunityHealth"))
+        {
+            content.AppendHtml(
+                RenderMenuItem(
+                    "dropdown-item",
+                    context.Get<ILocalization>().GetText("ADMINMENU", "ADMIN_COMMUNITYHEALTH"),
+                    context.Get<ILinkBuilder>().GetLink(ForumPages.Admin_CommunityHealth),
+                    context.CurrentForumPage.PageName == ForumPages.Admin_CommunityHealth,
+                    false,
+                    "heart-pulse"));
+        }
+
         // Admin - Settings Menu
         if (context.PageUser.UserFlags.IsHostAdmin || pagesAccess.Exists(
                 x => x.PageName is "Admin_BoardAnnouncement" or "Admin_Settings" or "Admin_SettingsHistory" or "Admin_Forums" or "Admin_ReplaceWords" or "Admin_BBCodes"))

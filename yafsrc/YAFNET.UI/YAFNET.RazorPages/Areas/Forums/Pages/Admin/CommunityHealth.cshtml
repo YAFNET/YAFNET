@@ -1,0 +1,221 @@
+@page "{handler?}"
+@using YAF.Core.Services
+@using YAF.Types.Constants
+@using YAF.Types.Extensions
+@using YAF.Types.Interfaces
+@using YAF.Web.HtmlHelpers
+@model CommunityHealthModel
+
+@{
+    var report = Model.Report;
+    var current = report.Current;
+    var previous = report.Previous;
+    var unansweredMax = Math.Max(1, report.Unanswered.Max());
+
+    void Tile(string id, string icon, string tag, string value, string detail, string change)
+    {
+        <div class="col">
+            <div class="card h-100 health-tile" id="@id">
+                <div class="card-body">
+                    <div class="small text-body-secondary">@Html.Icon(icon)@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", tag)</div>
+                    <div class="fs-3 fw-semibold health-value">@value</div>
+                    @if (detail.IsSet())
+                    {
+                        <div class="small text-body-secondary">@detail</div>
+                    }
+                    @if (change is not null)
+                    {
+                        <div class="small text-body-secondary health-change"
+                             title="@Html.LocalizedTextFormatted("COMPARED", report.Days)">
+                            @Html.Icon(CommunityHealthModel.ChangeIcon(change))@change
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+}
+
+<div class="community-health">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+        <h2 class="h4 mb-0">
+            @Html.Icon("heart-pulse")@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "TITLE")
+        </h2>
+        <nav class="nav nav-pills" aria-label="@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "PERIOD")">
+            @foreach (var days in CommunityHealthModel.Periods)
+            {
+                <a class="nav-link py-1 @(days == report.Days ? "active" : "")" id="@($"Period{days}")"
+                   aria-current="@(days == report.Days ? "page" : null)"
+                   asp-page="@ForumPages.Admin_CommunityHealth.GetPageName()" asp-route-d="@days">
+                    @Html.LocalizedTextFormatted("DAYS_PERIOD", days)
+                </a>
+            }
+        </nav>
+    </div>
+
+    <p class="text-body-secondary small">@Html.LocalizedTextFormatted("INFO", report.Days)</p>
+
+    <div class="row row-cols-2 row-cols-md-4 g-3 mb-3">
+        @{
+            Tile("TileTopics", "comments", "NEW_TOPICS", current.Topics.ToString(), null, CommunityHealthModel.Change(current.Topics, previous.Topics));
+            Tile("TileReplies", "reply", "REPLIES", current.Replies.ToString(), null, CommunityHealthModel.Change(current.Replies, previous.Replies));
+            Tile("TilePosters", "users", "POSTERS", current.Posters.ToString(), null, CommunityHealthModel.Change(current.Posters, previous.Posters));
+            Tile("TileNewMembers", "user-plus", "NEW_MEMBERS", current.NewMembers.ToString(), null, CommunityHealthModel.Change(current.NewMembers, previous.NewMembers));
+            Tile("TileAnswered", "comment-dots", "ANSWERED", CommunityHealthModel.Percent(current.Answered, current.Topics),
+                Model.Text("OF_TOPICS", current.Answered, current.Topics), null);
+            Tile("TileWithinDay", "clock", "WITHIN_DAY", CommunityHealthModel.Percent(current.AnsweredWithinDay, current.Topics),
+                Model.Text("OF_TOPICS", current.AnsweredWithinDay, current.Topics), null);
+            Tile("TileFirstReply", "hourglass-half", "FIRST_REPLY", Model.Duration(current.MedianFirstReply),
+                previous.MedianFirstReply.HasValue ? Model.Text("BEFORE", Model.Duration(previous.MedianFirstReply)) : null, null);
+            Tile("TileUnanswered", "comment-slash", "UNANSWERED", report.Unanswered.Sum().ToString(), Model.Text("UNANSWERED_DETAIL"), null);
+        }
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-lg-5">
+            <div class="card h-100" id="UnansweredByAge">
+                <div class="card-header">
+                    @Html.Icon("comment-slash")@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "UNANSWERED_BY_AGE")
+                </div>
+                <div class="card-body">
+                    <table class="table table-sm table-borderless align-middle mb-0 health-bars">
+                        <caption class="visually-hidden">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "UNANSWERED_BY_AGE")</caption>
+                        <thead class="visually-hidden">
+                            <tr>
+                                <th scope="col">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "AGE")</th>
+                                <th scope="col">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "UNANSWERED")</th>
+                                <th scope="col">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "TOPICS")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (var i = 0; i < report.Unanswered.Length; i++)
+                            {
+                                var count = report.Unanswered[i];
+                                var label = Html.LocalizedText("ADMIN_COMMUNITYHEALTH", $"AGE_{i}");
+
+                                <tr data-bucket="@i">
+                                    <th scope="row" class="fw-normal text-nowrap small">@label</th>
+                                    <td class="w-100">
+                                        <div class="health-bar" title="@label: @count">
+                                            <div class="health-bar-fill" style="width: @((100.0 * count / unansweredMax).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture))%"></div>
+                                        </div>
+                                    </td>
+                                    <td class="text-end fw-semibold">@count</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card h-100" id="WaitingTopics">
+                <div class="card-header">
+                    @Html.Icon("hourglass-half")@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "WAITING")
+                </div>
+                @if (report.Waiting.Count == 0)
+                {
+                    <div class="card-body text-body-secondary small" id="NoWaiting">
+                        @Html.Icon("check")@Html.LocalizedTextFormatted("NO_WAITING", report.Days)
+                    </div>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var topic in report.Waiting)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center gap-2" data-topic="@topic.ID">
+                                <a class="text-break" href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Posts, new { t = topic.ID, name = topic.TopicName }))">@topic.TopicName</a>
+                                <span class="small text-body-secondary text-nowrap">@Html.DisplayDateTime(DateTimeFormat.BothTopic, topic.Posted)</span>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3" id="ForumHealth">
+        <div class="card-header">
+            @Html.Icon("comments")@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "FORUMS")
+        </div>
+        @if (report.Forums.Count == 0)
+        {
+            <div class="card-body text-body-secondary small">@Html.LocalizedTextFormatted("NO_TOPICS", report.Days)</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "FORUM")</th>
+                            <th scope="col" class="text-end">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "NEW_TOPICS")</th>
+                            <th scope="col" class="text-end">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "ANSWERED")</th>
+                            <th scope="col" class="text-end">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "FIRST_REPLY")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var forum in report.Forums)
+                        {
+                            <tr data-forum="@forum.Forum.ID">
+                                <td><a href="@(Model.Get<ILinkBuilder>().GetForumLink(forum.Forum))">@forum.Forum.Name</a></td>
+                                <td class="text-end">@forum.Topics</td>
+                                <td class="text-end">@CommunityHealthModel.Percent(forum.Answered, forum.Topics)</td>
+                                <td class="text-end">@Model.Duration(forum.MedianFirstReply)</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+
+    <div class="card mb-3" id="LapsingRegulars">
+        <div class="card-header">
+            @Html.Icon("user-clock")@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "LAPSING")
+        </div>
+        <div class="card-body pb-0">
+            <p class="small text-body-secondary">@Html.LocalizedTextFormatted("LAPSING_INFO", CommunityHealth.RegularPosts, report.Days)</p>
+        </div>
+        @if (report.Lapsing.Count == 0)
+        {
+            <div class="card-body pt-0 text-body-secondary small" id="NoLapsing">
+                @Html.Icon("check")@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "NO_LAPSING")
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th scope="col">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "MEMBER")</th>
+                            <th scope="col" class="text-end">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "POSTS_BEFORE")</th>
+                            <th scope="col" class="ps-4">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "LAST_POST")</th>
+                            <th scope="col">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "LAST_VISIT")</th>
+                            <th scope="col"><span class="visually-hidden">@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "SEND_MESSAGE")</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var member in report.Lapsing)
+                        {
+                            <tr data-member="@member.User.ID">
+                                <td>@Html.UserLink(member.User)</td>
+                                <td class="text-end">@member.Posts</td>
+                                <td class="small ps-4">@Html.DisplayDateTime(DateTimeFormat.BothTopic, member.LastPost)</td>
+                                <td class="small">@Html.DisplayDateTime(DateTimeFormat.BothTopic, member.User.LastVisit)</td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-outline-secondary text-nowrap"
+                                       href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.MyMessages, new { u = member.User.ID }))">
+                                        @Html.Icon("envelope")@Html.LocalizedText("ADMIN_COMMUNITYHEALTH", "SEND_MESSAGE")
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

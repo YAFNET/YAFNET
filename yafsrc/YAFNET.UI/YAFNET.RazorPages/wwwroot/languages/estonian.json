@@ -695,6 +695,10 @@
             "#text": "Avab tahvli seaded"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Vaatab kogukonna tervist"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Kustutab foorumeid"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Jah"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Vanus"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Alla päeva"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 päeva"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 päeva"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 päeva"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Üle 30 päeva"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Vastatud"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Enne: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Võrreldes eelneva {0} päevaga"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} päeva"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} päeva"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Aeg esimese vastuseni"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Foorum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Foorumid"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} h"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Kuidas kogukonnal viimase {0} päeva jooksul läks võrreldes eelneva {0} päevaga: uued teemad ja kas need said vastuse, teemad, mis ootavad veel vastust, ning püsikirjutajad, kes on postitamise lõpetanud."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Püsikirjutajad, kes lõpetasid postitamise"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Liikmed, kes kirjutasid eelneva {1} päeva jooksul vähemalt {0} postitust ja pärast seda mitte ühtegi. Isiklik sõnum võib nad tagasi tuua."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Viimane postitus"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Viimane külastus"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Liige"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Uued liikmed"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Uued teemad"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Kõik eelmise perioodi püsikirjutajad postitavad endiselt."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Viimase {0} päeva jooksul uusi teemasid pole."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Iga viimase {0} päeva teema sai vastuse."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} teemat {1}-st"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Periood"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Aktiivsed kirjutajad"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Postitusi enne"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Vastused"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Sõnum"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kogukonna tervis"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Teemad"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Vastuseta"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Vastuseta teemad vanuse järgi"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Avatud teemad kogu aja jooksul"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Ootavad kõige kauem esimest vastust"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Vastatud 24 tunni jooksul"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Tahvli seaded"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Kogukonna tervis"
           },
           {
             "@tag": "ADMIN_DIGEST",

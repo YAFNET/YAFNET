@@ -695,6 +695,10 @@
             "#text": "Visar forumtavlans inställningar"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Tittar på gemenskapens hälsa"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Tar bort forum"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Ja"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Ålder"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Mindre än en dag"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 dagar"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 dagar"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 dagar"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Mer än 30 dagar"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Besvarade"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Innan: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Jämfört med de {0} dagarna innan"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} dagar"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} dagar"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Tid till första svaret"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} tim"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Hur gemenskapen har haft det de senaste {0} dagarna jämfört med de {0} dagarna innan: de nya ämnena och om de fick svar, ämnena som fortfarande väntar på ett svar och de stamskribenter som har slutat skriva."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Stamskribenter som har slutat skriva"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Medlemmar som skrev minst {0} inlägg under de {1} dagarna innan och inget sedan dess. Ett personligt meddelande kan få dem tillbaka."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Senaste inlägg"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Senaste besök"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Medlem"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Nya medlemmar"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Nya ämnen"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Alla stamskribenter från perioden innan skriver fortfarande."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Inga nya ämnen de senaste {0} dagarna."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Varje ämne från de senaste {0} dagarna har fått svar."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} av {1} ämnen"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Period"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Aktiva skribenter"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Inlägg innan"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Svar"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Meddelande"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Gemenskapens hälsa"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Ämnen"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Utan svar"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Ämnen utan svar efter ålder"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Öppna ämnen från hela tiden"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Väntar längst på ett första svar"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Besvarade inom 24 timmar"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Inställningar för forumtavlan"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Gemenskapens hälsa"
           },
           {
             "@tag": "ADMIN_DIGEST",

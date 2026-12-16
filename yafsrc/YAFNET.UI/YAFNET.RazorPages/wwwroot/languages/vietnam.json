@@ -695,6 +695,10 @@
             "#text": "Xem cài đặt bảng"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Đang xem sức khỏe cộng đồng"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Xóa diễn đàn"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Có"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Tuổi"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Dưới một ngày"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 ngày"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 ngày"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 ngày"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Hơn 30 ngày"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Đã trả lời"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Trước đó: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "So với {0} ngày trước đó"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} ngày"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} ngày"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Thời gian đến trả lời đầu tiên"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Diễn đàn"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Diễn đàn"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} giờ"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Cộng đồng hoạt động thế nào trong {0} ngày qua so với {0} ngày trước đó: các chủ đề mới và chúng có được trả lời không, các chủ đề vẫn đang chờ trả lời và những người viết thường xuyên đã ngừng đăng bài."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Người viết thường xuyên đã ngừng đăng"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Những thành viên đã viết ít nhất {0} bài trong {1} ngày trước đó và không viết bài nào kể từ đó. Một tin nhắn riêng có thể đưa họ trở lại."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Bài viết cuối"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Lần truy cập cuối"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Thành viên"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} phút"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Thành viên mới"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Chủ đề mới"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Tất cả người viết thường xuyên của giai đoạn trước vẫn đang đăng bài."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Không có chủ đề mới trong {0} ngày qua."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Mọi chủ đề trong {0} ngày qua đều đã được trả lời."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} trên {1} chủ đề"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Khoảng thời gian"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Người viết tích cực"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Bài viết trước đó"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Trả lời"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Nhắn tin"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Sức khỏe cộng đồng"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Chủ đề"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Chưa có trả lời"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Chủ đề chưa có trả lời, theo tuổi"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Chủ đề đang mở từ trước đến nay"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Chờ trả lời đầu tiên lâu nhất"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Trả lời trong 24 giờ"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Cài đặt bảng"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Sức khỏe cộng đồng"
           },
           {
             "@tag": "ADMIN_DIGEST",

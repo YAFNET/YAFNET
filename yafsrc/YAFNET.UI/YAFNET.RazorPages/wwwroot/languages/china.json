@@ -695,6 +695,10 @@
             "#text": "查看论坛设置"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "正在查看社区健康"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "删除论坛"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "是"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "时长"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "不到一天"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 天"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 天"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 天"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "超过 30 天"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "已回复"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "之前：{0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "与之前的 {0} 天相比"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} 天"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} 天"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "首次回复用时"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "论坛"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "论坛"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} 小时"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "社区在最近 {0} 天的表现，并与之前的 {0} 天对比：新主题及其是否得到回复、仍在等待回复的主题，以及停止发帖的常客。"
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "停止发帖的常客"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "在之前的 {1} 天内至少发过 {0} 个帖子、此后再未发帖的会员。一条私信也许能让他们回来。"
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "最后发帖"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "最后访问"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "会员"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} 分钟"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "新会员"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "新主题"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "上一时间段的所有常客仍在发帖。"
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "最近 {0} 天没有新主题。"
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "最近 {0} 天的每个主题都得到了回复。"
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{1} 个主题中的 {0} 个"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "时间段"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "活跃发帖者"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "之前的帖子"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "回复"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "私信"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "社区健康"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "主题"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "无回复"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "无回复主题（按时长）"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "所有时间的开放主题"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "等待首次回复最久的主题"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "24 小时内回复"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "论坛设置"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "社区健康"
           },
           {
             "@tag": "ADMIN_DIGEST",

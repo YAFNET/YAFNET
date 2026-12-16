@@ -695,6 +695,10 @@
             "#text": "Betrachtet die Board-Einstellungen"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Sieht sich die Community-Gesundheit an"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Löscht Foren"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Ja"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Alter"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Weniger als ein Tag"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 Tage"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 Tage"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 Tage"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Mehr als 30 Tage"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Beantwortet"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Davor: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Verglichen mit den {0} Tagen davor"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} Tage"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} Tage"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Zeit bis zur ersten Antwort"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Foren"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} Std."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Wie es der Community in den letzten {0} Tagen ging, verglichen mit den {0} Tagen davor: die neuen Themen und ob sie eine Antwort bekommen haben, die Themen, die noch auf eine warten, und die Stammschreiber, die nicht mehr schreiben."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Stammschreiber, die nicht mehr schreiben"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Mitglieder, die in den {1} Tagen davor mindestens {0} Beiträge geschrieben haben und seitdem keinen mehr. Eine persönliche Nachricht kann sie zurückholen."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Letzter Beitrag"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Letzter Besuch"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Mitglied"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} Min."
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Neue Mitglieder"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Neue Themen"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Alle Stammschreiber des Zeitraums davor schreiben noch."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Keine neuen Themen in den letzten {0} Tagen."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Jedes Thema der letzten {0} Tage hat eine Antwort bekommen."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} von {1} Themen"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Zeitraum"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Aktive Schreiber"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Beiträge davor"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Antworten"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Nachricht"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Community-Gesundheit"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Themen"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Ohne Antwort"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Themen ohne Antwort nach Alter"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Offene Themen aus der ganzen Zeit"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Warten am längsten auf eine erste Antwort"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Innerhalb von 24 Stunden beantwortet"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Board-Einstellungen"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Community-Gesundheit"
           },
           {
             "@tag": "ADMIN_DIGEST",

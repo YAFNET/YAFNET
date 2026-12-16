@@ -695,6 +695,10 @@
             "#text": "Zobrazuje nastavení nástěnky"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Prohlíží zdraví komunity"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Maže fóra"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Ano"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Stáří"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Méně než den"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 dny"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 dní"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 dní"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Více než 30 dní"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Zodpovězeno"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Předtím: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Ve srovnání s {0} dny předtím"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} dní"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} dní"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Doba do první odpovědi"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Fórum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Fóra"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} h"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Jak si komunita vedla za posledních {0} dní ve srovnání s {0} dny předtím: nová témata a zda dostala odpověď, témata, která na ni stále čekají, a pravidelní přispěvatelé, kteří přestali psát."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Pravidelní přispěvatelé, kteří přestali psát"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Členové, kteří za předchozích {1} dní napsali alespoň {0} příspěvků a od té doby žádný. Osobní zpráva je může přivést zpět."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Poslední příspěvek"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Poslední návštěva"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Člen"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Noví členové"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Nová témata"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Všichni pravidelní přispěvatelé z předchozího období stále píší."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Za posledních {0} dní žádná nová témata."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Každé téma z posledních {0} dní dostalo odpověď."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} z {1} témat"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Období"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Aktivní přispěvatelé"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Příspěvky předtím"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Odpovědi"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Zpráva"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Zdraví komunity"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Témata"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Bez odpovědi"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Témata bez odpovědi podle stáří"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Otevřená témata za celou dobu"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Nejdéle čekají na první odpověď"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Zodpovězeno do 24 hodin"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Nastavení nástěnky"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Zdraví komunity"
           },
           {
             "@tag": "ADMIN_DIGEST",

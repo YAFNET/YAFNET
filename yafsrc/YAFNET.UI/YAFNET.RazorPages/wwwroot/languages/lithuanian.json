@@ -695,6 +695,10 @@
             "#text": "Peržiūri lentos nustatymus"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Peržiūri bendruomenės būklę"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Trina forumus"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Taip"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Amžius"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Mažiau nei diena"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 d."
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 d."
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 d."
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Daugiau nei 30 d."
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Atsakyta"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Anksčiau: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Palyginti su ankstesnėmis {0} d."
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} d."
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} d."
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Laikas iki pirmo atsakymo"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forumas"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Forumai"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} val."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Kaip bendruomenei sekėsi per paskutines {0} d., palyginti su ankstesnėmis {0} d.: naujos temos ir ar jos sulaukė atsakymo, temos, kurios vis dar jo laukia, ir nuolatiniai rašytojai, nustoję rašyti."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Nuolatiniai rašytojai, nustoję rašyti"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Nariai, per ankstesnes {1} d. parašę bent {0} įrašų ir nuo tada nė vieno. Asmeninė žinutė gali juos sugrąžinti."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Paskutinis įrašas"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Paskutinis apsilankymas"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Narys"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min."
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Nauji nariai"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Naujos temos"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Visi ankstesnio laikotarpio nuolatiniai rašytojai vis dar rašo."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Per paskutines {0} d. naujų temų nėra."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Kiekviena paskutinių {0} d. tema sulaukė atsakymo."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} iš {1} temų"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Laikotarpis"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Aktyvūs rašytojai"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Įrašai anksčiau"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Atsakymai"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Žinutė"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Bendruomenės būklė"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Temos"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Be atsakymo"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Temos be atsakymo pagal amžių"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Atviros temos per visą laiką"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Ilgiausiai laukia pirmo atsakymo"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Atsakyta per 24 valandas"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Lentos nustatymai"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Bendruomenės būklė"
           },
           {
             "@tag": "ADMIN_DIGEST",

@@ -695,6 +695,10 @@
             "#text": "Vizualizează setările forumului"
           },
           {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Vizualizează sănătatea comunității"
+          },
+          {
             "@tag": "ADMIN_DELETEFORUM",
             "#text": "Șterge forumuri"
           },
@@ -3032,6 +3036,171 @@
           {
             "@tag": "YES",
             "#text": "Da"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Vechime"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Mai puțin de o zi"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 zile"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 zile"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 zile"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Peste 30 de zile"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Cu răspuns"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Înainte: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Comparativ cu cele {0} zile dinainte"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} zile"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} zile"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Timp până la primul răspuns"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Forumuri"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} h"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Cum a mers comunitatea în ultimele {0} zile, comparativ cu cele {0} zile dinainte: subiectele noi și dacă au primit un răspuns, subiectele care încă așteaptă unul și autorii obișnuiți care au încetat să mai scrie."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Autori obișnuiți care au încetat să scrie"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Membri care au scris cel puțin {0} mesaje în cele {1} zile dinainte și niciunul de atunci. Un mesaj personal îi poate aduce înapoi."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Ultimul mesaj"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Ultima vizită"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Membru"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Membri noi"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Subiecte noi"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Toți autorii obișnuiți din perioada anterioară încă scriu."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Niciun subiect nou în ultimele {0} zile."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Fiecare subiect din ultimele {0} zile a primit un răspuns."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} din {1} subiecte"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Perioadă"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Autori activi"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Mesaje înainte"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Răspunsuri"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Mesaj"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Sănătatea comunității"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Subiecte"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Fără răspuns"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Subiecte fără răspuns, după vechime"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Subiecte deschise din toată perioada"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Așteaptă de cel mai mult timp un prim răspuns"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Răspuns în 24 de ore"
           }
         ]
       },
@@ -8899,6 +9068,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Setările forumului"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Sănătatea comunității"
           },
           {
             "@tag": "ADMIN_DIGEST",
