@@ -157,6 +157,7 @@ public class ServicesModule : BaseModule
         builder.RegisterType<SettingsHistory>().AsSelf().InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<CommunityHealth>().AsSelf().InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<ForumExperts>().AsSelf().InstancePerLifetimeScope().PreserveExistingDefaults();
+        builder.RegisterType<Conversations>().AsSelf().InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<CurrentBoardSettings>().AsSelf().InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.Register(k => k.Resolve<IComponentContext>().Resolve<CurrentBoardSettings>().Instance)
             .ExternallyOwned().PreserveExistingDefaults();

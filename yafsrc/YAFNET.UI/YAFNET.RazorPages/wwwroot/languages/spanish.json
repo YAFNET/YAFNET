@@ -903,6 +903,10 @@
             "#text": "Cambiar contraseña"
           },
           {
+            "@tag": "CONVERSATION",
+            "#text": "Lee una conversación en un tema"
+          },
+          {
             "@tag": "COOKIES",
             "#text": "Ver la página de la política de cookies"
           },
@@ -10808,6 +10812,39 @@
         ]
       },
       {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "Los mensajes del tema {0} que se responden o se citan entre sí, cada respuesta debajo del mensaje al que responde."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "En respuesta a"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Mapa de respuestas"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Conversación"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Todos los mensajes del tema"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Solo los {0} mensajes que se responden o se citan"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Conversación"
+          }
+        ]
+      },
+      {
         "@name": "COOKIES",
         "Resource": [
           {
@@ -13778,7 +13815,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Para responder a un tema, haga clic en <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> encima o debajo de los mensajes, o en <strong>[[BUTTON.BUTTON_REPLY]]</strong> debajo de un mensaje. La página de respuesta muestra los <strong>[[POSTMESSAGE.LAST10]]</strong> del tema debajo del editor, para que pueda leerlos mientras escribe.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Para una respuesta breve, use el cuadro de respuesta rápida debajo de los mensajes, o el botón <strong>[[POSTS.QUICKREPLY]]</strong> de un mensaje. Escriba su texto y haga clic en <strong>[[COMMON.POST]]</strong>. Para el editor completo (p. ej. para adjuntar archivos), haga clic en <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citar</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> debajo de un mensaje inicia una respuesta con el texto de ese mensaje como cita.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> reúne varios mensajes, también de otras páginas del tema. Después haga clic en <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> en uno de ellos, la respuesta cita todos los mensajes reunidos.</li>\r\n<li>Para citar solo una parte, seleccione el texto en el mensaje, haga clic derecho sobre él y elija <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Encima de una cita aparece quién la escribió, el icono junto al nombre abre el mensaje citado. Una cita dentro de una cita dentro de otra cita está plegada: haga clic en su título para mostrarla.</li>\r\n</ul>\r\n<p>Acorte las citas largas a la parte a la que responde. El miembro citado recibe una notificación.</p>\r\n<p>Solo puede responder si tiene permiso en este foro, y no en un tema cerrado. Los invitados solo pueden responder si el foro lo permite. Algunos foros cierran sus temas automáticamente tras algunos días sin mensajes nuevos, o algunos días después de resolverse.</p>"
+            "#text": "<p>Para responder a un tema, haga clic en <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> encima o debajo de los mensajes, o en <strong>[[BUTTON.BUTTON_REPLY]]</strong> debajo de un mensaje. La página de respuesta muestra los <strong>[[POSTMESSAGE.LAST10]]</strong> del tema debajo del editor, para que pueda leerlos mientras escribe.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Para una respuesta breve, use el cuadro de respuesta rápida debajo de los mensajes, o el botón <strong>[[POSTS.QUICKREPLY]]</strong> de un mensaje. Escriba su texto y haga clic en <strong>[[COMMON.POST]]</strong>. Para el editor completo (p. ej. para adjuntar archivos), haga clic en <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citar</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> debajo de un mensaje inicia una respuesta con el texto de ese mensaje como cita.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> reúne varios mensajes, también de otras páginas del tema. Después haga clic en <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> en uno de ellos, la respuesta cita todos los mensajes reunidos.</li>\r\n<li>Para citar solo una parte, seleccione el texto en el mensaje, haga clic derecho sobre él y elija <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Encima de una cita aparece quién la escribió, el icono junto al nombre abre el mensaje citado. Una cita dentro de una cita dentro de otra cita está plegada: haga clic en su título para mostrarla.</li>\r\n</ul>\r\n<p>Acorte las citas largas a la parte a la que responde. El miembro citado recibe una notificación.</p>\r\n<p>Solo puede responder si tiene permiso en este foro, y no en un tema cerrado. Los invitados solo pueden responder si el foro lo permite. Algunos foros cierran sus temas automáticamente tras algunos días sin mensajes nuevos, o algunos días después de resolverse.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Una respuesta a un mensaje (con el botón de responder o citar del mensaje) o una cita de un mensaje muestra <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> con el nombre del autor encima de su texto. Los mensajes que se responden o se citan entre sí forman una conversación: <strong>[[CONVERSATION.SHOW]]</strong> con el número de sus mensajes abre solo esos mensajes, cada respuesta debajo del mensaje al que responde, y el <strong>[[CONVERSATION.REPLY_MAP]]</strong> encima de ellos muestra quién respondió a quién. Las respuestas al primer mensaje del tema no son una conversación.</p><p>Una mención de un miembro (@nombre) responde al último mensaje de ese miembro anterior a ella.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

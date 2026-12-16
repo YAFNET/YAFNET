@@ -680,6 +680,11 @@ public enum ForumPages
     Admin_CommunityHealth,
 
     /// <summary>
+    /// The conversation page: the posts of a topic that reply to or quote each other.
+    /// </summary>
+    Conversation,
+
+    /// <summary>
     /// A page of a plugin (it has no page name of its own, see the ForumPage constructor without a page).
     /// </summary>
     Custom

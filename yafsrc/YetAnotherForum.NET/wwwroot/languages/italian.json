@@ -903,6 +903,10 @@
             "#text": "Cambia la password"
           },
           {
+            "@tag": "CONVERSATION",
+            "#text": "Legge una conversazione in una discussione"
+          },
+          {
             "@tag": "COOKIES",
             "#text": "Visualizza la pagina dell'informativa sui cookie"
           },
@@ -10808,6 +10812,39 @@
         ]
       },
       {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "I messaggi della discussione {0} che si rispondono o si citano a vicenda, ogni risposta sotto il messaggio a cui risponde."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "In risposta a"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Mappa delle risposte"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Conversazione"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Tutti i messaggi della discussione"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Solo i {0} messaggi che si rispondono o si citano"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Conversazione"
+          }
+        ]
+      },
+      {
         "@name": "COOKIES",
         "Resource": [
           {
@@ -13778,7 +13815,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Per rispondere a una discussione, clicca su <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> sopra o sotto i messaggi, oppure su <strong>[[BUTTON.BUTTON_REPLY]]</strong> sotto un messaggio. La pagina di risposta mostra gli <strong>[[POSTMESSAGE.LAST10]]</strong> della discussione sotto l’editor, così puoi leggerli mentre scrivi.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Per una risposta breve usa il riquadro di risposta rapida sotto i messaggi, oppure il pulsante <strong>[[POSTS.QUICKREPLY]]</strong> di un messaggio. Scrivi il tuo testo e clicca su <strong>[[COMMON.POST]]</strong>. Per l’editor completo (ad es. per allegare file) clicca su <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citare</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> sotto un messaggio avvia una risposta con il testo di quel messaggio come citazione.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> raccoglie più messaggi, anche su altre pagine della discussione. Poi clicca su <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> su uno di essi, la risposta cita tutti i messaggi raccolti.</li>\r\n<li>Per citare solo una parte, seleziona il testo nel messaggio, fai clic destro su di esso e scegli <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Sopra una citazione è indicato chi l’ha scritta, l’icona accanto al nome apre il messaggio citato. Una citazione in una citazione in una citazione è chiusa: fai clic sul suo titolo per mostrarla.</li>\r\n</ul>\r\n<p>Accorcia le citazioni lunghe alla parte a cui rispondi. L’utente citato riceve una notifica.</p>\r\n<p>Puoi rispondere solo se hai il permesso in questo forum, e non in una discussione chiusa. Gli ospiti possono rispondere solo se il forum lo consente. Alcuni forum bloccano automaticamente le loro discussioni dopo alcuni giorni senza nuovi messaggi, o alcuni giorni dopo che sono state risolte.</p>"
+            "#text": "<p>Per rispondere a una discussione, clicca su <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> sopra o sotto i messaggi, oppure su <strong>[[BUTTON.BUTTON_REPLY]]</strong> sotto un messaggio. La pagina di risposta mostra gli <strong>[[POSTMESSAGE.LAST10]]</strong> della discussione sotto l’editor, così puoi leggerli mentre scrivi.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Per una risposta breve usa il riquadro di risposta rapida sotto i messaggi, oppure il pulsante <strong>[[POSTS.QUICKREPLY]]</strong> di un messaggio. Scrivi il tuo testo e clicca su <strong>[[COMMON.POST]]</strong>. Per l’editor completo (ad es. per allegare file) clicca su <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citare</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> sotto un messaggio avvia una risposta con il testo di quel messaggio come citazione.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> raccoglie più messaggi, anche su altre pagine della discussione. Poi clicca su <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> su uno di essi, la risposta cita tutti i messaggi raccolti.</li>\r\n<li>Per citare solo una parte, seleziona il testo nel messaggio, fai clic destro su di esso e scegli <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Sopra una citazione è indicato chi l’ha scritta, l’icona accanto al nome apre il messaggio citato. Una citazione in una citazione in una citazione è chiusa: fai clic sul suo titolo per mostrarla.</li>\r\n</ul>\r\n<p>Accorcia le citazioni lunghe alla parte a cui rispondi. L’utente citato riceve una notifica.</p>\r\n<p>Puoi rispondere solo se hai il permesso in questo forum, e non in una discussione chiusa. Gli ospiti possono rispondere solo se il forum lo consente. Alcuni forum bloccano automaticamente le loro discussioni dopo alcuni giorni senza nuovi messaggi, o alcuni giorni dopo che sono state risolte.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Una risposta a un messaggio (con il pulsante di risposta o di citazione del messaggio) o una citazione di un messaggio mostra sopra il testo <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> con il nome dell'autore. I messaggi che si rispondono o si citano a vicenda formano una conversazione: <strong>[[CONVERSATION.SHOW]]</strong> con il numero dei suoi messaggi apre solo questi messaggi, ogni risposta sotto il messaggio a cui risponde, e la <strong>[[CONVERSATION.REPLY_MAP]]</strong> sopra di essi mostra chi ha risposto a chi. Le risposte al primo messaggio della discussione non sono una conversazione.</p><p>Una menzione di un membro (@nome) risponde all'ultimo messaggio di quel membro precedente.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

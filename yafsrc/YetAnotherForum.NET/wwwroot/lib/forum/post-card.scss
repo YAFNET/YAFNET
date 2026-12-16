@@ -372,6 +372,46 @@
     }
 }
 
+// the post replies to another post, the link of its conversation
+.post-conversation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem 1rem;
+    margin-bottom: .75rem;
+    font-size: .875em;
+    color: var(--bs-secondary-color);
+
+    .post-conversation-link {
+        margin-left: auto;
+        text-decoration: none;
+    }
+}
+
+// the conversation page: the posts as a reply tree, the reply map above them
+.conversation-post {
+    margin-left: calc(min(var(--depth, 0), 4) * 1.5rem);
+
+    @media (max-width: 575.98px) {
+        margin-left: calc(min(var(--depth, 0), 2) * .75rem);
+    }
+}
+
+.conversation-map-item {
+    padding: .125rem 1rem .125rem calc(1rem + min(var(--depth, 0), 6) * 1.25rem);
+
+    &.active {
+        background-color: var(--bs-secondary-bg);
+    }
+
+    .conversation-map-number {
+        display: inline-block;
+        min-width: 2.5rem;
+        color: var(--bs-secondary-color);
+        font-variant-numeric: tabular-nums;
+    }
+}
+
 .post-changed-quote {
     margin-top: 1rem;
     margin-bottom: 0;

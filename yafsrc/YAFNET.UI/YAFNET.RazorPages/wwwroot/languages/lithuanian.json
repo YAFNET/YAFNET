@@ -903,6 +903,10 @@
             "#text": "Keičia slaptažodį"
           },
           {
+            "@tag": "CONVERSATION",
+            "#text": "Skaito pokalbį temoje"
+          },
+          {
             "@tag": "COOKIES",
             "#text": "Peržiūri slapukų politikos puslapį"
           },
@@ -10808,6 +10812,39 @@
         ]
       },
       {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "Temos {0} įrašai, kurie atsako vienas kitam arba vienas kitą cituoja, kiekvienas atsakymas po įrašu, į kurį atsako."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "Atsakant į"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Atsakymų žemėlapis"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Pokalbis"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Visi temos įrašai"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Tik {0} įrašai, kurie atsako arba cituoja vienas kitą"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Pokalbis"
+          }
+        ]
+      },
+      {
         "@name": "COOKIES",
         "Resource": [
           {
@@ -13778,7 +13815,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Norėdami atsakyti temoje, spustelėkite <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> virš arba po pranešimais, arba <strong>[[BUTTON.BUTTON_REPLY]]</strong> po pranešimu. Atsakymo puslapyje po redaktoriumi rodomi temos <strong>[[POSTMESSAGE.LAST10]]</strong>, todėl galite juos skaityti rašydami.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Trumpam atsakymui naudokite greito atsakymo laukelį po pranešimais arba pranešimo mygtuką <strong>[[POSTS.QUICKREPLY]]</strong>. Parašykite tekstą ir spustelėkite <strong>[[COMMON.POST]]</strong>. Norėdami naudoti visą redaktorių (pvz., pridėti failų), spustelėkite <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citavimas</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> po pranešimu pradeda atsakymą su šio pranešimo tekstu kaip citata.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> surenka kelis pranešimus, taip pat ir kituose temos puslapiuose. Tada spustelėkite <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> prie vieno iš jų, atsakyme bus cituojami visi surinkti pranešimai.</li>\r\n<li>Norėdami cituoti tik dalį, pažymėkite tekstą pranešime, spustelėkite jį dešiniuoju pelės mygtuku ir pasirinkite <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Virš citatos rodoma, kas ją parašė, o piktograma šalia vardo atveria cituojamą pranešimą. Citata citatoje citatoje yra suskleista: spustelėkite jos pavadinimą, kad ją parodytumėte.</li>\r\n</ul>\r\n<p>Ilgas citatas sutrumpinkite iki dalies, į kurią atsakote. Cituojamas narys gauna pranešimą.</p>\r\n<p>Atsakyti galite tik tada, jei šiame forume jums tai leidžiama, ir ne užrakintoje temoje. Svečiai gali atsakyti tik tada, jei forumas tai leidžia. Kai kurie forumai savo temas užrakina automatiškai po kelių dienų be naujo pranešimo arba praėjus kelioms dienoms po jų išsprendimo.</p>"
+            "#text": "<p>Norėdami atsakyti temoje, spustelėkite <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> virš arba po pranešimais, arba <strong>[[BUTTON.BUTTON_REPLY]]</strong> po pranešimu. Atsakymo puslapyje po redaktoriumi rodomi temos <strong>[[POSTMESSAGE.LAST10]]</strong>, todėl galite juos skaityti rašydami.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Trumpam atsakymui naudokite greito atsakymo laukelį po pranešimais arba pranešimo mygtuką <strong>[[POSTS.QUICKREPLY]]</strong>. Parašykite tekstą ir spustelėkite <strong>[[COMMON.POST]]</strong>. Norėdami naudoti visą redaktorių (pvz., pridėti failų), spustelėkite <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citavimas</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> po pranešimu pradeda atsakymą su šio pranešimo tekstu kaip citata.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> surenka kelis pranešimus, taip pat ir kituose temos puslapiuose. Tada spustelėkite <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> prie vieno iš jų, atsakyme bus cituojami visi surinkti pranešimai.</li>\r\n<li>Norėdami cituoti tik dalį, pažymėkite tekstą pranešime, spustelėkite jį dešiniuoju pelės mygtuku ir pasirinkite <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Virš citatos rodoma, kas ją parašė, o piktograma šalia vardo atveria cituojamą pranešimą. Citata citatoje citatoje yra suskleista: spustelėkite jos pavadinimą, kad ją parodytumėte.</li>\r\n</ul>\r\n<p>Ilgas citatas sutrumpinkite iki dalies, į kurią atsakote. Cituojamas narys gauna pranešimą.</p>\r\n<p>Atsakyti galite tik tada, jei šiame forume jums tai leidžiama, ir ne užrakintoje temoje. Svečiai gali atsakyti tik tada, jei forumas tai leidžia. Kai kurie forumai savo temas užrakina automatiškai po kelių dienų be naujo pranešimo arba praėjus kelioms dienoms po jų išsprendimo.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Atsakymas į įrašą (įrašo atsakymo arba citavimo mygtuku) arba įrašo citata virš teksto rodo <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> su autoriaus vardu. Įrašai, kurie atsako vienas kitam arba vienas kitą cituoja, yra pokalbis: <strong>[[CONVERSATION.SHOW]]</strong> su jo įrašų skaičiumi atidaro tik šiuos įrašus, kiekvieną atsakymą po įrašu, į kurį jis atsako, o virš jų esantis <strong>[[CONVERSATION.REPLY_MAP]]</strong> rodo, kas kam atsakė. Atsakymai į pirmąjį temos įrašą nėra pokalbis.</p><p>Nario paminėjimas (@vardas) atsako į paskutinį to nario įrašą prieš jį.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

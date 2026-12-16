@@ -903,6 +903,10 @@
             "#text": "Şifreyi Değiştir"
           },
           {
+            "@tag": "CONVERSATION",
+            "#text": "Bir konudaki sohbeti okuyor"
+          },
+          {
             "@tag": "COOKIES",
             "#text": "Çerez politikası sayfasını görüntüler"
           },
@@ -10808,6 +10812,39 @@
         ]
       },
       {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "{0} konusunun birbirine yanıt veren veya birbirini alıntılayan mesajları, her yanıt cevap verdiği mesajın altında."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "Yanıtlanan:"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Yanıt haritası"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Sohbet"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Konunun tüm mesajları"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Yalnızca birbirine yanıt veren veya alıntılayan {0} mesaj"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Sohbet"
+          }
+        ]
+      },
+      {
         "@name": "COOKIES",
         "Resource": [
           {
@@ -13778,7 +13815,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Bir konuya cevap vermek için mesajların üstündeki veya altındaki <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> düğmesine ya da bir mesajın altındaki <strong>[[BUTTON.BUTTON_REPLY]]</strong> düğmesine tıklayın. Cevap sayfası, yazarken okuyabilmeniz için düzenleyicinin altında konunun <strong>[[POSTMESSAGE.LAST10]]</strong> listesini gösterir.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Kısa bir cevap için mesajların altındaki hızlı cevap kutusunu veya bir mesajın <strong>[[POSTS.QUICKREPLY]]</strong> düğmesini kullanın. Metninizi yazın ve <strong>[[COMMON.POST]]</strong> düğmesine tıklayın. Tam düzenleyici için (ör. dosya eklemek için) <strong>[[COMMON.TT_EDITOR]]</strong> öğesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Alıntı yapma</h3>\r\n<ul>\r\n<li>Bir mesajın altındaki <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, bu mesajın metnini alıntı olarak içeren bir cevap başlatır.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> konunun diğer sayfalarındakiler de dahil olmak üzere birkaç mesajı toplar. Ardından bunlardan birinde <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> öğesine tıklayın; cevap toplanan tüm mesajlardan alıntı yapar.</li>\r\n<li>Yalnızca bir kısmından alıntı yapmak için mesajdaki metni seçin, üzerine sağ tıklayın ve <strong>[[COMMON.SELECTED_QUOTE]]</strong> seçin.</li>\r\n<li>Bir alıntının üstünde onu kimin yazdığı gösterilir, adın yanındaki simge alıntılanan mesajı açar. Alıntı içindeki bir alıntının içindeki alıntı daraltılmıştır: göstermek için başlığına tıklayın.</li>\r\n</ul>\r\n<p>Uzun alıntıları cevap verdiğiniz kısma kadar kısaltın. Alıntı yapılan üye bilgilendirilir.</p>\r\n<p>Yalnızca bu forumda izniniz varsa ve kilitli olmayan bir konuda cevap verebilirsiniz. Ziyaretçiler yalnızca forum izin veriyorsa cevap verebilir. Bazı forumlar konularını birkaç gün yeni ileti gelmediğinde veya çözüldükten birkaç gün sonra otomatik olarak kilitler.</p>"
+            "#text": "<p>Bir konuya cevap vermek için mesajların üstündeki veya altındaki <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> düğmesine ya da bir mesajın altındaki <strong>[[BUTTON.BUTTON_REPLY]]</strong> düğmesine tıklayın. Cevap sayfası, yazarken okuyabilmeniz için düzenleyicinin altında konunun <strong>[[POSTMESSAGE.LAST10]]</strong> listesini gösterir.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Kısa bir cevap için mesajların altındaki hızlı cevap kutusunu veya bir mesajın <strong>[[POSTS.QUICKREPLY]]</strong> düğmesini kullanın. Metninizi yazın ve <strong>[[COMMON.POST]]</strong> düğmesine tıklayın. Tam düzenleyici için (ör. dosya eklemek için) <strong>[[COMMON.TT_EDITOR]]</strong> öğesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Alıntı yapma</h3>\r\n<ul>\r\n<li>Bir mesajın altındaki <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, bu mesajın metnini alıntı olarak içeren bir cevap başlatır.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> konunun diğer sayfalarındakiler de dahil olmak üzere birkaç mesajı toplar. Ardından bunlardan birinde <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> öğesine tıklayın; cevap toplanan tüm mesajlardan alıntı yapar.</li>\r\n<li>Yalnızca bir kısmından alıntı yapmak için mesajdaki metni seçin, üzerine sağ tıklayın ve <strong>[[COMMON.SELECTED_QUOTE]]</strong> seçin.</li>\r\n<li>Bir alıntının üstünde onu kimin yazdığı gösterilir, adın yanındaki simge alıntılanan mesajı açar. Alıntı içindeki bir alıntının içindeki alıntı daraltılmıştır: göstermek için başlığına tıklayın.</li>\r\n</ul>\r\n<p>Uzun alıntıları cevap verdiğiniz kısma kadar kısaltın. Alıntı yapılan üye bilgilendirilir.</p>\r\n<p>Yalnızca bu forumda izniniz varsa ve kilitli olmayan bir konuda cevap verebilirsiniz. Ziyaretçiler yalnızca forum izin veriyorsa cevap verebilir. Bazı forumlar konularını birkaç gün yeni ileti gelmediğinde veya çözüldükten birkaç gün sonra otomatik olarak kilitler.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Bir mesaja verilen yanıt (mesajın yanıtla veya alıntıla düğmesiyle) ya da bir mesajın alıntısı, metninin üstünde yazarın adıyla birlikte <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> gösterir. Birbirine yanıt veren veya birbirini alıntılayan mesajlar bir sohbettir: mesaj sayısıyla birlikte <strong>[[CONVERSATION.SHOW]]</strong> yalnızca bu mesajları açar, her yanıt cevap verdiği mesajın altındadır ve üstteki <strong>[[CONVERSATION.REPLY_MAP]]</strong> kimin kime yanıt verdiğini gösterir. Konunun ilk mesajına verilen yanıtlar bir sohbet değildir.</p><p>Bir üyeden bahsetmek (@ad), o üyenin ondan önceki son mesajına yanıt sayılır.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

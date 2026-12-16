@@ -903,6 +903,10 @@
             "#text": "Ændrer adgangskode"
           },
           {
+            "@tag": "CONVERSATION",
+            "#text": "Læser en samtale i et emne"
+          },
+          {
             "@tag": "COOKIES",
             "#text": "Viser siden med cookiepolitik"
           },
@@ -10808,6 +10812,39 @@
         ]
       },
       {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "Indlæggene i emnet {0}, der svarer på eller citerer hinanden, hvert svar under det indlæg, det besvarer."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "Som svar til"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Svaroversigt"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Samtale"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Alle indlæg i emnet"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Kun de {0} indlæg, der svarer på eller citerer hinanden"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Samtale"
+          }
+        ]
+      },
+      {
         "@name": "COOKIES",
         "Resource": [
           {
@@ -13778,7 +13815,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>For at svare på et emne skal du klikke på <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> over eller under indlæggene, eller på <strong>[[BUTTON.BUTTON_REPLY]]</strong> under et indlæg. Svarsiden viser <strong>[[POSTMESSAGE.LAST10]]</strong> i emnet under editoren, så du kan læse dem, mens du skriver.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Til et kort svar kan du bruge feltet til hurtigt svar under indlæggene eller knappen <strong>[[POSTS.QUICKREPLY]]</strong> ved et indlæg. Skriv din tekst, og klik på <strong>[[COMMON.POST]]</strong>. For at få den fulde editor (f.eks. for at vedhæfte filer) skal du klikke på <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citater</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> under et indlæg starter et svar med teksten fra dette indlæg som citat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> samler flere indlæg, også på andre sider i emnet. Klik derefter på <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> ved et af dem, svaret citerer alle de samlede indlæg.</li>\r\n<li>For kun at citere en del skal du markere teksten i indlægget, højreklikke på den og vælge <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Over et citat står der, hvem der har skrevet det, og ikonet ved siden af navnet åbner det citerede indlæg. Et citat i et citat i et citat er foldet sammen: klik på dets titel for at vise det.</li>\r\n</ul>\r\n<p>Forkort lange citater til den del, du svarer på. Det citerede medlem får besked.</p>\r\n<p>Du kan kun svare, hvis du har lov til det i dette forum, og ikke i et låst emne. Gæster kan kun svare, hvis forummet tillader det. Nogle fora låser automatisk deres emner efter nogle dage uden nyt indlæg eller nogle dage efter, at de er løst.</p>"
+            "#text": "<p>For at svare på et emne skal du klikke på <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> over eller under indlæggene, eller på <strong>[[BUTTON.BUTTON_REPLY]]</strong> under et indlæg. Svarsiden viser <strong>[[POSTMESSAGE.LAST10]]</strong> i emnet under editoren, så du kan læse dem, mens du skriver.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Til et kort svar kan du bruge feltet til hurtigt svar under indlæggene eller knappen <strong>[[POSTS.QUICKREPLY]]</strong> ved et indlæg. Skriv din tekst, og klik på <strong>[[COMMON.POST]]</strong>. For at få den fulde editor (f.eks. for at vedhæfte filer) skal du klikke på <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citater</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> under et indlæg starter et svar med teksten fra dette indlæg som citat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> samler flere indlæg, også på andre sider i emnet. Klik derefter på <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> ved et af dem, svaret citerer alle de samlede indlæg.</li>\r\n<li>For kun at citere en del skal du markere teksten i indlægget, højreklikke på den og vælge <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Over et citat står der, hvem der har skrevet det, og ikonet ved siden af navnet åbner det citerede indlæg. Et citat i et citat i et citat er foldet sammen: klik på dets titel for at vise det.</li>\r\n</ul>\r\n<p>Forkort lange citater til den del, du svarer på. Det citerede medlem får besked.</p>\r\n<p>Du kan kun svare, hvis du har lov til det i dette forum, og ikke i et låst emne. Gæster kan kun svare, hvis forummet tillader det. Nogle fora låser automatisk deres emner efter nogle dage uden nyt indlæg eller nogle dage efter, at de er løst.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Et svar på et indlæg (med indlæggets svar- eller citatknap) eller et citat af et indlæg viser <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> med forfatterens navn over teksten. Indlæg, der svarer på eller citerer hinanden, er en samtale: <strong>[[CONVERSATION.SHOW]]</strong> med antallet af dens indlæg åbner kun disse indlæg, hvert svar under det indlæg, det besvarer, og <strong>[[CONVERSATION.REPLY_MAP]]</strong> over dem viser, hvem der svarede hvem. Svar på emnets første indlæg er ikke en samtale.</p><p>En omtale af et medlem (@navn) svarer på medlemmets seneste indlæg før den.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

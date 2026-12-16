@@ -174,7 +174,30 @@
 
     var isTopicStarter = Model.TopicOwnerID.Equals(postData.UserId);
 
-    var postNumber = Current.PageIndex * Current.BoardSettings.PostsPerPage + ViewData["index"].ToType<int>() + 1;
+    // the conversation page gives the number of the post in the topic
+    var postNumber = ViewData["postNumber"] is int givenNumber
+                         ? givenNumber
+                         : Current.PageIndex * Current.BoardSettings.PostsPerPage + ViewData["index"].ToType<int>() + 1;
+
+    // the post replies to or quotes another post of the topic: the post and the link of the conversation
+    var inConversation = ViewData["inConversation"] is true;
+    YAF.Core.Services.ConversationPost replyParent = null;
+    var conversationSize = 0;
+
+    if (Model.MessageID > 0 && Current.PageTopic is not null && Model.TopicID == Current.PageTopicID)
+    {
+        var conversations = Current.Get<YAF.Core.Services.Conversations>().GetIndex(
+            Current.PageTopic,
+            Current.IsAdmin || Current.ForumModeratorAccess || Current.BoardSettings.ShowDeletedMessagesToAll);
+
+        if (conversations.Graph.TryGetValue(Model.MessageID, out var conversationPost))
+        {
+            conversationSize = conversations.Sizes.GetValueOrDefault(Model.MessageID);
+            replyParent = conversationPost.Parents.Count > 0 ? conversations.Graph[conversationPost.Parents[0]] : null;
+        }
+    }
+
+    var showConversationLink = conversationSize > 1 && !inConversation;
 
     var postCssClass = "card post-card mb-3";
 
@@ -644,6 +667,28 @@
             </header>
 
             <div class="card-body post-body">
+                @if (replyParent is not null || showConversationLink)
+                {
+                    <div class="post-conversation">
+                        @if (replyParent is not null)
+                        {
+                            <span class="post-reply-to">
+                                @Html.Icon("reply")@Html.LocalizedText("CONVERSATION", "IN_REPLY_TO")
+                                <a href="@(inConversation ? $"#post{replyParent.MessageID}" : Current.Get<ILinkBuilder>().GetLink(ForumPages.Post, new { m = replyParent.MessageID, name = Model.Topic }))"
+                                   data-reply-to="@replyParent.MessageID">@(Current.BoardSettings.EnableDisplayName && replyParent.UserDisplayName.IsSet() ? replyParent.UserDisplayName : replyParent.UserName)</a>
+                            </span>
+                        }
+                        @if (showConversationLink)
+                        {
+                            <a class="post-conversation-link"
+                               href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.Conversation, new { t = Model.TopicID, m = Model.MessageID, name = Model.Topic }))"
+                               title="@(string.Format(Current.Get<ILocalization>().GetText("CONVERSATION", "SHOW_HELP"), conversationSize))">
+                                @Html.Icon("comments")@Html.LocalizedText("CONVERSATION", "SHOW")
+                                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">@conversationSize</span>
+                            </a>
+                        }
+                    </div>
+                }
                 @if (changedSinceVisit)
                 {
                     <div class="post-changed" role="note">

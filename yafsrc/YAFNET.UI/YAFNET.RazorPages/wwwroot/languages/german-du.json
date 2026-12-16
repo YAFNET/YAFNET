@@ -903,6 +903,10 @@
             "#text": "Ändert sein Passwort"
           },
           {
+            "@tag": "CONVERSATION",
+            "#text": "Liest eine Unterhaltung in einem Thema"
+          },
+          {
             "@tag": "COOKIES",
             "#text": "Zeigt die Seite mit den Cookie-Richtlinien an"
           },
@@ -10808,6 +10812,39 @@
         ]
       },
       {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "Die Beiträge des Themas {0}, die einander antworten oder zitieren, jede Antwort unter dem Beitrag, auf den sie antwortet."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "Als Antwort auf"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Antwortübersicht"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Unterhaltung"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Alle Beiträge des Themas"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Nur die {0} Beiträge, die einander antworten oder zitieren"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Unterhaltung"
+          }
+        ]
+      },
+      {
         "@name": "COOKIES",
         "Resource": [
           {
@@ -13778,7 +13815,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Um auf ein Thema zu antworten, klicke über oder unter den Beiträgen auf <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> oder unter einem Beitrag auf <strong>[[BUTTON.BUTTON_REPLY]]</strong>. Die Antwortseite zeigt unter dem Editor die <strong>[[POSTMESSAGE.LAST10]]</strong> des Themas, damit du sie beim Schreiben lesen kannst.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Für eine kurze Antwort nutze das Schnellantwort-Feld unter den Beiträgen oder die Schaltfläche <strong>[[POSTS.QUICKREPLY]]</strong> eines Beitrags. Schreibe deinen Text und klicke auf <strong>[[COMMON.POST]]</strong>. Für den vollständigen Editor (z. B. um Dateien anzuhängen) klicke auf <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zitieren</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> unter einem Beitrag beginnt eine Antwort mit dem Text dieses Beitrags als Zitat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> sammelt mehrere Beiträge, auch auf anderen Seiten des Themas. Klicke dann bei einem davon auf <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, die Antwort zitiert alle gesammelten Beiträge.</li>\r\n<li>Um nur einen Teil zu zitieren, markiere den Text im Beitrag, klicke mit der rechten Maustaste darauf und wähle <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Über einem Zitat steht, wer es geschrieben hat, das Symbol neben dem Namen öffnet den zitierten Beitrag. Ein Zitat in einem Zitat in einem Zitat ist eingeklappt: klicke auf seinen Titel, um es anzuzeigen.</li>\r\n</ul>\r\n<p>Kürze lange Zitate auf den Teil, auf den du antwortest. Das zitierte Mitglied wird benachrichtigt.</p>\r\n<p>Du kannst nur antworten, wenn du in diesem Forum die Berechtigung dazu hast, und nicht in einem geschlossenen Thema. Gäste können nur antworten, wenn das Forum es erlaubt. Manche Foren sperren ihre Themen automatisch nach einigen Tagen ohne neuen Beitrag oder einige Tage nachdem sie gelöst wurden.</p>"
+            "#text": "<p>Um auf ein Thema zu antworten, klicke über oder unter den Beiträgen auf <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> oder unter einem Beitrag auf <strong>[[BUTTON.BUTTON_REPLY]]</strong>. Die Antwortseite zeigt unter dem Editor die <strong>[[POSTMESSAGE.LAST10]]</strong> des Themas, damit du sie beim Schreiben lesen kannst.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Für eine kurze Antwort nutze das Schnellantwort-Feld unter den Beiträgen oder die Schaltfläche <strong>[[POSTS.QUICKREPLY]]</strong> eines Beitrags. Schreibe deinen Text und klicke auf <strong>[[COMMON.POST]]</strong>. Für den vollständigen Editor (z. B. um Dateien anzuhängen) klicke auf <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zitieren</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> unter einem Beitrag beginnt eine Antwort mit dem Text dieses Beitrags als Zitat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> sammelt mehrere Beiträge, auch auf anderen Seiten des Themas. Klicke dann bei einem davon auf <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, die Antwort zitiert alle gesammelten Beiträge.</li>\r\n<li>Um nur einen Teil zu zitieren, markiere den Text im Beitrag, klicke mit der rechten Maustaste darauf und wähle <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Über einem Zitat steht, wer es geschrieben hat, das Symbol neben dem Namen öffnet den zitierten Beitrag. Ein Zitat in einem Zitat in einem Zitat ist eingeklappt: klicke auf seinen Titel, um es anzuzeigen.</li>\r\n</ul>\r\n<p>Kürze lange Zitate auf den Teil, auf den du antwortest. Das zitierte Mitglied wird benachrichtigt.</p>\r\n<p>Du kannst nur antworten, wenn du in diesem Forum die Berechtigung dazu hast, und nicht in einem geschlossenen Thema. Gäste können nur antworten, wenn das Forum es erlaubt. Manche Foren sperren ihre Themen automatisch nach einigen Tagen ohne neuen Beitrag oder einige Tage nachdem sie gelöst wurden.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Eine Antwort auf einen Beitrag (mit dem Antworten- oder Zitieren-Knopf des Beitrags) oder ein Zitat eines Beitrags zeigt über ihrem Text <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> mit dem Namen des Autors. Beiträge, die einander antworten oder zitieren, sind eine Unterhaltung: <strong>[[CONVERSATION.SHOW]]</strong> mit der Zahl ihrer Beiträge öffnet nur diese Beiträge, jede Antwort unter dem Beitrag, auf den sie antwortet, und die <strong>[[CONVERSATION.REPLY_MAP]]</strong> darüber zeigt, wer wem geantwortet hat. Die Antworten auf den ersten Beitrag des Themas sind keine Unterhaltung.</p><p>Eine Erwähnung eines Mitglieds (@Name) antwortet auf den letzten Beitrag dieses Mitglieds davor.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

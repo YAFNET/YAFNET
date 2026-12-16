@@ -903,6 +903,10 @@
             "#text": "Change son mot de passe"
           },
           {
+            "@tag": "CONVERSATION",
+            "#text": "Lit une conversation dans un sujet"
+          },
+          {
             "@tag": "COOKIES",
             "#text": "Consulte la page de la politique relative aux cookies"
           },
@@ -10808,6 +10812,39 @@
         ]
       },
       {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "Les messages du sujet {0} qui se répondent ou se citent, chaque réponse sous le message auquel elle répond."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "En réponse à"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Carte des réponses"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Conversation"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Tous les messages du sujet"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Seulement les {0} messages qui se répondent ou se citent"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Conversation"
+          }
+        ]
+      },
+      {
         "@name": "COOKIES",
         "Resource": [
           {
@@ -13778,7 +13815,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Pour répondre à un sujet, cliquez sur <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> au-dessus ou en dessous des messages, ou sur <strong>[[BUTTON.BUTTON_REPLY]]</strong> sous un message. La page de réponse affiche les <strong>[[POSTMESSAGE.LAST10]]</strong> du sujet sous l’éditeur, pour que vous puissiez les lire pendant que vous écrivez.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Pour une réponse courte, utilisez la zone de réponse rapide sous les messages, ou le bouton <strong>[[POSTS.QUICKREPLY]]</strong> d’un message. Écrivez votre texte et cliquez sur <strong>[[COMMON.POST]]</strong>. Pour l’éditeur complet (p. ex. pour joindre des fichiers), cliquez sur <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citer</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> sous un message commence une réponse avec le texte de ce message en citation.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> rassemble plusieurs messages, aussi sur d’autres pages du sujet. Cliquez ensuite sur <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> sur l’un d’eux, la réponse cite tous les messages rassemblés.</li>\r\n<li>Pour ne citer qu’une partie, sélectionnez le texte dans le message, faites un clic droit dessus et choisissez <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Au-dessus d’une citation figure son auteur, l’icône à côté du nom ouvre le message cité. Une citation dans une citation dans une citation est repliée : cliquez sur son titre pour l’afficher.</li>\r\n</ul>\r\n<p>Raccourcissez les longues citations à la partie à laquelle vous répondez. Le membre cité est notifié.</p>\r\n<p>Vous ne pouvez répondre que si vous en avez le droit dans ce forum, et pas dans un sujet verrouillé. Les invités ne peuvent répondre que si le forum le permet. Certains forums verrouillent automatiquement leurs sujets après quelques jours sans nouveau message, ou quelques jours après leur résolution.</p>"
+            "#text": "<p>Pour répondre à un sujet, cliquez sur <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> au-dessus ou en dessous des messages, ou sur <strong>[[BUTTON.BUTTON_REPLY]]</strong> sous un message. La page de réponse affiche les <strong>[[POSTMESSAGE.LAST10]]</strong> du sujet sous l’éditeur, pour que vous puissiez les lire pendant que vous écrivez.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Pour une réponse courte, utilisez la zone de réponse rapide sous les messages, ou le bouton <strong>[[POSTS.QUICKREPLY]]</strong> d’un message. Écrivez votre texte et cliquez sur <strong>[[COMMON.POST]]</strong>. Pour l’éditeur complet (p. ex. pour joindre des fichiers), cliquez sur <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citer</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> sous un message commence une réponse avec le texte de ce message en citation.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> rassemble plusieurs messages, aussi sur d’autres pages du sujet. Cliquez ensuite sur <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> sur l’un d’eux, la réponse cite tous les messages rassemblés.</li>\r\n<li>Pour ne citer qu’une partie, sélectionnez le texte dans le message, faites un clic droit dessus et choisissez <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Au-dessus d’une citation figure son auteur, l’icône à côté du nom ouvre le message cité. Une citation dans une citation dans une citation est repliée : cliquez sur son titre pour l’afficher.</li>\r\n</ul>\r\n<p>Raccourcissez les longues citations à la partie à laquelle vous répondez. Le membre cité est notifié.</p>\r\n<p>Vous ne pouvez répondre que si vous en avez le droit dans ce forum, et pas dans un sujet verrouillé. Les invités ne peuvent répondre que si le forum le permet. Certains forums verrouillent automatiquement leurs sujets après quelques jours sans nouveau message, ou quelques jours après leur résolution.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Une réponse à un message (avec le bouton de réponse ou de citation du message) ou une citation d'un message affiche <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> avec le nom de l'auteur au-dessus de son texte. Les messages qui se répondent ou se citent forment une conversation : <strong>[[CONVERSATION.SHOW]]</strong> avec le nombre de ses messages n'ouvre que ces messages, chaque réponse sous le message auquel elle répond, et la <strong>[[CONVERSATION.REPLY_MAP]]</strong> au-dessus indique qui a répondu à qui. Les réponses au premier message du sujet ne sont pas une conversation.</p><p>Une mention d'un membre (@nom) répond au dernier message de ce membre qui la précède.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

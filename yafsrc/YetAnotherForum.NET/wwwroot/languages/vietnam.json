@@ -903,6 +903,10 @@
             "#text": "Thay đổi mật khẩu"
           },
           {
+            "@tag": "CONVERSATION",
+            "#text": "Đang đọc một cuộc trò chuyện trong chủ đề"
+          },
+          {
             "@tag": "COOKIES",
             "#text": "Xem trang chính sách cookie"
           },
@@ -10808,6 +10812,39 @@
         ]
       },
       {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "Các bài viết của chủ đề {0} trả lời hoặc trích dẫn lẫn nhau, mỗi câu trả lời nằm dưới bài viết mà nó trả lời."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "Trả lời"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Sơ đồ trả lời"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Cuộc trò chuyện"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Tất cả bài viết của chủ đề"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Chỉ {0} bài viết trả lời hoặc trích dẫn lẫn nhau"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Cuộc trò chuyện"
+          }
+        ]
+      },
+      {
         "@name": "COOKIES",
         "Resource": [
           {
@@ -13778,7 +13815,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Để trả lời một chủ đề, hãy nhấp vào <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> phía trên hoặc bên dưới các bài viết, hoặc <strong>[[BUTTON.BUTTON_REPLY]]</strong> bên dưới một bài viết. Trang trả lời hiển thị <strong>[[POSTMESSAGE.LAST10]]</strong> của chủ đề bên dưới trình soạn thảo, để bạn có thể đọc trong khi viết.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Với câu trả lời ngắn, hãy dùng ô trả lời nhanh bên dưới các bài viết hoặc nút <strong>[[POSTS.QUICKREPLY]]</strong> của một bài viết. Viết nội dung và nhấp vào <strong>[[COMMON.POST]]</strong>. Để dùng trình soạn thảo đầy đủ (ví dụ để đính kèm tệp), hãy nhấp vào <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Trích dẫn</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> bên dưới một bài viết bắt đầu một câu trả lời có nội dung của bài viết đó dưới dạng trích dẫn.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> thu thập nhiều bài viết, kể cả trên các trang khác của chủ đề. Sau đó nhấp vào <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> ở một trong số đó, câu trả lời sẽ trích dẫn tất cả bài viết đã thu thập.</li>\r\n<li>Để chỉ trích dẫn một phần, hãy chọn văn bản trong bài viết, nhấp chuột phải vào đó và chọn <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Phía trên trích dẫn hiển thị người đã viết nó, biểu tượng bên cạnh tên sẽ mở bài viết được trích dẫn. Trích dẫn nằm trong trích dẫn của một trích dẫn khác được thu gọn: nhấp vào tiêu đề của nó để hiển thị.</li>\r\n</ul>\r\n<p>Hãy rút gọn các trích dẫn dài, chỉ giữ phần bạn trả lời. Thành viên được trích dẫn sẽ được thông báo.</p>\r\n<p>Bạn chỉ có thể trả lời nếu được phép trong diễn đàn này, và không thể trả lời trong chủ đề bị khóa. Khách chỉ có thể trả lời nếu diễn đàn cho phép. Một số diễn đàn tự động khóa chủ đề sau vài ngày không có bài viết mới, hoặc vài ngày sau khi chủ đề được giải quyết.</p>"
+            "#text": "<p>Để trả lời một chủ đề, hãy nhấp vào <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> phía trên hoặc bên dưới các bài viết, hoặc <strong>[[BUTTON.BUTTON_REPLY]]</strong> bên dưới một bài viết. Trang trả lời hiển thị <strong>[[POSTMESSAGE.LAST10]]</strong> của chủ đề bên dưới trình soạn thảo, để bạn có thể đọc trong khi viết.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Với câu trả lời ngắn, hãy dùng ô trả lời nhanh bên dưới các bài viết hoặc nút <strong>[[POSTS.QUICKREPLY]]</strong> của một bài viết. Viết nội dung và nhấp vào <strong>[[COMMON.POST]]</strong>. Để dùng trình soạn thảo đầy đủ (ví dụ để đính kèm tệp), hãy nhấp vào <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Trích dẫn</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> bên dưới một bài viết bắt đầu một câu trả lời có nội dung của bài viết đó dưới dạng trích dẫn.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> thu thập nhiều bài viết, kể cả trên các trang khác của chủ đề. Sau đó nhấp vào <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> ở một trong số đó, câu trả lời sẽ trích dẫn tất cả bài viết đã thu thập.</li>\r\n<li>Để chỉ trích dẫn một phần, hãy chọn văn bản trong bài viết, nhấp chuột phải vào đó và chọn <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Phía trên trích dẫn hiển thị người đã viết nó, biểu tượng bên cạnh tên sẽ mở bài viết được trích dẫn. Trích dẫn nằm trong trích dẫn của một trích dẫn khác được thu gọn: nhấp vào tiêu đề của nó để hiển thị.</li>\r\n</ul>\r\n<p>Hãy rút gọn các trích dẫn dài, chỉ giữ phần bạn trả lời. Thành viên được trích dẫn sẽ được thông báo.</p>\r\n<p>Bạn chỉ có thể trả lời nếu được phép trong diễn đàn này, và không thể trả lời trong chủ đề bị khóa. Khách chỉ có thể trả lời nếu diễn đàn cho phép. Một số diễn đàn tự động khóa chủ đề sau vài ngày không có bài viết mới, hoặc vài ngày sau khi chủ đề được giải quyết.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Một câu trả lời cho bài viết (bằng nút trả lời hoặc trích dẫn của bài viết) hoặc một trích dẫn bài viết sẽ hiển thị <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> cùng tên tác giả phía trên nội dung. Các bài viết trả lời hoặc trích dẫn lẫn nhau tạo thành một cuộc trò chuyện: <strong>[[CONVERSATION.SHOW]]</strong> cùng số bài viết chỉ mở những bài viết này, mỗi câu trả lời nằm dưới bài viết mà nó trả lời, và <strong>[[CONVERSATION.REPLY_MAP]]</strong> phía trên cho biết ai đã trả lời ai. Các câu trả lời cho bài viết đầu tiên của chủ đề không phải là cuộc trò chuyện.</p><p>Nhắc đến một thành viên (@tên) được xem là trả lời bài viết cuối cùng của thành viên đó trước nó.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

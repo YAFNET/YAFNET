@@ -903,6 +903,10 @@
             "#text": "Mení heslo"
           },
           {
+            "@tag": "CONVERSATION",
+            "#text": "Číta konverzáciu v téme"
+          },
+          {
             "@tag": "COOKIES",
             "#text": "Prezerá stránku so zásadami používania súborov cookie"
           },
@@ -10808,6 +10812,39 @@
         ]
       },
       {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "Príspevky témy {0}, ktoré si navzájom odpovedajú alebo sa citujú, každá odpoveď pod príspevkom, na ktorý odpovedá."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "V odpovedi na"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Mapa odpovedí"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Konverzácia"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Všetky príspevky témy"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Len {0} príspevky, ktoré si odpovedajú alebo sa citujú"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Konverzácia"
+          }
+        ]
+      },
+      {
         "@name": "COOKIES",
         "Resource": [
           {
@@ -13778,7 +13815,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Ak chcete odpovedať v téme, kliknite na <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> nad alebo pod príspevkami, alebo na <strong>[[BUTTON.BUTTON_REPLY]]</strong> pod príspevkom. Stránka odpovede zobrazuje pod editorom <strong>[[POSTMESSAGE.LAST10]]</strong> témy, takže si ich môžete prečítať počas písania.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Na krátku odpoveď použite pole rýchlej odpovede pod príspevkami alebo tlačidlo <strong>[[POSTS.QUICKREPLY]]</strong> pri príspevku. Napíšte text a kliknite na <strong>[[COMMON.POST]]</strong>. Pre úplný editor (napr. na priloženie súborov) kliknite na <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citovanie</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> pod príspevkom začne odpoveď s textom tohto príspevku ako citátom.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> zhromaždí viac príspevkov, aj na iných stránkach témy. Potom pri jednom z nich kliknite na <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, odpoveď bude citovať všetky zhromaždené príspevky.</li>\r\n<li>Ak chcete citovať iba časť, označte text v príspevku, kliknite naň pravým tlačidlom myši a zvoľte <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Nad citátom je uvedené, kto ho napísal, ikona vedľa mena otvorí citovaný príspevok. Citát v citáte v citáte je zbalený: kliknutím na jeho názov ho zobrazíte.</li>\r\n</ul>\r\n<p>Dlhé citáty skráťte na časť, na ktorú odpovedáte. Citovaný člen dostane upozornenie.</p>\r\n<p>Odpovedať môžete iba vtedy, ak na to v tomto fóre máte oprávnenie, a nie v zamknutej téme. Hostia môžu odpovedať iba vtedy, ak to fórum povoľuje. Niektoré fóra svoje témy automaticky zamykajú po niekoľkých dňoch bez nového príspevku alebo niekoľko dní po ich vyriešení.</p>"
+            "#text": "<p>Ak chcete odpovedať v téme, kliknite na <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> nad alebo pod príspevkami, alebo na <strong>[[BUTTON.BUTTON_REPLY]]</strong> pod príspevkom. Stránka odpovede zobrazuje pod editorom <strong>[[POSTMESSAGE.LAST10]]</strong> témy, takže si ich môžete prečítať počas písania.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Na krátku odpoveď použite pole rýchlej odpovede pod príspevkami alebo tlačidlo <strong>[[POSTS.QUICKREPLY]]</strong> pri príspevku. Napíšte text a kliknite na <strong>[[COMMON.POST]]</strong>. Pre úplný editor (napr. na priloženie súborov) kliknite na <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citovanie</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> pod príspevkom začne odpoveď s textom tohto príspevku ako citátom.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> zhromaždí viac príspevkov, aj na iných stránkach témy. Potom pri jednom z nich kliknite na <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, odpoveď bude citovať všetky zhromaždené príspevky.</li>\r\n<li>Ak chcete citovať iba časť, označte text v príspevku, kliknite naň pravým tlačidlom myši a zvoľte <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Nad citátom je uvedené, kto ho napísal, ikona vedľa mena otvorí citovaný príspevok. Citát v citáte v citáte je zbalený: kliknutím na jeho názov ho zobrazíte.</li>\r\n</ul>\r\n<p>Dlhé citáty skráťte na časť, na ktorú odpovedáte. Citovaný člen dostane upozornenie.</p>\r\n<p>Odpovedať môžete iba vtedy, ak na to v tomto fóre máte oprávnenie, a nie v zamknutej téme. Hostia môžu odpovedať iba vtedy, ak to fórum povoľuje. Niektoré fóra svoje témy automaticky zamykajú po niekoľkých dňoch bez nového príspevku alebo niekoľko dní po ich vyriešení.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Odpoveď na príspevok (tlačidlom odpovede alebo citácie príspevku) alebo citácia príspevku ukazuje nad svojím textom <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> s menom autora. Príspevky, ktoré si odpovedajú alebo sa citujú, tvoria konverzáciu: <strong>[[CONVERSATION.SHOW]]</strong> s počtom jej príspevkov otvorí len tieto príspevky, každú odpoveď pod príspevkom, na ktorý odpovedá, a <strong>[[CONVERSATION.REPLY_MAP]]</strong> nad nimi ukazuje, kto komu odpovedal. Odpovede na prvý príspevok témy nie sú konverzácia.</p><p>Zmienka o členovi (@meno) odpovedá na posledný príspevok tohto člena pred ňou.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

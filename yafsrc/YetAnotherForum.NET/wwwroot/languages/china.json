@@ -903,6 +903,10 @@
             "#text": "更改密码"
           },
           {
+            "@tag": "CONVERSATION",
+            "#text": "正在阅读主题中的对话"
+          },
+          {
             "@tag": "COOKIES",
             "#text": "查看 cookie 政策页面"
           },
@@ -10808,6 +10812,39 @@
         ]
       },
       {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "主题 {0} 中相互回复或引用的帖子，每条回复都显示在它所回复的帖子下方。"
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "回复给"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "回复图"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "对话"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "主题的所有帖子"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "只显示相互回复或引用的 {0} 个帖子"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "对话"
+          }
+        ]
+      },
+      {
         "@name": "COOKIES",
         "Resource": [
           {
@@ -13778,7 +13815,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>要回复一个主题，请点击帖子上方或下方的<strong>[[BUTTON.BUTTON_POSTREPLY]]</strong>，或点击某个帖子下方的<strong>[[BUTTON.BUTTON_REPLY]]</strong>。回复页面会在编辑器下方显示该主题的<strong>[[POSTMESSAGE.LAST10]]</strong>，方便你边写边看。</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>如果只是简短回答，可以使用帖子下方的快速回复框，或者帖子上的<strong>[[POSTS.QUICKREPLY]]</strong>按钮。写好内容后点击<strong>[[COMMON.POST]]</strong>。如需使用完整编辑器（例如要添加附件），请点击<strong>[[COMMON.TT_EDITOR]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">引用</h3>\r\n<ul>\r\n<li>帖子下方的<strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>会开始一条回复，并将该帖子的内容作为引用。</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong>可以收集多个帖子，包括主题其他页面上的帖子。然后在其中一个帖子上点击<strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>，回复就会引用所有已收集的帖子。</li>\r\n<li>如果只想引用一部分，请在帖子中选中文本，右键单击并选择<strong>[[COMMON.SELECTED_QUOTE]]</strong>。</li>\r\n<li>引用的上方显示作者，名称旁的图标可打开被引用的帖子。引用中的引用中的引用会被折叠：单击其标题即可显示。</li>\r\n</ul>\r\n<p>请将较长的引用缩减为你所回复的部分。被引用的会员会收到通知。</p>\r\n<p>只有在你有权在此论坛回复时才能回复，并且不能在已锁定的主题中回复。游客只有在论坛允许时才能回复。 有些论坛会在若干天没有新帖后，或在主题解决若干天后自动锁定主题。</p>"
+            "#text": "<p>要回复一个主题，请点击帖子上方或下方的<strong>[[BUTTON.BUTTON_POSTREPLY]]</strong>，或点击某个帖子下方的<strong>[[BUTTON.BUTTON_REPLY]]</strong>。回复页面会在编辑器下方显示该主题的<strong>[[POSTMESSAGE.LAST10]]</strong>，方便你边写边看。</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>如果只是简短回答，可以使用帖子下方的快速回复框，或者帖子上的<strong>[[POSTS.QUICKREPLY]]</strong>按钮。写好内容后点击<strong>[[COMMON.POST]]</strong>。如需使用完整编辑器（例如要添加附件），请点击<strong>[[COMMON.TT_EDITOR]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">引用</h3>\r\n<ul>\r\n<li>帖子下方的<strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>会开始一条回复，并将该帖子的内容作为引用。</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong>可以收集多个帖子，包括主题其他页面上的帖子。然后在其中一个帖子上点击<strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>，回复就会引用所有已收集的帖子。</li>\r\n<li>如果只想引用一部分，请在帖子中选中文本，右键单击并选择<strong>[[COMMON.SELECTED_QUOTE]]</strong>。</li>\r\n<li>引用的上方显示作者，名称旁的图标可打开被引用的帖子。引用中的引用中的引用会被折叠：单击其标题即可显示。</li>\r\n</ul>\r\n<p>请将较长的引用缩减为你所回复的部分。被引用的会员会收到通知。</p>\r\n<p>只有在你有权在此论坛回复时才能回复，并且不能在已锁定的主题中回复。游客只有在论坛允许时才能回复。 有些论坛会在若干天没有新帖后，或在主题解决若干天后自动锁定主题。</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>回复某个帖子（使用帖子的回复或引用按钮）或引用某个帖子时，其正文上方会显示 <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> 和作者姓名。相互回复或引用的帖子构成一个对话：带有帖子数量的 <strong>[[CONVERSATION.SHOW]]</strong> 只打开这些帖子，每条回复显示在它所回复的帖子下方，上方的 <strong>[[CONVERSATION.REPLY_MAP]]</strong> 列出谁回复了谁。对主题第一个帖子的回复不算对话。</p><p>提及某个成员（@名称）即视为回复该成员在此之前的最后一个帖子。</p>"
           },
           {
             "@tag": "REPLYINGTITLE",

@@ -903,6 +903,10 @@
                     "#text": "Changes password"
                 },
                 {
+                    "@tag": "CONVERSATION",
+                    "#text": "Reads a conversation in a topic"
+                },
+                {
                     "@tag": "COOKIES",
                     "#text": "Views the cookie policy page"
                 },
@@ -10808,6 +10812,39 @@
             ]
         },
         {
+            "@name": "CONVERSATION",
+            "Resource": [
+                {
+                    "@tag": "INFO",
+                    "#text": "The posts of the topic {0} that reply to or quote each other, each reply below the post it answers."
+                },
+                {
+                    "@tag": "IN_REPLY_TO",
+                    "#text": "In reply to"
+                },
+                {
+                    "@tag": "REPLY_MAP",
+                    "#text": "Reply map"
+                },
+                {
+                    "@tag": "SHOW",
+                    "#text": "Conversation"
+                },
+                {
+                    "@tag": "SHOW_ALL",
+                    "#text": "All posts of the topic"
+                },
+                {
+                    "@tag": "SHOW_HELP",
+                    "#text": "Only the {0} posts that reply to or quote each other"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Conversation"
+                }
+            ]
+        },
+        {
             "@name": "COOKIES",
             "Resource": [
                 {
@@ -13778,7 +13815,7 @@
                 },
                 {
                     "@tag": "REPLYINGCONTENT",
-                    "#text": "<p>To reply to a topic, click <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> above or below the posts, or <strong>[[BUTTON.BUTTON_REPLY]]</strong> below a post. The reply page shows the <strong>[[POSTMESSAGE.LAST10]]</strong> of the topic below the editor, so you can read them while you write.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>For a short answer use the quick reply box below the posts, or the <strong>[[POSTS.QUICKREPLY]]</strong> button of a post. Write your text and click <strong>[[COMMON.POST]]</strong>. For the full editor (e.g. to attach files) click <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quoting</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> below a post starts a reply with the text of this post as a quote.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> collects several posts, also on other pages of the topic. Then click <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> on one of them, the reply quotes all collected posts.</li>\r\n<li>To quote only a part, select the text in the post, right-click it and choose <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>A quote shows who wrote it above the text, the icon next to the name opens the quoted post. A quote in a quote in a quote is folded: click its title to show it.</li>\r\n</ul>\r\n<p>Shorten long quotes to the part you answer to. The quoted member is notified.</p>\r\n<p>You can only reply if you are allowed to in this forum, and not in a locked topic. Guests can reply only if the forum allows it. Some forums lock their topics automatically after some days without a new post, or some days after they were solved.</p>"
+                    "#text": "<p>To reply to a topic, click <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> above or below the posts, or <strong>[[BUTTON.BUTTON_REPLY]]</strong> below a post. The reply page shows the <strong>[[POSTMESSAGE.LAST10]]</strong> of the topic below the editor, so you can read them while you write.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>For a short answer use the quick reply box below the posts, or the <strong>[[POSTS.QUICKREPLY]]</strong> button of a post. Write your text and click <strong>[[COMMON.POST]]</strong>. For the full editor (e.g. to attach files) click <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quoting</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> below a post starts a reply with the text of this post as a quote.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> collects several posts, also on other pages of the topic. Then click <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> on one of them, the reply quotes all collected posts.</li>\r\n<li>To quote only a part, select the text in the post, right-click it and choose <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>A quote shows who wrote it above the text, the icon next to the name opens the quoted post. A quote in a quote in a quote is folded: click its title to show it.</li>\r\n</ul>\r\n<p>Shorten long quotes to the part you answer to. The quoted member is notified.</p>\r\n<p>You can only reply if you are allowed to in this forum, and not in a locked topic. Guests can reply only if the forum allows it. Some forums lock their topics automatically after some days without a new post, or some days after they were solved.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>A reply to a post (with the reply or quote button of the post) or a quote of a post shows <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> with the name of the author above its text. Posts that reply to or quote each other are a conversation: <strong>[[CONVERSATION.SHOW]]</strong> with the number of its posts opens only these posts, each reply below the post it answers, and the <strong>[[CONVERSATION.REPLY_MAP]]</strong> above them lists who answered whom. The replies to the first post of the topic are not a conversation.</p><p>A mention of a member (@name) answers the last post of that member before it.</p>"
                 },
                 {
                     "@tag": "REPLYINGTITLE",
