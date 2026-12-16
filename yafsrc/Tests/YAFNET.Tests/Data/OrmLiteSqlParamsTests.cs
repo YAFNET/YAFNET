@@ -54,6 +54,22 @@ public class OrmLiteSqlParamsTests
         (await connection.SqlColumnAsync<int>(sql, new { color = ParamsColor.Green })).Should().Equal(1);
     }
 
+    [Test]
+    [Description("DBNull.Value in a dictionary of params is NULL, not converted by a converter")]
+    public void DbNull_In_Dictionary_Params_Test()
+    {
+        using var db = new TestDatabase();
+        using var connection = db.Open();
+        connection.CreateTable<ParamsRow>();
+        connection.Insert(new ParamsRow { Id = 1, Color = ParamsColor.Green, Note = "note" });
+
+        var table = connection.GetDialectProvider().GetQuotedTableName(typeof(ParamsRow).GetModelMetadata());
+
+        connection.ExecuteSql($"UPDATE {table} SET Note = @note WHERE Id = 1", new Dictionary<string, object> { { "note", DBNull.Value } });
+
+        connection.SingleById<ParamsRow>(1).Note.Should().BeNull();
+    }
+
     public enum ParamsColor
     {
         Red,
@@ -67,5 +83,7 @@ public class OrmLiteSqlParamsTests
         public int Id { get; set; }
 
         public ParamsColor Color { get; set; }
+
+        public string Note { get; set; }
     }
 }
