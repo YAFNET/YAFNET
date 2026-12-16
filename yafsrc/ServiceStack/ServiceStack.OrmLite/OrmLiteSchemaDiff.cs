@@ -1499,7 +1499,11 @@ public static class OrmLiteSchemaDiffApi
             return;
         }
 
-        var modelKey = new List<string> { dialect.NamingStrategy.GetColumnName(modelDef.PrimaryKey.FieldName) };
+        // A composite primary key ([CompositePrimaryKey]) is all its columns, in its order
+        var modelKey = modelDef.CompositePrimaryKeys.Count != 0
+            ? modelDef.CompositePrimaryKeys[0].FieldNames
+                .Map(x => dialect.NamingStrategy.GetColumnName(modelDef.GetFieldDefinition(x)?.FieldName ?? x))
+            : [dialect.NamingStrategy.GetColumnName(modelDef.PrimaryKey.FieldName)];
         // SQLite's INTEGER PRIMARY KEY is the rowid of the table, which doesn't have an index
         var dbKey = dbIndexes.FirstOrDefault(x => x.IsPrimaryKey)?.Columns
             ?? (dialect.Kind == DbKind.Sqlite

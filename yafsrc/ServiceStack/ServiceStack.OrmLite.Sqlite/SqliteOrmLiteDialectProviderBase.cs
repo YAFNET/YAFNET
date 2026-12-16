@@ -922,7 +922,7 @@ public abstract class SqliteOrmLiteDialectProviderBase : OrmLiteDialectProviderB
     {
         // http://www.sqlite.org/lang_createtable.html#rowid
         var ret = base.GetColumnDefinition(fieldDef);
-        if (fieldDef.IsPrimaryKey)
+        if (fieldDef.IsSinglePrimaryKey)
         {
             return ret.Replace(" BIGINT ", " INTEGER ");
         }

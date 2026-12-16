@@ -205,6 +205,7 @@ YetAnotherForum.NET Changelog
 * PostgreSQL: the member search, the user list of a mention (@name) and the filter of the deleted topics found a text only with the same upper and lower case letters (OrmLite searched with LIKE, which is case sensitive on PostgreSQL, it uses ILIKE now)
 * SQL Server: a search for a text with a [ (e.g. "[SOLVED]" in the filter of the deleted topics or in the member search) also found texts that only had one of its letters (the [ of the text was not escaped and started a set of characters of LIKE)
 * SQLite: a date written with a bulk insert was read back shifted by the time zone of the server and without its fractions of a second (System.Data.SQLite) or without its fractions (Microsoft.Data.Sqlite), e.g. "Mark as unread" of a topic kept the other topics of the forum read until an hour earlier on a server in Central Europe, so their posts of that hour were unread again; OrmLite writes a date into the SQL text as it stores the date of a parameter
+* Achievements: the achievements of a user were read without an index of their user (OrmLite took the first property of a table with a key of two columns as its primary key and did not create its index); the upgrade adds the index
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

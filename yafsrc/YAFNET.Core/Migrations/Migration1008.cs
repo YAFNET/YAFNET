@@ -60,6 +60,9 @@ public class Migration1008 : MigrationBase
         this.DeleteOneSidedFriendships();
         this.RenameHidePollResultsSetting();
 
+        // version 4.1.1 created the achievements of the users without the index of their user
+        this.CreateMissingIndexes<UserAchievement>();
+
         // the saved drafts of new topics and replies, the bookmarked posts, the warnings of the users, the scheduled
         // topics and the end of the priority of a topic
         this.Db.CreateTableIfNotExists<Draft>();
@@ -185,6 +188,18 @@ public class Migration1008 : MigrationBase
         foreach (var chunk in ids.Chunk(500))
         {
             this.Db.DeleteByIds<Buddy>(chunk);
+        }
+    }
+
+    /// <summary>
+    /// Creates the indexes of the model that aren't in the database.
+    /// </summary>
+    /// <typeparam name="T">The model of the table.</typeparam>
+    private void CreateMissingIndexes<T>()
+    {
+        foreach (var change in this.Db.GetSchemaDiff<T>().Changes.Where(c => c.Type == SchemaChangeType.CreateIndex))
+        {
+            this.Db.ExecuteSql(change.Sql);
         }
     }
 

@@ -52,6 +52,26 @@ public class Migration1008Tests
     }
 
     [Test]
+    [Description("The upgrade adds the index of the user of the achievements, which version 4.1.1 didn't create")]
+    public void Adds_The_Index_Of_The_User_Achievements_Test()
+    {
+        using var connection = this.db.Open();
+
+        connection.Scalar<int>(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name = 'idx_userachievement_userid'")
+            .Should().Be(1, "a new database has the index");
+
+        connection.ExecuteSql("DROP INDEX idx_userachievement_userid");
+
+        new Migration1008 { Db = connection }.Up();
+
+        connection.Scalar<int>(
+                "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name = 'idx_userachievement_userid'")
+            .Should().Be(1);
+        connection.GetSchemaDiff<UserAchievement>().Changes.Should().BeEmpty();
+    }
+
+    [Test]
     [Description("The upgrade adds the mail queue")]
     public void Adds_The_Mail_Queue_Test()
     {

@@ -68,7 +68,7 @@ public class SqlServer2014OrmLiteDialectProvider : SqlServer2012OrmLiteDialectPr
 
         var bucketCount = fieldDef.PropertyInfo?.FirstAttribute<SqlServerBucketCountAttribute>()?.Count;
 
-        if (fieldDef.IsPrimaryKey)
+        if (fieldDef.IsSinglePrimaryKey)
         {
             if (isMemoryTable)
             {

@@ -80,6 +80,12 @@ public class FieldDefinition
     public bool IsPrimaryKey { get; set; }
 
     /// <summary>
+    /// Gets a value indicating whether this field alone is the primary key: it isn't a field of a composite primary
+    /// key ([CompositePrimaryKey]), whose fields are all primary key fields, but whose column isn't PRIMARY KEY.
+    /// </summary>
+    public bool IsSinglePrimaryKey => this.IsPrimaryKey && (this.ModelDef == null || this.ModelDef.CompositePrimaryKeys.Count == 0);
+
+    /// <summary>
     /// Gets or sets a value indicating whether [automatic increment].
     /// </summary>
     /// <value><c>true</c> if [automatic increment]; otherwise, <c>false</c>.</value>

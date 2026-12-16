@@ -1113,7 +1113,7 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
         var sql = StringBuilderCache.Allocate();
         sql.Append($"{this.GetQuotedColumnName(fieldDef)} {fieldDefinition}");
 
-        if (fieldDef.IsPrimaryKey)
+        if (fieldDef.IsSinglePrimaryKey)
         {
             sql.Append(" PRIMARY KEY");
             if (fieldDef.AutoIncrement)
@@ -3050,7 +3050,7 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
         foreach (var entry in args)
         {
             var fieldDef = modelDef.AssertFieldDefinition(entry.Key);
-            if (fieldDef.ShouldSkipUpdate() || fieldDef.IsPrimaryKey || fieldDef.AutoIncrement)
+            if (fieldDef.ShouldSkipUpdate() || fieldDef.IsSinglePrimaryKey || fieldDef.AutoIncrement)
             {
                 continue;
             }
@@ -3203,7 +3203,7 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
         foreach (var entry in args)
         {
             var fieldDef = modelDef.AssertFieldDefinition(entry.Key);
-            if (fieldDef.ShouldSkipUpdate() || fieldDef.AutoIncrement || fieldDef.IsPrimaryKey ||
+            if (fieldDef.ShouldSkipUpdate() || fieldDef.AutoIncrement || fieldDef.IsSinglePrimaryKey ||
                 fieldDef.IsRowVersion || fieldDef.Name == OrmLiteConfig.IdField)
             {
                 continue;

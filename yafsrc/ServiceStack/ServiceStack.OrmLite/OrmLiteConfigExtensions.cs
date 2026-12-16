@@ -140,6 +140,10 @@ internal static class OrmLiteConfigExtensions
 
         var hasPkAttr = objProperties.Any(p => p.HasAttributeCached<PrimaryKeyAttribute>());
 
+        // The fields of a composite primary key are its primary key fields, not the first property (or Id): the row of
+        // an Update(entity) or Delete(entity) is found by the whole key, the [Index] of the first property is created
+        var compositeKey = modelDef.CompositePrimaryKeys.FirstOrDefault()?.FieldNames;
+
         var hasIdField = CheckForIdField(objProperties);
 
         var i = 0;
@@ -198,9 +202,10 @@ internal static class OrmLiteConfigExtensions
 
             var isAutoId = propertyInfo.HasAttributeCached<AutoIdAttribute>();
 
-            var isPrimaryKey =
-                !hasPkAttr && (propertyInfo.Name == OrmLiteConfig.IdField || !hasIdField && isFirst) ||
-                propertyInfo.HasAttributeNamed(nameof(PrimaryKeyAttribute)) || isAutoId;
+            var isPrimaryKey = compositeKey != null
+                ? compositeKey.Contains(propertyInfo.Name, StringComparer.OrdinalIgnoreCase)
+                : !hasPkAttr && (propertyInfo.Name == OrmLiteConfig.IdField || !hasIdField && isFirst) ||
+                  propertyInfo.HasAttributeNamed(nameof(PrimaryKeyAttribute)) || isAutoId;
 
             var isAutoIncrement = isPrimaryKey && propertyInfo.HasAttributeCached<AutoIncrementAttribute>();
 
@@ -270,7 +275,8 @@ internal static class OrmLiteConfigExtensions
                 IsPrimaryKey = isPrimaryKey,
                 AutoIncrement = isPrimaryKey && isAutoIncrement,
                 AutoId = isAutoId,
-                IsIndexed = !isPrimaryKey && isIndex,
+                // the [Index] of a field of a composite key is created, as the key isn't the index of the field alone
+                IsIndexed = isIndex && (!isPrimaryKey || compositeKey != null),
                 IsUniqueIndex = isUnique,
                 IsClustered = indexAttr?.Clustered == true,
                 IsNonClustered = indexAttr?.NonClustered == true,
