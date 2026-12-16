@@ -1909,12 +1909,13 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
         var columnType = this.GetColumnTypeDefinition(fieldDef.ColumnType, fieldDef.FieldLength, fieldDef.Scale);
         var newColumnName = this.NamingStrategy.GetColumnName(fieldDef.FieldName);
 
-        var sql = $"ALTER TABLE {this.QuoteTable(tableRef)} " +
-                  $"ALTER COLUMN {this.GetQuotedColumnName(oldColumn)} TYPE {columnType}";
-        sql += newColumnName != oldColumn
-            ? $", RENAME COLUMN {this.GetQuotedColumnName(oldColumn)} TO {this.GetQuotedColumnName(newColumnName)};"
-            : ";";
-        return sql;
+        var table = this.QuoteTable(tableRef);
+        var sql = $"ALTER TABLE {table} ALTER COLUMN {this.GetQuotedColumnName(oldColumn)} TYPE {columnType};";
+
+        // RENAME can't be combined with other actions of an ALTER TABLE, it's a statement of its own
+        return newColumnName != oldColumn
+            ? $"{sql} ALTER TABLE {table} RENAME COLUMN {this.GetQuotedColumnName(oldColumn)} TO {this.GetQuotedColumnName(newColumnName)};"
+            : sql;
     }
 
     public override string ToResetSequenceStatement(Type tableType, string columnName, int value)

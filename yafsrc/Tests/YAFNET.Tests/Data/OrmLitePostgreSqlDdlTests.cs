@@ -60,6 +60,17 @@ public class OrmLitePostgreSqlDdlTests
             .Should().Contain("ALTER COLUMN \"id\" TYPE INTEGER,").And.Contain("ALTER COLUMN \"id\" SET NOT NULL");
     }
 
+    [Test]
+    [Description("ChangeColumnName() renames the column in a statement of its own (RENAME combined with ALTER COLUMN TYPE was a syntax error)")]
+    public void Change_Column_Name_Test()
+    {
+        var modelDef = typeof(PostgreSqlAlterRow).GetModelMetadata();
+
+        PostgreSqlDialect.Provider.ToChangeColumnNameStatement(new TableRef(modelDef), modelDef.GetFieldDefinition("Count"), "old_count")
+            .Should().Be("ALTER TABLE \"postgre_sql_alter_row\" ALTER COLUMN \"old_count\" TYPE INTEGER; "
+                         + "ALTER TABLE \"postgre_sql_alter_row\" RENAME COLUMN \"old_count\" TO \"count\";");
+    }
+
     public class PostgreSqlAlterRow
     {
         [AutoIncrement]
