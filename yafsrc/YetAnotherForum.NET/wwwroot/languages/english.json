@@ -6912,6 +6912,14 @@
                     "#text": "If enabled it shows a Note in the footer of the Message if the Message was edited (incl. the Reason and Time)"
                 },
                 {
+                    "@tag": "SHOW_FORUM_EXPERTS",
+                    "#text": "Show the experts of the forums"
+                },
+                {
+                    "@tag": "SHOW_FORUM_EXPERTS_HELP",
+                    "#text": "The members with the most accepted answers and reactions in a forum in the last 12 months get an \"Expert\" badge with their posts in the forum, are listed below the topics of the forum and their profile shows the forums they are known for."
+                },
+                {
                     "@tag": "SHOW_FORUM_JUMP",
                     "#text": "Show Forum Jump Box:"
                 },
@@ -12802,6 +12810,43 @@
             ]
         },
         {
+            "@name": "EXPERTS",
+            "Resource": [
+                {
+                    "@tag": "ANSWERS",
+                    "#text": "Accepted answers: {0}"
+                },
+                {
+                    "@tag": "EXPERT",
+                    "#text": "Expert"
+                },
+                {
+                    "@tag": "EXPERT_HELP",
+                    "#text": "One of the most helpful members in this forum in the last 12 months (accepted answers: {0}, reactions: {1})"
+                },
+                {
+                    "@tag": "FORUM_EXPERTS",
+                    "#text": "Experts in this forum"
+                },
+                {
+                    "@tag": "FORUM_EXPERTS_HELP",
+                    "#text": "the most accepted answers and reactions in the last 12 months"
+                },
+                {
+                    "@tag": "KNOWN_FOR",
+                    "#text": "Known for"
+                },
+                {
+                    "@tag": "KNOWN_FOR_HELP",
+                    "#text": "Accepted answers and reactions of other members in the last 12 months. The experts of a forum have the most of them."
+                },
+                {
+                    "@tag": "REACTIONS",
+                    "#text": "Reactions: {0}"
+                }
+            ]
+        },
+        {
             "@name": "FRIENDS",
             "Resource": [
                 {
@@ -13793,7 +13838,7 @@
                 },
                 {
                     "@tag": "THANKSCONTENT",
-                    "#text": "<h3 class=\"h6\">Reactions</h3>\r\n<p>With a reaction you show the author of a post that you like it, without writing a reply. Click the smiley button (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) below a post and choose <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> or <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Click your reaction again to remove it, or another one to change it.</li>\r\n<li>The reactions of a post are shown with their numbers, move the mouse over them to see who reacted.</li>\r\n<li>You cannot react to your own posts, to deleted posts and in locked topics.</li>\r\n<li>The author is notified, and the reactions are counted in the profile (thanks given and received).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputation</h3>\r\n<p>If the forum uses the reputation system, the reputation of a member is shown as a bar in the profile. Members with enough reputation themselves can add (+1) or remove (-1) reputation of another member in the user menu of a post.</p>\r\n<h3 class=\"h6 mt-3\">The answer to a question</h3>\r\n<p>The member who started a topic can mark the reply that answered the question with <strong>[[POSTS.MARK_ANSWER]]</strong>. The post gets an answer badge, so other readers find the solution quickly.</p>"
+                    "#text": "<h3 class=\"h6\">Reactions</h3>\r\n<p>With a reaction you show the author of a post that you like it, without writing a reply. Click the smiley button (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) below a post and choose <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> or <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Click your reaction again to remove it, or another one to change it.</li>\r\n<li>The reactions of a post are shown with their numbers, move the mouse over them to see who reacted.</li>\r\n<li>You cannot react to your own posts, to deleted posts and in locked topics.</li>\r\n<li>The author is notified, and the reactions are counted in the profile (thanks given and received).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputation</h3>\r\n<p>If the forum uses the reputation system, the reputation of a member is shown as a bar in the profile. Members with enough reputation themselves can add (+1) or remove (-1) reputation of another member in the user menu of a post.</p>\r\n<h3 class=\"h6 mt-3\">The answer to a question</h3>\r\n<p>The member who started a topic can mark the reply that answered the question with <strong>[[POSTS.MARK_ANSWER]]</strong>. The post gets an answer badge, so other readers find the solution quickly.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>The members whose replies were accepted most often as the answer and whose posts got the most reactions of other members in a forum in the last 12 months are the experts of the forum (an accepted answer counts as much as five reactions). Their posts in the forum have the badge <strong>[[EXPERTS.EXPERT]]</strong>, they are listed below the topics of the forum, and the profile of a member shows under <strong>[[EXPERTS.KNOWN_FOR]]</strong> the forums with the accepted answers and reactions of the member.</p>"
                 },
                 {
                     "@tag": "THANKSTITLE",

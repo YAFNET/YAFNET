@@ -6928,6 +6928,14 @@
             "#text": "Jos käytössä, viestin alaosassa näytetään merkintä, jos viestiä on muokattu (syy ja aika mukaan lukien)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Näytä alueiden asiantuntijat"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Jäsenet, joilla on alueella eniten hyväksyttyjä vastauksia ja reaktioita viimeisten 12 kuukauden aikana, saavat viesteihinsä alueella Asiantuntija-merkin, heidät näytetään alueen aiheiden alla ja heidän profiilinsa näyttää alueet, joista heidät tunnetaan."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Näytä \"Siirry alueelle\":"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Hyväksytyt vastaukset: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Asiantuntija"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Yksi tämän alueen avuliaimmista jäsenistä viimeisten 12 kuukauden aikana (hyväksytyt vastaukset: {0}, reaktiot: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Tämän alueen asiantuntijat"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "eniten hyväksyttyjä vastauksia ja reaktioita viimeisten 12 kuukauden aikana"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Tunnettu"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Hyväksytyt vastaukset ja muiden jäsenten reaktiot viimeisten 12 kuukauden aikana. Alueen asiantuntijoilla niitä on eniten."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reaktiot: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reaktiot</h3>\r\n<p>Reaktiolla näytät viestin kirjoittajalle, että pidät viestistä, kirjoittamatta vastausta. Napsauta viestin alla olevaa hymiöpainiketta (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) ja valitse <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> tai <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Napsauta reaktiotasi uudelleen poistaaksesi sen tai toista reaktiota vaihtaaksesi sen.</li>\r\n<li>Viestin reaktiot näytetään lukumäärineen, vie hiiri niiden päälle nähdäksesi, kuka on reagoinut.</li>\r\n<li>Et voi reagoida omiin viesteihisi, poistettuihin viesteihin etkä lukituissa aiheissa.</li>\r\n<li>Kirjoittaja saa ilmoituksen, ja reaktiot lasketaan profiiliin (annetut ja saadut kiitokset).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Maine</h3>\r\n<p>Jos foorumi käyttää mainejärjestelmää, jäsenen maine näytetään profiilissa palkkina. Jäsenet, joilla itsellään on riittävästi mainetta, voivat lisätä (+1) tai vähentää (-1) toisen jäsenen mainetta viestin käyttäjävalikosta.</p>\r\n<h3 class=\"h6 mt-3\">Vastaus kysymykseen</h3>\r\n<p>Aiheen aloittanut jäsen voi merkitä kysymykseen vastanneen viestin valinnalla <strong>[[POSTS.MARK_ANSWER]]</strong>. Viesti saa vastausmerkin, joten muut lukijat löytävät ratkaisun nopeasti.</p>"
+            "#text": "<h3 class=\"h6\">Reaktiot</h3>\r\n<p>Reaktiolla näytät viestin kirjoittajalle, että pidät viestistä, kirjoittamatta vastausta. Napsauta viestin alla olevaa hymiöpainiketta (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) ja valitse <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> tai <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Napsauta reaktiotasi uudelleen poistaaksesi sen tai toista reaktiota vaihtaaksesi sen.</li>\r\n<li>Viestin reaktiot näytetään lukumäärineen, vie hiiri niiden päälle nähdäksesi, kuka on reagoinut.</li>\r\n<li>Et voi reagoida omiin viesteihisi, poistettuihin viesteihin etkä lukituissa aiheissa.</li>\r\n<li>Kirjoittaja saa ilmoituksen, ja reaktiot lasketaan profiiliin (annetut ja saadut kiitokset).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Maine</h3>\r\n<p>Jos foorumi käyttää mainejärjestelmää, jäsenen maine näytetään profiilissa palkkina. Jäsenet, joilla itsellään on riittävästi mainetta, voivat lisätä (+1) tai vähentää (-1) toisen jäsenen mainetta viestin käyttäjävalikosta.</p>\r\n<h3 class=\"h6 mt-3\">Vastaus kysymykseen</h3>\r\n<p>Aiheen aloittanut jäsen voi merkitä kysymykseen vastanneen viestin valinnalla <strong>[[POSTS.MARK_ANSWER]]</strong>. Viesti saa vastausmerkin, joten muut lukijat löytävät ratkaisun nopeasti.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Jäsenet, joiden vastauksia on alueella viimeisten 12 kuukauden aikana hyväksytty useimmin ratkaisuksi ja joiden viestit ovat saaneet eniten muiden jäsenten reaktioita, ovat alueen asiantuntijoita (hyväksytty vastaus vastaa viittä reaktiota). Heidän viesteissään alueella on merkki <strong>[[EXPERTS.EXPERT]]</strong>, heidät näytetään alueen aiheiden alla, ja jäsenen profiili näyttää kohdassa <strong>[[EXPERTS.KNOWN_FOR]]</strong> alueet, joilla jäsenellä on hyväksyttyjä vastauksia ja reaktioita.</p>"
           },
           {
             "@tag": "THANKSTITLE",

@@ -341,6 +341,11 @@ public class HostSettingsInputModel
     public bool EnableAchievements { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the experts of a forum are shown.
+    /// </summary>
+    public bool ShowForumExperts { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the reputation of a user can be negative.
     /// </summary>
     public bool ReputationAllowNegative { get; set; }

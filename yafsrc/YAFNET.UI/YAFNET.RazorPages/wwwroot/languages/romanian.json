@@ -6928,6 +6928,14 @@
             "#text": "Dacă este activat, se afișează o notă în subsolul postării dacă aceasta a fost editată (inclusiv motivul și ora)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Afișează experții forumurilor"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Membrii cu cele mai multe răspunsuri acceptate și reacții într-un forum în ultimele 12 luni primesc o insignă „Expert” lângă mesajele lor din forum, sunt afișați sub subiectele forumului, iar profilul lor arată forumurile pentru care sunt cunoscuți."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Afișați caseta de salt la forum:"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Răspunsuri acceptate: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Expert"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Unul dintre cei mai utili membri ai acestui forum în ultimele 12 luni (răspunsuri acceptate: {0}, reacții: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Experții acestui forum"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "cele mai multe răspunsuri acceptate și reacții în ultimele 12 luni"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Cunoscut pentru"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Răspunsuri acceptate și reacții ale altor membri în ultimele 12 luni. Experții unui forum au cele mai multe."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reacții: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reacții</h3>\r\n<p>Printr-o reacție îi arătați autorului unei postări că vă place, fără să scrieți un răspuns. Faceți clic pe butonul cu emoticon (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) de sub o postare și alegeți <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> sau <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Faceți din nou clic pe reacția dumneavoastră pentru a o elimina, sau pe alta pentru a o schimba.</li>\r\n<li>Reacțiile unei postări sunt afișate cu numărul lor, mutați mouse-ul peste ele pentru a vedea cine a reacționat.</li>\r\n<li>Nu puteți reacționa la propriile postări, la postările șterse și în subiectele blocate.</li>\r\n<li>Autorul este notificat, iar reacțiile sunt numărate în profil (mulțumiri date și primite).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputație</h3>\r\n<p>Dacă forumul folosește sistemul de reputație, reputația unui membru este afișată ca o bară în profil. Membrii care au ei înșiși suficientă reputație pot adăuga (+1) sau scădea (-1) reputația altui membru din meniul utilizatorului unei postări.</p>\r\n<h3 class=\"h6 mt-3\">Răspunsul la o întrebare</h3>\r\n<p>Membrul care a deschis un subiect poate marca răspunsul care i-a rezolvat întrebarea cu <strong>[[POSTS.MARK_ANSWER]]</strong>. Postarea primește o insignă de răspuns, astfel încât ceilalți cititori găsesc repede soluția.</p>"
+            "#text": "<h3 class=\"h6\">Reacții</h3>\r\n<p>Printr-o reacție îi arătați autorului unei postări că vă place, fără să scrieți un răspuns. Faceți clic pe butonul cu emoticon (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) de sub o postare și alegeți <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> sau <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Faceți din nou clic pe reacția dumneavoastră pentru a o elimina, sau pe alta pentru a o schimba.</li>\r\n<li>Reacțiile unei postări sunt afișate cu numărul lor, mutați mouse-ul peste ele pentru a vedea cine a reacționat.</li>\r\n<li>Nu puteți reacționa la propriile postări, la postările șterse și în subiectele blocate.</li>\r\n<li>Autorul este notificat, iar reacțiile sunt numărate în profil (mulțumiri date și primite).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputație</h3>\r\n<p>Dacă forumul folosește sistemul de reputație, reputația unui membru este afișată ca o bară în profil. Membrii care au ei înșiși suficientă reputație pot adăuga (+1) sau scădea (-1) reputația altui membru din meniul utilizatorului unei postări.</p>\r\n<h3 class=\"h6 mt-3\">Răspunsul la o întrebare</h3>\r\n<p>Membrul care a deschis un subiect poate marca răspunsul care i-a rezolvat întrebarea cu <strong>[[POSTS.MARK_ANSWER]]</strong>. Postarea primește o insignă de răspuns, astfel încât ceilalți cititori găsesc repede soluția.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Membrii ale căror răspunsuri au fost acceptate cel mai des ca soluție și ale căror mesaje au primit cele mai multe reacții de la alți membri într-un forum în ultimele 12 luni sunt experții forumului (un răspuns acceptat contează cât cinci reacții). Mesajele lor din forum au insigna <strong>[[EXPERTS.EXPERT]]</strong>, sunt afișați sub subiectele forumului, iar profilul unui membru arată la <strong>[[EXPERTS.KNOWN_FOR]]</strong> forumurile cu răspunsurile acceptate și reacțiile sale.</p>"
           },
           {
             "@tag": "THANKSTITLE",

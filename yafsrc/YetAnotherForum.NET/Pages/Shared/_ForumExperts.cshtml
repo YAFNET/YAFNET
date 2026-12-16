@@ -1,0 +1,50 @@
+﻿@using YAF.Core.Context
+@using YAF.Core.Extensions
+@using YAF.Core.Services
+@using YAF.Types.Extensions
+@using YAF.Web.HtmlHelpers
+@using YAF.Types.Interfaces
+@using YAF.Types.Models
+
+@inject BoardContext Current
+
+@{
+    var experts = Current.Get<ForumExperts>().GetExperts(Current.PageForumID);
+    var users = experts.Count == 0
+                    ? []
+                    : Current.GetRepository<User>().GetByIds(experts.Select(e => e.UserID)).ToDictionary(u => u.ID);
+    var shown = experts.Where(e => users.ContainsKey(e.UserID)).ToList();
+    var localization = Current.Get<ILocalization>();
+}
+
+@if (shown.Count > 0)
+{
+    <div class="row mb-3">
+        <div class="col">
+            <div class="card forum-experts" id="ForumExperts">
+                <div class="card-header">
+                    @Html.Icon("award", "text-secondary")@Html.LocalizedText("EXPERTS", "FORUM_EXPERTS")
+                    <span class="small text-body-secondary ms-1">@Html.LocalizedText("EXPERTS", "FORUM_EXPERTS_HELP")</span>
+                </div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var expert in shown)
+                    {
+                        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2" data-expert="@expert.UserID">
+                            @Html.UserLink(users[expert.UserID])
+                            <span class="small text-body-secondary">
+                                @if (expert.Answers > 0)
+                                {
+                                    <span class="me-2">@Html.Icon("check")@string.Format(localization.GetText("EXPERTS", "ANSWERS"), expert.Answers)</span>
+                                }
+                                @if (expert.Reactions > 0)
+                                {
+                                    <span>@Html.Icon("heart")@string.Format(localization.GetText("EXPERTS", "REACTIONS"), expert.Reactions)</span>
+                                }
+                            </span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+}

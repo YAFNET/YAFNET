@@ -6928,6 +6928,14 @@
             "#text": "Je-li povoleno, v patičce příspěvku se zobrazí poznámka, pokud byl příspěvek upraven (včetně důvodu a času)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Zobrazit experty fór"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Členové s nejvíce přijatými odpověďmi a reakcemi ve fóru za posledních 12 měsíců dostanou u svých příspěvků ve fóru odznak „Expert“, jsou uvedeni pod tématy fóra a jejich profil ukazuje fóra, kterými jsou známí."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Zobrazit výběr fóra:"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Přijaté odpovědi: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Expert"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Jeden z nejužitečnějších členů tohoto fóra za posledních 12 měsíců (přijaté odpovědi: {0}, reakce: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Experti v tomto fóru"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "nejvíce přijatých odpovědí a reakcí za posledních 12 měsíců"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Známý díky"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Přijaté odpovědi a reakce ostatních členů za posledních 12 měsíců. Experti fóra jich mají nejvíce."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reakce: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reakce</h3>\r\n<p>Reakcí dáte autorovi příspěvku najevo, že se vám líbí, aniž byste psali odpověď. Klikněte na tlačítko se smajlíkem (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) pod příspěvkem a zvolte <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> nebo <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Opětovným kliknutím na svou reakci ji odeberete, kliknutím na jinou ji změníte.</li>\r\n<li>Reakce na příspěvek se zobrazují s jejich počtem, najeďte na ně myší a uvidíte, kdo reagoval.</li>\r\n<li>Nemůžete reagovat na vlastní příspěvky, na smazané příspěvky a v zamčených tématech.</li>\r\n<li>Autor dostane upozornění a reakce se započítávají v profilu (udělená a přijatá poděkování).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputace</h3>\r\n<p>Pokud fórum používá systém reputace, reputace uživatele se zobrazuje v profilu jako pruh. Uživatelé, kteří sami mají dostatečnou reputaci, mohou jinému uživateli reputaci přidat (+1) nebo ubrat (-1) v uživatelské nabídce příspěvku.</p>\r\n<h3 class=\"h6 mt-3\">Odpověď na otázku</h3>\r\n<p>Uživatel, který téma založil, může odpověď, která jeho otázku vyřešila, označit pomocí <strong>[[POSTS.MARK_ANSWER]]</strong>. Příspěvek dostane odznak odpovědi, takže ostatní čtenáři rychle najdou řešení.</p>"
+            "#text": "<h3 class=\"h6\">Reakce</h3>\r\n<p>Reakcí dáte autorovi příspěvku najevo, že se vám líbí, aniž byste psali odpověď. Klikněte na tlačítko se smajlíkem (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) pod příspěvkem a zvolte <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> nebo <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Opětovným kliknutím na svou reakci ji odeberete, kliknutím na jinou ji změníte.</li>\r\n<li>Reakce na příspěvek se zobrazují s jejich počtem, najeďte na ně myší a uvidíte, kdo reagoval.</li>\r\n<li>Nemůžete reagovat na vlastní příspěvky, na smazané příspěvky a v zamčených tématech.</li>\r\n<li>Autor dostane upozornění a reakce se započítávají v profilu (udělená a přijatá poděkování).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputace</h3>\r\n<p>Pokud fórum používá systém reputace, reputace uživatele se zobrazuje v profilu jako pruh. Uživatelé, kteří sami mají dostatečnou reputaci, mohou jinému uživateli reputaci přidat (+1) nebo ubrat (-1) v uživatelské nabídce příspěvku.</p>\r\n<h3 class=\"h6 mt-3\">Odpověď na otázku</h3>\r\n<p>Uživatel, který téma založil, může odpověď, která jeho otázku vyřešila, označit pomocí <strong>[[POSTS.MARK_ANSWER]]</strong>. Příspěvek dostane odznak odpovědi, takže ostatní čtenáři rychle najdou řešení.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Členové, jejichž odpovědi byly ve fóru za posledních 12 měsíců nejčastěji přijaty jako řešení a jejichž příspěvky dostaly nejvíce reakcí ostatních členů, jsou experti fóra (přijatá odpověď se počítá jako pět reakcí). Jejich příspěvky ve fóru mají odznak <strong>[[EXPERTS.EXPERT]]</strong>, jsou uvedeni pod tématy fóra a profil člena ukazuje pod <strong>[[EXPERTS.KNOWN_FOR]]</strong> fóra s jeho přijatými odpověďmi a reakcemi.</p>"
           },
           {
             "@tag": "THANKSTITLE",

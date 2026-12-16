@@ -6928,6 +6928,14 @@
             "#text": "Nếu bật, hiển thị một ghi chú ở cuối bài viết nếu bài viết đã được chỉnh sửa (bao gồm lý do và thời gian)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Hiển thị chuyên gia của diễn đàn"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Những thành viên có nhiều câu trả lời được chấp nhận và lượt bày tỏ cảm xúc nhất trong một diễn đàn trong 12 tháng qua sẽ có huy hiệu \"Chuyên gia\" bên cạnh bài viết của họ trong diễn đàn, được liệt kê bên dưới các chủ đề của diễn đàn và hồ sơ của họ hiển thị những diễn đàn mà họ được biết đến."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Hiển thị hộp chuyển nhanh đến diễn đàn:"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Câu trả lời được chấp nhận: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Chuyên gia"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Một trong những thành viên hữu ích nhất trong diễn đàn này trong 12 tháng qua (câu trả lời được chấp nhận: {0}, lượt bày tỏ cảm xúc: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Chuyên gia trong diễn đàn này"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "nhiều câu trả lời được chấp nhận và lượt bày tỏ cảm xúc nhất trong 12 tháng qua"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Được biết đến với"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Câu trả lời được chấp nhận và lượt bày tỏ cảm xúc của thành viên khác trong 12 tháng qua. Chuyên gia của diễn đàn có nhiều nhất."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Lượt bày tỏ cảm xúc: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Cảm xúc</h3>\r\n<p>Với một biểu tượng cảm xúc, bạn cho tác giả của bài viết biết rằng bạn thích bài viết đó mà không cần viết câu trả lời. Nhấp vào nút mặt cười (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) bên dưới một bài viết và chọn <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> hoặc <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Nhấp lại vào cảm xúc của bạn để gỡ bỏ, hoặc vào một cảm xúc khác để thay đổi.</li>\r\n<li>Các cảm xúc của một bài viết được hiển thị cùng với số lượng, di chuột qua chúng để xem ai đã bày tỏ cảm xúc.</li>\r\n<li>Bạn không thể bày tỏ cảm xúc với bài viết của chính mình, với bài viết đã bị xóa và trong các chủ đề bị khóa.</li>\r\n<li>Tác giả sẽ được thông báo, và các cảm xúc được tính trong hồ sơ (số lời cảm ơn đã gửi và đã nhận).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Uy tín</h3>\r\n<p>Nếu diễn đàn sử dụng hệ thống uy tín, uy tín của một thành viên được hiển thị dưới dạng thanh trong hồ sơ. Những thành viên có đủ uy tín có thể tăng (+1) hoặc giảm (-1) uy tín của thành viên khác trong menu người dùng của một bài viết.</p>\r\n<h3 class=\"h6 mt-3\">Câu trả lời cho một câu hỏi</h3>\r\n<p>Thành viên đã tạo chủ đề có thể đánh dấu câu trả lời đã giải đáp câu hỏi bằng <strong>[[POSTS.MARK_ANSWER]]</strong>. Bài viết sẽ nhận được huy hiệu câu trả lời, nhờ đó những người đọc khác nhanh chóng tìm thấy lời giải.</p>"
+            "#text": "<h3 class=\"h6\">Cảm xúc</h3>\r\n<p>Với một biểu tượng cảm xúc, bạn cho tác giả của bài viết biết rằng bạn thích bài viết đó mà không cần viết câu trả lời. Nhấp vào nút mặt cười (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) bên dưới một bài viết và chọn <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> hoặc <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Nhấp lại vào cảm xúc của bạn để gỡ bỏ, hoặc vào một cảm xúc khác để thay đổi.</li>\r\n<li>Các cảm xúc của một bài viết được hiển thị cùng với số lượng, di chuột qua chúng để xem ai đã bày tỏ cảm xúc.</li>\r\n<li>Bạn không thể bày tỏ cảm xúc với bài viết của chính mình, với bài viết đã bị xóa và trong các chủ đề bị khóa.</li>\r\n<li>Tác giả sẽ được thông báo, và các cảm xúc được tính trong hồ sơ (số lời cảm ơn đã gửi và đã nhận).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Uy tín</h3>\r\n<p>Nếu diễn đàn sử dụng hệ thống uy tín, uy tín của một thành viên được hiển thị dưới dạng thanh trong hồ sơ. Những thành viên có đủ uy tín có thể tăng (+1) hoặc giảm (-1) uy tín của thành viên khác trong menu người dùng của một bài viết.</p>\r\n<h3 class=\"h6 mt-3\">Câu trả lời cho một câu hỏi</h3>\r\n<p>Thành viên đã tạo chủ đề có thể đánh dấu câu trả lời đã giải đáp câu hỏi bằng <strong>[[POSTS.MARK_ANSWER]]</strong>. Bài viết sẽ nhận được huy hiệu câu trả lời, nhờ đó những người đọc khác nhanh chóng tìm thấy lời giải.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Những thành viên có câu trả lời được chấp nhận nhiều nhất và bài viết nhận nhiều lượt bày tỏ cảm xúc nhất từ thành viên khác trong một diễn đàn trong 12 tháng qua là chuyên gia của diễn đàn (một câu trả lời được chấp nhận bằng năm lượt bày tỏ cảm xúc). Bài viết của họ trong diễn đàn có huy hiệu <strong>[[EXPERTS.EXPERT]]</strong>, họ được liệt kê bên dưới các chủ đề của diễn đàn và hồ sơ của thành viên hiển thị trong <strong>[[EXPERTS.KNOWN_FOR]]</strong> những diễn đàn có câu trả lời được chấp nhận và lượt bày tỏ cảm xúc của thành viên đó.</p>"
           },
           {
             "@tag": "THANKSTITLE",

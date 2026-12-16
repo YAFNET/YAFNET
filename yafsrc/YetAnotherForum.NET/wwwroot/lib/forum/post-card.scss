@@ -62,6 +62,13 @@
     border-color: var(--bs-success-border-subtle);
 }
 
+// one of the experts of the forum
+.post-badge-expert {
+    color: var(--bs-warning-text-emphasis);
+    background-color: var(--bs-warning-bg-subtle);
+    border-color: var(--bs-warning-border-subtle);
+}
+
 // a wiki post: the members who can reply can edit it
 .post-badge-wiki {
     color: var(--bs-info-text-emphasis);

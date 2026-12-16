@@ -34,6 +34,7 @@ using System.Collections.Generic;
 using YAF.Core.BasePages;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
+using YAF.Core.Services;
 using YAF.Types.Constants;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
@@ -116,6 +117,9 @@ public class PostsController : ForumBaseController
 
                 await this.GetRepository<Message>().UpdateFlagsAsync(source.MessageID, messageFlags.BitValue);
             }
+
+            // the accepted answers make the experts of the forum
+            this.Get<ForumExperts>().Reset(source.ForumID);
 
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post,
                 new { m, name = source.Topic });

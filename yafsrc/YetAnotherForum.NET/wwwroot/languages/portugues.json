@@ -6928,6 +6928,14 @@
             "#text": "Se ativado, mostra uma nota no rodapé da mensagem se a mensagem tiver sido editada (com o motivo e a hora)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Mostrar os especialistas dos fóruns"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Os membros com mais respostas aceites e reações num fórum nos últimos 12 meses recebem um distintivo \"Especialista\" junto às suas mensagens no fórum, são listados abaixo dos tópicos do fórum e o seu perfil mostra os fóruns pelos quais são conhecidos."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Mostrar a caixa de salto entre fóruns:"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Respostas aceites: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Especialista"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Um dos membros mais prestáveis deste fórum nos últimos 12 meses (respostas aceites: {0}, reações: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Especialistas deste fórum"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "mais respostas aceites e reações nos últimos 12 meses"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Conhecido por"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Respostas aceites e reações de outros membros nos últimos 12 meses. Os especialistas de um fórum têm a maioria delas."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reações: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reações</h3>\r\n<p>Com uma reação mostra ao autor de uma mensagem que gostou dela, sem escrever uma resposta. Clique no botão do smiley (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) por baixo de uma mensagem e escolha <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> ou <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Clique de novo na sua reação para a remover, ou noutra para a alterar.</li>\r\n<li>As reações de uma mensagem são mostradas com os seus números, passe o rato sobre elas para ver quem reagiu.</li>\r\n<li>Não pode reagir às suas próprias mensagens, a mensagens eliminadas nem em tópicos bloqueados.</li>\r\n<li>O autor é notificado e as reações são contadas no perfil (agradecimentos dados e recebidos).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputação</h3>\r\n<p>Se o fórum usar o sistema de reputação, a reputação de um membro é mostrada como uma barra no perfil. Os membros que têm eles próprios reputação suficiente podem adicionar (+1) ou retirar (-1) reputação a outro membro no menu do utilizador de uma mensagem.</p>\r\n<h3 class=\"h6 mt-3\">A resposta a uma pergunta</h3>\r\n<p>O membro que criou um tópico pode marcar a resposta que respondeu à pergunta com <strong>[[POSTS.MARK_ANSWER]]</strong>. A mensagem recebe um distintivo de resposta, para que outros leitores encontrem a solução rapidamente.</p>"
+            "#text": "<h3 class=\"h6\">Reações</h3>\r\n<p>Com uma reação mostra ao autor de uma mensagem que gostou dela, sem escrever uma resposta. Clique no botão do smiley (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) por baixo de uma mensagem e escolha <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> ou <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Clique de novo na sua reação para a remover, ou noutra para a alterar.</li>\r\n<li>As reações de uma mensagem são mostradas com os seus números, passe o rato sobre elas para ver quem reagiu.</li>\r\n<li>Não pode reagir às suas próprias mensagens, a mensagens eliminadas nem em tópicos bloqueados.</li>\r\n<li>O autor é notificado e as reações são contadas no perfil (agradecimentos dados e recebidos).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputação</h3>\r\n<p>Se o fórum usar o sistema de reputação, a reputação de um membro é mostrada como uma barra no perfil. Os membros que têm eles próprios reputação suficiente podem adicionar (+1) ou retirar (-1) reputação a outro membro no menu do utilizador de uma mensagem.</p>\r\n<h3 class=\"h6 mt-3\">A resposta a uma pergunta</h3>\r\n<p>O membro que criou um tópico pode marcar a resposta que respondeu à pergunta com <strong>[[POSTS.MARK_ANSWER]]</strong>. A mensagem recebe um distintivo de resposta, para que outros leitores encontrem a solução rapidamente.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Os membros cujas respostas foram aceites mais vezes como solução e cujas mensagens receberam mais reações de outros membros num fórum nos últimos 12 meses são os especialistas do fórum (uma resposta aceite conta como cinco reações). As suas mensagens no fórum têm o distintivo <strong>[[EXPERTS.EXPERT]]</strong>, são listados abaixo dos tópicos do fórum e o perfil de um membro mostra em <strong>[[EXPERTS.KNOWN_FOR]]</strong> os fóruns com as suas respostas aceites e reações.</p>"
           },
           {
             "@tag": "THANKSTITLE",

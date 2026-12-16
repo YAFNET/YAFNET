@@ -6928,6 +6928,14 @@
             "#text": "Se abilitato, mostra una nota nel piè di pagina del messaggio se il messaggio è stato modificato (compresi il motivo e l'ora)."
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Mostra gli esperti dei forum"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "I membri con il maggior numero di risposte accettate e reazioni in un forum negli ultimi 12 mesi ricevono un badge \"Esperto\" accanto ai loro messaggi nel forum, sono elencati sotto le discussioni del forum e il loro profilo mostra i forum per cui sono conosciuti."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Mostra la casella \"Vai al forum\":"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Risposte accettate: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Esperto"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Uno dei membri più utili di questo forum negli ultimi 12 mesi (risposte accettate: {0}, reazioni: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Esperti di questo forum"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "il maggior numero di risposte accettate e reazioni negli ultimi 12 mesi"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Conosciuto per"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Risposte accettate e reazioni degli altri membri negli ultimi 12 mesi. Gli esperti di un forum ne hanno di più."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reazioni: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reazioni</h3>\r\n<p>Con una reazione mostri all’autore di un messaggio che ti piace, senza scrivere una risposta. Clicca sul pulsante con la faccina (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) sotto un messaggio e scegli <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> o <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Clicca di nuovo sulla tua reazione per rimuoverla, o su un’altra per cambiarla.</li>\r\n<li>Le reazioni di un messaggio sono mostrate con il loro numero, passaci sopra con il mouse per vedere chi ha reagito.</li>\r\n<li>Non puoi reagire ai tuoi messaggi, ai messaggi eliminati e nelle discussioni chiuse.</li>\r\n<li>L’autore riceve una notifica, e le reazioni vengono conteggiate nel profilo (ringraziamenti dati e ricevuti).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputazione</h3>\r\n<p>Se il forum usa il sistema di reputazione, la reputazione di un utente è mostrata come una barra nel profilo. Gli utenti che hanno a loro volta una reputazione sufficiente possono aggiungere (+1) o togliere (-1) reputazione a un altro utente nel menu utente di un messaggio.</p>\r\n<h3 class=\"h6 mt-3\">La risposta a una domanda</h3>\r\n<p>L’utente che ha aperto una discussione può segnare la risposta che ha risolto la domanda con <strong>[[POSTS.MARK_ANSWER]]</strong>. Il messaggio riceve un badge di risposta, così gli altri lettori trovano rapidamente la soluzione.</p>"
+            "#text": "<h3 class=\"h6\">Reazioni</h3>\r\n<p>Con una reazione mostri all’autore di un messaggio che ti piace, senza scrivere una risposta. Clicca sul pulsante con la faccina (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) sotto un messaggio e scegli <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> o <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Clicca di nuovo sulla tua reazione per rimuoverla, o su un’altra per cambiarla.</li>\r\n<li>Le reazioni di un messaggio sono mostrate con il loro numero, passaci sopra con il mouse per vedere chi ha reagito.</li>\r\n<li>Non puoi reagire ai tuoi messaggi, ai messaggi eliminati e nelle discussioni chiuse.</li>\r\n<li>L’autore riceve una notifica, e le reazioni vengono conteggiate nel profilo (ringraziamenti dati e ricevuti).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputazione</h3>\r\n<p>Se il forum usa il sistema di reputazione, la reputazione di un utente è mostrata come una barra nel profilo. Gli utenti che hanno a loro volta una reputazione sufficiente possono aggiungere (+1) o togliere (-1) reputazione a un altro utente nel menu utente di un messaggio.</p>\r\n<h3 class=\"h6 mt-3\">La risposta a una domanda</h3>\r\n<p>L’utente che ha aperto una discussione può segnare la risposta che ha risolto la domanda con <strong>[[POSTS.MARK_ANSWER]]</strong>. Il messaggio riceve un badge di risposta, così gli altri lettori trovano rapidamente la soluzione.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>I membri le cui risposte sono state accettate più spesso come soluzione e i cui messaggi hanno ricevuto più reazioni dagli altri membri in un forum negli ultimi 12 mesi sono gli esperti del forum (una risposta accettata vale quanto cinque reazioni). I loro messaggi nel forum hanno il badge <strong>[[EXPERTS.EXPERT]]</strong>, sono elencati sotto le discussioni del forum e il profilo di un membro mostra sotto <strong>[[EXPERTS.KNOWN_FOR]]</strong> i forum con le sue risposte accettate e reazioni.</p>"
           },
           {
             "@tag": "THANKSTITLE",

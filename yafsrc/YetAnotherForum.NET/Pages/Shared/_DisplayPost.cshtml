@@ -499,6 +499,20 @@
                                 @Html.Icon("check")@Html.LocalizedText("POSTS", "MESSAGE_ANSWER")
                             </span>
                         }
+
+                        @if (Current.BoardSettings.ShowForumExperts && !Model.IsGuest && Current.PageForumID > 0)
+                        {
+                            @* one of the experts of the forum: the most accepted answers and reactions *@
+                            var expert = Current.Get<YAF.Core.Services.ForumExperts>().GetExpert(Current.PageForumID, Model.UserID);
+
+                            if (expert is not null)
+                            {
+                                <span class="badge post-badge post-badge-expert"
+                                      title="@(string.Format(Current.Get<ILocalization>().GetText("EXPERTS", "EXPERT_HELP"), expert.Answers, expert.Reactions))">
+                                    @Html.Icon("award")@Html.LocalizedText("EXPERTS", "EXPERT")
+                                </span>
+                            }
+                        }
                     </div>
 
                     <div class="post-author-details">

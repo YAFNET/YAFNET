@@ -214,6 +214,11 @@
     </div>
 </div>
 
+@if (Model.PageBoardContext.BoardSettings.ShowForumExperts)
+{
+    @await Html.PartialAsync("_ForumExperts")
+}
+
 @if (Model.PageBoardContext.BoardSettings.ShowBrowsingUsers)
 {
     <div class="row mb-3">

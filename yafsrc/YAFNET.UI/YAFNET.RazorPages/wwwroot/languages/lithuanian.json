@@ -6928,6 +6928,14 @@
             "#text": "Jei įjungta, pranešimo apačioje rodoma pastaba, jei pranešimas buvo redaguotas (su priežastimi ir laiku)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Rodyti forumų ekspertus"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Nariai, per paskutinius 12 mėnesių forume turintys daugiausia priimtų atsakymų ir reakcijų, prie savo įrašų forume gauna ženklelį „Ekspertas“, yra rodomi po forumo temomis, o jų profilyje rodomi forumai, kuriais jie žinomi."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Rodyti forumo perėjimo laukelį:"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Priimti atsakymai: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Ekspertas"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Vienas naudingiausių šio forumo narių per paskutinius 12 mėnesių (priimti atsakymai: {0}, reakcijos: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Šio forumo ekspertai"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "daugiausia priimtų atsakymų ir reakcijų per paskutinius 12 mėnesių"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Žinomas dėl"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Priimti atsakymai ir kitų narių reakcijos per paskutinius 12 mėnesių. Forumo ekspertai jų turi daugiausia."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reakcijos: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reakcijos</h3>\r\n<p>Reakcija parodote pranešimo autoriui, kad jums patinka jo pranešimas, nerašydami atsakymo. Spustelėkite šypsenėlės mygtuką (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) po pranešimu ir pasirinkite <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> arba <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Spustelėkite savo reakciją dar kartą, kad ją pašalintumėte, arba kitą, kad ją pakeistumėte.</li>\r\n<li>Pranešimo reakcijos rodomos su jų skaičiumi, užveskite ant jų pelę, kad pamatytumėte, kas sureagavo.</li>\r\n<li>Negalite reaguoti į savo pranešimus, į ištrintus pranešimus ir užrakintose temose.</li>\r\n<li>Autorius gauna pranešimą, o reakcijos skaičiuojamos profilyje (suteiktos ir gautos padėkos).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputacija</h3>\r\n<p>Jei forumas naudoja reputacijos sistemą, nario reputacija rodoma profilyje kaip juosta. Nariai, kurie patys turi pakankamai reputacijos, gali kitam nariui pridėti (+1) arba atimti (-1) reputacijos per pranešimo naudotojo meniu.</p>\r\n<h3 class=\"h6 mt-3\">Atsakymas į klausimą</h3>\r\n<p>Temą pradėjęs narys gali atsakymą, kuris atsakė į klausimą, pažymėti su <strong>[[POSTS.MARK_ANSWER]]</strong>. Pranešimas gauna atsakymo ženkliuką, kad kiti skaitytojai greitai rastų sprendimą.</p>"
+            "#text": "<h3 class=\"h6\">Reakcijos</h3>\r\n<p>Reakcija parodote pranešimo autoriui, kad jums patinka jo pranešimas, nerašydami atsakymo. Spustelėkite šypsenėlės mygtuką (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) po pranešimu ir pasirinkite <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> arba <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Spustelėkite savo reakciją dar kartą, kad ją pašalintumėte, arba kitą, kad ją pakeistumėte.</li>\r\n<li>Pranešimo reakcijos rodomos su jų skaičiumi, užveskite ant jų pelę, kad pamatytumėte, kas sureagavo.</li>\r\n<li>Negalite reaguoti į savo pranešimus, į ištrintus pranešimus ir užrakintose temose.</li>\r\n<li>Autorius gauna pranešimą, o reakcijos skaičiuojamos profilyje (suteiktos ir gautos padėkos).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputacija</h3>\r\n<p>Jei forumas naudoja reputacijos sistemą, nario reputacija rodoma profilyje kaip juosta. Nariai, kurie patys turi pakankamai reputacijos, gali kitam nariui pridėti (+1) arba atimti (-1) reputacijos per pranešimo naudotojo meniu.</p>\r\n<h3 class=\"h6 mt-3\">Atsakymas į klausimą</h3>\r\n<p>Temą pradėjęs narys gali atsakymą, kuris atsakė į klausimą, pažymėti su <strong>[[POSTS.MARK_ANSWER]]</strong>. Pranešimas gauna atsakymo ženkliuką, kad kiti skaitytojai greitai rastų sprendimą.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Nariai, kurių atsakymai forume per paskutinius 12 mėnesių dažniausiai buvo priimti kaip sprendimas ir kurių įrašai sulaukė daugiausia kitų narių reakcijų, yra forumo ekspertai (priimtas atsakymas skaičiuojamas kaip penkios reakcijos). Jų įrašai forume turi ženklelį <strong>[[EXPERTS.EXPERT]]</strong>, jie rodomi po forumo temomis, o nario profilyje skiltyje <strong>[[EXPERTS.KNOWN_FOR]]</strong> rodomi forumai su jo priimtais atsakymais ir reakcijomis.</p>"
           },
           {
             "@tag": "THANKSTITLE",

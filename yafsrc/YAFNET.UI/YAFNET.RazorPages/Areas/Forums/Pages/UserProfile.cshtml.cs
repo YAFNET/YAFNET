@@ -33,6 +33,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
+using YAF.Core.Services;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Identity;
 using YAF.Types.Interfaces.Services;
@@ -171,6 +172,12 @@ public class UserProfileModel : ForumPage
     /// Gets or sets the notes of the moderators about the user (null: the current user can not see them).
     /// </summary>
     public List<(UserNote Note, User Author)> Notes { get; set; }
+
+    /// <summary>
+    /// Gets or sets the forums the user is known for: the accepted answers and reactions in the forums the reader can
+    /// read, and whether the user is one of the experts of the forum.
+    /// </summary>
+    public List<(Forum Forum, ForumExpertise Expertise, bool IsExpert)> KnownFor { get; set; } = [];
 
     /// <summary>
     /// Gets or sets the new note.
@@ -349,6 +356,21 @@ public class UserProfileModel : ForumPage
         this.Groups = this.GetRepository<UserGroup>().List(this.CombinedUser.Item1.ID);
 
         this.Thanks = this.GetRepository<Thanks>().ThanksToUser(this.CombinedUser.Item1.ID);
+
+        if (this.PageBoardContext.BoardSettings.ShowForumExperts)
+        {
+            var experts = this.Get<ForumExperts>();
+            var knownFor = experts.GetKnownFor(this.CombinedUser.Item1.ID, this.PageBoardContext.PageUserID);
+            var forums = knownFor.Count == 0
+                             ? []
+                             : this.GetRepository<Forum>().GetByIds(knownFor.Select(k => k.ForumID)).ToDictionary(f => f.ID);
+
+            this.KnownFor =
+            [
+                .. knownFor.Where(k => forums.ContainsKey(k.ForumID)).Select(
+                    k => (forums[k.ForumID], k, experts.GetExpert(k.ForumID, k.UserID) is not null))
+            ];
+        }
 
         this.LastPosts = this.GetRepository<Message>().GetAllUserMessagesWithAccess(
             this.PageBoardContext.PageBoardID,

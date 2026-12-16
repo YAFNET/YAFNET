@@ -314,7 +314,7 @@
 
 	@{
 		var hasPosts = !Model.LastPosts.NullOrEmpty();
-		var hasSide = !Model.Albums.NullOrEmpty() || !Model.Friends.NullOrEmpty();
+		var hasSide = !Model.Albums.NullOrEmpty() || !Model.Friends.NullOrEmpty() || Model.KnownFor.Count > 0;
 	}
 
 	@if (Model.Notes is not null)
@@ -364,6 +364,42 @@
 		{
 			<div class="@(hasPosts ? "col-lg-4" : "col-12")">
 				<div class="@(hasPosts ? "d-flex flex-column gap-3" : "row row-cols-1 row-cols-md-2 g-3")">
+					@if (Model.KnownFor.Count > 0)
+					{
+						<div class="@(hasPosts ? "" : "col")">
+							<div class="card profile-content-card h-100" id="KnownFor">
+								<div class="card-header">
+									@Html.Icon("award", "text-secondary")@Html.LocalizedText("EXPERTS", "KNOWN_FOR")
+								</div>
+								<ul class="list-group list-group-flush">
+									@foreach (var item in Model.KnownFor)
+									{
+										<li class="list-group-item" data-forum="@item.Forum.ID">
+											<div class="d-flex flex-wrap align-items-center gap-2">
+												<a href="@(Model.Get<ILinkBuilder>().GetForumLink(item.Forum))">@item.Forum.Name</a>
+												@if (item.IsExpert)
+												{
+													<span class="badge post-badge post-badge-expert">@Html.Icon("award")@Html.LocalizedText("EXPERTS", "EXPERT")</span>
+												}
+											</div>
+											<div class="small text-body-secondary">
+												@if (item.Expertise.Answers > 0)
+												{
+													<span class="me-2">@Html.Icon("check")@string.Format(Model.GetText("EXPERTS", "ANSWERS"), item.Expertise.Answers)</span>
+												}
+												@if (item.Expertise.Reactions > 0)
+												{
+													<span>@Html.Icon("heart")@string.Format(Model.GetText("EXPERTS", "REACTIONS"), item.Expertise.Reactions)</span>
+												}
+											</div>
+										</li>
+									}
+								</ul>
+								<div class="card-footer small text-body-secondary">@Html.LocalizedText("EXPERTS", "KNOWN_FOR_HELP")</div>
+							</div>
+						</div>
+					}
+
 					@if (!Model.Friends.NullOrEmpty())
 					{
 						<div class="@(hasPosts ? "" : "col")">

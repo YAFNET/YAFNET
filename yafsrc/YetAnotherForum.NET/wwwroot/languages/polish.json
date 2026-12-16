@@ -6928,6 +6928,14 @@
             "#text": "Jeśli włączone, w stopce posta wyświetlana jest informacja, że post był edytowany (wraz z powodem i czasem)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Pokazuj ekspertów forów"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Użytkownicy z największą liczbą zaakceptowanych odpowiedzi i reakcji na forum w ciągu ostatnich 12 miesięcy otrzymują przy swoich postach na tym forum odznakę „Ekspert”, są wymienieni pod tematami forum, a ich profil pokazuje fora, z których są znani."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Pokaż listę szybkiego przejścia do forum:"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Zaakceptowane odpowiedzi: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Ekspert"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Jeden z najbardziej pomocnych użytkowników tego forum w ciągu ostatnich 12 miesięcy (zaakceptowane odpowiedzi: {0}, reakcje: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Eksperci tego forum"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "najwięcej zaakceptowanych odpowiedzi i reakcji w ciągu ostatnich 12 miesięcy"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Znany z"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Zaakceptowane odpowiedzi i reakcje innych użytkowników w ciągu ostatnich 12 miesięcy. Eksperci forum mają ich najwięcej."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reakcje: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reakcje</h3>\r\n<p>Reakcją pokazujesz autorowi postu, że ci się podoba, bez pisania odpowiedzi. Kliknij przycisk z buźką (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) pod postem i wybierz <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> lub <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Kliknij swoją reakcję ponownie, aby ją usunąć, lub inną, aby ją zmienić.</li>\r\n<li>Reakcje na post są pokazywane wraz z ich liczbą, najedź na nie myszą, aby zobaczyć, kto zareagował.</li>\r\n<li>Nie możesz reagować na własne posty, na usunięte posty ani w zamkniętych tematach.</li>\r\n<li>Autor dostaje powiadomienie, a reakcje są liczone w profilu (podziękowania dane i otrzymane).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputacja</h3>\r\n<p>Jeśli forum korzysta z systemu reputacji, reputacja użytkownika jest pokazywana w profilu jako pasek. Użytkownicy, którzy sami mają wystarczającą reputację, mogą dodać (+1) lub odjąć (-1) reputację innemu użytkownikowi w menu użytkownika przy poście.</p>\r\n<h3 class=\"h6 mt-3\">Odpowiedź na pytanie</h3>\r\n<p>Użytkownik, który założył temat, może oznaczyć odpowiedź, która rozwiązała jego pytanie, przyciskiem <strong>[[POSTS.MARK_ANSWER]]</strong>. Post otrzymuje plakietkę odpowiedzi, dzięki czemu inni czytelnicy szybko znajdą rozwiązanie.</p>"
+            "#text": "<h3 class=\"h6\">Reakcje</h3>\r\n<p>Reakcją pokazujesz autorowi postu, że ci się podoba, bez pisania odpowiedzi. Kliknij przycisk z buźką (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) pod postem i wybierz <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> lub <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Kliknij swoją reakcję ponownie, aby ją usunąć, lub inną, aby ją zmienić.</li>\r\n<li>Reakcje na post są pokazywane wraz z ich liczbą, najedź na nie myszą, aby zobaczyć, kto zareagował.</li>\r\n<li>Nie możesz reagować na własne posty, na usunięte posty ani w zamkniętych tematach.</li>\r\n<li>Autor dostaje powiadomienie, a reakcje są liczone w profilu (podziękowania dane i otrzymane).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputacja</h3>\r\n<p>Jeśli forum korzysta z systemu reputacji, reputacja użytkownika jest pokazywana w profilu jako pasek. Użytkownicy, którzy sami mają wystarczającą reputację, mogą dodać (+1) lub odjąć (-1) reputację innemu użytkownikowi w menu użytkownika przy poście.</p>\r\n<h3 class=\"h6 mt-3\">Odpowiedź na pytanie</h3>\r\n<p>Użytkownik, który założył temat, może oznaczyć odpowiedź, która rozwiązała jego pytanie, przyciskiem <strong>[[POSTS.MARK_ANSWER]]</strong>. Post otrzymuje plakietkę odpowiedzi, dzięki czemu inni czytelnicy szybko znajdą rozwiązanie.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Użytkownicy, których odpowiedzi w ciągu ostatnich 12 miesięcy najczęściej zostały zaakceptowane jako rozwiązanie i których posty otrzymały najwięcej reakcji innych użytkowników na forum, są ekspertami forum (zaakceptowana odpowiedź liczy się jak pięć reakcji). Ich posty na forum mają odznakę <strong>[[EXPERTS.EXPERT]]</strong>, są wymienieni pod tematami forum, a profil użytkownika pokazuje w sekcji <strong>[[EXPERTS.KNOWN_FOR]]</strong> fora z jego zaakceptowanymi odpowiedziami i reakcjami.</p>"
           },
           {
             "@tag": "THANKSTITLE",

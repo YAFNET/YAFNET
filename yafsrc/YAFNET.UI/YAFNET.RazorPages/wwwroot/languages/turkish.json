@@ -6928,6 +6928,14 @@
             "#text": "Etkinleştirilirse, Mesaj düzenlenmişse Mesajın altbilgisinde bir Not gösterir (Sebep ve Zaman dahil)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Forumların uzmanlarını göster"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Bir forumda son 12 ayda en çok kabul edilen yanıta ve tepkiye sahip üyeler, forumdaki mesajlarının yanında \"Uzman\" rozeti alır, forumun konularının altında listelenir ve profilleri tanındıkları forumları gösterir."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Foruma Git Kutusunu Göster:"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Kabul edilen yanıtlar: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Uzman"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Son 12 ayda bu forumun en yardımsever üyelerinden biri (kabul edilen yanıtlar: {0}, tepkiler: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Bu forumun uzmanları"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "son 12 ayda en çok kabul edilen yanıt ve tepki"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Tanındığı alanlar"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Son 12 aydaki kabul edilen yanıtlar ve diğer üyelerin tepkileri. Bir forumun uzmanları en çoğuna sahiptir."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Tepkiler: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Tepkiler</h3>\r\n<p>Bir tepkiyle, cevap yazmadan bir mesajın yazarına mesajını beğendiğinizi gösterirsiniz. Bir mesajın altındaki gülen yüz düğmesine (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) tıklayın ve <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> veya <strong>[[BUTTON.REACTION_WOW]]</strong> seçin.</p>\r\n<ul>\r\n<li>Tepkinizi kaldırmak için ona tekrar, değiştirmek için başka birine tıklayın.</li>\r\n<li>Bir mesajın tepkileri sayılarıyla birlikte gösterilir; kimin tepki verdiğini görmek için fareyi üzerlerine getirin.</li>\r\n<li>Kendi mesajlarınıza, silinmiş mesajlara ve kilitli konulardaki mesajlara tepki veremezsiniz.</li>\r\n<li>Yazar bilgilendirilir ve tepkiler profilde sayılır (verilen ve alınan teşekkürler).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">İtibar</h3>\r\n<p>Forum itibar sistemini kullanıyorsa, bir üyenin itibarı profilde bir çubuk olarak gösterilir. Kendileri yeterli itibara sahip üyeler, bir mesajın kullanıcı menüsünden başka bir üyenin itibarını artırabilir (+1) veya azaltabilir (-1).</p>\r\n<h3 class=\"h6 mt-3\">Bir sorunun cevabı</h3>\r\n<p>Bir konuyu açan üye, soruyu cevaplayan mesajı <strong>[[POSTS.MARK_ANSWER]]</strong> ile işaretleyebilir. Mesaj bir cevap rozeti alır, böylece diğer okuyucular çözümü hızla bulur.</p>"
+            "#text": "<h3 class=\"h6\">Tepkiler</h3>\r\n<p>Bir tepkiyle, cevap yazmadan bir mesajın yazarına mesajını beğendiğinizi gösterirsiniz. Bir mesajın altındaki gülen yüz düğmesine (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) tıklayın ve <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> veya <strong>[[BUTTON.REACTION_WOW]]</strong> seçin.</p>\r\n<ul>\r\n<li>Tepkinizi kaldırmak için ona tekrar, değiştirmek için başka birine tıklayın.</li>\r\n<li>Bir mesajın tepkileri sayılarıyla birlikte gösterilir; kimin tepki verdiğini görmek için fareyi üzerlerine getirin.</li>\r\n<li>Kendi mesajlarınıza, silinmiş mesajlara ve kilitli konulardaki mesajlara tepki veremezsiniz.</li>\r\n<li>Yazar bilgilendirilir ve tepkiler profilde sayılır (verilen ve alınan teşekkürler).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">İtibar</h3>\r\n<p>Forum itibar sistemini kullanıyorsa, bir üyenin itibarı profilde bir çubuk olarak gösterilir. Kendileri yeterli itibara sahip üyeler, bir mesajın kullanıcı menüsünden başka bir üyenin itibarını artırabilir (+1) veya azaltabilir (-1).</p>\r\n<h3 class=\"h6 mt-3\">Bir sorunun cevabı</h3>\r\n<p>Bir konuyu açan üye, soruyu cevaplayan mesajı <strong>[[POSTS.MARK_ANSWER]]</strong> ile işaretleyebilir. Mesaj bir cevap rozeti alır, böylece diğer okuyucular çözümü hızla bulur.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Bir forumda son 12 ayda yanıtları en sık çözüm olarak kabul edilen ve mesajları diğer üyelerden en çok tepki alan üyeler forumun uzmanlarıdır (kabul edilen bir yanıt beş tepki sayılır). Forumdaki mesajlarında <strong>[[EXPERTS.EXPERT]]</strong> rozeti bulunur, forumun konularının altında listelenirler ve bir üyenin profili <strong>[[EXPERTS.KNOWN_FOR]]</strong> altında üyenin kabul edilen yanıtlarının ve tepkilerinin olduğu forumları gösterir.</p>"
           },
           {
             "@tag": "THANKSTITLE",

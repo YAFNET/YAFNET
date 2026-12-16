@@ -6928,6 +6928,14 @@
             "#text": "Indien ingeschakeld, wordt onderaan een bericht een opmerking getoond als het bericht is bewerkt (met reden en tijd)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "De experts van de forums tonen"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "De leden met de meeste geaccepteerde antwoorden en reacties in een forum in de afgelopen 12 maanden krijgen een badge \"Expert\" bij hun berichten in het forum, staan onder de onderwerpen van het forum en hun profiel toont de forums waarvoor ze bekend zijn."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Keuzelijst \"Ga naar forum\" tonen:"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Geaccepteerde antwoorden: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Expert"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Een van de meest behulpzame leden in dit forum in de afgelopen 12 maanden (geaccepteerde antwoorden: {0}, reacties: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Experts in dit forum"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "de meeste geaccepteerde antwoorden en reacties in de afgelopen 12 maanden"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Bekend om"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Geaccepteerde antwoorden en reacties van andere leden in de afgelopen 12 maanden. De experts van een forum hebben er de meeste."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reacties: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reacties</h3>\r\n<p>Met een reactie laat je de auteur van een bericht zien dat je het goed vindt, zonder een antwoord te schrijven. Klik op de smileyknop (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) onder een bericht en kies <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> of <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klik nogmaals op je reactie om ze te verwijderen, of op een andere om ze te wijzigen.</li>\r\n<li>De reacties op een bericht worden met hun aantallen getoond, beweeg de muis erover om te zien wie er heeft gereageerd.</li>\r\n<li>Je kunt niet reageren op je eigen berichten, op verwijderde berichten en in gesloten topics.</li>\r\n<li>De auteur krijgt een melding, en de reacties worden in het profiel geteld (gegeven en ontvangen bedankjes).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputatie</h3>\r\n<p>Als het forum het reputatiesysteem gebruikt, wordt de reputatie van een lid als balk in het profiel getoond. Leden die zelf genoeg reputatie hebben, kunnen in het gebruikersmenu van een bericht reputatie van een ander lid toevoegen (+1) of afnemen (-1).</p>\r\n<h3 class=\"h6 mt-3\">Het antwoord op een vraag</h3>\r\n<p>Het lid dat een topic heeft gestart, kan het antwoord dat de vraag heeft beantwoord markeren met <strong>[[POSTS.MARK_ANSWER]]</strong>. Het bericht krijgt een antwoordbadge, zodat andere lezers de oplossing snel vinden.</p>"
+            "#text": "<h3 class=\"h6\">Reacties</h3>\r\n<p>Met een reactie laat je de auteur van een bericht zien dat je het goed vindt, zonder een antwoord te schrijven. Klik op de smileyknop (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) onder een bericht en kies <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> of <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klik nogmaals op je reactie om ze te verwijderen, of op een andere om ze te wijzigen.</li>\r\n<li>De reacties op een bericht worden met hun aantallen getoond, beweeg de muis erover om te zien wie er heeft gereageerd.</li>\r\n<li>Je kunt niet reageren op je eigen berichten, op verwijderde berichten en in gesloten topics.</li>\r\n<li>De auteur krijgt een melding, en de reacties worden in het profiel geteld (gegeven en ontvangen bedankjes).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputatie</h3>\r\n<p>Als het forum het reputatiesysteem gebruikt, wordt de reputatie van een lid als balk in het profiel getoond. Leden die zelf genoeg reputatie hebben, kunnen in het gebruikersmenu van een bericht reputatie van een ander lid toevoegen (+1) of afnemen (-1).</p>\r\n<h3 class=\"h6 mt-3\">Het antwoord op een vraag</h3>\r\n<p>Het lid dat een topic heeft gestart, kan het antwoord dat de vraag heeft beantwoord markeren met <strong>[[POSTS.MARK_ANSWER]]</strong>. Het bericht krijgt een antwoordbadge, zodat andere lezers de oplossing snel vinden.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>De leden van wie de antwoorden in de afgelopen 12 maanden het vaakst als oplossing zijn geaccepteerd en van wie de berichten de meeste reacties van andere leden kregen in een forum, zijn de experts van het forum (een geaccepteerd antwoord telt als vijf reacties). Hun berichten in het forum hebben de badge <strong>[[EXPERTS.EXPERT]]</strong>, ze staan onder de onderwerpen van het forum en het profiel van een lid toont onder <strong>[[EXPERTS.KNOWN_FOR]]</strong> de forums met de geaccepteerde antwoorden en reacties van het lid.</p>"
           },
           {
             "@tag": "THANKSTITLE",

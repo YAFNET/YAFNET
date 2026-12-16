@@ -6928,6 +6928,14 @@
             "#text": "Hvis aktivert, vises en merknad nederst i innlegget hvis innlegget er redigert (inkl. årsak og tidspunkt)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Vis forumenes eksperter"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Medlemmene med flest godtatte svar og reaksjoner i et forum de siste 12 månedene får et «Ekspert»-merke ved innleggene sine i forumet, vises under forumets emner, og profilen deres viser forumene de er kjent for."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Vis \"Gå til forum\":"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Godtatte svar: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Ekspert"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Et av de mest hjelpsomme medlemmene i dette forumet de siste 12 månedene (godtatte svar: {0}, reaksjoner: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Eksperter i dette forumet"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "flest godtatte svar og reaksjoner de siste 12 månedene"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Kjent for"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Godtatte svar og reaksjoner fra andre medlemmer de siste 12 månedene. Ekspertene i et forum har flest."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reaksjoner: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reaksjoner</h3>\r\n<p>Med en reaksjon viser du forfatteren av et innlegg at du liker det, uten å skrive et svar. Klikk på smilefjesknappen (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) under et innlegg og velg <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> eller <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klikk på reaksjonen din igjen for å fjerne den, eller på en annen for å bytte.</li>\r\n<li>Reaksjonene på et innlegg vises med antall, hold musepekeren over dem for å se hvem som har reagert.</li>\r\n<li>Du kan ikke reagere på dine egne innlegg, på slettede innlegg eller i låste emner.</li>\r\n<li>Forfatteren blir varslet, og reaksjonene telles i profilen (takk gitt og mottatt).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Omdømme</h3>\r\n<p>Hvis forumet bruker omdømmesystemet, vises et medlems omdømme som en stolpe i profilen. Medlemmer som selv har høyt nok omdømme, kan gi (+1) eller trekke fra (-1) omdømme for et annet medlem i brukermenyen til et innlegg.</p>\r\n<h3 class=\"h6 mt-3\">Svaret på et spørsmål</h3>\r\n<p>Medlemmet som startet et emne, kan merke svaret som besvarte spørsmålet, med <strong>[[POSTS.MARK_ANSWER]]</strong>. Innlegget får et svarmerke, slik at andre lesere raskt finner løsningen.</p>"
+            "#text": "<h3 class=\"h6\">Reaksjoner</h3>\r\n<p>Med en reaksjon viser du forfatteren av et innlegg at du liker det, uten å skrive et svar. Klikk på smilefjesknappen (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) under et innlegg og velg <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> eller <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klikk på reaksjonen din igjen for å fjerne den, eller på en annen for å bytte.</li>\r\n<li>Reaksjonene på et innlegg vises med antall, hold musepekeren over dem for å se hvem som har reagert.</li>\r\n<li>Du kan ikke reagere på dine egne innlegg, på slettede innlegg eller i låste emner.</li>\r\n<li>Forfatteren blir varslet, og reaksjonene telles i profilen (takk gitt og mottatt).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Omdømme</h3>\r\n<p>Hvis forumet bruker omdømmesystemet, vises et medlems omdømme som en stolpe i profilen. Medlemmer som selv har høyt nok omdømme, kan gi (+1) eller trekke fra (-1) omdømme for et annet medlem i brukermenyen til et innlegg.</p>\r\n<h3 class=\"h6 mt-3\">Svaret på et spørsmål</h3>\r\n<p>Medlemmet som startet et emne, kan merke svaret som besvarte spørsmålet, med <strong>[[POSTS.MARK_ANSWER]]</strong>. Innlegget får et svarmerke, slik at andre lesere raskt finner løsningen.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Medlemmene som oftest har fått svarene sine godtatt som løsning, og som har fått flest reaksjoner fra andre medlemmer på innleggene sine i et forum de siste 12 månedene, er forumets eksperter (et godtatt svar teller som fem reaksjoner). Innleggene deres i forumet har merket <strong>[[EXPERTS.EXPERT]]</strong>, de vises under forumets emner, og profilen til et medlem viser under <strong>[[EXPERTS.KNOWN_FOR]]</strong> forumene med medlemmets godtatte svar og reaksjoner.</p>"
           },
           {
             "@tag": "THANKSTITLE",

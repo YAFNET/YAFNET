@@ -6928,6 +6928,14 @@
             "#text": "Kui see on lubatud, kuvatakse postituse jaluses märkus, kui postitust on muudetud (koos põhjuse ja ajaga)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Näita foorumite eksperte"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Liikmed, kellel on viimase 12 kuu jooksul foorumis kõige rohkem aktsepteeritud vastuseid ja reaktsioone, saavad oma postitustele foorumis märgi „Ekspert“, neid näidatakse foorumi teemade all ja nende profiil näitab foorumeid, mille poolest nad tuntud on."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Kuva foorumisse liikumise kast:"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Aktsepteeritud vastused: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Ekspert"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Üks selle foorumi abivalmimaid liikmeid viimase 12 kuu jooksul (aktsepteeritud vastused: {0}, reaktsioonid: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Selle foorumi eksperdid"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "kõige rohkem aktsepteeritud vastuseid ja reaktsioone viimase 12 kuu jooksul"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Tuntud"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Aktsepteeritud vastused ja teiste liikmete reaktsioonid viimase 12 kuu jooksul. Foorumi ekspertidel on neid kõige rohkem."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reaktsioonid: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reaktsioonid</h3>\r\n<p>Reaktsiooniga näitate postituse autorile, et see teile meeldib, ilma vastust kirjutamata. Klõpsake postituse all naerunäonupul (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) ja valige <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> või <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klõpsake oma reaktsioonil uuesti, et see eemaldada, või mõnel teisel, et seda muuta.</li>\r\n<li>Postituse reaktsioone näidatakse koos nende arvuga, viige hiir nende kohale, et näha, kes reageeris.</li>\r\n<li>Te ei saa reageerida oma postitustele, kustutatud postitustele ega lukustatud teemades.</li>\r\n<li>Autorit teavitatakse ja reaktsioonid loetakse profiilis kokku (antud ja saadud tänud).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Maine</h3>\r\n<p>Kui foorum kasutab mainesüsteemi, näidatakse liikme mainet profiilis ribana. Liikmed, kellel endal on piisavalt mainet, saavad postituse kasutajamenüüs teise liikme mainet lisada (+1) või vähendada (-1).</p>\r\n<h3 class=\"h6 mt-3\">Vastus küsimusele</h3>\r\n<p>Teema alustanud liige saab küsimusele vastanud postituse märkida valikuga <strong>[[POSTS.MARK_ANSWER]]</strong>. Postitus saab vastuse märgi, nii et teised lugejad leiavad lahenduse kiiresti.</p>"
+            "#text": "<h3 class=\"h6\">Reaktsioonid</h3>\r\n<p>Reaktsiooniga näitate postituse autorile, et see teile meeldib, ilma vastust kirjutamata. Klõpsake postituse all naerunäonupul (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) ja valige <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> või <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klõpsake oma reaktsioonil uuesti, et see eemaldada, või mõnel teisel, et seda muuta.</li>\r\n<li>Postituse reaktsioone näidatakse koos nende arvuga, viige hiir nende kohale, et näha, kes reageeris.</li>\r\n<li>Te ei saa reageerida oma postitustele, kustutatud postitustele ega lukustatud teemades.</li>\r\n<li>Autorit teavitatakse ja reaktsioonid loetakse profiilis kokku (antud ja saadud tänud).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Maine</h3>\r\n<p>Kui foorum kasutab mainesüsteemi, näidatakse liikme mainet profiilis ribana. Liikmed, kellel endal on piisavalt mainet, saavad postituse kasutajamenüüs teise liikme mainet lisada (+1) või vähendada (-1).</p>\r\n<h3 class=\"h6 mt-3\">Vastus küsimusele</h3>\r\n<p>Teema alustanud liige saab küsimusele vastanud postituse märkida valikuga <strong>[[POSTS.MARK_ANSWER]]</strong>. Postitus saab vastuse märgi, nii et teised lugejad leiavad lahenduse kiiresti.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Liikmed, kelle vastuseid on viimase 12 kuu jooksul foorumis kõige sagedamini lahendusena aktsepteeritud ja kelle postitused on saanud teistelt liikmetelt kõige rohkem reaktsioone, on foorumi eksperdid (aktsepteeritud vastus loeb nagu viis reaktsiooni). Nende postitustel foorumis on märk <strong>[[EXPERTS.EXPERT]]</strong>, neid näidatakse foorumi teemade all ning liikme profiil näitab jaotises <strong>[[EXPERTS.KNOWN_FOR]]</strong> foorumeid tema aktsepteeritud vastuste ja reaktsioonidega.</p>"
           },
           {
             "@tag": "THANKSTITLE",

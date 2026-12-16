@@ -6928,6 +6928,14 @@
             "#text": "Om aktiverat visas en notering längst ner i inlägget om inlägget har redigerats (inkl. orsak och tid)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Visa forumens experter"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Medlemmarna med flest godkända svar och reaktioner i ett forum de senaste 12 månaderna får en ”Expert”-märkning vid sina inlägg i forumet, listas under forumets ämnen och deras profil visar de forum de är kända för."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Visa rutan Gå till forum:"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Godkända svar: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Expert"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "En av de mest hjälpsamma medlemmarna i det här forumet de senaste 12 månaderna (godkända svar: {0}, reaktioner: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Experter i det här forumet"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "flest godkända svar och reaktioner de senaste 12 månaderna"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Känd för"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Godkända svar och reaktioner från andra medlemmar de senaste 12 månaderna. Ett forums experter har flest."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reaktioner: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reaktioner</h3>\r\n<p>Med en reaktion visar du skribenten av ett inlägg att du gillar det, utan att skriva ett svar. Klicka på smileyknappen (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) under ett inlägg och välj <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> eller <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klicka på din reaktion igen för att ta bort den, eller på en annan för att byta.</li>\r\n<li>Ett inläggs reaktioner visas med sitt antal, för muspekaren över dem för att se vem som har reagerat.</li>\r\n<li>Du kan inte reagera på dina egna inlägg, på raderade inlägg eller i låsta ämnen.</li>\r\n<li>Skribenten får en avisering, och reaktionerna räknas i profilen (givna och mottagna tack).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Rykte</h3>\r\n<p>Om forumet använder ryktessystemet visas en medlems rykte som en stapel i profilen. Medlemmar som själva har tillräckligt högt rykte kan öka (+1) eller minska (-1) en annan medlems rykte via användarmenyn i ett inlägg.</p>\r\n<h3 class=\"h6 mt-3\">Svaret på en fråga</h3>\r\n<p>Medlemmen som startade ett ämne kan markera svaret som besvarade frågan med <strong>[[POSTS.MARK_ANSWER]]</strong>. Inlägget får en svarsetikett, så att andra läsare snabbt hittar lösningen.</p>"
+            "#text": "<h3 class=\"h6\">Reaktioner</h3>\r\n<p>Med en reaktion visar du skribenten av ett inlägg att du gillar det, utan att skriva ett svar. Klicka på smileyknappen (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) under ett inlägg och välj <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> eller <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klicka på din reaktion igen för att ta bort den, eller på en annan för att byta.</li>\r\n<li>Ett inläggs reaktioner visas med sitt antal, för muspekaren över dem för att se vem som har reagerat.</li>\r\n<li>Du kan inte reagera på dina egna inlägg, på raderade inlägg eller i låsta ämnen.</li>\r\n<li>Skribenten får en avisering, och reaktionerna räknas i profilen (givna och mottagna tack).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Rykte</h3>\r\n<p>Om forumet använder ryktessystemet visas en medlems rykte som en stapel i profilen. Medlemmar som själva har tillräckligt högt rykte kan öka (+1) eller minska (-1) en annan medlems rykte via användarmenyn i ett inlägg.</p>\r\n<h3 class=\"h6 mt-3\">Svaret på en fråga</h3>\r\n<p>Medlemmen som startade ett ämne kan markera svaret som besvarade frågan med <strong>[[POSTS.MARK_ANSWER]]</strong>. Inlägget får en svarsetikett, så att andra läsare snabbt hittar lösningen.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>De medlemmar vars svar oftast har godkänts som lösning och vars inlägg har fått flest reaktioner från andra medlemmar i ett forum de senaste 12 månaderna är forumets experter (ett godkänt svar räknas som fem reaktioner). Deras inlägg i forumet har märkningen <strong>[[EXPERTS.EXPERT]]</strong>, de listas under forumets ämnen och en medlems profil visar under <strong>[[EXPERTS.KNOWN_FOR]]</strong> de forum där medlemmen har godkända svar och reaktioner.</p>"
           },
           {
             "@tag": "THANKSTITLE",

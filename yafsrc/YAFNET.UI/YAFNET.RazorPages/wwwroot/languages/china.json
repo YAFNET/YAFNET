@@ -6928,6 +6928,14 @@
             "#text": "如果启用，帖子被编辑后会在帖子底部显示一条说明（包括原因和时间）"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "显示论坛专家"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "在过去 12 个月中某个论坛里被采纳答案和获得反应最多的会员，会在该论坛的帖子旁显示“专家”徽章，被列在论坛主题列表下方，其个人资料会显示他们擅长的论坛。"
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "显示论坛跳转框："
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "被采纳的答案：{0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "专家"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "过去 12 个月本论坛最乐于助人的会员之一（被采纳的答案：{0}，反应：{1}）"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "本论坛专家"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "过去 12 个月被采纳答案和反应最多"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "擅长"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "过去 12 个月被采纳的答案和其他会员的反应。论坛专家拥有的最多。"
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "反应：{0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">表情回应</h3>\r\n<p>通过表情回应，你无需撰写回复就能让帖子的作者知道你喜欢这个帖子。点击帖子下方的笑脸按钮（<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>），然后选择<strong>[[BUTTON.REACTION_LIKE]]</strong>、<strong>[[BUTTON.REACTION_LOVE]]</strong>、<strong>[[BUTTON.REACTION_LAUGH]]</strong>、<strong>[[BUTTON.REACTION_HOORAY]]</strong>或<strong>[[BUTTON.REACTION_WOW]]</strong>。</p>\r\n<ul>\r\n<li>再次点击你的表情回应可将其取消，点击其他表情则可更改。</li>\r\n<li>帖子的表情回应会连同数量一起显示，将鼠标移到上面可以查看谁做出了回应。</li>\r\n<li>你不能对自己的帖子、已删除的帖子以及已锁定主题中的帖子做出回应。</li>\r\n<li>作者会收到通知，表情回应会计入个人资料（给出和收到的感谢）。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">声望</h3>\r\n<p>如果论坛使用声望系统，会员的声望会以进度条的形式显示在个人资料中。自身声望足够的会员可以在帖子的用户菜单中为其他会员增加（+1）或减少（-1）声望。</p>\r\n<h3 class=\"h6 mt-3\">问题的答案</h3>\r\n<p>发起主题的会员可以通过<strong>[[POSTS.MARK_ANSWER]]</strong>标记解答了问题的回复。该帖子会获得一个答案标记，其他读者就能快速找到解决办法。</p>"
+            "#text": "<h3 class=\"h6\">表情回应</h3>\r\n<p>通过表情回应，你无需撰写回复就能让帖子的作者知道你喜欢这个帖子。点击帖子下方的笑脸按钮（<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>），然后选择<strong>[[BUTTON.REACTION_LIKE]]</strong>、<strong>[[BUTTON.REACTION_LOVE]]</strong>、<strong>[[BUTTON.REACTION_LAUGH]]</strong>、<strong>[[BUTTON.REACTION_HOORAY]]</strong>或<strong>[[BUTTON.REACTION_WOW]]</strong>。</p>\r\n<ul>\r\n<li>再次点击你的表情回应可将其取消，点击其他表情则可更改。</li>\r\n<li>帖子的表情回应会连同数量一起显示，将鼠标移到上面可以查看谁做出了回应。</li>\r\n<li>你不能对自己的帖子、已删除的帖子以及已锁定主题中的帖子做出回应。</li>\r\n<li>作者会收到通知，表情回应会计入个人资料（给出和收到的感谢）。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">声望</h3>\r\n<p>如果论坛使用声望系统，会员的声望会以进度条的形式显示在个人资料中。自身声望足够的会员可以在帖子的用户菜单中为其他会员增加（+1）或减少（-1）声望。</p>\r\n<h3 class=\"h6 mt-3\">问题的答案</h3>\r\n<p>发起主题的会员可以通过<strong>[[POSTS.MARK_ANSWER]]</strong>标记解答了问题的回复。该帖子会获得一个答案标记，其他读者就能快速找到解决办法。</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>在过去 12 个月中，某个论坛里回复最常被采纳为答案、帖子获得其他会员反应最多的会员，就是该论坛的专家（一个被采纳的答案相当于五个反应）。他们在该论坛的帖子带有 <strong>[[EXPERTS.EXPERT]]</strong> 徽章，他们会列在论坛主题下方，会员的个人资料会在 <strong>[[EXPERTS.KNOWN_FOR]]</strong> 下显示其被采纳的答案和反应所在的论坛。</p>"
           },
           {
             "@tag": "THANKSTITLE",

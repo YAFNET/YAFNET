@@ -1773,6 +1773,17 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the experts of a forum (the members with the most accepted answers and
+    /// reactions in the forum) are shown with their posts, in the forum and in their profile.
+    /// </summary>
+    public bool ShowForumExperts
+    {
+        get => this.Registry.GetValue("ShowForumExperts", true);
+
+        set => this.Registry.SetValue("ShowForumExperts", value);
+    }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the reputation of a user can be negative.
     /// </summary>
     public bool ReputationAllowNegative

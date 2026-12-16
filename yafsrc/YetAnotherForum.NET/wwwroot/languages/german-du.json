@@ -6920,6 +6920,14 @@
             "#text": "Wenn aktiviert, wird in der Fußzeile eines Beitrags ein Hinweis angezeigt, wenn er bearbeitet wurde (mit Grund und Uhrzeit)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Experten der Foren anzeigen"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Die Mitglieder mit den meisten akzeptierten Antworten und Reaktionen in einem Forum in den letzten 12 Monaten bekommen bei ihren Beiträgen im Forum ein Abzeichen „Experte“, werden unter den Themen des Forums aufgeführt und ihr Profil zeigt die Foren, für die sie bekannt sind."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Auswahl \"Forum wechseln\" anzeigen:"
           },
@@ -12802,6 +12810,43 @@
         ]
       },
       {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Akzeptierte Antworten: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Experte"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Eines der hilfreichsten Mitglieder in diesem Forum in den letzten 12 Monaten (akzeptierte Antworten: {0}, Reaktionen: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Experten in diesem Forum"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "die meisten akzeptierten Antworten und Reaktionen in den letzten 12 Monaten"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Bekannt für"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Akzeptierte Antworten und Reaktionen anderer Mitglieder in den letzten 12 Monaten. Die Experten eines Forums haben die meisten davon."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reaktionen: {0}"
+          }
+        ]
+      },
+      {
         "@name": "FRIENDS",
         "Resource": [
           {
@@ -13793,7 +13838,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reaktionen</h3>\r\n<p>Mit einer Reaktion zeigst du dem Autor eines Beitrags, dass er dir gefällt, ohne eine Antwort zu schreiben. Klicke auf die Smiley-Schaltfläche (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) unter einem Beitrag und wähle <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> oder <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klicke erneut auf deine Reaktion, um sie zu entfernen, oder auf eine andere, um sie zu ändern.</li>\r\n<li>Die Reaktionen eines Beitrags werden mit ihrer Anzahl angezeigt, fahre mit der Maus darüber, um zu sehen, wer reagiert hat.</li>\r\n<li>Auf deine eigenen Beiträge, auf gelöschte Beiträge und in geschlossenen Themen kannst du nicht reagieren.</li>\r\n<li>Der Autor wird benachrichtigt, und die Reaktionen werden im Profil gezählt (gegebener und erhaltener Dank).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Ansehen</h3>\r\n<p>Wenn das Forum das Ansehen-System nutzt, wird das Ansehen eines Mitglieds im Profil als Balken angezeigt. Mitglieder, die selbst genug Ansehen haben, können im Benutzermenü eines Beitrags das Ansehen eines anderen Mitglieds erhöhen (+1) oder senken (-1).</p>\r\n<h3 class=\"h6 mt-3\">Die Antwort auf eine Frage</h3>\r\n<p>Das Mitglied, das ein Thema erstellt hat, kann die Antwort, die seine Frage beantwortet hat, mit <strong>[[POSTS.MARK_ANSWER]]</strong> markieren. Der Beitrag bekommt ein Antwort-Abzeichen, damit andere Leser die Lösung schnell finden.</p>"
+            "#text": "<h3 class=\"h6\">Reaktionen</h3>\r\n<p>Mit einer Reaktion zeigst du dem Autor eines Beitrags, dass er dir gefällt, ohne eine Antwort zu schreiben. Klicke auf die Smiley-Schaltfläche (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) unter einem Beitrag und wähle <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> oder <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klicke erneut auf deine Reaktion, um sie zu entfernen, oder auf eine andere, um sie zu ändern.</li>\r\n<li>Die Reaktionen eines Beitrags werden mit ihrer Anzahl angezeigt, fahre mit der Maus darüber, um zu sehen, wer reagiert hat.</li>\r\n<li>Auf deine eigenen Beiträge, auf gelöschte Beiträge und in geschlossenen Themen kannst du nicht reagieren.</li>\r\n<li>Der Autor wird benachrichtigt, und die Reaktionen werden im Profil gezählt (gegebener und erhaltener Dank).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Ansehen</h3>\r\n<p>Wenn das Forum das Ansehen-System nutzt, wird das Ansehen eines Mitglieds im Profil als Balken angezeigt. Mitglieder, die selbst genug Ansehen haben, können im Benutzermenü eines Beitrags das Ansehen eines anderen Mitglieds erhöhen (+1) oder senken (-1).</p>\r\n<h3 class=\"h6 mt-3\">Die Antwort auf eine Frage</h3>\r\n<p>Das Mitglied, das ein Thema erstellt hat, kann die Antwort, die seine Frage beantwortet hat, mit <strong>[[POSTS.MARK_ANSWER]]</strong> markieren. Der Beitrag bekommt ein Antwort-Abzeichen, damit andere Leser die Lösung schnell finden.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Die Mitglieder, deren Antworten in einem Forum in den letzten 12 Monaten am häufigsten als Lösung akzeptiert wurden und deren Beiträge die meisten Reaktionen anderer Mitglieder bekommen haben, sind die Experten des Forums (eine akzeptierte Antwort zählt so viel wie fünf Reaktionen). Ihre Beiträge im Forum haben das Abzeichen <strong>[[EXPERTS.EXPERT]]</strong>, sie werden unter den Themen des Forums aufgeführt, und das Profil eines Mitglieds zeigt unter <strong>[[EXPERTS.KNOWN_FOR]]</strong> die Foren mit seinen akzeptierten Antworten und Reaktionen.</p>"
           },
           {
             "@tag": "THANKSTITLE",
