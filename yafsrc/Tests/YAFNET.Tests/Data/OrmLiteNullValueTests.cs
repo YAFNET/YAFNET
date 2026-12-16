@@ -27,6 +27,7 @@ namespace YAF.Tests.Data;
 
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 
 using ServiceStack.DataAnnotations;
@@ -69,6 +70,25 @@ public class OrmLiteNullValueTests
         (await connection.KeyValuePairsAsync<int, int>(sql)).Should().Equal(new KeyValuePair<int, int>(1, 5), new KeyValuePair<int, int>(2, 0));
         (await connection.SqlListAsync<int>(numberSql)).Should().Equal(5, 0);
         (await connection.SelectAsync<int>(numberSql)).Should().Equal(5, 0);
+    }
+
+    [Test]
+    [Description("The id or count of a statement is a long for NULL and every integer type (NULL, short, uint or a numeric text threw)")]
+    public void To_Long_Test()
+    {
+        var toLong = typeof(OrmLiteReadCommandExtensions).GetMethod("ToLong", BindingFlags.NonPublic | BindingFlags.Static, [typeof(object)]);
+
+        long ToLong(object value) => (long)toLong!.Invoke(null, [value])!;
+
+        ToLong(null).Should().Be(0);
+        ToLong(System.DBNull.Value).Should().Be(0);
+        ToLong(5).Should().Be(5);
+        ToLong(5L).Should().Be(5);
+        ToLong((short)5).Should().Be(5);
+        ToLong(5u).Should().Be(5);
+        ToLong(5UL).Should().Be(5);
+        ToLong(5m).Should().Be(5);
+        ToLong("5").Should().Be(5);
     }
 
     [Alias("NullValueRow")]

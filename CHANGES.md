@@ -229,6 +229,7 @@ YetAnotherForum.NET Changelog
 * OrmLite PostgreSQL: ChangeColumnName() is valid SQL (RENAME COLUMN was combined with ALTER COLUMN TYPE in one ALTER TABLE, which PostgreSQL does not allow)
 * OrmLite SQL Server 2012: CREATE TABLE has the [Sequence] of an [AutoIncrement] key (it was IDENTITY) and the name of a [Default(WithConstraint = ...)] (it was left out)
 * OrmLite: InsertAsync() with selectIdentity passes its cancellation token to the query of the new id
+* OrmLite: the new id or the count of a statement is 0 for NULL (e.g. SCOPE_IDENTITY() of a table without IDENTITY) and a long for every integer type; NULL, short, uint or a numeric text threw
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

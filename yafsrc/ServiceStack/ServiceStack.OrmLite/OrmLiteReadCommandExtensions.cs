@@ -1661,12 +1661,13 @@ public static class OrmLiteReadCommandExtensions
     /// <returns>System.Int64.</returns>
     internal static long ToLong(object result)
     {
+        // NULL (SCOPE_IDENTITY() of a table without IDENTITY) is 0 and every integer type a long, they threw
         return result switch {
-            DBNull => 0,
+            null or DBNull => 0,
+            long l => l,
             int i => i,
-            decimal result1 => Convert.ToInt64(result1),
-            ulong => (long)Convert.ToUInt64(result),
-            _ => (long)result
+            ulong u => (long)u,
+            _ => Convert.ToInt64(result, System.Globalization.CultureInfo.InvariantCulture)
         };
     }
 
