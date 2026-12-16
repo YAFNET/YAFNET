@@ -116,6 +116,19 @@ public class OrmLiteExpressionTests
         this.Ids(x => (x.Id ^ 3) == 1).Should().Equal(2);
     }
 
+    [Test]
+    [Description("SQL Server: the TOP of Take() is added to the SELECT, not to the comment of TagWith() in front of it (SELECT TOP 1 SELECT)")]
+    public void SqlServer_Tag_With_Take_Test()
+    {
+        var sql = SqlServer2012Dialect.Provider.SqlExpression<ExpressionRow>().TagWith("tag").Take(1).ToSelectStatement();
+
+        sql.Should().StartWith("-- tag").And.Contain("SELECT TOP 1 \"Id\"");
+        sql.Split("SELECT").Length.Should().Be(2);
+
+        SqlServerDialect.Provider.SqlExpression<ExpressionRow>().TagWith("tag").Take(1).ToSelectStatement()
+            .Should().StartWith("-- tag").And.Contain("SELECT TOP 1 \"Id\"");
+    }
+
     private int[] Ids(System.Linq.Expressions.Expression<System.Func<ExpressionRow, bool>> where) =>
         [.. this.connection.Select(where).Select(x => x.Id).Order()];
 

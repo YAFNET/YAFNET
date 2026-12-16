@@ -150,16 +150,35 @@ public class SqlServer2012OrmLiteDialectProvider : SqlServerOrmLiteDialectProvid
     /// <param name="rows">The rows.</param>
     /// <param name="tags">The tags.</param>
     /// <returns>System.String.</returns>
-    public override string ToSelectStatement(QueryType queryType, ModelDefinition modelDef,
-                                             string selectExpression,
-                                             string bodyExpression,
-                                             string orderByExpression = null,
-                                             int? offset = null,
-                                             int? rows = null,
-                                             ISet<string> tags = null)
+    public override string ToSelectStatement(
+        QueryType queryType,
+        ModelDefinition modelDef,
+        string selectExpression,
+        string bodyExpression,
+        string orderByExpression = null,
+        int? offset = null,
+        int? rows = null,
+        ISet<string> tags = null)
+    {
+        // the tags are in front of the statement, after its TOP was added to its SELECT (TOP was added to the tags)
+        return this.WithTags(
+            this.ToUntaggedSelectStatement2012(queryType, modelDef, selectExpression, bodyExpression, orderByExpression, offset, rows),
+            tags);
+    }
+
+    /// <summary>
+    /// Converts to the select statement without its tags.
+    /// </summary>
+    private string ToUntaggedSelectStatement2012(
+        QueryType queryType,
+        ModelDefinition modelDef,
+        string selectExpression,
+        string bodyExpression,
+        string orderByExpression,
+        int? offset,
+        int? rows)
     {
         var sb = StringBuilderCache.Allocate();
-        this.ApplyTags(sb, tags);
 
         sb.Append(selectExpression)
             .Append(bodyExpression);

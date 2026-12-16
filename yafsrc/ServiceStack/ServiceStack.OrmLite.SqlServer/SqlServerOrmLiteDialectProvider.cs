@@ -2034,8 +2034,25 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
         int? rows = null,
         ISet<string> tags = null)
     {
+        // the tags are in front of the statement, after its TOP was added to its SELECT (TOP was added to the tags)
+        return this.WithTags(
+            this.ToUntaggedSelectStatement(queryType, modelDef, selectExpression, bodyExpression, orderByExpression, offset, rows),
+            tags);
+    }
+
+    /// <summary>
+    /// Converts to the select statement without its tags.
+    /// </summary>
+    private string ToUntaggedSelectStatement(
+        QueryType queryType,
+        ModelDefinition modelDef,
+        string selectExpression,
+        string bodyExpression,
+        string orderByExpression,
+        int? offset,
+        int? rows)
+    {
         var sb = StringBuilderCache.Allocate();
-        this.ApplyTags(sb, tags);
 
         sb.Append(selectExpression)
             .Append(bodyExpression);
@@ -2085,6 +2102,24 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
             $"SELECT * FROM (SELECT {selectExpression[selectType.Length..]}, ROW_NUMBER() OVER ({orderByExpression}) As RowNum {bodyExpression}) AS RowConstrainedResult WHERE RowNum > {skip} AND RowNum <= {row}";
 
         return ret;
+    }
+
+    /// <summary>
+    /// Puts the tags (TagWith()) in front of the SQL.
+    /// </summary>
+    /// <param name="sql">The SQL.</param>
+    /// <param name="tags">The tags.</param>
+    /// <returns>The SQL with its tags.</returns>
+    protected string WithTags(string sql, ISet<string> tags)
+    {
+        if (tags is not { Count: > 0 })
+        {
+            return sql;
+        }
+
+        var sb = StringBuilderCache.Allocate();
+        this.ApplyTags(sb, tags);
+        return StringBuilderCache.ReturnAndFree(sb.Append(sql));
     }
 
     /// <summary>
