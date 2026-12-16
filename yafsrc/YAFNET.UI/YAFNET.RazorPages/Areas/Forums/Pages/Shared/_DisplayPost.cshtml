@@ -147,6 +147,22 @@
         postWarnings = topicWarnings.GetValueOrDefault(Model.MessageID);
     }
 
+    // the post was changed since the previous visit of the topic (the topic page sets the visit), the quoted posts
+    // that were changed after the quote (members only: the changes are shown in the history of the post)
+    var changedSinceVisit = !Current.IsGuest && PostChangeHelper.IsChangedSinceVisit(
+                                Model,
+                                Context.Items[PostChangeHelper.PreviousVisitItem] as DateTime?,
+                                Current.PageUserID,
+                                Current.BoardSettings.EditTimeOut);
+
+    var changedQuotes = !Current.IsGuest && Model.MessageID > 0 && !postData.PostDeleted
+                            ? PostChangeHelper.GetChangedQuotes(
+                                Current.GetRepository<Message>(),
+                                Model.Message,
+                                Model.Posted,
+                                Current.BoardSettings.EditTimeOut)
+                            : [];
+
     // a member marks the topic as unread from this post on (not a deleted post, not the preview)
     var markUnreadVisible = !Current.IsGuest && Model.MessageID > 0 && !postData.PostDeleted;
 
@@ -614,6 +630,15 @@
             </header>
 
             <div class="card-body post-body">
+                @if (changedSinceVisit)
+                {
+                    <div class="post-changed" role="note">
+                        @Html.Icon("edit")
+                        <span>@Html.Raw(string.Format(Current.Get<ILocalization>().GetText("POSTS", "CHANGED_SINCE_VISIT"), Html.DisplayDateTime(DateTimeFormat.Both, Model.Edited).RenderToString()))</span>
+                        <a class="post-changed-link"
+                           href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.MessageHistory, new { m = Model.MessageID, since = ((DateTime)Context.Items[PostChangeHelper.PreviousVisitItem]).Ticks }))">@Html.LocalizedText("POSTS", "SHOW_CHANGES")</a>
+                    </div>
+                }
                 <div class="message">
                     <messagePostData show-attachments="true"
                                      show-edit-message="true"
@@ -636,6 +661,16 @@
                                               : string.Format(Current.Get<ILocalization>().GetText("WARNUSER", "POST_WARNING_OWN"), reason))
                             </div>
                         }
+                    }
+
+                    @foreach (var quote in changedQuotes)
+                    {
+                        <div class="post-changed post-changed-quote" role="note">
+                            @Html.Icon("quote-left")
+                            <span>@Html.Raw(string.Format(Current.Get<ILocalization>().GetText("POSTS", "QUOTE_CHANGED"), Html.Encode(quote.Name), Html.DisplayDateTime(DateTimeFormat.Both, quote.Edited).RenderToString()))</span>
+                            <a class="post-changed-link"
+                               href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.MessageHistory, new { m = quote.MessageId, since = Model.Posted.Ticks }))">@Html.LocalizedText("POSTS", "SHOW_CHANGES")</a>
+                        </div>
                     }
 
                     @if (Current.BoardSettings.UseCustomContextMenu)

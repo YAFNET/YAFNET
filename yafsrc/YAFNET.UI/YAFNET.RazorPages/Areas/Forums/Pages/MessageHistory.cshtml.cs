@@ -72,11 +72,47 @@ public class MessageHistoryModel : ForumPageRegistered
     /// Called when [get].
     /// </summary>
     /// <param name="m">The message ID.</param>
+    /// <param name="since">The time (UTC ticks) the reader saw the post: the version shown then is compared with the
+    /// current text (the links "Show changes" of a post changed since the last visit or of a changed quote).</param>
     /// <returns>IActionResult.</returns>
-    public IActionResult OnGet(int m)
+    public IActionResult OnGet(int m, long? since = null)
     {
-        return this.CheckAccess() ?? this.BindData();
+        var result = this.CheckAccess() ?? this.BindData();
+
+        if (result is not PageResult || since is not { } ticks || ticks <= 0 || ticks > DateTime.MaxValue.Ticks
+            || this.RevisionsList.Count < 2)
+        {
+            return result;
+        }
+
+        var seen = new DateTime(ticks, DateTimeKind.Utc);
+
+        var index = PostChangeHelper.FindVersionAt([.. this.RevisionsList.Select(r => r.Edited)], seen);
+
+        var current = this.RevisionsList.Count - 1;
+
+        if (index == current)
+        {
+            return result;
+        }
+
+        this.RevisionsList[index].Selected = true;
+        this.RevisionsList[current].Selected = true;
+
+        this.SinceText = string.Format(
+            this.GetText("MESSAGEHISTORY", "CHANGES_SINCE"),
+            this.Get<IDateTimeService>().FormatDateTimeTopic(seen));
+
+        this.DiffText = CreateDiff(this.RevisionsList[index].Message, this.RevisionsList[current].Message);
+
+        return result;
     }
+
+    /// <summary>
+    /// Gets the explanation of the shown changes (the changes since the reader saw the post), empty when the
+    /// versions were chosen in the list.
+    /// </summary>
+    public string SinceText { get; private set; }
 
     /// <summary>
     /// Redirect to the changed post
@@ -192,8 +228,6 @@ public class MessageHistoryModel : ForumPageRegistered
             this.RevisionsList[i].Selected = selected[i].Selected;
         }
 
-        var dmp = new DiffMatchPatch();
-
         var messages = this.RevisionsList.Where(item => item.Selected).ToList();
 
         if (messages.NullOrEmpty())
@@ -208,23 +242,33 @@ public class MessageHistoryModel : ForumPageRegistered
             return this.PageBoardContext.Notify(this.GetText("MESSAGEHISTORY", "SELECT_BOTH"), MessageTypes.warning);
         }
 
-        var message1 = messages[0];
-        var message2 = messages[1];
+        this.DiffText = CreateDiff(messages[0].Message, messages[1].Message);
 
+        return this.Page();
+    }
+
+    /// <summary>
+    /// Creates the html of the changes from one version to the other.
+    /// </summary>
+    /// <param name="older">The older text.</param>
+    /// <param name="newer">The newer text.</param>
+    /// <returns>The changes as html, empty if they could not be computed.</returns>
+    private static string CreateDiff(string older, string newer)
+    {
         try
         {
-            var diff = dmp.DiffMain(message1.Message, message2.Message, true);
+            var dmp = new DiffMatchPatch();
+
+            var diff = dmp.DiffMain(older ?? string.Empty, newer ?? string.Empty, true);
 
             dmp.CleanupSemantic(diff);
 
-           this.DiffText = DiffMatchPatch.PrettyHtml(diff);
+            return DiffMatchPatch.PrettyHtml(diff);
         }
         catch (Exception)
         {
-            this.DiffText = string.Empty;
+            return string.Empty;
         }
-
-        return this.Page();
     }
 
     /// <summary>

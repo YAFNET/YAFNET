@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Kai pranešimas buvo redaguotas, jame rodoma, kas jį redagavo ir kada. Spustelėkite šios pastabos istorijos mygtuką, kad atidarytumėte <strong>[[MESSAGEHISTORY.TITLE]]</strong>: joje išvardytos pranešimo versijos su data, redaguotoju ir priežastimi.</p>\r\n<ul>\r\n<li>Pažymėkite dvi versijas ir spustelėkite <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, kad pamatytumėte <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: pašalintas ir pridėtas tekstas paryškintas.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> grąžina jus prie pranešimo.</li>\r\n</ul>\r\n<p>Moderatoriai gali atkurti ankstesnę versiją su <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forumas saugo versijas administratoriaus nustatytą dienų skaičių.</p>"
+            "#text": "<p>Kai pranešimas buvo redaguotas, jame rodoma, kas jį redagavo ir kada. Spustelėkite šios pastabos istorijos mygtuką, kad atidarytumėte <strong>[[MESSAGEHISTORY.TITLE]]</strong>: joje išvardytos pranešimo versijos su data, redaguotoju ir priežastimi.</p>\r\n<ul>\r\n<li>Pažymėkite dvi versijas ir spustelėkite <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, kad pamatytumėte <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: pašalintas ir pridėtas tekstas paryškintas.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> grąžina jus prie pranešimo.</li>\r\n</ul>\r\n<p>Moderatoriai gali atkurti ankstesnę versiją su <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forumas saugo versijas administratoriaus nustatytą dienų skaičių.</p>\r\n<h3 class=\"h6 mt-3\">Pakeitimai po paskutinio apsilankymo</h3>\r\n<p>Kai kitas narys ar moderatorius pakeitė įrašą po jūsų paskutinio apsilankymo temoje, virš įrašo teksto rodoma pastaba. <strong>[[POSTS.SHOW_CHANGES]]</strong> atveria istoriją su pakeitimais nuo jūsų apsilankymo. Atsakymas, cituojantis įrašą, kuris buvo pakeistas po citavimo, po atsakymu rodo pastabą, kad žinotumėte, jog citata rodo seną tekstą.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Pakeitimai nuo tada, kai matėte įrašą ({0})."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Pranešimo redagavimo istorijos palyginimas"
@@ -15136,6 +15140,10 @@
             "#text": "Aplankyti {0} tinklaraštį"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Pakeista po paskutinio jūsų apsilankymo šioje temoje ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Pasirinkimas"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Greitas atsakymas"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Čia cituotas {0} įrašas buvo pakeistas po šio atsakymo ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rangas"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Bendrinti šią temą: nukopijuoti nuorodą arba išsiųsti el. paštu."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Rodyti pakeitimus"
           },
           {
             "@tag": "SIMILAR_TOPICS",

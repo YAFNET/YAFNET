@@ -99,6 +99,60 @@ public class MessageEditTests
         history.Select(h => h.Message).Should().Equal("version 1", "version 2");
         history[0].EditedBy.Should().Be(this.alice, "the first entry is the original post");
         history[0].Edited.Should().BeCloseTo(this.start, TimeSpan.FromSeconds(1));
+        history[0].EditReason.Should().BeNull();
+
+        // a version keeps the time it was written, its editor and the reason of its edit
+        history[1].EditedBy.Should().Be(this.bob);
+        history[1].EditReason.Should().Be("typo");
+        history[1].Edited.Should().BeAfter(this.start.AddHours(1), "version 2 was written by the first edit (now)");
+    }
+
+    [Test]
+    [Description("The version shown at a time is the newest version written before it (the history and the current text)")]
+    public async Task UpdateAsync_History_Version_At_Time_Test()
+    {
+        var message = this.AddPost(this.alice, "version 1", 0);
+
+        await this.EditAsync(message, "version 2", "typo");
+
+        // the first edit happened an hour after the post
+        var firstEdit = this.start.AddHours(1);
+        var afterFirstEdit = firstEdit.AddMinutes(30);
+
+        await this.Messages.UpdateOnlyAsync(() => new Message { Edited = firstEdit }, m => m.ID == message);
+
+        await this.EditAsync(message, "version 3", "more");
+
+        var versions = this.Repository<MessageHistory>().List(message, 30);
+
+        versions.Select(v => v.Message).Should().Equal("version 1", "version 2", "version 3");
+
+        var times = versions.Select(v => v.Edited).ToList();
+
+        versions[PostChangeHelper.FindVersionAt(times, this.start.AddMinutes(1))].Message.Should().Be("version 1");
+        versions[PostChangeHelper.FindVersionAt(times, afterFirstEdit)].Message.Should().Be("version 2");
+        versions[PostChangeHelper.FindVersionAt(times, DateTime.UtcNow.AddMinutes(1))].Message.Should().Be("version 3");
+    }
+
+    [Test]
+    [Description("A quoted post edited after the quote is a changed quote, one edited before it or unchanged is not")]
+    public async Task GetChangedQuotes_Test()
+    {
+        var changed = this.AddPost(this.alice, "changed later", 0);
+        var unchanged = this.AddPost(this.alice, "unchanged", 1);
+        var editedBefore = this.AddPost(this.alice, "edited before the quote", 2);
+
+        await this.Messages.UpdateOnlyAsync(() => new Message { Edited = this.start.AddMinutes(5) }, m => m.ID == editedBefore);
+        await this.Messages.UpdateOnlyAsync(() => new Message { Edited = this.start.AddMinutes(30) }, m => m.ID == changed);
+
+        var text = $"[quote=Alice;{changed}]a[/quote][quote=Alice;{unchanged}]b[/quote][quote=Alice;{editedBefore}]c[/quote][quote=Ghost;999999]d[/quote]";
+
+        var quotes = PostChangeHelper.GetChangedQuotes(this.Messages, text, this.start.AddMinutes(10), 30);
+
+        quotes.Should().ContainSingle();
+        quotes[0].MessageId.Should().Be(changed);
+        quotes[0].Name.Should().Be("Alice");
+        quotes[0].Edited.Should().BeCloseTo(this.start.AddMinutes(30), TimeSpan.FromSeconds(1));
     }
 
     [Test]

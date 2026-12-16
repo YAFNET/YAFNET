@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Når et innlegg er redigert, viser det hvem som redigerte det og når. Klikk på historikkknappen i denne merknaden for å åpne <strong>[[MESSAGEHISTORY.TITLE]]</strong>: den viser versjonene av innlegget med dato, redigerer og begrunnelse.</p>\r\n<ul>\r\n<li>Velg to versjoner og klikk på <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> for å se <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: den fjernede og den tilføyde teksten er uthevet.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> fører tilbake til innlegget.</li>\r\n</ul>\r\n<p>Moderatorer kan gjenopprette en tidligere versjon med <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forumet tar vare på versjonene i et antall dager som administratoren bestemmer.</p>"
+            "#text": "<p>Når et innlegg er redigert, viser det hvem som redigerte det og når. Klikk på historikkknappen i denne merknaden for å åpne <strong>[[MESSAGEHISTORY.TITLE]]</strong>: den viser versjonene av innlegget med dato, redigerer og begrunnelse.</p>\r\n<ul>\r\n<li>Velg to versjoner og klikk på <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> for å se <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: den fjernede og den tilføyde teksten er uthevet.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> fører tilbake til innlegget.</li>\r\n</ul>\r\n<p>Moderatorer kan gjenopprette en tidligere versjon med <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forumet tar vare på versjonene i et antall dager som administratoren bestemmer.</p>\r\n<h3 class=\"h6 mt-3\">Endringer siden ditt forrige besøk</h3>\r\n<p>Når et annet medlem eller en moderator har endret et innlegg etter ditt forrige besøk i emnet, viser innlegget en merknad over teksten. <strong>[[POSTS.SHOW_CHANGES]]</strong> åpner historikken med endringene siden besøket ditt. Et svar som siterer et innlegg som ble endret etter sitatet, viser en merknad under svaret, slik at du vet at sitatet viser den gamle teksten.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Endringene siden du så innlegget {0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Sammenligning av versjoner i redigeringshistorikken"
@@ -15136,6 +15140,10 @@
             "#text": "Besøk {0} sin blogg"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Endret siden ditt forrige besøk i dette emnet ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Valg"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Raskt svar"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Innlegget fra {0} som er sitert her, ble endret etter dette svaret ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rang"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Del emnet: kopier lenken eller send det på e-post."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Vis endringer"
           },
           {
             "@tag": "SIMILAR_TOPICS",

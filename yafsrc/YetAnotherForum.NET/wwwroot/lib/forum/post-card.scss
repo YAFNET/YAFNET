@@ -343,3 +343,33 @@
         margin-top: .5rem;
     }
 }
+
+// a post changed since the last visit of the topic, a quoted post changed after the quote
+.post-changed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem .5rem;
+    margin-bottom: 1rem;
+    padding: .5rem .75rem;
+    border-left: .25rem solid var(--bs-info);
+    border-radius: var(--bs-border-radius-sm);
+    font-size: .875rem;
+    background-color: var(--bs-info-bg-subtle);
+    color: var(--bs-info-text-emphasis);
+    overflow-wrap: anywhere;
+
+    .post-changed-link {
+        color: inherit;
+        font-weight: 600;
+    }
+}
+
+.post-changed-quote {
+    margin-top: 1rem;
+    margin-bottom: 0;
+
+    & + .post-changed-quote {
+        margin-top: .5rem;
+    }
+}

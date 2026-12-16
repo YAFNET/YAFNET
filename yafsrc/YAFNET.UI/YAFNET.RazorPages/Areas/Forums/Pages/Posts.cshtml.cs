@@ -393,6 +393,10 @@ public class PostsModel : ForumPage
             this.PageBoardContext.PageData.Item4.PageIndex = 0;
         }
 
+        // the posts changed since the previous visit show a note (the visit before this one)
+        this.HttpContext.Items[PostChangeHelper.PreviousVisitItem] =
+            this.Get<IReadTrackCurrentUser>().GetTopicVisit(this.PageBoardContext.PageTopicID);
+
         // Mark topic read
         this.Get<IReadTrackCurrentUser>().SetTopicRead(this.PageBoardContext.PageTopicID);
         this.Size = this.PageBoardContext.BoardSettings.PostsPerPage;

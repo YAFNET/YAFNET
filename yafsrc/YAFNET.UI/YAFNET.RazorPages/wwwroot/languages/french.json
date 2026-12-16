@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Lorsqu’un message a été modifié, il indique qui l’a modifié et quand. Cliquez sur le bouton d’historique de cette mention pour ouvrir la fenêtre <strong>[[MESSAGEHISTORY.TITLE]]</strong> : il liste les versions du message avec la date, l’auteur de la modification et la raison.</p>\r\n<ul>\r\n<li>Sélectionnez deux versions et cliquez sur <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> pour voir les <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong> : le texte supprimé et le texte ajouté sont mis en évidence.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> ramène au message.</li>\r\n</ul>\r\n<p>Les modérateurs peuvent restaurer une version précédente avec <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Le forum conserve les versions pendant un nombre de jours défini par l’administrateur.</p>"
+            "#text": "<p>Lorsqu’un message a été modifié, il indique qui l’a modifié et quand. Cliquez sur le bouton d’historique de cette mention pour ouvrir la fenêtre <strong>[[MESSAGEHISTORY.TITLE]]</strong> : il liste les versions du message avec la date, l’auteur de la modification et la raison.</p>\r\n<ul>\r\n<li>Sélectionnez deux versions et cliquez sur <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> pour voir les <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong> : le texte supprimé et le texte ajouté sont mis en évidence.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> ramène au message.</li>\r\n</ul>\r\n<p>Les modérateurs peuvent restaurer une version précédente avec <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Le forum conserve les versions pendant un nombre de jours défini par l’administrateur.</p>\r\n<h3 class=\"h6 mt-3\">Modifications depuis votre dernière visite</h3>\r\n<p>Lorsqu'un autre membre ou un modérateur a modifié un message après votre dernière visite du sujet, le message affiche une note au-dessus de son texte. <strong>[[POSTS.SHOW_CHANGES]]</strong> ouvre l'historique avec les modifications depuis votre visite. Une réponse qui cite un message modifié après la citation affiche une note sous la réponse, pour que vous sachiez que la citation montre l'ancien texte.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Les modifications depuis que vous avez vu le message le {0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Historique des modifications : comparaison des versions"
@@ -15136,6 +15140,10 @@
             "#text": "Visitez le blog de {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Modifié depuis votre dernière visite de ce sujet ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Choix"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Réponse rapide"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Le message de {0} cité ici a été modifié après cette réponse ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rang"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Partager ce sujet : copier son lien ou l'envoyer par e-mail."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Afficher les modifications"
           },
           {
             "@tag": "SIMILAR_TOPICS",

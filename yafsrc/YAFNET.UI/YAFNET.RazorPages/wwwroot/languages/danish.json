@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Når et indlæg er blevet redigeret, viser det, hvem der redigerede det og hvornår. Klik på historikknappen ved denne bemærkning for at åbne <strong>[[MESSAGEHISTORY.TITLE]]</strong>: den viser versionerne af indlægget med dato, redaktør og begrundelse.</p>\r\n<ul>\r\n<li>Vælg to versioner, og klik på <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> for at se <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: den fjernede og den tilføjede tekst er fremhævet.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> fører tilbage til indlægget.</li>\r\n</ul>\r\n<p>Moderatorer kan gendanne en tidligere version med <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forummet gemmer versionerne i et antal dage, som administratoren fastlægger.</p>"
+            "#text": "<p>Når et indlæg er blevet redigeret, viser det, hvem der redigerede det og hvornår. Klik på historikknappen ved denne bemærkning for at åbne <strong>[[MESSAGEHISTORY.TITLE]]</strong>: den viser versionerne af indlægget med dato, redaktør og begrundelse.</p>\r\n<ul>\r\n<li>Vælg to versioner, og klik på <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> for at se <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: den fjernede og den tilføjede tekst er fremhævet.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> fører tilbage til indlægget.</li>\r\n</ul>\r\n<p>Moderatorer kan gendanne en tidligere version med <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forummet gemmer versionerne i et antal dage, som administratoren fastlægger.</p>\r\n<h3 class=\"h6 mt-3\">Ændringer siden dit sidste besøg</h3>\r\n<p>Når et andet medlem eller en moderator har ændret et indlæg efter dit sidste besøg i emnet, viser indlægget en note over teksten. <strong>[[POSTS.SHOW_CHANGES]]</strong> åbner historikken med ændringerne siden dit besøg. Et svar, der citerer et indlæg, som blev ændret efter citatet, viser en note under svaret, så du ved, at citatet viser den gamle tekst.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Ændringerne siden du så indlægget den {0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Sammenligning af indlæggets redigeringshistorik"
@@ -15136,6 +15140,10 @@
             "#text": "Besøg {0}s blog"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Ændret siden dit sidste besøg i dette emne ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Svarmulighed"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Hurtigt svar"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Indlægget fra {0}, der citeres her, blev ændret efter dette svar ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rang"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Del emnet: kopiér linket eller send det via e-mail."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Vis ændringer"
           },
           {
             "@tag": "SIMILAR_TOPICS",

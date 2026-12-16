@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Quando uma mensagem foi editada, mostra quem a editou e quando. Clique no botão de histórico desse aviso para abrir o <strong>[[MESSAGEHISTORY.TITLE]]</strong>: lista as versões da mensagem com a data, quem a editou e o motivo.</p>\r\n<ul>\r\n<li>Selecione duas versões e clique em <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> para ver as <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: o texto removido e o adicionado são destacados.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> leva de volta à mensagem.</li>\r\n</ul>\r\n<p>Os moderadores podem restaurar uma versão anterior com <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. O fórum guarda as versões durante um número de dias definido pelo administrador.</p>"
+            "#text": "<p>Quando uma mensagem foi editada, mostra quem a editou e quando. Clique no botão de histórico desse aviso para abrir o <strong>[[MESSAGEHISTORY.TITLE]]</strong>: lista as versões da mensagem com a data, quem a editou e o motivo.</p>\r\n<ul>\r\n<li>Selecione duas versões e clique em <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> para ver as <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: o texto removido e o adicionado são destacados.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> leva de volta à mensagem.</li>\r\n</ul>\r\n<p>Os moderadores podem restaurar uma versão anterior com <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. O fórum guarda as versões durante um número de dias definido pelo administrador.</p>\r\n<h3 class=\"h6 mt-3\">Alterações desde a sua última visita</h3>\r\n<p>Quando outro membro ou um moderador alterou uma mensagem depois da sua última visita ao tópico, a mensagem mostra uma nota acima do texto. <strong>[[POSTS.SHOW_CHANGES]]</strong> abre o histórico com as alterações desde a sua visita. Uma resposta que cita uma mensagem alterada depois da citação mostra uma nota abaixo da resposta, para que saiba que a citação mostra o texto antigo.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "As alterações desde que viu a mensagem em {0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Comparação de versões do histórico de edições"
@@ -15136,6 +15140,10 @@
             "#text": "Visitar o blogue de {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Alterado desde a sua última visita a este tópico ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Opção"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Resposta Rápida"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "A mensagem de {0} citada aqui foi alterada depois desta resposta ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Classificação"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Partilhar este tópico: copiar a ligação ou enviá-lo por e-mail."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Mostrar alterações"
           },
           {
             "@tag": "SIMILAR_TOPICS",

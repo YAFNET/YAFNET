@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Kui postitust on muudetud, näitab see, kes seda muutis ja millal. Klõpsake selle märke ajaloonupul, et avada <strong>[[MESSAGEHISTORY.TITLE]]</strong>: see loetleb postituse versioonid koos kuupäeva, muutja ja põhjusega.</p>\r\n<ul>\r\n<li>Valige kaks versiooni ja klõpsake <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, et näha valikut <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: eemaldatud ja lisatud tekst on esile tõstetud.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> viib tagasi postituse juurde.</li>\r\n</ul>\r\n<p>Moderaatorid saavad varasema versiooni taastada valikuga <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Foorum säilitab versioone administraatori määratud arvu päevi.</p>"
+            "#text": "<p>Kui postitust on muudetud, näitab see, kes seda muutis ja millal. Klõpsake selle märke ajaloonupul, et avada <strong>[[MESSAGEHISTORY.TITLE]]</strong>: see loetleb postituse versioonid koos kuupäeva, muutja ja põhjusega.</p>\r\n<ul>\r\n<li>Valige kaks versiooni ja klõpsake <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, et näha valikut <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: eemaldatud ja lisatud tekst on esile tõstetud.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> viib tagasi postituse juurde.</li>\r\n</ul>\r\n<p>Moderaatorid saavad varasema versiooni taastada valikuga <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Foorum säilitab versioone administraatori määratud arvu päevi.</p>\r\n<h3 class=\"h6 mt-3\">Muudatused pärast sinu viimast külastust</h3>\r\n<p>Kui mõni teine liige või moderaator muutis postitust pärast sinu viimast teema külastust, näitab postitus teksti kohal märkust. <strong>[[POSTS.SHOW_CHANGES]]</strong> avab ajaloo koos muudatustega pärast sinu külastust. Vastus, mis tsiteerib pärast tsiteerimist muudetud postitust, näitab vastuse all märkust, et teaksid, et tsitaat näitab vana teksti.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Muudatused alates sellest, kui nägid postitust ({0})."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Postituse muutmise ajaloo võrdlus"
@@ -15136,6 +15140,10 @@
             "#text": "Külastage kasutaja {0} blogi"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Muudetud pärast sinu viimast külastust sellel teemal ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Valik"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Kiirvastus"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Siin tsiteeritud kasutaja {0} postitust muudeti pärast seda vastust ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Aste"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Jaga seda teemat: kopeeri link või saada see e-postiga."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Näita muudatusi"
           },
           {
             "@tag": "SIMILAR_TOPICS",

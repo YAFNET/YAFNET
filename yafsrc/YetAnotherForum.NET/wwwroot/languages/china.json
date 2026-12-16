@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>帖子被编辑后，会显示是谁在什么时间编辑了它。点击这条说明中的历史按钮即可打开<strong>[[MESSAGEHISTORY.TITLE]]</strong>：它列出帖子的各个版本，以及日期、编辑者和编辑原因。</p>\r\n<ul>\r\n<li>选择两个版本并点击<strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>，即可查看<strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>：删除和添加的文本会突出显示。</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong>可返回到帖子。</li>\r\n</ul>\r\n<p>版主可以通过<strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>恢复以前的版本。论坛会将这些版本保留管理员设定的天数。</p>"
+            "#text": "<p>帖子被编辑后，会显示是谁在什么时间编辑了它。点击这条说明中的历史按钮即可打开<strong>[[MESSAGEHISTORY.TITLE]]</strong>：它列出帖子的各个版本，以及日期、编辑者和编辑原因。</p>\r\n<ul>\r\n<li>选择两个版本并点击<strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>，即可查看<strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>：删除和添加的文本会突出显示。</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong>可返回到帖子。</li>\r\n</ul>\r\n<p>版主可以通过<strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>恢复以前的版本。论坛会将这些版本保留管理员设定的天数。</p>\r\n<h3 class=\"h6 mt-3\">自您上次访问以来的更改</h3>\r\n<p>当其他会员或版主在您上次访问主题之后更改了帖子时，该帖子会在其文本上方显示提示。<strong>[[POSTS.SHOW_CHANGES]]</strong> 会打开历史记录，显示自您访问以来的更改。如果回复引用的帖子在引用之后被更改，回复下方会显示提示，让您知道引用显示的是旧文本。</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "自您于 {0} 查看此帖子以来的更改。"
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "帖子编辑历史：版本比较"
@@ -15136,6 +15140,10 @@
             "#text": "访问 {0} 的博客"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "自您上次访问此主题以来已更改（{0}）。"
+          },
+          {
             "@tag": "CHOICE",
             "#text": "选项"
           },
@@ -15380,6 +15388,10 @@
             "#text": "快速回复"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "此处引用的 {0} 的帖子在此回复之后被更改（{1}）。"
+          },
+          {
             "@tag": "RANK",
             "#text": "等级"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "分享此主题：复制链接或通过电子邮件发送。"
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "显示更改"
           },
           {
             "@tag": "SIMILAR_TOPICS",

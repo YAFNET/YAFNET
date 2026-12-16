@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Cuando un mensaje ha sido editado, muestra quién lo editó y cuándo. Haga clic en el botón de historial de esa nota para abrir el <strong>[[MESSAGEHISTORY.TITLE]]</strong>: enumera las versiones del mensaje con la fecha, quién lo editó y el motivo.</p>\r\n<ul>\r\n<li>Seleccione dos versiones y haga clic en <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> para ver los <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: el texto eliminado y el añadido aparecen resaltados.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> le lleva de vuelta al mensaje.</li>\r\n</ul>\r\n<p>Los moderadores pueden restaurar una versión anterior con <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. El foro conserva las versiones durante un número de días que define el administrador.</p>"
+            "#text": "<p>Cuando un mensaje ha sido editado, muestra quién lo editó y cuándo. Haga clic en el botón de historial de esa nota para abrir el <strong>[[MESSAGEHISTORY.TITLE]]</strong>: enumera las versiones del mensaje con la fecha, quién lo editó y el motivo.</p>\r\n<ul>\r\n<li>Seleccione dos versiones y haga clic en <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> para ver los <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: el texto eliminado y el añadido aparecen resaltados.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> le lleva de vuelta al mensaje.</li>\r\n</ul>\r\n<p>Los moderadores pueden restaurar una versión anterior con <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. El foro conserva las versiones durante un número de días que define el administrador.</p>\r\n<h3 class=\"h6 mt-3\">Cambios desde tu última visita</h3>\r\n<p>Cuando otro miembro o un moderador modificó un mensaje después de tu última visita al tema, el mensaje muestra una nota encima del texto. <strong>[[POSTS.SHOW_CHANGES]]</strong> abre el historial con los cambios desde tu visita. Una respuesta que cita un mensaje modificado después de la cita muestra una nota debajo de la respuesta, para que sepas que la cita muestra el texto antiguo.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Los cambios desde que viste el mensaje el {0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Comparación de versiones del historial de ediciones"
@@ -15136,6 +15140,10 @@
             "#text": "Visitar el blog de {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Modificado desde tu última visita a este tema ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Opción"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Respuesta rápida"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "El mensaje de {0} citado aquí se modificó después de esta respuesta ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rango"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Compartir este tema: copiar su enlace o enviarlo por correo electrónico."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Mostrar cambios"
           },
           {
             "@tag": "SIMILAR_TOPICS",

@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>عندما تُعدَّل مشاركة، تُظهر من عدّلها ومتى. انقر على زر السجل في هذا التنبيه لفتح <strong>[[MESSAGEHISTORY.TITLE]]</strong>: يسرد نسخ المشاركة مع التاريخ والشخص الذي عدّلها والسبب.</p>\r\n<ul>\r\n<li>حدّد نسختين وانقر على <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> لترى <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: يُميَّز النص المحذوف والنص المضاف.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> يعيدك إلى المشاركة.</li>\r\n</ul>\r\n<p>يمكن للمشرفين استعادة نسخة سابقة باستخدام <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. ويحتفظ المنتدى بالنسخ لعدد من الأيام يحدده المدير.</p>"
+            "#text": "<p>عندما تُعدَّل مشاركة، تُظهر من عدّلها ومتى. انقر على زر السجل في هذا التنبيه لفتح <strong>[[MESSAGEHISTORY.TITLE]]</strong>: يسرد نسخ المشاركة مع التاريخ والشخص الذي عدّلها والسبب.</p>\r\n<ul>\r\n<li>حدّد نسختين وانقر على <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> لترى <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: يُميَّز النص المحذوف والنص المضاف.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> يعيدك إلى المشاركة.</li>\r\n</ul>\r\n<p>يمكن للمشرفين استعادة نسخة سابقة باستخدام <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. ويحتفظ المنتدى بالنسخ لعدد من الأيام يحدده المدير.</p>\r\n<h3 class=\"h6 mt-3\">التغييرات منذ زيارتك الأخيرة</h3>\r\n<p>عندما يغيّر عضو آخر أو مشرف مشاركة بعد زيارتك الأخيرة للموضوع، تعرض المشاركة ملاحظة فوق نصها. يفتح <strong>[[POSTS.SHOW_CHANGES]]</strong> السجل مع التغييرات منذ زيارتك. الرد الذي يقتبس مشاركة تم تغييرها بعد الاقتباس يعرض ملاحظة أسفل الرد، لتعرف أن الاقتباس يعرض النص القديم.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "التغييرات منذ أن شاهدت المشاركة في {0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "سجل تعديلات المشاركة: مقارنة النسخ"
@@ -15136,6 +15140,10 @@
             "#text": "زيارة مدونة {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "تم تغييرها منذ زيارتك الأخيرة لهذا الموضوع ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "الخيار"
           },
@@ -15380,6 +15388,10 @@
             "#text": "رد سريع"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "تم تغيير مشاركة {0} المقتبسة هنا بعد هذا الرد ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "الرتبة "
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "شارك هذا الموضوع: انسخ رابطه أو أرسله عبر البريد الإلكتروني."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "عرض التغييرات"
           },
           {
             "@tag": "SIMILAR_TOPICS",

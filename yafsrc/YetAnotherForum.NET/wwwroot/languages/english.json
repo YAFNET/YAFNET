@@ -13050,7 +13050,7 @@
                 },
                 {
                     "@tag": "HISTORYCONTENT",
-                    "#text": "<p>When a post was edited, it shows who edited it and when. Click the history button of this note to open the <strong>[[MESSAGEHISTORY.TITLE]]</strong>: it lists the versions of the post with the date, the editor and the reason.</p>\r\n<ul>\r\n<li>Select two versions and click <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> to see the <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: the removed and the added text are highlighted.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> leads back to the post.</li>\r\n</ul>\r\n<p>Moderators can restore an earlier version with <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. The forum keeps the versions for a number of days set by the administrator.</p>"
+                    "#text": "<p>When a post was edited, it shows who edited it and when. Click the history button of this note to open the <strong>[[MESSAGEHISTORY.TITLE]]</strong>: it lists the versions of the post with the date, the editor and the reason.</p>\r\n<ul>\r\n<li>Select two versions and click <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> to see the <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: the removed and the added text are highlighted.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> leads back to the post.</li>\r\n</ul>\r\n<p>Moderators can restore an earlier version with <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. The forum keeps the versions for a number of days set by the administrator.</p>\r\n<h3 class=\"h6 mt-3\">Changes since your last visit</h3>\r\n<p>When another member or a moderator changed a post after your last visit of the topic, the post shows a note above its text. <strong>[[POSTS.SHOW_CHANGES]]</strong> opens the history with the changes since your visit. A reply that quotes a post which was changed after the quote shows a note below the reply, so you know the quote shows the old text.</p>"
                 },
                 {
                     "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
         {
             "@name": "MESSAGEHISTORY",
             "Resource": [
+                {
+                    "@tag": "CHANGES_SINCE",
+                    "#text": "The changes since you saw the post on {0}."
+                },
                 {
                     "@tag": "COMPARE_TITLE",
                     "#text": "Message Edit History Post Comparison"
@@ -15201,6 +15205,10 @@
                     "#text": "Visit {0}'s Blog"
                 },
                 {
+                    "@tag": "CHANGED_SINCE_VISIT",
+                    "#text": "Changed since your last visit to this topic ({0})."
+                },
+                {
                     "@tag": "CHOICE",
                     "#text": "Choice"
                 },
@@ -15445,6 +15453,10 @@
                     "#text": "Quick Reply"
                 },
                 {
+                    "@tag": "QUOTE_CHANGED",
+                    "#text": "The post of {0} quoted here was changed after this reply ({1})."
+                },
+                {
                     "@tag": "RANK",
                     "#text": "Rank"
                 },
@@ -15475,6 +15487,10 @@
                 {
                     "@tag": "SHARE_TOOLTIP",
                     "#text": "Share this topic: copy its link or send it by email."
+                },
+                {
+                    "@tag": "SHOW_CHANGES",
+                    "#text": "Show changes"
                 },
                 {
                     "@tag": "SIMILAR_TOPICS",

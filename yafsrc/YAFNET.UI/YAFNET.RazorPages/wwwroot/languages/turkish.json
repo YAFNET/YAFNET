@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Bir mesaj düzenlendiğinde, kimin ne zaman düzenlediğini gösterir. <strong>[[MESSAGEHISTORY.TITLE]]</strong> sayfasını açmak için bu notun geçmiş düğmesine tıklayın: sayfa mesajın sürümlerini tarih, düzenleyen kişi ve nedenle birlikte listeler.</p>\r\n<ul>\r\n<li>İki sürüm seçin ve <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> düğmesine tıklayarak <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong> görün: kaldırılan ve eklenen metin vurgulanır.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> sizi mesaja geri götürür.</li>\r\n</ul>\r\n<p>Moderatörler önceki bir sürümü <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong> ile geri yükleyebilir. Forum sürümleri yöneticinin belirlediği gün sayısı kadar saklar.</p>"
+            "#text": "<p>Bir mesaj düzenlendiğinde, kimin ne zaman düzenlediğini gösterir. <strong>[[MESSAGEHISTORY.TITLE]]</strong> sayfasını açmak için bu notun geçmiş düğmesine tıklayın: sayfa mesajın sürümlerini tarih, düzenleyen kişi ve nedenle birlikte listeler.</p>\r\n<ul>\r\n<li>İki sürüm seçin ve <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> düğmesine tıklayarak <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong> görün: kaldırılan ve eklenen metin vurgulanır.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> sizi mesaja geri götürür.</li>\r\n</ul>\r\n<p>Moderatörler önceki bir sürümü <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong> ile geri yükleyebilir. Forum sürümleri yöneticinin belirlediği gün sayısı kadar saklar.</p>\r\n<h3 class=\"h6 mt-3\">Son ziyaretinizden beri yapılan değişiklikler</h3>\r\n<p>Başka bir üye veya bir moderatör, konuyu son ziyaretinizden sonra bir gönderiyi değiştirdiğinde, gönderinin metninin üstünde bir not görünür. <strong>[[POSTS.SHOW_CHANGES]]</strong> ziyaretinizden beri yapılan değişikliklerle geçmişi açar. Alıntıdan sonra değiştirilen bir gönderiyi alıntılayan bir yanıtın altında bir not görünür; böylece alıntının eski metni gösterdiğini bilirsiniz.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Gönderiyi {0} tarihinde gördüğünüzden beri yapılan değişiklikler."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Mesaj Düzenleme Geçmişi - Karşılaştırma"
@@ -15136,6 +15140,10 @@
             "#text": "{0} kullanıcısının blogunu ziyaret et"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Bu konuyu son ziyaretinizden beri değiştirildi ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Seçenek"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Hızlı Cevapla"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Burada alıntılanan {0} gönderisi bu yanıttan sonra değiştirildi ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rütbe"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Bu konuyu paylaşın: bağlantısını kopyalayın veya e-posta ile gönderin."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Değişiklikleri göster"
           },
           {
             "@tag": "SIMILAR_TOPICS",

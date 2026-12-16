@@ -63,6 +63,15 @@ public interface IReadTrackCurrentUser
     DateTime GetTopicRead(int topicId, DateTime? readTimeOverride);
 
     /// <summary>
+    /// Gets the time the user last opened the topic itself (not the read time of its forum or of the last visit).
+    /// </summary>
+    /// <param name="topicId">The topic id.</param>
+    /// <returns>
+    /// The read time, <see langword="null"/> when the user is a guest or never opened the topic.
+    /// </returns>
+    DateTime? GetTopicVisit(int topicId);
+
+    /// <summary>
     /// Marks the forum as read now.
     /// </summary>
     /// <param name="forumId">

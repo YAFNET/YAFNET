@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Când o postare a fost editată, ea arată cine a editat-o și când. Faceți clic pe butonul de istoric al acestei mențiuni pentru a deschide <strong>[[MESSAGEHISTORY.TITLE]]</strong>: acesta enumeră versiunile postării cu data, autorul modificării și motivul.</p>\r\n<ul>\r\n<li>Selectați două versiuni și faceți clic pe <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> pentru a vedea <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: textul eliminat și cel adăugat sunt evidențiate.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> vă duce înapoi la postare.</li>\r\n</ul>\r\n<p>Moderatorii pot restaura o versiune anterioară cu <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forumul păstrează versiunile un număr de zile stabilit de administrator.</p>"
+            "#text": "<p>Când o postare a fost editată, ea arată cine a editat-o și când. Faceți clic pe butonul de istoric al acestei mențiuni pentru a deschide <strong>[[MESSAGEHISTORY.TITLE]]</strong>: acesta enumeră versiunile postării cu data, autorul modificării și motivul.</p>\r\n<ul>\r\n<li>Selectați două versiuni și faceți clic pe <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> pentru a vedea <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: textul eliminat și cel adăugat sunt evidențiate.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> vă duce înapoi la postare.</li>\r\n</ul>\r\n<p>Moderatorii pot restaura o versiune anterioară cu <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forumul păstrează versiunile un număr de zile stabilit de administrator.</p>\r\n<h3 class=\"h6 mt-3\">Modificări de la ultima ta vizită</h3>\r\n<p>Când un alt membru sau un moderator a modificat un mesaj după ultima ta vizită în subiect, mesajul afișează o notă deasupra textului. <strong>[[POSTS.SHOW_CHANGES]]</strong> deschide istoricul cu modificările de la vizita ta. Un răspuns care citează un mesaj modificat după citare afișează o notă sub răspuns, ca să știi că citatul arată textul vechi.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Modificările de când ai văzut mesajul pe {0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Istoricul editărilor - compararea versiunilor postării"
@@ -15136,6 +15140,10 @@
             "#text": "Vizitează blogul lui {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Modificat de la ultima ta vizită în acest subiect ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Alegere"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Răspuns rapid"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Mesajul lui {0} citat aici a fost modificat după acest răspuns ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rang"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Distribuiți acest subiect: copiați linkul sau trimiteți-l prin e-mail."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Arată modificările"
           },
           {
             "@tag": "SIMILAR_TOPICS",

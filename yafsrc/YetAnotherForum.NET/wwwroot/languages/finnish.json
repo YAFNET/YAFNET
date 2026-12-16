@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Kun viestiä on muokattu, siinä näkyy, kuka sitä muokkasi ja milloin. Napsauta tämän merkinnän historiapainiketta avataksesi sivun <strong>[[MESSAGEHISTORY.TITLE]]</strong>: siinä luetellaan viestin versiot päivämäärineen, muokkaajineen ja syineen.</p>\r\n<ul>\r\n<li>Valitse kaksi versiota ja napsauta <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> nähdäksesi kohdan <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: poistettu ja lisätty teksti on korostettu.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> vie takaisin viestiin.</li>\r\n</ul>\r\n<p>Moderaattorit voivat palauttaa aiemman version valinnalla <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Foorumi säilyttää versioita ylläpitäjän määräämän määrän päiviä.</p>"
+            "#text": "<p>Kun viestiä on muokattu, siinä näkyy, kuka sitä muokkasi ja milloin. Napsauta tämän merkinnän historiapainiketta avataksesi sivun <strong>[[MESSAGEHISTORY.TITLE]]</strong>: siinä luetellaan viestin versiot päivämäärineen, muokkaajineen ja syineen.</p>\r\n<ul>\r\n<li>Valitse kaksi versiota ja napsauta <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> nähdäksesi kohdan <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: poistettu ja lisätty teksti on korostettu.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> vie takaisin viestiin.</li>\r\n</ul>\r\n<p>Moderaattorit voivat palauttaa aiemman version valinnalla <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Foorumi säilyttää versioita ylläpitäjän määräämän määrän päiviä.</p>\r\n<h3 class=\"h6 mt-3\">Muutokset edellisen vierailusi jälkeen</h3>\r\n<p>Kun toinen jäsen tai valvoja on muuttanut viestiä edellisen vierailusi jälkeen, viestin tekstin yläpuolella näkyy huomautus. <strong>[[POSTS.SHOW_CHANGES]]</strong> avaa historian, jossa näkyvät muutokset vierailusi jälkeen. Vastauksen alla näkyy huomautus, jos sen lainaamaa viestiä on muutettu lainauksen jälkeen, joten tiedät lainauksen näyttävän vanhan tekstin.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Muutokset sen jälkeen, kun näit viestin ({0})."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Viestin muokkaushistorian versioiden vertailu"
@@ -15136,6 +15140,10 @@
             "#text": "Käy käyttäjän {0} blogissa"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Muutettu edellisen vierailusi jälkeen tässä aiheessa ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Vaihtoehto"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Nopea vastaus"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Tässä lainattua käyttäjän {0} viestiä on muutettu tämän vastauksen jälkeen ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Arvo"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Jaa aihe: kopioi sen linkki tai lähetä se sähköpostilla."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Näytä muutokset"
           },
           {
             "@tag": "SIMILAR_TOPICS",

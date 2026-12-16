@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>כשהודעה נערכה, היא מציגה מי ערך אותה ומתי. לחצו על כפתור ההיסטוריה שבהערה הזו כדי לפתוח את <strong>[[MESSAGEHISTORY.TITLE]]</strong>: היא מפרטת את הגרסאות של ההודעה עם התאריך, העורך והסיבה.</p>\r\n<ul>\r\n<li>בחרו שתי גרסאות ולחצו על <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> כדי לראות את <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: הטקסט שהוסר והטקסט שנוסף מודגשים.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> מחזיר אל ההודעה.</li>\r\n</ul>\r\n<p>מנחים יכולים לשחזר גרסה קודמת בעזרת <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. הפורום שומר את הגרסאות למספר ימים שקובע המנהל.</p>"
+            "#text": "<p>כשהודעה נערכה, היא מציגה מי ערך אותה ומתי. לחצו על כפתור ההיסטוריה שבהערה הזו כדי לפתוח את <strong>[[MESSAGEHISTORY.TITLE]]</strong>: היא מפרטת את הגרסאות של ההודעה עם התאריך, העורך והסיבה.</p>\r\n<ul>\r\n<li>בחרו שתי גרסאות ולחצו על <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> כדי לראות את <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: הטקסט שהוסר והטקסט שנוסף מודגשים.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> מחזיר אל ההודעה.</li>\r\n</ul>\r\n<p>מנחים יכולים לשחזר גרסה קודמת בעזרת <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. הפורום שומר את הגרסאות למספר ימים שקובע המנהל.</p>\r\n<h3 class=\"h6 mt-3\">שינויים מאז ביקורך האחרון</h3>\r\n<p>כאשר חבר אחר או מנחה שינו הודעה אחרי ביקורך האחרון בנושא, ההודעה מציגה הערה מעל הטקסט שלה. <strong>[[POSTS.SHOW_CHANGES]]</strong> פותח את ההיסטוריה עם השינויים מאז ביקורך. תגובה שמצטטת הודעה ששונתה אחרי הציטוט מציגה הערה מתחת לתגובה, כדי שתדע שהציטוט מציג את הטקסט הישן.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "השינויים מאז שראית את ההודעה ב-{0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "השוואת גרסאות בהיסטוריית העריכה של ההודעה"
@@ -15136,6 +15140,10 @@
             "#text": "בקר בבלוג של {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "שונה מאז ביקורך האחרון בנושא זה ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "אפשרות"
           },
@@ -15380,6 +15388,10 @@
             "#text": "תגובה מהירה"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "ההודעה של {0} שמצוטטת כאן שונתה אחרי תגובה זו ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "דרגה"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "שיתוף הדיון: העתקת הקישור או שליחתו בדוא״ל."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "הצג שינויים"
           },
           {
             "@tag": "SIMILAR_TOPICS",

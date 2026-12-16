@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Keď bol príspevok upravený, zobrazuje, kto ho upravil a kedy. Kliknutím na tlačidlo histórie pri tejto poznámke otvoríte <strong>[[MESSAGEHISTORY.TITLE]]</strong>: zobrazuje verzie príspevku s dátumom, autorom úpravy a dôvodom.</p>\r\n<ul>\r\n<li>Označte dve verzie a kliknite na <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, ak chcete vidieť <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: odstránený a pridaný text je zvýraznený.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> vás vráti späť k príspevku.</li>\r\n</ul>\r\n<p>Moderátori môžu obnoviť predchádzajúcu verziu pomocou <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Fórum uchováva verzie počas počtu dní, ktorý nastaví administrátor.</p>"
+            "#text": "<p>Keď bol príspevok upravený, zobrazuje, kto ho upravil a kedy. Kliknutím na tlačidlo histórie pri tejto poznámke otvoríte <strong>[[MESSAGEHISTORY.TITLE]]</strong>: zobrazuje verzie príspevku s dátumom, autorom úpravy a dôvodom.</p>\r\n<ul>\r\n<li>Označte dve verzie a kliknite na <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, ak chcete vidieť <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: odstránený a pridaný text je zvýraznený.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> vás vráti späť k príspevku.</li>\r\n</ul>\r\n<p>Moderátori môžu obnoviť predchádzajúcu verziu pomocou <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Fórum uchováva verzie počas počtu dní, ktorý nastaví administrátor.</p>\r\n<h3 class=\"h6 mt-3\">Zmeny od vašej poslednej návštevy</h3>\r\n<p>Keď iný člen alebo moderátor zmenil príspevok po vašej poslednej návšteve témy, príspevok zobrazí nad textom poznámku. <strong>[[POSTS.SHOW_CHANGES]]</strong> otvorí históriu so zmenami od vašej návštevy. Odpoveď, ktorá cituje príspevok zmenený po citácii, zobrazí pod odpoveďou poznámku, aby ste vedeli, že citácia ukazuje starý text.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Zmeny odvtedy, čo ste videli príspevok ({0})."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "História úprav príspevku – porovnanie"
@@ -15136,6 +15140,10 @@
             "#text": "Navštíviť blog používateľa {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Zmenené od vašej poslednej návštevy tejto témy ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Možnosť"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Rýchla odpoveď"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Tu citovaný príspevok používateľa {0} bol zmenený po tejto odpovedi ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Hodnosť"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Zdieľať túto tému: skopírovať odkaz alebo ju poslať e-mailom."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Zobraziť zmeny"
           },
           {
             "@tag": "SIMILAR_TOPICS",

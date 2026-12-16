@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>När ett inlägg har redigerats visar det vem som redigerade det och när. Klicka på historikknappen i den anteckningen för att öppna <strong>[[MESSAGEHISTORY.TITLE]]</strong>: där listas inläggets versioner med datum, redigerare och anledning.</p>\r\n<ul>\r\n<li>Markera två versioner och klicka på <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> för att se <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: den borttagna och den tillagda texten är markerade.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> leder tillbaka till inlägget.</li>\r\n</ul>\r\n<p>Moderatorer kan återställa en tidigare version med <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forumet sparar versionerna under ett antal dagar som administratören bestämmer.</p>"
+            "#text": "<p>När ett inlägg har redigerats visar det vem som redigerade det och när. Klicka på historikknappen i den anteckningen för att öppna <strong>[[MESSAGEHISTORY.TITLE]]</strong>: där listas inläggets versioner med datum, redigerare och anledning.</p>\r\n<ul>\r\n<li>Markera två versioner och klicka på <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> för att se <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: den borttagna och den tillagda texten är markerade.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> leder tillbaka till inlägget.</li>\r\n</ul>\r\n<p>Moderatorer kan återställa en tidigare version med <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forumet sparar versionerna under ett antal dagar som administratören bestämmer.</p>\r\n<h3 class=\"h6 mt-3\">Ändringar sedan ditt senaste besök</h3>\r\n<p>När en annan medlem eller en moderator har ändrat ett inlägg efter ditt senaste besök i ämnet visar inlägget en notis ovanför texten. <strong>[[POSTS.SHOW_CHANGES]]</strong> öppnar historiken med ändringarna sedan ditt besök. Ett svar som citerar ett inlägg som ändrades efter citatet visar en notis under svaret, så att du vet att citatet visar den gamla texten.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Ändringarna sedan du såg inlägget {0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Jämförelse av inläggets redigeringshistorik"
@@ -15136,6 +15140,10 @@
             "#text": "Besök {0}s blogg"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Ändrat sedan ditt senaste besök i det här ämnet ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Alternativ"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Snabbt svar"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Inlägget från {0} som citeras här ändrades efter det här svaret ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rang"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Dela ämnet: kopiera länken eller skicka det via e-post."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Visa ändringar"
           },
           {
             "@tag": "SIMILAR_TOPICS",

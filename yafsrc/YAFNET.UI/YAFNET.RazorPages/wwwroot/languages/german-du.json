@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Wenn ein Beitrag bearbeitet wurde, zeigt er, wer ihn wann bearbeitet hat. Klicke auf die Verlaufs-Schaltfläche dieses Hinweises, um den <strong>[[MESSAGEHISTORY.TITLE]]</strong> zu öffnen: Er listet die Versionen des Beitrags mit Datum, Bearbeiter und Grund auf.</p>\r\n<ul>\r\n<li>Wähle zwei Versionen aus und klicke auf <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, um die <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong> zu sehen: Der entfernte und der hinzugefügte Text sind hervorgehoben.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> führt zurück zum Beitrag.</li>\r\n</ul>\r\n<p>Moderatoren können mit <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong> eine frühere Version wiederherstellen. Das Forum bewahrt die Versionen für eine vom Administrator festgelegte Anzahl von Tagen auf.</p>"
+            "#text": "<p>Wenn ein Beitrag bearbeitet wurde, zeigt er, wer ihn wann bearbeitet hat. Klicke auf die Verlaufs-Schaltfläche dieses Hinweises, um den <strong>[[MESSAGEHISTORY.TITLE]]</strong> zu öffnen: Er listet die Versionen des Beitrags mit Datum, Bearbeiter und Grund auf.</p>\r\n<ul>\r\n<li>Wähle zwei Versionen aus und klicke auf <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, um die <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong> zu sehen: Der entfernte und der hinzugefügte Text sind hervorgehoben.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> führt zurück zum Beitrag.</li>\r\n</ul>\r\n<p>Moderatoren können mit <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong> eine frühere Version wiederherstellen. Das Forum bewahrt die Versionen für eine vom Administrator festgelegte Anzahl von Tagen auf.</p>\r\n<h3 class=\"h6 mt-3\">Änderungen seit deinem letzten Besuch</h3>\r\n<p>Wenn ein anderes Mitglied oder ein Moderator einen Beitrag nach deinem letzten Besuch des Themas geändert hat, zeigt der Beitrag einen Hinweis über seinem Text. <strong>[[POSTS.SHOW_CHANGES]]</strong> öffnet den Verlauf mit den Änderungen seit deinem Besuch. Eine Antwort, die einen Beitrag zitiert, der nach dem Zitat geändert wurde, zeigt einen Hinweis unter der Antwort, damit du weißt, dass das Zitat den alten Text zeigt.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Die Änderungen, seit du den Beitrag am {0} gesehen hast."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Vergleich der Versionen des Beitrags"
@@ -15136,6 +15140,10 @@
             "#text": "Blog von {0} besuchen"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Geändert seit deinem letzten Besuch in diesem Thema ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Antwort"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Schnellantwort"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Der hier zitierte Beitrag von {0} wurde nach dieser Antwort geändert ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rang"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Dieses Thema teilen: Link kopieren oder per E-Mail senden."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Änderungen anzeigen"
           },
           {
             "@tag": "SIMILAR_TOPICS",

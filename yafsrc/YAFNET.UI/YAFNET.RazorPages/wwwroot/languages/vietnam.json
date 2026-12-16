@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Khi một bài viết đã được sửa, bài viết sẽ hiển thị ai đã sửa và khi nào. Nhấp vào nút lịch sử của ghi chú này để mở <strong>[[MESSAGEHISTORY.TITLE]]</strong>: trang này liệt kê các phiên bản của bài viết cùng ngày, người sửa và lý do.</p>\r\n<ul>\r\n<li>Chọn hai phiên bản và nhấp vào <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> để xem <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: phần văn bản bị xóa và được thêm sẽ được làm nổi bật.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> đưa bạn quay lại bài viết.</li>\r\n</ul>\r\n<p>Người điều hành có thể khôi phục một phiên bản trước bằng <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Diễn đàn lưu giữ các phiên bản trong số ngày do quản trị viên quy định.</p>"
+            "#text": "<p>Khi một bài viết đã được sửa, bài viết sẽ hiển thị ai đã sửa và khi nào. Nhấp vào nút lịch sử của ghi chú này để mở <strong>[[MESSAGEHISTORY.TITLE]]</strong>: trang này liệt kê các phiên bản của bài viết cùng ngày, người sửa và lý do.</p>\r\n<ul>\r\n<li>Chọn hai phiên bản và nhấp vào <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> để xem <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: phần văn bản bị xóa và được thêm sẽ được làm nổi bật.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> đưa bạn quay lại bài viết.</li>\r\n</ul>\r\n<p>Người điều hành có thể khôi phục một phiên bản trước bằng <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Diễn đàn lưu giữ các phiên bản trong số ngày do quản trị viên quy định.</p>\r\n<h3 class=\"h6 mt-3\">Thay đổi kể từ lần ghé thăm trước</h3>\r\n<p>Khi một thành viên khác hoặc người điều hành đã thay đổi bài viết sau lần cuối bạn xem chủ đề, bài viết sẽ hiển thị một ghi chú phía trên nội dung. <strong>[[POSTS.SHOW_CHANGES]]</strong> mở lịch sử với các thay đổi kể từ lần ghé thăm của bạn. Một trả lời trích dẫn bài viết đã bị thay đổi sau khi trích dẫn sẽ hiển thị ghi chú bên dưới trả lời, để bạn biết trích dẫn hiển thị nội dung cũ.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Các thay đổi kể từ khi bạn xem bài viết vào {0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "So sánh lịch sử chỉnh sửa bài viết"
@@ -15136,6 +15140,10 @@
             "#text": "Ghé thăm Blog của {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Đã thay đổi kể từ lần cuối bạn xem chủ đề này ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Lựa chọn"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Trả lời nhanh"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Bài viết của {0} được trích dẫn ở đây đã bị thay đổi sau trả lời này ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Cấp bậc"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Chia sẻ chủ đề này: sao chép liên kết hoặc gửi qua e-mail."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Xem thay đổi"
           },
           {
             "@tag": "SIMILAR_TOPICS",

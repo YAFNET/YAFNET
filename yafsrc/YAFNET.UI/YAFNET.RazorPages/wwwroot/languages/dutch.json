@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Als een bericht is bewerkt, toont het wie het heeft bewerkt en wanneer. Klik op de geschiedenisknop van deze melding om de <strong>[[MESSAGEHISTORY.TITLE]]</strong> te openen: die toont de versies van het bericht met de datum, de bewerker en de reden.</p>\r\n<ul>\r\n<li>Selecteer twee versies en klik op <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> om de <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong> te zien: de verwijderde en de toegevoegde tekst zijn gemarkeerd.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> brengt je terug naar het bericht.</li>\r\n</ul>\r\n<p>Moderators kunnen een eerdere versie herstellen met <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Het forum bewaart de versies gedurende een door de beheerder ingesteld aantal dagen.</p>"
+            "#text": "<p>Als een bericht is bewerkt, toont het wie het heeft bewerkt en wanneer. Klik op de geschiedenisknop van deze melding om de <strong>[[MESSAGEHISTORY.TITLE]]</strong> te openen: die toont de versies van het bericht met de datum, de bewerker en de reden.</p>\r\n<ul>\r\n<li>Selecteer twee versies en klik op <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> om de <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong> te zien: de verwijderde en de toegevoegde tekst zijn gemarkeerd.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> brengt je terug naar het bericht.</li>\r\n</ul>\r\n<p>Moderators kunnen een eerdere versie herstellen met <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Het forum bewaart de versies gedurende een door de beheerder ingesteld aantal dagen.</p>\r\n<h3 class=\"h6 mt-3\">Wijzigingen sinds je laatste bezoek</h3>\r\n<p>Als een ander lid of een moderator een bericht heeft gewijzigd na je laatste bezoek aan het onderwerp, toont het bericht een melding boven de tekst. <strong>[[POSTS.SHOW_CHANGES]]</strong> opent de geschiedenis met de wijzigingen sinds je bezoek. Een antwoord dat een bericht citeert dat na het citaat is gewijzigd, toont een melding onder het antwoord, zodat je weet dat het citaat de oude tekst toont.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "De wijzigingen sinds je het bericht zag op {0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Vergelijking van versies van het bericht"
@@ -15136,6 +15140,10 @@
             "#text": "Blog van {0} bezoeken"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Gewijzigd sinds je laatste bezoek aan dit onderwerp ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Keuze"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Snel antwoorden"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Het hier geciteerde bericht van {0} is na dit antwoord gewijzigd ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rang"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Dit topic delen: de link kopiëren of per e-mail versturen."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Wijzigingen tonen"
           },
           {
             "@tag": "SIMILAR_TOPICS",

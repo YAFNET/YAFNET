@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Gdy post został edytowany, pokazuje, kto go edytował i kiedy. Kliknij przycisk historii przy tej informacji, aby otworzyć <strong>[[MESSAGEHISTORY.TITLE]]</strong>: wymienia ona wersje postu z datą, osobą edytującą i powodem.</p>\r\n<ul>\r\n<li>Zaznacz dwie wersje i kliknij <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, aby zobaczyć <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: usunięty i dodany tekst są wyróżnione.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> prowadzi z powrotem do postu.</li>\r\n</ul>\r\n<p>Moderatorzy mogą przywrócić wcześniejszą wersję przyciskiem <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forum przechowuje wersje przez liczbę dni ustaloną przez administratora.</p>"
+            "#text": "<p>Gdy post został edytowany, pokazuje, kto go edytował i kiedy. Kliknij przycisk historii przy tej informacji, aby otworzyć <strong>[[MESSAGEHISTORY.TITLE]]</strong>: wymienia ona wersje postu z datą, osobą edytującą i powodem.</p>\r\n<ul>\r\n<li>Zaznacz dwie wersje i kliknij <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, aby zobaczyć <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: usunięty i dodany tekst są wyróżnione.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> prowadzi z powrotem do postu.</li>\r\n</ul>\r\n<p>Moderatorzy mogą przywrócić wcześniejszą wersję przyciskiem <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forum przechowuje wersje przez liczbę dni ustaloną przez administratora.</p>\r\n<h3 class=\"h6 mt-3\">Zmiany od Twojej ostatniej wizyty</h3>\r\n<p>Gdy inny użytkownik lub moderator zmienił post po Twojej ostatniej wizycie w temacie, nad tekstem posta pojawia się uwaga. <strong>[[POSTS.SHOW_CHANGES]]</strong> otwiera historię ze zmianami od Twojej wizyty. Odpowiedź cytująca post, który zmieniono po zacytowaniu, pokazuje uwagę pod odpowiedzią, abyś wiedział, że cytat zawiera stary tekst.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Zmiany od czasu, gdy widziałeś post ({0})."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Historia edycji posta - porównanie wersji"
@@ -15136,6 +15140,10 @@
             "#text": "Zobacz blog użytkownika {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Zmieniono od Twojej ostatniej wizyty w tym temacie ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Wybór"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Szybka odpowiedź"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Cytowany tutaj post użytkownika {0} został zmieniony po tej odpowiedzi ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Ranga"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Udostępnij ten temat: skopiuj link lub wyślij go e-mailem."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Pokaż zmiany"
           },
           {
             "@tag": "SIMILAR_TOPICS",

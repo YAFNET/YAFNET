@@ -13050,7 +13050,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Když byl příspěvek upraven, ukazuje, kdo a kdy ho upravil. Kliknutím na tlačítko historie u této poznámky otevřete <strong>[[MESSAGEHISTORY.TITLE]]</strong>: uvádí verze příspěvku s datem, autorem úpravy a důvodem.</p>\r\n<ul>\r\n<li>Vyberte dvě verze a klikněte na <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, abyste viděli <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: odebraný a přidaný text je zvýrazněn.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> vás vrátí k příspěvku.</li>\r\n</ul>\r\n<p>Moderátoři mohou obnovit dřívější verzi pomocí <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Fórum uchovává verze po počet dní nastavený administrátorem.</p>"
+            "#text": "<p>Když byl příspěvek upraven, ukazuje, kdo a kdy ho upravil. Kliknutím na tlačítko historie u této poznámky otevřete <strong>[[MESSAGEHISTORY.TITLE]]</strong>: uvádí verze příspěvku s datem, autorem úpravy a důvodem.</p>\r\n<ul>\r\n<li>Vyberte dvě verze a klikněte na <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, abyste viděli <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: odebraný a přidaný text je zvýrazněn.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> vás vrátí k příspěvku.</li>\r\n</ul>\r\n<p>Moderátoři mohou obnovit dřívější verzi pomocí <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Fórum uchovává verze po počet dní nastavený administrátorem.</p>\r\n<h3 class=\"h6 mt-3\">Změny od vaší poslední návštěvy</h3>\r\n<p>Když jiný člen nebo moderátor změní příspěvek po vaší poslední návštěvě tématu, příspěvek zobrazí nad svým textem poznámku. <strong>[[POSTS.SHOW_CHANGES]]</strong> otevře historii se změnami od vaší návštěvy. Odpověď, která cituje příspěvek změněný po citaci, zobrazí pod odpovědí poznámku, abyste věděli, že citace ukazuje starý text.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -14042,6 +14042,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Změny od chvíle, kdy jste příspěvek viděli ({0})."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Historie úprav příspěvku – porovnání"
@@ -15136,6 +15140,10 @@
             "#text": "Navštivte blog uživatele {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Změněno od vaší poslední návštěvy tohoto tématu ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Možnost"
           },
@@ -15380,6 +15388,10 @@
             "#text": "Rychlá odpověď"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Zde citovaný příspěvek uživatele {0} byl změněn po této odpovědi ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Hodnost"
           },
@@ -15410,6 +15422,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Sdílet toto téma: zkopírovat odkaz nebo ho poslat e-mailem."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Zobrazit změny"
           },
           {
             "@tag": "SIMILAR_TOPICS",

@@ -123,6 +123,10 @@
                 @Html.Icon("equals")@Html.LocalizedText("MESSAGEHISTORY", "TEXT_CHANGES")
             </div>
             <div class="card-body" id="diffContent">
+                @if (Model.SinceText.IsSet())
+                {
+                    <p class="text-body-secondary small" id="ChangesSince">@Html.Raw(Model.SinceText)</p>
+                }
                 @Html.Raw(Model.DiffText)
             </div>
         </div>
