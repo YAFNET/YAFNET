@@ -939,11 +939,12 @@ public abstract class SqliteOrmLiteDialectProviderBase : OrmLiteDialectProviderB
     /// The rules of SQLite for a column definition: a primary key of an integer type is INTEGER, the alias of the rowid
     /// (http://www.sqlite.org/lang_createtable.html#rowid), a RowVersion starts at 1 (the trigger of the table increments it).
     /// </summary>
-    private static string WithSqliteRules(FieldDefinition fieldDef, string definition)
+    private static string WithSqliteRules(FieldDefinition fieldDef, string? definition)
     {
         if (definition == null)
         {
-            return null;
+            // the base has no definition for a column it leaves out, as the overridden method returns null
+            return null!;
         }
 
         if (fieldDef.IsSinglePrimaryKey)

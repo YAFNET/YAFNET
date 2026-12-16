@@ -191,9 +191,12 @@ public class SqliteCoreDateTimeConverter : SqliteNativeDateTimeConverter
     {
         var dbValue = this.ToDbValue(fieldType, value);
 
-        var text = dbValue as string ?? (dbValue is DateTime dateTime
-                                             ? dateTime.ToString(dateTime.Kind == DateTimeKind.Utc ? UtcFormat : Format, CultureInfo.InvariantCulture)
-                                             : Convert.ToString(dbValue, CultureInfo.InvariantCulture));
+        var text = dbValue switch {
+            string str => str,
+            DateTime { Kind: DateTimeKind.Utc } utc => utc.ToString(UtcFormat, CultureInfo.InvariantCulture),
+            DateTime dateTime => dateTime.ToString(Format, CultureInfo.InvariantCulture),
+            _ => Convert.ToString(dbValue, CultureInfo.InvariantCulture)
+        };
 
         return this.DialectProvider.GetQuotedValue(text, typeof(string));
     }
