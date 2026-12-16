@@ -583,7 +583,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
                 continue;
             }
 
-            if (field.EndsWith(".*"))
+            if (field.EndsWith(".*", StringComparison.Ordinal))
             {
                 var tableName = field[..^2];
                 var tableDef = allTableDefs.FirstOrDefault(x => string.Equals(x.Name, tableName, StringComparison.OrdinalIgnoreCase));
@@ -3828,6 +3828,15 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     }
 
     /// <summary>
+    /// The node types of IsParameterAccess(), IsParameterOrConvertAccess() and IsConstantExpression(), allocated once.
+    /// </summary>
+    private static readonly ExpressionType[] ParameterTypes = [ExpressionType.Parameter];
+
+    private static readonly ExpressionType[] ParameterOrConvertTypes = [ExpressionType.Parameter, ExpressionType.Convert];
+
+    private static readonly ExpressionType[] ConstantTypes = [ExpressionType.Constant];
+
+    /// <summary>
     /// Determines whether the expression is the parameter.
     /// </summary>
     /// <param name="e">The e.</param>
@@ -3835,7 +3844,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     /// otherwise, false.</returns>
     protected virtual bool IsParameterAccess(Expression e)
     {
-        return this.CheckExpressionForTypes(e, [ExpressionType.Parameter]);
+        return this.CheckExpressionForTypes(e, ParameterTypes);
     }
 
     /// <summary>
@@ -3846,7 +3855,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     /// otherwise, false.</returns>
     protected virtual bool IsParameterOrConvertAccess(Expression e)
     {
-        return this.CheckExpressionForTypes(e, [ExpressionType.Parameter, ExpressionType.Convert]);
+        return this.CheckExpressionForTypes(e, ParameterOrConvertTypes);
     }
 
     /// <summary>
@@ -3857,7 +3866,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     /// <returns>bool.</returns>
     protected virtual bool IsConstantExpression(Expression e)
     {
-        return this.CheckExpressionForTypes(e, [ExpressionType.Constant]);
+        return this.CheckExpressionForTypes(e, ConstantTypes);
     }
 
     /// <summary>
@@ -3870,7 +3879,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     {
         while (e != null)
         {
-            if (types.Contains(e.NodeType))
+            if (Array.IndexOf(types, e.NodeType) >= 0)
             {
                 var subUnaryExpr = e as UnaryExpression;
                 var isSubExprAccess = subUnaryExpr?.Operand is IndexExpression;
@@ -4169,7 +4178,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     /// <returns>object.</returns>
     protected virtual object VisitNew(NewExpression nex)
     {
-        var isAnonType = nex.Type.Name.StartsWith("<>");
+        var isAnonType = nex.Type.Name.StartsWith("<>", StringComparison.Ordinal);
         if (isAnonType)
         {
             var exprs = this.VisitExpressionList(nex.Arguments);
@@ -4811,7 +4820,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     /// <returns>System.Collections.Generic.List&lt;object&gt;.</returns>
     protected virtual List<object> VisitExpressionList(ReadOnlyCollection<Expression> original)
     {
-        var list = new List<object>();
+        var list = new List<object>(original.Count);
         for (int i = 0, n = original.Count; i < n; i++)
         {
             var e = original[i];
@@ -5143,7 +5152,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
         // Exclude string/span Contains methods that should use LIKE
         if (declaringType == typeof(string) ||
             declaringType.Name == "MemoryExtensions" ||
-            declaringType.FullName?.StartsWith("System.MemoryExtensions") == true)
+            declaringType.FullName?.StartsWith("System.MemoryExtensions", StringComparison.Ordinal) == true)
         {
             return false;
         }
@@ -5219,7 +5228,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
         var declaringType = m.Method.DeclaringType;
         if (declaringType != null &&
             (declaringType.Name == "MemoryExtensions" ||
-             declaringType.FullName?.StartsWith("System.MemoryExtensions") == true))
+             declaringType.FullName?.StartsWith("System.MemoryExtensions", StringComparison.Ordinal) == true))
         {
             return false;
         }
@@ -5261,7 +5270,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
 
         // Check if this is MemoryExtensions.Contains
         var isMemoryExtensions = declaringType.Name == "MemoryExtensions" ||
-                                 declaringType.FullName?.StartsWith("System.MemoryExtensions") == true;
+                                 declaringType.FullName?.StartsWith("System.MemoryExtensions", StringComparison.Ordinal) == true;
 
         if (!isMemoryExtensions)
         {
