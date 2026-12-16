@@ -1166,7 +1166,10 @@ internal static class OrmLiteWriteCommandExtensionsAsync
 
             var modelDef = typeof(T).GetModelDefinition();
             var id = modelDef.GetPrimaryKey(obj);
-            var existingRow = id != null ? await dbCmd.SingleByIdAsync<T>(id, token).ConfigAwait() : default;
+            // a new row with the default id (0) is inserted without reading it first, like Save()
+            var existingRow = id != null && !id.Equals(id.GetType().GetDefaultValue())
+                ? await dbCmd.SingleByIdAsync<T>(id, token).ConfigAwait()
+                : default;
 
             if (Equals(existingRow, default(T)))
             {
@@ -1188,7 +1191,11 @@ internal static class OrmLiteWriteCommandExtensionsAsync
                 return true;
             }
 
-            await dbCmd.UpdateInternalAsync<T>(obj, token).ConfigAwait();
+            var rowsUpdated = await dbCmd.UpdateInternalAsync<T>(obj, token).ConfigAwait();
+            if (rowsUpdated == 0 && Env.StrictMode)
+            {
+                throw new OptimisticConcurrencyException("No rows were inserted or updated");
+            }
 
             modelDef.RowVersion?.SetValue(obj, await dbCmd.GetRowVersionAsync(modelDef, id, token).ConfigAwait());
 

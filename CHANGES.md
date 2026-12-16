@@ -231,6 +231,7 @@ YetAnotherForum.NET Changelog
 * OrmLite: InsertAsync() with selectIdentity passes its cancellation token to the query of the new id
 * OrmLite: the new id or the count of a statement is 0 for NULL (e.g. SCOPE_IDENTITY() of a table without IDENTITY) and a long for every integer type; NULL, short, uint or a numeric text threw
 * OrmLite MySQL: a quote in a text value written into the SQL is doubled ('O''Brien'); \' did not escape it with the sql_mode NO_BACKSLASH_ESCAPES, the text ended there
+* OrmLite: UpsertAsync(obj, references) of a new row with the default id inserts it without reading id 0 first (one SELECT less per new row) and throws in StrictMode when no row was updated, like Upsert()
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
