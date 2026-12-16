@@ -772,7 +772,7 @@ internal static class OrmLiteWriteCommandExtensionsAsync
         {
             dbCmd.CommandText += dialectProvider.GetLastInsertIdSqlSuffix<T>();
 
-            return await dbCmd.ExecLongScalarAsync().ConfigAwait();
+            return await dbCmd.ExecLongScalarAsync(null, token).ConfigAwait();
         }
 
         return await dbCmd.ExecNonQueryAsync(token).ConfigAwait();
