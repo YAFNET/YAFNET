@@ -25,6 +25,8 @@
 
 namespace YAF.Tests.Data;
 
+using System.Linq;
+
 using ServiceStack.DataAnnotations;
 using ServiceStack.OrmLite;
 using ServiceStack.OrmLite.SqlServer;
@@ -60,6 +62,22 @@ public class OrmLiteSqlServerDdlTests
             .Should().EndWith("ALTER COLUMN \"Id\" INTEGER NOT NULL;");
         dialect.ToAlterColumnStatement(new TableRef(modelDef), modelDef.GetFieldDefinition(nameof(AlterRow.Name)))
             .Should().EndWith("ALTER COLUMN \"Name\" VARCHAR(20) NULL;");
+    }
+
+    [Test]
+    [Description("An IN list of more integers than SQL Server allows params (2100) has the numbers in the SQL; as params in chunks of 1000 it had too many params")]
+    public void Large_In_List_Of_Integers_Test()
+    {
+        var ids = Enumerable.Range(1, 3000).ToList();
+        var names = Enumerable.Range(1, 1500).Select(i => "n" + i).ToList();
+
+        var q = SqlServer2012Dialect.Provider.SqlExpression<AlterRow>().Where(x => ids.Contains(x.Id));
+        q.Params.Count.Should().Be(0);
+        q.WhereExpression.Should().Contain("IN (1,2,3,").And.Contain(",2999,3000)");
+
+        SqlServer2012Dialect.Provider.SqlExpression<AlterRow>().Where(x => Sql.In(x.Id, ids)).Params.Count.Should().Be(0);
+        SqlServer2012Dialect.Provider.SqlExpression<AlterRow>().Where(x => ids.Take(10).Contains(x.Id)).Params.Count.Should().Be(10);
+        SqlServer2012Dialect.Provider.SqlExpression<AlterRow>().Where(x => names.Contains(x.Name)).Params.Count.Should().Be(1500);
     }
 
     public class AlterRow

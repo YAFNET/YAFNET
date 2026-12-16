@@ -67,6 +67,38 @@ public class SqlServerExpression<T> : SqlExpression<T>
     }
 
     /// <summary>
+    /// Creates the SQL of an IN list: a list of more integers than MaxInListParams has the numbers in the SQL.
+    /// </summary>
+    /// <param name="quotedColName">The quoted column name.</param>
+    /// <param name="values">The values.</param>
+    /// <returns>System.String.</returns>
+    protected override string CreateInListSql(object quotedColName, List<object> values)
+    {
+        var max = this.DialectProvider.MaxInListParams;
+        if (max <= 0 || values.Count <= max || !values.TrueForAll(IsInteger))
+        {
+            return base.CreateInListSql(quotedColName, values);
+        }
+
+        // more integers than the params of a command (SQL Server allows 2100) are numbers in the SQL, as params
+        // in chunks of MaxInListParams were still more params than allowed
+        var sb = StringBuilderCache.Allocate().Append(quotedColName).Append(" IN (");
+        for (var i = 0; i < values.Count; i++)
+        {
+            if (i > 0)
+            {
+                sb.Append(',');
+            }
+
+            sb.Append(Convert.ToString(values[i], System.Globalization.CultureInfo.InvariantCulture));
+        }
+
+        return StringBuilderCache.ReturnAndFree(sb.Append(')'));
+
+        static bool IsInteger(object value) => value is short or int or long or byte or sbyte or ushort or uint or ulong;
+    }
+
+    /// <summary>
     /// Gets the modulo (%) of two numbers.
     /// </summary>
     /// <param name="b">The b.</param>

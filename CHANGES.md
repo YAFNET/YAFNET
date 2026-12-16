@@ -225,6 +225,7 @@ YetAnotherForum.NET Changelog
 * OrmLite: UpdateAllAsync() of a model without columns to update and InsertUsingDefaultsAsync() whose statement could not be prepared do not leave their transaction open (the table stayed locked for other connections)
 * OrmLite: UpdateOnlyFields() of a dictionary with its primary key in another case (id) does not update the key column too, and a dictionary without the primary key throws a NotSupportedException (the exception was used as the value of the key)
 * OrmLite SQL Server and PostgreSQL: AlterColumn() of a column with a default or of a primary key is valid SQL (ALTER COLUMN had the DEFAULT, PRIMARY KEY or IDENTITY of the column definition, PostgreSQL TYPE serial and DROP NOT NULL for a primary key)
+* OrmLite SQL Server: Contains() or Sql.In() of a list of more than 2100 integers is valid (each was a parameter, SQL Server allows 2100); a list of more than 1000 integers has the numbers in the SQL
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
