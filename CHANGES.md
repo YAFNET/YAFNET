@@ -218,6 +218,7 @@ YetAnotherForum.NET Changelog
 * OrmLite: the minus of a column (-x.Id < -2) and the length of an array of a value (x.Id <= ids.Length) are in the SQL; they were left out
 * OrmLite: a ternary of conditions in && or || (x => (flag ? x.A > 1 : x.B < 3) && x.C != 2) is the condition it chose; it threw an InvalidCastException
 * OrmLite: an enum on the left of a comparison (Kind.B == x.Kind) is its value like on the right; it was its quoted text and found nothing
+* OrmLite: % is the operator of SQL Server (MOD() does not exist there) and ^ (bitwise exclusive or) is # on PostgreSQL (^ is its power) and (a | b) - (a & b) on SQLite (^ was an error)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

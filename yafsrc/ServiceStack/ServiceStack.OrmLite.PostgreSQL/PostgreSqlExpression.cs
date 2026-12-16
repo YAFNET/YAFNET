@@ -34,6 +34,18 @@ public class PostgreSqlExpression<T> : SqlExpression<T>
     ];
 
     /// <summary>
+    /// Gets the bitwise exclusive or (#) of two integers.
+    /// </summary>
+    /// <param name="left">The left.</param>
+    /// <param name="right">The right.</param>
+    /// <returns>The SQL.</returns>
+    protected override string GetXorExpression(object left, object right)
+    {
+        // ^ is the power of PostgreSQL
+        return $"({left} # {right})";
+    }
+
+    /// <summary>
     /// Uses a single array param, i.e. "col = ANY(@0)", for IN lists larger than MaxInListParams
     /// </summary>
     /// <param name="quotedColName">Name of the quoted col.</param>

@@ -67,6 +67,19 @@ public class SqlServerExpression<T> : SqlExpression<T>
     }
 
     /// <summary>
+    /// Gets the modulo (%) of two numbers.
+    /// </summary>
+    /// <param name="b">The b.</param>
+    /// <param name="left">The left.</param>
+    /// <param name="right">The right.</param>
+    /// <returns>System.String.</returns>
+    protected override string GetModExpression(BinaryExpression b, object left, object right)
+    {
+        // SQL Server has no MOD()
+        return $"({left} % {right})";
+    }
+
+    /// <summary>
     /// Gets the coalesce expression.
     /// </summary>
     /// <param name="b">The b.</param>

@@ -3767,6 +3767,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
         return operand switch
         {
             "MOD" => new PartialSqlString(this.GetModExpression(b, left.ToString(), right.ToString())),
+            "^" when b.Left.Type != typeof(bool) => new PartialSqlString(this.GetXorExpression(left, right)),
             "COALESCE" => new PartialSqlString(this.GetCoalesceExpression(b, left.ToString(), right.ToString())),
             _ => new PartialSqlString("(" + left + separator + operand + separator + right + ")")
         };
@@ -3775,6 +3776,17 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     protected virtual string GetModExpression(BinaryExpression b, object left, object right)
     {
         return $"MOD({left},{right})";
+    }
+
+    /// <summary>
+    /// Gets the bitwise exclusive or (^) of two integers.
+    /// </summary>
+    /// <param name="left">The left.</param>
+    /// <param name="right">The right.</param>
+    /// <returns>The SQL.</returns>
+    protected virtual string GetXorExpression(object left, object right)
+    {
+        return $"({left} ^ {right})";
     }
 
     /// <summary>

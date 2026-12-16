@@ -28,6 +28,17 @@ public class SqliteExpression<T> : SqlExpression<T>
     }
 
     /// <summary>
+    /// Gets the bitwise exclusive or of two integers: SQLite has no operator for it, ^ was an error.
+    /// </summary>
+    /// <param name="left">The left.</param>
+    /// <param name="right">The right.</param>
+    /// <returns>The SQL.</returns>
+    protected override string GetXorExpression(object left, object right)
+    {
+        return $"(({left} | {right}) - ({left} & {right}))";
+    }
+
+    /// <summary>
     /// Visits the column access method.
     /// </summary>
     /// <param name="m">The m.</param>

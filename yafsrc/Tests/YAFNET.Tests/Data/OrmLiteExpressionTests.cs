@@ -100,6 +100,22 @@ public class OrmLiteExpressionTests
         this.Ids(x => x.Kind == ExpressionKind.B).Should().Equal(2, 4);
     }
 
+    [Test]
+    [Description("% is the operator of SQL Server (it has no MOD()), ^ is # on PostgreSQL (^ is its power) and on SQLite, which has no operator for it, (a | b) - (a & b)")]
+    public void Modulo_And_Exclusive_Or_Test()
+    {
+        SqlServer2012Dialect.Provider.SqlExpression<ExpressionRow>().Where(x => x.Id % 2 == 0).WhereExpression
+            .Should().Contain("(\"Id\" % @0)");
+        PostgreSqlDialect.Provider.SqlExpression<ExpressionRow>().Where(x => (x.Id ^ 1) == 0).WhereExpression
+            .Should().Contain("(\"id\" # :0)");
+        SqlServer2012Dialect.Provider.SqlExpression<ExpressionRow>().Where(x => (x.Id ^ 1) == 0).WhereExpression
+            .Should().Contain("(\"Id\" ^ @0)");
+
+        this.Ids(x => x.Id % 2 == 0).Should().Equal(2, 4);
+        this.Ids(x => (x.Id ^ 1) == 0).Should().Equal(1);
+        this.Ids(x => (x.Id ^ 3) == 1).Should().Equal(2);
+    }
+
     private int[] Ids(System.Linq.Expressions.Expression<System.Func<ExpressionRow, bool>> where) =>
         [.. this.connection.Select(where).Select(x => x.Id).Order()];
 
