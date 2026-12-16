@@ -6568,18 +6568,18 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
                 break;
             case "StartsWith":
                 statement = !OrmLiteConfig.StripUpperInLike
-                                ? $"upper({quotedColName}) like {this.ConvertToParam(wildcardArg.ToUpper() + "%")}{escapeSuffix}"
-                                : $"{quotedColName} like {this.ConvertToParam(wildcardArg + "%")}{escapeSuffix}";
+                                ? $"upper({quotedColName}) like {this.ConvertToParam(this.DialectProvider.ToUpperLikePattern(wildcardArg) + "%")}{escapeSuffix}"
+                                : $"{quotedColName} {this.DialectProvider.LikeIgnoringCase} {this.ConvertToParam(wildcardArg + "%")}{escapeSuffix}";
                 break;
             case "EndsWith":
                 statement = !OrmLiteConfig.StripUpperInLike
-                                ? $"upper({quotedColName}) like {this.ConvertToParam("%" + wildcardArg.ToUpper())}{escapeSuffix}"
-                                : $"{quotedColName} like {this.ConvertToParam("%" + wildcardArg)}{escapeSuffix}";
+                                ? $"upper({quotedColName}) like {this.ConvertToParam("%" + this.DialectProvider.ToUpperLikePattern(wildcardArg))}{escapeSuffix}"
+                                : $"{quotedColName} {this.DialectProvider.LikeIgnoringCase} {this.ConvertToParam("%" + wildcardArg)}{escapeSuffix}";
                 break;
             case "Contains":
                 statement = !OrmLiteConfig.StripUpperInLike
-                                ? $"upper({quotedColName}) like {this.ConvertToParam("%" + wildcardArg.ToUpper() + "%")}{escapeSuffix}"
-                                : $"{quotedColName} like {this.ConvertToParam("%" + wildcardArg + "%")}{escapeSuffix}";
+                                ? $"upper({quotedColName}) like {this.ConvertToParam("%" + this.DialectProvider.ToUpperLikePattern(wildcardArg) + "%")}{escapeSuffix}"
+                                : $"{quotedColName} {this.DialectProvider.LikeIgnoringCase} {this.ConvertToParam("%" + wildcardArg + "%")}{escapeSuffix}";
                 break;
             case "Substring":
                 var startIndex = int.Parse(args[0].ToString()) + 1;
@@ -6628,10 +6628,10 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
         var like = arg.Map(x =>
         {
             var text = escape ? dialect.EscapeWildcards(x.ToString()) : x.ToString();
-            return prefix + (upper ? text.ToUpper() : text) + suffix;
+            return prefix + (upper ? dialect.ToUpperLikePattern(text) : text) + suffix;
         });
         var column = upper ? $"upper({quotedColName})" : quotedColName.ToString();
-        return new PartialSqlString($"{column} like {this.ConvertToParam(like)}{(escape ? " escape '^'" : "")}");
+        return new PartialSqlString($"{column} {(upper ? "like" : dialect.LikeIgnoringCase)} {this.ConvertToParam(like)}{(escape ? " escape '^'" : "")}");
     }
 
     /// <summary>

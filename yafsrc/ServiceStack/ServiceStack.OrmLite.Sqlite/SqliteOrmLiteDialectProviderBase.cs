@@ -145,6 +145,29 @@ public abstract class SqliteOrmLiteDialectProviderBase : OrmLiteDialectProviderB
     public override bool SupportsSchema => false;
 
     /// <summary>
+    /// The text of a LIKE pattern with the letters a-z in upper case, like upper() of SQLite, which only changes
+    /// ASCII letters ("über" upper-cased by .NET to "ÜBER" never matched upper('über') = 'üBER').
+    /// </summary>
+    /// <param name="value">The text.</param>
+    /// <returns>The text with its ASCII letters in upper case.</returns>
+    public override string? ToUpperLikePattern(string? value)
+    {
+        if (value == null)
+        {
+            return null;
+        }
+
+        return string.Create(value.Length, value, static (chars, text) =>
+        {
+            for (var i = 0; i < text.Length; i++)
+            {
+                var c = text[i];
+                chars[i] = c is >= 'a' and <= 'z' ? (char)(c - 32) : c;
+            }
+        });
+    }
+
+    /// <summary>
     /// Its drivers already wait for a lock to be released until the command times out, and an embedded database
     /// doesn't lose its connection, so retries would only wait longer
     /// </summary>

@@ -202,6 +202,8 @@ YetAnotherForum.NET Changelog
 * Error page: when the forum could not reach its database (e.g. the database server was not running) the error page that should show the reason failed itself with an error of its own (it loaded the user and the settings of the page from the database), the visitor saw a raw exception; the page is shown with the reason now, and the event log no longer fails a request when it can not write its entry
 * Post page (/Post/{id}): its event log entries (e.g. "No posts were found for topic") were written with the name of the topic page (YAF.Pages.PostsModel) instead of its own
 * Album images: the upload of a text file (e.g. notes.txt) or of an empty image file showed the page again without any message, now the file is refused with a message ('txt' is not an allowed file type / not a proper image file)
+* PostgreSQL: the member search, the user list of a mention (@name) and the filter of the deleted topics found a text only with the same upper and lower case letters (OrmLite searched with LIKE, which is case sensitive on PostgreSQL, it uses ILIKE now)
+* SQL Server: a search for a text with a [ (e.g. "[SOLVED]" in the filter of the deleted topics or in the member search) also found texts that only had one of its letters (the [ of the text was not escaped and started a set of characters of LIKE)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

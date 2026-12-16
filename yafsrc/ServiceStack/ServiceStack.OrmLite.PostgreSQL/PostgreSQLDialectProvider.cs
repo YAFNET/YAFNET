@@ -61,6 +61,11 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
     public string AutoIdGuidFunction { get; set; } = "uuid_generate_v4()";
 
     /// <summary>
+    /// ILIKE: LIKE of PostgreSQL is case sensitive, Contains("admin") didn't find "Admin" as on the other databases.
+    /// </summary>
+    public override string LikeIgnoringCase => "ilike";
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="PostgreSqlDialectProvider" /> class.
     /// </summary>
     public PostgreSqlDialectProvider()

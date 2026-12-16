@@ -97,6 +97,17 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
     }
 
     /// <summary>
+    /// Escapes the wildcards of a LIKE pattern, on SQL Server also "[" (the start of a set of characters:
+    /// Contains("[SOLVED]") matched every text with one of the letters S, O, L, V, E or D).
+    /// </summary>
+    /// <param name="value">The value.</param>
+    /// <returns>System.String.</returns>
+    public override string EscapeWildcards(string value)
+    {
+        return base.EscapeWildcards(value)?.Replace("[", "^[");
+    }
+
+    /// <summary>
     /// Creates the connection.
     /// </summary>
     /// <param name="connectionString">The connection string.</param>

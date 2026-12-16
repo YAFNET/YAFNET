@@ -4891,6 +4891,23 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
     }
 
     /// <summary>
+    /// The operator of Contains(), StartsWith() and EndsWith() without upper(): LIKE, which ignores the case
+    /// with the default collations of SQL Server and MySQL, and for ASCII on SQLite.
+    /// </summary>
+    public virtual string LikeIgnoringCase => "like";
+
+    /// <summary>
+    /// The text of a LIKE pattern in upper case with the invariant culture (the culture of the request,
+    /// e.g. Turkish "i" to "İ", would not match upper() of the database).
+    /// </summary>
+    /// <param name="value">The text.</param>
+    /// <returns>The text in upper case.</returns>
+    public virtual string ToUpperLikePattern(string value)
+    {
+        return value?.ToUpperInvariant();
+    }
+
+    /// <summary>
     /// Gets the load children sub select.
     /// </summary>
     /// <typeparam name="From">The type of from.</typeparam>

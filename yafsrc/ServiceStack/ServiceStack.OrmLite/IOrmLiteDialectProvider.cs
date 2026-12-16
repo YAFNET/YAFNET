@@ -195,6 +195,20 @@ public interface IOrmLiteDialectProvider
     string EscapeWildcards(string value);
 
     /// <summary>
+    /// The text of a LIKE pattern in upper case, like upper() of the database makes the column
+    /// (Contains(), StartsWith() and EndsWith() compare upper(column) like the upper case pattern).
+    /// </summary>
+    /// <param name="value">The text.</param>
+    /// <returns>The text in upper case.</returns>
+    string ToUpperLikePattern(string value);
+
+    /// <summary>
+    /// The operator of Contains(), StartsWith() and EndsWith() when OrmLiteConfig.StripUpperInLike is set (the default):
+    /// a LIKE that ignores the case like the default collations of the databases (ILIKE on PostgreSQL).
+    /// </summary>
+    string LikeIgnoringCase { get; }
+
+    /// <summary>
     /// Gets or sets the naming strategy.
     /// </summary>
     /// <value>The naming strategy.</value>
