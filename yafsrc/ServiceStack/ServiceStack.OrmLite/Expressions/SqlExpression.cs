@@ -5387,7 +5387,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
 
         var statement = inArgs.Count > 0
                             ? this.CreateInListSql(quotedColName, inArgs)
-                            : $"{quotedColName} IN (NULL)";
+                            : FalseLiteral; // never true, its NOT is always true (NOT (x IN (NULL)) was never true)
         return new PartialSqlString(statement);
     }
 

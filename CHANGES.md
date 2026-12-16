@@ -214,6 +214,7 @@ YetAnotherForum.NET Changelog
 * OrmLite: a NULL read as a value type (e.g. an int) by ColumnDistinct(), ColumnLazy(), Lookup(), Dictionary(), KeyValuePairs() and the async Column, ColumnDistinct, Lookup, Dictionary, KeyValuePairs, SqlList and Select of a value type is its default like in Column(); it threw a NullReferenceException
 * OrmLite SQLite: CREATE TABLE has the rules of SQLite for its columns: a row of a table with a RowVersion can be inserted (the column had no default, NOT NULL failed) and a long [AutoIncrement] primary key is INTEGER (BIGINT PRIMARY KEY AUTOINCREMENT was an error)
 * OrmLite: UpdateAsync(object, where) with an outdated RowVersion throws an OptimisticConcurrencyException like Update(object, where); it updated no row without an error
+* OrmLite: a query with !list.Contains(x.Column) of an empty list returns every row (NOT (x IN (NULL)) returned none), like !Sql.In() did
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
