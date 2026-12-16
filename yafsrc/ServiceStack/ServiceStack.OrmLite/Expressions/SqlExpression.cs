@@ -4484,6 +4484,18 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
                 }
 
                 break;
+            case ExpressionType.Negate:
+            case ExpressionType.NegateChecked:
+                // the minus of a column is in the SQL, the minus of a value is its value (it was left out)
+                if (this.IsParameterAccess(u.Operand))
+                {
+                    return new PartialSqlString($"-({this.Visit(u.Operand)})");
+                }
+
+                return this.EvaluateValue(u);
+            case ExpressionType.ArrayLength when !this.IsParameterAccess(u.Operand):
+                // the length of an array of a value, not the array (Id <= array.Length compared with the array)
+                return this.EvaluateValue(u);
         }
         return this.Visit(u.Operand);
     }

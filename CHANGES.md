@@ -215,6 +215,7 @@ YetAnotherForum.NET Changelog
 * OrmLite SQLite: CREATE TABLE has the rules of SQLite for its columns: a row of a table with a RowVersion can be inserted (the column had no default, NOT NULL failed) and a long [AutoIncrement] primary key is INTEGER (BIGINT PRIMARY KEY AUTOINCREMENT was an error)
 * OrmLite: UpdateAsync(object, where) with an outdated RowVersion throws an OptimisticConcurrencyException like Update(object, where); it updated no row without an error
 * OrmLite: a query with !list.Contains(x.Column) of an empty list returns every row (NOT (x IN (NULL)) returned none), like !Sql.In() did
+* OrmLite: the minus of a column (-x.Id < -2) and the length of an array of a value (x.Id <= ids.Length) are in the SQL; they were left out
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
