@@ -430,10 +430,13 @@ internal static class ReadExpressionCommandExtensionsAsync
         /// <param name="expression">The expression.</param>
         /// <param name="token">The cancellation token that can be used by other objects or threads to receive notice of cancellation.</param>
         /// <returns>Task&lt;System.Int64&gt;.</returns>
-        internal Task<long> RowCountAsync<T>(SqlExpression<T> expression, CancellationToken token)
+        internal async Task<long> RowCountAsync<T>(SqlExpression<T> expression, CancellationToken token)
         {
             var countExpr = expression.Clone().OrderBy();
-            return dbCmd.ScalarAsync<long>(dbCmd.GetDialectProvider().ToRowCountStatement(countExpr.ToSelectStatement(QueryType.Select)), countExpr.Params, token);
+            var (offset, rows) = (countExpr.Offset, countExpr.Rows);
+            var total = await dbCmd.ScalarAsync<long>(
+                dbCmd.GetDialectProvider().ToRowCountStatement(countExpr.Limit().ToSelectStatement(QueryType.Select)), countExpr.Params, token).ConfigAwait();
+            return ReadExpressionCommandExtensions.PageRowCount(total, offset, rows);
         }
 
         /// <summary>

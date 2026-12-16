@@ -235,6 +235,7 @@ YetAnotherForum.NET Changelog
 * OrmLite: the anonymous params of SqlColumnAsync(), Column(), Scalar(), ExecuteSql() and the other queries with a dictionary of params are converted like the params of a typed query; an enum stored as its name was sent as its number and found no row (e.g. with Microsoft.Data.Sqlite); DBNull.Value stays NULL and a value of a type without a converter is sent as it is
 * OrmLite SQLite: the compiled row reader checks the column types of each row: a SQLite column has the type of the value of the row, a DECIMAL column holds 5 as INTEGER and 5.5 as REAL, and a later row of 5.5 was read as 5 on Microsoft.Data.Sqlite
 * OrmLite: Save(), SaveAll(), Upsert(), UpsertAll(), their async versions, Upsert(model, where) and UpdateOnlyFields(dictionary) find the row of a [CompositePrimaryKey] by all its fields: they read the row by the first key field, updated the row of the whole key (no row) and didn't insert a new row whose first key value was in another row; the dialects' upsert statements, which find the row by one key field, are not used for a composite key, and Upsert(model, where) inserts its key fields
+* OrmLite: RowCount() and RowCountAsync() of a page count the rows of the query without its paging and take the page from the number (min(Take, rows - Skip)); the count of the page needed an ORDER BY, SQL Server's default ORDER BY of the primary key is an error in a grouped or DISTINCT query
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

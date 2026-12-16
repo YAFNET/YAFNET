@@ -20,6 +20,21 @@ using System.Linq.Expressions;
 /// </summary>
 internal static class ReadExpressionCommandExtensions
 {
+    /// <summary>
+    /// The rows of a page of a query of <paramref name="total"/> rows: min(rows, total - offset), in any order. The rows
+    /// are counted without the paging, whose ORDER BY (SQL Server adds one of the primary key) can be invalid in a
+    /// grouped or DISTINCT query.
+    /// </summary>
+    /// <param name="total">The rows of the query without paging.</param>
+    /// <param name="offset">The Skip() of the query.</param>
+    /// <param name="rows">The Take() of the query.</param>
+    /// <returns>The rows of the page.</returns>
+    internal static long PageRowCount(long total, int? offset, int? rows)
+    {
+        var count = Math.Max(0, total - Math.Max(0, offset ?? 0));
+        return rows is >= 0 ? Math.Min(count, rows.Value) : count;
+    }
+
     /// <param name="dbCmd">The database command.</param>
     extension(IDbCommand dbCmd)
     {
@@ -494,10 +509,10 @@ internal static class ReadExpressionCommandExtensions
         /// <returns>System.Int64.</returns>
         internal long RowCount<T>(SqlExpression<T> expression)
         {
-            //ORDER BY throws when used in sub selects in SQL Server. Removing OrderBy() clause since it doesn't impact results
             var countExpr = expression.Clone().OrderBy();
-            // the rows of the query with its paging, as RowCountAsync() counts them (Scalar left out its Skip() and Take())
-            return dbCmd.Scalar<long>(dbCmd.GetDialectProvider().ToRowCountStatement(countExpr.ToSelectStatement(QueryType.Select)), countExpr.Params);
+            var (offset, rows) = (countExpr.Offset, countExpr.Rows);
+            var total = dbCmd.Scalar<long>(dbCmd.GetDialectProvider().ToRowCountStatement(countExpr.Limit().ToSelectStatement(QueryType.Select)), countExpr.Params);
+            return PageRowCount(total, offset, rows);
         }
 
         /// <summary>

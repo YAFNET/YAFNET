@@ -106,6 +106,35 @@ public class OrmLitePagingTests
             .ToSelectStatement(ServiceStack.OrmLite.QueryType.Select).Should().Contain("OFFSET 1 ROWS FETCH NEXT 2 ROWS ONLY");
     }
 
+    [Test]
+    [Description("RowCount() of a page of a grouped or DISTINCT query counts its rows without an ORDER BY (SQL Server ordered the page by the primary key, an error in a grouped query)")]
+    public async Task Row_Count_Of_Paged_Grouped_Query_Test()
+    {
+        using var db = new TestDatabase();
+        using var connection = db.Open();
+        connection.CreateTable<GroupedRow>();
+        connection.InsertAll(Enumerable.Range(1, 7).Select(i => new GroupedRow { Id = i, Kind = i % 3 }));
+
+        SqlExpression<GroupedRow> Grouped() => connection.From<GroupedRow>().GroupBy(x => x.Kind).Select(x => x.Kind);
+        SqlExpression<GroupedRow> Distinct() => connection.From<GroupedRow>().SelectDistinct(x => x.Kind);
+
+        connection.RowCount(Grouped().Skip(1).Take(10)).Should().Be(2);
+        connection.RowCount(Grouped().Skip(2).Take(1)).Should().Be(1);
+        connection.RowCount(Grouped().Skip(5).Take(2)).Should().Be(0);
+        connection.RowCount(Grouped().Take(2)).Should().Be(2);
+        connection.RowCount(Distinct().Skip(1)).Should().Be(2);
+        (await connection.RowCountAsync(Grouped().Skip(1).Take(1))).Should().Be(1);
+        (await connection.RowCountAsync(Distinct().Skip(2).Take(5))).Should().Be(1);
+    }
+
+    public class GroupedRow
+    {
+        [PrimaryKey]
+        public int Id { get; set; }
+
+        public int Kind { get; set; }
+    }
+
     public class PagedRow
     {
         [PrimaryKey]
