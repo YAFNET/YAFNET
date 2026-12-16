@@ -66,6 +66,17 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
     public override string LikeIgnoringCase => "ilike";
 
     /// <summary>
+    /// Whether the default of a bool column is true: 1 or true (a default of "true" was FALSE).
+    /// </summary>
+    /// <param name="defaultValue">The default value.</param>
+    /// <returns><see langword="true"/> for a default of true.</returns>
+    private static bool IsTrueDefault(string defaultValue)
+    {
+        var value = defaultValue.Trim().Trim('\'');
+        return value == "1" || value.Equals("true", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="PostgreSqlDialectProvider" /> class.
     /// </summary>
     public PostgreSqlDialectProvider()
@@ -353,7 +364,7 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
         {
             if (fieldDef.ColumnType == typeof(bool))
             {
-                sql.AppendFormat(this.DefaultValueFormat, defaultValue == "1" ? "TRUE" : "FALSE");
+                sql.AppendFormat(this.DefaultValueFormat, IsTrueDefault(defaultValue) ? "TRUE" : "FALSE");
             }
             else
             {
@@ -437,7 +448,7 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
         {
             if (fieldDef.ColumnType == typeof(bool))
             {
-                sql.AppendFormat(this.DefaultValueFormat, defaultValue == "1" ? "TRUE" : "FALSE");
+                sql.AppendFormat(this.DefaultValueFormat, IsTrueDefault(defaultValue) ? "TRUE" : "FALSE");
             }
             else
             {
