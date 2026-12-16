@@ -39,8 +39,70 @@ namespace ServiceStack
         {
             ArgumentNullException.ThrowIfNull(arg);
 
+            if (TryEvaluateMemberChain(arg, out var value))
+            {
+                return value;
+            }
+
             var func = Wrap(arg);
             return func(null);
+        }
+
+        /// <summary>
+        /// The compiled getters of the fields and properties read by <see cref="TryEvaluateMemberChain"/>.
+        /// </summary>
+        private static readonly ConcurrentDictionary<MemberInfo, Func<object, object>> MemberGetters = new();
+
+        /// <summary>
+        /// Evaluates a constant or a chain of fields and properties on a constant or a static member
+        /// (e.g. a captured local: value(Closure).id, or value(Closure).model.Id) without building and
+        /// fingerprinting a lambda for each call: each member is read by a getter compiled once.
+        /// Returns false for anything else, and when an instance in the chain is null, so that the
+        /// lambda path evaluates it (and throws) like before.
+        /// </summary>
+        private static bool TryEvaluateMemberChain(Expression arg, out object value)
+        {
+            switch (arg)
+            {
+                case ConstantExpression constant:
+                    value = constant.Value;
+                    return true;
+
+                case MemberExpression member when member.Member is FieldInfo or PropertyInfo &&
+                                                  member.Member.DeclaringType != null &&
+                                                  !member.Type.IsByRefLike:
+                    object target = null;
+
+                    if (member.Expression != null &&
+                        (!TryEvaluateMemberChain(member.Expression, out target) || target == null))
+                    {
+                        value = null;
+                        return false;
+                    }
+
+                    value = MemberGetters.GetOrAdd(member.Member, CreateMemberGetter)(target);
+                    return true;
+
+                default:
+                    value = null;
+                    return false;
+            }
+        }
+
+        /// <summary>
+        /// Compiles target => (object)((DeclaringType)target).Member, or () => (object)DeclaringType.Member for a static member.
+        /// </summary>
+        private static Func<object, object> CreateMemberGetter(MemberInfo member)
+        {
+            var target = Expression.Parameter(typeof(object), "target");
+
+            var isStatic = member is FieldInfo field ? field.IsStatic : ((PropertyInfo)member).GetMethod?.IsStatic == true;
+
+            var access = Expression.MakeMemberAccess(
+                isStatic ? null : Expression.Convert(target, member.DeclaringType),
+                member);
+
+            return Expression.Lambda<Func<object, object>>(Expression.Convert(access, typeof(object)), target).Compile();
         }
 
         private static Func<object, object> Wrap(Expression arg)
