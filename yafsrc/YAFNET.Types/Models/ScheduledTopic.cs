@@ -100,6 +100,12 @@ public class ScheduledTopic : IEntity, IHaveID
     public string Tags { get; set; }
 
     /// <summary>
+    /// Gets or sets the version of the product the topic applies to (null: any version).
+    /// </summary>
+    [StringLength(50)]
+    public string Version { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the topic is persistent (not removed by the automatic cleanup).
     /// </summary>
     [Required]

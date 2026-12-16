@@ -156,6 +156,13 @@ public static class ScheduledTopicRepositoryExtensions
                     t => t.ID == topic.ID);
             }
 
+            if (scheduled.Version.IsSet())
+            {
+                await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
+                    () => new Topic { Version = scheduled.Version },
+                    t => t.ID == topic.ID);
+            }
+
             if (scheduled.Tags.IsSet())
             {
                 await BoardContext.Current.GetRepository<TopicTag>().AddTagsToTopicAsync(scheduled.Tags, topic.ID);

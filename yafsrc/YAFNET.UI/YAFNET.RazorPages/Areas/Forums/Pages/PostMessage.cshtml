@@ -1,5 +1,6 @@
 @page
 @using YAF.Core.Extensions
+@using YAF.Core.Helpers
 @using YAF.Core.Model
 @using YAF.Types.Constants
 @using YAF.Types.Extensions
@@ -40,6 +41,20 @@
             </a>
         }
     </div>
+
+    @* a reply to a topic about an older version of the product: the reply should tell its version *@
+    @if (Model.PageBoardContext.PageTopic is { } replyTopic
+         && ProductVersions.IsOutdated(replyTopic.Version, Model.PageBoardContext.PageForum.Versions))
+    {
+        <div class="alert alert-warning topic-version-info" role="status" id="ReplyVersionInfo">
+            <div class="topic-version-info-text">
+                @Html.Icon("clock-rotate-left")@string.Format(
+                    Model.GetText("VERSIONS", "REPLY_INFO"),
+                    replyTopic.Version,
+                    ProductVersions.Current(Model.PageBoardContext.PageForum.Versions))
+            </div>
+        </div>
+    }
 
     @if (Model.Input.PreviewMessage.IsSet())
     {

@@ -115,6 +115,11 @@
                         <input asp-for="Input.TopicStyles" class="form-control" maxlength="100"/>
                     </div>
                 }
+
+                @if (Model.CanEditVersion)
+                {
+                    @await Html.PartialAsync("_TopicVersionField", (Model.PageBoardContext.PageForum.Versions, Model.Input.Version))
+                }
             </div>
 
             @if (canEditTopic)

@@ -56,6 +56,11 @@ public class EditMessageInputModel
     public string TopicStyles { get; set; }
 
     /// <summary>
+    /// Gets or sets the version of the product the topic applies to (empty: any version).
+    /// </summary>
+    public string Version { get; set; }
+
+    /// <summary>
     /// Gets or sets the current tags of the topic.
     /// </summary>
     public IEnumerable<string> Tags { get; set; }

@@ -164,6 +164,7 @@
                 <a href="@Html.Raw(Model.Get<ILinkBuilder>().GetForumLink(Model.PageBoardContext.PageForum))">@Html.Icon("comments", "text-secondary")@Model.PageBoardContext.PageForum.Name</a>
                 <span>@Html.Icon("comment", "text-secondary")@Model.GetText("TOPICS", "REPLIES"): @Math.Max(Model.PageBoardContext.PageTopic.NumPosts - 1, 0).ToString("N0")</span>
                 <span>@Html.Icon("eye", "text-secondary")@Model.GetText("TOPICS", "VIEWS"): @Model.PageBoardContext.PageTopic.Views.ToString("N0")</span>
+                @Html.TopicVersionBadge(Model.PageBoardContext.PageTopic.Version, Model.PageBoardContext.PageForum.Versions)
             </div>
         </div>
         <div class="topic-header-actions posts-toolbar">
@@ -310,6 +311,8 @@
         </div>
     </div>
 </form>
+
+@await Html.PartialAsync("_TopicVersionOutdated")
 
 @{
     // the posts added by the real-time updates use these functions, also when no post of the page registered them

@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Forum toevoegen/bewerken"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Productversies"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "De versies van het product waarover het forum gaat, gescheiden door komma's, de oudste eerst: de laatste is de huidige versie. Een nieuw onderwerp geeft aan op welke versie het van toepassing is; een onderwerp over een oudere versie wordt als verouderd gemarkeerd totdat de starter, de auteur van het geaccepteerde antwoord of een moderator bevestigt dat het nog steeds geldt. Leeg: de onderwerpen hebben geen versie."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "bijv. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Open het forum waar het topic thuishoort en klik op <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Zie je de knop niet, dan mag je in dit forum geen topics starten (of je bent niet ingelogd).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - de titel van het topic, deze is verplicht. Terwijl je typt, toont het forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, misschien is je vraag al beantwoord.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - een optionele korte beschrijving.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionele trefwoorden, andere leden kunnen topics vinden via hun tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - alleen voor leden met dit recht, zie <a href=\"[[help:anounce]]\">Mededelingen en vastgezette topics</a>.</li>\r\n<li>Het bericht zelf, in de editor.</li>\r\n</ul>\r\n<p>Onder <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kun je een peiling (<strong>[[POLLEDIT.POLLADD]]</strong>, zie <a href=\"[[help:polls]]\">Peilingen</a>) of een evenement (<strong>[[CALENDAR.ADD_EVENT]]</strong>, zie <a href=\"[[help:calendar]]\">Evenementen en kalender</a>) toevoegen en het topic volgen (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik op <strong>[[POSTMESSAGE.PREVIEW]]</strong> om je bericht te controleren, en op <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> om het te publiceren.</p>\r\n<h3 class=\"h6 mt-3\">De editor</h3>\r\n<p>Afhankelijk van het forum toont de editor de opmaak terwijl je typt, of de BB-codes (korte tags zoals <code>[b]vet[/b]</code>). De knoppen van de werkbalk maken de tekst op: selecteer de tekst en klik op de knop, bijv. voor vette tekst, een link, een citaat of een lijst. Alle BB-codes en hun resultaat staan in <a href=\"[[help:bbcodes]]\">BB-codes</a>.</p>\r\n<ul>\r\n<li>Typ <code>@</code> en een naam om een lid te vermelden, zie <a href=\"[[help:mentions]]\">Vermeldingen en tags</a>.</li>\r\n<li>Bestanden en afbeeldingen voeg je toe met de bijlageknop, zie <a href=\"[[help:attachments]]\">Bijlagen en afbeeldingen</a>.</li>\r\n<li>In de BB-code-editor maken Ctrl+B, Ctrl+I en Ctrl+U de geselecteerde tekst op, Ctrl+Enter verstuurt het bericht.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Goed om te weten</h3>\r\n<ul><li>Terwijl je een topic of reactie schrijft, wordt die als concept opgeslagen (niet voor gasten). Als je de pagina opnieuw opent, wordt het concept hersteld; <strong>[[TOOLBAR.MYDRAFTS]]</strong> in je gebruikersmenu toont al je concepten, zie <a href=\"[[help:drafts]]\">Concepten en geplande topics</a>.</li>\r\n<li>Gasten (als ze mogen schrijven) voeren een naam in bij <strong>[[POSTMESSAGE.FROM]]</strong>, dit mag niet de naam van een lid zijn.</li>\r\n<li>Om spam te voorkomen moet je tussen twee berichten een paar seconden wachten, en een bericht heeft een maximale lengte. Voor nieuwe leden kunnen meer beperkingen gelden, zie <a href=\"[[help:newmembers]]\">Beperkingen voor nieuwe leden</a>.</li>\r\n<li>In sommige forums worden berichten eerst door een moderator gecontroleerd. Je bericht wordt getoond nadat het is goedgekeurd.</li>\r\n</ul>"
+            "#text": "<p>Open het forum waar het topic thuishoort en klik op <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Zie je de knop niet, dan mag je in dit forum geen topics starten (of je bent niet ingelogd).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - de titel van het topic, deze is verplicht. Terwijl je typt, toont het forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, misschien is je vraag al beantwoord.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - een optionele korte beschrijving.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionele trefwoorden, andere leden kunnen topics vinden via hun tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - alleen voor leden met dit recht, zie <a href=\"[[help:anounce]]\">Mededelingen en vastgezette topics</a>.</li>\r\n<li>Het bericht zelf, in de editor.</li>\r\n</ul>\r\n<p>Onder <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kun je een peiling (<strong>[[POLLEDIT.POLLADD]]</strong>, zie <a href=\"[[help:polls]]\">Peilingen</a>) of een evenement (<strong>[[CALENDAR.ADD_EVENT]]</strong>, zie <a href=\"[[help:calendar]]\">Evenementen en kalender</a>) toevoegen en het topic volgen (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik op <strong>[[POSTMESSAGE.PREVIEW]]</strong> om je bericht te controleren, en op <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> om het te publiceren.</p>\r\n<h3 class=\"h6 mt-3\">De editor</h3>\r\n<p>Afhankelijk van het forum toont de editor de opmaak terwijl je typt, of de BB-codes (korte tags zoals <code>[b]vet[/b]</code>). De knoppen van de werkbalk maken de tekst op: selecteer de tekst en klik op de knop, bijv. voor vette tekst, een link, een citaat of een lijst. Alle BB-codes en hun resultaat staan in <a href=\"[[help:bbcodes]]\">BB-codes</a>.</p>\r\n<ul>\r\n<li>Typ <code>@</code> en een naam om een lid te vermelden, zie <a href=\"[[help:mentions]]\">Vermeldingen en tags</a>.</li>\r\n<li>Bestanden en afbeeldingen voeg je toe met de bijlageknop, zie <a href=\"[[help:attachments]]\">Bijlagen en afbeeldingen</a>.</li>\r\n<li>In de BB-code-editor maken Ctrl+B, Ctrl+I en Ctrl+U de geselecteerde tekst op, Ctrl+Enter verstuurt het bericht.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Goed om te weten</h3>\r\n<ul><li>Terwijl je een topic of reactie schrijft, wordt die als concept opgeslagen (niet voor gasten). Als je de pagina opnieuw opent, wordt het concept hersteld; <strong>[[TOOLBAR.MYDRAFTS]]</strong> in je gebruikersmenu toont al je concepten, zie <a href=\"[[help:drafts]]\">Concepten en geplande topics</a>.</li>\r\n<li>Gasten (als ze mogen schrijven) voeren een naam in bij <strong>[[POSTMESSAGE.FROM]]</strong>, dit mag niet de naam van een lid zijn.</li>\r\n<li>Om spam te voorkomen moet je tussen twee berichten een paar seconden wachten, en een bericht heeft een maximale lengte. Voor nieuwe leden kunnen meer beperkingen gelden, zie <a href=\"[[help:newmembers]]\">Beperkingen voor nieuwe leden</a>.</li>\r\n<li>In sommige forums worden berichten eerst door een moderator gecontroleerd. Je bericht wordt getoond nadat het is goedgekeurd.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>In een forum over een product met versies geeft een nieuw onderwerp aan op welke versie het van toepassing is (<strong>[[VERSIONS.APPLIES_TO]]</strong>), de onderwerpenlijst en het onderwerp tonen die. Wanneer er een nieuwere versie uitkomt, wordt een onderwerp over een oudere versie gemarkeerd als <strong>[[VERSIONS.OUTDATED]]</strong>: de antwoorden zijn mogelijk niet meer van toepassing. De starter van het onderwerp, de auteur van het geaccepteerde antwoord en de moderators kunnen bevestigen dat het nog geldt voor de huidige versie, en een antwoord in een verouderd onderwerp moet zijn versie vermelden.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Gisteren[/b] om {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Elke versie"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Van toepassing op versie"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "De versie van het product waarover het onderwerp gaat. Kies \"Elke versie\" als het niet van de versie afhangt."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Geldt nog voor {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Het onderwerp is nu van toepassing op versie {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Bevestigt dat het onderwerp en de antwoorden ook gelden voor versie {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Verouderd"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Van toepassing op versie {0}, de huidige versie is {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Dit onderwerp gaat over versie {0}, de huidige versie is {1}: de antwoorden zijn mogelijk niet meer van toepassing."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Dit onderwerp gaat over versie {0}, de huidige versie is {1}. Geef aan op welke versie je antwoord van toepassing is."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Van toepassing op versie {0}"
           }
         ]
       },

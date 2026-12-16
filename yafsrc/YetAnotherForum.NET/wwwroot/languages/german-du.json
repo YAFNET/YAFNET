@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Forum hinzufügen/bearbeiten"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Produktversionen"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Die Versionen des Produkts, um das es im Forum geht, durch Kommas getrennt, die älteste zuerst: die letzte ist die aktuelle Version. Ein neues Thema gibt an, für welche Version es gilt; ein Thema zu einer älteren Version wird als veraltet markiert, bis sein Ersteller, der Autor der akzeptierten Antwort oder ein Moderator bestätigt, dass es weiterhin gilt. Leer: die Themen haben keine Version."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "z. B. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Öffne das Forum, zu dem das Thema gehört, und klicke auf <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Wenn du die Schaltfläche nicht siehst, darfst du in diesem Forum keine Themen erstellen (oder du bist nicht angemeldet).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - der Titel des Themas, er ist erforderlich. Während du tippst, zeigt das Forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> an, vielleicht wurde deine Frage schon beantwortet.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - eine optionale kurze Beschreibung.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionale Stichwörter, über die andere Mitglieder Themen finden können.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - nur für Mitglieder mit diesem Recht, siehe <a href=\"[[help:anounce]]\">Ankündigungen und fixierte Themen</a>.</li>\r\n<li>Die eigentliche Nachricht, im Editor.</li>\r\n</ul>\r\n<p>Unter <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kannst du eine Umfrage hinzufügen (<strong>[[POLLEDIT.POLLADD]]</strong>, siehe <a href=\"[[help:polls]]\">Umfragen</a>) oder einen Termin (<strong>[[CALENDAR.ADD_EVENT]]</strong>, siehe <a href=\"[[help:calendar]]\">Termine und Kalender</a>) und das Thema abonnieren (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicke auf <strong>[[POSTMESSAGE.PREVIEW]]</strong>, um deinen Beitrag zu prüfen, und auf <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, um ihn zu veröffentlichen.</p>\r\n<h3 class=\"h6 mt-3\">Der Editor</h3>\r\n<p>Je nach Forum zeigt der Editor die Formatierung schon beim Tippen oder die BB-Codes (kurze Tags wie <code>[b]fett[/b]</code>). Die Schaltflächen der Werkzeugleiste formatieren den Text: Markiere den Text und klicke auf die Schaltfläche, z. B. für fetten Text, einen Link, ein Zitat oder eine Liste. Alle BB-Codes und ihr Ergebnis sind unter <a href=\"[[help:bbcodes]]\">BB-Codes</a> aufgelistet.</p>\r\n<ul>\r\n<li>Tippe <code>@</code> und einen Namen, um ein Mitglied zu erwähnen, siehe <a href=\"[[help:mentions]]\">Erwähnungen und Tags</a>.</li>\r\n<li>Dateien und Bilder fügst du mit der Anhang-Schaltfläche hinzu, siehe <a href=\"[[help:attachments]]\">Anhänge und Bilder</a>.</li>\r\n<li>Im BB-Code-Editor formatieren Strg+B, Strg+I und Strg+U den markierten Text, Strg+Enter sendet den Beitrag.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gut zu wissen</h3>\r\n<ul><li>Während du ein Thema oder eine Antwort schreibst, wird es als Entwurf gespeichert (nicht für Gäste). Wenn du die Seite wieder öffnest, wird der Entwurf wiederhergestellt; <strong>[[TOOLBAR.MYDRAFTS]]</strong> in deinem Benutzermenü zeigt alle deine Entwürfe, siehe <a href=\"[[help:drafts]]\">Entwürfe und geplante Themen</a>.</li>\r\n<li>Gäste (wenn sie schreiben dürfen) geben unter <strong>[[POSTMESSAGE.FROM]]</strong> einen Namen ein, es darf nicht der Name eines Mitglieds sein.</li>\r\n<li>Um Spam zu verhindern, musst du zwischen zwei Beiträgen ein paar Sekunden warten, und ein Beitrag hat eine maximale Länge. Für neue Mitglieder kann es weitere Einschränkungen geben, siehe <a href=\"[[help:newmembers]]\">Einschränkungen für neue Mitglieder</a>.</li>\r\n<li>In manchen Foren werden Beiträge zuerst von einem Moderator geprüft. Dein Beitrag wird angezeigt, nachdem er freigegeben wurde.</li>\r\n</ul>"
+            "#text": "<p>Öffne das Forum, zu dem das Thema gehört, und klicke auf <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Wenn du die Schaltfläche nicht siehst, darfst du in diesem Forum keine Themen erstellen (oder du bist nicht angemeldet).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - der Titel des Themas, er ist erforderlich. Während du tippst, zeigt das Forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> an, vielleicht wurde deine Frage schon beantwortet.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - eine optionale kurze Beschreibung.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionale Stichwörter, über die andere Mitglieder Themen finden können.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - nur für Mitglieder mit diesem Recht, siehe <a href=\"[[help:anounce]]\">Ankündigungen und fixierte Themen</a>.</li>\r\n<li>Die eigentliche Nachricht, im Editor.</li>\r\n</ul>\r\n<p>Unter <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kannst du eine Umfrage hinzufügen (<strong>[[POLLEDIT.POLLADD]]</strong>, siehe <a href=\"[[help:polls]]\">Umfragen</a>) oder einen Termin (<strong>[[CALENDAR.ADD_EVENT]]</strong>, siehe <a href=\"[[help:calendar]]\">Termine und Kalender</a>) und das Thema abonnieren (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicke auf <strong>[[POSTMESSAGE.PREVIEW]]</strong>, um deinen Beitrag zu prüfen, und auf <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, um ihn zu veröffentlichen.</p>\r\n<h3 class=\"h6 mt-3\">Der Editor</h3>\r\n<p>Je nach Forum zeigt der Editor die Formatierung schon beim Tippen oder die BB-Codes (kurze Tags wie <code>[b]fett[/b]</code>). Die Schaltflächen der Werkzeugleiste formatieren den Text: Markiere den Text und klicke auf die Schaltfläche, z. B. für fetten Text, einen Link, ein Zitat oder eine Liste. Alle BB-Codes und ihr Ergebnis sind unter <a href=\"[[help:bbcodes]]\">BB-Codes</a> aufgelistet.</p>\r\n<ul>\r\n<li>Tippe <code>@</code> und einen Namen, um ein Mitglied zu erwähnen, siehe <a href=\"[[help:mentions]]\">Erwähnungen und Tags</a>.</li>\r\n<li>Dateien und Bilder fügst du mit der Anhang-Schaltfläche hinzu, siehe <a href=\"[[help:attachments]]\">Anhänge und Bilder</a>.</li>\r\n<li>Im BB-Code-Editor formatieren Strg+B, Strg+I und Strg+U den markierten Text, Strg+Enter sendet den Beitrag.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gut zu wissen</h3>\r\n<ul><li>Während du ein Thema oder eine Antwort schreibst, wird es als Entwurf gespeichert (nicht für Gäste). Wenn du die Seite wieder öffnest, wird der Entwurf wiederhergestellt; <strong>[[TOOLBAR.MYDRAFTS]]</strong> in deinem Benutzermenü zeigt alle deine Entwürfe, siehe <a href=\"[[help:drafts]]\">Entwürfe und geplante Themen</a>.</li>\r\n<li>Gäste (wenn sie schreiben dürfen) geben unter <strong>[[POSTMESSAGE.FROM]]</strong> einen Namen ein, es darf nicht der Name eines Mitglieds sein.</li>\r\n<li>Um Spam zu verhindern, musst du zwischen zwei Beiträgen ein paar Sekunden warten, und ein Beitrag hat eine maximale Länge. Für neue Mitglieder kann es weitere Einschränkungen geben, siehe <a href=\"[[help:newmembers]]\">Einschränkungen für neue Mitglieder</a>.</li>\r\n<li>In manchen Foren werden Beiträge zuerst von einem Moderator geprüft. Dein Beitrag wird angezeigt, nachdem er freigegeben wurde.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>In einem Forum über ein Produkt mit Versionen gibt ein neues Thema an, für welche Version es gilt (<strong>[[VERSIONS.APPLIES_TO]]</strong>), die Themenliste und das Thema zeigen sie an. Erscheint eine neuere Version, wird ein Thema zu einer älteren Version als <strong>[[VERSIONS.OUTDATED]]</strong> markiert: seine Antworten gelten möglicherweise nicht mehr. Der Ersteller des Themas, der Autor der akzeptierten Antwort und die Moderatoren können bestätigen, dass es auch für die aktuelle Version gilt, und eine Antwort in einem veralteten Thema sollte ihre Version angeben.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Gestern[/b] um {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Jede Version"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Gilt für Version"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "Die Version des Produkts, um die es im Thema geht. Wählen Sie „Jede Version“, wenn es nicht von der Version abhängt."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Gilt auch für {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Das Thema gilt jetzt für Version {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Bestätigt, dass das Thema und seine Antworten auch für Version {0} gelten"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Veraltet"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Gilt für Version {0}, die aktuelle Version ist {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Dieses Thema betrifft Version {0}, die aktuelle Version ist {1}: die Antworten gelten möglicherweise nicht mehr."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Dieses Thema betrifft Version {0}, die aktuelle Version ist {1}. Bitte geben Sie an, für welche Version Ihre Antwort gilt."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Gilt für Version {0}"
           }
         ]
       },

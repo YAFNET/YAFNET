@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Lisää/muokkaa aluetta"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Tuoteversiot"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Foorumin käsittelemän tuotteen versiot pilkuilla erotettuina, vanhin ensin: viimeinen on nykyinen versio. Uusi aihe kertoo, mitä versiota se koskee; vanhempaa versiota koskeva aihe merkitään vanhentuneeksi, kunnes sen aloittaja, hyväksytyn vastauksen kirjoittaja tai valvoja vahvistaa, että se pätee edelleen. Tyhjä: aiheilla ei ole versiota."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "esim. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Avaa alue, johon aihe kuuluu, ja napsauta <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jos et näe painiketta, sinulla ei ole oikeutta aloittaa aiheita tällä alueella (tai et ole kirjautunut sisään).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - aiheen otsikko, se on pakollinen. Kirjoittaessasi foorumi näyttää kohdan <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, ehkä kysymykseesi on jo vastattu.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - vapaaehtoinen lyhyt kuvaus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - vapaaehtoiset avainsanat, joiden avulla muut jäsenet löytävät aiheita.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - vain jäsenille, joilla on tämä oikeus, katso <a href=\"[[help:anounce]]\">Tiedotteet ja kiinnitetyt aiheet</a>.</li>\r\n<li>Itse viesti editorissa.</li>\r\n</ul>\r\n<p>Kohdassa <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> voit lisätä kyselyn (<strong>[[POLLEDIT.POLLADD]]</strong>, katso <a href=\"[[help:polls]]\">Kyselyt</a>) tai tapahtuman (<strong>[[CALENDAR.ADD_EVENT]]</strong>, katso <a href=\"[[help:calendar]]\">Tapahtumat ja kalenteri</a>) ja ryhtyä seuraamaan aihetta (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Napsauta <strong>[[POSTMESSAGE.PREVIEW]]</strong> tarkistaaksesi viestisi ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> julkaistaksesi sen.</p>\r\n<h3 class=\"h6 mt-3\">Editori</h3>\r\n<p>Foorumista riippuen editori näyttää muotoilut jo kirjoittaessasi tai BB-koodit (lyhyet tunnisteet, kuten <code>[b]lihavoitu[/b]</code>). Työkalupalkin painikkeet muotoilevat tekstin: valitse teksti ja napsauta painiketta, esim. lihavointia, linkkiä, lainausta tai luetteloa varten. Kaikki BB-koodit ja niiden tulos on lueteltu ohjeessa <a href=\"[[help:bbcodes]]\">BB-koodit</a>.</p>\r\n<ul>\r\n<li>Kirjoita <code>@</code> ja nimi mainitaksesi jäsenen, katso <a href=\"[[help:mentions]]\">Maininnat ja tunnisteet</a>.</li>\r\n<li>Tiedostot ja kuvat lisätään liitepainikkeella, katso <a href=\"[[help:attachments]]\">Liitteet ja kuvat</a>.</li>\r\n<li>BB-koodieditorissa Ctrl+B, Ctrl+I ja Ctrl+U muotoilevat valitun tekstin, Ctrl+Enter lähettää viestin.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hyvä tietää</h3>\r\n<ul><li>Kun kirjoitat aihetta tai vastausta, se tallennetaan luonnokseksi (ei vieraille). Kun avaat sivun uudelleen, luonnos palautetaan; käyttäjävalikon <strong>[[TOOLBAR.MYDRAFTS]]</strong> näyttää kaikki luonnoksesi, katso <a href=\"[[help:drafts]]\">Luonnokset ja ajastetut aiheet</a>.</li>\r\n<li>Vieraat (jos he saavat kirjoittaa) antavat nimen kenttään <strong>[[POSTMESSAGE.FROM]]</strong>, eikä se saa olla jonkin jäsenen nimi.</li>\r\n<li>Roskapostin estämiseksi kahden viestin välillä on odotettava muutama sekunti, ja viestillä on enimmäispituus. Uusilla jäsenillä voi olla lisää rajoituksia, katso <a href=\"[[help:newmembers]]\">Uusien jäsenten rajoitukset</a>.</li>\r\n<li>Joillakin alueilla moderaattori tarkistaa viestit ensin. Viestisi näytetään, kun se on hyväksytty.</li>\r\n</ul>"
+            "#text": "<p>Avaa alue, johon aihe kuuluu, ja napsauta <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jos et näe painiketta, sinulla ei ole oikeutta aloittaa aiheita tällä alueella (tai et ole kirjautunut sisään).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - aiheen otsikko, se on pakollinen. Kirjoittaessasi foorumi näyttää kohdan <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, ehkä kysymykseesi on jo vastattu.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - vapaaehtoinen lyhyt kuvaus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - vapaaehtoiset avainsanat, joiden avulla muut jäsenet löytävät aiheita.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - vain jäsenille, joilla on tämä oikeus, katso <a href=\"[[help:anounce]]\">Tiedotteet ja kiinnitetyt aiheet</a>.</li>\r\n<li>Itse viesti editorissa.</li>\r\n</ul>\r\n<p>Kohdassa <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> voit lisätä kyselyn (<strong>[[POLLEDIT.POLLADD]]</strong>, katso <a href=\"[[help:polls]]\">Kyselyt</a>) tai tapahtuman (<strong>[[CALENDAR.ADD_EVENT]]</strong>, katso <a href=\"[[help:calendar]]\">Tapahtumat ja kalenteri</a>) ja ryhtyä seuraamaan aihetta (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Napsauta <strong>[[POSTMESSAGE.PREVIEW]]</strong> tarkistaaksesi viestisi ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> julkaistaksesi sen.</p>\r\n<h3 class=\"h6 mt-3\">Editori</h3>\r\n<p>Foorumista riippuen editori näyttää muotoilut jo kirjoittaessasi tai BB-koodit (lyhyet tunnisteet, kuten <code>[b]lihavoitu[/b]</code>). Työkalupalkin painikkeet muotoilevat tekstin: valitse teksti ja napsauta painiketta, esim. lihavointia, linkkiä, lainausta tai luetteloa varten. Kaikki BB-koodit ja niiden tulos on lueteltu ohjeessa <a href=\"[[help:bbcodes]]\">BB-koodit</a>.</p>\r\n<ul>\r\n<li>Kirjoita <code>@</code> ja nimi mainitaksesi jäsenen, katso <a href=\"[[help:mentions]]\">Maininnat ja tunnisteet</a>.</li>\r\n<li>Tiedostot ja kuvat lisätään liitepainikkeella, katso <a href=\"[[help:attachments]]\">Liitteet ja kuvat</a>.</li>\r\n<li>BB-koodieditorissa Ctrl+B, Ctrl+I ja Ctrl+U muotoilevat valitun tekstin, Ctrl+Enter lähettää viestin.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hyvä tietää</h3>\r\n<ul><li>Kun kirjoitat aihetta tai vastausta, se tallennetaan luonnokseksi (ei vieraille). Kun avaat sivun uudelleen, luonnos palautetaan; käyttäjävalikon <strong>[[TOOLBAR.MYDRAFTS]]</strong> näyttää kaikki luonnoksesi, katso <a href=\"[[help:drafts]]\">Luonnokset ja ajastetut aiheet</a>.</li>\r\n<li>Vieraat (jos he saavat kirjoittaa) antavat nimen kenttään <strong>[[POSTMESSAGE.FROM]]</strong>, eikä se saa olla jonkin jäsenen nimi.</li>\r\n<li>Roskapostin estämiseksi kahden viestin välillä on odotettava muutama sekunti, ja viestillä on enimmäispituus. Uusilla jäsenillä voi olla lisää rajoituksia, katso <a href=\"[[help:newmembers]]\">Uusien jäsenten rajoitukset</a>.</li>\r\n<li>Joillakin alueilla moderaattori tarkistaa viestit ensin. Viestisi näytetään, kun se on hyväksytty.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>Versioituja tuotetta käsittelevässä foorumissa uusi aihe kertoo, mitä versiota se koskee (<strong>[[VERSIONS.APPLIES_TO]]</strong>), ja aiheluettelo ja aihe näyttävät sen. Kun uudempi versio julkaistaan, vanhempaa versiota koskeva aihe merkitään tilaan <strong>[[VERSIONS.OUTDATED]]</strong>: sen vastaukset eivät ehkä enää päde. Aiheen aloittaja, hyväksytyn vastauksen kirjoittaja ja valvojat voivat vahvistaa, että se pätee myös nykyiseen versioon, ja vanhentuneen aiheen vastauksen tulisi kertoa versionsa.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Eilen[/b] klo {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Mikä tahansa versio"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Koskee versiota"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "Tuotteen versio, jota aihe koskee. Valitse \"Mikä tahansa versio\", jos se ei riipu versiosta."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Pätee myös versioon {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Aihe koskee nyt versiota {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Vahvistaa, että aihe ja sen vastaukset pätevät myös versioon {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Vanhentunut"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Koskee versiota {0}, nykyinen versio on {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Tämä aihe koskee versiota {0}, nykyinen versio on {1}: vastaukset eivät ehkä enää päde."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Tämä aihe koskee versiota {0}, nykyinen versio on {1}. Kerro, mitä versiota vastauksesi koskee."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Koskee versiota {0}"
           }
         ]
       },

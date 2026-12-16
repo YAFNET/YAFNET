@@ -216,6 +216,14 @@ public class EditMessageModel : ForumPage
         || this.PageBoardContext.ForumModeratorAccess;
 
     /// <summary>
+    /// Gets a value indicating whether the user can change the version of the product the topic applies to: in the
+    /// first post, like the subject, when the forum has versions.
+    /// </summary>
+    public bool CanEditVersion =>
+        this.PageBoardContext.PageMessage.Position == 0 && this.CanEditTopic
+                                                        && ProductVersions.Parse(this.PageBoardContext.PageForum.Versions).Count > 0;
+
+    /// <summary>
     /// Gets a value indicating whether the user can change the event of the topic: in the first post, like the
     /// subject.
     /// </summary>
@@ -329,6 +337,21 @@ public class EditMessageModel : ForumPage
 
             await this.GetRepository<Topic>().UpdateOnlyAsync(
                 () => new Topic { PriorityEnd = priorityEnd },
+                t => t.ID == this.PageBoardContext.PageTopicID);
+        }
+
+        // the version of the product the topic applies to (a version the forum no longer has is kept)
+        if (this.CanEditVersion)
+        {
+            var topicVersion = this.PageBoardContext.PageTopic.Version;
+
+            var version = ProductVersions.Find(this.Input.Version, this.PageBoardContext.PageForum.Versions)
+                          ?? (topicVersion.IsSet() && string.Equals(this.Input.Version, topicVersion, StringComparison.OrdinalIgnoreCase)
+                                  ? topicVersion
+                                  : null);
+
+            await this.GetRepository<Topic>().UpdateOnlyAsync(
+                () => new Topic { Version = version },
                 t => t.ID == this.PageBoardContext.PageTopicID);
         }
 
@@ -526,6 +549,8 @@ public class EditMessageModel : ForumPage
         this.Input.TopicDescription = HttpUtility.HtmlDecode(this.PageBoardContext.PageTopic.Description);
 
         this.Input.TopicStyles = this.PageBoardContext.PageTopic.Styles;
+
+        this.Input.Version = this.PageBoardContext.PageTopic.Version;
 
         this.Input.Priority = this.PageBoardContext.PageTopic.Priority;
 

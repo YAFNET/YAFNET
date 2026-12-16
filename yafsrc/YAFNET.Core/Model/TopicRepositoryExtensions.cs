@@ -421,6 +421,8 @@ public static class TopicRepositoryExtensions
                             LastForumAccess = Sql.Custom($"({lastForumAccessSql})"),
                             LastTopicAccess = Sql.Custom($"({lastTopicAccessSql})"),
                             c.TopicImage,
+                            c.Version,
+                            ForumVersions = d.Versions,
                             TotalRows = Sql.Custom($"({countTotalSql})")
                         });
 
@@ -988,6 +990,8 @@ public static class TopicRepositoryExtensions
                             LastForumAccess = Sql.Custom($"({lastForumAccessSql})"),
                             LastTopicAccess = Sql.Custom($"({lastTopicAccessSql})"),
                             c.TopicImage,
+                            c.Version,
+                            ForumVersions = d.Versions,
                             TotalRows = Sql.Custom($"({countTotalSql})")
                         });
 

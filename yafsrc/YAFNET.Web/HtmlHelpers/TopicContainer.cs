@@ -145,6 +145,9 @@ public static class TopicContainerHtmlHelper
             header.InnerHtml.AppendHtml(success);
         }
 
+        // the version of the product the topic applies to
+        header.InnerHtml.AppendHtml(htmlHelper.TopicVersionBadge(topic.Version, topic.ForumVersions));
+
         topicBody.InnerHtml.AppendHtml(header);
 
         var topicDescription = HtmlTagHelper.StripHtml(topic.Description);

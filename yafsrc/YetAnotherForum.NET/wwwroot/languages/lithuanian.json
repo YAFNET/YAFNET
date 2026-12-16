@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Pridėti / redaguoti forumą"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Produkto versijos"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Produkto, apie kurį yra forumas, versijos, atskirtos kableliais, seniausia pirmoji: paskutinė yra dabartinė versija. Nauja tema nurodo, kuriai versijai ji taikoma; tema apie senesnę versiją pažymima kaip pasenusi, kol jos autorius, priimto atsakymo autorius arba moderatorius patvirtina, kad ji vis dar galioja. Tuščia: temos neturi versijos."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "pvz. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Atidarykite forumą, kuriam priklauso tema, ir spustelėkite <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jei mygtuko nematote, šiame forume jums neleidžiama kurti temų (arba nesate prisijungę).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – temos pavadinimas, jis privalomas. Kol rašote, forumas rodo <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, galbūt į jūsų klausimą jau atsakyta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – neprivalomas trumpas aprašymas.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – neprivalomi raktažodžiai, pagal žymas kiti nariai gali rasti temas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – tik nariams, turintiems šią teisę, žr. <a href=\"[[help:anounce]]\">Skelbimai ir prisegtos temos</a>.</li>\r\n<li>Pati žinutė, redaktoriuje.</li>\r\n</ul>\r\n<p>Skiltyje <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> galite pridėti apklausą (<strong>[[POLLEDIT.POLLADD]]</strong>, žr. <a href=\"[[help:polls]]\">Apklausos</a>) arba renginį (<strong>[[CALENDAR.ADD_EVENT]]</strong>, žr. <a href=\"[[help:calendar]]\">Renginiai ir kalendorius</a>) ir stebėti temą (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Spustelėkite <strong>[[POSTMESSAGE.PREVIEW]]</strong>, kad patikrintumėte savo pranešimą, ir <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, kad jį paskelbtumėte.</p>\r\n<h3 class=\"h6 mt-3\">Redaktorius</h3>\r\n<p>Priklausomai nuo forumo, redaktorius rašant rodo formatavimą arba BB kodus (trumpas žymas, pvz., <code>[b]paryškinta[/b]</code>). Įrankių juostos mygtukai formatuoja tekstą: pažymėkite tekstą ir spustelėkite mygtuką, pvz., paryškintam tekstui, nuorodai, citatai ar sąrašui. Visi BB kodai ir jų rezultatas pateikti skyriuje <a href=\"[[help:bbcodes]]\">BB kodai</a>.</p>\r\n<ul>\r\n<li>Įveskite <code>@</code> ir vardą, kad paminėtumėte narį, žr. <a href=\"[[help:mentions]]\">Paminėjimai ir žymos</a>.</li>\r\n<li>Failai ir paveikslėliai pridedami priedų mygtuku, žr. <a href=\"[[help:attachments]]\">Priedai ir paveikslėliai</a>.</li>\r\n<li>BB kodų redaktoriuje Ctrl+B, Ctrl+I ir Ctrl+U formatuoja pažymėtą tekstą, Ctrl+Enter išsiunčia pranešimą.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Naudinga žinoti</h3>\r\n<ul><li>Kol rašote temą ar atsakymą, jis išsaugomas kaip juodraštis (ne svečiams). Kai vėl atidarote puslapį, juodraštis atkuriamas; <strong>[[TOOLBAR.MYDRAFTS]]</strong> jūsų naudotojo meniu rodo visus jūsų juodraščius, žr. <a href=\"[[help:drafts]]\">Juodraščiai ir suplanuotos temos</a>.</li>\r\n<li>Svečiai (jei jiems leidžiama rašyti) įveda vardą lauke <strong>[[POSTMESSAGE.FROM]]</strong>, tai negali būti nario vardas.</li>\r\n<li>Siekiant išvengti šlamšto, tarp dviejų pranešimų turite palaukti kelias sekundes, o pranešimas turi didžiausią ilgį. Naujiems nariams gali būti taikoma daugiau apribojimų, žr. <a href=\"[[help:newmembers]]\">Naujų narių apribojimai</a>.</li>\r\n<li>Kai kuriuose forumuose pranešimus pirmiausia patikrina moderatorius. Jūsų pranešimas parodomas, kai jis patvirtinamas.</li>\r\n</ul>"
+            "#text": "<p>Atidarykite forumą, kuriam priklauso tema, ir spustelėkite <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jei mygtuko nematote, šiame forume jums neleidžiama kurti temų (arba nesate prisijungę).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – temos pavadinimas, jis privalomas. Kol rašote, forumas rodo <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, galbūt į jūsų klausimą jau atsakyta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – neprivalomas trumpas aprašymas.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – neprivalomi raktažodžiai, pagal žymas kiti nariai gali rasti temas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – tik nariams, turintiems šią teisę, žr. <a href=\"[[help:anounce]]\">Skelbimai ir prisegtos temos</a>.</li>\r\n<li>Pati žinutė, redaktoriuje.</li>\r\n</ul>\r\n<p>Skiltyje <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> galite pridėti apklausą (<strong>[[POLLEDIT.POLLADD]]</strong>, žr. <a href=\"[[help:polls]]\">Apklausos</a>) arba renginį (<strong>[[CALENDAR.ADD_EVENT]]</strong>, žr. <a href=\"[[help:calendar]]\">Renginiai ir kalendorius</a>) ir stebėti temą (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Spustelėkite <strong>[[POSTMESSAGE.PREVIEW]]</strong>, kad patikrintumėte savo pranešimą, ir <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, kad jį paskelbtumėte.</p>\r\n<h3 class=\"h6 mt-3\">Redaktorius</h3>\r\n<p>Priklausomai nuo forumo, redaktorius rašant rodo formatavimą arba BB kodus (trumpas žymas, pvz., <code>[b]paryškinta[/b]</code>). Įrankių juostos mygtukai formatuoja tekstą: pažymėkite tekstą ir spustelėkite mygtuką, pvz., paryškintam tekstui, nuorodai, citatai ar sąrašui. Visi BB kodai ir jų rezultatas pateikti skyriuje <a href=\"[[help:bbcodes]]\">BB kodai</a>.</p>\r\n<ul>\r\n<li>Įveskite <code>@</code> ir vardą, kad paminėtumėte narį, žr. <a href=\"[[help:mentions]]\">Paminėjimai ir žymos</a>.</li>\r\n<li>Failai ir paveikslėliai pridedami priedų mygtuku, žr. <a href=\"[[help:attachments]]\">Priedai ir paveikslėliai</a>.</li>\r\n<li>BB kodų redaktoriuje Ctrl+B, Ctrl+I ir Ctrl+U formatuoja pažymėtą tekstą, Ctrl+Enter išsiunčia pranešimą.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Naudinga žinoti</h3>\r\n<ul><li>Kol rašote temą ar atsakymą, jis išsaugomas kaip juodraštis (ne svečiams). Kai vėl atidarote puslapį, juodraštis atkuriamas; <strong>[[TOOLBAR.MYDRAFTS]]</strong> jūsų naudotojo meniu rodo visus jūsų juodraščius, žr. <a href=\"[[help:drafts]]\">Juodraščiai ir suplanuotos temos</a>.</li>\r\n<li>Svečiai (jei jiems leidžiama rašyti) įveda vardą lauke <strong>[[POSTMESSAGE.FROM]]</strong>, tai negali būti nario vardas.</li>\r\n<li>Siekiant išvengti šlamšto, tarp dviejų pranešimų turite palaukti kelias sekundes, o pranešimas turi didžiausią ilgį. Naujiems nariams gali būti taikoma daugiau apribojimų, žr. <a href=\"[[help:newmembers]]\">Naujų narių apribojimai</a>.</li>\r\n<li>Kai kuriuose forumuose pranešimus pirmiausia patikrina moderatorius. Jūsų pranešimas parodomas, kai jis patvirtinamas.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>Forume apie produktą su versijomis nauja tema nurodo, kuriai versijai ji taikoma (<strong>[[VERSIONS.APPLIES_TO]]</strong>), temų sąrašas ir tema ją rodo. Išleidus naujesnę versiją, tema apie senesnę versiją pažymima kaip <strong>[[VERSIONS.OUTDATED]]</strong>: jos atsakymai gali nebegalioti. Temos autorius, priimto atsakymo autorius ir moderatoriai gali patvirtinti, kad ji vis dar galioja dabartinei versijai, o atsakymas pasenusioje temoje turėtų nurodyti savo versiją.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Vakar[/b] {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Bet kuri versija"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Taikoma versijai"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "Produkto versija, apie kurią yra tema. Pasirinkite „Bet kuri versija“, jei tai nepriklauso nuo versijos."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Vis dar galioja {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Tema dabar taikoma versijai {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Patvirtina, kad tema ir jos atsakymai galioja ir versijai {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Pasenusi"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Taikoma versijai {0}, dabartinė versija yra {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Ši tema apie versiją {0}, dabartinė versija yra {1}: atsakymai gali nebegalioti."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Ši tema apie versiją {0}, dabartinė versija yra {1}. Nurodykite, kuriai versijai taikomas jūsų atsakymas."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Taikoma versijai {0}"
           }
         ]
       },

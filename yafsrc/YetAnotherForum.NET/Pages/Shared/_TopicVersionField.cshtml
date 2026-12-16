@@ -1,0 +1,28 @@
+﻿@using YAF.Core.Helpers
+@using YAF.Types.Extensions
+@using YAF.Web.HtmlHelpers
+@model (string Versions, string Selected)
+
+@* the version of the product a topic applies to (Input.Version), the newest version first; a version the forum no longer has stays selectable *@
+@{
+    var versions = ProductVersions.Parse(Model.Versions);
+
+    versions.Reverse();
+
+    if (Model.Selected.IsSet() && !versions.Contains(Model.Selected, StringComparer.OrdinalIgnoreCase))
+    {
+        versions.Add(Model.Selected);
+    }
+}
+
+<div class="col-md-6 mb-3 topic-version-field">
+    <label for="Input_Version" class="form-label">@Html.LocalizedText("VERSIONS", "APPLIES_TO")</label>
+    <select id="Input_Version" name="Input.Version" class="form-select" aria-describedby="VersionHelp">
+        <option value="" selected="@(Model.Selected.IsNotSet())">@Html.LocalizedText("VERSIONS", "ANY")</option>
+        @foreach (var version in versions)
+        {
+            <option value="@version" selected="@(string.Equals(version, Model.Selected, StringComparison.OrdinalIgnoreCase))">@version</option>
+        }
+    </select>
+    <div class="form-text" id="VersionHelp">@Html.LocalizedText("VERSIONS", "APPLIES_TO_HELP")</div>
+</div>

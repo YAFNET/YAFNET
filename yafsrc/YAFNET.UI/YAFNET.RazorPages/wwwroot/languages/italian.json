@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Aggiungi/modifica forum"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Versioni del prodotto"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Le versioni del prodotto di cui tratta il forum, separate da virgole, la più vecchia per prima: l'ultima è la versione attuale. Una nuova discussione indica a quale versione si riferisce; una discussione su una versione precedente viene segnata come obsoleta finché il suo autore, l'autore della risposta accettata o un moderatore non conferma che è ancora valida. Vuoto: le discussioni non hanno una versione."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "es. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Apri il forum a cui appartiene la discussione e clicca su <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se non vedi il pulsante, non hai il permesso di aprire discussioni in questo forum (oppure non hai effettuato l’accesso).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – il titolo della discussione, è obbligatorio. Mentre scrivi, il forum mostra le <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, forse la tua domanda ha già ricevuto una risposta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – una breve descrizione facoltativa.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – parole chiave facoltative, gli altri utenti possono trovare le discussioni tramite i loro tag.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – solo per gli utenti con questo permesso, vedi <a href=\"[[help:anounce]]\">Annunci e discussioni in evidenza</a>.</li>\r\n<li>Il messaggio vero e proprio, nell’editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puoi aggiungere un sondaggio (<strong>[[POLLEDIT.POLLADD]]</strong>, vedi <a href=\"[[help:polls]]\">Sondaggi</a>) o un evento (<strong>[[CALENDAR.ADD_EVENT]]</strong>, vedi <a href=\"[[help:calendar]]\">Eventi e calendario</a>) e seguire la discussione (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clicca su <strong>[[POSTMESSAGE.PREVIEW]]</strong> per controllare il tuo messaggio e su <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> per pubblicarlo.</p>\r\n<h3 class=\"h6 mt-3\">L’editor</h3>\r\n<p>A seconda del forum, l’editor mostra la formattazione mentre scrivi, oppure i BB code (brevi tag come <code>[b]grassetto[/b]</code>). I pulsanti della barra degli strumenti formattano il testo: seleziona il testo e clicca sul pulsante, ad es. per il grassetto, un link, una citazione o un elenco. Tutti i BB code e il loro risultato sono elencati in <a href=\"[[help:bbcodes]]\">BB code</a>.</p>\r\n<ul>\r\n<li>Digita <code>@</code> e un nome per menzionare un utente, vedi <a href=\"[[help:mentions]]\">Menzioni e tag</a>.</li>\r\n<li>File e immagini si aggiungono con il pulsante degli allegati, vedi <a href=\"[[help:attachments]]\">Allegati e immagini</a>.</li>\r\n<li>Nell’editor BB code, Ctrl+B, Ctrl+I e Ctrl+U formattano il testo selezionato, Ctrl+Invio invia il messaggio.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Buono a sapersi</h3>\r\n<ul><li>Mentre scrivi una discussione o una risposta, viene salvata come bozza (non per gli ospiti). Quando riapri la pagina, la bozza viene ripristinata; <strong>[[TOOLBAR.MYDRAFTS]]</strong> nel tuo menu utente elenca tutte le tue bozze, vedi <a href=\"[[help:drafts]]\">Bozze e discussioni programmate</a>.</li>\r\n<li>Gli ospiti (se possono scrivere) inseriscono un nome in <strong>[[POSTMESSAGE.FROM]]</strong>, che non deve essere il nome di un utente registrato.</li>\r\n<li>Per evitare lo spam, devi attendere alcuni secondi tra due messaggi, e un messaggio ha una lunghezza massima. I nuovi membri possono avere altri limiti, vedi <a href=\"[[help:newmembers]]\">Limiti per i nuovi membri</a>.</li>\r\n<li>In alcuni forum i messaggi vengono prima controllati da un moderatore. Il tuo messaggio viene mostrato dopo essere stato approvato.</li>\r\n</ul>"
+            "#text": "<p>Apri il forum a cui appartiene la discussione e clicca su <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se non vedi il pulsante, non hai il permesso di aprire discussioni in questo forum (oppure non hai effettuato l’accesso).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – il titolo della discussione, è obbligatorio. Mentre scrivi, il forum mostra le <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, forse la tua domanda ha già ricevuto una risposta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – una breve descrizione facoltativa.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – parole chiave facoltative, gli altri utenti possono trovare le discussioni tramite i loro tag.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – solo per gli utenti con questo permesso, vedi <a href=\"[[help:anounce]]\">Annunci e discussioni in evidenza</a>.</li>\r\n<li>Il messaggio vero e proprio, nell’editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puoi aggiungere un sondaggio (<strong>[[POLLEDIT.POLLADD]]</strong>, vedi <a href=\"[[help:polls]]\">Sondaggi</a>) o un evento (<strong>[[CALENDAR.ADD_EVENT]]</strong>, vedi <a href=\"[[help:calendar]]\">Eventi e calendario</a>) e seguire la discussione (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clicca su <strong>[[POSTMESSAGE.PREVIEW]]</strong> per controllare il tuo messaggio e su <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> per pubblicarlo.</p>\r\n<h3 class=\"h6 mt-3\">L’editor</h3>\r\n<p>A seconda del forum, l’editor mostra la formattazione mentre scrivi, oppure i BB code (brevi tag come <code>[b]grassetto[/b]</code>). I pulsanti della barra degli strumenti formattano il testo: seleziona il testo e clicca sul pulsante, ad es. per il grassetto, un link, una citazione o un elenco. Tutti i BB code e il loro risultato sono elencati in <a href=\"[[help:bbcodes]]\">BB code</a>.</p>\r\n<ul>\r\n<li>Digita <code>@</code> e un nome per menzionare un utente, vedi <a href=\"[[help:mentions]]\">Menzioni e tag</a>.</li>\r\n<li>File e immagini si aggiungono con il pulsante degli allegati, vedi <a href=\"[[help:attachments]]\">Allegati e immagini</a>.</li>\r\n<li>Nell’editor BB code, Ctrl+B, Ctrl+I e Ctrl+U formattano il testo selezionato, Ctrl+Invio invia il messaggio.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Buono a sapersi</h3>\r\n<ul><li>Mentre scrivi una discussione o una risposta, viene salvata come bozza (non per gli ospiti). Quando riapri la pagina, la bozza viene ripristinata; <strong>[[TOOLBAR.MYDRAFTS]]</strong> nel tuo menu utente elenca tutte le tue bozze, vedi <a href=\"[[help:drafts]]\">Bozze e discussioni programmate</a>.</li>\r\n<li>Gli ospiti (se possono scrivere) inseriscono un nome in <strong>[[POSTMESSAGE.FROM]]</strong>, che non deve essere il nome di un utente registrato.</li>\r\n<li>Per evitare lo spam, devi attendere alcuni secondi tra due messaggi, e un messaggio ha una lunghezza massima. I nuovi membri possono avere altri limiti, vedi <a href=\"[[help:newmembers]]\">Limiti per i nuovi membri</a>.</li>\r\n<li>In alcuni forum i messaggi vengono prima controllati da un moderatore. Il tuo messaggio viene mostrato dopo essere stato approvato.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>In un forum su un prodotto con versioni, una nuova discussione indica a quale versione si riferisce (<strong>[[VERSIONS.APPLIES_TO]]</strong>), l'elenco delle discussioni e la discussione la mostrano. Quando esce una versione più recente, una discussione su una versione precedente viene segnata come <strong>[[VERSIONS.OUTDATED]]</strong>: le sue risposte potrebbero non essere più valide. L'autore della discussione, l'autore della risposta accettata e i moderatori possono confermare che vale ancora per la versione attuale, e una risposta in una discussione obsoleta dovrebbe indicare la sua versione.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Ieri[/b] alle {0:t}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Qualsiasi versione"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Si riferisce alla versione"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "La versione del prodotto di cui tratta la discussione. Scegli \"Qualsiasi versione\" se non dipende dalla versione."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Vale ancora per {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "La discussione ora si riferisce alla versione {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Conferma che la discussione e le sue risposte valgono anche per la versione {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Obsoleta"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Si riferisce alla versione {0}, la versione attuale è {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Questa discussione riguarda la versione {0}, la versione attuale è {1}: le risposte potrebbero non essere più valide."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Questa discussione riguarda la versione {0}, la versione attuale è {1}. Indica a quale versione si riferisce la tua risposta."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Si riferisce alla versione {0}"
           }
         ]
       },

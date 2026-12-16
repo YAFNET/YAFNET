@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Adicionar/editar fórum"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Versões do produto"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "As versões do produto de que trata o fórum, separadas por vírgulas, a mais antiga primeiro: a última é a versão atual. Um novo tópico indica a que versão se aplica; um tópico sobre uma versão mais antiga é marcado como desatualizado até que o seu autor, o autor da resposta aceite ou um moderador confirme que ainda se aplica. Vazio: os tópicos não têm versão."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "ex.: 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Abra o fórum a que o tópico pertence e clique em <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se não vir o botão, não tem permissão para criar tópicos neste fórum (ou não iniciou sessão).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - o título do tópico, é obrigatório. Enquanto escreve, o fórum mostra <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, talvez a sua pergunta já tenha sido respondida.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - uma descrição curta opcional.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - palavras-chave opcionais, outros membros podem encontrar tópicos pelas suas etiquetas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - apenas para membros com esta permissão, consulte <a href=\"[[help:anounce]]\">Anúncios e tópicos fixos</a>.</li>\r\n<li>A mensagem propriamente dita, no editor.</li>\r\n</ul>\r\n<p>Em <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> pode adicionar uma sondagem (<strong>[[POLLEDIT.POLLADD]]</strong>, consulte <a href=\"[[help:polls]]\">Sondagens</a>) ou um evento (<strong>[[CALENDAR.ADD_EVENT]]</strong>, consulte <a href=\"[[help:calendar]]\">Eventos e calendário</a>) e seguir o tópico (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clique em <strong>[[POSTMESSAGE.PREVIEW]]</strong> para verificar a sua mensagem, e em <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> para a publicar.</p>\r\n<h3 class=\"h6 mt-3\">O editor</h3>\r\n<p>Dependendo do fórum, o editor mostra a formatação enquanto escreve, ou os códigos BB (etiquetas curtas como <code>[b]negrito[/b]</code>). Os botões da barra de ferramentas formatam o texto: selecione o texto e clique no botão, por exemplo para texto a negrito, uma ligação, uma citação ou uma lista. Todos os códigos BB e o seu resultado estão listados em <a href=\"[[help:bbcodes]]\">Códigos BB</a>.</p>\r\n<ul>\r\n<li>Escreva <code>@</code> e um nome para mencionar um membro, consulte <a href=\"[[help:mentions]]\">Menções e etiquetas</a>.</li>\r\n<li>Os ficheiros e imagens são adicionados com o botão de anexos, consulte <a href=\"[[help:attachments]]\">Anexos e imagens</a>.</li>\r\n<li>No editor de códigos BB, Ctrl+B, Ctrl+I e Ctrl+U formatam o texto selecionado, Ctrl+Enter envia a mensagem.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bom saber</h3>\r\n<ul><li>Enquanto escreve um tópico ou uma resposta, este é guardado como rascunho (não para visitantes). Quando voltar a abrir a página, o rascunho é restaurado; <strong>[[TOOLBAR.MYDRAFTS]]</strong> no seu menu de utilizador lista todos os seus rascunhos, consulte <a href=\"[[help:drafts]]\">Rascunhos e tópicos agendados</a>.</li>\r\n<li>Os visitantes (se puderem publicar) introduzem um nome em <strong>[[POSTMESSAGE.FROM]]</strong>, que não pode ser o nome de um membro.</li>\r\n<li>Para evitar spam, tem de esperar alguns segundos entre duas mensagens, e uma mensagem tem um comprimento máximo. Os novos membros podem ter mais limites, consulte <a href=\"[[help:newmembers]]\">Limites para novos membros</a>.</li>\r\n<li>Em alguns fóruns, as mensagens são primeiro verificadas por um moderador. A sua mensagem é mostrada depois de ser aprovada.</li>\r\n</ul>"
+            "#text": "<p>Abra o fórum a que o tópico pertence e clique em <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Se não vir o botão, não tem permissão para criar tópicos neste fórum (ou não iniciou sessão).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - o título do tópico, é obrigatório. Enquanto escreve, o fórum mostra <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, talvez a sua pergunta já tenha sido respondida.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - uma descrição curta opcional.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - palavras-chave opcionais, outros membros podem encontrar tópicos pelas suas etiquetas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - apenas para membros com esta permissão, consulte <a href=\"[[help:anounce]]\">Anúncios e tópicos fixos</a>.</li>\r\n<li>A mensagem propriamente dita, no editor.</li>\r\n</ul>\r\n<p>Em <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> pode adicionar uma sondagem (<strong>[[POLLEDIT.POLLADD]]</strong>, consulte <a href=\"[[help:polls]]\">Sondagens</a>) ou um evento (<strong>[[CALENDAR.ADD_EVENT]]</strong>, consulte <a href=\"[[help:calendar]]\">Eventos e calendário</a>) e seguir o tópico (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Clique em <strong>[[POSTMESSAGE.PREVIEW]]</strong> para verificar a sua mensagem, e em <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> para a publicar.</p>\r\n<h3 class=\"h6 mt-3\">O editor</h3>\r\n<p>Dependendo do fórum, o editor mostra a formatação enquanto escreve, ou os códigos BB (etiquetas curtas como <code>[b]negrito[/b]</code>). Os botões da barra de ferramentas formatam o texto: selecione o texto e clique no botão, por exemplo para texto a negrito, uma ligação, uma citação ou uma lista. Todos os códigos BB e o seu resultado estão listados em <a href=\"[[help:bbcodes]]\">Códigos BB</a>.</p>\r\n<ul>\r\n<li>Escreva <code>@</code> e um nome para mencionar um membro, consulte <a href=\"[[help:mentions]]\">Menções e etiquetas</a>.</li>\r\n<li>Os ficheiros e imagens são adicionados com o botão de anexos, consulte <a href=\"[[help:attachments]]\">Anexos e imagens</a>.</li>\r\n<li>No editor de códigos BB, Ctrl+B, Ctrl+I e Ctrl+U formatam o texto selecionado, Ctrl+Enter envia a mensagem.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bom saber</h3>\r\n<ul><li>Enquanto escreve um tópico ou uma resposta, este é guardado como rascunho (não para visitantes). Quando voltar a abrir a página, o rascunho é restaurado; <strong>[[TOOLBAR.MYDRAFTS]]</strong> no seu menu de utilizador lista todos os seus rascunhos, consulte <a href=\"[[help:drafts]]\">Rascunhos e tópicos agendados</a>.</li>\r\n<li>Os visitantes (se puderem publicar) introduzem um nome em <strong>[[POSTMESSAGE.FROM]]</strong>, que não pode ser o nome de um membro.</li>\r\n<li>Para evitar spam, tem de esperar alguns segundos entre duas mensagens, e uma mensagem tem um comprimento máximo. Os novos membros podem ter mais limites, consulte <a href=\"[[help:newmembers]]\">Limites para novos membros</a>.</li>\r\n<li>Em alguns fóruns, as mensagens são primeiro verificadas por um moderador. A sua mensagem é mostrada depois de ser aprovada.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>Num fórum sobre um produto com versões, um novo tópico indica a que versão se aplica (<strong>[[VERSIONS.APPLIES_TO]]</strong>), a lista de tópicos e o tópico mostram-na. Quando sai uma versão mais recente, um tópico sobre uma versão mais antiga é marcado como <strong>[[VERSIONS.OUTDATED]]</strong>: as suas respostas podem já não se aplicar. O autor do tópico, o autor da resposta aceite e os moderadores podem confirmar que ainda se aplica à versão atual, e uma resposta num tópico desatualizado deve indicar a sua versão.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Ontem[/b] às {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Qualquer versão"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Aplica-se à versão"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "A versão do produto de que trata o tópico. Escolha \"Qualquer versão\" se não depender da versão."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Ainda se aplica a {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "O tópico aplica-se agora à versão {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Confirma que o tópico e as suas respostas também se aplicam à versão {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Desatualizado"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Aplica-se à versão {0}, a versão atual é {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Este tópico é sobre a versão {0}, a versão atual é {1}: as respostas podem já não se aplicar."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Este tópico é sobre a versão {0}, a versão atual é {1}. Indique a que versão se aplica a sua resposta."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Aplica-se à versão {0}"
           }
         ]
       },

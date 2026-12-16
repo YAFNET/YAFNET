@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Přidat/upravit fórum"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Verze produktu"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Verze produktu, o kterém fórum je, oddělené čárkami, nejstarší první: poslední je aktuální verze. Nové téma uvádí, na kterou verzi se vztahuje; téma o starší verzi je označeno jako zastaralé, dokud jeho autor, autor přijaté odpovědi nebo moderátor nepotvrdí, že stále platí. Prázdné: témata nemají verzi."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "např. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Otevřete fórum, do kterého téma patří, a klikněte na <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Pokud tlačítko nevidíte, nesmíte v tomto fóru zakládat témata (nebo nejste přihlášeni).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – název tématu, je povinný. Během psaní fórum zobrazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, na vaši otázku už možná někdo odpověděl.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – nepovinný krátký popis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – nepovinná klíčová slova, podle štítků mohou ostatní uživatelé témata najít.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – jen pro uživatele s tímto oprávněním, viz <a href=\"[[help:anounce]]\">Oznámení a připnutá témata</a>.</li>\r\n<li>Samotná zpráva, v editoru.</li>\r\n</ul>\r\n<p>V části <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> můžete přidat anketu (<strong>[[POLLEDIT.POLLADD]]</strong>, viz <a href=\"[[help:polls]]\">Ankety</a>) nebo událost (<strong>[[CALENDAR.ADD_EVENT]]</strong>, viz <a href=\"[[help:calendar]]\">Události a kalendář</a>) a sledovat téma (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klikněte na <strong>[[POSTMESSAGE.PREVIEW]]</strong> pro kontrolu příspěvku a na <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pro jeho zveřejnění.</p>\r\n<h3 class=\"h6 mt-3\">Editor</h3>\r\n<p>V závislosti na fóru editor zobrazuje formátování přímo při psaní, nebo BB kódy (krátké značky jako <code>[b]tučně[/b]</code>). Tlačítka panelu nástrojů formátují text: označte text a klikněte na tlačítko, např. pro tučný text, odkaz, citaci nebo seznam. Všechny BB kódy a jejich výsledek najdete v <a href=\"[[help:bbcodes]]\">BB kódy</a>.</p>\r\n<ul>\r\n<li>Napište <code>@</code> a jméno, abyste zmínili uživatele, viz <a href=\"[[help:mentions]]\">Zmínky a štítky</a>.</li>\r\n<li>Soubory a obrázky se přidávají tlačítkem příloh, viz <a href=\"[[help:attachments]]\">Přílohy a obrázky</a>.</li>\r\n<li>V editoru BB kódů formátují Ctrl+B, Ctrl+I a Ctrl+U označený text, Ctrl+Enter příspěvek odešle.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dobré vědět</h3>\r\n<ul><li>Během psaní tématu nebo odpovědi se text ukládá jako koncept (ne pro hosty). Když stránku znovu otevřete, koncept se obnoví; <strong>[[TOOLBAR.MYDRAFTS]]</strong> v uživatelské nabídce zobrazí všechny vaše koncepty, viz <a href=\"[[help:drafts]]\">Koncepty a naplánovaná témata</a>.</li>\r\n<li>Hosté (pokud smějí psát) zadávají jméno do pole <strong>[[POSTMESSAGE.FROM]]</strong>, nesmí to být jméno registrovaného uživatele.</li>\r\n<li>Kvůli ochraně proti spamu musíte mezi dvěma příspěvky několik sekund počkat a příspěvek má maximální délku. Noví uživatelé mohou mít další omezení, viz <a href=\"[[help:newmembers]]\">Omezení pro nové uživatele</a>.</li>\r\n<li>V některých fórech příspěvky nejprve kontroluje moderátor. Váš příspěvek se zobrazí po schválení.</li>\r\n</ul>"
+            "#text": "<p>Otevřete fórum, do kterého téma patří, a klikněte na <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Pokud tlačítko nevidíte, nesmíte v tomto fóru zakládat témata (nebo nejste přihlášeni).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – název tématu, je povinný. Během psaní fórum zobrazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, na vaši otázku už možná někdo odpověděl.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – nepovinný krátký popis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – nepovinná klíčová slova, podle štítků mohou ostatní uživatelé témata najít.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – jen pro uživatele s tímto oprávněním, viz <a href=\"[[help:anounce]]\">Oznámení a připnutá témata</a>.</li>\r\n<li>Samotná zpráva, v editoru.</li>\r\n</ul>\r\n<p>V části <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> můžete přidat anketu (<strong>[[POLLEDIT.POLLADD]]</strong>, viz <a href=\"[[help:polls]]\">Ankety</a>) nebo událost (<strong>[[CALENDAR.ADD_EVENT]]</strong>, viz <a href=\"[[help:calendar]]\">Události a kalendář</a>) a sledovat téma (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klikněte na <strong>[[POSTMESSAGE.PREVIEW]]</strong> pro kontrolu příspěvku a na <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pro jeho zveřejnění.</p>\r\n<h3 class=\"h6 mt-3\">Editor</h3>\r\n<p>V závislosti na fóru editor zobrazuje formátování přímo při psaní, nebo BB kódy (krátké značky jako <code>[b]tučně[/b]</code>). Tlačítka panelu nástrojů formátují text: označte text a klikněte na tlačítko, např. pro tučný text, odkaz, citaci nebo seznam. Všechny BB kódy a jejich výsledek najdete v <a href=\"[[help:bbcodes]]\">BB kódy</a>.</p>\r\n<ul>\r\n<li>Napište <code>@</code> a jméno, abyste zmínili uživatele, viz <a href=\"[[help:mentions]]\">Zmínky a štítky</a>.</li>\r\n<li>Soubory a obrázky se přidávají tlačítkem příloh, viz <a href=\"[[help:attachments]]\">Přílohy a obrázky</a>.</li>\r\n<li>V editoru BB kódů formátují Ctrl+B, Ctrl+I a Ctrl+U označený text, Ctrl+Enter příspěvek odešle.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dobré vědět</h3>\r\n<ul><li>Během psaní tématu nebo odpovědi se text ukládá jako koncept (ne pro hosty). Když stránku znovu otevřete, koncept se obnoví; <strong>[[TOOLBAR.MYDRAFTS]]</strong> v uživatelské nabídce zobrazí všechny vaše koncepty, viz <a href=\"[[help:drafts]]\">Koncepty a naplánovaná témata</a>.</li>\r\n<li>Hosté (pokud smějí psát) zadávají jméno do pole <strong>[[POSTMESSAGE.FROM]]</strong>, nesmí to být jméno registrovaného uživatele.</li>\r\n<li>Kvůli ochraně proti spamu musíte mezi dvěma příspěvky několik sekund počkat a příspěvek má maximální délku. Noví uživatelé mohou mít další omezení, viz <a href=\"[[help:newmembers]]\">Omezení pro nové uživatele</a>.</li>\r\n<li>V některých fórech příspěvky nejprve kontroluje moderátor. Váš příspěvek se zobrazí po schválení.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>Ve fóru o produktu s verzemi nové téma uvádí, na kterou verzi se vztahuje (<strong>[[VERSIONS.APPLIES_TO]]</strong>), seznam témat i téma ji zobrazují. Když vyjde novější verze, téma o starší verzi je označeno jako <strong>[[VERSIONS.OUTDATED]]</strong>: jeho odpovědi už nemusí platit. Autor tématu, autor přijaté odpovědi a moderátoři mohou potvrdit, že stále platí pro aktuální verzi, a odpověď v zastaralém tématu by měla uvést svou verzi.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Včera[/b] v {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Jakákoli verze"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Platí pro verzi"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "Verze produktu, o které téma je. Zvolte „Jakákoli verze“, pokud nezávisí na verzi."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Platí i pro {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Téma nyní platí pro verzi {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Potvrdí, že téma a jeho odpovědi platí i pro verzi {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Zastaralé"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Platí pro verzi {0}, aktuální verze je {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Toto téma se týká verze {0}, aktuální verze je {1}: odpovědi už nemusí platit."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Toto téma se týká verze {0}, aktuální verze je {1}. Uveďte prosím, pro kterou verzi vaše odpověď platí."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Platí pro verzi {0}"
           }
         ]
       },

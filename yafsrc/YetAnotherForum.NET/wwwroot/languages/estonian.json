@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Lisa/muuda foorumit"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Toote versioonid"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Toote, millest foorum räägib, versioonid komadega eraldatult, vanim esimesena: viimane on praegune versioon. Uus teema märgib, millise versiooni kohta see käib; vanema versiooni teema märgitakse aegunuks, kuni selle algataja, aktsepteeritud vastuse autor või moderaator kinnitab, et see kehtib endiselt. Tühi: teemadel pole versiooni."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "nt 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Avage foorum, kuhu teema kuulub, ja klõpsake <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Kui te nuppu ei näe, pole teil lubatud selles foorumis teemasid alustada (või te pole sisse logitud).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – teema pealkiri, see on kohustuslik. Kirjutamise ajal näitab foorum valikut <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, võib-olla on teie küsimusele juba vastatud.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – valikuline lühikirjeldus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – valikulised märksõnad, teised liikmed leiavad teemasid nende siltide järgi.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – ainult selle õigusega liikmetele, vt <a href=\"[[help:anounce]]\">Teadaanded ja kleebitud teemad</a>.</li>\r\n<li>Sõnum ise, redaktoris.</li>\r\n</ul>\r\n<p>Jaotises <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> saate lisada küsitluse (<strong>[[POLLEDIT.POLLADD]]</strong>, vt <a href=\"[[help:polls]]\">Küsitlused</a>) või sündmuse (<strong>[[CALENDAR.ADD_EVENT]]</strong>, vt <a href=\"[[help:calendar]]\">Sündmused ja kalender</a>) ning teemat jälgida (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klõpsake <strong>[[POSTMESSAGE.PREVIEW]]</strong>, et oma postitust kontrollida, ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, et see avaldada.</p>\r\n<h3 class=\"h6 mt-3\">Redaktor</h3>\r\n<p>Olenevalt foorumist näitab redaktor kirjutamise ajal vormingut või BB-koode (lühikesed märgendid nagu <code>[b]paks[/b]</code>). Tööriistariba nupud vormindavad teksti: valige tekst ja klõpsake nupul, nt paksu kirja, lingi, tsitaadi või loendi jaoks. Kõik BB-koodid ja nende tulemus on loetletud jaotises <a href=\"[[help:bbcodes]]\">BB-koodid</a>.</p>\r\n<ul>\r\n<li>Liikme mainimiseks sisestage <code>@</code> ja nimi, vt <a href=\"[[help:mentions]]\">Mainimised ja sildid</a>.</li>\r\n<li>Faile ja pilte lisatakse manuste nupuga, vt <a href=\"[[help:attachments]]\">Manused ja pildid</a>.</li>\r\n<li>BB-koodi redaktoris vormindavad Ctrl+B, Ctrl+I ja Ctrl+U valitud teksti, Ctrl+Enter saadab postituse.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hea teada</h3>\r\n<ul><li>Teema või vastuse kirjutamise ajal salvestatakse see mustandina (mitte külalistele). Kui avate lehe uuesti, taastatakse mustand; <strong>[[TOOLBAR.MYDRAFTS]]</strong> teie kasutajamenüüs loetleb kõik teie mustandid, vt <a href=\"[[help:drafts]]\">Mustandid ja ajastatud teemad</a>.</li>\r\n<li>Külalised (kui neil on lubatud postitada) sisestavad nime väljale <strong>[[POSTMESSAGE.FROM]]</strong>, see ei tohi olla mõne liikme nimi.</li>\r\n<li>Rämpsposti vältimiseks peate kahe postituse vahel paar sekundit ootama ja postitusel on maksimaalne pikkus. Uutel liikmetel võib olla rohkem piiranguid, vt <a href=\"[[help:newmembers]]\">Uute liikmete piirangud</a>.</li>\r\n<li>Mõnes foorumis kontrollib postitusi esmalt moderaator. Teie postitust näidatakse pärast selle kinnitamist.</li>\r\n</ul>"
+            "#text": "<p>Avage foorum, kuhu teema kuulub, ja klõpsake <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Kui te nuppu ei näe, pole teil lubatud selles foorumis teemasid alustada (või te pole sisse logitud).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – teema pealkiri, see on kohustuslik. Kirjutamise ajal näitab foorum valikut <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, võib-olla on teie küsimusele juba vastatud.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – valikuline lühikirjeldus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – valikulised märksõnad, teised liikmed leiavad teemasid nende siltide järgi.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – ainult selle õigusega liikmetele, vt <a href=\"[[help:anounce]]\">Teadaanded ja kleebitud teemad</a>.</li>\r\n<li>Sõnum ise, redaktoris.</li>\r\n</ul>\r\n<p>Jaotises <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> saate lisada küsitluse (<strong>[[POLLEDIT.POLLADD]]</strong>, vt <a href=\"[[help:polls]]\">Küsitlused</a>) või sündmuse (<strong>[[CALENDAR.ADD_EVENT]]</strong>, vt <a href=\"[[help:calendar]]\">Sündmused ja kalender</a>) ning teemat jälgida (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klõpsake <strong>[[POSTMESSAGE.PREVIEW]]</strong>, et oma postitust kontrollida, ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, et see avaldada.</p>\r\n<h3 class=\"h6 mt-3\">Redaktor</h3>\r\n<p>Olenevalt foorumist näitab redaktor kirjutamise ajal vormingut või BB-koode (lühikesed märgendid nagu <code>[b]paks[/b]</code>). Tööriistariba nupud vormindavad teksti: valige tekst ja klõpsake nupul, nt paksu kirja, lingi, tsitaadi või loendi jaoks. Kõik BB-koodid ja nende tulemus on loetletud jaotises <a href=\"[[help:bbcodes]]\">BB-koodid</a>.</p>\r\n<ul>\r\n<li>Liikme mainimiseks sisestage <code>@</code> ja nimi, vt <a href=\"[[help:mentions]]\">Mainimised ja sildid</a>.</li>\r\n<li>Faile ja pilte lisatakse manuste nupuga, vt <a href=\"[[help:attachments]]\">Manused ja pildid</a>.</li>\r\n<li>BB-koodi redaktoris vormindavad Ctrl+B, Ctrl+I ja Ctrl+U valitud teksti, Ctrl+Enter saadab postituse.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hea teada</h3>\r\n<ul><li>Teema või vastuse kirjutamise ajal salvestatakse see mustandina (mitte külalistele). Kui avate lehe uuesti, taastatakse mustand; <strong>[[TOOLBAR.MYDRAFTS]]</strong> teie kasutajamenüüs loetleb kõik teie mustandid, vt <a href=\"[[help:drafts]]\">Mustandid ja ajastatud teemad</a>.</li>\r\n<li>Külalised (kui neil on lubatud postitada) sisestavad nime väljale <strong>[[POSTMESSAGE.FROM]]</strong>, see ei tohi olla mõne liikme nimi.</li>\r\n<li>Rämpsposti vältimiseks peate kahe postituse vahel paar sekundit ootama ja postitusel on maksimaalne pikkus. Uutel liikmetel võib olla rohkem piiranguid, vt <a href=\"[[help:newmembers]]\">Uute liikmete piirangud</a>.</li>\r\n<li>Mõnes foorumis kontrollib postitusi esmalt moderaator. Teie postitust näidatakse pärast selle kinnitamist.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>Versioonidega toote foorumis märgib uus teema, millisele versioonile see kehtib (<strong>[[VERSIONS.APPLIES_TO]]</strong>), teemade loend ja teema näitavad seda. Uuema versiooni ilmumisel märgitakse vanema versiooni teema kui <strong>[[VERSIONS.OUTDATED]]</strong>: selle vastused ei pruugi enam kehtida. Teema algataja, aktsepteeritud vastuse autor ja moderaatorid saavad kinnitada, et see kehtib ka praegusele versioonile, ning vastus aegunud teemas peaks märkima oma versiooni.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Eile[/b] kell {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Iga versioon"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Kehtib versioonile"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "Toote versioon, millest teema räägib. Valige „Iga versioon“, kui see ei sõltu versioonist."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Kehtib ka versioonile {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Teema kehtib nüüd versioonile {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Kinnitab, et teema ja selle vastused kehtivad ka versioonile {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Aegunud"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Kehtib versioonile {0}, praegune versioon on {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "See teema käsitleb versiooni {0}, praegune versioon on {1}: vastused ei pruugi enam kehtida."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "See teema käsitleb versiooni {0}, praegune versioon on {1}. Palun märkige, millisele versioonile teie vastus kehtib."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Kehtib versioonile {0}"
           }
         ]
       },

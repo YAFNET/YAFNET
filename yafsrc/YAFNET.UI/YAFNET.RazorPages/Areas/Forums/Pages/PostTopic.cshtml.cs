@@ -247,6 +247,9 @@ public class PostTopicModel : ForumPage
         // the forum and the post access are checked by OnPageHandlerExecuting
         this.Input.Priority = 0;
 
+        // a new topic applies to the current version of the product of the forum
+        this.Input.Version = ProductVersions.Current(this.PageBoardContext.PageForum.Versions);
+
         // update options...
         if (this.PageBoardContext.IsGuest)
         {
@@ -448,6 +451,14 @@ public class PostTopicModel : ForumPage
 
             // the post was added to the search index before the tags were saved
             await this.GetRepository<Message>().UpdateSearchIndexOfTopicAsync(newMessage.TopicID);
+        }
+
+        // the version of the product the topic applies to
+        if (ProductVersions.Find(this.Input.Version, this.PageBoardContext.PageForum.Versions) is { } version)
+        {
+            await this.GetRepository<Topic>().UpdateOnlyAsync(
+                () => new Topic { Version = version },
+                t => t.ID == newMessage.TopicID);
         }
 
         // Check if message is approved
@@ -653,6 +664,7 @@ public class PostTopicModel : ForumPage
                 Priority = priority,
                 PriorityEnd = this.GetPriorityEnd(priority),
                 Tags = tags.IsSet() && tags.Length <= 255 ? tags : null,
+                Version = ProductVersions.Find(this.Input.Version, this.PageBoardContext.PageForum.Versions),
                 Persistent = (this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess) && this.Input.Persistent,
                 Watch = this.Input.TopicWatch,
                 IP = this.HttpContext.GetUserRealIPAddress(),

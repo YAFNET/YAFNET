@@ -292,6 +292,7 @@ public class EditForumModel : AdminPage
 
         this.Input.AutoLockDays = forum.AutoLockDays;
         this.Input.AutoLockSolvedDays = forum.AutoLockSolvedDays;
+        this.Input.Versions = forum.Versions;
 
         this.Input.Styles = forum.Styles;
 
@@ -453,7 +454,12 @@ public class EditForumModel : AdminPage
         int? autoLockSolvedDays = this.Input.AutoLockSolvedDays > 0 ? this.Input.AutoLockSolvedDays : null;
 
         await this.GetRepository<Forum>().UpdateOnlyAsync(
-            () => new Forum { AutoLockDays = autoLockDays, AutoLockSolvedDays = autoLockSolvedDays },
+            () => new Forum
+                  {
+                      AutoLockDays = autoLockDays,
+                      AutoLockSolvedDays = autoLockSolvedDays,
+                      Versions = ProductVersions.Normalize(this.Input.Versions)
+                  },
             f => f.ID == newForumId);
 
         // Access

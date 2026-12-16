@@ -197,6 +197,13 @@ public class Topic : IEntity, IHaveID
     public DateTime? PriorityEnd { get; set; }
 
     /// <summary>
+    /// Gets or sets the version of the product (one of the versions of the forum) the topic applies to (null: any
+    /// version).
+    /// </summary>
+    [StringLength(50)]
+    public string Version { get; set; }
+
+    /// <summary>
     /// Gets or sets the display name of the user who started the topic.
     /// </summary>
     [StringLength(255)]

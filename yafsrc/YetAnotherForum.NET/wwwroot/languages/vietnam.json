@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Thêm / chỉnh sửa diễn đàn"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Các phiên bản sản phẩm"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Các phiên bản của sản phẩm mà diễn đàn đề cập, phân tách bằng dấu phẩy, phiên bản cũ nhất trước: phiên bản cuối cùng là phiên bản hiện tại. Một chủ đề mới cho biết nó áp dụng cho phiên bản nào; chủ đề về phiên bản cũ hơn được đánh dấu là lỗi thời cho đến khi người tạo chủ đề, tác giả của câu trả lời được chấp nhận hoặc người điều hành xác nhận rằng nó vẫn áp dụng. Để trống: các chủ đề không có phiên bản."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "vd. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Mở diễn đàn mà chủ đề thuộc về và nhấp vào <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Nếu bạn không thấy nút này, bạn không được phép tạo chủ đề trong diễn đàn này (hoặc bạn chưa đăng nhập).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tiêu đề của chủ đề, bắt buộc phải có. Trong khi bạn gõ, diễn đàn hiển thị <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, có thể câu hỏi của bạn đã được trả lời.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - một mô tả ngắn không bắt buộc.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - từ khóa không bắt buộc, các thành viên khác có thể tìm chủ đề theo thẻ.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - chỉ dành cho thành viên có quyền này, xem <a href=\"[[help:anounce]]\">Chủ đề thông báo và chủ đề ghim</a>.</li>\r\n<li>Nội dung bài viết, trong trình soạn thảo.</li>\r\n</ul>\r\n<p>Trong <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, bạn có thể thêm một cuộc bình chọn (<strong>[[POLLEDIT.POLLADD]]</strong>, xem <a href=\"[[help:polls]]\">Bình chọn</a>) hoặc một sự kiện (<strong>[[CALENDAR.ADD_EVENT]]</strong>, xem <a href=\"[[help:calendar]]\">Sự kiện và lịch</a>) và theo dõi chủ đề (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Nhấp vào <strong>[[POSTMESSAGE.PREVIEW]]</strong> để kiểm tra bài viết, và <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> để đăng bài.</p>\r\n<h3 class=\"h6 mt-3\">Trình soạn thảo</h3>\r\n<p>Tùy theo diễn đàn, trình soạn thảo hiển thị định dạng trong khi bạn gõ, hoặc hiển thị mã BB (các thẻ ngắn như <code>[b]đậm[/b]</code>). Các nút trên thanh công cụ dùng để định dạng văn bản: chọn văn bản và nhấp vào nút, ví dụ để in đậm, chèn liên kết, trích dẫn hoặc danh sách. Tất cả mã BB và kết quả của chúng được liệt kê trong <a href=\"[[help:bbcodes]]\">Mã BB</a>.</p>\r\n<ul>\r\n<li>Gõ <code>@</code> và một tên để nhắc đến một thành viên, xem <a href=\"[[help:mentions]]\">Nhắc đến và thẻ</a>.</li>\r\n<li>Tệp và hình ảnh được thêm bằng nút đính kèm, xem <a href=\"[[help:attachments]]\">Tệp đính kèm và hình ảnh</a>.</li>\r\n<li>Trong trình soạn thảo mã BB, Ctrl+B, Ctrl+I và Ctrl+U định dạng văn bản đã chọn, Ctrl+Enter gửi bài viết.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Điều nên biết</h3>\r\n<ul><li>Khi bạn viết chủ đề hoặc trả lời, nội dung được lưu thành bản nháp (không áp dụng cho khách). Khi bạn mở lại trang, bản nháp được khôi phục; <strong>[[TOOLBAR.MYDRAFTS]]</strong> trong menu người dùng liệt kê tất cả bản nháp của bạn, xem <a href=\"[[help:drafts]]\">Bản nháp và chủ đề đã lên lịch</a>.</li>\r\n<li>Khách (nếu được phép viết bài) nhập tên vào <strong>[[POSTMESSAGE.FROM]]</strong>, tên này không được trùng với tên của một thành viên.</li>\r\n<li>Để ngăn thư rác, bạn phải chờ vài giây giữa hai bài viết, và một bài viết có độ dài tối đa. Thành viên mới có thể bị giới hạn thêm, xem <a href=\"[[help:newmembers]]\">Giới hạn cho thành viên mới</a>.</li>\r\n<li>Ở một số diễn đàn, bài viết được người điều hành kiểm tra trước. Bài viết của bạn sẽ được hiển thị sau khi được phê duyệt.</li>\r\n</ul>"
+            "#text": "<p>Mở diễn đàn mà chủ đề thuộc về và nhấp vào <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Nếu bạn không thấy nút này, bạn không được phép tạo chủ đề trong diễn đàn này (hoặc bạn chưa đăng nhập).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tiêu đề của chủ đề, bắt buộc phải có. Trong khi bạn gõ, diễn đàn hiển thị <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, có thể câu hỏi của bạn đã được trả lời.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - một mô tả ngắn không bắt buộc.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - từ khóa không bắt buộc, các thành viên khác có thể tìm chủ đề theo thẻ.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - chỉ dành cho thành viên có quyền này, xem <a href=\"[[help:anounce]]\">Chủ đề thông báo và chủ đề ghim</a>.</li>\r\n<li>Nội dung bài viết, trong trình soạn thảo.</li>\r\n</ul>\r\n<p>Trong <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, bạn có thể thêm một cuộc bình chọn (<strong>[[POLLEDIT.POLLADD]]</strong>, xem <a href=\"[[help:polls]]\">Bình chọn</a>) hoặc một sự kiện (<strong>[[CALENDAR.ADD_EVENT]]</strong>, xem <a href=\"[[help:calendar]]\">Sự kiện và lịch</a>) và theo dõi chủ đề (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Nhấp vào <strong>[[POSTMESSAGE.PREVIEW]]</strong> để kiểm tra bài viết, và <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> để đăng bài.</p>\r\n<h3 class=\"h6 mt-3\">Trình soạn thảo</h3>\r\n<p>Tùy theo diễn đàn, trình soạn thảo hiển thị định dạng trong khi bạn gõ, hoặc hiển thị mã BB (các thẻ ngắn như <code>[b]đậm[/b]</code>). Các nút trên thanh công cụ dùng để định dạng văn bản: chọn văn bản và nhấp vào nút, ví dụ để in đậm, chèn liên kết, trích dẫn hoặc danh sách. Tất cả mã BB và kết quả của chúng được liệt kê trong <a href=\"[[help:bbcodes]]\">Mã BB</a>.</p>\r\n<ul>\r\n<li>Gõ <code>@</code> và một tên để nhắc đến một thành viên, xem <a href=\"[[help:mentions]]\">Nhắc đến và thẻ</a>.</li>\r\n<li>Tệp và hình ảnh được thêm bằng nút đính kèm, xem <a href=\"[[help:attachments]]\">Tệp đính kèm và hình ảnh</a>.</li>\r\n<li>Trong trình soạn thảo mã BB, Ctrl+B, Ctrl+I và Ctrl+U định dạng văn bản đã chọn, Ctrl+Enter gửi bài viết.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Điều nên biết</h3>\r\n<ul><li>Khi bạn viết chủ đề hoặc trả lời, nội dung được lưu thành bản nháp (không áp dụng cho khách). Khi bạn mở lại trang, bản nháp được khôi phục; <strong>[[TOOLBAR.MYDRAFTS]]</strong> trong menu người dùng liệt kê tất cả bản nháp của bạn, xem <a href=\"[[help:drafts]]\">Bản nháp và chủ đề đã lên lịch</a>.</li>\r\n<li>Khách (nếu được phép viết bài) nhập tên vào <strong>[[POSTMESSAGE.FROM]]</strong>, tên này không được trùng với tên của một thành viên.</li>\r\n<li>Để ngăn thư rác, bạn phải chờ vài giây giữa hai bài viết, và một bài viết có độ dài tối đa. Thành viên mới có thể bị giới hạn thêm, xem <a href=\"[[help:newmembers]]\">Giới hạn cho thành viên mới</a>.</li>\r\n<li>Ở một số diễn đàn, bài viết được người điều hành kiểm tra trước. Bài viết của bạn sẽ được hiển thị sau khi được phê duyệt.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>Trong diễn đàn về một sản phẩm có nhiều phiên bản, một chủ đề mới cho biết nó áp dụng cho phiên bản nào (<strong>[[VERSIONS.APPLIES_TO]]</strong>), danh sách chủ đề và chủ đề sẽ hiển thị phiên bản đó. Khi có phiên bản mới hơn, chủ đề về phiên bản cũ hơn được đánh dấu là <strong>[[VERSIONS.OUTDATED]]</strong>: các câu trả lời của nó có thể không còn áp dụng. Người tạo chủ đề, tác giả của câu trả lời được chấp nhận và người điều hành có thể xác nhận rằng nó vẫn áp dụng cho phiên bản hiện tại, và câu trả lời trong một chủ đề lỗi thời nên ghi rõ phiên bản của nó.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Hôm qua[/b] lúc {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Bất kỳ phiên bản nào"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Áp dụng cho phiên bản"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "Phiên bản sản phẩm mà chủ đề đề cập. Chọn \"Bất kỳ phiên bản nào\" nếu nó không phụ thuộc vào phiên bản."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Vẫn áp dụng cho {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Chủ đề hiện áp dụng cho phiên bản {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Xác nhận rằng chủ đề và các câu trả lời cũng áp dụng cho phiên bản {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Lỗi thời"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Áp dụng cho phiên bản {0}, phiên bản hiện tại là {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Chủ đề này nói về phiên bản {0}, phiên bản hiện tại là {1}: các câu trả lời có thể không còn áp dụng."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Chủ đề này nói về phiên bản {0}, phiên bản hiện tại là {1}. Vui lòng cho biết câu trả lời của bạn áp dụng cho phiên bản nào."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Áp dụng cho phiên bản {0}"
           }
         ]
       },

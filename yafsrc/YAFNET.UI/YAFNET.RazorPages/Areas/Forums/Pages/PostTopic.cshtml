@@ -116,6 +116,11 @@
                         <input asp-for="Input.TopicStyles" class="form-control" maxlength="100" />
                     </div>
                 }
+
+                @if (ProductVersions.Parse(Model.PageBoardContext.PageForum.Versions).Count > 0)
+                {
+                    @await Html.PartialAsync("_TopicVersionField", (Model.PageBoardContext.PageForum.Versions, Model.Input.Version))
+                }
             </div>
 
             <div class="mb-3">

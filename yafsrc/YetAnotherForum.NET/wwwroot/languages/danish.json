@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Tilføj/Rediger forum"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Produktversioner"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Versionerne af det produkt, forummet handler om, adskilt med kommaer, den ældste først: den sidste er den aktuelle version. Et nyt emne angiver, hvilken version det gælder; et emne om en ældre version markeres som forældet, indtil dets opretter, forfatteren af det accepterede svar eller en moderator bekræfter, at det stadig gælder. Tomt: emnerne har ingen version."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "f.eks. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Åbn det forum, emnet hører til, og klik på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Hvis du ikke ser knappen, har du ikke lov til at oprette emner i dette forum (eller du er ikke logget ind).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - emnets titel, den er påkrævet. Mens du skriver, viser forummet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, måske er dit spørgsmål allerede besvaret.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valgfri kort beskrivelse.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valgfrie nøgleord, andre medlemmer kan finde emner via deres tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - kun for medlemmer med denne rettighed, se <a href=\"[[help:anounce]]\">Meddelelser og fastgjorte emner</a>.</li>\r\n<li>Selve beskeden, i editoren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du tilføje en afstemning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Afstemninger</a>) eller en begivenhed (<strong>[[CALENDAR.ADD_EVENT]]</strong>, se <a href=\"[[help:calendar]]\">Begivenheder og kalender</a>) og holde øje med emnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik på <strong>[[POSTMESSAGE.PREVIEW]]</strong> for at kontrollere dit indlæg og på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> for at offentliggøre det.</p>\r\n<h3 class=\"h6 mt-3\">Editoren</h3>\r\n<p>Afhængigt af forummet viser editoren formateringen, mens du skriver, eller BB-koderne (korte tags som <code>[b]fed[/b]</code>). Knapperne på værktøjslinjen formaterer teksten: marker teksten, og klik på knappen, f.eks. for fed tekst, et link, et citat eller en liste. Alle BB-koder og deres resultat er vist i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> og et navn for at nævne et medlem, se <a href=\"[[help:mentions]]\">Omtaler og tags</a>.</li>\r\n<li>Filer og billeder tilføjes med knappen til vedhæftede filer, se <a href=\"[[help:attachments]]\">Vedhæftede filer og billeder</a>.</li>\r\n<li>I BB-kode-editoren formaterer Ctrl+B, Ctrl+I og Ctrl+U den markerede tekst, Ctrl+Enter sender indlægget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Godt at vide</h3>\r\n<ul><li>Mens du skriver et emne eller et svar, gemmes det som kladde (ikke for gæster). Når du åbner siden igen, gendannes kladden; <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din brugermenu viser alle dine kladder, se <a href=\"[[help:drafts]]\">Kladder og planlagte emner</a>.</li>\r\n<li>Gæster (hvis de må skrive) indtaster et navn i <strong>[[POSTMESSAGE.FROM]]</strong>, det må ikke være et medlems navn.</li>\r\n<li>For at forhindre spam skal du vente nogle sekunder mellem to indlæg, og et indlæg har en maksimal længde. Nye medlemmer kan have flere begrænsninger, se <a href=\"[[help:newmembers]]\">Begrænsninger for nye medlemmer</a>.</li>\r\n<li>I nogle fora bliver indlæg først kontrolleret af en moderator. Dit indlæg vises, når det er godkendt.</li>\r\n</ul>"
+            "#text": "<p>Åbn det forum, emnet hører til, og klik på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Hvis du ikke ser knappen, har du ikke lov til at oprette emner i dette forum (eller du er ikke logget ind).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - emnets titel, den er påkrævet. Mens du skriver, viser forummet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, måske er dit spørgsmål allerede besvaret.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valgfri kort beskrivelse.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valgfrie nøgleord, andre medlemmer kan finde emner via deres tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - kun for medlemmer med denne rettighed, se <a href=\"[[help:anounce]]\">Meddelelser og fastgjorte emner</a>.</li>\r\n<li>Selve beskeden, i editoren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du tilføje en afstemning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Afstemninger</a>) eller en begivenhed (<strong>[[CALENDAR.ADD_EVENT]]</strong>, se <a href=\"[[help:calendar]]\">Begivenheder og kalender</a>) og holde øje med emnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik på <strong>[[POSTMESSAGE.PREVIEW]]</strong> for at kontrollere dit indlæg og på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> for at offentliggøre det.</p>\r\n<h3 class=\"h6 mt-3\">Editoren</h3>\r\n<p>Afhængigt af forummet viser editoren formateringen, mens du skriver, eller BB-koderne (korte tags som <code>[b]fed[/b]</code>). Knapperne på værktøjslinjen formaterer teksten: marker teksten, og klik på knappen, f.eks. for fed tekst, et link, et citat eller en liste. Alle BB-koder og deres resultat er vist i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> og et navn for at nævne et medlem, se <a href=\"[[help:mentions]]\">Omtaler og tags</a>.</li>\r\n<li>Filer og billeder tilføjes med knappen til vedhæftede filer, se <a href=\"[[help:attachments]]\">Vedhæftede filer og billeder</a>.</li>\r\n<li>I BB-kode-editoren formaterer Ctrl+B, Ctrl+I og Ctrl+U den markerede tekst, Ctrl+Enter sender indlægget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Godt at vide</h3>\r\n<ul><li>Mens du skriver et emne eller et svar, gemmes det som kladde (ikke for gæster). Når du åbner siden igen, gendannes kladden; <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din brugermenu viser alle dine kladder, se <a href=\"[[help:drafts]]\">Kladder og planlagte emner</a>.</li>\r\n<li>Gæster (hvis de må skrive) indtaster et navn i <strong>[[POSTMESSAGE.FROM]]</strong>, det må ikke være et medlems navn.</li>\r\n<li>For at forhindre spam skal du vente nogle sekunder mellem to indlæg, og et indlæg har en maksimal længde. Nye medlemmer kan have flere begrænsninger, se <a href=\"[[help:newmembers]]\">Begrænsninger for nye medlemmer</a>.</li>\r\n<li>I nogle fora bliver indlæg først kontrolleret af en moderator. Dit indlæg vises, når det er godkendt.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>I et forum om et produkt med versioner angiver et nyt emne, hvilken version det gælder (<strong>[[VERSIONS.APPLIES_TO]]</strong>), og emnelisten og emnet viser den. Når en nyere version udkommer, markeres et emne om en ældre version som <strong>[[VERSIONS.OUTDATED]]</strong>: dets svar gælder måske ikke længere. Emnets opretter, forfatteren af det accepterede svar og moderatorerne kan bekræfte, at det stadig gælder for den aktuelle version, og et svar i et forældet emne bør angive sin version.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]I går[/b] klokken {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Enhver version"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Gælder for version"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "Den version af produktet, emnet handler om. Vælg \"Enhver version\", hvis det ikke afhænger af versionen."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Gælder stadig for {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Emnet gælder nu for version {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Bekræfter, at emnet og dets svar også gælder for version {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Forældet"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Gælder for version {0}, den aktuelle version er {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Dette emne handler om version {0}, den aktuelle version er {1}: svarene gælder måske ikke længere."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Dette emne handler om version {0}, den aktuelle version er {1}. Angiv venligst, hvilken version dit svar gælder for."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Gælder for version {0}"
           }
         ]
       },

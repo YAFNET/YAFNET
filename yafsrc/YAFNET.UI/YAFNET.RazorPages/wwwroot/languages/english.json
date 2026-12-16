@@ -4093,6 +4093,18 @@
                 {
                     "@tag": "TITLE",
                     "#text": "Add/Edit Forum"
+                },
+                {
+                    "@tag": "VERSIONS",
+                    "#text": "Product versions"
+                },
+                {
+                    "@tag": "VERSIONS_HELP",
+                    "#text": "The versions of the product the forum is about, separated by commas, the oldest first: the last one is the current version. A new topic tells which version it applies to; a topic about an older version is marked as outdated until its starter, the author of its accepted answer or a moderator confirms that it still applies. Empty: the topics have no version."
+                },
+                {
+                    "@tag": "VERSIONS_PLACEHOLDER",
+                    "#text": "e.g. 3.2, 4.0, 4.1"
                 }
             ]
         },
@@ -13763,7 +13775,7 @@
                 },
                 {
                     "@tag": "POSTINGCONTENT",
-                    "#text": "<p>Open the forum the topic belongs to and click <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. If you do not see the button, you are not allowed to start topics in this forum (or you are not logged in).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - the title of the topic, it is required. While you type, the forum shows <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, maybe your question was already answered.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - an optional short description.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optional keywords, other members can find topics by their tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - only for members with this right, see <a href=\"[[help:anounce]]\">Announcements and Sticky Topics</a>.</li>\r\n<li>The message itself, in the editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> you can add a poll (<strong>[[POLLEDIT.POLLADD]]</strong>, see <a href=\"[[help:polls]]\">Polls</a>) or an event (<strong>[[CALENDAR.ADD_EVENT]]</strong>, see <a href=\"[[help:calendar]]\">Events and Calendar</a>) and watch the topic (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Click <strong>[[POSTMESSAGE.PREVIEW]]</strong> to check your post, and <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> to publish it.</p>\r\n<h3 class=\"h6 mt-3\">The editor</h3>\r\n<p>Depending on the forum, the editor shows the formatting while you type, or the BB codes (short tags like <code>[b]bold[/b]</code>). The buttons of the toolbar format the text: select the text and click the button, e.g. for bold text, a link, a quote or a list. All BB codes and their result are listed in <a href=\"[[help:bbcodes]]\">BB Codes</a>.</p>\r\n<ul>\r\n<li>Type <code>@</code> and a name to mention a member, see <a href=\"[[help:mentions]]\">Mentions and Tags</a>.</li>\r\n<li>Files and images are added with the attachment button, see <a href=\"[[help:attachments]]\">Attachments and Images</a>.</li>\r\n<li>In the BB code editor, Ctrl+B, Ctrl+I and Ctrl+U format the selected text, Ctrl+Enter sends the post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Good to know</h3>\r\n<ul><li>While you write a topic or a reply, it is saved as a draft (not for guests). When you open the page again, the draft is restored; <strong>[[TOOLBAR.MYDRAFTS]]</strong> in your user menu lists all your drafts, see <a href=\"[[help:drafts]]\">Drafts and Scheduled Topics</a>.</li>\r\n<li>Guests (if they are allowed to post) enter a name in <strong>[[POSTMESSAGE.FROM]]</strong>, it must not be the name of a member.</li>\r\n<li>To prevent spam, you have to wait a few seconds between two posts, and a post has a maximum length. New members may have more limits, see <a href=\"[[help:newmembers]]\">Limits for New Members</a>.</li>\r\n<li>In some forums, posts are checked by a moderator first. Your post is shown after it was approved.</li>\r\n</ul>"
+                    "#text": "<p>Open the forum the topic belongs to and click <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. If you do not see the button, you are not allowed to start topics in this forum (or you are not logged in).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - the title of the topic, it is required. While you type, the forum shows <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, maybe your question was already answered.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - an optional short description.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optional keywords, other members can find topics by their tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - only for members with this right, see <a href=\"[[help:anounce]]\">Announcements and Sticky Topics</a>.</li>\r\n<li>The message itself, in the editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> you can add a poll (<strong>[[POLLEDIT.POLLADD]]</strong>, see <a href=\"[[help:polls]]\">Polls</a>) or an event (<strong>[[CALENDAR.ADD_EVENT]]</strong>, see <a href=\"[[help:calendar]]\">Events and Calendar</a>) and watch the topic (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Click <strong>[[POSTMESSAGE.PREVIEW]]</strong> to check your post, and <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> to publish it.</p>\r\n<h3 class=\"h6 mt-3\">The editor</h3>\r\n<p>Depending on the forum, the editor shows the formatting while you type, or the BB codes (short tags like <code>[b]bold[/b]</code>). The buttons of the toolbar format the text: select the text and click the button, e.g. for bold text, a link, a quote or a list. All BB codes and their result are listed in <a href=\"[[help:bbcodes]]\">BB Codes</a>.</p>\r\n<ul>\r\n<li>Type <code>@</code> and a name to mention a member, see <a href=\"[[help:mentions]]\">Mentions and Tags</a>.</li>\r\n<li>Files and images are added with the attachment button, see <a href=\"[[help:attachments]]\">Attachments and Images</a>.</li>\r\n<li>In the BB code editor, Ctrl+B, Ctrl+I and Ctrl+U format the selected text, Ctrl+Enter sends the post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Good to know</h3>\r\n<ul><li>While you write a topic or a reply, it is saved as a draft (not for guests). When you open the page again, the draft is restored; <strong>[[TOOLBAR.MYDRAFTS]]</strong> in your user menu lists all your drafts, see <a href=\"[[help:drafts]]\">Drafts and Scheduled Topics</a>.</li>\r\n<li>Guests (if they are allowed to post) enter a name in <strong>[[POSTMESSAGE.FROM]]</strong>, it must not be the name of a member.</li>\r\n<li>To prevent spam, you have to wait a few seconds between two posts, and a post has a maximum length. New members may have more limits, see <a href=\"[[help:newmembers]]\">Limits for New Members</a>.</li>\r\n<li>In some forums, posts are checked by a moderator first. Your post is shown after it was approved.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>In a forum about a product with versions, a new topic tells which version it applies to (<strong>[[VERSIONS.APPLIES_TO]]</strong>), the topic list and the topic show it. When a newer version comes out, a topic about an older version is marked as <strong>[[VERSIONS.OUTDATED]]</strong>: its answers may no longer apply. The starter of the topic, the author of its accepted answer and the moderators can confirm that it still applies to the current version, and a reply to an outdated topic should tell its version.</p>"
                 },
                 {
                     "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
                 {
                     "@tag": "YESTERDAYAT",
                     "#text": "[b]Yesterday[/b] at {0:T}"
+                }
+            ]
+        },
+        {
+            "@name": "VERSIONS",
+            "Resource": [
+                {
+                    "@tag": "ANY",
+                    "#text": "Any version"
+                },
+                {
+                    "@tag": "APPLIES_TO",
+                    "#text": "Applies to version"
+                },
+                {
+                    "@tag": "APPLIES_TO_HELP",
+                    "#text": "The version of the product the topic is about. Choose \"Any version\" when it does not depend on the version."
+                },
+                {
+                    "@tag": "CONFIRM",
+                    "#text": "Still applies to {0}"
+                },
+                {
+                    "@tag": "CONFIRMED",
+                    "#text": "The topic now applies to version {0}."
+                },
+                {
+                    "@tag": "CONFIRM_HELP",
+                    "#text": "Confirms that the topic and its answers also apply to version {0}"
+                },
+                {
+                    "@tag": "OUTDATED",
+                    "#text": "Outdated"
+                },
+                {
+                    "@tag": "OUTDATED_HELP",
+                    "#text": "Applies to version {0}, the current version is {1}"
+                },
+                {
+                    "@tag": "OUTDATED_INFO",
+                    "#text": "This topic is about version {0}, the current version is {1}: the answers may no longer apply."
+                },
+                {
+                    "@tag": "REPLY_INFO",
+                    "#text": "This topic is about version {0}, the current version is {1}. Please tell which version your answer applies to."
+                },
+                {
+                    "@tag": "VERSION_HELP",
+                    "#text": "Applies to version {0}"
                 }
             ]
         },

@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "添加/编辑论坛"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "产品版本"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "论坛所涉及产品的版本，用逗号分隔，最旧的在前：最后一个是当前版本。新主题会注明它适用的版本；关于旧版本的主题会被标记为过时，直到主题发起人、被采纳答案的作者或版主确认它仍然适用。留空：主题没有版本。"
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "例如 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>打开主题所属的论坛，然后点击<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>。如果你看不到这个按钮，说明你无权在此论坛发表主题（或者你尚未登录）。</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong>：主题的标题，必须填写。在你输入时，论坛会显示<strong>[[POSTS.SIMILAR_TOPICS]]</strong>，也许你的问题已经有人回答过了。</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong>：可选的简短描述。</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong>：可选的关键词，其他会员可以通过标签找到主题。</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong>：仅限拥有此权限的会员，请参阅<a href=\"[[help:anounce]]\">公告与置顶主题</a>。</li>\r\n<li>编辑器中的帖子正文。</li>\r\n</ul>\r\n<p>在<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>中，你可以添加投票（<strong>[[POLLEDIT.POLLADD]]</strong>，请参阅<a href=\"[[help:polls]]\">投票</a>）或活动（<strong>[[CALENDAR.ADD_EVENT]]</strong>，请参阅<a href=\"[[help:calendar]]\">活动与日历</a>），并订阅该主题（<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>）。点击<strong>[[POSTMESSAGE.PREVIEW]]</strong>检查你的帖子，点击<strong>[[POSTMESSAGE.NEWTOPIC]]</strong>将其发布。</p>\r\n<h3 class=\"h6 mt-3\">编辑器</h3>\r\n<p>根据论坛的设置，编辑器会在你输入时直接显示格式效果，或者显示 BB 代码（类似 <code>[b]粗体[/b]</code> 这样的简短标签）。工具栏上的按钮用于设置文本格式：选中文本后点击按钮，例如设置粗体、插入链接、引用或列表。所有 BB 代码及其效果都列在<a href=\"[[help:bbcodes]]\">BB 代码</a>中。</p>\r\n<ul>\r\n<li>输入 <code>@</code> 和名字即可提及某位会员，请参阅<a href=\"[[help:mentions]]\">提及与标签</a>。</li>\r\n<li>文件和图片通过附件按钮添加，请参阅<a href=\"[[help:attachments]]\">附件与图片</a>。</li>\r\n<li>在 BB 代码编辑器中，Ctrl+B、Ctrl+I 和 Ctrl+U 可设置所选文本的格式，Ctrl+Enter 可发送帖子。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">须知</h3>\r\n<ul><li>在你编写主题或回复时，它会被保存为草稿（访客除外）。再次打开该页面时，草稿会被恢复；用户菜单中的 <strong>[[TOOLBAR.MYDRAFTS]]</strong> 列出你的所有草稿，请参阅<a href=\"[[help:drafts]]\">草稿与计划主题</a>。</li>\r\n<li>游客（如果允许发帖）需要在<strong>[[POSTMESSAGE.FROM]]</strong>中输入一个名字，该名字不能是某位会员的名字。</li>\r\n<li>为防止垃圾信息，两次发帖之间需要等待几秒钟，并且帖子有最大长度限制。新会员可能还有更多限制，请参阅<a href=\"[[help:newmembers]]\">新会员的限制</a>。</li>\r\n<li>在某些论坛中，帖子需要先经过版主审核。你的帖子在获得批准后才会显示。</li>\r\n</ul>"
+            "#text": "<p>打开主题所属的论坛，然后点击<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>。如果你看不到这个按钮，说明你无权在此论坛发表主题（或者你尚未登录）。</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong>：主题的标题，必须填写。在你输入时，论坛会显示<strong>[[POSTS.SIMILAR_TOPICS]]</strong>，也许你的问题已经有人回答过了。</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong>：可选的简短描述。</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong>：可选的关键词，其他会员可以通过标签找到主题。</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong>：仅限拥有此权限的会员，请参阅<a href=\"[[help:anounce]]\">公告与置顶主题</a>。</li>\r\n<li>编辑器中的帖子正文。</li>\r\n</ul>\r\n<p>在<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>中，你可以添加投票（<strong>[[POLLEDIT.POLLADD]]</strong>，请参阅<a href=\"[[help:polls]]\">投票</a>）或活动（<strong>[[CALENDAR.ADD_EVENT]]</strong>，请参阅<a href=\"[[help:calendar]]\">活动与日历</a>），并订阅该主题（<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>）。点击<strong>[[POSTMESSAGE.PREVIEW]]</strong>检查你的帖子，点击<strong>[[POSTMESSAGE.NEWTOPIC]]</strong>将其发布。</p>\r\n<h3 class=\"h6 mt-3\">编辑器</h3>\r\n<p>根据论坛的设置，编辑器会在你输入时直接显示格式效果，或者显示 BB 代码（类似 <code>[b]粗体[/b]</code> 这样的简短标签）。工具栏上的按钮用于设置文本格式：选中文本后点击按钮，例如设置粗体、插入链接、引用或列表。所有 BB 代码及其效果都列在<a href=\"[[help:bbcodes]]\">BB 代码</a>中。</p>\r\n<ul>\r\n<li>输入 <code>@</code> 和名字即可提及某位会员，请参阅<a href=\"[[help:mentions]]\">提及与标签</a>。</li>\r\n<li>文件和图片通过附件按钮添加，请参阅<a href=\"[[help:attachments]]\">附件与图片</a>。</li>\r\n<li>在 BB 代码编辑器中，Ctrl+B、Ctrl+I 和 Ctrl+U 可设置所选文本的格式，Ctrl+Enter 可发送帖子。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">须知</h3>\r\n<ul><li>在你编写主题或回复时，它会被保存为草稿（访客除外）。再次打开该页面时，草稿会被恢复；用户菜单中的 <strong>[[TOOLBAR.MYDRAFTS]]</strong> 列出你的所有草稿，请参阅<a href=\"[[help:drafts]]\">草稿与计划主题</a>。</li>\r\n<li>游客（如果允许发帖）需要在<strong>[[POSTMESSAGE.FROM]]</strong>中输入一个名字，该名字不能是某位会员的名字。</li>\r\n<li>为防止垃圾信息，两次发帖之间需要等待几秒钟，并且帖子有最大长度限制。新会员可能还有更多限制，请参阅<a href=\"[[help:newmembers]]\">新会员的限制</a>。</li>\r\n<li>在某些论坛中，帖子需要先经过版主审核。你的帖子在获得批准后才会显示。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>在关于有多个版本的产品的论坛中，新主题会注明它适用的版本（<strong>[[VERSIONS.APPLIES_TO]]</strong>），主题列表和主题页面会显示该版本。当新版本发布后，关于旧版本的主题会被标记为<strong>[[VERSIONS.OUTDATED]]</strong>：其回答可能已不再适用。主题发起人、被采纳答案的作者和版主可以确认它仍适用于当前版本；回复过时主题时应注明所针对的版本。</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]昨天[/b] 于 {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "任何版本"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "适用版本"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "主题所涉及的产品版本。如果与版本无关，请选择“任何版本”。"
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "仍适用于 {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "该主题现在适用于版本 {0}。"
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "确认该主题及其回答也适用于版本 {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "已过时"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "适用于版本 {0}，当前版本是 {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "本主题针对版本 {0}，当前版本是 {1}：这些回答可能已不再适用。"
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "本主题针对版本 {0}，当前版本是 {1}。请说明您的回答适用于哪个版本。"
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "适用于版本 {0}"
           }
         ]
       },

@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Ajouter/Modifier un forum"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Versions du produit"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Les versions du produit dont traite le forum, séparées par des virgules, la plus ancienne en premier : la dernière est la version actuelle. Un nouveau sujet indique à quelle version il s'applique ; un sujet sur une version plus ancienne est marqué comme obsolète jusqu'à ce que son auteur, l'auteur de la réponse acceptée ou un modérateur confirme qu'il s'applique toujours. Vide : les sujets n'ont pas de version."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "p. ex. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Ouvrez le forum auquel le sujet appartient et cliquez sur <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Si vous ne voyez pas le bouton, vous n’avez pas le droit de créer des sujets dans ce forum (ou vous n’êtes pas connecté).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – le titre du sujet, il est obligatoire. Pendant la saisie, le forum affiche des <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, votre question a peut-être déjà reçu une réponse.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – une courte description facultative.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – des mots-clés facultatifs, les autres membres peuvent trouver les sujets grâce à leurs mots-clés.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – uniquement pour les membres disposant de ce droit, voir <a href=\"[[help:anounce]]\">Annonces et sujets épinglés</a>.</li>\r\n<li>Le message lui-même, dans l’éditeur.</li>\r\n</ul>\r\n<p>Dans <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, vous pouvez ajouter un sondage (<strong>[[POLLEDIT.POLLADD]]</strong>, voir <a href=\"[[help:polls]]\">Sondages</a>) ou un événement (<strong>[[CALENDAR.ADD_EVENT]]</strong>, voir <a href=\"[[help:calendar]]\">Événements et calendrier</a>) et suivre le sujet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Cliquez sur <strong>[[POSTMESSAGE.PREVIEW]]</strong> pour vérifier votre message, et sur <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pour le publier.</p>\r\n<h3 class=\"h6 mt-3\">L’éditeur</h3>\r\n<p>Selon le forum, l’éditeur affiche la mise en forme pendant la saisie, ou les BB codes (de courtes balises comme <code>[b]gras[/b]</code>). Les boutons de la barre d’outils mettent le texte en forme : sélectionnez le texte et cliquez sur le bouton, p. ex. pour du texte en gras, un lien, une citation ou une liste. Tous les BB codes et leur résultat sont listés dans <a href=\"[[help:bbcodes]]\">BB codes</a>.</p>\r\n<ul>\r\n<li>Tapez <code>@</code> suivi d’un nom pour mentionner un membre, voir <a href=\"[[help:mentions]]\">Mentions et mots-clés</a>.</li>\r\n<li>Les fichiers et les images s’ajoutent avec le bouton des pièces jointes, voir <a href=\"[[help:attachments]]\">Pièces jointes et images</a>.</li>\r\n<li>Dans l’éditeur BB code, Ctrl+B, Ctrl+I et Ctrl+U mettent en forme le texte sélectionné, Ctrl+Entrée envoie le message.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bon à savoir</h3>\r\n<ul><li>Pendant que vous écrivez un sujet ou une réponse, il est enregistré comme brouillon (pas pour les invités). Lorsque vous rouvrez la page, le brouillon est restauré ; <strong>[[TOOLBAR.MYDRAFTS]]</strong> dans votre menu utilisateur liste tous vos brouillons, voir <a href=\"[[help:drafts]]\">Brouillons et sujets programmés</a>.</li>\r\n<li>Les invités (s’ils ont le droit d’écrire) saisissent un nom dans <strong>[[POSTMESSAGE.FROM]]</strong>, il ne doit pas être celui d’un membre.</li>\r\n<li>Pour éviter le spam, vous devez attendre quelques secondes entre deux messages, et un message a une longueur maximale. Les nouveaux membres peuvent avoir d’autres limites, voir <a href=\"[[help:newmembers]]\">Limites pour les nouveaux membres</a>.</li>\r\n<li>Dans certains forums, les messages sont d’abord vérifiés par un modérateur. Votre message est affiché une fois approuvé.</li>\r\n</ul>"
+            "#text": "<p>Ouvrez le forum auquel le sujet appartient et cliquez sur <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Si vous ne voyez pas le bouton, vous n’avez pas le droit de créer des sujets dans ce forum (ou vous n’êtes pas connecté).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – le titre du sujet, il est obligatoire. Pendant la saisie, le forum affiche des <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, votre question a peut-être déjà reçu une réponse.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – une courte description facultative.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – des mots-clés facultatifs, les autres membres peuvent trouver les sujets grâce à leurs mots-clés.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – uniquement pour les membres disposant de ce droit, voir <a href=\"[[help:anounce]]\">Annonces et sujets épinglés</a>.</li>\r\n<li>Le message lui-même, dans l’éditeur.</li>\r\n</ul>\r\n<p>Dans <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, vous pouvez ajouter un sondage (<strong>[[POLLEDIT.POLLADD]]</strong>, voir <a href=\"[[help:polls]]\">Sondages</a>) ou un événement (<strong>[[CALENDAR.ADD_EVENT]]</strong>, voir <a href=\"[[help:calendar]]\">Événements et calendrier</a>) et suivre le sujet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Cliquez sur <strong>[[POSTMESSAGE.PREVIEW]]</strong> pour vérifier votre message, et sur <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pour le publier.</p>\r\n<h3 class=\"h6 mt-3\">L’éditeur</h3>\r\n<p>Selon le forum, l’éditeur affiche la mise en forme pendant la saisie, ou les BB codes (de courtes balises comme <code>[b]gras[/b]</code>). Les boutons de la barre d’outils mettent le texte en forme : sélectionnez le texte et cliquez sur le bouton, p. ex. pour du texte en gras, un lien, une citation ou une liste. Tous les BB codes et leur résultat sont listés dans <a href=\"[[help:bbcodes]]\">BB codes</a>.</p>\r\n<ul>\r\n<li>Tapez <code>@</code> suivi d’un nom pour mentionner un membre, voir <a href=\"[[help:mentions]]\">Mentions et mots-clés</a>.</li>\r\n<li>Les fichiers et les images s’ajoutent avec le bouton des pièces jointes, voir <a href=\"[[help:attachments]]\">Pièces jointes et images</a>.</li>\r\n<li>Dans l’éditeur BB code, Ctrl+B, Ctrl+I et Ctrl+U mettent en forme le texte sélectionné, Ctrl+Entrée envoie le message.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bon à savoir</h3>\r\n<ul><li>Pendant que vous écrivez un sujet ou une réponse, il est enregistré comme brouillon (pas pour les invités). Lorsque vous rouvrez la page, le brouillon est restauré ; <strong>[[TOOLBAR.MYDRAFTS]]</strong> dans votre menu utilisateur liste tous vos brouillons, voir <a href=\"[[help:drafts]]\">Brouillons et sujets programmés</a>.</li>\r\n<li>Les invités (s’ils ont le droit d’écrire) saisissent un nom dans <strong>[[POSTMESSAGE.FROM]]</strong>, il ne doit pas être celui d’un membre.</li>\r\n<li>Pour éviter le spam, vous devez attendre quelques secondes entre deux messages, et un message a une longueur maximale. Les nouveaux membres peuvent avoir d’autres limites, voir <a href=\"[[help:newmembers]]\">Limites pour les nouveaux membres</a>.</li>\r\n<li>Dans certains forums, les messages sont d’abord vérifiés par un modérateur. Votre message est affiché une fois approuvé.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>Dans un forum sur un produit qui a des versions, un nouveau sujet indique à quelle version il s'applique (<strong>[[VERSIONS.APPLIES_TO]]</strong>), la liste des sujets et le sujet l'affichent. Lorsqu'une version plus récente sort, un sujet sur une version plus ancienne est marqué comme <strong>[[VERSIONS.OUTDATED]]</strong> : ses réponses ne s'appliquent peut-être plus. L'auteur du sujet, l'auteur de la réponse acceptée et les modérateurs peuvent confirmer qu'il s'applique toujours à la version actuelle, et une réponse dans un sujet obsolète devrait indiquer sa version.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Hier[/b] à {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Toute version"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "S'applique à la version"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "La version du produit dont traite le sujet. Choisissez « Toute version » si cela ne dépend pas de la version."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "S'applique toujours à {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Le sujet s'applique maintenant à la version {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Confirme que le sujet et ses réponses s'appliquent aussi à la version {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Obsolète"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "S'applique à la version {0}, la version actuelle est {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Ce sujet concerne la version {0}, la version actuelle est {1} : les réponses ne s'appliquent peut-être plus."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Ce sujet concerne la version {0}, la version actuelle est {1}. Indiquez à quelle version s'applique votre réponse."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "S'applique à la version {0}"
           }
         ]
       },

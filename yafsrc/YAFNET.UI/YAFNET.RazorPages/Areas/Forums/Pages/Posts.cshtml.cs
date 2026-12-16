@@ -514,6 +514,62 @@ public class PostsModel : ForumPage
     }
 
     /// <summary>
+    /// Gets a value indicating whether the user can confirm that an outdated topic also applies to the current version
+    /// of the product of the forum: the starter of the topic and the author of its accepted answer (not in a locked
+    /// topic) and the moderators.
+    /// </summary>
+    /// <returns>true when the user can confirm the version.</returns>
+    public bool CanConfirmVersion()
+    {
+        var topic = this.PageBoardContext.PageTopic;
+
+        if (this.PageBoardContext.IsGuest || !ProductVersions.IsOutdated(topic.Version, this.PageBoardContext.PageForum.Versions))
+        {
+            return false;
+        }
+
+        if (this.PageBoardContext.ForumModeratorAccess)
+        {
+            return true;
+        }
+
+        if (topic.TopicFlags.IsLocked)
+        {
+            return false;
+        }
+
+        return topic.UserID == this.PageBoardContext.PageUserID
+               || topic.AnswerMessageId.HasValue
+               && this.GetRepository<Message>().GetById(topic.AnswerMessageId.Value)?.UserID == this.PageBoardContext.PageUserID;
+    }
+
+    /// <summary>
+    /// Confirms that an outdated topic also applies to the current version of the product of the forum.
+    /// </summary>
+    /// <returns>The topic.</returns>
+    public async Task<IActionResult> OnPostConfirmVersionAsync()
+    {
+        if (!this.CanConfirmVersion())
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        var current = ProductVersions.Current(this.PageBoardContext.PageForum.Versions);
+
+        await this.GetRepository<Topic>().UpdateOnlyAsync(
+            () => new Topic { Version = current },
+            t => t.ID == this.PageBoardContext.PageTopicID);
+
+        this.PageBoardContext.SessionNotify(
+            string.Format(this.GetText("VERSIONS", "CONFIRMED"), current),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.Posts,
+            new {t = this.PageBoardContext.PageTopic.ID, name = this.PageBoardContext.PageTopic.TopicName});
+    }
+
+    /// <summary>
     /// The lock topic click.
     /// </summary>
     public async Task<IActionResult> OnPostLockTopicAsync()

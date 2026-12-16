@@ -188,6 +188,16 @@ public class PagedTopic
     public string TopicImage { get; set; }
 
     /// <summary>
+    /// Gets or sets the version of the product the topic applies to (null: any version).
+    /// </summary>
+    public string Version { get; set; }
+
+    /// <summary>
+    /// Gets or sets the versions of the product of the forum (the last one is the current version).
+    /// </summary>
+    public string ForumVersions { get; set; }
+
+    /// <summary>
     /// Gets or sets the total number of topics of the list (for the paging).
     /// </summary>
     public int TotalRows { get; set; }

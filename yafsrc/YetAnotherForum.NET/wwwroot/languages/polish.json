@@ -4093,6 +4093,18 @@
           {
             "@tag": "TITLE",
             "#text": "Dodaj/edytuj forum"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Wersje produktu"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Wersje produktu, którego dotyczy forum, oddzielone przecinkami, najstarsza pierwsza: ostatnia jest aktualną wersją. Nowy temat określa, której wersji dotyczy; temat o starszej wersji jest oznaczany jako nieaktualny, dopóki jego autor, autor zaakceptowanej odpowiedzi lub moderator nie potwierdzi, że nadal obowiązuje. Puste: tematy nie mają wersji."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "np. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -13763,7 +13775,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Otwórz forum, do którego należy temat, i kliknij <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jeśli nie widzisz przycisku, nie możesz zakładać tematów na tym forum (lub nie jesteś zalogowany).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tytuł tematu, jest wymagany. Podczas pisania forum pokazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, być może ktoś już odpowiedział na twoje pytanie.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - opcjonalny krótki opis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - opcjonalne słowa kluczowe, inni użytkownicy mogą znajdować tematy po ich tagach.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - tylko dla użytkowników z tym uprawnieniem, zobacz <a href=\"[[help:anounce]]\">Ogłoszenia i tematy przyklejone</a>.</li>\r\n<li>Sama wiadomość, w edytorze.</li>\r\n</ul>\r\n<p>W <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> możesz dodać ankietę (<strong>[[POLLEDIT.POLLADD]]</strong>, zobacz <a href=\"[[help:polls]]\">Ankiety</a>) lub wydarzenie (<strong>[[CALENDAR.ADD_EVENT]]</strong>, zobacz <a href=\"[[help:calendar]]\">Wydarzenia i kalendarz</a>) oraz obserwować temat (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Kliknij <strong>[[POSTMESSAGE.PREVIEW]]</strong>, aby sprawdzić swój post, i <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, aby go opublikować.</p>\r\n<h3 class=\"h6 mt-3\">Edytor</h3>\r\n<p>W zależności od forum edytor pokazuje formatowanie podczas pisania albo kody BB (krótkie znaczniki, np. <code>[b]pogrubienie[/b]</code>). Przyciski paska narzędzi formatują tekst: zaznacz tekst i kliknij przycisk, np. dla pogrubienia, linku, cytatu lub listy. Wszystkie kody BB i ich wynik są wymienione w <a href=\"[[help:bbcodes]]\">Kody BB</a>.</p>\r\n<ul>\r\n<li>Wpisz <code>@</code> i nazwę, aby wspomnieć użytkownika, zobacz <a href=\"[[help:mentions]]\">Wzmianki i tagi</a>.</li>\r\n<li>Pliki i obrazy dodajesz przyciskiem załączników, zobacz <a href=\"[[help:attachments]]\">Załączniki i obrazy</a>.</li>\r\n<li>W edytorze kodów BB Ctrl+B, Ctrl+I i Ctrl+U formatują zaznaczony tekst, Ctrl+Enter wysyła post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dobrze wiedzieć</h3>\r\n<ul><li>Podczas pisania tematu lub odpowiedzi tekst jest zapisywany jako wersja robocza (nie dla gości). Gdy ponownie otworzysz stronę, wersja robocza zostanie przywrócona; <strong>[[TOOLBAR.MYDRAFTS]]</strong> w menu użytkownika pokazuje wszystkie twoje wersje robocze, zobacz <a href=\"[[help:drafts]]\">Wersje robocze i zaplanowane tematy</a>.</li>\r\n<li>Goście (jeśli mogą pisać) wpisują nazwę w <strong>[[POSTMESSAGE.FROM]]</strong>, nie może to być nazwa zarejestrowanego użytkownika.</li>\r\n<li>Aby zapobiec spamowi, między dwoma postami musisz odczekać kilka sekund, a post ma maksymalną długość. Nowi użytkownicy mogą mieć dodatkowe ograniczenia, zobacz <a href=\"[[help:newmembers]]\">Ograniczenia dla nowych użytkowników</a>.</li>\r\n<li>Na niektórych forach posty są najpierw sprawdzane przez moderatora. Twój post pojawi się po zatwierdzeniu.</li>\r\n</ul>"
+            "#text": "<p>Otwórz forum, do którego należy temat, i kliknij <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jeśli nie widzisz przycisku, nie możesz zakładać tematów na tym forum (lub nie jesteś zalogowany).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tytuł tematu, jest wymagany. Podczas pisania forum pokazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, być może ktoś już odpowiedział na twoje pytanie.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - opcjonalny krótki opis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - opcjonalne słowa kluczowe, inni użytkownicy mogą znajdować tematy po ich tagach.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - tylko dla użytkowników z tym uprawnieniem, zobacz <a href=\"[[help:anounce]]\">Ogłoszenia i tematy przyklejone</a>.</li>\r\n<li>Sama wiadomość, w edytorze.</li>\r\n</ul>\r\n<p>W <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> możesz dodać ankietę (<strong>[[POLLEDIT.POLLADD]]</strong>, zobacz <a href=\"[[help:polls]]\">Ankiety</a>) lub wydarzenie (<strong>[[CALENDAR.ADD_EVENT]]</strong>, zobacz <a href=\"[[help:calendar]]\">Wydarzenia i kalendarz</a>) oraz obserwować temat (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Kliknij <strong>[[POSTMESSAGE.PREVIEW]]</strong>, aby sprawdzić swój post, i <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, aby go opublikować.</p>\r\n<h3 class=\"h6 mt-3\">Edytor</h3>\r\n<p>W zależności od forum edytor pokazuje formatowanie podczas pisania albo kody BB (krótkie znaczniki, np. <code>[b]pogrubienie[/b]</code>). Przyciski paska narzędzi formatują tekst: zaznacz tekst i kliknij przycisk, np. dla pogrubienia, linku, cytatu lub listy. Wszystkie kody BB i ich wynik są wymienione w <a href=\"[[help:bbcodes]]\">Kody BB</a>.</p>\r\n<ul>\r\n<li>Wpisz <code>@</code> i nazwę, aby wspomnieć użytkownika, zobacz <a href=\"[[help:mentions]]\">Wzmianki i tagi</a>.</li>\r\n<li>Pliki i obrazy dodajesz przyciskiem załączników, zobacz <a href=\"[[help:attachments]]\">Załączniki i obrazy</a>.</li>\r\n<li>W edytorze kodów BB Ctrl+B, Ctrl+I i Ctrl+U formatują zaznaczony tekst, Ctrl+Enter wysyła post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dobrze wiedzieć</h3>\r\n<ul><li>Podczas pisania tematu lub odpowiedzi tekst jest zapisywany jako wersja robocza (nie dla gości). Gdy ponownie otworzysz stronę, wersja robocza zostanie przywrócona; <strong>[[TOOLBAR.MYDRAFTS]]</strong> w menu użytkownika pokazuje wszystkie twoje wersje robocze, zobacz <a href=\"[[help:drafts]]\">Wersje robocze i zaplanowane tematy</a>.</li>\r\n<li>Goście (jeśli mogą pisać) wpisują nazwę w <strong>[[POSTMESSAGE.FROM]]</strong>, nie może to być nazwa zarejestrowanego użytkownika.</li>\r\n<li>Aby zapobiec spamowi, między dwoma postami musisz odczekać kilka sekund, a post ma maksymalną długość. Nowi użytkownicy mogą mieć dodatkowe ograniczenia, zobacz <a href=\"[[help:newmembers]]\">Ograniczenia dla nowych użytkowników</a>.</li>\r\n<li>Na niektórych forach posty są najpierw sprawdzane przez moderatora. Twój post pojawi się po zatwierdzeniu.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>Na forum o produkcie z wersjami nowy temat określa, której wersji dotyczy (<strong>[[VERSIONS.APPLIES_TO]]</strong>), lista tematów i temat ją pokazują. Gdy pojawi się nowsza wersja, temat o starszej wersji jest oznaczany jako <strong>[[VERSIONS.OUTDATED]]</strong>: jego odpowiedzi mogą być już nieaktualne. Autor tematu, autor zaakceptowanej odpowiedzi i moderatorzy mogą potwierdzić, że nadal dotyczy aktualnej wersji, a odpowiedź w nieaktualnym temacie powinna podawać swoją wersję.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -18242,6 +18254,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Wczoraj[/b] o {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Dowolna wersja"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Dotyczy wersji"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "Wersja produktu, której dotyczy temat. Wybierz „Dowolna wersja”, jeśli nie zależy od wersji."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Nadal dotyczy {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Temat dotyczy teraz wersji {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Potwierdza, że temat i odpowiedzi dotyczą także wersji {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Nieaktualne"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Dotyczy wersji {0}, aktualna wersja to {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Ten temat dotyczy wersji {0}, aktualna wersja to {1}: odpowiedzi mogą być już nieaktualne."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Ten temat dotyczy wersji {0}, aktualna wersja to {1}. Podaj, której wersji dotyczy Twoja odpowiedź."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Dotyczy wersji {0}"
           }
         ]
       },

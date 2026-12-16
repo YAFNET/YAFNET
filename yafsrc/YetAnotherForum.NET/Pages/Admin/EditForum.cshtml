@@ -199,6 +199,13 @@
 							       placeholder="@Model.GetText("ADMIN_EDITFORUM", "AUTOLOCK_NEVER")"/>
 						</div>
 					</div>
+					<div class="mt-3 forum-versions">
+						<label class="form-label" info-button="true"
+						       asp-for="Input.Versions"
+						       localized-tag="VERSIONS" localized-page="ADMIN_EDITFORUM"></label>
+						<input type="text" asp-for="Input.Versions" class="form-control" maxlength="255" autocomplete="off"
+						       placeholder="@Model.GetText("ADMIN_EDITFORUM", "VERSIONS_PLACEHOLDER")"/>
+					</div>
 				</div>
 			</div>
 		</div>

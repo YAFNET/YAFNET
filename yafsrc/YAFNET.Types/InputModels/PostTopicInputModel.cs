@@ -55,6 +55,11 @@ public class PostTopicInputModel
     public string TopicStyles { get; set; }
 
     /// <summary>
+    /// Gets or sets the version of the product the topic applies to (empty: any version).
+    /// </summary>
+    public string Version { get; set; }
+
+    /// <summary>
     /// Gets or sets the tags of the topic, separated by commas.
     /// </summary>
     public string TagsValue { get; set; }
