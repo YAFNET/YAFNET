@@ -327,10 +327,16 @@ public static class OrmLiteReadCommandExtensions
                     p.ParameterName = propName;
 
                     p.Direction = ParameterDirection.Input;
-                    p.Value = value ?? DBNull.Value;
-                    if (value != null)
+                    if (value == null)
                     {
+                        p.Value = DBNull.Value;
+                    }
+                    else
+                    {
+                        // the value as the converter of its type stores it, like the params of a typed query (an enum
+                        // was sent as its number, Microsoft.Data.Sqlite compared it with the stored name)
                         dialectProvider.InitDbParam(p, value.GetType());
+                        dialectProvider.SetParamValue(p, value, value.GetType());
                     }
 
                     dbCmd.Parameters.Add(p);
