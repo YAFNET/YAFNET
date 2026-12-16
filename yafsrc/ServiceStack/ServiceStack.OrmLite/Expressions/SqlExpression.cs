@@ -3987,7 +3987,8 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
             return;
         }
 
-        if (left is not PartialSqlString && left?.ToString() != "null")
+        // a NULL is PartialSqlString.Null, the text "null" is a value (it was written into the SQL as NULL)
+        if (left is not PartialSqlString)
         {
             if (!(originalLeft is MemberExpression leftMe && this.IsTableColumn(leftMe)))
             {
@@ -3999,7 +4000,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
             }
         }
 
-        if (right is not PartialSqlString && right?.ToString() != "null")
+        if (right is not PartialSqlString)
         {
             if (!(originalRight is MemberExpression rightMe && this.IsTableColumn(rightMe)))
             {

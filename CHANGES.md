@@ -208,6 +208,7 @@ YetAnotherForum.NET Changelog
 * Achievements: the achievements of a user were read without an index of their user (OrmLite took the first property of a table with a key of two columns as its primary key and did not create its index); the upgrade adds the index
 * SQL Server: a list whose number of entries is set to 0 (e.g. the feed of the active discussions with "Active discussions" set to 0) showed all entries instead of none (OrmLite: Take(0) returned all rows, after a Skip() it was an error)
 * MySQL: the upgrade of an old version that changed the key of the active users (yaf_Active) or of the topic tags failed or left the table without a primary key (OrmLite wrote the name of the table twice into ALTER TABLE ... ADD PRIMARY KEY)
+* A user with the name or display name "null" was not found, e.g. could not log in (OrmLite wrote the text "null" of a comparison into the SQL as NULL)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
