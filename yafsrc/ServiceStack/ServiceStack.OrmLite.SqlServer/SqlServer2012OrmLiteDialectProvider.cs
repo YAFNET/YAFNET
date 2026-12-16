@@ -169,6 +169,13 @@ public class SqlServer2012OrmLiteDialectProvider : SqlServerOrmLiteDialectProvid
             sb.Append(orderByExpression);
         }
 
+        // Take(0) returns no rows like LIMIT 0 of the other databases: it returned all rows, after a Skip() FETCH NEXT 0
+        // ROWS was an error
+        if (rows == 0)
+        {
+            return SqlTop(StringBuilderCache.ReturnAndFree(sb), 0);
+        }
+
         var skip = offset ?? 0;
 
         if (skip <= 0 && rows is not > 0)

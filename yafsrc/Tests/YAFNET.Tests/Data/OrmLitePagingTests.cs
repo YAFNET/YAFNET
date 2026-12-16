@@ -1,0 +1,74 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * http://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+
+namespace YAF.Tests.Data;
+
+using System.Linq;
+
+using ServiceStack.DataAnnotations;
+using ServiceStack.OrmLite;
+using ServiceStack.OrmLite.SqlServer;
+
+using YAF.Tests.TestInfrastructure;
+
+/// <summary>
+/// The paging of a query (Skip() and Take()).
+/// </summary>
+[TestFixture]
+public class OrmLitePagingTests
+{
+    [Test]
+    [Description("SQL Server: Take(0) returns no rows (it returned all rows), Skip(n).Take(0) isn't FETCH NEXT 0 ROWS, an error")]
+    public void SqlServer_Take_Zero_Test()
+    {
+        var dialect = SqlServer2012Dialect.Provider;
+
+        dialect.SqlExpression<PagedRow>().OrderBy(x => x.Id).Take(0).ToSelectStatement()
+            .Should().StartWith("SELECT TOP 0 ");
+        dialect.SqlExpression<PagedRow>().OrderBy(x => x.Id).Skip(5).Take(0).ToSelectStatement()
+            .Should().StartWith("SELECT TOP 0 ").And.NotContain("FETCH NEXT");
+        dialect.SqlExpression<PagedRow>().OrderBy(x => x.Id).Skip(5).Take(2).ToSelectStatement()
+            .Should().EndWith("OFFSET 5 ROWS FETCH NEXT 2 ROWS ONLY");
+    }
+
+    [Test]
+    [Description("SQLite: Take(0) returns no rows, as on SQL Server")]
+    public void Sqlite_Take_Zero_Test()
+    {
+        using var db = new TestDatabase();
+        using var connection = db.Open();
+        connection.CreateTable<PagedRow>();
+        connection.InsertAll(Enumerable.Range(1, 3).Select(i => new PagedRow { Id = i }));
+
+        connection.Select(connection.From<PagedRow>().OrderBy(x => x.Id).Take(0)).Should().BeEmpty();
+        connection.Select(connection.From<PagedRow>().OrderBy(x => x.Id).Skip(1).Take(0)).Should().BeEmpty();
+    }
+
+    public class PagedRow
+    {
+        [PrimaryKey]
+        public int Id { get; set; }
+    }
+}
