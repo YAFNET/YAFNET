@@ -249,6 +249,7 @@ YetAnotherForum.NET Changelog
 * Web manifest (installed app): the icons keep their purpose, the maskable icons were served as normal icons; the manifest served by the forum keeps all members of wwwroot/manifest.json (e.g. id, display_override, the icons of the shortcuts), only the members known to WebEssentials.PWA were written
 * Push notifications: a subscription whose browser keys are no valid keys is deleted like an expired subscription; it was tried again and logged for every notification
 * Localization: under load a text could be the text of another page with the same tag (e.g. TITLE): the language file is shared by all requests and each request set its current page on it before reading the text; the page is now passed with each text. The texts are found in an index instead of searching the lists (a tag that is not on its page searched all pages), about 8% of the CPU time of a page
+* OrmLite: Db.DropIndex<T>(name) drops an index on SQL Server, it ran ALTER TABLE DROP CONSTRAINT and failed for every index that isn't a primary key or unique constraint ('is not a constraint'); the constraint of a key is still dropped with ALTER TABLE, an index with DROP INDEX (the migrations the schema diff writes use DropIndex for indexes)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

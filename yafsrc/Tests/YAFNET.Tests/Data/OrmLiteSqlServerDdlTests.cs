@@ -50,6 +50,21 @@ public class OrmLiteSqlServerDdlTests
     }
 
     [Test]
+    [Description("DropIndex() drops the constraint of a primary key or unique constraint and an index with DROP INDEX (ALTER TABLE DROP CONSTRAINT failed for an index: 'is not a constraint')")]
+    public void Drop_Index_Or_Constraint_Test()
+    {
+        var dialect = SqlServer2012Dialect.Provider;
+        var modelDef = typeof(SchemaRow).GetModelMetadata();
+        var table = dialect.GetQuotedTableName(modelDef);
+
+        var sql = dialect.GetDropIndexConstraint(modelDef, "IX_SchemaRow_Name");
+
+        sql.Should().StartWith("IF EXISTS (SELECT top 1 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'[forum].[SchemaRow]') and name = N'IX_SchemaRow_Name' and (is_primary_key = 1 or is_unique_constraint = 1))")
+            .And.Contain($"ALTER TABLE {table} DROP constraint IX_SchemaRow_Name END ELSE IF EXISTS (SELECT top 1 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'[forum].[SchemaRow]') and name = N'IX_SchemaRow_Name')")
+            .And.EndWith($"DROP INDEX [IX_SchemaRow_Name] ON {table} END");
+    }
+
+    [Test]
     [Description("AlterColumn() has the type, collation and NULL of the column only (DEFAULT (5) or PRIMARY KEY IDENTITY was a syntax error of ALTER COLUMN)")]
     public void Alter_Column_Test()
     {

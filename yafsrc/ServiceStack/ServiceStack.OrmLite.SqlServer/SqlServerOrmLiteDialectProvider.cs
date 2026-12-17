@@ -661,10 +661,11 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
     }
 
     /// <summary>
-    /// Gets the drop index constraint.
+    /// Gets the statement that drops an index of the table: the constraint when it is the index of a primary key or
+    /// unique constraint, otherwise the index.
     /// </summary>
     /// <param name="modelDef">The model definition.</param>
-    /// <param name="name">The name.</param>
+    /// <param name="name">The name of the index (default: IX_ and the name of the table).</param>
     /// <returns>System.String.</returns>
     public override string GetDropIndexConstraint(ModelDefinition modelDef, string name = null)
     {
@@ -674,15 +675,17 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
 
         var tableName = this.GetQuotedTableName(modelDef);
 
-        sb.Append("IF EXISTS (");
-        sb.Append("SELECT top 1 1 FROM sys.indexes WHERE ");
-        sb.AppendFormat(
-            "object_id = OBJECT_ID(N'[{0}].[{1}]')",
-            this.NamingStrategy.GetSchemaName(modelDef),
-            this.NamingStrategy.GetTableName(modelDef));
-        sb.AppendFormat("and name = N'{0}')", indexName);
+        var index = $"SELECT top 1 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'[{this.NamingStrategy.GetSchemaName(modelDef)}].[{this.NamingStrategy.GetTableName(modelDef)}]') and name = N'{indexName}'";
+
+        // the index of a primary key or unique constraint is dropped with the constraint, an index with DROP INDEX
+        // (ALTER TABLE DROP CONSTRAINT failed for it: "is not a constraint")
+        sb.Append($"IF EXISTS ({index} and (is_primary_key = 1 or is_unique_constraint = 1))");
         sb.Append(" BEGIN");
         sb.AppendFormat("  ALTER TABLE {1} DROP constraint {0}", indexName, tableName);
+        sb.Append(" END");
+        sb.Append($" ELSE IF EXISTS ({index})");
+        sb.Append(" BEGIN");
+        sb.AppendFormat("  DROP INDEX [{0}] ON {1}", indexName, tableName);
         sb.Append(" END");
 
         return StringBuilderCache.ReturnAndFree(sb);
