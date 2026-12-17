@@ -109,8 +109,11 @@ public static class ActiveAccessRepositoryExtensions
         }
 
         /// <summary>
-        /// Deletes the active access rows of the users (not guests) that were not active in the last
-        /// <paramref name="activeTime"/> minutes.
+        /// Deletes the active access rows of the users (not guests) that are not online anymore: the rows were
+        /// created more than <paramref name="activeTime"/> minutes ago and the user has no session (its
+        /// <see cref="Active"/> row is deleted after the active time). The rows of a user who is online are kept,
+        /// they were deleted and built again from the access view every <paramref name="activeTime"/> minutes; a
+        /// change of the access rights deletes them.
         /// </summary>
         /// <param name="activeTime">
         /// The active time in minutes.
@@ -129,6 +132,11 @@ public static class ActiveAccessRepositoryExtensions
                             OrmLiteConfig.DialectProvider.GetUtcDateFunction())} > {activeTime} ");
 
                     expression.And(x => x.IsGuestX == false);
+
+                    // the users with a session (on any board)
+                    var active = OrmLiteConfig.DialectProvider.SqlExpression<Active>().Select(a => a.UserID);
+
+                    expression.And(x => !Sql.In(x.UserID, active));
 
                     return db.Connection.Delete(expression);
                 });

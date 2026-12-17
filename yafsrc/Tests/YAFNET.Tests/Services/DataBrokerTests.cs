@@ -33,6 +33,7 @@ using NSubstitute;
 using ServiceStack.OrmLite;
 
 using YAF.Core.Extensions;
+using YAF.Core.Model;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.EventProxies;
@@ -226,6 +227,36 @@ public class DataBrokerTests
         pageLoad.UserID.Should().Be(this.alice);
         pageLoad.ReadAccess.Should().BeTrue();
         pageLoad.PostAccess.Should().BeTrue();
+    }
+
+    [Test]
+    [Description("The access rows of a member who is still online are kept after the active time (they were deleted and built again from the access view every few minutes); the rows of a member without a session are deleted, the ones of the guest are kept")]
+    public void Access_Rows_Of_Online_Members_Are_Kept_Test()
+    {
+        var bob = this.db.AddUser("Bob");
+        this.db.AddForumAccess(bob, this.forum, AccessFlags.Flags.ReadAccess);
+
+        // alice has a session, bob only has access rows (e.g. of the digest)
+        this.Load("s1", "alice-key", forumId: this.forum);
+        this.Repository<ActiveAccess>().InsertPageAccess(TestDatabase.BoardId, bob, false);
+
+        // all access rows were created half an hour ago
+        this.Repository<ActiveAccess>().UpdateOnly(
+            () => new ActiveAccess { LastActive = DateTime.UtcNow.AddMinutes(-30) },
+            a => a.BoardID == TestDatabase.BoardId);
+
+        this.Repository<Active>().List(false, 15);
+
+        this.Repository<ActiveAccess>().Exists(a => a.UserID == this.alice).Should().BeTrue("alice is online");
+        this.Repository<ActiveAccess>().Exists(a => a.UserID == this.guest).Should().BeTrue("guest rows are not deleted");
+        this.Repository<ActiveAccess>().Exists(a => a.UserID == bob).Should().BeFalse("bob has no session");
+
+        // the next page of alice uses her rows
+        var (pageLoad, _, _, _, _, _) = this.Load("s1", "alice-key", forumId: this.forum);
+
+        pageLoad.ModeratorAccess.Should().BeTrue();
+        this.Repository<ActiveAccess>().Get(a => a.UserID == this.alice).Should()
+            .OnlyContain(a => a.LastActive < DateTime.UtcNow.AddMinutes(-20), "the rows were not built again");
     }
 
     [Test]
