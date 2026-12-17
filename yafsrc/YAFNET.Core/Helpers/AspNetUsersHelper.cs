@@ -1039,22 +1039,21 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
     {
         var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
 
-        expression.LeftJoin<VAccess>((u, v) => v.UserID == u.ID).Join<Rank>((u, r) => r.ID == u.RankID);
+        expression.Join<Rank>((u, r) => r.ID == u.RankID);
 
         if (includeNonApproved)
         {
-            expression.Where<VAccess, User>(
-                (v, u) => u.ID == userId && u.BoardID == (boardId ?? this.GetRepository<User>().BoardID));
+            expression.Where(u => u.ID == userId && u.BoardID == (boardId ?? this.GetRepository<User>().BoardID));
         }
         else
         {
-            expression.Where<VAccess, User>(
-                (v, u) => u.ID == userId && u.BoardID == (boardId ?? this.GetRepository<User>().BoardID) &&
-                          (u.Flags & 2) == 2);
+            expression.Where(
+                u => u.ID == userId && u.BoardID == (boardId ?? this.GetRepository<User>().BoardID) &&
+                     (u.Flags & 2) == 2);
         }
 
         var users = await this.GetRepository<User>().DbAccess
-            .ExecuteAsync(db => db.SelectMultiAsync<User, Rank, VAccess>(expression));
+            .ExecuteAsync(db => db.SelectMultiAsync<User, Rank>(expression));
 
         var boardUser = users.FirstOrDefault();
 
@@ -1068,7 +1067,12 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                              ? await this.Get<AspNetUsersManager>().FindUserByIdAsync(boardUser.Item1.ProviderUserKey)
                              : null;
 
-        return Tuple.Create(boardUser.Item1, aspNetUser ?? new AspNetUsers(), boardUser.Item2, boardUser.Item3);
+        // an access row of the user (the admin flag of the groups is the same in all rows); joined with the view of
+        // all users the database computed the rights of all users for it
+        var access = (await this.GetRepository<VAccess>().GetUserAccessAsync(boardUser.Item1.ID)).FirstOrDefault()
+                     ?? new VAccess { UserID = boardUser.Item1.ID };
+
+        return Tuple.Create(boardUser.Item1, aspNetUser ?? new AspNetUsers(), boardUser.Item2, access);
     }
 
     /// <summary>

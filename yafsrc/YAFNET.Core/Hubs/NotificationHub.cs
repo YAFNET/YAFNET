@@ -94,7 +94,7 @@ public class NotificationHub : Hub<INotificationClient>, IHaveServiceLocator
             return;
         }
 
-        var forums = (await this.GetRepository<VAccess>().GetAsync(v => v.UserID == userId.Value && v.ReadAccess > 0))
+        var forums = (await this.GetRepository<VAccess>().GetUserAccessAsync(userId.Value)).Where(v => v.ReadAccess > 0)
             .Select(v => v.ForumID).Distinct();
 
         foreach (var forumId in forums)

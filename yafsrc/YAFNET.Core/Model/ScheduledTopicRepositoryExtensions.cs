@@ -99,8 +99,8 @@ public static class ScheduledTopicRepositoryExtensions
 
             var access = user is null || forum is null
                              ? null
-                             : (await BoardContext.Current.GetRepository<VAccess>().GetAsync(
-                                    v => v.UserID == user.ID && v.ForumID == forum.ID)).FirstOrDefault();
+                             : (await BoardContext.Current.GetRepository<VAccess>().GetUserAccessAsync(user.ID)).Find(
+                                    v => v.ForumID == forum.ID);
 
             if (access is null || !(access.ReadAccess > 0) || !(access.PostAccess > 0) || forum.ForumFlags.IsLocked)
             {

@@ -25,6 +25,7 @@
 namespace YAF.Core.Helpers;
 
 using YAF.Types.Interfaces.Services;
+using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
@@ -94,8 +95,8 @@ public static class MentionHelper
             return null;
         }
 
-        return BoardContext.Current.GetRepository<VAccess>().Exists(
-                   v => v.UserID == user.ID && v.ForumID == forumId && v.ReadAccess > 0)
+        return BoardContext.Current.GetRepository<VAccess>().GetUserAccess(user.ID).Exists(
+                   v => v.ForumID == forumId && v.ReadAccess > 0)
                    ? user.ID
                    : null;
     }

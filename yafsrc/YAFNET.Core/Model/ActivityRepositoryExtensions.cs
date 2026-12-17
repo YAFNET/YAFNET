@@ -66,7 +66,7 @@ public static class ActivityRepositoryExtensions
             // the topic name is shown: only topics the user can (still) read, the topic could have been
             // moved to another forum or deleted
             var readableForums = BoardContext.Current.GetRepository<VAccess>()
-                .Get(v => v.UserID == userId && v.ReadAccess > 0).Select(v => v.ForumID).ToHashSet();
+                .GetUserAccess(userId).Where(v => v.ReadAccess > 0).Select(v => v.ForumID).ToHashSet();
 
             // (not the notifications of moderation actions: they show the deleted topics of the user too)
             notifications.RemoveAll(

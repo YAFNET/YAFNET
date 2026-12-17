@@ -33,6 +33,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using YAF.Core.BasePages;
+using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Attributes;
@@ -89,7 +90,7 @@ public class NotifyController : ForumBaseController
         var attachmentItems = new List<AttachmentItem>();
 
         // the topic name is shown: only topics the user can (still) read
-        var readableForums = this.GetRepository<VAccess>().Get(v => v.UserID == userId && v.ReadAccess > 0)
+        var readableForums = this.GetRepository<VAccess>().GetUserAccess(userId).Where(v => v.ReadAccess > 0)
             .Select(v => v.ForumID).ToHashSet();
 
         var topicIds = allActivities.Where(a => a.TopicID.HasValue).Select(a => a.TopicID.Value).Distinct().ToList();
