@@ -4413,6 +4413,21 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
     public virtual ColumnSchema[] GetSchemaColumns(IDbConnection db, string quotedTable) =>
         db.GetTableColumns($"SELECT * FROM {quotedTable} WHERE 1=0");
 
+    /// <summary>
+    /// The columns of the result of a query, read with the behavior of the reader (e.g. without the KeyInfo of
+    /// GetTableColumns(), the provider then doesn't read the nullability and the keys)
+    /// </summary>
+    /// <param name="db">The connection, its transaction is used.</param>
+    /// <param name="sql">The query.</param>
+    /// <param name="behavior">The behavior of the reader.</param>
+    /// <returns>The columns.</returns>
+    protected static ColumnSchema[] ReadSchemaColumns(IDbConnection db, string sql, CommandBehavior behavior) =>
+        db.Exec(dbCmd =>
+        {
+            using var reader = dbCmd.ExecReader(sql, behavior);
+            return reader.GetSchemaTable().ToColumnSchemas(dbCmd);
+        });
+
     public virtual ColumnSchema[] GetModelSchemaColumns(IDbConnection db, List<FieldDefinition> fieldDefs)
     {
         var tempTable = this.GetBulkStagingTableName("ormlite_diff_" + Guid.NewGuid().ToString("N"));

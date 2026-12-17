@@ -1139,6 +1139,35 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
     private readonly static Regex StringCastRegex = new(@"'::(character varying|text|bpchar|character)\b",
         RegexOptions.Compiled, TimeSpan.FromSeconds(1));
 
+    /// <summary>
+    /// The columns of a table: Npgsql reads the nullability and the keys of the KeyInfo of GetTableColumns() with a
+    /// second connection (a clone of this one), which waits for the locks of this connection's transaction until the
+    /// command times out, e.g. after an ALTER TABLE of the table in a migration. They are read from the catalog with
+    /// this connection instead.
+    /// </summary>
+    /// <param name="db">The connection, its transaction is used.</param>
+    /// <param name="quotedTable">The quoted name of the table.</param>
+    /// <returns>The columns.</returns>
+    public override ColumnSchema[] GetSchemaColumns(IDbConnection db, string quotedTable)
+    {
+        var columns = ReadSchemaColumns(db, $"SELECT * FROM {quotedTable} WHERE 1=0", CommandBehavior.SchemaOnly);
+        var info = db.SqlList<Dictionary<string, object>>(
+            ("SELECT a.attname AS name, a.attnotnull AS not_null, EXISTS (SELECT 1 FROM pg_index i " +
+             "WHERE i.indrelid = a.attrelid AND i.indisprimary AND a.attnum = ANY(i.indkey)) AS is_key " +
+             "FROM pg_attribute a WHERE a.attrelid = {0}::regclass AND a.attnum > 0 AND NOT a.attisdropped")
+            .SqlFmt(this, quotedTable))
+            .ToDictionary(row => (string)row["name"], StringComparer.Ordinal);
+        foreach (var column in columns)
+        {
+            if (info.TryGetValue(column.ColumnName, out var row))
+            {
+                column.AllowDBNull = !(bool)row["not_null"];
+                column.IsKey = (bool)row["is_key"];
+            }
+        }
+        return columns;
+    }
+
     public override Dictionary<string, string> GetColumnDefaults(IDbConnection db, string quotedTable)
     {
         var defaults = ToColumnDefaults(db.SqlList<Dictionary<string, object>>(
