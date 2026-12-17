@@ -623,6 +623,24 @@ public class LuceneSearchTests
     }
 
     [Test]
+    [Description("The hits of the similar topics are posts: the links are built only for the first post of a topic (every topic page built two links for each of up to 1000 hits)")]
+    public void Search_Similar_Builds_Links_Once_Per_Topic_Test()
+    {
+        for (var id = 1; id <= 30; id++)
+        {
+            this.Index(id, id <= 20 ? 20 : 30, this.forumA, id <= 20 ? "Baking bread at home" : "Bread for everyone", $"post {id}");
+        }
+
+        var search = this.NewSearch();
+        this.board.LinkBuilder.ClearReceivedCalls();
+
+        search.SearchSimilar(string.Empty, "bread", "Topic").Select(s => s.TopicId).Should().BeEquivalentTo([20, 30]);
+
+        this.board.LinkBuilder.ReceivedCalls().Count(c => c.GetMethodInfo().Name == nameof(ILinkBuilder.GetTopicLink))
+            .Should().Be(2);
+    }
+
+    [Test]
     [Description("Similar topics treat the title as plain text: query syntax characters and operator words do not throw")]
     public void Search_Similar_Title_With_Query_Syntax_Test()
     {

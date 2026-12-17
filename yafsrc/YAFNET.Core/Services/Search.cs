@@ -532,12 +532,25 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         IEnumerable<ScoreDoc> hits,
         List<VAccess> userAccessList)
     {
-        var results = hits.Select(hit => this.MapSearchDocumentToData(searcher.Doc(hit.Doc), userAccessList))
-            .ToList();
+        // the hits are posts, the result has the first post of each topic: a post of a topic that is already in the
+        // result is skipped before its links are built (the similar topics of every topic page read up to
+        // ReturnSearchMax hits, 1000, and built two links for each)
+        var results = new List<SearchMessage>();
+        var topics = new HashSet<string>();
 
-        return results.Count != 0
-                   ? [.. results.Where(item => item != null).GroupBy(x => x.Topic).Select(y => y.FirstOrDefault())]
-                   : [];
+        foreach (var hit in hits)
+        {
+            var doc = searcher.Doc(hit.Doc);
+
+            if (!CanSeeDocument(doc, userAccessList) || !topics.Add(HttpUtility.HtmlEncode(doc.Get("Topic"))))
+            {
+                continue;
+            }
+
+            results.Add(this.MapSearchDocumentToData(doc, userAccessList));
+        }
+
+        return results;
     }
 
     /// <summary>
