@@ -27,6 +27,7 @@ using Microsoft.AspNetCore.Hosting;
 namespace YAF.Core.Services;
 
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -95,9 +96,24 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     private const long WriteLockTimeoutMilliseconds = 10000;
 
     /// <summary>
-    /// The open index writer, see <see cref="Writer"/>.
+    /// The queues of the changes, one per index folder: the changes of all requests are written by its worker.
     /// </summary>
-    private IndexWriter indexWriter;
+    private readonly static ConcurrentDictionary<string, SearchIndexQueue> Queues = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The analyzer of the index writers (an analyzer can be used by several threads).
+    /// </summary>
+    private readonly static StandardAnalyzer WriterAnalyzer = new(MatchVersion);
+
+    /// <summary>
+    /// The queue of the changes of the index folder.
+    /// </summary>
+    private readonly SearchIndexQueue queue;
+
+    /// <summary>
+    /// The last change of this instance, a search waits for it (it finds what the same request has written).
+    /// </summary>
+    private Task<bool> lastWrite = Task.FromResult(true);
 
     /// <summary>
     /// The searcher manager of the last search.
@@ -115,6 +131,10 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         this.standardAnalyzer = new StandardAnalyzer(MatchVersion);
 
         this.searchIndexFolder = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, "Search_Data");
+
+        this.queue = Queues.GetOrAdd(
+            Path.GetFullPath(this.searchIndexFolder),
+            folder => new SearchIndexQueue(() => OpenWriter(folder)));
     }
 
     /// <summary>
@@ -123,234 +143,151 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     public IServiceLocator ServiceLocator { get; }
 
     /// <summary>
-    /// Gets the index writer, opened on the first access (a stale write lock is removed if the lock can't be obtained).
+    /// Opens a writer of the index (a stale write lock is removed if the lock can't be obtained).
     /// </summary>
+    /// <param name="folder">The search index folder.</param>
+    /// <returns>The writer.</returns>
     /// <exception cref="SearchIndexNotWritableException">The search index folder is not writable.</exception>
-    private IndexWriter Writer
+    private static IndexWriter OpenWriter(string folder)
     {
-        get
+        // without write access Lucene only reports a "Lock obtain timed out" error
+        EnsureSearchIndexFolderIsWritable(folder);
+
+        // the lock file is not deleted: it is the lock of a writer that is still open (the worker of another process,
+        // e.g. while the application pool is recycled), the native lock of a writer that was not closed ends with
+        // its process
+
+        try
         {
-            if (this.indexWriter is { IsClosed: false })
-            {
-                return this.indexWriter;
-            }
+            return new IndexWriter(FSDirectory.Open(folder), CreateWriterConfig());
+        }
+        catch (LockObtainFailedException)
+        {
+            var directoryInfo = new DirectoryInfo(folder);
+            var directory = FSDirectory.Open(directoryInfo, new SimpleFSLockFactory(directoryInfo));
+            IndexWriter.Unlock(directory);
 
-            // without write access Lucene only reports a "Lock obtain timed out" error
-            this.EnsureSearchIndexFolderIsWritable();
-
-            // the lock file is not deleted: it is the lock of a writer that is still open (another request or the
-            // task that updates the index), the native lock of a writer that was not closed ends with its process
-
-            IndexWriter writer;
-
-            try
-            {
-                writer = new IndexWriter(FSDirectory.Open(this.searchIndexFolder), this.CreateWriterConfig());
-            }
-            catch (LockObtainFailedException)
-            {
-                var directoryInfo = new DirectoryInfo(this.searchIndexFolder);
-                var directory = FSDirectory.Open(directoryInfo, new SimpleFSLockFactory(directoryInfo));
-                IndexWriter.Unlock(directory);
-
-                writer = new IndexWriter(FSDirectory.Open(this.searchIndexFolder), this.CreateWriterConfig());
-            }
-
-            Thread.MemoryBarrier();
-            this.indexWriter = writer;
-
-            return this.indexWriter;
+            return new IndexWriter(FSDirectory.Open(folder), CreateWriterConfig());
         }
     }
 
     /// <summary>
-    /// The configuration of a writer: every request and the background task that updates the index open their own
-    /// writer for a moment, so a writer waits for the lock of another one instead of failing at once.
+    /// The configuration of a writer: the worker opens a writer for a moment, it waits for the lock of another one
+    /// (e.g. of another process) instead of failing at once.
     /// </summary>
     /// <returns>The configuration.</returns>
-    private IndexWriterConfig CreateWriterConfig()
+    private static IndexWriterConfig CreateWriterConfig()
     {
-        return new IndexWriterConfig(MatchVersion, this.standardAnalyzer) { WriteLockTimeout = WriteLockTimeoutMilliseconds };
+        return new IndexWriterConfig(MatchVersion, WriterAnalyzer) { WriteLockTimeout = WriteLockTimeoutMilliseconds };
     }
 
     /// <summary>
-    /// If an index writer is open, commits its changes and closes the writer and the searcher manager.
+    /// Waits until the changes that are queued now are written to the indexes (when the application stops).
+    /// </summary>
+    /// <param name="timeout">How long to wait at most.</param>
+    /// <returns><see langword="true"/> if all changes are written.</returns>
+    public static bool WaitForPendingWrites(TimeSpan timeout)
+    {
+        return Task.WaitAll([.. Queues.Values.Select(queue => queue.WhenWritten())], timeout);
+    }
+
+    /// <summary>
+    /// Waits until the changes that are queued now (of all requests) are written to the index.
     /// </summary>
     public void Optimize()
     {
-        try
-        {
-            var writer = this.indexWriter;
-
-            if (writer == null || writer.IsClosed)
-            {
-                return;
-            }
-
-            writer.Flush(true, true);
-            writer.Commit();
-            this.Dispose();
-        }
-        catch (Exception)
-        {
-            this.Dispose();
-        }
+        this.queue.WhenWritten().GetAwaiter().GetResult();
     }
 
     /// <summary>
-    /// Deletes all documents of the search index.
+    /// Deletes all documents of the search index, waits until it is done.
     /// </summary>
     /// <returns>
     /// <see langword="true"/> if the index was cleared; <see langword="false"/> if it failed (e.g. the folder is not writable).
     /// </returns>
     public bool ClearSearchIndex()
     {
-        try
-        {
-            this.Writer.DeleteAll();
-        }
-        catch (SearchIndexNotWritableException ex)
-        {
-            this.LogNotWritable(ex);
-            return false;
-        }
-        catch (Exception)
-        {
-            return false;
-        }
-
-        return true;
+        return this.Enqueue(writer => writer.DeleteAll()).GetAwaiter().GetResult();
     }
 
     /// <summary>
-    /// Deletes the document of a message from the search index.
+    /// Deletes the document of a message from the search index (in the background).
     /// </summary>
     /// <param name="messageId">
     /// The message id.
     /// </param>
     public void DeleteSearchIndexRecordByMessageId(int messageId)
     {
-        // remove older index entry
         var searchQuery = new TermQuery(new Term("MessageId", messageId.ToString()));
 
-        this.DeleteDocuments(searchQuery);
+        this.Enqueue(writer => writer.DeleteDocuments(searchQuery));
     }
 
     /// <summary>
-    /// Deletes the documents of all messages of a topic from the search index.
+    /// Deletes the documents of all messages of a topic from the search index (in the background).
     /// </summary>
     /// <param name="topicId">
     /// The topic Id.
     /// </param>
     public void DeleteSearchIndexRecordByTopicId(int topicId)
     {
-        // remove older index entry
         var searchQuery = new TermQuery(new Term("TopicId", topicId.ToString()));
 
-        this.DeleteDocuments(searchQuery);
+        this.Enqueue(writer => writer.DeleteDocuments(searchQuery));
     }
 
     /// <summary>
-    /// Adds or updates the documents of messages in the search index and commits them. Runs synchronously.
+    /// Adds or updates the documents of messages in the search index.
     /// </summary>
     /// <param name="messageList">
     ///     The messages.
     /// </param>
     /// <returns>
-    /// A completed task.
+    /// A task that completes when the messages are written and committed.
     /// </returns>
     public Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
     {
-        try
-        {
-            messageList.ForEach(message => this.UpdateSearchIndexItemAsync(message));
-        }
-        catch (SearchIndexNotWritableException ex)
-        {
-            this.LogNotWritable(ex);
-        }
-        finally
-        {
-            this.Optimize();
-        }
-
-        return Task.CompletedTask;
+        // the documents are created by the worker, one at a time (the caller waits, its services stay available)
+        return this.Enqueue(
+            writer =>
+            {
+                foreach (var message in messageList)
+                {
+                    writer.UpdateDocument(new Term("MessageId", message.MessageId.ToString()), this.CreateDocument(message));
+                }
+            });
     }
 
     /// <summary>
-    /// Adds the document of a message to the search index and commits it.
+    /// Adds the document of a message to the search index. The request doesn't wait for the index: the document is
+    /// written and committed in the background, together with the other changes that are waiting.
     /// </summary>
     /// <param name="message">
     /// The message.
     /// </param>
     public void AddSearchIndexItem(SearchMessage message)
     {
-        try
-        {
-            var doc = this.CreateDocument(message);
+        var doc = this.CreateDocument(message);
 
-            try
-            {
-                this.Writer.AddDocument(doc);
-            }
-            catch (OutOfMemoryException)
-            {
-                this.DisposeWriter();
-                this.Writer.AddDocument(doc);
-            }
-        }
-        catch (SearchIndexNotWritableException ex)
-        {
-            this.LogNotWritable(ex);
-        }
-        finally
-        {
-            this.Optimize();
-        }
+        this.Enqueue(writer => writer.AddDocument(doc));
     }
 
     /// <summary>
-    /// Updates the document of a message in the search index, or adds it if it is not found.
+    /// Updates the document of a message in the search index, or adds it if it is not found. The request doesn't
+    /// wait for the index: the document is written and committed in the background.
     /// </summary>
     /// <param name="message">
     /// The message.
     /// </param>
     /// <param name="dispose">
-    /// Whether the change is committed and the index writer closed (<see cref="Optimize"/>).
+    /// Not used: every change is committed by the background worker (<see cref="Optimize"/> waits for it).
     /// </param>
     public void UpdateSearchIndexItem(SearchMessage message, bool dispose = false)
     {
-        try
-        {
-            var doc = this.CreateDocument(message);
+        var doc = this.CreateDocument(message);
+        var term = new Term("MessageId", message.MessageId.ToString());
 
-            try
-            {
-                this.Writer.UpdateDocument(
-                    new Term("MessageId", message.MessageId.ToString()),
-                    doc,
-                    this.standardAnalyzer);
-            }
-            catch (Exception ex) when (ex is not SearchIndexNotWritableException)
-            {
-                this.DisposeWriter();
-                this.Writer.UpdateDocument(
-                    new Term("MessageId", message.MessageId.ToString()),
-                    doc,
-                    this.standardAnalyzer);
-            }
-        }
-        catch (SearchIndexNotWritableException ex)
-        {
-            this.LogNotWritable(ex);
-        }
-        finally
-        {
-            if (dispose)
-            {
-                this.Optimize();
-            }
-        }
+        this.Enqueue(writer => writer.UpdateDocument(term, doc));
     }
 
     /// <summary>
@@ -462,13 +399,11 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Closes the index writer and the searcher manager.
+    /// Closes the searcher manager. The changes of the instance are still written by the background worker.
     /// </summary>
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
     {
-        this.DisposeWriter();
-
         this.searcherManager?.Dispose();
     }
 
@@ -669,56 +604,17 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Updates the document of a message in the search index, or adds it if it is not found (synchronous, the name
-    /// is historic). A failure other than a not writable folder is logged and retried once with a new writer.
-    /// </summary>
-    /// <param name="message">
-    ///     The message.
-    /// </param>
-    /// <param name="dispose">
-    ///     Whether the change is committed and the index writer closed (<see cref="Optimize"/>).
-    /// </param>
-    private void UpdateSearchIndexItemAsync(SearchMessage message, bool dispose = false)
-    {
-        try
-        {
-            var doc = this.CreateDocument(message);
-
-            try
-            {
-                this.Writer.UpdateDocument(
-                    new Term("MessageId", message.MessageId.ToString()),
-                    doc,
-                    this.standardAnalyzer);
-            }
-            catch (Exception ex) when (ex is not SearchIndexNotWritableException)
-            {
-                this.Get<ILogger<Search>>().Log(null, this, ex);
-                this.DisposeWriter();
-                this.Writer.UpdateDocument(
-                    new Term("MessageId", message.MessageId.ToString()),
-                    doc,
-                    this.standardAnalyzer);
-            }
-        }
-        finally
-        {
-            if (dispose)
-            {
-                this.Optimize();
-            }
-        }
-    }
-
-    /// <summary>
-    /// Creates a new searcher manager (of the open writer, or of the index folder) and acquires a searcher; release
-    /// it with the searcher manager.
+    /// Creates a new searcher manager of the index folder and acquires a searcher (release it with the searcher
+    /// manager), after the changes of this instance are written.
     /// </summary>
     /// <returns>
     /// The searcher, or <see langword="null"/> if there is no index.
     /// </returns>
     private IndexSearcher GetSearcher()
     {
+        // a request finds what it has written itself (e.g. the post it has just saved)
+        this.lastWrite.GetAwaiter().GetResult();
+
         if (!DirectoryReader.IndexExists(FSDirectory.Open(this.searchIndexFolder)))
         {
             return null;
@@ -726,9 +622,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
         this.searcherManager?.Dispose();
 
-        this.searcherManager = this.indexWriter is { IsClosed: false }
-                                   ? new SearcherManager(this.indexWriter, false, null)
-                                   : new SearcherManager(FSDirectory.Open(this.searchIndexFolder), null);
+        this.searcherManager = new SearcherManager(FSDirectory.Open(this.searchIndexFolder), null);
 
         this.searcherManager.MaybeRefreshBlocking();
 
@@ -1120,29 +1014,32 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Closes the index writer (waits for the merges).
+    /// Queues a change of the index, an error is logged.
     /// </summary>
-    private void DisposeWriter()
+    /// <param name="write">Writes the change.</param>
+    /// <returns>A task that completes when the change is committed (<see langword="true"/>) or failed.</returns>
+    private Task<bool> Enqueue(Action<IndexWriter> write)
     {
-        this.indexWriter?.Dispose(true);
-    }
+        // the logger of the request, the worker writes after the request has ended
+        var logger = this.Get<ILogger<Search>>();
 
-    /// <summary>
-    /// Deletes the documents matching the query from the search index.
-    /// </summary>
-    /// <param name="query">The query.</param>
-    private void DeleteDocuments(Query query)
-    {
-        try
-        {
-            this.Writer.DeleteDocuments(query);
-        }
-        catch (SearchIndexNotWritableException ex)
-        {
-            this.LogNotWritable(ex);
-        }
+        var task = this.queue.Enqueue(
+            write,
+            ex =>
+            {
+                if (ex is SearchIndexNotWritableException)
+                {
+                    logger.Error(ex, ex.Message);
+                }
+                else
+                {
+                    logger.Log(null, this, ex);
+                }
+            });
 
-        this.Optimize();
+        this.lastWrite = task;
+
+        return task;
     }
 
     /// <summary>
@@ -1151,14 +1048,14 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <exception cref="SearchIndexNotWritableException">
     /// The folder can't be created or written by the user the forum runs as.
     /// </exception>
-    private void EnsureSearchIndexFolderIsWritable()
+    private static void EnsureSearchIndexFolderIsWritable(string searchIndexFolder)
     {
         try
         {
-            System.IO.Directory.CreateDirectory(this.searchIndexFolder);
+            System.IO.Directory.CreateDirectory(searchIndexFolder);
 
             // the index writer creates the write lock and the index files in the folder
-            var testFile = Path.Combine(this.searchIndexFolder, $"write-test-{Guid.NewGuid():N}.tmp");
+            var testFile = Path.Combine(searchIndexFolder, $"write-test-{Guid.NewGuid():N}.tmp");
 
             using (new FileStream(testFile, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose))
             {
@@ -1168,18 +1065,9 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
         {
             throw new SearchIndexNotWritableException(
-                $"The search index folder \"{this.searchIndexFolder}\" cannot be written by the user \"{Environment.UserName}\" the forum runs as ({ex.Message}). Grant this user write access to the folder (and to its parent folder, if the folder does not exist yet). Until then new and changed posts are not added to the search index.",
+                $"The search index folder \"{searchIndexFolder}\" cannot be written by the user \"{Environment.UserName}\" the forum runs as ({ex.Message}). Grant this user write access to the folder (and to its parent folder, if the folder does not exist yet). Until then new and changed posts are not added to the search index.",
                 ex);
         }
-    }
-
-    /// <summary>
-    /// Logs that the search index could not be updated, because its folder is not writable.
-    /// </summary>
-    /// <param name="exception">The exception.</param>
-    private void LogNotWritable(SearchIndexNotWritableException exception)
-    {
-        this.Get<ILogger<Search>>().Error(exception, exception.Message);
     }
 
     /// <summary>

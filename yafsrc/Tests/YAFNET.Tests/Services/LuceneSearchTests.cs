@@ -436,6 +436,84 @@ public class LuceneSearchTests
     }
 
     [Test]
+    [Description("Saving a post doesn't wait for the search index: the change is written in the background, also while another writer holds the index")]
+    public async Task Add_Does_Not_Wait_For_The_Index_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the first fox");
+
+        var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "Search_Data"));
+        var analyzer = new StandardAnalyzer(LuceneVersion.LUCENE_48);
+        var other = new IndexWriter(directory, new IndexWriterConfig(LuceneVersion.LUCENE_48, analyzer));
+
+        try
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+
+            var search = new Search(this.board.Current.ServiceLocator);
+            search.AddSearchIndexItem(this.Message(2, 10, this.forumA, "Topic", "the second fox"));
+            search.UpdateSearchIndexItem(this.Message(1, 10, this.forumA, "Topic", "the edited fox"), true);
+            search.DeleteSearchIndexRecordByMessageId(3);
+            search.Dispose();
+
+            watch.ElapsedMilliseconds.Should().BeLessThan(1000, "the other writer holds the index for 2 seconds");
+
+            await Task.Delay(2000);
+        }
+        finally
+        {
+            other.Dispose();
+            analyzer.Dispose();
+            directory.Dispose();
+        }
+
+        (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(2);
+        this.NewSearch().CountHits("edited").Should().Be(1);
+    }
+
+    [Test]
+    [Description("When the application stops it waits for the changes in the queue (at most the timeout)")]
+    public void Wait_For_Pending_Writes_Test()
+    {
+        var search = new Search(this.board.Current.ServiceLocator);
+        search.AddSearchIndexItem(this.Message(1, 10, this.forumA, "Topic", "the pending fox"));
+        search.Dispose();
+
+        Search.WaitForPendingWrites(TimeSpan.FromSeconds(30)).Should().BeTrue();
+
+        using var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "Search_Data"));
+        using var reader = DirectoryReader.Open(directory);
+        reader.NumDocs.Should().Be(1);
+    }
+
+    [Test]
+    [Description("The changes of several requests are written in the order they were made")]
+    public void Changes_Are_Written_In_Order_Test()
+    {
+        for (var i = 1; i <= 20; i++)
+        {
+            var search = new Search(this.board.Current.ServiceLocator);
+            search.AddSearchIndexItem(this.Message(i, 10 + i % 2, this.forumA, "Topic", "ordered fox"));
+            search.UpdateSearchIndexItem(this.Message(i, 10 + i % 2, this.forumA, "Topic", "ordered fox again"));
+
+            if (i % 2 == 0)
+            {
+                search.DeleteSearchIndexRecordByMessageId(i);
+            }
+
+            search.Dispose();
+        }
+
+        // the odd messages are in topic 11, the even ones are deleted
+        new Search(this.board.Current.ServiceLocator).DeleteSearchIndexRecordByTopicId(11);
+
+        this.NewSearch().CountHits("fox").Should().Be(0);
+
+        new Search(this.board.Current.ServiceLocator).AddSearchIndexItem(this.Message(99, 12, this.forumA, "Topic", "last fox"));
+
+        this.NewSearch().CountHits("fox").Should().Be(1);
+    }
+
+    [Test]
     [Description("Messages without topic tags can be added to the index")]
     public void Add_Without_Tags_Test()
     {
@@ -766,9 +844,15 @@ public class LuceneSearchTests
         writer.Commit();
     }
 
+    /// <summary>
+    /// A new search service, after the changes of the instances before are written (by the background worker).
+    /// </summary>
     private Search NewSearch()
     {
-        return new Search(this.board.Current.ServiceLocator);
+        var search = new Search(this.board.Current.ServiceLocator);
+        search.Optimize();
+
+        return search;
     }
 
     private void Index(int messageId, int topicId, int forumId, string topic, string text, MessageFlags flags = null)
@@ -777,6 +861,7 @@ public class LuceneSearchTests
         var message = this.Message(messageId, topicId, forumId, topic, text);
         message.Flags = (flags ?? new MessageFlags { IsHtml = false, IsApproved = true }).BitValue;
         search.AddSearchIndexItem(message);
+        search.Optimize();
         search.Dispose();
     }
 

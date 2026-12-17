@@ -35,7 +35,8 @@ using YAF.Types.Objects;
 public interface ISearch
 {
     /// <summary>
-    /// Commits the pending changes of the search index and closes the index writer.
+    /// Waits until the queued changes of the search index are written. The changes are written and committed by a
+    /// background worker, a request doesn't wait for them.
     /// </summary>
     void Optimize();
 
@@ -46,7 +47,7 @@ public interface ISearch
     bool ClearSearchIndex();
 
     /// <summary>
-    /// Delete Search Index Record by Message Id.
+    /// Deletes the document of a message from the search index (in the background).
     /// </summary>
     /// <param name="messageId">
     /// The message id.
@@ -54,7 +55,7 @@ public interface ISearch
     void DeleteSearchIndexRecordByMessageId(int messageId);
 
     /// <summary>
-    /// Delete Search Index Record by Topic Id.
+    /// Deletes the documents of the messages of a topic from the search index (in the background).
     /// </summary>
     /// <param name="topicId">
     /// The topic Id.
@@ -68,12 +69,12 @@ public interface ISearch
     ///     The message list.
     /// </param>
     /// <returns>
-    /// A task that completes when the messages are added.
+    /// A task that completes when the messages are written and committed.
     /// </returns>
     Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList);
 
     /// <summary>
-    /// Adds a message to the search index.
+    /// Adds a message to the search index (in the background).
     /// </summary>
     /// <param name="message">
     /// The message.
@@ -81,13 +82,13 @@ public interface ISearch
     void AddSearchIndexItem(SearchMessage message);
 
     /// <summary>
-    /// Updates the Search Index Item or if not found adds it.
+    /// Updates the document of a message in the search index, or adds it if it is not found (in the background).
     /// </summary>
     /// <param name="message">
     /// The message.
     /// </param>
     /// <param name="dispose">
-    /// If set to <c>true</c> the changes are committed and the index writer is closed after the update.
+    /// Not used: every change is committed by the background worker (<see cref="Optimize"/> waits for it).
     /// </param>
     void UpdateSearchIndexItem(SearchMessage message, bool dispose = false);
 

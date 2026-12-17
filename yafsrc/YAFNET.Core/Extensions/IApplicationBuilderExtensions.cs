@@ -32,6 +32,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 
@@ -39,6 +40,7 @@ using UAParser.Extensions;
 
 using YAF.Core.Middleware;
 using YAF.Core.Plugins;
+using YAF.Core.Services;
 using YAF.Types;
 using YAF.Types.Objects;
 
@@ -123,6 +125,8 @@ public static class IApplicationBuilderExtensions
 
             SetConfig(serviceLocator.Get<BoardConfiguration>());
 
+            WriteSearchIndexOnStop(app);
+
             app.UseMiddleware<InitializeDb>();
 
             app.Use(
@@ -196,6 +200,8 @@ public static class IApplicationBuilderExtensions
             var area = boardConfiguration.Area;
 
             SetConfig(boardConfiguration);
+
+            WriteSearchIndexOnStop(app);
 
             UsePluginStaticFiles(app);
 
@@ -281,6 +287,17 @@ public static class IApplicationBuilderExtensions
             return app.MapWhen(ctx => ctx.Request.Path.StartsWithSegments("/robots.txt"), b =>
                 b.UseMiddleware<RobotsTxtMiddleware>(env.EnvironmentName));
         }
+    }
+
+    /// <summary>
+    /// When the application stops, waits (at most 10 seconds) until the search index changes of the last requests
+    /// are written: the background worker writes them after the request.
+    /// </summary>
+    /// <param name="app">The application builder.</param>
+    private static void WriteSearchIndexOnStop(IApplicationBuilder app)
+    {
+        app.ApplicationServices.GetService<IHostApplicationLifetime>()?.ApplicationStopping.Register(
+            () => Search.WaitForPendingWrites(TimeSpan.FromSeconds(10)));
     }
 
     /// <summary>
