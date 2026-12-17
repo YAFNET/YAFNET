@@ -101,6 +101,23 @@ public class CustomBBCodeTests
     }
 
     [Test]
+    [Description("The type of a module is looked up only for a post that has its code, and once (the lookup by the name was about a fifth of a topic page)")]
+    public async Task Module_Type_Lookup_Test()
+    {
+        this.AddCode("WHISPER", @"\[whisper\](?<inner>.*?)\[/whisper\]", typeof(WhisperModule));
+
+        var moduleTypes = (System.Collections.IDictionary)typeof(YAF.Core.Services.BBCodeService)
+            .GetField("ModuleTypes", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
+            .GetValue(null)!;
+
+        (await this.Service.FormatMessageWithCustomBBCodeAsync("no code here", 1, 1)).Should().Be("no code here");
+        moduleTypes.Contains(typeof(WhisperModule).AssemblyQualifiedName!).Should().BeFalse();
+
+        (await this.Service.FormatMessageWithCustomBBCodeAsync("a [whisper]HI[/whisper]", 1, 1)).Should().Be("a hi");
+        moduleTypes[typeof(WhisperModule).AssemblyQualifiedName!].Should().Be(typeof(WhisperModule));
+    }
+
+    [Test]
     [Description("Display scripts, edit scripts (with the editor id) and css of custom BBCodes are registered on the page")]
     public void Inline_Elements_Test()
     {
@@ -192,6 +209,19 @@ public class CustomBBCodeTests
                 Variables = variables,
                 ExecOrder = 1
             });
+    }
+
+    /// <summary>
+    /// A test module: whispers the inner text (only used by one test, its type is not cached before).
+    /// </summary>
+    public class WhisperModule : BBCodeControl
+    {
+        public override Task RenderAsync(StringBuilder stringBuilder)
+        {
+            stringBuilder.Append(this.Parameters["inner"].ToLowerInvariant());
+
+            return Task.CompletedTask;
+        }
     }
 
     /// <summary>

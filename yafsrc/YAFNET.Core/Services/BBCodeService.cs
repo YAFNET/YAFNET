@@ -52,6 +52,11 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     private const string PostedImageAlt = "yaf-posted-image";
 
     /// <summary>
+    /// The types of the modules of the custom BBCodes, by their name.
+    /// </summary>
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Type> ModuleTypes = new();
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="BBCodeService"/> class.
     /// </summary>
     /// <param name="serviceLocator">
@@ -129,8 +134,15 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
         // handle custom bbcodes row by row...
         foreach (var (codeRow, value) in this.CustomBBCode)
         {
+            // the type of the module is looked up only for a code that is in the message (the lookup by the
+            // name was about a fifth of a topic page, for every code and every post)
+            if (!value.IsMatch(workingMessage))
+            {
+                continue;
+            }
+
             // a missing module (e.g. extension not installed) leaves the text as it is
-            var module = Type.GetType(codeRow.ModuleClass, false, false);
+            var module = GetModuleType(codeRow.ModuleClass);
 
             if (module is null || !typeof(BBCodeControl).IsAssignableFrom(module))
             {
@@ -189,6 +201,34 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
         }
 
         return workingMessage;
+    }
+
+    /// <summary>
+    /// Gets the type of the module of a custom BBCode (the types that were found are cached).
+    /// </summary>
+    /// <param name="moduleClass">The assembly qualified name of the module class.</param>
+    /// <returns>The type, or <see langword="null"/> if it was not found.</returns>
+    private static Type GetModuleType(string moduleClass)
+    {
+        if (moduleClass.IsNotSet())
+        {
+            return null;
+        }
+
+        if (ModuleTypes.TryGetValue(moduleClass, out var type))
+        {
+            return type;
+        }
+
+        type = Type.GetType(moduleClass, false, false);
+
+        // a missing module is looked up again: it may be installed later
+        if (type != null)
+        {
+            ModuleTypes.TryAdd(moduleClass, type);
+        }
+
+        return type;
     }
 
     /// <summary>
