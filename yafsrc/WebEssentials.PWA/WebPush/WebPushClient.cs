@@ -253,7 +253,8 @@ public class WebPushClient : IWebPushClient
         else if (currentVapidDetails != null)
         {
             var uri = new Uri(subscription.Endpoint);
-            var audience = $"{uri.Scheme}://{uri.Host}";
+            // the origin of the push service, with the port when it is not the default port
+            var audience = uri.GetComponents(UriComponents.SchemeAndServer, UriFormat.UriEscaped);
 
             var vapidHeaders = VapidHelper.GetVapidHeaders(audience, currentVapidDetails.Subject,
                 currentVapidDetails.PublicKey, currentVapidDetails.PrivateKey, currentVapidDetails.Expiration);

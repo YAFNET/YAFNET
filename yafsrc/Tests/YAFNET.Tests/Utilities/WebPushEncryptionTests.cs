@@ -122,6 +122,17 @@ public class WebPushEncryptionTests
     }
 
     [Test]
+    [Description("The audience of the VAPID token is the origin of the push service, with its port when it is not the default port")]
+    public void Vapid_Audience_Is_The_Origin_Test()
+    {
+        using var client = new WebPushClient();
+
+        this.Audience(client, "https://push.example.com/send/1").Should().Be("https://push.example.com");
+        this.Audience(client, "https://push.example.com:443/send/1").Should().Be("https://push.example.com");
+        this.Audience(client, "https://push.example.com:8443/send/1").Should().Be("https://push.example.com:8443");
+    }
+
+    [Test]
     [Description("A subscription with a p256dh key that is no point of the curve can not be encrypted for")]
     public void Invalid_Browser_Key_Test()
     {
@@ -137,6 +148,22 @@ public class WebPushEncryptionTests
             FluentActions.Invoking(() => client.GenerateRequestDetails(broken, Payload))
                 .Should().Throw<InvalidEncryptionDetailsException>(p256dh);
         }
+    }
+
+    private string Audience(WebPushClient client, string endpoint)
+    {
+        var target = new PushSubscription(endpoint, this.subscription.P256DH, this.subscription.Auth);
+
+        using var request = client.GenerateRequestDetails(
+            target,
+            Payload,
+            new Dictionary<string, object> { ["vapidDetails"] = this.vapid });
+
+        var jwt = request.Headers.Authorization!.Parameter!.Split('.');
+
+        using var payload = JsonDocument.Parse(FromBase64Url(jwt[1]));
+
+        return payload.RootElement.GetProperty("aud").GetString();
     }
 
     /// <summary>
