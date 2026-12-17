@@ -1,0 +1,216 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * http://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+
+namespace YAF.Tests.Data;
+
+using System.Data;
+using System.Threading.Tasks;
+
+using Microsoft.AspNetCore.Http;
+
+using ServiceStack.OrmLite;
+
+using YAF.Core.Data;
+using YAF.Core.Middleware;
+using YAF.Tests.TestInfrastructure;
+using YAF.Types.Models;
+
+/// <summary>
+/// The connection of a request: the commands share one connection, which is lent to one command at a time.
+/// </summary>
+[TestFixture]
+public class DbConnectionScopeTests
+{
+    private TestDatabase database;
+
+    [SetUp]
+    public void SetUp()
+    {
+        this.database = new TestDatabase();
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        this.database.Dispose();
+    }
+
+    [Test]
+    [Description("The commands of a scope, synchronous and asynchronous, use one connection (a topic page opened 33 connections)")]
+    public async Task Commands_Share_One_Connection_Test()
+    {
+        using var scope = DbConnectionScope.Begin();
+
+        IDbConnection first = null;
+        IDbConnection second = null;
+        IDbConnection third = null;
+
+        this.database.DbAccess.Execute(cmd =>
+        {
+            first = cmd.Connection;
+            return cmd.Connection.Select<Board>();
+        }).Should().HaveCount(1);
+
+        this.database.DbAccess.Execute(cmd =>
+        {
+            second = cmd.Connection;
+            return cmd.Connection.Select<Board>();
+        }).Should().HaveCount(1);
+
+        (await this.database.DbAccess.ExecuteAsync(db =>
+        {
+            third = ((OrmLiteConnection)db).DbConnection;
+            return db.SelectAsync<Board>();
+        })).Should().HaveCount(1);
+
+        second.Should().BeSameAs(first);
+        third.Should().BeSameAs(first);
+        scope.Opened.Should().Be(1);
+        first.State.Should().Be(ConnectionState.Open);
+
+        scope.Dispose();
+
+        IsClosed(first).Should().BeTrue("the scope closes its connection");
+
+        // after the scope a command opens its own connection
+        this.database.DbAccess.Execute(cmd => cmd.Connection.Select<Board>()).Should().HaveCount(1);
+        scope.Opened.Should().Be(1);
+    }
+
+    [Test]
+    [Description("A command while the connection is lent (nested) opens its own connection, a connection never runs two commands")]
+    public void Nested_Command_Opens_Its_Own_Connection_Test()
+    {
+        using var scope = DbConnectionScope.Begin();
+
+        IDbConnection outer = null;
+        IDbConnection inner = null;
+
+        this.database.DbAccess.Execute(cmd =>
+        {
+            outer = cmd.Connection;
+
+            return this.database.DbAccess.Execute(innerCmd =>
+            {
+                inner = innerCmd.Connection;
+                return innerCmd.Connection.Select<Board>();
+            });
+        }).Should().HaveCount(1);
+
+        inner.Should().NotBeSameAs(outer);
+        scope.Opened.Should().Be(1);
+
+        // the connection of the scope is lent again
+        IDbConnection next = null;
+        this.database.DbAccess.Execute(cmd =>
+        {
+            next = cmd.Connection;
+            return 0;
+        });
+
+        next.Should().BeSameAs(outer);
+    }
+
+    [Test]
+    [Description("A command that fails or leaves a transaction open closes the connection, the next command opens a new one")]
+    public async Task Failed_Command_Closes_The_Connection_Test()
+    {
+        using var scope = DbConnectionScope.Begin();
+
+        IDbConnection failed = null;
+
+        this.database.DbAccess.Invoking(d => d.Execute<int>(cmd =>
+        {
+            failed = cmd.Connection;
+            cmd.CommandText = "select * from no_such_table";
+            return cmd.ExecuteNonQuery();
+        })).Should().Throw<Exception>();
+
+        IsClosed(failed).Should().BeTrue();
+
+        IDbConnection withTransaction = null;
+
+        await this.database.DbAccess.ExecuteAsync(db =>
+        {
+            withTransaction = ((OrmLiteConnection)db).DbConnection;
+            db.OpenTransaction();
+            return Task.FromResult(0);
+        });
+
+        withTransaction.Should().NotBeSameAs(failed);
+        IsClosed(withTransaction).Should().BeTrue("a transaction was left open");
+
+        this.database.DbAccess.Execute(cmd => cmd.Connection.Select<Board>()).Should().HaveCount(1);
+        scope.Opened.Should().Be(3);
+    }
+
+    [Test]
+    [Description("Outside of a scope every command opens its own connection")]
+    public void Without_Scope_Test()
+    {
+        DbConnectionScope.Current.Should().BeNull();
+
+        IDbConnection used = null;
+        this.database.DbAccess.Execute(cmd =>
+        {
+            used = cmd.Connection;
+            return 0;
+        });
+
+        IsClosed(used).Should().BeTrue();
+    }
+
+    /// <summary>
+    /// Checks if a connection is closed or disposed (a disposed connection throws for its state).
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <returns>Whether it is closed.</returns>
+    private static bool IsClosed(IDbConnection connection)
+    {
+        try
+        {
+            return connection.State == ConnectionState.Closed;
+        }
+        catch (ObjectDisposedException)
+        {
+            return true;
+        }
+    }
+
+    [TestCase("/", true)]
+    [TestCase("/topic/5/installing-the-forum", true)]
+    [TestCase("/Install/Install", false)]
+    [TestCase("/forum/install", false)]
+    [TestCase("/ChatHub/negotiate", false)]
+    [TestCase("/NotificationHub", false)]
+    [Description("The hubs (their connection lasts as long as a page is open) and the install wizard open a connection for each command")]
+    public void Requests_With_One_Connection_Test(string path, bool expected)
+    {
+        var context = new DefaultHttpContext();
+        context.Request.Path = path;
+
+        RequestDbConnection.UsesOneConnection(context).Should().Be(expected);
+    }
+}

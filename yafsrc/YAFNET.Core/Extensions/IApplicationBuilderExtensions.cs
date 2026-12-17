@@ -129,6 +129,9 @@ public static class IApplicationBuilderExtensions
 
             app.UseMiddleware<InitializeDb>();
 
+            // the commands of a request use one database connection
+            app.UseMiddleware<RequestDbConnection>();
+
             app.Use(
                 (httpContext, nextMiddleware) =>
                 {
@@ -242,6 +245,9 @@ public static class IApplicationBuilderExtensions
                     forum.UseUserAgentClientHints(critical: false);
 
                     forum.UseMiddleware<InitializeDb>();
+
+                    // the commands of a request use one database connection
+                    forum.UseMiddleware<RequestDbConnection>();
 
                     configureForumRequests?.Invoke(forum);
 

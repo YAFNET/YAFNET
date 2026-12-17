@@ -38,6 +38,11 @@ using YAF.Types.Interfaces.Data;
 public abstract class DbAccessBase : IDbAccess
 {
     /// <summary>
+    /// The factories of the connections of the requests, see <see cref="GetConnectionFactories"/>.
+    /// </summary>
+    private ConnectionFactories connectionFactories;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="DbAccessBase"/> class.
     /// </summary>
     /// <param name="dbProviderFactory">
@@ -94,6 +99,24 @@ public abstract class DbAccessBase : IDbAccess
             {
                 result = execFunc(command);
             }
+            else if (DbConnectionScope.Current?.TryLend() is { } lease)
+            {
+                // the connection of the request
+                try
+                {
+                    command.Connection = lease.Open(this.GetConnectionFactories().Open).DbConnection;
+
+                    result = execFunc(command);
+
+                    lease.Complete();
+                }
+                finally
+                {
+                    // the command does not keep the connection of the request
+                    command.Connection = null;
+                    lease.Dispose();
+                }
+            }
             else
             {
                 using var connection = this.CreateConnectionOpen();
@@ -129,6 +152,34 @@ public abstract class DbAccessBase : IDbAccess
     /// </returns>
     public async virtual Task<T> ExecuteAsync<T>(Func<IDbConnection, Task<T>> execFunc)
     {
+        if (DbConnectionScope.Current?.TryLend() is { } lease)
+        {
+            // the connection of the request
+            try
+            {
+                var factories = this.GetConnectionFactories();
+                var shared = await lease.OpenAsync(factories.Open);
+
+                // a connection of its own for the command (its transaction, filters and items), which does not
+                // close the connection of the request
+                using var db = new OrmLiteConnection(factories.Lent, shared.DbConnection);
+
+                var leaseResult = await execFunc(db);
+
+                // a transaction that was left open: the connection is not used again
+                if (db.Transaction == null)
+                {
+                    lease.Complete();
+                }
+
+                return leaseResult;
+            }
+            finally
+            {
+                lease.Dispose();
+            }
+        }
+
         using var connection = await this.CreateConnectionOpenAsync();
 
         var result = await execFunc(connection);
@@ -188,4 +239,42 @@ public abstract class DbAccessBase : IDbAccess
         // add all/any parameters...
         keyValuePairs.ForEach(cmd.AddParam);
     }
+
+    /// <summary>
+    /// Gets the factories of the connections of the requests (<see cref="DbConnectionScope"/>), created again when
+    /// the connection string changes.
+    /// </summary>
+    /// <returns>The factory that opens the connection of a request, and the factory of the connections that are
+    /// lent to the commands (they do not close the connection of the request).</returns>
+    private ConnectionFactories GetConnectionFactories()
+    {
+        var connectionString = this.Information.ConnectionString();
+        var factories = this.connectionFactories;
+
+        if (factories?.ConnectionString != connectionString)
+        {
+            factories = new ConnectionFactories(
+                connectionString,
+                new OrmLiteConnectionFactory(connectionString, OrmLiteConfig.DialectProvider),
+                new OrmLiteConnectionFactory(connectionString, OrmLiteConfig.DialectProvider)
+                    {
+                        AutoDisposeConnection = false
+                    });
+
+            this.connectionFactories = factories;
+        }
+
+        return factories;
+    }
+
+    /// <summary>
+    /// The factories of the connections of the requests.
+    /// </summary>
+    /// <param name="ConnectionString">The connection string.</param>
+    /// <param name="Open">The factory that opens the connection of a request.</param>
+    /// <param name="Lent">The factory of the connections that are lent to the commands.</param>
+    private sealed record ConnectionFactories(
+        string ConnectionString,
+        OrmLiteConnectionFactory Open,
+        OrmLiteConnectionFactory Lent);
 }
