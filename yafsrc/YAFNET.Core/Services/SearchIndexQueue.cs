@@ -168,6 +168,9 @@ internal sealed class SearchIndexQueue
             }
 
             writer.Commit();
+
+            // the searchers find the changes at once, closing the writer may still wait for merges
+            Interlocked.Increment(ref this.commits);
         }
         catch (Exception ex)
         {

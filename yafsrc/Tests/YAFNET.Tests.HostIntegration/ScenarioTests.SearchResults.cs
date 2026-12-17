@@ -71,6 +71,9 @@ public partial class ScenarioTests
         await this.PostTopicInForumAsync(HostApplication.AdminName, firstForum, $"Visible {Word}");
         await this.PostTopicInForumAsync(HostApplication.AdminName, hiddenForum, $"Hidden {Word}");
 
+        // the posts are written to the search index in the background, after their request
+        YAF.Core.Services.Search.WaitForPendingWrites(TimeSpan.FromSeconds(10)).Should().BeTrue();
+
         var adminId = this.Scalar($"select UserID from yaf_User where Name = '{HostApplication.AdminName}'");
 
         async Task<JsonElement> SearchAsync(HttpClient browser, string term, int type = 0)
