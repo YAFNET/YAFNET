@@ -7,6 +7,7 @@ using Org.BouncyCastle.Crypto.Engines;
 using Org.BouncyCastle.Crypto.Modes;
 using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Security;
+using Org.BouncyCastle.Utilities;
 
 using WebEssentials.AspNetCore.Pwa.WebPush.Model;
 
@@ -51,7 +52,10 @@ internal static class Encryptor
 
         var userPublicKey = ECKeyHelper.GetPublicKey(userKey);
 
-        var key = ecdhAgreement.CalculateAgreement(userPublicKey).ToByteArrayUnsigned();
+        // the shared secret is the x coordinate with its full 32 bytes, also when it starts with zero bytes
+        var key = BigIntegers.AsUnsignedByteArray(
+            ecdhAgreement.GetFieldSize(),
+            ecdhAgreement.CalculateAgreement(userPublicKey));
         var serverPublicKey = ((ECPublicKeyParameters)serverKeyPair.Public).Q.GetEncoded(false);
 
         var prk = HKDF(userSecret, key, [.. "Content-Encoding: auth\0"u8], 32);
