@@ -123,6 +123,10 @@ public class LuceneSearchTests
     {
         this.board?.Dispose();
 
+        // the searchers of the index are shared, they keep the files open
+        Search.WaitForPendingWrites(TimeSpan.FromSeconds(10));
+        Search.CloseSearchers();
+
         try
         {
             Directory.Delete(this.webRoot, true);
@@ -620,6 +624,73 @@ public class LuceneSearchTests
 
         this.NewSearch().SearchSimilar(string.Empty, "bread", "Topic").Select(s => s.TopicId).Should()
             .BeEquivalentTo([10, 20]);
+    }
+
+    [Test]
+    [Description("The similar topics of a topic page stop at the number of topics that are shown")]
+    public void Search_Similar_Max_Results_Test()
+    {
+        this.Index(1, 10, this.forumA, "Bread baking", "a");
+        this.Index(2, 20, this.forumA, "Baking bread at home", "b");
+        this.Index(3, 30, this.forumA, "Bread for everyone", "c");
+
+        var search = this.NewSearch();
+
+        search.SearchSimilar(string.Empty, "bread", "Topic", 2).Should().HaveCount(2);
+        search.SearchSimilar(string.Empty, "bread", "Topic", 0).Should().BeEmpty();
+        search.SearchSimilar(string.Empty, "bread", "Topic").Should().HaveCount(3);
+    }
+
+    [Test]
+    [Description("The searcher of the index is shared by the instances and released after each search (a new reader was opened for every search); a change is found by the next search")]
+    public void Searcher_Is_Shared_Test()
+    {
+        this.Index(1, 10, this.forumA, "Bread baking", "fresh bread");
+
+        var first = this.NewSearch();
+        var second = this.NewSearch();
+
+        first.CountHits("bread").Should().Be(1);
+        var reader = CurrentReader();
+        var references = reader.RefCount;
+
+        second.CountHits("bread").Should().Be(1);
+        second.SearchSimilar(string.Empty, "bread", "Topic").Should().HaveCount(1);
+        first.CountHits("bread").Should().Be(1);
+
+        CurrentReader().Should().BeSameAs(reader);
+        reader.RefCount.Should().Be(references, "every search released the searcher");
+
+        this.Index(2, 20, this.forumA, "Baking bread at home", "more bread");
+
+        second.CountHits("bread").Should().Be(2);
+        CurrentReader().Should().NotBeSameAs(reader);
+    }
+
+    /// <summary>
+    /// Gets the reader of the shared searcher of the index (it is acquired and released again).
+    /// </summary>
+    /// <returns>The reader.</returns>
+    private static IndexReader CurrentReader()
+    {
+        var searchers = (System.Collections.IDictionary)typeof(Search)
+            .GetField("Searchers", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
+            .GetValue(null)!;
+
+        searchers.Count.Should().Be(1);
+
+        var shared = searchers.Values.Cast<object>().Single();
+        var manager = (Lucene.Net.Search.SearcherManager)shared.GetType().GetProperty("Manager")!.GetValue(shared)!;
+        var searcher = manager.Acquire();
+
+        try
+        {
+            return searcher.IndexReader;
+        }
+        finally
+        {
+            manager.Release(searcher);
+        }
     }
 
     [Test]

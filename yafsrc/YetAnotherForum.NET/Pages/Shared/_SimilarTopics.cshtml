@@ -12,7 +12,8 @@
     var topicsList = Current.Get<ISearch>().SearchSimilar(
         Current.PageTopicID.ToString(),
         Current.PageTopic.TopicName,
-        "Topic").Take(5).ToList();
+        "Topic",
+        5);
 }
 
 @if (!topicsList.NullOrEmpty())

@@ -64,6 +64,11 @@ internal sealed class SearchIndexQueue
     private Task<bool> lastWrite = Task.FromResult(true);
 
     /// <summary>
+    /// The number of written batches, see <see cref="Commits"/>.
+    /// </summary>
+    private long commits;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="SearchIndexQueue"/> class.
     /// </summary>
     /// <param name="openWriter">Opens a writer of the index.</param>
@@ -101,6 +106,12 @@ internal sealed class SearchIndexQueue
 
         return change.Done.Task;
     }
+
+    /// <summary>
+    /// Gets the number of batches that were written (the shared searchers of the index are refreshed when it
+    /// changes); it is incremented before the changes of a batch are completed.
+    /// </summary>
+    public long Commits => Interlocked.Read(ref this.commits);
 
     /// <summary>
     /// Gets a task that completes when all changes that are queued now are written.
@@ -170,6 +181,9 @@ internal sealed class SearchIndexQueue
         {
             Close(writer);
         }
+
+        // also after an error: closing the writer may have committed changes
+        Interlocked.Increment(ref this.commits);
 
         foreach (var change in batch)
         {

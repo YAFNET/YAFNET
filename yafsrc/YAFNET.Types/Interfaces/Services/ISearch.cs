@@ -25,6 +25,7 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using YAF.Types.Objects;
@@ -120,6 +121,29 @@ public interface ISearch
     /// Returns the list of search results.
     /// </returns>
     List<SearchMessage> SearchSimilar(string filter, string input, string fieldName = "");
+
+    /// <summary>
+    /// Searches for similar words (the similar topics), at most a number of topics: the search stops when it has
+    /// them. Implemented with <see cref="SearchSimilar(string, string, string)"/> unless an implementation has
+    /// its own.
+    /// </summary>
+    /// <param name="filter">
+    /// The id of the topic to leave out.
+    /// </param>
+    /// <param name="input">
+    /// The text (no query syntax).
+    /// </param>
+    /// <param name="fieldName">
+    /// Name of the field.
+    /// </param>
+    /// <param name="maxResults">
+    /// The maximum number of results.
+    /// </param>
+    /// <returns>
+    /// Returns the list of search results.
+    /// </returns>
+    List<SearchMessage> SearchSimilar(string filter, string input, string fieldName, int maxResults) =>
+        [.. this.SearchSimilar(filter, input, fieldName).Take(maxResults)];
 
     /// <summary>
     /// Searches the messages in the forums the current user can read and returns one page of the results.

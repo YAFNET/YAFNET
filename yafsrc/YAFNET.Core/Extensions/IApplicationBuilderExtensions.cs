@@ -291,13 +291,16 @@ public static class IApplicationBuilderExtensions
 
     /// <summary>
     /// When the application stops, waits (at most 10 seconds) until the search index changes of the last requests
-    /// are written: the background worker writes them after the request.
+    /// are written: the background worker writes them after the request. When it has stopped, the shared searchers
+    /// of the index are closed.
     /// </summary>
     /// <param name="app">The application builder.</param>
     private static void WriteSearchIndexOnStop(IApplicationBuilder app)
     {
-        app.ApplicationServices.GetService<IHostApplicationLifetime>()?.ApplicationStopping.Register(
-            () => Search.WaitForPendingWrites(TimeSpan.FromSeconds(10)));
+        var lifetime = app.ApplicationServices.GetService<IHostApplicationLifetime>();
+
+        lifetime?.ApplicationStopping.Register(() => Search.WaitForPendingWrites(TimeSpan.FromSeconds(10)));
+        lifetime?.ApplicationStopped.Register(Search.CloseSearchers);
     }
 
     /// <summary>
