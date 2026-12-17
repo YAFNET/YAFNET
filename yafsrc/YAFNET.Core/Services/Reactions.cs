@@ -31,6 +31,7 @@ using System.Net;
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
+using YAF.Types.Objects.Model;
 
 /// <summary>
 ///  Creates the reactions box of the posts (the reactions are stored as thanks).
@@ -48,6 +49,16 @@ public class Reactions : IReactions, IHaveServiceLocator
         [ReactionType.Hooray] = "&#x1F389;",
         [ReactionType.Wow] = "&#x1F62E;"
     };
+
+    /// <summary>
+    /// The messages of <see cref="loadedReactions"/>.
+    /// </summary>
+    private HashSet<int> loadedMessageIds = [];
+
+    /// <summary>
+    /// The reactions loaded by <see cref="LoadReactions"/>.
+    /// </summary>
+    private ILookup<int, Tuple<Thanks, User>> loadedReactions;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Reactions"/> class.
@@ -101,7 +112,22 @@ public class Reactions : IReactions, IHaveServiceLocator
     /// </returns>
     public string ReactionsHtml(int messageId, bool canReact)
     {
-        return this.CreateHtml(messageId, this.GetRepository<Thanks>().MessageGetThanksList(messageId), canReact);
+        var reactions = this.loadedReactions is not null && this.loadedMessageIds.Contains(messageId)
+                            ? [.. this.loadedReactions[messageId]]
+                            : this.GetRepository<Thanks>().MessageGetThanksList(messageId);
+
+        return this.CreateHtml(messageId, reactions, canReact);
+    }
+
+    /// <inheritdoc />
+    public void LoadReactions(IEnumerable<PagedMessage> messages)
+    {
+        var page = messages.ToList();
+
+        // the messages without reactions need no query
+        this.loadedMessageIds = [.. page.Select(m => m.MessageID)];
+        this.loadedReactions = this.GetRepository<Thanks>()
+            .MessagesGetThanksList([.. page.Where(m => m.ThanksNumber > 0).Select(m => m.MessageID)]);
     }
 
     /// <summary>

@@ -24,7 +24,10 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.Collections.Generic;
+
 using YAF.Types.Objects;
+using YAF.Types.Objects.Model;
 
 /// <summary>
 /// The reactions to messages.
@@ -56,4 +59,13 @@ public interface IReactions
     /// The reactions HTML.
     /// </returns>
     string ReactionsHtml(int messageId, bool canReact);
+
+    /// <summary>
+    /// Loads the reactions of the messages of a page with one query (none when no message has reactions),
+    ///   <see cref="ReactionsHtml"/> uses them instead of loading the reactions of each message.
+    /// </summary>
+    /// <param name="messages">
+    /// The messages of the page, with the number of their reactions.
+    /// </param>
+    void LoadReactions(IEnumerable<PagedMessage> messages);
 }

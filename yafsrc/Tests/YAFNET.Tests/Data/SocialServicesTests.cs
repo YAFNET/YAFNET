@@ -43,6 +43,7 @@ using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
+using YAF.Types.Objects.Model;
 
 /// <summary>
 /// Thanks, reputation, friends and the activity stream.
@@ -168,6 +169,51 @@ public class SocialServicesTests
         info.MessageID.Should().Be(this.message);
         info.UserReaction.Should().Be((int)ReactionType.Love);
         info.ReactionsHtml.Should().Be(html);
+    }
+
+    [Test]
+    [Description("The reactions of the posts of a page are loaded with one query and give the same box as each post on its own")]
+    public void Reactions_Loaded_For_Page_Test()
+    {
+        this.board.BoardSettings.ShowThanksDate = false;
+        this.board.Localization.Add("BUTTON", "REACTION_LIKE", "Like").Add("BUTTON", "REACTION_LOVE", "Love")
+            .Add("BUTTON", "BUTTON_REACT_TT", "Add a reaction");
+
+        var second = this.db.AddMessage(this.topic, this.bob);
+        var other = this.db.AddMessage(this.topic, this.bob);
+
+        this.Repository<Thanks>().AddMessageThanks(this.bob, this.alice, this.message);
+        this.Repository<Thanks>().AddMessageThanks(this.carol, this.alice, this.message, ReactionType.Like);
+        this.Repository<Thanks>().AddMessageThanks(this.alice, this.bob, other, ReactionType.Wow);
+
+        var single = this.board.Resolve<IReactions>();
+        var expected = new[] { this.message, second, other }.Select(m => single.ReactionsHtml(m, true)).ToList();
+
+        var page = this.board.Resolve<IReactions>();
+
+        CountQueries(
+                () => page.LoadReactions(
+                    [
+                        new PagedMessage { MessageID = this.message, ThanksNumber = 2 },
+                        new PagedMessage { MessageID = second, ThanksNumber = 0 }
+                    ]))
+            .Should().Be(1);
+
+        var queries = CountQueries(
+            () =>
+            {
+                page.ReactionsHtml(this.message, true).Should().Be(expected[0]);
+                page.ReactionsHtml(second, true).Should().Be(expected[1]);
+            });
+
+        queries.Should().Be(0, "the reactions of the page are loaded");
+
+        CountQueries(() => page.ReactionsHtml(other, true).Should().Be(expected[2]))
+            .Should().Be(1, "a post that is not on the page is loaded on its own");
+
+        CountQueries(() => page.LoadReactions([new PagedMessage { MessageID = second, ThanksNumber = 0 }]))
+            .Should().Be(0, "no post of the page has reactions");
+        CountQueries(() => page.ReactionsHtml(second, true).Should().Be(expected[1])).Should().Be(0);
     }
 
     [Test]

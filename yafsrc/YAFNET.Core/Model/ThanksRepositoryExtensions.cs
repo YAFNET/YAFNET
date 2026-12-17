@@ -126,6 +126,31 @@ public static class ThanksRepositoryExtensions
         }
 
         /// <summary>
+        /// Gets the thanks of the posts with the users who gave them.
+        /// </summary>
+        /// <param name="messageIds">
+        /// The message ids.
+        /// </param>
+        /// <returns>
+        /// The thanks of each post (posts without thanks are left out), each with the user who gave it.
+        /// </returns>
+        public ILookup<int, Tuple<Thanks, User>> MessagesGetThanksList(List<int> messageIds)
+        {
+            if (messageIds.Count == 0)
+            {
+                return Enumerable.Empty<Tuple<Thanks, User>>().ToLookup(t => t.Item1.MessageID);
+            }
+
+            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Thanks>();
+
+            expression.Join<User>((a, b) => a.ThanksFromUserID == b.ID)
+                .Where<Thanks>(b => Sql.In(b.MessageID, messageIds));
+
+            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Thanks, User>(expression))
+                .ToLookup(t => t.Item1.MessageID);
+        }
+
+        /// <summary>
         /// Gets the thanks of a post with the users who gave them.
         /// </summary>
         /// <param name="messageId">

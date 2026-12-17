@@ -229,6 +229,9 @@ public class PostsModel : ForumPage
         // the post numbers use the page index of the context (1-based in the page data)
         this.PageBoardContext.PageData.Item4.PageIndex = page + 1;
 
+        // the reactions of all new posts with one query
+        this.Get<IReactions>().LoadReactions(newPosts.Select(x => x.Post));
+
         return new PartialViewResult
         {
             ViewName = "_LivePosts",
@@ -472,6 +475,9 @@ public class PostsModel : ForumPage
         }
 
         this.Messages = postList;
+
+        // the reactions of all posts of the page with one query
+        this.Get<IReactions>().LoadReactions(postList);
 
         this.Get<ISessionService>().SetPageData(this.Messages);
 
