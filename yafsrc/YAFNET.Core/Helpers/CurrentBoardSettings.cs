@@ -27,6 +27,7 @@ using System;
 namespace YAF.Core.Helpers;
 
 using System.Runtime.Caching;
+using System.Threading;
 
 /// <summary>
 ///     Provides the settings of the current board, loaded from the database and kept in the memory cache.
@@ -47,6 +48,17 @@ public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
     ///     Makes the cache key specific to the board.
     /// </summary>
     private readonly ITreatCacheKey treatCacheKey;
+
+    /// <summary>
+    ///     The version of the cached settings of all boards: it changes when settings are removed from the cache
+    ///     or replaced (a reset, a clear of the cache, a new instance, the memory of the cache was trimmed).
+    /// </summary>
+    private static long version;
+
+    /// <summary>
+    ///     The settings that the instance has read, see <see cref="Instance"/>.
+    /// </summary>
+    private Snapshot snapshot;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="CurrentBoardSettings"/> class.
@@ -75,28 +87,53 @@ public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
     }
 
     /// <summary>
-    ///     Gets or sets the board settings in the cache. Reading them loads them from the database if they are not
-    ///     cached.
+    ///     Gets or sets the board settings in the cache (<see langword="null"/> resets them). Reading them loads them
+    ///     from the database if they are not cached. The instance keeps the settings it has read until the cached settings change (a page reads them
+    ///     hundreds of times, every read of the memory cache took about 1 µs).
     /// </summary>
     public BoardSettings Instance
     {
         get
         {
-            return MemoryCache.Default.GetOrSet(
-                this.treatCacheKey.Treat(Constants.Cache.BoardSettings),
-                () =>
-                    {
-                        var boardSettings = BoardContext.Current.Get<BoardSettingsService>()
-                            .LoadBoardSettings(this.haveBoardId.BoardID, null);
+            // read before the cache: a change while the settings are read is seen by the next read
+            var currentVersion = Interlocked.Read(ref version);
+            var boardId = this.haveBoardId.BoardID;
+            var current = this.snapshot;
 
-                        // inject
-                        this.injectServices.Inject(boardSettings);
+            if (current != null && current.Version == currentVersion && current.BoardId == boardId)
+            {
+                return current.Settings;
+            }
 
-                        return boardSettings;
-                    });
+            var key = this.treatCacheKey.Treat(Constants.Cache.BoardSettings);
+
+            if (MemoryCache.Default[key] is not BoardSettings boardSettings)
+            {
+                boardSettings = BoardContext.Current.Get<BoardSettingsService>().LoadBoardSettings(boardId, null);
+
+                // inject
+                this.injectServices.Inject(boardSettings);
+
+                MemoryCache.Default.Set(key, boardSettings, CreatePolicy());
+            }
+
+            this.snapshot = new Snapshot(boardSettings, boardId, currentVersion);
+
+            return boardSettings;
         }
 
-        set => MemoryCache.Default.Set(this.treatCacheKey.Treat(Constants.Cache.BoardSettings), value);
+        set
+        {
+            // null resets the settings (it was ignored, the cache does not take null)
+            if (value is null)
+            {
+                this.Reset();
+                return;
+            }
+
+            MemoryCache.Default.Set(this.treatCacheKey.Treat(Constants.Cache.BoardSettings), value, CreatePolicy());
+            this.snapshot = null;
+        }
     }
 
     /// <summary>
@@ -105,5 +142,24 @@ public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
     public void Reset()
     {
         MemoryCache.Default.Remove(this.treatCacheKey.Treat(Constants.Cache.BoardSettings));
+        this.snapshot = null;
     }
+
+    /// <summary>
+    /// Creates the policy of cached settings: their removal (also by a clear of the cache or a trim of its memory)
+    /// changes the version, the instances read the cache again.
+    /// </summary>
+    /// <returns>The policy.</returns>
+    private static CacheItemPolicy CreatePolicy()
+    {
+        return new CacheItemPolicy { RemovedCallback = _ => Interlocked.Increment(ref version) };
+    }
+
+    /// <summary>
+    /// The settings that an instance has read.
+    /// </summary>
+    /// <param name="Settings">The settings.</param>
+    /// <param name="BoardId">The id of the board.</param>
+    /// <param name="Version">The version of the cached settings.</param>
+    private sealed record Snapshot(BoardSettings Settings, int BoardId, long Version);
 }
