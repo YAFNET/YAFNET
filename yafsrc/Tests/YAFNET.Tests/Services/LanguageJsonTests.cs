@@ -168,6 +168,55 @@ public class LanguageJsonTests
         }
     }
 
+    [Test]
+    [Description("The language and the code are read from the start of a language file, like the whole file has them; also when they come after the texts, without a BOM or are missing")]
+    public void Load_Header_Test()
+    {
+        var root = FindSourceRoot();
+
+        if (root is not null)
+        {
+            foreach (var file in Directory.EnumerateFiles(Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages"), "*.json"))
+            {
+                var language = LanguageJson.Load(file);
+
+                LanguageJson.LoadHeader(file).Should().Be((language.Resources.Language, language.Resources.Code), file);
+            }
+        }
+
+        var folder = Path.Combine(Path.GetTempPath(), $"yaf-header-{Guid.NewGuid():N}");
+        Directory.CreateDirectory(folder);
+
+        try
+        {
+            var texts = string.Join(
+                ",",
+                Enumerable.Range(0, 2000).Select(i => $"{{ \"@tag\": \"T{i}\", \"#text\": \"Text {i}\" }}"));
+
+            var cases = new (string Json, string Language, string Code)[]
+                            {
+                                // the start of a file: BOM, comment, other properties first
+                                ("\uFEFF{ /* c */ \"Resources\": { \"x\": { \"y\": [1] }, \"@code\": \"de\", \"@language\": \"Deutsch\", \"page\": [] } }", "Deutsch", "de"),
+                                // after 16 KB of texts
+                                ($"{{ \"Resources\": {{ \"page\": [ {{ \"@name\": \"P\", \"Resource\": [ {texts} ] }} ], \"@language\": \"Late\", \"@code\": \"la\" }} }}", "Late", "la"),
+                                // without a code
+                                ("{ \"Resources\": { \"@language\": \"None\", \"page\": [] } }", "None", null)
+                            };
+
+            for (var i = 0; i < cases.Length; i++)
+            {
+                var file = Path.Combine(folder, $"{i}.json");
+                File.WriteAllText(file, cases[i].Json);
+
+                LanguageJson.LoadHeader(file).Should().Be((cases[i].Language, cases[i].Code), cases[i].Json[..Math.Min(80, cases[i].Json.Length)]);
+            }
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+
     private static List<string> Texts(LanguageResource language)
     {
         return [.. language.Resources.Page.SelectMany(p => p.Resource.Select(r => $"{p.Name}.{r.Tag}={r.Text}"))];

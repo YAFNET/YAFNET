@@ -64,6 +64,83 @@ public static class LanguageJson
     }
 
     /// <summary>
+    /// Reads the language and the code of a language file (<c>@language</c> and <c>@code</c>): only the start of
+    /// the file, they are written before the texts; the whole file is read if they are not found there.
+    /// </summary>
+    /// <param name="fileName">The path of the file.</param>
+    /// <returns>The language (e.g. English) and the code (e.g. en), null if the file doesn't have them.</returns>
+    public static (string Language, string Code) LoadHeader(string fileName)
+    {
+        var buffer = new byte[16 * 1024];
+        int length;
+
+        using (var stream = File.OpenRead(fileName))
+        {
+            length = stream.ReadAtLeast(buffer, buffer.Length, false);
+        }
+
+        var json = buffer.AsSpan(0, length);
+
+        if (json.StartsWith((ReadOnlySpan<byte>)[0xEF, 0xBB, 0xBF]))
+        {
+            json = json[3..];
+        }
+
+        var reader = new Utf8JsonReader(
+            json,
+            length < buffer.Length,
+            new JsonReaderState(new JsonReaderOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }));
+
+        string language = null, code = null;
+
+        try
+        {
+            // the properties of "Resources" (depth 2), until the end of the start of the file
+            while (reader.Read())
+            {
+                if (reader.TokenType != JsonTokenType.PropertyName || reader.CurrentDepth != 2)
+                {
+                    continue;
+                }
+
+                var name = reader.GetString();
+
+                if (!reader.Read())
+                {
+                    break;
+                }
+
+                if (reader.TokenType == JsonTokenType.String && name.Equals("@language", StringComparison.OrdinalIgnoreCase))
+                {
+                    language = reader.GetString();
+                }
+                else if (reader.TokenType == JsonTokenType.String && name.Equals("@code", StringComparison.OrdinalIgnoreCase))
+                {
+                    code = reader.GetString();
+                }
+                else if (!reader.TrySkip())
+                {
+                    // the texts go beyond the start of the file
+                    break;
+                }
+
+                if (language != null && code != null)
+                {
+                    return (language, code);
+                }
+            }
+        }
+        catch (JsonException)
+        {
+            // read the whole file
+        }
+
+        var resource = Load(fileName);
+
+        return (resource.Resources.Language, resource.Resources.Code);
+    }
+
+    /// <summary>
     /// Writes a language file (UTF-8 without BOM).
     /// </summary>
     /// <param name="fileName">The path of the file.</param>

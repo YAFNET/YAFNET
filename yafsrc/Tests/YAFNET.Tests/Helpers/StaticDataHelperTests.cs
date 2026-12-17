@@ -120,6 +120,30 @@ public class StaticDataHelperTests
     }
 
     [Test]
+    [Description("The language files are only read again when one of them has changed; a caller gets copies it can change")]
+    public void Language_Files_Are_Cached_Test()
+    {
+        var german = Path.Combine(this.webRoot, "languages", "german.json");
+
+        var first = StaticDataHelper.LanguageFiles();
+        first.Single(f => f.CultureFile == "german.json").CultureTag = "changed";
+
+        StaticDataHelper.LanguageFiles().Single(f => f.CultureFile == "german.json").CultureTag.Should().Be("de");
+        StaticDataHelper.CultureDefaultFromFile("german.json").Should().StartWith("de-");
+
+        // a changed file (another language, a later time) is read again
+        File.WriteAllText(german, GermanJson.Replace("\"de\"", "\"fr\"").Replace("Deutsch", "Francais"));
+        File.SetLastWriteTimeUtc(german, DateTime.UtcNow.AddMinutes(1));
+
+        var changed = StaticDataHelper.LanguageFiles().Single(f => f.CultureFile == "german.json");
+        changed.CultureTag.Should().Be("fr");
+        changed.CultureEnglishName.Should().Be("Francais");
+        StaticDataHelper.CultureDefaultFromFile("german.json").Should().StartWith("fr-");
+        StaticDataHelper.Cultures().Should().Contain(c => c.CultureTag == "fr-FR" && c.CultureFile == "german.json");
+        StaticDataHelper.Cultures().Should().NotContain(c => c.CultureFile == "german.json" && c.CultureTag == "de-DE");
+    }
+
+    [Test]
     [Description("The topic age filter offers all periods up to the last year")]
     public void Topic_Times_Test()
     {
