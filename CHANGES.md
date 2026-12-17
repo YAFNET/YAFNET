@@ -240,6 +240,7 @@ YetAnotherForum.NET Changelog
 * Push notifications: the VAPID signature always has 64 bytes; when both halves of the signature (r and s) started with a zero byte (1 of 65536 notifications) they were sent shorter and the push service refused the signature (WebEssentials.PWA)
 * Push notifications: the audience of the VAPID token is the origin of the push service with its port; the port was left out, a push service on another port than 443 refused the token (WebEssentials.PWA)
 * WebEssentials.PWA: the error of an unknown option of a web push request names the option; it said "False is an invalid options"
+* WebEssentials.PWA: the response of the push service is disposed after a notification was sent, it was left to the garbage collector
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

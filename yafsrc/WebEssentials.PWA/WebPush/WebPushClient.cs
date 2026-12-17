@@ -405,6 +405,8 @@ public class WebPushClient : IWebPushClient
         // Successful
         if (response.IsSuccessStatusCode)
         {
+            // an error keeps its response in the WebPushException
+            response.Dispose();
             return;
         }
 

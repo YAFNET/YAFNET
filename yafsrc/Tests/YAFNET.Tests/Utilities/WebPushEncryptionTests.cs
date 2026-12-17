@@ -164,6 +164,18 @@ public class WebPushEncryptionTests
         }
     }
 
+    [Test]
+    [Description("The response of the push service is disposed after a successful request")]
+    public async Task Response_Is_Disposed_Test()
+    {
+        var handler = new ResponseHandler();
+        using var client = new WebPushClient(new HttpClient(handler));
+
+        await client.SendNotificationAsync(this.subscription, Payload, this.vapid);
+
+        handler.Content.Disposed.Should().BeTrue();
+    }
+
     private string Audience(WebPushClient client, string endpoint)
     {
         var target = new PushSubscription(endpoint, this.subscription.P256DH, this.subscription.Auth);
@@ -242,5 +254,28 @@ public class WebPushEncryptionTests
     {
         var base64 = text.Replace('-', '+').Replace('_', '/');
         return Convert.FromBase64String(base64.PadRight(base64.Length + ((4 - (base64.Length % 4)) % 4), '='));
+    }
+
+    private sealed class TrackedContent() : ByteArrayContent([])
+    {
+        public bool Disposed { get; private set; }
+
+        protected override void Dispose(bool disposing)
+        {
+            this.Disposed = true;
+            base.Dispose(disposing);
+        }
+    }
+
+    private sealed class ResponseHandler : HttpMessageHandler
+    {
+        public TrackedContent Content { get; } = new();
+
+        protected override Task<HttpResponseMessage> SendAsync(
+            HttpRequestMessage request,
+            CancellationToken cancellationToken)
+        {
+            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.Created) { Content = this.Content });
+        }
     }
 }
