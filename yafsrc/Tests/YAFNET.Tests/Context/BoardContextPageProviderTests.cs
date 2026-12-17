@@ -31,8 +31,12 @@ using Autofac;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 
+using NSubstitute;
+
+using YAF.Configuration;
 using YAF.Core;
 using YAF.Core.Context;
+using YAF.Core.Helpers;
 using YAF.Types.Interfaces;
 
 /// <summary>
@@ -156,6 +160,63 @@ public class BoardContextPageProviderTests
         {
             GlobalContainer.AutoFacContainer = previous;
         }
+    }
+
+    [Test]
+    [Description("BoardContext.BoardSettings reads the settings from the provider when the registration is the one of the provider: a new instance of the settings is seen at once; it resolves the settings of any other registration")]
+    public void Board_Settings_Test()
+    {
+        var builder = new ContainerBuilder();
+        builder.RegisterType<AutoFacServiceLocatorProvider>().AsSelf().As<IServiceLocator>().As<IInjectServices>()
+            .InstancePerLifetimeScope();
+        builder.RegisterType<BoardContextPageProvider>().AsSelf().SingleInstance();
+        builder.RegisterInstance(new HttpContextAccessor { HttpContext = this.httpContext }).As<IHttpContextAccessor>();
+
+        var cacheKey = Substitute.For<ITreatCacheKey>();
+        var key = $"BoardSettingsTest{Guid.NewGuid():N}";
+        cacheKey.Treat(Arg.Any<string>()).Returns(key);
+        builder.RegisterInstance(cacheKey);
+        builder.RegisterInstance(Substitute.For<IHaveBoardID>());
+        builder.RegisterType<CurrentBoardSettings>().AsSelf().InstancePerLifetimeScope();
+
+        var resolves = 0;
+        builder.Register(k => { resolves++; return k.Resolve<CurrentBoardSettings>().Instance; })
+            .WithMetadata(BoardContext.CurrentBoardSettingsMetadata, true)
+            .ExternallyOwned();
+
+        using var withProvider = builder.Build();
+        var context = withProvider.Resolve<BoardContextPageProvider>().Instance;
+
+        try
+        {
+            var first = new BoardSettings();
+            context.BoardSettings = first;
+
+            context.BoardSettings.Should().BeSameAs(first);
+
+            var second = new BoardSettings();
+            withProvider.Resolve<CurrentBoardSettings>().Instance = second;
+
+            context.BoardSettings.Should().BeSameAs(second);
+            resolves.Should().Be(0);
+        }
+        finally
+        {
+            System.Runtime.Caching.MemoryCache.Default.Remove(key);
+        }
+
+        // a registration of its own (e.g. of a test)
+        var own = new BoardSettings();
+        var otherBuilder = new ContainerBuilder();
+        otherBuilder.RegisterType<AutoFacServiceLocatorProvider>().AsSelf().As<IServiceLocator>().As<IInjectServices>()
+            .InstancePerLifetimeScope();
+        otherBuilder.RegisterType<BoardContextPageProvider>().AsSelf().SingleInstance();
+        otherBuilder.RegisterInstance(new HttpContextAccessor { HttpContext = null }).As<IHttpContextAccessor>();
+        otherBuilder.RegisterInstance(own);
+
+        using var other = otherBuilder.Build();
+
+        other.Resolve<BoardContextPageProvider>().Instance.BoardSettings.Should().BeSameAs(own);
     }
 
     /// <summary>

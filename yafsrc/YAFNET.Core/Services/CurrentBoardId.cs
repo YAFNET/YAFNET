@@ -27,10 +27,13 @@ namespace YAF.Core.Services;
 /// <summary>
 /// Provides the id of the current board (from the <see cref="ControlSettings"/>).
 /// </summary>
-public class CurrentBoardId : IHaveBoardID
+/// <param name="controlSettings">
+/// The control settings of the application (one instance, the id of the board can change).
+/// </param>
+public class CurrentBoardId(ControlSettings controlSettings) : IHaveBoardID
 {
     /// <summary>
-    ///   Gets the id of the current board.
+    ///   Gets the id of the current board (read for every cache key of the board, hundreds of times on a page).
     /// </summary>
-    public int BoardID => BoardContext.Current.Get<ControlSettings>().BoardID;
+    public int BoardID => controlSettings.BoardID;
 }

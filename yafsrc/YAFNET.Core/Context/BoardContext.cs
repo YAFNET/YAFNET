@@ -50,6 +50,13 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     public const string PageProviderMetadata = "YAF.BoardContextPageProvider";
 
     /// <summary>
+    /// The metadata of the registration of <see cref="Configuration.BoardSettings"/> that returns the instance of
+    /// <see cref="CurrentBoardSettings"/>: <see cref="BoardSettings"/> gets it from the provider then, without the
+    /// resolves of the registration (it is read hundreds of times on a page).
+    /// </summary>
+    public const string CurrentBoardSettingsMetadata = "YAF.CurrentBoardSettings";
+
+    /// <summary>
     /// The provider of <see cref="Current"/> for the current container.
     /// </summary>
     private static CurrentProvider currentProvider;
@@ -63,6 +70,16 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// The service locator of the request, see <see cref="ServiceLocator"/>.
     /// </summary>
     private IServiceLocator serviceLocator;
+
+    /// <summary>
+    /// The provider of the board settings of the request, see <see cref="BoardSettings"/>.
+    /// </summary>
+    private CurrentBoardSettings boardSettingsProvider;
+
+    /// <summary>
+    /// Whether the registration of the board settings was checked for <see cref="CurrentBoardSettingsMetadata"/>.
+    /// </summary>
+    private bool boardSettingsProviderChecked;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="BoardContext"/> class.
@@ -118,7 +135,19 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// </summary>
     public BoardSettings BoardSettings
     {
-        get => this.Get<BoardSettings>();
+        get
+        {
+            if (!this.boardSettingsProviderChecked)
+            {
+                // the instance of the provider is read every time: the settings are cached, a reset loads them again
+                this.boardSettingsProvider = HasMetadata<BoardSettings>(this.contextLifetimeContainer, CurrentBoardSettingsMetadata)
+                                                 ? this.contextLifetimeContainer.Resolve<CurrentBoardSettings>()
+                                                 : null;
+                this.boardSettingsProviderChecked = true;
+            }
+
+            return this.boardSettingsProvider?.Instance ?? this.Get<BoardSettings>();
+        }
 
         set => this.Get<CurrentBoardSettings>().Instance = value;
     }
@@ -329,11 +358,22 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// <returns>The provider, or <see langword="null"/> if the board context is registered otherwise.</returns>
     private static BoardContextPageProvider FindPageProvider(ILifetimeScope container)
     {
-        return container != null
-               && container.ComponentRegistry.TryGetRegistration(new Autofac.Core.TypedService(typeof(BoardContext)), out var registration)
-               && registration.Metadata.ContainsKey(PageProviderMetadata)
+        return container != null && HasMetadata<BoardContext>(container, PageProviderMetadata)
                    ? container.Resolve<BoardContextPageProvider>()
                    : null;
+    }
+
+    /// <summary>
+    /// Checks if the default registration of a service has metadata.
+    /// </summary>
+    /// <typeparam name="TService">The service.</typeparam>
+    /// <param name="container">The container.</param>
+    /// <param name="metadata">The key of the metadata.</param>
+    /// <returns>Whether the registration of the service has the metadata.</returns>
+    private static bool HasMetadata<TService>(ILifetimeScope container, string metadata)
+    {
+        return container.ComponentRegistry.TryGetRegistration(new Autofac.Core.TypedService(typeof(TService)), out var registration)
+               && registration.Metadata.ContainsKey(metadata);
     }
 
     /// <summary>

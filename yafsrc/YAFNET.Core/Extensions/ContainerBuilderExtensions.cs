@@ -45,11 +45,11 @@ public static class ContainerBuilderExtensions
         {
             builder.RegisterModule<BootstrapModule>();
 
-            builder.Register(k => k.Resolve<IComponentContext>().Resolve<IOptions<MailConfiguration>>().Value)
+            builder.Register(k => k.Resolve<IOptions<MailConfiguration>>().Value)
                 .As<MailConfiguration>();
-            builder.Register(k => k.Resolve<IComponentContext>().Resolve<IOptions<BoardConfiguration>>().Value)
+            builder.Register(k => k.Resolve<IOptions<BoardConfiguration>>().Value)
                 .As<BoardConfiguration>();
-            builder.Register(k => k.Resolve<IComponentContext>().Resolve<IOptions<VapidConfiguration>>().Value)
+            builder.Register(k => k.Resolve<IOptions<VapidConfiguration>>().Value)
                 .As<VapidConfiguration>();
         }
     }

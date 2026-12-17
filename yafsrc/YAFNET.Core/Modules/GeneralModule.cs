@@ -63,7 +63,7 @@ public class GeneralModule : BaseModule
     {
         // data
         builder.RegisterType<DbAccessProvider>().As<IDbAccessProvider>().SingleInstance();
-        builder.Register(c => c.Resolve<IComponentContext>().Resolve<IDbAccessProvider>().Instance).As<IDbAccess>()
+        builder.Register(c => c.Resolve<IDbAccessProvider>().Instance).As<IDbAccess>()
             .InstancePerDependency().PreserveExistingDefaults();
 
         // register generic IRepository handler, which can be easily overriden by more advanced repository handler
@@ -114,7 +114,7 @@ public class GeneralModule : BaseModule
         // BoardContext registration...
         builder.RegisterType<BoardContextPageProvider>().AsSelf().As<IReadOnlyProvider<BoardContext>>().SingleInstance()
             .PreserveExistingDefaults();
-        builder.Register((k) => k.Resolve<IComponentContext>().Resolve<BoardContextPageProvider>().Instance)
+        builder.Register((k) => k.Resolve<BoardContextPageProvider>().Instance)
             .WithMetadata(BoardContext.PageProviderMetadata, true)
             .ExternallyOwned().PreserveExistingDefaults();
 
