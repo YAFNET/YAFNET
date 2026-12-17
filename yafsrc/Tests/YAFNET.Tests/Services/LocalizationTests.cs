@@ -385,6 +385,54 @@ public class LocalizationTests
     }
 
     [Test]
+    [Description("The localizer is shared by all requests: texts of different pages read at the same time are the texts of their page")]
+    public void Localizer_Concurrent_Pages_Test()
+    {
+        var file = Path.Combine(this.webRoot, "languages", "pages.json");
+
+        File.WriteAllText(
+            file,
+            """
+            {
+              "Resources": {
+                "@language": "English",
+                "@code": "en",
+                "page": [
+                  { "@name": "FIRST", "Resource": [ { "@tag": "TITLE", "#text": "first" } ] },
+                  { "@name": "SECOND", "Resource": [ { "@tag": "TITLE", "#text": "second" }, { "@tag": "EMPTY", "#text": "" } ] },
+                  { "@name": "THIRD", "Resource": [ { "@tag": "ONLY", "#text": "third" }, { "@tag": "EMPTY", "#text": "not used" } ] }
+                ]
+              }
+            }
+            """);
+
+        var localizer = new Localizer(file, false);
+
+        localizer.GetText("first", "title").Should().Be("first", "page and tag are case insensitive");
+        localizer.GetText("SECOND", "ONLY").Should().Be("third", "a text the page doesn't have is taken from another page");
+        localizer.GetText("SECOND", "EMPTY").Should().BeNull("an empty text of the page is missing, not taken from another page");
+        localizer.GetText("MISSING", "TITLE").Should().Be("first", "the first page with the text");
+        localizer.GetText("FIRST", "NONE").Should().BeNull();
+
+        var wrong = 0;
+
+        System.Threading.Tasks.Parallel.For(
+            0,
+            200_000,
+            i =>
+            {
+                var page = i % 2 == 0 ? "FIRST" : "SECOND";
+
+                if (localizer.GetText(page, "TITLE") != page.ToLowerInvariant())
+                {
+                    System.Threading.Interlocked.Increment(ref wrong);
+                }
+            });
+
+        wrong.Should().Be(0);
+    }
+
+    [Test]
     [Description("The localizer reads the text of a page, another file can be loaded, a missing file is refused")]
     public void Localizer_Page_Text_And_Other_File_Test()
     {
