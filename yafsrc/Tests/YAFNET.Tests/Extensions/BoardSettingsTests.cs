@@ -187,6 +187,12 @@ public class BoardSettingsTests
             .Concat(collection.SettingsOther.Keys).ToList();
 
         all.Should().OnlyHaveUniqueItems().And.BeEquivalentTo(typeof(BoardSettings).GetProperties().Select(p => p.Name));
+
+        // the lists are built once, the settings pages read them for each setting
+        collection.SettingsString.Should().BeSameAs(collection.SettingsString);
+        collection.SettingsBool.Should().BeSameAs(collection.SettingsBool);
+        collection.SettingsInt.Should().BeSameAs(collection.SettingsInt);
+        collection.SettingsOther.Should().BeSameAs(collection.SettingsOther);
     }
 }
 
