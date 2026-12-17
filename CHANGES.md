@@ -74,6 +74,7 @@ YetAnotherForum.NET Changelog
 * Push notifications: the payload is encrypted with the content coding aes128gcm of the web push standard (RFC 8291, RFC 8188) instead of the older draft aesgcm, and the VAPID token is sent in the Authorization header of RFC 8292 (vapid t=..., k=...) instead of WebPush + Crypto-Key (WebEssentials.PWA); the encryption gives the result of the example of RFC 8291
 * Topic page: the friend menu of the posts loads the friends of the page user once per request instead of two queries for each post (IFriends.IsBuddy())
 * Topic page: the reactions of all posts of a page (and of the posts loaded while reading) are loaded with one query instead of one query for each post, no query when no post of the page has reactions (new IReactions.LoadReactions())
+* Localization: a text without [ is returned without the two regular expressions that replace [b] and [/b]; they ran for every text of a page and took about a fifth of the CPU time of a page
 
 ## 🐞 Bug fixes
 * Email Topic, Admin > Forums, Admin > Reindex: three messages showed a written "\n" (e.g. "Failed to send email.\n\nThe mail server ..." when the mail could not be sent, the message that a category with forums can not be deleted and the confirmation of the database recovery mode), in all languages; the sentences are separated by a space now

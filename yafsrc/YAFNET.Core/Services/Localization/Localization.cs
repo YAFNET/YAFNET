@@ -293,6 +293,12 @@ public class Localization : ILocalization
             return $"[{page.ToUpper()}.{tag.ToUpper()}]";
         }
 
+        // most texts have no tags: the regular expressions cost a fifth of the time of a page
+        if (!localizedText.Contains('['))
+        {
+            return localizedText;
+        }
+
         localizedText = BeginNoParseRegex.Replace(localizedText, "<strong>");
         localizedText = EndNoParseRegex.Replace(localizedText, "</strong>");
 
