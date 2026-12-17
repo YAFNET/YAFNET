@@ -109,6 +109,55 @@ public class BoardContextPageProviderTests
         this.response.CallbackCount.Should().Be(0);
     }
 
+    [Test]
+    [Description("BoardContext.Current takes the context from the provider when the registration is the one of the provider (without the resolves of the registration), it resolves the context of any other registration")]
+    public void Current_Test()
+    {
+        var previous = GlobalContainer.AutoFacContainer;
+
+        try
+        {
+            var builder = new ContainerBuilder();
+            builder.RegisterType<AutoFacServiceLocatorProvider>().AsSelf().As<IServiceLocator>().As<IInjectServices>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<BoardContextPageProvider>().AsSelf().SingleInstance();
+            builder.RegisterInstance(new HttpContextAccessor { HttpContext = this.httpContext }).As<IHttpContextAccessor>();
+
+            var resolves = 0;
+            builder.Register(c => { resolves++; return c.Resolve<BoardContextPageProvider>().Instance; })
+                .WithMetadata(BoardContext.PageProviderMetadata, true)
+                .ExternallyOwned();
+
+            using var withProvider = builder.Build();
+            GlobalContainer.AutoFacContainer = withProvider;
+
+            var context = BoardContext.Current;
+
+            context.Should().BeSameAs(withProvider.Resolve<BoardContext>());
+            BoardContext.Current.Should().BeSameAs(context);
+            resolves.Should().Be(1, "only the test resolved the registration");
+            context.ServiceLocator.Should().BeSameAs(context.ServiceLocator);
+
+            // a registration of its own (e.g. of a plugin) is resolved
+            var own = this.container.Resolve<BoardContextPageProvider>().Instance;
+            var otherBuilder = new ContainerBuilder();
+            otherBuilder.RegisterInstance(own).ExternallyOwned();
+
+            using var other = otherBuilder.Build();
+            GlobalContainer.AutoFacContainer = other;
+
+            BoardContext.Current.Should().BeSameAs(own);
+
+            // the container of the application changes (e.g. a test)
+            GlobalContainer.AutoFacContainer = withProvider;
+            BoardContext.Current.Should().BeSameAs(context);
+        }
+        finally
+        {
+            GlobalContainer.AutoFacContainer = previous;
+        }
+    }
+
     /// <summary>
     /// A disposable service with the lifetime of a scope.
     /// </summary>

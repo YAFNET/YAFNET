@@ -96,7 +96,9 @@ public sealed class TestBoardContext : IDisposable
         // a dedicated HttpContext per test keeps contexts from leaking between tests
         builder.RegisterInstance(new FixedHttpContextAccessor(this.HttpContext)).As<IHttpContextAccessor>();
         builder.RegisterType<BoardContextPageProvider>().AsSelf().SingleInstance();
-        builder.Register(c => c.Resolve<BoardContextPageProvider>().Instance).ExternallyOwned();
+        builder.Register(c => c.Resolve<BoardContextPageProvider>().Instance)
+            .WithMetadata(BoardContext.PageProviderMetadata, true)
+            .ExternallyOwned();
 
         builder.RegisterInstance(this.Localization).As<ILocalization>();
         builder.RegisterInstance(this.Cache).As<IDataCache>().As<IObjectStore>();
