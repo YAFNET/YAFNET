@@ -38,9 +38,10 @@ using YAF.Types.Models.Identity;
 /// Migration 1008: removes the unique poll votes of YAF.NET 3.x, adds the missing keys of old SQL Server databases and
 /// the tables and columns of the drafts, bookmarks, warnings, user notes, canned replies, mail queue, scheduled topics,
 /// topic events, passkeys, moderation log, settings history, the auto-lock of topics, the product versions of forums and topics and the view permission of custom profile fields, deletes the
-/// one-sided friendships, saves the board setting AllowUsersHidePollResults under its own name and converts the MySQL tables to utf8mb4.
+/// one-sided friendships, saves the board setting AllowUsersHidePollResults under its own name, converts the MySQL tables to utf8mb4 and
+/// adds the indexes of the notifications, private messages and attachments of a user and of the user of a sign-in.
 /// </summary>
-[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics, the auto-lock of topics (forum settings), the versions of the product a forum is about and the version a topic applies to, the events of topics, the passkeys of the users and the notes of the moderators about users, the canned replies, the mail queue, the moderation log with the appeals of the members, the history of the settings, the view permission of the custom profile fields, deletes the friendships that were only removed for one of the two members, renames the board setting AllowViewPollVotesIfNoPollAcces to AllowUsersHidePollResults (the value is kept), converts the MySQL tables to the character set utf8mb4 (texts with emoji).")]
+[Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics, the auto-lock of topics (forum settings), the versions of the product a forum is about and the version a topic applies to, the events of topics, the passkeys of the users and the notes of the moderators about users, the canned replies, the mail queue, the moderation log with the appeals of the members, the history of the settings, the view permission of the custom profile fields, deletes the friendships that were only removed for one of the two members, renames the board setting AllowViewPollVotesIfNoPollAcces to AllowUsersHidePollResults (the value is kept), converts the MySQL tables to the character set utf8mb4 (texts with emoji), adds the indexes of the notifications, the private messages and the attachments of a user and of the user of a sign-in (they were read through the whole table).")]
 public class Migration1008 : MigrationBase
 {
     /// <summary>
@@ -132,6 +133,13 @@ public class Migration1008 : MigrationBase
             // the string columns were utf8mb3 (NVARCHAR), a text with an emoji could not be saved
             Migration01.ConvertToUtf8Mb4(this.Db, this.MigrationLog);
         }
+
+        // the notifications of a user (every topic view of a member), the private messages of a user, the attachments
+        // of a user and of a post and the user of a sign-in were read through the whole table
+        this.CreateMissingIndexes<Activity>();
+        this.CreateMissingIndexes<PrivateMessage>();
+        this.CreateMissingIndexes<Attachment>();
+        this.CreateMissingIndexes<User>();
     }
 
     /// <summary>
@@ -192,14 +200,44 @@ public class Migration1008 : MigrationBase
     }
 
     /// <summary>
-    /// Creates the indexes of the model that aren't in the database.
+    /// Creates the indexes of the model that aren't in the database. An index of the database on the same columns under
+    /// another name (e.g. IX_yaf_User_ProviderUserKey of YAF.NET 1.x) is replaced by the index of the model, the index
+    /// isn't there twice. The indexes are compared without the schema diff: on PostgreSQL it reads the columns with a
+    /// second connection, which waited for the lock of a table the migration changed (e.g. a new column of Activity)
+    /// until the command timed out.
     /// </summary>
     /// <typeparam name="T">The model of the table.</typeparam>
     private void CreateMissingIndexes<T>()
     {
-        foreach (var change in this.Db.GetSchemaDiff<T>().Changes.Where(c => c.Type == SchemaChangeType.CreateIndex))
+        var dialect = this.Db.GetDialectProvider();
+        var dbIndexes = dialect.GetTableIndexes(this.Db, new TableRef(typeof(T)));
+
+        if (dbIndexes == null)
         {
-            this.Db.ExecuteSql(change.Sql);
+            return;
+        }
+
+        foreach (var sql in dialect.ToCreateIndexStatements(typeof(T)).Distinct())
+        {
+            var modelIndex = IndexSchema.Parse(sql);
+
+            if (modelIndex?.Name == null
+                || dbIndexes.Exists(index => string.Equals(index.Name, modelIndex.Name, StringComparison.OrdinalIgnoreCase)))
+            {
+                continue;
+            }
+
+            var oldIndex = dbIndexes.Find(
+                index => index is { IsConstraint: false, IsPrimaryKey: false, Where: null } && index.Include.Count == 0
+                         && index.IsUnique == modelIndex.IsUnique
+                         && index.Columns.SequenceEqual(modelIndex.Columns, StringComparer.OrdinalIgnoreCase));
+
+            if (oldIndex != null)
+            {
+                this.Db.DropIndex<T>(oldIndex.Name);
+            }
+
+            this.Db.ExecuteSql(sql);
         }
     }
 

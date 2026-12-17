@@ -43,6 +43,7 @@ public class PrivateMessage : IEntity, IHaveID
     /// Gets or sets the id of the sender.
     /// </summary>
     [References(typeof(User))]
+    [Index]
     [Required]
     public int FromUserId { get; set; }
 
@@ -50,6 +51,7 @@ public class PrivateMessage : IEntity, IHaveID
     /// Gets or sets the id of the recipient.
     /// </summary>
     [References(typeof(User))]
+    [Index]
     [Required]
     public int ToUserId { get; set; }
 

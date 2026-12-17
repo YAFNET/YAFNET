@@ -72,6 +72,46 @@ public class Migration1008Tests
     }
 
     [Test]
+    [Description("The upgrade adds the indexes of the notifications, private messages and attachments of a user and of the user of a sign-in; an index on the same columns under another name (YAF.NET 1.x) is replaced by the index of the model")]
+    public void Adds_The_Indexes_Of_The_User_Lookups_Test()
+    {
+        using var connection = this.db.Open();
+
+        string[] added =
+            [
+                "idx_activity_userid", "idx_activity_topicid", "idx_activity_messageid", "idx_privatemessage_fromuserid",
+                "idx_privatemessage_touserid", "idx_attachment_userid", "idx_attachment_messageid"
+            ];
+
+        int IndexCount(string name) =>
+            connection.Scalar<int>("SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name = @name", new { name });
+
+        foreach (var name in added.Append("idx_user_provideruserkey"))
+        {
+            IndexCount(name).Should().Be(1, $"a new database has the index {name}");
+            connection.ExecuteSql($"DROP INDEX {name}");
+        }
+
+        // the index of YAF.NET 1.x
+        var userTable = connection.GetDialectProvider().GetQuotedTableName(typeof(User));
+        connection.ExecuteSql($"CREATE INDEX IX_User_ProviderUserKey ON {userTable} (ProviderUserKey)");
+
+        new Migration1008 { Db = connection }.Up();
+
+        foreach (var name in added)
+        {
+            IndexCount(name).Should().Be(1, $"the upgrade adds the index {name}");
+        }
+
+        IndexCount("idx_user_provideruserkey").Should().Be(1);
+        IndexCount("IX_User_ProviderUserKey").Should().Be(0, "the index is not there twice");
+        connection.GetSchemaDiff<Activity>().Changes.Should().BeEmpty();
+        connection.GetSchemaDiff<PrivateMessage>().Changes.Should().BeEmpty();
+        connection.GetSchemaDiff<Attachment>().Changes.Should().BeEmpty();
+        connection.GetSchemaDiff<User>().Changes.Should().BeEmpty();
+    }
+
+    [Test]
     [Description("The upgrade adds the mail queue")]
     public void Adds_The_Mail_Queue_Test()
     {

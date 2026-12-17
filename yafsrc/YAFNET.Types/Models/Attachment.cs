@@ -42,6 +42,7 @@ public class Attachment : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id of the post, or <c>0</c> while the attachment belongs to no post.
     /// </summary>
+    [Index]
     public int MessageID { get; set; }
 
     /// <summary>
@@ -61,6 +62,7 @@ public class Attachment : IEntity, IHaveID
     /// Gets or sets the id of the user who uploaded the file.
     /// </summary>
     [References(typeof(User))]
+    [Index]
     [Required]
     [Default(0)]
     public int UserID { get; set; }

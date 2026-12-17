@@ -41,6 +41,7 @@ public class Activity : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id of the user the activity belongs to (whose stream or notifications show it).
     /// </summary>
+    [Index]
     public int UserID { get; set; }
 
     /// <summary>
@@ -67,11 +68,13 @@ public class Activity : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the topic id.
     /// </summary>
+    [Index]
     public int? TopicID { get; set; }
 
     /// <summary>
     /// Gets or sets the message id.
     /// </summary>
+    [Index]
     public int? MessageID { get; set; }
 
     /// <summary>

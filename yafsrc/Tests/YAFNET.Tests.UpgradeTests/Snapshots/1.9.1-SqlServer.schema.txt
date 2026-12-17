@@ -30,11 +30,6 @@ CreateIndex: Index idx_registry_name of yaf_Registry isn't in the database
 CreateIndex: Index idx_topic_flags of yaf_Topic isn't in the database
 CreateIndex: Index idx_topic_lastposted of yaf_Topic isn't in the database
 CreateIndex: Index idx_topic_userid of yaf_Topic isn't in the database
-CreateIndex: Index idx_user_boardid of yaf_User isn't in the database
-CreateIndex: Index idx_user_displayname of yaf_User isn't in the database
-CreateIndex: Index idx_user_joined of yaf_User isn't in the database
-CreateIndex: Index idx_user_name of yaf_User isn't in the database
-CreateIndex: Index idx_user_userstyle of yaf_User isn't in the database
 DropColumn: Column yaf_PollVote.RemoteIP isn't in PollVote: NVARCHAR(10) NULL
 DropColumn: Column yaf_User.AIM isn't in User: NVARCHAR(30) NULL
 DropColumn: Column yaf_User.ICQ isn't in User: INT NULL

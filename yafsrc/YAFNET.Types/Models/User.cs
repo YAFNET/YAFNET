@@ -77,6 +77,7 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// Gets or sets the id of the ASP.NET Identity user (<see cref="YAF.Types.Models.Identity.AspNetUsers"/>).
     /// </summary>
     [StringLength(255)]
+    [Index]
     public string ProviderUserKey { get; set; }
 
     /// <summary>
