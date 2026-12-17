@@ -271,8 +271,9 @@ public static class UserLinkHtmlHelper
             () => context.GetRepository<Active>().List(
                 context.BoardSettings.ShowCrawlersInActiveList,
                 context.BoardSettings.ActiveListTime),
-            TimeSpan.FromMilliseconds(BoardContext.Current.BoardSettings.OnlineStatusCacheTimeout));
+            TimeSpan.FromMilliseconds(context.BoardSettings.OnlineStatusCacheTimeout));
 
+        var localization = context.Get<ILocalization>();
         var status = new TagBuilder(HtmlTag.Span);
         var hiddenText = new TagBuilder(HtmlTag.Span);
 
@@ -283,7 +284,7 @@ public static class UserLinkHtmlHelper
             // suspended
             status.AddCssClass("position-absolute top-0 start-100 translate-middle p-1 bg-warning border border-light rounded-circle");
 
-            var text = context.Get<ILocalization>().GetTextFormatted("USERSUSPENDED", suspended.Value);
+            var text = localization.GetTextFormatted("USERSUSPENDED", suspended.Value);
 
             status.MergeAttribute(
                 HtmlAttribute.Title,
@@ -296,15 +297,15 @@ public static class UserLinkHtmlHelper
             {
                 // online
                 status.AddCssClass("position-absolute top-0 start-100 translate-middle p-1 bg-success border border-light rounded-circle");
-                status.MergeAttribute("data-bs-title", context.Get<ILocalization>().GetText("USERONLINESTATUS"));
-                hiddenText.InnerHtml.Append(context.Get<ILocalization>().GetText("USERONLINESTATUS"));
+                status.MergeAttribute("data-bs-title", localization.GetText("USERONLINESTATUS"));
+                hiddenText.InnerHtml.Append(localization.GetText("USERONLINESTATUS"));
             }
             else
             {
                 // offline
                 status.AddCssClass("position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle");
-                status.MergeAttribute("data-bs-title", context.Get<ILocalization>().GetText("USEROFFLINESTATUS"));
-                hiddenText.InnerHtml.Append(context.Get<ILocalization>().GetText("USEROFFLINESTATUS"));
+                status.MergeAttribute("data-bs-title", localization.GetText("USEROFFLINESTATUS"));
+                hiddenText.InnerHtml.Append(localization.GetText("USEROFFLINESTATUS"));
             }
         }
 

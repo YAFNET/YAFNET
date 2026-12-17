@@ -37,6 +37,11 @@ using YAF.Types.Objects;
 public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
 {
     /// <summary>
+    /// The area of the forum, see <see cref="Area"/>.
+    /// </summary>
+    private string area;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="LinkBuilder"/> class.
     /// </summary>
     /// <param name="serviceLocator">
@@ -51,6 +56,22 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
+
+    /// <summary>
+    /// Gets the area of the forum (of the board configuration, which does not change while the application runs).
+    /// The services of the links are resolved once, a page builds hundreds of links.
+    /// </summary>
+    private string Area => this.area ??= this.Get<BoardConfiguration>().Area ?? string.Empty;
+
+    /// <summary>
+    /// Gets the link generator (a single instance).
+    /// </summary>
+    private LinkGenerator LinkGenerator => field ??= this.Get<LinkGenerator>();
+
+    /// <summary>
+    /// Gets the accessor of the current http context (a single instance).
+    /// </summary>
+    private IHttpContextAccessor HttpContextAccessor => field ??= this.Get<IHttpContextAccessor>();
 
     /// <summary>
     /// Gets the absolute url of the forum index.
@@ -257,19 +278,21 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
             routeValues["name"] = UrlRewriteHelper.CleanStringForUrl(routeValues["name"]?.ToString() ?? string.Empty);
         }
 
-        if (this.Get<BoardConfiguration>().Area.IsSet() && !routeValues.ContainsKey("area"))
+        var boardArea = this.Area;
+
+        if (boardArea.IsSet() && !routeValues.ContainsKey("area"))
         {
-            routeValues.AddOrUpdate("area", this.Get<BoardConfiguration>().Area);
+            routeValues.AddOrUpdate("area", boardArea);
         }
 
         var pageName = page.GetPageName();
-        var linkGenerator = this.Get<LinkGenerator>();
+        var linkGenerator = this.LinkGenerator;
 
         // IUrlHelper requires a current HttpContext, which isn't available outside an
         // HTTP request (e.g. background tasks like the digest sender). LinkGenerator can
         // build the same page links without one, falling back to ambient request values
         // (area/pathbase/etc.) only when an HttpContext is actually present.
-        var httpContext = this.Get<IHttpContextAccessor>().HttpContext;
+        var httpContext = this.HttpContextAccessor.HttpContext;
 
         return httpContext is not null
             ? linkGenerator.GetPathByPage(httpContext, pageName, values: routeValues)

@@ -82,7 +82,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
             }
             else
             {
-                lastRead = this.Get<ISessionService>().LastVisit;
+                lastRead = this.SessionService.LastVisit;
             }
 
             return lastRead ?? DateTimeHelper.SqlDbMinTime();
@@ -114,7 +114,13 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     /// <value>
     ///   <c>true</c> if the read times are stored in the database; otherwise, <c>false</c> (session).
     /// </value>
-    protected bool UseDatabaseReadTracking => this.Get<BoardSettings>().UseReadTrackingByDatabase && !this.IsGuest;
+    protected bool UseDatabaseReadTracking => BoardContext.Current.BoardSettings.UseReadTrackingByDatabase && !this.IsGuest;
+
+    /// <summary>
+    /// Gets the session service of the request (resolved once, it has the lifetime of the request like this
+    /// service; the forum index reads the last visit for every forum).
+    /// </summary>
+    private ISessionService SessionService => field ??= this.Get<ISessionService>();
 
     /// <summary>
     ///     Gets the time the user last read a forum.
@@ -195,7 +201,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
         }
         else
         {
-            this.Get<ISessionService>().SetForumRead(forumId, DateTime.UtcNow);
+            this.SessionService.SetForumRead(forumId, DateTime.UtcNow);
         }
     }
 
@@ -211,7 +217,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
         }
         else
         {
-            this.Get<ISessionService>().SetTopicRead(topicId, DateTime.UtcNow);
+            this.SessionService.SetTopicRead(topicId, DateTime.UtcNow);
         }
     }
 
@@ -254,9 +260,9 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
             else
             {
                 keepRead.Where(id => this.GetTopicRead(id, null) < forumRead).ToList()
-                    .ForEach(id => this.Get<ISessionService>().SetTopicRead(id, forumRead));
+                    .ForEach(id => this.SessionService.SetTopicRead(id, forumRead));
 
-                this.Get<ISessionService>().SetForumRead(forumId, readTime);
+                this.SessionService.SetForumRead(forumId, readTime);
             }
         }
 
@@ -266,7 +272,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
         }
         else
         {
-            this.Get<ISessionService>().SetTopicRead(topicId, readTime);
+            this.SessionService.SetTopicRead(topicId, readTime);
         }
     }
 
@@ -335,7 +341,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     /// </returns>
     private DateTime? GetSessionForumRead(int forumId)
     {
-        var forumReadHashtable = this.Get<ISessionService>().ForumRead;
+        var forumReadHashtable = this.SessionService.ForumRead;
 
         if (forumReadHashtable != null && forumReadHashtable.ContainsKey(forumId))
         {
@@ -354,7 +360,7 @@ public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
     /// </returns>
     private DateTime? GetSessionTopicRead(int topicId)
     {
-        var topicReadHashtable = this.Get<ISessionService>().TopicRead;
+        var topicReadHashtable = this.SessionService.TopicRead;
 
         if (topicReadHashtable != null && topicReadHashtable.ContainsKey(topicId))
         {

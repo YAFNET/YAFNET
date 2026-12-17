@@ -86,15 +86,14 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
         try
         {
             dateFormat =
-                this.Get<ILocalization>()
-                    .FormatDateTime(this.Get<ILocalization>().GetText("FORMAT_DATE_LONG"), dateTime);
+                FormatDateTimeWithText(this.Get<ILocalization>(), "FORMAT_DATE_LONG", dateTime);
         }
         catch (Exception)
         {
             dateFormat = dateTime.ToString("D");
         }
 
-        return BoardContext.Current.Get<BoardSettings>().UseFarsiCalender
+        return BoardContext.Current.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("D")
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -116,15 +115,14 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
         try
         {
             dateFormat =
-                this.Get<ILocalization>()
-                    .FormatDateTime(this.Get<ILocalization>().GetText("FORMAT_DATE_LONG"), date);
+                FormatDateTimeWithText(this.Get<ILocalization>(), "FORMAT_DATE_LONG", date);
         }
         catch (Exception)
         {
             dateFormat = date.ToString("D");
         }
 
-        return BoardContext.Current.Get<BoardSettings>().UseFarsiCalender
+        return BoardContext.Current.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(date).ToString("D")
                    : dateFormat;
     }
@@ -146,15 +144,14 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
         try
         {
             dateFormat =
-                BoardContext.Current.Get<ILocalization>()
-                    .FormatDateTime(BoardContext.Current.Get<ILocalization>().GetText("FORMAT_DATE_SHORT"), dateTime);
+                FormatDateTimeWithText(BoardContext.Current.Get<ILocalization>(), "FORMAT_DATE_SHORT", dateTime);
         }
         catch (Exception)
         {
             dateFormat = dateTime.ToString("d");
         }
 
-        return BoardContext.Current.Get<BoardSettings>().UseFarsiCalender
+        return BoardContext.Current.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("d")
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -177,17 +174,14 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
         try
         {
             dateFormat =
-                BoardContext.Current.Get<ILocalization>()
-                    .FormatDateTime(
-                        BoardContext.Current.Get<ILocalization>().GetText("FORMAT_DATE_TIME_LONG"),
-                        dateTime);
+                FormatDateTimeWithText(BoardContext.Current.Get<ILocalization>(), "FORMAT_DATE_TIME_LONG", dateTime);
         }
         catch (Exception)
         {
             dateFormat = dateTime.ToString("F");
         }
 
-        return BoardContext.Current.Get<BoardSettings>().UseFarsiCalender
+        return BoardContext.Current.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString()
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -210,17 +204,14 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
         try
         {
             dateFormat =
-                BoardContext.Current.Get<ILocalization>()
-                    .FormatDateTime(
-                        BoardContext.Current.Get<ILocalization>().GetText("FORMAT_DATE_TIME_SHORT"),
-                        dateTime);
+                FormatDateTimeWithText(BoardContext.Current.Get<ILocalization>(), "FORMAT_DATE_TIME_SHORT", dateTime);
         }
         catch (Exception)
         {
             dateFormat = dateTime.ToString("G");
         }
 
-        return BoardContext.Current.Get<BoardSettings>().UseFarsiCalender
+        return BoardContext.Current.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("G")
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -252,23 +243,18 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
             {
                 // today
                 dateFormat =
-                    BoardContext.Current.Get<ILocalization>()
-                        .FormatString(BoardContext.Current.Get<ILocalization>().GetText("TodayAt"), dateTime);
+                    FormatStringWithText(BoardContext.Current.Get<ILocalization>(), "TodayAt", dateTime);
             }
             else if (dateTime.Date == nowDateTime.AddDays(-1).Date)
             {
                 // yesterday
                 dateFormat =
-                    BoardContext.Current.Get<ILocalization>()
-                        .FormatString(BoardContext.Current.Get<ILocalization>().GetText("YesterdayAt"), dateTime);
+                    FormatStringWithText(BoardContext.Current.Get<ILocalization>(), "YesterdayAt", dateTime);
             }
             else
             {
                 dateFormat =
-                    BoardContext.Current.Get<ILocalization>()
-                        .FormatDateTime(
-                            BoardContext.Current.Get<ILocalization>().GetText("FORMAT_DATE_TIME_SHORT"),
-                            dateTime);
+                    FormatDateTimeWithText(BoardContext.Current.Get<ILocalization>(), "FORMAT_DATE_TIME_SHORT", dateTime);
             }
         }
         catch (Exception)
@@ -276,7 +262,7 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
             dateFormat = dateTime.ToString("G");
         }
 
-        return BoardContext.Current.Get<BoardSettings>().UseFarsiCalender
+        return BoardContext.Current.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("G")
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -299,15 +285,14 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
         try
         {
             dateFormat =
-                BoardContext.Current.Get<ILocalization>()
-                    .FormatDateTime(BoardContext.Current.Get<ILocalization>().GetText("FORMAT_TIME"), dateTime);
+                FormatDateTimeWithText(BoardContext.Current.Get<ILocalization>(), "FORMAT_TIME", dateTime);
         }
         catch (Exception)
         {
             dateFormat = dateTime.ToString("T");
         }
 
-        return BoardContext.Current.Get<BoardSettings>().UseFarsiCalender
+        return BoardContext.Current.BoardSettings.UseFarsiCalender
                    ? PersianDateConverter.ToPersianDate(dateTime).ToString("T")
                    : this.ReturnFormat(dateFormat, dateTime);
     }
@@ -360,5 +345,29 @@ public class DateTimeService : IDateTimeService, IHaveServiceLocator
             CultureInfo.InvariantCulture,
             this.Get<ILocalization>().GetText("TIMEZONES", "NAME_UTC"),
             offsetText)}";
+    }
+
+    /// <summary>
+    /// Formats a date with the format of a text of the language file.
+    /// </summary>
+    /// <param name="localization">The localization (resolved once for the format and the text).</param>
+    /// <param name="tag">The tag of the format text.</param>
+    /// <param name="dateTime">The date.</param>
+    /// <returns>The formatted date.</returns>
+    private static string FormatDateTimeWithText(ILocalization localization, string tag, DateTime dateTime)
+    {
+        return localization.FormatDateTime(localization.GetText(tag), dateTime);
+    }
+
+    /// <summary>
+    /// Formats a date with a text of the language file that contains the date (e.g. today at).
+    /// </summary>
+    /// <param name="localization">The localization (resolved once for the format and the text).</param>
+    /// <param name="tag">The tag of the text.</param>
+    /// <param name="dateTime">The date.</param>
+    /// <returns>The formatted text.</returns>
+    private static string FormatStringWithText(ILocalization localization, string tag, DateTime dateTime)
+    {
+        return localization.FormatString(localization.GetText(tag), dateTime);
     }
 }
