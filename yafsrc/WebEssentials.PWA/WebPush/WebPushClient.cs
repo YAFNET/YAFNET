@@ -167,12 +167,12 @@ public class WebPushClient : IWebPushClient
         {
             var validOptionsKeys = new List<string> { "headers", "gcmAPIKey", "vapidDetails", "TTL" };
 
-            if (options.Keys.Any(key => !validOptionsKeys.Contains(key)))
-            {
-                var key = options.Keys.Select(key => !validOptionsKeys.Contains(key)).First();
+            var invalidKey = options.Keys.FirstOrDefault(key => !validOptionsKeys.Contains(key));
 
+            if (invalidKey != null)
+            {
                 throw new ArgumentException(
-                    $"{key} is an invalid options. The valid options are{string.Join(",", validOptionsKeys)}");
+                    $"{invalidKey} is an invalid option. The valid options are {string.Join(", ", validOptionsKeys)}");
             }
 
             if (options.TryGetValue("headers", out var option))

@@ -133,6 +133,20 @@ public class WebPushEncryptionTests
     }
 
     [Test]
+    [Description("An unknown option is named in the error")]
+    public void Unknown_Option_Is_Named_Test()
+    {
+        using var client = new WebPushClient();
+
+        FluentActions.Invoking(
+                () => client.GenerateRequestDetails(
+                    this.subscription,
+                    Payload,
+                    new Dictionary<string, object> { ["TTL"] = 60, ["urgency"] = "high" }))
+            .Should().Throw<ArgumentException>().WithMessage("urgency is an invalid option*");
+    }
+
+    [Test]
     [Description("A subscription with a p256dh key that is no point of the curve can not be encrypted for")]
     public void Invalid_Browser_Key_Test()
     {

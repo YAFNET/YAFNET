@@ -239,6 +239,7 @@ YetAnotherForum.NET Changelog
 * Push notifications: about one in 256 notifications could not be decrypted by the browser and was lost: the shared ECDH secret of the encryption lost its leading zero bytes (WebEssentials.PWA), now it always has its 32 bytes
 * Push notifications: the VAPID signature always has 64 bytes; when both halves of the signature (r and s) started with a zero byte (1 of 65536 notifications) they were sent shorter and the push service refused the signature (WebEssentials.PWA)
 * Push notifications: the audience of the VAPID token is the origin of the push service with its port; the port was left out, a push service on another port than 443 refused the token (WebEssentials.PWA)
+* WebEssentials.PWA: the error of an unknown option of a web push request names the option; it said "False is an invalid options"
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
