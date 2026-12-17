@@ -1,4 +1,6 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace WebEssentials.AspNetCore.Pwa;
 
@@ -22,4 +24,8 @@ public class Shortcut
     /// <summary>An app URL that opens when the associated shortcut is activated. The URL must be within the scope of the web app manifest. If the value is absolute, it should be same-origin with the page that links to the manifest file. If the value is relative, it is resolved against the manifest file's URL.</summary>
     [JsonPropertyName("url")]
     public string Url { get; set; }
+
+    /// <summary>The other members of the manifest, they are written as they are.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> ExtensionData { get; set; }
 }

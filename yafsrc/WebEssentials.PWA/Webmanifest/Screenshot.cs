@@ -1,4 +1,6 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace WebEssentials.AspNetCore.Pwa;
 
@@ -26,4 +28,8 @@ public class Screenshot
     /// <summary>A string containing space-separated image dimensions. Example: "192x192"</summary>
     [JsonPropertyName("sizes")]
     public string Sizes { get; set; }
+
+    /// <summary>The other members of the manifest, they are written as they are.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> ExtensionData { get; set; }
 }

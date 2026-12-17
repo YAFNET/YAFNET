@@ -241,6 +241,7 @@ YetAnotherForum.NET Changelog
 * Push notifications: the audience of the VAPID token is the origin of the push service with its port; the port was left out, a push service on another port than 443 refused the token (WebEssentials.PWA)
 * WebEssentials.PWA: the error of an unknown option of a web push request names the option; it said "False is an invalid options"
 * WebEssentials.PWA: the response of the push service is disposed after a notification was sent, it was left to the garbage collector
+* Web manifest (installed app): the icons keep their purpose, the maskable icons were served as normal icons; the manifest served by the forum keeps all members of wwwroot/manifest.json (e.g. id, display_override, the icons of the shortcuts), only the members known to WebEssentials.PWA were written
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

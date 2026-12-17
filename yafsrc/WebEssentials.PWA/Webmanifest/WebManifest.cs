@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace WebEssentials.AspNetCore.Pwa;
@@ -117,4 +118,8 @@ public class WebManifest
         error = "";
         return true;
     }
+
+    /// <summary>The other members of the manifest, they are written as they are.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> ExtensionData { get; set; }
 }

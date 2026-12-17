@@ -1,4 +1,6 @@
-﻿using System.Text.Json.Serialization;
+﻿using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace WebEssentials.AspNetCore.Pwa;
 
@@ -18,4 +20,8 @@ public class RelatedApplication
     /// <summary>The ID used to represent the application on the specified platform.</summary>
     [JsonPropertyName("id")]
     public string Id { get; set; }
+
+    /// <summary>The other members of the manifest, they are written as they are.</summary>
+    [JsonExtensionData]
+    public Dictionary<string, JsonElement> ExtensionData { get; set; }
 }

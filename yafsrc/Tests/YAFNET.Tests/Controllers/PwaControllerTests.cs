@@ -30,6 +30,7 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 
 using NSubstitute;
@@ -140,6 +141,46 @@ public class PwaControllerTests
 
         controller.Response.ContentType.Should().Be("application/manifest+json; charset=utf-8");
         controller.Response.Headers.CacheControl.ToString().Should().Be("max-age=60");
+    }
+
+    [Test]
+    [Description("The web manifest of the forum keeps all its members: the purpose of the (maskable) icons, the screenshots, the shortcuts and members without a property")]
+    public void Web_Manifest_Keeps_All_Members_Test()
+    {
+        var forumManifest = Path.Combine(
+            TestContext.CurrentContext.TestDirectory,
+            "..", "..", "..", "..", "..", "YetAnotherForum.NET", "wwwroot", "manifest.json");
+
+        var json = File.ReadAllText(forumManifest).Replace("\"scope\"", "\"id\": \"/?app=yaf\", \"scope\"");
+        File.WriteAllText(Path.Combine(this.webRoot, "manifest.json"), json);
+
+        var environment = Substitute.For<IWebHostEnvironment>();
+        environment.WebRootFileProvider.Returns(new PhysicalFileProvider(this.webRoot));
+
+        var services = new ServiceCollection();
+        services.AddSingleton(environment);
+        services.AddWebManifest();
+
+        using var provider = services.BuildServiceProvider();
+        using var scope = provider.CreateScope();
+
+        this.board.BoardSettings.Name = "My Forum";
+
+        var result = (ContentResult)this.CreateController()
+            .WebManifest(scope.ServiceProvider.GetRequiredService<WebManifest>());
+
+        using var expected = JsonDocument.Parse(json);
+        using var actual = JsonDocument.Parse(result.Content);
+
+        actual.RootElement.GetProperty("id").GetString().Should().Be("/?app=yaf");
+        actual.RootElement.GetProperty("icons").EnumerateArray().Select(i => i.GetProperty("purpose").GetString())
+            .Should().Equal("any", "maskable", "any", "maskable");
+
+        foreach (var member in new[] { "icons", "screenshots", "shortcuts", "scope", "display", "orientation", "categories" })
+        {
+            JsonElement.DeepEquals(actual.RootElement.GetProperty(member), expected.RootElement.GetProperty(member))
+                .Should().BeTrue(member);
+        }
     }
 
     [Test]
