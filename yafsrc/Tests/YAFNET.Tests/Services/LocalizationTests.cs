@@ -433,6 +433,30 @@ public class LocalizationTests
     }
 
     [Test]
+    [Description("The index of the texts is built once for all requests (each request creates a localizer), and again when the file has changed")]
+    public void Localizer_Index_Is_Shared_Test()
+    {
+        var file = Path.Combine(this.webRoot, "languages", GermanFile);
+
+        static object Index(Localizer localizer) =>
+            typeof(Localizer).GetField("textIndex", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                .GetValue(localizer);
+
+        var first = new Localizer(file, false);
+        var second = new Localizer(file, false);
+
+        Index(second).Should().BeSameAs(Index(first));
+
+        File.WriteAllText(file, File.ReadAllText(file).Replace("Themen", "Beiträge"));
+        File.SetLastWriteTimeUtc(file, DateTime.UtcNow.AddMinutes(1));
+
+        var changed = new Localizer(file, false);
+
+        Index(changed).Should().NotBeSameAs(Index(first));
+        changed.GetText("TOPICS", "TITLE").Should().Be("Beiträge");
+    }
+
+    [Test]
     [Description("The localizer reads the text of a page, another file can be loaded, a missing file is refused")]
     public void Localizer_Page_Text_And_Other_File_Test()
     {
