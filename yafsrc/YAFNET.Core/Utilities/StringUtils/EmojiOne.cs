@@ -30,6 +30,24 @@ using System.Text.RegularExpressions;
 public static partial class EmojiOne
 {
     /// <summary>
+    /// The regex of the short names (built once: the pattern has all short names, the cache of
+    /// <see cref="Regex.Replace(string, string, MatchEvaluator, RegexOptions, TimeSpan)"/> has only 15 entries and
+    /// the pattern was parsed again for most of the messages of a page).
+    /// </summary>
+    private static readonly Regex ShortNameRegex = new(
+        $"{IGNORE_PATTERN}|{SHORTNAME_PATTERN}",
+        RegexOptions.IgnoreCase,
+        Constants.RegexTimeout);
+
+    /// <summary>
+    /// The regex of the ascii emoji (built once).
+    /// </summary>
+    private static readonly Regex AsciiRegex = new(
+        $"{IGNORE_PATTERN}|{ASCII_PATTERN}",
+        RegexOptions.IgnoreCase,
+        TimeSpan.FromMilliseconds(300));
+
+    /// <summary>
     /// Converts short name emojis (e.g. <c>:smile:</c>) to unicode, useful for sending emojis back to mobile devices.
     /// </summary>
     /// <param name="str">The input string</param>
@@ -39,12 +57,7 @@ public static partial class EmojiOne
     {
         if (str != null)
         {
-            str = Regex.Replace(
-                str,
-                $"{IGNORE_PATTERN}|{SHORTNAME_PATTERN}",
-                ShortNameToUnicodeCallback,
-                RegexOptions.IgnoreCase,
-                Constants.RegexTimeout);
+            str = ShortNameRegex.Replace(str, ShortNameToUnicodeCallback);
         }
 
         if (ascii)
@@ -66,12 +79,7 @@ public static partial class EmojiOne
     {
         if (str != null)
         {
-            str = Regex.Replace(
-                str,
-                $"{IGNORE_PATTERN}|{ASCII_PATTERN}",
-                AsciiToUnicodeCallback,
-                RegexOptions.IgnoreCase,
-                TimeSpan.FromMilliseconds(300));
+            str = AsciiRegex.Replace(str, AsciiToUnicodeCallback);
         }
 
         return str;
