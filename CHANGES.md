@@ -237,6 +237,7 @@ YetAnotherForum.NET Changelog
 * OrmLite: Save(), SaveAll(), Upsert(), UpsertAll(), their async versions, Upsert(model, where) and UpdateOnlyFields(dictionary) find the row of a [CompositePrimaryKey] by all its fields: they read the row by the first key field, updated the row of the whole key (no row) and didn't insert a new row whose first key value was in another row; the dialects' upsert statements, which find the row by one key field, are not used for a composite key, and Upsert(model, where) inserts its key fields
 * OrmLite: RowCount() and RowCountAsync() of a page count the rows of the query without its paging and take the page from the number (min(Take, rows - Skip)); the count of the page needed an ORDER BY, SQL Server's default ORDER BY of the primary key is an error in a grouped or DISTINCT query
 * Push notifications: about one in 256 notifications could not be decrypted by the browser and was lost: the shared ECDH secret of the encryption lost its leading zero bytes (WebEssentials.PWA), now it always has its 32 bytes
+* Push notifications: the VAPID signature always has 64 bytes; when both halves of the signature (r and s) started with a zero byte (1 of 65536 notifications) they were sent shorter and the push service refused the signature (WebEssentials.PWA)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

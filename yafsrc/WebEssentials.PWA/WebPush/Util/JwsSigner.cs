@@ -49,13 +49,9 @@ internal class JwsSigner
         var a = results[0].ToByteArrayUnsigned();
         var b = results[1].ToByteArrayUnsigned();
 
-        // a,b are required to be exactly the same length of bytes
-        if (a.Length != b.Length)
-        {
-            var largestLength = Math.Max(a.Length, b.Length);
-            a = ByteArrayPadLeft(a, largestLength);
-            b = ByteArrayPadLeft(b, largestLength);
-        }
+        // ES256: r and s have exactly 32 bytes each, also when both start with zero bytes
+        a = ByteArrayPadLeft(a, 32);
+        b = ByteArrayPadLeft(b, 32);
 
         var signature = UrlBase64.Encode([.. a, .. b]);
         return $"{securedInput}.{signature}";
