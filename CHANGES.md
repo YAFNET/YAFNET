@@ -242,6 +242,7 @@ YetAnotherForum.NET Changelog
 * WebEssentials.PWA: the error of an unknown option of a web push request names the option; it said "False is an invalid options"
 * WebEssentials.PWA: the response of the push service is disposed after a notification was sent, it was left to the garbage collector
 * Web manifest (installed app): the icons keep their purpose, the maskable icons were served as normal icons; the manifest served by the forum keeps all members of wwwroot/manifest.json (e.g. id, display_override, the icons of the shortcuts), only the members known to WebEssentials.PWA were written
+* Push notifications: a subscription whose browser keys are no valid keys is deleted like an expired subscription; it was tried again and logged for every notification
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
