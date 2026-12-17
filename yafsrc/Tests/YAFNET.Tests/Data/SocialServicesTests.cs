@@ -329,6 +329,35 @@ public class SocialServicesTests
     }
 
     [Test]
+    [Description("IsBuddy loads the buddy list of the page user once (a topic page asks for each post), a change loads it again")]
+    public void Friends_IsBuddy_Loads_Once_Test()
+    {
+        var friends = this.board.Resolve<IFriends>();
+
+        CountQueries(
+                () =>
+                {
+                    friends.IsBuddy(this.bob).Should().BeFalse();
+                    friends.IsBuddy(this.carol).Should().BeFalse();
+                    friends.IsBuddy(this.bob).Should().BeFalse();
+                    friends.IsBuddy(this.alice).Should().BeTrue("the page user is its own buddy");
+                })
+            .Should().Be(1);
+
+        friends.AddRequest(this.bob);
+
+        friends.IsBuddy(this.bob).Should().BeTrue("a sent request counts for IsBuddy");
+        friends.IsBuddy(this.carol).Should().BeFalse();
+
+        this.LoginAs(this.bob);
+        friends.IsBuddy(this.alice).Should().BeFalse("the list of another page user");
+
+        this.LoginAs(this.alice);
+        friends.Remove(this.bob);
+        friends.IsBuddy(this.bob).Should().BeFalse("the buddy was removed");
+    }
+
+    [Test]
     [Description("A request to someone who already asked you makes you friends immediately")]
     public void Friends_Mutual_Request_Test()
     {
@@ -487,5 +516,26 @@ public class SocialServicesTests
         this.board.PageUser.Name = user.Name;
         this.board.PageUser.DisplayName = user.DisplayName;
         this.board.PageUser.Activity = user.Activity;
+    }
+
+    /// <summary>
+    /// The number of SQL statements the action runs.
+    /// </summary>
+    private static int CountQueries(Action action)
+    {
+        var count = 0;
+        var previous = OrmLiteConfig.BeforeExecFilter;
+        OrmLiteConfig.BeforeExecFilter = _ => count++;
+
+        try
+        {
+            action();
+        }
+        finally
+        {
+            OrmLiteConfig.BeforeExecFilter = previous;
+        }
+
+        return count;
     }
 }

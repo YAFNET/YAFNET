@@ -25,6 +25,7 @@
 namespace YAF.Core.Services;
 
 using System;
+using System.Collections.Generic;
 
 using YAF.Core.Model;
 using YAF.Types.Models;
@@ -35,6 +36,11 @@ using YAF.Types.Objects.Model;
 /// </summary>
 public class Friends : IFriends, IHaveServiceLocator
 {
+    /// <summary>
+    /// The users of the buddy list of the page user, see <see cref="IsBuddy"/>.
+    /// </summary>
+    private (int UserId, HashSet<int> BuddyIds)? buddyUserIds;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="Friends"/> class.
     /// </summary>
@@ -105,6 +111,8 @@ public class Friends : IFriends, IHaveServiceLocator
     /// <param name="userId">The user identifier.</param>
     public void ClearCache(int userId)
     {
+        this.buddyUserIds = null;
+
         this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(BoardContext.Current.PageUserID));
         this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
     }
@@ -151,10 +159,16 @@ public class Friends : IFriends, IHaveServiceLocator
             return true;
         }
 
-        var userBuddyList = this.GetRepository<Buddy>().Get(
-            x => x.ToUserID == buddyUserId && x.FromUserID == BoardContext.Current.PageUserID);
+        // the users of the buddy list (also the requests), loaded once: a topic page asks for every post twice
+        var userId = BoardContext.Current.PageUserID;
 
-        return !userBuddyList.NullOrEmpty();
+        if (this.buddyUserIds?.UserId != userId)
+        {
+            this.buddyUserIds = (userId,
+                [.. this.GetRepository<Buddy>().Get(x => x.FromUserID == userId).Select(x => x.ToUserID)]);
+        }
+
+        return this.buddyUserIds.Value.BuddyIds.Contains(buddyUserId);
     }
 
     /// <summary>
