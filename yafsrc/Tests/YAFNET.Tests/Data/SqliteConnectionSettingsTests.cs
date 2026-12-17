@@ -28,6 +28,7 @@ using System.IO;
 using System.Threading.Tasks;
 
 using YAF.Data.Sqlite;
+using YAF.Types.Extensions.Data;
 using YAF.Tests.TestInfrastructure;
 
 /// <summary>
@@ -75,6 +76,7 @@ public class SqliteConnectionSettingsTests
         builder.BusyTimeout.Should().Be(5000);
         builder.Pooling.Should().BeTrue("pooled connections keep the WAL index open");
         builder.ContainsKey("journal mode").Should().BeFalse("the journal mode is set once, not by every connection");
+        builder.SyncMode.Should().Be(SynchronizationModes.Normal, "with WAL a commit is not synced to the disk");
     }
 
     [Test]
@@ -86,6 +88,9 @@ public class SqliteConnectionSettingsTests
 
         builder.BusyTimeout.Should().Be(100);
         builder.Pooling.Should().BeFalse();
+
+        new SQLiteConnectionStringBuilder(SqliteDbInformation.WithConcurrencySettings("Data Source=yafnet.db;Journal Mode=Delete"))
+            .ContainsKey("synchronous").Should().BeFalse("NORMAL is only safe with WAL, the default of SQLite stays");
 
         SqliteDbInformation.WithConcurrencySettings(null).Should().BeNull();
     }
@@ -157,6 +162,63 @@ public class SqliteConnectionSettingsTests
             using var command = connection.CreateCommand();
             command.CommandText = "PRAGMA journal_mode;";
             command.ExecuteScalar().Should().Be("wal");
+        }
+        finally
+        {
+            SQLiteConnection.ClearAllPools();
+
+            foreach (var name in new[] { file, $"{file}-wal", $"{file}-shm" })
+            {
+                if (File.Exists(name))
+                {
+                    File.Delete(name);
+                }
+            }
+        }
+    }
+
+    [Test]
+    [Description("The connections of the forum (of the provider and of OrmLite) don't sync every commit to the disk (synchronous NORMAL, with WAL a write took about 2.5 ms); a setting of the connection string is kept")]
+    public async Task Synchronous_Is_Normal_Test()
+    {
+        var file = Path.Combine(Path.GetTempPath(), $"yaf-sync-{Guid.NewGuid():N}.db");
+
+        try
+        {
+            var connectionString = $"Data Source={file};Version=3;";
+
+            var dbAccess = new SqliteDbAccess(_ => SQLiteFactory.Instance);
+            dbAccess.Information.ConnectionString = () => SqliteDbInformation.WithConcurrencySettings(connectionString);
+
+            new SetSqliteDialectEvent().Handle(
+                new YAF.Core.Events.InitDatabaseProviderEvent(SqliteDbAccess.ProviderTypeName, dbAccess));
+
+            static long Synchronous(System.Data.IDbConnection connection)
+            {
+                using var command = connection.CreateCommand();
+                command.CommandText = "PRAGMA synchronous;";
+                return Convert.ToInt64(command.ExecuteScalar());
+            }
+
+            using (var connection = dbAccess.CreateConnectionOpen())
+            {
+                Synchronous(connection).Should().Be(1, "NORMAL");
+            }
+
+            using (var connection = await dbAccess.CreateConnectionOpenAsync())
+            {
+                Synchronous(connection).Should().Be(1, "NORMAL");
+            }
+
+#if !MICROSOFT_DATA_SQLITE
+            dbAccess.Information.ConnectionString =
+                () => SqliteDbInformation.WithConcurrencySettings($"{connectionString}Synchronous=Full;");
+
+            using (var connection = dbAccess.CreateConnectionOpen())
+            {
+                Synchronous(connection).Should().Be(2, "the admin set FULL");
+            }
+#endif
         }
         finally
         {

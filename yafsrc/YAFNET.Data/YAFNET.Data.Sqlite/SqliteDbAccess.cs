@@ -49,6 +49,13 @@ public class SqliteDbAccess : DbAccessBase
     public SqliteDbAccess(Func<string, DbProviderFactory> dbProviderFactory)
         : base(dbProviderFactory, new SqliteDbInformation())
     {
+#if MICROSOFT_DATA_SQLITE
+        // the connections don't sync every commit to the disk (System.Data.SQLite: in the connection string)
+        if (this.DbProviderFactory is SqliteFactory)
+        {
+            this.DbProviderFactory = SqliteSynchronousNormalFactory.Instance;
+        }
+#endif
     }
 
     /// <summary>

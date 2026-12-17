@@ -106,6 +106,15 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
             builder.Pooling = true;
         }
 
+        // with the WAL journal a commit is not synced to the disk (only at a checkpoint): a write took about 2.5 ms
+        // (3 to 4 writes on each page) instead of a few microseconds, the database can not get corrupted, a power
+        // loss or a crash of the system (not of the application) can lose the last commits; with an own journal mode
+        // of the admin (not WAL) NORMAL is not safe, the default of SQLite stays
+        if (!builder.ContainsKey("synchronous") && !builder.ContainsKey("journal mode"))
+        {
+            builder.SyncMode = SynchronizationModes.Normal;
+        }
+
         return builder.ConnectionString;
 #endif
     }

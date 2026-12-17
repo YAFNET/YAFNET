@@ -37,6 +37,18 @@ public class YafSqliteOrmLiteDialectProvider : SqliteOrmLiteDialectProvider
         this.NamingStrategy = new YafNamingStrategyBaseOverride();
     }
 
+#if MICROSOFT_DATA_SQLITE
+    /// <summary>
+    /// Creates a connection that doesn't sync every commit to the disk, see <see cref="SqliteSynchronousNormalConnection"/>.
+    /// </summary>
+    /// <param name="connectionString">The connection string.</param>
+    /// <returns>The connection.</returns>
+    protected override IDbConnection CreateConnection(string connectionString)
+    {
+        return new SqliteSynchronousNormalConnection(connectionString);
+    }
+#endif
+
     /// <summary>
     /// Gets or sets the instance.
     /// </summary>
