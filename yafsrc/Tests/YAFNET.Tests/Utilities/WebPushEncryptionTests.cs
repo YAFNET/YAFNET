@@ -24,6 +24,7 @@
 
 namespace YAF.Tests.Utilities;
 
+using System.Buffers.Binary;
 using System.Net;
 using System.Net.Http;
 using System.Security.Cryptography;
@@ -34,6 +35,7 @@ using System.Threading.Tasks;
 
 using WebEssentials.AspNetCore.Pwa.WebPush;
 using WebEssentials.AspNetCore.Pwa.WebPush.Model;
+using WebEssentials.AspNetCore.Pwa.WebPush.Util;
 
 /// <summary>
 /// The encrypted payload and the VAPID signature of the web push requests, checked with the
@@ -91,6 +93,42 @@ public class WebPushEncryptionTests
     }
 
     [Test]
+    [Description("The encryption gives the result of the example of RFC 8291 (appendix A) with its keys and salt")]
+    public void Rfc8291_Example_Test()
+    {
+        var result = Encryptor.Encrypt(
+            FromBase64Url("BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXvTBHm4bjyPjs7Vd8pZGH6SRpkNtoIAiw4"),
+            FromBase64Url("BTBZMqHH6r4Tts7J_aSIgg"),
+            Encoding.UTF8.GetBytes("When I grow up, I want to be a watermelon"),
+            ECKeyHelper.GetPrivateKey(FromBase64Url("yfWPiYE-n46HLnH0KqZOF1fJJU3MYrct3AELtAQ-oRw")),
+            FromBase64Url("DGv6ra1nlYgDCS1FRnbzlw"));
+
+        // the header and the encrypted record of the RFC, sent one after the other
+        Base64Url(result.Payload[..86]).Should().Be(
+            "DGv6ra1nlYgDCS1FRnbzlwAAEABBBP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A8");
+        Base64Url(result.Payload[86..]).Should().Be(
+            "8pfeW0KbunFT06SuDKoJH9Ql87S1QUrdirN6GcG7sFz1y1sqLgVi1VhjVkHsUoEsbI_0LpXMuGvnzQ");
+    }
+
+    [Test]
+    [Description("A request has the content coding aes128gcm and the RFC 8292 Authorization header, without the Encryption and Crypto-Key headers of the old aesgcm draft")]
+    public void Request_Headers_Test()
+    {
+        using var client = new WebPushClient();
+
+        using var request = client.GenerateRequestDetails(
+            this.subscription,
+            Payload,
+            new Dictionary<string, object> { ["vapidDetails"] = this.vapid });
+
+        request.Content!.Headers.ContentEncoding.Should().Equal("aes128gcm");
+        request.Content.Headers.ContentType!.MediaType.Should().Be("application/octet-stream");
+        request.Headers.Contains("Encryption").Should().BeFalse();
+        request.Headers.Contains("Crypto-Key").Should().BeFalse();
+        this.Token(request.Headers.GetValues("Authorization").Single()).Should().HaveCount(3);
+    }
+
+    [Test]
     [Description("The VAPID token is a valid ES256 JWT of the public key, the signature has 64 bytes (r and s of 32 bytes each)")]
     public void Vapid_Signature_Is_Valid_Test()
     {
@@ -109,7 +147,7 @@ public class WebPushEncryptionTests
                 this.vapid.PublicKey,
                 this.vapid.PrivateKey);
 
-            var token = headers["Authorization"]["WebPush ".Length..].Split('.');
+            var token = this.Token(headers["Authorization"]);
             var signature = FromBase64Url(token[2]);
 
             signature.Should().HaveCount(64);
@@ -185,7 +223,7 @@ public class WebPushEncryptionTests
             Payload,
             new Dictionary<string, object> { ["vapidDetails"] = this.vapid });
 
-        var jwt = request.Headers.Authorization!.Parameter!.Split('.');
+        var jwt = this.Token(request.Headers.GetValues("Authorization").Single());
 
         using var payload = JsonDocument.Parse(FromBase64Url(jwt[1]));
 
@@ -193,16 +231,20 @@ public class WebPushEncryptionTests
     }
 
     /// <summary>
-    /// Decrypts the aesgcm payload (draft-ietf-webpush-encryption-04) like the browser does.
+    /// Decrypts the aes128gcm payload (RFC 8291, RFC 8188) like the browser does.
     /// </summary>
     private string Decrypt(HttpRequestMessage request)
     {
-        var salt = FromBase64Url(request.Headers.GetValues("Encryption").Single()["salt=".Length..]);
+        request.Content!.Headers.ContentEncoding.Should().Equal("aes128gcm");
 
-        var serverPublicKey = FromBase64Url(
-            request.Headers.GetValues("Crypto-Key").Single().Split(';').Single(p => p.StartsWith("dh="))["dh=".Length..]);
+        var body = request.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult();
 
-        var body = request.Content!.ReadAsByteArrayAsync().GetAwaiter().GetResult();
+        // header: salt (16) || rs (4) || idlen (1) || keyid (the public key of the server)
+        var salt = body[..16];
+        BinaryPrimitives.ReadUInt32BigEndian(body.AsSpan(16)).Should().Be(4096);
+        body[20].Should().Be(65);
+        var serverPublicKey = body[21..86];
+        var record = body[86..];
 
         using var server = ECDiffieHellman.Create(
             new ECParameters { Curve = ECCurve.NamedCurves.nistP256, Q = FromUncompressed(serverPublicKey) });
@@ -214,24 +256,18 @@ public class WebPushEncryptionTests
             secret,
             32,
             this.browserAuth,
-            Encoding.ASCII.GetBytes("Content-Encoding: auth\0"));
+            [.. Encoding.ASCII.GetBytes("WebPush: info\0"), .. this.browserPublicKey, .. serverPublicKey]);
 
-        byte[] Info(string type) =>
-        [
-            .. Encoding.ASCII.GetBytes($"Content-Encoding: {type}\0P-256\0"), 0, 65, .. this.browserPublicKey, 0, 65,
-            .. serverPublicKey
-        ];
+        var key = HKDF.DeriveKey(HashAlgorithmName.SHA256, ikm, 16, salt, Encoding.ASCII.GetBytes("Content-Encoding: aes128gcm\0"));
+        var nonce = HKDF.DeriveKey(HashAlgorithmName.SHA256, ikm, 12, salt, Encoding.ASCII.GetBytes("Content-Encoding: nonce\0"));
 
-        var key = HKDF.DeriveKey(HashAlgorithmName.SHA256, ikm, 16, salt, Info("aesgcm"));
-        var nonce = HKDF.DeriveKey(HashAlgorithmName.SHA256, ikm, 12, salt, Info("nonce"));
-
-        var plain = new byte[body.Length - 16];
+        var plain = new byte[record.Length - 16];
 
         using (var aes = new AesGcm(key, 16))
         {
             try
             {
-                aes.Decrypt(nonce, body.AsSpan(0, plain.Length), body.AsSpan(plain.Length), plain);
+                aes.Decrypt(nonce, record.AsSpan(0, plain.Length), record.AsSpan(plain.Length), plain);
             }
             catch (AuthenticationTagMismatchException)
             {
@@ -239,9 +275,23 @@ public class WebPushEncryptionTests
             }
         }
 
-        var padding = (plain[0] << 8) | plain[1];
+        // the last record ends with the delimiter 0x02, followed by zero bytes of padding
+        var end = Array.LastIndexOf(plain, (byte)2);
+        plain.AsSpan(end + 1).ToArray().Should().AllSatisfy(b => b.Should().Be(0));
 
-        return Encoding.UTF8.GetString(plain, 2 + padding, plain.Length - 2 - padding);
+        return Encoding.UTF8.GetString(plain, 0, end);
+    }
+
+    /// <summary>
+    /// The token of the RFC 8292 Authorization header (vapid t=..., k=...); checks the public key.
+    /// </summary>
+    private string[] Token(string authorization)
+    {
+        var match = System.Text.RegularExpressions.Regex.Match(authorization, "^vapid t=([^,]+), k=(.+)$");
+        match.Success.Should().BeTrue(authorization);
+        match.Groups[2].Value.Should().Be(this.vapid.PublicKey);
+
+        return match.Groups[1].Value.Split('.');
     }
 
     private static byte[] ToUncompressed(ECPoint point) => [4, .. point.X, .. point.Y];

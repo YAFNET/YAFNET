@@ -32,7 +32,8 @@ public static class VapidHelper
 
     /// <summary>
     ///     This method takes the required VAPID parameters and returns the required
-    ///     header to be added to a Web Push Protocol Request.
+    ///     header to be added to a Web Push Protocol Request: the Authorization header of RFC 8292
+    ///     (vapid t=..., k=...).
     /// </summary>
     /// <param name="audience">This must be the origin of the push service.</param>
     /// <param name="subject">This should be a URL or a 'mailto:' email address</param>
@@ -69,9 +70,10 @@ public static class VapidHelper
         var signer = new JwsSigner(signingKey);
         var token = signer.GenerateSignature(header, jwtPayload);
 
+        // RFC 8292: the token and the public key (url safe base64 without padding) in one header
         var results = new Dictionary<string, string>
         {
-            {"Authorization", "WebPush " + token}, {"Crypto-Key", "p256ecdsa=" + publicKey}
+            {"Authorization", $"vapid t={token}, k={UrlBase64.Encode(UrlBase64.Decode(publicKey))}"}
         };
 
         return results;

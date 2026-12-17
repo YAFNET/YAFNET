@@ -209,7 +209,6 @@ public class WebPushClient : IWebPushClient
             }
         }
 
-        string cryptoKeyHeader = null;
         request.Headers.Add("TTL", timeToLive.ToString());
 
         foreach (var header in extraHeaders)
@@ -230,9 +229,9 @@ public class WebPushClient : IWebPushClient
             request.Content = new ByteArrayContent(encryptedPayload.Payload);
             request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
             request.Content.Headers.ContentLength = encryptedPayload.Payload.Length;
-            request.Content.Headers.ContentEncoding.Add("aesgcm");
-            request.Headers.Add("Encryption", $"salt={encryptedPayload.Base64EncodeSalt()}");
-            cryptoKeyHeader = $"dh={encryptedPayload.Base64EncodePublicKey()}";
+
+            // RFC 8291: the salt and the public key of the server are in the header of the encrypted content
+            request.Content.Headers.ContentEncoding.Add("aes128gcm");
         }
         else
         {
@@ -258,22 +257,14 @@ public class WebPushClient : IWebPushClient
 
             var vapidHeaders = VapidHelper.GetVapidHeaders(audience, currentVapidDetails.Subject,
                 currentVapidDetails.PublicKey, currentVapidDetails.PrivateKey, currentVapidDetails.Expiration);
+
             request.Headers.Add("Authorization", vapidHeaders["Authorization"]);
-            if (string.IsNullOrEmpty(cryptoKeyHeader))
-            {
-                cryptoKeyHeader = vapidHeaders["Crypto-Key"];
-            }
-            else
-            {
-                cryptoKeyHeader += $";{vapidHeaders["Crypto-Key"]}";
-            }
         }
         else if (isFcm && !string.IsNullOrEmpty(currentGcmApiKey))
         {
             request.Headers.TryAddWithoutValidation("Authorization", $"key={currentGcmApiKey}");
         }
 
-        request.Headers.Add("Crypto-Key", cryptoKeyHeader);
         return request;
     }
 

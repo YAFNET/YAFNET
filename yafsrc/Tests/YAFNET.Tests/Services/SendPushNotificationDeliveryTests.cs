@@ -123,7 +123,7 @@ public class SendPushNotificationDeliveryTests
         this.pushService.Requests.Select(r => r.Uri).Should().BeEquivalentTo(Endpoint, "https://updates.push.services.mozilla.com/wpush/v2/device-2");
 
         var request = this.pushService.Requests[0];
-        request.Authorization.Should().StartWith("WebPush ");
+        request.Authorization.Should().StartWith("vapid t=");
         request.Body.Should().NotBeEmpty();
         request.BodyText.Should().NotContain("Push topic", "the payload is encrypted");
 
