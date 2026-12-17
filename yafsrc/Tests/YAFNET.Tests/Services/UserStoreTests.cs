@@ -89,6 +89,45 @@ public class UserStoreTests
     }
 
     [Test]
+    [Description("The user of a sign-in (every request) is found by the stored name with the index of the user names, not by the case insensitive search that reads all users; another case is still found")]
+    public async Task Find_User_By_Name_Uses_The_Index_Test()
+    {
+        await this.CreateUserAsync("u1", "Alice");
+        await this.CreateUserAsync("u2", "Bob");
+
+        using var userManager = new AspNetUsersManager(
+            this.store,
+            Options.Create(new IdentityOptions()),
+            null,
+            [],
+            [],
+            new UpperInvariantLookupNormalizer(),
+            new IdentityErrorDescriber(),
+            null,
+            NullLogger<AspNetUsersManager>.Instance);
+
+        var statements = new List<string>();
+
+        OrmLiteConfig.BeforeExecFilter = cmd => statements.Add(cmd.CommandText);
+
+        try
+        {
+            (await userManager.FindUserByNameAsync("Alice")).Id.Should().Be("u1");
+
+            statements.Should().ContainSingle().Which.Should().NotContainEquivalentOf("lower(");
+
+            statements.Clear();
+
+            (await userManager.FindUserByNameAsync("bOB")).Id.Should().Be("u2", "the name is case insensitive");
+            (await userManager.FindUserByNameAsync("nobody")).Should().BeNull();
+        }
+        finally
+        {
+            OrmLiteConfig.BeforeExecFilter = null;
+        }
+    }
+
+    [Test]
     [Description("Finders return null for unknown users")]
     public async Task Find_Unknown_Test()
     {

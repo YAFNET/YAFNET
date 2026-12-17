@@ -239,7 +239,7 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     }
 
     /// <summary>
-    /// Finds a user by user name.
+    /// Finds a user by user name (case insensitive).
     /// </summary>
     /// <param name="userName">
     /// The user name.
@@ -247,9 +247,17 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     /// <returns>
     /// The user, or <c>null</c> if it was not found.
     /// </returns>
-    public Task<AspNetUsers> FindUserByNameAsync(string userName)
+    public async Task<AspNetUsers> FindUserByNameAsync(string userName)
     {
-        return this.FindByNameAsync(userName);
+        // the name of a sign-in (every request) is the stored name: it is found with the index of the user names,
+        // the case insensitive search of the store reads all users
+        if (userName != null && this.Store is UserStore store
+                             && await store.FindByExactNameAsync(userName, this.CancellationToken) is { } user)
+        {
+            return user;
+        }
+
+        return await this.FindByNameAsync(userName);
     }
 
     /// <summary>

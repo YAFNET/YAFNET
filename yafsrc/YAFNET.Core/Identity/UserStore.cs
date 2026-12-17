@@ -295,6 +295,26 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
     }
 
     /// <summary>
+    /// Finds a user by the user name as it is stored (case sensitive in SQLite and PostgreSQL), with the index of the
+    /// user names: <see cref="FindByNameAsync"/> compares the names in lower case and reads all users.
+    /// </summary>
+    /// <param name="userName">
+    /// The user name.
+    /// </param>
+    /// <param name="cancellationToken">The <see cref="T:System.Threading.CancellationToken" /> used to propagate notifications that the operation should be canceled.</param>
+    /// <returns>
+    /// The user, or <c>null</c> if it was not found.
+    /// </returns>
+    public Task<AspNetUsers> FindByExactNameAsync(string userName, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
+        return this.GetRepository<AspNetUsers>().GetSingleAsync(
+            u => u.UserName == userName,
+            cancellationToken: cancellationToken);
+    }
+
+    /// <summary>
     /// Saves the user in the table <c>AspNetUsers</c>.
     /// </summary>
     /// <param name="user">

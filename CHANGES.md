@@ -75,6 +75,7 @@ YetAnotherForum.NET Changelog
 * Topic page: the friend menu of the posts loads the friends of the page user once per request instead of two queries for each post (IFriends.IsBuddy())
 * Topic page: the reactions of all posts of a page (and of the posts loaded while reading) are loaded with one query instead of one query for each post, no query when no post of the page has reactions (new IReactions.LoadReactions())
 * Localization: a text without [ is returned without the two regular expressions that replace [b] and [/b]; they ran for every text of a page and took about a fifth of the CPU time of a page
+* Sign-in: the user of a request is found by the stored user name with the index of the user names; the case insensitive search (lower(UserName)) read all users on every request of a signed in member, it is only used when the name isn't found as it is (e.g. a name typed with other cases at login)
 
 ## 🐞 Bug fixes
 * Email Topic, Admin > Forums, Admin > Reindex: three messages showed a written "\n" (e.g. "Failed to send email.\n\nThe mail server ..." when the mail could not be sent, the message that a category with forums can not be deleted and the confirmation of the database recovery mode), in all languages; the sentences are separated by a space now
