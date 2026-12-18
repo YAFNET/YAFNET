@@ -83,6 +83,10 @@
             "#text": "Je bent lid sinds:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Mijn inhoud"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Messenger:"
           },

@@ -98,3 +98,95 @@
         transition: none;
     }
 }
+
+// The menu of the account pages and the own content (<profileMenu>)
+.profile-menu {
+    // the button that opens the menu on small screens
+    .profile-menu-toggle {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        width: 100%;
+        text-align: start;
+
+        .fa-chevron-down {
+            transition: transform .2s ease;
+        }
+
+        &:not(.collapsed) .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+    }
+
+    .nav-link > i {
+        flex-shrink: 0;
+    }
+
+    .profile-menu-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .profile-menu-group + .profile-menu-group {
+        margin-top: .75rem;
+        padding-top: .75rem;
+        border-top: 1px solid var(--bs-border-color);
+    }
+
+    .profile-menu-header {
+        padding: 0 .75rem .25rem;
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        color: var(--bs-secondary-color);
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .4rem .75rem;
+
+        &:not(.active) {
+            color: var(--bs-body-color);
+
+            > i {
+                color: var(--bs-secondary-color);
+            }
+
+            &:hover,
+            &:focus-visible {
+                background-color: var(--bs-tertiary-bg);
+            }
+        }
+
+        &.profile-menu-danger:not(.active) {
+            color: var(--bs-danger-text-emphasis);
+
+            > i {
+                color: inherit;
+            }
+        }
+    }
+
+    // small screens: the open menu is a card below the button
+    @media (max-width: 991.98px) {
+        > nav {
+            margin-top: .5rem;
+            padding: .75rem .5rem;
+            border: 1px solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius);
+        }
+    }
+
+    @media (min-width: 992px) {
+        width: 14rem;
+    }
+}
+
+// the page next to the menu may be smaller than its content (long titles), it would move below the menu
+.col-lg-auto:has(> .profile-menu) + .col {
+    min-width: 0;
+}

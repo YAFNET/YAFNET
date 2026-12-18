@@ -83,6 +83,10 @@
             "#text": "Esate narys nuo:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Mano turinys"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Messenger: "
           },

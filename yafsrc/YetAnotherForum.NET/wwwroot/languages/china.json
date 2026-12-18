@@ -83,6 +83,10 @@
             "#text": "注册日期:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "我的内容"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "即时通讯："
           },

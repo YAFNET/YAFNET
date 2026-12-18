@@ -83,6 +83,10 @@
             "#text": "Du har vært medlem siden:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Mitt innhold"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Messenger:"
           },

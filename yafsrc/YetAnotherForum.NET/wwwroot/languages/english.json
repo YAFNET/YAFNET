@@ -83,6 +83,10 @@
                     "#text": "You have been a member since:"
                 },
                 {
+                    "@tag": "MENU_CONTENT",
+                    "#text": "My Content"
+                },
+                {
                     "@tag": "MESSENGER",
                     "#text": "Messenger:"
                 },

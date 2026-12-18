@@ -83,6 +83,10 @@
             "#text": "Bu tarihten beri üyesiniz:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "İçeriğim"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Mesajlaşma Paneli:"
           },

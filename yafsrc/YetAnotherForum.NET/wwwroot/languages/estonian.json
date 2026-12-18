@@ -83,6 +83,10 @@
             "#text": "Olete foorumi liige alates:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Minu sisu"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Messenger:"
           },

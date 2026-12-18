@@ -83,6 +83,10 @@
             "#text": "É membro desde:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "O meu conteúdo"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Mensagens instantâneas:"
           },

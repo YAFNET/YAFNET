@@ -83,6 +83,10 @@
             "#text": "Olet ollut jäsen alkaen:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Oma sisältö"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Pikaviestin:"
           },

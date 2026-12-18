@@ -83,6 +83,10 @@
             "#text": "Sei membro dal:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "I miei contenuti"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Messenger:"
           },

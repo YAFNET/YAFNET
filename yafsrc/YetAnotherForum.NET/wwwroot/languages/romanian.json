@@ -83,6 +83,10 @@
             "#text": "Sunteți membru din:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Conținutul meu"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Mesager:"
           },

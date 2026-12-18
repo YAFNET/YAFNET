@@ -83,6 +83,10 @@
             "#text": "Du bist Mitglied seit:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Meine Inhalte"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Private Nachrichten:"
           },

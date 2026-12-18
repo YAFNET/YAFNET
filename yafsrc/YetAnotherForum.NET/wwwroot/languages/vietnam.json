@@ -83,6 +83,10 @@
             "#text": "Bạn là thành viên từ:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Nội dung của tôi"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Messenger:"
           },

@@ -83,6 +83,10 @@
             "#text": "Jste členem od:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Můj obsah"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Messenger:"
           },
