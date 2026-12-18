@@ -7356,6 +7356,14 @@
             "#text": "Povolit zobrazení seznamu uživatelů pro:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Oprávnění k zobrazení pro tisk:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Povolit zobrazení témat pro tisk (všechny příspěvky tématu na jedné stránce, které roboti rádi používají ke čtení obsahu fóra) pro:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Oprávnění k prohlížení profilu:"
           },

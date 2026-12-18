@@ -184,6 +184,8 @@ public abstract class ForumPage : PageModel,
                 .HandleRequest((ViewPermissions)BoardContext.Current.BoardSettings.ActiveUsersViewPermissions),
             ForumPages.Members => this.Get<IPermissions>()
                 .HandleRequest((ViewPermissions)BoardContext.Current.BoardSettings.MembersListViewPermissions),
+            ForumPages.PrintTopic => this.Get<IPermissions>()
+                .HandleRequest((ViewPermissions)BoardContext.Current.BoardSettings.PrintTopicViewPermissions),
             ForumPages.UserProfile or ForumPages.Albums or ForumPages.Album => this.Get<IPermissions>()
                 .HandleRequest((ViewPermissions)BoardContext.Current.BoardSettings.ProfileViewPermissions),
             ForumPages.Search => this.Get<IPermissions>()

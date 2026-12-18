@@ -7356,6 +7356,14 @@
             "#text": "Permitir ver la lista de miembros a:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Permisos de la vista de impresión:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Permitir la vista de impresión de los temas (todos los mensajes de un tema en una página, que los bots suelen usar para leer el contenido del foro) a:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Permisos para ver perfiles:"
           },

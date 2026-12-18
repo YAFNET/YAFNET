@@ -135,6 +135,13 @@ public class HostSettingsModel : AdminPage
     public List<SelectListItem> MembersListViewPermissionsList { get; set; }
 
     /// <summary>
+    /// Gets or sets the print topic view permissions list.
+    /// </summary>
+    /// <value>The print topic view permissions list.</value>
+    [BindProperty]
+    public List<SelectListItem> PrintTopicViewPermissionsList { get; set; }
+
+    /// <summary>
     /// Gets or sets the active users view permissions list.
     /// </summary>
     /// <value>The active users view permissions list.</value>
@@ -476,6 +483,7 @@ public class HostSettingsModel : AdminPage
         this.ReportPostPermissionsList = dropDownLists;
         this.ProfileViewPermissionsList = dropDownLists;
         this.MembersListViewPermissionsList = dropDownLists;
+        this.PrintTopicViewPermissionsList = dropDownLists;
         this.ActiveUsersViewPermissionsList = dropDownLists;
         this.SearchPermissionsList = dropDownLists;
         this.ShowHelpToList = dropDownLists;

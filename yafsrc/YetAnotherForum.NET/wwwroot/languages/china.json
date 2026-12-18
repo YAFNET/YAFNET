@@ -7356,6 +7356,14 @@
             "#text": "允许以下用户查看会员列表："
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "打印视图权限："
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "允许以下用户使用主题的打印视图（一个页面显示主题的所有帖子，机器人常用它来抓取论坛内容）："
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "个人资料查看权限："
           },

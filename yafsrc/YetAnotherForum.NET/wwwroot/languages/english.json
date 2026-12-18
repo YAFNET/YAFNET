@@ -7356,6 +7356,14 @@
                     "#text": "Allow viewing of members list to:"
                 },
                 {
+                    "@tag": "VIEWPRINTTOPIC_PERMISSION",
+                    "#text": "Print View Permissions:"
+                },
+                {
+                    "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+                    "#text": "Allow the print view of topics (all posts of a topic on one page, which bots like to use to read the content of the forum) to:"
+                },
+                {
                     "@tag": "VIEWPROFILE_PERMISSION",
                     "#text": "Profile Viewing Permissions:"
                 },

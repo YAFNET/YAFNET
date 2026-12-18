@@ -7356,6 +7356,14 @@
             "#text": "Cho phép xem danh sách thành viên:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Quyền xem bản in:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Cho phép xem bản in của chủ đề (tất cả bài viết của một chủ đề trên một trang, thường bị bot dùng để đọc nội dung diễn đàn) đối với:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Quyền xem hồ sơ:"
           },

@@ -7348,6 +7348,14 @@
             "#text": "Ansehen der Mitgliederliste erlauben für:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Berechtigung für die Druckansicht:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Die Druckansicht der Themen (alle Beiträge eines Themas auf einer Seite, die Bots gern zum Auslesen des Forums nutzen) erlauben für:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Berechtigung zum Ansehen von Profilen:"
           },

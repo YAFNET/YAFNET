@@ -7356,6 +7356,14 @@
             "#text": "Luba liikmete loendit vaadata:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Prindivaate õigused:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Luba teemade prindivaade (kõik teema postitused ühel lehel, mida robotid kasutavad meelsasti foorumi sisu lugemiseks) kasutajatele:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Profiili vaatamise õigused:"
           },

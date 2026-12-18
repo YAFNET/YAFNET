@@ -7356,6 +7356,14 @@
             "#text": "Üye listesinin görüntülenmesine izin ver:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Yazdırma görünümü izinleri:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Konuların yazdırma görünümüne (bir konunun tüm iletileri tek sayfada; botlar forumun içeriğini okumak için bunu kullanmayı sever) izin ver:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Profil Görüntüleme İzinleri:"
           },

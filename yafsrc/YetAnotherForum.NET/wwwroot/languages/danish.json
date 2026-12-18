@@ -7356,6 +7356,14 @@
             "#text": "Tillad visning af medlemslisten for:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Tilladelser til udskriftsvisning:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Tillad udskriftsvisningen af emner (alle indlæg i et emne på én side, som bots gerne bruger til at læse forummets indhold) for:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Profilvisningstilladelser:"
           },

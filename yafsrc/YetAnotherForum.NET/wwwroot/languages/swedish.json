@@ -7356,6 +7356,14 @@
             "#text": "Tillåt visning av medlemslistan för:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Behörigheter för utskriftsvyn:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Tillåt utskriftsvyn av ämnen (alla inlägg i ett ämne på en sida, som botar gärna använder för att läsa forumets innehåll) för:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Behörigheter för att se profiler:"
           },

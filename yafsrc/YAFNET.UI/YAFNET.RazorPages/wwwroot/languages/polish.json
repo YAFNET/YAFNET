@@ -7356,6 +7356,14 @@
             "#text": "Zezwalaj na przeglądanie listy użytkowników:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Uprawnienia do widoku wydruku:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Zezwalaj na widok wydruku tematów (wszystkie posty tematu na jednej stronie, z którego boty chętnie korzystają, aby czytać treść forum) dla:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Uprawnienia do przeglądania profilu:"
           },

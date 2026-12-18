@@ -7356,6 +7356,14 @@
             "#text": "Salli jäsenluettelon katselu ryhmälle:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Tulostusnäkymän oikeudet:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Salli aiheiden tulostusnäkymä (kaikki aiheen viestit yhdellä sivulla, jota botit käyttävät mielellään foorumin sisällön lukemiseen) käyttäjille:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Profiilien katseluoikeudet:"
           },

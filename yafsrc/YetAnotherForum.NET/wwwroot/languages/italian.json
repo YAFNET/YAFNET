@@ -7356,6 +7356,14 @@
             "#text": "Consentire la visualizzazione dell'elenco dei membri a:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Permessi della vista di stampa:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Consenti la vista di stampa delle discussioni (tutti i messaggi di una discussione in una pagina, che i bot usano volentieri per leggere il contenuto del forum) a:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Permessi di visualizzazione del profilo:"
           },

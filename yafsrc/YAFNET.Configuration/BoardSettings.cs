@@ -882,6 +882,17 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets who can view the print view of a topic (a <see cref="Types.Constants.ViewPermissions"/> value);
+    /// it shows all posts of a topic on one page, which bots use to read the content of the forum.
+    /// </summary>
+    public int PrintTopicViewPermissions
+    {
+        get => this.Registry.GetValue("PrintTopicViewPermissions", (int)ViewPermissions.RegisteredUsers);
+
+        set => this.Registry.SetValue("PrintTopicViewPermissions", value);
+    }
+
+    /// <summary>
     /// Gets or sets the number of topics in the active discussions list of the forum index.
     /// </summary>
     public int ActiveDiscussionsCount

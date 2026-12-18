@@ -1522,6 +1522,13 @@
 					<select class="form-select" asp-for="Input.MembersListViewPermissions" asp-items="Model.MembersListViewPermissionsList">
 					</select>
 				</div>
+				<div class="mb-3 col-md-6">
+					<label class="form-label" info-button="true"
+					       asp-for="Input.PrintTopicViewPermissions"
+					       localized-tag="VIEWPRINTTOPIC_PERMISSION"></label>
+					<select class="form-select" asp-for="Input.PrintTopicViewPermissions" asp-items="Model.PrintTopicViewPermissionsList">
+					</select>
+				</div>
 			</div>
 		</div>
 	</div>

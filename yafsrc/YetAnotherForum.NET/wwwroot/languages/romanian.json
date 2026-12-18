@@ -7356,6 +7356,14 @@
             "#text": "Permiteți vizualizarea listei de membri pentru:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Permisiuni pentru vizualizarea de imprimare:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Permite vizualizarea de imprimare a subiectelor (toate mesajele unui subiect pe o singură pagină, pe care roboții o folosesc pentru a citi conținutul forumului) pentru:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Permisiuni de vizualizare a profilului:"
           },

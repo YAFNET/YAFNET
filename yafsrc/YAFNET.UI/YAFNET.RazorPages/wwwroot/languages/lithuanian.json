@@ -7356,6 +7356,14 @@
             "#text": "Leisti peržiūrėti narių sąrašą:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Spausdinimo rodinio teisės:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Leisti temų spausdinimo rodinį (visi temos pranešimai viename puslapyje, kurį robotai mėgsta naudoti forumo turiniui skaityti) šiems naudotojams:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Profilio peržiūros leidimai:"
           },

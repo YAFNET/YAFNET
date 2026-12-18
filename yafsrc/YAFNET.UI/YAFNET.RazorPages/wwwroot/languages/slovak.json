@@ -7356,6 +7356,14 @@
             "#text": "Povoliť zobrazenie zoznamu členov pre:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Oprávnenia na zobrazenie na tlač:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Povoliť zobrazenie tém na tlač (všetky príspevky témy na jednej stránke, ktoré roboty radi používajú na čítanie obsahu fóra) pre:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Oprávnenia na zobrazenie profilu:"
           },

@@ -292,14 +292,17 @@
                                 asp-route-t="@Model.PageBoardContext.PageTopicID"></button>
                     }
 
-                    <a text-localized-tag="PRINTTOPIC" text-localized-page="POSTS"
-                       icon="print"
-                       button-style="None"
-                       class="dropdown-item"
-                       href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.PrintTopic, new { t = Model.PageBoardContext.PageTopicID }))"></a>
+                    @if (Model.Get<IPermissions>().Check(Model.PageBoardContext.BoardSettings.PrintTopicViewPermissions))
+                    {
+                        <a text-localized-tag="PRINTTOPIC" text-localized-page="POSTS"
+                           icon="print"
+                           button-style="None"
+                           class="dropdown-item"
+                           href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.PrintTopic, new { t = Model.PageBoardContext.PageTopicID }))"></a>
+                    }
 
                     @* saves the print view of the topic for reading offline (shown by the script when the service worker runs) *@
-                    @if (!Model.PageBoardContext.IsGuest)
+                    @if (!Model.PageBoardContext.IsGuest && Model.Get<IPermissions>().Check(Model.PageBoardContext.BoardSettings.PrintTopicViewPermissions))
                     {
                         <button type="button" class="dropdown-item d-none" id="OfflineSave"
                                 data-offline-id="@Model.PageBoardContext.PageTopicID"

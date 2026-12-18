@@ -927,6 +927,11 @@ public class HostSettingsInputModel
     public int MembersListViewPermissions { get; set; }
 
     /// <summary>
+    /// Gets or sets who can view the print view of a topic (a <see cref="YAF.Types.Constants.ViewPermissions"/> value).
+    /// </summary>
+    public int PrintTopicViewPermissions { get; set; }
+
+    /// <summary>
     /// Gets or sets the maximum file size of an uploaded avatar, in bytes.
     /// </summary>
     public string AvatarSize { get; set; }

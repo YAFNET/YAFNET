@@ -7356,6 +7356,14 @@
             "#text": "Bekijken van de ledenlijst toestaan voor:"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Rechten voor de afdrukweergave:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "De afdrukweergave van onderwerpen (alle berichten van een onderwerp op één pagina, die bots graag gebruiken om de inhoud van het forum te lezen) toestaan voor:"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Machtigingen voor het bekijken van profielen:"
           },

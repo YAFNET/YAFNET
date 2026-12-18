@@ -7356,6 +7356,14 @@
             "#text": "Permettre la visualisation de la liste des membres à :"
           },
           {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Permissions de la vue d'impression :"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Autoriser la vue d'impression des sujets (tous les messages d'un sujet sur une seule page, que les robots utilisent volontiers pour lire le contenu du forum) à :"
+          },
+          {
             "@tag": "VIEWPROFILE_PERMISSION",
             "#text": "Permissions de visualisation du profil :"
           },

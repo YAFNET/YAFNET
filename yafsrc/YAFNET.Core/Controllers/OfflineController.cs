@@ -62,7 +62,9 @@ public class OfflineController : ForumBaseController
     [HttpGet("Topics")]
     public ActionResult<List<OfflineTopic>> Topics()
     {
-        if (this.PageBoardContext.IsGuest)
+        // the saved copy is the print view of the topic
+        if (this.PageBoardContext.IsGuest
+            || !this.Get<IPermissions>().Check(this.PageBoardContext.BoardSettings.PrintTopicViewPermissions))
         {
             return this.Ok(new List<OfflineTopic>());
         }
