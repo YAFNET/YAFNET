@@ -65,8 +65,8 @@
 
 		</li>
 	}
-			<li class="nav-item dropdown dropstart">
-				<a class="nav-link dropdown-toggle nav-link-user-dropdown" role="button" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+			<li class="nav-item dropdown">
+				<a id="userDropdown" class="nav-link dropdown-toggle nav-link-user-dropdown" role="button" href="#" data-bs-toggle="dropdown" aria-expanded="false">
 					<span class="badge text-light-emphasis bg-light-subtle p-0 border border-light mx-1">
 						<img class="img-navbar-avatar rounded align-middle"
 							 alt="avatar"
@@ -81,253 +81,17 @@
 						</span>
 					}
 				</a>
-				<div class="dropdown-menu" aria-labelledby="userDropdown">
-
-					<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.MyAccount ? "dropdown-item active" : "dropdown-item")"
-					   bs-toggle="tooltip"
-					   asp-page="@ForumPages.MyAccount.GetPageName()"
-					   role="button"
-					   text-localized-page="TOOLBAR"
-					   text-localized-tag="MYPROFILE"
-					   title-localized-page="TOOLBAR"
-					   title-localized-tag="MYPROFILE_TITLE"
-					   icon="address-card">
-					</a>
-
-					<a class="@Html.Raw(Current.CurrentForumPage.PageName is ForumPages.Profile_EditProfile or ForumPages.Profile_EditSettings or ForumPages.Profile_ChangePassword or ForumPages.Profile_Attachments or ForumPages.Profile_EditAvatar or ForumPages.Profile_EditSignature or ForumPages.Profile_Subscriptions or ForumPages.Profile_BlockOptions ? "dropdown-item dropdown-submenu dropdown-toggle active" : "dropdown-item dropdown-submenu dropdown-toggle")"
-					   href="#"
-					   bs-toggle="dropdown"
-					   role="button"
-					   text-localized-page="TOOLBAR"
-					   text-localized-tag="MYSETTINGS"
-					   icon="user-cog">
-					</a>
-					<div class="dropdown-menu">
-						<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.Profile_EditProfile ? "dropdown-item active" : "dropdown-item")"
-						   bs-toggle="tooltip"
-						   asp-page="@ForumPages.Profile_EditProfile.GetPageName()"
-						   role="button"
-						   text-localized-page="TOOLBAR"
-						   text-localized-tag="EDIT_PROFILE"
-						   title-localized-page="TOOLBAR"
-						   title-localized-tag="EDIT_PROFILE"
-						   icon="user-edit">
-						</a>
-						<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.Profile_EditSettings ? "dropdown-item active" : "dropdown-item")"
-						   bs-toggle="tooltip"
-						   asp-page="@ForumPages.Profile_EditSettings.GetPageName()"
-						   role="button"
-						   text-localized-page="ACCOUNT"
-						   text-localized-tag="EDIT_SETTINGS"
-						   title-localized-page="ACCOUNT"
-						   title-localized-tag="EDIT_SETTINGS"
-						   icon="user-cog">
-						</a>
-						<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.Profile_Attachments ? "dropdown-item active" : "dropdown-item")"
-						   bs-toggle="tooltip"
-						   asp-page="@ForumPages.Profile_Attachments.GetPageName()"
-						   role="button"
-						   text-localized-page="ATTACHMENTS"
-						   text-localized-tag="TITLE"
-						   title-localized-page="ATTACHMENTS"
-						   title-localized-tag="TITLE"
-						   icon="paperclip">
-						</a>
-
-						@if (Current.BoardSettings.AvatarUpload || Current.BoardSettings.AvatarGallery)
-						{
-							<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.Profile_EditAvatar ? "dropdown-item active" : "dropdown-item")"
-							   bs-toggle="tooltip"
-							   asp-page="@ForumPages.Profile_EditAvatar.GetPageName()"
-							   role="button"
-							   text-localized-page="ACCOUNT"
-							   text-localized-tag="EDIT_AVATAR"
-							   title-localized-page="ACCOUNT"
-							   title-localized-tag="EDIT_AVATAR"
-							   icon="user-tie">
-							</a>
-						}
-
-						@if (Current.BoardSettings.AllowSignatures)
-						{
-							<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.Profile_EditSignature ? "dropdown-item active" : "dropdown-item")"
-							   bs-toggle="tooltip"
-							   asp-page="@ForumPages.Profile_EditSignature.GetPageName()"
-							   role="button"
-							   text-localized-page="ACCOUNT"
-							   text-localized-tag="SIGNATURE"
-							   title-localized-page="ACCOUNT"
-							   title-localized-tag="SIGNATURE"
-							   icon="signature">
-							</a>
-						}
-
-						<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.Profile_Subscriptions ? "dropdown-item active" : "dropdown-item")"
-						   bs-toggle="tooltip"
-						   asp-page="@ForumPages.Profile_Subscriptions.GetPageName()"
-						   role="button"
-						   text-localized-page="ACCOUNT"
-						   text-localized-tag="SUBSCRIPTIONS"
-						   title-localized-page="ACCOUNT"
-						   title-localized-tag="SUBSCRIPTIONS"
-						   icon="envelope">
-						</a>
-
-						<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.Profile_BlockOptions ? "dropdown-item active" : "dropdown-item")"
-						   bs-toggle="tooltip"
-						   asp-page="@ForumPages.Profile_BlockOptions.GetPageName()"
-						   role="button"
-						   text-localized-page="BLOCK_OPTIONS"
-						   text-localized-tag="TITLE"
-						   title-localized-page="BLOCK_OPTIONS"
-						   title-localized-tag="TITLE"
-						   icon="user-lock">
-						</a>
-
-						@* the host application manages the accounts: no password change and account deletion in the forum *@
-						@if (!Current.Get<BoardConfiguration>().HostManagesAccounts)
-						{
-							<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.Profile_ChangePassword ? "dropdown-item active" : "dropdown-item")"
-							   bs-toggle="tooltip"
-							   asp-page="@ForumPages.Profile_ChangePassword.GetPageName()"
-							   role="button"
-							   text-localized-page="ACCOUNT"
-							   text-localized-tag="CHANGE_PASSWORD"
-							   title-localized-page="ACCOUNT"
-							   title-localized-tag="CHANGE_PASSWORD"
-							   icon="lock">
-							</a>
-						}
-
-						@if (!Current.PageUser.UserFlags.IsHostAdmin && !Current.Get<BoardConfiguration>().HostManagesAccounts)
-						{
-							<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.Profile_DeleteAccount ? "dropdown-item active" : "dropdown-item")"
-							   bs-toggle="tooltip"
-							   asp-page="@ForumPages.Profile_DeleteAccount.GetPageName()"
-							   role="button"
-							   text-localized-page="ACCOUNT"
-							   text-localized-tag="DELETE_ACCOUNT"
-							   title-localized-page="ACCOUNT"
-							   title-localized-tag="DELETE_ACCOUNT"
-							   icon="user-alt-slash">
-							</a>
-						}
-					</div>
-
-					<div class="dropdown-divider"></div>
-
-					@if (Current.BoardSettings.AllowPrivateMessages && !Current.IsSuspended)
-					{
-						<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.MyMessages ? "dropdown-item active" : "dropdown-item")"
-						   bs-toggle="tooltip"
-						   asp-page="@ForumPages.MyMessages.GetPageName()"
-						   role="button"
-						   title-localized-page="TOOLBAR"
-						   title-localized-tag="INBOX_TITLE">
-							@Html.Icon("inbox")@Html.LocalizedText("TOOLBAR", "INBOX")
-							@if (Current.UnreadPrivate > 0)
-							{
-								<span class="badge text-bg-danger" title="@Html.LocalizedTextFormatted("NEWPM", Current.UnreadPrivate.ToString())">
-									@Current.UnreadPrivate
-									<span class="visually-hidden">
-										@Html.LocalizedTextFormatted("NEWPM", Current.UnreadPrivate.ToString())
-									</span>
-								</span>
-							}
-						</a>
-					}
-
-					@if (Current.BoardSettings.EnableBuddyList && !Current.IsSuspended)
-					{
-						<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.MyFriends ? "dropdown-item active" : "dropdown-item")"
-						   bs-toggle="tooltip"
-						   asp-page="@ForumPages.MyFriends.GetPageName()"
-						   role="button"
-						   title-localized-page="TOOLBAR"
-						   title-localized-tag="BUDDIES_TITLE">
-							@Html.Icon("users")@Html.LocalizedText("TOOLBAR", "BUDDIES")
-							@if (Current.PendingBuddies > 0)
-							{
-								<span class="badge text-bg-danger" title="@Html.LocalizedTextFormatted("BUDDYREQUEST", Current.PendingBuddies.ToString())">
-									@Current.PendingBuddies
-									<span class="visually-hidden">
-										@Html.LocalizedTextFormatted("BUDDYREQUEST", Current.PendingBuddies.ToString())
-									</span>
-								</span>
-							}
-						</a>
-					}
-
-					@if (Current.BoardSettings.EnableAlbum && Current.NumAlbums > 0 && !Current.IsSuspended)
-					{
-						<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.Albums ? "dropdown-item active" : "dropdown-item")"
-						   bs-toggle="tooltip"
-						   asp-page="@ForumPages.Albums.GetPageName()"
-						   asp-route-u="@Current.PageUserID"
-						   role="button"
-						   text-localized-page="TOOLBAR"
-						   text-localized-tag="MYALBUMS"
-						   title-localized-page="TOOLBAR"
-						   title-localized-tag="MYALBUMS_TITLE"
-						   icon="images">
-						</a>
-					}
-
-					<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.MyTopics ? "dropdown-item active" : "dropdown-item")"
-					   bs-toggle="tooltip"
-					   asp-page="@ForumPages.MyTopics.GetPageName()"
-					   role="button"
-					   text-localized-page="TOOLBAR"
-					   text-localized-tag="MYTOPICS"
-					   title-localized-page="TOOLBAR"
-					   title-localized-tag="MYTOPICS_TITLE"
-					   icon="comment">
-					</a>
-
-					<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.MyDrafts ? "dropdown-item active" : "dropdown-item")"
-					   bs-toggle="tooltip"
-					   asp-page="@ForumPages.MyDrafts.GetPageName()"
-					   role="button"
-					   text-localized-page="TOOLBAR"
-					   text-localized-tag="MYDRAFTS"
-					   title-localized-page="TOOLBAR"
-					   title-localized-tag="MYDRAFTS_TITLE"
-					   icon="floppy-disk">
-					</a>
-
-					<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.MyBookmarks ? "dropdown-item active" : "dropdown-item")"
-					   bs-toggle="tooltip"
-					   asp-page="@ForumPages.MyBookmarks.GetPageName()"
-					   role="button"
-					   text-localized-page="TOOLBAR"
-					   text-localized-tag="MYBOOKMARKS"
-					   title-localized-page="TOOLBAR"
-					   title-localized-tag="MYBOOKMARKS_TITLE"
-					   icon="bookmark">
-					</a>
-
-					@if (Current.BoardSettings.EnableAchievements)
-					{
-						<a class="@Html.Raw(Current.CurrentForumPage.PageName == ForumPages.MyAchievements ? "dropdown-item active" : "dropdown-item")"
-						   bs-toggle="tooltip"
-						   asp-page="@ForumPages.MyAchievements.GetPageName()"
-						   role="button"
-						   text-localized-page="TOOLBAR"
-						   text-localized-tag="MYACHIEVEMENTS"
-						   title-localized-page="TOOLBAR"
-						   title-localized-tag="MYACHIEVEMENTS_TITLE"
-						   icon="trophy">
-						</a>
-					}
+				<div class="dropdown-menu dropdown-menu-end dropdown-menu-user" aria-labelledby="userDropdown">
+					@Html.UserMenu()
 
 					@Html.PluginMenu(ForumMenu.User)
 
 					<div class="dropdown-divider"></div>
 
-					<a class="btn btn-primary dropdown-item"
+					<a id="LogOutLink"
+					   class="dropdown-item"
 					   role="button"
 					   href="javascript:LogOutClick()"
-					   aria-label="sign-out-alt"
 					   icon="sign-out-alt"
 					   text-localized-page="TOOLBAR"
 					   text-localized-tag="LOGOUT"

@@ -339,7 +339,7 @@ public static class PageExtensions
         public async Task<bool> LogOutUserAsync()
         {
             await page.Locator(".nav-link-user-dropdown").ClickAsync();
-            await page.Locator("//a[contains(@aria-label, 'sign-out-alt')]").ClickAsync();
+            await page.Locator("#LogOutLink").ClickAsync();
 
             await page.SubmitAndWaitAsync(page.Locator(".bootbox-accept"));
 

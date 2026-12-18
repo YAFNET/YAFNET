@@ -24,6 +24,8 @@
 
 namespace YAF.Web.TagHelpers;
 
+using YAF.Web.Helpers;
+
 /// <summary>
 /// Renders the <c>&lt;profileMenu&gt;</c> tag: the navigation of the account pages and the own content (messages,
 /// friends, topics, drafts, ...) of the current user.
@@ -69,11 +71,12 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         output.Attributes.SetAttribute(HtmlAttribute.Class, "profile-menu");
 
         var accountTitle = this.GetText("TOOLBAR", "MYPROFILE");
-        var account = this.GetAccountItems();
-        var content = this.GetContentItems();
-        var settings = this.GetSettingsItems();
+        var items = new ProfileMenuItems(this.PageContext);
+        var account = items.GetAccountItems();
+        var content = items.GetContentItems();
+        var settings = items.GetSettingsItems();
 
-        var activePage = GetActivePage();
+        var activePage = items.GetActivePage();
         var current = account.Concat(content).Concat(settings).FirstOrDefault(item => item.Page == activePage);
 
         output.Content.AppendHtml(
@@ -85,26 +88,15 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         nav.MergeAttribute(HtmlAttribute.Id, MenuId);
         nav.MergeAttribute("aria-label", accountTitle);
 
-        nav.InnerHtml.AppendHtml(this.RenderGroup("Account", accountTitle, account, activePage));
+        nav.InnerHtml.AppendHtml(RenderGroup(items, "Account", accountTitle, account, activePage));
         nav.InnerHtml.AppendHtml(
-            this.RenderGroup("Content", this.GetText("ACCOUNT", "MENU_CONTENT"), content, activePage));
+            RenderGroup(items, "Content", this.GetText("ACCOUNT", "MENU_CONTENT"), content, activePage));
         nav.InnerHtml.AppendHtml(
-            this.RenderGroup("Settings", this.GetText("TOOLBAR", "MYSETTINGS"), settings, activePage));
+            RenderGroup(items, "Settings", this.GetText("TOOLBAR", "MYSETTINGS"), settings, activePage));
 
         output.Content.AppendHtml(nav);
 
         return Task.CompletedTask;
-    }
-
-    /// <summary>
-    /// Gets the page whose link is active: the album pages belong to the albums.
-    /// </summary>
-    /// <returns>The page.</returns>
-    private static ForumPages GetActivePage()
-    {
-        var page = BoardContext.Current.CurrentForumPage.PageName;
-
-        return page is ForumPages.Album or ForumPages.EditAlbumImages ? ForumPages.Albums : page;
     }
 
     /// <summary>
@@ -128,176 +120,24 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         button.MergeAttribute("aria-controls", MenuId);
         button.MergeAttribute("aria-expanded", "false");
 
-        button.InnerHtml.AppendHtml(RenderIcon(iconName));
+        button.InnerHtml.AppendHtml(ProfileMenuItems.RenderIcon(iconName));
 
         var span = new TagBuilder(HtmlTag.Span);
         span.AddCssClass("profile-menu-text");
         span.InnerHtml.Append(text);
 
         button.InnerHtml.AppendHtml(span);
-        button.InnerHtml.AppendHtml(RenderIcon("chevron-down"));
+        button.InnerHtml.AppendHtml(ProfileMenuItems.RenderIcon("chevron-down"));
 
         return button;
     }
 
     /// <summary>
-    /// Renders an icon.
-    /// </summary>
-    /// <param name="iconName">
-    /// The name of the icon without the <c>fa-</c> prefix.
-    /// </param>
-    /// <returns>The icon.</returns>
-    private static TagBuilder RenderIcon(string iconName)
-    {
-        var icon = new TagBuilder(HtmlTag.I);
-
-        icon.AddCssClass($"fas fa-{iconName} fa-fw");
-        icon.MergeAttribute("aria-hidden", "true");
-
-        return icon;
-    }
-
-    /// <summary>
-    /// Gets the links to the account, the public profile and the notifications.
-    /// </summary>
-    /// <returns>The links.</returns>
-    private List<MenuItem> GetAccountItems()
-    {
-        var items = new List<MenuItem>
-                        {
-                            new(ForumPages.MyAccount, this.GetText("ACCOUNT", "YOUR_ACCOUNT"), "address-card"),
-                            new(ForumPages.UserProfile, this.GetText("ACCOUNT", "VIEW_PROFILE"), "user")
-                                {
-                                    Parameter = new
-                                                    {
-                                                        u = this.PageContext.PageUserID,
-                                                        name = this.PageContext.MembershipUser.UserName
-                                                    }
-                                }
-                        };
-
-        if (this.PageContext.PageUser.Activity)
-        {
-            items.Add(
-                new MenuItem(ForumPages.Notification, this.GetText("ACCOUNT", "YOUR_NOTIFIY"), "bell")
-                    {
-                        Count = this.PageContext.Mention + this.PageContext.Quoted + this.PageContext.ReceivedThanks +
-                                this.PageContext.WatchTopic + this.PageContext.UnlockedAchievements +
-                                this.PageContext.Moderation,
-                        CountText = this.GetText("TOOLBAR", "NEWPM")
-                    });
-        }
-
-        return items;
-    }
-
-    /// <summary>
-    /// Gets the links to the content of the user: messages, friends, topics, drafts, bookmarks, albums,
-    /// achievements and attachments.
-    /// </summary>
-    /// <returns>The links.</returns>
-    private List<MenuItem> GetContentItems()
-    {
-        var boardSettings = this.PageContext.BoardSettings;
-        var items = new List<MenuItem>();
-
-        if (boardSettings.AllowPrivateMessages && !this.PageContext.IsSuspended)
-        {
-            items.Add(
-                new MenuItem(ForumPages.MyMessages, this.GetText("TOOLBAR", "INBOX"), "inbox")
-                    {
-                        Count = this.PageContext.UnreadPrivate, CountText = this.GetText("TOOLBAR", "NEWPM")
-                    });
-        }
-
-        if (boardSettings.EnableBuddyList && !this.PageContext.IsSuspended)
-        {
-            items.Add(
-                new MenuItem(ForumPages.MyFriends, this.GetText("TOOLBAR", "BUDDIES"), "users")
-                    {
-                        Count = this.PageContext.PendingBuddies, CountText = this.GetText("TOOLBAR", "BUDDYREQUEST")
-                    });
-        }
-
-        items.Add(new MenuItem(ForumPages.MyTopics, this.GetText("TOOLBAR", "MYTOPICS"), "comment"));
-        items.Add(new MenuItem(ForumPages.MyDrafts, this.GetText("TOOLBAR", "MYDRAFTS"), "floppy-disk"));
-        items.Add(new MenuItem(ForumPages.MyBookmarks, this.GetText("TOOLBAR", "MYBOOKMARKS"), "bookmark"));
-
-        if (boardSettings.EnableAlbum && !this.PageContext.IsSuspended)
-        {
-            items.Add(
-                new MenuItem(ForumPages.Albums, this.GetText("TOOLBAR", "MYALBUMS"), "images")
-                    {
-                        Parameter = new { u = this.PageContext.PageUserID }
-                    });
-        }
-
-        if (boardSettings.EnableAchievements)
-        {
-            items.Add(new MenuItem(ForumPages.MyAchievements, this.GetText("TOOLBAR", "MYACHIEVEMENTS"), "trophy"));
-        }
-
-        if (this.PageContext.UploadAccess)
-        {
-            items.Add(new MenuItem(ForumPages.Profile_Attachments, this.GetText("ATTACHMENTS", "TITLE"), "paperclip"));
-        }
-
-        return items;
-    }
-
-    /// <summary>
-    /// Gets the links to the settings of the profile and the account.
-    /// </summary>
-    /// <returns>The links.</returns>
-    private List<MenuItem> GetSettingsItems()
-    {
-        var boardSettings = this.PageContext.BoardSettings;
-
-        var items = new List<MenuItem>
-                        {
-                            new(ForumPages.Profile_EditProfile, this.GetText("ACCOUNT", "EDIT_PROFILE"), "user-edit"),
-                            new(ForumPages.Profile_EditSettings, this.GetText("ACCOUNT", "EDIT_SETTINGS"), "user-cog")
-                        };
-
-        if (boardSettings.AvatarUpload || boardSettings.AvatarGallery)
-        {
-            items.Add(new MenuItem(ForumPages.Profile_EditAvatar, this.GetText("ACCOUNT", "EDIT_AVATAR"), "user-tie"));
-        }
-
-        if (boardSettings.AllowSignatures)
-        {
-            items.Add(
-                new MenuItem(ForumPages.Profile_EditSignature, this.GetText("ACCOUNT", "SIGNATURE"), "signature"));
-        }
-
-        items.Add(
-            new MenuItem(ForumPages.Profile_Subscriptions, this.GetText("ACCOUNT", "SUBSCRIPTIONS"), "envelope"));
-        items.Add(new MenuItem(ForumPages.Profile_BlockOptions, this.GetText("BLOCK_OPTIONS", "TITLE"), "user-lock"));
-
-        // the host application manages the accounts: no password change and account deletion in the forum
-        if (this.Get<BoardConfiguration>().HostManagesAccounts)
-        {
-            return items;
-        }
-
-        items.Add(
-            new MenuItem(ForumPages.Profile_ChangePassword, this.GetText("ACCOUNT", "CHANGE_PASSWORD"), "lock"));
-
-        if (!this.PageContext.PageUser.UserFlags.IsHostAdmin)
-        {
-            items.Add(
-                new MenuItem(
-                    ForumPages.Profile_DeleteAccount,
-                    this.GetText("ACCOUNT", "DELETE_ACCOUNT"),
-                    "user-alt-slash") { IsDanger = true });
-        }
-
-        return items;
-    }
-
-    /// <summary>
     /// Renders a group of links with its heading.
     /// </summary>
+    /// <param name="menu">
+    /// The links of the menu.
+    /// </param>
     /// <param name="name">
     /// The name of the group (the id of the heading).
     /// </param>
@@ -305,13 +145,18 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     /// The heading.
     /// </param>
     /// <param name="items">
-    /// The links.
+    /// The links of the group.
     /// </param>
     /// <param name="activePage">
     /// The page whose link is active.
     /// </param>
     /// <returns>The group.</returns>
-    private TagBuilder RenderGroup(string name, string title, List<MenuItem> items, ForumPages activePage)
+    private static TagBuilder RenderGroup(
+        ProfileMenuItems menu,
+        string name,
+        string title,
+        List<ProfileMenuItem> items,
+        ForumPages? activePage)
     {
         var headerId = $"{MenuId}{name}";
 
@@ -333,7 +178,7 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
                     var listItem = new TagBuilder(HtmlTag.Li);
 
                     listItem.AddCssClass("nav-item");
-                    listItem.InnerHtml.AppendHtml(this.RenderLink(item, item.Page == activePage));
+                    listItem.InnerHtml.AppendHtml(menu.RenderLink(item, item.Page == activePage, "nav-link"));
 
                     list.InnerHtml.AppendHtml(listItem);
                 });
@@ -342,102 +187,5 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         group.InnerHtml.AppendHtml(list);
 
         return group;
-    }
-
-    /// <summary>
-    /// Renders a link with its icon, the text and the number of the new items.
-    /// </summary>
-    /// <param name="item">
-    /// The link.
-    /// </param>
-    /// <param name="isActive">
-    /// <c>true</c> if it is the link of the current page.
-    /// </param>
-    /// <returns>The link.</returns>
-    private TagBuilder RenderLink(MenuItem item, bool isActive)
-    {
-        var link = new TagBuilder(HtmlTag.A);
-
-        link.AddCssClass("nav-link");
-
-        if (item.IsDanger)
-        {
-            link.AddCssClass("profile-menu-danger");
-        }
-
-        if (isActive)
-        {
-            link.AddCssClass("active");
-            link.MergeAttribute("aria-current", "page");
-        }
-
-        link.MergeAttribute(
-            HtmlAttribute.Href,
-            item.Parameter is not null
-                ? this.Get<ILinkBuilder>().GetLink(item.Page, item.Parameter)
-                : this.Get<ILinkBuilder>().GetLink(item.Page));
-
-        link.InnerHtml.AppendHtml(RenderIcon(item.Icon));
-
-        var text = new TagBuilder(HtmlTag.Span);
-        text.AddCssClass("profile-menu-text");
-        text.InnerHtml.Append(item.Text);
-
-        link.InnerHtml.AppendHtml(text);
-
-        if (item.Count <= 0)
-        {
-            return link;
-        }
-
-        var countText = string.Format(item.CountText, item.Count);
-
-        var badge = new TagBuilder(HtmlTag.Span);
-        badge.AddCssClass("badge rounded-pill text-bg-danger");
-        badge.MergeAttribute(HtmlAttribute.Title, countText);
-
-        var number = new TagBuilder(HtmlTag.Span);
-        number.MergeAttribute("aria-hidden", "true");
-        number.InnerHtml.Append(item.Count.ToString());
-
-        var label = new TagBuilder(HtmlTag.Span);
-        label.AddCssClass("visually-hidden");
-        label.InnerHtml.Append(countText);
-
-        badge.InnerHtml.AppendHtml(number);
-        badge.InnerHtml.AppendHtml(label);
-
-        link.InnerHtml.AppendHtml(badge);
-
-        return link;
-    }
-
-    /// <summary>
-    /// A link of the menu.
-    /// </summary>
-    /// <param name="Page">The page.</param>
-    /// <param name="Text">The text.</param>
-    /// <param name="Icon">The name of the icon without the <c>fa-</c> prefix.</param>
-    private sealed record MenuItem(ForumPages Page, string Text, string Icon)
-    {
-        /// <summary>
-        /// Gets the route values of the link, or <c>null</c>.
-        /// </summary>
-        public object Parameter { get; init; }
-
-        /// <summary>
-        /// Gets the number of the new items (shown as badge).
-        /// </summary>
-        public int Count { get; init; }
-
-        /// <summary>
-        /// Gets the description of the number, with the placeholder <c>{0}</c>.
-        /// </summary>
-        public string CountText { get; init; }
-
-        /// <summary>
-        /// Gets a value indicating whether the link is a dangerous action (delete account).
-        /// </summary>
-        public bool IsDanger { get; init; }
     }
 }
