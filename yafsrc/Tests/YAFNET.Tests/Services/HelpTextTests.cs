@@ -79,11 +79,11 @@ public class HelpTextTests
             Assert.Ignore("The source code is not available next to the tests.");
         }
 
-        var folder = Path.Combine(root, "YAFNET.UI", "YAFNET.RazorPages", "wwwroot", "languages");
+        var folder = Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages");
         var english = ReadTexts(Path.Combine(folder, "english.json"));
 
         using var menu = JsonDocument.Parse(
-            File.ReadAllText(Path.Combine(root, "YAFNET.UI", "YAFNET.RazorPages", "wwwroot", "resources", "helpMenu.json")));
+            File.ReadAllText(Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "resources", "helpMenu.json")));
         var topics = menu.RootElement.EnumerateArray()
             .SelectMany(c => c.GetProperty("HelpPages").EnumerateArray().Select(p => p.GetString()!.ToLowerInvariant()))
             .ToHashSet();

@@ -130,7 +130,7 @@ public class LanguageJsonTests
     }
 
     [Test]
-    [Description("All language files of both copies are read completely, and saving a file again changes nothing")]
+    [Description("All language files are read completely, and saving a file again changes nothing")]
     public void All_Language_Files_Round_Trip_Test()
     {
         var root = FindSourceRoot();
@@ -142,8 +142,7 @@ public class LanguageJsonTests
 
         var files = new[]
                         {
-                            Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages"),
-                            Path.Combine(root, "YAFNET.UI", "YAFNET.RazorPages", "wwwroot", "languages")
+                            Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages")
                         }.Where(Directory.Exists).SelectMany(folder => Directory.EnumerateFiles(folder, "*.json")).ToList();
 
         files.Should().NotBeEmpty();

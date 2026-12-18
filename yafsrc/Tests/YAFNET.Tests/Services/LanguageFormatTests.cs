@@ -36,7 +36,7 @@ using System.Text.RegularExpressions;
 public partial class LanguageFormatTests
 {
     [Test]
-    [Description("The translations of texts with placeholders are valid format strings in all languages and both copies")]
+    [Description("The translations of texts with placeholders are valid format strings in all languages")]
     public void Translations_Are_Valid_Format_Strings_Test()
     {
         var root = FindSourceRoot();
@@ -51,8 +51,7 @@ public partial class LanguageFormatTests
 
         foreach (var folder in new[]
                                  {
-                                     Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages"),
-                                     Path.Combine(root, "YAFNET.UI", "YAFNET.RazorPages", "wwwroot", "languages")
+                                     Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages")
                                  }.Where(Directory.Exists))
         {
             var english = ReadTexts(Path.Combine(folder, "english.json"));
@@ -91,8 +90,7 @@ public partial class LanguageFormatTests
 
         foreach (var folder in new[]
                                  {
-                                     Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages"),
-                                     Path.Combine(root, "YAFNET.UI", "YAFNET.RazorPages", "wwwroot", "languages")
+                                     Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages")
                                  }.Where(Directory.Exists))
         {
             foreach (var file in Directory.EnumerateFiles(folder, "*.json"))
@@ -120,7 +118,7 @@ public partial class LanguageFormatTests
         var date = new DateTime(2026, 11, 24, 14, 30, 5, DateTimeKind.Unspecified);
         var errors = new List<string>();
 
-        foreach (var file in Directory.EnumerateFiles(Path.Combine(root, "YAFNET.UI", "YAFNET.RazorPages", "wwwroot", "languages"), "*.json"))
+        foreach (var file in Directory.EnumerateFiles(Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages"), "*.json"))
         {
             var texts = ReadTexts(file);
 
@@ -169,8 +167,7 @@ public partial class LanguageFormatTests
             Assert.Ignore("The source code is not available next to the tests.");
         }
 
-        var files = Directory.EnumerateFiles(Path.Combine(root, "YAFNET.UI", "YAFNET.RazorPages", "wwwroot", "languages"), "*.json")
-            .Append(Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages", "english.json"));
+        var files = Directory.EnumerateFiles(Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages"), "*.json");
 
         var duplicates = new List<string>();
 
@@ -217,8 +214,7 @@ public partial class LanguageFormatTests
             Assert.Ignore("The source code is not available next to the tests.");
         }
 
-        var files = Directory.EnumerateFiles(Path.Combine(root, "YAFNET.UI", "YAFNET.RazorPages", "wwwroot", "languages"), "*.json")
-            .Concat(Directory.EnumerateFiles(Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages"), "*.json"));
+        var files = Directory.EnumerateFiles(Path.Combine(root, "YetAnotherForum.NET", "wwwroot", "languages"), "*.json");
 
         var wrong = new List<string>();
 
