@@ -19,7 +19,7 @@
 		"ts-loader": "^9.6.2",
 		"typescript": "npm:@typescript/typescript6@^6.0.2",
 		"webp-converter": "^3.0.1",
-		"webpack": "^5.113.0",
+		"webpack": "^5.114.0",
 		"webpack-cli": "^7.3.3",
 		"webpack-merge": "^6.0.1"
 	},
@@ -40,7 +40,7 @@
 		"chart.js": "^4.6.3",
 		"choices.js": "^11.2.4",
 		"codemirror": "^6.0.2",
-		"flag-icons": "^7.8.0",
+		"flag-icons": "^7.9.0",
 		"long-press-event": "^2.5.2",
 		"md.bootstrappersiandatetimepicker": "^5.1.0",
 		"prismjs": "^1.30.0",

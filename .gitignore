@@ -126,7 +126,6 @@ yafsrc/YAF.NET-Core.slnx
 /yafsrc/YetAnotherForum.NET/wwwroot/uploads
 yafsrc/YetAnotherForum.NET/yafnet.db
 yafsrc/YetAnotherForum.NET/yarn.lock
-yafsrc/YetAnotherForum.NET/YetAnotherForum.NET.csproj
 yafsrc/YetAnotherForum.NET/wwwroot/js/topics.min.js.map
 yafsrc/YetAnotherForum.NET/wwwroot/js/topics.min.js
 yafsrc/YetAnotherForum.NET/wwwroot/js/themeSelector.min.js.map

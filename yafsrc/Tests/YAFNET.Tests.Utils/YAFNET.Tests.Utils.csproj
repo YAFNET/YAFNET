@@ -25,6 +25,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\YAFNET.Types\YAFNET.Types.csproj" />
-    <ProjectReference Include="..\..\YetAnotherForum.NET\YetAnotherForum.NET.csproj" />
+    <ProjectReference Include="..\..\YetAnotherForum.NET\YAF-SqlServer.csproj" />
   </ItemGroup>
 </Project>
