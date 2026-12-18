@@ -56,7 +56,7 @@ The build treats warnings as errors, so a pull request has to build without warn
 
 ### Where to change things
 
-- **Razor pages, language files, scripts and styles** are edited in `yafsrc/YetAnotherForum.NET`. `YAFNET.UI/YAFNET.RazorPages` gets copies of them (`npm run copy` in that folder), so don't change only the copy.
+- **Razor pages, language files, scripts and styles** are edited in `yafsrc/YetAnotherForum.NET`. `YAFNET.UI/YAFNET.RazorPages` links them from there in its project file (the pages as area Forums, the images in `wwwroot/Forums/images`), it has no copies. The built scripts (`wwwroot/js/*.min.js`) are committed, the RazorPages package is packed from them.
 - **JavaScript and CSS** are built from the sources in `YetAnotherForum.NET` with `npm run build`. Commit the sources, and the built files only where they are already in the repository (e.g. the `.min.css` files).
 - **Database changes** need a migration (`yafsrc/YAFNET.Data`) that works on all databases: SQL Server, MySQL / MariaDB, PostgreSQL and SQLite.
 

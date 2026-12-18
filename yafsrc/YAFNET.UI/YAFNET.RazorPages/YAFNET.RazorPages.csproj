@@ -16,16 +16,39 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
 
+  <!--
+    The pages, view components and web files of the forum are the ones of the YetAnotherForum.NET project:
+    they are linked from there (not copied), the pages are in the area Forums and the images in wwwroot\Forums\images.
+    Edit them in YetAnotherForum.NET.
+  -->
+  <PropertyGroup>
+    <YafWebProject>$(MSBuildThisFileDirectory)..\..\YetAnotherForum.NET\</YafWebProject>
+  </PropertyGroup>
+
   <ItemGroup>
-	<EmbeddedResource Include="wwwroot\css\*.*" />
-	<EmbeddedResource Include="wwwroot\css\themes\**\*.*" />      
-	<EmbeddedResource Include="wwwroot\**\favicons\*" />
-    <EmbeddedResource Include="wwwroot\**\images\*" />
-    <EmbeddedResource Include="wwwroot\js\*.*" />
-	<EmbeddedResource Include="wwwroot\js\sceditor\*.*" />
-    <EmbeddedResource Include="wwwroot\**\languages\*" />
-    <EmbeddedResource Include="wwwroot\**\resources\*" />
-    <EmbeddedResource Include="wwwroot\**\webfonts\*" />
+    <Content Include="$(YafWebProject)Pages\**\*.cshtml" Link="Areas\Forums\Pages\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(YafWebProject)Pages\**\*.cs" Link="Areas\Forums\Pages\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="$(YafWebProject)ViewComponents\**\*.cs" Link="ViewComponents\%(RecursiveDir)%(Filename)%(Extension)" />
+
+    <Content Include="$(YafWebProject)wwwroot\assets\**\*.*" Link="wwwroot\assets\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(YafWebProject)wwwroot\css\**\*.*" Link="wwwroot\css\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(YafWebProject)wwwroot\images\**\*.*" Link="wwwroot\Forums\images\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(YafWebProject)wwwroot\js\**\*.*" Link="wwwroot\js\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(YafWebProject)wwwroot\languages\**\*.*" Link="wwwroot\languages\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(YafWebProject)wwwroot\resources\**\*.*" Link="wwwroot\resources\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Include="$(YafWebProject)wwwroot\webfonts\**\*.*" Link="wwwroot\webfonts\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="$(YafWebProject)wwwroot\css\*.*" Link="wwwroot\css\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(YafWebProject)wwwroot\css\themes\**\*.*" Link="wwwroot\css\themes\%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(YafWebProject)wwwroot\images\*.*" Link="wwwroot\Forums\images\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(YafWebProject)wwwroot\js\*.*" Link="wwwroot\js\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(YafWebProject)wwwroot\js\sceditor\*.*" Link="wwwroot\js\sceditor\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(YafWebProject)wwwroot\js\sceditor\languages\*.*" Link="wwwroot\js\sceditor\languages\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(YafWebProject)wwwroot\languages\*.*" Link="wwwroot\languages\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(YafWebProject)wwwroot\resources\*.*" Link="wwwroot\resources\%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(YafWebProject)wwwroot\webfonts\*.*" Link="wwwroot\webfonts\%(Filename)%(Extension)" />
   </ItemGroup>
 
 	<PropertyGroup>
@@ -73,10 +96,6 @@ if (ReleaseNotes.Length > 30000)
 	  <Content Remove="package-lock.json" />
 	  <Content Remove="tsconfig.json" />
 	</ItemGroup>          
-	
-	<ItemGroup>
-		<Folder Include="Areas\Forums\Pages\" />
-	</ItemGroup>
 
   <ItemGroup>
     <None Include="..\..\..\LICENSE.md">

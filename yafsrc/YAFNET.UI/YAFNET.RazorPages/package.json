@@ -14,7 +14,6 @@
     "homepage": "https://yetanotherforum.net/",
     "scripts": {
         "preinstall": "npm install -g npm-check",
-        "updatePackages": "set npm_config_allow_scripts=&& npm-check -y",
-        "copy": "node copy-files.js"
+        "updatePackages": "set npm_config_allow_scripts=&& npm-check -y"
     }
 }
