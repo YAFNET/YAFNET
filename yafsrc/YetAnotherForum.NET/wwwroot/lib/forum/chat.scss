@@ -72,6 +72,8 @@
     }
 
     .chat-bubble {
+        // a long line of code scrolls inside of the bubble (an own message was cut on the left)
+        max-width: 100%;
         padding: .5rem .875rem;
         border: 1px solid var(--bs-border-color-translucent);
         border-left: 4px solid var(--chat-user-color, var(--bs-secondary));
