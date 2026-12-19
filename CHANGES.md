@@ -4,6 +4,7 @@ YetAnotherForum.NET Changelog
 # YetAnotherForum.NET v4.2.1
 ## 🐞 Bug fixes
 * Upgrade to 4.2.0 (SQL Server): the upgrade stopped with "Incorrect syntax near '('" and the forum did not start when the database has the compatibility level 100 (SQL Server 2008, a database that was moved to a newer server keeps it) or the server is older than SQL Server 2017 (migration 1008 read the unique indexes with `STRING_AGG`); the upgrade continues with the next start of the forum
+* Admin > Dashboard > Unverified Users: with a long who is online list the card was stretched to the height of that list and had big gaps between the users, the buttons and the footer; the card is only as high as its content now, and the plus button is next to the number of days (it was behind the delete button)
 
 # YetAnotherForum.NET v4.2.0
 ## 💫 New Features

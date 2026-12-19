@@ -503,7 +503,8 @@
 	</div>
 
 	<div class="col-xl-4">
-		<div class="card h-100">
+		@* no h-100: a long who is online list would stretch the card and leave big gaps in it *@
+		<div class="card">
 			<div class="card-header">
 				<div class="row justify-content-between align-items-center g-2">
 					<div class="col-auto">
@@ -658,15 +659,20 @@
 							        text-localized-tag="APROVE_ALL"
 							        return-confirm-tag="CONFIRM_APROVE_ALL"></button>
 						</div>
-						<div class="input-group input-group-sm">
-							<input type="number" asp-for="Input.DaysOld"
-							       placeholder="@Model.GetText("DELETE_ALL")"
-							       aria-label="@Model.GetText("DELETE_ALL")"
-							       class="form-control"/>
+						@* the delete button is outside of the input group, the script appends the plus button to the end of the group *@
+						<div class="d-flex flex-wrap gap-2">
+							<div class="input-group input-group-sm w-auto">
+								<input type="number" asp-for="Input.DaysOld"
+								       placeholder="@Model.GetText("DELETE_ALL")"
+								       aria-label="@Model.GetText("DELETE_ALL")"
+								       style="width: 4.5rem"
+								       class="form-control flex-grow-0"/>
+							</div>
 							<button asp-page-handler="DeleteAll"
 							        asp-route-p="@Model.Request.RouteValues["p"]"
 							        asp-route-p2="@Model.Request.RouteValues["p2"]"
 							        button-style="Danger"
+							        button-size="Small"
 							        Icon="trash"
 							        text-localized-tag="DELETE_ALL"
 							        return-confirm-tag="CONFIRM_DELETE_ALL"></button>
