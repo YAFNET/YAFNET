@@ -124,7 +124,7 @@
                                     }
                                 </div>
                                 <div class="restore-meta small text-body-secondary">
-                                    <span class="text-break" title="@Html.LocalizedText("DEFAULT", "FORUM")">@Html.Icon("folder")@topic.ForumName</span>
+                                    <span class="text-break" title="@Html.LocalizedText("DEFAULT", "FORUM")">@Html.Icon("layer-group")@topic.ForumName</span>
                                     <span title="@Html.LocalizedText("POSTS", "POSTED")">@Html.Icon("clock")@Html.Raw(Model.Get<IDateTimeService>().FormatDateTimeTopic(topic.Posted))</span>
                                     <span class="badge @(topic.NumPosts > 0 ? "text-bg-secondary" : "bg-body-tertiary text-body-secondary border")"
                                           title="@Html.LocalizedText("DEFAULT", "POSTS")">@Html.Icon("comment")@topic.NumPosts</span>
@@ -256,7 +256,7 @@
                                        asp-route-name="@UrlRewriteHelper.CleanStringForUrl(message.Topic)">@message.Topic</a>
                                 </div>
                                 <div class="restore-meta small text-body-secondary">
-                                    <span class="text-break" title="@Html.LocalizedText("DEFAULT", "FORUM")">@Html.Icon("folder")@message.ForumName</span>
+                                    <span class="text-break" title="@Html.LocalizedText("DEFAULT", "FORUM")">@Html.Icon("layer-group")@message.ForumName</span>
                                     <span>@Html.Icon("user")@Html.UserLink(message.UserID,
                                                                   Model.PageBoardContext.BoardSettings.EnableDisplayName ? message.DisplayName : message.UserName,
                                                                   message.Suspended,

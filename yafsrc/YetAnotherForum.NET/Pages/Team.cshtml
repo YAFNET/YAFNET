@@ -117,7 +117,7 @@
                             <div class="flex-grow-1 min-w-0">
                                 <div class="fw-semibold text-break">@Html.UserLink(user)</div>
                                 <div class="small text-body-secondary">
-                                    @Html.Icon("comments")@Html.LocalizedText("TEAM", "FORUMS_ALL")
+                                    @Html.Icon("layer-group")@Html.LocalizedText("TEAM", "FORUMS_ALL")
                                 </div>
                             </div>
                         </div>
@@ -166,7 +166,7 @@
                                 <form method="post">
                                     <label class="visually-hidden" for="CompleteMods_@(index)__SelectedForumId">@Html.LocalizedText("FORUMS")</label>
                                     <select asp-for="@Model.CompleteMods[index].SelectedForumId" class="select2-image-select" asp-list="@modForums"
-                                            icon-item="comments"
+                                            icon-item="layer-group"
                                             onchange="this.form.submit();"
                                             placeholder="@placeHolder">
                                     </select>

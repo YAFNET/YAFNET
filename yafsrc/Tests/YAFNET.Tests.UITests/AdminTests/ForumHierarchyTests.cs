@@ -723,7 +723,7 @@ public class ForumHierarchyTests(ComposeScenario scenario) : DatabaseTestBase(sc
                                                     return null;
                                                 }
                                                 const row = link.closest('.forum-row');
-                                                return [link.getAttribute('href'), String(row.querySelector('.fa-comments.text-success') !== null)];
+                                                return [link.getAttribute('href'), String(row.querySelector('.fa-layer-group.text-success') !== null)];
                                             }
                                             """;
 

@@ -99,6 +99,7 @@ YetAnotherForum.NET Changelog
 * User menu: the dropdown of the user in the header shows the avatar and the name, the links to the account, the profile and the notifications, and the groups My Content and My Settings next to each other (the settings were a submenu); it has the same links as the menu of the account pages, with the number of unread notifications, unread messages and friend requests, opens below the name and fits on small screens; the profile and the albums of another member are no longer marked as the own page; the log out link is read as "Logout" by screen readers (it was "sign-out-alt")
 * Private messages: a hint below the text box of a conversation shows the keys (Enter to send, Shift+Enter for a new line; not on small screens); new text PM SEND_HINT in all languages
 * Private messages: the text box of a conversation grows with the text (up to 12rem, then it scrolls), the list of the messages gets smaller by the same height
+* Icons: a forum has its own icon (fa-layer-group, as in the statistics) on all pages, in the menus, the forum selects and the search results; it had the icon of the topics (fa-comments), in Admin > Restore and the subscriptions the one of the categories (fa-folder)
 
 ## 🐞 Bug fixes
 * Private messages: an own message with a long line in a code block was wider than the conversation and cut on the left, the code scrolls inside of the message

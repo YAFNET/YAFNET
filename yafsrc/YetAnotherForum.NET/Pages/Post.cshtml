@@ -147,7 +147,7 @@
                 <div class="topic-header-description">@Html.Raw(Model.Get<IBadWordReplace>().ReplaceHtml(Html.HtmlEncode(Model.PageBoardContext.PageTopic.Description).ToString()))</div>
             }
             <div class="topic-header-meta">
-                <a href="@Html.Raw(Model.Get<ILinkBuilder>().GetForumLink(Model.PageBoardContext.PageForum))">@Html.Icon("comments", "text-secondary")@Model.PageBoardContext.PageForum.Name</a>
+                <a href="@Html.Raw(Model.Get<ILinkBuilder>().GetForumLink(Model.PageBoardContext.PageForum))">@Html.Icon("layer-group", "text-secondary")@Model.PageBoardContext.PageForum.Name</a>
                 <span>@Html.Icon("comment", "text-secondary")@Model.GetText("TOPICS", "REPLIES"): @Math.Max(Model.PageBoardContext.PageTopic.NumPosts - 1, 0).ToString("N0")</span>
                 <span>@Html.Icon("eye", "text-secondary")@Model.GetText("TOPICS", "VIEWS"): @Model.PageBoardContext.PageTopic.Views.ToString("N0")</span>
             </div>

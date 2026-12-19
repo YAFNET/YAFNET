@@ -213,7 +213,7 @@ public class NotifyController : ForumBaseController
 
                     if (activity.ActivityFlags.WatchForumReply)
                     {
-                        icon = "comments";
+                        icon = "layer-group";
                         message = this.GetTextFormatted(
                             "WATCH_FORUM_MSG",
                             name,

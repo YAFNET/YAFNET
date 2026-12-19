@@ -232,7 +232,7 @@ _global.createForumSelectTemplates =  function (this: any, template: (html: stri
                                       role="option" ${String(data.active ? 'aria-selected="true"' : '')} ${String(data.disabled
 						? 'aria-disabled="true"'
 						: '')}>
-                                    <span><i class="fas fa-comments text-secondary me-1"></i>${String(data.label)
+                                    <span><i class="fas fa-layer-group text-secondary me-1"></i>${String(data.label)
 				}</span>
                                  </div>
                                 `
@@ -248,7 +248,7 @@ _global.createForumSelectTemplates =  function (this: any, template: (html: stri
 						: 'data-choice-selectable')}
                                       data-id="${String(data.id)}" data-value="${String(data.value)}"
                                       ${String(data.groupId > 0 ? 'role="treeitem"' : 'role="option"')}>
-                                      <span><i class="fas fa-comments text-secondary me-1"></i>${String(
+                                      <span><i class="fas fa-layer-group text-secondary me-1"></i>${String(
 							data.label)}</span>
                                  </div>
                                  `

@@ -36,7 +36,7 @@
 				}
 				<div class="forum-main">
 					<div class="d-flex flex-wrap align-items-center gap-1">
-						@Html.Icon(forum.RemoteURL.IsSet() ? "link" : "comments", "text-body-secondary")
+						@Html.Icon(forum.RemoteURL.IsSet() ? "link" : "layer-group", "text-body-secondary")
 						<span class="forum-name">@forum.Name</span>
 						@if (flags.IsLocked)
 						{
@@ -149,12 +149,12 @@
       data-text-error="@Model.GetText("ADMIN_FORUMS", "ORDER_NOT_SAVED")">
 	<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
 		<h2 class="h4 mb-0">
-			@Html.IconHeader("comments", "ADMINMENU", "admin_forums")
+			@Html.IconHeader("layer-group", "ADMINMENU", "admin_forums")
 			<span class="badge rounded-pill text-bg-secondary align-middle" title="@Model.GetText("ADMIN_FORUMS", "CATEGORIES")">
 				@Html.Icon("folder")@Model.CategoryList.Count
 			</span>
 			<span class="badge rounded-pill text-bg-secondary align-middle" title="@Model.GetText("ADMIN_FORUMS", "FORUMS")">
-				@Html.Icon("comments")@Model.ForumCount
+				@Html.Icon("layer-group")@Model.ForumCount
 			</span>
 		</h2>
 		<div class="d-flex flex-wrap gap-2">

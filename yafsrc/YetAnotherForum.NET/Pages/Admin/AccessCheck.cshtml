@@ -135,7 +135,7 @@
     {
         <div class="card mb-3 border-primary-subtle" id="ForumDetail">
             <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
-                <span class="fw-semibold text-break">@Html.Icon("comments")@Model.GetTextFormatted("DETAILS_TITLE", selected.Forum.Name)</span>
+                <span class="fw-semibold text-break">@Html.Icon("layer-group")@Model.GetTextFormatted("DETAILS_TITLE", selected.Forum.Name)</span>
                 <a button-style="OutlineSecondary" button-size="Small" Icon="edit"
                    href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Admin_EditForum, new { copy = false, fa = selected.Forum.ID }))"
                    text-localized-page="ADMIN_ACCESSCHECK" text-localized-tag="EDIT_FORUM"></a>

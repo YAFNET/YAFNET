@@ -318,7 +318,7 @@ function getSearchResultsData(pageNumber: number): void {
 
 						if (searchType === searchTypeForums) {
 							item.innerHTML = `
-                <a class="search-result-title" title="${forum}" href="${dataItem.forumUrl}"><i class="fas fa-comments me-1"></i>${dataItem.forumName}</a>
+                <a class="search-result-title" title="${forum}" href="${dataItem.forumUrl}"><i class="fas fa-layer-group me-1"></i>${dataItem.forumName}</a>
                 <div class="search-result-meta">${dataItem.description}</div>`;
 
 							list.appendChild(item);
@@ -347,7 +347,7 @@ function getSearchResultsData(pageNumber: number): void {
                     <a class="search-result-jump" title="${lastPost}" aria-label="${lastPost}" href="${withHighlight(dataItem.messageUrl, searchInput)}"><i class="fas fa-arrow-up-right-from-square"></i></a>
                 </div>
                 <div class="search-result-meta">
-                    <a class="search-result-forum" title="${forum}" href="${dataItem.forumUrl}"><i class="fas fa-comments me-1"></i>${dataItem.forumName}</a>
+                    <a class="search-result-forum" title="${forum}" href="${dataItem.forumUrl}"><i class="fas fa-layer-group me-1"></i>${dataItem.forumName}</a>
                     <span class="search-result-author">${by} ${author}</span>
                     <span class="search-result-date"><i class="far fa-clock me-1"></i></span>
                     ${tags}

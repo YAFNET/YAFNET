@@ -22,7 +22,7 @@
 <div class="topics-header">
     <div class="topics-header-title">
         <h2 class="h4 mb-1">
-            @Html.Icon("comments")@Model.PageBoardContext.PageForum.Name
+            @Html.Icon("layer-group")@Model.PageBoardContext.PageForum.Name
             <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis align-middle ms-1"
                   title="@Html.LocalizedText("TOPICS", "TOPICS")">@totalTopics.ToString("N0")</span>
             @if (Model.PageBoardContext.PageForum.ForumFlags.IsLocked)
@@ -66,7 +66,7 @@
                 <div class="card-header">
                     <div class="row justify-content-between align-items-center">
                         <div class="col-auto">
-                            @Html.IconHeader("comments", "TOPICS", "SUBFORUMS")
+                            @Html.IconHeader("layer-group", "TOPICS", "SUBFORUMS")
                         </div>
                         <div class="col-auto">
                             <form method="post">

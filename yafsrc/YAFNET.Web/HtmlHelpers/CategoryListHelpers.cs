@@ -33,7 +33,7 @@ public static class CategoryListHelpers
     extension(IHtmlHelper htmlHelper)
     {
         /// <summary>
-        /// Renders the icon of a forum: the forum image if one is set, otherwise the comments icon that opens the icon
+        /// Renders the icon of a forum: the forum image if one is set, otherwise the layer-group icon that opens the icon
         /// legend (green with new posts, with a lock if the forum is locked). The image gets a CSS class and a tooltip
         /// for the same states.
         /// </summary>
@@ -54,13 +54,13 @@ public static class CategoryListHelpers
 
             if (item.ImageURL.IsNotSet())
             {
-                var forumIconNew = htmlHelper.Icon("comments", "text-success", "fas", "fa-2x");
+                var forumIconNew = htmlHelper.Icon("layer-group", "text-success", "fas", "fa-2x");
 
                 var forumIconNormal = htmlHelper
-                    .Icon("comments", "text-secondary", "fas", "fa-2x");
+                    .Icon("layer-group", "text-secondary", "fas", "fa-2x");
 
                 var forumIconLocked = htmlHelper.IconStack(
-                    "comments",
+                    "layer-group",
                     "text-secondary",
                     "lock",
                     "text-warning",

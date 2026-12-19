@@ -11,7 +11,7 @@
 
 	<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
 		<h2 class="h4 mb-0 text-break">
-			@Html.Icon("comments")
+			@Html.Icon("layer-group")
 			@if (Model.Input.Id > 0 && !Model.Input.Copy)
 			{
 				@Html.LocalizedText("ADMIN_EDITFORUM", "HEADER1")<strong class="ms-1">@Model.Input.Name</strong>
@@ -90,7 +90,7 @@
 							        data-allow-clear="true">
 								@foreach (var item in Model.ParentForums)
 								{
-									<option value="@item.Value" item="@item" icon-name="comments">
+									<option value="@item.Value" item="@item" icon-name="layer-group">
 										@item.Text
 									</option>
 								}

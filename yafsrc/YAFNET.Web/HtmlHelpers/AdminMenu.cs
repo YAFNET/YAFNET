@@ -265,7 +265,7 @@ public static class AdminMenuHtmlHelper
                     context.Get<ILinkBuilder>().GetLink(ForumPages.Admin_Forums),
                     context.CurrentForumPage.PageName is ForumPages.Admin_Forums or ForumPages.Admin_EditForum or ForumPages.Admin_EditCategory,
                     false,
-                    "comments"));
+                    "layer-group"));
         }
 
         // Admin ReplaceWords

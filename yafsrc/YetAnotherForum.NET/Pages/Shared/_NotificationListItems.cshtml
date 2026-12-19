@@ -159,7 +159,7 @@
         }
         else if (activity.Item1.ActivityFlags.WatchForumReply)
         {
-            icon = "comments";
+            icon = "layer-group";
             message = BoardContext.Current.Get<ILocalization>().GetTextFormatted("WATCH_FORUM_MSG", userLink.RenderToString(), topicLink);
         }
         else if (activity.Item1.ActivityFlags.WatchTopicReply)

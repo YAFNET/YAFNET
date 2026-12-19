@@ -113,7 +113,7 @@
                         <a class="calendar-list-title" href="@Html.Raw(linkBuilder.GetTopicLink(item.Topic))">@badWords.Replace(item.Topic.TopicName)</a>
                         <div class="calendar-list-when">@TopicEventHelper.FormatWhen(item.Event)</div>
                         <div class="calendar-list-meta">
-                            @Html.Icon("comments", "text-secondary")<a href="@Html.Raw(linkBuilder.GetForumLink(item.Forum))">@item.Forum.Name</a>
+                            @Html.Icon("layer-group", "text-secondary")<a href="@Html.Raw(linkBuilder.GetForumLink(item.Forum))">@item.Forum.Name</a>
                             @if (item.Event.Location.IsSet())
                             {
                                 <span class="ms-2">@Html.Icon("location-dot", "text-secondary")@badWords.Replace(item.Event.Location)</span>
