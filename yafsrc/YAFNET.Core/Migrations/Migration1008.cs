@@ -523,14 +523,18 @@ public class Migration1008 : MigrationBase
     /// </summary>
     private List<(string Name, bool IsConstraint, string Columns)> UniqueIndexes(string table)
     {
-        return this.Db.Select<(string Name, bool IsConstraint, string Columns)>(
-            $"""
-             SELECT i.name, i.is_unique_constraint, STRING_AGG(c.name, ',') WITHIN GROUP (ORDER BY c.name) FROM sys.indexes i
-             JOIN sys.index_columns ic ON ic.object_id = i.object_id AND ic.index_id = i.index_id AND ic.is_included_column = 0
-             JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
-             WHERE i.object_id = OBJECT_ID(N'[{table}]') AND i.is_unique = 1 AND i.is_primary_key = 0
-             GROUP BY i.name, i.is_unique_constraint
-             """).Select(u => (u.Name, u.IsConstraint, u.Columns.ToLowerInvariant())).ToList();
+        // the columns are joined here: STRING_AGG needs SQL Server 2017 and its WITHIN GROUP the compatibility level 110
+        // of the database, a database of an old server keeps its level
+        return this.Db.Select<(string Name, bool IsConstraint, string Column)>(
+                $"""
+                 SELECT i.name, i.is_unique_constraint, c.name FROM sys.indexes i
+                 JOIN sys.index_columns ic ON ic.object_id = i.object_id AND ic.index_id = i.index_id AND ic.is_included_column = 0
+                 JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
+                 WHERE i.object_id = OBJECT_ID(N'[{table}]') AND i.is_unique = 1 AND i.is_primary_key = 0
+                 """)
+            .GroupBy(u => (u.Name, u.IsConstraint))
+            .Select(u => (u.Key.Name, u.Key.IsConstraint, ColumnKey(u.Select(c => c.Column))))
+            .ToList();
     }
 
     /// <summary>

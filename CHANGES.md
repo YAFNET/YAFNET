@@ -1,6 +1,10 @@
 YetAnotherForum.NET Changelog
 ====================
 
+# YetAnotherForum.NET v4.2.1
+## 🐞 Bug fixes
+* Upgrade to 4.2.0 (SQL Server): the upgrade stopped with "Incorrect syntax near '('" and the forum did not start when the database has the compatibility level 100 (SQL Server 2008, a database that was moved to a newer server keeps it) or the server is older than SQL Server 2017 (migration 1008 read the unique indexes with `STRING_AGG`); the upgrade continues with the next start of the forum
+
 # YetAnotherForum.NET v4.2.0
 ## 💫 New Features
 * Drafts: a new topic or a reply (also the quick reply) is saved as a draft while the member writes it (every few seconds and when the page is left, with both editors), opening the page again restores it ("Your draft from ... was restored" and a "Discard draft" button below the editor), posting it deletes it; the new page My Drafts (user menu) lists the drafts with "Continue writing" and "Delete"; new table Draft (migration 1008), the drafts are deleted with their user, topic or forum and moved with the topics of a forum; new texts POSTMESSAGE DRAFT_*, TOOLBAR MYDRAFTS, ACTIVELOCATION MYDRAFTS and the page DRAFTS in all languages, the help "Starting a New Topic" explains it

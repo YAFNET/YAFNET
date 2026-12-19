@@ -45,7 +45,18 @@ public partial class UpgradeTests
     private readonly static Dictionary<DatabaseType, ForumState> NewInstalls = [];
 
     [TestCaseSource(typeof(ForumRelease), nameof(ForumRelease.TestCases))]
-    public async Task UpgradeAsync(string version, DatabaseType databaseType)
+    public Task UpgradeAsync(string version, DatabaseType databaseType) => RunUpgradeAsync(version, databaseType);
+
+    /// <summary>
+    /// A database that was moved from an old SQL Server keeps its compatibility level, newer SQL syntax fails in it
+    /// on a new server too (100 is SQL Server 2008).
+    /// </summary>
+    [TestCase("2.3.1.16")]
+    [TestCase("3.2.19")]
+    public Task OldCompatibilityLevelUpgradeAsync(string version) =>
+        RunUpgradeAsync(version, DatabaseType.SqlServer, 100);
+
+    private async static Task RunUpgradeAsync(string version, DatabaseType databaseType, int? compatibilityLevel = null)
     {
         var release = ForumRelease.Get(version);
         var seed = release.Seed;
@@ -53,6 +64,13 @@ public partial class UpgradeTests
         var newInstall = await GetNewInstallAsync(databaseType);
 
         await using var database = await TestDatabase.RestoreAsync(release, databaseType);
+
+        if (compatibilityLevel.HasValue)
+        {
+            await SqlServerContainer.ExecuteAsync(
+                "master",
+                $"ALTER DATABASE [{database.Name}] SET COMPATIBILITY_LEVEL = {compatibilityLevel}");
+        }
 
         var eventLogBefore = Convert.ToInt32(
             await database.ScalarAsync("select coalesce(max([EventLogID]), 0) from [yaf_EventLog]"));
