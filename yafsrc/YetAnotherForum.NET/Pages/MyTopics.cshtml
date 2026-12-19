@@ -39,7 +39,7 @@
         <form method="post" class="my-topics" action="@Url.Page(ForumPages.MyTopics.GetPageName())" asp-antiforgery="true">
             <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
                 <h2 class="h4 mb-0">
-                    @Html.Icon("comment")@Html.LocalizedText("MYTOPICS", title)
+                    @Html.Icon("comments")@Html.LocalizedText("MYTOPICS", title)
                     <span class="badge text-bg-secondary align-middle ms-1" id="TopicCount">@totalTopics</span>
                 </h2>
                 <button asp-page-handler="MarkAll"
@@ -117,7 +117,7 @@
                         }
 
                         <div class="my-topics-empty text-center">
-                            <empty icon="comment"
+                            <empty icon="comments"
                                    header-text-page="MYTOPICS" header-text-tag="EMPTY_HEADER"
                                    message-text-page="MYTOPICS" message-text-tag="@emptyTag">
                             </empty>

@@ -36,7 +36,7 @@
             <div class="card mb-3 moderate-post" data-message-id="@report.MessageID">
                 <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <span class="text-break">
-                        @Html.Icon("comment")
+                        @Html.Icon("comments")
                         <a asp-page="@ForumPages.Posts.GetPageName()"
                            asp-route-t="@report.TopicID"
                            asp-route-name="@(UrlRewriteHelper.CleanStringForUrl(report.TopicName))">@report.TopicName</a>

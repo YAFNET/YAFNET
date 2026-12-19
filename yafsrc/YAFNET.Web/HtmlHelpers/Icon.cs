@@ -139,7 +139,7 @@ public static class IconHtmlHelper
         /// Additional CSS classes of the background icon or nothing.
         /// </param>
         /// <param name="iconStackName">
-        /// The name of the icon on top without the <c>fa-</c> prefix.
+        /// The name of the icon on top without the <c>fa-</c> prefix or nothing (only the background icon is shown).
         /// </param>
         /// <param name="iconStackType">
         /// Additional CSS classes of the icon on top.
@@ -176,6 +176,12 @@ public static class IconHtmlHelper
             iconTag.TagRenderMode = TagRenderMode.Normal;
 
             span.InnerHtml.AppendHtml(iconTag);
+
+            // no second icon
+            if (iconStackName.IsNotSet())
+            {
+                return content.AppendHtml(span);
+            }
 
             var iconStackTag = new TagBuilder(HtmlTag.I);
 

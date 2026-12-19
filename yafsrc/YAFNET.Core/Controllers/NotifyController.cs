@@ -178,7 +178,7 @@ public class NotifyController : ForumBaseController
                     var topicLink = new TagBuilder(HtmlTag.Span);
 
                     topicLink.AddCssClass("fw-semibold");
-                    topicLink.InnerHtml.AppendHtml("<i class=\"fas fa-comment me-1\"></i>");
+                    topicLink.InnerHtml.AppendHtml("<i class=\"fas fa-comments me-1\"></i>");
                     topicLink.InnerHtml.AppendHtml(this.HtmlEncode(topic.TopicName));
 
                     // the messages are html, user names are user input

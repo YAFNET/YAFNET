@@ -402,8 +402,8 @@ public static class TopicContainerHtmlHelper
     }
 
     /// <summary>
-    /// Gets the icon of a topic: a comment icon (green with new posts) with a second icon for a moved, locked or
-    /// popular (fire) topic.
+    /// Gets the icon of a topic: a comments icon (green with new posts) with a badge for a moved, locked or popular
+    /// (fire) topic.
     /// </summary>
     /// <param name="item">
     ///     The topic.
@@ -427,50 +427,50 @@ public static class TopicContainerHtmlHelper
         if (item.TopicMovedID.HasValue)
         {
             return htmlHelper.IconStack(
-                "comment",
+                "comments",
                 "text-secondary",
                 "arrows-alt",
-                "fa-inverse",
+                "icon-stack-badge",
                 "fa-1x");
         }
 
-        var topic = isHotTopic ? "fire" : "comment";
+        var topic = isHotTopic ? "fire" : string.Empty;
 
         if (lastPosted > lastRead)
         {
             if (topicFlags.IsLocked || forumFlags.IsLocked)
             {
                 return htmlHelper.IconStack(
-                    "comment",
+                    "comments",
                     "text-success",
                     "lock",
-                    "fa-inverse",
+                    "icon-stack-badge",
                     "fa-1x");
             }
 
             return htmlHelper.IconStack(
-                "comment",
+                "comments",
                 "text-success",
                 topic,
-                "fa-inverse",
+                "icon-stack-badge",
                 "fa-1x");
         }
 
         if (topicFlags.IsLocked || forumFlags.IsLocked)
         {
             return htmlHelper.IconStack(
-                "comment",
+                "comments",
                 "text-secondary",
                 "lock",
-                "fa-inverse",
+                "icon-stack-badge",
                 "fa-1x");
         }
 
         return htmlHelper.IconStack(
-            "comment",
+            "comments",
             "text-secondary",
             topic,
-            "fa-inverse",
+            "icon-stack-badge",
             "fa-1x");
     }
 

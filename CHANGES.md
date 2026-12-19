@@ -101,6 +101,7 @@ YetAnotherForum.NET Changelog
 * Private messages: the text box of a conversation grows with the text (up to 12rem, then it scrolls), the list of the messages gets smaller by the same height
 * Icons: a forum has its own icon (fa-layer-group, as in the statistics) on all pages, in the menus, the forum selects and the search results; it had the icon of the topics (fa-comments), in Admin > Restore and the subscriptions the one of the categories (fa-folder)
 * Icons: the number of posts in the board statistics and on the user profile has the icon of the posts (fa-comment) as on the other pages, it was fa-comment-dots
+* Icons: a topic has the icon fa-comments on all pages (topic lists and their legend, My Topics, notifications, the profile, moderation), it was often fa-comment, the icon of the posts; a locked, popular or moved topic shows it as a badge in the corner of the icon
 
 ## 🐞 Bug fixes
 * Private messages: an own message with a long line in a code block was wider than the conversation and cut on the left, the code scrolls inside of the message

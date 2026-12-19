@@ -32,7 +32,7 @@
     <div class="post-editor-header">
         <h2 class="h4 mb-0">@Html.Icon("pen")@Html.LocalizedText("POSTMESSAGE", "EDIT")</h2>
         <a class="post-editor-context" href="@Html.Raw(Model.Get<ILinkBuilder>().GetTopicLink(Model.PageBoardContext.PageTopic))">
-            @Html.Icon("comment", "text-secondary")@Model.PageBoardContext.PageTopic.TopicName
+            @Html.Icon("comments", "text-secondary")@Model.PageBoardContext.PageTopic.TopicName
         </a>
     </div>
 
@@ -86,7 +86,7 @@
                                 {
                                     "1" => "thumbtack",
                                     "2" => "bullhorn",
-                                    _ => "comment"
+                                    _ => "comments"
                                 };
 
                                 if (item.Selected)

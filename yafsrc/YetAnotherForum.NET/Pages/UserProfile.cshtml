@@ -344,7 +344,7 @@
 									<a title="@Html.LocalizedText("COMMON", "VIEW_TOPIC")"
 									   data-bs-toggle="tooltip"
 									   class="fw-semibold"
-									   href="@Html.Raw(Model.Get<ILinkBuilder>().GetTopicLink(message.Item2))">@Html.Icon("comment", "text-secondary", "far")@(Model.Get<IBadWordReplace>().Replace(message.Item2.TopicName))</a>
+									   href="@Html.Raw(Model.Get<ILinkBuilder>().GetTopicLink(message.Item2))">@Html.Icon("comments", "text-secondary", "far")@(Model.Get<IBadWordReplace>().Replace(message.Item2.TopicName))</a>
 									<small class="text-body-secondary">
 										@Html.Raw(Model.Get<IDateTimeService>().FormatDateTime(message.Item1.Posted))
 									</small>

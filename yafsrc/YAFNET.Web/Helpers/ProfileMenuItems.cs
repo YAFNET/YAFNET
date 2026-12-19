@@ -159,7 +159,7 @@ internal sealed class ProfileMenuItems(BoardContext context) : IHaveServiceLocat
                     });
         }
 
-        items.Add(new ProfileMenuItem(ForumPages.MyTopics, this.GetText("TOOLBAR", "MYTOPICS"), "comment"));
+        items.Add(new ProfileMenuItem(ForumPages.MyTopics, this.GetText("TOOLBAR", "MYTOPICS"), "comments"));
         items.Add(new ProfileMenuItem(ForumPages.MyDrafts, this.GetText("TOOLBAR", "MYDRAFTS"), "floppy-disk"));
         items.Add(new ProfileMenuItem(ForumPages.MyBookmarks, this.GetText("TOOLBAR", "MYBOOKMARKS"), "bookmark"));
 

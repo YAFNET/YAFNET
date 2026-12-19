@@ -23,7 +23,7 @@
     if (activity.Item1.ActivityFlags.CreatedTopic)
     {
         title = BoardContext.Current.Get<ILocalization>().GetText("ACCOUNT", "CREATED_TOPIC");
-        icon = "comment";
+        icon = "comments";
         message = BoardContext.Current.Get<ILocalization>().GetTextFormatted("CREATED_TOPIC_MSG", "");
     }
 
@@ -88,7 +88,7 @@
                     @if (url.IsSet())
                     {
                         <a button-style="None"
-                           icon="comment"
+                           icon="comments"
                            icon-css-class="far"
                            text="@Html.Encode(activity.Item2.TopicName)"
                            href="@url"></a>

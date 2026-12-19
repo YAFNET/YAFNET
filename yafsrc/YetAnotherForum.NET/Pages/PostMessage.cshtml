@@ -37,7 +37,7 @@
         @if (Model.PageBoardContext.PageTopic != null)
         {
             <a class="post-editor-context" href="@Html.Raw(Model.Get<ILinkBuilder>().GetTopicLink(Model.PageBoardContext.PageTopic))">
-                @Html.Icon("comment", "text-secondary")@Model.PageBoardContext.PageTopic.TopicName
+                @Html.Icon("comments", "text-secondary")@Model.PageBoardContext.PageTopic.TopicName
             </a>
         }
     </div>
