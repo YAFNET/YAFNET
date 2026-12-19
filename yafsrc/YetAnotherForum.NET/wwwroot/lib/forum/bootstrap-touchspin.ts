@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
 		minusButton.classList.add('btn', 'btn-secondary', 'bootstrap-touchspin-down');
 		minusButton.type = 'button';
 		minusButton.setAttribute('aria-label', decreaseText);
-		minusButton.addEventListener('click', touchSpinDown);
+		minusButton.addEventListener('click', () => touchSpinDown(input));
 
 		minusButton.innerHTML = '<i class="fa-solid fa-minus" aria-hidden="true"></i>';
 
@@ -34,23 +34,21 @@ document.addEventListener('DOMContentLoaded', () => {
 		plusButton.classList.add('btn', 'btn-secondary', 'bootstrap-touchspin-up');
 		plusButton.type = 'button';
 		plusButton.setAttribute('aria-label', increaseText);
-		plusButton.addEventListener('click', touchSpinUp);
+		plusButton.addEventListener('click', () => touchSpinUp(input));
 
 		plusButton.innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i>';
 
 		input.parentNode?.append(plusButton);
 	});
 
-	function touchSpinDown(this: HTMLButtonElement) {
-		const input = this.nextSibling as HTMLInputElement;
+	function touchSpinDown(input: HTMLInputElement) {
 		const { min, max } = limits(input);
 		const value = parseInt(input.value.trim());
 
 		setValue(input, Math.min(Math.max(isNaN(value) ? min : value - 1, min), max));
 	}
 
-	function touchSpinUp(this: HTMLButtonElement) {
-		const input = this.previousSibling as HTMLInputElement;
+	function touchSpinUp(input: HTMLInputElement) {
 		const { min, max } = limits(input);
 		const value = parseInt(input.value.trim());
 
