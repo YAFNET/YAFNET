@@ -6,6 +6,7 @@ YetAnotherForum.NET Changelog
 * Upgrade to 4.2.0 (SQL Server): the upgrade stopped with "Incorrect syntax near '('" and the forum did not start when the database has the compatibility level 100 (SQL Server 2008, a database that was moved to a newer server keeps it) or the server is older than SQL Server 2017 (migration 1008 read the unique indexes with `STRING_AGG`); the upgrade continues with the next start of the forum
 * Admin > Dashboard > Unverified Users: with a long who is online list the card was stretched to the height of that list and had big gaps between the users, the buttons and the footer; the card is only as high as its content now, and the plus button is next to the number of days (it was behind the delete button)
 * Number fields: the plus button did nothing in many fields (e.g. Admin > Host Settings, Prune, Users and the unverified users of the dashboard), the script looked for the number in the wrong element
+* Admin > Host Settings: the plus and minus buttons of the maximum negative reputation value (-100 by default) set it to 1; they count up and down now, also below 0
 
 # YetAnotherForum.NET v4.2.0
 ## 💫 New Features

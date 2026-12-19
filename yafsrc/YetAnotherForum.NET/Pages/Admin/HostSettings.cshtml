@@ -929,7 +929,8 @@
 			<label class="form-label" info-button="true"
 			       asp-for="Input.ReputationMaxNegative"
 			       localized-tag="REPUTATION_MIN"></label>
-			<input type="number" class="form-control" asp-for="Input.ReputationMaxNegative"/>
+			@* data-min (not min/max): only for the plus and minus buttons, a value without the minus is valid too *@
+			<input type="number" class="form-control" data-min="-2147483648" asp-for="Input.ReputationMaxNegative"/>
 		</div>
 		<div class="mb-3 col-md-6">
 			<label class="form-label" info-button="true"
