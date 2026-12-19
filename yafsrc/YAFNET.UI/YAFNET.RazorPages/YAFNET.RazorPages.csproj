@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-	<Version>4.1.1</Version>
+	<Version>4.2.0</Version>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
     <RootNamespace>YAF.RazorPages</RootNamespace>
     <Description>YAF.NET UI using ASP.NET Core MVC Razor Pages.</Description>
@@ -92,8 +92,6 @@ if (ReleaseNotes.Length > 30000)
 	</Target>
 
 	<ItemGroup>
-	  <Content Remove="package.json" />
-	  <Content Remove="package-lock.json" />
 	  <Content Remove="tsconfig.json" />
 	</ItemGroup>          
 
@@ -110,8 +108,6 @@ if (ReleaseNotes.Length > 30000)
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
-    <None Include="package.json" />
-    <None Include="package-lock.json" />
     <None Include="tsconfig.json" />
   </ItemGroup>
 
