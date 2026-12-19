@@ -191,10 +191,10 @@ public class SettingsHistoryTests
         total.Should().Be(2);
         all[0].Changes.Should().HaveCount(2, "the newest first");
 
-        var (board, boardTotal) = this.history.GetVersions(TestDatabase.BoardId, true, null, 0, 10);
+        var (boardVersions, boardTotal) = this.history.GetVersions(TestDatabase.BoardId, true, null, 0, 10);
 
         boardTotal.Should().Be(1, "the first version changed only a setting of the installation");
-        board.Single().Changes.Should().ContainSingle().Which.Name.Should().Be("topicsfeeditemscount");
+        boardVersions.Single().Changes.Should().ContainSingle().Which.Name.Should().Be("topicsfeeditemscount");
 
         this.history.GetVersions(null, false, "appeal days", 0, 10).Total.Should().Be(2);
         this.history.GetVersions(null, false, "feed", 0, 10).Total.Should().Be(1);

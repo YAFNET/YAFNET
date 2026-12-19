@@ -162,9 +162,9 @@ public sealed class FakeSmtpServer : IDisposable
                         credentials = await reader.ReadLineAsync();
                     }
 
-                    var password = Encoding.UTF8.GetString(Convert.FromBase64String(credentials!)).Split('\0')[^1];
+                    var sentPassword = Encoding.UTF8.GetString(Convert.FromBase64String(credentials!)).Split('\0')[^1];
 
-                    await writer.WriteLineAsync(password == this.password ? "235 ok" : "535 authentication failed");
+                    await writer.WriteLineAsync(sentPassword == this.password ? "235 ok" : "535 authentication failed");
                 }
                 else if (command.StartsWith("MAIL") && this.delivered.Count == this.dropAt)
                 {

@@ -179,7 +179,7 @@ public class SendPushNotificationDeliveryTests
         this.AddSubscription(this.alice, "Firefox", "https://updates.push.services.mozilla.com/wpush/v2/device-2");
 
         var repository = this.board.Current.GetRepository<DeviceSubscription>();
-        repository.UpdateOnly(
+        await repository.UpdateOnlyAsync(
             () => new DeviceSubscription { P256dh = "AAAA" },
             d => d.UserID == this.alice && d.Device == "Chrome");
 

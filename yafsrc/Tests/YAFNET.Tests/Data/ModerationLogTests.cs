@@ -128,7 +128,7 @@ public class ModerationLogTests
         entry.Reason.Should().Be("Spam");
         entry.AppealStatus.Should().Be((int)AppealStatus.None);
 
-        var activity = this.board.Current.GetRepository<Activity>().GetSingle(a => a.UserID == this.member);
+        var activity = await this.board.Current.GetRepository<Activity>().GetSingleAsync(a => a.UserID == this.member);
 
         activity.ModerationActionID.Should().Be(entry.ID);
         activity.ActivityFlags.ModerationAction.Should().BeTrue();
@@ -137,7 +137,7 @@ public class ModerationLogTests
         (await this.log.AddAsync(ModerationActionType.DeletePost, this.moderator, this.Topic(), this.message)).Should()
             .BeNull("a moderator who deletes the own post does not moderate");
 
-        this.board.Current.GetRepository<ModerationAction>().Count(a => a.BoardID == TestDatabase.BoardId).Should().Be(1);
+        (await this.board.Current.GetRepository<ModerationAction>().CountAsync(a => a.BoardID == TestDatabase.BoardId)).Should().Be(1);
 
         // a long reason is cut to its column, an empty one is null
         var longReason = await this.log.AddAsync(ModerationActionType.LockTopic, this.member, this.Topic(), reason: new string('x', 300));
@@ -227,7 +227,7 @@ public class ModerationLogTests
 
         (await this.log.DecideAsync(deleted, this.otherModerator, true, "Sorry")).Should().BeTrue();
 
-        this.board.Current.GetRepository<Message>().GetById(this.message).MessageFlags.IsDeleted.Should().BeFalse();
+        (await this.board.Current.GetRepository<Message>().GetByIdAsync(this.message)).MessageFlags.IsDeleted.Should().BeFalse();
 
         var decided = this.Reload(deleted);
 
@@ -235,19 +235,19 @@ public class ModerationLogTests
         decided.DecidedBy.Should().Be(this.otherModerator);
         decided.Answer.Should().Be("Sorry");
 
-        this.board.Current.GetRepository<Activity>()
-            .Get(a => a.UserID == this.member && a.ModerationActionID == deleted.ID)
+        (await this.board.Current.GetRepository<Activity>()
+            .GetAsync(a => a.UserID == this.member && a.ModerationActionID == deleted.ID))
             .Should().Contain(a => a.ActivityFlags.AppealDecided);
 
         (await this.log.DecideAsync(decided, this.otherModerator, false, "No")).Should().BeFalse("already decided");
         this.Reload(deleted).AppealStatus.Should().Be((int)AppealStatus.Accepted);
 
         // the locked topic
-        var topic = this.Topic();
-        var flags = topic.TopicFlags;
+        var topicToLock = this.Topic();
+        var flags = topicToLock.TopicFlags;
 
         flags.IsLocked = true;
-        this.board.Current.GetRepository<Topic>().Lock(topic.ID, flags.BitValue);
+        this.board.Current.GetRepository<Topic>().Lock(topicToLock.ID, flags.BitValue);
 
         await this.log.DecideAsync(await this.Appealed(ModerationActionType.LockTopic), this.otherModerator, true, null);
 
@@ -267,7 +267,7 @@ public class ModerationLogTests
         await this.log.AppealAsync(warned, this.member, "I was not rude");
         await this.log.DecideAsync(this.Reload(warned), this.otherModerator, true, null);
 
-        this.board.Current.GetRepository<UserWarning>().Exists(w => w.ID == warning).Should().BeFalse();
+        (await this.board.Current.GetRepository<UserWarning>().ExistsAsync(w => w.ID == warning)).Should().BeFalse();
 
         // the suspension
         await this.board.Current.GetRepository<User>().SuspendAsync(this.member, DateTime.UtcNow.AddDays(3), "Rude", this.moderator);
@@ -277,18 +277,18 @@ public class ModerationLogTests
         await this.log.AppealAsync(suspended, this.member, "Too long");
         await this.log.DecideAsync(this.Reload(suspended), this.moderator, true, null);
 
-        this.board.Current.GetRepository<User>().GetById(this.member).Suspended.Should().BeNull();
+        (await this.board.Current.GetRepository<User>().GetByIdAsync(this.member)).Suspended.Should().BeNull();
     }
 
     [Test]
     [Description("A rejected appeal keeps the decision and saves the answer")]
     public async Task Decide_Reject_Test()
     {
-        var topic = this.Topic();
-        var flags = topic.TopicFlags;
+        var topicToLock = this.Topic();
+        var flags = topicToLock.TopicFlags;
 
         flags.IsLocked = true;
-        this.board.Current.GetRepository<Topic>().Lock(topic.ID, flags.BitValue);
+        this.board.Current.GetRepository<Topic>().Lock(topicToLock.ID, flags.BitValue);
 
         var locked = await this.Appealed(ModerationActionType.LockTopic);
 
@@ -314,7 +314,7 @@ public class ModerationLogTests
         var hidden = await this.log.AddAsync(
                          ModerationActionType.LockTopic,
                          this.member,
-                         this.board.Current.GetRepository<Topic>().GetById(hiddenTopic));
+                         await this.board.Current.GetRepository<Topic>().GetByIdAsync(hiddenTopic));
 
         await this.log.AppealAsync(deleted, this.member, "No spam");
 

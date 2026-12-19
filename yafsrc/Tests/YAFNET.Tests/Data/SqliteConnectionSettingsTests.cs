@@ -200,10 +200,14 @@ public class SqliteConnectionSettingsTests
                 return Convert.ToInt64(command.ExecuteScalar());
             }
 
-            using (var connection = dbAccess.CreateConnectionOpen())
+            // the synchronous method is tested next to the asynchronous one
+            static long SynchronousOfOpenedConnection(SqliteDbAccess access)
             {
-                Synchronous(connection).Should().Be(1, "NORMAL");
+                using var connection = access.CreateConnectionOpen();
+                return Synchronous(connection);
             }
+
+            SynchronousOfOpenedConnection(dbAccess).Should().Be(1, "NORMAL");
 
             using (var connection = await dbAccess.CreateConnectionOpenAsync())
             {
@@ -214,10 +218,7 @@ public class SqliteConnectionSettingsTests
             dbAccess.Information.ConnectionString =
                 () => SqliteDbInformation.WithConcurrencySettings($"{connectionString}Synchronous=Full;");
 
-            using (var connection = dbAccess.CreateConnectionOpen())
-            {
-                Synchronous(connection).Should().Be(2, "the admin set FULL");
-            }
+            SynchronousOfOpenedConnection(dbAccess).Should().Be(2, "the admin set FULL");
 #endif
         }
         finally

@@ -151,7 +151,7 @@ public class RelativeTimeTests
     [Description("Without relative times the text is the formatted date (html)")]
     public void ToTimeAgoHtml_Date_Test()
     {
-        var html = new DateTime(2026, 12, 10, 14, 3, 0).ToTimeAgoHtml("<strong>Today</strong> at 14:03", false);
+        var html = new DateTime(2026, 12, 10, 14, 3, 0, DateTimeKind.Unspecified).ToTimeAgoHtml("<strong>Today</strong> at 14:03", false);
 
         html.Should().Contain("data-time=\"2026-12-10T14:03:00.000Z\"").And.EndWith("><strong>Today</strong> at 14:03</abbr>");
     }

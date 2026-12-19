@@ -61,7 +61,7 @@ public class RowMaterializerTests
             {
                 Number = int.MaxValue, Big = long.MinValue, Small = short.MaxValue, Tiny = 255, Flag = true, Ratio = 0.125,
                 Price = 12.5m, Score = 1.5f, Name = "first", MaybeNumber = 7, MaybeFlag = false, Key = Guid.NewGuid(),
-                When = new DateTime(2026, 12, 16, 8, 30, 0), MaybeWhen = new DateTime(2020, 1, 2), Colour = Shade.Dark
+                When = new DateTime(2026, 12, 16, 8, 30, 0, DateTimeKind.Unspecified), MaybeWhen = new DateTime(2020, 1, 2, 0, 0, 0, DateTimeKind.Unspecified), Colour = Shade.Dark
             });
         connection.Insert(new MaterializerRow
             {
@@ -69,7 +69,7 @@ public class RowMaterializerTests
                 MaybeNumber = null, MaybeFlag = null, Key = Guid.Empty, When = DateTime.MinValue, MaybeWhen = null,
                 Colour = Shade.Light
             });
-        connection.Insert(new MaterializerRow { Name = "  padded  ", When = new DateTime(2026, 1, 1) });
+        connection.Insert(new MaterializerRow { Name = "  padded  ", When = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Unspecified) });
     }
 
     [TearDown]
@@ -244,8 +244,8 @@ public class RowMaterializerTests
     {
         using var connection = this.db.Open();
 
-        connection.Insert(new MaterializerRow { Price = 5, Ratio = 4, When = new DateTime(2026, 1, 1) });
-        connection.Insert(new MaterializerRow { Price = 5.5m, Ratio = 4.25, When = new DateTime(2026, 1, 1) });
+        connection.Insert(new MaterializerRow { Price = 5, Ratio = 4, When = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Unspecified) });
+        connection.Insert(new MaterializerRow { Price = 5.5m, Ratio = 4.25, When = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Unspecified) });
 
         var q = connection.From<MaterializerRow>().Where(x => x.Id > 3).OrderBy(x => x.Id);
 

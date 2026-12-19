@@ -95,14 +95,14 @@ public class VAccessRepositoryTests
 
         foreach (var userId in new[] { member, admin, moderator, withoutGroup, nobody, 12345 })
         {
-            var view = repository.Get(v => v.UserID == userId).OrderBy(v => v.ForumID).ToList();
+            var view = (await repository.GetAsync(v => v.UserID == userId)).OrderBy(v => v.ForumID).ToList();
 
             var statements = new List<string>();
             OrmLiteConfig.BeforeExecFilter = cmd => statements.Add(cmd.CommandText);
 
             try
             {
-                repository.GetUserAccess(userId).Should().BeEquivalentTo(view, o => o.WithStrictOrdering(), $"user {userId}");
+                GetUserAccessSync(repository, userId).Should().BeEquivalentTo(view, o => o.WithStrictOrdering(), $"user {userId}");
                 (await repository.GetUserAccessAsync(userId)).Should().BeEquivalentTo(view, o => o.WithStrictOrdering());
             }
             finally
@@ -113,8 +113,16 @@ public class VAccessRepositoryTests
             statements.Should().NotContain(s => Regex.IsMatch(s, "vaccess\\W*\\s+WHERE", RegexOptions.IgnoreCase), "the view of all users is not read");
         }
 
-        repository.GetUserAccess(moderator).Should().Contain(v => v.ForumID == forum2 && v.IsModerator == 2, "the test has data in all columns");
-        repository.GetUserAccess(nobody).Should().BeEmpty();
+        (await repository.GetUserAccessAsync(moderator)).Should().Contain(v => v.ForumID == forum2 && v.IsModerator == 2, "the test has data in all columns");
+        (await repository.GetUserAccessAsync(nobody)).Should().BeEmpty();
+    }
+
+    /// <summary>
+    /// The synchronous method, which has its own code and is tested next to the asynchronous one.
+    /// </summary>
+    private static List<VAccess> GetUserAccessSync(IRepository<VAccess> repository, int userId)
+    {
+        return repository.GetUserAccess(userId);
     }
 
     private void AddUserForum(int userId, int forumId, AccessFlags.Flags access)

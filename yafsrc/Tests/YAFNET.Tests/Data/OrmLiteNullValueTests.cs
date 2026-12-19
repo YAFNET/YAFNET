@@ -57,7 +57,7 @@ public class OrmLiteNullValueTests
 
         connection.Column<int>(numberSql).Should().Equal(5, 0);
         connection.ColumnDistinct<int>(numberSql).Should().BeEquivalentTo([5, 0]);
-        connection.ColumnLazy<int>(numberSql).ToList().Should().Equal(5, 0);
+        connection.ColumnLazy<int>(numberSql).Should().Equal(5, 0);
         connection.Lookup<int, int>(sql)[2].Should().Equal(0);
         connection.Dictionary<int, int>(sql)[2].Should().Be(0);
         connection.KeyValuePairs<int, int>(sql).Should().Equal(new KeyValuePair<int, int>(1, 5), new KeyValuePair<int, int>(2, 0));

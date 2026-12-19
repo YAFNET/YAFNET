@@ -38,7 +38,7 @@ public class ExpressionValueTests
 {
     private static int staticCounter = 41;
 
-    private Holder holder = new() { Inner = new Holder { Number = 5, Name = "inner" }, Point = new Pair { X = 3 } };
+    private readonly Holder holder = new() { Inner = new Holder { Number = 5, Name = "inner" }, Point = new Pair { X = 3 } };
 
     private static int StaticNumber => staticCounter + 1;
 

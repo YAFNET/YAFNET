@@ -130,9 +130,9 @@ public class ForumExpertsTests
         this.Answered(this.forum, this.asker, this.other);
 
         // the other member has one answer (score 5): below the minimum
-        var experts = this.experts.GetExperts(this.forum);
+        var forumExperts = this.experts.GetExperts(this.forum);
 
-        experts.Select(e => e.UserID).Should().Equal(this.helper);
+        forumExperts.Select(e => e.UserID).Should().Equal(this.helper);
         this.experts.GetExpert(this.forum, this.helper).Should().NotBeNull();
         this.experts.GetExpert(this.forum, this.other).Should().BeNull();
         this.experts.GetExperts(this.otherForum).Should().BeEmpty();
