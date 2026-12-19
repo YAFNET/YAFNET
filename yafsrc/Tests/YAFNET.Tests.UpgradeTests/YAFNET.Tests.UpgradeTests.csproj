@@ -23,7 +23,7 @@
     <Compile Include="..\YAFNET.Tests.HostIntegration\TestInfrastructure\RecordingMailService.cs" Link="Infrastructure\RecordingMailService.cs" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AngleSharp" Version="1.11.1" />
+    <PackageReference Include="AngleSharp" Version="1.11.2" />
     <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
     <PackageReference Include="coverlet.collector" Version="10.1.1">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -32,7 +32,7 @@
     <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.16" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
     <!-- drives the install wizard of the old releases (only the snapshot generator) -->
-    <PackageReference Include="Microsoft.Playwright" Version="1.66.0" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.66.1" />
     <PackageReference Include="NUnit" Version="5.0.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
   </ItemGroup>
