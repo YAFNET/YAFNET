@@ -257,15 +257,23 @@ internal sealed class SearchIndexQueue
         public TaskCompletionSource<bool> Done { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
         /// <summary>
-        /// Reports the error of the change once, it completes as failed.
+        /// Whether the error of the change is reported (only the worker uses it).
+        /// </summary>
+        private bool hasFailed;
+
+        /// <summary>
+        /// Reports the error of the change once and completes it as failed. The error is reported first: who waits
+        /// for the change (e.g. the stop of the application) goes on when it is logged.
         /// </summary>
         /// <param name="exception">The error.</param>
         public void Fail(Exception exception)
         {
-            if (!this.Done.TrySetResult(false))
+            if (this.hasFailed)
             {
                 return;
             }
+
+            this.hasFailed = true;
 
             try
             {
@@ -275,6 +283,8 @@ internal sealed class SearchIndexQueue
             {
                 // a logger that fails doesn't stop the queue
             }
+
+            this.Done.TrySetResult(false);
         }
     }
 }

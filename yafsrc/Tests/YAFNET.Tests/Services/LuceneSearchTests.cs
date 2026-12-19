@@ -26,6 +26,8 @@ namespace YAF.Tests.Services;
 
 using System.Globalization;
 using System.IO;
+using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 
 using Autofac;
@@ -837,6 +839,33 @@ public class LuceneSearchTests
         logged[0].Message.Should().Contain(folder).And.Contain(Environment.UserName);
 
         (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(0);
+    }
+
+    [Test]
+    [Description("A change that can't be written completes after its error is reported: who waits for it (e.g. the stop of the application) finds the error in the event log")]
+    public async Task Failed_Change_Completes_After_Its_Error_Is_Reported_Test()
+    {
+        // the queue is internal
+        var type = typeof(Search).Assembly.GetType("YAF.Core.Services.SearchIndexQueue", true);
+        Func<IndexWriter> openWriter = () => throw new IOException("not writable");
+        var queue = Activator.CreateInstance(type, openWriter);
+
+        using var enqueued = new ManualResetEventSlim();
+        Task<bool> change = null;
+        bool? completedBeforeReport = null;
+
+        Action<IndexWriter> write = _ => { };
+        Action<Exception> failed = _ =>
+        {
+            enqueued.Wait(TimeSpan.FromSeconds(10));
+            completedBeforeReport = change.IsCompleted;
+        };
+
+        change = (Task<bool>)type.GetMethod("Enqueue", BindingFlags.Public | BindingFlags.Instance)!.Invoke(queue, [write, failed]);
+        enqueued.Set();
+
+        (await change!).Should().BeFalse();
+        completedBeforeReport.Should().BeFalse();
     }
 
     [Test]
