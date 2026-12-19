@@ -102,6 +102,7 @@ YetAnotherForum.NET Changelog
 
 ## 🐞 Bug fixes
 * Private messages: an own message with a long line in a code block was wider than the conversation and cut on the left, the code scrolls inside of the message
+* Forum list: the lock of a locked forum was as big as the icon of the forum and covered it
 * Email Topic, Admin > Forums, Admin > Reindex: three messages showed a written "\n" (e.g. "Failed to send email.\n\nThe mail server ..." when the mail could not be sent, the message that a category with forums can not be deleted and the confirmation of the database recovery mode), in all languages; the sentences are separated by a space now
 * MySQL / MariaDB: a text with an emoji could not be saved in most fields, e.g. a mail about a topic with an emoji in its name failed ("Incorrect string value" for the column Subject of the mail queue), also user names, descriptions, edit reasons, notes and canned replies; the string columns were created as NVARCHAR, which is always utf8mb3 (3 bytes, no emoji) in MySQL; they are created with utf8mb4 now and the upgrade converts all tables of the forum to utf8mb4 (utf8mb4_unicode_ci, the collation of the topics)
 * Forum list: "Edit" in the context menu of a forum (right click, admins only) opened the page for a new forum instead of the forum (the forum id was passed as the category id)
