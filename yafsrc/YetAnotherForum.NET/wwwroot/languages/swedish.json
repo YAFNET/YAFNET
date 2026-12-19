@@ -15615,6 +15615,10 @@
             "#text": "Skicka (Enter), en ny rad med Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter för att skicka, Skift+Enter för en ny rad"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Privata meddelanden"
           },

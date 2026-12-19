@@ -15715,6 +15715,10 @@
                 {
                     "@tag": "SEND_TT",
                     "#text": "Send (Enter), a new line with Shift+Enter"
+                },
+                {
+                    "@tag": "SEND_HINT",
+                    "#text": "Enter to send, Shift+Enter for a new line"
                 }
             ]
         },

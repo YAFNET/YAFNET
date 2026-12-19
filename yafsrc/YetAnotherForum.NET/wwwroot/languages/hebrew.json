@@ -15615,6 +15615,10 @@
             "#text": "שלח (Enter), שורה חדשה עם Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter לשליחה, Shift+Enter לשורה חדשה"
+          },
+          {
             "@tag": "TITLE",
             "#text": "הודעות פרטיות"
           },

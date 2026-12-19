@@ -15615,6 +15615,10 @@
             "#text": "Trimiteți (Enter), linie nouă cu Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter pentru a trimite, Shift+Enter pentru o linie nouă"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Mesaje private"
           },

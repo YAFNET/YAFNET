@@ -64,6 +64,7 @@ chatHub.on('privateMessageNotSent', (toUserId: number) => {
 
 	if (text.value.length === 0) {
 		text.value = control.dataset.pending ?? '';
+		growTextBox(control, text);
 	}
 
 	let alert = control.querySelector<HTMLDivElement>('#privateMessageNotSent');
@@ -365,6 +366,31 @@ function scrollToEnd(ctrlId: string): void {
 	});
 }
 
+// the text box grows with its text (up to the max-height of the style sheet), the list of the messages gets
+// smaller by the same height, so the page keeps its height
+function growTextBox(card: HTMLElement, text: HTMLTextAreaElement): void {
+	const messages = card.querySelector<HTMLElement>('#divMessage');
+	const atEnd = messages !== null && messages.scrollHeight - messages.scrollTop - messages.clientHeight < 5;
+
+	// the height of the empty text box (rows)
+	text.style.height = '';
+	const minHeight = text.offsetHeight;
+
+	// scrollHeight has no borders
+	const height = text.scrollHeight + text.offsetHeight - text.clientHeight;
+
+	if (height > minHeight) {
+		text.style.height = `${height}px`;
+	}
+
+	card.style.setProperty('--chat-text-grow', `${text.offsetHeight - minHeight}px`);
+
+	// the latest message stays visible
+	if (messages && atEnd) {
+		messages.scrollTop = messages.scrollHeight;
+	}
+}
+
 // escapes a text for the use in a html attribute
 function escapeAttribute(text: string): string {
 	return text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -398,9 +424,10 @@ function openPrivateChatCard(chatHub: any, userId: string, ctrId: string, userNa
                                   data-yes="${escapeAttribute(texts.yes ?? '')}" data-no="${escapeAttribute(texts.no ?? '')}"><i class="fas fa-trash me-1"></i>${escapeAttribute(texts.delete ?? '')}</button></li></ul></div></div>
                       <div class="card-body"> <div id="divMessage" class="direct-chat-messages"></div>  </div>
                       <div class="card-footer">  <div class="input-group mb-0">
-                          <textarea rows="2" id="txtPrivateMessage" name="message" placeholder="${escapeAttribute(placeHolder)}" class="form-control"></textarea>
+                          <textarea rows="2" id="txtPrivateMessage" name="message" placeholder="${escapeAttribute(placeHolder)}" aria-describedby="privateMessageHint" class="form-control"></textarea>
 						  <button type="button" id="btnSendMessage" class="btn btn-primary" title="${escapeAttribute(texts.send ?? '')}"><i class="fas fa-paper-plane"></i></button>
-                      </div>`;
+                      </div>
+                      <small id="privateMessageHint" class="form-text d-none d-md-block">${escapeAttribute(texts.sendHint ?? '')}</small></div>`;
 
     // Enter sends the message, Shift+Enter adds a new line (not while an input method composes a text)
     $div.querySelector<HTMLTextAreaElement>('#txtPrivateMessage')?.addEventListener('keydown', (e: KeyboardEvent) => {
@@ -410,6 +437,10 @@ function openPrivateChatCard(chatHub: any, userId: string, ctrId: string, userNa
         }
     });
 
+
+    $div.querySelector<HTMLTextAreaElement>('#txtPrivateMessage')?.addEventListener('input', (e: Event) => {
+		growTextBox($div, e.target as HTMLTextAreaElement);
+    });
 
     if (priChatDiv) {
         priChatDiv.replaceChildren();
@@ -429,6 +460,7 @@ function openPrivateChatCard(chatHub: any, userId: string, ctrId: string, userNa
 
                 chatHub.invoke('SendPrivateMessageAsync', parseInt(userId), msg);
                 $text.value = '';
+                growTextBox($div, $text);
             }
 
             $text.focus();

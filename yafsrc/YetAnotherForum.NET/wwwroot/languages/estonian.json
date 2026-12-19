@@ -15615,6 +15615,10 @@
             "#text": "Saada (Enter), uus rida klahvidega Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter saadab, Shift+Enter alustab uut rida"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Privaatsõnumid"
           },

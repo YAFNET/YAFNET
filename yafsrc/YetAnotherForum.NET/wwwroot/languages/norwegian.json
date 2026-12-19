@@ -15615,6 +15615,10 @@
             "#text": "Send (Enter), en ny linje med Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter for å sende, Shift+Enter for en ny linje"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Private meldinger"
           },

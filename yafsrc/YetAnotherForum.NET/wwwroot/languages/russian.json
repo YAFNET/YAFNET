@@ -15615,6 +15615,10 @@
             "#text": "Отправить (Enter), новая строка — Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter — отправить, Shift+Enter — новая строка"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Личные сообщения"
           },

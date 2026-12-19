@@ -15615,6 +15615,10 @@
             "#text": "Lähetä (Enter), uusi rivi näppäinyhdistelmällä Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter lähettää, Shift+Enter aloittaa uuden rivin"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Yksityisviestit"
           },

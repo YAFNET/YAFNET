@@ -62,7 +62,18 @@
 
     // the chat fits into the screen (also on mobile devices in landscape mode)
     .direct-chat-messages {
-        height: clamp(12rem, calc(100dvh - 16rem), 45rem);
+        height: max(12rem, calc(min(100dvh - 16rem, 45rem) - var(--chat-text-grow, 0px)));
+
+        // with the hint below the text box
+        @media (min-width: 768px) {
+            height: max(12rem, calc(min(100dvh - 17.5rem, 45rem) - var(--chat-text-grow, 0px)));
+        }
+    }
+
+    // grows with the text (messages.ts), then it scrolls
+    #txtPrivateMessage {
+        max-height: 12rem;
+        resize: none;
     }
 }
 

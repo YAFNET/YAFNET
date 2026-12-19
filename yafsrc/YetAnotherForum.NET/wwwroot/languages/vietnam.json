@@ -15615,6 +15615,10 @@
             "#text": "Gửi (Enter), xuống dòng bằng Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter để gửi, Shift+Enter để xuống dòng"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Tin nhắn riêng"
           },

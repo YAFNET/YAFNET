@@ -15615,6 +15615,10 @@
             "#text": "Siųsti (Enter), nauja eilutė – Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter – siųsti, Shift+Enter – nauja eilutė"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Privačios žinutės"
           },

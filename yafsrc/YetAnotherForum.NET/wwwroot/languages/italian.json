@@ -15615,6 +15615,10 @@
             "#text": "Invia (Invio), nuova riga con Maiusc+Invio"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Invio per inviare, Maiusc+Invio per una nuova riga"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Messaggi privati"
           },

@@ -15615,6 +15615,10 @@
             "#text": "Gönder (Enter), yeni satır için Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Göndermek için Enter, yeni satır için Shift+Enter"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Özel Mesajlar"
           },

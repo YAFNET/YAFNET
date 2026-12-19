@@ -15615,6 +15615,10 @@
             "#text": "Verzenden (Enter), een nieuwe regel met Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter om te verzenden, Shift+Enter voor een nieuwe regel"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Privéberichten"
           },

@@ -15615,6 +15615,10 @@
             "#text": "Odeslat (Enter), nový řádek Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter odešle zprávu, Shift+Enter vloží nový řádek"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Soukromé zprávy"
           },

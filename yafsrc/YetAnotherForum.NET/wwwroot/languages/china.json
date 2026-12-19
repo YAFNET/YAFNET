@@ -15615,6 +15615,10 @@
             "#text": "发送（Enter），按 Shift+Enter 换行"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "按 Enter 发送，按 Shift+Enter 换行"
+          },
+          {
             "@tag": "TITLE",
             "#text": "私信"
           },

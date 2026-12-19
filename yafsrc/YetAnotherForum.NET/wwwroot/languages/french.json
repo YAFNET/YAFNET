@@ -15615,6 +15615,10 @@
             "#text": "Envoyer (Entrée), nouvelle ligne avec Maj+Entrée"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Entrée pour envoyer, Maj+Entrée pour une nouvelle ligne"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Messages privés"
           },

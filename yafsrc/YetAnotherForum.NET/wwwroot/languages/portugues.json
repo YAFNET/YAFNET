@@ -15615,6 +15615,10 @@
             "#text": "Enviar (Enter); nova linha com Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter para enviar, Shift+Enter para uma nova linha"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Mensagens privadas"
           },

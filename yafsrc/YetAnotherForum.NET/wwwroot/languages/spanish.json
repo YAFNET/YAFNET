@@ -15615,6 +15615,10 @@
             "#text": "Enviar (Intro), nueva línea con Mayús+Intro"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Intro para enviar, Mayús+Intro para una nueva línea"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Mensajes privados"
           },

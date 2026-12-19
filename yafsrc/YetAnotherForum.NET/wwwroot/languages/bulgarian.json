@@ -15615,6 +15615,10 @@
             "#text": "Изпращане (Enter), нов ред с Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter за изпращане, Shift+Enter за нов ред"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Лични съобщения"
           },

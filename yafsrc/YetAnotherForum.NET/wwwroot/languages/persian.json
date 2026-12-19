@@ -15615,6 +15615,10 @@
             "#text": "ارسال (Enter)، خط جدید با Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter برای ارسال، Shift+Enter برای خط جدید"
+          },
+          {
             "@tag": "TITLE",
             "#text": "پیام‌های خصوصی"
           },

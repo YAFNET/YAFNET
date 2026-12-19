@@ -15615,6 +15615,10 @@
             "#text": "Wyślij (Enter), nowy wiersz: Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter wysyła, Shift+Enter zaczyna nowy wiersz"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Prywatne wiadomości"
           },

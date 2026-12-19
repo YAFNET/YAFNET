@@ -15615,6 +15615,10 @@
             "#text": "Odoslať (Enter), nový riadok Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter odošle správu, Shift+Enter vloží nový riadok"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Súkromné správy"
           },

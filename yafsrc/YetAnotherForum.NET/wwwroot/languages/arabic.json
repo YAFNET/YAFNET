@@ -15615,6 +15615,10 @@
             "#text": "إرسال (Enter)، وسطر جديد باستخدام Shift+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter للإرسال، وShift+Enter لسطر جديد"
+          },
+          {
             "@tag": "TITLE",
             "#text": "الرسائل الخاصة"
           },

@@ -15615,6 +15615,10 @@
             "#text": "Senden (Enter), neue Zeile mit Umschalt+Enter"
           },
           {
+              "@tag": "SEND_HINT",
+              "#text": "Enter zum Senden, Umschalt+Enter für eine neue Zeile"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Private Nachrichten"
           },
