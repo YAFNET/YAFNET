@@ -300,6 +300,19 @@ jobs:
             $section = $rest
           }
 
+          # the changelog is plain text: HTML tags and entities are shown as written and @words are no mentions
+          # (GitHub lists mentioned users as contributors), except in "Thanks @user"; code spans stay as they are
+          $pattern = '(?i)(?<code>`[^`]*`)|<(?=[a-z/!])|&(?=#?\w+;)|(?<!thanks (to )?(user )?)(?<![\w`/.])(?<mention>@[a-z0-9][\w/-]*)'
+          $section = $section | ForEach-Object {
+            [regex]::Replace($_, $pattern, {
+              param($match)
+              if ($match.Groups['code'].Success) { $match.Value }
+              elseif ($match.Groups['mention'].Success) { '`' + $match.Value + '`' }
+              elseif ($match.Value -eq '<') { '&lt;' }
+              else { '&amp;' }
+            })
+          }
+
           $section | Set-Content -Path RELEASE_NOTES.md
 
       - name: Create GitHub release
