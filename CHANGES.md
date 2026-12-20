@@ -1,6 +1,11 @@
 YetAnotherForum.NET Changelog
 ====================
 
+# YetAnotherForum.NET v4.2.2
+## 🐞 Bug fixes
+* Pages failed with "The Regex engine has timed out while trying to match a pattern to an input string" when the server was busy (the values of the sub queries were written into the SQL text with a Regex that had a limit of 100 ms), no Regex is used now
+* Sub queries: a text value that contained the name of a parameter (e.g. "@1") was changed and broke the SQL text
+
 # YetAnotherForum.NET v4.2.1
 ## 🐞 Bug fixes
 * Upgrade to 4.2.0 (SQL Server): the upgrade stopped with "Incorrect syntax near '('" and the forum did not start when the database has the compatibility level 100 (SQL Server 2008, a database that was moved to a newer server keeps it) or the server is older than SQL Server 2017 (migration 1008 read the unique indexes with `STRING_AGG`); the upgrade continues with the next start of the forum

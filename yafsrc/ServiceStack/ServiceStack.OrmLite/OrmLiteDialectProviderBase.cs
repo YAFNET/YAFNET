@@ -2351,20 +2351,66 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
     /// <returns>System.String.</returns>
     public virtual string MergeParamsIntoSql(string sql, IEnumerable<IDbDataParameter> dbParams)
     {
+        var values = new Dictionary<string, string>(StringComparer.Ordinal);
+
         foreach (var dbParam in dbParams)
         {
-            var quotedValue = dbParam.Value != null
-                                  ? this.GetQuotedValue(dbParam.Value, dbParam.Value.GetType())
-                                  : "null";
+            if (string.IsNullOrEmpty(dbParam.ParameterName))
+            {
+                continue;
+            }
 
-            var pattern = dbParam.ParameterName + @"(,|\s|\)|$)";
-            var replacement = quotedValue.Replace("$", "$$") + "$1";
-            sql = Regex.Replace(sql, pattern, replacement,
-                RegexOptions.None,
-                TimeSpan.FromMilliseconds(100));
+            values.TryAdd(
+                dbParam.ParameterName,
+                dbParam.Value != null
+                    ? this.GetQuotedValue(dbParam.Value, dbParam.Value.GetType())
+                    : "null");
         }
 
-        return sql;
+        if (values.Count == 0 || string.IsNullOrEmpty(sql))
+        {
+            return sql;
+        }
+
+        // One pass without a Regex: its timeout is the elapsed time, a busy server exceeded it with a short SQL text.
+        // The inserted values are not searched again, a value can contain the name of another param.
+        var valuesBySpan = values.GetAlternateLookup<ReadOnlySpan<char>>();
+        var sb = new StringBuilder(sql.Length + 64);
+        var copied = 0;
+        var i = 0;
+
+        while (i < sql.Length)
+        {
+            if (sql[i] == '\'')
+            {
+                // A quoted text stays as it is (a doubled quote in it starts the next quoted text)
+                var end = sql.IndexOf('\'', i + 1);
+                i = end < 0 ? i + 1 : end + 1;
+                continue;
+            }
+
+            if (sql[i] is '@' || sql.AsSpan(i).StartsWith(this.ParamString, StringComparison.Ordinal))
+            {
+                var end = i + 1;
+
+                while (end < sql.Length && sql[end] is not (',' or ')') && !char.IsWhiteSpace(sql[end]))
+                {
+                    end++;
+                }
+
+                if (valuesBySpan.TryGetValue(sql.AsSpan(i, end - i), out var value))
+                {
+                    sb.Append(sql, copied, i - copied).Append(value);
+                    copied = end;
+                    i = end;
+                    continue;
+                }
+            }
+
+            i++;
+        }
+
+        return sb.Append(sql, copied, sql.Length - copied).ToString();
     }
 
     // Load Self Table.RefTableId PK
