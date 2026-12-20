@@ -123,12 +123,6 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
         var prevVersion = this.GetRepository<Registry>().GetDbVersion();
 
-        // initialize search index
-        if (this.Get<BoardSettings>().LastSearchIndexUpdated.IsNotSet())
-        {
-            this.GetRepository<Registry>().Save("forceupdatesearchindex", "1");
-        }
-
         // Check if BaseUrlMask is set and if not automatically write it
         if (this.Get<BoardSettings>().BaseUrlMask.IsNotSet())
         {
@@ -273,6 +267,8 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
         this.AddOrUpdateExtensions();
 
+        this.ForceMissingSearchIndexes();
+
         try
         {
             this.GetRepository<Registry>().Save("cdvversion", this.Get<BoardSettings>().CdvVersion + 1);
@@ -339,6 +335,28 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
         userRoles.Delete(r => r.RoleId == registeredRole.Id);
         roles.Delete(r => r.Id == registeredRole.Id);
+    }
+
+    /// <summary>
+    /// Forces a new search index for the boards that have none yet (the search index task creates it). It is a
+    /// setting of the board: older versions saved it without a board, where it was never read.
+    /// </summary>
+    private void ForceMissingSearchIndexes()
+    {
+        var registry = this.GetRepository<Registry>();
+
+        registry.Delete(r => r.Name.ToLower() == "forceupdatesearchindex" && r.BoardID == null);
+
+        this.GetRepository<Board>().GetAll().Select(x => x.ID).ForEach(
+            boardId =>
+                {
+                    if (!registry.List(boardId).Exists(
+                            r => r.Name.Equals("lastsearchindexupdated", StringComparison.OrdinalIgnoreCase)
+                                 && r.Value.IsSet()))
+                    {
+                        registry.Save("forceupdatesearchindex", "1", boardId);
+                    }
+                });
     }
 
     /// <summary>

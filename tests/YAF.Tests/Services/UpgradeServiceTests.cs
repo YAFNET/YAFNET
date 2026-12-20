@@ -24,8 +24,13 @@
 
 namespace YAF.Tests.Services;
 
+using Autofac;
+
+using ServiceStack.OrmLite;
+
 using YAF.Configuration;
 using YAF.Core.Extensions;
+using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
@@ -65,5 +70,46 @@ public class UpgradeServiceTests
 
         board.Events.OfType<ImportStaticDataEvent>().Should().BeEmpty("the upgrade imports the BB codes again");
         registry.ValidateVersion(BoardInfo.AppVersion).Should().Be(DbVersionType.Current);
+    }
+
+    [Test]
+    [Description("The boards without a search index get a new one, the setting saved without a board by older versions is removed")]
+    public void Upgrade_Forces_Search_Index_Of_Boards_Without_Index_Test()
+    {
+        using var board = new TestBoardContext(
+            b =>
+            {
+                b.RegisterType<BoardSettingsService>().AsSelf().PropertiesAutowired();
+                b.RegisterType<CurrentBoardSettings>().AsSelf();
+            },
+            useDatabase: true);
+
+        int secondBoard;
+
+        using (var db = board.Database.Open())
+        {
+            secondBoard = (int)db.Insert(new Board { Name = "Second Board" }, selectIdentity: true);
+        }
+
+        var registry = board.Resolve<IRepository<Registry>>();
+
+        registry.Save("version", BoardInfo.AppVersion - 1);
+        registry.Save("forceupdatesearchindex", "1");
+        registry.Save("lastsearchindexupdated", "12/01/2026 02:00:00", TestDatabase.BoardId);
+
+        board.BoardSettings.BaseUrlMask = "https://forum.example.com/";
+
+        var upgrade = new UpgradeService(
+            board.Resolve<IServiceLocator>(),
+            board.Resolve<IRaiseEvent>(),
+            board.Resolve<IDbAccess>());
+
+        upgrade.Upgrade().Should().BeTrue();
+
+        var settings = board.Resolve<BoardSettingsService>();
+
+        settings.LoadBoardSettings(TestDatabase.BoardId, null).ForceUpdateSearchIndex.Should().BeFalse();
+        settings.LoadBoardSettings(secondBoard, null).ForceUpdateSearchIndex.Should().BeTrue();
+        registry.Exists(r => r.Name == "forceupdatesearchindex" && r.BoardID == null).Should().BeFalse();
     }
 }
