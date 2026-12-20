@@ -10,6 +10,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Install packages: Microsoft.Extensions.Primitives.dll was missing (the build left it in Bin\net481, Lucene.Net references another version), the search and the approval of posts failed; the packages also deleted or replaced the System.Text.Json 11 that OEmbed.Core needs for the media BB code
 * [FIXED] Images in posts: screen readers read every image as "UserPostedImage", the description of an image ([img=url]description[/img]) was put on the link around the image instead of the image; the description is the alternative text of the image now, an image without a description is read as "Posted image" in the language of the reader (new text COMMON POSTED_IMAGE in all languages), also the images that the WYSIWYG editor saved with their address as the description
 * [FIXED] Album images: the upload of a text file (e.g. notes.txt) or of an empty image file showed the page again without any message, now the file is refused with a message ('txt' is not an allowed file type / not a proper image file)
+* [FIXED] Upgrade: when the forum was opened by several visitors (or the page was reloaded) while the database was upgraded, every request started the upgrade again and it stopped with errors, e.g. "ALTER TABLE DROP COLUMN failed because column ... does not exist" or "Transaction was deadlocked"; only one request upgrades the database now, the others wait for it
 
 # YetAnotherForum.NET v3.2.19
 * [NEW] BB code [img]: svg images are shown (the url must end with .svg), they were shown as bb code text

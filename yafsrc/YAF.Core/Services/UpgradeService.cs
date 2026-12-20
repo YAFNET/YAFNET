@@ -59,6 +59,11 @@ using Constants = YAF.Types.Constants.Constants;
 public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEvent, IDbAccess access) : IHaveServiceLocator
 {
     /// <summary>
+    ///     Only one request upgrades the database.
+    /// </summary>
+    private static readonly object UpgradeLock = new();
+
+    /// <summary>
     ///     The BBCode extensions import xml file.
     /// </summary>
     private readonly string bbcodeImport = $"{Config.InstallPath()}BBCodeExtensions.xml";
@@ -87,12 +92,32 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
 
     /// <summary>
-    /// Initialize Or Upgrade the Database
+    /// Upgrades the database to the current version. Only one request does it: the upgrade of a big forum takes
+    /// minutes, a second one at the same time (another visitor, a reload of the page) fails with deadlocks or changes
+    /// the tables twice. The other requests wait for it.
     /// </summary>
     /// <returns>
-    /// The <see cref="bool"/>.
+    /// Always <see langword="true"/>, a failed migration is thrown.
     /// </returns>
     public bool Upgrade()
+    {
+        lock (UpgradeLock)
+        {
+            // upgraded by the request that had the lock before (the cached version can be the old one)
+            this.Get<IDataCache>().Remove(Constants.Cache.Version);
+
+            return this.GetRepository<Registry>().ValidateVersion(BoardInfo.AppVersion) != DbVersionType.Upgrade
+                   || this.UpgradeDatabase();
+        }
+    }
+
+    /// <summary>
+    /// Runs the migrations since the version of the database and saves the new version.
+    /// </summary>
+    /// <returns>
+    /// Always <see langword="true"/>, a failed migration is thrown.
+    /// </returns>
+    private bool UpgradeDatabase()
     {
         this.CreateTablesIfNotExists();
 
