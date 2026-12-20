@@ -1532,7 +1532,8 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Initializes the display names.
+    /// Fills the missing display names of the last posters of the forums and of the messages: the display name of the
+    /// member, or the name the guest entered.
     /// </summary>
     /// <param name="dbCommand">The database command.</param>
     private static void InitDisplayNames(IDbCommand dbCommand)
@@ -1542,32 +1543,19 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
 
         if (dbCommand.Connection.SqlScalar<int>(expression) > 0)
         {
+            // the posts of guests all belong to the guest user (flag 4), their name is the one the guest entered
             var sql = $"""
-                       declare @tmpUserName nvarchar(255)
-                                                    declare @tmpUserDisplayName nvarchar(255)
-                                                    declare @tmpLastUserName nvarchar(255)
-                                                    declare @tmpLastUserDisplayName nvarchar(255)
-                                                    declare @tmp int
-                                                    declare @tmpUserID int
-                                                    declare @tmpLastUserID int
-                       
-                                                     update d set d.LastUserDisplayName = ISNULL((select top 1 f.LastUserDisplayName FROM {expression.Table<Forum>()} f
-                                                     join {expression.Table<User>()} u on u.UserID = f.UserID where u.UserID = d.UserID),
-                                                           (select top 1 f.LastUserName FROM {expression.Table<Forum>()} f
-                                                     join {expression.Table<User>()} u on u.UserID = f.UserID where u.UserID = d.UserID ))
-                                                     from  {expression.Table<Forum>()} d where d.LastUserDisplayName IS NULL OR d.LastUserDisplayName = d.LastUserName;
-                       
-                                                     update d set d.UserDisplayName = ISNULL((select top 1 m.UserDisplayName FROM {expression.Table<Message>()} m
-                                                     join {expression.Table<User>()} u on u.UserID = m.UserID where u.UserID = d.UserID),
-                                                          (select top 1 m.UserName FROM {expression.Table<Message>()} m
-                                                     join {expression.Table<User>()} u on u.UserID = m.UserID where u.UserID = d.UserID ))
-                                                     from  {expression.Table<Message>()} d where d.UserDisplayName IS NULL OR d.UserDisplayName = d.UserName;
-                       
-                                                     update d set d.UserDisplayName = ISNULL((select top 1 t.UserDisplayName FROM {expression.Table<Topic>()} t
-                                                     join {expression.Table<User>()} u on u.UserID = t.UserID where u.UserID = d.UserID),
-                                                          (select top 1 t.UserName FROM {expression.Table<Topic>()} t
-                                                     join {expression.Table<User>()} u on u.UserID = t.UserID where u.UserID = d.UserID ))
-                                                     from  {expression.Table<Message>()} d where d.UserDisplayName IS NULL OR d.UserDisplayName = d.UserName;
+                       update d set d.LastUserDisplayName = case when u.Flags & 4 = 4
+                           then coalesce(d.LastUserName, u.DisplayName, u.Name) else coalesce(u.DisplayName, u.Name) end
+                       from {expression.Table<Forum>()} d
+                       join {expression.Table<User>()} u on u.UserID = d.LastUserID
+                       where d.LastUserDisplayName is null;
+
+                       update d set d.UserDisplayName = case when u.Flags & 4 = 4
+                           then coalesce(d.UserName, u.DisplayName, u.Name) else coalesce(u.DisplayName, u.Name) end
+                       from {expression.Table<Message>()} d
+                       join {expression.Table<User>()} u on u.UserID = d.UserID
+                       where d.UserDisplayName is null;
                        """;
 
             dbCommand.Connection.ExecuteSql(sql);
