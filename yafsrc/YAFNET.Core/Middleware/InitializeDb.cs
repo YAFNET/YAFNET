@@ -64,6 +64,11 @@ public class InitializeDb : IHaveServiceLocator
     private readonly static SemaphoreSlim ConfigurationInstallLock = new(1, 1);
 
     /// <summary>
+    /// Only one request upgrades the database, the requests that arrive while it runs wait for it.
+    /// </summary>
+    private readonly static SemaphoreSlim UpgradeLock = new(1, 1);
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="InitializeDb"/> class.
     /// </summary>
     /// <param name="next">
@@ -150,9 +155,7 @@ public class InitializeDb : IHaveServiceLocator
             {
                 case DbVersionType.Upgrade:
                     // Run Auto Upgrade
-                    // from the scope of the request: the upgrade uses the identity services of the request
-                    // (e.g. the role manager), the middleware has the service locator of the application
-                    await BoardContext.Current.ServiceLocator.Get<UpgradeService>().UpgradeAsync();
+                    await this.UpgradeAsync(context);
                     break;
                 case DbVersionType.NewInstall:
                     // fake the board settings
@@ -189,6 +192,37 @@ public class InitializeDb : IHaveServiceLocator
         }
 
         await this.requestDelegate(context);
+    }
+
+    /// <summary>
+    /// Upgrades the database. Only one request does it: the upgrade of a big forum takes minutes, a second one at the
+    /// same time (another visitor, a reload of the page) fails with deadlocks or changes the tables twice.
+    /// </summary>
+    /// <param name="context">The context.</param>
+    /// <returns>A task that represents the upgrade.</returns>
+    private async Task UpgradeAsync(HttpContext context)
+    {
+        await UpgradeLock.WaitAsync(context.RequestAborted);
+
+        try
+        {
+            // upgraded by the request that had the lock before (the cached version can be the old one)
+            this.Get<IDataCache>().Remove(Constants.Cache.Version);
+
+            if (this.GetRepository<Registry>().ValidateVersion(this.Get<BoardInfo>().AppVersion)
+                != DbVersionType.Upgrade)
+            {
+                return;
+            }
+
+            // from the scope of the request: the upgrade uses the identity services of the request
+            // (e.g. the role manager), the middleware has the service locator of the application
+            await BoardContext.Current.ServiceLocator.Get<UpgradeService>().UpgradeAsync();
+        }
+        finally
+        {
+            UpgradeLock.Release();
+        }
     }
 
     /// <summary>

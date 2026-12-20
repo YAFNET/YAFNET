@@ -12,6 +12,7 @@ YetAnotherForum.NET Changelog
 * Search: posts in forums the user can't read (search in a single field), unapproved and deleted posts counted for the maximum number of search results, so posts the user can see could be missing in the results
 * Pages failed with "The Regex engine has timed out while trying to match a pattern to an input string" when the server was busy (the values of the sub queries were written into the SQL text with a Regex that had a limit of 100 ms), no Regex is used now
 * Sub queries: a text value that contained the name of a parameter (e.g. "@1") was changed and broke the SQL text
+* Upgrade: when the forum was opened by several visitors (or the page was reloaded) while the database was upgraded, every request started the upgrade again and it stopped with errors, e.g. "Transaction was deadlocked on lock | communication buffer resources"; only one request upgrades the database now, the others wait for it
 
 # YetAnotherForum.NET v4.2.1
 ## 🐞 Bug fixes
