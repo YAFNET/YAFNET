@@ -26,7 +26,7 @@ namespace YAF.Tests.UpgradeTests;
 using YAF.Tests.UpgradeTests.Infrastructure;
 
 /// <summary>
-/// The upgrade of a forum that is visited while its database is upgraded.
+/// The upgrade of a forum that is visited while its database is upgraded, and the names of its old posts.
 /// </summary>
 public partial class UpgradeTests
 {
@@ -74,5 +74,56 @@ public partial class UpgradeTests
                 await database.ScalarAsync(
                     "select count(*) from [yaf_EventLog] where [Description] like '%YAF.NET Upgraded to Version%'"))
             .Should().Be(1, "only one request upgrades the database");
+    }
+
+    /// <summary>
+    /// The posts without a display name get one: the posts of a member the display name of the member, the posts of
+    /// guests (they all belong to the guest user) the name the guest entered. The other names are kept.
+    /// </summary>
+    [Test]
+    public async Task DisplayNamesOfOldPostsAsync()
+    {
+        var release = ForumRelease.Get("2.2.4.15");
+
+        await using var database = await TestDatabase.RestoreAsync(release, DatabaseType.SqlServer);
+
+        await database.ScalarAsync(
+            $"""
+            update [yaf_User] set [DisplayName] = N'Member Display' where [Name] = N'{release.Seed.UserName}';
+
+            insert into [yaf_Message] ([TopicID], [Position], [Indent], [UserID], [UserName], [UserDisplayName], [Posted], [Message], [IP], [Flags])
+            select m.[TopicID], 1, 0, u.[UserID], p.[UserName], p.[DisplayName], m.[Posted], p.[Text], m.[IP], m.[Flags]
+            from (select top 1 * from [yaf_Message] order by [MessageID]) m
+            cross join (values
+                (1, N'Bob', N'Bob', N'guest Bob'),
+                (1, N'Carl', N'Carl', N'guest Carl'),
+                (1, N'Dora', null, N'guest Dora'),
+                (0, N'{release.Seed.UserName}', null, N'member without'),
+                (0, N'{release.Seed.UserName}', N'Earlier Name', N'member earlier')) p ([Guest], [UserName], [DisplayName], [Text])
+            join [yaf_User] u on (p.[Guest] = 1 and (u.[Flags] & 4) = 4) or (p.[Guest] = 0 and u.[Name] = p.[UserName])
+            """);
+
+        await using var host = await UpgradeHost.StartAsync(database);
+
+        using var browser = host.CreateBrowser();
+        using var response = await browser.GetAsync("/");
+
+        OkPage(response, await response.Content.ReadAsStringAsync());
+
+        var names = await database.QueryAsync(
+            """
+            select cast([Message] as nvarchar(max)), [UserDisplayName] from [yaf_Message]
+            where cast([Message] as nvarchar(max)) like 'guest %' or cast([Message] as nvarchar(max)) like 'member %'
+            """);
+
+        names.Select(n => $"{n[0]}: {n[1]}").Should().BeEquivalentTo(
+            "guest Bob: Bob",
+            "guest Carl: Carl",
+            "guest Dora: Dora",
+            "member without: Member Display",
+            "member earlier: Earlier Name");
+
+        Convert.ToInt32(await database.ScalarAsync("select count(*) from [yaf_Message] where [UserDisplayName] is null"))
+            .Should().Be(0);
     }
 }
