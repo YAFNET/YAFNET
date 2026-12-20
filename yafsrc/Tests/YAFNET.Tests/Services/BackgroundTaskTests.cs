@@ -174,6 +174,20 @@ public class BackgroundTaskTests
     }
 
     [Test]
+    [Description("A long task that is disposed while it waits for its start does not run (it ran with the application and the database that were started after it)")]
+    public async Task Long_Task_Disposed_Before_Start_Test()
+    {
+        var task = this.Start(new LongTask(Task.CompletedTask) { StartDelayMs = 200 });
+
+        task.Dispose();
+
+        await Task.Delay(600);
+
+        task.Runs.Should().Be(0);
+        task.IsRunning.Should().BeFalse();
+    }
+
+    [Test]
     [Description("The task manager only starts tasks after the application started, and every name only once")]
     public async Task Task_Manager_Test()
     {

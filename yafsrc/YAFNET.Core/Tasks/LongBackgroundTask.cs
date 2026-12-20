@@ -43,7 +43,8 @@ public class LongBackgroundTask : IntermittentBackgroundTask
     }
 
     /// <summary>
-    /// Runs the task once on the thread pool after the start delay; the task is running until the work is done.
+    /// Runs the task once on the thread pool after the start delay (not if it was disposed before); the task is
+    /// running until the work is done.
     /// </summary>
     public override void ExecuteTask()
     {
@@ -58,6 +59,12 @@ public class LongBackgroundTask : IntermittentBackgroundTask
                     {
                         // wait before the run (e.g. 30 seconds for the tasks started by the first page request)
                         await Task.Delay(TimeSpan.FromMilliseconds(Math.Max(0, this.StartDelayMs)));
+
+                        // disposed while it waited
+                        if (!this.IsRunning)
+                        {
+                            return;
+                        }
 
                         await this.RunOnceAsync();
                     }
