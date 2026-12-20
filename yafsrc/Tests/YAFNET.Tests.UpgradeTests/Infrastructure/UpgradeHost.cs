@@ -208,6 +208,17 @@ public sealed class UpgradeHost : IAsyncDisposable
     }
 
     /// <summary>
+    /// Saves the current (cached) board settings, like the background tasks of the forum.
+    /// </summary>
+    public async Task SaveSettingsAsync()
+    {
+        using var browser = this.CreateBrowser();
+        using var response = await browser.PostAsync("/upgrade-test/save-settings", null);
+
+        response.EnsureSuccessStatusCode();
+    }
+
+    /// <summary>
     /// The name of the signed in user, or null for a guest.
     /// </summary>
     public static async Task<string> WhoAmIAsync(HttpClient browser)
@@ -373,6 +384,15 @@ public sealed class UpgradeHost : IAsyncDisposable
                         [.. context.GetRepository<Message>().Get(m => true).Select(m => m.MessageText)],
                         [.. schema.Changes.Select(c => $"{c.Type}: {c.Description}")],
                         errors));
+            });
+
+        app.MapPost(
+            "/upgrade-test/save-settings",
+            () =>
+            {
+                BoardContext.Current.Get<BoardSettingsService>().SaveRegistry(BoardContext.Current.BoardSettings);
+
+                return Results.Ok();
             });
 
         app.MapGet(

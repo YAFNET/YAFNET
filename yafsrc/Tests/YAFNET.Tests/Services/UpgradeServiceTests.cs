@@ -39,9 +39,11 @@ using NSubstitute;
 using ServiceStack.OrmLite;
 
 using YAF.Core.Extensions;
+using YAF.Core.Helpers;
 using YAF.Core.Identity;
 using YAF.Core.Model;
 using YAF.Core.Services;
+using YAF.Core.Services.Cache;
 using YAF.Core.Services.Import;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
@@ -279,6 +281,8 @@ public class UpgradeServiceTests
         this.board = new TestBoardContext(
             b =>
             {
+                b.RegisterType<CurrentBoardSettings>().AsSelf();
+                b.RegisterType<TreatCacheKeyWithBoard>().As<ITreatCacheKey>();
                 b.RegisterType<BoardInfo>().AsSelf();
                 b.RegisterType<BoardFolders>().AsSelf();
                 b.RegisterInstance(new BoardConfiguration());

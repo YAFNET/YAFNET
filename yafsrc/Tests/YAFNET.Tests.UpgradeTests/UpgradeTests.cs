@@ -110,6 +110,10 @@ public partial class UpgradeTests
             body.Should().Contain(seed.ForumName);
         }
 
+        // the forum saves its settings itself (e.g. the search index task 30 seconds after the first request), settings
+        // that were cached during the upgrade must not set the old version of the database again
+        await host.SaveSettingsAsync();
+
         var state = await host.GetStateAsync(eventLogBefore);
 
         state.Errors.Should().BeEmpty("the upgrade writes no errors into the event log");

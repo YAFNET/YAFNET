@@ -125,6 +125,26 @@ public class SettingsHistoryTests
     }
 
     [Test]
+    [Description("The settings contain the version of the database: settings that were loaded before an upgrade and are saved after it (e.g. by the search index task) don't set the old version again")]
+    public void SaveRegistry_Keeps_The_Database_Version_Test()
+    {
+        var registry = this.board.Current.GetRepository<Registry>();
+
+        registry.Save("version", 22);
+
+        var settings = this.Load();
+
+        // the upgrade
+        registry.Save("version", 1008);
+
+        settings.AppealDays = 30;
+        this.service.SaveRegistry(settings);
+
+        registry.GetDbVersion().Should().Be(1008);
+        this.Load().AppealDays.Should().Be(30);
+    }
+
+    [Test]
     [Description("A rollback gives the settings of a version their old values as a new version, a setting that was changed again later keeps its value, a single value can be restored")]
     public void Revert_Test()
     {

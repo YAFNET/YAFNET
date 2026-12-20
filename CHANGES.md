@@ -8,6 +8,7 @@ YetAnotherForum.NET Changelog
 * Number fields: the plus button did nothing in many fields (e.g. Admin > Host Settings, Prune, Users and the unverified users of the dashboard), the script looked for the number in the wrong element
 * Admin > Host Settings: the plus and minus buttons of the maximum negative reputation value (-100 by default) set it to 1; they count up and down now, also below 0
 * WYSIWYG editor: the BB codes inside a note ([note=warning][b]text[/b][/note]) were shown as text in the editor (the saved post was right), they are shown formatted like in the post now (SCEditor 3.2.26)
+* Upgrade from YAF.NET 1.x and 2.x: the old version of the database could be saved again after the upgrade (the settings that were cached during the upgrade contain it, e.g. the search index task saved them 30 seconds after the first request), the next start of the forum upgraded the database again; saving the settings never changes the version of the database now, and the settings are loaded again after the upgrade
 
 # YetAnotherForum.NET v4.2.0
 ## 💫 New Features

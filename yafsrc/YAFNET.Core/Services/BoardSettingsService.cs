@@ -24,6 +24,8 @@
 
 namespace YAF.Core.Services;
 
+using System;
+
 using Microsoft.Extensions.Logging;
 
 using YAF.Configuration.Pattern;
@@ -105,7 +107,8 @@ public class BoardSettingsService : IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Saves the whole setting registry to the database and resets the cached board settings.
+    ///     Saves the whole setting registry to the database and resets the cached board settings. The version of the
+    ///     database is not saved: settings that were loaded before an upgrade would set the old version again.
     /// </summary>
     /// <param name="boardSettings">The board settings.</param>
     /// <param name="source">
@@ -120,7 +123,7 @@ public class BoardSettingsService : IHaveServiceLocator
         }
 
         // loop through all values and commit them to the DB
-        boardSettings.Registry.Keys.ForEach(
+        boardSettings.Registry.Keys.Where(key => !key.Equals("version", StringComparison.OrdinalIgnoreCase)).ForEach(
             key => this.GetRepository<Registry>().Save(key, boardSettings.Registry[key]));
 
         boardSettings.RegistryBoard.Keys.ForEach(
