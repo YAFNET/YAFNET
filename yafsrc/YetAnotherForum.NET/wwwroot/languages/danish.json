@@ -17452,6 +17452,10 @@
             "#text": "af"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Ingen resultater for \"{0}\". Viser resultater for \"{1}\"."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Søgeord"
           },
@@ -17510,6 +17514,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Søg i hele indlæg eller kun i titler"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Nyeste først"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevans"
           },
           {
             "@tag": "TITLE",

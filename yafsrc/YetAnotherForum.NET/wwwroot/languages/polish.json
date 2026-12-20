@@ -17452,6 +17452,10 @@
             "#text": "autor:"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Brak wyników dla „{0}”. Wyświetlane są wyniki dla „{1}”."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Słowa kluczowe"
           },
@@ -17510,6 +17514,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Szukaj w całych postach lub tylko w tytułach"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Od najnowszych"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Trafność"
           },
           {
             "@tag": "TITLE",

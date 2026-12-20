@@ -17452,6 +17452,10 @@
             "#text": "作者"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "未找到“{0}”的结果。显示“{1}”的结果。"
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "关键词"
           },
@@ -17510,6 +17514,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "搜索整个帖子或仅搜索标题"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "最新优先"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "相关性"
           },
           {
             "@tag": "TITLE",

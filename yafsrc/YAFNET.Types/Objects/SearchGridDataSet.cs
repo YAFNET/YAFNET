@@ -62,4 +62,10 @@ public class SearchGridDataSet
     /// The search results of the page.
     /// </value>
     public List<SearchMessage> SearchResults { get; set; }
+
+    /// <summary>
+    /// Gets or sets the corrected words (the word of the search and the word that was searched instead), when nothing
+    /// was found for the search as it was entered; null if the search was not corrected.
+    /// </summary>
+    public Dictionary<string, string> Corrections { get; set; }
 }

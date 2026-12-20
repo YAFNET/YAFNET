@@ -2173,6 +2173,17 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets the format of the search index the posts of the board were indexed with (the version and the
+    /// language), all posts are indexed again if it is not the current one.
+    /// </summary>
+    public string SearchIndexFormat
+    {
+        get => this.RegistryBoard.GetValue<string>("SearchIndexFormat", null);
+
+        set => this.RegistryBoard.SetValue("SearchIndexFormat", value);
+    }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the forum index has two columns: the forums on the left, the discussions and statistics on the right.
     /// </summary>
     public bool TwoColumnBoardLayout

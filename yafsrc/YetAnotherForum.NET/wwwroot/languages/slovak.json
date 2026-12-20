@@ -17452,6 +17452,10 @@
             "#text": "od"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Pre „{0}“ sa nič nenašlo. Zobrazujú sa výsledky pre „{1}“."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Kľúčové slová"
           },
@@ -17510,6 +17514,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Prehľadať celé príspevky alebo iba názvy"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Najnovšie"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevantnosť"
           },
           {
             "@tag": "TITLE",

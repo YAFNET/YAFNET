@@ -2,7 +2,14 @@ YetAnotherForum.NET Changelog
 ====================
 
 # YetAnotherForum.NET v4.2.2
+## 💫 New Features
+* Search: the results can be sorted by relevance (the default, a match in the title counts more) or by date (newest first, as before)
+* Search: other forms of a word are found in the language of the board (e.g. "Haus" finds "Häuser"), for the languages Arabic, Bulgarian, Czech, Danish, Dutch, English, Finnish, French, German, Italian, Norwegian, Persian, Portuguese, Romanian, Russian, Spanish, Swedish and Turkish; "Match All Words" is the default now, "Match Exact Phrase" only finds the words as they are written
+* Search: if nothing is found, misspelled words are corrected and the results of the corrected search are shown with a notice; only words of posts the user can see are used
+* Search index: the folder was moved out of the web root, from wwwroot/Search_Data to App_Data/Search_Data (new setting SearchIndexFolder in the BoardConfiguration of the appsettings.json); an existing index is moved, it stays in the old folder if the new one can't be written. All posts are indexed again once after the update, and when the index is missing or the language of the board is changed
+
 ## 🐞 Bug fixes
+* Search: posts in forums the user can't read (search in a single field), unapproved and deleted posts counted for the maximum number of search results, so posts the user can see could be missing in the results
 * Pages failed with "The Regex engine has timed out while trying to match a pattern to an input string" when the server was busy (the values of the sub queries were written into the SQL text with a Regex that had a limit of 100 ms), no Regex is used now
 * Sub queries: a text value that contained the name of a parameter (e.g. "@1") was changed and broke the SQL text
 

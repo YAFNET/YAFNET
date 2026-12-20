@@ -28,6 +28,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
+using YAF.Types.Constants;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -177,4 +178,36 @@ public interface ISearch
     /// The messages and the total number of results.
     /// </returns>
     Task<Tuple<List<SearchMessage>, int>> SearchDefaultAsync(int forumId, string input, string fieldName = "");
+
+    /// <summary>
+    /// Searches the messages and returns a page of the results, in the order of the search. If nothing is found,
+    /// misspelled words can be corrected (<see cref="SearchGridDataSet.Corrections"/>). Implemented with
+    /// <see cref="SearchPagedAsync"/> (newest first, without corrections) unless an implementation has its own.
+    /// </summary>
+    /// <param name="searchTopic">The search.</param>
+    /// <returns>
+    /// The messages of the page and the number of hits the current user can see.
+    /// </returns>
+    async Task<SearchGridDataSet> SearchAsync(SearchTopic searchTopic)
+    {
+        var (messages, total) = await this.SearchPagedAsync(
+            searchTopic.ForumId,
+            searchTopic.SearchTerm,
+            searchTopic.Page,
+            searchTopic.PageSize,
+            groupByTopic: searchTopic.SearchType == SearchResultType.Topics);
+
+        return new SearchGridDataSet
+               {
+                   PageNumber = searchTopic.Page,
+                   TotalRecords = total,
+                   PageSize = searchTopic.PageSize,
+                   SearchResults = messages
+               };
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the search index exists (it is created again from all posts if not).
+    /// </summary>
+    bool IndexExists => true;
 }

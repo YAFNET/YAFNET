@@ -17452,6 +17452,10 @@
             "#text": "di"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Nessun risultato per \"{0}\". Vengono mostrati i risultati per \"{1}\"."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Parole chiave"
           },
@@ -17510,6 +17514,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Cerca nei messaggi interi o solo nei titoli"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Più recenti"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Rilevanza"
           },
           {
             "@tag": "TITLE",

@@ -17452,6 +17452,10 @@
             "#text": "de"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Niciun rezultat pentru „{0}”. Se afișează rezultatele pentru „{1}”."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Cuvinte cheie"
           },
@@ -17510,6 +17514,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Căutați în postările întregi sau doar în titluri"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Cele mai noi"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevanță"
           },
           {
             "@tag": "TITLE",

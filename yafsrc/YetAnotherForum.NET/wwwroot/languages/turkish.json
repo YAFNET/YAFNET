@@ -17452,6 +17452,10 @@
             "#text": "tarafından"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "\"{0}\" için sonuç bulunamadı. \"{1}\" için sonuçlar gösteriliyor."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Anahtar Kelime(ler)"
           },
@@ -17510,6 +17514,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Mesajların tamamında veya yalnızca başlıklarda ara"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Önce en yeniler"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Alaka düzeyi"
           },
           {
             "@tag": "TITLE",

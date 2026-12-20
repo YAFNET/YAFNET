@@ -161,6 +161,21 @@ function addSearchFilter(searchText: string, field: string, value: string): stri
 	return searchText.length ? `${searchText} AND ${filter}` : `+${filter}`;
 }
 
+// the words of the search ("quoted words" stay a phrase), the characters of the query syntax are escaped except the
+// wildcards * and ? (a word can't start with one)
+function getSearchWords(searchInput: string): string[] {
+	return (searchInput.match(/"[^"]+"|\S+/g) ?? [])
+		.map(word => /^"[^"]+"$/.test(word)
+			? word.replace(/\\/g, '\\\\')
+			: word.replace(/^[*?]+/, '').replace(/[+\-!(){}[\]^"~:\\/&|]/g, '\\$&').replace(/^(AND|OR|NOT)$/, match => match.toLowerCase()))
+		.filter(word => word.length);
+}
+
+// the search with the corrected words (the search index has the words in lower case)
+function correctSearchInput(searchInput: string, corrections: Record<string, string>): string {
+	return searchInput.replace(/[\p{L}\p{N}]+/gu, word => corrections[word.toLowerCase()] ?? word);
+}
+
 function getSearchType(): string {
 	return (document.querySelector('.searchType:checked') as HTMLInputElement).value;
 }
@@ -169,7 +184,7 @@ function getSearchType(): string {
 function setSearchOptionsState(): void {
 	const searchForums = getSearchType() === searchTypeForums;
 
-	document.querySelectorAll<HTMLInputElement>('.searchUserInput, .searchTagInput, .searchWhat, .titleOnly')
+	document.querySelectorAll<HTMLInputElement>('.searchUserInput, .searchTagInput, .searchWhat, .titleOnly, .sortOrder')
 		.forEach(element => {
 			element.disabled = searchForums;
 		});
@@ -196,6 +211,7 @@ function getSearchResultsData(pageNumber: number): void {
 		const pageSize = parseInt((document.querySelector('.resultsPage:checked') as HTMLInputElement).value);
 		const titleOnly = (document.querySelector('.titleOnly:checked') as HTMLInputElement).value;
 		const searchWhat = (document.querySelector('.searchWhat:checked') as HTMLInputElement).value;
+		const sortOrder = (document.querySelector('.sortOrder:checked') as HTMLInputElement).value;
 		const searchType = getSearchType();
 
 		const minimumLength = placeHolder.dataset.minimum as string;
@@ -211,18 +227,17 @@ function getSearchResultsData(pageNumber: number): void {
 			searchInputUser.length && searchInputUser.length >= parseInt(minimumLength) ||
 			searchInputTag.length && searchInputTag.length >= parseInt(minimumLength)) {
 
-			let replace: string;
+			const allWords = getSearchWords(searchInput).map(word => `+${word}`).join(' ');
 
 			if (searchInput.length && searchInput.length >= parseInt(minimumLength)) {
 				if (titleOnly === '1') {
 					// ADD Topic Filter
 					if (searchWhat === '0') {
 						// Match all words
-						replace = searchInput;
-						searchText += ` Topic: (${replace.replace(/(^|\s+)/g, '$1+')})`;
+						searchText += allWords.length ? ` Topic:(${allWords})` : '';
 					} else if (searchWhat === '1') {
 						// Match Any Word
-						searchText += ` Topic: ${searchInput}`;
+						searchText += ` Topic:(${searchInput})`;
 					} else if (searchWhat === '2') {
 						// Match Exact Phrase
 						searchText += ` Topic:"${searchInput}"`;
@@ -230,8 +245,7 @@ function getSearchResultsData(pageNumber: number): void {
 				} else {
 					if (searchWhat === '0') {
 						// Match all words
-						replace = searchInput;
-						searchText += `(${replace.replace(/(^|\s+)/g, '$1+')})`;
+						searchText += allWords.length ? `(${allWords})` : '';
 					} else if (searchWhat === '1') {
 						// Match Any Word
 						searchText += `${searchInput}`;
@@ -252,14 +266,15 @@ function getSearchResultsData(pageNumber: number): void {
 				searchText = addSearchFilter(searchText, 'TopicTags', searchInputTag);
 			}
 
-			const searchTopic: { ForumId: number; PageSize: number; Page: number; SearchTerm: string; SearchType: number } = {
+			const searchTopic: { ForumId: number; PageSize: number; Page: number; SearchTerm: string; SearchType: number; Sort: number } = {
 				ForumId: searchForum,
 				PageSize: pageSize,
 				Page: pageNumber,
 
 				// the names of the forums are not searched with the search index, only the plain text is used
 				SearchTerm: searchType === searchTypeForums ? searchInput : searchText,
-				SearchType: parseInt(searchType)
+				SearchType: parseInt(searchType),
+				Sort: parseInt(sortOrder)
 			};
 
 			Utilities.empty(placeHolder);
@@ -309,6 +324,20 @@ function getSearchResultsData(pageNumber: number): void {
 
 					summary.innerHTML = `${results} <span class="badge rounded-pill text-bg-secondary">${data.totalRecords}</span>`;
 
+					// nothing was found for the search, the results are for the corrected words
+					const foundInput = data.corrections ? correctSearchInput(searchInput, data.corrections) : searchInput;
+
+					if (data.corrections) {
+						const notice: HTMLDivElement = document.createElement('div');
+
+						notice.className = 'alert alert-info';
+						notice.setAttribute('role', 'status');
+						notice.textContent = (placeHolder.dataset.corrected || '').replace(/\{([01])\}/g,
+							(_, index) => index === '0' ? searchInput : foundInput);
+
+						placeHolder.appendChild(notice);
+					}
+
 					const list: HTMLDivElement = document.createElement('div');
 					list.classList.add('search-results', 'card', 'mb-3');
 
@@ -343,8 +372,8 @@ function getSearchResultsData(pageNumber: number): void {
 
 						item.innerHTML = `
                 <div class="search-result-header">
-                    <a class="search-result-title" title="${topic}" href="${withHighlight(dataItem.topicUrl, searchInput)}">${dataItem.topic}</a>
-                    <a class="search-result-jump" title="${lastPost}" aria-label="${lastPost}" href="${withHighlight(dataItem.messageUrl, searchInput)}"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                    <a class="search-result-title" title="${topic}" href="${withHighlight(dataItem.topicUrl, foundInput)}">${dataItem.topic}</a>
+                    <a class="search-result-jump" title="${lastPost}" aria-label="${lastPost}" href="${withHighlight(dataItem.messageUrl, foundInput)}"><i class="fas fa-arrow-up-right-from-square"></i></a>
                 </div>
                 <div class="search-result-meta">
                     <a class="search-result-forum" title="${forum}" href="${dataItem.forumUrl}"><i class="fas fa-layer-group me-1"></i>${dataItem.forumName}</a>
@@ -407,7 +436,7 @@ document.querySelectorAll<HTMLInputElement>('.searchInput, .searchUserInput, .se
 	});
 });
 
-document.querySelectorAll('.searchType, .searchWhat, .titleOnly, .resultsPage').forEach(element => {
+document.querySelectorAll('.searchType, .searchWhat, .titleOnly, .sortOrder, .resultsPage').forEach(element => {
 	element.addEventListener('change', () => {
 		setSearchOptionsState();
 		getSearchResultsData(0);

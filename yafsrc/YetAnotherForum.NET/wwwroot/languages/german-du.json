@@ -17452,6 +17452,10 @@
             "#text": "von"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Keine Ergebnisse für „{0}“ gefunden. Es werden Ergebnisse für „{1}“ angezeigt."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Suchbegriff(e)"
           },
@@ -17510,6 +17514,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Ganze Beiträge oder nur Titel durchsuchen"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Neueste zuerst"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevanz"
           },
           {
             "@tag": "TITLE",

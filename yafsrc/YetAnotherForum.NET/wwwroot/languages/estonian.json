@@ -17452,6 +17452,10 @@
             "#text": "autor"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Otsingule „{0}“ tulemusi ei leitud. Kuvatakse tulemused otsingule „{1}“."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Märksõna(d)"
           },
@@ -17510,6 +17514,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Otsi terveid postitusi või ainult pealkirju"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Uuemad eespool"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Asjakohasus"
           },
           {
             "@tag": "TITLE",

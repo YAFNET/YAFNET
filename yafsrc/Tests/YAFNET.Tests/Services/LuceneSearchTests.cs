@@ -45,6 +45,7 @@ using NSubstitute;
 using YAF.Core.BBCode;
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
+using YAF.Types.Constants;
 using YAF.Types.Exceptions;
 using YAF.Types.Flags;
 using YAF.Types.Interfaces;
@@ -60,6 +61,8 @@ using YAF.Types.Objects;
 public class LuceneSearchTests
 {
     private string webRoot;
+
+    private IWebHostEnvironment environment;
 
     private TestBoardContext board;
 
@@ -81,8 +84,9 @@ public class LuceneSearchTests
         this.webRoot = Path.Combine(Path.GetTempPath(), $"yaf-search-{Guid.NewGuid():N}");
         Directory.CreateDirectory(this.webRoot);
 
-        var environment = Substitute.For<IWebHostEnvironment>();
-        environment.WebRootPath.Returns(this.webRoot);
+        this.environment = Substitute.For<IWebHostEnvironment>();
+        this.environment.WebRootPath.Returns(Path.Combine(this.webRoot, "wwwroot"));
+        this.environment.ContentRootPath.Returns(this.webRoot);
 
         this.searchLogger = Substitute.For<ILogger<Search>>();
         this.searchLogger.IsEnabled(Arg.Any<LogLevel>()).Returns(true);
@@ -90,7 +94,7 @@ public class LuceneSearchTests
         this.board = new TestBoardContext(
             b =>
             {
-                b.RegisterInstance(environment).As<IWebHostEnvironment>();
+                b.RegisterInstance(this.environment).As<IWebHostEnvironment>();
                 b.RegisterInstance(this.searchLogger).As<ILogger<Search>>();
 
                 // the real formatting, it html encodes the message after the highlighting
@@ -162,7 +166,7 @@ public class LuceneSearchTests
     {
         this.Index(1, 10, this.forumA, "Topic", "the first fox");
 
-        var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "Search_Data"));
+        var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "App_Data", "Search_Data"));
         var analyzer = new StandardAnalyzer(LuceneVersion.LUCENE_48);
         var other = new IndexWriter(directory, new IndexWriterConfig(LuceneVersion.LUCENE_48, analyzer));
 
@@ -447,7 +451,7 @@ public class LuceneSearchTests
     {
         this.Index(1, 10, this.forumA, "Topic", "the first fox");
 
-        var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "Search_Data"));
+        var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "App_Data", "Search_Data"));
         var analyzer = new StandardAnalyzer(LuceneVersion.LUCENE_48);
         var other = new IndexWriter(directory, new IndexWriterConfig(LuceneVersion.LUCENE_48, analyzer));
 
@@ -486,7 +490,7 @@ public class LuceneSearchTests
 
         Search.WaitForPendingWrites(TimeSpan.FromSeconds(30)).Should().BeTrue();
 
-        using var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "Search_Data"));
+        using var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "App_Data", "Search_Data"));
         using var reader = DirectoryReader.Open(directory);
         reader.NumDocs.Should().Be(1);
     }
@@ -801,7 +805,7 @@ public class LuceneSearchTests
     {
         this.Index(1, 10, this.forumA, "first", "the first fox");
 
-        await File.WriteAllTextAsync(Path.Combine(this.webRoot, "Search_Data", "write.lock"), string.Empty);
+        await File.WriteAllTextAsync(Path.Combine(this.webRoot, "App_Data", "Search_Data", "write.lock"), string.Empty);
 
         this.Index(2, 11, this.forumA, "second", "the second fox");
 
@@ -812,8 +816,10 @@ public class LuceneSearchTests
     [Description("When the search index folder can't be created the posts are not indexed, the cause is logged instead of a lock error and nothing throws")]
     public async Task Search_Index_Folder_Not_Writable_Test()
     {
+        Directory.CreateDirectory(Path.Combine(this.webRoot, "App_Data"));
+
         // a file with the name of the folder: the folder can't be created (like without write access to wwwroot)
-        var folder = Path.Combine(this.webRoot, "Search_Data");
+        var folder = Path.Combine(this.webRoot, "App_Data", "Search_Data");
         await File.WriteAllTextAsync(folder, string.Empty);
 
         var search = this.NewSearch();
@@ -933,12 +939,175 @@ public class LuceneSearchTests
         }
     }
 
+    [Test]
+    [Description("Sorted by relevance a match in the title comes first, sorted by the date the newest post")]
+    public async Task Sort_By_Relevance_Test()
+    {
+        this.Index(1, 10, this.forumA, "Fox hunting", "the fox and the other fox");
+        this.Index(2, 20, this.forumA, "Animals", "a long text about many animals of the forest, one of them is a fox, others are not");
+
+        (await this.SearchAsync("fox", SearchSortOrder.Relevance)).SearchResults.Select(r => r.MessageId).Should().Equal(1, 2);
+        (await this.SearchAsync("fox", SearchSortOrder.Newest)).SearchResults.Select(r => r.MessageId).Should().Equal(2, 1);
+    }
+
+    [Test]
+    [Description("Posts that match equally well are sorted newest first")]
+    public async Task Sort_By_Relevance_Newest_First_Test()
+    {
+        for (var i = 1; i <= 3; i++)
+        {
+            this.Index(i, 10 + i, this.forumA, "Topic", "same fox");
+        }
+
+        (await this.SearchAsync("fox", SearchSortOrder.Relevance)).SearchResults.Select(r => r.MessageId).Should().Equal(3, 2, 1);
+    }
+
+    [TestCase("de-DE", "die alten Häuser am See", "Haus", "H&#228;user")]
+    [TestCase("de-DE", "viele neue Beiträgen hier", "Beitrag", "Beitr&#228;gen")]
+    [TestCase("en-US", "he was running home", "run", "running")]
+    [TestCase("fr-FR", "les petites maisons", "maison", "maisons")]
+    [Description("Other forms of a word are found in the language of the board and highlighted")]
+    public async Task Word_Forms_Test(string culture, string text, string search, string marked)
+    {
+        this.board.BoardSettings.Culture = culture;
+        this.Index(1, 10, this.forumA, "Topic", text);
+
+        var results = await this.SearchAsync(search);
+
+        results.SearchResults.Should().ContainSingle().Which.Message.Should().Contain($"<mark>{marked}</mark>");
+        results.Corrections.Should().BeNull();
+    }
+
+    [Test]
+    [Description("A quoted phrase only finds the words as they are written, the same word is better than another form of it")]
+    public async Task Word_Forms_Phrase_And_Order_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "one house here");
+        this.Index(2, 20, this.forumA, "Topic", "two houses here");
+
+        (await this.SearchAsync("house", SearchSortOrder.Relevance)).SearchResults.Select(r => r.MessageId).Should().Equal(1, 2);
+        (await this.SearchAsync("\"one house\"")).SearchResults.Select(r => r.MessageId).Should().Equal(1);
+        (await this.SearchAsync("\"one houses\"")).SearchResults.Should().BeEmpty();
+        (await this.SearchAsync("Message:house")).TotalRecords.Should().Be(2);
+    }
+
+    [Test]
+    [Description("A language without an analyzer finds the words as they are written")]
+    public async Task Language_Without_Analyzer_Test()
+    {
+        this.board.BoardSettings.Culture = "et-EE";
+        this.Index(1, 10, this.forumA, "Topic", "kaks maja");
+
+        (await this.SearchAsync("maja")).TotalRecords.Should().Be(1);
+    }
+
+    [TestCase("", TestName = "Maximum_Only_Counts_Visible_Posts_Test")]
+    [TestCase("Message", TestName = "Maximum_Only_Counts_Visible_Posts_Single_Field_Test")]
+    [Description("Newer posts the user can't see don't use up the maximum number of results")]
+    public async Task Maximum_Only_Counts_Visible_Posts(string field)
+    {
+        this.board.BoardSettings.ReturnSearchMax = 2;
+
+        this.Index(1, 10, this.forumA, "Visible", "limited fox");
+        this.Index(2, 20, this.hiddenForum, "Staff", "limited fox");
+        this.Index(3, 30, this.hiddenForum, "Staff", "limited fox");
+        this.Index(4, 40, this.forumA, "Waiting", "limited fox", new MessageFlags { IsApproved = false });
+        this.Index(5, 50, this.forumA, "Deleted", "limited fox", new MessageFlags { IsApproved = true, IsDeleted = true });
+
+        var (results, total) = await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10, field);
+
+        results.Select(r => r.MessageId).Should().Equal(1);
+        total.Should().Be(1);
+    }
+
+    [Test]
+    [Description("If nothing is found the misspelled words are corrected, the correct words stay")]
+    public async Task Correction_Test()
+    {
+        this.Index(1, 10, this.forumA, "Database", "the restore of a backup");
+
+        var results = await this.SearchAsync("(+databse +backup) AND Author:\"Alice\"");
+
+        results.SearchResults.Select(r => r.MessageId).Should().Equal(1);
+        results.Corrections.Should().BeEquivalentTo(new Dictionary<string, string> { ["databse"] = "database" });
+
+        (await this.SearchAsync("Topic:databse")).SearchResults.Should().ContainSingle();
+        (await this.SearchAsync("xyzxyzxyz")).Corrections.Should().BeNull();
+
+        // not for the search of other code
+        (await this.NewSearch().SearchPagedAsync(0, "databse", 0, 10)).Item2.Should().Be(0);
+    }
+
+    [Test]
+    [Description("A word that is only in posts the user can't see is not suggested")]
+    public async Task Correction_Does_Not_Show_Hidden_Words_Test()
+    {
+        this.Index(1, 10, this.hiddenForum, "Staff", "the acquisition of a company");
+        this.Index(2, 20, this.forumA, "Waiting", "acquisitions", new MessageFlags { IsApproved = false });
+
+        var results = await this.SearchAsync("aquisition");
+
+        results.SearchResults.Should().BeEmpty();
+        results.Corrections.Should().BeNull();
+    }
+
+    [Test]
+    [Description("The index of older versions is moved out of the web root and still works")]
+    public async Task Old_Index_Is_Moved_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the moved fox");
+        Search.CloseSearchers();
+
+        // another application with the index in its web root
+        var root = Path.Combine(this.webRoot, "old");
+        var oldFolder = Path.Combine(root, "wwwroot", "Search_Data");
+        Directory.CreateDirectory(Path.GetDirectoryName(oldFolder)!);
+        Directory.Move(Path.Combine(this.webRoot, "App_Data", "Search_Data"), oldFolder);
+
+        this.environment.ContentRootPath.Returns(root);
+        this.environment.WebRootPath.Returns(Path.Combine(root, "wwwroot"));
+
+        var search = this.NewSearch();
+
+        search.IndexExists.Should().BeTrue();
+        (await search.SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(1);
+        Directory.Exists(oldFolder).Should().BeFalse();
+        Directory.Exists(Path.Combine(root, "App_Data", "Search_Data")).Should().BeTrue();
+    }
+
+    [Test]
+    [Description("The index stays in the web root if the new folder can't be written")]
+    public async Task Old_Index_Stays_Without_Write_Access_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the old fox");
+        Search.CloseSearchers();
+
+        var root = Path.Combine(this.webRoot, "readonly");
+        var oldFolder = Path.Combine(root, "wwwroot", "Search_Data");
+        Directory.CreateDirectory(Path.GetDirectoryName(oldFolder)!);
+        Directory.Move(Path.Combine(this.webRoot, "App_Data", "Search_Data"), oldFolder);
+
+        // a file with the name of the folder: it can't be created
+        await File.WriteAllTextAsync(Path.Combine(root, "App_Data"), string.Empty);
+
+        this.environment.ContentRootPath.Returns(root);
+        this.environment.WebRootPath.Returns(Path.Combine(root, "wwwroot"));
+
+        (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(1);
+        Directory.Exists(oldFolder).Should().BeTrue();
+    }
+
+    private Task<SearchGridDataSet> SearchAsync(string term, SearchSortOrder sort = SearchSortOrder.Newest)
+    {
+        return this.NewSearch().SearchAsync(new SearchTopic { SearchTerm = term, PageSize = 10, Sort = sort });
+    }
+
     /// <summary>
     /// Indexes a message like older versions did, without the flags.
     /// </summary>
     private void IndexWithoutFlags(int messageId, int forumId, string text)
     {
-        using var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "Search_Data"));
+        using var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "App_Data", "Search_Data"));
         using var analyzer = new StandardAnalyzer(LuceneVersion.LUCENE_48);
         using var writer = new IndexWriter(directory, new IndexWriterConfig(LuceneVersion.LUCENE_48, analyzer));
 

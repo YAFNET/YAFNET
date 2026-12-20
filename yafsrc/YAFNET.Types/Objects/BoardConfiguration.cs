@@ -263,6 +263,14 @@ public class BoardConfiguration
     public string BackupFolder { get; set; } = "App_Data/Backups";
 
     /// <summary>
+    /// Gets or sets the folder of the search index (relative to the application folder or absolute). It contains the
+    /// texts of all posts, it should not be in the web root.
+    /// ** Defaults to: 'App_Data/Search_Data'  **
+    /// </summary>
+    /// <value>The folder of the search index.</value>
+    public string SearchIndexFolder { get; set; } = "App_Data/Search_Data";
+
+    /// <summary>
     /// The folder of the plugins: class libraries (dll) with pages, menu links, event handlers... that are loaded
     /// when the application starts. A relative path is relative to the application folder. One sub folder per
     /// plugin keeps the dependencies of the plugins apart.

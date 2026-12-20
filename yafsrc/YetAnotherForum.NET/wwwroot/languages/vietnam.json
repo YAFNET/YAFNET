@@ -17452,6 +17452,10 @@
             "#text": "bởi"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Không tìm thấy kết quả cho \"{0}\". Đang hiển thị kết quả cho \"{1}\"."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Từ khoá"
           },
@@ -17510,6 +17514,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Tìm trong toàn bộ bài viết hoặc chỉ tiêu đề"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Mới nhất trước"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Mức độ liên quan"
           },
           {
             "@tag": "TITLE",

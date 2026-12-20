@@ -128,9 +128,41 @@ public class SearchTaskAndModelTests
         this.board.BoardSettings.LastSearchIndexUpdated = DateTime.UtcNow.ToString(System.Globalization.CultureInfo.InvariantCulture);
         this.board.BoardSettings.UpdateSearchIndexEveryXHours = 24;
 
+        // the index is up to date
+        this.board.BoardSettings.SearchIndexFormat = "1:en";
+
         await this.NewTask().RunOnceAsync();
 
         this.board.Search.Indexed.Should().BeEmpty();
+    }
+
+    [Test]
+    [Description("After the update of the forum or a change of its language all posts are indexed again, once")]
+    public async Task Outdated_Index_Test()
+    {
+        var alice = this.db.AddUser("Alice");
+        var forum = this.db.AddForum();
+        var message = this.db.AddMessage(this.db.AddTopic(forum, alice, "Searchable"), alice, "a post");
+        await this.board.Current.GetRepository<Forum>().UpdateOnlyAsync(() => new Forum { LastPosted = DateTime.UtcNow.AddDays(-9) }, f => f.ID == forum);
+
+        this.board.BoardSettings.LastSearchIndexUpdated = DateTime.UtcNow.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        this.board.BoardSettings.UpdateSearchIndexEveryXHours = 24;
+
+        // an older version
+        this.board.BoardSettings.SearchIndexFormat = null;
+        await this.NewTask().RunOnceAsync();
+        this.board.Search.Indexed.Keys.Should().BeEquivalentTo([message]);
+        this.board.BoardSettings.SearchIndexFormat.Should().Be("1:en");
+
+        this.board.Search.Indexed.Clear();
+        await this.NewTask().RunOnceAsync();
+        this.board.Search.Indexed.Should().BeEmpty();
+
+        // another language
+        this.board.BoardSettings.Culture = "de-DE";
+        await this.NewTask().RunOnceAsync();
+        this.board.Search.Indexed.Keys.Should().BeEquivalentTo([message]);
+        this.board.BoardSettings.SearchIndexFormat.Should().Be("1:de");
     }
 
     [Test]

@@ -123,6 +123,7 @@ yafsrc/YetAnotherForum.NET/appsettings.Development.json
 yafsrc/YAF.NET-Core.slnx
 /yafsrc/YetAnotherForum.NET/.vs
 /yafsrc/YetAnotherForum.NET/wwwroot/Search_Data
+/yafsrc/YetAnotherForum.NET/App_Data/Search_Data
 /yafsrc/YetAnotherForum.NET/wwwroot/uploads
 yafsrc/YetAnotherForum.NET/yafnet.db
 yafsrc/YetAnotherForum.NET/yarn.lock

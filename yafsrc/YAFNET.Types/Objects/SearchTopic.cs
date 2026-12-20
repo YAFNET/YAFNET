@@ -65,4 +65,9 @@ public class SearchTopic
     /// Gets or sets what is searched for.
     /// </summary>
     public SearchResultType SearchType { get; set; }
+
+    /// <summary>
+    /// Gets or sets the order of the search results.
+    /// </summary>
+    public SearchSortOrder Sort { get; set; }
 }

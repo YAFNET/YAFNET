@@ -64,6 +64,12 @@ public class SearchModel : ForumPage
     public List<SelectListItem> TitleOnlyList { get; set; }
 
     /// <summary>
+    /// Gets or sets the list of the orders of the results.
+    /// </summary>
+    /// <value>The sort order list.</value>
+    public List<SelectListItem> SortOrderList { get; set; }
+
+    /// <summary>
     /// Gets or sets the results per page list.
     /// </summary>
     /// <value>The results per page list.</value>
@@ -135,7 +141,17 @@ public class SearchModel : ForumPage
             new SelectListItem { Text = this.GetText("TITLE_ONLY"), Value = "1" }
         ];
 
-        this.Input.SearchWhat = "2";
+        // Load sort order
+        this.SortOrderList = [
+            new SelectListItem { Text = this.GetText("SORT_RELEVANCE"), Value = "1" },
+            new SelectListItem { Text = this.GetText("SORT_NEWEST"), Value = "0" }
+        ];
+
+        // all words (also other forms of them), the exact phrase only finds the words as they are written
+        this.Input.SearchWhat = "0";
+
+        // the posts of a user or with a tag: the newest first, they all match equally well
+        this.Input.SortOrder = search.IsNotSet() && (postedBy.IsSet() || tag.IsSet()) ? "0" : "1";
         this.Input.SearchType = "0";
         this.Input.TitleOnly = "0";
         this.Input.ResultsPerPage = "5";

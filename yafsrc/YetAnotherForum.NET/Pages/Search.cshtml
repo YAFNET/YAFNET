@@ -76,6 +76,10 @@
                         @{ RenderOptionButtons("TitleOnly", "titleOnly", Model.TitleOnlyList, Model.Input.TitleOnly, true); }
                     </div>
                     <div class="mb-3">
+                        <label id="SortOrderLabel" localized-page="MEMBERS" localized-tag="SORT_BY" class="form-label d-block"></label>
+                        @{ RenderOptionButtons("SortOrder", "sortOrder", Model.SortOrderList, Model.Input.SortOrder); }
+                    </div>
+                    <div class="mb-3">
                         <label id="ResultsPerPageLabel" localized-tag="SEARCH_RESULTS" class="form-label d-block"></label>
                         @{ RenderOptionButtons("ResultsPerPage", "resultsPage", Model.ResultsPerPageList, Model.Input.ResultsPerPage); }
                     </div>
@@ -109,6 +113,7 @@
                 <div id="SearchResultsPlaceholder"
                      data-minimum="@Html.Raw( Model.PageBoardContext.BoardSettings.SearchStringMinLength )"
                      data-notext='@Html.Raw( Model.Get<ILocalization>().GetAttributeText("NO_SEARCH_RESULTS") )'
+                     data-corrected='@Html.Raw( Model.Get<ILocalization>().GetAttributeText("CORRECTED") )'
                      data-results='@Html.Raw( Model.Get<ILocalization>().GetAttributeText("RESULTS") )'
                      data-by='@Html.Raw( Model.Get<ILocalization>().GetAttributeText("By") )'
                      data-lastpost='@Html.Raw( Model.Get<ILocalization>().GetAttributeText("GO_LAST_POST") )'

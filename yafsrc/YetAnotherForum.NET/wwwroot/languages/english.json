@@ -17546,6 +17546,10 @@
                     "#text": "by"
                 },
                 {
+                    "@tag": "CORRECTED",
+                    "#text": "No results found for \"{0}\". Showing results for \"{1}\"."
+                },
+                {
                     "@tag": "KEYWORDS",
                     "#text": "Keyword(s)"
                 },
@@ -17604,6 +17608,14 @@
                 {
                     "@tag": "SEARCH_TITLEORBOTH",
                     "#text": "Search entire Posts or Titles only"
+                },
+                {
+                    "@tag": "SORT_NEWEST",
+                    "#text": "Newest first"
+                },
+                {
+                    "@tag": "SORT_RELEVANCE",
+                    "#text": "Relevance"
                 },
                 {
                     "@tag": "TITLE",

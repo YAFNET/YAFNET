@@ -125,7 +125,8 @@ public class SearchTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                 Assert.That(await page.Locator(".searchUserInput").IsDisabledAsync(), Is.True, "The user filter is not disabled");
                 Assert.That(await page.Locator("#TitleOnly1").IsDisabledAsync(), Is.True, "The title filter is not disabled");
                 Assert.That(await page.Locator("#ResultsPerPage5").IsCheckedAsync(), Is.True, "5 results per page is not selected");
-                Assert.That(await page.Locator("#SearchWhat2").IsCheckedAsync(), Is.True, "Match exact phrase is not selected");
+                Assert.That(await page.Locator("#SearchWhat0").IsCheckedAsync(), Is.True, "Match all words is not selected");
+                Assert.That(await page.Locator("#SortOrder1").IsCheckedAsync(), Is.True, "Sort by relevance is not selected");
             });
     }
 

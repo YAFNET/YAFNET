@@ -17452,6 +17452,10 @@
             "#text": "kirjoittaja"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Haulla \"{0}\" ei löytynyt tuloksia. Näytetään tulokset haulle \"{1}\"."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Avainsana(t)"
           },
@@ -17510,6 +17514,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Hae koko viesteistä tai vain otsikoista"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Uusimmat ensin"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Osuvuus"
           },
           {
             "@tag": "TITLE",

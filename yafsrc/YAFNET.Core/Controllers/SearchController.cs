@@ -112,22 +112,7 @@ public class SearchController : ForumBaseController
             return this.Ok(this.SearchForums(searchTopic));
         }
 
-        var results = await this.Get<ISearch>().SearchPagedAsync(
-            searchTopic.ForumId,
-            searchTopic.SearchTerm,
-            searchTopic.Page,
-            searchTopic.PageSize,
-            groupByTopic: searchTopic.SearchType == SearchResultType.Topics);
-
-        return await Task.FromResult<ActionResult<SearchGridDataSet>>(
-                   this.Ok(
-                       new SearchGridDataSet
-                       {
-                           PageNumber = searchTopic.Page,
-                           TotalRecords = results.Item2,
-                           PageSize = searchTopic.PageSize,
-                           SearchResults = results.Item1
-                       }));
+        return this.Ok(await this.Get<ISearch>().SearchAsync(searchTopic));
     }
 
     /// <summary>

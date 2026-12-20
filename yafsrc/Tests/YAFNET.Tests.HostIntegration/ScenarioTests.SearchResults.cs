@@ -23,6 +23,7 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using System.IO;
 using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
@@ -102,6 +103,23 @@ public partial class ScenarioTests
         Topics(all).Should().Contain($"Visible {Word}").And.Contain($"Hidden {Word}");
         all.GetProperty("searchResults").EnumerateArray().First().GetProperty("userUrl").GetString()
             .Should().Contain($"/{adminId}/", "the author is a member");
+
+        // a typo is corrected when nothing is found, the result tells the corrected word
+        var corrected = await SearchAsync(admin, "Quokkasearchwrod");
+
+        Topics(corrected).Should().Contain($"Visible {Word}");
+        corrected.GetProperty("corrections").GetProperty(Word.ToLowerInvariant().Replace("word", "wrod")).GetString()
+            .Should().Be(Word.ToLowerInvariant());
+
+        // the index is not in the web root
+        Directory.Exists(Path.Combine(this.Host.App.Environment.ContentRootPath, "App_Data", "Search_Data")).Should().BeTrue();
+        Directory.GetFiles(Path.Combine(this.Host.App.Environment.WebRootPath, "Search_Data")).Should().BeEmpty();
+
+        // the order of the results and the default options of the page
+        var (_, searchPage) = await HtmlForms.GetAsync(admin, "/Search");
+
+        searchPage.Should().MatchRegex("id=\"SortOrder1\"[^>]*checked").And.MatchRegex("id=\"SearchWhat0\"[^>]*checked")
+            .And.Contain("data-corrected=");
 
         // grouped by topics
         Topics(await SearchAsync(admin, Word, 1)).Should().HaveCount(2, "one result for each topic");

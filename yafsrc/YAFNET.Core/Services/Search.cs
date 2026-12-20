@@ -35,8 +35,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
 
-using Lucene.Net.Analysis;
-using Lucene.Net.Analysis.Standard;
 using Lucene.Net.Documents;
 using Lucene.Net.Index;
 using Lucene.Net.Queries;
@@ -86,9 +84,24 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     private readonly string searchIndexFolder;
 
     /// <summary>
-    /// The analyzer of the index and the queries.
+    /// The fields that are searched without a field in the search (and the name of the author).
     /// </summary>
-    private readonly StandardAnalyzer standardAnalyzer;
+    private readonly static string[] DefaultFields = ["Message", "Topic", "TopicTags"];
+
+    /// <summary>
+    /// The maximum number of results without a setting.
+    /// </summary>
+    private const int DefaultHitsLimit = 1000;
+
+    /// <summary>
+    /// Words that are shorter are not corrected.
+    /// </summary>
+    private const int MinCorrectionLength = 4;
+
+    /// <summary>
+    /// The maximum number of words of a search that are corrected.
+    /// </summary>
+    private const int MaxCorrections = 5;
 
     /// <summary>
     /// How long a writer waits for the lock of the index that another writer holds.
@@ -111,11 +124,6 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// application (milliseconds).
     /// </summary>
     private const long SearcherCheckInterval = 5000;
-
-    /// <summary>
-    /// The analyzer of the index writers (an analyzer can be used by several threads).
-    /// </summary>
-    private readonly static StandardAnalyzer WriterAnalyzer = new(MatchVersion);
 
     /// <summary>
     /// The queue of the changes of the index folder.
@@ -145,9 +153,12 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     {
         this.ServiceLocator = serviceLocator;
 
-        this.standardAnalyzer = new StandardAnalyzer(MatchVersion);
+        var environment = this.Get<IWebHostEnvironment>();
 
-        this.searchIndexFolder = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, "Search_Data");
+        this.searchIndexFolder = SearchIndexFolder.Get(
+            environment.ContentRootPath,
+            environment.WebRootPath,
+            this.Get<BoardConfiguration>().SearchIndexFolder);
 
         this.queue = Queues.GetOrAdd(
             Path.GetFullPath(this.searchIndexFolder),
@@ -158,6 +169,24 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// Gets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; }
+
+    /// <summary>
+    /// Gets a value indicating whether the search index exists.
+    /// </summary>
+    public bool IndexExists
+    {
+        get
+        {
+            using var directory = FSDirectory.Open(this.searchIndexFolder);
+
+            return DirectoryReader.IndexExists(directory);
+        }
+    }
+
+    /// <summary>
+    /// Gets the language of the board, null if there is no analyzer for it.
+    /// </summary>
+    private string Language => SearchAnalyzer.GetLanguage(this.Get<BoardSettings>().Culture);
 
     /// <summary>
     /// Opens a writer of the index (a stale write lock is removed if the lock can't be obtained).
@@ -195,7 +224,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <returns>The configuration.</returns>
     private static IndexWriterConfig CreateWriterConfig()
     {
-        return new IndexWriterConfig(MatchVersion, WriterAnalyzer) { WriteLockTimeout = WriteLockTimeoutMilliseconds };
+        return new IndexWriterConfig(MatchVersion, SearchAnalyzer.Instance) { WriteLockTimeout = WriteLockTimeoutMilliseconds };
     }
 
     /// <summary>
@@ -264,13 +293,15 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// </returns>
     public Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
     {
+        var language = this.Language;
+
         // the documents are created by the worker, one at a time (the caller waits, its services stay available)
         return this.Enqueue(
             writer =>
             {
                 foreach (var message in messageList)
                 {
-                    writer.UpdateDocument(new Term("MessageId", message.MessageId.ToString()), this.CreateDocument(message));
+                    writer.UpdateDocument(new Term("MessageId", message.MessageId.ToString()), this.CreateDocument(message, language));
                 }
             });
     }
@@ -284,7 +315,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// </param>
     public void AddSearchIndexItem(SearchMessage message)
     {
-        var doc = this.CreateDocument(message);
+        var doc = this.CreateDocument(message, this.Language);
 
         this.Enqueue(writer => writer.AddDocument(doc));
     }
@@ -301,7 +332,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// </param>
     public void UpdateSearchIndexItem(SearchMessage message, bool dispose = false)
     {
-        var doc = this.CreateDocument(message);
+        var doc = this.CreateDocument(message, this.Language);
         var term = new Term("MessageId", message.MessageId.ToString());
 
         this.Enqueue(writer => writer.UpdateDocument(term, doc));
@@ -327,7 +358,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            var parser = new QueryParser(MatchVersion, "Message", this.standardAnalyzer);
+            var parser = new QueryParser(MatchVersion, "Message", SearchAnalyzer.Instance);
             var query = ParseQuery(input, parser);
 
             return searcher.Search(query, 1000).TotalHits;
@@ -411,7 +442,9 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            return await this.SearchIndexAsync(forumId, input, fieldName, pageIndex, pageSize, groupByTopic);
+            var results = await this.SearchIndexAsync(forumId, input, fieldName, pageIndex, pageSize, groupByTopic);
+
+            return Tuple.Create(results.SearchResults, results.TotalRecords);
         }
         catch (Exception exception)
         {
@@ -432,9 +465,47 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// </returns>
     public async Task<Tuple<List<SearchMessage>, int>> SearchDefaultAsync(int forumId, string input, string fieldName = "")
     {
-        return input.IsNotSet()
-                   ? new Tuple<List<SearchMessage>, int>([], 0)
-                   : await this.SearchIndexAsync(forumId, input, fieldName);
+        if (input.IsNotSet())
+        {
+            return new Tuple<List<SearchMessage>, int>([], 0);
+        }
+
+        var results = await this.SearchIndexAsync(forumId, input, fieldName);
+
+        return Tuple.Create(results.SearchResults, results.TotalRecords);
+    }
+
+    /// <summary>
+    /// Searches the messages and returns a page of the results, in the order of the search. If nothing is found the
+    /// misspelled words are corrected. An error is logged and returns no results.
+    /// </summary>
+    /// <param name="searchTopic">The search.</param>
+    /// <returns>
+    /// The messages of the page and the number of hits the current user can see.
+    /// </returns>
+    public async Task<SearchGridDataSet> SearchAsync(SearchTopic searchTopic)
+    {
+        if (searchTopic.SearchTerm.IsSet())
+        {
+            try
+            {
+                return await this.SearchIndexAsync(
+                    searchTopic.ForumId,
+                    searchTopic.SearchTerm,
+                    string.Empty,
+                    searchTopic.Page,
+                    searchTopic.PageSize,
+                    searchTopic.SearchType == SearchResultType.Topics,
+                    searchTopic.Sort,
+                    true);
+            }
+            catch (Exception exception)
+            {
+                this.Get<ILogger<Search>>().Error(exception, "Search Error");
+            }
+        }
+
+        return CreateResults([], 0, searchTopic.Page, searchTopic.PageSize);
     }
 
     /// <summary>
@@ -494,8 +565,9 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// Creates the index document for a message.
     /// </summary>
     /// <param name="message">The message.</param>
+    /// <param name="language">The language of the board, null for none.</param>
     /// <returns>Returns the document</returns>
-    private Document CreateDocument(SearchMessage message)
+    private Document CreateDocument(SearchMessage message, string language)
     {
         // hidden content (hide, hide-reply, hide-thanks, group-hide...) is only shown to some users, it is not
         // indexed: otherwise every user could find posts by it and see it in the highlighted part of the result
@@ -506,7 +578,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         var userStyle = message.UserStyle ?? string.Empty;
         var description = message.Description ?? message.Topic ?? string.Empty;
 
-        return
+        Document document =
         [
             new StringField("MessageId", message.MessageId.ToString(), Field.Store.YES),
             new TextField("Message", text ?? string.Empty, Field.Store.YES),
@@ -523,6 +595,22 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
             new TextField("Description", description, Field.Store.YES),
             new TextField("TopicTags", message.TopicTags ?? string.Empty, Field.Store.YES)
         ];
+
+        if (language != null)
+        {
+            document.Add(new TextField(SearchAnalyzer.GetStemField("Message", language), text ?? string.Empty, Field.Store.NO));
+            document.Add(new TextField(SearchAnalyzer.GetStemField("Topic", language), message.Topic ?? string.Empty, Field.Store.NO));
+        }
+
+        var flags = new MessageFlags(message.Flags);
+
+        if (!flags.IsApproved || flags.IsDeleted)
+        {
+            // only found by the moderators of the forum
+            document.Add(new StringField("Hidden", "1", Field.Store.NO));
+        }
+
+        return document;
     }
 
     /// <summary>
@@ -551,7 +639,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// Gets the highlighted text.
     /// </summary>
     /// <param name="highlighter">The highlighter.</param>
-    /// <param name="analyzer">The analyzer.</param>
+    /// <param name="language">The language of the board, null for none.</param>
     /// <param name="field">The field.</param>
     /// <param name="fieldContent">Content of the field.</param>
     /// <returns>
@@ -559,11 +647,17 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// </returns>
     private static string GetHighlight(
         Highlighter highlighter,
-        Analyzer analyzer,
+        string language,
         string field,
         string fieldContent)
     {
-        var stream = analyzer.GetTokenStream(field, new StringReader(fieldContent));
+        var stemField = SearchAnalyzer.GetStemField(field, language);
+
+        using var stream = new SearchHighlightTokenStream(
+            SearchAnalyzer.Instance,
+            stemField == null ? [field] : [field, stemField],
+            fieldContent);
+
         return highlighter.GetBestFragments(stream, fieldContent, 20, ".");
     }
 
@@ -761,14 +855,16 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// Maps the search document to data.
     /// </summary>
     /// <param name="highlighter">The highlighter.</param>
-    /// <param name="analyzer">The analyzer.</param>
+    /// <param name="language">
+    /// The language of the board, null for none.
+    /// </param>
     /// <param name="doc">The document (one the user can see).</param>
     /// <returns>
     /// Returns the Search Message
     /// </returns>
     private async Task<SearchMessage> MapSearchDocumentToDataAsync(
         Highlighter highlighter,
-        Analyzer analyzer,
+        string language,
         Document doc)
     {
         var flags = doc.Get("Flags").ToType<int>();
@@ -777,7 +873,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            message = GetHighlight(highlighter, analyzer, "Message", message);
+            message = GetHighlight(highlighter, language, "Message", message);
         }
         catch (Exception)
         {
@@ -807,7 +903,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            topic = ReplaceHighlightMarkers(GetHighlight(highlighter, analyzer, "Topic", encodedTopic));
+            topic = ReplaceHighlightMarkers(GetHighlight(highlighter, language, "Topic", encodedTopic));
         }
         catch (Exception)
         {
@@ -895,72 +991,32 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Maps the search to data list.
-    /// </summary>
-    /// <param name="highlighter">The highlighter.</param>
-    /// <param name="analyzer">The analyzer.</param>
-    /// <param name="searcher">The searcher.</param>
-    /// <param name="hits">The hits.</param>
-    /// <param name="pageIndex">Index of the page.</param>
-    /// <param name="pageSize">Size of the page.</param>
-    /// <param name="userAccessList">The user access list.</param>
-    /// <param name="groupByTopic">Only return the latest matching post of each topic.</param>
-    /// <returns>
-    /// Returns the search list of the page and the number of hits the user can see
-    /// </returns>
-    private async Task<Tuple<List<SearchMessage>, int>> MapSearchToDataListAsync(
-        Highlighter highlighter,
-        Analyzer analyzer,
-        IndexSearcher searcher,
-        IEnumerable<ScoreDoc> hits,
-        int pageIndex,
-        int pageSize,
-        List<VAccess> userAccessList,
-        bool groupByTopic)
-    {
-        // only the hits the user can see are counted (and paged), only the page is formatted
-        var visible = hits.Select(hit => searcher.Doc(hit.Doc)).Where(doc => CanSeeDocument(doc, userAccessList))
-            .OrderByDescending(doc => doc.Get("MessageId").ToType<int>()).ToList();
-
-        if (groupByTopic)
-        {
-            // the hits are sorted newest first, the latest post of each topic stays
-            visible = [.. visible.DistinctBy(doc => doc.Get("TopicId"))];
-        }
-
-        var results = new List<SearchMessage>();
-
-        foreach (var doc in visible.Skip(pageSize * pageIndex).Take(pageSize))
-        {
-            results.Add(await this.MapSearchDocumentToDataAsync(highlighter, analyzer, doc));
-        }
-
-        return new Tuple<List<SearchMessage>, int>(results, visible.Count);
-    }
-
-    /// <summary>
     /// Searches the index.
     /// </summary>
-    /// <param name="forumId">The forum identifier.</param>
-    /// <param name="searchQuery">The search query.</param>
-    /// <param name="searchField">The search field.</param>
+    /// <param name="forumId">The id of the forum to search in; 0 for all forums.</param>
+    /// <param name="searchQuery">The query.</param>
+    /// <param name="searchField">The field that is searched, empty for all.</param>
     /// <param name="pageIndex">Index of the page.</param>
     /// <param name="pageSize">Size of the page.</param>
-    /// <param name="groupByTopic">Only return the latest matching post of each topic.</param>
+    /// <param name="groupByTopic">Only return the first matching post of each topic.</param>
+    /// <param name="sortOrder">The order of the results.</param>
+    /// <param name="correct">Correct misspelled words if nothing is found.</param>
     /// <returns>
-    /// Returns the Search results
+    /// The messages of the page and the number of hits the current user can see.
     /// </returns>
-    private async Task<Tuple<List<SearchMessage>, int>> SearchIndexAsync(
+    private async Task<SearchGridDataSet> SearchIndexAsync(
         int forumId,
         string searchQuery,
         string searchField = "",
         int pageIndex = 0,
         int pageSize = 1000,
-        bool groupByTopic = false)
+        bool groupByTopic = false,
+        SearchSortOrder sortOrder = SearchSortOrder.Newest,
+        bool correct = false)
     {
         if (searchQuery.Replace("*", string.Empty).Replace("?", string.Empty).IsNotSet())
         {
-            return new Tuple<List<SearchMessage>, int>([], 0);
+            return CreateResults([], 0, pageIndex, pageSize);
         }
 
         // Insert forum access here
@@ -972,111 +1028,288 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
             userAccessList = userAccessList.FindAll(v => v.ForumID == forumId);
         }
 
+        if (!userAccessList.Exists(access => access.ReadAccess > 0))
+        {
+            return CreateResults([], 0, pageIndex, pageSize);
+        }
+
+        var filter = CreateAccessFilter(userAccessList);
+
         var searcher = this.GetSearcher();
 
         if (searcher == null)
         {
-            return new Tuple<List<SearchMessage>, int>([], 0);
+            return CreateResults([], 0, pageIndex, pageSize);
         }
 
         try
         {
-            var hitsLimit = this.Get<BoardSettings>().ReturnSearchMax;
+            var settings = this.Get<BoardSettings>();
+
+            var authorField = settings.EnableDisplayName ? "AuthorDisplay" : "Author";
+            string[] fields = searchField.IsSet() ? [searchField] : [.. DefaultFields, authorField];
+
+            var hitsLimit = settings.ReturnSearchMax;
 
             if (hitsLimit == 0)
             {
                 hitsLimit = pageSize;
             }
 
-            var analyzer = new StandardAnalyzer(MatchVersion);
+            var parser = new SearchQueryParser(fields, this.Language);
+            var query = ParseQuery(searchQuery, parser);
 
-            var formatter = new SimpleHTMLFormatter(HighlightStart.ToString(), HighlightEnd.ToString());
-            var fragmenter = new SimpleFragmenter(hitsLimit);
+            var visible = FindVisible(searcher, query, filter, hitsLimit, sortOrder, userAccessList);
 
-            QueryScorer scorer;
+            Dictionary<string, string> corrections = null;
 
-            // search by single field
-            if (searchField.IsSet())
+            if (correct && visible.Count == 0)
             {
-                var parser = new QueryParser(MatchVersion, searchField, analyzer);
-                var query = ParseQuery(searchQuery, parser);
-                scorer = new QueryScorer(query);
+                corrections = this.FindCorrections(searcher, parser.Words, fields, filter);
 
-                var hits = searcher.Search(query, hitsLimit).ScoreDocs;
-
-                var highlighter = new Highlighter(formatter, scorer) { TextFragmenter = fragmenter };
-
-                var results = await this.MapSearchToDataListAsync(
-                    highlighter,
-                    analyzer,
-                    searcher,
-                    hits,
-                    pageIndex,
-                    pageSize,
-                    userAccessList,
-                    groupByTopic);
-
-                analyzer.Dispose();
-
-                return results;
+                if (corrections.Count > 0)
+                {
+                    query = ParseQuery(CorrectQuery(searchQuery, corrections), new SearchQueryParser(fields, this.Language));
+                    visible = FindVisible(searcher, query, filter, hitsLimit, sortOrder, userAccessList);
+                }
             }
-            else
+
+            if (groupByTopic)
             {
-                var parser = new MultiFieldQueryParser(
-                    MatchVersion,
-                    [
-                        "Message", "Topic",
-                            this.Get<BoardSettings>().EnableDisplayName ? "AuthorDisplay" : "Author", "TopicTags"
-                    ],
-                    analyzer);
-
-                var query = ParseQuery(searchQuery, parser);
-                scorer = new QueryScorer(query);
-
-                // sort by date
-                var sort = new Sort(new SortField("MessageId", StringInt32Parser.Instance, true));
-
-                var fil = new BooleanFilter();
-
-                // search this forum
-                if (forumId > 0)
-                {
-                    fil.Add(new FilterClause(new TermsFilter(new Term("ForumId", forumId.ToString())), Occur.SHOULD));
-                }
-                else
-                {
-                    // filter user access
-                    if (userAccessList.HasItems())
-                    {
-                        userAccessList.Where(a => a.ReadAccess == 0).ForEach(
-                            access => fil.Add(
-                                new FilterClause(
-                                    new TermsFilter(new Term("ForumId", access.ForumID.ToString())),
-                                    Occur.MUST_NOT)));
-                    }
-                }
-
-                var hits = searcher.Search(query, fil.Any() ? fil : null, hitsLimit, sort).ScoreDocs;
-
-                var highlighter = new Highlighter(formatter, scorer) { TextFragmenter = fragmenter };
-
-                var results = await this.MapSearchToDataListAsync(
-                    highlighter,
-                    analyzer,
-                    searcher,
-                    hits,
-                    pageIndex,
-                    pageSize,
-                    userAccessList,
-                    groupByTopic);
-
-                return results;
+                // the first post of each topic stays (the latest or the best match)
+                visible = [.. visible.DistinctBy(doc => doc.Get("TopicId"))];
             }
+
+            var highlighter = new Highlighter(
+                                  new SimpleHTMLFormatter(HighlightStart.ToString(), HighlightEnd.ToString()),
+                                  new QueryScorer(query)) { TextFragmenter = new SimpleFragmenter(hitsLimit) };
+
+            var messages = new List<SearchMessage>();
+
+            // only the page is formatted
+            foreach (var doc in visible.Skip(pageSize * pageIndex).Take(pageSize))
+            {
+                messages.Add(await this.MapSearchDocumentToDataAsync(highlighter, this.Language, doc));
+            }
+
+            var results = CreateResults(messages, visible.Count, pageIndex, pageSize);
+
+            if (visible.Count > 0 && corrections is { Count: > 0 })
+            {
+                results.Corrections = corrections;
+            }
+
+            return results;
         }
         finally
         {
             this.searcherManager.Release(searcher);
         }
+    }
+
+    /// <summary>
+    /// Creates the results of a search.
+    /// </summary>
+    /// <param name="messages">The messages of the page.</param>
+    /// <param name="total">The number of all results.</param>
+    /// <param name="pageIndex">Index of the page.</param>
+    /// <param name="pageSize">Size of the page.</param>
+    /// <returns>The results.</returns>
+    private static SearchGridDataSet CreateResults(List<SearchMessage> messages, int total, int pageIndex, int pageSize)
+    {
+        return new SearchGridDataSet
+               {
+                   PageNumber = pageIndex, TotalRecords = total, PageSize = pageSize, SearchResults = messages
+               };
+    }
+
+    /// <summary>
+    /// Finds the posts the user can see.
+    /// </summary>
+    /// <param name="searcher">The searcher.</param>
+    /// <param name="query">The query.</param>
+    /// <param name="filter">The filter, see <see cref="CreateAccessFilter"/>.</param>
+    /// <param name="hitsLimit">The maximum number of results.</param>
+    /// <param name="sortOrder">The order of the results.</param>
+    /// <param name="userAccessList">The access of the user.</param>
+    /// <returns>The documents.</returns>
+    private static List<Document> FindVisible(
+        IndexSearcher searcher,
+        Query query,
+        Filter filter,
+        int hitsLimit,
+        SearchSortOrder sortOrder,
+        List<VAccess> userAccessList)
+    {
+        var newest = new SortField("MessageId", StringInt32Parser.Instance, true);
+        var sort = sortOrder == SearchSortOrder.Relevance ? new Sort(SortField.FIELD_SCORE, newest) : new Sort(newest);
+
+        // checked again: documents of older versions don't have the field of the hidden posts
+        return
+        [
+            .. searcher.Search(query, filter, hitsLimit, sort).ScoreDocs.Select(hit => searcher.Doc(hit.Doc))
+                .Where(doc => CanSeeDocument(doc, userAccessList))
+        ];
+    }
+
+    /// <summary>
+    /// Creates the filter of the posts the user can see: the maximum number of results only counts these.
+    /// </summary>
+    /// <param name="userAccessList">The access of the user (at least one forum can be read).</param>
+    /// <returns>The filter.</returns>
+    private static BooleanFilter CreateAccessFilter(List<VAccess> userAccessList)
+    {
+        var readable = ForumTerms(userAccessList.Where(access => access.ReadAccess > 0));
+
+        // the posts that are not approved or deleted are only for the moderators of the forum
+        var hidden = new BooleanFilter { new FilterClause(new TermsFilter(new Term("Hidden", "1")), Occur.MUST) };
+        var moderated = ForumTerms(userAccessList.Where(access => access.ModeratorAccess > 0));
+
+        if (moderated.Count > 0)
+        {
+            hidden.Add(new FilterClause(new TermsFilter(moderated), Occur.MUST_NOT));
+        }
+
+        return
+        [
+            new FilterClause(new TermsFilter(readable), Occur.MUST),
+            new FilterClause(hidden, Occur.MUST_NOT)
+        ];
+    }
+
+    /// <summary>
+    /// Gets the terms of forums.
+    /// </summary>
+    /// <param name="forums">The access to the forums.</param>
+    /// <returns>The terms.</returns>
+    private static List<Term> ForumTerms(IEnumerable<VAccess> forums)
+    {
+        return [.. forums.Select(access => new Term("ForumId", access.ForumID.ToString()))];
+    }
+
+    /// <summary>
+    /// Finds the corrections of the words that are in no post the user can see: the most similar word that is in one
+    /// (a word that is only in hidden posts is never shown).
+    /// </summary>
+    /// <param name="searcher">The searcher.</param>
+    /// <param name="words">The words of the search.</param>
+    /// <param name="fields">The fields that are searched.</param>
+    /// <param name="filter">The filter of the posts the user can see.</param>
+    /// <returns>The words and their corrections.</returns>
+    private Dictionary<string, string> FindCorrections(
+        IndexSearcher searcher,
+        IEnumerable<string> words,
+        string[] fields,
+        Filter filter)
+    {
+        var corrections = new Dictionary<string, string>();
+
+        foreach (var word in words.Where(word => word.Length >= MinCorrectionLength && word.All(char.IsLetter))
+                     .Take(MaxCorrections))
+        {
+            if (IsFound(word))
+            {
+                continue;
+            }
+
+            var correction = FindSimilarWords(searcher.IndexReader, word).Find(IsFound);
+
+            if (correction != null)
+            {
+                corrections[word] = correction;
+            }
+        }
+
+        return corrections;
+
+        bool IsFound(string word)
+        {
+            var query = new SearchQueryParser(fields, this.Language).Parse(QueryParserBase.Escape(word));
+
+            return searcher.Search(query, filter, 1).TotalHits > 0;
+        }
+    }
+
+    /// <summary>
+    /// Finds similar words in the index (the first letter is the same).
+    /// </summary>
+    /// <param name="reader">The reader.</param>
+    /// <param name="word">The word.</param>
+    /// <returns>The words, the most similar and most frequent first.</returns>
+    private static List<string> FindSimilarWords(IndexReader reader, string word)
+    {
+        var candidates = new Dictionary<string, (float Similarity, int Count)>();
+
+        foreach (var field in new[] { "Topic", "Message" })
+        {
+            var terms = MultiFields.GetTerms(reader, field);
+
+            if (terms == null)
+            {
+                continue;
+            }
+
+            var similar = new FuzzyTermsEnum(
+                terms,
+                new AttributeSource(),
+                new Term(field, word),
+                word.Length < 6 ? 1 : 2,
+                1,
+                true);
+
+            while (similar.MoveNext())
+            {
+                var text = similar.Term.Utf8ToString();
+                var similarity = similar.Attributes.AddAttribute<IBoostAttribute>().Boost;
+                var count = candidates.TryGetValue(text, out var known) ? known.Count : 0;
+
+                candidates[text] = (similarity, count + similar.DocFreq);
+            }
+        }
+
+        return
+        [
+            .. candidates.Where(candidate => candidate.Key != word)
+                .OrderByDescending(candidate => candidate.Value.Similarity)
+                .ThenByDescending(candidate => candidate.Value.Count)
+                .Take(10).Select(candidate => candidate.Key)
+        ];
+    }
+
+    /// <summary>
+    /// Replaces the corrected words in a search (not the names of the fields).
+    /// </summary>
+    /// <param name="searchQuery">The search.</param>
+    /// <param name="corrections">The words and their corrections.</param>
+    /// <returns>The corrected search.</returns>
+    private static string CorrectQuery(string searchQuery, Dictionary<string, string> corrections)
+    {
+        var result = new StringBuilder(searchQuery.Length);
+        var i = 0;
+
+        while (i < searchQuery.Length)
+        {
+            var end = i;
+
+            while (end < searchQuery.Length && char.IsLetterOrDigit(searchQuery[end]))
+            {
+                end++;
+            }
+
+            if (end == i)
+            {
+                result.Append(searchQuery[i++]);
+                continue;
+            }
+
+            var word = searchQuery[i..end];
+            var isField = end < searchQuery.Length && searchQuery[end] == ':';
+
+            result.Append(isField ? word : corrections.GetValueOrDefault(word.ToLowerInvariant(), word));
+            i = end;
+        }
+
+        return result.ToString();
     }
 
     /// <summary>
@@ -1111,6 +1344,13 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         // Insert forum access here
         var userAccessList = this.GetRepository<VAccess>().Get(v => v.UserID == BoardContext.Current.PageUserID);
 
+        if (!userAccessList.Exists(access => access.ReadAccess > 0))
+        {
+            return [];
+        }
+
+        var accessFilter = CreateAccessFilter(userAccessList);
+
         var searcher = this.GetSearcher();
 
         if (searcher == null)
@@ -1120,17 +1360,23 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            var booleanFilter = new BooleanFilter
-                                    {
-                                        new FilterClause(new TermsFilter(new Term("TopicId", filter)), Occur.MUST_NOT)
-                                    };
+            if (filter.IsSet())
+            {
+                accessFilter.Add(new FilterClause(new TermsFilter(new Term("TopicId", filter)), Occur.MUST_NOT));
+            }
 
             var hitsLimit = this.Get<BoardSettings>().ReturnSearchMax;
+
+            if (hitsLimit == 0)
+            {
+                hitsLimit = DefaultHitsLimit;
+            }
 
             // the input is a plain topic title, not query syntax: build the (OR) query from the analyzed
             // words directly. The QueryParser would throw a ParseException for special characters (e.g. the
             // ':' in a time) and always throws an internal IOException ("read past eof") on every topic view
-            var query = new QueryBuilder(this.standardAnalyzer).CreateBooleanQuery(searchField, searchQuery);
+            var builder = new QueryBuilder(SearchAnalyzer.Instance);
+            var query = builder.CreateBooleanQuery(searchField, searchQuery);
 
             if (query == null)
             {
@@ -1138,9 +1384,15 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
                 return [];
             }
 
-            var hits = filter.IsSet()
-                           ? searcher.Search(query, booleanFilter, hitsLimit).ScoreDocs
-                           : searcher.Search(query, hitsLimit).ScoreDocs;
+            // also the topics with other forms of the words
+            var stemField = SearchAnalyzer.GetStemField(searchField, this.Language);
+
+            if (stemField != null && builder.CreateBooleanQuery(stemField, searchQuery) is { } stemQuery)
+            {
+                query = new BooleanQuery(true) { { query, Occur.SHOULD }, { stemQuery, Occur.SHOULD } };
+            }
+
+            var hits = searcher.Search(query, accessFilter, hitsLimit).ScoreDocs;
 
             return this.MapSearchToDataList(searcher, hits, userAccessList, maxResults);
         }
@@ -1185,7 +1437,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <exception cref="SearchIndexNotWritableException">
     /// The folder can't be created or written by the user the forum runs as.
     /// </exception>
-    private static void EnsureSearchIndexFolderIsWritable(string searchIndexFolder)
+    internal static void EnsureSearchIndexFolderIsWritable(string searchIndexFolder)
     {
         try
         {

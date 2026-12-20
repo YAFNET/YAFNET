@@ -158,8 +158,14 @@ public class UsersImportAndSearchControllerTests
     [Description("Search results are paged as requested")]
     public async Task Search_Results_Test()
     {
-        this.search.SearchPagedAsync(5, "term", 2, 10).Returns(
-            Tuple.Create(new List<SearchMessage> { new() { Topic = "a" }, new() { Topic = "b" } }, 12));
+        this.search.SearchAsync(Arg.Is<SearchTopic>(s => s.ForumId == 5 && s.SearchTerm == "term" && s.Page == 2 && s.PageSize == 10))
+            .Returns(new SearchGridDataSet
+                     {
+                         SearchResults = [new SearchMessage { Topic = "a" }, new SearchMessage { Topic = "b" }],
+                         TotalRecords = 12,
+                         PageNumber = 2,
+                         PageSize = 10
+                     });
 
         var result = Value(
             await this.board.CreateController<SearchController>()
@@ -175,8 +181,8 @@ public class UsersImportAndSearchControllerTests
     [Description("The search for topics returns one result for each topic")]
     public async Task Search_Topics_Test()
     {
-        this.search.SearchPagedAsync(0, "term", 0, 10, groupByTopic: true).Returns(
-            Tuple.Create(new List<SearchMessage> { new() { Topic = "a" } }, 1));
+        this.search.SearchAsync(Arg.Is<SearchTopic>(s => s.SearchType == SearchResultType.Topics))
+            .Returns(new SearchGridDataSet { SearchResults = [new SearchMessage { Topic = "a" }], TotalRecords = 1 });
 
         var result = Value(
             await this.board.CreateController<SearchController>()
@@ -189,15 +195,15 @@ public class UsersImportAndSearchControllerTests
     [Description("Searching needs the search permission of the board, the page size is limited")]
     public async Task Search_Permission_And_Page_Size_Test()
     {
-        this.search.SearchPagedAsync(Arg.Any<int>(), Arg.Any<string>(), Arg.Any<int>(), Arg.Any<int>())
-            .Returns(Tuple.Create(new List<SearchMessage>(), 0));
+        this.search.SearchAsync(Arg.Any<SearchTopic>())
+            .Returns(call => new SearchGridDataSet { SearchResults = [], PageSize = call.Arg<SearchTopic>().PageSize });
 
         var result = Value(
             await this.board.CreateController<SearchController>()
                 .GetSearchResults(new SearchTopic { SearchTerm = "term", Page = -3, PageSize = 100000 }));
 
         result.PageSize.Should().Be(50);
-        await this.search.Received(1).SearchPagedAsync(0, "term", 0, 50);
+        await this.search.Received(1).SearchAsync(Arg.Is<SearchTopic>(s => s.Page == 0 && s.PageSize == 50));
 
         this.permissions.Check(Arg.Any<ViewPermissions>()).Returns(false);
 
