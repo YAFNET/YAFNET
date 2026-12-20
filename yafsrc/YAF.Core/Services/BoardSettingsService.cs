@@ -23,6 +23,8 @@
  */
 namespace YAF.Core.Services;
 
+using System;
+
 using YAF.Configuration.Pattern;
 using YAF.Core.Model;
 using YAF.Types.Exceptions;
@@ -95,12 +97,13 @@ public class BoardSettingsService : IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Saves the whole setting registry to the database.
+    ///     Saves the whole setting registry to the database and resets the cached board settings. The version of the
+    ///     database is not saved: settings that were loaded before an upgrade would set the old version again.
     /// </summary>
     public void SaveRegistry(BoardSettings boardSettings)
     {
         // loop through all values and commit them to the DB
-        boardSettings.Registry.Keys.ForEach(
+        boardSettings.Registry.Keys.Where(key => !IsDatabaseVersion(key)).ForEach(
             key => this.GetRepository<Registry>().Save(key, boardSettings.Registry[key]));
 
         boardSettings.RegistryBoard.Keys.ForEach(
@@ -108,5 +111,17 @@ public class BoardSettingsService : IHaveServiceLocator
 
         // Reset Board Settings
         this.Get<CurrentBoardSettings>().Reset();
+    }
+
+    /// <summary>
+    ///     Checks if a setting is the version of the database (number or name), only the installation and the upgrade
+    ///     save it.
+    /// </summary>
+    /// <param name="key">The name of the setting.</param>
+    /// <returns>Returns if the setting is the version of the database.</returns>
+    private static bool IsDatabaseVersion(string key)
+    {
+        return key.Equals("version", StringComparison.OrdinalIgnoreCase)
+               || key.Equals("versionname", StringComparison.OrdinalIgnoreCase);
     }
 }

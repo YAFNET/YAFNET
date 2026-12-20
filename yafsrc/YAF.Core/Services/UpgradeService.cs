@@ -275,7 +275,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
         try
         {
-            this.GetRepository<Registry>().Save("cdvversion", this.Get<BoardSettings>().CdvVersion++);
+            this.GetRepository<Registry>().Save("cdvversion", this.Get<BoardSettings>().CdvVersion + 1);
         }
         catch (Exception)
         {
@@ -286,6 +286,9 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
         this.GetRepository<Registry>().Save("version", BoardInfo.AppVersion.ToString());
         this.GetRepository<Registry>().Save("versionname", BoardInfo.AppVersionName);
+
+        // the cached settings are the ones from before the upgrade
+        this.Get<CurrentBoardSettings>().Reset();
 
         this.Get<ILoggerService>().Info($"YAF.NET Upgraded to Version {BoardInfo.AppVersionName}");
 
