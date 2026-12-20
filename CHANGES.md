@@ -7,6 +7,7 @@ YetAnotherForum.NET Changelog
 * Admin > Dashboard > Unverified Users: with a long who is online list the card was stretched to the height of that list and had big gaps between the users, the buttons and the footer; the card is only as high as its content now, and the plus button is next to the number of days (it was behind the delete button)
 * Number fields: the plus button did nothing in many fields (e.g. Admin > Host Settings, Prune, Users and the unverified users of the dashboard), the script looked for the number in the wrong element
 * Admin > Host Settings: the plus and minus buttons of the maximum negative reputation value (-100 by default) set it to 1; they count up and down now, also below 0
+* WYSIWYG editor: the BB codes inside a note ([note=warning][b]text[/b][/note]) were shown as text in the editor (the saved post was right), they are shown formatted like in the post now (SCEditor 3.2.26)
 
 # YetAnotherForum.NET v4.2.0
 ## 💫 New Features
