@@ -150,7 +150,9 @@ Copies of the forum assemblies (YAF.Core.dll, YAF.Types.dll...) in the folder ar
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
-    <PackageReference Include="YAFNET.Web" Version="4.2.0" />  <!-- the version of the forum -->
+    <!-- the version of the forum; the forum assemblies are not copied with the plugin, the forum has them -->
+    <PackageReference Include="YAFNET.Core" Version="4.2.0" />
+    <PackageReference Include="YAFNET.Web" Version="4.2.0" />
     <Content Update="wwwroot\**" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

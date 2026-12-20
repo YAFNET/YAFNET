@@ -72,8 +72,8 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
         {
             Major = 4,
             Minor = 2,
-            Build = 0,
-            ReleaseType = ReleaseType.Regular,
+            Build = 1,
+            ReleaseType = ReleaseType.BETA,
             ReleaseNumber = 0
         };
 
