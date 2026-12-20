@@ -14,6 +14,7 @@ YetAnotherForum.NET Changelog
 * Sub queries: a text value that contained the name of a parameter (e.g. "@1") was changed and broke the SQL text
 * Upgrade: when the forum was opened by several visitors (or the page was reloaded) while the database was upgraded, every request started the upgrade again and it stopped with errors, e.g. "Transaction was deadlocked on lock | communication buffer resources"; only one request upgrades the database now, the others wait for it
 * Upgrade from YAF.NET 1.x and 2.x: the posts of guests could get the name of another guest if the forum had posts without a display name; they keep the name the guest entered now, only missing display names are filled, which is also much faster in a forum with many posts
+* Upgrade: the search index of a board without one was not created after the upgrade but only in the next night (the search found only new posts until then): the upgrade saved the setting that starts it for the whole installation, but it is a setting of the board; every board without a search index gets it now
 
 # YetAnotherForum.NET v4.2.1
 ## 🐞 Bug fixes

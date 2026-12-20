@@ -97,12 +97,6 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
         var prevVersion = this.GetRepository<Registry>().GetDbVersion();
 
-        // initialize search index
-        if (!await this.GetRepository<Registry>().ExistsAsync(r => r.Name == "lastsearchindexupdated"))
-        {
-            this.GetRepository<Registry>().Save("forceupdatesearchindex", "1");
-        }
-
         // Check if BaseUrlMask is set and if not automatically write it
         if (!await this.GetRepository<Registry>().ExistsAsync(r => r.Name == "baseurlmask"))
         {
@@ -191,6 +185,8 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         }
 
         await this.AddOrUpdateExtensionsAsync();
+
+        await this.ForceMissingSearchIndexesAsync();
 
         this.Get<IDataCache>().Remove(Constants.Cache.Version);
 
@@ -382,6 +378,26 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
             migrator.Run();
         }
+    }
+
+    /// <summary>
+    /// Forces a new search index for the boards that have none yet (the search index task creates it). It is a
+    /// setting of the board: older versions saved it without a board, where it was never read.
+    /// </summary>
+    /// <returns>A Task representing the asynchronous operation.</returns>
+    private async Task ForceMissingSearchIndexesAsync()
+    {
+        var registry = this.GetRepository<Registry>();
+
+        await registry.DeleteAsync(r => r.Name.ToLower() == "forceupdatesearchindex" && r.BoardID == null);
+
+        var boardIds = await this.GetRepository<Board>().GetAllBoardIdsAsync();
+
+        boardIds.Where(
+            boardId => !registry.List(boardId).Exists(
+                r => r.Name.Equals("lastsearchindexupdated", StringComparison.OrdinalIgnoreCase)
+                     && r.Value.IsSet())).ForEach(
+            boardId => registry.Save("forceupdatesearchindex", "1", boardId));
     }
 
     /// <summary>
