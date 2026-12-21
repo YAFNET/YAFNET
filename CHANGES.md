@@ -16,6 +16,7 @@ YetAnotherForum.NET Changelog
 * Upgrade from YAF.NET 1.x and 2.x: the posts of guests could get the name of another guest if the forum had posts without a display name; they keep the name the guest entered now, only missing display names are filled, which is also much faster in a forum with many posts
 * Upgrade: the search index of a board without one was not created after the upgrade but only in the next night (the search found only new posts until then): the upgrade saved the setting that starts it for the whole installation, but it is a setting of the board; every board without a search index gets it now
 * Security: the html of a BB code that was used inside of another BB code could end the html attribute it was written into and add own attributes to the post (stored cross-site scripting, GHSA-j4fq-mf6w-6fpg); all values are encoded in html attributes now, also in the BB code extensions of the admins, and the extensions AUDIO, FACEBOOK and DAILYMOTION only accept an address
+* Security: html in the caption parameter of an image address was added to the page when the image was opened in the lightbox (stored cross-site scripting), the caption is shown as text now (bs5-lightbox 1.8.8)
 
 # YetAnotherForum.NET v4.2.1
 ## 🐞 Bug fixes
