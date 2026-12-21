@@ -35,6 +35,11 @@ using System.Threading.Tasks;
 public class IntermittentBackgroundTask : BaseBackgroundTask
 {
     /// <summary>
+    /// The run of the task that was started last, see <see cref="WaitForCurrentRunAsync"/>.
+    /// </summary>
+    private Task currentRun = Task.CompletedTask;
+
+    /// <summary>
     /// Gets or sets the delay in milliseconds before the first run.
     /// </summary>
     public long StartDelayMs { get; set; }
@@ -52,6 +57,19 @@ public class IntermittentBackgroundTask : BaseBackgroundTask
     public override Task RunOnceAsync()
     {
         return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Waits until the work the task does at the moment is done (and its error is logged). Disposing a task only
+    /// prevents the next run: a run that was already started still uses the database.
+    /// </summary>
+    /// <returns>A task that is completed when no run is in progress.</returns>
+    public Task WaitForCurrentRunAsync()
+    {
+        lock (this.LockObject)
+        {
+            return this.currentRun;
+        }
     }
 
     /// <summary>
@@ -81,7 +99,7 @@ public class IntermittentBackgroundTask : BaseBackgroundTask
             await Task.Delay(TimeSpan.FromMilliseconds(Math.Max(0, this.StartDelayMs)));
 
             // a disposed task is no longer running and stops
-            while (this.IsRunning)
+            while (this.TryBeginRun(out var run))
             {
                 try
                 {
@@ -91,6 +109,10 @@ public class IntermittentBackgroundTask : BaseBackgroundTask
                 {
                     // a failed run must not stop the task for good
                     this.Logger?.Error(ex, $"Error In {this.TaskName} Task");
+                }
+                finally
+                {
+                    run.SetResult();
                 }
 
                 // no period (e.g. Timeout.Infinite) means the task runs only once
@@ -103,6 +125,29 @@ public class IntermittentBackgroundTask : BaseBackgroundTask
                 await Task.Delay(TimeSpan.FromMilliseconds(this.RunPeriodMs));
             }
         });
+    }
+
+    /// <summary>
+    /// Begins a run, if the task was not disposed. Both are checked and set together: after the task was disposed
+    /// <see cref="WaitForCurrentRunAsync"/> knows the last run.
+    /// </summary>
+    /// <param name="run">The run, its result must be set when the work is done.</param>
+    /// <returns><see langword="true"/> if the task should run.</returns>
+    protected bool TryBeginRun(out TaskCompletionSource run)
+    {
+        run = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        lock (this.LockObject)
+        {
+            if (!this.isRunning)
+            {
+                return false;
+            }
+
+            this.currentRun = run.Task;
+
+            return true;
+        }
     }
 
     /// <summary>

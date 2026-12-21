@@ -159,6 +159,55 @@ public class BackgroundTaskTests
         task.Runs.Should().Be(1);
     }
 
+    [TestCase(false)]
+    [TestCase(true)]
+    [Description("The run that is in progress when a task is disposed can be awaited (its database is deleted after it in the upgrade tests)")]
+    public async Task Wait_For_Current_Run_Of_Disposed_Task_Test(bool isLongTask)
+    {
+        var release = new TaskCompletionSource();
+
+        IntermittentBackgroundTask task = isLongTask
+                                              ? new LongTask(release.Task)
+                                              : new WaitingTask(release.Task) { StartDelayMs = 0, RunPeriodMs = 10 };
+
+        task.WaitForCurrentRunAsync().IsCompleted.Should().BeTrue("the task was not started");
+
+        this.Start(task);
+
+        await WaitUntil(() => !task.WaitForCurrentRunAsync().IsCompleted);
+
+        task.Dispose();
+
+        var run = task.WaitForCurrentRunAsync();
+
+        await Task.Delay(100);
+        run.IsCompleted.Should().BeFalse("the work is still running");
+
+        release.SetResult();
+
+        await run.WaitAsync(TimeSpan.FromSeconds(10));
+
+        await Task.Delay(100);
+        task.WaitForCurrentRunAsync().Should().BeSameAs(run, "a disposed task does not run again");
+    }
+
+    [Test]
+    [Description("Waiting for the run of a disposed task that waits for its start or its next run does not wait for the delay")]
+    public async Task Wait_For_Current_Run_Without_Run_Test()
+    {
+        var waiting = this.Start(new CountingTask { StartDelayMs = 60000, RunPeriodMs = 60000 });
+        var between = this.Start(new CountingTask { StartDelayMs = 0, RunPeriodMs = 60000, FailFirstRuns = 1 });
+
+        await WaitUntil(() => between.Runs == 1);
+
+        waiting.Dispose();
+        between.Dispose();
+
+        await Task.WhenAll(waiting.WaitForCurrentRunAsync(), between.WaitForCurrentRunAsync()).WaitAsync(TimeSpan.FromSeconds(10));
+
+        waiting.Runs.Should().Be(0);
+    }
+
     [Test]
     [Description("A long task waits the start delay before it runs (e.g. the search index update 30 seconds after the first request)")]
     public async Task Long_Task_Start_Delay_Test()
@@ -315,6 +364,14 @@ public class BackgroundTaskTests
             }
 
             return Task.CompletedTask;
+        }
+    }
+
+    private class WaitingTask(Task work) : IntermittentBackgroundTask
+    {
+        public override Task RunOnceAsync()
+        {
+            return work;
         }
     }
 

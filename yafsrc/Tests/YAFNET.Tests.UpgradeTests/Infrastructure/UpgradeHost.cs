@@ -47,6 +47,7 @@ using YAF.Core.Extensions;
 using YAF.Core.Identity;
 using YAF.Core.Model;
 using YAF.Core.Services;
+using YAF.Core.Tasks;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Services;
@@ -263,16 +264,26 @@ public sealed class UpgradeHost : IAsyncDisposable
 
         // the background tasks are kept by the process, they would run with the database of the next test
         var tasks = BoardContext.Current.Get<ITaskModuleManager>();
+        var runs = new List<Task>();
 
         foreach (var name in tasks.GetTaskManagerInstances())
         {
             if (tasks.TryGetTask(name, out var task))
             {
                 task.Dispose();
+
+                if (task is IntermittentBackgroundTask backgroundTask)
+                {
+                    runs.Add(backgroundTask.WaitForCurrentRunAsync());
+                }
             }
 
             tasks.TryRemoveTask(name);
         }
+
+        // a run that is in progress still uses the database, which is deleted next: its error would be written into the
+        // event log of the next test
+        await Task.WhenAll(runs).WaitAsync(TimeSpan.FromMinutes(1));
 
         try
         {

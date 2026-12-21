@@ -61,12 +61,19 @@ public class LongBackgroundTask : IntermittentBackgroundTask
                         await Task.Delay(TimeSpan.FromMilliseconds(Math.Max(0, this.StartDelayMs)));
 
                         // disposed while it waited
-                        if (!this.IsRunning)
+                        if (!this.TryBeginRun(out var run))
                         {
                             return;
                         }
 
-                        await this.RunOnceAsync();
+                        try
+                        {
+                            await this.RunOnceAsync();
+                        }
+                        finally
+                        {
+                            run.SetResult();
+                        }
                     }
                     finally
                     {
