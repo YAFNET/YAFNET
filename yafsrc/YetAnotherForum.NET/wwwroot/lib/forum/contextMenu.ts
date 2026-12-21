@@ -36,15 +36,15 @@ export function initContextMenus(scope: ParentNode): void {
 
             // listen for the long-press event
             el.addEventListener('long-press', (e: Event) => {
-                e.preventDefault();
-
-                if (isMessageContext && contextMenu) {
-                    const selectedText = getSelectedMessageText();
-
-                    if (selectedText.length) {
-                        addSelectedTextItems(contextMenu, messageId, selectedText);
-                    }
+                if (isMessageContext) {
+                    updateSelectedTextItems(contextMenu, messageId);
                 }
+
+                if (!hasMenuItems(contextMenu)) {
+                    return;
+                }
+
+                e.preventDefault();
 
                 showContextMenu(contextMenu!, (e as any).detail.pageX, (e as any).detail.pageY);
             });
@@ -52,8 +52,6 @@ export function initContextMenus(scope: ParentNode): void {
 
         element.addEventListener('contextmenu',
             (e) => {
-                e.preventDefault();
-
                 // close other
                 document.querySelectorAll<HTMLElement>('.context-menu').forEach(menu => {
                     menu.style.display = 'none';
@@ -61,16 +59,17 @@ export function initContextMenus(scope: ParentNode): void {
                 });
 
                 if (isMessageContext) {
-                    const selectedText = getSelectedMessageText();
-
-                    if (selectedText.length) {
-                        addSelectedTextItems(contextMenu, messageId, selectedText);
-                    }
+                    updateSelectedTextItems(contextMenu, messageId);
                 }
 
-                showContextMenu(contextMenu, e.pageX, e.pageY);
+                // nothing to show (e.g. a guest without access): the menu of the browser opens
+                if (!hasMenuItems(contextMenu)) {
+                    return;
+                }
 
-                return false;
+                e.preventDefault();
+
+                showContextMenu(contextMenu, e.pageX, e.pageY);
             });
 
         element.addEventListener('click', () => {
@@ -117,6 +116,10 @@ export function initContextMenus(scope: ParentNode): void {
     });
 }
 
+function hasMenuItems(contextMenu: HTMLElement): boolean {
+    return contextMenu.querySelector('.dropdown-item') !== null;
+}
+
 // shows the menu at the position of the click (the position in the page), the menu is positioned in its
 // offset parent (the offset of the event is the one in the clicked element, e.g. a quote of the post)
 function showContextMenu(contextMenu: HTMLElement, pageX: number, pageY: number): void {
@@ -156,15 +159,26 @@ function getSelectedMessageText(): string {
 }
 
 /**
+ * Replaces the menu items of the last selected text with the ones of the text that is selected now (if any).
+ */
+function updateSelectedTextItems(contextMenu: HTMLElement, messageId: number): void {
+    contextMenu.querySelectorAll('.item-search, .item-selected-quoting').forEach(item => {
+        item.remove();
+    });
+
+    const selectedText = getSelectedMessageText();
+
+    if (selectedText.length) {
+        addSelectedTextItems(contextMenu, messageId, selectedText);
+    }
+}
+
+/**
  * Adds the menu items for the selected text (quote, copy, search).
  * The text comes from a post (of another user): it is only used as text and as parameter of the
  * click handlers, never as html or inside a "javascript:" link.
  */
 function addSelectedTextItems(contextMenu: HTMLElement, messageId: number, selectedText: string): void {
-    contextMenu.querySelectorAll('.item-search, .item-selected-quoting, .selected-divider').forEach(item => {
-        item.remove();
-    });
-
     const url = contextMenu.dataset.url;
 
     if (url) {

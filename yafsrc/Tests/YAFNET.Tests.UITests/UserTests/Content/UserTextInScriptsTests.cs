@@ -166,4 +166,63 @@ public class UserTextInScriptsTests(ComposeScenario scenario) : DatabaseTestBase
                     "The quote item is missing");
             });
     }
+
+    /// <summary>
+    /// The context menu of a post without items (e.g. for a guest) does not replace the menu of the browser,
+    /// also not with the items of a text that was selected before.
+    /// </summary>
+    [Test]
+    public async Task EmptyContextMenuOpensTheBrowserMenuTest()
+    {
+        await this.Fixture.Context.GotoPageAsync(
+            this.TestSettings.TestForumUrl,
+            async page =>
+            {
+                await page.RegisterNewTestUserAsync(this.TestSettings, this.Fixture.SmtpServer);
+
+                Assert.That(
+                    await page.CreateTopicAsync(
+                        this.TestSettings,
+                        this.TestSettings.TestForumId,
+                        $"Empty context menu test {Random.Shared.Next()}",
+                        "A post for the guest"),
+                    Is.Not.Null,
+                    "The topic was not created");
+
+                var topicUrl = page.Url;
+
+                Assert.That(await page.LogOutUserAsync(), Is.True, "Logout failed");
+
+                await page.GotoAsync(topicUrl);
+
+                // the items a guest gets depend on the permissions of the board (e.g. the search)
+                await page.EvaluateAsync(
+                    "() => document.querySelector('.message .context-menu').replaceChildren()");
+
+                // returns true if the menu of the browser opens
+                const string rightClick =
+                    """
+                    select => {
+                        const post = document.querySelector('.message .selectionQuoteable');
+                        const selection = window.getSelection();
+                        selection.removeAllRanges();
+                        if (select) {
+                            selection.selectAllChildren(post);
+                        }
+                        return post.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true }));
+                    }
+                    """;
+
+                var openMenu = page.Locator(".message .context-menu.show");
+
+                Assert.That(await page.EvaluateAsync<bool>(rightClick, false), Is.True, "The menu of the browser was blocked");
+                Assert.That(await openMenu.CountAsync(), Is.Zero, "The empty menu was shown");
+
+                Assert.That(await page.EvaluateAsync<bool>(rightClick, true), Is.False, "The menu for the selected text was not used");
+                Assert.That(await openMenu.CountAsync(), Is.EqualTo(1), "The menu for the selected text was not shown");
+
+                Assert.That(await page.EvaluateAsync<bool>(rightClick, false), Is.True, "The items of the last selected text were kept");
+                Assert.That(await openMenu.CountAsync(), Is.Zero, "The menu was not closed");
+            });
+    }
 }

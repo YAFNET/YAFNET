@@ -46,7 +46,6 @@
 	</PropertyGroup>
   
   <ItemGroup>
-	  <Content Remove="wwwroot\lib\**" />
 	  <Content Remove="wwwroot\Search_Data\**" />
 	  <Content Remove="node_modules\**" />
 	  <Content Remove="package-lock.json" />
