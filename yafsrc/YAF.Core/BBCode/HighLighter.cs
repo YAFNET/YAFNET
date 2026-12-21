@@ -96,7 +96,7 @@ public class HighLighter
 
         tmpOutput.AppendFormat(
             "<!---->{0}<!---->",
-            HttpUtility.HtmlDecode(codeText));
+            HttpUtility.HtmlDecode(codeText).Replace("<", "&lt;").Replace(">", "&gt;"));
 
         tmpOutput.AppendFormat("</code></pre>{0}", Environment.NewLine);
 

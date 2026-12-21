@@ -14,6 +14,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Upgrade from YAF.NET 1.x and 2.x: the posts of guests could get the name of another guest (or lose their name) if the forum had posts without a display name; they keep the name the guest entered now, only missing display names are filled, which is also much faster in a forum with many posts
 * [FIXED] Upgrade from YAF.NET 2.x and older 3.x versions: the old version of the database could be saved again after the upgrade (the settings that were cached during the upgrade contain it, e.g. the search index task or Admin > Host Settings saved them), the next start of the forum upgraded the database again and could fail with a server error; saving the settings never changes the version of the database now, and the settings are loaded again after the upgrade
 * [FIXED] Upgrade: the search index of a board without one was not created after the upgrade but only in the next night (the search found only new posts until then): the upgrade saved the setting that starts it for the whole installation, but it is a setting of the board; every board without a search index gets it now
+* [FIXED] Security: html inside of a [code] block was put into the page as html and not shown as text (stored cross-site scripting)
 
 # YetAnotherForum.NET v3.2.19
 * [NEW] BB code [img]: svg images are shown (the url must end with .svg), they were shown as bb code text
