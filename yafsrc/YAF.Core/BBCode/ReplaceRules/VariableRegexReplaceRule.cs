@@ -23,6 +23,7 @@
  */
 namespace YAF.Core.BBCode.ReplaceRules;
 
+using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -154,7 +155,7 @@ public class VariableRegexReplaceRule : SimpleRegexReplaceRule
         var m = this.RegExSearch.Match(text);
         while (m.Success)
         {
-            var innerReplace = new StringBuilder(this.RegExReplace);
+            var values = new Dictionary<string, string>();
             var i = 0;
 
             this.Variables.ForEach(
@@ -179,15 +180,22 @@ public class VariableRegexReplaceRule : SimpleRegexReplaceRule
                             tValue = this.VariableDefaults[i];
                         }
 
-                        innerReplace.Replace(
-                            $"${{{varName}}}",
-                            this.ManageVariableValue(varName, tValue, handlingValue));
+                        if (!values.ContainsKey(varName))
+                        {
+                            values.Add(varName, this.ManageVariableValue(varName, tValue, handlingValue));
+                        }
+
                         i++;
                     });
 
-            innerReplace.Replace("${inner}", m.Groups["inner"].Value);
+            foreach (var name in new[] { "inner", "innertrunc" }.Where(name => !values.ContainsKey(name)))
+            {
+                values.Add(name, m.Groups["inner"].Value);
+            }
 
-            innerReplace.Replace("${innertrunc}", m.Groups["inner"].Value);
+            // all values at once: a value is never searched for the placeholders of the other values
+            var innerReplace = new StringBuilder(
+                this.Template.Fill(name => values.TryGetValue(name, out var value) ? value : null));
 
             // pulls the html's into the replacement collection before it's inserted back into the main text
             replacement.ReplaceHtmlFromText(ref innerReplace);

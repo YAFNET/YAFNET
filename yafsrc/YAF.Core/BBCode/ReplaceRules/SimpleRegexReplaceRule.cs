@@ -42,6 +42,11 @@ public class SimpleRegexReplaceRule : BaseReplaceRule
     protected readonly Regex RegExSearch;
 
     /// <summary>
+    ///   The parsed replace text, created when the rule is used.
+    /// </summary>
+    private ReplaceTemplate template;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="SimpleRegexReplaceRule"/> class.
     /// </summary>
     /// <param name="regExSearch">
@@ -75,6 +80,11 @@ public class SimpleRegexReplaceRule : BaseReplaceRule
     }
 
     /// <summary>
+    /// Gets the parsed replace text.
+    /// </summary>
+    protected ReplaceTemplate Template => this.template ??= new ReplaceTemplate(this.RegExReplace);
+
+    /// <summary>
     ///   Gets RuleDescription.
     /// </summary>
     public override string RuleDescription => $"RegExSearch = \"{this.RegExSearch}\"";
@@ -95,7 +105,8 @@ public class SimpleRegexReplaceRule : BaseReplaceRule
         var m = this.RegExSearch.Match(text);
         while (m.Success)
         {
-            var replaceString = this.RegExReplace.Replace("${inner}", this.GetInnerValue(m.Groups["inner"].Value));
+            var inner = this.GetInnerValue(m.Groups["inner"].Value);
+            var replaceString = this.Template.Fill(name => name == "inner" ? inner : null);
 
             // pulls the html into the replacement collection before it's inserted back into the main text
             replacement.ReplaceHtmlFromText(ref replaceString);

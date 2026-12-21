@@ -66,7 +66,7 @@ public class MediaBBCodeModule : BBCodeControl
         }
 
         writer.Write($"""
-                      <div data-oembed-url="{url}" class="ratio ratio-16x9">
+                      <div data-oembed-url="{ReplaceTemplate.EncodeAttribute(url)}" class="ratio ratio-16x9">
                       """);
 
         writer.Write(html);
