@@ -156,11 +156,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
             List<int?> readable = [-1, .. access.Where(a => a.ReadAccess).Select(a => (int?)a.ForumID)];
             List<int?> moderated = [-1, .. access.Where(a => a.ModeratorAccess).Select(a => (int?)a.ForumID)];
 
-            var personal = new[]
-                               {
-                                   (int)ModerationActionType.Warn, (int)ModerationActionType.Suspend,
-                                   (int)ModerationActionType.Unsuspend
-                               };
+            var personal = Enum.GetValues<ModerationActionType>().Where(IsPersonal).Select(action => (int)action).ToArray();
 
             expression.And(
                 a => a.UserID == userId || Sql.In(a.ForumID, moderated)
