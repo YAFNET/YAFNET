@@ -489,6 +489,52 @@ public class LocalizationTests
         new Localization(string.Empty).Culture.Name.Should().Be("de-DE");
     }
 
+    [TestCase("")]
+    [TestCase("de-!!")]
+    [Description("A board without a culture, or with an unknown one, uses the culture of the language file")]
+    public void Invalid_Board_Culture_Test(string culture)
+    {
+        this.UseGerman();
+        this.board.BoardSettings.Culture = culture;
+
+        new Localization(string.Empty).Culture.Name.Should().Be("de");
+
+        // also if the culture of the user is unknown too
+        this.board.PageUser.Culture = "de-!!";
+
+        new Localization(string.Empty).Culture.Name.Should().Be("de");
+    }
+
+    [Test]
+    [Description("The raw text of a missing translation is the english text (without brackets), the file is loaded once")]
+    public void GetRawText_English_Fallback_Test()
+    {
+        this.UseGerman();
+
+        var localization = new Localization(string.Empty);
+
+        localization.GetRawText("COMMON", "OK").Should().Be("Okay");
+        localization.GetRawText("COMMON", "CANCEL").Should().Be("Cancel");
+        localization.GetRawText("COMMON", "DOES_NOT_EXIST").Should().BeNull();
+
+        localization.LoadTranslation("english.json").Name.Should().Be("de-DE", "a language is loaded already");
+        localization.LanguageFileName.Should().Be(GermanFile);
+    }
+
+    [Test]
+    [Description("A text without a tag in a language file is skipped")]
+    public void Text_Without_Tag_Test()
+    {
+        var file = Path.Combine(this.webRoot, "languages", "no-tag.json");
+
+        File.WriteAllText(file, GermanJson.Replace("""{ "@tag": "EMPTY", "#text": "" }""", """{ "#text": "no tag" }"""));
+
+        var localizer = new Localizer(file, false);
+
+        localizer.GetText("COMMON", "OK").Should().Be("Okay");
+        localizer.GetText("TOPICS", "TITLE").Should().Be("Themen");
+    }
+
     private void UseGerman()
     {
         this.board.BoardSettings.Language = GermanFile;

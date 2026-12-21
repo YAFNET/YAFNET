@@ -95,27 +95,7 @@ public class Localization : ILocalization
     /// <summary>
     ///   Gets the culture of the language, the language file is loaded on the first access.
     /// </summary>
-    public CultureInfo Culture
-    {
-        get
-        {
-            if (this.culture != null)
-            {
-                return this.culture;
-            }
-
-            if (this.localizer != null)
-            {
-                return CultureInfo.CurrentCulture;
-            }
-
-            this.culture = this.LoadTranslation();
-
-            return this.culture;
-
-            // fall back to current culture if there is some error
-        }
-    }
+    public CultureInfo Culture => this.culture ??= this.LoadTranslation();
 
     /// <summary>
     ///   Gets the two letter ISO code of the language.
@@ -522,16 +502,7 @@ public class Localization : ILocalization
 #endif
         }
 
-        try
-        {
-            // try to load culture info defined in localization file
-            this.culture = this.localizer.CurrentCulture;
-        }
-        catch
-        {
-            // if it's wrong, fall back to current culture
-            this.culture = CultureInfo.CurrentCulture;
-        }
+        this.culture = this.localizer.CurrentCulture;
 
         this.LanguageFileName = fileName.ToLower();
 

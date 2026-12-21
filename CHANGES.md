@@ -1,6 +1,10 @@
 YetAnotherForum.NET Changelog
 ====================
 
+# YetAnotherForum.NET v4.2.3
+## 🐞 Bug fixes
+* A culture of the board or of a user that does not exist (e.g. "de-xyz!", saved directly in the database): loading the texts failed with "Culture is not supported"; the culture of the language file is used now
+
 # YetAnotherForum.NET v4.2.2
 ## 💫 New Features
 * Search: the results can be sorted by relevance (the default, a match in the title counts more) or by date (newest first, as before)

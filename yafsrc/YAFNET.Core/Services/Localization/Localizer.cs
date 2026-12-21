@@ -31,16 +31,11 @@ using System.IO;
 using YAF.Types.Objects.Language;
 
 /// <summary>
-/// Reads the texts of a language file (json). The texts are grouped in pages, a text is looked up in the current
-/// page first and then in all pages.
+/// Reads the texts of a language file (json). The texts are grouped in pages, a text is looked up in its page first
+/// and then in all pages. The localizer is shared by all requests, it has no current page.
 /// </summary>
 public class Localizer
 {
-    /// <summary>
-    ///   The current page of the language file (upper case).
-    /// </summary>
-    private string currentPage = string.Empty;
-
     /// <summary>
     ///   The full path of the language file.
     /// </summary>
@@ -82,23 +77,7 @@ public class Localizer
     public CultureInfo CurrentCulture { get; private set; }
 
     /// <summary>
-    /// Gets the texts that match a condition: of the current page, or of all pages if the current page doesn't exist.
-    /// </summary>
-    /// <param name="predicate">
-    /// The condition.
-    /// </param>
-    /// <returns>
-    /// The matching texts.
-    /// </returns>
-    public IEnumerable<Resource> GetNodesUsingQuery(
-        Func<Resource, bool> predicate)
-    {
-        return this.GetNodesUsingQuery(this.currentPage, predicate);
-    }
-
-    /// <summary>
-    /// Gets the texts of a page that match the predicate, of all pages if the page doesn't exist. Unlike
-    /// <see cref="SetPage"/> it doesn't change the current page: the localizer is shared by all requests.
+    /// Gets the texts of a page that match the predicate, of all pages if the page doesn't exist.
     /// </summary>
     /// <param name="page">
     /// The page.
@@ -123,18 +102,7 @@ public class Localizer
     }
 
     /// <summary>
-    /// Gets a text of the current page, or of any page if the current page doesn't have it.
-    /// </summary>
-    /// <param name="tag">The tag of the text (case insensitive).</param>
-    /// <param name="localizedText">The text, or <see langword="null"/> if it is missing or empty.</param>
-    public void GetText(string tag, out string localizedText)
-    {
-        localizedText = this.FindText(this.currentPage, tag);
-    }
-
-    /// <summary>
-    /// Gets a text of the page (or of any page if the page doesn't have it). Unlike <see cref="SetPage"/> it doesn't
-    /// change the current page: the localizer is shared by all requests.
+    /// Gets a text of the page (or of any page if the page doesn't have it).
     /// </summary>
     /// <param name="page">The page (empty for <c>DEFAULT</c>).</param>
     /// <param name="tag">The tag of the text (case insensitive).</param>
@@ -191,27 +159,6 @@ public class Localizer
     }
 
     /// <summary>
-    /// Sets the current page.
-    /// </summary>
-    /// <param name="page">
-    /// The page (empty for <c>DEFAULT</c>).
-    /// </param>
-    public void SetPage(string page)
-    {
-        if (this.currentPage == page)
-        {
-            return;
-        }
-
-        if (page.IsNotSet())
-        {
-            page = "DEFAULT";
-        }
-
-        this.currentPage = page.ToUpper();
-    }
-
-    /// <summary>
     /// Replaces the culture of the file by the culture of the board, and in a request by the culture of the user,
     /// if they have the same language as the file.
     /// </summary>
@@ -228,7 +175,7 @@ public class Localizer
         }
         catch (Exception)
         {
-            this.CurrentCulture = new CultureInfo(BoardContext.Current.BoardSettings.Culture);
+            // no culture of the board, or an unknown one: the culture of the language file is used
         }
 
         if (BoardContext.Current.Get<IHttpContextAccessor>().HttpContext is null)
@@ -257,7 +204,7 @@ public class Localizer
         }
         catch (Exception)
         {
-            this.CurrentCulture = new CultureInfo(BoardContext.Current.BoardSettings.Culture);
+            // an unknown culture of the user: the culture of the board or of the language file is used
         }
     }
 
