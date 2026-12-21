@@ -14,7 +14,7 @@
 		"clean-css": "^5.3.3",
 		"css-loader": "^7.1.5",
 		"postcss": "^8.5.35",
-		"sass": "^1.109.0",
+		"sass": "^2.1.0",
 		"style-loader": "^4.0.0",
 		"ts-loader": "^9.6.2",
 		"typescript": "npm:@typescript/typescript6@^6.0.2",
