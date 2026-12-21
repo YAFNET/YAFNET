@@ -113,7 +113,7 @@ public partial class ScenarioTests
 
         // the index is not in the web root
         Directory.Exists(Path.Combine(this.Host.App.Environment.ContentRootPath, "App_Data", "Search_Data")).Should().BeTrue();
-        Directory.GetFiles(Path.Combine(this.Host.App.Environment.WebRootPath, "Search_Data")).Should().BeEmpty();
+        Directory.Exists(Path.Combine(this.Host.App.Environment.WebRootPath, "Search_Data")).Should().BeFalse();
 
         // the order of the results and the default options of the page
         var (_, searchPage) = await HtmlForms.GetAsync(admin, "/Search");

@@ -418,8 +418,9 @@ public sealed class UpgradeHost : IAsyncDisposable
 
     /// <summary>
     /// The web root of the test: links to the folders of the wwwroot of the forum (languages, resources and static
-    /// files), and its own folders for the files the forum writes (uploads, search index), which must not end up in
-    /// the wwwroot of the forum.
+    /// files), and its own folder for the uploads, which must not end up in the wwwroot of the forum. A search index
+    /// that is left there from 4.2.1 or older (now App_Data/Search_Data in the content root) is not linked, the forum
+    /// would move it.
     /// </summary>
     private static string CreateWebRoot(string contentRoot)
     {
@@ -432,7 +433,12 @@ public sealed class UpgradeHost : IAsyncDisposable
         {
             var name = Path.GetFileName(folder);
 
-            if (name is "uploads" or "Search_Data")
+            if (name is "Search_Data")
+            {
+                continue;
+            }
+
+            if (name is "uploads")
             {
                 Directory.CreateDirectory(Path.Combine(webRoot, name));
                 continue;

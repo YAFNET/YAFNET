@@ -715,15 +715,20 @@ public sealed class HostApplication : IAsyncDisposable
     }
 
     /// <summary>
-    /// The folders of the wwwroot of the forum with the data of a running forum (uploads and the search index):
-    /// they start empty in the wwwroot of the host.
+    /// The folder of the wwwroot of the forum with the uploads of a running forum: it starts empty in the wwwroot of
+    /// the host.
     /// </summary>
-    private static readonly string[] DataFolders = ["uploads", "Search_Data"];
+    private const string UploadsFolder = "uploads";
+
+    /// <summary>
+    /// The folder of the search index in the wwwroot up to 4.2.1 (now App_Data/Search_Data in the content root): one
+    /// that is left in the wwwroot of the forum is not copied.
+    /// </summary>
+    private const string OldSearchIndexFolder = "Search_Data";
 
     /// <summary>
     /// Creates the wwwroot of the host in its content root: a copy of the wwwroot of the forum without its data,
-    /// the forum writes uploads, the search index, languages and images into its wwwroot, never into the one of
-    /// the repository.
+    /// the forum writes uploads, languages and images into its wwwroot, never into the one of the repository.
     /// </summary>
     /// <param name="contentRoot">The content root of the host.</param>
     private static string CreateWebRoot(string contentRoot)
@@ -749,7 +754,12 @@ public sealed class HostApplication : IAsyncDisposable
         {
             var name = Path.GetFileName(folder);
 
-            if (isWebRoot && DataFolders.Contains(name, StringComparer.OrdinalIgnoreCase))
+            if (isWebRoot && name.Equals(OldSearchIndexFolder, StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            if (isWebRoot && name.Equals(UploadsFolder, StringComparison.OrdinalIgnoreCase))
             {
                 Directory.CreateDirectory(Path.Combine(target, name));
 
