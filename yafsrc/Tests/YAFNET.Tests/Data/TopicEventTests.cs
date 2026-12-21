@@ -24,9 +24,14 @@
 namespace YAF.Tests.Data;
 
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+
+using Autofac;
+
+using NSubstitute;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
@@ -35,6 +40,7 @@ using YAF.Tests.TestInfrastructure;
 using YAF.Types.InputModels;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
+using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 
 /// <summary>
@@ -57,7 +63,12 @@ public class TopicEventTests
     [SetUp]
     public void SetUp()
     {
-        this.board = new TestBoardContext(useDatabase: true);
+        var dateTime = Substitute.For<IDateTimeService>();
+
+        dateTime.FormatCalendarDate(Arg.Any<DateTime>())
+            .Returns(call => call.Arg<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+
+        this.board = new TestBoardContext(b => b.RegisterInstance(dateTime).As<IDateTimeService>(), useDatabase: true);
 
         this.alice = this.board.Database.AddUser("Alice");
         this.bob = this.board.Database.AddUser("Bob");
@@ -246,6 +257,24 @@ public class TopicEventTests
         TopicEventHelper.GetUserDays(allDay, Berlin).Should().Be((new DateTime(2026, 12, 24, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2026, 12, 26, 0, 0, 0, DateTimeKind.Unspecified)), "the days do not move");
         TopicEventHelper.GetEnd(allDay).Should().Be(new DateTime(2026, 12, 27, 12, 0, 0, DateTimeKind.Utc));
         TopicEventHelper.GetEnd(new TopicEvent { StartDate = late.StartDate }).Should().Be(late.StartDate.AddHours(1), "no end: one hour");
+    }
+
+    [Test]
+    [Description("The text of the date: the days of an all-day event, the end of the same day as a time, of another day with its date")]
+    public void FormatWhen_Test()
+    {
+        static DateTime Utc(int day, int hour) => new(2026, 12, day, hour, 0, 0, DateTimeKind.Utc);
+
+        var start = Utc(18, 18);
+
+        TopicEventHelper.FormatWhen(new TopicEvent { AllDay = true, StartDate = Utc(24, 0) }).Should().Be("2026-12-24");
+        TopicEventHelper.FormatWhen(new TopicEvent { AllDay = true, StartDate = Utc(24, 0), EndDate = Utc(26, 0) })
+            .Should().Be("2026-12-24 – 2026-12-26");
+
+        TopicEventHelper.FormatWhen(new TopicEvent { StartDate = start }).Should().Be("2026-12-18, 18:00");
+        TopicEventHelper.FormatWhen(new TopicEvent { StartDate = start, EndDate = Utc(18, 20) }).Should().Be("2026-12-18, 18:00 – 20:00");
+        TopicEventHelper.FormatWhen(new TopicEvent { StartDate = start, EndDate = Utc(20, 12) })
+            .Should().Be("2026-12-18, 18:00 – 2026-12-20, 12:00");
     }
 
     [Test]

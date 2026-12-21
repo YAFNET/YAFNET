@@ -396,6 +396,166 @@ public class DatabaseBackupTests
         ForumPages.Admin_Backup.IsHostAdminPage().Should().BeTrue();
     }
 
+    [Test]
+    [Description("Without a setting the backups are in App_Data/Backups, there are none before the first backup")]
+    public void Default_Backup_Folder_Test()
+    {
+        using var testBoard = new TestBoardContext(
+            b =>
+            {
+                b.RegisterInstance(new BoardConfiguration { BackupFolder = string.Empty });
+                b.RegisterInstance(Environment(this.folder, Path.Combine(this.folder, "wwwroot"))).As<IWebHostEnvironment>();
+                b.RegisterType<DatabaseBackupService>().As<IDatabaseBackupService>();
+            });
+
+        var backupService = testBoard.Resolve<IDatabaseBackupService>();
+
+        backupService.BackupFolder.Should().Be(Path.GetFullPath(Path.Combine(this.folder, "App_Data", "Backups")));
+        backupService.GetBackups().Should().BeEmpty("the folder doesn't exist");
+    }
+
+    [Test]
+    [Description("A backup folder that can't be written is not supported, the reason names the folder")]
+    public async Task Backup_Folder_Not_Writable_Test()
+    {
+        Directory.CreateDirectory(this.folder);
+
+        // a file with the name of the folder: it can't be created
+        var blocked = Path.Combine(this.folder, "blocked");
+        await File.WriteAllTextAsync(blocked, string.Empty);
+
+        using var testBoard = this.BoardWithProvider(Substitute.For<IDbBackupProvider>(), blocked);
+
+        var support = await testBoard.Resolve<IDatabaseBackupService>().GetSupportAsync(true);
+
+        support.IsSupported.Should().BeFalse();
+        support.Reason.Should().Contain("can't write to the backup folder").And.Contain(blocked);
+    }
+
+    [Test]
+    [Description("An error of the check (e.g. no connection to the database) is the reason why there are no backups")]
+    public async Task Support_Check_Fails_Test()
+    {
+        var provider = Substitute.For<IDbBackupProvider>();
+        provider.CheckSupportAsync(Arg.Any<IDbAccess>(), Arg.Any<string>())
+            .Returns(Task.FromException<DbBackupSupport>(new InvalidOperationException("no connection")));
+
+        using var testBoard = this.BoardWithProvider(provider, this.folder);
+
+        var support = await testBoard.Resolve<IDatabaseBackupService>().GetSupportAsync(true);
+
+        support.IsSupported.Should().BeFalse();
+        support.Reason.Should().Be("no connection");
+    }
+
+    [Test]
+    [Description("Only one backup runs at the same time, the next one can start when it is ready")]
+    public async Task Backup_Already_Running_Test()
+    {
+        var release = new TaskCompletionSource();
+        var provider = Substitute.For<IDbBackupProvider>();
+        provider.FileExtension.Returns(".bak");
+        provider.CheckSupportAsync(Arg.Any<IDbAccess>(), Arg.Any<string>()).Returns(DbBackupSupport.Supported());
+        provider.CreateBackupAsync(Arg.Any<IDbAccess>(), Arg.Any<string>()).Returns(
+            async call =>
+            {
+                await release.Task;
+                await File.WriteAllTextAsync(call.ArgAt<string>(1), "backup");
+            });
+
+        // without the folders of the uploads and images
+        Directory.CreateDirectory(Path.Combine(this.folder, "site", "wwwroot"));
+
+        using var testBoard = this.BoardWithProvider(
+            provider,
+            this.folder,
+            Environment(Path.Combine(this.folder, "site"), Path.Combine(this.folder, "site", "wwwroot")));
+
+        var backupService = testBoard.Resolve<IDatabaseBackupService>();
+        (await backupService.GetSupportAsync(true)).IsSupported.Should().BeTrue();
+
+        var first = backupService.CreateBackupAsync();
+
+        await FluentActions.Awaiting(() => backupService.CreateBackupAsync())
+            .Should().ThrowAsync<InvalidOperationException>().WithMessage("*already running*");
+
+        release.SetResult();
+
+        backupService.GetBackupFilePath((await first).Name).Should().NotBeNull();
+        (await backupService.CreateBackupAsync()).Name.Should().NotBeNull();
+    }
+
+    [Test]
+    [Description("The nightly task makes a backup when it is due, not again in the same night and not without support; an error doesn't stop the task")]
+    public async Task Backup_Task_Test()
+    {
+        var backups = Substitute.For<IDatabaseBackupService>();
+        backups.GetSupportAsync().Returns(DbBackupSupport.NotSupported("no"));
+        backups.CreateBackupAsync().Returns(new DbBackupFile { Name = "backup.zip" });
+
+        using var testBoard = new TestBoardContext(b => b.RegisterInstance(backups).As<IDatabaseBackupService>());
+
+        var task = new NightBackupTask
+        {
+            ServiceLocator = testBoard.Resolve<IServiceLocator>(), Time = new DateTime(2026, 11, 13, 3, 0, 0, DateTimeKind.Local)
+        };
+
+        task.TaskName.Should().Be(nameof(DatabaseBackupTask));
+        task.TaskDescription.Should().NotBeNullOrEmpty();
+
+        // not enabled
+        testBoard.BoardSettings.DatabaseBackupEnabled = false;
+        await task.RunOnceAsync();
+        await backups.DidNotReceive().GetSupportAsync();
+
+        // not supported
+        testBoard.BoardSettings.DatabaseBackupEnabled = true;
+        await task.RunOnceAsync();
+        await backups.DidNotReceive().CreateBackupAsync();
+
+        backups.GetSupportAsync().Returns(DbBackupSupport.Supported());
+        await task.RunOnceAsync();
+        await backups.Received(1).CreateBackupAsync();
+
+        // by day
+        task.Time = task.Time.AddHours(9);
+        await task.RunOnceAsync();
+        await backups.Received(1).CreateBackupAsync();
+
+        // an error is logged
+        task.Time = task.Time.AddHours(15);
+        backups.CreateBackupAsync().Returns(Task.FromException<DbBackupFile>(new IOException("disk full")));
+        await task.Invoking(t => t.RunOnceAsync()).Should().NotThrowAsync();
+        await backups.Received(2).CreateBackupAsync();
+    }
+
+    private TestBoardContext BoardWithProvider(IDbBackupProvider provider, string backupFolder, IWebHostEnvironment environment = null)
+    {
+        return new TestBoardContext(
+            b =>
+            {
+                b.RegisterInstance(new BoardConfiguration { BackupFolder = backupFolder });
+                b.RegisterInstance(provider).Named<IDbBackupProvider>(SqliteDbAccess.ProviderTypeName);
+                b.RegisterType<DatabaseBackupService>().As<IDatabaseBackupService>();
+
+                if (environment != null)
+                {
+                    b.RegisterInstance(environment).As<IWebHostEnvironment>();
+                }
+            },
+            useDatabase: true);
+    }
+
+    /// <summary>
+    /// The task with a time of the test.
+    /// </summary>
+    private sealed class NightBackupTask : DatabaseBackupTask
+    {
+        public DateTime Time { get; set; }
+
+        protected override DateTime Now => this.Time;
+    }
+
     private static IWebHostEnvironment Environment(string contentRoot, string webRoot)
     {
         var environment = Substitute.For<IWebHostEnvironment>();

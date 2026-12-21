@@ -49,6 +49,21 @@ public class FakeSearch : ISearch
     /// </summary>
     public List<int> DeletedTopicIds { get; } = [];
 
+    /// <summary>
+    /// Gets the messages every search finds.
+    /// </summary>
+    public List<SearchMessage> Results { get; } = [];
+
+    /// <summary>
+    /// Gets or sets a value indicating whether there is a search index.
+    /// </summary>
+    public bool IndexExists { get; set; } = true;
+
+    /// <summary>
+    /// Gets the arguments of the last paged search.
+    /// </summary>
+    public (int ForumId, string Input, int PageIndex, int PageSize, bool GroupByTopic) LastSearch { get; private set; }
+
     public void Optimize()
     {
     }
@@ -98,7 +113,7 @@ public class FakeSearch : ISearch
 
     public List<SearchMessage> SearchSimilar(string filter, string input, string fieldName = "")
     {
-        return [];
+        return [.. this.Results];
     }
 
     public Task<Tuple<List<SearchMessage>, int>> SearchPagedAsync(
@@ -109,7 +124,9 @@ public class FakeSearch : ISearch
         string fieldName = "",
         bool groupByTopic = false)
     {
-        return Task.FromResult(Tuple.Create(new List<SearchMessage>(), 0));
+        this.LastSearch = (forumId, input, pageIndex, pageSize, groupByTopic);
+
+        return Task.FromResult(Tuple.Create(this.Results.ToList(), this.Results.Count));
     }
 
     public Task<Tuple<List<SearchMessage>, int>> SearchDefaultAsync(int forumId, string input, string fieldName = "")

@@ -342,6 +342,75 @@ public class ModerationLogTests
         page.Should().ContainSingle().Which.ID.Should().Be(deleted.ID);
     }
 
+    [Test]
+    [Description("An action without a member, or on a post of a guest, is logged without a notification")]
+    public async Task AddAsync_Without_Member_Test()
+    {
+        var guest = this.db.AddUser("Guest", u => u.Flags |= (int)UserFlags.Flags.IsGuest);
+
+        (await this.log.AddAsync(ModerationActionType.LockTopic, null, this.Topic())).ID.Should().BePositive();
+        (await this.log.AddAsync(ModerationActionType.LockTopic, guest, this.Topic())).ID.Should().BePositive();
+        (await this.log.AddAsync(ModerationActionType.LockTopic, 98765, this.Topic())).ID.Should().BePositive("a deleted user");
+
+        (await this.board.Current.GetRepository<Activity>().CountAsync(a => a.UserID > 0)).Should().Be(0);
+    }
+
+    [Test]
+    [Description("An accepted appeal restores a deleted topic, also when it was deleted with its first post")]
+    public async Task Decide_Accept_Restores_Topic_Test()
+    {
+        async Task DeleteTopic()
+        {
+            await this.board.Current.GetRepository<Topic>().DeleteAsync(this.forum, this.topic);
+            this.Topic().TopicFlags.IsDeleted.Should().BeTrue();
+        }
+
+        await DeleteTopic();
+        (await this.log.DecideAsync(await this.Appealed(ModerationActionType.DeleteTopic), this.otherModerator, true, null))
+            .Should().BeTrue();
+        this.Topic().TopicFlags.IsDeleted.Should().BeFalse();
+
+        // the first post
+        var first = (await this.board.Current.GetRepository<Message>().GetSingleAsync(m => m.TopicID == this.topic && m.Position == 0)).ID;
+
+        await DeleteTopic();
+        this.db.Open().UpdateOnly(
+            () => new Message { Flags = new MessageFlags { IsApproved = true, IsBBCode = true, IsDeleted = true }.BitValue },
+            m => m.ID == first);
+
+        (await this.log.DecideAsync(await this.Appealed(ModerationActionType.DeletePost, first), this.otherModerator, true, null))
+            .Should().BeTrue();
+        this.Topic().TopicFlags.IsDeleted.Should().BeFalse();
+    }
+
+    [Test]
+    [Description("An accepted appeal changes nothing when the action was undone or its post, topic or suspension is gone in the meantime")]
+    public async Task Decide_Accept_Nothing_To_Undo_Test()
+    {
+        // the post is not deleted (restored by a moderator), or it is gone
+        var restored = await this.Appealed(ModerationActionType.DeletePost, this.message);
+        var erased = await this.Appealed(ModerationActionType.DeletePost, 98765);
+        var unlocked = await this.Appealed(ModerationActionType.LockTopic);
+        var notDeleted = await this.Appealed(ModerationActionType.DeleteTopic);
+        var suspended = await this.log.AddAsync(ModerationActionType.Suspend, this.member);
+
+        await this.log.AppealAsync(suspended, this.member, "Too long");
+
+        // a post is moved back by the moderator
+        var moved = await this.Appealed(ModerationActionType.MovePost, this.message);
+
+        foreach (var entry in new[] { restored, erased, unlocked, notDeleted, this.Reload(suspended), moved })
+        {
+            (await this.log.DecideAsync(entry, this.otherModerator, true, null)).Should().BeTrue();
+            this.Reload(entry).AppealStatus.Should().Be((int)AppealStatus.Accepted);
+        }
+
+        this.Topic().TopicFlags.IsDeleted.Should().BeFalse();
+        this.Topic().TopicFlags.IsLocked.Should().BeFalse();
+        (await this.board.Current.GetRepository<Message>().GetByIdAsync(this.message)).MessageFlags.IsDeleted.Should().BeFalse();
+        (await this.board.Current.GetRepository<User>().GetByIdAsync(this.member)).Suspended.Should().BeNull();
+    }
+
     private Topic Topic()
     {
         return this.board.Current.GetRepository<Topic>().GetById(this.topic);

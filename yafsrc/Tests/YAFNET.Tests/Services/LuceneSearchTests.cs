@@ -1097,6 +1097,91 @@ public class LuceneSearchTests
         Directory.Exists(oldFolder).Should().BeTrue();
     }
 
+    [Test]
+    [Description("An index in the web root is deleted if the new folder has one already, an empty new folder is replaced by it")]
+    public async Task Old_Index_Next_To_New_Folder_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the new fox");
+        Search.CloseSearchers();
+
+        var newFolder = Path.Combine(this.webRoot, "App_Data", "Search_Data");
+
+        // a copy of the index in the web root of another application
+        var root = Path.Combine(this.webRoot, "both");
+        var oldFolder = Path.Combine(root, "wwwroot", "Search_Data");
+        CopyFolder(newFolder, oldFolder);
+        CopyFolder(newFolder, Path.Combine(root, "App_Data", "Search_Data"));
+
+        this.environment.ContentRootPath.Returns(root);
+        this.environment.WebRootPath.Returns(Path.Combine(root, "wwwroot"));
+
+        (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(1);
+        Directory.Exists(oldFolder).Should().BeFalse("the index of the new folder is used");
+
+        // an empty new folder
+        root = Path.Combine(this.webRoot, "empty");
+        oldFolder = Path.Combine(root, "wwwroot", "Search_Data");
+        CopyFolder(newFolder, oldFolder);
+        Directory.CreateDirectory(Path.Combine(root, "App_Data", "Search_Data"));
+
+        this.environment.ContentRootPath.Returns(root);
+        this.environment.WebRootPath.Returns(Path.Combine(root, "wwwroot"));
+
+        (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(1);
+        Directory.Exists(oldFolder).Should().BeFalse("the index was moved");
+    }
+
+    [Test]
+    [Description("If the old index can't be moved (a file is in the new folder) a new index is created")]
+    public void Old_Index_Can_Not_Be_Moved_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the old fox");
+        Search.CloseSearchers();
+
+        var root = Path.Combine(this.webRoot, "blocked");
+        var oldFolder = Path.Combine(root, "wwwroot", "Search_Data");
+        var newFolder = Path.Combine(root, "App_Data", "Search_Data");
+        CopyFolder(Path.Combine(this.webRoot, "App_Data", "Search_Data"), oldFolder);
+        Directory.CreateDirectory(newFolder);
+        File.WriteAllText(Path.Combine(newFolder, "readme.txt"), "a file");
+
+        this.environment.ContentRootPath.Returns(root);
+        this.environment.WebRootPath.Returns(Path.Combine(root, "wwwroot"));
+
+        this.NewSearch().IndexExists.Should().BeFalse("the new folder is used");
+
+        this.Index(2, 20, this.forumA, "Topic", "the new fox");
+
+        this.NewSearch().IndexExists.Should().BeTrue();
+        File.Exists(Path.Combine(newFolder, "readme.txt")).Should().BeTrue();
+        Directory.Exists(oldFolder).Should().BeTrue();
+    }
+
+    [Test]
+    [Description("There are no similar topics without an index and for a user without access to a forum; without a maximum of search results the default is used")]
+    public void Similar_Topics_Without_Index_Or_Access_Test()
+    {
+        this.NewSearch().SearchSimilar(string.Empty, "fox", "Topic").Should().BeEmpty("there is no index");
+
+        this.Index(1, 10, this.forumA, "Fox", "text");
+
+        this.board.BoardSettings.ReturnSearchMax = 0;
+        this.NewSearch().SearchSimilar(string.Empty, "fox", "Topic").Should().ContainSingle();
+
+        this.board.LoginAs(this.eve);
+        this.NewSearch().SearchSimilar(string.Empty, "fox", "Topic").Should().BeEmpty("no access to a forum");
+    }
+
+    private static void CopyFolder(string source, string target)
+    {
+        Directory.CreateDirectory(target);
+
+        foreach (var file in Directory.GetFiles(source))
+        {
+            File.Copy(file, Path.Combine(target, Path.GetFileName(file)));
+        }
+    }
+
     private Task<SearchGridDataSet> SearchAsync(string term, SearchSortOrder sort = SearchSortOrder.Newest)
     {
         return this.NewSearch().SearchAsync(new SearchTopic { SearchTerm = term, PageSize = 10, Sort = sort });

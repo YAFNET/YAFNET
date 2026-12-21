@@ -65,6 +65,11 @@ public class DatabaseBackupTask : IntermittentBackgroundTask
     public override string TaskDescription => "Creates the nightly database backup.";
 
     /// <summary>
+    /// Gets the current time of the server.
+    /// </summary>
+    protected virtual DateTime Now => DateTime.Now;
+
+    /// <summary>
     /// Checks if the backup of the night is due.
     /// </summary>
     /// <param name="enabled">A value indicating whether the nightly backup is enabled.</param>
@@ -98,7 +103,7 @@ public class DatabaseBackupTask : IntermittentBackgroundTask
         {
             var boardSettings = this.Get<BoardSettings>();
 
-            if (!IsBackupDue(boardSettings.DatabaseBackupEnabled, boardSettings.LastDatabaseBackup, DateTime.Now))
+            if (!IsBackupDue(boardSettings.DatabaseBackupEnabled, boardSettings.LastDatabaseBackup, this.Now))
             {
                 return;
             }

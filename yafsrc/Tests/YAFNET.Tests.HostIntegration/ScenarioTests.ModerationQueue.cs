@@ -66,12 +66,20 @@ public partial class ScenarioTests
 
         const string Approved = "select Flags & 16 from yaf_Message where MessageID = ";
 
+        this.Scalar(
+            $"""
+             update yaf_Message set IP = '192.0.2.7' where MessageID = {first};
+             insert into yaf_UserNote (UserID, AuthorID, Note, Created) values ({this.UserId("Queued1")}, {this.UserId(HostApplication.AdminName)}, 'Seen before', '2026-12-01 10:00:00Z');
+             select 1
+             """);
+
         // the queue shows the author info (the admin sees the IP) and a box for every post
         var page = $"/Moderate/UnapprovedPosts/{forumId}";
         var (queue, queueBody) = await HtmlForms.GetAsync(admin, page);
 
         OkPage(queue, queueBody);
-        queueBody.Should().Contain("moderate-author-info").And.Contain("joined ").And.Contain("id=\"BulkBar\"");
+        queueBody.Should().Contain("moderate-author-info").And.Contain("joined ").And.Contain("id=\"BulkBar\"")
+            .And.Contain("192.0.2.7").And.Contain("1 note(s)");
         queueBody.Should().Contain($"name=\"selected\" value=\"{first}\"");
 
         // approve two at once

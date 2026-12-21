@@ -81,7 +81,12 @@ public class FakeLocalization : ILocalization
 
     public IEnumerable<Resource> GetNodesUsingQuery(string page, Func<Resource, bool> predicate)
     {
-        return [];
+        // the texts added for the page (the tags are upper case)
+        var prefix = Key(page, string.Empty);
+
+        return this.resources.Where(r => r.Key.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            .Select(r => new Resource { Tag = r.Key[prefix.Length..], Text = r.Value })
+            .Where(predicate).ToList();
     }
 
     public string GetText(string text)

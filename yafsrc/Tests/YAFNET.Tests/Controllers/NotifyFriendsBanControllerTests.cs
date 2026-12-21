@@ -193,6 +193,49 @@ public class NotifyFriendsBanControllerTests
     }
 
     [Test]
+    [Description("A moderation action and the decision of an appeal are listed with a link to the entry of the log, not when the entry is gone")]
+    public async Task Notifications_Moderation_Test()
+    {
+        this.board.Localization.Add("NOTIFICATION", "MODERATION_MSG", "A moderator: {0}");
+        this.board.Localization.Add("NOTIFICATION", "APPEAL_REJECTED_MSG", "Rejected: {0}");
+        this.board.Localization.Add("MODERATION_LOG", "ACTION_LOCKTOPIC", "Locked {0}");
+        this.board.LinkBuilder.GetLink(ForumPages.ModerationLog, Arg.Any<object>()).Returns("/ModerationLog?mine=True");
+
+        var action = (int)await this.db.Open().InsertAsync(
+            new ModerationAction
+            {
+                BoardID = TestDatabase.BoardId, Action = (int)ModerationActionType.LockTopic, ModeratorID = this.mallory,
+                UserID = this.alice, TopicID = this.topic, Subject = "Thread", Created = DateTime.UtcNow,
+                AppealStatus = (int)AppealStatus.Rejected
+            },
+            selectIdentity: true);
+
+        foreach (var (flags, actionId, minutes) in new[]
+                     {
+                         (ActivityFlags.Flags.ModerationAction, action, -2), (ActivityFlags.Flags.AppealDecided, action, -1),
+                         (ActivityFlags.Flags.ModerationAction, 98765, 0)
+                     })
+        {
+            await this.db.Open().InsertAsync(
+                new Activity
+                {
+                    UserID = this.alice, Flags = (int)flags, ModerationActionID = actionId, TopicID = this.topic,
+                    Notification = true, Created = DateTime.UtcNow.AddMinutes(minutes)
+                });
+        }
+
+        var data = await this.GetNotificationsAsync();
+
+        data.TotalRecords.Should().Be(2);
+
+        var items = data.AttachmentList.Select(a => a.FileName).ToList();
+
+        items.Should().OnlyContain(html => html.Contains($"href=\"/ModerationLog?mine=True#Action{action}\""));
+        items.Should().Contain(html => html.Contains("Rejected: Locked <strong>Thread</strong>") && html.Contains("fa-scale-balanced"));
+        items.Should().Contain(html => html.Contains("A moderator: Locked <strong>Thread</strong>") && html.Contains("fa-lock"));
+    }
+
+    [Test]
     [Description("A friend request is sent to another user")]
     public void AddFriendRequest_Test()
     {

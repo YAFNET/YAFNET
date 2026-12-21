@@ -28,6 +28,8 @@ using System.IO.Compression;
 using Microsoft.Extensions.DependencyInjection;
 
 using YAF.Tests.UpgradeTests.Infrastructure;
+using YAF.Types.Extensions.Data;
+using YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Services;
 
 /// <summary>
@@ -77,5 +79,25 @@ public partial class UpgradeTests
         }
 
         backups.DeleteBackup(backup.Name).Should().BeTrue();
+    }
+
+    /// <summary>
+    /// The maintenance of the database (Admin > Reindex): the statistics of the indexes (SQL Server) and the optimize
+    /// of the tables (MySQL).
+    /// </summary>
+    private async static Task MaintenanceAsync(UpgradeHost host, DatabaseType databaseType)
+    {
+        var access = host.App.Services.GetRequiredService<IDbAccess>();
+
+        switch (databaseType)
+        {
+            case DatabaseType.SqlServer:
+                (await access.GetDatabaseFragmentationInfoAsync()).Should().NotStartWith("Not Supported").And.Contain(" : ");
+                break;
+            case DatabaseType.MySql:
+                (await access.ReIndexDatabaseAsync("yaf_")).Should().MatchRegex(@"^\d+ tables optimized$");
+                (await access.ShrinkDatabaseAsync("nosuchtable_")).Should().Be("No tables found");
+                break;
+        }
     }
 }

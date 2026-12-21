@@ -217,6 +217,21 @@ public class UserImportTests
     }
 
     [Test]
+    [Description("The code of a known country is imported, the region only if it is a region of the country")]
+    public async Task Import_Csv_Country_And_Region_Test()
+    {
+        this.board.Localization.Add("COUNTRY", "DE", "Germany").Add("COUNTRY", "AT", "Austria")
+            .Add("REGION", "RGN_DE_BY", "Bavaria").Add("REGION", "RGN_AT_W", "Vienna");
+
+        const string Csv = "Name,Email,Country,Region\r\nalice,alice@example.com, DE , BY \r\nbob,bob@example.com,AT,BY\r\ncarol,carol@example.com,XX,BY";
+
+        (await this.importer.ImportingUsersAsync(Text(Csv), false)).Should().Be(3);
+
+        this.created.Select(u => (u.UserName, u.Profile_Country, u.Profile_Region)).Should()
+            .Equal(("alice", "DE", "BY"), ("bob", "AT", null), ("carol", null, null));
+    }
+
+    [Test]
     [Description("csv files with an empty line at the end or rows with missing columns can be imported")]
     public async Task Import_Csv_Empty_Line_And_Short_Rows_Test()
     {

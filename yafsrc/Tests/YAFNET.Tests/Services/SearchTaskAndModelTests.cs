@@ -166,6 +166,29 @@ public class SearchTaskAndModelTests
     }
 
     [Test]
+    [Description("If the search index is missing (e.g. its folder was deleted) all posts are indexed again, once")]
+    public async Task Missing_Index_Test()
+    {
+        var alice = this.db.AddUser("Alice");
+        var forum = this.db.AddForum();
+        var message = this.db.AddMessage(this.db.AddTopic(forum, alice, "Searchable"), alice, "a post");
+        await this.board.Current.GetRepository<Forum>().UpdateOnlyAsync(() => new Forum { LastPosted = DateTime.UtcNow.AddDays(-9) }, f => f.ID == forum);
+
+        this.board.BoardSettings.LastSearchIndexUpdated = DateTime.UtcNow.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        this.board.BoardSettings.UpdateSearchIndexEveryXHours = 24;
+        this.board.BoardSettings.SearchIndexFormat = "1:en";
+        this.board.Search.IndexExists = false;
+
+        await this.NewTask().RunOnceAsync();
+        this.board.Search.Indexed.Keys.Should().BeEquivalentTo([message]);
+
+        // still no index (e.g. the folder is not writable): it isn't tried again with every run
+        this.board.Search.Indexed.Clear();
+        await this.NewTask().RunOnceAsync();
+        this.board.Search.Indexed.Should().BeEmpty();
+    }
+
+    [Test]
     [Description("During the installation (the board settings of no board, the task is started by the first page) nothing is done, the settings were saved for the board 0")]
     public async Task No_Board_Yet_Test()
     {
