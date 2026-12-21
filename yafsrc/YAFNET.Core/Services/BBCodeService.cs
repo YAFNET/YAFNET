@@ -647,7 +647,7 @@ public partial class BBCodeService : IBBCodeService, IHaveServiceLocator
             ruleEngine.AddRule(
                 new VariableRegexReplaceRule(
                     new Regex(
-                        @"\[email=(?<email>[^\]]*)\](?<inner>([^""\r\n\]\[]+?))\[/email\]",
+                        @"\[email=(?<email>[^""\r\n\]\[]*)\](?<inner>([^""\r\n\]\[]+?))\[/email\]",
                         Options | RegexOptions.Compiled,
                         Constants.RegexTimeout),
                     "<a href=\"mailto:${email}\">${inner}&nbsp;<i class=\"fa fa-external-link-alt\"></i></a>",

@@ -36,7 +36,7 @@
     <DisplayJS></DisplayJS>
     <EditJS></EditJS>
     <DisplayCSS></DisplayCSS>
-    <SearchRegex>\[dailymotion\](?&lt;inner&gt;http://(?&lt;prefix&gt;[A-Za-z][A-Za-z][A-Za-z]?\.)?dailymotion.com/video/(?&lt;id&gt;[^_]*))[^[]*\[/dailymotion\]</SearchRegex>
+    <SearchRegex>\[dailymotion\](?&lt;inner&gt;http://(?&lt;prefix&gt;[A-Za-z][A-Za-z][A-Za-z]?\.)?dailymotion.com/video/(?&lt;id&gt;[0-9A-Za-z]+))[^[]*\[/dailymotion\]</SearchRegex>
     <ReplaceRegex>&lt;div data-oembed-url="https://dailymotion.com/video/${id}" class="ratio ratio-1x1"&gt;&lt;iframe src="https://dailymotion.com/embed/video/${id}?forcedQuality=hd720"&gt;&lt;/iframe&gt;&lt;/div&gt;&lt;p&gt;&lt;/p&gt;</ReplaceRegex>
     <Variables>id;prefix</Variables>
     <UseModule>false</UseModule>
@@ -248,7 +248,7 @@
     <DisplayJS></DisplayJS>
     <EditJS></EditJS>
     <DisplayCSS></DisplayCSS>
-    <SearchRegex>\[facebook\](?&lt;url&gt;.*?)\[/facebook\]</SearchRegex>
+    <SearchRegex>\[facebook\](?&lt;url&gt;https?://[^"'&lt;&gt;\s\[\]]+)\[/facebook\]</SearchRegex>
     <ReplaceRegex>&lt;div class="ratio ratio-1x1" data-oembed-url="${url}"&gt;&lt;iframe src="https://www.facebook.com/plugins/post.php?href=${url}"&gt;&lt;/iframe&gt;&lt;/div&gt;&lt;p&gt;&lt;/p&gt;</ReplaceRegex>
     <Variables>url</Variables>
     <UseModule>false</UseModule>
@@ -263,7 +263,7 @@
 		<DisplayJS></DisplayJS>
 		<EditJS></EditJS>
 		<DisplayCSS></DisplayCSS>
-		<SearchRegex>\[audio\](?&lt;inner&gt;.+?)\[/audio\]</SearchRegex>
+		<SearchRegex>\[audio\](?&lt;inner&gt;(https?://|/)[^"'&lt;&gt;\r\n\[\]]+)\[/audio\]</SearchRegex>
 		<ReplaceRegex>&lt;div&gt;&lt;audio controls autoplay&gt;&lt;source src="${inner}" type="audio/mpeg"&gt;&lt;/audio&gt;&lt;/div&gt;</ReplaceRegex>
 		<Variables></Variables>
 		<UseModule>false</UseModule>

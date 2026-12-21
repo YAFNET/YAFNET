@@ -75,10 +75,10 @@ public partial class MediaBBCodeModule : BBCodeControl
         }
 
         stringBuilder.Append($"""
-                              <div data-oembed-url="{url}" class="ratio ratio-16x9">
+                              <div data-oembed-url="{ReplaceTemplate.EncodeAttribute(url)}" class="ratio ratio-16x9">
                               """);
         // the embedded frames (e.g. twitch) have no title, screen readers need it to announce the frame
-        var title = System.Net.WebUtility.HtmlEncode(result.Title ?? result.ProviderName ?? url);
+        var title = ReplaceTemplate.EncodeAttribute(System.Net.WebUtility.HtmlEncode(result.Title ?? result.ProviderName ?? url));
 
         stringBuilder.Append(IframeWithoutTitle().Replace(html, $"<iframe title=\"{title}\""));
 

@@ -40,7 +40,7 @@ public static class IReplaceBlocksExtensions
     /// The regular expression that matches an html tag.
     /// </summary>
     private readonly static Regex _regExHtml = new(
-        """</?\w+((\s+\w+(\s*=\s*(?:".*?"|'.*?'|[^'">\s]+))?)+\s*|\s*)/?>""",
+        """</?\w+((\s+[\w:-]+(\s*=\s*(?:"[^"]*"|'[^']*'|[^'">\s]+))?)+\s*|\s*)/?>""",
         _options | RegexOptions.Compiled,
         Constants.RegexTimeout);
 
