@@ -11614,17 +11614,17 @@ document.addEventListener("DOMContentLoaded", function() {
 
 var lightbox = function(e) {
     var t = Object.create, n = Object.defineProperty, r = Object.getOwnPropertyDescriptor, i = Object.getOwnPropertyNames, a = Object.getPrototypeOf, o = Object.prototype.hasOwnProperty, s = (e, t, a, s) => {
-        if (t && typeof t == `object` || typeof t == `function`) for (var c = i(t), l = 0, u = c.length, d; l < u; l++) d = c[l], 
-        !o.call(e, d) && d !== a && n(e, d, {
-            get: (e => t[e]).bind(null, d),
-            enumerable: !(s = r(t, d)) || s.enumerable
-        });
+        if (t && typeof t == `object` || typeof t == `function`) for (let c of i(t)) !o.call(e, c) && c !== a && (s = r(t, c), 
+        n(e, c, {
+            get: s && s.get && !s.configurable ? s.get : () => t[c],
+            enumerable: !s || s.enumerable
+        }));
         return e;
     };
-    e = ((e, r, i) => (i = e == null ? {} : t(a(e)), s(r || !e || !e.__esModule || !o.call(e, `default`) ? n(i, `default`, {
+    e = ((e, r, i) => (i = e == null ? {} : t(a(e)), s(n(i, `default`, {
         value: e,
         enumerable: !0
-    }) : i, e)))(e, 1);
+    }), e)))(e, 1);
     var c = class t {
         hash;
         settings;
@@ -11685,6 +11685,9 @@ var lightbox = function(e) {
                 return `${t.dataset.type || ``}${this.getSrc(t)}`;
             })) ] : [ `${this.type || ``}${this.src}` ];
         }
+        escapeHtml(e) {
+            return e.replace(/&/g, `&amp;`).replace(/</g, `&lt;`).replace(/>/g, `&gt;`).replace(/"/g, `&quot;`).replace(/'/g, `&#39;`);
+        }
         getYoutubeId(e) {
             let t = e.match(/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/);
             return t && t[2].length === 11 ? t[2] : !1;
@@ -11697,7 +11700,7 @@ var lightbox = function(e) {
         }
         getInstagramEmbed(e) {
             if (/instagram/.test(e)) return e += /\/embed$/.test(e) ? `` : `/embed`, 
-            `<iframe src="${e}" class="start-50 translate-middle-x" style="max-width: 500px" frameborder="0" scrolling="no" allowtransparency="true"></iframe>`;
+            `<iframe src="${this.escapeHtml(e)}" class="start-50 translate-middle-x" style="max-width: 500px" frameborder="0" scrolling="no" allowtransparency="true"></iframe>`;
         }
         isEmbed(e) {
             let n = RegExp(`(${t.allowedEmbedTypes.join(`|`)})`).test(e), r = /\.(png|jpe?g|gif|svg|webp)/i.test(e) || this.el.dataset.type === `image`;
@@ -11711,13 +11714,13 @@ var lightbox = function(e) {
                 let o = this.settings.constrain ? `mw-100 mh-100 h-auto w-auto m-auto top-0 end-0 bottom-0 start-0` : `h-100 w-100`, s = new URLSearchParams(e.split(`?`)[1]), c = ``, l = e;
                 if (s.get(`caption`)) try {
                     let t = new URL(e);
-                    t.searchParams.delete(`caption`), l = t.toString(), c = `<div class="d-none d-md-block" style="z-index:2"><p class="text-bg-dark text-center p-1">${s.get(`caption`)}</p></div>`;
+                    t.searchParams.delete(`caption`), l = t.toString(), c = `<div class="d-none d-md-block" style="z-index:2"><p class="text-bg-dark text-center p-1">${this.escapeHtml(s.get(`caption`) || ``)}</p></div>`;
                 } catch {
                     l = e;
                 }
-                let u = `<img src="${l}" class="d-block ${o} img-fluid" style="z-index: 1; object-fit: contain;" />`, d = ``, f = this.getInstagramEmbed(e), p = this.getYoutubeLink(e);
+                let u = `<img src="${this.escapeHtml(l)}" class="d-block ${o} img-fluid" style="z-index: 1; object-fit: contain;" />`, d = ``, f = this.getInstagramEmbed(e), p = this.getYoutubeLink(e);
                 return this.isEmbed(e) && !a && (p && (e = p, d = `title="YouTube video player" frameborder="0" allow="accelerometer autoplay clipboard-write encrypted-media gyroscope picture-in-picture"`), 
-                u = f || `<img src="${e}" ${d} class="d-block mw-100 mh-100 h-auto w-auto m-auto top-0 end-0 bottom-0 start-0 img-fluid" style="z-index: 1; object-fit: contain;" />`), 
+                u = f || `<img src="${this.escapeHtml(e)}" ${d} class="d-block mw-100 mh-100 h-auto w-auto m-auto top-0 end-0 bottom-0 start-0 img-fluid" style="z-index: 1; object-fit: contain;" />`), 
                 i && (u = e), `
           <div class="carousel-item ${t ? `` : `active`}" style="min-height: 100px">
             <div class="position-absolute top-50 start-50 translate-middle text-white"><div class="spinner-border" style="width: 3rem; height: 3rem" role="status"></div></div>

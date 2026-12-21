@@ -16,6 +16,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Upgrade: the search index of a board without one was not created after the upgrade but only in the next night (the search found only new posts until then): the upgrade saved the setting that starts it for the whole installation, but it is a setting of the board; every board without a search index gets it now
 * [FIXED] Security: html inside of a [code] block was put into the page as html and not shown as text (stored cross-site scripting)
 * [FIXED] Security: the html of a BB code that was used inside of another BB code could end the html attribute it was written into and add own attributes to the post (stored cross-site scripting, GHSA-j4fq-mf6w-6fpg); all values are encoded in html attributes now, also in the BB code extensions of the admins, and the extensions AUDIO, FACEBOOK and DAILYMOTION only accept an address
+* [FIXED] Security: html in the caption parameter of an image address was added to the page when the image was opened in the lightbox (stored cross-site scripting), the caption is shown as text now (bs5-lightbox 1.8.8)
 
 # YetAnotherForum.NET v3.2.19
 * [NEW] BB code [img]: svg images are shown (the url must end with .svg), they were shown as bb code text
