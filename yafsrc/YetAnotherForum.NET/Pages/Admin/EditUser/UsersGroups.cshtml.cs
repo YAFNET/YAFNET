@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using Microsoft.Extensions.Logging;
+using YAF.Types.Extensions;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace YAF.Pages.Admin.EditUser;
@@ -145,11 +147,23 @@ public class UsersGroupsModel : AdminPage
                     this.Get<IAspNetRolesHelper>().AddUserToRole(user.Item2, roleName);
 
                     addedRoles.Add(roleName);
+
+                    this.Get<ILogger<UsersGroupsModel>>().Log(
+                        this.PageBoardContext.PageUserID,
+                        this,
+                        $"User {user.Item1.DisplayOrUserName()} was added to the role {roleName} by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
+                        EventLogTypes.RoleAssigned);
                     break;
                 case false when await this.Get<IAspNetUsersHelper>().IsUserInRoleAsync(user.Item2, roleName):
                     await this.Get<IAspNetUsersHelper>().RemoveUserFromRoleAsync(user.Item2, roleName);
 
                     removedRoles.Add(roleName);
+
+                    this.Get<ILogger<UsersGroupsModel>>().Log(
+                        this.PageBoardContext.PageUserID,
+                        this,
+                        $"User {user.Item1.DisplayOrUserName()} was removed from the role {roleName} by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
+                        EventLogTypes.RoleRemoved);
                     break;
             }
         }

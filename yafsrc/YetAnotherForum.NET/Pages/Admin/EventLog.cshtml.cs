@@ -80,10 +80,32 @@ public class EventLogModel : AdminPage
     /// Initializes a new instance of the <see cref="EventLogModel"/> class.
     /// </summary>
     public EventLogModel()
-        : base("ADMIN_EVENTLOG", ForumPages.Admin_EventLog)
+        : this("ADMIN_EVENTLOG", ForumPages.Admin_EventLog)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="EventLogModel"/> class for a page that lists a part of the event
+    /// log (the audit log).
+    /// </summary>
+    /// <param name="transPage">The page of the texts.</param>
+    /// <param name="page">The page.</param>
+    protected EventLogModel(string transPage, ForumPages page)
+        : base(transPage, page)
     {
         this.beautify = new StackTraceBeautify();
     }
+
+    /// <summary>
+    /// Gets a value indicating whether the page lists the audit log (what the administrators did, login failures,
+    /// bans); the event log lists the other entries, its entries can be deleted.
+    /// </summary>
+    public virtual bool IsAuditLog => false;
+
+    /// <summary>
+    /// Gets the page of the texts of the title and of the empty list.
+    /// </summary>
+    public string TextPage => this.IsAuditLog ? "ADMIN_AUDITLOG" : "ADMIN_EVENTLOG";
 
     /// <summary>
     /// Creates page links for this page.
@@ -93,7 +115,7 @@ public class EventLogModel : AdminPage
         // administration index second
         this.PageBoardContext.PageLinks.AddAdminIndex();
 
-        this.PageBoardContext.PageLinks.AddLink(this.GetText("ADMIN_EVENTLOG", "TITLE"), string.Empty);
+        this.PageBoardContext.PageLinks.AddLink(this.GetText(this.TextPage, "TITLE"), string.Empty);
     }
 
     /// <summary>
@@ -233,10 +255,11 @@ public class EventLogModel : AdminPage
     /// </summary>
     public async Task OnPostDeleteAllAsync()
     {
-        // only the entries of this board (like they are listed)
+        // only the entries of this board (like they are listed), not the audit log
         await this.GetRepository<EventLog>().DeleteBoardEntriesAsync(
             this.PageBoardContext.PageBoardID,
-            includeGlobal: this.PageBoardContext.PageUser.UserFlags.IsHostAdmin);
+            includeGlobal: this.PageBoardContext.PageUser.UserFlags.IsHostAdmin,
+            audit: false);
 
         // re-bind controls
         this.BindData();
@@ -262,6 +285,11 @@ public class EventLogModel : AdminPage
             EventLogTypes.UserDeleted => ("user-alt-slash", "danger"),
             EventLogTypes.IpBanSet or EventLogTypes.IpBanDetected => ("hand-paper", "warning"),
             EventLogTypes.IpBanLifted => ("slash", "success"),
+            EventLogTypes.RoleAssigned => ("user-plus", "info"),
+            EventLogTypes.RoleRemoved => ("user-minus", "warning"),
+            EventLogTypes.UserApproved => ("user-check", "success"),
+            EventLogTypes.PasswordChangedByAdmin => ("key", "warning"),
+            EventLogTypes.EmailChangedByAdmin => ("at", "info"),
             EventLogTypes.SpamBotReported => ("user-ninja", "warning"),
             EventLogTypes.SpamBotDetected => ("user-lock", "warning"),
             EventLogTypes.SpamMessageReported => ("flag", "success"),
@@ -349,11 +377,13 @@ public class EventLogModel : AdminPage
     /// <param name="id">The identifier.</param>
     public async Task OnPostDeleteAsync(int id)
     {
-        // delete just this particular log entry (of this board, the id is sent by the client)
+        // delete just this particular log entry (of this board, the id is sent by the client), not an entry of the
+        // audit log
         await this.GetRepository<EventLog>().DeleteBoardEntriesAsync(
             this.PageBoardContext.PageBoardID,
             id,
-            includeGlobal: this.PageBoardContext.PageUser.UserFlags.IsHostAdmin);
+            includeGlobal: this.PageBoardContext.PageUser.UserFlags.IsHostAdmin,
+            audit: false);
 
         // re-bind controls
         this.BindData();
@@ -379,7 +409,7 @@ public class EventLogModel : AdminPage
 
         var currentPageIndex = this.PageBoardContext.PageIndex;
 
-        var sinceDate = DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays);
+        var sinceDate = DateTime.UtcNow.AddDays(-this.MaxDays);
         var toDate = DateTime.UtcNow;
 
         var persian = this.PageBoardContext.BoardSettings.UseFarsiCalender
@@ -409,12 +439,25 @@ public class EventLogModel : AdminPage
         this.FilterActive = this.Input.Type != -1 || this.Input.SinceDate != defaultSinceDate
                                                   || this.Input.ToDate != defaultToDate || traceId is not null;
 
+        // the audit log or the other entries; the entries of a request (trace id) all
+        bool? audit = null;
+
+        if (this.IsAuditLog)
+        {
+            audit = true;
+        }
+        else if (traceId is null)
+        {
+            audit = false;
+        }
+
         // the chips of the types count the entries of the period
         this.TypeCounts = this.GetRepository<EventLog>().CountByType(
             this.PageBoardContext.PageBoardID,
             sinceDate,
             toDate.AddDays(1).AddMinutes(-1),
-            traceId);
+            traceId,
+            audit);
 
         // list event for this board
         this.List = this.GetRepository<EventLog>()
@@ -425,8 +468,17 @@ public class EventLogModel : AdminPage
                 sinceDate,
                 toDate.AddDays(1).AddMinutes(-1),
                 this.Input.Type.Equals(-1) ? null : this.Input.Type,
-                traceId: traceId);
+                traceId: traceId,
+                audit: audit);
     }
+
+    /// <summary>
+    /// Gets the days the entries of the page are kept (the default period of the filter).
+    /// </summary>
+    private int MaxDays =>
+        this.IsAuditLog
+            ? Math.Max(1, this.PageBoardContext.BoardSettings.AuditLogMaxDays)
+            : this.PageBoardContext.BoardSettings.EventLogMaxDays;
 
     /// <summary>
     /// Gets the dates of the default filter (the days that are kept).
@@ -436,7 +488,7 @@ public class EventLogModel : AdminPage
     {
         // the date fields of the browser show and send yyyy-MM-dd (a persian date was shown as an empty field)
         return (
-            DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays)
+            DateTime.UtcNow.AddDays(-this.MaxDays)
                 .ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
             DateTime.UtcNow.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
     }

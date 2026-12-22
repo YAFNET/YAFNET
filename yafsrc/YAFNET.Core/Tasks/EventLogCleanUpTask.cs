@@ -58,7 +58,7 @@ public class EventLogCleanUpTask : IntermittentBackgroundTask
     /// <summary>
     /// Gets the task description.
     /// </summary>
-    public override string TaskDescription => "Deletes the old entries of the event log and removes the IP addresses of the visitors from the older entries.";
+    public override string TaskDescription => "Deletes the old entries of the event log and of the audit log and removes the IP addresses of the visitors from the older entries.";
 
     /// <summary>
     /// Deletes the old entries with the settings of all boards; a failure is logged.
@@ -81,9 +81,11 @@ public class EventLogCleanUpTask : IntermittentBackgroundTask
 
             var eventLog = this.GetRepository<EventLog>();
 
+            // the audit log has its own days (at least one)
             eventLog.DeleteOld(
                 settings.ToDictionary(s => s.Key, s => s.Value.EventLogMaxDays),
-                settings.Values.Max(s => s.EventLogMaxMessages));
+                settings.Values.Max(s => s.EventLogMaxMessages),
+                settings.ToDictionary(s => s.Key, s => Math.Max(1, s.Value.AuditLogMaxDays)));
 
             eventLog.AnonymizeOld(settings.ToDictionary(s => s.Key, s => s.Value.EventLogAnonymizeDays));
         }

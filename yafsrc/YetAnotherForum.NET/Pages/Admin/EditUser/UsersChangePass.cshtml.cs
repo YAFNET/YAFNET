@@ -22,6 +22,7 @@
  * under the License.
  */
 
+using Microsoft.Extensions.Logging;
 using YAF.Types.Extensions;
 
 namespace YAF.Pages.Admin.EditUser;
@@ -142,6 +143,12 @@ public class UsersChangePassModel : AdminPage
             {
                 return this.ShowEditor(result.Errors.FirstOrDefault()?.Description, MessageTypes.danger);
             }
+
+            this.Get<ILogger<UsersChangePassModel>>().Log(
+                this.PageBoardContext.PageUserID,
+                this,
+                $"The password of user {this.EditUser.Item1.DisplayOrUserName()} was changed by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
+                EventLogTypes.PasswordChangedByAdmin);
 
             if (this.EditUser.Item1.ID == this.PageBoardContext.PageUserID)
             {

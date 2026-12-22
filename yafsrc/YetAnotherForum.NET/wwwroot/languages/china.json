@@ -619,6 +619,10 @@
             "#text": "查看管理首页"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "查看审计日志"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "创建数据库备份"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "使用次数"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "没有审计日志条目"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "所选期间内没有记录管理员操作或登录失败。"
+            },
+            {
+                "@tag": "INFO",
+                "#text": "管理员所做的操作（角色、批准、暂停、删除用户、更改密码和电子邮件地址、IP 封禁）以及登录失败。这些条目无法删除，按主机设置中的天数保留。"
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "审计日志"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "检测到被封禁的 IP"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "已分配角色"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "已移除角色"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "已批准用户"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "已更改密码"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "已更改电子邮件"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "已举报垃圾机器人"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "正在运行的 .NET 运行时。"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "审计日志保留天数"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "审计日志条目（管理 > 审计日志：管理员的操作、登录失败、IP 封禁）的保留天数。事件日志保留的条目数不会删除它们。"
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "用户附件"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "审计日志"
           },
           {
             "@tag": "ADMIN_BACKUP",

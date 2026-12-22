@@ -43,7 +43,7 @@ public partial class ScenarioTests
             """{"Message":"The <details>","UserIP":"10.1.2.3","Url":"/topic/1?x=<y>","UserAgent":"Agent/1.0","ExceptionSource":"Source","ExceptionMessage":"Failed","ExceptionStackTrace":"at A.B()\n at C.D()","Extra":[1,2]}""";
 
         var descriptions = new[] { Details, "Plain <text>", "[1, 2]", "{broken", """{"Message":["not","a","string"]}""" };
-        var types = new[] { 0, 1, 2, 3, 4, 1000, 1001, 1002, 1003, 1004, 1005, 2000, 2001, 2002, 2003, 77 };
+        var types = new[] { 0, 1, 2, 3, 4, 1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010, 2000, 2001, 2002, 2003, 77 };
 
         var rows = types.Select(
             (type, i) => $"insert into yaf_EventLog (EventTime, BoardID, Source, Description, Type) values ('{now}', 1, 'Event log test', '{descriptions[i % descriptions.Length].Replace("'", "''")}', {type})");
@@ -96,6 +96,16 @@ public partial class ScenarioTests
 
         OkPage(response, body);
 
-        this.Scalar(Entries).Should().Be(0, $"all entries are deleted: {Shorten(body)}");
+        this.Scalar($"{Entries} and Type not in (4, 1000, 1001, 1002, 1003, 1004, 1006, 1007, 1008, 1009, 1010)").Should()
+            .Be(0, $"all entries are deleted: {Shorten(body)}");
+        this.Scalar(Entries).Should().Be(11, "the entries of the audit log are kept");
+
+        // they are listed on the audit log (which has no delete)
+        (response, body) = await HtmlForms.GetAsync(admin, "/Admin/AuditLog");
+
+        OkPage(response, body);
+        body.Should().Contain("Event log test").And.Contain("Role Assigned").And.Contain("E-mail Changed");
+
+        this.Scalar("delete from yaf_EventLog where Source = 'Event log test'; select 1");
     }
 }

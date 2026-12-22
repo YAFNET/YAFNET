@@ -619,6 +619,10 @@
             "#text": "Zobrazuje přehled administrace"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Prohlíží protokol auditu"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Vytváří zálohy databáze"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Použití"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Žádné záznamy protokolu auditu"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Ve zvoleném období nebyly zaznamenány žádné akce administrátorů ani neúspěšná přihlášení."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Co udělali administrátoři (role, schválení, pozastavení, smazaní uživatelé, změněná hesla a e-mailové adresy, blokování IP) a neúspěšná přihlášení. Záznamy nelze smazat, uchovávají se po dobu dnů z nastavení hostitele."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Protokol auditu"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Blokovaná IP zjištěna"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Přidělena role"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Odebrána role"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Uživatel schválen"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Heslo změněno"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-mail změněn"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Spambot nahlášen"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Jaký .NET Runtime je spuštěn."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Počet dní uchování protokolu auditu"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Kolik dní se uchovávají záznamy protokolu auditu (Administrace > Protokol auditu: co udělali administrátoři, neúspěšná přihlášení, blokování IP). Počet uchovávaných záznamů protokolu událostí je nemaže."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Přílohy uživatelů"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Protokol auditu"
           },
           {
             "@tag": "ADMIN_BACKUP",

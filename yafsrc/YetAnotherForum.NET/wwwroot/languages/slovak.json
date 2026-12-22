@@ -619,6 +619,10 @@
             "#text": "Prezerá prehľad administrácie"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Prezerá protokol auditu"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Vytvára zálohy databázy"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Použitia"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Žiadne záznamy protokolu auditu"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Vo zvolenom období neboli zaznamenané žiadne akcie administrátorov ani neúspešné prihlásenia."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Čo urobili administrátori (roly, schválenia, pozastavenia, vymazaní používatelia, zmenené heslá a e-mailové adresy, blokovania IP) a neúspešné prihlásenia. Záznamy nemožno vymazať, uchovávajú sa počas dní z nastavení hostiteľa."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Protokol auditu"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Blokovaná IP zistená"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Pridelená rola"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Odobratá rola"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Používateľ schválený"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Heslo zmenené"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-mail zmenený"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Spambot nahlásený"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Aké prostredie .NET Runtime je spustené."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Počet dní uchovania protokolu auditu"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Koľko dní sa uchovávajú záznamy protokolu auditu (Administrácia > Protokol auditu: čo urobili administrátori, neúspešné prihlásenia, blokovania IP). Počet uchovávaných záznamov protokolu udalostí ich nevymaže."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Prílohy používateľov"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Protokol auditu"
           },
           {
             "@tag": "ADMIN_BACKUP",

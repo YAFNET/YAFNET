@@ -619,6 +619,10 @@
             "#text": "Ver índice de administrador"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Ve el registro de auditoría"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Crea copias de seguridad de la base de datos"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Usos"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "No hay entradas en el registro de auditoría"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "No se registraron acciones de administradores ni inicios de sesión fallidos en el periodo seleccionado."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Lo que hicieron los administradores (roles, aprobaciones, suspensiones, usuarios eliminados, contraseñas y direcciones de correo cambiadas, bloqueos de IP) y los inicios de sesión fallidos. Las entradas no se pueden eliminar, se conservan durante los días de la configuración del host."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Registro de auditoría"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "IP bloqueada detectada"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Rol asignado"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Rol quitado"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Usuario aprobado"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Contraseña cambiada"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "Correo cambiado"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Bot de spam denunciado"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Qué versión de .NET está en ejecución."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Días que se conserva el registro de auditoría"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Cuántos días se conservan las entradas del registro de auditoría (Administración > Registro de auditoría: lo que hicieron los administradores, inicios de sesión fallidos, bloqueos de IP). El número de entradas conservadas del registro de eventos no las elimina."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Archivos adjuntos de los usuarios"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Registro de auditoría"
           },
           {
             "@tag": "ADMIN_BACKUP",

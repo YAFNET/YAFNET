@@ -619,6 +619,10 @@
             "#text": "Vê o índice de administração"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Vê o registo de auditoria"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Cria cópias de segurança da base de dados"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Utilizações"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Sem entradas no registo de auditoria"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Não foram registadas ações de administradores nem inícios de sessão falhados no período selecionado."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "O que os administradores fizeram (funções, aprovações, suspensões, utilizadores eliminados, palavras-passe e endereços de e-mail alterados, bloqueios de IP) e os inícios de sessão falhados. As entradas não podem ser eliminadas, são mantidas durante os dias das definições do anfitrião."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Registo de auditoria"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "IP bloqueado detetado"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Função atribuída"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Função removida"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Utilizador aprovado"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Palavra-passe alterada"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-mail alterado"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Bot de spam denunciado"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "O runtime .NET em execução."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Dias de conservação do registo de auditoria"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Durante quantos dias as entradas do registo de auditoria (Administração > Registo de auditoria: o que os administradores fizeram, inícios de sessão falhados, bloqueios de IP) são mantidas. O número de entradas mantidas do registo de eventos não as elimina."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Anexos do utilizador"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Registo de auditoria"
           },
           {
             "@tag": "ADMIN_BACKUP",

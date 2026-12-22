@@ -53,7 +53,12 @@ public static class EventLogRepositoryExtensions
     /// <summary>
     /// The event types of the spam log.
     /// </summary>
-    private readonly static int[] SpamTypes = [1003, 1004, 1005, 2000, 2001, 2002, 2003];
+    private readonly static int[] SpamTypes = EventLogCategories.SpamTypes;
+
+    /// <summary>
+    /// The event types of the audit log.
+    /// </summary>
+    private readonly static int[] AuditTypes = EventLogCategories.AuditTypes;
 
     /// <param name="repository">
     /// The repository.
@@ -89,6 +94,10 @@ public static class EventLogRepositoryExtensions
         /// Only the entries of the request with this trace id (see <see cref="IsTraceId"/>), <see langword="null"/>
         /// for all entries.
         /// </param>
+        /// <param name="audit">
+        /// <see langword="true"/>: only the entries of the audit log, <see langword="false"/>: without them (the event
+        /// log), <see langword="null"/>: all entries.
+        /// </param>
         /// <returns>
         /// The entries of the page; <c>TotalRows</c> holds the number of all listed entries.
         /// </returns>
@@ -99,7 +108,8 @@ public static class EventLogRepositoryExtensions
             DateTime toDate,
             int? eventType,
             bool spamOnly = false,
-            string traceId = null)
+            string traceId = null,
+            bool? audit = null)
         {
             return repository.DbAccess.Execute(
                 db =>
@@ -132,10 +142,10 @@ public static class EventLogRepositoryExtensions
 
                     if (spamOnly)
                     {
-                        expression.And(
-                            a => a.Type == 1003 || a.Type == 1004 || a.Type == 1005 || a.Type == 2000 ||
-                                 a.Type == 2001 || a.Type == 2002 || a.Type == 2003);
+                        expression.And(a => Sql.In(a.Type, SpamTypes));
                     }
+
+                    AuditFilter(expression, audit);
 
                     // -- count total
                     var countTotalSql = expression
@@ -180,8 +190,12 @@ public static class EventLogRepositoryExtensions
         /// <param name="traceId">
         /// Only the entries of the request with this trace id, <see langword="null"/> for all entries.
         /// </param>
+        /// <param name="audit">
+        /// <see langword="true"/>: only the entries of the audit log, <see langword="false"/>: without them,
+        /// <see langword="null"/>: all entries.
+        /// </param>
         /// <returns>The number of the entries of each type.</returns>
-        public Dictionary<int, int> CountByType(int boardId, DateTime sinceDate, DateTime toDate, string traceId = null)
+        public Dictionary<int, int> CountByType(int boardId, DateTime sinceDate, DateTime toDate, string traceId = null, bool? audit = null)
         {
             return repository.DbAccess.Execute(
                 db =>
@@ -203,6 +217,8 @@ public static class EventLogRepositoryExtensions
                         expression.And(a => a.TraceId == traceId || a.Description.Contains(quoted));
                     }
 
+                    AuditFilter(expression, audit);
+
                     expression.GroupBy(a => a.Type).Select(a => new { a.Type, Count = Sql.Count(a.ID) });
 
                     return db.Connection.Dictionary<int, int>(expression);
@@ -218,8 +234,12 @@ public static class EventLogRepositoryExtensions
         /// <param name="id">Only this entry (null: all entries of the board).</param>
         /// <param name="spamOnly">Only the spam entries (the spam log).</param>
         /// <param name="includeGlobal">Also the entries without a board and without a user (host admin).</param>
+        /// <param name="audit">
+        /// <see langword="false"/>: not the entries of the audit log (they are only deleted when they are older than the
+        /// days the board keeps them), <see langword="null"/>: all entries.
+        /// </param>
         /// <returns>The number of deleted entries.</returns>
-        public Task<int> DeleteBoardEntriesAsync(int boardId, int? id = null, bool spamOnly = false, bool includeGlobal = false)
+        public Task<int> DeleteBoardEntriesAsync(int boardId, int? id = null, bool spamOnly = false, bool includeGlobal = false, bool? audit = null)
         {
             return repository.DbAccess.ExecuteAsync(
                 db =>
@@ -249,42 +269,45 @@ public static class EventLogRepositoryExtensions
                         q.And(e => Sql.In(e.Type, SpamTypes));
                     }
 
+                    AuditFilter(q, audit);
+
                     return db.DeleteAsync(q);
                 });
         }
 
         /// <summary>
-        /// Deletes the old entries (the event log clean up task runs it every hour): the entries of each board that are
-        /// older than the days the board keeps them, the entries without a board (e.g. of a background task) that are
-        /// older than the longest of these days, then the oldest entries when there are more than the number of entries
-        /// that are kept (only above that number + 50, so the entries aren't deleted on every run).
+        /// Deletes the old entries (the event log clean up task runs it every hour): the diagnostic entries of each board
+        /// that are older than the days the board keeps them, the entries without a board (e.g. of a background task)
+        /// that are older than the longest of these days, then the oldest diagnostic entries when there are more than the
+        /// number of entries that are kept (only above that number + 50, so the entries aren't deleted on every run).
+        /// The entries of the audit log are kept for their own days and don't count for the number of entries: many
+        /// errors don't push them out.
         /// </summary>
         /// <param name="maxDaysByBoard">The days each board keeps its entries (EventLogMaxDays), by the id of the board.</param>
         /// <param name="maxRows">The number of entries that are kept (EventLogMaxMessages).</param>
+        /// <param name="auditDaysByBoard">
+        /// The days each board keeps the entries of its audit log (AuditLogMaxDays), by the id of the board;
+        /// <see langword="null"/>: the days of the event log.
+        /// </param>
         /// <returns>The number of deleted entries.</returns>
-        public int DeleteOld(IReadOnlyDictionary<int, int> maxDaysByBoard, int maxRows)
+        public int DeleteOld(
+            IReadOnlyDictionary<int, int> maxDaysByBoard,
+            int maxRows,
+            IReadOnlyDictionary<int, int> auditDaysByBoard = null)
         {
             ArgumentNullException.ThrowIfNull(maxDaysByBoard);
+
+            auditDaysByBoard ??= maxDaysByBoard;
 
             // the times of the entries are UTC
             var now = DateTime.UtcNow;
             var deleted = 0;
 
-            foreach (var (boardId, maxDays) in maxDaysByBoard)
-            {
-                var limit = now.AddDays(-maxDays);
+            deleted += DeleteOlder(repository, maxDaysByBoard, now, false);
+            deleted += DeleteOlder(repository, auditDaysByBoard, now, true);
 
-                deleted += repository.Delete(x => x.BoardID == boardId && x.EventTime < limit);
-            }
-
-            if (maxDaysByBoard.Count > 0)
-            {
-                var longest = now.AddDays(-maxDaysByBoard.Values.Max());
-
-                deleted += repository.Delete(x => x.BoardID == null && x.EventTime < longest);
-            }
-
-            var total = repository.DbAccess.Execute(db => db.Connection.Count<EventLog>());
+            var total = repository.DbAccess.Execute(
+                db => db.Connection.Count<EventLog>(x => !Sql.In(x.Type, AuditTypes)));
 
             if (total < maxRows + 50)
             {
@@ -293,7 +316,8 @@ public static class EventLogRepositoryExtensions
 
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<EventLog>();
 
-            expression.OrderBy(x => x.EventTime).ThenBy(x => x.ID).Limit((int)(total - maxRows)).Select(x => x.ID);
+            expression.Where(x => !Sql.In(x.Type, AuditTypes)).OrderBy(x => x.EventTime).ThenBy(x => x.ID)
+                .Limit((int)(total - maxRows)).Select(x => x.ID);
 
             var oldestIds = repository.DbAccess.Execute(db => db.Connection.Column<int>(expression));
 
@@ -345,6 +369,40 @@ public static class EventLogRepositoryExtensions
         }
 
         /// <summary>
+        /// Deletes the entries of the audit log or the other entries of each board that are older than the days of the
+        /// board, the entries without a board after the longest of these days.
+        /// </summary>
+        /// <param name="eventLog">The repository.</param>
+        /// <param name="daysByBoard">The days, by the id of the board.</param>
+        /// <param name="now">The current time (UTC).</param>
+        /// <param name="audit">The entries of the audit log (true) or the other entries (false).</param>
+        /// <returns>The number of deleted entries.</returns>
+        private static int DeleteOlder(IRepository<EventLog> eventLog, IReadOnlyDictionary<int, int> daysByBoard, DateTime now, bool audit)
+        {
+            var deleted = 0;
+
+            foreach (var (boardId, days) in daysByBoard)
+            {
+                var limit = now.AddDays(-days);
+
+                deleted += audit
+                               ? eventLog.Delete(x => x.BoardID == boardId && x.EventTime < limit && Sql.In(x.Type, AuditTypes))
+                               : eventLog.Delete(x => x.BoardID == boardId && x.EventTime < limit && !Sql.In(x.Type, AuditTypes));
+            }
+
+            if (daysByBoard.Count > 0)
+            {
+                var longest = now.AddDays(-daysByBoard.Values.Max());
+
+                deleted += audit
+                               ? eventLog.Delete(x => x.BoardID == null && x.EventTime < longest && Sql.In(x.Type, AuditTypes))
+                               : eventLog.Delete(x => x.BoardID == null && x.EventTime < longest && !Sql.In(x.Type, AuditTypes));
+            }
+
+            return deleted;
+        }
+
+        /// <summary>
         /// Removes the personal data of the entries that match, in parts of 500 entries (by their id, so each entry is
         /// read once).
         /// </summary>
@@ -382,4 +440,26 @@ public static class EventLogRepositoryExtensions
             }
         }
     }
+
+    /// <summary>
+    /// Filters the entries of the audit log.
+    /// </summary>
+    /// <param name="expression">The expression.</param>
+    /// <param name="audit">
+    /// <see langword="true"/>: only the entries of the audit log, <see langword="false"/>: without them,
+    /// <see langword="null"/>: all entries.
+    /// </param>
+    private static void AuditFilter(SqlExpression<EventLog> expression, bool? audit)
+    {
+        switch (audit)
+        {
+            case true:
+                expression.And(a => Sql.In(a.Type, AuditTypes));
+                break;
+            case false:
+                expression.And(a => !Sql.In(a.Type, AuditTypes));
+                break;
+        }
+    }
+
 }

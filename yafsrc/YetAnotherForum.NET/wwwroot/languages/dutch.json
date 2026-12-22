@@ -619,6 +619,10 @@
             "#text": "Bekijkt de beheerstartpagina"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Bekijkt het auditlogboek"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Maakt databaseback-ups"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Gebruik"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Geen regels in het auditlogboek"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "In de gekozen periode zijn geen acties van beheerders of mislukte aanmeldingen vastgelegd."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Wat de beheerders hebben gedaan (rollen, goedkeuringen, schorsingen, verwijderde gebruikers, gewijzigde wachtwoorden en e-mailadressen, IP-blokkades) en de mislukte aanmeldingen. De regels kunnen niet worden verwijderd, ze worden bewaard voor het aantal dagen van de hostinstellingen."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Auditlogboek"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "IP-ban gedetecteerd"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Rol toegewezen"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Rol verwijderd"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Gebruiker goedgekeurd"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Wachtwoord gewijzigd"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-mail gewijzigd"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Spambot gemeld"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Welke .NET Runtime wordt uitgevoerd."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Dagen dat het auditlogboek bewaard wordt"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Hoeveel dagen de regels van het auditlogboek (Beheer > Auditlogboek: wat de beheerders deden, mislukte aanmeldingen, IP-blokkades) bewaard worden. Het aantal bewaarde regels van het gebeurtenislogboek verwijdert ze niet."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Gebruikersbijlagen"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Auditlogboek"
           },
           {
             "@tag": "ADMIN_BACKUP",

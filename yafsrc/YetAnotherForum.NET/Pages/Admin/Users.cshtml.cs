@@ -228,10 +228,16 @@ public class UsersModel : AdminPage
         var (users, skipped) = await this.GetSelectedUsersAsync(false);
         var count = 0;
 
-        foreach (var user in users.Where(u => !u.Item1.UserFlags.IsApproved))
+        foreach (var user in users.Select(u => u.Item1).Where(u => !u.UserFlags.IsApproved))
         {
-            if (await this.Get<IAspNetUsersHelper>().ApproveUserAsync(user.Item1.ID))
+            if (await this.Get<IAspNetUsersHelper>().ApproveUserAsync(user.ID))
             {
+                this.Get<ILogger<UsersModel>>().Log(
+                    this.PageBoardContext.PageUserID,
+                    this,
+                    $"User {user.DisplayOrUserName()} was approved by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
+                    EventLogTypes.UserApproved);
+
                 count++;
             }
         }
@@ -543,6 +549,14 @@ public class UsersModel : AdminPage
 
             await this.Get<IRaiseEventAsync>().RaiseAsync(new UpdateUserStyleEvent(user.Item1.ID));
             this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(user.Item1.ID));
+
+            this.Get<ILogger<UsersModel>>().Log(
+                this.PageBoardContext.PageUserID,
+                this,
+                add
+                    ? $"User {user.Item1.DisplayOrUserName()} was added to the role {role.Name} by {this.PageBoardContext.PageUser.DisplayOrUserName()}"
+                    : $"User {user.Item1.DisplayOrUserName()} was removed from the role {role.Name} by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
+                add ? EventLogTypes.RoleAssigned : EventLogTypes.RoleRemoved);
 
             count++;
         }

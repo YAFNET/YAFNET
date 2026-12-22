@@ -680,6 +680,11 @@ public enum ForumPages
     Admin_CommunityHealth,
 
     /// <summary>
+    /// The Admin audit log page (what the administrators did, login failures, bans).
+    /// </summary>
+    Admin_AuditLog,
+
+    /// <summary>
     /// The conversation page: the posts of a topic that reply to or quote each other.
     /// </summary>
     Conversation,

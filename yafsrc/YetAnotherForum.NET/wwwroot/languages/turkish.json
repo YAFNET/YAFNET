@@ -619,6 +619,10 @@
             "#text": "Admin Sayfası"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Denetim günlüğünü görüntülüyor"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Veritabanı yedekleri oluşturuyor"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Kullanımlar"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Denetim günlüğünde kayıt yok"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Seçilen dönemde yönetici işlemi veya başarısız giriş kaydedilmedi."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Yöneticilerin yaptıkları (roller, onaylar, askıya almalar, silinen kullanıcılar, değiştirilen parolalar ve e-posta adresleri, IP yasakları) ve başarısız girişler. Kayıtlar silinemez, sunucu ayarlarındaki gün sayısı kadar saklanır."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Denetim Günlüğü"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Yasaklı IP algılandı"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Rol Atandı"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Rol Kaldırıldı"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Kullanıcı Onaylandı"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Parola Değiştirildi"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-posta Değiştirildi"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Spam botu bildirildi"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Hangi .NET Runtime çalışıyor."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Denetim günlüğünün saklanacağı gün sayısı"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Denetim günlüğü kayıtlarının (Yönetim > Denetim Günlüğü: yöneticilerin yaptıkları, başarısız girişler, IP yasakları) kaç gün saklanacağı. Olay günlüğünün saklanan kayıt sayısı bunları silmez."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Kullanıcı Ekleri"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Denetim Günlüğü"
           },
           {
             "@tag": "ADMIN_BACKUP",

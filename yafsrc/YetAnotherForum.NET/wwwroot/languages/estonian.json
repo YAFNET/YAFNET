@@ -619,6 +619,10 @@
             "#text": "Avab administreerimise avalehe"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Vaatab auditilogi"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Loob andmebaasi varukoopiaid"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Kasutused"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Auditilogis pole kirjeid"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Valitud perioodil ei logitud administraatorite tegevusi ega ebaõnnestunud sisselogimisi."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Mida administraatorid tegid (rollid, kinnitamised, peatamised, kustutatud kasutajad, muudetud paroolid ja e-posti aadressid, IP-keelud) ja ebaõnnestunud sisselogimised. Kirjeid ei saa kustutada, neid hoitakse hosti seadetes määratud päevade arvu."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Auditilogi"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Keelatud IP tuvastatud"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Roll määratud"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Roll eemaldatud"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Kasutaja kinnitatud"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Parool muudetud"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-post muudetud"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Rämpspostirobotist teatatud"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Milline .NET Runtime töötab."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Auditilogi säilitamise päevad"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Mitu päeva auditilogi kirjeid (Haldus > Auditilogi: administraatorite tegevused, ebaõnnestunud sisselogimised, IP-keelud) säilitatakse. Sündmuste logi säilitatavate kirjete arv neid ei kustuta."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Kasutajate manused"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Auditilogi"
           },
           {
             "@tag": "ADMIN_BACKUP",

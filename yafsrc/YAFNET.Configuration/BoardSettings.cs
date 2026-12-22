@@ -1124,6 +1124,17 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets the number of days the entries of the audit log (Admin > Audit Log: what the administrators did,
+    /// login failures, bans) are kept; they don't count for the number of event log entries that are kept.
+    /// </summary>
+    public int AuditLogMaxDays
+    {
+        get => this.Registry.GetValue("AuditLogMaxDays", 365);
+
+        set => this.Registry.SetValue("AuditLogMaxDays", value);
+    }
+
+    /// <summary>
     /// Gets or sets how long a notification message is shown, in seconds.
     /// </summary>
     public int MessageNotifcationDuration

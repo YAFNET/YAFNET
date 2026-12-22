@@ -619,6 +619,10 @@
             "#text": "Visar administrationsöversikten"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Visar granskningsloggen"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Skapar säkerhetskopior av databasen"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Användningar"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Inga poster i granskningsloggen"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Inga administratörsåtgärder eller misslyckade inloggningar loggades under den valda perioden."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Vad administratörerna har gjort (roller, godkännanden, avstängningar, borttagna användare, ändrade lösenord och e-postadresser, IP-spärrar) och misslyckade inloggningar. Posterna kan inte tas bort, de sparas i det antal dagar som anges i värdinställningarna."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Granskningslogg"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Spärrad IP upptäckt"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Roll tilldelad"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Roll borttagen"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Användare godkänd"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Lösenord ändrat"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-post ändrad"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Spambot rapporterad"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Vilken .NET Runtime som körs."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Dagar granskningsloggen sparas"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Hur många dagar posterna i granskningsloggen (Admin > Granskningslogg: vad administratörerna gjorde, misslyckade inloggningar, IP-spärrar) sparas. Antalet händelseloggposter som sparas tar inte bort dem."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Användarnas bilagor"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Granskningslogg"
           },
           {
             "@tag": "ADMIN_BACKUP",

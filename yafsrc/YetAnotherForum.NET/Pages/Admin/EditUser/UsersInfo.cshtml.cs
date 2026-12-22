@@ -24,6 +24,8 @@
 
 namespace YAF.Pages.Admin.EditUser;
 
+using Microsoft.Extensions.Logging;
+using YAF.Types.Extensions;
 using System.Globalization;
 using System.Threading.Tasks;
 
@@ -145,12 +147,18 @@ public class UsersInfoModel : AdminPage
     {
         // only the user that is edited (checked by the edit user page) can be approved
         if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{id}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess>)
+            Tuple<User, AspNetUsers, Rank, VAccess> user)
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
         }
 
         await this.Get<IAspNetUsersHelper>().ApproveUserAsync(id);
+
+        this.Get<ILogger<UsersInfoModel>>().Log(
+            this.PageBoardContext.PageUserID,
+            this,
+            $"User {user.Item1.DisplayOrUserName()} was approved by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
+            EventLogTypes.UserApproved);
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = id, tab = "View1" });
     }

@@ -608,6 +608,11 @@ public class HostSettingsInputModel
     public int EventLogAnonymizeDays { get; set; }
 
     /// <summary>
+    /// Gets or sets the number of days the entries of the audit log are kept.
+    /// </summary>
+    public int AuditLogMaxDays { get; set; }
+
+    /// <summary>
     /// Gets or sets the maximum number of event log entries; older entries are deleted.
     /// </summary>
     public int EventLogMaxMessages { get; set; }

@@ -619,6 +619,10 @@
             "#text": "Betrachtet die Admin-Startseite"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Sieht das Audit-Protokoll an"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Erstellt Datenbank-Sicherungen"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Verwendungen"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Keine Einträge im Audit-Protokoll"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Im gewählten Zeitraum wurden keine Aktionen von Administratoren und keine fehlgeschlagenen Anmeldungen protokolliert."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Was die Administratoren getan haben (Rollen, Freischaltungen, Sperren, gelöschte Benutzer, geänderte Passwörter und E-Mail-Adressen, IP-Sperren) und die fehlgeschlagenen Anmeldungen. Die Einträge können nicht gelöscht werden, sie werden für die Tage der Host-Einstellungen aufbewahrt."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Audit-Protokoll"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Gesperrte IP erkannt"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Rolle zugewiesen"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Rolle entfernt"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Benutzer freigeschaltet"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Passwort geändert"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-Mail geändert"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Spam-Bot gemeldet"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Welche .NET-Laufzeit läuft."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Tage, die das Audit-Protokoll aufbewahrt wird"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Wie viele Tage die Einträge des Audit-Protokolls (Administration > Audit-Protokoll: was die Administratoren getan haben, fehlgeschlagene Anmeldungen, IP-Sperren) aufbewahrt werden. Die Anzahl der aufbewahrten Einträge des Ereignisprotokolls löscht sie nicht."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Benutzer-Anhänge"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Audit-Protokoll"
           },
           {
             "@tag": "ADMIN_BACKUP",

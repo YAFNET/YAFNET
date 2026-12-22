@@ -108,7 +108,8 @@ public static class AdminMenuHtmlHelper
 
         // Admin - Maintenance Menu
         if (context.PageUser.UserFlags.IsHostAdmin || pagesAccess.Exists(
-                x => x.PageName is "Admin_Attachments" or "Admin_Tags" or "Admin_Prune" or "Admin_Restore" or "Admin_Pm" or "Admin_EventLog"))
+                x => x.PageName is "Admin_Attachments" or "Admin_Tags" or "Admin_Prune" or "Admin_Restore" or "Admin_Pm" or "Admin_EventLog"
+                    or "Admin_AuditLog"))
         {
             content.AppendHtml(RenderAdminMaintenance(pagesAccess, context));
         }
@@ -624,7 +625,8 @@ public static class AdminMenuHtmlHelper
                 context.Get<ILocalization>().GetText("ADMINMENU", "Maintenance"),
                 "#",
                 context.CurrentForumPage.PageName is ForumPages.Admin_Attachments or ForumPages.Admin_Tags or
-                    ForumPages.Admin_Prune or ForumPages.Admin_Restore or ForumPages.Admin_Pm or ForumPages.Admin_EventLog,
+                    ForumPages.Admin_Prune or ForumPages.Admin_Restore or ForumPages.Admin_Pm or ForumPages.Admin_EventLog
+                    or ForumPages.Admin_AuditLog,
                 true,
                 "toolbox"));
 
@@ -708,6 +710,19 @@ public static class AdminMenuHtmlHelper
                     context.CurrentForumPage.PageName == ForumPages.Admin_EventLog,
                     false,
                     "book"));
+        }
+
+        // Admin AuditLog
+        if (context.PageUser.UserFlags.IsHostAdmin || pagesAccess.Any(x => x.PageName == "Admin_AuditLog"))
+        {
+            list.InnerHtml.AppendHtml(
+                RenderMenuItem(
+                    "dropdown-item",
+                    context.Get<ILocalization>().GetText("ADMINMENU", "admin_AuditLog"),
+                    context.Get<ILinkBuilder>().GetLink(ForumPages.Admin_AuditLog),
+                    context.CurrentForumPage.PageName == ForumPages.Admin_AuditLog,
+                    false,
+                    "user-shield"));
         }
 
         listItem.InnerHtml.AppendHtml(list);

@@ -619,6 +619,10 @@
             "#text": "Visualizza la home dell'amministrazione"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Visualizza il registro di audit"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Crea backup del database"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Utilizzi"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Nessuna voce nel registro di audit"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Nel periodo selezionato non sono state registrate azioni degli amministratori né accessi non riusciti."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Cosa hanno fatto gli amministratori (ruoli, approvazioni, sospensioni, utenti eliminati, password e indirizzi e-mail modificati, ban di IP) e gli accessi non riusciti. Le voci non possono essere eliminate, vengono conservate per i giorni delle impostazioni dell'host."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Registro di audit"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "IP bannato rilevato"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Ruolo assegnato"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Ruolo rimosso"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Utente approvato"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Password modificata"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-mail modificata"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Spam bot segnalato"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Quale Runtime .NET è in esecuzione."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Giorni di conservazione del registro di audit"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Per quanti giorni vengono conservate le voci del registro di audit (Amministrazione > Registro di audit: cosa hanno fatto gli amministratori, accessi non riusciti, ban di IP). Il numero di voci conservate del registro eventi non le elimina."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Allegati degli utenti"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Registro di audit"
           },
           {
             "@tag": "ADMIN_BACKUP",

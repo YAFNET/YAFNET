@@ -24,6 +24,7 @@
 
 namespace YAF.Pages.Admin.EditUser;
 
+using Microsoft.Extensions.Logging;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -150,6 +151,13 @@ public class UsersSettingsModel : AdminPage
             try
             {
                 await this.Get<IAspNetUsersHelper>().UpdateEmailAsync(user.Item2, this.Input.Email.Trim());
+
+                // without the addresses (personal data)
+                this.Get<ILogger<UsersSettingsModel>>().Log(
+                    this.PageBoardContext.PageUserID,
+                    this,
+                    $"The e-mail address of user {user.Item1.DisplayOrUserName()} was changed by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
+                    EventLogTypes.EmailChangedByAdmin);
             }
             catch (ApplicationException)
             {

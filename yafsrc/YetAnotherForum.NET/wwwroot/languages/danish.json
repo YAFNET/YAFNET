@@ -619,6 +619,10 @@
             "#text": "Viser administrationsoversigten"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Ser revisionsloggen"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Opretter databasesikkerhedskopier"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Anvendelser"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Ingen poster i revisionsloggen"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Der blev ikke logget administratorhandlinger eller mislykkede logins i den valgte periode."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Hvad administratorerne har gjort (roller, godkendelser, suspenderinger, slettede brugere, ændrede adgangskoder og e-mailadresser, IP-udelukkelser) og mislykkede logins. Posterne kan ikke slettes, de gemmes i værtsindstillingernes antal dage."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Revisionslog"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Udelukket IP registreret"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Rolle tildelt"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Rolle fjernet"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Bruger godkendt"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Adgangskode ændret"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-mail ændret"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Spambot rapporteret"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Hvilken .NET Runtime der kører."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Dage revisionsloggen gemmes"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Hvor mange dage posterne i revisionsloggen (Admin > Revisionslog: hvad administratorerne gjorde, mislykkede logins, IP-udelukkelser) gemmes. Antallet af hændelseslogposter, der gemmes, sletter dem ikke."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Brugernes vedhæftede filer"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Revisionslog"
           },
           {
             "@tag": "ADMIN_BACKUP",

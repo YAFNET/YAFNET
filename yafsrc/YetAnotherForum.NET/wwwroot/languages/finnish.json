@@ -619,6 +619,10 @@
             "#text": "Katselee ylläpidon etusivua"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Katsoo valvontalokia"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Luo tietokannan varmuuskopioita"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Käyttökohteet"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Ei valvontalokin merkintöjä"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Valitulla jaksolla ei kirjattu ylläpitäjien toimia eikä epäonnistuneita kirjautumisia."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Mitä ylläpitäjät tekivät (roolit, hyväksynnät, jäädytykset, poistetut käyttäjät, muutetut salasanat ja sähköpostiosoitteet, IP-estot) ja epäonnistuneet kirjautumiset. Merkintöjä ei voi poistaa, ne säilytetään isäntäasetusten päivien ajan."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Valvontaloki"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Estetty IP havaittu"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Rooli lisätty"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Rooli poistettu"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Käyttäjä hyväksytty"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Salasana muutettu"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "Sähköposti muutettu"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Roskapostibotti ilmoitettu"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Mikä .NET Runtime on käynnissä."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Valvontalokin säilytyspäivät"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Kuinka monta päivää valvontalokin merkinnät (Ylläpito > Valvontaloki: ylläpitäjien toimet, epäonnistuneet kirjautumiset, IP-estot) säilytetään. Tapahtumalokin säilytettävien merkintöjen määrä ei poista niitä."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Käyttäjien liitteet"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Valvontaloki"
           },
           {
             "@tag": "ADMIN_BACKUP",

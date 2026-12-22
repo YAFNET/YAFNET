@@ -619,6 +619,10 @@
             "#text": "Peržiūri administravimo pradžios puslapį"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Peržiūri audito žurnalą"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Kuria duomenų bazės atsargines kopijas"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Panaudojimai"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Audito žurnale įrašų nėra"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Pasirinktu laikotarpiu neužregistruota administratorių veiksmų ar nepavykusių prisijungimų."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Ką darė administratoriai (vaidmenys, patvirtinimai, sustabdymai, ištrinti naudotojai, pakeisti slaptažodžiai ir el. pašto adresai, IP draudimai) ir nepavykę prisijungimai. Įrašų negalima ištrinti, jie saugomi tiek dienų, kiek nustatyta pagrindiniuose nustatymuose."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Audito žurnalas"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Aptiktas uždraustas IP"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Priskirtas vaidmuo"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Pašalintas vaidmuo"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Naudotojas patvirtintas"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Slaptažodis pakeistas"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "El. paštas pakeistas"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Pranešta apie šlamšto robotą"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Kokia .NET vykdymo aplinka veikia."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Audito žurnalo saugojimo dienos"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Kiek dienų saugomi audito žurnalo įrašai (Administravimas > Audito žurnalas: ką darė administratoriai, nepavykę prisijungimai, IP draudimai). Saugomų įvykių žurnalo įrašų skaičius jų neištrina."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Naudotojų priedai"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Audito žurnalas"
           },
           {
             "@tag": "ADMIN_BACKUP",

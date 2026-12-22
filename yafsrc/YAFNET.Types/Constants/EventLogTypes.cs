@@ -96,6 +96,31 @@ public enum EventLogTypes
     IpBanDetected = 1005,
 
     /// <summary>
+    /// An administrator added a user to a role (audit log).
+    /// </summary>
+    RoleAssigned = 1006,
+
+    /// <summary>
+    /// An administrator removed a user from a role (audit log).
+    /// </summary>
+    RoleRemoved = 1007,
+
+    /// <summary>
+    /// An administrator approved a user (audit log).
+    /// </summary>
+    UserApproved = 1008,
+
+    /// <summary>
+    /// An administrator changed the password of a user (audit log).
+    /// </summary>
+    PasswordChangedByAdmin = 1009,
+
+    /// <summary>
+    /// An administrator changed the e-mail address of a user (audit log).
+    /// </summary>
+    EmailChangedByAdmin = 1010,
+
+    /// <summary>
     /// The spam bot reported
     /// </summary>
     SpamBotReported = 2000,

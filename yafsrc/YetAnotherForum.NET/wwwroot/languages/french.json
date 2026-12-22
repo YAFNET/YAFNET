@@ -619,6 +619,10 @@
             "#text": "Consulte l'accueil de l'administration"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Consulte le journal d'audit"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Crée des sauvegardes de la base de données"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Utilisations"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Aucune entrée dans le journal d'audit"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Aucune action d'administrateur ni aucun échec de connexion n'a été enregistré pendant la période sélectionnée."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Ce que les administrateurs ont fait (rôles, approbations, suspensions, utilisateurs supprimés, mots de passe et adresses e-mail modifiés, bannissements d'IP) et les échecs de connexion. Les entrées ne peuvent pas être supprimées, elles sont conservées pendant le nombre de jours des paramètres de l'hôte."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Journal d'audit"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "IP bannie détectée"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Rôle attribué"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Rôle retiré"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Utilisateur approuvé"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Mot de passe modifié"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-mail modifié"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Robot spammeur signalé"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Le runtime .NET en cours d'exécution."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Jours de conservation du journal d'audit"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Nombre de jours pendant lesquels les entrées du journal d'audit (Admin > Journal d'audit : ce que les administrateurs ont fait, échecs de connexion, bannissements d'IP) sont conservées. Le nombre d'entrées conservées du journal des événements ne les supprime pas."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Pièces jointes des utilisateurs"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Journal d'audit"
           },
           {
             "@tag": "ADMIN_BACKUP",

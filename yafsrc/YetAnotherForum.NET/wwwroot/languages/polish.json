@@ -619,6 +619,10 @@
             "#text": "Przegląda informacje w panelu administracyjnym"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Przegląda dziennik audytu"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Tworzy kopie zapasowe bazy danych"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Użycia"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Brak wpisów w dzienniku audytu"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "W wybranym okresie nie zarejestrowano działań administratorów ani nieudanych logowań."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Co zrobili administratorzy (role, zatwierdzenia, zawieszenia, usunięci użytkownicy, zmienione hasła i adresy e-mail, blokady IP) oraz nieudane logowania. Wpisów nie można usunąć, są przechowywane przez liczbę dni z ustawień hosta."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Dziennik audytu"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Wykryto zablokowany IP"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Przypisano rolę"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Usunięto rolę"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Zatwierdzono użytkownika"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Zmieniono hasło"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "Zmieniono e-mail"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Zgłoszono spambota"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Uruchomiona wersja .NET Runtime."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Liczba dni przechowywania dziennika audytu"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Przez ile dni przechowywane są wpisy dziennika audytu (Administracja > Dziennik audytu: działania administratorów, nieudane logowania, blokady IP). Liczba przechowywanych wpisów dziennika zdarzeń ich nie usuwa."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Załączniki użytkowników"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Dziennik audytu"
           },
           {
             "@tag": "ADMIN_BACKUP",

@@ -619,6 +619,10 @@
             "#text": "Đang xem trang quản trị"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Xem nhật ký kiểm tra"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Đang tạo bản sao lưu cơ sở dữ liệu"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Lượt sử dụng"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Không có mục nào trong nhật ký kiểm tra"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Không có hành động của quản trị viên hoặc lần đăng nhập thất bại nào được ghi lại trong khoảng thời gian đã chọn."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Những gì quản trị viên đã làm (vai trò, phê duyệt, tạm khóa, người dùng bị xóa, mật khẩu và địa chỉ email bị thay đổi, cấm IP) và các lần đăng nhập thất bại. Không thể xóa các mục này, chúng được giữ theo số ngày trong cài đặt máy chủ."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Nhật ký kiểm tra"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Phát hiện IP bị cấm"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Đã gán vai trò"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Đã gỡ vai trò"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Đã phê duyệt người dùng"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Đã đổi mật khẩu"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "Đã đổi email"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Đã báo cáo bot spam"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Phiên bản .NET Runtime đang chạy."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Số ngày giữ nhật ký kiểm tra"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Số ngày giữ các mục của nhật ký kiểm tra (Quản trị > Nhật ký kiểm tra: những gì quản trị viên đã làm, đăng nhập thất bại, cấm IP). Số mục được giữ của nhật ký sự kiện không xóa chúng."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Tệp đính kèm của người dùng"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Nhật ký kiểm tra"
           },
           {
             "@tag": "ADMIN_BACKUP",

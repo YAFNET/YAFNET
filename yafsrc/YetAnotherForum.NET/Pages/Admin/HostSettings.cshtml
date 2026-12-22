@@ -1814,6 +1814,11 @@
 					<input type="number" class="form-control" min="0" asp-for="Input.EventLogAnonymizeDays"/>
 				</div>
 				<div class="mb-3 col-md-6">
+					<label asp-for="Input.AuditLogMaxDays" class="form-label" info-button="true"
+					       localized-tag="AUDITLOG_MAX_DAYS"></label>
+					<input type="number" class="form-control" min="1" asp-for="Input.AuditLogMaxDays"/>
+				</div>
+				<div class="mb-3 col-md-6">
 					<label asp-for="Input.MessageHistoryDaysToLog" class="form-label" info-button="true"
 					       localized-tag="MESSAGE_CHANGE_HISTORY"></label>
 					<input type="number" class="form-control" asp-for="Input.MessageHistoryDaysToLog"/>

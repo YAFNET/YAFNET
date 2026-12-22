@@ -619,6 +619,10 @@
             "#text": "Viser administratorindeksen"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Ser revisjonsloggen"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Lager sikkerhetskopier av databasen"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Brukt i"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Ingen oppføringer i revisjonsloggen"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "Ingen administratorhandlinger eller mislykkede pålogginger ble logget i den valgte perioden."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Hva administratorene har gjort (roller, godkjenninger, utestengelser, slettede brukere, endrede passord og e-postadresser, IP-blokkeringer) og mislykkede pålogginger. Oppføringene kan ikke slettes, de beholdes i antall dager fra vertsinnstillingene."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Revisjonslogg"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "Utestengt IP oppdaget"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Rolle tildelt"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Rolle fjernet"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Bruker godkjent"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Passord endret"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-post endret"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Spambot rapportert"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Hvilken .NET Runtime som kjører."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Dager revisjonsloggen beholdes"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Hvor mange dager oppføringene i revisjonsloggen (Admin > Revisjonslogg: hva administratorene gjorde, mislykkede pålogginger, IP-blokkeringer) beholdes. Antallet hendelsesloggoppføringer som beholdes, sletter dem ikke."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Brukervedlegg"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Revisjonslogg"
           },
           {
             "@tag": "ADMIN_BACKUP",

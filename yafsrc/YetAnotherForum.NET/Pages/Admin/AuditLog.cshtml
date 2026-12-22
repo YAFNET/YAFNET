@@ -1,0 +1,9 @@
+@page "{p:int=1}/{handler?}"
+
+@model AuditLogModel
+
+@await Html.PartialAsync("_EventLogList", Model)
+
+@section Scripts {
+    <script src="~/js/admin-edit-form.min.js" asp-append-version="true"></script>
+}

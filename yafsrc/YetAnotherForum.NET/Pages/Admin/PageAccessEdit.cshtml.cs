@@ -115,7 +115,7 @@ public class PageAccessEditModel : AdminPage
             "Admin_EditGroup", "Admin_Users", "Admin_EditUser", "Admin_RegisterUser", "Admin_Ranks", "Admin_EditRank",
             "Admin_Medals", "Admin_EditMedal", "Admin_Achievements", "Admin_EditAchievement", "Admin_Mail", "Admin_Digest"]),
         ("MAINTENANCE", "toolbox", ["Admin_Attachments", "Admin_Tags", "Admin_Prune", "Admin_Restore", "Admin_Pm",
-            "Admin_EventLog"])
+            "Admin_EventLog", "Admin_AuditLog"])
     ];
 
     /// <summary>

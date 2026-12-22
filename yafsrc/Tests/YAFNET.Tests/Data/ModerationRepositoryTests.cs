@@ -370,6 +370,57 @@ public class ModerationRepositoryTests
     }
 
     [Test]
+    [Description("The audit log lists only its types, the event log lists the others; the delete of the event log keeps the audit entries")]
+    public async Task EventLog_Audit_Filter_Test()
+    {
+        var now = DateTime.UtcNow;
+
+        this.AddEvent(now.AddMinutes(-4), EventLogTypes.Error, this.alice);
+        this.AddEvent(now.AddMinutes(-3), EventLogTypes.RoleAssigned, this.alice);
+        this.AddEvent(now.AddMinutes(-2), EventLogTypes.LoginFailure, this.alice);
+        this.AddEvent(now.AddMinutes(-1), EventLogTypes.SpamBotDetected, this.alice);
+
+        List<int> Types(bool? audit) =>
+            [.. this.EventLog.ListPaged(TestDatabase.BoardId, 0, 10, now.AddDays(-1), now, null, audit: audit).Select(e => e.Type)];
+
+        Types(true).Should().BeEquivalentTo([(int)EventLogTypes.LoginFailure, (int)EventLogTypes.RoleAssigned]);
+        Types(false).Should().BeEquivalentTo([(int)EventLogTypes.SpamBotDetected, (int)EventLogTypes.Error]);
+        Types(null).Should().HaveCount(4);
+
+        this.EventLog.CountByType(TestDatabase.BoardId, now.AddDays(-1), now, audit: true).Keys
+            .Should().BeEquivalentTo([(int)EventLogTypes.LoginFailure, (int)EventLogTypes.RoleAssigned]);
+
+        (await this.EventLog.DeleteBoardEntriesAsync(TestDatabase.BoardId, audit: false)).Should().Be(2);
+
+        (await this.EventLog.GetAsync(_ => true)).Select(e => e.Type).Should()
+            .BeEquivalentTo([(int)EventLogTypes.LoginFailure, (int)EventLogTypes.RoleAssigned], "the audit entries are kept");
+
+        EventLogCategories.IsAudit((int)EventLogTypes.UserDeleted).Should().BeTrue();
+        EventLogCategories.IsAudit((int)EventLogTypes.IpBanDetected).Should().BeFalse("a detected ban is no action of an administrator");
+    }
+
+    [Test]
+    [Description("DeleteOld keeps the audit entries for their own days, they don't count for the number of entries that are kept")]
+    public void EventLog_DeleteOld_Audit_Test()
+    {
+        var now = DateTime.UtcNow;
+
+        this.AddEvents(1200);
+        this.AddEvent(now.AddDays(-100), EventLogTypes.UserDeleted, this.alice, TestDatabase.BoardId);
+        this.AddEvent(now.AddDays(-400), EventLogTypes.UserDeleted, this.alice, TestDatabase.BoardId);
+        this.AddEvent(now.AddDays(-100), EventLogTypes.RoleRemoved, this.alice);
+
+        // the 1200 hourly entries are 50 days old at most
+        this.EventLog.DeleteOld(Days(60), 1050, Days(365)).Should().Be(151);
+
+        this.EventLog.Count(e => e.Type == (int)EventLogTypes.Information).Should().Be(1050);
+        this.EventLog.Get(e => e.Type != (int)EventLogTypes.Information).Select(e => (e.Type, (now - e.EventTime).Days))
+            .Should().BeEquivalentTo(
+                [((int)EventLogTypes.UserDeleted, 100), ((int)EventLogTypes.RoleRemoved, 100)],
+                "the audit entries are older than the days of the event log, but not of the audit log");
+    }
+
+    [Test]
     [Description("DeleteOld leaves the log alone while it is below maxRows")]
     public void EventLog_DeleteOld_Below_MaxRows_Test()
     {

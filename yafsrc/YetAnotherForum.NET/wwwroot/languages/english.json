@@ -619,6 +619,10 @@
                     "#text": "Views admin index"
                 },
                 {
+                    "@tag": "ADMIN_AUDITLOG",
+                    "#text": "Views the audit log"
+                },
+                {
                     "@tag": "ADMIN_BACKUP",
                     "#text": "Creates database backups"
                 },
@@ -1743,6 +1747,27 @@
                 {
                     "@tag": "USAGES",
                     "#text": "Usages"
+                }
+            ]
+        },
+        {
+            "@name": "ADMIN_AUDITLOG",
+            "Resource": [
+                {
+                    "@tag": "EMPTY_HEADER",
+                    "#text": "No audit log entries"
+                },
+                {
+                    "@tag": "EMPTY_MESSAGE",
+                    "#text": "No administrator actions or failed logins were logged in the selected period."
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "What the administrators did (roles, approvals, suspensions, deleted users, changed passwords and e-mail addresses, IP bans) and the failed logins. The entries can't be deleted, they are kept for the days of the host settings."
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Audit Log"
                 }
             ]
         },
@@ -5081,6 +5106,26 @@
                     "#text": "IP Ban Detected"
                 },
                 {
+                    "@tag": "TYPE_ROLEASSIGNED",
+                    "#text": "Role Assigned"
+                },
+                {
+                    "@tag": "TYPE_ROLEREMOVED",
+                    "#text": "Role Removed"
+                },
+                {
+                    "@tag": "TYPE_USERAPPROVED",
+                    "#text": "User Approved"
+                },
+                {
+                    "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+                    "#text": "Password Changed"
+                },
+                {
+                    "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+                    "#text": "E-mail Changed"
+                },
+                {
                     "@tag": "TYPE_SPAMBOTREPORTED",
                     "#text": "Spam Bot Reported"
                 },
@@ -5626,6 +5671,14 @@
                 {
                     "@tag": "APP_RUNTIME_HELP",
                     "#text": "What .NET Runtime is running."
+                },
+                {
+                    "@tag": "AUDITLOG_MAX_DAYS",
+                    "#text": "Days the audit log is kept"
+                },
+                {
+                    "@tag": "AUDITLOG_MAX_DAYS_HELP",
+                    "#text": "How many days the entries of the audit log (Admin > Audit Log: what the administrators did, failed logins, IP bans) are kept. The number of event log entries that are kept does not delete them."
                 },
                 {
                     "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
                 {
                     "@tag": "ADMIN_ATTACHMENTS",
                     "#text": "User Attachments"
+                },
+                {
+                    "@tag": "ADMIN_AUDITLOG",
+                    "#text": "Audit Log"
                 },
                 {
                     "@tag": "ADMIN_BACKUP",

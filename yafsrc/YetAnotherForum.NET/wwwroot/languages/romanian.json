@@ -619,6 +619,10 @@
             "#text": "Vizualizează panoul de administrare"
           },
           {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Vizualizează jurnalul de audit"
+          },
+          {
             "@tag": "ADMIN_BACKUP",
             "#text": "Creează copii de siguranță ale bazei de date"
           },
@@ -1744,6 +1748,27 @@
             "@tag": "USAGES",
             "#text": "Utilizări"
           }
+        ]
+      },
+      {
+        "@name": "ADMIN_AUDITLOG",
+        "Resource": [
+            {
+                "@tag": "EMPTY_HEADER",
+                "#text": "Nicio intrare în jurnalul de audit"
+            },
+            {
+                "@tag": "EMPTY_MESSAGE",
+                "#text": "În perioada selectată nu au fost înregistrate acțiuni ale administratorilor sau autentificări eșuate."
+            },
+            {
+                "@tag": "INFO",
+                "#text": "Ce au făcut administratorii (roluri, aprobări, suspendări, utilizatori șterși, parole și adrese de e-mail schimbate, blocări de IP) și autentificările eșuate. Intrările nu pot fi șterse, sunt păstrate numărul de zile din setările gazdei."
+            },
+            {
+                "@tag": "TITLE",
+                "#text": "Jurnal de audit"
+            }
         ]
       },
       {
@@ -5081,6 +5106,26 @@
             "#text": "IP blocat detectat"
           },
           {
+            "@tag": "TYPE_ROLEASSIGNED",
+            "#text": "Rol atribuit"
+          },
+          {
+            "@tag": "TYPE_ROLEREMOVED",
+            "#text": "Rol eliminat"
+          },
+          {
+            "@tag": "TYPE_USERAPPROVED",
+            "#text": "Utilizator aprobat"
+          },
+          {
+            "@tag": "TYPE_PASSWORDCHANGEDBYADMIN",
+            "#text": "Parolă schimbată"
+          },
+          {
+            "@tag": "TYPE_EMAILCHANGEDBYADMIN",
+            "#text": "E-mail schimbat"
+          },
+          {
             "@tag": "TYPE_SPAMBOTREPORTED",
             "#text": "Bot spam raportat"
           },
@@ -5634,6 +5679,14 @@
           {
             "@tag": "APP_RUNTIME_HELP",
             "#text": "Versiunea .NET Runtime care rulează."
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS",
+            "#text": "Zile de păstrare a jurnalului de audit"
+          },
+          {
+            "@tag": "AUDITLOG_MAX_DAYS_HELP",
+            "#text": "Câte zile sunt păstrate intrările jurnalului de audit (Administrare > Jurnal de audit: ce au făcut administratorii, autentificări eșuate, blocări de IP). Numărul de intrări păstrate ale jurnalului de evenimente nu le șterge."
           },
           {
             "@tag": "AVATAR_GALLERY",
@@ -9092,6 +9145,10 @@
           {
             "@tag": "ADMIN_ATTACHMENTS",
             "#text": "Atașamentele utilizatorilor"
+          },
+          {
+            "@tag": "ADMIN_AUDITLOG",
+            "#text": "Jurnal de audit"
           },
           {
             "@tag": "ADMIN_BACKUP",

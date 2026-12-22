@@ -24,6 +24,7 @@
 
 namespace YAF.Pages.Admin;
 
+using Microsoft.Extensions.Logging;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -285,9 +286,15 @@ public class AdminModel : AdminPage
         // only not approved users of the board
         var unApprovedUsers = await this.GetRepository<User>().GetUnApprovedUsersAsync(this.PageBoardContext.PageBoardID);
 
-        if (unApprovedUsers.Exists(x => x.ID == id))
+        if (unApprovedUsers.Find(x => x.ID == id) is { } unApproved)
         {
             await this.Get<IAspNetUsersHelper>().ApproveUserAsync(id);
+
+            this.Get<ILogger<AdminModel>>().Log(
+                this.PageBoardContext.PageUserID,
+                this,
+                $"User {unApproved.DisplayOrUserName()} was approved by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
+                EventLogTypes.UserApproved);
         }
 
         await this.BindDataAsync(p, p2);
