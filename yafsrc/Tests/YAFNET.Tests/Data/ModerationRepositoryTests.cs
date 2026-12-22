@@ -254,18 +254,18 @@ public class ModerationRepositoryTests
         this.AddEvent(now.AddMinutes(-1), EventLogTypes.Error, null);
         this.AddEvent(now.AddDays(-10), EventLogTypes.Error, this.alice);
 
-        var all = this.EventLog.ListPaged(TestDatabase.BoardId, 1050, 365, 0, 10, now.AddDays(-2), now, null);
+        var all = this.EventLog.ListPaged(TestDatabase.BoardId, 0, 10, now.AddDays(-2), now, null);
         all.Select(e => e.Type).Should().Equal((int)EventLogTypes.Error, (int)EventLogTypes.Warning, (int)EventLogTypes.Error);
         all.Should().OnlyContain(e => e.TotalRows == 3);
         all[0].Name.Should().Be("Guest", "events without a user are shown as the guest user");
 
-        var errors = this.EventLog.ListPaged(TestDatabase.BoardId, 1050, 365, 0, 10, now.AddDays(-2), now, (int)EventLogTypes.Error);
+        var errors = this.EventLog.ListPaged(TestDatabase.BoardId, 0, 10, now.AddDays(-2), now, (int)EventLogTypes.Error);
         errors.Should().HaveCount(2).And.OnlyContain(e => e.TotalRows == 2);
 
-        var page2 = this.EventLog.ListPaged(TestDatabase.BoardId, 1050, 365, 1, 2, now.AddDays(-2), now, null);
+        var page2 = this.EventLog.ListPaged(TestDatabase.BoardId, 1, 2, now.AddDays(-2), now, null);
         page2.Should().ContainSingle().Which.Type.Should().Be((int)EventLogTypes.Error);
 
-        this.EventLog.ListPaged(TestDatabase.BoardId + 1, 1050, 365, 0, 10, now.AddDays(-2), now, null)
+        this.EventLog.ListPaged(TestDatabase.BoardId + 1, 0, 10, now.AddDays(-2), now, null)
             .Should().BeEmpty("events of users on another board are not listed");
     }
 
@@ -279,7 +279,7 @@ public class ModerationRepositoryTests
         this.AddEvent(now.AddMinutes(-2), EventLogTypes.SpamBotDetected, this.alice);
         this.AddEvent(now.AddMinutes(-1), EventLogTypes.SpamMessageDetected, this.alice);
 
-        this.EventLog.ListPaged(TestDatabase.BoardId, 1050, 365, 0, 10, now.AddDays(-1), now, null, spamOnly: true)
+        this.EventLog.ListPaged(TestDatabase.BoardId, 0, 10, now.AddDays(-1), now, null, spamOnly: true)
             .Select(e => e.Type)
             .Should().BeEquivalentTo([(int)EventLogTypes.SpamMessageDetected, (int)EventLogTypes.SpamBotDetected]);
     }
@@ -327,7 +327,7 @@ public class ModerationRepositoryTests
         this.AddEvent(now.AddMinutes(-2), EventLogTypes.Warning, null, otherBoard);
         this.AddEvent(now.AddMinutes(-1), EventLogTypes.Information, null);
 
-        this.EventLog.ListPaged(TestDatabase.BoardId, 1050, 365, 0, 10, now.AddDays(-1), now, null)
+        this.EventLog.ListPaged(TestDatabase.BoardId, 0, 10, now.AddDays(-1), now, null)
             .Select(e => e.Type).Should().Equal((int)EventLogTypes.Information, (int)EventLogTypes.Error);
         this.EventLog.CountByType(TestDatabase.BoardId, now.AddDays(-1), now).Keys
             .Should().BeEquivalentTo([(int)EventLogTypes.Information, (int)EventLogTypes.Error]);
@@ -342,12 +342,31 @@ public class ModerationRepositoryTests
     [Description("DeleteOld removes entries older than maxDays and keeps newer ones")]
     public void EventLog_DeleteOld_By_Age_Test()
     {
-        this.AddEvent(DateTime.Today.AddDays(-40), EventLogTypes.Error, this.alice);
-        this.AddEvent(DateTime.Today.AddDays(-5), EventLogTypes.Error, this.alice);
+        this.AddEvent(DateTime.UtcNow.AddDays(-40), EventLogTypes.Error, this.alice);
+        this.AddEvent(DateTime.UtcNow.AddDays(-5), EventLogTypes.Error, this.alice);
 
-        this.EventLog.DeleteOld(1050, 30);
+        this.EventLog.DeleteOld(Days(30), 1050).Should().Be(1);
 
         this.EventLog.Count(_ => true).Should().Be(1);
+    }
+
+    [Test]
+    [Description("DeleteOld keeps the entries of each board as many days as the board keeps them, the entries without a board as long as the longest of them")]
+    public void EventLog_DeleteOld_Per_Board_Test()
+    {
+        var otherBoard = TestDatabase.BoardId + 1;
+        var now = DateTime.UtcNow;
+
+        this.AddEvent(now.AddDays(-20), EventLogTypes.Error, null, TestDatabase.BoardId);
+        this.AddEvent(now.AddDays(-20), EventLogTypes.Error, null, otherBoard);
+        this.AddEvent(now.AddDays(-20), EventLogTypes.Error, null);
+        this.AddEvent(now.AddDays(-40), EventLogTypes.Error, null);
+
+        this.EventLog.DeleteOld(new Dictionary<int, int> { [TestDatabase.BoardId] = 10, [otherBoard] = 30 }, 1050)
+            .Should().Be(2);
+
+        this.EventLog.Get(_ => true).Select(e => (e.BoardID, (now - e.EventTime).Days))
+            .Should().BeEquivalentTo([((int?)otherBoard, 20), ((int?)null, 20)]);
     }
 
     [Test]
@@ -356,7 +375,7 @@ public class ModerationRepositoryTests
     {
         this.AddEvents(20);
 
-        this.EventLog.DeleteOld(50, 365);
+        this.EventLog.DeleteOld(Days(365), 50).Should().Be(0);
 
         this.EventLog.Count(_ => true).Should().Be(20);
     }
@@ -367,7 +386,7 @@ public class ModerationRepositoryTests
     {
         this.AddEvents(1200);
 
-        this.EventLog.DeleteOld(1050, 365);
+        this.EventLog.DeleteOld(Days(365), 1050).Should().Be(150);
 
         this.EventLog.Count(_ => true).Should().Be(1050, "the log is above maxRows + 50 and is trimmed back to maxRows");
         this.EventLog.Count(e => e.Description == "event 149").Should().Be(0, "the oldest entries are deleted");
@@ -413,6 +432,8 @@ public class ModerationRepositoryTests
                 Flags = 0
             });
     }
+
+    private static Dictionary<int, int> Days(int days) => new() { [TestDatabase.BoardId] = days };
 
     private void AddEvent(DateTime time, EventLogTypes type, int? userId, int? boardId = null)
     {

@@ -26,6 +26,7 @@ namespace YAF.Core.Model;
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using YAF.Types.Models;
@@ -69,17 +70,11 @@ public static class EventLogRepositoryExtensions
     extension(IRepository<EventLog> repository)
     {
         /// <summary>
-        /// Gets a page of the event log entries of the board in a period (the newest first) with their users;
-        /// the old entries are deleted first (see <c>DeleteOld</c>).
+        /// Gets a page of the event log entries of the board in a period (the newest first) with their users (the old
+        /// entries are deleted by the event log clean up task, see <c>DeleteOld</c>).
         /// </summary>
         /// <param name="boardId">
         /// The board id (default: the current board).
-        /// </param>
-        /// <param name="maxRows">
-        /// The maximum number of entries that are kept.
-        /// </param>
-        /// <param name="maxDays">
-        /// The number of days the entries are kept.
         /// </param>
         /// <param name="pageIndex">
         /// The zero based page index.
@@ -107,8 +102,6 @@ public static class EventLogRepositoryExtensions
         /// The entries of the page; <c>TotalRows</c> holds the number of all listed entries.
         /// </returns>
         public List<PagedEventLog> ListPaged(int? boardId,
-            int maxRows,
-            int maxDays,
             int pageIndex,
             int pageSize,
             DateTime sinceDate,
@@ -117,8 +110,6 @@ public static class EventLogRepositoryExtensions
             bool spamOnly = false,
             string traceId = null)
         {
-            repository.DeleteOld(maxRows, maxDays);
-
             return repository.DbAccess.Execute(
                 db =>
                 {
@@ -264,30 +255,41 @@ public static class EventLogRepositoryExtensions
         }
 
         /// <summary>
-        /// Deletes the entries (of all boards) that are older than <paramref name="maxDays"/> days; when there are
-        /// at least <paramref name="maxRows"/> + 50 entries, the oldest entries are deleted down to
-        /// <paramref name="maxRows"/>.
+        /// Deletes the old entries (the event log clean up task runs it every hour): the entries of each board that are
+        /// older than the days the board keeps them, the entries without a board (e.g. of a background task) that are
+        /// older than the longest of these days, then the oldest entries when there are more than the number of entries
+        /// that are kept (only above that number + 50, so the entries aren't deleted on every run).
         /// </summary>
-        /// <param name="maxRows">
-        /// The maximum number of entries that are kept.
-        /// </param>
-        /// <param name="maxDays">
-        /// The number of days the entries are kept.
-        /// </param>
-        public void DeleteOld(int maxRows,
-            int maxDays)
+        /// <param name="maxDaysByBoard">The days each board keeps its entries (EventLogMaxDays), by the id of the board.</param>
+        /// <param name="maxRows">The number of entries that are kept (EventLogMaxMessages).</param>
+        /// <returns>The number of deleted entries.</returns>
+        public int DeleteOld(IReadOnlyDictionary<int, int> maxDaysByBoard, int maxRows)
         {
-            // -- delete entries older than 10 days
-            var agesAgo = DateTime.Today.AddDays(-maxDays);
+            ArgumentNullException.ThrowIfNull(maxDaysByBoard);
 
-            repository.Delete(x => x.EventTime < agesAgo);
+            // the times of the entries are UTC
+            var now = DateTime.UtcNow;
+            var deleted = 0;
 
-            // -- or if there are more than maxRows (+50 to avoid deleting on every call), trim back to maxRows
+            foreach (var (boardId, maxDays) in maxDaysByBoard)
+            {
+                var limit = now.AddDays(-maxDays);
+
+                deleted += repository.Delete(x => x.BoardID == boardId && x.EventTime < limit);
+            }
+
+            if (maxDaysByBoard.Count > 0)
+            {
+                var longest = now.AddDays(-maxDaysByBoard.Values.Max());
+
+                deleted += repository.Delete(x => x.BoardID == null && x.EventTime < longest);
+            }
+
             var total = repository.DbAccess.Execute(db => db.Connection.Count<EventLog>());
 
             if (total < maxRows + 50)
             {
-                return;
+                return deleted;
             }
 
             var expression = OrmLiteConfig.DialectProvider.SqlExpression<EventLog>();
@@ -296,7 +298,13 @@ public static class EventLogRepositoryExtensions
 
             var oldestIds = repository.DbAccess.Execute(db => db.Connection.Column<int>(expression));
 
-            repository.DbAccess.Execute(db => db.Connection.DeleteByIds<EventLog>(oldestIds));
+            // in parts: the first run on a big table can delete many entries
+            foreach (var chunk in oldestIds.Chunk(500))
+            {
+                deleted += repository.DbAccess.Execute(db => db.Connection.DeleteByIds<EventLog>(chunk));
+            }
+
+            return deleted;
         }
     }
 }

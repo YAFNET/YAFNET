@@ -242,8 +242,6 @@ public class SpamLogModel : AdminPage
         this.List = this.GetRepository<EventLog>()
             .ListPaged(
                 this.PageBoardContext.PageBoardID,
-                this.PageBoardContext.BoardSettings.EventLogMaxMessages,
-                this.PageBoardContext.BoardSettings.EventLogMaxDays,
                 currentPageIndex,
                 this.Size,
                 sinceDate,

@@ -194,7 +194,7 @@ public class DbLoggerTests
         var repository = this.board.Current.GetRepository<EventLog>();
 
         List<string> Messages(string traceId) =>
-            repository.ListPaged(TestDatabase.BoardId, 1000, 365, 0, 100, DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(1), null, traceId: traceId)
+            repository.ListPaged(TestDatabase.BoardId, 0, 100, DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(1), null, traceId: traceId)
                 .Select(e => JsonNode.Parse(e.Description)!["Message"]!.ToString()).ToList();
 
         Messages(null).Should().HaveCount(3, "all entries are listed");
