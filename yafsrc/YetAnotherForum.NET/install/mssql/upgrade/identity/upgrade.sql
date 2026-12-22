@@ -274,7 +274,7 @@ GO
        [{databaseOwner}].[{objectQualifier}prov_Membership].ApplicationId,
        [{databaseOwner}].[{objectQualifier}prov_Membership].UserId,
        [{databaseOwner}].[{objectQualifier}prov_Membership].UserName,
-      ([{databaseOwner}].[{objectQualifier}prov_Membership].Password+'|'+CAST([{databaseOwner}].[{objectQualifier}prov_Membership].PasswordFormat as varchar)+'|'+ [{databaseOwner}].[{objectQualifier}prov_Membership].PasswordSalt),
+      ([{databaseOwner}].[{objectQualifier}prov_Membership].Password+'|'+CAST([{databaseOwner}].[{objectQualifier}prov_Membership].PasswordFormat as varchar)+'|'+ ISNULL([{databaseOwner}].[{objectQualifier}prov_Membership].PasswordSalt, '')),
       NewID(),
       1,
       NULL,

@@ -25,10 +25,14 @@
 namespace YAF.Core.Membership;
 
 using System;
+using System.Collections.Generic;
 using System.Text;
 using System.Web.Security;
 
 using Microsoft.AspNet.Identity;
+
+using HashAlgorithmType = YAF.Types.Constants.HashAlgorithmType;
+using HashCaseType = YAF.Types.Constants.HashCaseType;
 
 /// <summary>
 /// The SQL password hasher.
@@ -84,15 +88,7 @@ public class SQLPasswordHasher : PasswordHasher
                 // passwords are case-sensitive
                 MembershipPasswordFormat.Clear => FixedTimeEquals(providedPassword, passwordHash, false),
 
-                // ASP.NET membership hashes (salt + password) and hashes of the old YAF provider (password + salt)
-                MembershipPasswordFormat.Hashed => FixedTimeEquals(
-                                                       Hash(providedPassword, salt, true),
-                                                       passwordHash,
-                                                       Config.LegacyMembershipHashHex)
-                                                   || FixedTimeEquals(
-                                                       Hash(providedPassword, salt, false),
-                                                       passwordHash,
-                                                       Config.LegacyMembershipHashHex),
+                MembershipPasswordFormat.Hashed => VerifyHashed(providedPassword, passwordHash, salt),
 
                 // encrypted with the machine key of the web.config
                 MembershipPasswordFormat.Encrypted => FixedTimeEquals(
@@ -103,6 +99,67 @@ public class SQLPasswordHasher : PasswordHasher
             }
                    ? PasswordVerificationResult.SuccessRehashNeeded
                    : PasswordVerificationResult.Failed;
+    }
+
+    /// <summary>
+    /// Verifies a hashed legacy password: the hashes of the ASP.NET membership (salt + password) and of the YAF
+    /// provider (password + salt), and the hashes without salt: the YAF provider with <c>useSalt="false"</c> hashed
+    /// the password alone (the salt is empty, or an old one that is not used) with the hash algorithm of the
+    /// membership (<c>SHA1</c> in the recommended web.config, <c>MD5</c> without it), YAF.NET 1.x before the
+    /// membership provider saved the MD5 hash of the password.
+    /// </summary>
+    /// <param name="password">The provided password.</param>
+    /// <param name="stored">The stored hash.</param>
+    /// <param name="salt">The stored salt (base64), can be empty.</param>
+    /// <returns><c>true</c> if the password matches.</returns>
+    private static bool VerifyHashed(string password, string stored, string salt)
+    {
+        if (salt.Length > 0
+            && (FixedTimeEquals(Hash(password, salt, true), stored, Config.LegacyMembershipHashHex)
+                || FixedTimeEquals(Hash(password, salt, false), stored, Config.LegacyMembershipHashHex)))
+        {
+            return true;
+        }
+
+        // without salt: the algorithm of the length of the hash (the web.config of the old version can be gone) or
+        // the configured one, as hex (in any case) or base64
+        var matches = false;
+
+        foreach (var algorithm in UnsaltedAlgorithms(stored))
+        {
+            matches |= FixedTimeEquals(HashHelper.Hash(password, algorithm, null, true, HashCaseType.None), stored, true);
+            matches |= FixedTimeEquals(HashHelper.Hash(password, algorithm, null, false, HashCaseType.None), stored, false);
+        }
+
+        return matches;
+    }
+
+    /// <summary>
+    /// Gets the hash algorithms a hash without salt can have: the configured one and the ones whose hash (as hex or
+    /// base64) has the length of the stored hash.
+    /// </summary>
+    /// <param name="stored">The stored hash.</param>
+    /// <returns>The hash algorithms.</returns>
+    private static List<HashAlgorithmType> UnsaltedAlgorithms(string stored)
+    {
+        var algorithms = new List<HashAlgorithmType> { Config.LegacyMembershipHashAlgorithmType };
+
+        var bySize = new[]
+                         {
+                             (Algorithm: HashAlgorithmType.MD5, Bytes: 16), (Algorithm: HashAlgorithmType.SHA1, Bytes: 20),
+                             (Algorithm: HashAlgorithmType.SHA256, Bytes: 32), (Algorithm: HashAlgorithmType.SHA384, Bytes: 48),
+                             (Algorithm: HashAlgorithmType.SHA512, Bytes: 64)
+                         };
+
+        foreach (var (algorithm, bytes) in bySize)
+        {
+            if ((stored.Length == bytes * 2 || stored.Length == (bytes + 2) / 3 * 4) && !algorithms.Contains(algorithm))
+            {
+                algorithms.Add(algorithm);
+            }
+        }
+
+        return algorithms;
     }
 
     /// <summary>
