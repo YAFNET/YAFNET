@@ -6061,6 +6061,14 @@
             "#text": "Besøkendes IP-adresse og brukeragent fjernes fra oppføringene i hendelsesloggen som er eldre enn dette antallet dager, også IP-adressene i meldingene deres (personvern, f.eks. GDPR). 0: de beholdes så lenge oppføringene finnes."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Daglig e-post med feilene"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Administratorene får én gang om dagen en e-post med de vanligste feilene og advarslene i hendelsesloggen fra det siste døgnet, på sitt eget språk. Det sendes ingen e-post på en dag uten feil og advarsler."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Maks antall dager i hendelsesloggen"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 oppføringer"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… og {0} til"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: {1} feil og advarsler i hendelsesloggen"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} på {forumlink}\r\n   "
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nHei!\r\n\r\nHendelsesloggen for {forumname} har {count} feil og advarsler fra det siste døgnet ({entries} forskjellige). De vanligste:\r\n\r\n{list}\r\n\r\nDetaljene står i hendelsesloggen:\r\n\r\n{link}\r\n\r\nDu får denne e-posten fordi den daglige e-posten fra hendelsesloggen er slått på (Admin > Vertsinnstillinger > Logg).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

@@ -613,6 +613,12 @@ public class HostSettingsInputModel
     public int AuditLogMaxDays { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the administrators get a daily mail with the errors and warnings of
+    /// the event log.
+    /// </summary>
+    public bool EventLogDigest { get; set; }
+
+    /// <summary>
     /// Gets or sets the maximum number of event log entries; older entries are deleted.
     /// </summary>
     public int EventLogMaxMessages { get; set; }

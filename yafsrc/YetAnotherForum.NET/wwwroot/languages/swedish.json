@@ -6061,6 +6061,14 @@
             "#text": "Besökarens IP-adress och användaragent tas bort från händelseloggens poster som är äldre än detta antal dagar, även IP-adresserna i deras meddelanden (integritet, t.ex. GDPR). 0: de behålls så länge posterna finns."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Dagligt mejl med felen"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Administratörerna får en gång om dagen ett mejl med de vanligaste felen och varningarna i händelseloggen från det senaste dygnet, på sitt eget språk. Inget mejl skickas en dag utan fel och varningar."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Max antal dagar för händelseloggen"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 poster"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… och {0} till"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: {1} fel och varningar i händelseloggen"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} på {forumlink}\r\n   "
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nHej!\r\n\r\nHändelseloggen för {forumname} har {count} fel och varningar från det senaste dygnet ({entries} olika). De vanligaste:\r\n\r\n{list}\r\n\r\nDetaljerna finns i händelseloggen:\r\n\r\n{link}\r\n\r\nDu får det här mejlet eftersom det dagliga mejlet från händelseloggen är påslaget (Admin > Värdinställningar > Logg).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

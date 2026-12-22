@@ -6061,6 +6061,14 @@
             "#text": "Vierailijan IP-osoite ja käyttäjäagentti poistetaan tätä päivämäärää vanhemmista tapahtumalokin merkinnöistä, myös viestien IP-osoitteet (yksityisyys, esim. GDPR). 0: ne säilytetään yhtä kauan kuin merkinnät."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Päivittäinen viesti virheistä"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Ylläpitäjät saavat kerran päivässä viestin tapahtumalokin viimeisen päivän yleisimmistä virheistä ja varoituksista omalla kielellään. Päivänä, jona virheitä ja varoituksia ei ole, viestiä ei lähetetä."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Tapahtumalokin enimmäisikä päivinä"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 merkintää"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… ja {0} muuta"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: tapahtumalokissa on {1} virhettä ja varoitusta"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} – {forumlink}\r\n   "
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nHei!\r\n\r\nFoorumin {forumname} tapahtumalokissa on {count} virhettä ja varoitusta viimeisen päivän ajalta ({entries} erilaista). Yleisimmät:\r\n\r\n{list}\r\n\r\nTiedot ovat tapahtumalokissa:\r\n\r\n{link}\r\n\r\nSaat tämän viestin, koska tapahtumalokin päivittäinen viesti on käytössä (Ylläpito > Isäntäasetukset > Loki).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

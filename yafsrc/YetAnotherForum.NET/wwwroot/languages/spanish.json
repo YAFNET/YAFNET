@@ -6061,6 +6061,14 @@
             "#text": "La dirección IP y el agente de usuario del visitante se eliminan de las entradas del registro de eventos con más de este número de días, también las direcciones IP de sus mensajes (privacidad, p. ej. RGPD). 0: se conservan mientras existan las entradas."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Correo diario con los errores"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Los administradores reciben una vez al día un correo con los errores y advertencias más frecuentes del registro de eventos del último día, en su propio idioma. Un día sin errores ni advertencias no se envía ningún correo."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Número máximo de días del registro de eventos"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 entradas"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… y {0} más"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: {1} errores y advertencias en el registro de eventos"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} en {forumlink}\r\n"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\n¡Hola!\r\n\r\nEl registro de eventos de {forumname} tiene {count} errores y advertencias del último día ({entries} distintos). Los más frecuentes:\r\n\r\n{list}\r\n\r\nLos detalles están en el registro de eventos:\r\n\r\n{link}\r\n\r\nRecibes este correo porque el correo diario del registro de eventos está activado (Administración > Configuración del host > Registro).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

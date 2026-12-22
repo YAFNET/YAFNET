@@ -554,4 +554,13 @@ public static partial class ForumLog
     /// <param name="mailId">The value of <c>{MailId}</c>.</param>
     [LoggerMessage(EventId = 10060, Level = LogLevel.Error, Message = "The mail {MailId} of the mail queue can not be read")]
     public static partial void MailUnreadable(this ILogger logger, Exception exception, int mailId);
+
+    /// <summary>
+    /// Logs that the daily mail with the errors and warnings of the event log was queued.
+    /// </summary>
+    /// <param name="logger">The logger.</param>
+    /// <param name="entries">The value of <c>{Entries}</c>.</param>
+    /// <param name="count">The value of <c>{Count}</c>.</param>
+    [LoggerMessage(EventId = 10061, Level = LogLevel.Information, Message = "Event log digest with {Entries} error(s) and warning(s) queued for {Count} administrator(s)")]
+    public static partial void EventLogDigestQueued(this ILogger logger, int entries, int count);
 }

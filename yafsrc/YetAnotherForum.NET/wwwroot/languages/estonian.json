@@ -6061,6 +6061,14 @@
             "#text": "Külastaja IP-aadress ja kasutajaagent eemaldatakse sündmuste logi kirjetest, mis on vanemad kui see päevade arv, samuti IP-aadressid nende sõnumites (privaatsus, nt GDPR). 0: need säilitatakse kirjetega sama kaua."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Igapäevane kiri vigadega"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Administraatorid saavad kord päevas kirja sündmuste logi viimase päeva kõige sagedasemate vigade ja hoiatustega, oma keeles. Päeval, mil vigu ja hoiatusi pole, kirja ei saadeta."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Sündmuste logi maksimaalne päevade arv"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 kirjet"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… ja veel {0}"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: sündmuste logis on {1} viga ja hoiatust"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} aadressil {forumlink}\r\n   "
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nTere!\r\n\r\nFoorumi {forumname} sündmuste logis on viimase päeva {count} viga ja hoiatust ({entries} erinevat). Kõige sagedasemad:\r\n\r\n{list}\r\n\r\nÜksikasjad on sündmuste logis:\r\n\r\n{link}\r\n\r\nSaate selle kirja, sest sündmuste logi igapäevane kiri on sisse lülitatud (Haldus > Hosti seaded > Logi).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

@@ -6061,6 +6061,14 @@
             "#text": "早于此天数的事件日志条目将删除访客的 IP 地址和用户代理，以及消息中的 IP 地址（隐私，例如 GDPR）。0：只要条目存在就保留。"
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "错误每日邮件"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "管理员每天收到一封邮件，其中包含过去一天事件日志中最常见的错误和警告，使用他们自己的语言。没有错误和警告的日子不发送邮件。"
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "事件日志的最大天数"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 个条目"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "……还有 {0} 个"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}：事件日志中有 {1} 个错误和警告"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname}：{forumlink}\r\n   "
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\n您好！\r\n\r\n{forumname} 的事件日志在过去一天中有 {count} 个错误和警告（{entries} 种不同的）。最常见的：\r\n\r\n{list}\r\n\r\n详细信息在事件日志中：\r\n\r\n{link}\r\n\r\n您收到此邮件是因为事件日志的每日邮件已开启（管理 > 主机设置 > 日志）。\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

@@ -6061,6 +6061,14 @@
             "#text": "Het IP-adres en de user agent van de bezoeker worden verwijderd uit de vermeldingen van het gebeurtenissenlogboek die ouder zijn dan dit aantal dagen, ook de IP-adressen in hun berichten (privacy, bijv. AVG). 0: ze blijven bewaard zolang de vermeldingen bestaan."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Dagelijkse e-mail met de fouten"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "De beheerders krijgen eenmaal per dag een e-mail met de meest voorkomende fouten en waarschuwingen van het gebeurtenislogboek van de afgelopen dag, in hun eigen taal. Op een dag zonder fouten en waarschuwingen wordt geen e-mail verstuurd."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Maximaal aantal dagen voor het gebeurtenissenlogboek"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 items"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… en nog {0}"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: {1} fouten en waarschuwingen in het gebeurtenislogboek"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} op {forumlink}\r\n   "
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nHallo!\r\n\r\nHet gebeurtenislogboek van {forumname} heeft {count} fouten en waarschuwingen van de afgelopen dag ({entries} verschillende). De meest voorkomende:\r\n\r\n{list}\r\n\r\nDe details staan in het gebeurtenislogboek:\r\n\r\n{link}\r\n\r\nU krijgt deze e-mail omdat de dagelijkse e-mail van het gebeurtenislogboek aan staat (Beheer > Hostinstellingen > Logboek).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

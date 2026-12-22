@@ -6061,6 +6061,14 @@
             "#text": "L'adresse IP et l'agent utilisateur du visiteur sont supprimés des entrées du journal des événements plus anciennes que ce nombre de jours, ainsi que les adresses IP dans leurs messages (confidentialité, p. ex. RGPD). 0 : elles sont conservées aussi longtemps que les entrées."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Mail quotidien des erreurs"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Les administrateurs reçoivent une fois par jour un mail avec les erreurs et avertissements les plus fréquents du journal des événements du dernier jour, dans leur propre langue. Aucun mail n'est envoyé un jour sans erreurs ni avertissements."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Nombre maximal de jours pour le journal des événements"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 entrées"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… et {0} de plus"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0} : {1} erreurs et avertissements dans le journal des événements"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} sur {forumlink}\r\n   "
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nBonjour !\r\n\r\nLe journal des événements de {forumname} contient {count} erreurs et avertissements du dernier jour ({entries} différents). Les plus fréquents :\r\n\r\n{list}\r\n\r\nLes détails sont dans le journal des événements :\r\n\r\n{link}\r\n\r\nVous recevez ce mail car le mail quotidien du journal des événements est activé (Admin > Paramètres de l'hôte > Journal).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

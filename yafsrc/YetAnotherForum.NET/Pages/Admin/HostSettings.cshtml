@@ -1819,6 +1819,13 @@
 					<input type="number" class="form-control" min="1" asp-for="Input.AuditLogMaxDays"/>
 				</div>
 				<div class="mb-3 col-md-6">
+					<label asp-for="Input.EventLogDigest" class="form-label" info-button="true"
+					       localized-tag="EVENTLOG_DIGEST"></label>
+					<div class="form-check form-switch">
+						<input type="checkbox" class="form-check-input" asp-for="Input.EventLogDigest"/>
+					</div>
+				</div>
+				<div class="mb-3 col-md-6">
 					<label asp-for="Input.MessageHistoryDaysToLog" class="form-label" info-button="true"
 					       localized-tag="MESSAGE_CHANGE_HISTORY"></label>
 					<input type="number" class="form-control" asp-for="Input.MessageHistoryDaysToLog"/>

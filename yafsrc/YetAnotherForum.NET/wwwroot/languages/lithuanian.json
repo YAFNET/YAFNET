@@ -6061,6 +6061,14 @@
             "#text": "Lankytojo IP adresas ir naršyklės identifikatorius pašalinami iš įvykių žurnalo įrašų, senesnių nei šis dienų skaičius, taip pat IP adresai jų pranešimuose (privatumas, pvz., BDAR). 0: jie saugomi tol, kol yra įrašai."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Kasdienis laiškas su klaidomis"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Administratoriai kartą per dieną gauna laišką su dažniausiomis paskutinės dienos įvykių žurnalo klaidomis ir įspėjimais, savo kalba. Dieną be klaidų ir įspėjimų laiškas nesiunčiamas."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Didžiausias įvykių žurnalo dienų skaičius"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 įrašų"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… ir dar {0}"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: įvykių žurnale {1} klaidų ir įspėjimų"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} adresu {forumlink}\r\n   "
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nSveiki!\r\n\r\nForumo {forumname} įvykių žurnale yra {count} klaidų ir įspėjimų per paskutinę dieną ({entries} skirtingų). Dažniausios:\r\n\r\n{list}\r\n\r\nIšsami informacija yra įvykių žurnale:\r\n\r\n{link}\r\n\r\nGaunate šį laišką, nes įjungtas kasdienis įvykių žurnalo laiškas (Administravimas > Pagrindiniai nustatymai > Žurnalas).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

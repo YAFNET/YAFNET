@@ -6061,6 +6061,14 @@
             "#text": "Địa chỉ IP và user agent của khách truy cập được xóa khỏi các mục nhật ký sự kiện cũ hơn số ngày này, cả các địa chỉ IP trong thông điệp của chúng (quyền riêng tư, ví dụ GDPR). 0: được giữ lại chừng nào các mục còn tồn tại."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Email hằng ngày về các lỗi"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Quản trị viên nhận mỗi ngày một email với các lỗi và cảnh báo thường gặp nhất của nhật ký sự kiện trong ngày qua, bằng ngôn ngữ của họ. Không có email nào được gửi vào ngày không có lỗi và cảnh báo."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Số ngày tối đa cho nhật ký sự kiện"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 mục"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… và {0} mục khác"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: {1} lỗi và cảnh báo trong nhật ký sự kiện"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} - {forumlink}\r\n   "
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nXin chào!\r\n\r\nNhật ký sự kiện của {forumname} có {count} lỗi và cảnh báo trong ngày qua ({entries} loại khác nhau). Thường gặp nhất:\r\n\r\n{list}\r\n\r\nChi tiết có trong nhật ký sự kiện:\r\n\r\n{link}\r\n\r\nBạn nhận được email này vì email hằng ngày của nhật ký sự kiện đang bật (Quản trị > Cài đặt máy chủ > Nhật ký).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

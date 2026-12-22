@@ -6061,6 +6061,14 @@
             "#text": "Adres IP i agent użytkownika odwiedzającego są usuwane z wpisów dziennika zdarzeń starszych niż ta liczba dni, a także adresy IP w ich komunikatach (prywatność, np. RODO). 0: są przechowywane tak długo jak wpisy."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Codzienna wiadomość z błędami"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Administratorzy otrzymują raz dziennie wiadomość z najczęstszymi błędami i ostrzeżeniami z dziennika zdarzeń z ostatniego dnia, w swoim języku. W dniu bez błędów i ostrzeżeń wiadomość nie jest wysyłana."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Maksymalna liczba dni dla dziennika zdarzeń"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 wpisów"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… i {0} więcej"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: {1} błędów i ostrzeżeń w dzienniku zdarzeń"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} - {forumlink}\r\n   "
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nWitaj!\r\n\r\nDziennik zdarzeń forum {forumname} zawiera {count} błędów i ostrzeżeń z ostatniego dnia ({entries} różnych). Najczęstsze:\r\n\r\n{list}\r\n\r\nSzczegóły są w dzienniku zdarzeń:\r\n\r\n{link}\r\n\r\nOtrzymujesz tę wiadomość, ponieważ codzienna wiadomość dziennika zdarzeń jest włączona (Administracja > Ustawienia hosta > Dziennik).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

@@ -1135,6 +1135,28 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the administrators of the board get a mail once a day with the most
+    /// frequent errors and warnings of the event log of the last day (no mail on a day without them).
+    /// </summary>
+    public bool EventLogDigest
+    {
+        get => this.Registry.GetValue("EventLogDigest", false);
+
+        set => this.Registry.SetValue("EventLogDigest", value);
+    }
+
+    /// <summary>
+    /// Gets or sets when (UTC, invariant round-trip format) the last mail with the errors and warnings of the event
+    /// log was sent.
+    /// </summary>
+    public string LastEventLogDigestSend
+    {
+        get => this.RegistryBoard.GetValue<string>("LastEventLogDigestSend", null);
+
+        set => this.RegistryBoard.SetValue("LastEventLogDigestSend", value);
+    }
+
+    /// <summary>
     /// Gets or sets how long a notification message is shown, in seconds.
     /// </summary>
     public int MessageNotifcationDuration

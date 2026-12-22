@@ -6061,6 +6061,14 @@
             "#text": "IP adresa a user agent návštevníka sa odstránia zo záznamov denníka udalostí starších ako tento počet dní, ako aj IP adresy v ich správach (ochrana súkromia, napr. GDPR). 0: zostávajú, kým existujú záznamy."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Denný e-mail s chybami"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Administrátori dostávajú raz denne e-mail s najčastejšími chybami a upozorneniami protokolu udalostí za posledný deň, vo svojom jazyku. V deň bez chýb a upozornení sa e-mail neposiela."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Maximálny počet dní pre denník udalostí"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 záznamov"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… a ďalších {0}"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: {1} chýb a upozornení v protokole udalostí"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} na {forumlink}\r\n"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nDobrý deň!\r\n\r\nProtokol udalostí fóra {forumname} obsahuje {count} chýb a upozornení za posledný deň ({entries} rôznych). Najčastejšie:\r\n\r\n{list}\r\n\r\nPodrobnosti sú v protokole udalostí:\r\n\r\n{link}\r\n\r\nTento e-mail dostávate, pretože je zapnutý denný e-mail protokolu udalostí (Administrácia > Nastavenia hostiteľa > Protokol).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

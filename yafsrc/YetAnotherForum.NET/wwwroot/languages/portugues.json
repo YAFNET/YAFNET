@@ -6061,6 +6061,14 @@
             "#text": "O endereço IP e o agente do utilizador do visitante são removidos das entradas do registo de eventos mais antigas do que este número de dias, bem como os endereços IP nas suas mensagens (privacidade, p. ex. RGPD). 0: são mantidos enquanto as entradas existirem."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "E-mail diário com os erros"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Os administradores recebem uma vez por dia um e-mail com os erros e avisos mais frequentes do registo de eventos do último dia, na sua própria língua. Num dia sem erros nem avisos não é enviado nenhum e-mail."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Número máximo de dias do registo de eventos"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 entradas"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… e mais {0}"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: {1} erros e avisos no registo de eventos"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} em {forumlink}\r\n"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nOlá!\r\n\r\nO registo de eventos de {forumname} tem {count} erros e avisos do último dia ({entries} diferentes). Os mais frequentes:\r\n\r\n{list}\r\n\r\nOs detalhes estão no registo de eventos:\r\n\r\n{link}\r\n\r\nRecebe este e-mail porque o e-mail diário do registo de eventos está ativo (Administração > Definições do anfitrião > Registo).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

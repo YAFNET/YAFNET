@@ -6045,6 +6045,14 @@
                     "#text": "The IP address and the user agent of the visitor are removed from the event log entries that are older than these days, also the IP addresses in their messages (privacy, e.g. GDPR). 0: they are kept as long as the entries."
                 },
                 {
+                    "@tag": "EVENTLOG_DIGEST",
+                    "#text": "Daily mail with the errors"
+                },
+                {
+                    "@tag": "EVENTLOG_DIGEST_HELP",
+                    "#text": "The administrators get a mail once a day with the most frequent errors and warnings of the event log of the last day, in their own language. No mail is sent on a day without errors and warnings."
+                },
+                {
                     "@tag": "EVENTLOG_MAX_DAYS",
                     "#text": "Max number of days for event log"
                 },
@@ -10501,6 +10509,14 @@
                 {
                     "@tag": "ENTRIES_50",
                     "#text": "50 Entries"
+                },
+                {
+                    "@tag": "EVENTLOG_DIGEST_MORE",
+                    "#text": "… and {0} more"
+                },
+                {
+                    "@tag": "EVENTLOG_DIGEST_SUBJECT",
+                    "#text": "{0}: {1} errors and warnings in the event log"
                 },
                 {
                     "@tag": "FONT_COLOR",
@@ -17981,6 +17997,10 @@
                 {
                     "@tag": "EMAILTOPIC_TEXT",
                     "#text": "\r\n     {message}\r\n\r\n     {forumname} at {forumlink}\r\n   "
+                },
+                {
+                    "@tag": "EVENTLOG_DIGEST_TEXT",
+                    "#text": "\r\nHello!\r\n\r\nThe event log of {forumname} has {count} errors and warnings of the last day ({entries} different ones). The most frequent:\r\n\r\n{list}\r\n\r\nThe details are in the event log:\r\n\r\n{link}\r\n\r\nYou get this mail because the daily mail of the event log is on (Admin > Host Settings > Log).\r\n"
                 },
                 {
                     "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",

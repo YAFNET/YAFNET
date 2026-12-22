@@ -6053,6 +6053,14 @@
             "#text": "Die IP-Adresse und der User-Agent des Besuchers werden aus den Einträgen des Ereignisprotokolls entfernt, die älter als diese Anzahl Tage sind, auch die IP-Adressen in ihren Meldungen (Datenschutz, z. B. DSGVO). 0: Sie bleiben so lange wie die Einträge erhalten."
           },
           {
+            "@tag": "EVENTLOG_DIGEST",
+            "#text": "Tägliche Mail mit den Fehlern"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_HELP",
+            "#text": "Die Administratoren bekommen einmal am Tag eine Mail mit den häufigsten Fehlern und Warnungen des Ereignisprotokolls vom letzten Tag, in ihrer eigenen Sprache. An einem Tag ohne Fehler und Warnungen wird keine Mail gesendet."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Maximale Anzahl Tage für das Ereignisprotokoll"
           },
@@ -10501,6 +10509,14 @@
           {
             "@tag": "ENTRIES_50",
             "#text": "50 Einträge"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_MORE",
+            "#text": "… und {0} weitere"
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_SUBJECT",
+            "#text": "{0}: {1} Fehler und Warnungen im Ereignisprotokoll"
           },
           {
             "@tag": "FONT_COLOR",
@@ -17964,6 +17980,10 @@
           {
             "@tag": "EMAILTOPIC_TEXT",
             "#text": "\r\n     {message}\r\n\r\n     {forumname} auf {forumlink}\r\n   "
+          },
+          {
+            "@tag": "EVENTLOG_DIGEST_TEXT",
+            "#text": "\r\nHallo!\r\n\r\nDas Ereignisprotokoll von {forumname} hat {count} Fehler und Warnungen vom letzten Tag ({entries} verschiedene). Die häufigsten:\r\n\r\n{list}\r\n\r\nDie Details stehen im Ereignisprotokoll:\r\n\r\n{link}\r\n\r\nDu bekommst diese Mail, weil die tägliche Mail des Ereignisprotokolls eingeschaltet ist (Administration > Host-Einstellungen > Protokoll).\r\n"
           },
           {
             "@tag": "NOTIFICATION_ON_BOT_USER_REGISTER_TEXT",
