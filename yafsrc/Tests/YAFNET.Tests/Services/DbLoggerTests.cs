@@ -108,6 +108,37 @@ public class DbLoggerTests
     }
 
     [Test]
+    [Description("The stack trace of an error contains the inner exceptions with their messages")]
+    public void Inner_Exception_Test()
+    {
+        Exception exception;
+
+        try
+        {
+            try
+            {
+                throw new ArgumentException("the real cause");
+            }
+            catch (ArgumentException inner)
+            {
+                throw new InvalidOperationException("wrapper", inner);
+            }
+        }
+        catch (InvalidOperationException ex)
+        {
+            exception = ex;
+        }
+
+        this.logger.Error(exception, "error message");
+
+        var error = Description(this.Entries().Single());
+        error["ExceptionMessage"].ToString().Should().Be("wrapper");
+        error["ExceptionStackTrace"].ToString().Should()
+            .Contain("System.ArgumentException: the real cause")
+            .And.Contain(nameof(this.Inner_Exception_Test));
+    }
+
+    [Test]
     [Description("The description is saved in the same json format as with Newtonsoft.Json: all values (missing ones as null), texts not escaped")]
     public void Description_Json_Format_Test()
     {

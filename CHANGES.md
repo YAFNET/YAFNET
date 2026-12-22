@@ -5,6 +5,7 @@ YetAnotherForum.NET Changelog
 ## 🐞 Bug fixes
 * A culture of the board or of a user that does not exist (e.g. "de-xyz!", saved directly in the database): loading the texts failed with "Culture is not supported"; the culture of the language file is used now
 * Posts: a right click on a post opened an empty context menu when it had no items (e.g. for a guest), the menu of the browser opens now; the items for a selected text (copy, search, quote) stayed in the menu after the text was no longer selected
+* Admin > Event Log: an error only showed the message and the stack trace of the outer exception, the inner exceptions (often the real cause, e.g. the error of the database) were missing; the whole exception with its inner exceptions is saved now
 
 # YetAnotherForum.NET v4.2.2
 ## 💫 New Features

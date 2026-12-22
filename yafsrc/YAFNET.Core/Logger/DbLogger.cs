@@ -275,7 +275,8 @@ public class DbLogger : ILogger, IHaveServiceLocator
             userAgent = httpContext.Request.Headers.UserAgent.ToString();
         }
 
-        // all values are written, missing ones as null (Admin > Event Log and Spam Log read them)
+        // all values are written, missing ones as null (Admin > Event Log and Spam Log read them); the stack trace
+        // is the whole text of the exception, with the inner exceptions (often the real cause, e.g. the SQL error)
         var values = new JsonObject
                          {
                              ["Message"] = message,
@@ -283,7 +284,7 @@ public class DbLogger : ILogger, IHaveServiceLocator
                              ["Url"] = url,
                              ["UserAgent"] = userAgent,
                              ["ExceptionMessage"] = exception?.Message,
-                             ["ExceptionStackTrace"] = exception?.StackTrace,
+                             ["ExceptionStackTrace"] = exception?.ToString(),
                              ["ExceptionSource"] = exception?.Source
                          };
 
