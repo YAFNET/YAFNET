@@ -96,7 +96,7 @@ public static class ILoggerExtensions
 
         using (logger.BeginScope(logEntry))
         {
-            logger.Log(LogLevel.Error, message);
+            logger.Log(eventType.ToLogLevel(), exception, message);
         }
     }
 }
