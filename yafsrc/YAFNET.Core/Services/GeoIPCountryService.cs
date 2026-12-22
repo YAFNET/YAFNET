@@ -1,144 +1,92 @@
-﻿/* GeoIPCountry.cs
- * Legal Notice:
- * Copyright (C) 2008 MaxMind, Inc.  All Rights Reserved.
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
  *
- * This library is free software; you can redistribute it and/or
- * modify it under the terms of the GNU General Public
- * License as published by the Free Software Foundation; either
- * version 2 of the License, or (at your option) any later version.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * See the NOTICE file distributed with this work for additional
+ * information regarding copyright ownership.
+ * You may obtain a copy of the License at
  *
- * This library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
- * General Public License for more details.
+ *     https://www.apache.org/licenses/LICENSE-2.0
  *
- * You should have received a copy of the GNU General Public
- * License along with this library; if not, write to the Free Software
- * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
  */
 
+namespace YAF.Core.Services;
+
 using System;
-using System.Buffers.Binary;
+using System.Globalization;
 using System.IO;
+using System.Net;
 
 using Microsoft.AspNetCore.Hosting;
 
 using YAF.Types.Objects;
 
-namespace YAF.Core.Services;
-
 /// <summary>
-/// This code is based on MaxMind's original C# code, which was ported from Java.
-/// This version is very simplified and does not support a majority of features for speed.
+/// Gets the country of an IP address from the file <c>GeoIP.dat</c> in the web root, a country database for IPv6 in the
+/// GeoIP Legacy format (the IPv4 addresses are stored as <c>::ffff:a.b.c.d</c>).
 /// </summary>
+/// <remarks>
+/// The file is a binary tree: a node has two records (for the next bit 0 and 1 of the address) of three bytes (little endian).
+/// A record is the number of the next node, or from <see cref="FirstCountry"/> on the number of a country.
+/// </remarks>
 public class GeoIpCountryService : IGeoIpCountryService, IHaveServiceLocator
 {
     /// <summary>
-    /// The size of a record (two 3 byte pointers) in the database.
+    /// The name of the database file.
     /// </summary>
-    private const int RecordLength = 6;
+    private const string FileName = "GeoIP.dat";
 
     /// <summary>
-    /// The geo data, the cached database is shared by all requests, it is only read (no stream position).
+    /// The size of a record in bytes.
     /// </summary>
-    private readonly byte[] geoData;
+    private const int RecordSize = 3;
 
     /// <summary>
-    /// hard coded position of where country data starts in the data file.
+    /// The records from this value on are countries, the lower ones are nodes.
     /// </summary>
-    private const long CountryBegin = 16776960;
+    private const int FirstCountry = 0xFFFF00;
 
     /// <summary>
-    /// The GeoIP database name. This is the combined MaxMind GeoIP Legacy database
-    /// (COUNTRY_EDITION_V6) which contains both IPv4 and IPv6 data.
+    /// The code of an address without a country.
     /// </summary>
-    private const string DatabaseName = "GeoIP.dat";
+    private const string UnknownCode = "--";
 
     /// <summary>
-    /// The country codes
+    /// The country codes in the order of their numbers in the database.
     /// </summary>
-    private readonly static string[] CountryCodes =
-    [
-        "--", "AP", "EU", "AD", "AE", "AF", "AG", "AI", "AL", "AM", "AN", "AO", "AQ", "AR", "AS",
-        "AT", "AU", "AW", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BM", "BN",
-        "BO", "BR", "BS", "BT", "BV", "BW", "BY", "BZ", "CA", "CC", "CD", "CF", "CG", "CH", "CI",
-        "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CX", "CY", "CZ", "DE", "DJ", "DK", "DM",
-        "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FM", "FO", "FR",
-        "FX", "GA", "GB", "GD", "GE", "GF", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GS",
-        "GT", "GU", "GW", "GY", "HK", "HM", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IN", "IO",
-        "IQ", "IR", "IS", "IT", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR",
-        "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA",
-        "MC", "MD", "MG", "MH", "MK", "ML", "MM", "MN", "MO", "MP", "MQ", "MR", "MS", "MT", "MU",
-        "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NF", "NG", "NI", "NL", "NO", "NP", "NR",
-        "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PN", "PR", "PS", "PT",
-        "PW", "PY", "QA", "RE", "RO", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI",
-        "SJ", "SK", "SL", "SM", "SN", "SO", "SR", "ST", "SV", "SY", "SZ", "TC", "TD", "TF", "TG",
-        "TH", "TJ", "TK", "TM", "TN", "TO", "TL", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "UM",
-        "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VI", "VN", "VU", "WF", "WS", "YE", "YT", "RS",
-        "ZA", "ZM", "ME", "ZW", "A1", "A2", "O1", "AX", "GG", "IM", "JE", "BL", "MF"
-    ];
-
-    /// <summary>
-    /// List of countries names
-    /// </summary>
-    private readonly static string[] CountryNames =
-    [
-        "N/A","Asia/Pacific Region","Europe","Andorra","United Arab Emirates","Afghanistan",
-            "Antigua and Barbuda","Anguilla","Albania","Armenia","Netherlands Antilles","Angola",
-            "Antarctica","Argentina","American Samoa","Austria","Australia","Aruba","Azerbaijan",
-            "Bosnia and Herzegovina","Barbados","Bangladesh","Belgium","Burkina Faso","Bulgaria",
-            "Bahrain","Burundi","Benin","Bermuda","Brunei Darussalam","Bolivia","Brazil","Bahamas",
-            "Bhutan","Bouvet Island","Botswana","Belarus","Belize","Canada","Cocos (Keeling) Islands",
-            "Congo, The Democratic Republic of the","Central African Republic","Congo","Switzerland",
-            "Cote D'Ivoire","Cook Islands","Chile","Cameroon","China","Colombia","Costa Rica","Cuba",
-            "Cape Verde","Chrismas Island","Cyprus","Czech Republic","Germany","Djibouti","Denmark",
-            "Dominica","Dominican Republic","Algeria","Ecuador","Estonia","Egypt","Western Sahara",
-            "Eritrea","Spain","Ethiopia","Finland","Fiji","Falkland Islands (Malvinas)",
-            "Micronesia, Federated States of","Faroe Islands","France","France, Metropolitan","Gabon",
-            "United Kingdom","Grenada","Georgia","French Guiana","Ghana","Gibraltar","Greenland",
-            "Gambia","Guinea","Guadeloupe","Equatorial Guinea","Greece",
-            "South Georgia and the South Sandwich Islands","Guatemala","Guam","Guinea-Bissau","Guyana",
-            "Hong Kong","Heard Island and McDonald Islands","Honduras","Croatia","Haiti","Hungary",
-            "Indonesia","Ireland","Israel","India","British Indian Ocean Territory","Iraq",
-            "Iran, Islamic Republic of","Iceland","Italy","Jamaica","Jordan","Japan","Kenya",
-            "Kyrgyzstan","Cambodia","Kiribati","Comoros","Kitts and Nevis",
-            "Korea, Democratic People's Republic of","Korea, Republic of","Kuwait","Cayman Islands",
-            "Kazakstan","Lao People's Democratic Republic","Lebanon","Lucia","Liechtenstein",
-            "Sri Lanka","Liberia","Lesotho","Lithuania","Luxembourg","Latvia","Libyan Arab Jamahiriya",
-            "Morocco","Monaco","Moldova, Republic of","Madagascar","Marshall Islands","Macedonia",
-            "Mali","Myanmar","Mongolia","Macau","Northern Mariana Islands","Martinique","Mauritania",
-            "Montserrat","Malta","Mauritius","Maldives","Malawi","Mexico","Malaysia","Mozambique",
-            "Namibia","New Caledonia","Niger","Norfolk Island","Nigeria","Nicaragua","Netherlands",
-            "Norway","Nepal","Nauru","Niue","New Zealand","Oman","Panama","Peru","French Polynesia",
-            "Papua New Guinea","Philippines","Pakistan","Poland","Pierre and Miquelon",
-            "Pitcairn Islands","Puerto Rico","Palestinian Territory","Portugal","Palau","Paraguay",
-            "Qatar","Reunion","Romania","Russian Federation","Rwanda","Saudi Arabia",
-            "Solomon Islands","Seychelles","Sudan","Sweden","Singapore","Helena","Slovenia",
-            "Svalbard and Jan Mayen","Slovakia","Sierra Leone","San Marino","Senegal","Somalia",
-            "Suriname","Sao Tome and Principe","El Salvador","Syrian Arab Republic","Swaziland",
-            "Turks and Caicos Islands","Chad","French Southern Territories","Togo","Thailand",
-            "Tajikistan","Tokelau","Turkmenistan","Tunisia","Tonga","Timor-Leste","Turkey",
-            "Trinidad and Tobago","Tuvalu","Taiwan","Tanzania, United Republic of","Ukraine","Uganda",
-            "United States Minor Outlying Islands","United States","Uruguay","Uzbekistan",
-            "Vatican City State","Vincent and the Grenadines","Venezuela",
-            "Virgin Islands, British","Virgin Islands, U.S.","Vietnam","Vanuatu","Wallis and Futuna",
-            "Samoa","Yemen","Mayotte","Serbia","South Africa","Zambia","Montenegro","Zimbabwe",
-            "Anonymous Proxy","Satellite Provider","Other","Aland Islands","Guernsey","Isle of Man",
-            "Jersey","Barthelemy","Martin"
-    ];
+    private static readonly string[] Codes =
+        """
+        -- AP EU AD AE AF AG AI AL AM CW AO AQ AR AS AT AU AW AZ BA
+        BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BV BW BY BZ CA CC
+        CD CF CG CH CI CK CL CM CN CO CR CU CV CX CY CZ DE DJ DK DM
+        DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR SX GA GB GD GE
+        GF GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU
+        ID IE IL IN IO IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR
+        KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD MG MH MK
+        ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG
+        NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT
+        PW PY QA RE RO RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN
+        SO SR ST SV SY SZ TC TD TF TG TH TJ TK TM TN TO TL TR TT TV
+        TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT RS
+        ZA ZM ME ZW A1 A2 O1 AX GG IM JE BL MF BQ SS
+        """.Split([' ', '\r', '\n'], StringSplitOptions.RemoveEmptyEntries);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="GeoIpCountryService"/> class.
     /// </summary>
     /// <param name="serviceLocator">The service locator.</param>
-    /// <exception cref="ArgumentException">File does not exist!</exception>
     public GeoIpCountryService(IServiceLocator serviceLocator)
     {
         this.ServiceLocator = serviceLocator;
-
-        this.geoData = this.Get<IDataCache>().GetOrSet(
-            Constants.Cache.GeoIpData,
-            this.GeoDataFileToMemory);
     }
 
     /// <summary>
@@ -147,141 +95,96 @@ public class GeoIpCountryService : IGeoIpCountryService, IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Checks if the GeoIP database file exists in the web root (cached).
+    /// Gets the path of the database file.
     /// </summary>
-    /// <returns><see langword="true"/> if the file exists.</returns>
+    private string FilePath => Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, FileName);
+
+    /// <inheritdoc />
     public bool DatabaseExists()
     {
-        return this.Get<IDataCache>().GetOrSet(
-            Constants.Cache.GeoIpDataCheck,
-            this.CheckDatabaseFileExists);
+        return this.Get<IDataCache>().GetOrSet(Constants.Cache.GeoIpDataCheck, () => File.Exists(this.FilePath));
     }
 
-    /// <summary>
-    /// Gets the name of the country from the ip address.
-    /// </summary>
-    /// <param name="ipAddress">The ip address.</param>
-    /// <returns>The country name and code</returns>
+    /// <inheritdoc />
     public GeoIpData GetCountry(string ipAddress)
     {
-        IPAddress address;
-        try
-        {
-            address = IPAddress.Parse(ipAddress);
-        }
-        catch (FormatException)
-        {
-            return new GeoIpData
-            {
-                CountryName = "N/A",
-                CountryCode = "--"
-            };
-        }
-
-        return this.GetCountry(address);
+        return this.GetCountry(IPAddress.TryParse(ipAddress, out var address) ? address : null);
     }
 
-    /// <summary>
-    /// Gets the name of the country from the ip address.
-    /// </summary>
-    /// <param name="ipAddress">The ip address.</param>
-    /// <returns>The country name and code</returns>
+    /// <inheritdoc />
     public GeoIpData GetCountry(IPAddress ipAddress)
     {
-        var index = this.FindIndex(ipAddress);
+        var code = ipAddress is null ? UnknownCode : FindCode(this.LoadDatabase(), ipAddress);
 
-        var data = new GeoIpData
+        return new GeoIpData { CountryCode = code, CountryName = GetName(code) };
+    }
+
+    /// <summary>
+    /// Follows the bits of the address through the tree until a country is found.
+    /// </summary>
+    /// <param name="database">The content of the database file.</param>
+    /// <param name="ipAddress">The IP address.</param>
+    /// <returns>The country code, <c>--</c> if the address has no country or the database is empty or damaged.</returns>
+    private static string FindCode(ReadOnlySpan<byte> database, IPAddress ipAddress)
+    {
+        var address = ipAddress.MapToIPv6().GetAddressBytes();
+        var node = 0;
+
+        for (var bit = 0; bit < address.Length * 8; bit++)
         {
-            CountryName = CountryNames[index],
-            CountryCode = CountryCodes[index]
-        };
+            var branch = (address[bit / 8] >> (7 - (bit % 8))) & 1;
+            var offset = ((node * 2) + branch) * RecordSize;
 
-        return data;
-    }
-
-    /// <summary>
-    /// Checks if the database file exists.
-    /// </summary>
-    /// <returns><see langword="true"/> if the file exists.</returns>
-    private bool CheckDatabaseFileExists()
-    {
-        var path = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, DatabaseName);
-
-        var fi = new FileInfo(path);
-
-        return fi.Exists;
-    }
-
-    /// <summary>
-    /// Loads the Geo data file in to memory.
-    /// </summary>
-    /// <returns>The geo database file (empty if the file does not exist)</returns>
-    private byte[] GeoDataFileToMemory()
-    {
-        var path = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, DatabaseName);
-
-        var fi = new FileInfo(path);
-
-        return fi.Exists ? File.ReadAllBytes(fi.FullName) : [];
-    }
-
-    private int FindIndex(IPAddress ip)
-    {
-        var index = this.SeekCountry(AddressToUInt128(ip));
-
-        // a missing or damaged database gives no country
-        return index < CountryCodes.Length ? Convert.ToInt32(index) : 0;
-    }
-
-    /// <summary>
-    /// Converts an IPv4 or IPv6 address into its 128-bit numeric equivalent, for reading
-    /// from the combined IPv4/IPv6 geo database. IPv4 addresses are mapped to their
-    /// IPv4-mapped IPv6 representation (::ffff:a.b.c.d), which is how the database stores them.
-    /// </summary>
-    /// <param name="ip">The ip.</param>
-    /// <returns>System.UInt128.</returns>
-    private static UInt128 AddressToUInt128(IPAddress ip)
-    {
-        var bytes = ip.MapToIPv6().GetAddressBytes();
-
-        var upper = BinaryPrimitives.ReadUInt64BigEndian(bytes.AsSpan(0, 8));
-        var lower = BinaryPrimitives.ReadUInt64BigEndian(bytes.AsSpan(8, 8));
-
-        return new UInt128(upper, lower);
-    }
-
-    /// <summary>
-    /// Traverses the GeoIP binary data looking for a country code based
-    /// on the IP address mask
-    /// </summary>
-    /// <param name="ipNumber">The ip number.</param>
-    /// <returns>The index of the country (0 if the database has no entry).</returns>
-    private long SeekCountry(UInt128 ipNumber)
-    {
-        long offset = 0;
-
-        for (var depth = 127; depth >= 0; depth--)
-        {
-            var position = RecordLength * offset;
-
-            if (position + RecordLength > this.geoData.Length)
+            if (offset + RecordSize > database.Length)
             {
-                return 0;
+                return UnknownCode;
             }
 
-            // each record holds the pointers for bit 0 and bit 1 (3 bytes little endian each)
-            var start = (int)position + ((ipNumber & (UInt128.One << depth)) > 0 ? 3 : 0);
+            var record = database[offset] | (database[offset + 1] << 8) | (database[offset + 2] << 16);
 
-            long next = this.geoData[start] | this.geoData[start + 1] << 8 | this.geoData[start + 2] << 16;
-
-            if (next >= CountryBegin)
+            if (record >= FirstCountry)
             {
-                return next - CountryBegin;
+                var country = record - FirstCountry;
+
+                return country < Codes.Length ? Codes[country] : UnknownCode;
             }
 
-            offset = next;
+            node = record;
         }
 
-        throw new IOException("Cannot seek GeoIP database");
+        return UnknownCode;
+    }
+
+    /// <summary>
+    /// Gets the English name of a country.
+    /// </summary>
+    /// <param name="code">The country code.</param>
+    /// <returns>The name, the code if it is no country (e.g. <c>EU</c>), <c>N/A</c> for an unknown country.</returns>
+    private static string GetName(string code)
+    {
+        if (code == UnknownCode)
+        {
+            return "N/A";
+        }
+
+        try
+        {
+            return new RegionInfo(code).EnglishName;
+        }
+        catch (ArgumentException)
+        {
+            return code;
+        }
+    }
+
+    /// <summary>
+    /// Loads the database file, all requests share the cached content (it is only read).
+    /// </summary>
+    /// <returns>The content of the file, empty if it does not exist.</returns>
+    private byte[] LoadDatabase()
+    {
+        return this.Get<IDataCache>().GetOrSet(
+            Constants.Cache.GeoIpData,
+            () => File.Exists(this.FilePath) ? File.ReadAllBytes(this.FilePath) : []);
     }
 }

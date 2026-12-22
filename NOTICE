@@ -35,10 +35,6 @@ WebPush (modified, yafsrc/WebEssentials.PWA/WebPush)
   Mozilla Public License 2.0, see yafsrc/WebEssentials.PWA/WebPush/LICENSE.md
   The source code is available at https://github.com/YAFNET/YAFNET
 
-GeoIP country lookup (modified, yafsrc/YAFNET.Core/Services/GeoIPCountryService.cs)
-  Copyright (C) 2008 MaxMind, Inc.
-  GNU General Public License, version 2 or later, see the header of the file
-
 EmojiOne helper (yafsrc/YAFNET.Core/Utilities/StringUtils/EmojiOne*.cs)
   Copyright (c) 2016 Linus Birgerstam
   MIT License, see the header of the files

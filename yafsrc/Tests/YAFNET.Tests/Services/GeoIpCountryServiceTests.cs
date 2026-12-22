@@ -142,6 +142,53 @@ public class GeoIpCountryServiceTests
         service.GetCountry("8.8.8.8").CountryCode.Should().Be("--");
     }
 
+    [TestCase("2c0f:fa20::1", "SS", "South Sudan")]
+    [TestCase("2a10:cdc0::1", "BQ", null)]
+    [TestCase("2a0f:5680::1", "CW", null)]
+    [TestCase("2a09:bac6:5668::1", "SX", null)]
+    [TestCase("::ffff:8.8.8.8", "US", "United States")]
+    [Description("The countries at the end of the list, the successors of the Netherlands Antilles, and an IPv4 address mapped to IPv6")]
+    public void Get_Country_Codes_Test(string ipAddress, string code, string name)
+    {
+        Assume.That(File.Exists(Path.Combine(WebRoot, "GeoIP.dat")), "the GeoIP database of the web project is missing");
+
+        var country = this.CreateService().GetCountry(ipAddress);
+
+        country.CountryCode.Should().Be(code);
+
+        if (name != null)
+        {
+            country.CountryName.Should().Be(name);
+        }
+    }
+
+    [Test]
+    [Description("A damaged database file finds nothing, the lookup does not fail")]
+    public void Damaged_Database_Test()
+    {
+        var folder = Directory.CreateTempSubdirectory("yaf-geoip-");
+
+        try
+        {
+            // the first node points to a node behind the end of the file
+            File.WriteAllBytes(Path.Combine(folder.FullName, "GeoIP.dat"), [9, 0, 0, 9, 0, 0, 1]);
+            this.environment.WebRootPath.Returns(folder.FullName);
+
+            this.CreateService().GetCountry("8.8.8.8").CountryCode.Should().Be("--");
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+
+    [Test]
+    [Description("Without an address there is no country")]
+    public void Null_Address_Test()
+    {
+        this.CreateService().GetCountry((string)null).CountryCode.Should().Be("--");
+    }
+
     private IGeoIpCountryService CreateService()
     {
         return new GeoIpCountryService(this.board.Current.ServiceLocator);
