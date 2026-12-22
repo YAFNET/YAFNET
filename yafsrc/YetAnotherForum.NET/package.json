@@ -16,7 +16,7 @@
 		"postcss": "^8.5.35",
 		"sass": "^1.109.0",
 		"style-loader": "^4.0.0",
-		"ts-loader": "^9.6.2",
+		"ts-loader": "^10.0.0",
 		"typescript": "npm:@typescript/typescript6@^6.0.2",
 		"webp-converter": "^3.0.1",
 		"webpack": "^5.114.0",
