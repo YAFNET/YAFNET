@@ -27,6 +27,8 @@ using System.Diagnostics.CodeAnalysis;
 namespace YAF.Core.Membership;
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -93,15 +95,7 @@ public class SQLPasswordHasher : PasswordHasher<AspNetUsers>
                 // passwords are case-sensitive
                 MembershipPasswordFormat.Clear => FixedTimeEquals(providedPassword, passwordHash, false),
 
-                // YAF.NET 1.x before the membership provider: the MD5 hash (hex) of the password, without salt
-                MembershipPasswordFormat.Hashed when salt.Length == 0 => FixedTimeEquals(
-                    Md5Hex(providedPassword),
-                    passwordHash,
-                    true),
-
-                // ASP.NET membership hashes (salt + password) and hashes of the old YAF provider (password + salt)
-                MembershipPasswordFormat.Hashed => FixedTimeEquals(Hash(providedPassword, salt, true), passwordHash, Config.LegacyMembershipHashHex)
-                                                   || FixedTimeEquals(Hash(providedPassword, salt, false), passwordHash, Config.LegacyMembershipHashHex),
+                MembershipPasswordFormat.Hashed => VerifyHashed(providedPassword, passwordHash, salt),
 
                 // Encrypted (legacy machineKey-based) passwords cannot be re-derived here without the
                 // original ASP.NET machineKey configuration. Rather than perform a comparison that can
@@ -113,13 +107,56 @@ public class SQLPasswordHasher : PasswordHasher<AspNetUsers>
     }
 
     /// <summary>
-    /// Gets the MD5 hash (hex) of the password, the passwords of YAF.NET 1.x before the membership provider.
+    /// Verifies a hashed legacy password: the hashes of the ASP.NET membership (salt + password) and of the YAF
+    /// provider (password + salt), and the hashes without salt: the YAF provider with <c>useSalt="false"</c> hashed
+    /// the password alone (the salt is empty, or an old one that is not used) with the hash algorithm of the
+    /// membership (<c>SHA1</c> in the recommended web.config, <c>MD5</c> without it), YAF.NET 1.x before the
+    /// membership provider saved the MD5 hash of the password.
     /// </summary>
-    /// <param name="password">The password.</param>
-    /// <returns>The hash as upper case hex.</returns>
-#pragma warning disable S4790 // only to verify the passwords of old versions, they are replaced at the login
-    private static string Md5Hex(string password) => Convert.ToHexString(MD5.HashData(Encoding.UTF8.GetBytes(password)));
-#pragma warning restore S4790
+    /// <param name="password">The provided password.</param>
+    /// <param name="stored">The stored hash.</param>
+    /// <param name="salt">The stored salt (base64), can be empty.</param>
+    /// <returns><c>true</c> if the password matches.</returns>
+    private static bool VerifyHashed(string password, string stored, string salt)
+    {
+        if (salt.Length > 0
+            && (FixedTimeEquals(Hash(password, salt, true), stored, Config.LegacyMembershipHashHex)
+                || FixedTimeEquals(Hash(password, salt, false), stored, Config.LegacyMembershipHashHex)))
+        {
+            return true;
+        }
+
+        // without salt: the algorithm of the length of the hash (the web.config of the old version is gone) or the
+        // configured one, as hex (in any case) or base64
+        var matches = false;
+
+        foreach (var algorithm in UnsaltedAlgorithms(stored))
+        {
+            matches |= FixedTimeEquals(HashHelper.Hash(password, algorithm, null, true, HashCaseType.None), stored, true);
+            matches |= FixedTimeEquals(HashHelper.Hash(password, algorithm, null, false, HashCaseType.None), stored, false);
+        }
+
+        return matches;
+    }
+
+    /// <summary>
+    /// Gets the hash algorithms a hash without salt can have: the configured one and the ones whose hash (as hex or
+    /// base64) has the length of the stored hash.
+    /// </summary>
+    /// <param name="stored">The stored hash.</param>
+    /// <returns>The hash algorithms.</returns>
+    private static IEnumerable<HashAlgorithmType> UnsaltedAlgorithms(string stored)
+    {
+        var bySize = new (HashAlgorithmType Algorithm, int Bytes)[]
+                         {
+                             (HashAlgorithmType.MD5, 16), (HashAlgorithmType.SHA1, 20), (HashAlgorithmType.SHA256, 32),
+                             (HashAlgorithmType.SHA384, 48), (HashAlgorithmType.SHA512, 64)
+                         };
+
+        return bySize
+            .Where(a => stored.Length == a.Bytes * 2 || stored.Length == ((a.Bytes + 2) / 3) * 4)
+            .Select(a => a.Algorithm).Prepend(Config.LegacyMembershipHashAlgorithmType).Distinct();
+    }
 
     /// <summary>
     /// Hashes the password like the legacy membership provider.

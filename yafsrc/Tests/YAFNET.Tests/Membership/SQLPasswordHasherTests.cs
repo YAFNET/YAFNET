@@ -155,6 +155,33 @@ public class SQLPasswordHasherTests
         this.Verify($"{Stored}|1|", "upgrade-pass-1234").Should().Be(PasswordVerificationResult.Failed);
     }
 
+    [TestCase("")]
+    [TestCase(Salt)]
+    [Description("The YAF provider with useSalt=\"false\" (hashHex=\"true\" hashCase=\"lower\", SHA1 of the recommended web.config) hashed the password without salt, the salt is empty or an old one that was not used; the default settings verify it")]
+    public void Yaf_Provider_Without_Salt_Test(string salt)
+    {
+        var stored = Convert.ToHexString(SHA1.HashData(Encoding.UTF8.GetBytes("Secret1!"))).ToLowerInvariant();
+
+        this.Verify($"{stored}|1|{salt}", "Secret1!").Should().Be(PasswordVerificationResult.SuccessRehashNeeded);
+        this.Verify($"{stored.ToUpperInvariant()}|1|{salt}", "Secret1!").Should().Be(PasswordVerificationResult.SuccessRehashNeeded);
+        this.Verify($"{stored}|1|{salt}", "secret1!").Should().Be(PasswordVerificationResult.Failed);
+        this.Verify($"{stored}|1|{salt}", "wrong").Should().Be(PasswordVerificationResult.Failed);
+    }
+
+    [TestCase(HashAlgorithmType.MD5, true)]
+    [TestCase(HashAlgorithmType.MD5, false)]
+    [TestCase(HashAlgorithmType.SHA1, false)]
+    [TestCase(HashAlgorithmType.SHA256, true)]
+    [TestCase(HashAlgorithmType.SHA512, false)]
+    [Description("A hash without salt is verified with the algorithm of its length (hex or base64), not only with the configured one")]
+    public void Without_Salt_Any_Algorithm_Test(HashAlgorithmType algorithm, bool hex)
+    {
+        var stored = HashHelper.Hash("Secret1!", algorithm, null, hex, HashCaseType.None);
+
+        this.Verify($"{stored}|1|", "Secret1!").Should().Be(PasswordVerificationResult.SuccessRehashNeeded);
+        this.Verify($"{stored}|1|", "wrong").Should().Be(PasswordVerificationResult.Failed);
+    }
+
     [Test]
     [Description("Hex hashes are compared ignoring the case of the hex digits")]
     public void Hex_Hash_Test()

@@ -173,7 +173,7 @@ public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
             userSources.Add(
                 $"""
                  SELECT m.ApplicationId, CAST(m.UserId AS NVARCHAR(56)),
-                     m.UserName, m.Password + '|' + CAST(m.PasswordFormat AS VARCHAR) + '|' + m.PasswordSalt,
+                     m.UserName, m.Password + '|' + CAST(m.PasswordFormat AS VARCHAR) + '|' + ISNULL(m.PasswordSalt, ''),
                      CAST(NEWID() AS NVARCHAR(56)), 1, 0, 0,
                      CASE WHEN m.IsLockedOut = 1 THEN DATEADD(YEAR, 1000, SYSUTCDATETIME()) END, 1, 0,
                      m.Email, m.UsernameLwd, ISNULL(m.LastActivity, CAST('1753-01-01' AS DATETIME)), 0, ISNULL(m.IsApproved, 0), 0,

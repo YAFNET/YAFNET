@@ -21,6 +21,7 @@ YetAnotherForum.NET Changelog
 * Posts: a right click on a post opened an empty context menu when it had no items (e.g. for a guest), the menu of the browser opens now; the items for a selected text (copy, search, quote) stayed in the menu after the text was no longer selected
 * Admin > Event Log: an error only showed the message and the stack trace of the outer exception, the inner exceptions (often the real cause, e.g. the error of the database) were missing; the whole exception with its inner exceptions is saved now
 * Logging: the entries of the forum were passed to the other loggers of ASP.NET Core (console, Windows event log, Application Insights, ...) with the wrong level, e.g. a failed login, a banned IP address or a suspended user as an error and some errors as information (the Windows event log only keeps warnings and errors, so these errors were missing there), and without their exception; the level of the event type and the exception are passed now
+* Upgrade from 2.x: the passwords of a forum whose YAF membership provider had useSalt="false" did not work (the provider hashed the password without salt, e.g. with SHA1 of the recommended web.config, 4.x only tried MD5 for a hash without salt); a hash without salt is now verified with the algorithm of its length (MD5, SHA1, SHA256, SHA384, SHA512), as hex or base64, also when the user has an old salt that was not used; a missing salt (NULL) no longer empties the migrated password
 
 # YetAnotherForum.NET v4.2.2
 ## 💫 New Features
