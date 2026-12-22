@@ -169,7 +169,7 @@ public class BadWordReplace : IBadWordReplace, IHaveServiceLocator
                         {
                             // disable this regular expression henceforth...
                             item.Active = false;
-                            this.Logger.BadWordRegexFailed(item.BadWordRegEx);
+                            this.Logger.BadWordRegexFailed(item.BadWordRegEx.ToString());
                         }
 #endif
                 });

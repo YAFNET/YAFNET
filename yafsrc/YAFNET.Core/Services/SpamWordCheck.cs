@@ -144,7 +144,7 @@ public class SpamWordCheck : ISpamWordCheck, IHaveServiceLocator
             {
                 // disable this regular expression henceforth...
                 item.Active = false;
-                this.Logger.SpamWordRegexFailed(item.SpamWordRegEx);
+                this.Logger.SpamWordRegexFailed(item.SpamWordRegEx.ToString());
             }
 
 #endif
