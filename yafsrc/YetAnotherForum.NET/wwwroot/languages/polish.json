@@ -5988,6 +5988,14 @@
             "#text": "Ustawia działanie klawisza Enter, np. czy jako separator akapitów ma być używany element 'br' czy pusty element 'p'."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Usuń adresy IP po (dniach)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Adres IP i agent użytkownika odwiedzającego są usuwane z wpisów dziennika zdarzeń starszych niż ta liczba dni, a także adresy IP w ich komunikatach (prywatność, np. RODO). 0: są przechowywane tak długo jak wpisy."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Maksymalna liczba dni dla dziennika zdarzeń"
           },

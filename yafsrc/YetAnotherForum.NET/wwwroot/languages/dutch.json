@@ -5988,6 +5988,14 @@
             "#text": "Bepaalt het gedrag van de Enter-toets, bijvoorbeeld of een 'br'- of een leeg 'p'-element als scheiding tussen alinea's wordt gebruikt bij het inspringen van tekst."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "IP-adressen verwijderen na (dagen)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Het IP-adres en de user agent van de bezoeker worden verwijderd uit de vermeldingen van het gebeurtenissenlogboek die ouder zijn dan dit aantal dagen, ook de IP-adressen in hun berichten (privacy, bijv. AVG). 0: ze blijven bewaard zolang de vermeldingen bestaan."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Maximaal aantal dagen voor het gebeurtenissenlogboek"
           },

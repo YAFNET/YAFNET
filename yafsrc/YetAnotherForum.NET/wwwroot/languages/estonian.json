@@ -5988,6 +5988,14 @@
             "#text": "Määrab Enter-klahvi käitumise, nt kas lõigueraldajana kasutatakse elementi 'br' või tühja elementi 'p'."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Eemalda IP-aadressid pärast (päeva)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Külastaja IP-aadress ja kasutajaagent eemaldatakse sündmuste logi kirjetest, mis on vanemad kui see päevade arv, samuti IP-aadressid nende sõnumites (privaatsus, nt GDPR). 0: need säilitatakse kirjetega sama kaua."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Sündmuste logi maksimaalne päevade arv"
           },

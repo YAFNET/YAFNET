@@ -5988,6 +5988,14 @@
             "#text": "Angir hvordan Enter-tasten oppfører seg, f.eks. om 'br' eller et tomt 'p'-element skal brukes som avsnittsskille ved innrykk av tekst."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Fjern IP-adresser etter (dager)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Besøkendes IP-adresse og brukeragent fjernes fra oppføringene i hendelsesloggen som er eldre enn dette antallet dager, også IP-adressene i meldingene deres (personvern, f.eks. GDPR). 0: de beholdes så lenge oppføringene finnes."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Maks antall dager i hendelsesloggen"
           },

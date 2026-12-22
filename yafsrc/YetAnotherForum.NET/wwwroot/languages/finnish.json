@@ -5988,6 +5988,14 @@
             "#text": "Määrittää Enter-näppäimen toiminnan, esim. käytetäänkö 'br'- vai tyhjää 'p'-elementtiä kappaleiden erottimena tekstiä sisennettäessä."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Poista IP-osoitteet (päivän) jälkeen"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Vierailijan IP-osoite ja käyttäjäagentti poistetaan tätä päivämäärää vanhemmista tapahtumalokin merkinnöistä, myös viestien IP-osoitteet (yksityisyys, esim. GDPR). 0: ne säilytetään yhtä kauan kuin merkinnät."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Tapahtumalokin enimmäisikä päivinä"
           },

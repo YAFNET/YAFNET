@@ -1113,6 +1113,17 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets the number of days after which the IP address and the user agent of the visitor are removed from
+    /// the event log entries (also the IP addresses in their messages); <c>0</c>: they are kept as long as the entries.
+    /// </summary>
+    public int EventLogAnonymizeDays
+    {
+        get => this.Registry.GetValue("EventLogAnonymizeDays", 0);
+
+        set => this.Registry.SetValue("EventLogAnonymizeDays", value);
+    }
+
+    /// <summary>
     /// Gets or sets how long a notification message is shown, in seconds.
     /// </summary>
     public int MessageNotifcationDuration

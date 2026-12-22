@@ -5988,6 +5988,14 @@
             "#text": "Définit le comportement de la touche Entrée, par exemple si un élément 'br' ou un élément 'p' vide est utilisé comme séparateur de paragraphe."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Supprimer les adresses IP après (jours)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "L'adresse IP et l'agent utilisateur du visiteur sont supprimés des entrées du journal des événements plus anciennes que ce nombre de jours, ainsi que les adresses IP dans leurs messages (confidentialité, p. ex. RGPD). 0 : elles sont conservées aussi longtemps que les entrées."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Nombre maximal de jours pour le journal des événements"
           },

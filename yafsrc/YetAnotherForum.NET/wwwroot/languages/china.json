@@ -5988,6 +5988,14 @@
             "#text": "设置 Enter 键的行为，例如在缩进文本时使用“br”还是空的“p”元素作为段落分隔符。"
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "多少天后删除 IP 地址"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "早于此天数的事件日志条目将删除访客的 IP 地址和用户代理，以及消息中的 IP 地址（隐私，例如 GDPR）。0：只要条目存在就保留。"
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "事件日志的最大天数"
           },

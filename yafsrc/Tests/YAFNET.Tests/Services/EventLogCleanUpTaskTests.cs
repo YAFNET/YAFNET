@@ -92,19 +92,52 @@ public class EventLogCleanUpTaskTests
         logger.ReceivedCalls().Should().BeEmpty("the task did not fail");
     }
 
+    [Test]
+    [Description("The task removes the IP addresses and user agents of the entries older than the days of the setting EventLogAnonymizeDays (off by default)")]
+    public async Task Removes_The_Ip_Addresses_Test()
+    {
+        const string Details = """{"Message":"Login Failure with the IP Address: 203.0.113.10","UserIP":"203.0.113.10","Url":"/","UserAgent":"Agent/1.0"}""";
+
+        this.AddEvent(DateTime.UtcNow.AddDays(-40), Details);
+        this.AddEvent(DateTime.UtcNow.AddDays(-1), Details);
+        this.AddEvent(DateTime.UtcNow.AddDays(-40), Details, boardId: null);
+
+        var task = new EventLogCleanUpTask { ServiceLocator = this.board.Resolve<IServiceLocator>() };
+
+        // off by default
+        await task.RunOnceAsync();
+        this.Descriptions().Should().OnlyContain(d => d == Details);
+
+        this.board.Current.GetRepository<Registry>().Save("eventloganonymizedays", 30, TestDatabase.BoardId);
+        await task.RunOnceAsync();
+
+        var entries = (await this.board.Current.GetRepository<EventLog>().GetAsync(_ => true)).OrderBy(e => e.ID).ToList();
+        entries.Select(e => e.Description.Contains("203.0.113.10")).Should().Equal(false, true, false);
+        entries[0].Description.Should().Contain("\"UserAgent\":null").And.Contain("IP Address: (removed)");
+
+        // the changed entries are not read again
+        this.board.Current.GetRepository<EventLog>()
+            .AnonymizeOld(new Dictionary<int, int> { [TestDatabase.BoardId] = 30 }).Should().Be(0);
+    }
+
+    private List<string> Descriptions()
+    {
+        return [.. this.board.Current.GetRepository<EventLog>().Get(_ => true).Select(e => e.Description)];
+    }
+
     private List<int> Ages()
     {
         return [.. this.board.Current.GetRepository<EventLog>().Get(_ => true).Select(e => (DateTime.UtcNow - e.EventTime).Days)];
     }
 
-    private void AddEvent(DateTime time)
+    private void AddEvent(DateTime time, string description = "d", int? boardId = TestDatabase.BoardId)
     {
         using var connection = this.board.Database.Open();
 
         connection.Insert(
             new EventLog
             {
-                EventTime = time, Type = (int)EventLogTypes.Error, BoardID = TestDatabase.BoardId, Source = "test", Description = "d"
+                EventTime = time, Type = (int)EventLogTypes.Error, BoardID = boardId, Source = "test", Description = description
             });
     }
 }

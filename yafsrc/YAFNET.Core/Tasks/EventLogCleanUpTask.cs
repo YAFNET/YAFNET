@@ -36,7 +36,8 @@ using YAF.Types.Models;
 /// <summary>
 /// Deletes the old entries of the event log (every hour): each board keeps its entries as many days as its setting
 /// EventLogMaxDays says, at most EventLogMaxMessages entries are kept. The entries were only deleted when an admin
-/// opened the event log or the spam log (with the settings of that board for the entries of all boards).
+/// opened the event log or the spam log (with the settings of that board for the entries of all boards). After the
+/// days of the setting EventLogAnonymizeDays the IP addresses and user agents of the visitors are removed.
 /// </summary>
 public class EventLogCleanUpTask : IntermittentBackgroundTask
 {
@@ -57,7 +58,7 @@ public class EventLogCleanUpTask : IntermittentBackgroundTask
     /// <summary>
     /// Gets the task description.
     /// </summary>
-    public override string TaskDescription => "Deletes the old entries of the event log.";
+    public override string TaskDescription => "Deletes the old entries of the event log and removes the IP addresses of the visitors from the older entries.";
 
     /// <summary>
     /// Deletes the old entries with the settings of all boards; a failure is logged.
@@ -78,9 +79,13 @@ public class EventLogCleanUpTask : IntermittentBackgroundTask
                 return;
             }
 
-            this.GetRepository<EventLog>().DeleteOld(
+            var eventLog = this.GetRepository<EventLog>();
+
+            eventLog.DeleteOld(
                 settings.ToDictionary(s => s.Key, s => s.Value.EventLogMaxDays),
                 settings.Values.Max(s => s.EventLogMaxMessages));
+
+            eventLog.AnonymizeOld(settings.ToDictionary(s => s.Key, s => s.Value.EventLogAnonymizeDays));
         }
         catch (Exception x)
         {

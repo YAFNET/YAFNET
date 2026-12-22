@@ -5980,6 +5980,14 @@
             "#text": "Legt das Verhalten der Eingabetaste fest, z. B. ob ein 'br'- oder ein leeres 'p'-Element als Absatztrenner beim Einrücken von Text verwendet wird."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "IP-Adressen entfernen nach (Tagen)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Die IP-Adresse und der User-Agent des Besuchers werden aus den Einträgen des Ereignisprotokolls entfernt, die älter als diese Anzahl Tage sind, auch die IP-Adressen in ihren Meldungen (Datenschutz, z. B. DSGVO). 0: Sie bleiben so lange wie die Einträge erhalten."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Maximale Anzahl Tage für das Ereignisprotokoll"
           },

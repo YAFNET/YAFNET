@@ -5988,6 +5988,14 @@
             "#text": "Enter tuşunun davranışını ayarlar; örneğin metin girilirken paragraf ayırıcı olarak 'br' mi yoksa boş bir 'p' öğesi mi kullanılacağını."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "IP adreslerini şu kadar gün sonra kaldır"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Bu gün sayısından eski olay günlüğü kayıtlarından ziyaretçinin IP adresi ve kullanıcı aracısı kaldırılır, mesajlarındaki IP adresleri de (gizlilik, ör. KVKK/GDPR). 0: kayıtlar durduğu sürece saklanır."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Olay günlüğü için maksimum gün sayısı"
           },

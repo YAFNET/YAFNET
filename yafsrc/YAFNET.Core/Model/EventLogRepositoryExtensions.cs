@@ -29,6 +29,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
+using YAF.Core.Logger;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
@@ -305,6 +306,82 @@ public static class EventLogRepositoryExtensions
             }
 
             return deleted;
+        }
+
+        /// <summary>
+        /// Removes the personal data of the visitors from the old entries (the board setting EventLogAnonymizeDays,
+        /// the event log clean up task runs it every hour): the IP address and the user agent of the request and the IP
+        /// addresses in the message (see <see cref="EventLogPrivacy"/>) of the entries of each board that are older
+        /// than the days of the board, the entries without a board after the shortest of these days. Only the entries
+        /// that still have an IP address or a user agent are read.
+        /// </summary>
+        /// <param name="daysByBoard">The days after which each board removes the data (0: never), by the id of the board.</param>
+        /// <returns>The number of changed entries.</returns>
+        public int AnonymizeOld(IReadOnlyDictionary<int, int> daysByBoard)
+        {
+            ArgumentNullException.ThrowIfNull(daysByBoard);
+
+            var now = DateTime.UtcNow;
+            var boards = daysByBoard.Where(d => d.Value > 0).ToList();
+            var changed = 0;
+
+            foreach (var (boardId, days) in boards)
+            {
+                var limit = now.AddDays(-days);
+
+                changed += repository.Anonymize(
+                    id => e => e.ID > id && e.BoardID == boardId && e.EventTime < limit
+                               && (e.Description.Contains("\"UserIP\":\"") || e.Description.Contains("\"UserAgent\":\"")));
+            }
+
+            if (boards.Count > 0)
+            {
+                var shortest = now.AddDays(-boards.Min(b => b.Value));
+
+                changed += repository.Anonymize(
+                    id => e => e.ID > id && e.BoardID == null && e.EventTime < shortest
+                               && (e.Description.Contains("\"UserIP\":\"") || e.Description.Contains("\"UserAgent\":\"")));
+            }
+
+            return changed;
+        }
+
+        /// <summary>
+        /// Removes the personal data of the entries that match, in parts of 500 entries (by their id, so each entry is
+        /// read once).
+        /// </summary>
+        /// <param name="criteria">The entries after an id that are changed.</param>
+        /// <returns>The number of changed entries.</returns>
+        private int Anonymize(Func<int, System.Linq.Expressions.Expression<Func<EventLog, bool>>> criteria)
+        {
+            var changed = 0;
+            var lastId = 0;
+
+            while (true)
+            {
+                var id = lastId;
+                var entries = repository.DbAccess.Execute(
+                    db => db.Connection.Select(
+                        db.Connection.From<EventLog>().Where(criteria(id)).OrderBy(e => e.ID).Limit(500)));
+
+                foreach (var entry in entries)
+                {
+                    var description = EventLogPrivacy.Anonymize(entry.Description);
+
+                    if (description != entry.Description)
+                    {
+                        repository.UpdateOnly(() => new EventLog { Description = description }, e => e.ID == entry.ID);
+                        changed++;
+                    }
+                }
+
+                if (entries.Count < 500)
+                {
+                    return changed;
+                }
+
+                lastId = entries[^1].ID;
+            }
         }
     }
 }

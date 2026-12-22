@@ -5988,6 +5988,14 @@
             "#text": "Anger hur Enter-tangenten beter sig, t.ex. om ett 'br'- eller ett tomt 'p'-element ska användas som styckeavgränsare vid indrag av text."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Ta bort IP-adresser efter (dagar)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Besökarens IP-adress och användaragent tas bort från händelseloggens poster som är äldre än detta antal dagar, även IP-adresserna i deras meddelanden (integritet, t.ex. GDPR). 0: de behålls så länge posterna finns."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Max antal dagar för händelseloggen"
           },

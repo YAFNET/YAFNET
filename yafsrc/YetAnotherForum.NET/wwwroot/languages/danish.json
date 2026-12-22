@@ -5988,6 +5988,14 @@
             "#text": "Angiver Enter-tastens opførsel, f.eks. om et 'br'- eller et tomt 'p'-element skal bruges som afsnitsskilletegn ved indrykning af tekst."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Fjern IP-adresser efter (dage)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Besøgendes IP-adresse og brugeragent fjernes fra hændelseslogens poster, der er ældre end dette antal dage, også IP-adresserne i deres beskeder (privatliv, f.eks. GDPR). 0: de bevares, så længe posterne findes."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Maks. antal dage for hændelsesloggen"
           },

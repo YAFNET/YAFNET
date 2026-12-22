@@ -5972,6 +5972,14 @@
                     "#text": "Lines are broken with 'br' elements."
                 },
                 {
+                    "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+                    "#text": "Remove IP addresses after (days)"
+                },
+                {
+                    "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+                    "#text": "The IP address and the user agent of the visitor are removed from the event log entries that are older than these days, also the IP addresses in their messages (privacy, e.g. GDPR). 0: they are kept as long as the entries."
+                },
+                {
                     "@tag": "EVENTLOG_MAX_DAYS",
                     "#text": "Max number of days for event log"
                 },

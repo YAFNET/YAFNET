@@ -65,7 +65,7 @@ public class DbLogger : ILogger, IHaveServiceLocator
     /// The options of the description json: the texts are not escaped (as before with Newtonsoft.Json), the
     /// event log pages html encode them.
     /// </summary>
-    private static readonly JsonSerializerOptions DescriptionJsonOptions = new() { Encoder = MinimalJsonEncoder.Instance };
+    internal static readonly JsonSerializerOptions DescriptionJsonOptions = new() { Encoder = MinimalJsonEncoder.Instance };
 
     /// <summary>
     /// Instance of <see cref="DbLoggerProvider" />.

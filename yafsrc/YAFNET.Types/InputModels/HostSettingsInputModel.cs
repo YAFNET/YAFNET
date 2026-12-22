@@ -602,6 +602,12 @@ public class HostSettingsInputModel
     public int EventLogMaxDays { get; set; }
 
     /// <summary>
+    /// Gets or sets the number of days after which the IP addresses and user agents are removed from the event log
+    /// entries (<c>0</c>: never).
+    /// </summary>
+    public int EventLogAnonymizeDays { get; set; }
+
+    /// <summary>
     /// Gets or sets the maximum number of event log entries; older entries are deleted.
     /// </summary>
     public int EventLogMaxMessages { get; set; }

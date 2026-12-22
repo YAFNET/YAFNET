@@ -5988,6 +5988,14 @@
             "#text": "Stabilește comportamentul tastei Enter, de exemplu dacă se folosește elementul 'br' sau un element 'p' gol ca separator de paragrafe."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Elimină adresele IP după (zile)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Adresa IP și agentul utilizator al vizitatorului sunt eliminate din intrările jurnalului de evenimente mai vechi de acest număr de zile, precum și adresele IP din mesajele lor (confidențialitate, de ex. GDPR). 0: sunt păstrate cât timp există intrările."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Numărul maxim de zile pentru jurnalul de evenimente"
           },

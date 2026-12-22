@@ -5988,6 +5988,14 @@
             "#text": "Nustato Enter klavišo elgseną, pvz., ar kaip pastraipų skirtukas naudojamas 'br' ar tuščias 'p' elementas."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Pašalinti IP adresus po (dienų)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Lankytojo IP adresas ir naršyklės identifikatorius pašalinami iš įvykių žurnalo įrašų, senesnių nei šis dienų skaičius, taip pat IP adresai jų pranešimuose (privatumas, pvz., BDAR). 0: jie saugomi tol, kol yra įrašai."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Didžiausias įvykių žurnalo dienų skaičius"
           },

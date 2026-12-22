@@ -5988,6 +5988,14 @@
             "#text": "Define o comportamento da tecla Enter, por exemplo se é usado um elemento 'br' ou um elemento 'p' vazio como separador de parágrafos."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Remover os endereços IP após (dias)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "O endereço IP e o agente do utilizador do visitante são removidos das entradas do registo de eventos mais antigas do que este número de dias, bem como os endereços IP nas suas mensagens (privacidade, p. ex. RGPD). 0: são mantidos enquanto as entradas existirem."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Número máximo de dias do registo de eventos"
           },

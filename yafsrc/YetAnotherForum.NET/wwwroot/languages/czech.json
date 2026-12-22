@@ -5988,6 +5988,14 @@
             "#text": "Nastaví chování klávesy Enter, tj. zda se jako oddělovač odstavců použije element 'br'' nebo prázdný element 'p'."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Odstranit IP adresy po (dnech)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "IP adresa a user agent návštěvníka se odstraní ze záznamů protokolu událostí starších než tento počet dní, stejně jako IP adresy v jejich zprávách (ochrana soukromí, např. GDPR). 0: zůstávají, dokud existují záznamy."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Maximální počet dní pro protokol událostí"
           },

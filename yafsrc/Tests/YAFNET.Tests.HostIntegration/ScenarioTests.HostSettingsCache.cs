@@ -97,6 +97,34 @@ public partial class ScenarioTests
     }
 
     [Test]
+    public async Task Host_Admin_Sets_The_Days_After_Which_The_Ip_Addresses_Of_The_Event_Log_Are_Removed()
+    {
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        const string Setting = "select Value from yaf_Registry where lower(Name) = 'eventloganonymizedays' and BoardID = 1";
+
+        try
+        {
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                "/Admin/HostSettings",
+                "Save",
+                new Dictionary<string, string> { ["Input.EventLogAnonymizeDays"] = "30" });
+
+            OkPage(response, body);
+
+            this.Value(Setting)?.ToString().Should().Be("30");
+
+            (_, body) = await HtmlForms.GetAsync(admin, "/Admin/HostSettings");
+            body.Should().Contain("Remove IP addresses after (days)").And.Contain("id=\"Input_EventLogAnonymizeDays\"");
+        }
+        finally
+        {
+            this.Scalar("delete from yaf_Registry where lower(Name) = 'eventloganonymizedays'; select 1");
+        }
+    }
+
+    [Test]
     public async Task Host_Settings_Are_Only_For_The_Host_Admin()
     {
         var boardAdminId = await this.RegisterAsync("BoardAdminHostSettings");

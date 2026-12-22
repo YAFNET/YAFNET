@@ -5988,6 +5988,14 @@
             "#text": "Imposta il comportamento del tasto Invio, ad esempio se usare un elemento 'br' o un elemento 'p' vuoto come separatore di paragrafo."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Rimuovi gli indirizzi IP dopo (giorni)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "L'indirizzo IP e lo user agent del visitatore vengono rimossi dalle voci del registro eventi più vecchie di questo numero di giorni, anche gli indirizzi IP nei loro messaggi (privacy, ad es. GDPR). 0: vengono conservati finché esistono le voci."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Numero massimo di giorni per il registro eventi"
           },

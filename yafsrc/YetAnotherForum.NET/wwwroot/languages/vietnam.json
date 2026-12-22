@@ -5988,6 +5988,14 @@
             "#text": "Đặt hành vi của phím Enter, ví dụ dùng 'br' hay một phần tử 'p' trống làm dấu phân cách đoạn khi soạn văn bản."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Xóa địa chỉ IP sau (ngày)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "Địa chỉ IP và user agent của khách truy cập được xóa khỏi các mục nhật ký sự kiện cũ hơn số ngày này, cả các địa chỉ IP trong thông điệp của chúng (quyền riêng tư, ví dụ GDPR). 0: được giữ lại chừng nào các mục còn tồn tại."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Số ngày tối đa cho nhật ký sự kiện"
           },

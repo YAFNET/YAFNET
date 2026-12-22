@@ -5988,6 +5988,14 @@
             "#text": "Define el comportamiento de la tecla Intro, por ejemplo si se usa un elemento 'br' o un elemento 'p' vacío como separador de párrafos."
           },
           {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS",
+            "#text": "Eliminar las direcciones IP después de (días)"
+          },
+          {
+            "@tag": "EVENTLOG_ANONYMIZE_DAYS_HELP",
+            "#text": "La dirección IP y el agente de usuario del visitante se eliminan de las entradas del registro de eventos con más de este número de días, también las direcciones IP de sus mensajes (privacidad, p. ej. RGPD). 0: se conservan mientras existan las entradas."
+          },
+          {
             "@tag": "EVENTLOG_MAX_DAYS",
             "#text": "Número máximo de días del registro de eventos"
           },
