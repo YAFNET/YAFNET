@@ -59,7 +59,7 @@ public static class BoardInfo
     /// <summary>
     /// Gets the Current YAF Build Date
     /// </summary>
-    public static DateTime AppVersionDate => new(2026, 12, 21, 05, 05, 05, DateTimeKind.Utc);
+    public static DateTime AppVersionDate => new(2026, 12, 22, 05, 05, 05, DateTimeKind.Utc);
 
     /// <summary>
     /// Creates a string that is the YAF Application Version from a long value
@@ -73,8 +73,8 @@ public static class BoardInfo
                           {
                               Major = 3,
                               Minor = 2,
-                              Build = 21,
-                              ReleaseType = ReleaseType.Regular,
+                              Build = 22,
+                              ReleaseType = ReleaseType.BETA,
                               ReleaseNumber = 0
                           };
 
