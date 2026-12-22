@@ -135,6 +135,15 @@ public class DbLoggerTests
     }
 
     [Test]
+    [Description("Log with an exception and a Type as source uses the full name of the type, not System.RuntimeType")]
+    public void Log_Exception_Type_Source_Test()
+    {
+        this.logger.Log(1, typeof(DbLoggerTests), new InvalidOperationException("boom"));
+
+        this.Entries().Single().Source.Should().Be(typeof(DbLoggerTests).FullName);
+    }
+
+    [Test]
     [Description("An error is saved with its inner exceptions (often the real cause, e.g. the error of the database)")]
     public void Inner_Exception_Test()
     {
