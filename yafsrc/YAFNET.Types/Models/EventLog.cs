@@ -80,6 +80,28 @@ public class EventLog : IEntity, IHaveID
     public int Type { get; set; }
 
     /// <summary>
+    /// Gets or sets the trace id of the request that wrote the entry (the reference the error page shows), or
+    /// <see langword="null"/> outside of a request.
+    /// </summary>
+    [StringLength(64)]
+    [Index]
+    public string TraceId { get; set; }
+
+    /// <summary>
+    /// Gets or sets how often the entry was written: the same error (or warning) within an hour is saved once, with
+    /// the time, the request details and the trace id of its last occurrence.
+    /// </summary>
+    [Required]
+    [Default(1)]
+    public int Occurrences { get; set; } = 1;
+
+    /// <summary>
+    /// Gets or sets the time of the first occurrence of a repeated entry (<see cref="EventTime"/> is the last one), or
+    /// <see langword="null"/> for an entry that was written once.
+    /// </summary>
+    public DateTime? FirstEventTime { get; set; }
+
+    /// <summary>
     /// Gets or sets the type of the <see cref="Type"/> column.
     /// </summary>
     [Ignore]

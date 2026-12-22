@@ -4965,6 +4965,10 @@
             "#text": "Ingen poster fundet"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Skrevet {0} gange, første gang den {1} (detaljerne er fra sidste gang)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Vis"
           },

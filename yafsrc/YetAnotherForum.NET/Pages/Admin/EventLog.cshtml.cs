@@ -97,8 +97,9 @@ public class EventLogModel : AdminPage
     /// Formats the stack trace.
     /// </summary>
     /// <param name="input">The JSON input stack trace.</param>
+    /// <param name="traceId">The trace id of the entry (shown with a link to all entries of its request), or <see langword="null"/>.</param>
     /// <returns>System.String.</returns>
-    public string FormatStackTrace(string input)
+    public string FormatStackTrace(string input, string traceId = null)
     {
         if (!TryReadDescription(input, out var json))
         {
@@ -127,7 +128,7 @@ public class EventLogModel : AdminPage
                                 ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-computer me-1"></i>{this.HtmlEncode(Value(json, "UserAgent"))}</span>"""
                                 : "";
 
-            var trace = TraceBadge(this, json);
+            var trace = TraceBadge(this, traceId);
 
             return $"""
                     <h6 class="card-subtitle">{this.HtmlEncode(Value(json, "Message"))}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}{trace}</h5><div>{this.HtmlEncode(Value(json, "ExceptionMessage"))}</div>
@@ -145,12 +146,10 @@ public class EventLogModel : AdminPage
     /// the request in the event log.
     /// </summary>
     /// <param name="page">The page (the texts and the link).</param>
-    /// <param name="json">The description of the entry.</param>
+    /// <param name="traceId">The trace id of the entry, or <see langword="null"/>.</param>
     /// <returns>The html of the badge, an empty text for an entry without a trace id.</returns>
-    public static string TraceBadge(ForumPage page, JsonObject json)
+    public static string TraceBadge(ForumPage page, string traceId)
     {
-        var traceId = Value(json, "TraceId");
-
         if (traceId.IsNotSet())
         {
             return string.Empty;

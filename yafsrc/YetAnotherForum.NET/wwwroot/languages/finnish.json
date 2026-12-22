@@ -4965,6 +4965,10 @@
             "#text": "Merkintöjä ei löytynyt"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Kirjoitettu {0} kertaa, ensimmäisen kerran {1} (tiedot ovat viimeisestä kerrasta)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Näytä"
           },

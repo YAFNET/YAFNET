@@ -51,16 +51,6 @@ public static class EventLogRepositoryExtensions
     }
 
     /// <summary>
-    /// Gets the text of a trace id in the description (json) of an entry, <see langword="null"/> if it is no trace id.
-    /// </summary>
-    /// <param name="traceId">The trace id.</param>
-    /// <returns>The text, or <see langword="null"/>.</returns>
-    private static string TraceIdText(string traceId)
-    {
-        return IsTraceId(traceId) ? $"\"TraceId\":\"{traceId}\"" : null;
-    }
-
-    /// <summary>
     /// The event types of the spam log.
     /// </summary>
     private readonly static int[] SpamTypes = [1003, 1004, 1005, 2000, 2001, 2002, 2003];
@@ -133,9 +123,11 @@ public static class EventLogRepositoryExtensions
                         expression.And(a => a.Type == eventType);
                     }
 
-                    if (TraceIdText(traceId) is { } traceIdText)
+                    if (IsTraceId(traceId))
                     {
-                        expression.And(a => a.Description.Contains(traceIdText));
+                        // the trace id of the entry or of an earlier occurrence of a repeated error (TraceIds)
+                        var quoted = $"\"{traceId}\"";
+                        expression.And(a => a.TraceId == traceId || a.Description.Contains(quoted));
                     }
 
                     if (spamOnly)
@@ -163,10 +155,14 @@ public static class EventLogRepositoryExtensions
                             b.Suspended,
                             b.UserStyle,
                             b.Flags,
+                            a.TraceId,
+                            a.Occurrences,
+                            a.FirstEventTime,
                             TotalRows = Sql.Custom($"({countTotalSql})")
                         });
 
-                    expression.OrderByDescending(a => a.ID);
+                    // the time of the last occurrence of a repeated entry
+                    expression.OrderByDescending(a => a.EventTime).ThenByDescending(a => a.ID);
 
                     // Set Paging
                     expression.Page(pageIndex + 1, pageSize);
@@ -200,9 +196,11 @@ public static class EventLogRepositoryExtensions
                         (a, b) => (a.BoardID == boardId || (a.BoardID == null && b.BoardID == boardId))
                                   && a.EventTime >= sinceDate && a.EventTime <= toDate);
 
-                    if (TraceIdText(traceId) is { } traceIdText)
+                    if (IsTraceId(traceId))
                     {
-                        expression.And(a => a.Description.Contains(traceIdText));
+                        // the trace id of the entry or of an earlier occurrence of a repeated error (TraceIds)
+                        var quoted = $"\"{traceId}\"";
+                        expression.And(a => a.TraceId == traceId || a.Description.Contains(quoted));
                     }
 
                     expression.GroupBy(a => a.Type).Select(a => new { a.Type, Count = Sql.Count(a.ID) });

@@ -4965,6 +4965,10 @@
                     "#text": "No Entries found"
                 },
                 {
+                    "@tag": "OCCURRENCES",
+                    "#text": "Written {0} times, the first time on {1} (the details are those of the last time)"
+                },
+                {
                     "@tag": "SHOW",
                     "#text": "Show"
                 },

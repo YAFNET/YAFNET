@@ -4965,6 +4965,10 @@
             "#text": "Geen items gevonden"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "{0} keer geschreven, de eerste keer op {1} (de details zijn die van de laatste keer)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Tonen"
           },

@@ -4965,6 +4965,10 @@
             "#text": "Įrašų nerasta"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Įrašyta {0} kartų, pirmą kartą {1} (informacija yra paskutinio karto)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Rodyti"
           },

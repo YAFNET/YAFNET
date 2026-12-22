@@ -52,7 +52,7 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
     /// <summary>
     /// Gets or sets the database version of YAF.NET.
     /// </summary>
-    public int AppVersion { get; set; } = 1008;
+    public int AppVersion { get; set; } = 1009;
 
     /// <summary>
     /// Gets or sets the build date of YAF.NET.

@@ -4965,6 +4965,10 @@
             "#text": "Keine Einträge gefunden"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "{0}-mal geschrieben, zum ersten Mal am {1} (die Details sind die vom letzten Mal)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Anzeigen"
           },

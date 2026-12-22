@@ -4965,6 +4965,10 @@
             "#text": "Kayıt bulunamadı"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "{0} kez yazıldı, ilk kez {1} tarihinde (ayrıntılar son seferin ayrıntılarıdır)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Göster"
           },

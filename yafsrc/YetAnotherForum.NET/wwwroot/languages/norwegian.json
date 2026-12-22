@@ -4965,6 +4965,10 @@
             "#text": "Ingen oppføringer funnet"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Skrevet {0} ganger, første gang {1} (detaljene er fra siste gang)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Vis"
           },

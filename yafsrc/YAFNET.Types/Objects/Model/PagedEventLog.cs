@@ -94,6 +94,21 @@ public class PagedEventLog
     }
 
     /// <summary>
+    /// Gets or sets the trace id of the request that wrote the entry, or <see langword="null"/>.
+    /// </summary>
+    public string TraceId { get; set; }
+
+    /// <summary>
+    /// Gets or sets how often the entry was written (the same error within an hour is saved once).
+    /// </summary>
+    public int Occurrences { get; set; }
+
+    /// <summary>
+    /// Gets or sets the time of the first occurrence of a repeated entry, or <see langword="null"/>.
+    /// </summary>
+    public DateTime? FirstEventTime { get; set; }
+
+    /// <summary>
     /// Gets or sets the total number of rows of the list (for the paging).
     /// </summary>
     public int TotalRows { get; set; }

@@ -84,8 +84,9 @@ public class SpamLogModel : AdminPage
     /// Formats the stack trace.
     /// </summary>
     /// <param name="input">The JSON input stack trace.</param>
+    /// <param name="traceId">The trace id of the entry (shown with a link to all entries of its request), or <see langword="null"/>.</param>
     /// <returns>System.String.</returns>
-    public string FormatStackTrace(string input)
+    public string FormatStackTrace(string input, string traceId = null)
     {
         if (!EventLogModel.TryReadDescription(input, out var json))
         {
@@ -115,7 +116,7 @@ public class SpamLogModel : AdminPage
                 : "";
 
             return $"""
-                    <h6 class="card-subtitle">{this.HtmlEncode(EventLogModel.Value(json, "Message"))}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}{EventLogModel.TraceBadge(this, json)}</h5><div>{this.HtmlEncode(EventLogModel.Value(json, "ExceptionMessage"))}</div>
+                    <h6 class="card-subtitle">{this.HtmlEncode(EventLogModel.Value(json, "Message"))}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}{EventLogModel.TraceBadge(this, traceId)}</h5><div>{this.HtmlEncode(EventLogModel.Value(json, "ExceptionMessage"))}</div>
                                              <div>{this.beautify.Beautify(this.HtmlEncode(EventLogModel.Value(json, "ExceptionStackTrace") ?? string.Empty))}</div>
                     """;
         }

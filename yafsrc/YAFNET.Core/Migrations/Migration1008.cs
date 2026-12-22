@@ -200,45 +200,12 @@ public class Migration1008 : MigrationBase
     }
 
     /// <summary>
-    /// Creates the indexes of the model that aren't in the database. An index of the database on the same columns under
-    /// another name (e.g. IX_yaf_User_ProviderUserKey of YAF.NET 1.x) is replaced by the index of the model, the index
-    /// isn't there twice. The indexes are compared without the schema diff: on PostgreSQL it reads the columns with a
-    /// second connection, which waited for the lock of a table the migration changed (e.g. a new column of Activity)
-    /// until the command timed out.
+    /// Creates the indexes of the model that aren't in the database (see <see cref="MigrationIndexes.CreateMissing{T}"/>).
     /// </summary>
     /// <typeparam name="T">The model of the table.</typeparam>
     private void CreateMissingIndexes<T>()
     {
-        var dialect = this.Db.GetDialectProvider();
-        var dbIndexes = dialect.GetTableIndexes(this.Db, new TableRef(typeof(T)));
-
-        if (dbIndexes == null)
-        {
-            return;
-        }
-
-        foreach (var sql in dialect.ToCreateIndexStatements(typeof(T)).Distinct())
-        {
-            var modelIndex = IndexSchema.Parse(sql);
-
-            if (modelIndex?.Name == null
-                || dbIndexes.Exists(index => string.Equals(index.Name, modelIndex.Name, StringComparison.OrdinalIgnoreCase)))
-            {
-                continue;
-            }
-
-            var oldIndex = dbIndexes.Find(
-                index => index is { IsConstraint: false, IsPrimaryKey: false, Where: null } && index.Include.Count == 0
-                         && index.IsUnique == modelIndex.IsUnique
-                         && index.Columns.SequenceEqual(modelIndex.Columns, StringComparer.OrdinalIgnoreCase));
-
-            if (oldIndex != null)
-            {
-                this.Db.DropIndex<T>(oldIndex.Name);
-            }
-
-            this.Db.ExecuteSql(sql);
-        }
+        MigrationIndexes.CreateMissing<T>(this.Db);
     }
 
     /// <summary>

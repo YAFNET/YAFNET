@@ -112,7 +112,7 @@ public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
     public DbLoggerProvider(IInjectServices injectServices, Action<IReadOnlyList<EventLog>> writeBatch)
     {
         this.InjectServices = injectServices;
-        this.Writer = new EventLogWriter(writeBatch ?? WriteBatch);
+        this.Writer = new EventLogWriter(writeBatch ?? this.WriteBatch);
     }
 
     /// <summary>
@@ -154,18 +154,18 @@ public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
     internal IExternalScopeProvider ScopeProvider => this.scopeProvider ??= new LoggerExternalScopeProvider();
 
     /// <summary>
+    /// Gets the repeated errors that were saved last (a repeat is counted instead of saved again).
+    /// </summary>
+    private EventLogRepeats Repeats { get; } = new();
+
+    /// <summary>
     /// Writes a batch of entries into the event log table, with a repository of the application (not of the request
-    /// that wrote the entry: it can have ended).
+    /// that wrote the entry: it can have ended); a repeated error is counted (see <see cref="EventLogRepeats"/>).
     /// </summary>
     /// <param name="batch">The entries.</param>
-    private static void WriteBatch(IReadOnlyList<EventLog> batch)
+    private void WriteBatch(IReadOnlyList<EventLog> batch)
     {
-        var repository = GlobalContainer.AutoFacContainer.Resolve<IRepository<EventLog>>();
-
-        foreach (var entry in batch)
-        {
-            repository.Insert(entry, false);
-        }
+        this.Repeats.Write(GlobalContainer.AutoFacContainer.Resolve<IRepository<EventLog>>(), batch);
     }
 
     /// <summary>

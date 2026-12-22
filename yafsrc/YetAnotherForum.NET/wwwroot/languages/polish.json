@@ -4965,6 +4965,10 @@
             "#text": "Nie znaleziono żadnych wpisów"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Zapisano {0} razy, pierwszy raz {1} (szczegóły dotyczą ostatniego razu)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Pokaż"
           },

@@ -4965,6 +4965,10 @@
             "#text": "Kirjeid ei leitud"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Kirjutatud {0} korda, esimest korda {1} (üksikasjad on viimase korra omad)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Näita"
           },

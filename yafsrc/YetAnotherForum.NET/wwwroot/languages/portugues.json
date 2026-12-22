@@ -4965,6 +4965,10 @@
             "#text": "Não foram encontradas entradas"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Escrito {0} vezes, a primeira vez em {1} (os detalhes são os da última vez)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Mostrar"
           },

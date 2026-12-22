@@ -4965,6 +4965,10 @@
             "#text": "Nessuna voce trovata"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Scritto {0} volte, la prima volta il {1} (i dettagli sono quelli dell'ultima volta)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Mostra"
           },

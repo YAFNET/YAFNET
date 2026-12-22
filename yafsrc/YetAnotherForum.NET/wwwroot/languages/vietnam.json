@@ -4965,6 +4965,10 @@
             "#text": "Không tìm thấy mục"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Đã ghi {0} lần, lần đầu vào {1} (chi tiết là của lần cuối cùng)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Hiện"
           },

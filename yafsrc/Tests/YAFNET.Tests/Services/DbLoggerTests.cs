@@ -153,7 +153,7 @@ public class DbLoggerTests
         var description = this.Entries().Single().Description;
 
         description.Should().StartWith("""{"Message":"Grüße <b>\"x\"</b>","UserIP":"203.0.113.10","Url":""")
-            .And.EndWith(""","UserAgent":"TestAgent/1.0","ExceptionMessage":null,"ExceptionStackTrace":null,"ExceptionSource":null,"TraceId":"req-1"}""");
+            .And.EndWith(""","UserAgent":"TestAgent/1.0","ExceptionMessage":null,"ExceptionStackTrace":null,"ExceptionSource":null}""");
     }
 
     [Test]
@@ -167,9 +167,9 @@ public class DbLoggerTests
             this.logger.Info("with trace");
 
             var entries = this.Entries();
-            Description(entries.Single(e => e.Description.Contains("without trace")))["TraceId"]!.ToString()
+            entries.Single(e => e.Description.Contains("without trace")).TraceId
                 .Should().Be("req-1", "without a trace the identifier of the request is saved");
-            Description(entries.Single(e => e.Description.Contains("with trace")))["TraceId"]!.ToString()
+            entries.Single(e => e.Description.Contains("with trace")).TraceId
                 .Should().Be(activity.TraceId.ToHexString());
 
             DbLogger.CurrentTraceId(null).Should().Be(activity.TraceId.ToHexString());
@@ -406,6 +406,92 @@ public class DbLoggerTests
 
         dbLogger.IsLogTypeEnabled(EventLogTypes.Error).Should().BeTrue();
         dbLogger.IsLogTypeEnabled(EventLogTypes.SpamBotDetected).Should().BeTrue();
+    }
+
+    [Test]
+    [Description("The same error within an hour is saved once: with the number of occurrences, the time of the first one and the details and the trace id of the last one; the reference of an earlier occurrence still finds it")]
+    public void Repeated_Error_Is_Counted_Test()
+    {
+        var exception = new InvalidOperationException("boom");
+
+        for (var i = 1; i <= 3; i++)
+        {
+            this.board.HttpContext.TraceIdentifier = $"req-{i}";
+            this.logger.Error(exception, "repeated error");
+        }
+
+        // another batch: the entry saved before is counted
+        this.Entries();
+        this.board.HttpContext.TraceIdentifier = "req-4";
+        this.logger.Error(exception, "repeated error");
+
+        // not the same error, information and spam entries are always saved
+        this.logger.Error(new InvalidOperationException("other"), "repeated error");
+        this.logger.Info("info");
+        this.logger.Info("info");
+
+        var entries = this.Entries();
+
+        entries.Should().HaveCount(4);
+
+        var repeated = entries[0];
+        repeated.Occurrences.Should().Be(4);
+        repeated.FirstEventTime.Should().NotBeNull().And.BeBefore(repeated.EventTime);
+        repeated.TraceId.Should().Be("req-4", "the entry has the details of the last occurrence");
+        Description(repeated)["TraceIds"]!.AsArray().Select(t => t!.ToString()).Should().Equal("req-1", "req-2", "req-3");
+
+        entries.Skip(1).Should().OnlyContain(e => e.Occurrences == 1 && e.FirstEventTime == null);
+
+        // the reference of the first occurrence (the error page of the first request) finds the entry
+        this.board.PageLoad.GuestUserID = this.board.Database.AddUser("Guest");
+
+        var list = this.board.Current.GetRepository<EventLog>().ListPaged(
+            TestDatabase.BoardId,
+            0,
+            100,
+            DateTime.UtcNow.AddDays(-1),
+            DateTime.UtcNow.AddDays(1),
+            null,
+            traceId: "req-1");
+
+        list.Should().ContainSingle().Which.Occurrences.Should().Be(4);
+    }
+
+    [Test]
+    [Description("A repeat after more than an hour or of a deleted entry is saved as a new entry")]
+    public void Repeat_After_The_Window_Or_Deleted_Is_A_New_Entry_Test()
+    {
+        var repository = this.board.Current.GetRepository<EventLog>();
+        var repeats = new EventLogRepeats();
+
+        static EventLog Error(DateTime time) =>
+            new()
+            {
+                Type = (int)EventLogTypes.Error,
+                BoardID = TestDatabase.BoardId,
+                Source = "test",
+                EventTime = time,
+                Description = """{"Message":"error","ExceptionStackTrace":"stack"}"""
+            };
+
+        var now = DateTime.UtcNow;
+
+        repeats.Write(repository, [Error(now.AddHours(-3))]);
+        repeats.Write(repository, [Error(now.AddHours(-1).AddMinutes(-1))]);
+        repeats.Write(repository, [Error(now.AddHours(-1))]);
+
+        var entries = repository.Get(_ => true).OrderBy(e => e.ID).ToList();
+        entries.Select(e => e.Occurrences).Should().Equal(1, 2);
+
+        repository.DeleteById(entries[1].ID);
+
+        repeats.Write(repository, [Error(now)]);
+
+        repository.Get(_ => true).Should().HaveCount(2, "the repeat of a deleted entry is a new entry")
+            .And.ContainSingle(e => e.EventTime == now && e.Occurrences == 1);
+
+        EventLogRepeats.Key(new EventLog { Type = (int)EventLogTypes.Error, Description = "plain text" })
+            .Should().BeNull("an entry that is no json is always saved");
     }
 
     private DbLoggerProvider NewProvider()

@@ -4965,6 +4965,10 @@
             "#text": "Nu s-au găsit intrări"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Scris de {0} ori, prima dată pe {1} (detaliile sunt cele de ultima dată)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Afișați"
           },

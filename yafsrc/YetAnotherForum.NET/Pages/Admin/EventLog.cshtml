@@ -157,6 +157,14 @@
                                 <span title="@Html.LocalizedText("ADMIN_EVENTLOG", "TIME")">
                                     @Html.Icon("clock")@Html.Raw(Model.Get<IDateTimeService>().FormatDateTimeTopic(item.EventTime))
                                 </span>
+                                @* a repeated error is saved once: how often and since when *@
+                                @if (item.Occurrences > 1)
+                                {
+                                    <span class="badge text-bg-warning event-occurrences"
+                                          title="@Html.LocalizedTextFormatted("OCCURRENCES", item.Occurrences, Model.Get<IDateTimeService>().FormatDateTime(item.FirstEventTime ?? item.EventTime))">
+                                        @Html.Icon("repeat")@item.Occurrences&times;
+                                    </span>
+                                }
                                 @if (item.UserID != 0)
                                 {
                                     <span>
@@ -217,7 +225,7 @@
 
                     <div class="collapse" id="eventDetails@(item.ID)">
                         <div class="card card-body mt-2 event-details">
-                            <pre class="pre-scrollable stacktrace overflow-auto mb-0"><code>@Html.Raw(Model.FormatStackTrace(item.Description))</code></pre>
+                            <pre class="pre-scrollable stacktrace overflow-auto mb-0"><code>@Html.Raw(Model.FormatStackTrace(item.Description, item.TraceId))</code></pre>
                         </div>
                     </div>
                 </li>

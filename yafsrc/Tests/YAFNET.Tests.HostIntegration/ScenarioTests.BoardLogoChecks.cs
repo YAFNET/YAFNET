@@ -194,8 +194,8 @@ public partial class ScenarioTests
             response.StatusCode.Should().Be(HttpStatusCode.OK, body);
             body.Should().Contain(Failed);
 
-            this.Scalar("select count(*) from yaf_EventLog where Description like '%Creating the app icons failed%'")
-                .Should().BeGreaterThanOrEqualTo(2, "the errors are logged");
+            Convert.ToInt64(this.Scalar("select sum(Occurrences) from yaf_EventLog where Description like '%Creating the app icons failed%'"))
+                .Should().BeGreaterThanOrEqualTo(2, "the errors are logged (the same error once, with the number of occurrences)");
 
             // the errors of the test
             this.errorsBefore = this.EventLogErrors();

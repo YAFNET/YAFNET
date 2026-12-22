@@ -80,7 +80,8 @@ public class ProductionErrorTests : ForumHostTests
             body.Should().Contain("class=\"stacktrace").And.Contain("HostApplication", "and the stack trace");
         }
 
-        this.Scalar($"select count(*) from yaf_EventLog where Description like '%{HostApplication.ThrowMessage}%'")
+        // the same error is saved once, with the number of occurrences
+        Convert.ToInt64(this.Scalar($"select sum(Occurrences) from yaf_EventLog where Description like '%{HostApplication.ThrowMessage}%'"))
             .Should().Be(3, "every error is logged");
 
         // the administrator finds the error of the guest by its reference: only the entries of that request are listed
@@ -89,7 +90,9 @@ public class ProductionErrorTests : ForumHostTests
             var body = await response.Content.ReadAsStringAsync();
 
             response.StatusCode.Should().Be(HttpStatusCode.OK);
-            body.Should().Contain(HostApplication.ThrowMessage).And.Contain($">{reference}</a>", "the entry shows its trace id");
+            // the repeated error is one entry with the trace id of its last occurrence, the reference of the guest
+            // (an earlier occurrence) still finds it
+            body.Should().Contain(HostApplication.ThrowMessage).And.Contain("event-occurrences", "the error occurred three times");
             System.Text.RegularExpressions.Regex.Matches(body, "class=\"list-group-item list-group-item-menu event-row\"").Count
                 .Should().Be(1, "only the entry of the request is listed");
         }

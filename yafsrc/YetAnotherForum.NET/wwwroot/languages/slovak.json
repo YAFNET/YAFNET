@@ -4965,6 +4965,10 @@
             "#text": "Nenašli sa žiadne záznamy"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Zapísané {0}-krát, prvýkrát {1} (podrobnosti sú z posledného výskytu)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Zobraziť"
           },

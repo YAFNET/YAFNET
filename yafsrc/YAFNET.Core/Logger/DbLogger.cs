@@ -327,8 +327,7 @@ public class DbLogger : ILogger, IHaveServiceLocator
         }
 
         // all values are written, missing ones as null (Admin > Event Log and Spam Log read them); the stack trace
-        // is the whole text of the exception, with the inner exceptions (often the real cause, e.g. the SQL error);
-        // the trace id finds the entries of one request (the reference the error page shows)
+        // is the whole text of the exception, with the inner exceptions (often the real cause, e.g. the SQL error)
         var values = new JsonObject
                          {
                              ["Message"] = message,
@@ -337,8 +336,7 @@ public class DbLogger : ILogger, IHaveServiceLocator
                              ["UserAgent"] = userAgent,
                              ["ExceptionMessage"] = exception?.Message,
                              ["ExceptionStackTrace"] = exception?.ToString(),
-                             ["ExceptionSource"] = exception?.Source,
-                             ["TraceId"] = CurrentTraceId(httpContext)
+                             ["ExceptionSource"] = exception?.Source
                          };
 
         var formattedDescription = values.ToJsonString(DescriptionJsonOptions);
@@ -373,7 +371,10 @@ public class DbLogger : ILogger, IHaveServiceLocator
                     BoardID = boardId,
                     Description = formattedDescription,
                     Source = source,
-                    EventTime = DateTime.UtcNow
+                    EventTime = DateTime.UtcNow,
+
+                    // finds the entries of one request (the reference the error page shows)
+                    TraceId = CurrentTraceId(httpContext) is { Length: <= 64 } traceId ? traceId : null
                 });
     }
 

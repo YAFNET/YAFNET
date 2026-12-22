@@ -83,8 +83,8 @@ public partial class ScenarioTests
 
             Regex.Match(body, @"<input[^>]*name=""Input\.SinceDate""[^>]*>").Value.Should().Contain($"value=\"{Day(-365)}\"", "the date field shows yyyy-MM-dd");
             Regex.Match(body, @"<input[^>]*name=""Input\.ToDate""[^>]*>").Value.Should().Contain($"value=\"{Day(0)}\"");
-            body.Should().Contain("Persian entry older").And.Contain("Persian entry newer");
-
+            // the list is sorted by the time of the entries: the filters end yesterday, the entries of today (of the
+            // other tests) would push the entries of this test to a later page
             async Task<string> FilterAsync(string since, string to)
             {
                 var (filtered, filteredBody) = await HtmlForms.SubmitAsync(
@@ -99,7 +99,7 @@ public partial class ScenarioTests
             }
 
             // the dates of the date fields
-            (await FilterAsync(Day(-10), Day(0))).Should().Contain("Persian entry newer").And.NotContain("Persian entry older");
+            (await FilterAsync(Day(-10), Day(-1))).Should().Contain("Persian entry newer").And.NotContain("Persian entry older");
             (await FilterAsync(Day(-30), Day(-10))).Should().Contain("Persian entry older").And.NotContain("Persian entry newer");
 
             // a persian date
@@ -107,10 +107,10 @@ public partial class ScenarioTests
             var since = today.AddDays(-10);
             var persianSince = $"{calendar.GetYear(since)}/{calendar.GetMonth(since):00}/{calendar.GetDayOfMonth(since):00}";
 
-            (await FilterAsync(persianSince, string.Empty)).Should().Contain("Persian entry newer").And.NotContain("Persian entry older");
+            (await FilterAsync(persianSince, Day(-1))).Should().Contain("Persian entry newer").And.NotContain("Persian entry older");
 
             // no date: the default
-            (await FilterAsync("no date", string.Empty)).Should().Contain("Persian entry older").And.Contain("Persian entry newer");
+            (await FilterAsync("no date", Day(-1))).Should().Contain("Persian entry older").And.Contain("Persian entry newer");
         }
         finally
         {

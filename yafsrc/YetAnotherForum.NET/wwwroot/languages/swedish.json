@@ -4965,6 +4965,10 @@
             "#text": "Inga poster hittades"
           },
           {
+            "@tag": "OCCURRENCES",
+            "#text": "Skrivet {0} gånger, första gången {1} (detaljerna är från senaste gången)"
+          },
+          {
             "@tag": "SHOW",
             "#text": "Visa"
           },
