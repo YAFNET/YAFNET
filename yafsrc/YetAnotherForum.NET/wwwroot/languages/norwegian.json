@@ -4997,6 +4997,14 @@
             "#text": "Velg sluttdatoen for loggen som skal vises."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Referanse (sporings-ID)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Viser bare oppføringene for én forespørsel: skriv inn referansen fra feilsiden eller sporings-ID-en til en oppføring."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Type"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Administratoren av dette forumet har deaktivert denne funksjonen."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Referanse"
           },
           {
             "@tag": "EXCEPTION",

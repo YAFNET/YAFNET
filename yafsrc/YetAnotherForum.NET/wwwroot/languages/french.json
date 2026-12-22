@@ -4997,6 +4997,14 @@
             "#text": "Sélectionnez la date de fin d'affichage du journal."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Référence (ID de trace)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Affiche uniquement les entrées d'une requête : saisissez la référence de la page d'erreur ou l'ID de trace d'une entrée."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Type"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "L'administrateur de ce forum a désactivé cette fonction."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Référence"
           },
           {
             "@tag": "EXCEPTION",

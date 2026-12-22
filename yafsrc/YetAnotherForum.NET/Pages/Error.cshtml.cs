@@ -142,6 +142,12 @@ public class ErrorModel : PageModel, IHaveServiceLocator
     public bool ShowContactHint { get; set; }
 
     /// <summary>
+    /// Gets or sets the reference of the error (the trace id of the request): the user tells it the administrator,
+    /// who finds the entries of the request with it in the event log.
+    /// </summary>
+    public string Reference { get; set; }
+
+    /// <summary>
     /// The on get.
     /// </summary>
     public IActionResult OnGet()
@@ -268,6 +274,7 @@ public class ErrorModel : PageModel, IHaveServiceLocator
         }
 
         this.ShowContactHint = true;
+        this.Reference = YAF.Core.Logger.DbLogger.CurrentTraceId(this.HttpContext);
 
         var exceptionHandlerPathFeature =
             this.HttpContext.Features.Get<IExceptionHandlerPathFeature>();

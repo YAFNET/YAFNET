@@ -4997,6 +4997,14 @@
             "#text": "Seleccione la fecha de fin del registro a mostrar."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Referencia (ID de traza)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Muestra solo las entradas de una solicitud: introduce la referencia de la página de error o el ID de traza de una entrada."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Tipo"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "El administrador de este foro ha desactivado esta función."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Referencia"
           },
           {
             "@tag": "EXCEPTION",

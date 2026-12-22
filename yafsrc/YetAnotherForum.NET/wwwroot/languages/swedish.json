@@ -4997,6 +4997,14 @@
             "#text": "Välj slutdatum för den logg som ska visas."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Referens (spårnings-ID)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Visar bara posterna för en begäran: ange referensen från felsidan eller spårnings-ID:t för en post."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Typ"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Administratören för detta forum har inaktiverat denna funktion."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Referens"
           },
           {
             "@tag": "EXCEPTION",

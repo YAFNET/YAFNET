@@ -127,8 +127,10 @@ public class EventLogModel : AdminPage
                                 ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-computer me-1"></i>{this.HtmlEncode(Value(json, "UserAgent"))}</span>"""
                                 : "";
 
+            var trace = TraceBadge(this, json);
+
             return $"""
-                    <h6 class="card-subtitle">{this.HtmlEncode(Value(json, "Message"))}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}</h5><div>{this.HtmlEncode(Value(json, "ExceptionMessage"))}</div>
+                    <h6 class="card-subtitle">{this.HtmlEncode(Value(json, "Message"))}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}{trace}</h5><div>{this.HtmlEncode(Value(json, "ExceptionMessage"))}</div>
                                              <div>{this.beautify.Beautify(this.HtmlEncode(Value(json, "ExceptionStackTrace") ?? string.Empty))}</div>
                     """;
         }
@@ -136,6 +138,28 @@ public class EventLogModel : AdminPage
         {
             return this.beautify.Beautify(this.HtmlEncode(input));
         }
+    }
+
+    /// <summary>
+    /// Gets the badge of the trace id of an entry (the reference of the error page): its link lists all entries of
+    /// the request in the event log.
+    /// </summary>
+    /// <param name="page">The page (the texts and the link).</param>
+    /// <param name="json">The description of the entry.</param>
+    /// <returns>The html of the badge, an empty text for an entry without a trace id.</returns>
+    public static string TraceBadge(ForumPage page, JsonObject json)
+    {
+        var traceId = Value(json, "TraceId");
+
+        if (traceId.IsNotSet())
+        {
+            return string.Empty;
+        }
+
+        var title = page.HtmlEncode(page.Get<ILocalization>().GetText("ADMIN_EVENTLOG", "TRACEID"));
+        var link = page.HtmlEncode(page.Get<ILinkBuilder>().GetLink(ForumPages.Admin_EventLog, new { trace = traceId }));
+
+        return $"""<span class="badge text-bg-light border m-1 event-trace" title="{title}"><i class="fa-solid fa-fingerprint me-1"></i><a href="{link}">{page.HtmlEncode(traceId)}</a></span>""";
     }
 
     /// <summary>
@@ -267,11 +291,14 @@ public class EventLogModel : AdminPage
     /// <summary>
     /// Handles the Load event of the Page control.
     /// </summary>
-    public void OnGet()
+    /// <param name="trace">
+    /// The trace id of a request (e.g. the reference of the error page): only its entries are shown.
+    /// </param>
+    public void OnGet(string trace = null)
     {
         var (sinceDate, toDate) = this.GetDefaultDates();
 
-        this.Input = new EventLogInputModel { SinceDate = sinceDate, ToDate = toDate };
+        this.Input = new EventLogInputModel { SinceDate = sinceDate, ToDate = toDate, TraceId = trace };
 
         // bind data to controls
         this.BindData();
@@ -348,14 +375,23 @@ public class EventLogModel : AdminPage
 
         var (defaultSinceDate, defaultToDate) = this.GetDefaultDates();
 
+        // only a valid trace id filters (letters, digits, colons, dots and dashes)
+        var traceId = this.Input.TraceId?.Trim();
+
+        if (!EventLogRepositoryExtensions.IsTraceId(traceId))
+        {
+            traceId = null;
+        }
+
         this.FilterActive = this.Input.Type != -1 || this.Input.SinceDate != defaultSinceDate
-                                                  || this.Input.ToDate != defaultToDate;
+                                                  || this.Input.ToDate != defaultToDate || traceId is not null;
 
         // the chips of the types count the entries of the period
         this.TypeCounts = this.GetRepository<EventLog>().CountByType(
             this.PageBoardContext.PageBoardID,
             sinceDate,
-            toDate.AddDays(1).AddMinutes(-1));
+            toDate.AddDays(1).AddMinutes(-1),
+            traceId);
 
         // list event for this board
         this.List = this.GetRepository<EventLog>()
@@ -367,7 +403,8 @@ public class EventLogModel : AdminPage
                 this.Size,
                 sinceDate,
                 toDate.AddDays(1).AddMinutes(-1),
-                this.Input.Type.Equals(-1) ? null : this.Input.Type);
+                this.Input.Type.Equals(-1) ? null : this.Input.Type,
+                traceId: traceId);
     }
 
     /// <summary>

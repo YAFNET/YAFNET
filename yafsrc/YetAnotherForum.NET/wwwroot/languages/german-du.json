@@ -4997,6 +4997,14 @@
             "#text": "Wähle das Enddatum für das angezeigte Protokoll."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Referenz (Trace-ID)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Zeigt nur die Einträge einer Anfrage: Gib die Referenz der Fehlerseite oder die Trace-ID eines Eintrags ein."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Typ"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Der Administrator dieses Forums hat diese Funktion deaktiviert."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Referenz"
           },
           {
             "@tag": "EXCEPTION",

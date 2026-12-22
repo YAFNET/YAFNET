@@ -37,6 +37,28 @@ using YAF.Types.Objects.Model;
 public static class EventLogRepositoryExtensions
 {
     /// <summary>
+    /// Determines whether a text is a trace id the event log can be filtered by (the hex trace id of W3C trace
+    /// context or the identifier of a request: letters, digits, colons, dots and dashes, at most 64 characters).
+    /// </summary>
+    /// <param name="traceId">The text.</param>
+    /// <returns><see langword="true"/> if it is a trace id.</returns>
+    public static bool IsTraceId(string traceId)
+    {
+        return traceId is { Length: > 0 and <= 64 }
+               && traceId.All(c => char.IsAsciiLetterOrDigit(c) || c is ':' or '.' or '-');
+    }
+
+    /// <summary>
+    /// Gets the text of a trace id in the description (json) of an entry, <see langword="null"/> if it is no trace id.
+    /// </summary>
+    /// <param name="traceId">The trace id.</param>
+    /// <returns>The text, or <see langword="null"/>.</returns>
+    private static string TraceIdText(string traceId)
+    {
+        return IsTraceId(traceId) ? $"\"TraceId\":\"{traceId}\"" : null;
+    }
+
+    /// <summary>
     /// The event types of the spam log.
     /// </summary>
     private readonly static int[] SpamTypes = [1003, 1004, 1005, 2000, 2001, 2002, 2003];
@@ -77,6 +99,10 @@ public static class EventLogRepositoryExtensions
         /// <param name="spamOnly">
         /// A value indicating whether only the spam entries (the spam log) are listed.
         /// </param>
+        /// <param name="traceId">
+        /// Only the entries of the request with this trace id (see <see cref="IsTraceId"/>), <see langword="null"/>
+        /// for all entries.
+        /// </param>
         /// <returns>
         /// The entries of the page; <c>TotalRows</c> holds the number of all listed entries.
         /// </returns>
@@ -88,7 +114,8 @@ public static class EventLogRepositoryExtensions
             DateTime sinceDate,
             DateTime toDate,
             int? eventType,
-            bool spamOnly = false)
+            bool spamOnly = false,
+            string traceId = null)
         {
             repository.DeleteOld(maxRows, maxDays);
 
@@ -112,6 +139,11 @@ public static class EventLogRepositoryExtensions
                     if (eventType.HasValue)
                     {
                         expression.And(a => a.Type == eventType);
+                    }
+
+                    if (TraceIdText(traceId) is { } traceIdText)
+                    {
+                        expression.And(a => a.Description.Contains(traceIdText));
                     }
 
                     if (spamOnly)
@@ -157,8 +189,11 @@ public static class EventLogRepositoryExtensions
         /// <param name="boardId">The board id.</param>
         /// <param name="sinceDate">The since date.</param>
         /// <param name="toDate">The to date.</param>
+        /// <param name="traceId">
+        /// Only the entries of the request with this trace id, <see langword="null"/> for all entries.
+        /// </param>
         /// <returns>The number of the entries of each type.</returns>
-        public Dictionary<int, int> CountByType(int boardId, DateTime sinceDate, DateTime toDate)
+        public Dictionary<int, int> CountByType(int boardId, DateTime sinceDate, DateTime toDate, string traceId = null)
         {
             return repository.DbAccess.Execute(
                 db =>
@@ -172,6 +207,11 @@ public static class EventLogRepositoryExtensions
                     expression.Where<EventLog, User>(
                         (a, b) => (a.BoardID == boardId || (a.BoardID == null && b.BoardID == boardId))
                                   && a.EventTime >= sinceDate && a.EventTime <= toDate);
+
+                    if (TraceIdText(traceId) is { } traceIdText)
+                    {
+                        expression.And(a => a.Description.Contains(traceIdText));
+                    }
 
                     expression.GroupBy(a => a.Type).Select(a => new { a.Type, Count = Sql.Count(a.ID) });
 

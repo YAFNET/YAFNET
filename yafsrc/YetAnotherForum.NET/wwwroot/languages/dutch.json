@@ -4997,6 +4997,14 @@
             "#text": "Selecteer de einddatum van het getoonde logboek."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Referentie (trace-ID)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Toont alleen de vermeldingen van één verzoek: voer de referentie van de foutpagina of de trace-ID van een vermelding in."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Type"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "De beheerder van dit forum heeft deze functie uitgeschakeld."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Referentie"
           },
           {
             "@tag": "EXCEPTION",

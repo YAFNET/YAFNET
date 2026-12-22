@@ -44,12 +44,18 @@ public class ProductionErrorTests : ForumHostTests
 
         using var guest = this.Host.CreateBrowser();
 
+        string reference;
+
         using (var response = await guest.GetAsync(HostApplication.ThrowPage))
         {
             var body = await response.Content.ReadAsStringAsync();
 
             response.StatusCode.Should().Be(HttpStatusCode.InternalServerError);
             body.Should().Contain(General).And.NotContain(HostApplication.ThrowMessage, "a guest sees no internals");
+
+            // the reference (trace id of the request) the guest tells the administrator
+            reference = System.Text.RegularExpressions.Regex.Match(body, "class=\"user-select-all error-reference\">([^<]+)</code>").Groups[1].Value;
+            reference.Should().MatchRegex("^[0-9a-f]{32}$", "the reference is the trace id of the request");
             body.Should().Contain($"href=\"{HostApplication.ThrowPage}\"", "the page can be loaded again");
             body.Should().NotContain("class=\"stacktrace");
         }
@@ -76,5 +82,16 @@ public class ProductionErrorTests : ForumHostTests
 
         this.Scalar($"select count(*) from yaf_EventLog where Description like '%{HostApplication.ThrowMessage}%'")
             .Should().Be(3, "every error is logged");
+
+        // the administrator finds the error of the guest by its reference: only the entries of that request are listed
+        using (var response = await admin.GetAsync($"/Admin/EventLog?trace={reference}"))
+        {
+            var body = await response.Content.ReadAsStringAsync();
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK);
+            body.Should().Contain(HostApplication.ThrowMessage).And.Contain($">{reference}</a>", "the entry shows its trace id");
+            System.Text.RegularExpressions.Regex.Matches(body, "class=\"list-group-item list-group-item-menu event-row\"").Count
+                .Should().Be(1, "only the entry of the request is listed");
+        }
     }
 }

@@ -4997,6 +4997,14 @@
             "#text": "Seleziona la data di fine del registro da mostrare."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Riferimento (ID traccia)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Mostra solo le voci di una richiesta: inserisci il riferimento della pagina di errore o l'ID traccia di una voce."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Tipo"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "L'amministratore del forum ha disabilitato questa funzione."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Riferimento"
           },
           {
             "@tag": "EXCEPTION",

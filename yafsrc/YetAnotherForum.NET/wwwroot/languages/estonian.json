@@ -4997,6 +4997,14 @@
             "#text": "Valige logi kuvamise lõppkuupäev."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Viide (jälgimis-ID)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Näitab ainult ühe päringu kirjeid: sisesta vealehe viide või kirje jälgimis-ID."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Tüüp"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Foorumi administraator on selle funktsiooni välja lülitanud."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Viide"
           },
           {
             "@tag": "EXCEPTION",

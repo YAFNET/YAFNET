@@ -67,6 +67,13 @@
 				<p class="small text-body-secondary mt-4 mb-0">
 					Please contact the administrator if this message persists.
 				</p>
+				@* the trace id of the request: the administrator finds the entries of the error with it in the event log *@
+				@if (!string.IsNullOrEmpty(Model.Reference))
+				{
+					<p class="small text-body-secondary mt-1 mb-0">
+						@Model.InfoText("ERROR_REFERENCE", "Reference"): <code class="user-select-all error-reference">@Model.Reference</code>
+					</p>
+				}
 			}
 		</div>
 	</div>

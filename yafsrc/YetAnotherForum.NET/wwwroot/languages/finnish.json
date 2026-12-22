@@ -4997,6 +4997,14 @@
             "#text": "Valitse näytettävän lokin loppupäivä."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Viite (jäljitystunnus)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Näyttää vain yhden pyynnön merkinnät: anna virhesivun viite tai merkinnän jäljitystunnus."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Tyyppi"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Tämän foorumin ylläpitäjä on poistanut tämän ominaisuuden käytöstä."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Viite"
           },
           {
             "@tag": "EXCEPTION",

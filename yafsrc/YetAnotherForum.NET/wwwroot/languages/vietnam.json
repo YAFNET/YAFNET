@@ -4997,6 +4997,14 @@
             "#text": "Chọn ngày kết thúc để hiển thị nhật ký."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Mã tham chiếu (Trace ID)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Chỉ hiển thị các mục của một yêu cầu: nhập mã tham chiếu của trang lỗi hoặc Trace ID của một mục."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Loại"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Quản trị viên của diễn đàn đã vô hiệu hoá chức năng này."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Mã tham chiếu"
           },
           {
             "@tag": "EXCEPTION",

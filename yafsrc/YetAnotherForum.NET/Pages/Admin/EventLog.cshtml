@@ -64,19 +64,28 @@
             </button>
             <div id="EventFilter" class="collapse d-md-block@(Model.FilterActive ? " show" : "")">
                 <div class="row g-2 align-items-end pt-2 pt-md-0">
-                    <div class="col-sm-6 col-md-4">
+                    <div class="col-sm-6 col-md-3">
                         <label class="form-label small mb-1" info-button="true"
                                asp-for="Input.SinceDate"
                                localized-page="ADMIN_EVENTLOG" localized-tag="SINCEDATE"></label>
                         <input type="date" asp-for="Input.SinceDate"
                                class="form-control form-control-sm" />
                     </div>
-                    <div class="col-sm-6 col-md-4">
+                    <div class="col-sm-6 col-md-3">
                         <label class="form-label small mb-1" info-button="true"
                                asp-for="Input.ToDate"
                                localized-page="ADMIN_EVENTLOG" localized-tag="TODATE"></label>
                         <input type="date" asp-for="Input.ToDate"
                                class="form-control form-control-sm" />
+                    </div>
+                    @* the trace id of a request (the reference of the error page) shows only its entries *@
+                    <div class="col-sm-6 col-md-3">
+                        <label class="form-label small mb-1" info-button="true"
+                               asp-for="Input.TraceId"
+                               localized-page="ADMIN_EVENTLOG" localized-tag="TRACEID"></label>
+                        <input type="text" asp-for="Input.TraceId"
+                               class="form-control form-control-sm font-monospace"
+                               maxlength="64" autocomplete="off" spellcheck="false" />
                     </div>
                     <div class="col-md-auto d-grid">
                         <button button-style="Primary"

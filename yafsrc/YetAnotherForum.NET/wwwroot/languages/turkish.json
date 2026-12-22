@@ -4997,6 +4997,14 @@
             "#text": "Günlüğün gösterileceği bitiş tarihini seçin."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Referans (izleme kimliği)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Yalnızca bir isteğin kayıtlarını gösterir: hata sayfasındaki referansı veya bir kaydın izleme kimliğini girin."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Tür"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Bu forumun yöneticisi bu özelliği devre dışı bıraktı."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Referans"
           },
           {
             "@tag": "EXCEPTION",

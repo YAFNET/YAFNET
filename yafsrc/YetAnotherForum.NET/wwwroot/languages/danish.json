@@ -4997,6 +4997,14 @@
             "#text": "Vælg slutdatoen for den log, der skal vises."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Reference (sporings-ID)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Viser kun posterne for én forespørgsel: indtast referencen fra fejlsiden eller sporings-ID'et for en post."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Type"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Administratoren af dette forum har deaktiveret denne funktion."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Reference"
           },
           {
             "@tag": "EXCEPTION",

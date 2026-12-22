@@ -115,7 +115,7 @@ public class SpamLogModel : AdminPage
                 : "";
 
             return $"""
-                    <h6 class="card-subtitle">{this.HtmlEncode(EventLogModel.Value(json, "Message"))}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}</h5><div>{this.HtmlEncode(EventLogModel.Value(json, "ExceptionMessage"))}</div>
+                    <h6 class="card-subtitle">{this.HtmlEncode(EventLogModel.Value(json, "Message"))}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}{EventLogModel.TraceBadge(this, json)}</h5><div>{this.HtmlEncode(EventLogModel.Value(json, "ExceptionMessage"))}</div>
                                              <div>{this.beautify.Beautify(this.HtmlEncode(EventLogModel.Value(json, "ExceptionStackTrace") ?? string.Empty))}</div>
                     """;
         }

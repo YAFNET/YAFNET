@@ -4997,6 +4997,14 @@
             "#text": "Wybierz datę końcową wyświetlanego dziennika."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Referencja (identyfikator śledzenia)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Pokazuje tylko wpisy jednego żądania: wpisz referencję ze strony błędu lub identyfikator śledzenia wpisu."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Typ"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Administrator tego forum wyłączył tę funkcję."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Referencja"
           },
           {
             "@tag": "EXCEPTION",

@@ -4997,6 +4997,14 @@
             "#text": "选择日志显示的结束日期。"
           },
           {
+            "@tag": "TRACEID",
+            "#text": "参考号 (跟踪 ID)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "只显示一个请求的条目：输入错误页面上的参考号或某个条目的跟踪 ID。"
+          },
+          {
             "@tag": "TYPE",
             "#text": "类型"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "该论坛的管理员已禁用此功能。"
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "参考号"
           },
           {
             "@tag": "EXCEPTION",

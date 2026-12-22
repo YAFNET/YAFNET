@@ -4997,6 +4997,14 @@
                     "#text": "Select the end date for the log to show."
                 },
                 {
+                    "@tag": "TRACEID",
+                    "#text": "Reference (Trace ID)"
+                },
+                {
+                    "@tag": "TRACEID_HELP",
+                    "#text": "Shows only the entries of one request: enter the reference of the error page or the Trace ID of an entry."
+                },
+                {
                     "@tag": "TYPE",
                     "#text": "Type"
                 },
@@ -14063,6 +14071,10 @@
                 {
                     "@tag": "DISABLED",
                     "#text": "The administrator of this forum has disabled this feature."
+                },
+                {
+                    "@tag": "ERROR_REFERENCE",
+                    "#text": "Reference"
                 },
                 {
                     "@tag": "EXCEPTION",

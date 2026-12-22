@@ -4997,6 +4997,14 @@
             "#text": "Selectați data de încheiere a jurnalului afișat."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Referință (ID de urmărire)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Afișează doar intrările unei cereri: introduceți referința din pagina de eroare sau ID-ul de urmărire al unei intrări."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Tip"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Administratorul acestui forum a dezactivat această funcție."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Referință"
           },
           {
             "@tag": "EXCEPTION",

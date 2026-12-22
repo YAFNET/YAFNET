@@ -212,6 +212,22 @@ public class DbLogger : ILogger, IHaveServiceLocator
     }
 
     /// <summary>
+    /// Gets the trace id of the current request: the id of the trace (W3C trace context) the request belongs to, the
+    /// same id the other loggers and a tracing tool (e.g. OpenTelemetry) show; without a trace the identifier of the
+    /// request. The error page shows it as the reference of an error.
+    /// </summary>
+    /// <param name="httpContext">The current request, or <see langword="null"/>.</param>
+    /// <returns>The trace id, or <see langword="null"/> outside of a request and trace.</returns>
+    public static string CurrentTraceId(HttpContext httpContext)
+    {
+        var activity = Activity.Current;
+
+        return activity is not null && activity.TraceId != default
+                   ? activity.TraceId.ToHexString()
+                   : httpContext?.TraceIdentifier;
+    }
+
+    /// <summary>
     /// Gets the event log type of an entry without one by its log level.
     /// </summary>
     /// <param name="logLevel">The log level.</param>
@@ -311,7 +327,8 @@ public class DbLogger : ILogger, IHaveServiceLocator
         }
 
         // all values are written, missing ones as null (Admin > Event Log and Spam Log read them); the stack trace
-        // is the whole text of the exception, with the inner exceptions (often the real cause, e.g. the SQL error)
+        // is the whole text of the exception, with the inner exceptions (often the real cause, e.g. the SQL error);
+        // the trace id finds the entries of one request (the reference the error page shows)
         var values = new JsonObject
                          {
                              ["Message"] = message,
@@ -320,7 +337,8 @@ public class DbLogger : ILogger, IHaveServiceLocator
                              ["UserAgent"] = userAgent,
                              ["ExceptionMessage"] = exception?.Message,
                              ["ExceptionStackTrace"] = exception?.ToString(),
-                             ["ExceptionSource"] = exception?.Source
+                             ["ExceptionSource"] = exception?.Source,
+                             ["TraceId"] = CurrentTraceId(httpContext)
                          };
 
         var formattedDescription = values.ToJsonString(DescriptionJsonOptions);

@@ -4997,6 +4997,14 @@
             "#text": "Selecione a data de fim do registo a mostrar."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Referência (ID de rastreio)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Mostra apenas as entradas de um pedido: introduza a referência da página de erro ou o ID de rastreio de uma entrada."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Tipo"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "O administrador deste fórum desativou esta funcionalidade."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Referência"
           },
           {
             "@tag": "EXCEPTION",

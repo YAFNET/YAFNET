@@ -30,6 +30,7 @@ using System.Text.Json.Nodes;
 
 using YAF.Core.Extensions;
 using YAF.Core.Logger;
+using YAF.Core.Model;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
 using YAF.Types.Interfaces;
@@ -62,6 +63,7 @@ public class DbLoggerTests
 
         this.board.HttpContext.Request.Path = "/Posts/5";
         this.board.HttpContext.Request.Headers.UserAgent = "TestAgent/1.0";
+        this.board.HttpContext.TraceIdentifier = "req-1";
     }
 
     [TearDown]
@@ -151,7 +153,63 @@ public class DbLoggerTests
         var description = this.Entries().Single().Description;
 
         description.Should().StartWith("""{"Message":"Grüße <b>\"x\"</b>","UserIP":"203.0.113.10","Url":""")
-            .And.EndWith(""","UserAgent":"TestAgent/1.0","ExceptionMessage":null,"ExceptionStackTrace":null,"ExceptionSource":null}""");
+            .And.EndWith(""","UserAgent":"TestAgent/1.0","ExceptionMessage":null,"ExceptionStackTrace":null,"ExceptionSource":null,"TraceId":"req-1"}""");
+    }
+
+    [Test]
+    [Description("The trace id of the current trace is saved with the entry (the reference of the error page), without a trace the identifier of the request")]
+    public void Trace_Id_Test()
+    {
+        this.logger.Info("without trace");
+
+        using (var activity = new System.Diagnostics.Activity("request").Start())
+        {
+            this.logger.Info("with trace");
+
+            var entries = this.Entries();
+            Description(entries.Single(e => e.Description.Contains("without trace")))["TraceId"]!.ToString()
+                .Should().Be("req-1", "without a trace the identifier of the request is saved");
+            Description(entries.Single(e => e.Description.Contains("with trace")))["TraceId"]!.ToString()
+                .Should().Be(activity.TraceId.ToHexString());
+
+            DbLogger.CurrentTraceId(null).Should().Be(activity.TraceId.ToHexString());
+        }
+
+        DbLogger.CurrentTraceId(null).Should().BeNull("there is no request and no trace");
+    }
+
+    [Test]
+    [Description("The event log lists only the entries of a trace id, a text that is no trace id does not filter")]
+    public void List_By_Trace_Id_Test()
+    {
+        this.logger.Info("first request");
+        this.board.HttpContext.TraceIdentifier = "req-2";
+        this.logger.Info("second request");
+        this.logger.Warn("second request warning");
+        this.Entries();
+
+        // the entries without a user are listed as the guest
+        this.board.PageLoad.GuestUserID = this.board.Database.AddUser("Guest");
+
+        var repository = this.board.Current.GetRepository<EventLog>();
+
+        List<string> Messages(string traceId) =>
+            repository.ListPaged(TestDatabase.BoardId, 1000, 365, 0, 100, DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(1), null, traceId: traceId)
+                .Select(e => JsonNode.Parse(e.Description)!["Message"]!.ToString()).ToList();
+
+        Messages(null).Should().HaveCount(3, "all entries are listed");
+        Messages("req-2").Should().BeEquivalentTo("second request", "second request warning");
+        Messages("req-1").Should().Equal("first request");
+        Messages("req").Should().BeEmpty("only the whole trace id matches");
+        Messages("x\" OR 1=1 --").Should().HaveCount(3, "a text that is no trace id does not filter");
+
+        repository.CountByType(TestDatabase.BoardId, DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(1), "req-2")
+            .Values.Sum().Should().Be(2);
+
+        EventLogRepositoryExtensions.IsTraceId("0af7651916cd43dd8448eb211c80319c").Should().BeTrue();
+        EventLogRepositoryExtensions.IsTraceId("0HN8:00000001").Should().BeTrue();
+        EventLogRepositoryExtensions.IsTraceId("a%b").Should().BeFalse();
+        EventLogRepositoryExtensions.IsTraceId(new string('a', 65)).Should().BeFalse();
     }
 
     [Test]

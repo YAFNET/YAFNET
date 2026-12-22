@@ -43,4 +43,10 @@ public class EventLogInputModel
     /// Gets or sets the type of the entries that are shown (an <see cref="YAF.Types.Constants.EventLogTypes"/> value, <c>-1</c>: all types).
     /// </summary>
     public int Type { get; set; } = -1;
+
+    /// <summary>
+    /// Gets or sets the trace id of the request whose entries are shown (the reference of the error page), or
+    /// <see langword="null"/> for all entries.
+    /// </summary>
+    public string TraceId { get; set; }
 }

@@ -4997,6 +4997,14 @@
             "#text": "Vyberte dátum konca zobrazenia denníka."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Referencia (Trace ID)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Zobrazí iba záznamy jednej požiadavky: zadajte referenciu z chybovej stránky alebo Trace ID záznamu."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Typ"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Správca tohto fóra túto funkciu zakázal."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Referencia"
           },
           {
             "@tag": "EXCEPTION",

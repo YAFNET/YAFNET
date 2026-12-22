@@ -4997,6 +4997,14 @@
             "#text": "Pasirinkite, iki kurios datos rodyti žurnalą."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Nuoroda (sekimo ID)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Rodo tik vienos užklausos įrašus: įveskite klaidos puslapio nuorodą arba įrašo sekimo ID."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Tipas"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Šio forumo administratorius išjungė šią funkciją."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Nuoroda"
           },
           {
             "@tag": "EXCEPTION",

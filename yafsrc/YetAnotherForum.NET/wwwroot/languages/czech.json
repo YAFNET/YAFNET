@@ -4997,6 +4997,14 @@
             "#text": "Vyberte koncové datum pro zobrazení protokolu."
           },
           {
+            "@tag": "TRACEID",
+            "#text": "Reference (Trace ID)"
+          },
+          {
+            "@tag": "TRACEID_HELP",
+            "#text": "Zobrazí pouze záznamy jednoho požadavku: zadejte referenci z chybové stránky nebo Trace ID záznamu."
+          },
+          {
             "@tag": "TYPE",
             "#text": "Typ"
           },
@@ -14063,6 +14071,10 @@
           {
             "@tag": "DISABLED",
             "#text": "Správce tohoto fóra tuto funkci zakázal."
+          },
+          {
+            "@tag": "ERROR_REFERENCE",
+            "#text": "Reference"
           },
           {
             "@tag": "EXCEPTION",
