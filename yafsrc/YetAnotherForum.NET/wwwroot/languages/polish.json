@@ -4937,6 +4937,14 @@
             "#text": "Usunąć wszystkie wpisy w dzienniku zdarzeń?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Kopiuj jako zgłoszenie błędu"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Kopiuje wpis jako tekst Markdown do zgłoszenia błędu (np. na GitHubie): z wersjami forum, bazy danych, .NET i systemu operacyjnego, bez adresu IP, agenta użytkownika i użytkownika."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Kopiuj do schowka"
           },

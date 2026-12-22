@@ -226,6 +226,18 @@
                     <div class="collapse" id="eventDetails@(item.ID)">
                         <div class="card card-body mt-2 event-details">
                             <pre class="pre-scrollable stacktrace overflow-auto mb-0"><code>@Html.Raw(Model.FormatStackTrace(item.Description, item.TraceId))</code></pre>
+                            @if (item.Type is (int)EventLogTypes.Error or (int)EventLogTypes.SqlError or (int)EventLogTypes.Warning)
+                            {
+                                <div class="mt-2">
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-secondary event-issue-report"
+                                            data-report="@Model.IssueReport(item)"
+                                            onclick="copyToClipBoard(this.dataset.report)"
+                                            title="@Html.LocalizedText("ADMIN_EVENTLOG", "COPY_ISSUE_REPORT_HELP")">
+                                        @Html.Icon("bug")@Html.LocalizedText("ADMIN_EVENTLOG", "COPY_ISSUE_REPORT")
+                                    </button>
+                                </div>
+                            }
                         </div>
                     </div>
                 </li>

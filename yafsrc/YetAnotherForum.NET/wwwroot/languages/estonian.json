@@ -4937,6 +4937,14 @@
             "#text": "Kas kustutada kõik sündmuste logi kirjed?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Kopeeri veateatena"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Kopeerib kirje Markdown-tekstina veateate jaoks (nt GitHubis): foorumi, andmebaasi, .NET-i ja operatsioonisüsteemi versioonidega, ilma IP-aadressi, kasutajaagendi ja kasutajata."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Kopeeri lõikelauale"
           },

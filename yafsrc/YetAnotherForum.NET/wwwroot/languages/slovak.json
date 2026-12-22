@@ -4937,6 +4937,14 @@
             "#text": "Odstrániť všetky záznamy v denníku udalostí?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Kopírovať ako hlásenie chyby"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Skopíruje záznam ako text Markdown pre hlásenie chyby (napr. na GitHube): s verziami fóra, databázy, .NET a operačného systému, bez IP adresy, user agenta a používateľa."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Kopírovať do schránky"
           },

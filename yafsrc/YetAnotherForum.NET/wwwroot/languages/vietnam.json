@@ -4937,6 +4937,14 @@
             "#text": "Xóa tất cả các mục nhật ký sự kiện?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Sao chép dưới dạng báo cáo lỗi"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Sao chép mục dưới dạng văn bản Markdown cho báo cáo lỗi (ví dụ trên GitHub): kèm phiên bản của diễn đàn, cơ sở dữ liệu, .NET và hệ điều hành, không có địa chỉ IP, user agent và người dùng."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Sao chép vào bảng tạm"
           },

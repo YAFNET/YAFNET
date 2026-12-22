@@ -4937,6 +4937,14 @@
             "#text": "Tüm olay günlüğü girdileri silinsin mi?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Sorun raporu olarak kopyala"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Kaydı bir hata raporu için Markdown metni olarak kopyalar (ör. GitHub'da): forumun, veritabanının, .NET'in ve işletim sisteminin sürümleriyle, IP adresi, kullanıcı aracısı ve kullanıcı olmadan."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Panoya Kopyala"
           },

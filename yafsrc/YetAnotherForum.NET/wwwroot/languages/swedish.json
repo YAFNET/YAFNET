@@ -4937,6 +4937,14 @@
             "#text": "Ta bort alla poster i händelseloggen?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Kopiera som felrapport"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Kopierar posten som Markdown-text för en felrapport (t.ex. på GitHub): med versionerna av forumet, databasen, .NET och operativsystemet, utan IP-adressen, användaragenten och användaren."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Kopiera till Urklipp"
           },

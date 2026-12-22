@@ -4937,6 +4937,14 @@
             "#text": "Ištrinti visus įvykių žurnalo įrašus?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Kopijuoti kaip klaidos pranešimą"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Nukopijuoja įrašą kaip Markdown tekstą klaidos pranešimui (pvz., GitHub): su forumo, duomenų bazės, .NET ir operacinės sistemos versijomis, be IP adreso, naudotojo agento ir naudotojo."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Kopijuoti į mainų sritį"
           },

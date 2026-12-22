@@ -4937,6 +4937,14 @@
             "#text": "Eliminar todas as entradas de registo de eventos?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Copiar como relatório de problema"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Copia a entrada como texto Markdown para um relatório de erro (p. ex. no GitHub): com as versões do fórum, da base de dados, do .NET e do sistema operativo, sem o endereço IP, o agente do utilizador e o utilizador."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Copiar para a área de transferência"
           },

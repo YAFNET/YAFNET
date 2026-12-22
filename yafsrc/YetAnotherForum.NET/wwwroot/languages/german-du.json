@@ -4937,6 +4937,14 @@
             "#text": "Alle Einträge im Ereignisprotokoll löschen?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Als Fehlerbericht kopieren"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Kopiert den Eintrag als Markdown-Text für einen Fehlerbericht (z. B. auf GitHub): mit den Versionen des Forums, der Datenbank, von .NET und des Betriebssystems, ohne die IP-Adresse, den User-Agent und den Benutzer."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "In die Zwischenablage kopieren"
           },

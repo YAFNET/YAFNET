@@ -4937,6 +4937,14 @@
             "#text": "Poistetaanko kaikki tapahtumalokin merkinnät?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Kopioi vikailmoituksena"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Kopioi merkinnän Markdown-tekstinä vikailmoitusta varten (esim. GitHubiin): foorumin, tietokannan, .NETin ja käyttöjärjestelmän versioiden kanssa, ilman IP-osoitetta, käyttäjäagenttia ja käyttäjää."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Kopioi leikepöydälle"
           },

@@ -4937,6 +4937,14 @@
             "#text": "Supprimer toutes les entrées du journal des événements ?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Copier comme rapport de bug"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Copie l'entrée en texte Markdown pour un rapport de bug (p. ex. sur GitHub) : avec les versions du forum, de la base de données, de .NET et du système d'exploitation, sans l'adresse IP, l'agent utilisateur et l'utilisateur."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Copier dans le presse-papiers"
           },

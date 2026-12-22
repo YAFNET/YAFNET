@@ -4937,6 +4937,14 @@
             "#text": "Eliminare tutte le voci del registro eventi?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Copia come segnalazione"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Copia la voce come testo Markdown per una segnalazione di bug (ad es. su GitHub): con le versioni del forum, del database, di .NET e del sistema operativo, senza l'indirizzo IP, lo user agent e l'utente."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Copia negli appunti"
           },

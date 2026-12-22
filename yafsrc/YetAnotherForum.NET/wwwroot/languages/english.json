@@ -4937,6 +4937,14 @@
                     "#text": "Delete all event log entries?"
                 },
                 {
+                    "@tag": "COPY_ISSUE_REPORT",
+                    "#text": "Copy as issue report"
+                },
+                {
+                    "@tag": "COPY_ISSUE_REPORT_HELP",
+                    "#text": "Copies the entry as Markdown text for a bug report (e.g. on GitHub): with the versions of the forum, the database, .NET and the operating system, without the IP address, the user agent and the user."
+                },
+                {
                     "@tag": "COPY_TO_CLIPBOARD",
                     "#text": "Copy to clipboard"
                 },

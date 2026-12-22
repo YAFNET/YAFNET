@@ -4937,6 +4937,14 @@
             "#text": "Smazat všechny položky protokolu událostí?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Kopírovat jako hlášení chyby"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Zkopíruje záznam jako text Markdown pro hlášení chyby (např. na GitHubu): s verzemi fóra, databáze, .NET a operačního systému, bez IP adresy, user agenta a uživatele."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Kopírovat do schránky"
           },

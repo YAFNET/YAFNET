@@ -4937,6 +4937,14 @@
             "#text": "Vil du slette alle hendelsesloggoppføringer?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Kopier som feilrapport"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Kopierer oppføringen som Markdown-tekst for en feilrapport (f.eks. på GitHub): med versjonene av forumet, databasen, .NET og operativsystemet, uten IP-adressen, brukeragenten og brukeren."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Kopier til utklippstavlen"
           },

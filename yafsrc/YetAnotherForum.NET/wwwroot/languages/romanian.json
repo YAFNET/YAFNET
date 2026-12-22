@@ -4937,6 +4937,14 @@
             "#text": "Ștergeți toate intrările din jurnalul de evenimente?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Copiază ca raport de problemă"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Copiază intrarea ca text Markdown pentru un raport de eroare (de ex. pe GitHub): cu versiunile forumului, ale bazei de date, .NET și ale sistemului de operare, fără adresa IP, agentul utilizator și utilizatorul."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Copiați în clipboard"
           },

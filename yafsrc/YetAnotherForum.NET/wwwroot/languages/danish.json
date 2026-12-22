@@ -4937,6 +4937,14 @@
             "#text": "Vil du slette alle hændelseslogposter?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Kopiér som fejlrapport"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Kopierer posten som Markdown-tekst til en fejlrapport (f.eks. på GitHub): med versionerne af forummet, databasen, .NET og operativsystemet, uden IP-adressen, brugeragenten og brugeren."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Kopier til udklipsholder"
           },

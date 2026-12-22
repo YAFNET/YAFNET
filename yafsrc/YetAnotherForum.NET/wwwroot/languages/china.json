@@ -4937,6 +4937,14 @@
             "#text": "删除所有事件日志条目？"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "复制为问题报告"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "将条目复制为用于错误报告（例如在 GitHub 上）的 Markdown 文本：包含论坛、数据库、.NET 和操作系统的版本，不含 IP 地址、用户代理和用户。"
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "复制到剪贴板"
           },

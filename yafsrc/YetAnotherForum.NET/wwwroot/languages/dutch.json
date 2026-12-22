@@ -4937,6 +4937,14 @@
             "#text": "Alle items uit het gebeurtenissenlogboek verwijderen?"
           },
           {
+            "@tag": "COPY_ISSUE_REPORT",
+            "#text": "Kopiëren als probleemmelding"
+          },
+          {
+            "@tag": "COPY_ISSUE_REPORT_HELP",
+            "#text": "Kopieert de regel als Markdown-tekst voor een foutmelding (bijv. op GitHub): met de versies van het forum, de database, .NET en het besturingssysteem, zonder het IP-adres, de user agent en de gebruiker."
+          },
+          {
             "@tag": "COPY_TO_CLIPBOARD",
             "#text": "Kopieer naar klembord"
           },

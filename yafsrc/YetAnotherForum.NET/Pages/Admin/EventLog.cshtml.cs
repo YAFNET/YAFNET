@@ -38,7 +38,10 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using YAF.Core.Context;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
+using YAF.Core.Logger;
 using YAF.Core.Model;
+using YAF.Core.Services;
+using YAF.Types.Interfaces.Data;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
@@ -139,6 +142,27 @@ public class EventLogModel : AdminPage
         {
             return this.beautify.Beautify(this.HtmlEncode(input));
         }
+    }
+
+    /// <summary>
+    /// Gets the text of an entry for a bug report (Markdown, without the IP address, the user agent and the user), see
+    /// <see cref="EventLogIssueReport"/>; the button "Copy as issue report" copies it.
+    /// </summary>
+    /// <param name="item">The entry.</param>
+    /// <returns>The report.</returns>
+    public string IssueReport(PagedEventLog item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+
+        return EventLogIssueReport.Create(
+            (EventLogTypes)item.Type,
+            item.Source,
+            item.EventTime,
+            item.Occurrences,
+            item.FirstEventTime,
+            item.Description,
+            this.Get<BoardInfo>().AppVersionName,
+            this.Get<IDbAccess>().Information.ProviderName);
     }
 
     /// <summary>

@@ -93,6 +93,13 @@ public class ProductionErrorTests : ForumHostTests
             // the repeated error is one entry with the trace id of its last occurrence, the reference of the guest
             // (an earlier occurrence) still finds it
             body.Should().Contain(HostApplication.ThrowMessage).And.Contain("event-occurrences", "the error occurred three times");
+
+            // the error can be copied as an issue report, without the IP address of the guest
+            var report = WebUtility.HtmlDecode(
+                System.Text.RegularExpressions.Regex.Match(body, "event-issue-report\"\\s+data-report=\"([^\"]*)\"").Groups[1].Value);
+
+            report.Should().Contain("**Error** in the event log").And.Contain("| YAF.NET |").And.Contain(HostApplication.ThrowMessage);
+            report.Should().NotContain("127.0.0.1");
             System.Text.RegularExpressions.Regex.Matches(body, "class=\"list-group-item list-group-item-menu event-row\"").Count
                 .Should().Be(1, "only the entry of the request is listed");
         }
