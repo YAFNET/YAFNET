@@ -304,6 +304,7 @@ async function buildThemeKit() {
 	}
 
 	fs.copyFileSync('../../LICENSE.md', path.join(themeKitFolder, 'LICENSE.md'));
+	fs.copyFileSync('../../NOTICE', path.join(themeKitFolder, 'NOTICE'));
 
 	// the kit has the version of the forum, and the Bootstrap and build tool versions the forum is built with
 	const kitPackageFile = path.join(themeKitFolder, 'package.json');

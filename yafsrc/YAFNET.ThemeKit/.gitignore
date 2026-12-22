@@ -3,6 +3,7 @@ email/
 scss/
 themes/
 LICENSE.md
+NOTICE
 *.tgz
 node_modules/
 

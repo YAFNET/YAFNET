@@ -1,0 +1,96 @@
+YetAnotherForum.NET (YAF.NET)
+Copyright (C) 2003-2005 Bjørnar Henden
+Copyright (C) 2006-2013 Jaben Cargman
+Copyright (C) 2014-2026 Ingo Herbote
+https://www.yetanotherforum.net/
+
+YAF.NET is licensed under the Apache License, Version 2.0 (see LICENSE.md).
+
+===============================================================================
+Third-party components
+===============================================================================
+
+This product includes the third-party components listed below. They stay under
+their own licenses. The referenced NuGet packages are not listed (see the license
+of each package), only the notice of Apache Lucene.Net is reproduced below.
+
+-------------------------------------------------------------------------------
+Source code in this repository
+-------------------------------------------------------------------------------
+
+ServiceStack.OrmLite (modified fork, yafsrc/ServiceStack)
+  Copyright (c) ServiceStack, Inc.
+  https://github.com/ServiceStack/ServiceStack
+  Upstream license: https://raw.github.com/ServiceStack/ServiceStack/master/license.txt
+  Contains code of:
+    Copyright (c) Microsoft (object pools, Apache License 2.0)
+    Copyright (c) 2016 JetBrains (JetBrains.Annotations, MIT License)
+
+WebEssentials.AspNetCore.Pwa (modified, yafsrc/WebEssentials.PWA)
+  Copyright Mads Kristensen
+  Apache License 2.0, see yafsrc/WebEssentials.PWA/LICENSE.md
+
+WebPush (modified, yafsrc/WebEssentials.PWA/WebPush)
+  https://github.com/web-push-libs/web-push-csharp
+  Mozilla Public License 2.0, see yafsrc/WebEssentials.PWA/WebPush/LICENSE.md
+  The source code is available at https://github.com/YAFNET/YAFNET
+
+GeoIP country lookup (modified, yafsrc/YAFNET.Core/Services/GeoIPCountryService.cs)
+  Copyright (C) 2008 MaxMind, Inc.
+  GNU General Public License, version 2 or later, see the header of the file
+
+EmojiOne helper (yafsrc/YAFNET.Core/Utilities/StringUtils/EmojiOne*.cs)
+  Copyright (c) 2016 Linus Birgerstam
+  MIT License, see the header of the files
+
+-------------------------------------------------------------------------------
+Data
+-------------------------------------------------------------------------------
+
+GeoIP.dat
+  This product includes GeoLite2 data created by MaxMind, available from
+  https://www.maxmind.com
+
+-------------------------------------------------------------------------------
+Scripts, styles, fonts and images
+-------------------------------------------------------------------------------
+
+Font Awesome Free
+  Copyright (c) Fonticons, Inc. (https://fontawesome.com)
+  Icons: CC BY 4.0, fonts: SIL OFL 1.1, code: MIT License
+
+Color mode toggler of the Bootstrap docs (modified, themeSelector.ts)
+  Copyright 2011-2026 The Bootstrap Authors
+  Creative Commons Attribution 3.0 Unported License
+
+The following components are licensed under the MIT License:
+
+  Bootstrap                         Copyright (c) 2011-2026 The Bootstrap Authors
+  Bootstrap Email                   Copyright 2017 - Present Stuart Yamartino
+  Bootswatch                        Copyright (c) 2013 Thomas Park
+  Popper                            Copyright (c) 2019 Federico Zivolo
+  Bootbox                           Copyright (C) 2011-2026 Nick Payne
+  Bootstrap Notify                  Copyright (c) 2015 Robert McIntosh,
+                                    Copyright (c) Ingo Herbote
+  bs5-lightbox                      Copyright (c) Travis Aaron Wagner
+  dark-editable                     Copyright (c) 2021 DarKsandr
+  SCEditor                          Copyright (C) 2011-2026 Sam Clarke and contributors
+  Chart.js                          Copyright (c) 2014-2024 Chart.js Contributors
+  Choices.js                        Copyright (c) 2016 Josh Johnson
+  CodeMirror                        Copyright (C) 2018-2021 Marijn Haverbeke and others
+  flag-icons                        Copyright (c) 2013 Panayiotis Lipiridis
+  long-press-event                  Copyright (c) 2017 John Doherty
+  MD.BootstrapPersianDateTimePicker https://github.com/Mds92/MD.BootstrapPersianDateTimePicker
+  Prism                             Copyright (c) 2012 Lea Verou
+  SignalR JavaScript client         Copyright (c) .NET Foundation and Contributors
+  Sortable                          Copyright (c) 2019 All contributors to Sortable
+
+-------------------------------------------------------------------------------
+Notice of Apache Lucene.Net
+-------------------------------------------------------------------------------
+
+Apache Lucene.Net
+Copyright 2006-2026 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).

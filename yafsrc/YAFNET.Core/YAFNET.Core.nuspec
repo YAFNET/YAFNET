@@ -54,6 +54,7 @@
     <file src="bin\Release\net10.0\ServiceStack.OrmLite.dll" target="lib\net10.0\"/>
     <file src="bin\Release\net10.0\YAF.Core.dll" target="lib\net10.0\"/>
 	<file src="..\..\LICENSE.md" target=""/>
+	<file src="..\..\NOTICE" target="NOTICE"/>
     <file src="..\NuGet\README.md" target=""/>
     <file src="..\yaf.png" target=""/>
   </files>

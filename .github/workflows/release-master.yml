@@ -132,6 +132,8 @@ jobs:
 
           Copy-Item "yafsrc/YetAnotherForum.NET/${{ matrix.appsettings }}" "$publishDir/appsettings.json" -Force
           Copy-Item "README.md" "$publishDir/README.md" -Force
+          Copy-Item "LICENSE.md" "$publishDir/LICENSE.md" -Force
+          Copy-Item "NOTICE" "$publishDir/NOTICE" -Force
 
           Remove-Item "$publishDir/appsettings-*.json" -Force -ErrorAction SilentlyContinue
           Remove-Item "$publishDir/package.json" -Force -ErrorAction SilentlyContinue

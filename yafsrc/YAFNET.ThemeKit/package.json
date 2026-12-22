@@ -24,6 +24,7 @@
 		"yafnet-theme": "bin/yafnet-theme.js"
 	},
 	"files": [
+		"NOTICE",
 		"bin",
 		"email",
 		"scss",
@@ -33,10 +34,10 @@
 		"node": ">=20"
 	},
 	"dependencies": {
-		"autoprefixer": "^10.6.2",
+		"autoprefixer": "^10.7.1",
 		"bootstrap": "5.3.9",
 		"clean-css": "^5.3.3",
-		"postcss": "^8.5.33",
-		"sass": "^1.108.2"
+		"postcss": "^8.5.35",
+		"sass": "^1.109.0"
 	}
 }
