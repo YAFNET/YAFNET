@@ -25,13 +25,19 @@
 namespace YAF.Core.Logger;
 
 using System;
+using System.Collections.Generic;
+
+using Autofac;
 
 using Microsoft.Extensions.Logging;
 
 using YAF.Types.Interfaces;
+using YAF.Types.Interfaces.Data;
+using YAF.Types.Models;
 
 /// <summary>
-/// Creates the <see cref="DbLogger"/> instances that write into the event log table of the forum.
+/// Creates the <see cref="DbLogger"/> instances that write into the event log table of the forum; the entries are
+/// written in the background by the <see cref="Writer"/>.
 /// </summary>
 public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
 {
@@ -64,7 +70,7 @@ public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
     }
 
     /// <summary>
-    /// Disposes the settings change token.
+    /// Writes the queued entries and disposes the settings change token.
     /// </summary>
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
@@ -75,6 +81,9 @@ public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
         }
 
         this.IsDisposed = true;
+
+        // the queued entries are written before the application stops
+        this.Writer.Dispose();
 
         this.SettingsChangeToken?.Dispose();
         this.SettingsChangeToken = null;
@@ -87,8 +96,37 @@ public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
     /// The service that injects the properties of the created loggers.
     /// </param>
     public DbLoggerProvider(IInjectServices injectServices)
+        : this(injectServices, null)
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="DbLoggerProvider"/> class.
+    /// </summary>
+    /// <param name="injectServices">
+    /// The service that injects the properties of the created loggers.
+    /// </param>
+    /// <param name="writeBatch">
+    /// Writes a batch of entries into the database, <see langword="null"/> for the event log table of the forum.
+    /// </param>
+    public DbLoggerProvider(IInjectServices injectServices, Action<IReadOnlyList<EventLog>> writeBatch)
     {
         this.InjectServices = injectServices;
+        this.Writer = new EventLogWriter(writeBatch ?? WriteBatch);
+    }
+
+    /// <summary>
+    /// Gets the writer that writes the entries in the background.
+    /// </summary>
+    public EventLogWriter Writer { get; }
+
+    /// <summary>
+    /// Waits until the queued entries are written (e.g. a test that reads the event log).
+    /// </summary>
+    /// <returns><see langword="true"/> if all entries are written within 10 seconds.</returns>
+    public bool Flush()
+    {
+        return this.Writer.Flush(TimeSpan.FromSeconds(10));
     }
 
     /// <summary>
@@ -114,6 +152,21 @@ public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
     /// </summary>
     /// <value>The scope provider.</value>
     internal IExternalScopeProvider ScopeProvider => this.scopeProvider ??= new LoggerExternalScopeProvider();
+
+    /// <summary>
+    /// Writes a batch of entries into the event log table, with a repository of the application (not of the request
+    /// that wrote the entry: it can have ended).
+    /// </summary>
+    /// <param name="batch">The entries.</param>
+    private static void WriteBatch(IReadOnlyList<EventLog> batch)
+    {
+        var repository = GlobalContainer.AutoFacContainer.Resolve<IRepository<EventLog>>();
+
+        foreach (var entry in batch)
+        {
+            repository.Insert(entry, false);
+        }
+    }
 
     /// <summary>
     /// Gets or sets a value indicating whether this instance is disposed.

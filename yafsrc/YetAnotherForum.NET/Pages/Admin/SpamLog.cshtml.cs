@@ -213,6 +213,9 @@ public class SpamLogModel : AdminPage
     /// </summary>
     private void BindData()
     {
+        // the entries are written in the background: the entries of the last moment are listed too
+        this.Get<IServiceLocator>().FlushEventLog();
+
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value),
             nameof(SelectListItem.Text));
 

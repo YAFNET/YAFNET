@@ -150,6 +150,9 @@ public sealed class HostApplication : IAsyncDisposable
     /// <returns>The result of the work.</returns>
     public T Query<T>(Func<SQLiteConnection, T> work)
     {
+        // the forum writes the event log in the background
+        this.App.Services.FlushEventLog(TimeSpan.FromSeconds(10)).Should().BeTrue("the event log entries are written");
+
         lock (this.contentRoot)
         {
             if (this.database is null)

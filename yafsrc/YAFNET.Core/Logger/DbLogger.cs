@@ -43,7 +43,6 @@ using YAF.Core.Helpers;
 using YAF.Types.Constants;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
 using YAF.Types.Objects;
 
 using EventLog = YAF.Types.Models.EventLog;
@@ -88,14 +87,6 @@ public class DbLogger : ILogger, IHaveServiceLocator
         this.provider = loggerProvider;
         this.Type = type;
     }
-
-    /// <summary>
-    /// Gets the event log repository.
-    /// </summary>
-    /// <value>
-    /// The event log repository.
-    /// </value>
-    public IRepository<EventLog> EventLogRepository => this.GetRepository<EventLog>();
 
     /// <summary>
     /// Gets the service locator of the current board context.
@@ -238,9 +229,9 @@ public class DbLogger : ILogger, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Writes an entry into the event log, with the IP address, URL and user agent of the current request. Debug entries
-    /// are only written to the debug output; information, warning and error entries only if the board settings
-    /// log them.
+    /// Queues an entry for the event log (it is written in the background), with the IP address, URL and user agent of
+    /// the current request. Debug entries are only written to the debug output; information, warning and error entries
+    /// only if the board settings log them.
     /// </summary>
     /// <param name="message">
     /// The message.
@@ -348,72 +339,24 @@ public class DbLogger : ILogger, IHaveServiceLocator
         {
             case EventLogTypes.Debug:
                 Debug.WriteLine(formattedDescription, source);
-                break;
-            case EventLogTypes.Information:
-                if (this.Get<BoardSettings>().LogInformation)
-                {
-                    this.EventLogRepository.Insert(
-                        new EventLog
-                            {
-                                EventType = eventType,
-                                UserID = userId,
-                                BoardID = boardId,
-                                Description = formattedDescription,
-                                Source = source,
-                                EventTime = DateTime.UtcNow
-                            });
-                }
-
-                break;
-            case EventLogTypes.Warning:
-                if (this.Get<BoardSettings>().LogWarning)
-                {
-                    this.EventLogRepository.Insert(
-                        new EventLog
-                            {
-                                EventType = eventType,
-                                UserID = userId,
-                                BoardID = boardId,
-                                Description = formattedDescription,
-                                Source = source,
-                                EventTime = DateTime.UtcNow
-                            });
-                }
-
-                break;
-            case EventLogTypes.Error:
-                if (this.Get<BoardSettings>().LogError)
-                {
-                    this.EventLogRepository.Insert(
-                        new EventLog
-                            {
-                                EventType = eventType,
-                                UserID = userId,
-                                BoardID = boardId,
-                                Description = formattedDescription,
-                                Source = source,
-                                EventTime = DateTime.UtcNow
-                            });
-                }
-
-                break;
-            default:
-                {
-                    var log = new EventLog
-                                  {
-                                      EventType = eventType,
-                                      UserID = userId,
-                                      BoardID = boardId,
-                                      Description = formattedDescription,
-                                      Source = source,
-                                      EventTime = DateTime.UtcNow
-                                  };
-
-                    this.EventLogRepository.Insert(log);
-                }
-
-                break;
+                return;
+            case EventLogTypes.Information when !this.Get<BoardSettings>().LogInformation:
+            case EventLogTypes.Warning when !this.Get<BoardSettings>().LogWarning:
+            case EventLogTypes.Error when !this.Get<BoardSettings>().LogError:
+                return;
         }
+
+        // written in the background: the request does not wait for the database
+        this.provider.Writer.Enqueue(
+            new EventLog
+                {
+                    EventType = eventType,
+                    UserID = userId,
+                    BoardID = boardId,
+                    Description = formattedDescription,
+                    Source = source,
+                    EventTime = DateTime.UtcNow
+                });
     }
 
     /// <summary>

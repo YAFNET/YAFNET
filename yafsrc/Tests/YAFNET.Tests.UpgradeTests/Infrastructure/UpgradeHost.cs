@@ -373,6 +373,9 @@ public sealed class UpgradeHost : IAsyncDisposable
             {
                 var context = BoardContext.Current;
 
+                // the forum writes the event log in the background
+                app.Services.FlushEventLog(TimeSpan.FromSeconds(10));
+
                 var errors = context.GetRepository<EventLog>()
                     .Get(e => e.ID > eventLogAfter)
                     .Where(e => e.Type is 0 or 3)

@@ -46,12 +46,14 @@ public class DbLoggerTests
 
     private ILogger logger;
 
+    private readonly List<DbLoggerProvider> providers = [];
+
     [SetUp]
     public void SetUp()
     {
         this.board = new TestBoardContext(useDatabase: true);
 
-        var provider = new DbLoggerProvider(this.board.Resolve<IInjectServices>());
+        var provider = this.NewProvider();
         this.logger = provider.CreateLogger("YAF.Tests.Category");
 
         this.board.BoardSettings.LogInformation = true;
@@ -65,6 +67,8 @@ public class DbLoggerTests
     [TearDown]
     public void TearDown()
     {
+        this.providers.ForEach(p => ((IDisposable)p).Dispose());
+        this.providers.Clear();
         this.board?.Dispose();
     }
 
@@ -202,7 +206,7 @@ public class DbLoggerTests
     [Description("An entry is written once, also inside scopes of the logging framework (external scope provider)")]
     public void External_Scope_Provider_Test()
     {
-        var provider = new DbLoggerProvider(this.board.Resolve<IInjectServices>());
+        var provider = this.NewProvider();
         ((ISupportExternalScope)provider).SetScopeProvider(new LoggerExternalScopeProvider());
 
         var scopedLogger = provider.CreateLogger("YAF.Tests.Category");
@@ -220,7 +224,7 @@ public class DbLoggerTests
     [Description("The provider can be disposed more than once")]
     public void Dispose_Test()
     {
-        var provider = new DbLoggerProvider(this.board.Resolve<IInjectServices>());
+        var provider = this.NewProvider();
 
         provider.IsDisposed.Should().BeFalse();
 
@@ -280,7 +284,7 @@ public class DbLoggerTests
     [Description("Plain ILogger calls of other libraries (e.g. the framework) are not written, the level None never")]
     public void Plain_ILogger_Of_Other_Category_Not_Stored_Test()
     {
-        var provider = new DbLoggerProvider(this.board.Resolve<IInjectServices>());
+        var provider = this.NewProvider();
         var frameworkLogger = provider.CreateLogger("Microsoft.AspNetCore.Hosting.Diagnostics");
 
         frameworkLogger.LogError("framework error");
@@ -328,7 +332,7 @@ public class DbLoggerTests
     [Description("An entry with a named event log type is written with it, also from another category")]
     public void Named_Event_Type_Test()
     {
-        var provider = new DbLoggerProvider(this.board.Resolve<IInjectServices>());
+        var provider = this.NewProvider();
         var pluginLogger = provider.CreateLogger("MyPlugin.Service");
 
         pluginLogger.Log(LogLevel.Information, "{EventLogType}: {Message}", EventLogTypes.IpBanSet, "banned");
@@ -346,8 +350,19 @@ public class DbLoggerTests
         dbLogger.IsLogTypeEnabled(EventLogTypes.SpamBotDetected).Should().BeTrue();
     }
 
+    private DbLoggerProvider NewProvider()
+    {
+        var provider = new DbLoggerProvider(this.board.Resolve<IInjectServices>());
+        this.providers.Add(provider);
+
+        return provider;
+    }
+
     private List<EventLog> Entries()
     {
+        // the entries are written in the background
+        this.providers.ForEach(p => p.Flush().Should().BeTrue());
+
         return [.. this.board.Current.GetRepository<EventLog>().Get(_ => true).OrderBy(e => e.ID)];
     }
 

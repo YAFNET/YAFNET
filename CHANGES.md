@@ -4,6 +4,7 @@ YetAnotherForum.NET Changelog
 # YetAnotherForum.NET v4.2.3
 ## 🛠️ Improvements
 * Logging: the entries of the forum are structured entries now ([LoggerMessage] methods with named values, e.g. the user name, the e-mail address or the task), so a log tool (e.g. Seq or Application Insights) can search and group them by these values; the event log also writes the warnings and errors of the forum it did not get before (e.g. a BB code rule that timed out or a failed install from the configuration), and the classes with an injected logger log to all loggers of ASP.NET Core (before only to the event log)
+* Event log: the entries are written in the background (in batches of up to 100, at most 10,000 are waiting, more are dropped instead of using up the memory), a request no longer waits for the database to write its log entries; the waiting entries are written when the application stops, the Event Log and Spam Log pages wait for them before they list the entries
 
 ## 🐞 Bug fixes
 * A culture of the board or of a user that does not exist (e.g. "de-xyz!", saved directly in the database): loading the texts failed with "Culture is not supported"; the culture of the language file is used now
