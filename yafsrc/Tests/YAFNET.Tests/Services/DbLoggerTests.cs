@@ -239,6 +239,18 @@ public class DbLoggerTests
     }
 
     [Test]
+    [Description("Log of an exception with a Type as source uses the full name of the type")]
+    public void Log_Exception_Type_Source_Test()
+    {
+        this.logger.Log(1, typeof(DbLoggerTests), new InvalidOperationException("boom"));
+        this.logger.Log(1, "Some Source", new InvalidOperationException("boom"));
+
+        this.Entries().Select(e => e.Source).Should().Equal(
+            typeof(DbLoggerTests).FullName.Truncate(47),
+            "Some Source");
+    }
+
+    [Test]
     [Description("Long sources are truncated to fit the column, new lines in messages are removed")]
     public void Truncate_And_NewLines_Test()
     {

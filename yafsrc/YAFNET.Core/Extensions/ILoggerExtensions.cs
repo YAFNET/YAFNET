@@ -51,7 +51,8 @@ public static class ILoggerExtensions
     /// The user Id.
     /// </param>
     /// <param name="source">
-    /// The source of the exception (its text is shortened to 50 characters).
+    /// The source of the exception: a <see cref="Type"/> (its full name is logged) or any other object (its text is
+    /// logged); both are shortened to 50 characters.
     /// </param>
     /// <param name="exception">
     /// The exception.
@@ -70,9 +71,9 @@ public static class ILoggerExtensions
 
         var sourceDescription = "unknown";
 
-        if (source is Type)
+        if (source is Type type)
         {
-            sourceDescription = source.GetType().FullName;
+            sourceDescription = type.FullName.Truncate(50);
         }
         else if (source != null)
         {
