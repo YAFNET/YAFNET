@@ -31,6 +31,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
+using YAF.Core.Logger;
 using YAF.Types.Models;
 
 /// <summary>
@@ -138,7 +139,7 @@ public class CheckBannedUserAgents : IHaveServiceLocator
         catch (Exception ex) when (ex is ArgumentException or RegexMatchTimeoutException)
         {
             // an invalid or too slow pattern must not break every request
-            this.Get<ILogger<CheckBannedUserAgents>>().Error(ex, $"Invalid banned user agent pattern: {pattern}");
+            this.Get<ILogger<CheckBannedUserAgents>>().BannedUserAgentPatternInvalid(ex, pattern);
 
             return false;
         }

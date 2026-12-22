@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Helpers;
+using YAF.Core.Logger;
 using YAF.Types.Models;
 
 /// <summary>
@@ -104,9 +105,7 @@ public static class ScheduledTopicRepositoryExtensions
 
             if (access is null || !(access.ReadAccess > 0) || !(access.PostAccess > 0) || forum.ForumFlags.IsLocked)
             {
-                logger.Warn(
-                    "{0}",
-                    $"The scheduled topic \"{scheduled.Subject}\" of the user {scheduled.UserID} was not published: the user can't post in the forum {scheduled.ForumID} (anymore).");
+                logger.ScheduledTopicNotPublished(scheduled.Subject, scheduled.UserID, scheduled.ForumID);
 
                 return null;
             }
@@ -191,7 +190,7 @@ public static class ScheduledTopicRepositoryExtensions
                 }
             }
 
-            logger.Info($"The scheduled topic \"{scheduled.Subject}\" of the user {user.ID} was published (topic {topic.ID}).");
+            logger.ScheduledTopicPublished(scheduled.Subject, user.ID, topic.ID);
 
             return message;
         }

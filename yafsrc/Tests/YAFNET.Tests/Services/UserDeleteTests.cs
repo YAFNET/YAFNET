@@ -341,20 +341,14 @@ public class UserDeleteTests
     }
 
     /// <summary>
-    /// The user deleted log entries: the user id of the scope and the message.
+    /// The user deleted log entries: the user id and the message.
     /// </summary>
     private List<(int?, string)> LoggedDeletions()
     {
-        var calls = this.logger.ReceivedCalls().ToList();
-        var scopes = calls.Where(c => c.GetMethodInfo().Name == nameof(ILogger.BeginScope))
-            .Select(c => c.GetArguments()[0]).OfType<EventLog>()
-            .Where(e => e.Type == EventLogTypes.UserDeleted.ToInt()).ToList();
-        var messages = calls.Where(c => c.GetMethodInfo().Name == nameof(ILogger.Log))
-            .Select(c => c.GetArguments()[2].ToString()).ToList();
-
-        scopes.Should().HaveSameCount(messages);
-
-        return [.. scopes.Zip(messages, (scope, message) => (scope.UserID, message))];
+        return [.. this.logger.ReceivedCalls().Where(c => c.GetMethodInfo().Name == nameof(ILogger.Log))
+            .Select(c => c.GetArguments()[2]).OfType<YAF.Types.Objects.ForumLogEntry>()
+            .Where(e => e.EventType == EventLogTypes.UserDeleted)
+            .Select(e => (e.UserId, e.Message))];
     }
 
     private (int UserId, AspNetUsers AspNetUser) AddIdentityUser(string name)

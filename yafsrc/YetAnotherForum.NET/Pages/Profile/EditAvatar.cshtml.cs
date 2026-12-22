@@ -41,6 +41,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Core.Services;
 using YAF.Types.EventProxies;
@@ -228,7 +229,7 @@ public class EditAvatarModel : ProfilePage
         }
         catch (Exception exception)
         {
-            this.Get<ILogger<EditAvatarModel>>().Error(exception, exception.Message);
+            this.Get<ILogger<EditAvatarModel>>().Failure(exception, exception.Message);
 
             // image is probably invalid...
             this.PageBoardContext.Notify(this.GetText("EDIT_AVATAR", "INVALID_FILE"), MessageTypes.danger);

@@ -29,6 +29,7 @@ using System.Collections.Generic;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Attributes;
 
 /// <summary>
@@ -150,7 +151,7 @@ public class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpContex
                     }
                     catch (Exception ex)
                     {
-                        this.Logger.Error(ex, $"Failed to start: {instance.GetType().Name}");
+                        this.Logger.AppInitTaskFailed(ex, instance.GetType().Name);
                     }
                 });
     }

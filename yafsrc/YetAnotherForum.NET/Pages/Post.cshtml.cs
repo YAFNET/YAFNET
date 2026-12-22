@@ -34,6 +34,7 @@ using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Exceptions;
 using YAF.Types.Extensions;
@@ -257,7 +258,7 @@ public class PostModel : ForumPage
                 this.Size,
                 messagePosition);
 
-            this.Get<ILogger<PostModel>>().Error(topicException, "No posts were found for topic");
+            this.Get<ILogger<PostModel>>().TopicPostsNotFound(topicException);
 
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }

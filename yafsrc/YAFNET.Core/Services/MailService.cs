@@ -34,6 +34,7 @@ using Microsoft.Extensions.Logging;
 
 using MimeKit;
 
+using YAF.Core.Logger;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 
@@ -147,7 +148,7 @@ public class MailService : IMailService, IHaveServiceLocator
                                           result.Error);
                         break;
                     default:
-                        this.Get<ILogger<MailService>>().Error(result.Error, "Mail Error");
+                        this.Get<ILogger<MailService>>().MailFailed(result.Error);
                         firstError ??= result.Error;
                         break;
                 }
@@ -157,7 +158,7 @@ public class MailService : IMailService, IHaveServiceLocator
 
         if (throttled is not null)
         {
-            this.Get<ILogger<MailService>>().Warn("{0} ({1})", throttled.Message, throttled.InnerException?.Message);
+            this.Get<ILogger<MailService>>().MailThrottled(throttled.Message, throttled.InnerException?.Message);
 
             throw throttled;
         }

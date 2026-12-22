@@ -29,6 +29,7 @@ namespace YAF.Core.Events;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Hubs;
+using YAF.Core.Logger;
 using YAF.Types.Attributes;
 using YAF.Types.Objects;
 
@@ -91,12 +92,12 @@ public class PostPublishedNotification : IHaveServiceLocator, IHandleEvent<PostP
                     MessageId = @event.MessageId,
                     IsNewTopic = @event.IsNewTopic
                 }).ContinueWith(
-                t => logger.Error(t.Exception, "Real-time update failed"),
+                t => logger.RealTimeUpdateFailed(t.Exception),
                 System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);
         }
         catch (Exception ex)
         {
-            logger.Error(ex, "Real-time update failed");
+            logger.RealTimeUpdateFailed(ex);
         }
     }
 }

@@ -32,6 +32,7 @@ using System.Data.Common;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -155,7 +156,7 @@ public class DataBroker : IHaveServiceLocator
         catch (Exception ex)
         {
             // the page shows no forums, the reason is in the event log
-            this.Get<ILogger<DataBroker>>().Error(ex, "Loading the forums of the board failed");
+            this.Get<ILogger<DataBroker>>().BoardForumsLoadFailed(ex);
 
             return [];
         }

@@ -30,6 +30,7 @@ using System.Text.RegularExpressions;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 
@@ -146,7 +147,7 @@ public class SpamWordCheck : ISpamWordCheck, IHaveServiceLocator
             {
                 // disable this regular expression henceforth...
                 item.Active = false;
-                this.Logger.Warn("Couldn't run RegEx for Spam Word Replace value: {0}", item.SpamWordRegEx);
+                this.Logger.SpamWordRegexFailed(item.SpamWordRegEx);
             }
 
 #endif

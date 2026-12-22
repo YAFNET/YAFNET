@@ -24,6 +24,7 @@
 
 using System.Collections.Generic;
 
+using YAF.Core.Logger;
 using YAF.Types.Objects;
 
 namespace YAF.Core.Services.Import;
@@ -223,9 +224,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
                     // installed one (the hash of the last installed version) is updated, a changed one is kept
                     if (isDefaultFile && restoreName is null && this.IsChangedByAdmin(boardId, bbCodeExtension))
                     {
-                        this.Get<ILogger<DataImporter>>().Warn(
-                            "The BBCode extension {0} was changed by an admin and is not updated. The forum has a new version of it in BBCodeExtensions.xml, import the file to use it.",
-                            name);
+                        this.Get<ILogger<DataImporter>>().BBCodeExtensionNotUpdated(name);
 
                         continue;
                     }
@@ -777,8 +776,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
         // refused by the identity (e.g. a name with characters that are not allowed or an invalid e-mail)
         if (!result.Succeeded)
         {
-            this.Get<ILogger<DataImporter>>().Warn(
-                $"User {user.UserName} not imported: {result.Errors.Select(e => e.Description).ToDelimitedString(", ")}");
+            this.Get<ILogger<DataImporter>>().UserNotImported(user.UserName, result.Errors.Select(e => e.Description).ToDelimitedString(", "));
 
             return importCount;
         }

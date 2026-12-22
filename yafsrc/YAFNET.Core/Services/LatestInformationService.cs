@@ -24,6 +24,7 @@
 
 using System.Collections.Generic;
 
+using YAF.Core.Logger;
 using YAF.Types.Objects;
 
 namespace YAF.Core.Services;
@@ -98,7 +99,7 @@ public class LatestInformationService : IHaveServiceLocator, ILatestInformationS
         }
         catch (Exception x)
         {
-            this.Get<ILogger<LatestInformationService>>().Error(x, "Exception In LatestInformationService");
+            this.Get<ILogger<LatestInformationService>>().LatestInformationFailed(x);
         }
 
         return version;
@@ -120,7 +121,7 @@ public class LatestInformationService : IHaveServiceLocator, ILatestInformationS
         }
         catch (Exception x)
         {
-            this.Get<ILogger<LatestInformationService>>().Error(x, "Unable to get the database provider");
+            this.Get<ILogger<LatestInformationService>>().DatabaseProviderUnknown(x);
         }
 
         if (providerName != null && PackageNames.TryGetValue(providerName, out var packageName))

@@ -199,13 +199,19 @@ public class DbLoggerTests
     }
 
     [Test]
-    [Description("The scopes of the logging framework (external scope provider) carry the log entry too")]
+    [Description("An entry is written once, also inside scopes of the logging framework (external scope provider)")]
     public void External_Scope_Provider_Test()
     {
         var provider = new DbLoggerProvider(this.board.Resolve<IInjectServices>());
         ((ISupportExternalScope)provider).SetScopeProvider(new LoggerExternalScopeProvider());
 
-        provider.CreateLogger("YAF.Tests.Category").UserDeleted(5, "user deleted");
+        var scopedLogger = provider.CreateLogger("YAF.Tests.Category");
+
+        using (scopedLogger.BeginScope("outer"))
+        using (scopedLogger.BeginScope("inner"))
+        {
+            scopedLogger.UserDeleted(5, "user deleted");
+        }
 
         this.Entries().Should().ContainSingle().Which.UserID.Should().Be(5);
     }
@@ -271,15 +277,63 @@ public class DbLoggerTests
     }
 
     [Test]
-    [Description("Plain ILogger calls without a YAF log scope are not written")]
-    public void Plain_ILogger_Not_Stored_Test()
+    [Description("Plain ILogger calls of other libraries (e.g. the framework) are not written, the level None never")]
+    public void Plain_ILogger_Of_Other_Category_Not_Stored_Test()
     {
-        this.logger.LogError("framework error");
+        var provider = new DbLoggerProvider(this.board.Resolve<IInjectServices>());
+        var frameworkLogger = provider.CreateLogger("Microsoft.AspNetCore.Hosting.Diagnostics");
+
+        frameworkLogger.LogError("framework error");
         this.logger.Log(LogLevel.None, "none");
 
         this.logger.IsEnabled(LogLevel.None).Should().BeFalse();
         this.logger.IsEnabled(LogLevel.Error).Should().BeTrue();
         this.Entries().Should().BeEmpty();
+    }
+
+    [Test]
+    [Description("Plain ILogger calls of the forum ([LoggerMessage] methods) are written with the type of their level and the named UserId and Source")]
+    public void Plain_ILogger_Of_Forum_Stored_Test()
+    {
+        this.logger.LogError(new InvalidOperationException("boom"), "Import of {File} failed", "a.xml");
+        this.logger.LogWarning("Mail throttled\r\nfake entry");
+        this.logger.LogInformation("Topic moved by {UserId} ({Source})", 7, "Moderation");
+
+        var entries = this.Entries();
+        entries.Select(e => (e.EventType, e.UserID, e.Source)).Should().Equal(
+            (EventLogTypes.Error, null, "YAF.Tests.Category"),
+            (EventLogTypes.Warning, null, "YAF.Tests.Category"),
+            (EventLogTypes.Information, 7, "Moderation"));
+
+        Description(entries[0])["Message"].ToString().Should().Be("Import of a.xml failed");
+        Description(entries[0])["ExceptionMessage"].ToString().Should().Be("boom");
+        Description(entries[1])["Message"].ToString().Should().Be("Mail throttled__fake entry", "line breaks can't fake an entry");
+    }
+
+    [Test]
+    [Description("A [LoggerMessage] method of the forum is written with the type of its level, a {UserId} value is the user of the entry")]
+    public void ForumLog_Message_Test()
+    {
+        this.logger.DigestFailedForUser(new InvalidOperationException("boom"), 5);
+        this.logger.BadWordRegexFailed("(a+)+\nfake");
+
+        var entries = this.Entries();
+        entries.Select(e => (e.EventType, e.UserID)).Should().Equal((EventLogTypes.Error, 5), (EventLogTypes.Warning, null));
+        Description(entries[0])["Message"].ToString().Should().Be("Error In Creating Digest for PageUser 5");
+        Description(entries[0])["ExceptionMessage"].ToString().Should().Be("boom");
+        Description(entries[1])["Message"].ToString().Should().Be("Couldn't run RegEx for Bad Word Replace value: (a+)+_fake");
+    }
+
+    [Test]
+    [Description("An entry with a named event log type is written with it, also from another category")]
+    public void Named_Event_Type_Test()
+    {
+        var provider = new DbLoggerProvider(this.board.Resolve<IInjectServices>());
+        var pluginLogger = provider.CreateLogger("MyPlugin.Service");
+
+        pluginLogger.Log(LogLevel.Information, "{EventLogType}: {Message}", EventLogTypes.IpBanSet, "banned");
+
+        this.Entries().Should().ContainSingle().Which.EventType.Should().Be(EventLogTypes.IpBanSet);
     }
 
     [Test]

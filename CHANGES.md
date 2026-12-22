@@ -2,6 +2,9 @@ YetAnotherForum.NET Changelog
 ====================
 
 # YetAnotherForum.NET v4.2.3
+## 🛠️ Improvements
+* Logging: the entries of the forum are structured entries now ([LoggerMessage] methods with named values, e.g. the user name, the e-mail address or the task), so a log tool (e.g. Seq or Application Insights) can search and group them by these values; the event log also writes the warnings and errors of the forum it did not get before (e.g. a BB code rule that timed out or a failed install from the configuration), and the classes with an injected logger log to all loggers of ASP.NET Core (before only to the event log)
+
 ## 🐞 Bug fixes
 * A culture of the board or of a user that does not exist (e.g. "de-xyz!", saved directly in the database): loading the texts failed with "Culture is not supported"; the culture of the language file is used now
 * Posts: a right click on a post opened an empty context menu when it had no items (e.g. for a guest), the menu of the browser opens now; the items for a selected text (copy, search, quote) stayed in the menu after the text was no longer selected

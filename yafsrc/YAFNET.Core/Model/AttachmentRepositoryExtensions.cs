@@ -33,6 +33,7 @@ using System.Text.RegularExpressions;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Models;
 
 /// <summary>
@@ -232,7 +233,7 @@ public static class AttachmentRepositoryExtensions
                 catch (Exception e)
                 {
                     // error deleting that file...
-                    BoardContext.Current.Get<ILogger<IRepository<Attachment>>>().Error(e, "Error Deleting Attachment");
+                    BoardContext.Current.Get<ILogger<IRepository<Attachment>>>().AttachmentDeleteFailed(e);
                 }
             }
 

@@ -36,6 +36,7 @@ using Microsoft.Extensions.Logging;
 
 using Model;
 
+using YAF.Core.Logger;
 using YAF.Types.Models;
 using YAF.Core.BasePages;
 using YAF.Types.Objects;
@@ -255,7 +256,7 @@ public class FileUpload : ForumBaseController
                                  error = System.Net.WebUtility.HtmlEncode(ex.Message)
                              });
 
-            this.Get<ILogger<FileUpload>>().Error(ex, "Error during Attachment upload");
+            this.Get<ILogger<FileUpload>>().AttachmentUploadFailed(ex);
         }
 
         return await Task.FromResult<ActionResult<List<FilesUploadStatus>>>(this.Ok(statuses));

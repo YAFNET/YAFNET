@@ -28,6 +28,8 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
+using YAF.Core.Logger;
+
 /// <summary>
 /// A background task that runs <see cref="BaseBackgroundTask.RunOnceAsync"/> after a start delay and then again
 /// after every run period, until it is disposed.
@@ -108,7 +110,7 @@ public class IntermittentBackgroundTask : BaseBackgroundTask
                 catch (Exception ex)
                 {
                     // a failed run must not stop the task for good
-                    this.Logger?.Error(ex, $"Error In {this.TaskName} Task");
+                    this.Logger?.TaskFailed(ex, this.TaskName);
                 }
                 finally
                 {

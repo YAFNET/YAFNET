@@ -29,6 +29,8 @@ using System.Collections.Generic;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
+
 /// <summary>
 /// Raises events: calls all <see cref="IHandleEvent{T}"/> and <see cref="IFireEvent{T}"/> handlers of the event
 /// that are registered in the service locator, ordered by their <c>Order</c>.
@@ -108,7 +110,7 @@ public class ServiceLocatorEventRaiser : IRaiseEvent
                     }
                     else
                     {
-                        this.Logger.Error(ex, $"Exception Raising Event to Handler: {theHandler.GetType().Name}");
+                        this.Logger.EventHandlerFailed(ex, theHandler.GetType().Name);
                     }
                 }
             });

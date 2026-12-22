@@ -35,6 +35,7 @@ using Microsoft.Extensions.Options;
 
 using MimeKit;
 
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -145,7 +146,7 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
                     catch (Exception ex)
                     {
                         // the mails stay in the queue, the task sends them
-                        this.Get<ILogger<MailQueueProcessor>>().Error(ex, "Error in the mail queue");
+                        this.Get<ILogger<MailQueueProcessor>>().MailQueueFailed(ex);
                     }
                 });
         }
@@ -257,7 +258,7 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
             {
                 // can never be sent
                 await repository.MarkFailedAsync(mail.ID, mail.Tries, ex.Message);
-                logger.Error(ex, $"The mail {mail.ID} of the mail queue can not be read");
+                logger.MailUnreadable(ex, mail.ID);
             }
         }
 
@@ -288,9 +289,7 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
 
                     case MailSendOutcome.Permanent:
                         await repository.MarkFailedAsync(row.ID, tries, result.Error?.Message);
-                        logger.Warn(
-                            "{0}",
-                            $"The mail to {row.ToEmail} (\"{row.Subject}\") was refused by the mail server and is not sent again: {result.Error?.Message}");
+                        logger.MailRefused(row.ToEmail, row.Subject, result.Error?.Message);
                         break;
 
                     case MailSendOutcome.Throttled:
@@ -311,9 +310,7 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
                         if (row.Created < at - GiveUpAfter)
                         {
                             await repository.MarkFailedAsync(row.ID, tries, result.Error?.Message);
-                            logger.Warn(
-                                "{0}",
-                                $"The mail to {row.ToEmail} (\"{row.Subject}\") could not be sent for {GiveUpAfter.TotalDays} days and is not sent again: {result.Error?.Message}");
+                            logger.MailGivenUp(row.ToEmail, row.Subject, GiveUpAfter.TotalDays, result.Error?.Message);
                         }
                         else
                         {
@@ -342,17 +339,13 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
             // the other waiting mails too, also after a restart of the application
             await repository.PauseAsync(Truncate(throttledUntil.Value));
 
-            logger.Warn(
-                "{0}",
-                $"The mail server throttles the sending ({throttleError?.Message}), the waiting mails are sent after {throttledUntil.Value:u}.");
+            logger.MailServerThrottles(throttleError?.Message, throttledUntil.Value);
         }
 
         if (temporaryError is not null)
         {
             // one entry for the run, not one for every mail
-            logger.Warn(
-                "{0}",
-                $"{temporaryCount} mail(s) could not be sent, they are sent again later: {temporaryError.Message}");
+            logger.MailsRetryLater(temporaryCount, temporaryError.Message);
         }
 
         return (sent, !stop && mails.Count == size);

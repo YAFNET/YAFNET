@@ -207,7 +207,7 @@ public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeSer
 
     /// <summary>
     /// Injects the services into the public settable properties of an object that are marked with the attribute
-    /// (an <see cref="ILogger"/> property gets a logger for the declaring type).
+    /// (an <see cref="ILogger"/> property gets a logger with the full name of the declaring type as the category).
     /// </summary>
     /// <typeparam name="TAttribute">
     /// TAttribute is the attribute that marks properties to inject to.
@@ -244,13 +244,28 @@ public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeSer
             injectProp =>
                 {
                     var serviceInstance = injectProp.Item1 == typeof(ILogger)
-                                              ? this.Container.Resolve<ILoggerProvider>()
-                                                  .CreateLogger(injectProp.Item2.Name)
+                                              ? this.CreateLogger(injectProp.Item2)
                                               : this.Container.Resolve(injectProp.Item1);
 
                     // set value is super slow... best not to use it very much.
                     injectProp.Item3(instance, serviceInstance);
                 });
+    }
+
+    /// <summary>
+    /// Creates the logger of a type: a logger of all loggers of the application (the logger factory) with the full
+    /// name of the type as the category, like an <see cref="ILogger{TCategoryName}"/>; without a logger factory (e.g.
+    /// a container without the services of ASP.NET Core) a logger of the registered logger provider.
+    /// </summary>
+    /// <param name="type">The type.</param>
+    /// <returns>The logger.</returns>
+    private ILogger CreateLogger(Type type)
+    {
+        var category = type.FullName ?? type.Name;
+
+        return this.Container.TryResolve<ILoggerFactory>(out var factory)
+                   ? factory.CreateLogger(category)
+                   : this.Container.Resolve<ILoggerProvider>().CreateLogger(category);
     }
 
     /// <summary>

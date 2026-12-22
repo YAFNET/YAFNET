@@ -26,6 +26,7 @@ using System.Threading.Tasks;
 
 using SkiaSharp;
 
+using YAF.Core.Logger;
 using YAF.Core.Model;
 
 namespace YAF.Pages.Admin.EditUser;
@@ -237,7 +238,7 @@ public class UsersAvatarModel : AdminPage
         }
         catch (Exception exception)
         {
-            this.Get<ILogger<EditAvatarModel>>().Error(exception, exception.Message);
+            this.Get<ILogger<EditAvatarModel>>().Failure(exception, exception.Message);
 
             // image is probably invalid...
             this.PageBoardContext.SessionNotify(this.GetText("EDIT_AVATAR", "INVALID_FILE"), MessageTypes.danger);

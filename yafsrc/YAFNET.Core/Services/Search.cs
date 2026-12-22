@@ -48,6 +48,7 @@ using Microsoft.Extensions.Logging;
 
 using YAF.Configuration;
 using YAF.Core.Context;
+using YAF.Core.Logger;
 using YAF.Types.Constants;
 using YAF.Types.Exceptions;
 using YAF.Types.Extensions;
@@ -448,7 +449,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
         }
         catch (Exception exception)
         {
-            this.Get<ILogger<Search>>().Error(exception, "Search Error");
+            this.Get<ILogger<Search>>().SearchFailed(exception);
         }
 
         return new Tuple<List<SearchMessage>, int>([], 0);
@@ -501,7 +502,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
             }
             catch (Exception exception)
             {
-                this.Get<ILogger<Search>>().Error(exception, "Search Error");
+                this.Get<ILogger<Search>>().SearchFailed(exception);
             }
         }
 
@@ -1418,7 +1419,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
             {
                 if (ex is SearchIndexNotWritableException)
                 {
-                    logger.Error(ex, ex.Message);
+                    logger.Failure(ex, ex.Message);
                 }
                 else
                 {

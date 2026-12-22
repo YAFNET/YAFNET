@@ -475,6 +475,9 @@ public class DataBrokerTests
     {
         var logger = Substitute.For<Microsoft.Extensions.Logging.ILogger<DataBroker>>();
 
+        // the [LoggerMessage] methods only log when the level is enabled
+        logger.IsEnabled(Arg.Any<Microsoft.Extensions.Logging.LogLevel>()).Returns(true);
+
         using var failingBoard = new TestBoardContext(
             b =>
             {
@@ -491,7 +494,9 @@ public class DataBrokerTests
         (await failingBoard.Resolve<DataBroker>().BoardLayoutAsync(TestDatabase.BoardId, 1, 0, 10, null, null))
             .Should().BeEmpty();
 
-        logger.Received().BeginScope(Arg.Is<EventLog>(e => e.Exception != null));
+        logger.ReceivedCalls().Should().Contain(
+            call => call.GetMethodInfo().Name == nameof(Microsoft.Extensions.Logging.ILogger.Log) && call.GetArguments()[3] is Exception,
+            "the error is logged with its exception");
     }
 
     [Test]

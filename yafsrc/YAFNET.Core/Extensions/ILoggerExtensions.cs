@@ -34,7 +34,7 @@ using YAF.Core.Context;
 using YAF.Types.Constants;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces;
-using YAF.Types.Models;
+using YAF.Types.Objects;
 
 /// <summary>
 ///     Extensions for the <see cref="ILogger"/>.
@@ -92,11 +92,6 @@ public static class ILoggerExtensions
             message = "Exception";
         }
 
-        var logEntry = new EventLog { Type = eventType.ToInt(), UserID = userId, Source = sourceDescription, Exception = exception };
-
-        using (logger.BeginScope(logEntry))
-        {
-            logger.Log(eventType.ToLogLevel(), exception, message);
-        }
+        logger.LogEntry(new ForumLogEntry(message, eventType, userId, sourceDescription), exception);
     }
 }

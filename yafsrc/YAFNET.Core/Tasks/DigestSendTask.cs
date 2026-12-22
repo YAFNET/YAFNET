@@ -32,6 +32,7 @@ using Microsoft.Extensions.Logging;
 
 using MimeKit;
 
+using YAF.Core.Logger;
 using YAF.Types.Models;
 
 /// <summary>
@@ -165,12 +166,12 @@ public class DigestSendTask : LongBackgroundTask
             }
             else
             {
-                this.Get<ILogger<DigestSendTask>>().Info("no user found");
+                this.Get<ILogger<DigestSendTask>>().DigestNoUsers();
             }
         }
         catch (Exception ex)
         {
-            this.Get<ILogger<DigestSendTask>>().Error(ex, $"Error In {this.TaskName} Task");
+            this.Get<ILogger<DigestSendTask>>().TaskFailed(ex, this.TaskName);
         }
     }
 
@@ -205,12 +206,12 @@ public class DigestSendTask : LongBackgroundTask
             }
             catch (Exception e)
             {
-                this.Get<ILogger<DigestSendTask>>().Error(e, $"Error In Creating Digest for PageUser {user.ID}");
+                this.Get<ILogger<DigestSendTask>>().DigestFailedForUser(e, user.ID);
             }
         }
 
         await this.Get<IMailService>().SendAllAsync(mailMessages);
 
-        this.Get<ILogger<DigestSendTask>>().Info($"Digest queued for {mailMessages.Count} user(s)");
+        this.Get<ILogger<DigestSendTask>>().DigestQueued(mailMessages.Count);
     }
 }

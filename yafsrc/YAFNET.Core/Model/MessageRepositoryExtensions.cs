@@ -31,6 +31,7 @@ using System.Collections.Generic;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Constants;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -1145,7 +1146,7 @@ public static class MessageRepositoryExtensions
             }
             catch (Exception ex)
             {
-                BoardContext.Current.Get<ILogger<IRepository<Message>>>().Error(ex, ex.Message);
+                BoardContext.Current.Get<ILogger<IRepository<Message>>>().Failure(ex, ex.Message);
             }
 
             if (flags.IsApproved)
@@ -1620,7 +1621,7 @@ public static class MessageRepositoryExtensions
             }
             catch (Exception ex)
             {
-                BoardContext.Current.Get<ILogger<IRepository<Message>>>().Error(ex, ex.Message);
+                BoardContext.Current.Get<ILogger<IRepository<Message>>>().Failure(ex, ex.Message);
             }
         }
 

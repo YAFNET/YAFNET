@@ -22,6 +22,7 @@
  * under the License.
  */
 
+using YAF.Core.Logger;
 using YAF.Core.Migrations;
 
 namespace YAF.Core.Services;
@@ -195,7 +196,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         // the migrations read the board settings, the cached settings are the ones from before the upgrade
         this.Get<CurrentBoardSettings>().Reset();
 
-        this.Get<ILogger<UpgradeService>>().Info($"YAF.NET Upgraded to Version {this.Get<BoardInfo>().AppVersionName}");
+        this.Get<ILogger<UpgradeService>>().ForumUpgraded(this.Get<BoardInfo>().AppVersionName);
 
         errors.ForEach(error => this.Get<ILogger<UpgradeService>>().Log(null, this, error));
 

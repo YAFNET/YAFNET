@@ -30,6 +30,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Core.Plugins;
 using YAF.Types.Objects;
 
@@ -134,7 +135,7 @@ public static class PluginMenuHtmlHelper
             }
             catch (Exception ex)
             {
-                context.Get<ILogger<ForumMenuItem>>().Error(ex, $"The menu items of the plugin {provider.GetType().FullName} failed");
+                context.Get<ILogger<ForumMenuItem>>().PluginMenuFailed(ex, provider.GetType().FullName);
             }
         }
 

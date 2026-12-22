@@ -29,6 +29,7 @@ using System;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Modals;
 using YAF.Types.Objects;
 
@@ -158,8 +159,7 @@ public class LoginBox : ForumBaseController
                     {
                         user.LockoutEndDateUtc = DateTime.UtcNow.AddMinutes(15);
 
-                        this.Get<ILogger<LoginBox>>().Info(
-                            $"User: {user.UserName} has reached the Limit of 10 failed login attempts and is locked out until {user.LockoutEndDateUtc}");
+                        this.Get<ILogger<LoginBox>>().UserLockedOut(user.UserName, user.LockoutEndDateUtc);
 
                         this.PageBoardContext.SessionNotify(this.GetText("LOGIN", "ERROR_LOCKEDOUT"), MessageTypes.danger);
                     }

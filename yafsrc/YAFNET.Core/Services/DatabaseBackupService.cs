@@ -37,6 +37,7 @@ using Autofac.Features.Indexed;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -346,7 +347,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
         }
         catch (Exception ex)
         {
-            this.Get<ILogger<DatabaseBackupService>>().Error(ex, "Database backup support check failed");
+            this.Get<ILogger<DatabaseBackupService>>().BackupSupportCheckFailed(ex);
 
             return DbBackupSupport.NotSupported(ex.Message);
         }
@@ -421,7 +422,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
-                    this.Get<ILogger<DatabaseBackupService>>().Warn("Database backup: {0} skipped: {1}", file, ex.Message);
+                    this.Get<ILogger<DatabaseBackupService>>().BackupFileSkipped(file, ex.Message);
                 }
             }
         }
@@ -469,7 +470,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
         }
         catch (Exception ex)
         {
-            this.Get<ILogger<DatabaseBackupService>>().Warn("Could not delete {0}: {1}", path, ex.Message);
+            this.Get<ILogger<DatabaseBackupService>>().FileDeleteFailed(path, ex.Message);
         }
     }
 }

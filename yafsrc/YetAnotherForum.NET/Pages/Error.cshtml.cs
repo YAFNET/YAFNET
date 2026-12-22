@@ -33,6 +33,7 @@ using Microsoft.Extensions.Logging;
 
 using YAF.Core.Context;
 
+using YAF.Core.Logger;
 using YAF.Types.Extensions;
 
 /// <summary>
@@ -289,7 +290,7 @@ public class ErrorModel : PageModel, IHaveServiceLocator
 
         var error = exceptionHandlerPathFeature.Error;
 
-        this.logger.Error(error, error.Message);
+        this.logger.Failure(error, error.Message);
 
         // the message and the stack trace show internals (paths, sql, settings): only the host admins see
         // them, the others a general message (the error is in the event log)

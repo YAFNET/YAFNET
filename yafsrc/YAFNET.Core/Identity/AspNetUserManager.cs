@@ -68,7 +68,7 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
     /// The services.
     /// </param>
     /// <param name="logger">
-    /// The logger.
+    /// The logger of ASP.NET Core Identity (its category, its entries are no entries of the forum event log).
     /// </param>
     public AspNetUsersManager(
         IUserStore<AspNetUsers> store,
@@ -79,7 +79,11 @@ public class AspNetUsersManager : UserManager<AspNetUsers>
         ILookupNormalizer keyNormalizer,
         IdentityErrorDescriber errors,
         IServiceProvider services,
-            ILogger<AspNetUsersManager> logger)
+            // the category of ASP.NET Core Identity: its entries (e.g. an invalid password) are no entries of the forum
+            // event log, which writes the entries of the YAF namespace
+#pragma warning disable S6672
+            ILogger<UserManager<AspNetUsers>> logger)
+#pragma warning restore S6672
         : base(
             store,
             optionsAccessor,

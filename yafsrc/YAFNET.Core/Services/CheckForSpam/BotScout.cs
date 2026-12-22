@@ -30,6 +30,7 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Interfaces.CheckForSpam;
 
 /// <summary>
@@ -89,7 +90,7 @@ public class BotScout : ICheckForBot
         }
         catch (Exception ex)
         {
-            BoardContext.Current.Get<ILogger<BotScout>>().Error(ex, "Error while Checking for Bot");
+            BoardContext.Current.Get<ILogger<BotScout>>().BotCheckFailed(ex);
 
             responseText = ex.Message;
 

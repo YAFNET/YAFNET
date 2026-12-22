@@ -30,6 +30,7 @@ using System.Text.Json;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -83,7 +84,7 @@ public static class MimeTypes
 
         if (!isMatch)
         {
-            BoardContext.Current.Get<ILogger<MimeType>>().Info($"Mimetype for Extension: '{extension}' with type: '{contentType}' not found!");
+            BoardContext.Current.Get<ILogger<MimeType>>().MimeTypeNotFound(extension, contentType);
         }
 
         return isMatch;

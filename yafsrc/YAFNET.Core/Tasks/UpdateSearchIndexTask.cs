@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Models;
 
@@ -118,11 +119,11 @@ public class UpdateSearchIndexTask : LongBackgroundTask
                 await this.Get<ISearch>().AddSearchIndexAsync(messages);
             }
 
-            this.Get<ILogger<UpdateSearchIndexTask>>().Info("search index updated");
+            this.Get<ILogger<UpdateSearchIndexTask>>().SearchIndexUpdated();
         }
         catch (Exception x)
         {
-            this.Logger.Error(x, $"Error In {this.TaskName} Task");
+            this.Logger.TaskFailed(x, this.TaskName);
         }
         finally
         {

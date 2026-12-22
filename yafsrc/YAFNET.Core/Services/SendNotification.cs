@@ -33,6 +33,7 @@ using Microsoft.Extensions.Logging;
 
 using MimeKit;
 
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -196,9 +197,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         catch (Exception x)
         {
             // report exception to the forum's event log
-            this.Get<ILogger<SendNotification>>().Error(
-                x,
-                $"Send Message Report Notification Error for UserID {BoardContext.Current.PageUserID}");
+            this.Get<ILogger<SendNotification>>().ReportNotificationFailed(x, BoardContext.Current.PageUserID);
         }
     }
 
@@ -741,7 +740,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         }
         catch (Exception x)
         {
-            this.Get<ILogger<SendNotification>>().Error(x, $"{notification} Notification Error");
+            this.Get<ILogger<SendNotification>>().NotificationFailed(x, notification);
         }
     }
 }

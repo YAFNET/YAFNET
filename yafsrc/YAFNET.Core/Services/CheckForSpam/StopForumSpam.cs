@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Interfaces.CheckForSpam;
 using YAF.Types.Objects;
 
@@ -77,7 +78,7 @@ public class StopForumSpam : ICheckForBot
         }
         catch (Exception ex)
         {
-            BoardContext.Current.Get<ILogger<StopForumSpam>>().Error(ex, "Error while Checking for Bot");
+            BoardContext.Current.Get<ILogger<StopForumSpam>>().BotCheckFailed(ex);
 
             return (responseText, false);
         }

@@ -43,12 +43,15 @@ public class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
     /// <param name="roleValidators">A collection of validators for roles.</param>
     /// <param name="keyNormalizer">The normalizer to use when normalizing role names to keys.</param>
     /// <param name="errors">The <see cref="T:Microsoft.AspNetCore.Identity.IdentityErrorDescriber" /> used to provider error messages.</param>
-    /// <param name="logger">The logger used to log messages, warnings and errors.</param>
+    /// <param name="logger">The logger of ASP.NET Core Identity (its category, its entries are no entries of the forum event log).</param>
     public AspNetRoleManager(IRoleStore<AspNetRoles> store,
                              IEnumerable<IRoleValidator<AspNetRoles>> roleValidators,
                              ILookupNormalizer keyNormalizer,
                              IdentityErrorDescriber errors,
-                             ILogger<AspNetRoleManager> logger)
+                             // the category of ASP.NET Core Identity: its entries are no entries of the forum event log
+#pragma warning disable S6672
+                             ILogger<RoleManager<AspNetRoles>> logger)
+#pragma warning restore S6672
         : base(store, roleValidators, keyNormalizer, errors, logger)
     {
     }

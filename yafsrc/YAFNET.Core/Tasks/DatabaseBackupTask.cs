@@ -29,6 +29,8 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
+
 /// <summary>
 /// Creates the nightly database backup, when it is enabled (Admin > Database > Backup) and possible.
 /// </summary>
@@ -117,11 +119,11 @@ public class DatabaseBackupTask : IntermittentBackgroundTask
 
             var backup = await backupService.CreateBackupAsync();
 
-            this.Get<ILogger<DatabaseBackupTask>>().Info($"Database backup created: {backup.Name}");
+            this.Get<ILogger<DatabaseBackupTask>>().DatabaseBackupCreated(backup.Name);
         }
         catch (Exception ex)
         {
-            this.Get<ILogger<DatabaseBackupTask>>().Error(ex, $"Error In {this.TaskName} Task");
+            this.Get<ILogger<DatabaseBackupTask>>().TaskFailed(ex, this.TaskName);
         }
     }
 }

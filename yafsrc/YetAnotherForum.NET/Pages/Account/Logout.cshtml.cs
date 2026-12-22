@@ -92,7 +92,8 @@ public class LogoutModel : AccountPage
 
         this.Get<IRaiseEvent>().Raise(new UserLogoutEvent(this.PageBoardContext.PageUserID));
 
-        this.logger.LogInformation("User logged out.");
+        // only for debugging: a logout is no event of the event log
+        this.logger.LogDebug("User logged out.");
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
     }

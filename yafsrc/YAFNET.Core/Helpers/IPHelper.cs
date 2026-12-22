@@ -30,6 +30,8 @@ using System.Net.Sockets;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
+
 /// <summary>
 ///     Gets the IP address of the client and checks IP addresses against bans and reserved networks.
 /// </summary>
@@ -95,7 +97,7 @@ public static class IPHelper
         }
         catch (Exception ex)
         {
-            BoardContext.Current.Get<ILogger<IPAddress>>().Error(ex, "Exception in GetIpAddressAsString");
+            BoardContext.Current.Get<ILogger<IPAddress>>().IpAddressFailed(ex);
         }
 
         return ipAddressAsString;

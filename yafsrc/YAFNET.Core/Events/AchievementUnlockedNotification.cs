@@ -29,6 +29,7 @@ using System;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Hubs;
+using YAF.Core.Logger;
 using YAF.Types.Attributes;
 
 /// <summary>
@@ -71,12 +72,12 @@ public class AchievementUnlockedNotification : IHaveServiceLocator, IHandleEvent
         {
             // not awaited: a client that is not reachable must not delay the request
             _ = this.Get<NotificationClient>().SendAchievementUnlockedAsync(@event.UserName).ContinueWith(
-                t => logger.Error(t.Exception, "Achievement notification failed"),
+                t => logger.AchievementNotificationFailed(t.Exception),
                 System.Threading.Tasks.TaskContinuationOptions.OnlyOnFaulted);
         }
         catch (Exception ex)
         {
-            logger.Error(ex, "Achievement notification failed");
+            logger.AchievementNotificationFailed(ex);
         }
     }
 }

@@ -188,7 +188,7 @@ public class LuceneSearchTests
 
         total.Should().Be(2, "the second post is indexed after the other writer is closed");
 
-        this.searchLogger.ReceivedCalls().SelectMany(call => call.GetArguments()).OfType<YAF.Types.Models.EventLog>()
+        this.searchLogger.ReceivedCalls().Where(call => call.GetMethodInfo().Name == nameof(Microsoft.Extensions.Logging.ILogger.Log))
             .Should().BeEmpty("the lock of the other writer is no error");
     }
 
@@ -836,9 +836,9 @@ public class LuceneSearchTests
 
         // the event log entries of the errors
         var logged = this.searchLogger.ReceivedCalls()
-            .SelectMany(call => call.GetArguments())
-            .OfType<YAF.Types.Models.EventLog>()
-            .Select(entry => entry.Exception)
+            .Where(call => call.GetMethodInfo().Name == nameof(Microsoft.Extensions.Logging.ILogger.Log))
+            .Select(call => call.GetArguments()[3])
+            .OfType<Exception>()
             .ToList();
 
         logged.Should().HaveCount(6).And.AllBeOfType<SearchIndexNotWritableException>();

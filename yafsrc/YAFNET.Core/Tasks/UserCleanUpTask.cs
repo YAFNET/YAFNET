@@ -27,6 +27,7 @@ namespace YAF.Core.Tasks;
 using System;
 using System.Threading.Tasks;
 
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Models;
 
@@ -80,7 +81,7 @@ public class UserCleanUpTask : IntermittentBackgroundTask
         }
         catch (Exception x)
         {
-            this.Logger.Error(x, $"Error In {this.TaskName} Task");
+            this.Logger.TaskFailed(x, this.TaskName);
         }
     }
 

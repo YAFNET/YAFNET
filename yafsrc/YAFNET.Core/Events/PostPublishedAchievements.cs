@@ -28,6 +28,7 @@ using System;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Attributes;
 using YAF.Types.Models;
 
@@ -83,7 +84,7 @@ public class PostPublishedAchievements : IHaveServiceLocator, IHandleEvent<PostP
         catch (Exception ex)
         {
             // the post is saved, the achievements are checked again on a later page load
-            this.Get<ILogger<PostPublishedAchievements>>().Error(ex, "Checking the achievements failed");
+            this.Get<ILogger<PostPublishedAchievements>>().AchievementsCheckFailed(ex);
         }
     }
 }

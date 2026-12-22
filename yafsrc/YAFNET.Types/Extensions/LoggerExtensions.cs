@@ -22,18 +22,18 @@
  * under the License.
  */
 
-#pragma warning disable CA2254
 namespace YAF.Types.Extensions;
 
 using Microsoft.Extensions.Logging;
 
 using YAF.Types.Constants;
-using YAF.Types.Models;
+using YAF.Types.Objects;
 
 /// <summary>
 ///     Extension methods to write entries of the forum event log. The event log type, user and source are passed
-///     to the logger as an <see cref="EventLog"/> scope; line breaks in the messages are replaced by underscores
-///     (except in <c>Warn</c>).
+///     to the logger as the named values of an <see cref="ForumLogEntry"/>, with the log level and event id of the
+///     type, so that the other loggers get them as a structured entry too. Code with a fixed message uses a
+///     <c>[LoggerMessage]</c> method instead (see <c>YAF.Core.Logger.ForumLog</c>).
 /// </summary>
 public static class LoggerExtensions
 {
@@ -50,14 +50,7 @@ public static class LoggerExtensions
         /// </param>
         public void Debug(string message)
         {
-            var logEntry = new EventLog { Type = EventLogTypes.Debug.ToInt() };
-
-            message = message.Replace('\n', '_').Replace('\r', '_');
-
-            using (logger.BeginScope(logEntry))
-            {
-                logger.Log(LogLevel.Debug, message);
-            }
+            logger.LogEntry(new ForumLogEntry(message, EventLogTypes.Debug));
         }
 
         /// <summary>
@@ -71,14 +64,7 @@ public static class LoggerExtensions
         /// </param>
         public void Error(Exception ex, string message)
         {
-            var logEntry = new EventLog { Type = EventLogTypes.Error.ToInt(), Description = ex.ToString(), Exception = ex };
-
-            message = message.Replace('\n', '_').Replace('\r', '_');
-
-            using (logger.BeginScope(logEntry))
-            {
-                logger.Log(LogLevel.Error, ex, message);
-            }
+            logger.LogEntry(new ForumLogEntry(message, EventLogTypes.Error), ex);
         }
 
         /// <summary>
@@ -89,14 +75,7 @@ public static class LoggerExtensions
         /// </param>
         public void Info(string message)
         {
-            var logEntry = new EventLog { Type = EventLogTypes.Information.ToInt() };
-
-            message = message.Replace('\n', '_').Replace('\r', '_');
-
-            using (logger.BeginScope(logEntry))
-            {
-                logger.Log(LogLevel.Information, message);
-            }
+            logger.LogEntry(new ForumLogEntry(message, EventLogTypes.Information));
         }
 
         /// <summary>
@@ -110,17 +89,7 @@ public static class LoggerExtensions
         /// </param>
         public void UserDeleted(int? userId, string description)
         {
-            var logEntry = new EventLog
-            {
-                Type = EventLogTypes.UserDeleted.ToInt(), Source = "User Deleted", UserID = userId
-            };
-
-            description = description.Replace('\n', '_').Replace('\r', '_');
-
-            using (logger.BeginScope(logEntry))
-            {
-                logger.Log(LogLevel.Information, description);
-            }
+            logger.LogEntry(new ForumLogEntry(description, EventLogTypes.UserDeleted, userId, "User Deleted"));
         }
 
         /// <summary>
@@ -135,19 +104,7 @@ public static class LoggerExtensions
         public void SpamMessageDetected(int? userId,
             string description)
         {
-            var logEntry = new EventLog
-            {
-                Type = EventLogTypes.SpamMessageDetected.ToInt(),
-                Source = "Spam Message Detected",
-                UserID = userId
-            };
-
-            description = description.Replace('\n', '_').Replace('\r', '_');
-
-            using (logger.BeginScope(logEntry))
-            {
-                logger.Log(LogLevel.Information, description);
-            }
+            logger.LogEntry(new ForumLogEntry(description, EventLogTypes.SpamMessageDetected, userId, "Spam Message Detected"));
         }
 
         /// <summary>
@@ -162,17 +119,7 @@ public static class LoggerExtensions
         public void SpamBotDetected(int? userId,
             string description)
         {
-            var logEntry = new EventLog
-            {
-                Type = EventLogTypes.SpamBotDetected.ToInt(), Source = "Bot Detected", UserID = userId
-            };
-
-            description = description.Replace('\n', '_').Replace('\r', '_');
-
-            using (logger.BeginScope(logEntry))
-            {
-                logger.Log(LogLevel.Information, description);
-            }
+            logger.LogEntry(new ForumLogEntry(description, EventLogTypes.SpamBotDetected, userId, "Bot Detected"));
         }
 
         /// <summary>
@@ -199,17 +146,7 @@ public static class LoggerExtensions
             string source = null,
             Exception exception = null)
         {
-            var logEntry = new EventLog
-            {
-                Type = eventType.ToInt(), Source = source, UserID = userId, Exception = exception
-            };
-
-            message = message.Replace('\n', '_').Replace('\r', '_');
-
-            using (logger.BeginScope(logEntry))
-            {
-                logger.Log(eventType.ToLogLevel(), exception, message);
-            }
+            logger.LogEntry(new ForumLogEntry(message, eventType, userId, source), exception);
         }
 
         /// <summary>
@@ -243,14 +180,7 @@ public static class LoggerExtensions
                 sourceDescription = source.ToString();
             }
 
-            var logEntry = new EventLog { Type = eventType.ToInt(), Source = sourceDescription, UserID = userId };
-
-            description = description.Replace('\n', '_').Replace('\r', '_');
-
-            using (logger.BeginScope(logEntry))
-            {
-                logger.Log(eventType.ToLogLevel(), description);
-            }
+            logger.LogEntry(new ForumLogEntry(description, eventType, userId, sourceDescription));
         }
 
         /// <summary>
@@ -264,13 +194,22 @@ public static class LoggerExtensions
         /// </param>
         public void Warn(string format, params object[] args)
         {
-            var logEntry = new EventLog { Type = EventLogTypes.Warning.ToInt() };
-            var message = string.Format(format, args);
+            logger.LogEntry(new ForumLogEntry(string.Format(format, args), EventLogTypes.Warning));
+        }
 
-            using (logger.BeginScope(logEntry))
-            {
-                logger.Log(LogLevel.Warning, message);
-            }
+        /// <summary>
+        /// Writes an entry with the log level and event id of its event log type. Line breaks in the message are
+        /// replaced by underscores in the event log.
+        /// </summary>
+        /// <param name="entry">
+        /// The entry.
+        /// </param>
+        /// <param name="exception">
+        /// The exception, or <see langword="null"/>.
+        /// </param>
+        public void LogEntry(ForumLogEntry entry, Exception exception = null)
+        {
+            logger.Log(entry.EventType.ToLogLevel(), entry.EventType.ToEventId(), entry, exception, ForumLogEntry.Format);
         }
     }
 
@@ -299,6 +238,18 @@ public static class LoggerExtensions
                 EventLogTypes.Trace => LogLevel.Trace,
                 _ => LogLevel.Information
             };
+        }
+
+        /// <summary>
+        /// Gets the event id an entry of the event log type is passed to the loggers with (the number and name of the
+        /// type).
+        /// </summary>
+        /// <returns>
+        /// The event id.
+        /// </returns>
+        public EventId ToEventId()
+        {
+            return new EventId(eventType.ToInt(), eventType.ToString());
         }
     }
 }

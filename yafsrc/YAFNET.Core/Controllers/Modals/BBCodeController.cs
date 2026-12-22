@@ -32,6 +32,7 @@ using Microsoft.Extensions.Logging;
 
 using YAF.Core.BasePages;
 using YAF.Core.Filters;
+using YAF.Core.Logger;
 using YAF.Types.Attributes;
 using YAF.Types.Objects;
 
@@ -89,9 +90,7 @@ public class BBCodeController : ForumBaseController
         }
         catch (Exception x)
         {
-            this.Get<ILogger<BBCodeController>>().Error(
-                x,
-                string.Format(this.GetText("ADMIN_BBCODE_IMPORT", "IMPORT_FAILED"), x.Message));
+            this.Get<ILogger<BBCodeController>>().Failure(x, string.Format(this.GetText("ADMIN_BBCODE_IMPORT", "IMPORT_FAILED"), x.Message));
 
             return this.Ok(
                 new MessageModalNotification(

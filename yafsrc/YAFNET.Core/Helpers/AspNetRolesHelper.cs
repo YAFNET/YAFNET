@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Identity;
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -150,7 +151,7 @@ public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
         }
         catch (Exception x)
         {
-            this.Get<ILogger<AspNetRolesHelper>>().Error(x, "Error in CreateForumUser");
+            this.Get<ILogger<AspNetRolesHelper>>().CreateForumUserFailed(x);
         }
 
         return userId;

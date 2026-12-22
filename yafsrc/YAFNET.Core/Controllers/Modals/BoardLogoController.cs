@@ -37,6 +37,7 @@ using SkiaSharp;
 using YAF.Core.BasePages;
 using YAF.Core.Filters;
 using YAF.Core.Helpers;
+using YAF.Core.Logger;
 using YAF.Core.Services;
 using YAF.Types.Attributes;
 using YAF.Types.Modals;
@@ -337,7 +338,7 @@ public partial class BoardLogoController : ForumBaseController
         }
         catch (Exception exception)
         {
-            this.Get<ILogger<BoardLogoController>>().Error(exception, "Creating the app icons failed");
+            this.Get<ILogger<BoardLogoController>>().AppIconsFailed(exception);
 
             return false;
         }

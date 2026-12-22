@@ -31,6 +31,7 @@ using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
+using YAF.Core.Logger;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models.Identity;
@@ -185,7 +186,7 @@ public class RegisterUserModel : AdminPage
             catch (Exception x)
             {
                 // the user is created, the verification mail can be sent again on the admin index
-                this.Get<ILogger<RegisterUserModel>>().Error(x, $"Verification mail to {newEmail} failed");
+                this.Get<ILogger<RegisterUserModel>>().VerificationMailFailed(x, newEmail);
 
                 this.PageBoardContext.SessionNotify($"{created} {this.HtmlEncode(x.Message)}", MessageTypes.warning);
 

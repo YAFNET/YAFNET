@@ -27,6 +27,7 @@ namespace YAF.Core.Tasks;
 using System;
 using System.Threading.Tasks;
 
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Models;
 
@@ -154,19 +155,18 @@ public class ForumDeleteTask : LongBackgroundTask, ICriticalBackgroundTask
             if (this.ForumNewId.Equals(-1))
             {
                 await this.GetRepository<Forum>().DeleteAsync(this.ForumId);
-                this.Logger.Info($"Forum (ID: {this.ForumId}) Delete Task Complete.");
+                this.Logger.ForumDeleteCompleted(this.ForumId);
             }
             else
             {
                 await this.GetRepository<Forum>().MoveAsync(this.ForumId, this.ForumNewId);
 
-                this.Logger.Info(
-                    $"Forum (ID: {this.ForumId}) Delete Task Complete, and Topics has been moved to Forum (ID: {this.ForumNewId})");
+                this.Logger.ForumDeleteCompletedTopicsMoved(this.ForumId, this.ForumNewId);
             }
         }
         catch (Exception x)
         {
-            this.Logger.Error(x, $"Error In (ID: {this.ForumId}) Delete Task");
+            this.Logger.ForumDeleteFailed(x, this.ForumId);
         }
     }
 }

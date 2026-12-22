@@ -31,6 +31,8 @@ using System.Collections.Generic;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
+
 /// <summary>
 /// Raises asynchronous events: calls all <see cref="IHandleEventAsync{T}"/> and <see cref="IFireEventAsync{T}"/>
 /// handlers of the event that are registered in the service locator, ordered by their <c>Order</c>.
@@ -109,7 +111,7 @@ public class ServiceLocatorAsyncEventRaiser : IRaiseEventAsync
                 }
                 else
                 {
-                    this.Logger.Error(ex, $"Exception Raising Event to Handler: {theAsyncHandler.GetType().Name}");
+                    this.Logger.EventHandlerFailed(ex, theAsyncHandler.GetType().Name);
                 }
             }
         }

@@ -33,6 +33,7 @@ using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.EventProxies;
 using YAF.Types.Extensions;
@@ -201,7 +202,7 @@ public class RegisterModel : AccountPage
             catch (Exception x)
             {
                 // the account is created, the verification mail can be sent again on the login page
-                this.Get<ILogger<RegisterModel>>().Error(x, $"Verification mail to {email} failed");
+                this.Get<ILogger<RegisterModel>>().VerificationMailFailed(x, email);
 
                 verificationText = "ACCOUNT_CREATED_MAIL_FAILED";
                 this.MailFailed = true;

@@ -32,6 +32,7 @@ using System;
 
 using YAF.Core.BasePages;
 using YAF.Core.Filters;
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Attributes;
 using YAF.Types.Modals;
@@ -92,9 +93,7 @@ public class BannedIpController : ForumBaseController
         }
         catch (Exception x)
         {
-            this.Get<ILogger<BannedIpController>>().Error(
-                x,
-                string.Format(this.GetText("ADMIN_BANNEDIP_IMPORT", "IMPORT_FAILED"), x.Message));
+            this.Get<ILogger<BannedIpController>>().Failure(x, string.Format(this.GetText("ADMIN_BANNEDIP_IMPORT", "IMPORT_FAILED"), x.Message));
 
             return this.Ok(
                 new MessageModalNotification(

@@ -35,6 +35,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
+using YAF.Core.Logger;
 using YAF.Types.Attributes;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
@@ -272,9 +273,7 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
         catch (Exception x)
         {
             // log the exception...
-            this.Logger.Error(
-                x,
-                $"Failure Initializing User/Page (URL: {this.Get<IHttpContextAccessor>().HttpContext.Request.GetDisplayUrl()}).");
+            this.Logger.PageLoadFailed(x, this.Get<IHttpContextAccessor>().HttpContext.Request.GetDisplayUrl());
 
             // re-throw the exception: the page can't be shown without the page data
             // (a redirect can't be returned from here, the page would continue with missing data)

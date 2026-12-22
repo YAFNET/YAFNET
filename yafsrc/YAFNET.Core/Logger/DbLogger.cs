@@ -44,6 +44,7 @@ using YAF.Types.Constants;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
+using YAF.Types.Objects;
 
 using EventLog = YAF.Types.Models.EventLog;
 
@@ -107,6 +108,11 @@ public class DbLogger : ILogger, IHaveServiceLocator
     public string Type { get; set; }
 
     /// <summary>
+    /// Gets a value indicating whether the category of the logger is a class of the forum (the <c>YAF</c> namespace).
+    /// </summary>
+    public bool IsForumCategory => this.Type?.StartsWith("YAF.", StringComparison.Ordinal) == true;
+
+    /// <summary>
     /// Determines whether entries of an event log type are written. All types are enabled except debug and
     /// trace, which are only enabled in debug builds.
     /// </summary>
@@ -147,8 +153,10 @@ public class DbLogger : ILogger, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Writes a log entry for each <see cref="EventLog"/> scope (the logger extensions of the forum begin one with the
-    /// type, user and exception of the entry); an entry without such a scope is not written.
+    /// Writes a log entry into the event log: the entries of the logger extensions and <c>[LoggerMessage]</c> methods
+    /// of the forum (the categories in the <c>YAF</c> namespace) and every entry with an event log type
+    /// (<see cref="ForumLogEntry.EventTypeKey"/>). The entries of the framework and other libraries (e.g.
+    /// <c>Microsoft.AspNetCore</c>) are only written by the other loggers.
     /// </summary>
     /// <typeparam name="TState">The type of the object to be written.</typeparam>
     /// <param name="logLevel">Entry will be written on this level.</param>
@@ -156,6 +164,11 @@ public class DbLogger : ILogger, IHaveServiceLocator
     /// <param name="state">The entry to be written. Can be also an object.</param>
     /// <param name="exception">The exception related to this entry.</param>
     /// <param name="formatter">Function to create a <see cref="T:System.String" /> message of the <paramref name="state" /> and <paramref name="exception" />.</param>
+    /// <remarks>
+    /// The event log type, user and source are read from the named values of the entry
+    /// (<see cref="ForumLogEntry.EventTypeKey"/>, <see cref="ForumLogEntry.UserIdKey"/> and
+    /// <see cref="ForumLogEntry.SourceKey"/>); without a type the log level gives it.
+    /// </remarks>
     public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception exception, Func<TState, Exception, string> formatter)
     {
         if (!this.IsEnabled(logLevel))
@@ -164,33 +177,64 @@ public class DbLogger : ILogger, IHaveServiceLocator
             return;
         }
 
-        this.provider.ScopeProvider?.ForEachScope(
-            (value, _) =>
+        EventLogTypes? eventType = null;
+        int? userId = null;
+        string source = null;
+
+        if (state is IEnumerable<KeyValuePair<string, object>> values)
+        {
+            foreach (var (key, value) in values)
+            {
+                switch (key)
                 {
-                    if (value is not EventLog)
-                    {
-                        return;
-                    }
+                    case ForumLogEntry.EventTypeKey when value is EventLogTypes type:
+                        eventType = type;
+                        break;
+                    case ForumLogEntry.UserIdKey when value is int id:
+                        userId = id;
+                        break;
+                    case ForumLogEntry.SourceKey when value is string text:
+                        source = text;
+                        break;
+                }
+            }
+        }
 
-                    var eventEntry = value.ToType<EventLog>();
+        if (eventType is null && !this.IsForumCategory)
+        {
+            return;
+        }
 
-                    try
-                    {
-                        this.WriteLog(
-                            state.ToString(),
-                            eventEntry.EventType,
-                            eventEntry.UserID,
-                            eventEntry.Source,
-                            eventEntry.Exception);
-                    }
-                    catch (Exception ex)
-                    {
-                        // a logger must not fail the request: without the database (e.g. the server is not
-                        // reachable) the entry is only written by the other loggers
-                        Debug.WriteLine($"The event log entry could not be written: {ex.Message}", nameof(DbLogger));
-                    }
-                },
-            state);
+        try
+        {
+            // line breaks would start a new line in a log file: an entry could fake another one
+            var message = (formatter(state, exception) ?? string.Empty).Replace('\n', '_').Replace('\r', '_');
+
+            this.WriteLog(message, eventType ?? ToEventLogType(logLevel), userId, source, exception);
+        }
+        catch (Exception ex)
+        {
+            // a logger must not fail the request: without the database (e.g. the server is not
+            // reachable) the entry is only written by the other loggers
+            Debug.WriteLine($"The event log entry could not be written: {ex.Message}", nameof(DbLogger));
+        }
+    }
+
+    /// <summary>
+    /// Gets the event log type of an entry without one by its log level.
+    /// </summary>
+    /// <param name="logLevel">The log level.</param>
+    /// <returns>The event log type.</returns>
+    public static EventLogTypes ToEventLogType(LogLevel logLevel)
+    {
+        return logLevel switch
+        {
+            LogLevel.Critical or LogLevel.Error => EventLogTypes.Error,
+            LogLevel.Warning => EventLogTypes.Warning,
+            LogLevel.Debug => EventLogTypes.Debug,
+            LogLevel.Trace => EventLogTypes.Trace,
+            _ => EventLogTypes.Information
+        };
     }
 
     /// <summary>

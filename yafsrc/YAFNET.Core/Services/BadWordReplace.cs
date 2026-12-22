@@ -31,6 +31,7 @@ using System.Text.RegularExpressions;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 
@@ -171,9 +172,7 @@ public class BadWordReplace : IBadWordReplace, IHaveServiceLocator
                         {
                             // disable this regular expression henceforth...
                             item.Active = false;
-                            this.Logger.Warn(
-                                "Couldn't run RegEx for Bad Word Replace value: {0}",
-                                item.BadWordRegEx);
+                            this.Logger.BadWordRegexFailed(item.BadWordRegEx);
                         }
 #endif
                 });

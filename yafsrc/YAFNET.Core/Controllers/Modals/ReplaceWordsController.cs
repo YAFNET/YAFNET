@@ -34,6 +34,7 @@ using Microsoft.Extensions.Logging;
 using YAF.Core.BasePages;
 using YAF.Core.Filters;
 using YAF.Core.Helpers;
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Attributes;
 using YAF.Types.Modals;
@@ -124,9 +125,7 @@ public class ReplaceWordsController : ForumBaseController
         }
         catch (Exception x)
         {
-            this.Get<ILogger<ReplaceWordsController>>().Error(
-                x,
-                string.Format(this.GetText("ADMIN_REPLACEWORDS_IMPORT", "MSG_IMPORTED_FAILEDX"), x.Message));
+            this.Get<ILogger<ReplaceWordsController>>().Failure(x, string.Format(this.GetText("ADMIN_REPLACEWORDS_IMPORT", "MSG_IMPORTED_FAILEDX"), x.Message));
 
             return this.Ok(
                 new MessageModalNotification(

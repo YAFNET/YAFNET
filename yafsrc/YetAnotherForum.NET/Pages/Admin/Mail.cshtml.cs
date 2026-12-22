@@ -25,6 +25,7 @@
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Extensions;
 
 namespace YAF.Pages.Admin;
@@ -131,7 +132,7 @@ public class MailModel : AdminPage
         }
         catch (Exception x)
         {
-            this.Get<ILogger<MailModel>>().Error(x, x.Message);
+            this.Get<ILogger<MailModel>>().Failure(x, x.Message);
 
             this.BindData();
 
@@ -175,9 +176,7 @@ public class MailModel : AdminPage
         }
         catch (Exception x)
         {
-            this.Get<ILogger<MailModel>>().Error(
-                x,
-                x.Message);
+            this.Get<ILogger<MailModel>>().Failure(x, x.Message);
 
             // the page is shown again with the list of the groups
             this.BindData();

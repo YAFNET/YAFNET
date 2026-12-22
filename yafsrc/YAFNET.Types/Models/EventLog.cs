@@ -89,11 +89,4 @@ public class EventLog : IEntity, IHaveID
 
         set => this.Type = value.ToInt();
     }
-
-    /// <summary>
-    /// Gets or sets the exception of the event (not stored).
-    /// </summary>
-    /// <value>The exception, or <c>null</c>.</value>
-    [Ignore]
-    public Exception Exception { get; set; }
 }

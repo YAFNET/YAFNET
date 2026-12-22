@@ -26,6 +26,7 @@ namespace YAF.Core.Tasks;
 using System;
 using System.Threading.Tasks;
 
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Models;
 
@@ -66,12 +67,12 @@ public class AutoLockTopicsTask : IntermittentBackgroundTask
 
             if (locked > 0)
             {
-                this.Logger.Info($"{this.TaskName}: {locked} topics locked");
+                this.Logger.TopicsAutoLocked(this.TaskName, locked);
             }
         }
         catch (Exception x)
         {
-            this.Logger.Error(x, $"Error In {this.TaskName} Task");
+            this.Logger.TaskFailed(x, this.TaskName);
         }
     }
 }

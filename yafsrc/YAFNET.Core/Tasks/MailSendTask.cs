@@ -28,6 +28,8 @@ namespace YAF.Core.Tasks;
 using System;
 using System.Threading.Tasks;
 
+using YAF.Core.Logger;
+
 /// <summary>
 /// Sends the due mails of the mail queue every minute (the mails that are sent again later, after a restart of the
 /// application, after the pause of a throttling mail server) and deletes the old entries once an hour.
@@ -79,7 +81,7 @@ public class MailSendTask : IntermittentBackgroundTask
         }
         catch (Exception x)
         {
-            this.Logger.Error(x, $"Error In {this.TaskName} Task");
+            this.Logger.TaskFailed(x, this.TaskName);
         }
     }
 }

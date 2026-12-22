@@ -36,6 +36,7 @@ using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
+using YAF.Core.Logger;
 using YAF.Types.Extensions;
 using YAF.Types.Modals;
 using YAF.Types.Models;
@@ -262,7 +263,7 @@ public class BannedIpsModel : AdminPage
         catch (Exception x)
         {
             // e.g. an invalid api key or no connection (the page stopped with an error)
-            this.Get<ILogger<BannedIpsModel>>().Error(x, "The blacklist of AbuseIPDB could not be loaded");
+            this.Get<ILogger<BannedIpsModel>>().AbuseIpDbBlacklistFailed(x);
 
             this.BindData();
 

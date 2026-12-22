@@ -87,8 +87,9 @@ public class BanMiddlewareTests
         next.Should().BeFalse();
         status.Should().Be((int)HttpStatusCode.Forbidden);
 
-        this.logger.ReceivedCalls().Select(c => c.GetArguments()[0]).OfType<EventLog>()
-            .Should().ContainSingle(e => e.Type == (int)EventLogTypes.IpBanDetected);
+        this.logger.ReceivedCalls().Where(c => c.GetMethodInfo().Name == nameof(ILogger.Log))
+            .Select(c => c.GetArguments()[2]).OfType<YAF.Types.Objects.ForumLogEntry>()
+            .Should().ContainSingle(e => e.EventType == EventLogTypes.IpBanDetected);
     }
 
     [TestCase(Ban.Ip)]

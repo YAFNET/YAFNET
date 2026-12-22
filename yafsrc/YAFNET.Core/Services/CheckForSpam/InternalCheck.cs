@@ -30,6 +30,7 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Types.Interfaces.CheckForSpam;
 using YAF.Types.Models;
 
@@ -83,9 +84,7 @@ public class InternalCheck : ICheckForBot
                 }
                 catch (Exception ex)
                 {
-                    BoardContext.Current.Get<ILogger<InternalCheck>>().Error(
-                        ex,
-                        $"Error while Checking for Bot Email (Check: {mask})");
+                    BoardContext.Current.Get<ILogger<InternalCheck>>().BotEmailCheckFailed(ex, mask);
                 }
             }
 
@@ -114,9 +113,7 @@ public class InternalCheck : ICheckForBot
                 catch (Exception ex)
                 {
                     // an invalid mask must not cancel a match on the e-mail or ip address
-                    BoardContext.Current.Get<ILogger<InternalCheck>>().Error(
-                        ex,
-                        $"Error while Checking for Bot Name (Check: {mask})");
+                    BoardContext.Current.Get<ILogger<InternalCheck>>().BotNameCheckFailed(ex, mask);
                 }
             }
 
@@ -124,7 +121,7 @@ public class InternalCheck : ICheckForBot
         }
         catch (Exception ex)
         {
-            BoardContext.Current.Get<ILogger<InternalCheck>>().Error(ex, "Error while Checking for Bot");
+            BoardContext.Current.Get<ILogger<InternalCheck>>().BotCheckFailed(ex);
 
             return Task.FromResult((responseText, false));
         }

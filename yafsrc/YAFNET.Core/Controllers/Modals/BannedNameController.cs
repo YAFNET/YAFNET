@@ -32,6 +32,7 @@ using Microsoft.Extensions.Logging;
 
 using YAF.Core.BasePages;
 using YAF.Core.Filters;
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Attributes;
 using YAF.Types.Modals;
@@ -91,9 +92,7 @@ public class BannedNameController : ForumBaseController
         }
         catch (Exception x)
         {
-            this.Get<ILogger<BannedNameController>>().Error(
-                x,
-                string.Format(this.GetText("ADMIN_BANNEDNAME_IMPORT", "IMPORT_FAILED"), x.Message));
+            this.Get<ILogger<BannedNameController>>().Failure(x, string.Format(this.GetText("ADMIN_BANNEDNAME_IMPORT", "IMPORT_FAILED"), x.Message));
 
             return this.Ok(
                 new MessageModalNotification(

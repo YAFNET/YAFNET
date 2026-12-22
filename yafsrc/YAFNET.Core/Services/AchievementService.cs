@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -236,7 +237,7 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
         catch (Exception ex)
         {
             // the check runs on every page (layout): a failure must not break the page, it is logged
-            this.Get<ILogger<AchievementService>>().Error(ex, "Checking the achievements failed");
+            this.Get<ILogger<AchievementService>>().AchievementsCheckFailed(ex);
         }
     }
 

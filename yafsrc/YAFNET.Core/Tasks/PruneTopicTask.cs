@@ -27,6 +27,7 @@ namespace YAF.Core.Tasks;
 using System;
 using System.Threading.Tasks;
 
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Types.Models;
 
@@ -105,16 +106,15 @@ public class PruneTopicTask : LongBackgroundTask
     {
         try
         {
-            this.Logger.Info(
-                $"Starting Prune Task for ForumID {this.ForumId}, {this.Days} Days, Perm Delete {this.PermDelete}.");
+            this.Logger.PruneTaskStarted(this.ForumId, this.Days, this.PermDelete);
 
             var count = await this.GetRepository<Topic>().PruneAsync((int)this.Data, this.ForumId, this.Days, this.PermDelete);
 
-            this.Logger.Info($"Prune Task Complete. Pruned {count} topics.");
+            this.Logger.PruneTaskCompleted(count);
         }
         catch (Exception x)
         {
-            this.Logger.Error(x, $"Error In Prune Topic Task: {x.Message}");
+            this.Logger.PruneTaskFailed(x, x.Message);
         }
     }
 }

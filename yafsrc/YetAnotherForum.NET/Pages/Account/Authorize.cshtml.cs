@@ -32,6 +32,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
+using YAF.Core.Logger;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models.Identity;
@@ -111,8 +112,7 @@ public class AuthorizeModel : AccountPage
 
                 await this.Get<IAspNetUsersHelper>().UpdateUserAsync(user);
 
-                this.Get<ILogger<AuthorizeModel>>().Info(
-                    $"User: {user.UserName} has reached the Limit of 10 failed login attempts and is locked out until {user.LockoutEndDateUtc}");
+                this.Get<ILogger<AuthorizeModel>>().UserLockedOut(user.UserName, user.LockoutEndDateUtc);
 
                 return this.LockedOut();
             }

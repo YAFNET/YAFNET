@@ -34,6 +34,7 @@ using System.Threading.Tasks;
 using MimeKit;
 
 using YAF.Core.Extensions;
+using YAF.Core.Logger;
 using YAF.Core.Services;
 using YAF.Types.Extensions;
 
@@ -136,9 +137,7 @@ public class DigestModel : AdminPage
         }
         catch (Exception ex)
         {
-            this.Get<ILogger<DigestModel>>().Error(
-                ex,
-                string.Format(this.GetText("ADMIN_DIGEST", "MSG_SEND_ERR"), ex.Message));
+            this.Get<ILogger<DigestModel>>().Failure(ex, string.Format(this.GetText("ADMIN_DIGEST", "MSG_SEND_ERR"), ex.Message));
 
             // the message, not the stack trace
             return this.PageBoardContext.Notify(

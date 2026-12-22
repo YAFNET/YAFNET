@@ -33,6 +33,7 @@ using Microsoft.Extensions.Logging;
 
 using YAF.Configuration;
 using YAF.Core.Extensions;
+using YAF.Core.Logger;
 using YAF.Core.Model;
 using YAF.Core.Tasks;
 using YAF.Types.Extensions;
@@ -171,7 +172,7 @@ public class BackupModel : AdminPage
         }
         catch (Exception ex)
         {
-            this.Get<ILogger<BackupModel>>().Error(ex, "Database backup failed");
+            this.Get<ILogger<BackupModel>>().BackupFailed(ex);
 
             this.ReadSettings();
             this.BindData();
