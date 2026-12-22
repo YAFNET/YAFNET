@@ -3,6 +3,7 @@ YetAnotherForum.NET Changelog
 
 # YetAnotherForum.NET v3.2.22
 * [FIXED] Admin > Event Log: an error only showed the message and the stack trace of the outer exception, the inner exceptions (often the real cause, e.g. the error of the database) were missing; the whole exception with its inner exceptions is saved now
+* [FIXED] Admin > Event Log and Spam Log: the details of an entry without an exception (e.g. an information, a warning or a spam entry) were shown as raw json text instead of the message with the IP address, the url and the user agent; they are shown like the details of the errors now
 
 # YetAnotherForum.NET v3.2.21
 * [FIXED] Upgrade: when the forum was opened by several visitors (or the page was reloaded) while the database was upgraded, every request started the upgrade again and it stopped with errors, e.g. "ALTER TABLE DROP COLUMN failed because column ... does not exist" or "Transaction was deadlocked"; only one request upgrades the database now, the others wait for it

@@ -255,7 +255,7 @@ public partial class SpamLog : AdminPage
 
                 return $"""
                         <h6 class="card-subtitle">{this.HtmlEncode((string)json.Message)}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}</h5><div>{this.HtmlEncode((string)json.ExceptionMessage)}</div>
-                                                 <div>{this.beautify.Beautify(this.HtmlEncode(json.ExceptionStackTrace.ToString()))}</div>
+                                                 <div>{this.beautify.Beautify(this.HtmlEncode((string)json.ExceptionStackTrace ?? string.Empty))}</div>
                         """;
             }
             catch (Exception)

@@ -156,6 +156,32 @@ public class EventLogTests : ForumTestBase
     }
 
     [Test]
+    [Description("The details of an entry without an exception (e.g. an information or a spam entry) are shown formatted like the errors, not as the raw json text")]
+    [TestCase("Admin/EventLog", 2)]
+    [TestCase("Admin/SpamLog", 2001)]
+    public async Task Entry_Without_Exception_Details_Test(string page, int type)
+    {
+        var message = $"Details test {page} {DateTime.UtcNow:HHmmssfff}";
+
+        // the description as the logger writes it for an entry without an exception (null values are left out)
+        ExecuteSql(
+            $"INSERT INTO [dbo].[yaf_EventLog] ([EventTime], [BoardID], [Source], [Description], [Type]) VALUES (GETUTCDATE(), 1, 'Details test', '{{\"Message\":\"' + @name + '\",\"UserIP\":\"10.1.2.3\",\"Url\":\"http://localhost/Topics\",\"UserAgent\":\"Agent/1.0\"}}', {type})",
+            message);
+
+        await this.LoginAsAdminAsync();
+        await this.GotoAsync(page);
+        await this.AssertNoServerErrorAsync();
+
+        var details = this.Page.Locator("pre.stacktrace", new PageLocatorOptions { HasTextString = message });
+        (await details.CountAsync()).Should().Be(1, "the entry is listed");
+
+        var html = await details.InnerHTMLAsync();
+        html.Should().NotContain("\"Message\"", "the details are not the raw json text");
+        (await details.Locator("h6.card-subtitle").TextContentAsync()).Should().Be(message);
+        (await details.Locator(".badge").AllTextContentsAsync()).Should().Contain(t => t.Contains("10.1.2.3"));
+    }
+
+    [Test]
     [Description("All entries of the board are deleted")]
     public async Task Delete_All_Test()
     {
