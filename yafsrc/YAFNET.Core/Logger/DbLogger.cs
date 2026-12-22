@@ -362,6 +362,8 @@ public class DbLogger : ILogger, IHaveServiceLocator
                 return;
         }
 
+        ForumTelemetry.EventLogEntry(eventType.ToString());
+
         // written in the background: the request does not wait for the database
         this.provider.Writer.Enqueue(
             new EventLog

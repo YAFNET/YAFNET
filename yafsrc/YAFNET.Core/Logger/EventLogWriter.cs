@@ -124,6 +124,7 @@ public sealed class EventLogWriter : IDisposable
         {
             Interlocked.Decrement(ref this.pending);
             Interlocked.Increment(ref this.dropped);
+            ForumTelemetry.EventLogEntryDropped();
 
             return false;
         }

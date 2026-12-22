@@ -126,6 +126,33 @@ public class BackgroundTaskTests
     }
 
     [Test]
+    [Description("Every run of a task is a trace of its own (OpenTelemetry), a failed run is marked as an error")]
+    public async Task Every_Run_Is_A_Trace_Test()
+    {
+        var activities = new System.Collections.Concurrent.ConcurrentQueue<Activity>();
+
+        using var listener = new ActivityListener();
+        listener.ShouldListenTo = source => source.Name == YAF.Core.Logger.ForumTelemetry.Name;
+        listener.Sample = (ref _) => ActivitySamplingResult.AllDataAndRecorded;
+        listener.ActivityStopped = activities.Enqueue;
+        ActivitySource.AddActivityListener(listener);
+
+        using (new Activity("request").Start())
+        {
+            var task = this.Start(new CountingTask { StartDelayMs = 0, RunPeriodMs = 10, FailFirstRuns = 1 });
+
+            await WaitUntil(() => task.Runs >= 2 && activities.Count >= 2);
+        }
+
+        var runs = activities.Where(a => a.DisplayName == "Task test-counting").Take(2).ToList();
+
+        runs.Select(a => a.Status).Should().Equal(ActivityStatusCode.Error, ActivityStatusCode.Unset);
+        runs.Should().OnlyContain(a => a.Parent == null, "a run is no part of the request that started the task");
+        runs.Should().OnlyContain(a => (string)a.GetTagItem("yaf.task") == "test-counting");
+        runs[0].Events.Should().Contain(e => e.Name == "exception");
+    }
+
+    [Test]
     [Description("A disposed task stops running")]
     public async Task Dispose_Stops_Task_Test()
     {

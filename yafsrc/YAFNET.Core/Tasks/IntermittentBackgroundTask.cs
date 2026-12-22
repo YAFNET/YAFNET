@@ -25,6 +25,7 @@
 namespace YAF.Core.Tasks;
 
 using System;
+using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -103,17 +104,25 @@ public class IntermittentBackgroundTask : BaseBackgroundTask
             // a disposed task is no longer running and stops
             while (this.TryBeginRun(out var run))
             {
+                // a trace of every run (OpenTelemetry), not a child of the request that started the task
+                Activity.Current = null;
+                var activity = ForumTelemetry.StartTask(this.TaskName);
+
                 try
                 {
                     await this.RunOnceAsync();
                 }
                 catch (Exception ex)
                 {
+                    activity?.SetStatus(ActivityStatusCode.Error, ex.Message);
+                    activity?.AddException(ex);
+
                     // a failed run must not stop the task for good
                     this.Logger?.TaskFailed(ex, this.TaskName);
                 }
                 finally
                 {
+                    activity?.Stop();
                     run.SetResult();
                 }
 

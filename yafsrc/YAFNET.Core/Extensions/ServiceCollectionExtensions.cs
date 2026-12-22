@@ -200,6 +200,9 @@ public static class ServiceCollectionExtensionsExtensions
         {
             var boardConfig = configuration.GetSection("BoardConfiguration").Get<BoardConfiguration>();
 
+            // the traces, metrics and log entries to an OpenTelemetry collector, only if an endpoint is configured
+            services.AddYafOpenTelemetry(configuration);
+
             var mvcBuilder = services.AddControllers();
 
             // the plugins: their pages and controllers (the compiled Razor views are a part of the assembly)

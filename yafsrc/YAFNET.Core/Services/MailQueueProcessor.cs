@@ -284,12 +284,14 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
                 {
                     case MailSendOutcome.Sent:
                         await repository.MarkSentAsync(row.ID, tries, at);
+                        ForumTelemetry.Mail("sent");
                         sent++;
                         break;
 
                     case MailSendOutcome.Permanent:
                         await repository.MarkFailedAsync(row.ID, tries, result.Error?.Message);
                         logger.MailRefused(row.ToEmail, row.Subject, result.Error?.Message);
+                        ForumTelemetry.Mail("refused");
                         break;
 
                     case MailSendOutcome.Throttled:
@@ -297,6 +299,7 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
                         stop = true;
                         throttledUntil = this.transport.PausedUntil?.UtcDateTime ?? at + SmtpMailSender.ThrottlePause;
                         throttleError ??= result.Error;
+                        ForumTelemetry.Mail("throttled");
                         await repository.RetryLaterAsync(
                             row.ID,
                             row.Tries,
@@ -311,12 +314,14 @@ public class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
                         {
                             await repository.MarkFailedAsync(row.ID, tries, result.Error?.Message);
                             logger.MailGivenUp(row.ToEmail, row.Subject, GiveUpAfter.TotalDays, result.Error?.Message);
+                            ForumTelemetry.Mail("given_up");
                         }
                         else
                         {
                             await repository.RetryLaterAsync(row.ID, tries, at + RetryDelay(tries), result.Error?.Message);
                             temporaryError ??= result.Error;
                             temporaryCount++;
+                            ForumTelemetry.Mail("retry");
                         }
 
                         break;
