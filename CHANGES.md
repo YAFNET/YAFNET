@@ -1,6 +1,9 @@
 YetAnotherForum.NET Changelog
 ====================
 
+# YetAnotherForum.NET v3.2.22
+* [FIXED] Admin > Event Log: an error only showed the message and the stack trace of the outer exception, the inner exceptions (often the real cause, e.g. the error of the database) were missing; the whole exception with its inner exceptions is saved now
+
 # YetAnotherForum.NET v3.2.21
 * [FIXED] Upgrade: when the forum was opened by several visitors (or the page was reloaded) while the database was upgraded, every request started the upgrade again and it stopped with errors, e.g. "ALTER TABLE DROP COLUMN failed because column ... does not exist" or "Transaction was deadlocked"; only one request upgrades the database now, the others wait for it
 * [FIXED] Upgrade from YAF.NET 1.x and 2.x: the posts of guests could get the name of another guest (or lose their name) if the forum had posts without a display name; they keep the name the guest entered now, only missing display names are filled, which is also much faster in a forum with many posts

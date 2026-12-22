@@ -141,7 +141,10 @@ public class DbLogger : ILoggerService, IHaveServiceLocator
                                      ["Url"] = HttpContext.Current != null ? HtmlTagHelper.StripHtml(HttpContext.Current.Request.Url.ToString()) : "",
                                      ["UserAgent"] = HttpContext.Current != null ? HttpContext.Current.Request.UserAgent : "",
                                      ["ExceptionMessage"] = exception?.Message,
-                                     ["ExceptionStackTrace"] = exception?.StackTrace,
+                                     // the whole text of the exception: with the inner exceptions (often the real
+                                     // cause, e.g. the error of the database or the error of a page that the
+                                     // HttpUnhandledException of Application_Error wraps) and their stack traces
+                                     ["ExceptionStackTrace"] = exception?.ToString(),
                                      ["ExceptionSource"] = exception?.Source
                                  };
 

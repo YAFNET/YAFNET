@@ -135,6 +135,35 @@ public class DbLoggerTests
     }
 
     [Test]
+    [Description("An error is saved with its inner exceptions (often the real cause, e.g. the error of the database)")]
+    public void Inner_Exception_Test()
+    {
+        Exception exception;
+
+        try
+        {
+            try
+            {
+                throw new ArgumentException("the real cause");
+            }
+            catch (ArgumentException inner)
+            {
+                throw new System.Web.HttpUnhandledException("Exception of type 'System.Web.HttpUnhandledException' was thrown.", inner);
+            }
+        }
+        catch (System.Web.HttpUnhandledException outer)
+        {
+            exception = outer;
+        }
+
+        this.logger.Error(exception, "error message");
+
+        Description(this.Entries().Single())["ExceptionStackTrace"].ToString().Should()
+            .Contain("System.ArgumentException: the real cause")
+            .And.Contain(nameof(this.Inner_Exception_Test));
+    }
+
+    [Test]
     [Description("Long sources are truncated to fit the column")]
     public void Truncate_Source_Test()
     {
