@@ -18,14 +18,6 @@ of each package), only the notice of Apache Lucene.Net is reproduced below.
 Source code in this repository
 -------------------------------------------------------------------------------
 
-ServiceStack.OrmLite (modified fork, yafsrc/ServiceStack)
-  Copyright (c) ServiceStack, Inc.
-  https://github.com/ServiceStack/ServiceStack
-  Upstream license: https://raw.github.com/ServiceStack/ServiceStack/master/license.txt
-  Contains code of:
-    Copyright (c) Microsoft (object pools, Apache License 2.0)
-    Copyright (c) 2016 JetBrains (JetBrains.Annotations, MIT License)
-
 WebEssentials.AspNetCore.Pwa (modified, yafsrc/WebEssentials.PWA)
   Copyright Mads Kristensen
   Apache License 2.0, see yafsrc/WebEssentials.PWA/LICENSE.md
@@ -38,6 +30,14 @@ WebPush (modified, yafsrc/WebEssentials.PWA/WebPush)
 EmojiOne helper (yafsrc/YAFNET.Core/Utilities/StringUtils/EmojiOne*.cs)
   Copyright (c) 2016 Linus Birgerstam
   MIT License, see the header of the files
+
+-------------------------------------------------------------------------------
+Libraries included in the packages of YAF.NET
+-------------------------------------------------------------------------------
+
+SlimRow
+  Copyright (c) Ingo Herbote
+  Apache License 2.0
 
 -------------------------------------------------------------------------------
 Data

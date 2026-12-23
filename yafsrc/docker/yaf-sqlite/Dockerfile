@@ -7,17 +7,14 @@ EXPOSE 443
 
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
-COPY ["ServiceStack/Directory.Build.props", "ServiceStack/"]
 COPY ["YetAnotherForum.NET/YAF-Sqlite.csproj", "YetAnotherForum.NET/"]
 
 COPY ["YAF.NET-Sqlite.slnx", ""]
 COPY ["YAFNET.Core/YAFNET.Core.csproj", "YAFNET.Core/"]
 COPY ["Tests/YAFNET.Tests/YAFNET.Tests.csproj", "Tests/YAFNET.Tests/"]
-COPY ["ServiceStack/ServiceStack.OrmLite/ServiceStack.OrmLite.Core.csproj", "ServiceStack/ServiceStack.OrmLite/"]
 COPY ["YAFNET.Configuration/YAFNET.Configuration.csproj", "YAFNET.Configuration/"]
 COPY ["YAFNET.Types/YAFNET.Types.csproj", "YAFNET.Types/"]
 COPY ["YAFNET.Data/YAFNET.Data.Sqlite/YAFNET.Data.Sqlite.csproj", "YAFNET.Data/YAFNET.Data.Sqlite/"]
-COPY ["ServiceStack/ServiceStack.OrmLite.Sqlite/ServiceStack.OrmLite.Sqlite.Core.csproj", "ServiceStack/ServiceStack.OrmLite.Sqlite/"]
 COPY ["WebEssentials.PWA/WebEssentials.AspNetCore.Pwa.csproj", "WebEssentials.PWA/"]
 COPY ["YAFNET.Web/YAFNET.Web.csproj", "YAFNET.Web/"]
 COPY . .

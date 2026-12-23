@@ -79,7 +79,6 @@ const versionReplacements = [
 	{
 		files: [
 			'../Directory.Build.props',
-			'../ServiceStack/Directory.Build.props',
 			'../Tests/Directory.Build.props',
 			'../YAFNET.UI/YAFNET.RazorPages/YAFNET.RazorPages.csproj',
 			'../YAFNET.UI/YAFNET.UI.Chat/YAFNET.UI.Chat.csproj'

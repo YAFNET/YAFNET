@@ -30,7 +30,7 @@ const variablesFile = path.join(__dirname, 'node_modules', '@fortawesome', 'font
 const outputFile = path.join(__dirname, 'wwwroot', 'lib', '_fontawesome-icons.scss');
 
 const sourceExtensions = ['.cs', '.cshtml', '.ts', '.js', '.json', '.xml'];
-const skipFolders = ['node_modules', 'bin', 'obj', '.git', '.vs', 'Tests', 'ServiceStack', 'docker', 'TestResults'];
+const skipFolders = ['node_modules', 'bin', 'obj', '.git', '.vs', 'Tests', 'docker', 'TestResults'];
 const skipFiles = ['build.js'];
 
 /**
