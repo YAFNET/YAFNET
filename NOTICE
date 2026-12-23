@@ -18,14 +18,6 @@ of each package), only the notice of Apache Lucene.Net is reproduced below.
 Source code in this repository
 -------------------------------------------------------------------------------
 
-ServiceStack.OrmLite (modified fork, yafsrc/ServiceStack)
-  Copyright (c) ServiceStack, Inc.
-  https://github.com/ServiceStack/ServiceStack
-  Upstream license: https://raw.github.com/ServiceStack/ServiceStack/master/license.txt
-  Contains code of:
-    Copyright (c) Microsoft (object pools, Apache License 2.0)
-    Copyright (c) 2016 JetBrains (JetBrains.Annotations, MIT License)
-
 UrlRewriter (modified fork, yafsrc/YAF.UrlRewriter and yafsrc/YAF.Web/Controls/Form.cs)
   Copyright (c) 2011 Intelligencia, Copyright (c) 2011 Seth Yates
   https://github.com/sethyates/urlrewriter
@@ -62,6 +54,14 @@ Subkismet (modified, yafsrc/YAF.Core/Services/CheckForSpam/HttpClient.cs and
 yafsrc/YAF.Types/Exceptions/InvalidResponseException.cs)
   Copyright (c) 2007-2008, Phil Haack. All rights reserved.
   New BSD License, reproduced below
+
+-------------------------------------------------------------------------------
+Libraries included in the packages of YAF.NET
+-------------------------------------------------------------------------------
+
+SlimRow
+  Copyright (c) Ingo Herbote
+  Apache License 2.0
 
 -------------------------------------------------------------------------------
 Scripts, styles, fonts and images
