@@ -38,14 +38,23 @@ public partial class UpgradeTests
     /// Makes a backup of the upgraded database: a zip with the dump of the database (pg_dump for PostgreSQL), refused
     /// for SQL Server, which writes the backup on its own disk (the container shares no folder with the forum).
     /// </summary>
-    private async static Task BackupAsync(UpgradeHost host, DatabaseType databaseType)
+    private async static Task BackupAsync(UpgradeHost host, TestDatabase database)
     {
         var backups = host.App.Services.GetRequiredService<IDatabaseBackupService>();
 
         // the support is cached for all forums of the process
         var support = await backups.GetSupportAsync(refresh: true);
 
-        if (databaseType == DatabaseType.SqlServer)
+        if (database.ForumConnectionString != database.ConnectionString)
+        {
+            // only an administrator of the server can check the folder before the first backup
+            support.IsSupported.Should().BeTrue();
+            support.Reason.Should().Contain("could not be checked");
+
+            return;
+        }
+
+        if (database.Type == DatabaseType.SqlServer)
         {
             support.IsSupported.Should().BeFalse();
             support.Reason.Should().Contain("doesn't see the backup folder");
@@ -67,7 +76,7 @@ public partial class UpgradeTests
 
             dump.Length.Should().BePositive();
 
-            if (databaseType != DatabaseType.Sqlite)
+            if (database.Type != DatabaseType.Sqlite)
             {
                 using var reader = new StreamReader(await dump.OpenAsync());
 

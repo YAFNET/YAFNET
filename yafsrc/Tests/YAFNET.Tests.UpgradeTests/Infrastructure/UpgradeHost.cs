@@ -126,7 +126,7 @@ public sealed class UpgradeHost : IAsyncDisposable
         builder.Configuration.AddInMemoryCollection(
             new Dictionary<string, string>
             {
-                ["ConnectionStrings:DefaultConnection"] = database.ConnectionString,
+                ["ConnectionStrings:DefaultConnection"] = database.ForumConnectionString,
                 ["BoardConfiguration:BoardID"] = "1",
                 ["BoardConfiguration:CategoryID"] = "0",
                 ["BoardConfiguration:ConnectionProviderName"] = database.ProviderName,

@@ -32,11 +32,17 @@ using Microsoft.Data.SqlClient;
 /// </summary>
 public sealed partial class TestDatabase : IAsyncDisposable
 {
+    /// <summary>
+    /// The login of the forum on SQL Server, when it is not the one of the tests.
+    /// </summary>
+    private string login;
+
     private TestDatabase(DatabaseType type, string name)
     {
         this.Type = type;
         this.Name = name;
         this.SqliteFile = Path.Combine(SnapshotStore.WorkFolder, "databases", $"{name}.db");
+        this.ForumConnectionString = this.ConnectionString;
     }
 
     /// <summary>
@@ -50,7 +56,12 @@ public sealed partial class TestDatabase : IAsyncDisposable
     public string Name { get; }
 
     /// <summary>
-    /// Gets the connection string for the forum.
+    /// Gets the connection string for the forum, by default the one of the tests.
+    /// </summary>
+    public string ForumConnectionString { get; private set; }
+
+    /// <summary>
+    /// Gets the connection string of the administrator, for the tests.
     /// </summary>
     public string ConnectionString =>
         this.Type switch
@@ -157,6 +168,29 @@ public sealed partial class TestDatabase : IAsyncDisposable
     }
 
     /// <summary>
+    /// The forum uses a login of its own on SQL Server: an owner of the database with another default schema than dbo.
+    /// </summary>
+    public async Task UseLoginWithOtherSchemaAsync()
+    {
+        this.login = $"{this.Name}_{Guid.NewGuid():N}";
+
+        // only for this test, the login is deleted with the database
+        var password = $"Aa1!{Guid.NewGuid():N}";
+
+        await SqlServerContainer.ExecuteAsync("master", $"CREATE LOGIN [{this.login}] WITH PASSWORD = '{password}'");
+        await SqlServerContainer.ExecuteAsync(
+            this.Name,
+            $"""
+             EXEC('CREATE SCHEMA [other]');
+             CREATE USER [{this.login}] WITH DEFAULT_SCHEMA = [other];
+             ALTER ROLE db_owner ADD MEMBER [{this.login}];
+             """);
+
+        this.ForumConnectionString =
+            new SqlConnectionStringBuilder(this.ConnectionString) { UserID = this.login, Password = password }.ConnectionString;
+    }
+
+    /// <summary>
     /// Saves the database as the snapshot file.
     /// </summary>
     public async Task SaveSnapshotAsync(string snapshot)
@@ -252,6 +286,12 @@ public sealed partial class TestDatabase : IAsyncDisposable
         {
             case DatabaseType.SqlServer:
                 await SqlServerContainer.DropDatabaseAsync(this.Name);
+
+                if (this.login != null)
+                {
+                    await SqlServerContainer.ExecuteAsync("master", $"DROP LOGIN [{this.login}]");
+                }
+
                 break;
             case DatabaseType.Sqlite:
                 try

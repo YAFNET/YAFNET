@@ -34,7 +34,7 @@ public class SqlServerDbAccess : DbAccessBase
     /// <summary>
     /// The dialect of all connections, it keeps the prepared parts of the statements.
     /// </summary>
-    private readonly static SqlServerDialect ForumDialect = new(new DialectOptions { Naming = new ForumNamingStrategy() });
+    private readonly static SqlServerDialect ForumDialect = new(new DialectOptions { Naming = new SqlServerNamingStrategy() });
 
     /// <summary>
     /// Initializes a new instance of the <see cref="SqlServerDbAccess"/> class.

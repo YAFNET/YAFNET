@@ -51,9 +51,26 @@ public partial class UpgradeTests
     [TestCase("2.3.1.16")]
     [TestCase("3.2.19")]
     public Task OldCompatibilityLevelUpgradeAsync(string version) =>
-        RunUpgradeAsync(version, DatabaseType.SqlServer, 100);
+        RunUpgradeAsync(
+            version,
+            DatabaseType.SqlServer,
+            database => SqlServerContainer.ExecuteAsync(
+                "master",
+                $"ALTER DATABASE [{database.Name}] SET COMPATIBILITY_LEVEL = 100"));
 
-    private async static Task RunUpgradeAsync(string version, DatabaseType databaseType, int? compatibilityLevel = null)
+    /// <summary>
+    /// The login of the forum can have another default schema than the tables (dbo), e.g. on a hosting server: the
+    /// upgrade has to find the old tables, otherwise it creates new empty ones in the default schema.
+    /// </summary>
+    [TestCase("2.3.1.16")]
+    [TestCase("3.2.19")]
+    public Task OtherDefaultSchemaUpgradeAsync(string version) =>
+        RunUpgradeAsync(version, DatabaseType.SqlServer, database => database.UseLoginWithOtherSchemaAsync());
+
+    private async static Task RunUpgradeAsync(
+        string version,
+        DatabaseType databaseType,
+        Func<TestDatabase, Task> prepare = null)
     {
         var release = ForumRelease.Get(version);
         var seed = release.Seed;
@@ -62,11 +79,9 @@ public partial class UpgradeTests
 
         await using var database = await TestDatabase.RestoreAsync(release, databaseType);
 
-        if (compatibilityLevel.HasValue)
+        if (prepare != null)
         {
-            await SqlServerContainer.ExecuteAsync(
-                "master",
-                $"ALTER DATABASE [{database.Name}] SET COMPATIBILITY_LEVEL = {compatibilityLevel}");
+            await prepare(database);
         }
 
         var eventLogBefore = Convert.ToInt32(
@@ -140,6 +155,11 @@ public partial class UpgradeTests
                 "select name from sys.objects where type in ('FN', 'IF', 'TF') and name like 'yaf[_]%'");
 
             functions.Select(f => f[0]).Should().BeEmpty("the upgrade deletes the functions of 1.x and 2.x");
+
+            var otherSchemas = await database.QueryAsync(
+                "select schema_name(schema_id), name from sys.objects where type in ('U', 'V') and schema_id <> schema_id('dbo')");
+
+            otherSchemas.Select(o => $"{o[0]}.{o[1]}").Should().BeEmpty("all tables and views are in the schema of the forum");
         }
 
         // the upgrade renames the files of the attachments (user and attachment id)
@@ -153,7 +173,7 @@ public partial class UpgradeTests
         await AdminSignsInAndPostsAsync(host, database, seed, state.Forums[0]);
         await UserRepliesToOldTopicAsync(host, database, seed);
         await GuestRegistersAsync(host);
-        await BackupAsync(host, databaseType);
+        await BackupAsync(host, database);
         await MaintenanceAsync(host, databaseType);
 
         (await host.GetStateAsync(eventLogBefore)).Errors.Should().BeEmpty("the pages write no errors into the event log");

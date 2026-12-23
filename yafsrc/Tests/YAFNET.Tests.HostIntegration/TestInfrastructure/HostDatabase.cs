@@ -75,6 +75,17 @@ public sealed partial class HostDatabase
     private readonly static ConcurrentBag<string> Created = [];
 
     /// <summary>
+    /// The login of the forum on SQL Server: an owner of the database whose default schema is not the schema of the
+    /// forum (dbo), as on some hosting servers.
+    /// </summary>
+    private readonly static string ForumLogin = $"yaf_host_{Guid.NewGuid():N}";
+
+    /// <summary>
+    /// The password of the login, only for this test run.
+    /// </summary>
+    private readonly static string ForumPassword = $"Aa1!{Guid.NewGuid():N}";
+
+    /// <summary>
     /// The columns of the tables of the forum: the name of the table, the name of the column and whether it is a bool.
     /// </summary>
     private ILookup<string, (string Table, string Column, bool IsBool)> columns;
@@ -143,7 +154,17 @@ public sealed partial class HostDatabase
     /// Gets the connection string of the forum.
     /// </summary>
     public string ForumConnectionString =>
-        Kind == HostDatabaseKind.Sqlite ? SqliteHostProvider.ForumConnectionString(this.File) : ServerConnectionString(this.Name);
+        Kind switch
+        {
+            HostDatabaseKind.Sqlite => SqliteHostProvider.ForumConnectionString(this.File),
+#if HOST_DATABASE_SERVERS
+            HostDatabaseKind.SqlServer => new SqlConnectionStringBuilder(ServerConnectionString(this.Name))
+                                              {
+                                                  UserID = ForumLogin, Password = ForumPassword
+                                              }.ConnectionString,
+#endif
+            _ => ServerConnectionString(this.Name)
+        };
 
     /// <summary>
     /// Skips a test that only runs on SQLite, e.g. because its SQL changes what the other databases protect.
@@ -183,6 +204,18 @@ public sealed partial class HostDatabase
         {
             case HostDatabaseKind.SqlServer:
                 ExecuteOnServer($"CREATE DATABASE [{this.Name}]");
+                ExecuteOnServer(
+                    $"""
+                     IF SUSER_ID('{ForumLogin}') IS NULL
+                         CREATE LOGIN [{ForumLogin}] WITH PASSWORD = '{ForumPassword}';
+                     """);
+                ExecuteOnServer(
+                    $"""
+                     EXEC('CREATE SCHEMA [other]');
+                     CREATE USER [{ForumLogin}] WITH DEFAULT_SCHEMA = [other];
+                     ALTER ROLE db_owner ADD MEMBER [{ForumLogin}];
+                     """,
+                    this.Name);
                 break;
             case HostDatabaseKind.MySql:
                 ExecuteOnServer($"CREATE DATABASE `{this.Name}` CHARACTER SET utf8mb4");
@@ -220,6 +253,11 @@ public sealed partial class HostDatabase
                     HostDatabaseKind.MySql => $"DROP DATABASE `{name}`",
                     _ => $"DROP DATABASE \"{name}\" WITH (FORCE)"
                 });
+        }
+
+        if (Kind == HostDatabaseKind.SqlServer)
+        {
+            ExecuteOnServer($"DROP LOGIN [{ForumLogin}]");
         }
     }
 
@@ -532,11 +570,11 @@ public sealed partial class HostDatabase
         return database is null ? server : $"{server.TrimEnd(';')};Database={database}";
     }
 
-    private static void ExecuteOnServer(string sql)
+    private static void ExecuteOnServer(string sql, string database = null)
     {
         using var connection = Factory.CreateConnection()!;
 
-        connection.ConnectionString = ServerConnectionString(null);
+        connection.ConnectionString = ServerConnectionString(database);
         connection.Open();
 
         using var command = connection.CreateCommand();
