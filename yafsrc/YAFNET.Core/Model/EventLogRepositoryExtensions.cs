@@ -244,32 +244,32 @@ public static class EventLogRepositoryExtensions
                 {
                     var boardUsers = db.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID);
 
-                    Expression<Func<EventLog, bool>> where = includeGlobal
-                        ? e => e.BoardID == boardId
-                               || (e.BoardID == null && (e.UserID == null || Sql.In(e.UserID, boardUsers)))
-                        : e => e.BoardID == boardId || (e.BoardID == null && Sql.In(e.UserID, boardUsers));
+                    var q = db.From<EventLog>();
+
+                    if (includeGlobal)
+                    {
+                        q.Where(
+                            e => e.BoardID == boardId
+                                 || (e.BoardID == null && (e.UserID == null || Sql.In(e.UserID, boardUsers))));
+                    }
+                    else
+                    {
+                        q.Where(e => e.BoardID == boardId || (e.BoardID == null && Sql.In(e.UserID, boardUsers)));
+                    }
 
                     if (id.HasValue)
                     {
-                        where = where.AndAlso(e => e.ID == id.Value);
+                        q.And(e => e.ID == id.Value);
                     }
 
                     if (spamOnly)
                     {
-                        where = where.AndAlso(e => Sql.In(e.Type, SpamTypes));
+                        q.And(e => Sql.In(e.Type, SpamTypes));
                     }
 
-                    switch (audit)
-                    {
-                        case true:
-                            where = where.AndAlso(e => Sql.In(e.Type, AuditTypes));
-                            break;
-                        case false:
-                            where = where.AndAlso(e => !Sql.In(e.Type, AuditTypes));
-                            break;
-                    }
+                    AuditFilter(q, audit);
 
-                    return db.DeleteAsync(where);
+                    return db.DeleteAsync(q);
                 });
         }
 

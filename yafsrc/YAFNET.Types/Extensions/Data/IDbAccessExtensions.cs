@@ -371,7 +371,8 @@ public static class IDbAccessExtensions
                             $"Not Supported by {dbAccess.Dialect.ServerName} Server");
                     }
 
-                    return await ResultTextAsync(db, sql);
+                    // null for a statement without a result (e.g. ALTER DATABASE)
+                    return await db.ScalarAsync<string>(sql);
                 });
         }
 
@@ -405,7 +406,8 @@ public static class IDbAccessExtensions
                             $"Not Supported by {dbAccess.Dialect.ServerName} Server");
                     }
 
-                    return await ResultTextAsync(db, sql);
+                    // null for a statement without a result (e.g. ALTER DATABASE)
+                    return await db.ScalarAsync<string>(sql);
                 });
         }
 
@@ -444,7 +446,8 @@ public static class IDbAccessExtensions
                             $"Not Supported by {dbAccess.Dialect.ServerName} Server");
                     }
 
-                    return ResultTextAsync(db, sql);
+                    // null for a statement without a result
+                    return db.ScalarAsync<string>(sql);
                 });
         }
 
@@ -576,32 +579,6 @@ public static class IDbAccessExtensions
 
             trans.Commit();
         }
-    }
-
-    /// <summary>
-    /// Runs a maintenance statement, which can have no result (e.g. ALTER DATABASE).
-    /// </summary>
-    /// <param name="db">The database connection.</param>
-    /// <param name="sql">The statement of the data provider.</param>
-    /// <returns>Returns the first value of the result, or null.</returns>
-    private static async Task<string> ResultTextAsync(IDbConnection db, string sql)
-    {
-        var connection = (DatabaseConnection)db;
-
-        await using var cmd = connection.CreateCommand();
-
-        // the statement is written by the data provider
-#pragma warning disable S2077
-        cmd.CommandText = sql;
-#pragma warning restore S2077
-
-        connection.Source.BeforeExecute?.Invoke(cmd);
-
-        var result = await cmd.ExecuteScalarAsync();
-
-        connection.Source.AfterExecute?.Invoke(cmd);
-
-        return result is null or DBNull ? null : result.ToString();
     }
 
     /// <summary>

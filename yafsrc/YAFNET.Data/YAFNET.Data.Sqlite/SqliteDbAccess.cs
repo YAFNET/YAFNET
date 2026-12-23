@@ -65,53 +65,21 @@ public class SqliteDbAccess : DbAccessBase
 
 #if MICROSOFT_DATA_SQLITE
     /// <summary>
-    /// Opens a new connection that does not sync every commit to the disk (PRAGMA synchronous=NORMAL):
-    /// System.Data.SQLite gets the setting from the connection string (<see cref="SqliteDbInformation.WithConcurrencySettings"/>),
-    /// Microsoft.Data.Sqlite has no keyword for it. With the WAL journal of the forum a write took about 2.5 ms, the
-    /// database can not get corrupted, a power loss or a crash of the system can lose the last commits.
+    /// Gets the action for each new connection, also those of the migrations: it does not sync every commit to the disk
+    /// (PRAGMA synchronous=NORMAL). System.Data.SQLite gets the setting from the connection string
+    /// (<see cref="SqliteDbInformation.WithConcurrencySettings"/>), Microsoft.Data.Sqlite has no keyword for it. With the
+    /// WAL journal of the forum a write took about 2.5 ms, the database can not get corrupted, a power loss or a crash of
+    /// the system can lose the last commits.
     /// </summary>
-    /// <returns>The open connection; the caller has to dispose it.</returns>
-    public override DatabaseConnection CreateConnectionOpen()
-    {
-        var connection = base.CreateConnectionOpen();
-
-        SetSynchronousNormal(connection);
-
-        return connection;
-    }
-
-    /// <summary>
-    /// Opens a new connection that does not sync every commit to the disk, see <see cref="CreateConnectionOpen"/>.
-    /// </summary>
-    /// <returns>The open connection; the caller has to dispose it.</returns>
-    public async override Task<DatabaseConnection> CreateConnectionOpenAsync()
-    {
-        var connection = await base.CreateConnectionOpenAsync();
-
-        SetSynchronousNormal(connection);
-
-        return connection;
-    }
-
-    /// <summary>
-    /// Sets synchronous to NORMAL (also for a connection of the pool, the setting belongs to the connection).
-    /// </summary>
-    /// <param name="connection">The open connection.</param>
-    private static void SetSynchronousNormal(DatabaseConnection connection)
-    {
-        try
+    protected override Action<DatabaseConnection> AfterOpen =>
+        connection =>
         {
+            // also for a connection of the pool, the setting belongs to the connection
             using var command = connection.CreateCommand();
+
             command.CommandText = "PRAGMA synchronous=NORMAL;";
             command.ExecuteNonQuery();
-        }
-        catch
-        {
-            connection.Dispose();
-
-            throw;
-        }
-    }
+        };
 
 #endif
     /// <summary>

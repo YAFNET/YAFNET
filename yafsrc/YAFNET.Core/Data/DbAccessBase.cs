@@ -81,6 +81,11 @@ public abstract class DbAccessBase : IDbAccess
     public abstract Dialect Dialect { get; }
 
     /// <summary>
+    ///     Gets the action that is called with each new connection after it was opened (optional).
+    /// </summary>
+    protected virtual Action<DatabaseConnection> AfterOpen => null;
+
+    /// <summary>
     ///     Gets the database, created again when the connection string or the command timeout changes.
     /// </summary>
     public Database Database
@@ -96,7 +101,8 @@ public abstract class DbAccessBase : IDbAccess
                 {
                     CommandTimeout = Config.SqlCommandTimeout,
                     BeforeExecute = command => BeforeExecute?.Invoke(command),
-                    AfterExecute = command => AfterExecute?.Invoke(command)
+                    AfterExecute = command => AfterExecute?.Invoke(command),
+                    AfterOpen = this.AfterOpen
                 };
 
                 this.database = current;

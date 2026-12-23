@@ -204,12 +204,21 @@ public class SqliteConnectionSettingsTests
                 return Synchronous(connection);
             }
 
+            // the migrations open their connections with the database
+            static long SynchronousOfMigration(SqliteDbAccess access)
+            {
+                using var connection = access.Database.Open();
+                return Synchronous(connection);
+            }
+
             SynchronousOfOpenedConnection(dbAccess).Should().Be(1, "NORMAL");
 
             using (var connection = await dbAccess.CreateConnectionOpenAsync())
             {
                 Synchronous(connection).Should().Be(1, "NORMAL");
             }
+
+            SynchronousOfMigration(dbAccess).Should().Be(1, "NORMAL");
 
 #if !MICROSOFT_DATA_SQLITE
             dbAccess.Information.ConnectionString =

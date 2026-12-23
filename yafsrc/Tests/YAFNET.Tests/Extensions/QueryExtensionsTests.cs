@@ -72,16 +72,6 @@ public class QueryExtensionsTests
             .Should().Contain("COUNT(1)").And.EndWith("= 5");
     }
 
-    [Test]
-    [Description("AndAlso combines two conditions with their own values")]
-    public void And_Also_Test()
-    {
-        System.Linq.Expressions.Expression<Func<Topic, bool>> condition = t => t.ForumID == 5 || t.ForumID == 6;
-
-        new SqlServerDialect().From<Topic>().Where(condition.AndAlso(x => x.UserID == 7)).ToInlineSql()
-            .Should().MatchRegex("\\(.*= 5.* OR .*= 6.*\\) AND .*= 7");
-    }
-
     private static string PageSql(int page, int size)
     {
         return new SqlServerDialect().From<Topic>().OrderBy(t => t.ID).Page(page, size).ToInlineSql();

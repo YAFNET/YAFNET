@@ -22,7 +22,6 @@
 namespace YAF.Core.Extensions;
 
 using System;
-using System.Linq.Expressions;
 
 /// <summary>
 /// Extensions of the queries.
@@ -70,40 +69,5 @@ public static class QueryExtensions
         var take = pageSize.Value;
 
         return query.Limit(skip, take);
-    }
-
-    /// <summary>
-    /// Combines two conditions of a table: a row has to match both.
-    /// </summary>
-    /// <typeparam name="T">The table type of the conditions.</typeparam>
-    /// <param name="condition">The condition.</param>
-    /// <param name="other">The other condition.</param>
-    /// <returns>The condition with both.</returns>
-    public static Expression<Func<T, bool>> AndAlso<T>(
-        this Expression<Func<T, bool>> condition,
-        Expression<Func<T, bool>> other)
-    {
-        var parameter = condition.Parameters[0];
-        var otherBody = new ParameterReplacer(other.Parameters[0], parameter).Visit(other.Body);
-
-        return Expression.Lambda<Func<T, bool>>(Expression.AndAlso(condition.Body, otherBody), parameter);
-    }
-
-    /// <summary>
-    /// Replaces the parameter of a lambda expression.
-    /// </summary>
-    /// <param name="from">The parameter that is replaced.</param>
-    /// <param name="to">The new parameter.</param>
-    private sealed class ParameterReplacer(ParameterExpression from, ParameterExpression to) : ExpressionVisitor
-    {
-        /// <summary>
-        /// Visits a parameter.
-        /// </summary>
-        /// <param name="node">The parameter.</param>
-        /// <returns>The new parameter, or the parameter when it is another one.</returns>
-        protected override Expression VisitParameter(ParameterExpression node)
-        {
-            return node == from ? to : base.VisitParameter(node);
-        }
     }
 }
