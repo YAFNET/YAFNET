@@ -66,27 +66,29 @@ public class Migration1001 : MigrationBase
     {
         var expression = this.Db.From<PMessage>();
 
-        expression.Join<UserPMessage>((a, b) => a.ID == b.PMessageID);
+        // only the columns that are imported: the tables of 1.9.x do not have all columns of the models (e.g. ReplyTo)
+        expression.Join<UserPMessage>((a, b) => a.ID == b.PMessageID).Select<PMessage, UserPMessage>(
+            (a, b) => new
+            {
+                a.Body,
+                a.Created,
+                FromUserId = a.FromUserID,
+                ToUserId = b.UserID
+            });
 
-        var oldMessages = this.Db.SelectMulti<PMessage, UserPMessage>(expression).ToTuples();
+        var messages = this.Db.Select<PrivateMessage>(expression);
+
+        var flags = new PrivateMessageFlags
+        {
+            IsRead = true
+        };
 
         // Import Messages
-        foreach (var oldMessage in oldMessages)
+        foreach (var message in messages)
         {
-            var flags = new PrivateMessageFlags
-            {
-                IsRead = true
-            };
+            message.Flags = flags.BitValue;
 
-            this.Db.Insert(
-                new PrivateMessage
-                {
-                    Body = oldMessage.Item1.Body,
-                    Created = oldMessage.Item1.Created,
-                    Flags = flags.BitValue,
-                    FromUserId = oldMessage.Item1.FromUserID,
-                    ToUserId = oldMessage.Item2.UserID
-                });
+            this.Db.Insert(message);
         }
 
         // Delete old tables
