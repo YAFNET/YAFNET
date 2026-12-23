@@ -21,6 +21,7 @@
 
 namespace YAF.Core.Services;
 
+using System.Collections.Generic;
 using System.Web.Routing;
 
 using YAF.Types.Constants;
@@ -334,7 +335,10 @@ public class LinkBuilder : IHaveServiceLocator
     {
         var queryString = string.Empty;
 
-        var parameters = new RouteValueDictionary(values);
+        // a dictionary passed as object would be read as an object with its properties (Count, Keys ...)
+        var parameters = values is IDictionary<string, object> dictionary
+                             ? new RouteValueDictionary(dictionary)
+                             : new RouteValueDictionary(values);
 
         queryString = parameters.Aggregate(
             queryString,
