@@ -136,7 +136,8 @@ public class FriendsTests : ForumTestBase
     private async Task SendRequestAsync(string from, string to)
     {
         await this.LoginAsync(to, TestConfig.TestUserPassword);
-        var href = await this.Page.Locator("a[href*='UserProfile']").First.GetAttributeAsync("href");
+        // the page can have links to other members too (e.g. the active users), their order is not fixed
+        var href = await this.Page.Locator($"a[href*='UserProfile'][href*='-{to}' i]").First.GetAttributeAsync("href");
         var userId = Regex.Match(href, @"UserProfile/(\d+)").Groups[1].Value;
 
         await this.LoginAsync(from, TestConfig.TestUserPassword);

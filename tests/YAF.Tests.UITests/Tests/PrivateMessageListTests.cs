@@ -257,6 +257,9 @@ public class PrivateMessageListTests : ForumTestBase
             await this.Control("PmSubjectTextBox").FillAsync(subject);
             await this.Control("YafTextEditor").FillAsync($"The message {subject}.");
             await this.ClickAndWaitAsync(this.Control("Save"));
+
+            // MySQL saves the date without the fraction of the second, the order by date needs different seconds
+            await Task.Delay(1100);
         }
 
         return (recipient, subjects);
