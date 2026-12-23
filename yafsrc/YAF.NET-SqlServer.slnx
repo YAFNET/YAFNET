@@ -7,6 +7,7 @@
   <Folder Name="/Extras/">
     <File Path="../CHANGES.md" />
     <File Path="../LICENSE.md" />
+    <File Path="../NOTICE" />
     <File Path="../README.md" />
     <File Path="build.bat" />
     <File Path="BuildPackages.bat" />

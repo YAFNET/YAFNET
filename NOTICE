@@ -1,0 +1,137 @@
+YetAnotherForum.NET (YAF.NET)
+Copyright (C) 2003-2005 Bjørnar Henden
+Copyright (C) 2006-2013 Jaben Cargman
+Copyright (C) 2014-2026 Ingo Herbote
+https://www.yetanotherforum.net/
+
+YAF.NET is licensed under the Apache License, Version 2.0 (see LICENSE.md).
+
+===============================================================================
+Third-party components
+===============================================================================
+
+This product includes the third-party components listed below. They stay under
+their own licenses. The referenced NuGet packages are not listed (see the license
+of each package), only the notice of Apache Lucene.Net is reproduced below.
+
+-------------------------------------------------------------------------------
+Source code in this repository
+-------------------------------------------------------------------------------
+
+ServiceStack.OrmLite (modified fork, yafsrc/ServiceStack)
+  Copyright (c) ServiceStack, Inc.
+  https://github.com/ServiceStack/ServiceStack
+  Upstream license: https://raw.github.com/ServiceStack/ServiceStack/master/license.txt
+  Contains code of:
+    Copyright (c) Microsoft (object pools, Apache License 2.0)
+    Copyright (c) 2016 JetBrains (JetBrains.Annotations, MIT License)
+
+UrlRewriter (modified fork, yafsrc/YAF.UrlRewriter and yafsrc/YAF.Web/Controls/Form.cs)
+  Copyright (c) 2011 Intelligencia, Copyright (c) 2011 Seth Yates
+  https://github.com/sethyates/urlrewriter
+  MIT License, see yafsrc/YAF.UrlRewriter/License.txt
+
+Diff Match and Patch (yafsrc/YAF.Core/Utilities/StringUtils/DiffMatchPatch.cs)
+  Copyright 2018 The diff-match-patch Authors
+  https://github.com/google/diff-match-patch
+  Apache License 2.0
+
+EmojiOne helper (yafsrc/YAF.Core/Utilities/StringUtils/EmojiOne*.cs)
+  Copyright (c) 2016 Linus Birgerstam
+  MIT License, see the header of the files
+
+Unidecoder (yafsrc/YAF.Core/Utilities/StringUtils/Unidecoder.cs)
+  Copyright 2001, Sean M. Burke (character transliteration tables)
+  Copyright 2009, Tomaz Solc (Python code)
+  Copyright 2010, Oleg Usanov (C# code)
+  Licensed under the same terms as Perl, see the header of the file
+
+JSMinify (yafsrc/YAF.Core/Utilities/MinifyUtils/JSMinify.cs)
+  Extension by Haiyan Du of JSMin by Douglas Crockford
+  http://www.crockford.com/javascript/jsmin.html
+
+PasswordGenerator (yafsrc/YAF.Core/Helpers/PasswordGenerator.cs)
+  Written by Paul Seal (https://codeshare.co.uk)
+  MIT License
+
+RandomGenerator (yafsrc/YAF.Core/Utilities/RandomGenerator.cs)
+  Original version by Stephen Toub and Shawn Farkas (MSDN Magazine),
+  random pool and thread safety by Markus Olsson (freakcode.com)
+
+Subkismet (modified, yafsrc/YAF.Core/Services/CheckForSpam/HttpClient.cs and
+yafsrc/YAF.Types/Exceptions/InvalidResponseException.cs)
+  Copyright (c) 2007-2008, Phil Haack. All rights reserved.
+  New BSD License, reproduced below
+
+-------------------------------------------------------------------------------
+Scripts, styles, fonts and images
+-------------------------------------------------------------------------------
+
+Font Awesome Free
+  Copyright (c) Fonticons, Inc. (https://fontawesome.com)
+  Icons: CC BY 4.0, fonts: SIL OFL 1.1, code: MIT License
+
+Color mode toggler of the Bootstrap docs (modified, color-modes.js)
+  Copyright 2011-2026 The Bootstrap Authors
+  Creative Commons Attribution 3.0 Unported License
+
+DOMPurify (part of SCEditor)
+  Copyright (c) Cure53 and other contributors
+  Apache License 2.0 or Mozilla Public License 2.0
+
+The following components are licensed under the MIT License:
+
+  Bootstrap                         Copyright (c) 2011-2026 The Bootstrap Authors
+  Bootstrap Email                   Copyright 2017 - Present Stuart Yamartino
+  Bootswatch                        Copyright (c) 2013 Thomas Park
+  Popper                            Copyright (c) 2019 Federico Zivolo
+  Bootbox                           Copyright (C) 2011-2026 Nick Payne
+  Bootstrap Notify                  Copyright (c) 2015 Robert McIntosh,
+                                    Copyright (c) Ingo Herbote
+  bs5-lightbox                      Copyright (c) Travis Aaron Wagner
+  dark-editable                     Copyright (c) 2021 DarKsandr
+  SCEditor                          Copyright (C) 2011-2026 Sam Clarke and contributors
+  Choices.js                        Copyright (c) 2016 Josh Johnson
+  CodeMirror                        Copyright (C) 2018-2021 Marijn Haverbeke and others
+  flag-icons                        Copyright (c) 2013 Panayiotis Lipiridis
+  long-press-event                  Copyright (c) 2017 John Doherty
+  Prism                             Copyright (c) 2012 Lea Verou
+
+-------------------------------------------------------------------------------
+License of Subkismet (New BSD License)
+-------------------------------------------------------------------------------
+
+Copyright (c) 2007-2008, Phil Haack
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+  * Redistributions of source code must retain the above copyright notice, this
+    list of conditions and the following disclaimer.
+  * Redistributions in binary form must reproduce the above copyright notice,
+    this list of conditions and the following disclaimer in the documentation
+    and/or other materials provided with the distribution.
+  * Neither the name of Subkismet nor the names of its contributors may be used to endorse or promote products
+    derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
+ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+-------------------------------------------------------------------------------
+Notice of Apache Lucene.Net
+-------------------------------------------------------------------------------
+
+Apache Lucene.Net
+Copyright 2006-2026 The Apache Software Foundation
+
+This product includes software developed at
+The Apache Software Foundation (http://www.apache.org/).

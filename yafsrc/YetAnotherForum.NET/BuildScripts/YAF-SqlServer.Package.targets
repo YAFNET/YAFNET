@@ -175,6 +175,8 @@
           DestinationFolder="$(MSBuildProjectDirectory)\Package\" />
     <Copy SourceFiles="$(MSBuildProjectDirectory)\..\..\LICENSE.md"
           DestinationFolder="$(MSBuildProjectDirectory)\Package\" />
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\..\..\NOTICE"
+          DestinationFolder="$(MSBuildProjectDirectory)\Package\" />
     <Copy SourceFiles="$(MSBuildProjectDirectory)\..\..\README.md"
           DestinationFolder="$(MSBuildProjectDirectory)\Package\" />
     <Copy SourceFiles="@(yafInstall-Include)"
