@@ -90,14 +90,14 @@ public static class MedalRepositoryExtensions
                         b.SortOrder,
                         // ReSharper disable once SimplifyConditionalTernaryExpression
                         Hide = (a.Flags & 4) == 0 ? false : b.Hide,
-                        a.Flags,
-                        DateAwarded = default(DateTime)
+                        a.Flags
                     });
 
             var userGroupMedals = repository.DbAccess.Execute(
-                db => db
-                    .Select<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int
-                        Flags, DateTime DateAwarded)>(expressionUserGroup));
+                    db => db
+                        .Select<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int
+                            Flags)>(expressionUserGroup))
+                .Select(m => (m.MedalID, m.Name, m.Message, m.MedalURL, m.SortOrder, m.Hide, m.Flags, DateAwarded: default(DateTime)));
 
             // one entry per medal: a medal can be awarded to the user and to one or more of the user's groups,
             // the personal award comes first (message, date), the medal is hidden if any of its awards is hidden
