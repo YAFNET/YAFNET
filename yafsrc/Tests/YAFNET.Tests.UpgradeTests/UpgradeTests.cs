@@ -134,6 +134,14 @@ public partial class UpgradeTests
                 .BeEmpty("the upgrade converts every table to utf8mb4");
         }
 
+        if (databaseType == DatabaseType.SqlServer)
+        {
+            var functions = await database.QueryAsync(
+                "select name from sys.objects where type in ('FN', 'IF', 'TF') and name like 'yaf[_]%'");
+
+            functions.Select(f => f[0]).Should().BeEmpty("the upgrade deletes the functions of 1.x and 2.x");
+        }
+
         // the upgrade renames the files of the attachments (user and attachment id)
         foreach (var attachment in attachments)
         {

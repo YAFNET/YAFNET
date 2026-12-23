@@ -1542,19 +1542,27 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     /// <param name="db">The database connection.</param>
     private static void DropFunctions(IDbConnection db)
     {
-        db.DropFunction("registry_value");
-        db.DropFunction("bitset");
-        db.DropFunction("forum_posts");
-        db.DropFunction("forum_topics");
-        db.DropFunction("forum_subforums");
-        db.DropFunction("forum_lasttopic");
-        db.DropFunction("forum_lastposted");
-        db.DropFunction("medal_getribbonsetting");
-        db.DropFunction("medal_getsortorder");
-        db.DropFunction("medal_gethide");
-        db.DropFunction("get_userstyle");
-        db.DropFunction("message_getthanksinfo");
-        db.DropFunction("forum_save_parentschecker");
-        db.DropFunction("Split");
+        string[] functions =
+        [
+            "registry_value",
+            "bitset",
+            "forum_posts",
+            "forum_topics",
+            "forum_subforums",
+            "forum_lasttopic",
+            "forum_lastposted",
+            "medal_getribbonsetting",
+            "medal_getsortorder",
+            "medal_gethide",
+            "get_userstyle",
+            "message_getthanksinfo",
+            "forum_save_parentschecker",
+            "Split"
+        ];
+
+        foreach (var function in functions)
+        {
+            db.DropFunction(db.GetTableName(function));
+        }
     }
 }
