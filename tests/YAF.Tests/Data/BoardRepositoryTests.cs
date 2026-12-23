@@ -26,6 +26,7 @@ using SlimRow;
 using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Tests.TestInfrastructure;
+using YAF.Types.Constants;
 using YAF.Types.EventProxies;
 using YAF.Types.Flags;
 using YAF.Types.Interfaces;
@@ -82,6 +83,7 @@ public class BoardRepositoryTests
         admin.ProviderUserKey.Should().Be("key-2");
         admin.UserFlags.IsHostAdmin.Should().BeFalse();
         admin.UserFlags.IsApproved.Should().BeTrue();
+        admin.NotificationSetting.Should().Be(UserNotificationSetting.NoNotification);
 
         // all dates are stored in UTC
         admin.Joined.Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromMinutes(1));

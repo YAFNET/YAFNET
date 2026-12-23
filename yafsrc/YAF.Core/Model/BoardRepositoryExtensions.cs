@@ -277,6 +277,7 @@ public static class BoardRepositoryExtensions
                                 TimeZone = TimeZoneInfo.Local.Id,
                                 Email = userEmail,
                                 Flags = userFlags,
+                                NotificationType = (int)UserNotificationSetting.NoNotification,
                                 PageSize = 5
                             };
 
