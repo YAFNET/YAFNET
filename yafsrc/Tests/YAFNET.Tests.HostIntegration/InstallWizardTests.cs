@@ -188,6 +188,6 @@ public class InstallWizardTests
 
     private long Count(string sql)
     {
-        return (long)this.host.QueryValue(sql)!;
+        return Convert.ToInt64(this.host.QueryValue(sql));
     }
 }

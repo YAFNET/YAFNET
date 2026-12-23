@@ -37,6 +37,8 @@ public partial class ScenarioTests
     [Test]
     public async Task Admin_User_Settings_After_The_Editor_Expired()
     {
+        HostDatabase.RequiresSqlite("the test changes the id of the user, the others have the foreign keys");
+
         var userId = await this.RegisterAsync("SettingsExpired");
         var adminId = this.UserId(HostApplication.AdminName);
         var page = $"/Admin/EditUser/UsersSettings?userId={userId}";

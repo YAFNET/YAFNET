@@ -43,6 +43,18 @@ The tests start a web application with the forum pages on the ASP.NET Core test 
 
 The project is part of `YAF.NET-SqlServer.slnx`, so the CI build runs it. It uses the pages of that forum application with the SQLite data provider. Building that application runs `node build.js`, so run `npm install` in `YetAnotherForum.NET` first.
 
+The tests can also run on SQL Server, MySQL, MariaDB or PostgreSQL. This is off by default: build with `-p:HostDatabaseServers=true` and set two environment variables, the database and the connection string of an administrator of the server **without** a database name. Every application of the tests creates its own database (`yaf_host_...`), they are deleted at the end of the run. Use a server that is only for tests, e.g. a container.
+
+```bash
+# bash
+export YAF_TEST_DATABASE=PostgreSQL   # SqlServer, MySql (also MariaDB) or PostgreSQL
+export YAF_TEST_DATABASE_CONNECTION='Host=localhost;Port=5432;Username=postgres;Password=...'
+dotnet build Tests/YAFNET.Tests.HostIntegration/YAFNET.Tests.HostIntegration.csproj -p:HostDatabaseServers=true
+dotnet test Tests/YAFNET.Tests.HostIntegration/YAFNET.Tests.HostIntegration.csproj --no-build
+```
+
+The tests write their own SQL for SQLite, `HostDatabase.Sql` translates it for the server. A test that only works on SQLite starts with `HostDatabase.RequiresSqlite(reason)`.
+
 ## Upgrade tests
 
 ```bash

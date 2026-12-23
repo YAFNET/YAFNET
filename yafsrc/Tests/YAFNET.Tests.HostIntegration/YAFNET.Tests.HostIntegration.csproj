@@ -12,6 +12,15 @@
   <PropertyGroup Condition="'$(SqliteProvider)' == 'Microsoft.Data.Sqlite'">
     <DefineConstants>$(DefineConstants);MICROSOFT_DATA_SQLITE</DefineConstants>
   </PropertyGroup>
+  <!-- the tests can also run on SQL Server, MySQL or PostgreSQL: dotnet test -p:HostDatabaseServers=true with the environment
+       variables of TestInfrastructure/HostDatabase.cs -->
+  <PropertyGroup Condition="'$(HostDatabaseServers)' == 'true'">
+    <DefineConstants>$(DefineConstants);HOST_DATABASE_SERVERS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(HostDatabaseServers)' == 'true'">
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.MySql\YAFNET.Data.MySql.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.PostgreSQL\YAFNET.Data.PostgreSQL.csproj" />
+  </ItemGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>

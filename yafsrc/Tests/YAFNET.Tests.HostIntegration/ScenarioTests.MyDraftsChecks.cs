@@ -51,7 +51,13 @@ public partial class ScenarioTests
 
         Draft(userId, $"{forumId}", $"{topicId}", "Reply draft");
         var topicDraft = Draft(userId, $"{forumId}", "null", "Topic draft");
-        Draft(userId, $"{forumId}", "99999", "Draft of a deleted topic");
+
+        if (HostDatabase.Kind == HostDatabaseKind.Sqlite)
+        {
+            // the other databases have the foreign key
+            Draft(userId, $"{forumId}", "99999", "Draft of a deleted topic");
+        }
+
         Draft(userId, "null", "null", "Draft without a place");
         var foreign = Draft(adminId, $"{forumId}", "null", "Draft of the admin");
 

@@ -35,6 +35,8 @@ public partial class ScenarioTests
     [Test]
     public async Task Host_Admin_Makes_Downloads_And_Deletes_A_Backup()
     {
+        HostDatabase.RequiresBackup();
+
         using var admin = await this.SignInAsync(HostApplication.AdminName);
 
         const string Page = "/Admin/Backup";

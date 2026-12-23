@@ -80,6 +80,8 @@ public partial class ScenarioTests
     [Test]
     public async Task Persian_Browser_Keeps_The_Newest_Backup()
     {
+        HostDatabase.RequiresBackup();
+
         using var admin = await this.SignInAsync(HostApplication.AdminName);
 
         const string Page = "/Admin/Backup";

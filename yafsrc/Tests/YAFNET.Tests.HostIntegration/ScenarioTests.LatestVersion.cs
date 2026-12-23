@@ -38,7 +38,7 @@ public partial class ScenarioTests
         OkPage(response, body);
 
         body.Should().Contain("version-new", "there is a newer version")
-            .And.Contain($"href=\"https://example.com/YAF.{SqliteHostProvider.PackageName}-v{HostApplication.LatestVersion}.zip\"", "the package for the provider is linked")
+            .And.Contain($"href=\"https://example.com/YAF.{HostDatabase.PackageName}-v{HostApplication.LatestVersion}.zip\"", "the package for the provider is linked")
             .And.Contain(HostApplication.LatestVersion, "the newer version is named");
     }
 }

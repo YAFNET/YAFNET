@@ -168,7 +168,7 @@ public partial class ScenarioTests
             var many = string.Join(
                 ";\n",
                 Enumerable.Range(1, 21).Select(
-                    i => $"insert into yaf_SettingsVersion (BoardID, Created, Source) values (1, '{SqlDate(DateTime.UtcNow.AddDays(-i))}', ''); insert into yaf_SettingsChange (SettingsVersionID, Name, IsBoard, OldValue, NewValue) values (last_insert_rowid(), 'pagedsetting', 0, '{i}', '{i + 1}')"));
+                    i => $"insert into yaf_SettingsVersion (BoardID, Created, Source) values (1, '{SqlDate(DateTime.UtcNow.AddDays(-i))}', ''); insert into yaf_SettingsChange (SettingsVersionID, Name, IsBoard, OldValue, NewValue) values ((select max(SettingsVersionID) from yaf_SettingsVersion), 'pagedsetting', 0, '{i}', '{i + 1}')"));
 
             this.Scalar(
                 $"""

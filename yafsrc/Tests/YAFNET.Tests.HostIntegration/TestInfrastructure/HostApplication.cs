@@ -107,9 +107,9 @@ public sealed class HostApplication : IAsyncDisposable
 
     private readonly string contentRoot;
 
-    private HostApplication(WebApplication app, string contentRoot)
+    private HostApplication(WebApplication app, string contentRoot, HostDatabase database)
     {
-        this.DatabaseFile = Path.Combine(contentRoot, "yafnet.db");
+        this.Database = database;
         this.App = app;
         this.contentRoot = contentRoot;
     }
@@ -120,9 +120,9 @@ public sealed class HostApplication : IAsyncDisposable
     public WebApplication App { get; }
 
     /// <summary>
-    /// Gets the SQLite database file of the forum.
+    /// Gets the database of the forum: a SQLite file, or a database on a server.
     /// </summary>
-    public string DatabaseFile { get; }
+    public HostDatabase Database { get; }
 
     /// <summary>
     /// The pauses before a query of the tests is tried again after "database is locked".
@@ -132,7 +132,7 @@ public sealed class HostApplication : IAsyncDisposable
     /// <summary>
     /// The connection of the tests to the database of the forum, open until the host is disposed.
     /// </summary>
-    private SQLiteConnection database;
+    private DbConnection connection;
 
     /// <summary>
     /// Runs a read or a change of the tests in the database of the forum. The tests use one connection that stays
@@ -144,26 +144,25 @@ public sealed class HostApplication : IAsyncDisposable
     /// <param name="work">The work with the open connection.</param>
     /// <typeparam name="T">The result type.</typeparam>
     /// <returns>The result of the work.</returns>
-    public T Query<T>(Func<SQLiteConnection, T> work)
+    public T Query<T>(Func<DbConnection, T> work)
     {
         // the forum writes the event log in the background
         this.App.Services.FlushEventLog(TimeSpan.FromSeconds(10)).Should().BeTrue("the event log entries are written");
 
         lock (this.contentRoot)
         {
-            if (this.database is null)
+            if (this.connection is null)
             {
                 // opened at the first query, after the start of the forum switched the database to the WAL mode
                 // (that needs the database for itself)
-                this.database = new SQLiteConnection(SqliteHostProvider.TestConnectionString(this.DatabaseFile));
-                this.database.Open();
+                this.connection = this.Database.Open();
             }
 
             foreach (var delay in BusyRetryDelays)
             {
                 try
                 {
-                    return work(this.database);
+                    return work(this.connection);
                 }
                 catch (SQLiteException ex) when (SqliteHostProvider.IsLocked(ex))
                 {
@@ -171,24 +170,28 @@ public sealed class HostApplication : IAsyncDisposable
                 }
             }
 
-            return work(this.database);
+            return work(this.connection);
         }
     }
 
     /// <summary>
     /// Runs a query in the database of the forum and returns the first value.
     /// </summary>
-    /// <param name="sql">The query.</param>
-    /// <returns>The first value of the result.</returns>
+    /// <param name="sql">The query (written for SQLite, see <see cref="HostDatabase.Sql"/>).</param>
+    /// <returns>The first value of the result, a date as the text that SQLite has (UTC).</returns>
     public object QueryValue(string sql)
     {
         return this.Query(connection =>
             {
                 using var command = connection.CreateCommand();
 
-                command.CommandText = sql;
+                command.CommandText = this.Database.Sql(connection, sql);
 
-                return command.ExecuteScalar();
+                var value = command.ExecuteScalar();
+
+                return value is DateTime date
+                           ? date.ToString("yyyy-MM-dd HH:mm:ss.FFFFFFFZ", CultureInfo.InvariantCulture)
+                           : value;
             });
     }
 
@@ -272,6 +275,10 @@ public sealed class HostApplication : IAsyncDisposable
 
         var contentRoot = Directory.CreateTempSubdirectory(ContentRootPrefix).FullName;
 
+        var database = new HostDatabase(contentRoot);
+
+        database.Create();
+
         var builder = WebApplication.CreateBuilder(
             new WebApplicationOptions
             {
@@ -288,10 +295,10 @@ public sealed class HostApplication : IAsyncDisposable
             new Dictionary<string, string>
             {
                 ["ConnectionStrings:DefaultConnection"] =
-                    SqliteHostProvider.ForumConnectionString(Path.Combine(contentRoot, "yafnet.db")),
+                    database.ForumConnectionString,
                 ["BoardConfiguration:BoardID"] = "1",
                 ["BoardConfiguration:CategoryID"] = "0",
-                ["BoardConfiguration:ConnectionProviderName"] = SqliteHostProvider.ProviderName,
+                ["BoardConfiguration:ConnectionProviderName"] = HostDatabase.ProviderName,
                 ["BoardConfiguration:DatabaseObjectQualifier"] = "yaf_",
                 ["BoardConfiguration:DatabaseOwner"] = "dbo",
                 ["BoardConfiguration:SqlCommandTimeout"] = "99999",
@@ -319,7 +326,7 @@ public sealed class HostApplication : IAsyncDisposable
                 containerBuilder.RegisterYafModules();
 
                 // the data provider of the forum application is loaded too and registers its own factory
-                containerBuilder.RegisterInstance<DbProviderFactory>(SQLiteFactory.Instance).ExternallyOwned();
+                containerBuilder.RegisterInstance(HostDatabase.Factory).As<DbProviderFactory>().ExternallyOwned();
 
                 configureContainer?.Invoke(containerBuilder);
             });
@@ -446,7 +453,7 @@ public sealed class HostApplication : IAsyncDisposable
 
         await app.StartAsync();
 
-        return new HostApplication(app, contentRoot);
+        return new HostApplication(app, contentRoot, database);
     }
 
     /// <summary>
@@ -481,8 +488,8 @@ public sealed class HostApplication : IAsyncDisposable
 
         lock (this.contentRoot)
         {
-            this.database?.Dispose();
-            this.database = null;
+            this.connection?.Dispose();
+            this.connection = null;
         }
 
         SQLiteConnection.ClearAllPools();
@@ -607,19 +614,12 @@ public sealed class HostApplication : IAsyncDisposable
                         tag_name = $"v{LatestVersion}",
                         published_at = new DateTime(2030, 1, 2, 0, 0, 0, DateTimeKind.Utc),
                         html_url = "https://example.com/releases",
-                        assets = new[]
-                        {
+                        assets = new[] { "Sqlite", "SqliteData", "SqlServer", "MySql", "PostgreSQL" }.Select(package =>
                             new
                             {
-                                name = $"YAF.Sqlite-v{LatestVersion}.zip",
-                                browser_download_url = $"https://example.com/YAF.Sqlite-v{LatestVersion}.zip"
-                            },
-                            new
-                            {
-                                name = $"YAF.SqliteData-v{LatestVersion}.zip",
-                                browser_download_url = $"https://example.com/YAF.SqliteData-v{LatestVersion}.zip"
-                            }
-                        }
+                                name = $"YAF.{package}-v{LatestVersion}.zip",
+                                browser_download_url = $"https://example.com/YAF.{package}-v{LatestVersion}.zip"
+                            })
                     }
                 }));
 

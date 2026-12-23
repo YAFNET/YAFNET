@@ -38,15 +38,17 @@ public partial class ScenarioTests
 
         var body = await RunSqlAsync(
             admin,
-            $"select Name from {{objectQualifier}}User where Name = '{HostApplication.AdminName}'");
+            HostDatabase.Kind == HostDatabaseKind.PostgreSQL
+                ? $"select \"Name\" from \"{{objectQualifier}}User\" where \"Name\" = '{HostApplication.AdminName}'"
+                : $"select Name from {{objectQualifier}}User where Name = '{HostApplication.AdminName}'");
 
         body.Should().Contain("1 rows").And.MatchRegex($"<td[^>]*>\\s*{HostApplication.AdminName}\\s*</td>");
 
         body = await RunSqlAsync(admin, "select * from yaf_TableThatDoesNotExist");
 
-        body.Should().Contain("no such table");
+        body.Should().ContainAny("no such table", "Invalid object name", "doesn't exist", "does not exist", "doesn&#x27;t exist");
 
-        body = await RunSqlAsync(admin, "update yaf_Board set Name = Name");
+        body = await RunSqlAsync(admin, HostDatabase.Kind == HostDatabaseKind.PostgreSQL ? "update \"yaf_Board\" set \"Name\" = \"Name\"" : "update yaf_Board set Name = Name");
 
         body.Should().Contain("record(s) affected.");
 

@@ -53,7 +53,7 @@ public partial class ScenarioTests
         var registered = this.Scalar("select GroupID from yaf_Group where BoardID = 1 and Name = 'Registered Users'").ToString();
         var email = this.Value($"select Email from yaf_User where UserID = {userId}").ToString();
 
-        string InGroups() => this.Value($"select group_concat(GroupID) from (select GroupID from yaf_UserGroup where UserID = {userId} order by GroupID)")?.ToString();
+        string InGroups() => this.Values($"select GroupID from yaf_UserGroup where UserID = {userId} order by GroupID");
 
         var before = InGroups();
 

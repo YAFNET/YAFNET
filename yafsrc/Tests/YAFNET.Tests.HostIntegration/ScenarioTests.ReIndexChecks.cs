@@ -31,6 +31,8 @@ public partial class ScenarioTests
     [Test]
     public async Task ReIndex_Recovery_Mode_Is_Not_Supported_By_SQLite()
     {
+        HostDatabase.RequiresSqlite("SQL Server has a recovery mode");
+
         const string Page = "/Admin/ReIndex";
 
         using var admin = await this.SignInAsync(HostApplication.AdminName);

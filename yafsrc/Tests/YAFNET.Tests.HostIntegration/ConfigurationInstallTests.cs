@@ -120,7 +120,9 @@ public class ConfigurationInstallTests
                 connection =>
                 {
                     using var command = connection.CreateCommand();
-                    command.CommandText = "select count(*) from sqlite_master where name = 'yaf_Board'";
+                    command.CommandText = HostDatabase.Kind == HostDatabaseKind.Sqlite
+                                              ? "select count(*) from sqlite_master where name = 'yaf_Board'"
+                                              : $"select count(*) from information_schema.tables where table_name = 'yaf_Board' and '{this.host.Database.Name}' in (table_schema, table_catalog)";
                     return Convert.ToInt64(command.ExecuteScalar());
                 })
             .Should().Be(0, "nothing is installed");
@@ -129,6 +131,8 @@ public class ConfigurationInstallTests
     [Test]
     public async Task A_Database_That_Cannot_Be_Opened_Shows_The_Error_Page()
     {
+        HostDatabase.RequiresSqlite("the message of the driver for a missing folder");
+
         var missing = Path.Combine(Path.GetTempPath(), $"yaf-missing-{Guid.NewGuid():N}", "folder", "yafnet.db");
 
         await this.StartAsync(

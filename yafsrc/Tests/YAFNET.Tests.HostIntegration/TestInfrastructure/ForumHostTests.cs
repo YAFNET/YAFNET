@@ -144,6 +144,36 @@ public abstract class ForumHostTests
     }
 
     /// <summary>
+    /// Runs a query in the database of the forum and returns the first values of all rows, separated by commas.
+    /// </summary>
+    protected string Values(string sql)
+    {
+        return this.Host.Query(connection =>
+            {
+                using var command = connection.CreateCommand();
+
+                command.CommandText = this.Host.Database.Sql(connection, sql);
+
+                using var reader = command.ExecuteReader();
+
+                var values = new List<object>();
+
+                while (reader.Read())
+                {
+                    values.Add(reader.GetValue(0));
+                }
+
+                return string.Join(",", values);
+            });
+    }
+
+    /// <summary>
+    /// Waits until a date saved now is in the past: MySQL saves whole seconds (and rounds them).
+    /// </summary>
+    protected static Task SavedDateIsPastAsync() =>
+        HostDatabase.Kind == HostDatabaseKind.MySql ? Task.Delay(1000) : Task.CompletedTask;
+
+    /// <summary>
     /// The errors of the event log.
     /// </summary>
     protected List<string> EventLogErrors()
@@ -152,7 +182,9 @@ public abstract class ForumHostTests
             {
                 using var command = connection.CreateCommand();
 
-                command.CommandText = "select EventLogID, Source, Description from yaf_EventLog where Type in (0, 3)";
+                command.CommandText = this.Host.Database.Sql(
+                    connection,
+                    "select EventLogID, Source, Description from yaf_EventLog where Type in (0, 3)");
 
                 using var reader = command.ExecuteReader();
 

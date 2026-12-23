@@ -115,15 +115,15 @@ public static class SqliteHostProvider
 }
 
 /// <summary>
-/// Counts the connections that are opened until it is disposed. Microsoft.Data.Sqlite has no event for an opened
-/// connection, there the connections that run a command of the forum are counted.
+/// Counts the connections that are opened until it is disposed. Microsoft.Data.Sqlite and the drivers of the servers
+/// have no event for an opened connection, there the connections that run a command of the forum are counted.
 /// </summary>
 public sealed class OpenedConnections : IDisposable
 {
-#if MICROSOFT_DATA_SQLITE
     private readonly System.Collections.Concurrent.ConcurrentDictionary<object, bool> connections =
         new(ReferenceEqualityComparer.Instance);
 
+#if MICROSOFT_DATA_SQLITE
     /// <summary>
     /// Initializes a new instance of the <see cref="OpenedConnections"/> class.
     /// </summary>
@@ -151,17 +151,23 @@ public sealed class OpenedConnections : IDisposable
     public OpenedConnections()
     {
         SQLiteConnection.Changed += this.Changed;
+
+        if (HostDatabase.Kind != HostDatabaseKind.Sqlite)
+        {
+            YAF.Core.Data.DbAccessBase.BeforeExecute = command => this.connections.TryAdd(command.Connection, true);
+        }
     }
 
     /// <summary>
     /// Gets the number of opened connections.
     /// </summary>
-    public int Count => Volatile.Read(ref this.count);
+    public int Count => Volatile.Read(ref this.count) + this.connections.Count;
 
     /// <inheritdoc />
     public void Dispose()
     {
         SQLiteConnection.Changed -= this.Changed;
+        YAF.Core.Data.DbAccessBase.BeforeExecute = null;
     }
 
     private void Changed(object sender, ConnectionEventArgs e)

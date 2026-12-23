@@ -60,7 +60,7 @@ public partial class ScenarioTests
         }
 
         // the categories in the reverse order
-        var categories = this.Value("select group_concat(CategoryID) from (select CategoryID from yaf_Category where BoardID = 1 order by SortOrder, CategoryID)")
+        var categories = this.Values("select CategoryID from yaf_Category where BoardID = 1 order by SortOrder, CategoryID")
             .ToString()!.Split(',').Select(long.Parse).ToList();
 
         categories.Should().HaveCountGreaterThan(1);

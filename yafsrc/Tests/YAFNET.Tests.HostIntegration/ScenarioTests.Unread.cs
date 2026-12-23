@@ -39,6 +39,8 @@ public partial class ScenarioTests
 
         using var reader = await this.SignInAsync("UnreadReader");
 
+        await SavedDateIsPastAsync();
+
         // the start page links the list
         var (response, body) = await HtmlForms.GetAsync(reader, "/");
 
@@ -59,7 +61,9 @@ public partial class ScenarioTests
 
         body.Should().NotContain("A topic to read later");
 
+        await SavedDateIsPastAsync();
         await this.ReplyAsync("UnreadReplier", topicId, "A new reply");
+        await SavedDateIsPastAsync();
 
         (_, body) = await HtmlForms.GetAsync(reader, "/MyTopics?mode=4");
 
