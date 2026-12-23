@@ -2,13 +2,13 @@ namespace YAF.Tests.HostIntegration;
 
 using System.Collections.Concurrent;
 using System.Data;
+using System.Data.Common;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
 using System.Text.RegularExpressions;
 
-using ServiceStack.OrmLite;
-
+using YAF.Core.Data;
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
@@ -28,7 +28,7 @@ public class QueryProfileTests : ForumHostTests
 
     private static readonly ConcurrentQueue<(string Sql, double Ms)> Statements = new();
 
-    private static readonly ConcurrentDictionary<IDbCommand, long> Started = new();
+    private static readonly ConcurrentDictionary<DbCommand, long> Started = new();
 
     [Test]
     public async Task Cpu_Profile()
@@ -139,7 +139,7 @@ public class QueryProfileTests : ForumHostTests
         Type connectionType = null;
         string connectionString = null;
 
-        OrmLiteConfig.BeforeExecFilter = cmd =>
+        DbAccessBase.BeforeExecute = cmd =>
         {
             connectionType ??= cmd.Connection.GetType();
             connectionString ??= cmd.Connection.ConnectionString;
@@ -163,7 +163,7 @@ public class QueryProfileTests : ForumHostTests
         }
         finally
         {
-            OrmLiteConfig.BeforeExecFilter = null;
+            DbAccessBase.BeforeExecute = null;
         }
 
         using var connection = (IDbConnection)Activator.CreateInstance(connectionType);
@@ -239,8 +239,8 @@ public class QueryProfileTests : ForumHostTests
 
 
 
-        OrmLiteConfig.BeforeExecFilter = cmd => Started[cmd] = Stopwatch.GetTimestamp();
-        OrmLiteConfig.AfterExecFilter = cmd =>
+        DbAccessBase.BeforeExecute = cmd => Started[cmd] = Stopwatch.GetTimestamp();
+        DbAccessBase.AfterExecute = cmd =>
         {
             var ms = Started.TryRemove(cmd, out var start) ? Stopwatch.GetElapsedTime(start).TotalMilliseconds : 0;
             Statements.Enqueue((cmd.CommandText, ms));
@@ -259,8 +259,8 @@ public class QueryProfileTests : ForumHostTests
         }
         finally
         {
-            OrmLiteConfig.BeforeExecFilter = null;
-            OrmLiteConfig.AfterExecFilter = null;
+            DbAccessBase.BeforeExecute = null;
+            DbAccessBase.AfterExecute = null;
         }
 
         await File.WriteAllTextAsync(output, report.ToString());
@@ -403,8 +403,8 @@ public class QueryProfileTests : ForumHostTests
             url = redirect.Headers.Location.IsAbsoluteUri ? redirect.Headers.Location.PathAndQuery : redirect.Headers.Location.OriginalString;
         }
 
-        OrmLiteConfig.BeforeExecFilter = cmd => Started[cmd] = Stopwatch.GetTimestamp();
-        OrmLiteConfig.AfterExecFilter = cmd =>
+        DbAccessBase.BeforeExecute = cmd => Started[cmd] = Stopwatch.GetTimestamp();
+        DbAccessBase.AfterExecute = cmd =>
         {
             var ms = Started.TryRemove(cmd, out var start) ? Stopwatch.GetElapsedTime(start).TotalMilliseconds : 0;
             Statements.Enqueue((cmd.CommandText, ms));
@@ -448,8 +448,8 @@ public class QueryProfileTests : ForumHostTests
         }
         finally
         {
-            OrmLiteConfig.BeforeExecFilter = null;
-            OrmLiteConfig.AfterExecFilter = null;
+            DbAccessBase.BeforeExecute = null;
+            DbAccessBase.AfterExecute = null;
         }
 
         await File.WriteAllTextAsync(output, report.ToString());
@@ -467,8 +467,8 @@ public class QueryProfileTests : ForumHostTests
 
         using var admin = await this.CreateDataAsync();
 
-        OrmLiteConfig.BeforeExecFilter = cmd => Started[cmd] = Stopwatch.GetTimestamp();
-        OrmLiteConfig.AfterExecFilter = cmd =>
+        DbAccessBase.BeforeExecute = cmd => Started[cmd] = Stopwatch.GetTimestamp();
+        DbAccessBase.AfterExecute = cmd =>
         {
             var ms = Started.TryRemove(cmd, out var start) ? Stopwatch.GetElapsedTime(start).TotalMilliseconds : 0;
             Statements.Enqueue((cmd.CommandText, ms));
@@ -538,8 +538,8 @@ public class QueryProfileTests : ForumHostTests
         }
         finally
         {
-            OrmLiteConfig.BeforeExecFilter = null;
-            OrmLiteConfig.AfterExecFilter = null;
+            DbAccessBase.BeforeExecute = null;
+            DbAccessBase.AfterExecute = null;
         }
 
         var top = string.Join(

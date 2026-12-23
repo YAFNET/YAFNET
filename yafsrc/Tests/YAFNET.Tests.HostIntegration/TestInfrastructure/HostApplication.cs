@@ -22,7 +22,6 @@
 namespace YAF.Tests.HostIntegration.TestInfrastructure;
 
 using System.Data.Common;
-using System.Data.SQLite;
 using System.Globalization;
 using System.IO;
 using System.Net;
@@ -156,7 +155,7 @@ public sealed class HostApplication : IAsyncDisposable
             {
                 // opened at the first query, after the start of the forum switched the database to the WAL mode
                 // (that needs the database for itself)
-                this.database = new SQLiteConnection($"Data Source={this.DatabaseFile};Version=3;BusyTimeout=5000;Pooling=False;");
+                this.database = new SQLiteConnection(SqliteHostProvider.TestConnectionString(this.DatabaseFile));
                 this.database.Open();
             }
 
@@ -166,7 +165,7 @@ public sealed class HostApplication : IAsyncDisposable
                 {
                     return work(this.database);
                 }
-                catch (SQLiteException ex) when ((ex.ResultCode & (SQLiteErrorCode)0xFF) is SQLiteErrorCode.Busy or SQLiteErrorCode.Locked)
+                catch (SQLiteException ex) when (SqliteHostProvider.IsLocked(ex))
                 {
                     Thread.Sleep(delay);
                 }
@@ -289,10 +288,10 @@ public sealed class HostApplication : IAsyncDisposable
             new Dictionary<string, string>
             {
                 ["ConnectionStrings:DefaultConnection"] =
-                    $"Data Source={Path.Combine(contentRoot, "yafnet.db")};Version=3;",
+                    SqliteHostProvider.ForumConnectionString(Path.Combine(contentRoot, "yafnet.db")),
                 ["BoardConfiguration:BoardID"] = "1",
                 ["BoardConfiguration:CategoryID"] = "0",
-                ["BoardConfiguration:ConnectionProviderName"] = "System.Data.SQLite",
+                ["BoardConfiguration:ConnectionProviderName"] = SqliteHostProvider.ProviderName,
                 ["BoardConfiguration:DatabaseObjectQualifier"] = "yaf_",
                 ["BoardConfiguration:DatabaseOwner"] = "dbo",
                 ["BoardConfiguration:SqlCommandTimeout"] = "99999",
@@ -614,6 +613,11 @@ public sealed class HostApplication : IAsyncDisposable
                             {
                                 name = $"YAF.Sqlite-v{LatestVersion}.zip",
                                 browser_download_url = $"https://example.com/YAF.Sqlite-v{LatestVersion}.zip"
+                            },
+                            new
+                            {
+                                name = $"YAF.SqliteData-v{LatestVersion}.zip",
+                                browser_download_url = $"https://example.com/YAF.SqliteData-v{LatestVersion}.zip"
                             }
                         }
                     }

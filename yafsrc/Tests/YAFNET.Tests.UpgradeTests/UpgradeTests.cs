@@ -29,7 +29,7 @@ using YAF.Tests.UpgradeTests.Infrastructure;
 /// <summary>
 /// Upgrades the database of an old release (a snapshot made by the <see cref="Generator.SnapshotGenerator"/>)
 /// with the current version, and compares it with a new install of the current version.
-/// The tests run one after the other: the database dialect of OrmLite is static.
+/// The tests run one after the other: the cache and the background tasks of the forum are static.
 /// </summary>
 [TestFixture]
 [NonParallelizable]

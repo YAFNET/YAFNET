@@ -7,13 +7,19 @@
     <!-- the coverage only instruments the forum assemblies, all assemblies make the hosted forum ~20x slower -->
     <RunSettingsFilePath>$(MSBuildProjectDirectory)\coverage.runsettings</RunSettingsFilePath>
   </PropertyGroup>
+  <!-- the forum runs on System.Data.SQLite, with dotnet test -p:SqliteProvider=Microsoft.Data.Sqlite on Microsoft.Data.Sqlite
+       (YAFNET.Data.Sqlite.Data), see TestInfrastructure/SqliteHostProvider.cs -->
+  <PropertyGroup Condition="'$(SqliteProvider)' == 'Microsoft.Data.Sqlite'">
+    <DefineConstants>$(DefineConstants);MICROSOFT_DATA_SQLITE</DefineConstants>
+  </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
     <!-- the forum pages of the application the CI build tests, with the SQLite data provider -->
     <ProjectReference Include="..\..\YetAnotherForum.NET\YAF-SqlServer.csproj" />
-    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" Condition="'$(SqliteProvider)' != 'Microsoft.Data.Sqlite'" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite.Data\YAFNET.Data.Sqlite.Data.csproj" Condition="'$(SqliteProvider)' == 'Microsoft.Data.Sqlite'" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AngleSharp" Version="1.11.3" />

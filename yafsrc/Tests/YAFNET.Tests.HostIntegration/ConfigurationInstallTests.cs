@@ -134,7 +134,7 @@ public class ConfigurationInstallTests
         await this.StartAsync(
             new Dictionary<string, string>
             {
-                ["ConnectionStrings:DefaultConnection"] = $"Data Source={missing};Version=3;FailIfMissing=True;"
+                ["ConnectionStrings:DefaultConnection"] = SqliteHostProvider.ExistingFileConnectionString(missing)
             });
 
         using var browser = this.host.CreateBrowser();

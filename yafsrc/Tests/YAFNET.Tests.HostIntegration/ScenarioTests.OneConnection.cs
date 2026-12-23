@@ -21,9 +21,6 @@
 
 namespace YAF.Tests.HostIntegration;
 
-using System.Data.SQLite;
-using System.Threading;
-
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
@@ -53,30 +50,13 @@ public partial class ScenarioTests
             url = redirect.Headers.Location.OriginalString;
         }
 
-        var opened = 0;
+        using var counter = new OpenedConnections();
 
-        void Count(object sender, ConnectionEventArgs e)
-        {
-            if (e.EventType == SQLiteConnectionEventType.Opened)
-            {
-                Interlocked.Increment(ref opened);
-            }
-        }
+        var (response, body) = await HtmlForms.GetAsync(guest, url);
 
-        SQLiteConnection.Changed += Count;
-
-        try
-        {
-            var (response, body) = await HtmlForms.GetAsync(guest, url);
-
-            OkPage(response, body);
-        }
-        finally
-        {
-            SQLiteConnection.Changed -= Count;
-        }
+        OkPage(response, body);
 
         // a background task of the host may open one too
-        opened.Should().BeInRange(1, 2);
+        counter.Count.Should().BeInRange(1, 2);
     }
 }

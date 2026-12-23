@@ -23,7 +23,7 @@ namespace YAF.Tests.UpgradeTests.Infrastructure;
 
 using System.Data.Common;
 
-using MySql.Data.MySqlClient;
+using MySqlConnector;
 
 using Npgsql;
 
@@ -42,12 +42,6 @@ public sealed class DumpContainer
     private readonly SemaphoreSlim startLock = new(1, 1);
 
     private bool started;
-
-    static DumpContainer()
-    {
-        // the forum sets it in the PostgreSQL dialect, Npgsql reads it once: before the first connection of the tests
-        AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
-    }
 
     private DumpContainer(DatabaseType type, string containerName, string image, int port)
     {
@@ -89,7 +83,7 @@ public sealed class DumpContainer
     /// Gets the ADO.NET provider factory.
     /// </summary>
     public DbProviderFactory Factory =>
-        this.Type == DatabaseType.MySql ? MySqlClientFactory.Instance : NpgsqlFactory.Instance;
+        this.Type == DatabaseType.MySql ? MySqlConnectorFactory.Instance : NpgsqlFactory.Instance;
 
     /// <summary>
     /// Gets the container of a database type.

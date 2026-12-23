@@ -21,11 +21,10 @@
 
 namespace YAF.Tests.UpgradeTests;
 
-using System.Data;
-
-using ServiceStack.DataAnnotations;
-using ServiceStack.OrmLite;
-using ServiceStack.OrmLite.PostgreSQL;
+using SlimRow;
+using SlimRow.Attributes;
+using SlimRow.PostgreSQL;
+using SlimRow.Schemas;
 
 using YAF.Tests.UpgradeTests.Infrastructure;
 
@@ -36,50 +35,39 @@ using YAF.Tests.UpgradeTests.Infrastructure;
 public class PostgreSqlSchemaColumnsTests
 {
     [Test]
-    [Description("The columns are the ones Npgsql reads with KeyInfo, and they are read in the transaction of a migration that has altered the table (Npgsql's KeyInfo waited for its locks on a second connection until the command timed out)")]
+    [NUnit.Framework.Description("The columns are read in the transaction of a migration that has altered the table (a second connection waited for its locks until the command timed out)")]
     public async Task Columns_In_A_Migration_Transaction_Test()
     {
         await using var database = await TestDatabase.CreateEmptyAsync(DatabaseType.PostgreSQL, "yaf_schema_columns");
 
-        var factory = new OrmLiteConnectionFactory($"{database.ConnectionString};Command Timeout=10", PostgreSqlDialect.Provider);
-        using var db = factory.OpenDbConnection();
+        await using var db = await new Database(new PostgreSqlDialect(), $"{database.ConnectionString};Command Timeout=10").OpenAsync();
 
-        db.DropAndCreateTable<SchemaColumnsRow>();
+        await db.DropTableAsync<SchemaColumnsRow>();
+        await db.CreateTableAsync<SchemaColumnsRow>();
 
-        var dialect = db.GetDialectProvider();
-        var table = dialect.GetQuotedTableName(ModelDefinition<SchemaColumnsRow>.Definition);
+        (await db.GetSchemaDiffAsync<SchemaColumnsRow>()).Should().BeEmpty();
 
-        // the columns Npgsql reads with KeyInfo, outside of a transaction
-        var expected = db.GetTableColumns($"SELECT * FROM {table} WHERE 1=0");
-        var columns = dialect.GetSchemaColumns(db, table);
+        var table = db.GetDialect().QuoteTable<SchemaColumnsRow>();
 
-        columns.Select(Describe).Should().Equal(expected.Select(Describe));
-        columns.Single(c => c.ColumnName == "id").IsKey.Should().BeTrue();
-        columns.Single(c => c.ColumnName == "name").AllowDBNull.Should().BeFalse();
-        columns.Single(c => c.ColumnName == "note").AllowDBNull.Should().BeTrue();
-
-        using (var transaction = db.OpenTransaction())
+        await using (var transaction = db.BeginTransaction())
         {
-            db.ExecuteSql($"ALTER TABLE {table} DROP COLUMN note");
+            await db.ExecuteAsync($"ALTER TABLE {table} DROP COLUMN note");
 
             var watch = System.Diagnostics.Stopwatch.StartNew();
 
-            dialect.GetSchemaColumns(db, table).Select(c => c.ColumnName).Should().NotContain("note");
+            (await db.ColumnExistsAsync<SchemaColumnsRow>(x => x.Note)).Should().BeFalse();
+            (await db.ColumnExistsAsync<SchemaColumnsRow>(x => x.Name)).Should().BeTrue();
 
-            var diff = db.GetSchemaDiff<SchemaColumnsRow>();
-            diff.Changes.Should().ContainSingle(c => c.Type == SchemaChangeType.AddColumn && c.Name == "note");
+            var diff = await db.GetSchemaDiffAsync<SchemaColumnsRow>();
+            diff.Should().ContainSingle(c => c.Type == SchemaChangeType.AddColumn && c.Name == "note");
 
             watch.Elapsed.Should().BeLessThan(TimeSpan.FromSeconds(5));
 
-            transaction.Rollback();
+            await transaction.RollbackAsync();
         }
 
-        db.GetSchemaDiff<SchemaColumnsRow>().Changes.Should().BeEmpty();
+        (await db.GetSchemaDiffAsync<SchemaColumnsRow>()).Should().BeEmpty();
     }
-
-    private static string Describe(ColumnSchema column) =>
-        $"{column.ColumnName} {column.DataTypeName} {column.ColumnSize} {column.NumericPrecision} {column.NumericScale} "
-        + $"{column.DataType} null={column.AllowDBNull} key={column.IsKey}";
 
     [Alias("schema_columns_row")]
     public class SchemaColumnsRow
@@ -98,7 +86,6 @@ public class PostgreSqlSchemaColumnsTests
         public string Note { get; set; }
 
         [Alias("amount")]
-        [DecimalLength(10, 2)]
         public decimal Amount { get; set; }
 
         [Alias("created")]

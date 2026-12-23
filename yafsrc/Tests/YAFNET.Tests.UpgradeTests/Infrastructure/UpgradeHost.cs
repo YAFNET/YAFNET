@@ -36,7 +36,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-using ServiceStack.OrmLite;
+using SlimRow;
+using SlimRow.Schemas;
 
 using YAF.Configuration;
 using YAF.Core.Context;
@@ -380,9 +381,9 @@ public sealed class UpgradeHost : IAsyncDisposable
                     .ToList();
 
                 var schema = context.Get<IDbAccess>().Execute(
-                    db => db.Connection.GetSchemaDiff(
-                        new SchemaDiffOptions { IgnoreTables = ["__EFMigrationsHistory"] },
-                        [.. ModelTypes]));
+                    db => db.GetSchemaDiff(
+                        ModelTypes,
+                        new SchemaDiffOptions { IgnoreTables = ["__EFMigrationsHistory"] }));
 
                 return Results.Ok(
                     new ForumState(
@@ -393,7 +394,7 @@ public sealed class UpgradeHost : IAsyncDisposable
                         [.. context.GetRepository<User>().Get(u => true).Select(u => u.Name)],
                         [.. context.GetRepository<Topic>().Get(t => true).Select(t => t.TopicName)],
                         [.. context.GetRepository<Message>().Get(m => true).Select(m => m.MessageText)],
-                        [.. schema.Changes.Select(c => $"{c.Type}: {c.Description}")],
+                        [.. schema.Select(c => $"{c.Type}: {c.Description}")],
                         errors));
             });
 
