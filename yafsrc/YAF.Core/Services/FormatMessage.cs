@@ -38,19 +38,14 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// <param name="serviceLocator">
     /// The service locator.
     /// </param>
-    /// <param name="httpServer">
-    /// The http server.
-    /// </param>
     /// <param name="processReplaceRuleFactory">
     /// The process replace rule factory.
     /// </param>
     public FormatMessage(
         IServiceLocator serviceLocator,
-        HttpServerUtilityBase httpServer,
         Func<IEnumerable<bool>, IProcessReplaceRules> processReplaceRuleFactory)
     {
         this.ServiceLocator = serviceLocator;
-        this.HttpServer = httpServer;
         this.ProcessReplaceRuleFactory = processReplaceRuleFactory;
     }
 
@@ -58,11 +53,6 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// Gets or sets ServiceLocator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
-
-    /// <summary>
-    /// Gets or sets HttpServer.
-    /// </summary>
-    public HttpServerUtilityBase HttpServer { get; set; }
 
     /// <summary>
     /// Gets or sets ProcessReplaceRuleFactory.
@@ -427,7 +417,7 @@ public class FormatMessage : IFormatMessage, IHaveServiceLocator
         }
 
         html = !allowHtml
-                   ? this.HttpServer.HtmlEncode(html)
+                   ? HttpUtility.HtmlEncode(html)
                    : RemoveHtmlByList(html, this.Get<BoardSettings>().AcceptedHTML.Split(','));
 
         return html;

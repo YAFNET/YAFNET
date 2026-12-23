@@ -91,7 +91,7 @@ public class LuceneSearchTests
 
         // the real removal of hidden content (it is not indexed)
         formatMessage.RemoveHiddenBBCodeContent(Arg.Any<string>())
-            .Returns(c => new FormatMessage(null, null, null).RemoveHiddenBBCodeContent(c.ArgAt<string>(0)));
+            .Returns(c => new FormatMessage(null, null).RemoveHiddenBBCodeContent(c.ArgAt<string>(0)));
 
         var bbCode = Substitute.For<IBBCode>();
         bbCode.FormatMessageWithCustomBBCode(Arg.Any<string>(), Arg.Any<MessageFlags>(), Arg.Any<int?>(), Arg.Any<int?>())
