@@ -126,7 +126,7 @@ IndexNotInModel: Index IX_yaf_Topic_ForumID of yaf_Topic isn't in Topic: (ForumI
 IndexNotInModel: Index IX_yaf_Topic_LastPosted_Desc of yaf_Topic isn't in Topic: (LastPosted). It's kept, it can be an index of the owner of the database
 IndexNotInModel: Index IX_yaf_Topic_UserID of yaf_Topic isn't in Topic: (UserID). It has the columns of idx_topic_userid, CreateMissingIndexes replaces it
 IndexNotInModel: Index IX_yaf_User_Flags of yaf_User isn't in User: (Flags). It's kept, it can be an index of the owner of the database
-IndexNotInModel: Index IX_yaf_User_FlagsNJoinded of yaf_User isn't in User: (BoardID). It's kept, it can be an index of the owner of the database
+IndexNotInModel: Index IX_yaf_User_FlagsNJoinded of yaf_User isn't in User: (BoardID) INCLUDE (UserID, Joined, Flags). It's kept, it can be an index of the owner of the database
 IndexNotInModel: Index IX_yaf_UserAlbumImage_AlbumID of yaf_UserAlbumImage isn't in UserAlbumImage: (AlbumID). It's kept, it can be an index of the owner of the database
 IndexNotInModel: Index IX_yaf_UserGroup_UserID of yaf_UserGroup isn't in UserGroup: (UserID). It's kept, it can be an index of the owner of the database
 # Only in a new install (differences to the models)
