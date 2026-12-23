@@ -32,6 +32,11 @@ public class MySqlDbAccess : DbAccessBase
     public const string ProviderTypeName = "MySql.Data.MySqlClient";
 
     /// <summary>
+    /// The dialect of all connections, it keeps the prepared parts of the statements.
+    /// </summary>
+    private readonly static MySqlDialect ForumDialect = new(new DialectOptions { Naming = new ForumNamingStrategy() });
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="MySqlDbAccess"/> class.
     /// </summary>
     /// <param name="dbProviderFactory">
@@ -41,4 +46,9 @@ public class MySqlDbAccess : DbAccessBase
         : base(dbProviderFactory, new MySqlDbInformation())
     {
     }
+
+    /// <summary>
+    /// Gets the SQL dialect with the table names of the forum.
+    /// </summary>
+    public override Dialect Dialect => ForumDialect;
 }

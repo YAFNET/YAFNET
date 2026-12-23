@@ -134,12 +134,12 @@ public static class TopicTagRepositoryExtensions
     /// </returns>
     public static List<Tuple<TopicTag, Tag>> List(this IRepository<TopicTag> repository, int topicId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<TopicTag>();
+        var expression = repository.DbAccess.From<TopicTag>();
 
         expression.Join<Tag>((topicTag, tag) => tag.ID == topicTag.TagID)
             .Where<TopicTag>(t => t.TopicID == topicId);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<TopicTag, Tag>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<TopicTag, Tag>(expression).ToTuples());
     }
 
     /// <summary>
@@ -165,7 +165,7 @@ public static class TopicTagRepositoryExtensions
     public static List<Tag> ListAll(
         this IRepository<TopicTag> repository)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<TopicTag>();
+        var expression = repository.DbAccess.From<TopicTag>();
 
         expression.Join<Tag>((topicTag, tag) => tag.ID == topicTag.TagID);
 
@@ -176,7 +176,7 @@ public static class TopicTagRepositoryExtensions
             });
 
         var tags = repository.DbAccess.Execute(
-            db => db.Connection.Select<(int TopicID, string TagName)>(expression)).GroupBy(x => x.TopicID);
+            db => db.Select<(int TopicID, string TagName)>(expression)).GroupBy(x => x.TopicID);
 
         var topicTags = tags.ToList();
 

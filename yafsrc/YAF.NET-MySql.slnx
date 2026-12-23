@@ -19,10 +19,9 @@
     <Project Path="../tests/YAF.Tests/YAF.Tests.csproj" />
   </Folder>
   <Folder Name="/Third-Party Libs/" />
-  <Folder Name="/Third-Party Libs/ServiceStack/">
-    <File Path="ServiceStack/Directory.Build.props" />
-    <Project Path="ServiceStack/ServiceStack.OrmLite.MySql/ServiceStack.OrmLite.MySql.csproj" />
-    <Project Path="ServiceStack/ServiceStack.OrmLite/ServiceStack.OrmLite.csproj" />
+  <Folder Name="/Third-Party Libs/SlimRow/">
+    <Project Path="../../SlimRow/src/SlimRow.MySql/SlimRow.MySql.csproj" />
+    <Project Path="../../SlimRow/src/SlimRow/SlimRow.csproj" />
   </Folder>
   <Folder Name="/YAF.Data/">
     <Project Path="YAF.Data/YAF.Data.MySql/YAF.Data.MySql.csproj" />
@@ -43,7 +42,4 @@
     <BuildDependency Project="YAF.Web/YAF.Web.csproj" />
     <Build Solution="*|x86" Project="false" />
   </Project>
-  <Properties Name="MonoDevelopProperties">
-    <Property Name="StartupItem" Value="ServiceStack.OrmLite.Sqlite\ServiceStack.OrmLite.Sqlite.csproj" />
-  </Properties>
 </Solution>

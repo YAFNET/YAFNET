@@ -47,7 +47,7 @@ public static class MessageReportedRepositoryExtensions
         return repository.DbAccess.Execute(
             db =>
             {
-                var expression = OrmLiteConfig.DialectProvider.SqlExpression<MessageReported>();
+                var expression = repository.DbAccess.From<MessageReported>();
 
                 expression
                     .Join<Message>((a, m) => m.ID == a.ID)
@@ -57,11 +57,11 @@ public static class MessageReportedRepositoryExtensions
                         (m, t) => t.ForumID == forumId && (m.Flags & 8) != 8 && (t.Flags & 8) != 8 &&
                                   (m.Flags & 128) == 128);
 
-                var q = db.Connection.From<MessageReportedAudit>(db.Connection.TableAlias("x"));
+                var q = db.From<MessageReportedAudit>("x");
                 q.Where(
                     $"x.{q.Column<MessageReportedAudit>(a => a.MessageID)}={expression.Column<MessageReported>(a => a.ID, true)}");
-                var subSql = q.Select(Sql.Count($"{q.Column<MessageReportedAudit>(a => a.LogID)}"))
-                    .ToSelectStatement();
+                var subSql = q.SelectCount(q.Column<MessageReportedAudit>(a => a.LogID))
+                    .ToInlineSql();
 
                 expression.Select<MessageReported, MessageReportedAudit, Message, Topic, User>(
                     (a, b, m, t, u) => new {
@@ -81,10 +81,10 @@ public static class MessageReportedRepositoryExtensions
                         m.Posted,
                         m.TopicID,
                         t.TopicName,
-                        NumberOfReports = Sql.Custom($"({subSql})")
+                        NumberOfReports = Sql.Raw<int>($"({subSql})")
                     });
 
-                return db.Connection
+                return db
                     .Select<ReportedMessage>(expression);
             });
     }

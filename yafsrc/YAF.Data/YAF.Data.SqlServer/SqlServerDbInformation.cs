@@ -95,10 +95,10 @@ public class SqlServerDbInformation : IDbInformation
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
-    /// <param name="dbCommand">
-    /// The database command.
+    /// <param name="db">
+    /// The open connection.
     /// </param>
-    public bool CreateViews(IDbAccess dbAccess, IDbCommand dbCommand)
+    public bool CreateViews(IDbAccess dbAccess, IDbConnection db)
     {
         var vaccessGroupSelect = new StringBuilder();
 
@@ -125,21 +125,21 @@ public class SqlServerDbInformation : IDbInformation
         vaccessGroupSelect.AppendFormat(
             " [{0}].[{1}] b",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<UserGroup>());
+            db.GetTableName<UserGroup>());
         vaccessGroupSelect.AppendFormat(
             " INNER JOIN [{0}].[{1}] c on c.GroupID=b.GroupID",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<ForumAccess>());
+            db.GetTableName<ForumAccess>());
         vaccessGroupSelect.AppendFormat(
             " INNER JOIN [{0}].[{1}] d on d.AccessMaskID=c.AccessMaskID",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<AccessMask>());
+            db.GetTableName<AccessMask>());
         vaccessGroupSelect.AppendFormat(
             " INNER JOIN [{0}].[{1}] e on e.GroupID=b.GroupID",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<Group>());
+            db.GetTableName<Group>());
 
-        dbCommand.Connection.CreateView<vaccess_group>(vaccessGroupSelect);
+        db.CreateView<vaccess_group>(vaccessGroupSelect.ToString(), isIndexed: true);
 
         var vaccessNullSelect = new StringBuilder();
 
@@ -165,9 +165,9 @@ public class SqlServerDbInformation : IDbInformation
         vaccessNullSelect.AppendFormat(
             " [{0}].[{1}] a",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<User>());
+            db.GetTableName<User>());
 
-        dbCommand.Connection.CreateView<vaccess_null>(vaccessNullSelect);
+        db.CreateView<vaccess_null>(vaccessNullSelect.ToString(), isIndexed: true);
 
         var vaccessUserSelect = new StringBuilder();
 
@@ -192,14 +192,14 @@ public class SqlServerDbInformation : IDbInformation
         vaccessUserSelect.AppendFormat(
             " [{0}].[{1}] b",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<UserForum>());
+            db.GetTableName<UserForum>());
 
         vaccessUserSelect.AppendFormat(
             " INNER JOIN [{0}].[{1}] c on c.AccessMaskID=b.AccessMaskID",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<AccessMask>());
+            db.GetTableName<AccessMask>());
 
-        dbCommand.Connection.CreateView<vaccess_user>(vaccessUserSelect);
+        db.CreateView<vaccess_user>(vaccessUserSelect.ToString(), isIndexed: true);
 
         var vaccessFullSelect = new StringBuilder();
 
@@ -227,7 +227,7 @@ public class SqlServerDbInformation : IDbInformation
         vaccessFullSelect.AppendFormat(
             "[{0}].[{1}] b",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<vaccess_user>());
+            db.GetTableName<vaccess_user>());
 
         vaccessFullSelect.Append(" union all select ");
 
@@ -239,7 +239,7 @@ public class SqlServerDbInformation : IDbInformation
         vaccessFullSelect.AppendFormat(
             "[{0}].[{1}] b",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<vaccess_group>());
+            db.GetTableName<vaccess_group>());
 
         vaccessFullSelect.Append(" union all select ");
 
@@ -251,11 +251,11 @@ public class SqlServerDbInformation : IDbInformation
         vaccessFullSelect.AppendFormat(
             "[{0}].[{1}] b",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<vaccess_null>());
+            db.GetTableName<vaccess_null>());
 
         vaccessFullSelect.Append(" ) access GROUP BY UserID,ForumID");
 
-        dbCommand.Connection.CreateView<vaccessfull>(vaccessFullSelect);
+        db.CreateView<vaccessfull>(vaccessFullSelect.ToString(), isIndexed: true);
 
         var vaccessSelect = new StringBuilder();
 
@@ -269,13 +269,13 @@ public class SqlServerDbInformation : IDbInformation
         vaccessSelect.AppendFormat(
             "IsModerator = (select count(1) from[{0}].[{1}] v1,",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<UserGroup>());
-        vaccessSelect.AppendFormat("[{0}].[{1}] w2,", Config.DatabaseOwner, dbCommand.Connection.GetTableName<Group>());
+            db.GetTableName<UserGroup>());
+        vaccessSelect.AppendFormat("[{0}].[{1}] w2,", Config.DatabaseOwner, db.GetTableName<Group>());
         vaccessSelect.AppendFormat(
             "[{0}].[{1}] x,",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<ForumAccess>());
-        vaccessSelect.AppendFormat("[{0}].[{1}] y", Config.DatabaseOwner, dbCommand.Connection.GetTableName<AccessMask>());
+            db.GetTableName<ForumAccess>());
+        vaccessSelect.AppendFormat("[{0}].[{1}] y", Config.DatabaseOwner, db.GetTableName<AccessMask>());
         vaccessSelect.Append(" where v1.UserID = a.UserID and w2.GroupID = v1.GroupID and x.GroupID = w2.GroupID");
         vaccessSelect.Append(" and y.AccessMaskID = x.AccessMaskID and (y.Flags & 64) <> 0),");
 
@@ -294,19 +294,19 @@ public class SqlServerDbInformation : IDbInformation
         vaccessSelect.AppendFormat(
             " [{0}].[{1}] as x WITH(NOLOCK)",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<vaccessfull>());
+            db.GetTableName<vaccessfull>());
         vaccessSelect.AppendFormat(
             " INNER JOIN [{0}].[{1}] a WITH(NOLOCK) on a.UserID=x.UserID",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<UserGroup>());
+            db.GetTableName<UserGroup>());
         vaccessSelect.AppendFormat(
             " INNER JOIN [{0}].[{1}] b WITH(NOLOCK) on b.GroupID=a.GroupID",
             Config.DatabaseOwner,
-            dbCommand.Connection.GetTableName<Group>());
+            db.GetTableName<Group>());
 
         vaccessSelect.Append(" GROUP BY a.UserID,x.ForumID");
 
-        dbCommand.Connection.CreateView<VAccess>(vaccessSelect);
+        db.CreateView<VAccess>(vaccessSelect.ToString(), isIndexed: true);
 
         return true;
     }
@@ -317,20 +317,95 @@ public class SqlServerDbInformation : IDbInformation
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
-    /// <param name="dbCommand">
-    /// The database command.
+    /// <param name="db">
+    /// The open connection.
     /// </param>
-    public bool CreateIndexViews(IDbAccess dbAccess, IDbCommand dbCommand)
+    public bool CreateIndexViews(IDbAccess dbAccess, IDbConnection db)
     {
-        var selectSql = @"[UserID] ASC,
-                              [ForumID] ASC,
-                              [AccessMaskID] ASC,
-                              [GroupID] ASC";
-
-        dbCommand.Connection.CreateViewIndex<vaccess_user>("UserForum_PK", selectSql);
-        dbCommand.Connection.CreateViewIndex<vaccess_null>("UserForum_PK", selectSql);
-        dbCommand.Connection.CreateViewIndex<vaccess_group>("UserForum_PK", selectSql);
+        db.CreateViewIndex<vaccess_user>(
+            "UserForum_PK",
+            x => new { x.UserID, x.ForumID, x.AccessMaskID, x.GroupID });
+        db.CreateViewIndex<vaccess_null>(
+            "UserForum_PK",
+            x => new { x.UserID, x.ForumID, x.AccessMaskID, x.GroupID });
+        db.CreateViewIndex<vaccess_group>(
+            "UserForum_PK",
+            x => new { x.UserID, x.ForumID, x.AccessMaskID, x.GroupID });
 
         return true;
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the version of the database server.
+    /// </summary>
+    /// <returns>The SQL.</returns>
+    public string GetVersionSql()
+    {
+        return "SELECT @@VERSION";
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the size of the database.
+    /// </summary>
+    /// <returns>The SQL, it returns the size in MB.</returns>
+    public string GetDatabaseSizeSql()
+    {
+        return "SELECT CAST(ROUND(SUM(reserved_page_count) * 8 / 1024.0, 0) AS int) FROM sys.dm_db_partition_stats";
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the fragmentation of the tables or indexes.
+    /// </summary>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetFragmentationInfoSql()
+    {
+        return """
+               SELECT t.name AS TableName, i.name AS IndexName, s.index_type_desc AS IndexType,
+                   s.avg_fragmentation_in_percent, s.avg_page_space_used_in_percent, s.fragment_count, s.page_count, s.record_count
+               FROM sys.dm_db_index_physical_stats(DB_ID(), NULL, NULL, NULL, 'DETAILED') s
+               INNER JOIN sys.tables t ON t.object_id = s.object_id
+               INNER JOIN sys.indexes i ON i.object_id = s.object_id AND i.index_id = s.index_id
+               WHERE t.is_ms_shipped = 0
+               ORDER BY s.avg_fragmentation_in_percent DESC
+               """;
+    }
+
+    /// <summary>
+    /// Gets the statement that frees the unused space of the database.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetShrinkDatabaseSql(string databaseName)
+    {
+        return $"DBCC SHRINKDATABASE(N'{databaseName.Replace("'", "''")}')";
+    }
+
+    /// <summary>
+    /// Gets the statement that builds the indexes again.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <param name="objectQualifier">The start of the table names of the forum.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetReIndexDatabaseSql(string databaseName, string objectQualifier)
+    {
+        // the tables of the forum, also those with a schema that is not the default schema of the user
+        return $"""
+               DECLARE @sql nvarchar(max) = N'';
+               SELECT @sql = @sql + N'ALTER INDEX ALL ON ' + QUOTENAME(SCHEMA_NAME(schema_id)) + N'.' + QUOTENAME(name) + N' REBUILD WITH (FILLFACTOR = 80);'
+               FROM sys.tables
+               WHERE is_ms_shipped = 0 AND LEFT(name, {objectQualifier.Length}) = N'{objectQualifier.Replace("'", "''")}';
+               EXEC sys.sp_executesql @sql;
+               """;
+    }
+
+    /// <summary>
+    /// Gets the statement that changes the recovery mode of the database.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <param name="recoveryMode">The recovery mode.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetChangeRecoveryModeSql(string databaseName, string recoveryMode)
+    {
+        return $"ALTER DATABASE [{databaseName.Replace("]", "]]")}] SET RECOVERY {recoveryMode}";
     }
 }

@@ -19,8 +19,6 @@
  * limitations under the License.
  */
 
-using ServiceStack.OrmLite.Base.Text;
-
 namespace YAF.Core.Services;
 
 using System;
@@ -153,7 +151,9 @@ public class Resources : IResources, IHaveServiceLocator
                 userInfo.Points = (user.Item1.Points > 0 ? "+" : string.Empty) + user.Item1.Points;
             }
 
-            context.Response.Write(userInfo.ToJson());
+            context.Response.Write(JsonConvert.SerializeObject(
+                    userInfo,
+                    new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
 
             HttpContext.Current.ApplicationInstance.CompleteRequest();
         }
@@ -201,7 +201,7 @@ public class Resources : IResources, IHaveServiceLocator
                 TimeSpan.FromMilliseconds(this.Get<BoardSettings>().OnlineStatusCacheTimeout));
             context.Response.Cache.SetLastModified(DateTime.UtcNow);
 
-            context.Response.Write(list.ToJson());
+            context.Response.Write(JsonConvert.SerializeObject(list));
 
             HttpContext.Current.ApplicationInstance.CompleteRequest();
         }

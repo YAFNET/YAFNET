@@ -180,11 +180,11 @@ public static class RankRepositoryExtensions
     /// </returns>
     public static Tuple<User, Rank> GetUserAndRank(this IRepository<Rank> repository, int userId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+        var expression = repository.DbAccess.From<User>();
 
         expression.Join<Rank>((u, r) => r.ID == u.RankID).Where<User>(u => u.ID == userId);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<User, Rank>(expression))
+        return repository.DbAccess.Execute(db => db.SelectMulti<User, Rank>(expression).ToTuples())
             .FirstOrDefault();
     }
 
@@ -198,12 +198,12 @@ public static class RankRepositoryExtensions
         this IRepository<Rank> repository,
         int userId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Rank>();
+        var expression = repository.DbAccess.From<Rank>();
 
         expression.Join<User>((rank, user) => rank.ID == user.RankID)
             .Where<Rank, User>((rank, user) => rank.Style != null && user.ID == userId);
 
-        var results = repository.DbAccess.Execute(db => db.Connection.Single(expression));
+        var results = repository.DbAccess.Execute(db => db.Single(expression));
 
         return results?.Style;
     }

@@ -45,6 +45,6 @@ public class BannedUserAgent : IEntity, IHaveID, IHaveBoardID
     /// Gets or sets the user agent.
     /// </summary>
     [Required]
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string UserAgent { get; set; }
 }

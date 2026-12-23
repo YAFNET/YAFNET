@@ -21,7 +21,7 @@
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using System.Data;
 
@@ -44,16 +44,16 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
     public void MigrateDatabase(IDbAccess dbAccess)
     {
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                UpgradeTable(this.GetRepository<BBCode>(), dbCommand);
-                UpgradeTable(this.GetRepository<EventLog>(), dbCommand);
-                UpgradeTable(this.GetRepository<Medal>(), dbCommand);
-                UpgradeTable(this.GetRepository<Message>(), dbCommand);
-                UpgradeTable(this.GetRepository<MessageHistory>(), dbCommand);
-                UpgradeTable(this.GetRepository<PMessage>(), dbCommand);
-                UpgradeTable(this.GetRepository<ProfileCustom>(), dbCommand);
-                UpgradeTable(this.GetRepository<User>(), dbCommand);
+                UpgradeTable(this.GetRepository<BBCode>(), db);
+                UpgradeTable(this.GetRepository<EventLog>(), db);
+                UpgradeTable(this.GetRepository<Medal>(), db);
+                UpgradeTable(this.GetRepository<Message>(), db);
+                UpgradeTable(this.GetRepository<MessageHistory>(), db);
+                UpgradeTable(this.GetRepository<PMessage>(), db);
+                UpgradeTable(this.GetRepository<ProfileCustom>(), db);
+                UpgradeTable(this.GetRepository<User>(), db);
 
                 ///////////////////////////////////////////////////////////
 
@@ -63,209 +63,209 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
 
     /// <summary>Upgrades the BBCode table.</summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    /// <param name="dbCommand"></param>
-    private static void UpgradeTable(IRepository<BBCode> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    /// <param name="db"></param>
+    private static void UpgradeTable(IRepository<BBCode> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<BBCode>(x => x.DisplayJS).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<BBCode>(x => x.DisplayJS).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<BBCode>(x => x.DisplayJS, "_old");
+                db.AlterColumn<BBCode>(x => x.DisplayJS, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<BBCode>(x => x.DisplayJS);
+                db.AlterColumn<BBCode>(x => x.DisplayJS);
             }
         }
 
-        if (dbCommand.Connection.ColumnDataType<BBCode>(x => x.EditJS).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<BBCode>(x => x.EditJS).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<BBCode>(x => x.EditJS, "_old");
+                db.AlterColumn<BBCode>(x => x.EditJS, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<BBCode>(x => x.EditJS);
+                db.AlterColumn<BBCode>(x => x.EditJS);
             }
         }
 
-        if (dbCommand.Connection.ColumnDataType<BBCode>(x => x.DisplayCSS).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<BBCode>(x => x.DisplayCSS).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<BBCode>(x => x.DisplayCSS, "_old");
+                db.AlterColumn<BBCode>(x => x.DisplayCSS, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<BBCode>(x => x.DisplayCSS);
+                db.AlterColumn<BBCode>(x => x.DisplayCSS);
             }
         }
 
-        if (dbCommand.Connection.ColumnDataType<BBCode>(x => x.SearchRegex).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<BBCode>(x => x.SearchRegex).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<BBCode>(x => x.SearchRegex, "_old");
+                db.AlterColumn<BBCode>(x => x.SearchRegex, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<BBCode>(x => x.SearchRegex);
+                db.AlterColumn<BBCode>(x => x.SearchRegex);
             }
         }
 
-        if (dbCommand.Connection.ColumnDataType<BBCode>(x => x.ReplaceRegex).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<BBCode>(x => x.ReplaceRegex).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<BBCode>(x => x.ReplaceRegex, "_old");
+                db.AlterColumn<BBCode>(x => x.ReplaceRegex, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<BBCode>(x => x.ReplaceRegex);
+                db.AlterColumn<BBCode>(x => x.ReplaceRegex);
             }
         }
     }
 
     /// <summary>Upgrades the EventLog table.</summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<EventLog> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<EventLog> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<EventLog>(x => x.Description).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<EventLog>(x => x.Description).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<EventLog>(x => x.Description, "_old");
+                db.AlterColumn<EventLog>(x => x.Description, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<EventLog>(x => x.Description);
+                db.AlterColumn<EventLog>(x => x.Description);
             }
         }
     }
 
     /// <summary>Upgrades the Medal table.</summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<Medal> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<Medal> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<Medal>(x => x.Description).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<Medal>(x => x.Description).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<Medal>(x => x.Description, "_old");
+                db.AlterColumn<Medal>(x => x.Description, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<Medal>(x => x.Description);
+                db.AlterColumn<Medal>(x => x.Description);
             }
         }
     }
 
     /// <summary>Upgrades the Message table.</summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<Message> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<Message> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<Message>(x => x.MessageText).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<Message>(x => x.MessageText).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<Message>(x => x.MessageText, "_old");
+                db.AlterColumn<Message>(x => x.MessageText, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<Message>(x => x.MessageText);
+                db.AlterColumn<Message>(x => x.MessageText);
             }
         }
     }
 
     /// <summary>Upgrades the MessageHistory table.</summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<MessageHistory> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<MessageHistory> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<MessageHistory>(x => x.Message).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<MessageHistory>(x => x.Message).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<MessageHistory>(x => x.Message, "_old");
+                db.AlterColumn<MessageHistory>(x => x.Message, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<MessageHistory>(x => x.Message);
+                db.AlterColumn<MessageHistory>(x => x.Message);
             }
         }
     }
 
     /// <summary>Upgrades the PMessage table.</summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<PMessage> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<PMessage> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<PMessage>(x => x.Body).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<PMessage>(x => x.Body).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<PMessage>(x => x.Body, "_old");
+                db.AlterColumn<PMessage>(x => x.Body, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<PMessage>(x => x.Body);
+                db.AlterColumn<PMessage>(x => x.Body);
             }
         }
     }
 
     /// <summary>Upgrades the ProfileCustom table.</summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<ProfileCustom> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<ProfileCustom> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<ProfileCustom>(x => x.Value).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<ProfileCustom>(x => x.Value).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<ProfileCustom>(x => x.Value, "_old");
+                db.AlterColumn<ProfileCustom>(x => x.Value, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<ProfileCustom>(x => x.Value);
+                db.AlterColumn<ProfileCustom>(x => x.Value);
             }
         }
     }
 
     /// <summary>Upgrades the User table.</summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<User> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<User> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<User>(x => x.Signature).StartsWithIgnoreCase("varchar"))
+        if (db.ColumnDataType<User>(x => x.Signature).StartsWithIgnoreCase("varchar"))
         {
-            if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+            if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
             {
-                dbCommand.Connection.AlterColumn<User>(x => x.Signature, "_old");
+                db.AlterColumn<User>(x => x.Signature, "_old");
             }
             else
             {
-                dbCommand.Connection.AlterColumn<User>(x => x.Signature);
+                db.AlterColumn<User>(x => x.Signature);
             }
         }
     }

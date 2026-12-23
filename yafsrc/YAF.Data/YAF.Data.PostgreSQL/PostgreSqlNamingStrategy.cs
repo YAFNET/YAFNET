@@ -22,22 +22,18 @@
 namespace YAF.Data.PostgreSQL;
 
 /// <summary>
-/// The YAF PostgreSQL ORM lite dialect provider.
+/// The names of the tables and views on PostgreSQL: they are in the schema of the forum (<c>YAF.DatabaseSchema</c>,
+/// the default is <c>public</c>).
 /// </summary>
-#pragma warning disable S101 // public API (type name of the PostgreSQL provider), renaming would break existing code
-public class YafPostgreSQLOrmLiteDialectProvider : PostgreSqlDialectProvider
-#pragma warning restore S101
+public class PostgreSqlNamingStrategy : ForumNamingStrategy
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="YafPostgreSQLOrmLiteDialectProvider"/> class.
+    /// Gets the schema of the table or view.
     /// </summary>
-    public YafPostgreSQLOrmLiteDialectProvider()
+    /// <param name="tableName">The name of the model.</param>
+    /// <returns>The schema of the forum.</returns>
+    public override string GetSchema(string tableName)
     {
-        this.NamingStrategy = new YafNamingStrategyBaseOverride();
+        return Config.DatabaseSchema;
     }
-
-    /// <summary>
-    /// Gets or sets the instance.
-    /// </summary>
-    public new static YafPostgreSQLOrmLiteDialectProvider Instance { get; set; } = new ();
 }

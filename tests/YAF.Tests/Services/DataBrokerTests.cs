@@ -25,7 +25,7 @@ using Autofac;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Services;
@@ -482,12 +482,12 @@ public class DataBrokerTests
 
     private string Table<T>()
     {
-        return OrmLiteConfig.DialectProvider.GetQuotedTableName(ServiceStack.OrmLite.ModelDefinition<T>.Definition);
+        return this.board.Database.DbAccess.Dialect.QuoteTable<T>();
     }
 
     private void Sql(string sql)
     {
-        this.Repository<Active>().DbAccess.Execute(db => db.Connection.ExecuteSql(sql));
+        this.Repository<Active>().DbAccess.Execute(db => db.Execute(sql));
     }
 
     private Tuple<PageLoad, User, Category, Forum, Topic, Message> Load(

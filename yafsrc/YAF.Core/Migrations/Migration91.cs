@@ -23,7 +23,7 @@ using YAF.Types.Models.Identity;
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 using YAF.Types.Models;
 
@@ -45,7 +45,7 @@ public class Migration91 : MigrationBase
         // Reset TwoFactorEnabled User Settings
         if (!Config.IsAnyPortal)
         {
-#pragma warning disable S1125 // the boolean literal is needed by the OrmLite expression
+#pragma warning disable S1125 // the boolean literal is needed by the query
             this.Db.UpdateOnly(() => new AspNetUsers { TwoFactorEnabled = false }, a => a.TwoFactorEnabled == true);
 #pragma warning restore S1125
         }

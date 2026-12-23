@@ -33,6 +33,11 @@ public class PostgreSQLDbAccess : DbAccessBase
     public const string ProviderTypeName = "Npgsql Data Provider";
 
     /// <summary>
+    /// The dialect of all connections, it keeps the prepared parts of the statements.
+    /// </summary>
+    private readonly static PostgreSqlDialect ForumDialect = new(new DialectOptions { Naming = new PostgreSqlNamingStrategy() });
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="PostgreSQLDbAccess"/> class.
     /// </summary>
     /// <param name="dbProviderFactory">
@@ -42,4 +47,9 @@ public class PostgreSQLDbAccess : DbAccessBase
         : base(dbProviderFactory, new PostgreSQLDbInformation())
     {
     }
+
+    /// <summary>
+    /// Gets the SQL dialect with the table names of the forum.
+    /// </summary>
+    public override Dialect Dialect => ForumDialect;
 }

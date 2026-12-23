@@ -19,13 +19,13 @@
  * limitations under the License.
  */
 
-using ServiceStack.OrmLite.Base.Text;
-
 namespace YAF.Core.Services.CheckForSpam;
 
 using System;
 using System.IO;
 using System.Net;
+
+using Newtonsoft.Json;
 
 using YAF.Types.Interfaces.CheckForSpam;
 using YAF.Types.Objects;
@@ -79,7 +79,7 @@ public class StopForumSpam : ICheckForBot
 
             responseText = streamReader.ReadToEnd();
 
-            var stopForumResponse = responseText.FromJson<StopForumSpamResponse>();
+            var stopForumResponse = JsonConvert.DeserializeObject<StopForumSpamResponse>(responseText);
 
             if (stopForumResponse is not { Success: true })
             {

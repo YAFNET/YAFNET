@@ -45,6 +45,6 @@ public class ProfileCustom : IEntity
     /// <summary>
     /// Gets or sets the value.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Value { get; set; }
 }

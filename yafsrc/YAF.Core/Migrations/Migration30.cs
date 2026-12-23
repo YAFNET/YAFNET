@@ -24,7 +24,7 @@ namespace YAF.Core.Migrations;
 using System;
 using System.Collections.Generic;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using System.Linq;
 
@@ -43,7 +43,8 @@ using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
+using SlimRow.Schemas;
 
 /// <summary>
 /// Version 30 Migrations
@@ -61,11 +62,11 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
         if (!Config.IsAnyPortal)
         {
             // Install Membership Scripts
-            dbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AspNetUsers>());
-            dbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AspNetRoles>());
-            dbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AspNetUserClaims>());
-            dbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AspNetUserLogins>());
-            dbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AspNetUserRoles>());
+            dbAccess.Execute(db => db.CreateTableIfNotExists<AspNetUsers>());
+            dbAccess.Execute(db => db.CreateTableIfNotExists<AspNetRoles>());
+            dbAccess.Execute(db => db.CreateTableIfNotExists<AspNetUserClaims>());
+            dbAccess.Execute(db => db.CreateTableIfNotExists<AspNetUserLogins>());
+            dbAccess.Execute(db => db.CreateTableIfNotExists<AspNetUserRoles>());
         }
 
         this.MigrateLegacyUsers(dbAccess);
@@ -81,13 +82,13 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
 
         if (guests.NullOrEmpty())
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            var expression = dbAccess.From<User>();
 
             expression.Join<UserGroup>((user, userGroup) => userGroup.UserID == user.ID)
                 .Join<UserGroup, Group>((userGroup, group) => group.ID == userGroup.GroupID)
                 .Where<Group>(group => (group.Flags & 2) == 2);
 
-            var users = dbAccess.Execute(db => db.Connection.Select(expression));
+            var users = dbAccess.Execute(db => db.Select(expression));
 
             users.ForEach(
                 user =>

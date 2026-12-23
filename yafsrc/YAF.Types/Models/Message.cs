@@ -199,7 +199,7 @@ public class Message : IEntity, IHaveID
     /// Gets or sets the message text.
     /// </summary>
     [Alias("Message")]
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string MessageText { get; set; }
 
     /// <summary>
@@ -250,7 +250,7 @@ public class Message : IEntity, IHaveID
     /// </summary>
     [Required]
     [Default(typeof(bool), "0")]
-    public bool? IsModeratorChanged { get; set; }
+    public bool? IsModeratorChanged { get; set; } = false;
 
     /// <summary>
     /// Gets or sets the delete reason.

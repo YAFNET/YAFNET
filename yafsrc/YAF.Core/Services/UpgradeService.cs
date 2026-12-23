@@ -31,7 +31,6 @@ using YAF.Core.Migrations;
 using YAF.Core.Model;
 using YAF.Core.Services.Import;
 using YAF.Types.Constants;
-using YAF.Types.Extensions.Data;
 using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
@@ -210,9 +209,9 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         if (prevVersion < 89)
         {
             // Execute before 87
-            var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration89));
+            var migrator = new Migrator(this.DbAccess.Database, typeof(Migration89));
 
-            migrator.Run();
+            migrator.Run(throwIfError: true);
         }
 
         if (prevVersion < 87)
@@ -222,44 +221,44 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
         if (prevVersion < 91)
         {
-            var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration91));
+            var migrator = new Migrator(this.DbAccess.Database, typeof(Migration91));
 
-            migrator.Run();
+            migrator.Run(throwIfError: true);
         }
 
         if (prevVersion < 92)
         {
-            var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration92));
+            var migrator = new Migrator(this.DbAccess.Database, typeof(Migration92));
 
-            migrator.Run();
+            migrator.Run(throwIfError: true);
         }
 
         if (prevVersion < 93)
         {
-            var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration93));
+            var migrator = new Migrator(this.DbAccess.Database, typeof(Migration93));
 
-            migrator.Run();
+            migrator.Run(throwIfError: true);
         }
 
         if (prevVersion < 94)
         {
-            var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration94));
+            var migrator = new Migrator(this.DbAccess.Database, typeof(Migration94));
 
-            migrator.Run();
+            migrator.Run(throwIfError: true);
         }
 
         if (prevVersion < 95)
         {
-            var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration95));
+            var migrator = new Migrator(this.DbAccess.Database, typeof(Migration95));
 
-            migrator.Run();
+            migrator.Run(throwIfError: true);
         }
 
         if (prevVersion < 96)
         {
-            var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration96));
+            var migrator = new Migrator(this.DbAccess.Database, typeof(Migration96));
 
-            migrator.Run();
+            migrator.Run(throwIfError: true);
         }
 
         this.AddOrUpdateExtensions();
@@ -469,62 +468,62 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     /// </summary>
     private void CreateTablesIfNotExists()
     {
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Board>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Rank>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<User>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Category>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Forum>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Topic>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Message>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Thanks>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Buddy>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<UserAlbum>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<UserAlbumImage>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Active>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<ActiveAccess>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Activity>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AdminPageUserAccess>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Group>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<BannedIP>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<BannedName>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<BannedEmail>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<BannedUserAgent>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<CheckEmail>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Poll>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Choice>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<PollVote>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AccessMask>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<ForumAccess>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<MessageHistory>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<MessageReported>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<MessageReportedAudit>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<PMessage>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<WatchForum>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<WatchTopic>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Attachment>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<UserGroup>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<UserForum>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<PMessage>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Replace_Words>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Spam_Words>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Registry>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<EventLog>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<BBCode>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Medal>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<GroupMedal>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<UserMedal>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<IgnoreUser>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<TopicReadTracking>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<UserPMessage>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<ForumReadTracking>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<ReputationVote>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Tag>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<TopicTag>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<ProfileDefinition>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<ProfileCustom>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<PrivateMessage>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<UserPMessage>());
-        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<PMessage>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Board>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Rank>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<User>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Category>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Forum>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Topic>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Message>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Thanks>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Buddy>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<UserAlbum>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<UserAlbumImage>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Active>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<ActiveAccess>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Activity>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<AdminPageUserAccess>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Group>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<BannedIP>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<BannedName>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<BannedEmail>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<BannedUserAgent>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<CheckEmail>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Poll>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Choice>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<PollVote>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<AccessMask>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<ForumAccess>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<MessageHistory>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<MessageReported>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<MessageReportedAudit>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<PMessage>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<WatchForum>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<WatchTopic>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Attachment>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<UserGroup>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<UserForum>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<PMessage>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Replace_Words>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Spam_Words>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Registry>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<EventLog>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<BBCode>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Medal>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<GroupMedal>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<UserMedal>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<IgnoreUser>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<TopicReadTracking>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<UserPMessage>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<ForumReadTracking>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<ReputationVote>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<Tag>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<TopicTag>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<ProfileDefinition>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<ProfileCustom>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<PrivateMessage>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<UserPMessage>());
+        this.DbAccess.Execute(db => db.CreateTableIfNotExists<PMessage>());
     }
 
     /// <summary>

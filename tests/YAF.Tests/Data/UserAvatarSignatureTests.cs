@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 
 using System.IO;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;

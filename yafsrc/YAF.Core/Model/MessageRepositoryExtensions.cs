@@ -75,7 +75,7 @@ public static class MessageRepositoryExtensions
     {
         
 
-        return repository.DbAccess.Execute(db => db.Connection.LoadSingleById<Message>(messageId));
+        return repository.DbAccess.Execute(db => db.LoadSingleById<Message>(messageId));
     }
 
     /// <summary>
@@ -96,12 +96,12 @@ public static class MessageRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+        var expression = repository.DbAccess.From<Topic>();
 
         expression.Join<Message>((t, m) => m.TopicID == t.ID).Join<Message, User>((m, u) => u.ID == m.UserID)
             .Join<Forum>((t, f) => f.ID == t.ForumID).Where<Message>(m => m.ID == messageId);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Topic, Message, User, Forum>(expression))
+        return repository.DbAccess.Execute(db => db.SelectMulti<Topic, Message, User, Forum>(expression).ToTuples())
             .FirstOrDefault();
     }
 
@@ -127,13 +127,13 @@ public static class MessageRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+        var expression = repository.DbAccess.From<Topic>();
 
         expression.Join<Message>((t, m) => m.TopicID == t.ID).Join<Message, User>((m, u) => u.ID == m.UserID)
             .Join<Forum>((t, f) => f.ID == t.ForumID).LeftJoin<ActiveAccess>((t, x) => x.ForumID == t.ForumID)
             .Where<Message, ActiveAccess>((m, x) => m.ID == messageId && x.UserID == userId && x.ReadAccess);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Topic, Message, User, Forum>(expression))
+        return repository.DbAccess.Execute(db => db.SelectMulti<Topic, Message, User, Forum>(expression).ToTuples())
             .FirstOrDefault();
     }
 
@@ -153,13 +153,13 @@ public static class MessageRepositoryExtensions
         this IRepository<Message> repository,
         int boardId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+        var expression = repository.DbAccess.From<Forum>();
 
         expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
             .Join<Topic>((f, t) => t.ForumID == f.ID).Join<Topic, Message>((t, m) => m.TopicID == t.ID)
             .Where<Message, Category>((m, category) => category.BoardID == boardId && (m.Flags & 8) == 8 && (category.Flags & 1) == 1);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Forum, Topic, Message>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<Forum, Topic, Message>(expression).ToTuples());
     }
 
     /// <summary>
@@ -186,7 +186,7 @@ public static class MessageRepositoryExtensions
         int pageIndex,
         int pageSize)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+        var expression = repository.DbAccess.From<Forum>();
 
         expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
             .Join<Topic>((f, t) => t.ForumID == f.ID).Join<Topic, Message>((t, m) => m.TopicID == t.ID)
@@ -195,8 +195,8 @@ public static class MessageRepositoryExtensions
         // -- count total
         var countTotalExpression = expression;
 
-        var countTotalSql = countTotalExpression
-            .Select(Sql.Count($"{countTotalExpression.Column<Message>(x => x.ID)}")).ToSelectStatement();
+        var countTotalQuery = countTotalExpression.Clone()
+            .SelectCount(countTotalExpression.Column<Message>(x => x.ID));
 
         expression.Select<Forum, Topic, Message>(
             (g, d, m) => new {
@@ -220,8 +220,8 @@ public static class MessageRepositoryExtensions
                 m.EditReason,
                 m.IsModeratorChanged,
                 IsDeleted =
-                    Sql.Custom<bool>(
-                        $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<Message>(x => x.Flags, true)}&8")})"),
+                    Sql.Raw<bool>(
+                        $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<Message>(x => x.Flags, true)}&8")})"),
                 m.Position,
                 m.DeleteReason,
                 m.ExternalMessageId,
@@ -229,13 +229,13 @@ public static class MessageRepositoryExtensions
                 d.Views,
                 d.ForumID,
                 Edited = m.Edited != null ? m.Edited : m.Posted,
-                TotalRows = Sql.Custom($"({countTotalSql})")
+                TotalRows = Sql.Query<int>(countTotalQuery)
             });
 
         // Set Paging
         expression.Page(pageIndex + 1, pageSize);
 
-        return repository.DbAccess.Execute(db => db.Connection.Select<PagedMessage>(expression));
+        return repository.DbAccess.Execute(db => db.Select<PagedMessage>(expression));
     }
 
     /// <summary>
@@ -302,7 +302,7 @@ public static class MessageRepositoryExtensions
             pageIndex = messagePosition / pageSize;
         }
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+        var expression = repository.DbAccess.From<Message>();
 
         return repository.DbAccess.Execute(
             db =>
@@ -340,7 +340,7 @@ public static class MessageRepositoryExtensions
                         expression.OrderBy<Message>(m => m.Posted).ThenBy<Message>(m => m.ID).Page(pageIndex + 1, pageSize);
                     }
 
-                    var reputationExpression = db.Connection.From<ReputationVote>(db.Connection.TableAlias("x"));
+                    var reputationExpression = db.From<ReputationVote>("x");
                     reputationExpression.Where(
                         $"""
                          x.{reputationExpression.Column<ReputationVote>(x => x.ReputationToUserID)}={expression.Column<User>(b => b.ID, true)}
@@ -348,21 +348,21 @@ public static class MessageRepositoryExtensions
                          """);
                     var reputationSql = reputationExpression
                         .Select($"{reputationExpression.Column<ReputationVote>(x => x.VoteDate)}").Limit(1)
-                        .ToSelectStatement();
+                        .ToInlineSql();
 
-                    var isThankByUserExpression = db.Connection.From<Thanks>(db.Connection.TableAlias("ta"));
+                    var isThankByUserExpression = db.From<Thanks>("ta");
                     isThankByUserExpression.Where(
                         $"""
                          ta.{isThankByUserExpression.Column<Thanks>(x => x.ThanksFromUserID)}={userId}
                                                              and ta.{isThankByUserExpression.Column<Thanks>(x => x.MessageID)}={expression.Column<Message>(x => x.ID, true)}
                          """);
-                    var isThankByUserSql = isThankByUserExpression.Select(Sql.Count("1")).ToSelectStatement();
+                    var isThankByUserSql = isThankByUserExpression.SelectCount().ToInlineSql();
 
-                    var thanksCountExpression = db.Connection.From<Thanks>(db.Connection.TableAlias("ta"));
+                    var thanksCountExpression = db.From<Thanks>("ta");
                     thanksCountExpression.Where(
                         $@"ta.{thanksCountExpression.Column<Thanks>(x => x.MessageID)}={expression.Column<Message>(x => x.ID, true)}");
                     var thanksCountSql = thanksCountExpression
-                        .Select(Sql.Count($"{thanksCountExpression.Column<Thanks>(x => x.ID)}")).ToSelectStatement();
+                        .SelectCount(thanksCountExpression.Column<Thanks>(x => x.ID)).ToInlineSql();
 
                     expression.Select<Message, User, Topic, Forum, Category, Rank>(
                         (m, b, d, g, h, c) => new
@@ -381,15 +381,15 @@ public static class MessageRepositoryExtensions
                                                       ForumName = g.Name,
                                                       MessageID = m.ID,
                                                       m.Posted,
-                                                      m.MessageText,
+                                                      Message = m.MessageText,
                                                       UserID = b.ID,
                                                       m.IP,
                                                       m.Flags,
                                                       m.EditReason,
                                                       m.IsModeratorChanged,
                                                       IsDeleted =
-                                                          Sql.Custom<bool>(
-                                                              $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<Message>(x => x.Flags, true)}&8")})"),
+                                                          Sql.Raw<bool>(
+                                                              $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<Message>(x => x.Flags, true)}&8")})"),
                                                       m.Position,
                                                       m.DeleteReason,
                                                       m.ExternalMessageId,
@@ -404,27 +404,27 @@ public static class MessageRepositoryExtensions
                                                       Posts = b.NumPosts,
                                                       b.Points,
                                                       ReputationVoteDate =
-                                                          Sql.Custom<DateTime>(
-                                                              $"{OrmLiteConfig.DialectProvider.IsNullFunction(reputationSql, "null")}"),
+                                                          Sql.Raw<DateTime>(
+                                                              repository.DbAccess.Dialect.IsNull($"({reputationSql})", "null")),
                                                       IsGuest =
-                                                          Sql.Custom<bool>(
-                                                              $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
+                                                          Sql.Raw<bool>(
+                                                              $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
                                                       d.Views,
                                                       d.ForumID,
                                                       RankName = c.Name,
                                                       RankStyle = c.Style,
                                                       Style = b.UserStyle,
                                                       Edited = m.Edited != null ? m.Edited : m.Posted,
-#pragma warning disable S1125 // the boolean literal is needed by the OrmLite expression
+#pragma warning disable S1125 // the boolean literal is needed by the query
                                                       HasAvatarImage = b.AvatarImage != null ? true : false,
 #pragma warning restore S1125
-                                                      IsThankedByUser = Sql.Custom($"({isThankByUserSql})"),
-                                                      ThanksNumber = Sql.Custom($"({thanksCountSql})"),
+                                                      IsThankedByUser = Sql.Raw<bool>($"({isThankByUserSql})"),
+                                                      ThanksNumber = Sql.Raw<int>($"({thanksCountSql})"),
                                                       PageIndex = pageIndex,
                                                       TotalRows = totalRows
                                                   });
 
-                    return db.Connection.Select<PagedMessage>(expression);
+                    return db.Select<PagedMessage>(expression);
                 });
     }
 
@@ -444,13 +444,13 @@ public static class MessageRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+        var expression = repository.DbAccess.From<Message>();
 
         expression.Join<Message, User>((m, u) => m.UserID == u.ID)
             .Where<Message>(m => m.TopicID == topicId && (m.Flags & 24) == 16).OrderByDescending(m => m.Posted)
             .Take(10);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Message, User>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<Message, User>(expression).ToTuples());
     }
 
     /// <summary>
@@ -471,7 +471,7 @@ public static class MessageRepositoryExtensions
     {
         
 
-        return repository.DbAccess.Execute(db => db.Connection.LoadSelect<Message>(m => m.UserID == userId)
+        return repository.DbAccess.Execute(db => db.LoadSelect<Message>(m => m.UserID == userId)
             .OrderByDescending(m => m.Posted));
     }
 
@@ -505,7 +505,7 @@ public static class MessageRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+        var expression = repository.DbAccess.From<Message>();
 
         expression.Join<User>((a, b) => b.ID == a.UserID)
             .Join<Topic>((a, c) => c.ID == a.TopicID)
@@ -518,7 +518,7 @@ public static class MessageRepositoryExtensions
                                           (message.Flags & 8) != 8 && (message.Flags & 16) == 16).OrderByDescending<Message>(x => x.Posted)
             .Take(count);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Message, Topic, User>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<Message, Topic, User>(expression).ToTuples());
     }
 
     /// <summary>
@@ -542,7 +542,7 @@ public static class MessageRepositoryExtensions
     public static IEnumerable<SearchMessage> GetAllSearchMessagesByForum(this IRepository<Message> repository,
         int forumId, List<Tag> topicTags, DateTime? changedSince = null)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+        var expression = repository.DbAccess.From<Forum>();
 
         expression.Join<Topic>((forum, topic) => topic.ForumID == forum.ID)
             .Join<Topic, Message>((topic, message) => message.TopicID == topic.ID)
@@ -560,7 +560,7 @@ public static class MessageRepositoryExtensions
 
         expression.OrderByDescending<Message>(x => x.Posted);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Forum, Topic, Message, User>(expression))
+        return repository.DbAccess.Execute(db => db.SelectMulti<Forum, Topic, Message, User>(expression).ToTuples())
             .ConvertAll(x => new SearchMessage(x, topicTags));
     }
 
@@ -830,7 +830,7 @@ public static class MessageRepositoryExtensions
         
 
         return repository.DbAccess.Execute(
-            db => db.Connection.LoadSelect<Message>(m => (m.Flags & 16) == 16 && m.ReplyTo == messageId));
+            db => db.LoadSelect<Message>(m => (m.Flags & 16) == 16 && m.ReplyTo == messageId));
     }
 
     /// <summary>
@@ -896,7 +896,7 @@ public static class MessageRepositoryExtensions
             message = repository.DbAccess.Execute(
                 db =>
                     {
-                        var expression = db.Connection.From<Message>();
+                        var expression = db.From<Message>();
 
                         if (showDeleted)
                         {
@@ -916,7 +916,7 @@ public static class MessageRepositoryExtensions
 
                         expression.Select(m => new { MessagePosition = m.Position, MessageID = m.ID });
 
-                        return db.Connection.Single<(int MessagePosition, int MessageID)>(expression);
+                        return db.Single<(int MessagePosition, int MessageID)>(expression);
                     });
 
             if (message.MessageID > 0)
@@ -932,7 +932,7 @@ public static class MessageRepositoryExtensions
             message = repository.DbAccess.Execute(
                 db =>
                     {
-                        var expression = db.Connection.From<Message>();
+                        var expression = db.From<Message>();
 
                         if (showDeleted)
                         {
@@ -952,7 +952,7 @@ public static class MessageRepositoryExtensions
 
                         expression.Select(m => new { MessagePosition = m.Position, MessageID = m.ID });
 
-                        return db.Connection.Single<(int MessagePosition, int MessageID)>(expression);
+                        return db.Single<(int MessagePosition, int MessageID)>(expression);
                     });
 
             if (message.MessageID > 0)
@@ -965,7 +965,7 @@ public static class MessageRepositoryExtensions
         message = repository.DbAccess.Execute(
             db =>
                 {
-                    var expression = db.Connection.From<Message>();
+                    var expression = db.From<Message>();
 
                     if (showDeleted)
                     {
@@ -990,7 +990,7 @@ public static class MessageRepositoryExtensions
 
                     expression.Select(m => new { MessagePosition = m.Position, MessageID = m.ID });
 
-                    return db.Connection.Single<(int MessagePosition, int MessageID)>(expression);
+                    return db.Single<(int MessagePosition, int MessageID)>(expression);
                 });
 
         return VisiblePosition(message);
@@ -1021,7 +1021,7 @@ public static class MessageRepositoryExtensions
 
         var flags = new MessageFlags(
                         repository.DbAccess.Execute(
-                            db => db.Connection.Scalar<Message, int>(m => m.Flags, m => m.ID == messageId)))
+                            db => db.Scalar<Message, int>(m => m.Flags, m => m.ID == messageId)))
                         {
                             IsReported = false
                         };
@@ -1082,7 +1082,7 @@ public static class MessageRepositoryExtensions
         int position;
 
         var maxPosition = repository.DbAccess.Execute(
-            db => db.Connection.Scalar<Message, int?>(m => Sql.Max(m.Position), m => m.TopicID == topic.ID));
+            db => db.Scalar<Message, int?>(m => Sql.Max(m.Position), m => m.TopicID == topic.ID));
 
         if (maxPosition.HasValue)
         {
@@ -1186,14 +1186,14 @@ public static class MessageRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+        var expression = repository.DbAccess.From<Topic>();
 
         expression.Join<Message>((topic, message) => message.TopicID == topic.ID)
             .Join<Message, User>((message, user) => message.UserID == user.ID).Where<Topic, Message>(
                 (topic, message) => topic.ForumID == forumId && (message.Flags & 16) != 16 &&
                                     (topic.Flags & 8) != 8 && (message.Flags & 8) != 8);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Topic, Message, User>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<Topic, Message, User>(expression).ToTuples());
     }
 
     /// <summary>
@@ -1279,7 +1279,7 @@ public static class MessageRepositoryExtensions
 
         // -- the newest version in the history (the key of a version is the message and the time of the edit)
         var lastEdited = BoardContext.Current.GetRepository<MessageHistory>().DbAccess.Execute(
-            db => db.Connection.Scalar<MessageHistory, DateTime?>(
+            db => db.Scalar<MessageHistory, DateTime?>(
                 m => Sql.Max(m.Edited),
                 m => m.MessageID == originalMessage.ID));
 
@@ -1680,7 +1680,7 @@ public static class MessageRepositoryExtensions
         // -- update user post count
         if (!forum.ForumFlags.IsTest)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+            var expression = repository.DbAccess.From<Message>();
 
             expression.Join<Topic>((m, t) => t.ID == m.TopicID);
             expression.Join<Topic, Forum>((t, f) => f.ID == t.ForumID);
@@ -1689,7 +1689,7 @@ public static class MessageRepositoryExtensions
                 (m, t, f) => m.UserID == message.UserID && (m.Flags & 8) != 8 && (m.Flags & 16) == 16
                              && (f.Flags & 4) != 4);
 
-            var postCount = repository.DbAccess.Execute(db => db.Connection.Count(expression)).ToType<int>();
+            var postCount = repository.DbAccess.Execute(db => db.RowCount(expression)).ToType<int>();
 
             BoardContext.Current.GetRepository<User>().UpdateOnly(
                 () => new User { NumPosts = postCount },
@@ -1788,7 +1788,7 @@ public static class MessageRepositoryExtensions
         try
         {
             position = repository.DbAccess.Execute(
-                db => db.Connection.Scalar<Message, int>(
+                db => db.Scalar<Message, int>(
                     x => Sql.Max(x.Position) + 1,
                     x => x.TopicID == moveToTopicId && x.Posted < message.Posted));
         }
@@ -1937,7 +1937,7 @@ public static class MessageRepositoryExtensions
         return BoardContext.Current.GetRepository<Message>().DbAccess.Execute(
             db =>
                 {
-                    var countTotalExpression = db.Connection.From<Message>();
+                    var countTotalExpression = db.From<Message>();
 
                     countTotalExpression.Where<Message>(
                         m => m.TopicID == topicId && (m.Flags & 16) == 16 && m.Posted >= sincePostedDate &&
@@ -1948,9 +1948,9 @@ public static class MessageRepositoryExtensions
                         countTotalExpression.And(m => (m.Flags & 8) != 8);
                     }
 
-                    countTotalExpression.Select(Sql.Count($"{countTotalExpression.Column<Message>(x => x.ID)}"));
+                    countTotalExpression.SelectCount(countTotalExpression.Column<Message>(x => x.ID));
 
-                    return db.Connection.SqlScalar<int>(countTotalExpression);
+                    return db.Scalar<int>(countTotalExpression);
                 });
     }
 
@@ -2043,7 +2043,7 @@ public static class MessageRepositoryExtensions
     /// </returns>
     public static DateTime? GetUserLastPosted(this IRepository<Message> repository, int userId, string ip = null)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+        var expression = repository.DbAccess.From<Message>();
 
         expression.Where(a => a.UserID == userId);
 
@@ -2054,7 +2054,7 @@ public static class MessageRepositoryExtensions
 
         expression.Select(x => x.Posted).OrderByDescending(x => x.Posted).Take(1);
 
-        return repository.DbAccess.Execute(db => db.Connection.Column<DateTime?>(expression)).FirstOrDefault();
+        return repository.DbAccess.Execute(db => db.Column<DateTime?>(expression)).FirstOrDefault();
     }
 
     /// <summary>
@@ -2068,7 +2068,7 @@ public static class MessageRepositoryExtensions
     /// </param>
     public static void UpdateUserPostCount(this IRepository<Message> repository, int userId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+        var expression = repository.DbAccess.From<Message>();
 
         expression.Join<Topic>((m, t) => t.ID == m.TopicID);
         expression.Join<Topic, Forum>((t, f) => f.ID == t.ForumID);
@@ -2077,7 +2077,7 @@ public static class MessageRepositoryExtensions
             (m, t, f) => m.UserID == userId && (m.Flags & 8) != 8 && (m.Flags & 16) == 16
                          && (f.Flags & 4) != 4);
 
-        var postCount = repository.DbAccess.Execute(db => db.Connection.Count(expression)).ToType<int>();
+        var postCount = repository.DbAccess.Execute(db => db.RowCount(expression)).ToType<int>();
 
         BoardContext.Current.GetRepository<User>().UpdateOnly(
             () => new User { NumPosts = postCount },

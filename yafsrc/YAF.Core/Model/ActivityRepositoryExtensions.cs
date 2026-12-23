@@ -48,12 +48,12 @@ public static class ActivityRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+        var expression = repository.DbAccess.From<Activity>();
 
         expression.Join<User>((a, u) => u.ID == a.FromUserID).LeftJoin<Topic>((a, t) => t.ID == a.TopicID.Value)
             .Where<Activity>(a => a.UserID == userId && a.FromUserID.HasValue).OrderByDescending(a => a.Created);
 
-        var notifications = repository.DbAccess.Execute(db => db.Connection.SelectMulti<Activity, User, Topic>(expression));
+        var notifications = repository.DbAccess.Execute(db => db.SelectMulti<Activity, User, Topic>(expression).ToTuples());
 
         // the topic name is shown: only topics the user can (still) read, the topic could have been
         // moved to another forum or deleted
@@ -101,13 +101,13 @@ public static class ActivityRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+        var expression = repository.DbAccess.From<Activity>();
 
         expression.Join<Topic>((a, t) => t.ID == a.TopicID).Where<Activity>(
             a => a.UserID == userId && (a.Flags & 1024) != 1024 && (a.Flags & 4096) != 4096
                  && (a.Flags & 8192) != 8192 && (a.Flags & 16384) != 16384).OrderByDescending(a => a.Created);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Activity, Topic>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<Activity, Topic>(expression).ToTuples());
     }
 
     /// <summary>

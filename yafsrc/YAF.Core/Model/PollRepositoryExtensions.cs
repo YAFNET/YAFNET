@@ -49,11 +49,11 @@ public static class PollRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Poll>();
+        var expression = repository.DbAccess.From<Poll>();
 
         expression.Join<Choice>((p, c) => c.PollID == p.ID).Where<Poll>(p => p.ID == pollId);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Poll, Choice>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<Poll, Choice>(expression).ToTuples());
     }
 
     /// <summary>

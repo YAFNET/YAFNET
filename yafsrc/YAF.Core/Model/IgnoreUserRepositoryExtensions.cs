@@ -45,7 +45,7 @@ public static class IgnoreUserRepositoryExtensions
         
 
         var success = repository.DbAccess.Execute(
-                          db => db.Connection.Delete<IgnoreUser>(
+                          db => db.Delete<IgnoreUser>(
                               x => x.UserID == userId && x.IgnoredUserID == ignoreUserId)) ==
                       1;
 
@@ -99,10 +99,10 @@ public static class IgnoreUserRepositoryExtensions
     
     public static List<User> IgnoredUsers(this IRepository<IgnoreUser> repository, int userId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<IgnoreUser>();
+        var expression = repository.DbAccess.From<IgnoreUser>();
 
         expression.Join<User>((i, u) => u.ID == i.IgnoredUserID).Where<IgnoreUser>(u => u.UserID == userId);
 
-        return repository.DbAccess.Execute(db => db.Connection.Select<User>(expression));
+        return repository.DbAccess.Execute(db => db.Select<User>(expression));
     }
 }

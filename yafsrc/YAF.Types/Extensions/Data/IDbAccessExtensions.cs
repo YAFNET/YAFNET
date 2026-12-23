@@ -28,8 +28,6 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Text.RegularExpressions;
 
-using ServiceStack.Data;
-
 /// <summary>
 ///     The DBAccess extensions.
 /// </summary>
@@ -70,37 +68,14 @@ public static class IDbAccessExtensions
     }
 
     /// <summary>
-    /// Get an open DB connection.
+    /// Starts a query of a table; the query is run with a connection.
     /// </summary>
-    /// <param name="dbAccess">
-    /// The Database access.
-    /// </param>
-    /// <returns>
-    /// The <see cref="DbConnection"/> .
-    /// </returns>
-    public static DbConnection CreateConnectionOpen(this IDbAccess dbAccess)
-    {
-        var connection = dbAccess.CreateConnection();
-
-        if (connection.State != ConnectionState.Open)
-        {
-            // open it up...
-            connection.Open();
-        }
-
-        return connection;
-    }
-
-    /// <summary>
-    /// Resolves the database factory.
-    /// </summary>
+    /// <typeparam name="T">The type of the table.</typeparam>
     /// <param name="dbAccess">The database access.</param>
-    /// <returns>IDbConnectionFactory.</returns>
-    public static IDbConnectionFactory ResolveDbFactory(this IDbAccess dbAccess)
+    /// <returns>The new query.</returns>
+    public static Query<T> From<T>(this IDbAccess dbAccess)
     {
-        return new OrmLiteConnectionFactory(
-            dbAccess.Information.ConnectionString(),
-            OrmLiteConfig.DialectProvider);
+        return dbAccess.Dialect.From<T>();
     }
 
     /// <summary>
@@ -112,9 +87,9 @@ public static class IDbAccessExtensions
     /// <param name="where">The where.</param>
     public static void Upsert<T>(this IDbAccess dbAccess, T entity,
         Expression<Func<T, bool>> where)
-        where T : IEntity
+        where T : class, IEntity
     {
-        dbAccess.Execute(db => db.Connection.Upsert(entity, where));
+        dbAccess.Execute(db => db.Upsert(entity, where));
     }
 
     /// <summary>
@@ -133,9 +108,9 @@ public static class IDbAccessExtensions
     /// The <see cref="int"/>.
     /// </returns>
     public static int Update<T>(this IDbAccess dbAccess, T update)
-        where T : IEntity
+        where T : class, IEntity
     {
-        return dbAccess.Execute(db => db.Connection.Update(update));
+        return dbAccess.Execute(db => db.Update(update));
     }
 
     /// <summary>
@@ -159,13 +134,13 @@ public static class IDbAccessExtensions
         this IDbAccess dbAccess,
         Expression<Func<T>> updateFields,
         Expression<Func<T, bool>> where = null,
-        Action<IDbCommand> commandFilter = null)
+        Action<DbCommand> commandFilter = null)
         where T : class, IEntity, IHaveID, new()
     {
         return dbAccess.Execute(
-            db => db.Connection.UpdateAdd(
+            db => db.UpdateAdd(
                 updateFields,
-                OrmLiteConfig.DialectProvider.SqlExpression<T>().Where(where),
+                where,
                 commandFilter));
     }
 
@@ -190,10 +165,7 @@ public static class IDbAccessExtensions
         where T : class, IEntity, new()
     {
         return dbAccess.Execute(
-            db => db.Connection.UpdateOnlyFields(
-                updateFields,
-                where, //OrmLiteConfig.DialectProvider.SqlExpression<T>().Where(where),
-                null));
+            db => db.UpdateOnly(updateFields, where));
     }
 
     /// <summary>
@@ -204,7 +176,7 @@ public static class IDbAccessExtensions
         where T : class, IEntity, new()
     {
         return dbAccess.Execute(
-            db => db.Connection.TableExists<T>());
+            db => db.TableExists<T>());
     }
 
     /// <summary>
@@ -215,7 +187,7 @@ public static class IDbAccessExtensions
         where T : class, IEntity, new()
     {
         return dbAccess.Execute(
-            db => db.Connection.Exists(OrmLiteConfig.DialectProvider.SqlExpression<T>().Where(where)));
+            db => db.Exists(where));
     }
 
     /// <summary>
@@ -233,14 +205,14 @@ public static class IDbAccessExtensions
 
         try
         {
-            var infos = dbAccess.Execute(
-                db => db.Connection.SqlList<dynamic>(
-                    OrmLiteConfig.DialectProvider.DatabaseFragmentationInfo(db.Connection.Database)));
+            var sql = dbAccess.Information.GetFragmentationInfoSql();
 
-            if (infos == null)
+            if (sql is null)
             {
-                return null;
+                return $"Not Supported by {dbAccess.Dialect.ServerName} Server";
             }
+
+            var infos = dbAccess.Execute(db => db.Select<dynamic>(sql));
 
             infos.ForEach(
                 info =>
@@ -255,7 +227,7 @@ public static class IDbAccessExtensions
         }
         catch (Exception)
         {
-            return $"Not Supported by {OrmLiteConfig.DialectProvider.SQLServerName()} Server";
+            return $"Not Supported by {dbAccess.Dialect.ServerName} Server";
         }
 
         return result.ToString();
@@ -269,7 +241,7 @@ public static class IDbAccessExtensions
     public static int GetDatabaseSize(this IDbAccess dbAccess)
     {
         return dbAccess.Execute(
-            db => db.Connection.Scalar<int>(OrmLiteConfig.DialectProvider.DatabaseSize(db.Connection.Database)));
+            db => db.Scalar<int>(dbAccess.Information.GetDatabaseSizeSql()));
     }
 
     /// <summary>
@@ -282,9 +254,9 @@ public static class IDbAccessExtensions
     public static string GetSQLVersion(this IDbAccess dbAccess)
     {
         var version = dbAccess.Execute(
-            db => db.Connection.Scalar<string>(OrmLiteConfig.DialectProvider.SQLVersion()));
+            db => db.Scalar<string>(dbAccess.Information.GetVersionSql()));
 
-        var serverName = OrmLiteConfig.DialectProvider.SQLServerName();
+        var serverName = dbAccess.Dialect.ServerName;
 
         return version.StartsWith(serverName) ? version : $"{serverName} {version}";
     }
@@ -300,21 +272,21 @@ public static class IDbAccessExtensions
             db =>
                 {
                     // MySQL has no shrink of a database: OPTIMIZE TABLE frees the unused space of the tables
-                    if (OrmLiteConfig.DialectProvider.SQLServerName() == "MySQL")
+                    if (dbAccess.Dialect.Kind == DatabaseKind.MySql)
                     {
-                        return OptimizeTables(db.Connection, objectQualifier);
+                        return OptimizeTables(dbAccess, db, objectQualifier);
                     }
 
-                    var sql = OrmLiteConfig.DialectProvider.ShrinkDatabase(db.Connection.Database);
+                    var sql = dbAccess.Information.GetShrinkDatabaseSql(db.Database);
 
                     // an empty statement can not be run (the text was shown as a success)
                     if (sql.IsNotSet())
                     {
                         throw new NotSupportedException(
-                            $"Not Supported by {OrmLiteConfig.DialectProvider.SQLServerName()} Server");
+                            $"Not Supported by {dbAccess.Dialect.ServerName} Server");
                     }
 
-                    return db.Connection.Scalar<string>(sql);
+                    return db.Scalar<string>(sql);
                 });
     }
 
@@ -336,31 +308,32 @@ public static class IDbAccessExtensions
             db =>
                 {
                     // MySQL has no re-index of a database: OPTIMIZE TABLE rebuilds the tables and their indexes
-                    if (OrmLiteConfig.DialectProvider.SQLServerName() == "MySQL")
+                    if (dbAccess.Dialect.Kind == DatabaseKind.MySql)
                     {
-                        return OptimizeTables(db.Connection, objectQualifier);
+                        return OptimizeTables(dbAccess, db, objectQualifier);
                     }
 
-                    var sql = OrmLiteConfig.DialectProvider.ReIndexDatabase(db.Connection.Database, objectQualifier);
+                    var sql = dbAccess.Information.GetReIndexDatabaseSql(db.Database, objectQualifier);
 
                     // an empty statement can not be run (the text was shown as a success)
                     if (sql.IsNotSet())
                     {
                         throw new NotSupportedException(
-                            $"Not Supported by {OrmLiteConfig.DialectProvider.SQLServerName()} Server");
+                            $"Not Supported by {dbAccess.Dialect.ServerName} Server");
                     }
 
-                    return db.Connection.Scalar<string>(sql);
+                    return db.Scalar<string>(sql);
                 });
     }
 
     /// <summary>
     /// Runs OPTIMIZE TABLE (MySQL) for all tables of the forum.
     /// </summary>
+    /// <param name="dbAccess">The database access.</param>
     /// <param name="db">The database connection.</param>
     /// <param name="objectQualifier">The object qualifier (the prefix of the forum tables).</param>
     /// <returns>Returns the errors, or the number of optimized tables.</returns>
-    private static string OptimizeTables(IDbConnection db, string objectQualifier)
+    private static string OptimizeTables(IDbAccess dbAccess, IDbConnection db, string objectQualifier)
     {
         var tables = db.GetTableNames()
             .Where(t => t.StartsWith(objectQualifier ?? string.Empty, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -374,7 +347,7 @@ public static class IDbAccessExtensions
 
 #pragma warning disable S2077 // only the quoted names of the existing forum tables are formatted in (table names can't be parameters)
         cmd.CommandText =
-            $"OPTIMIZE TABLE {string.Join(", ", tables.Select(t => OrmLiteConfig.DialectProvider.GetQuotedName(t)))}";
+            $"OPTIMIZE TABLE {string.Join(", ", tables.Select(t => dbAccess.Dialect.QuoteName(t)))}";
 #pragma warning restore S2077
 
         // one row per table (and notes, e.g. InnoDB recreates the table), only the errors are shown
@@ -415,16 +388,16 @@ public static class IDbAccessExtensions
         return dbAccess.Execute(
             db =>
                 {
-                    var sql = OrmLiteConfig.DialectProvider.ChangeRecoveryMode(db.Connection.Database, recoveryMode);
+                    var sql = dbAccess.Information.GetChangeRecoveryModeSql(db.Database, recoveryMode);
 
                     // an empty statement can not be run
                     if (sql.IsNotSet())
                     {
                         throw new NotSupportedException(
-                            $"Not Supported by {OrmLiteConfig.DialectProvider.SQLServerName()} Server");
+                            $"Not Supported by {dbAccess.Dialect.ServerName} Server");
                     }
 
-                    return db.Connection.Scalar<string>(sql);
+                    return db.Scalar<string>(sql);
                 });
     }
 
@@ -451,15 +424,68 @@ public static class IDbAccessExtensions
        return dbAccess.Execute(
             db =>
                 {
-                    using var cmd = db.Connection.CreateCommand();
+                    using var cmd = db.CreateCommand();
 
                     // added so command won't timeout anymore...
                     cmd.CommandTimeout = timeOut;
                     cmd.CommandType = CommandType.Text;
                     cmd.CommandText = sql;
 
-                    return db.GetDialectProvider().InnerRunSqlExecuteReader(cmd);
+                    var results = new StringBuilder();
+
+                    try
+                    {
+                        using var reader = cmd.ExecuteReader();
+
+                        AppendResultSet(results, reader);
+
+                        reader.Close();
+
+                        if (results.Length == 0)
+                        {
+                            results.AppendLine(
+                                reader.RecordsAffected > 0
+                                    ? $"{reader.RecordsAffected} Record(s) Affected"
+                                    : "No Results Returned.");
+                        }
+                    }
+                    catch (Exception x)
+                    {
+                        results.AppendLine();
+                        results.Append($"SQL ERROR: {x.Message}");
+                    }
+
+                    return results.ToString();
                 });
+    }
+
+    /// <summary>
+    /// Writes the rows of the current result set as comma separated text: a line with the column names, and a line
+    /// with the number and the values of each row. Nothing is written without rows.
+    /// </summary>
+    /// <param name="results">The text.</param>
+    /// <param name="reader">The reader.</param>
+    private static void AppendResultSet(StringBuilder results, IDataReader reader)
+    {
+        var rowNumber = 0;
+
+        while (reader.Read())
+        {
+            if (rowNumber == 0)
+            {
+                results.AppendLine(
+                    string.Join(",", Enumerable.Range(0, reader.FieldCount).Select(reader.GetName).Prepend("RowNumber")));
+            }
+
+            rowNumber++;
+
+            results.AppendLine(
+                string.Join(
+                    ",",
+                    Enumerable.Range(0, reader.FieldCount)
+                        .Select(i => $"\"{(reader.IsDBNull(i) ? string.Empty : reader.GetValue(i))}\"")
+                        .Prepend($"\"{rowNumber}\"")));
+        }
     }
 
     /// <summary>
@@ -485,18 +511,19 @@ public static class IDbAccessExtensions
     {
         var statements = Regex.Split(script, "\\sGO\\s", RegexOptions.IgnoreCase, Constants.Constants.Regex.Timeout).ToList();
 
-        using var trans = dbAccess.CreateConnectionOpen().BeginTransaction();
+        using var connection = dbAccess.CreateConnectionOpen();
+        using var trans = connection.BeginTransaction();
 
         statements.Select(sql0 => sql0.Trim()).Where(sql => sql.Length > 0).ForEach(
             sql =>
                 {
                     try
                     {
-                        using var cmd = trans.Connection.CreateCommand();
+                        // the command uses the transaction of the connection
+                        using var cmd = connection.CreateCommand();
 
                         // added so command won't timeout anymore...
                         cmd.CommandTimeout = timeOut;
-                        cmd.Transaction = trans;
                         cmd.CommandType = CommandType.Text;
                         cmd.CommandText = sql.Trim();
                         cmd.ExecuteNonQuery();

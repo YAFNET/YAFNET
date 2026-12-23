@@ -61,7 +61,7 @@ public static class AttachmentRepositoryExtensions
             return usages;
         }
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+        var expression = repository.DbAccess.From<Message>();
 
         expression.Join<Topic>((m, t) => t.ID == m.TopicID)
             .Where<Message, Topic>((m, t) => (m.Flags & 8) != 8 && (t.Flags & 8) != 8);
@@ -74,10 +74,11 @@ public static class AttachmentRepositoryExtensions
             string.Join(
                 " OR ",
                 patterns.Select(
-                    (_, index) => $"LOWER({expression.Column<Message>(m => m.MessageText, true)}) LIKE {{{index}}}")),
-            patterns.Select(pattern => (object)$"%{pattern}%").ToArray());
+                    (_, index) => $"LOWER({expression.Column<Message>(m => m.MessageText, true)}) LIKE @pattern{index}")),
+            patterns.Select((pattern, index) => (Name: $"pattern{index}", Value: (object)$"%{pattern}%"))
+                .ToDictionary(parameter => parameter.Name, parameter => parameter.Value));
 
-        var messages = repository.DbAccess.Execute(db => db.Connection.SelectMulti<Message, Topic>(expression));
+        var messages = repository.DbAccess.Execute(db => db.SelectMulti<Message, Topic>(expression).ToTuples());
 
         foreach (var (message, topic) in messages)
         {
@@ -128,17 +129,17 @@ public static class AttachmentRepositoryExtensions
         int? pageIndex = 0,
         int? pageSize = 10000000)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+        var expression = repository.DbAccess.From<User>();
 
         expression.Join<Attachment>((user, attach) => attach.UserID == user.ID);
 
         expression.Where(u => u.BoardID == boardId);
 
-        count = repository.DbAccess.Execute(db => db.Connection.Count(expression)).ToType<int>();
+        count = repository.DbAccess.Execute(db => db.RowCount(expression)).ToType<int>();
 
         expression.OrderByDescending<Attachment>(item => item.ID).Page(pageIndex + 1, pageSize);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<User, Attachment>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<User, Attachment>(expression).ToTuples());
     }
 
     /// <summary>
@@ -152,11 +153,11 @@ public static class AttachmentRepositoryExtensions
     /// </returns>
     public static List<Message> GetMessageAttachments(this IRepository<Attachment> repository)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+        var expression = repository.DbAccess.From<Message>();
 
         expression.Join<Attachment>((m, a) => a.MessageID == m.ID);
 
-        return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+        return repository.DbAccess.Execute(db => db.Select(expression));
     }
 
     /// <summary>

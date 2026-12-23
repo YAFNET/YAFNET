@@ -38,7 +38,7 @@ public class Medal : IEntity, IHaveBoardID, IHaveID
     [StringLength(100)]
     public string Name { get; set; }
 
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Description { get; set; }
 
     [Required]

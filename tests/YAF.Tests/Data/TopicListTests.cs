@@ -21,7 +21,7 @@
 
 namespace YAF.Tests.Data;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;

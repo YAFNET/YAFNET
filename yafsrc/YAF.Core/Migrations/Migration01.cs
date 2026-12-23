@@ -21,7 +21,7 @@
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
@@ -102,12 +102,12 @@ public class Migration01 : MigrationBase
         }
 
         // define COLLATION for mysql
-        if (OrmLiteConfig.DialectProvider.SQLServerName() != "MySQL")
+        if (this.Db.GetDialect().Kind != DatabaseKind.MySql)
         {
             return;
         }
 
-        this.Db.ExecuteSql($"ALTER TABLE {this.Db.GetTableName<Topic>()} CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;");
-        this.Db.ExecuteSql($"ALTER TABLE {this.Db.GetTableName<Topic>()} MODIFY Topic TEXT CHARSET utf8mb4;");
+        this.Db.Execute($"ALTER TABLE {this.Db.GetTableName<Topic>()} CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;");
+        this.Db.Execute($"ALTER TABLE {this.Db.GetTableName<Topic>()} MODIFY Topic TEXT CHARSET utf8mb4;");
     }
 }

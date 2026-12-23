@@ -22,7 +22,6 @@ namespace YAF.Core.Extensions;
 
 using System.Data.Common;
 
-using YAF.Types.Extensions.Data;
 
 /// <summary>
 /// The db access extensions.
@@ -32,19 +31,19 @@ public static class DbAccessV2Extensions
     /// <summary>
     /// The replace command text.
     /// </summary>
-    /// <param name="dbCommand">
+    /// <param name="db">
     /// The db command.
     /// </param>
-    public static DbCommand ReplaceCommandText(this DbCommand dbCommand)
+    public static DbCommand ReplaceCommandText(this DbCommand db)
     {
-        var commandText = dbCommand.CommandText;
+        var commandText = db.CommandText;
 
         commandText = commandText.Replace("{databaseOwner}", Config.DatabaseOwner);
         commandText = commandText.Replace("{objectQualifier}", Config.DatabaseObjectQualifier);
 
-        dbCommand.CommandText = commandText;
+        db.CommandText = commandText;
 
-        return dbCommand;
+        return db;
     }
 
     /// <summary>

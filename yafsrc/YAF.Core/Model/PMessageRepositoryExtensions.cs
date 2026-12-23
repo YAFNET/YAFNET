@@ -45,20 +45,20 @@ public static class PMessageRepositoryExtensions
         var deleted = repository.DbAccess.Execute(
             db =>
                 {
-                    var users = db.Connection.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID);
-                    var readMessages = db.Connection.From<PMessage>().Where(p => p.Created < readDate).Select(p => p.ID);
+                    var users = db.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID);
+                    var readMessages = db.From<PMessage>().Where(p => p.Created < readDate).Select(p => p.ID);
 
-                    return db.Connection.Delete<UserPMessage>(
+                    return db.Delete<UserPMessage>(
                         x => Sql.In(x.UserID, users) && Sql.In(x.PMessageID, readMessages) && (x.Flags & 1) == 1);
                 });
 
         deleted += repository.DbAccess.Execute(
             db =>
                 {
-                    var users = db.Connection.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID);
-                    var unreadMessages = db.Connection.From<PMessage>().Where(p => p.Created < unreadDate).Select(p => p.ID);
+                    var users = db.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID);
+                    var unreadMessages = db.From<PMessage>().Where(p => p.Created < unreadDate).Select(p => p.ID);
 
-                    return db.Connection.Delete<UserPMessage>(
+                    return db.Delete<UserPMessage>(
                         x => Sql.In(x.UserID, users) && Sql.In(x.PMessageID, unreadMessages) && (x.Flags & 1) != 1);
                 });
 
@@ -66,13 +66,13 @@ public static class PMessageRepositoryExtensions
         repository.DbAccess.Execute(
             db =>
                 {
-                    var q = db.Connection.From<PMessage>();
+                    var q = db.From<PMessage>();
 
-                    q.UnsafeWhere(
+                    q.Where(
                         $@"not exists (select 1 from {q.Table<UserPMessage>()} where {q.Column<UserPMessage>(x => x.PMessageID, true)} 
                                                                                        = {q.Column<PMessage>(p => p.ID, true)})");
 
-                    return db.Connection.Delete(q);
+                    return db.Delete(q);
                 });
 
         return deleted;
@@ -91,7 +91,7 @@ public static class PMessageRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+        var expression = repository.DbAccess.From<User>();
 
         expression.Join<UserGroup>((a, b) => b.UserID == a.ID).Join<UserGroup, Group>((b, c) => c.ID == b.GroupID)
             .Join<Rank>((a, d) => d.ID == a.RankID).Where<User>(a => a.ID == userId)
@@ -99,7 +99,7 @@ public static class PMessageRepositoryExtensions
             .Select<Group, Rank>((c, d) => new { GroupLimit = c.PMLimit, RankLimit = d.PMLimit });
 
         var limit = repository.DbAccess
-            .Execute(db => db.Connection.Single<(int GroupLimit, int? RankLimit)>(expression));
+            .Execute(db => db.Single<(int GroupLimit, int? RankLimit)>(expression));
 
         var numberAllowed = limit.RankLimit ?? 0;
 
@@ -109,20 +109,20 @@ public static class PMessageRepositoryExtensions
         }
 
         // -- get count of pm's in user's sent items
-        var countOutBoxExpression = OrmLiteConfig.DialectProvider.SqlExpression<UserPMessage>();
+        var countOutBoxExpression = repository.DbAccess.From<UserPMessage>();
 
         countOutBoxExpression.Join<PMessage>((a, b) => a.PMessageID == b.ID).Where<UserPMessage, PMessage>(
             (a, b) => (a.Flags & 2) == 2 && b.FromUserID == userId);
 
-        var numberOut = repository.DbAccess.Execute(db => db.Connection.Count(countOutBoxExpression)).ToType<int>();
+        var numberOut = repository.DbAccess.Execute(db => db.RowCount(countOutBoxExpression)).ToType<int>();
 
         // -- get count of pm's in user's received items
-        var countInBoxExpression = OrmLiteConfig.DialectProvider.SqlExpression<PMessage>();
+        var countInBoxExpression = repository.DbAccess.From<PMessage>();
 
         countInBoxExpression.Join<UserPMessage>((a, b) => b.PMessageID == a.ID).Where<PMessage, UserPMessage>(
             (a, b) => (b.Flags & 8) != 8 && b.UserID == userId);
 
-        var numberIn = repository.DbAccess.Execute(db => db.Connection.Count(countInBoxExpression)).ToType<int>();
+        var numberIn = repository.DbAccess.Execute(db => db.RowCount(countInBoxExpression)).ToType<int>();
 
         var count = new PMessageCount
                     {
@@ -256,14 +256,14 @@ public static class PMessageRepositoryExtensions
         return repository.DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<PMessage>();
+                    var expression = repository.DbAccess.From<PMessage>();
 
                     expression.Join<UserPMessage>((a, b) => a.ID == b.PMessageID)
                         .Join<UserPMessage, User>(
-                            (b, c) => b.UserID == Sql.TableAlias(c.ID, "c"),
-                            db.Connection.TableAlias("c")).Join<User>(
-                            (a, d) => a.FromUserID == Sql.TableAlias(d.ID, "d"),
-                            db.Connection.TableAlias("d"));
+                            (b, c) => b.UserID == Sql.Alias(c.ID, "c"),
+                            "c").Join<User>(
+                            (a, d) => a.FromUserID == Sql.Alias(d.ID, "d"),
+                            "d");
 
                     switch (view)
                     {
@@ -340,27 +340,27 @@ public static class PMessageRepositoryExtensions
                                                 PMessageID = a.ID,
                                                 UserPMessageID = b.ID,
                                                 a.FromUserID,
-                                                FromUser = Sql.TableAlias(d.Name, "d"),
-                                                FromUserDisplayName = Sql.TableAlias(d.DisplayName, "d"),
-                                                FromStyle = Sql.TableAlias(d.UserStyle, "d"),
-                                                FromSuspended = Sql.TableAlias(d.Suspended, "d"),
+                                                FromUser = Sql.Alias(d.Name, "d"),
+                                                FromUserDisplayName = Sql.Alias(d.DisplayName, "d"),
+                                                FromStyle = Sql.Alias(d.UserStyle, "d"),
+                                                FromSuspended = Sql.Alias(d.Suspended, "d"),
                                                 ToUserID = b.UserID,
-                                                ToUser = Sql.TableAlias(c.Name, "c"),
-                                                ToUserDisplayName = Sql.TableAlias(c.DisplayName, "c"),
-                                                ToStyle = Sql.TableAlias(c.UserStyle, "c"),
-                                                ToSuspended = Sql.TableAlias(c.Suspended, "c"),
+                                                ToUser = Sql.Alias(c.Name, "c"),
+                                                ToUserDisplayName = Sql.Alias(c.DisplayName, "c"),
+                                                ToStyle = Sql.Alias(c.UserStyle, "c"),
+                                                ToSuspended = Sql.Alias(c.Suspended, "c"),
                                                 a.Created,
                                                 a.Subject,
                                                 a.Body,
                                                 a.Flags,
                                                 UserPMFlags = b.Flags,
-                                                IsRead = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<UserPMessage>(x => x.Flags, true)}&1")})"),
+                                                IsRead = Sql.Raw<bool>($"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<UserPMessage>(x => x.Flags, true)}&1")})"),
                                                 b.IsReply,
-                                                IsInOutbox = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<UserPMessage>(x => x.Flags, true)}&2")})"),
-                                                IsDeleted = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<UserPMessage>(x => x.Flags, true)}&8")})")
+                                                IsInOutbox = Sql.Raw<bool>($"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<UserPMessage>(x => x.Flags, true)}&2")})"),
+                                                IsDeleted = Sql.Raw<bool>($"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<UserPMessage>(x => x.Flags, true)}&8")})")
                                             });
 
-                    return db.Connection.Select<PagedPm>(expression);
+                    return db.Select<PagedPm>(expression);
                 });
     }
 
@@ -389,11 +389,11 @@ public static class PMessageRepositoryExtensions
         var messages = repository.DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<PMessage>();
+                    var expression = repository.DbAccess.From<PMessage>();
 
                     expression.Join<UserPMessage>((a, b) => a.ID == b.PMessageID)
-                        .Join<UserPMessage, User>((b, c) => b.UserID == Sql.TableAlias(c.ID, "c"), db.Connection.TableAlias("c"))
-                        .Join<User>((a, d) => a.FromUserID == Sql.TableAlias(d.ID, "d"), db.Connection.TableAlias("d"))
+                        .Join<UserPMessage, User>((b, c) => b.UserID == Sql.Alias(c.ID, "c"), "c")
+                        .Join<User>((a, d) => a.FromUserID == Sql.Alias(d.ID, "d"), "d")
                         .Where<UserPMessage>(b => b.ID == userPMessageId).OrderBy<PMessage>(a => a.Created)
                         .Select<PMessage, UserPMessage, User, User>(
                             (a, b, c, d) => new
@@ -402,31 +402,31 @@ public static class PMessageRepositoryExtensions
                                                     PMessageID = a.ID,
                                                     UserPMessageID = b.ID,
                                                     a.FromUserID,
-                                                    FromUser = Sql.TableAlias(d.Name, "d"),
-                                                    FromUserDisplayName = Sql.TableAlias(d.DisplayName, "d"),
-                                                    FromStyle = Sql.TableAlias(d.UserStyle, "d"),
-                                                    FromSuspended = Sql.TableAlias(d.Suspended, "d"),
-                                                    FromAvatar = Sql.TableAlias(d.Avatar, "d"),
-#pragma warning disable S1125 // the boolean literal is needed by the OrmLite expression
-                                                    FromHasAvatarImage = Sql.TableAlias(d.AvatarImage, "d") != null ? true : false,
+                                                    FromUser = Sql.Alias(d.Name, "d"),
+                                                    FromUserDisplayName = Sql.Alias(d.DisplayName, "d"),
+                                                    FromStyle = Sql.Alias(d.UserStyle, "d"),
+                                                    FromSuspended = Sql.Alias(d.Suspended, "d"),
+                                                    FromAvatar = Sql.Alias(d.Avatar, "d"),
+#pragma warning disable S1125 // the boolean literal is needed by the query
+                                                    FromHasAvatarImage = Sql.Alias(d.AvatarImage, "d") != null ? true : false,
 #pragma warning restore S1125
                                                     ToUserID = b.UserID,
-                                                    ToUser = Sql.TableAlias(c.Name, "c"),
-                                                    ToUserDisplayName = Sql.TableAlias(c.DisplayName, "c"),
-                                                    ToStyle = Sql.TableAlias(c.UserStyle, "c"),
-                                                    ToSuspended = Sql.TableAlias(c.Suspended, "c"),
+                                                    ToUser = Sql.Alias(c.Name, "c"),
+                                                    ToUserDisplayName = Sql.Alias(c.DisplayName, "c"),
+                                                    ToStyle = Sql.Alias(c.UserStyle, "c"),
+                                                    ToSuspended = Sql.Alias(c.Suspended, "c"),
                                                     a.Created,
                                                     a.Subject,
                                                     a.Body,
                                                     a.Flags,
                                                     UserPMFlags = b.Flags,
-                                                    IsRead = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<UserPMessage>(x => x.Flags, true)}&1")})"),
+                                                    IsRead = Sql.Raw<bool>($"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<UserPMessage>(x => x.Flags, true)}&1")})"),
                                                     b.IsReply,
-                                                    IsInOutbox = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<UserPMessage>(x => x.Flags, true)}&2")})"),
-                                                    IsDeleted = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<UserPMessage>(x => x.Flags, true)}&8")})")
+                                                    IsInOutbox = Sql.Raw<bool>($"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<UserPMessage>(x => x.Flags, true)}&2")})"),
+                                                    IsDeleted = Sql.Raw<bool>($"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<UserPMessage>(x => x.Flags, true)}&8")})")
                                                 });
 
-                    return db.Connection.Select<PagedPm>(expression);
+                    return db.Select<PagedPm>(expression);
                 });
 
         if (messages.NullOrEmpty())
@@ -527,11 +527,11 @@ public static class PMessageRepositoryExtensions
         var messages = repository.DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<PMessage>();
+                    var expression = repository.DbAccess.From<PMessage>();
 
                     expression.Join<UserPMessage>((a, b) => a.ID == b.PMessageID)
-                        .Join<UserPMessage, User>((b, c) => b.UserID == Sql.TableAlias(c.ID, "c"), db.Connection.TableAlias("c"))
-                        .Join<User>((a, d) => a.FromUserID == Sql.TableAlias(d.ID, "d"), db.Connection.TableAlias("d"))
+                        .Join<UserPMessage, User>((b, c) => b.UserID == Sql.Alias(c.ID, "c"), "c")
+                        .Join<User>((a, d) => a.FromUserID == Sql.Alias(d.ID, "d"), "d")
                         .Where<PMessage>(b => b.ReplyTo == replyPMessageId)
                         .Where<UserPMessage>(u => u.UserID == BoardContext.Current.PageUserID)
                         .OrderBy<PMessage>(a => a.Created)
@@ -542,30 +542,30 @@ public static class PMessageRepositoryExtensions
                                                     PMessageID = a.ID,
                                                     UserPMessageID = b.ID,
                                                     a.FromUserID,
-                                                    FromUser = Sql.TableAlias(d.Name, "d"),
-                                                    FromUserDisplayName = Sql.TableAlias(d.DisplayName, "d"),
-                                                    FromStyle = Sql.TableAlias(d.UserStyle, "d"),
-                                                    FromSuspended = Sql.TableAlias(d.Suspended, "d"),
-                                                    FromAvatar = Sql.TableAlias(d.Avatar, "d"),
-#pragma warning disable S1125 // the boolean literal is needed by the OrmLite expression
-                                                    FromHasAvatarImage = Sql.TableAlias(d.AvatarImage, "d") != null ? true : false,
+                                                    FromUser = Sql.Alias(d.Name, "d"),
+                                                    FromUserDisplayName = Sql.Alias(d.DisplayName, "d"),
+                                                    FromStyle = Sql.Alias(d.UserStyle, "d"),
+                                                    FromSuspended = Sql.Alias(d.Suspended, "d"),
+                                                    FromAvatar = Sql.Alias(d.Avatar, "d"),
+#pragma warning disable S1125 // the boolean literal is needed by the query
+                                                    FromHasAvatarImage = Sql.Alias(d.AvatarImage, "d") != null ? true : false,
 #pragma warning restore S1125
                                                     ToUserID = b.UserID,
-                                                    ToUser = Sql.TableAlias(c.Name, "c"),
-                                                    ToUserDisplayName = Sql.TableAlias(c.DisplayName, "c"),
-                                                    ToStyle = Sql.TableAlias(c.UserStyle, "c"),
-                                                    ToSuspended = Sql.TableAlias(c.Suspended, "c"),
+                                                    ToUser = Sql.Alias(c.Name, "c"),
+                                                    ToUserDisplayName = Sql.Alias(c.DisplayName, "c"),
+                                                    ToStyle = Sql.Alias(c.UserStyle, "c"),
+                                                    ToSuspended = Sql.Alias(c.Suspended, "c"),
                                                     a.Created,
                                                     a.Subject,
                                                     a.Body,
                                                     a.Flags,
                                                     UserPMFlags = b.Flags,
                                                     b.IsReply,
-                                                    IsInOutbox = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<UserPMessage>(x => x.Flags, true)}&2")})"),
-                                                    IsDeleted = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<UserPMessage>(x => x.Flags, true)}&8")})")
+                                                    IsInOutbox = Sql.Raw<bool>($"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<UserPMessage>(x => x.Flags, true)}&2")})"),
+                                                    IsDeleted = Sql.Raw<bool>($"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<UserPMessage>(x => x.Flags, true)}&8")})")
                                                 });
 
-                    return db.Connection.Select<PagedPm>(expression);
+                    return db.Select<PagedPm>(expression);
                 });
 
         return [.. messages.OrderBy(m => m.Created).ThenBy(m => m.PMessageID)];

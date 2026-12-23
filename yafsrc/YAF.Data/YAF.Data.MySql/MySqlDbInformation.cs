@@ -92,10 +92,10 @@ public class MySqlDbInformation : IDbInformation
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
-    /// <param name="dbCommand">
-    /// The database command.
+    /// <param name="db">
+    /// The open connection.
     /// </param>
-    public bool CreateViews(IDbAccess dbAccess, IDbCommand dbCommand)
+    public bool CreateViews(IDbAccess dbAccess, IDbConnection db)
     {
         var vaccessGroupSelect = new StringBuilder();
 
@@ -121,22 +121,22 @@ public class MySqlDbInformation : IDbInformation
 
         vaccessGroupSelect.AppendFormat(
             " {0}.{1} AS b",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<UserGroup>());
+            db.Database,
+            db.GetTableName<UserGroup>());
         vaccessGroupSelect.AppendFormat(
             " INNER JOIN {0}.{1} AS c on c.GroupID=b.GroupID",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<ForumAccess>());
+            db.Database,
+            db.GetTableName<ForumAccess>());
         vaccessGroupSelect.AppendFormat(
             " INNER JOIN {0}.{1} AS d on d.AccessMaskID=c.AccessMaskID",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<AccessMask>());
+            db.Database,
+            db.GetTableName<AccessMask>());
         vaccessGroupSelect.AppendFormat(
             " INNER JOIN {0}.{1} AS e on e.GroupID=b.GroupID",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<Group>());
+            db.Database,
+            db.GetTableName<Group>());
 
-        dbCommand.Connection.CreateView<vaccess_group>(vaccessGroupSelect);
+        db.CreateView<vaccess_group>(vaccessGroupSelect.ToString());
 
         var vaccessNullSelect = new StringBuilder();
 
@@ -158,9 +158,9 @@ public class MySqlDbInformation : IDbInformation
 
         vaccessNullSelect.Append(" from");
 
-        vaccessNullSelect.AppendFormat(" {0}.{1} AS a", dbCommand.Connection.Database, dbCommand.Connection.GetTableName<User>());
+        vaccessNullSelect.AppendFormat(" {0}.{1} AS a", db.Database, db.GetTableName<User>());
 
-        dbCommand.Connection.CreateView<vaccess_null>(vaccessNullSelect);
+        db.CreateView<vaccess_null>(vaccessNullSelect.ToString());
 
         var vaccessUserSelect = new StringBuilder();
 
@@ -183,14 +183,14 @@ public class MySqlDbInformation : IDbInformation
         vaccessUserSelect.Append(" from");
         vaccessUserSelect.AppendFormat(
             " {0}.{1} AS b",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<UserForum>());
+            db.Database,
+            db.GetTableName<UserForum>());
         vaccessUserSelect.AppendFormat(
             " INNER JOIN {0}.{1} AS c on c.AccessMaskID=b.AccessMaskID",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<AccessMask>());
+            db.Database,
+            db.GetTableName<AccessMask>());
 
-        dbCommand.Connection.CreateView<vaccess_user>(vaccessUserSelect);
+        db.CreateView<vaccess_user>(vaccessUserSelect.ToString());
 
         var vaccessFullSelect = new StringBuilder();
 
@@ -210,12 +210,12 @@ public class MySqlDbInformation : IDbInformation
         vaccessFullSelect.Append("0 AS AdminGroup ");
 
         vaccessFullSelect.AppendFormat("FROM {0}.{1} AS b ",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<UserForum>());
+            db.Database,
+            db.GetTableName<UserForum>());
 
         vaccessFullSelect.AppendFormat("INNER JOIN {0}.{1} AS c ",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<AccessMask>());
+            db.Database,
+            db.GetTableName<AccessMask>());
 
         vaccessFullSelect.Append("ON c.AccessMaskID = b.AccessMaskID ");
 
@@ -236,20 +236,20 @@ public class MySqlDbInformation : IDbInformation
         vaccessFullSelect.Append("e.Flags & 1 AS AdminGroup");
 
         vaccessFullSelect.AppendFormat(" FROM {0}.{1} AS b",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<UserGroup>());
+            db.Database,
+            db.GetTableName<UserGroup>());
 
         vaccessFullSelect.AppendFormat(" INNER JOIN {0}.{1} AS c ON c.GroupID = b.GroupID ",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<ForumAccess>());
+            db.Database,
+            db.GetTableName<ForumAccess>());
 
         vaccessFullSelect.AppendFormat(" INNER JOIN {0}.{1} AS d ON d.AccessMaskID = c.AccessMaskID ",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<AccessMask>());
+            db.Database,
+            db.GetTableName<AccessMask>());
 
         vaccessFullSelect.AppendFormat(" INNER JOIN {0}.{1} e ON e.GroupID = b.GroupID ",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<Group>());
+            db.Database,
+            db.GetTableName<Group>());
 
         vaccessFullSelect.Append(" UNION ALL ");
         vaccessFullSelect.Append(" SELECT ");
@@ -268,10 +268,10 @@ public class MySqlDbInformation : IDbInformation
         vaccessFullSelect.Append("0 AS AdminGroup ");
 
         vaccessFullSelect.AppendFormat("FROM {0}.{1} AS a",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<User>());
+            db.Database,
+            db.GetTableName<User>());
 
-        dbCommand.Connection.CreateView<vaccessfull>(vaccessFullSelect);
+        db.CreateView<vaccessfull>(vaccessFullSelect.ToString());
 
         var vaccessSelect = new StringBuilder();
 
@@ -285,19 +285,19 @@ public class MySqlDbInformation : IDbInformation
         vaccessSelect.Append("(SELECT COUNT(1) AS Expr1 ");
 
         vaccessSelect.AppendFormat("FROM {0}.{1} AS v",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<UserGroup>());
+            db.Database,
+            db.GetTableName<UserGroup>());
         vaccessSelect.AppendFormat(" INNER JOIN {0}.{1} AS w ON v.GroupID = w.GroupID",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<Group>());
+            db.Database,
+            db.GetTableName<Group>());
 
         vaccessSelect.AppendFormat(" CROSS JOIN  {0}.{1} AS x",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<ForumAccess>());
+            db.Database,
+            db.GetTableName<ForumAccess>());
 
         vaccessSelect.AppendFormat(" CROSS JOIN  {0}.{1} AS y",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<AccessMask>());
+            db.Database,
+            db.GetTableName<AccessMask>());
 
         vaccessSelect.Append(" WHERE(v.UserID = a.UserID)");
         vaccessSelect.Append(" AND(x.GroupID = w.GroupID)");
@@ -315,20 +315,20 @@ public class MySqlDbInformation : IDbInformation
         vaccessSelect.Append("MAX(x_1.DeleteAccess) AS DeleteAccess");
 
         vaccessSelect.AppendFormat(" FROM {0}.{1} x_1 ",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<vaccessfull>());
+            db.Database,
+            db.GetTableName<vaccessfull>());
 
         vaccessSelect.AppendFormat(" INNER JOIN  {0}.{1} AS a ON a.UserID = x_1.UserID ",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<UserGroup>());
+            db.Database,
+            db.GetTableName<UserGroup>());
 
         vaccessSelect.AppendFormat(" INNER JOIN {0}.{1} AS b ON b.GroupID = a.GroupID ",
-            dbCommand.Connection.Database,
-            dbCommand.Connection.GetTableName<Group>());
+            db.Database,
+            db.GetTableName<Group>());
 
         vaccessSelect.Append(" GROUP BY a.UserID, x_1.ForumID");
 
-        dbCommand.Connection.CreateView<VAccess>(vaccessSelect);
+        db.CreateView<VAccess>(vaccessSelect.ToString());
 
         return true;
     }
@@ -339,11 +339,82 @@ public class MySqlDbInformation : IDbInformation
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
-    /// <param name="dbCommand">
-    /// The database command.
+    /// <param name="db">
+    /// The open connection.
     /// </param>
-    public bool CreateIndexViews(IDbAccess dbAccess, IDbCommand dbCommand)
+    public bool CreateIndexViews(IDbAccess dbAccess, IDbConnection db)
     {
         return true;
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the version of the database server.
+    /// </summary>
+    /// <returns>The SQL.</returns>
+    public string GetVersionSql()
+    {
+        return "SELECT VERSION()";
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the size of the database.
+    /// </summary>
+    /// <returns>The SQL, it returns the size in MB.</returns>
+    public string GetDatabaseSizeSql()
+    {
+        return "SELECT CAST(ROUND(SUM(DATA_LENGTH + INDEX_LENGTH) / 1048576) AS SIGNED) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()";
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the fragmentation of the tables or indexes.
+    /// </summary>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetFragmentationInfoSql()
+    {
+        return """
+               SELECT TABLE_NAME AS table_name, ENGINE AS engine,
+                   ROUND(DATA_LENGTH / 1048576, 2) AS data_mb,
+                   ROUND(INDEX_LENGTH / 1048576, 2) AS index_mb,
+                   ROUND(DATA_FREE / 1048576, 2) AS free_mb,
+                   ROUND(100 * DATA_FREE / NULLIF(DATA_LENGTH + INDEX_LENGTH + DATA_FREE, 0), 2) AS free_percent
+               FROM information_schema.TABLES
+               WHERE TABLE_SCHEMA = DATABASE() AND TABLE_TYPE = 'BASE TABLE'
+               ORDER BY free_percent DESC, TABLE_NAME
+               """;
+    }
+
+    /// <summary>
+    /// Gets the statement that frees the unused space of the database.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetShrinkDatabaseSql(string databaseName)
+    {
+        // the tables are optimized instead
+        return null;
+    }
+
+    /// <summary>
+    /// Gets the statement that builds the indexes again.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <param name="objectQualifier">The start of the table names of the forum.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetReIndexDatabaseSql(string databaseName, string objectQualifier)
+    {
+        // the tables are optimized instead
+        return null;
+    }
+
+    /// <summary>
+    /// Gets the statement that changes the recovery mode of the database.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <param name="recoveryMode">The recovery mode.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetChangeRecoveryModeSql(string databaseName, string recoveryMode)
+    {
+        // MySQL has no recovery mode
+        return null;
     }
 }

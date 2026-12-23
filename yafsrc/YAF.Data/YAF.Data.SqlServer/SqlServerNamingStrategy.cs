@@ -22,20 +22,18 @@
 namespace YAF.Data.SqlServer;
 
 /// <summary>
-/// The YAF SQL Server 2012 ORM lite dialect provider.
+/// The names of the tables and views on SQL Server: they are in the schema of the forum (<c>YAF.DatabaseOwner</c>,
+/// e.g. <c>dbo</c>). The login of the forum can have another default schema, the tables would not be found there.
 /// </summary>
-public class YafSqlServer2012OrmLiteDialectProvider : SqlServer2012OrmLiteDialectProvider
+public class SqlServerNamingStrategy : ForumNamingStrategy
 {
     /// <summary>
-    /// Initializes a new instance of the <see cref="YafSqlServer2012OrmLiteDialectProvider"/> class.
+    /// Gets the schema of the table or view.
     /// </summary>
-    public YafSqlServer2012OrmLiteDialectProvider()
+    /// <param name="tableName">The name of the model.</param>
+    /// <returns>The schema of the forum.</returns>
+    public override string GetSchema(string tableName)
     {
-        this.NamingStrategy = new YafNamingStrategyBaseOverride();
+        return Config.DatabaseOwner;
     }
-
-    /// <summary>
-    /// Gets or sets the instance.
-    /// </summary>
-    public new static YafSqlServer2012OrmLiteDialectProvider Instance { get; set; } = new ();
 }

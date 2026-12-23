@@ -46,9 +46,7 @@ public static class MedalRepositoryExtensions
         List<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int Flags, DateTime DateAwarded)>
         ListUserMedals(this IRepository<Medal> repository, int userId)
     {
-        
-
-        var expressionUser = OrmLiteConfig.DialectProvider.SqlExpression<Medal>();
+        var expressionUser = repository.DbAccess.From<Medal>();
 
         expressionUser.Join<UserMedal>((a, b) => b.MedalID == a.ID).Where<UserMedal>(b => b.UserID == userId)
             .Select<Medal, UserMedal>(
@@ -59,7 +57,7 @@ public static class MedalRepositoryExtensions
                                   Message = b.Message != null ? b.Message : a.Message,
                                   a.MedalURL,
                                   b.SortOrder,
-#pragma warning disable S1125 // the boolean literal is needed by the OrmLite expression
+#pragma warning disable S1125 // the boolean literal is needed by the query
                                   Hide = (a.Flags & 4) == 0 ? false : b.Hide,
 #pragma warning restore S1125
                                   a.Flags,
@@ -67,11 +65,11 @@ public static class MedalRepositoryExtensions
                               });
 
         var userMedals = repository.DbAccess.Execute(
-            db => db.Connection
+            db => db
                 .Select<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int
                     Flags, DateTime DateAwarded)>(expressionUser));
 
-        var expressionUserGroup = OrmLiteConfig.DialectProvider.SqlExpression<Medal>();
+        var expressionUserGroup = repository.DbAccess.From<Medal>();
 
         expressionUserGroup.Join<GroupMedal>((a, b) => b.MedalID == a.ID)
             .Join<GroupMedal, UserGroup>((b, c) => c.GroupID == b.GroupID).Where<UserGroup>(c => c.UserID == userId)
@@ -83,17 +81,19 @@ public static class MedalRepositoryExtensions
                                   Message = b.Message != null ? b.Message : a.Message,
                                   a.MedalURL,
                                   b.SortOrder,
-#pragma warning disable S1125 // the boolean literal is needed by the OrmLite expression
+#pragma warning disable S1125 // the boolean literal is needed by the query
                                   Hide = (a.Flags & 4) == 0 ? false : b.Hide,
 #pragma warning restore S1125
-                                  a.Flags,
-                                  DateAwarded = default(DateTime)
+                                  a.Flags
                               });
 
         var userGroupMedals = repository.DbAccess.Execute(
-            db => db.Connection
+            db => db
                 .Select<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int
-                    Flags, DateTime DateAwarded)>(expressionUserGroup));
+                    Flags)>(expressionUserGroup))
+            .Select(
+                medal => (medal.MedalID, medal.Name, medal.Message, medal.MedalURL, medal.SortOrder, medal.Hide, medal.Flags,
+                          DateAwarded: default(DateTime))).ToList();
 
         // one entry per medal (the award of the user first): a medal of several groups was listed more than once, and a
         // medal hidden in one award was still shown when the user had it from another award

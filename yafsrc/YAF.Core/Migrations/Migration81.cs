@@ -21,7 +21,7 @@
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using System.Data;
 
@@ -44,11 +44,11 @@ public class Migration81 : IRepositoryMigration, IHaveServiceLocator
     public void MigrateDatabase(IDbAccess dbAccess)
     {
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                UpgradeTable(this.GetRepository<ProfileDefinition>(), dbCommand);
+                UpgradeTable(this.GetRepository<ProfileDefinition>(), db);
 
-                UpgradeTable(this.GetRepository<User>(), dbCommand);
+                UpgradeTable(this.GetRepository<User>(), db);
 
                 ///////////////////////////////////////////////////////////
 
@@ -56,23 +56,23 @@ public class Migration81 : IRepositoryMigration, IHaveServiceLocator
             });
     }
 
-    private static void UpgradeTable(IRepository<User> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<User> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnExists<User>("Password"))
+        if (db.ColumnExists<User>("Password"))
         {
-            dbCommand.Connection.DropColumn<User>("Password");
+            db.DropColumn<User>("Password");
         }
     }
 
-    private static void UpgradeTable(IRepository<ProfileDefinition> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<ProfileDefinition> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<ProfileDefinition>(x => x.ShowOnRegisterPage))
+        if (!db.ColumnExists<ProfileDefinition>(x => x.ShowOnRegisterPage))
         {
-            dbCommand.Connection.AddColumn<ProfileDefinition>(x => x.ShowOnRegisterPage);
+            db.AddColumn<ProfileDefinition>(x => x.ShowOnRegisterPage);
         }
     }
 

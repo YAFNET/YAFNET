@@ -24,28 +24,38 @@ namespace YAF.Core.Extensions;
 using System;
 
 /// <summary>
-/// The SQL Expression Extensions
+/// Extensions of the queries.
 /// </summary>
-public static class SqlExpressionExtensions
+public static class QueryExtensions
 {
     /// <summary>
-    /// Pages the specified page.
+    /// Selects the number of rows.
     /// </summary>
-    /// <typeparam name="T">The type parameter</typeparam>
-    /// <param name="expression">The expression.</param>
-    /// <param name="page">The page.</param>
+    /// <typeparam name="T">The table type of the query.</typeparam>
+    /// <param name="query">The query.</param>
+    /// <param name="column">The SQL that is counted: a column (its NULL values are not counted), 1 or *.</param>
+    /// <returns>The query.</returns>
+    public static Query<T> SelectCount<T>(this Query<T> query, string column = "1")
+    {
+        return query.Select(x => Sql.Count(column));
+    }
+
+    /// <summary>
+    /// Limits the query to the rows of a page; without page or page size the query is not changed.
+    /// </summary>
+    /// <typeparam name="T">The table type of the query.</typeparam>
+    /// <param name="query">The query.</param>
+    /// <param name="page">The page (1 based, a page of 0 or less is the first page).</param>
     /// <param name="pageSize">Size of the page.</param>
-    /// <returns>Adds the Limit to the Sql Expression</returns>
+    /// <returns>The query.</returns>
     /// <exception cref="ArgumentOutOfRangeException">
-    /// page - Page must be a number greater than 0.
-    /// or
     /// pageSize - PageSize must be a number greater than 0.
     /// </exception>
-    public static SqlExpression<T> Page<T>(this SqlExpression<T> expression, int? page, int? pageSize)
+    public static Query<T> Page<T>(this Query<T> query, int? page, int? pageSize)
     {
         if (!page.HasValue || !pageSize.HasValue)
         {
-            return expression;
+            return query;
         }
 
         if (pageSize <= 0)
@@ -58,6 +68,6 @@ public static class SqlExpressionExtensions
         var skip = (int)Math.Min((Math.Max(page.Value, 1) - 1L) * pageSize.Value, int.MaxValue);
         var take = pageSize.Value;
 
-        return expression.Limit(skip, take);
+        return query.Limit(skip, take);
     }
 }

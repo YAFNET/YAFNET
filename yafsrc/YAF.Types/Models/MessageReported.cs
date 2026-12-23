@@ -36,7 +36,7 @@ public class MessageReported : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the message.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Message { get; set; }
 
     /// <summary>

@@ -104,19 +104,17 @@ public static class ActiveAccessRepositoryExtensions
         repository.DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<ActiveAccess>();
+                    var expression = repository.DbAccess.From<ActiveAccess>();
 
-                    expression.Where(
-                        $@"{OrmLiteConfig.DialectProvider.DateDiffFunction(
-                            "minute",
-                            expression.Column<ActiveAccess>(x => x.LastActive, true),
-                            OrmLiteConfig.DialectProvider.GetUtcDateFunction())} > {activeTime} ");
+                    var minutes = repository.DbAccess.Dialect.DateDiff(
+                        "minute",
+                        expression.Column<ActiveAccess>(x => x.LastActive, true),
+                        repository.DbAccess.Dialect.UtcNow);
 
-#pragma warning disable S1125 // the boolean literal is needed by the OrmLite expression
-                    expression.And(x => x.IsGuestX == false);
+#pragma warning disable S1125 // the boolean literal is needed by the query
+                    return db.Delete<ActiveAccess>(
+                        x => Sql.Raw<int>(minutes) > activeTime && x.IsGuestX == false);
 #pragma warning restore S1125
-
-                    return db.Connection.Delete(expression);
                 });
     }
 }

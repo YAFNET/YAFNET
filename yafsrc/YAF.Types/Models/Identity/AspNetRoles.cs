@@ -23,7 +23,6 @@ namespace YAF.Types.Models.Identity;
 
 using Microsoft.AspNet.Identity;
 
-using ServiceStack.Model;
 
 /// <summary>
 /// The asp net roles.
@@ -69,7 +68,7 @@ public class AspNetRoles : AspNetRoles<string>
 /// </summary>
 /// <typeparam name="TKey">
 /// </typeparam>
-public class AspNetRoles<TKey> : IRole<TKey>, IEntity, IHasId<TKey>
+public class AspNetRoles<TKey> : IRole<TKey>, IEntity
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AspNetRoles{TKey}"/> class.

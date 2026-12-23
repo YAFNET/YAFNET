@@ -25,7 +25,7 @@ using System.Web.UI;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.BBCode;
 using YAF.Tests.TestInfrastructure;

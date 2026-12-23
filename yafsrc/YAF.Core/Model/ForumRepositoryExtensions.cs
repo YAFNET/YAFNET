@@ -261,14 +261,14 @@ public static class ForumRepositoryExtensions
         this IRepository<Forum> repository,
         int boardId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Category>();
+        var expression = repository.DbAccess.From<Category>();
 
         expression.LeftJoin<Category, Forum>((category, forum) => category.ID == forum.CategoryID)
             .Where<Forum, Category>((forum, category) => category.BoardID == boardId)
             .OrderBy<Category>(c => c.SortOrder).ThenBy<Forum>(f => f.SortOrder).ThenBy<Category>(c => c.ID)
             .ThenBy<Forum>(f => f.ID);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Category, Forum>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<Category, Forum>(expression).ToTuples());
     }
 
     /// <summary>
@@ -291,7 +291,7 @@ public static class ForumRepositoryExtensions
         int boardId,
         int userId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+        var expression = repository.DbAccess.From<Forum>();
 
         expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
             .Join<ActiveAccess>((forum, active) => active.ForumID == forum.ID)
@@ -302,7 +302,7 @@ public static class ForumRepositoryExtensions
             .ThenBy<Forum>(f => f.ID);
 
         return repository.DbAccess.Execute(
-            db => db.Connection.SelectMulti<Forum, Category, ActiveAccess>(expression));
+            db => db.SelectMulti<Forum, Category, ActiveAccess>(expression).ToTuples());
     }
 
     /// <summary>
@@ -326,7 +326,7 @@ public static class ForumRepositoryExtensions
         int categoryId,
         bool activeCategoryOnly = true)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+        var expression = repository.DbAccess.From<Forum>();
 
         expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
             .Where<Forum, Category>(
@@ -340,7 +340,7 @@ public static class ForumRepositoryExtensions
 
         expression.OrderBy<Forum>(f => f.SortOrder).ThenBy<Forum>(f => f.ID);
 
-        var list = repository.DbAccess.Execute(db => db.Connection.Select(expression));
+        var list = repository.DbAccess.Execute(db => db.Select(expression));
 
         var sortedList = new List<ForumSorted>();
 
@@ -508,15 +508,15 @@ public static class ForumRepositoryExtensions
         return repository.DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Category>();
+                    var expression = repository.DbAccess.From<Category>();
 
-                    var countViewsExpression = db.Connection.From<Active>(db.Connection.TableAlias("x"));
+                    var countViewsExpression = db.From<Active>("x");
                     countViewsExpression.Where(
                         $"""
                          x.{countViewsExpression.Column<Active>(x => x.ForumID)}=
                                                             {expression.Column<Forum>(x => x.ID, true)}
                          """);
-                    var countViewsSql = countViewsExpression.Select(Sql.Count("1")).ToSelectStatement();
+                    var countViewsSql = countViewsExpression.SelectCount().ToInlineSql();
 
                     var lastTopicAccessSql = "NULL";
                     var lastForumAccessSql = "NULL";
@@ -524,7 +524,7 @@ public static class ForumRepositoryExtensions
                     if (findLastRead)
                     {
                         var topicAccessExpression =
-                            db.Connection.From<TopicReadTracking>(db.Connection.TableAlias("y"));
+                            db.From<TopicReadTracking>("y");
                         topicAccessExpression.Where(
                             $"""
                              y.{topicAccessExpression.Column<TopicReadTracking>(y => y.TopicID)}={expression.Column<Topic>(x => x.ID, true)}
@@ -532,35 +532,33 @@ public static class ForumRepositoryExtensions
                              """);
                         lastTopicAccessSql = topicAccessExpression.Select(
                                 $" {topicAccessExpression.Column<TopicReadTracking>(x => x.LastAccessDate)}")
-                            .ToSelectStatement();
+                            .ToInlineSql();
 
                         var forumAccessExpression =
-                            db.Connection.From<ForumReadTracking>(db.Connection.TableAlias("x"));
+                            db.From<ForumReadTracking>("x");
                         forumAccessExpression.Where(
                             $@"x.{forumAccessExpression.Column<ForumReadTracking>(x => x.ForumID)}={expression.Column<Topic>(x => x.ForumID, true)}
                                     and x.{forumAccessExpression.Column<ForumReadTracking>(x => x.UserID)}={userId}");
                         lastForumAccessSql = forumAccessExpression.Select(
                                 $" {forumAccessExpression.Column<ForumReadTracking>(x => x.LastAccessDate)}")
-                            .ToSelectStatement();
+                            .ToInlineSql();
                     }
 
                     expression.Join<Forum>((c, f) => c.ID == f.CategoryID)
-                        .Join<Forum, ActiveAccess>((f, x) => x.ForumID == f.ID).CustomJoin(
-                            $@" left outer join {expression.Table<Topic>()} on {expression.Column<Topic>(t => t.ID, true)} =
-                                                                               {expression.Column<Forum>(f => f.LastTopicID, true)} ")
-                        .CustomJoin(
-                            $@" left outer join {expression.Table<User>()} on {expression.Column<User>(x => x.ID, true)} = {expression.Column<Topic>(t => t.LastUserID, true)} ")
+                        .Join<Forum, ActiveAccess>((f, x) => x.ForumID == f.ID)
+                        .LeftJoin<Forum, Topic>((f, t) => t.ID == f.LastTopicID)
+                        .LeftJoin<Topic, User>((t, u) => u.ID == t.LastUserID)
                         .Where<Forum, Category, ActiveAccess>(
                             (forum, category, x) => category.BoardID == boardId && (category.Flags & 1) == 1 && x.UserID == userId
                                                     // a forum without read access is listed (with "no access") unless it is hidden
                                                     && (x.ReadAccess || (forum.Flags & 2) != 2));
 
                     // -- count sub-forums
-                    var countSubForumsExpression = db.Connection.From<Forum>(db.Connection.TableAlias("sub"));
+                    var countSubForumsExpression = db.From<Forum>("sub");
 
                     countSubForumsExpression.Where(
                         $@"sub.{countSubForumsExpression.Column<Forum>(x => x.ParentID)}={expression.Column<Forum>(x => x.ID, true)}");
-                    var countSubForumsSql = countSubForumsExpression.Select(Sql.Count("1")).ToSelectStatement();
+                    var countSubForumsSql = countSubForumsExpression.SelectCount().ToInlineSql();
 
                     if (categoryId.HasValue)
                     {
@@ -575,8 +573,8 @@ public static class ForumRepositoryExtensions
                     // -- count total
                     var countTotalExpression = expression;
 
-                    var countTotalSql = countTotalExpression
-                        .Select(Sql.Count($"{countTotalExpression.Column<Forum>(x => x.ID, true)}")).ToSelectStatement();
+                    var countTotalQuery = countTotalExpression.Clone()
+                        .SelectCount(countTotalExpression.Column<Forum>(x => x.ID, true));
 
                     // the ids break the ties of the sort orders, otherwise the pages can overlap and leave out forums
                     expression.OrderBy<Category>(a => a.SortOrder).ThenBy<Category>(a => a.ID).ThenBy<Forum>(b => b.SortOrder)
@@ -608,17 +606,17 @@ public static class ForumRepositoryExtensions
                                                           LastTopicName = t.TopicName,
                                                           LastTopicStyles = t.Styles,
                                                           b.Flags,
-                                                          Viewing = Sql.Custom($"({countViewsSql})"),
+                                                          Viewing = Sql.Raw<int>($"({countViewsSql})"),
                                                           b.RemoteURL,
                                                           x.ReadAccess,
                                                           Style = lastUser.UserStyle,
-                                                          LastForumAccess = Sql.Custom($"({lastForumAccessSql})"),
-                                                          LastTopicAccess = Sql.Custom($"({lastTopicAccessSql})"),
-                                                          SubForums = Sql.Custom($"({countSubForumsSql})"),
-                                                          Total = Sql.Custom($"({countTotalSql})")
+                                                          LastForumAccess = Sql.Raw<DateTime?>($"({lastForumAccessSql})"),
+                                                          LastTopicAccess = Sql.Raw<DateTime?>($"({lastTopicAccessSql})"),
+                                                          SubForums = Sql.Raw<int>($"({countSubForumsSql})"),
+                                                          Total = Sql.Query<int>(countTotalQuery)
                                                       });
 
-                    return db.Connection.Select<ForumRead>(expression);
+                    return db.Select<ForumRead>(expression);
                 });
     }
 
@@ -771,7 +769,7 @@ public static class ForumRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Category>();
+        var expression = repository.DbAccess.From<Category>();
 
         var forums = repository.DbAccess.Execute(
             db =>
@@ -785,10 +783,10 @@ public static class ForumRepositoryExtensions
                     expression.OrderBy<Category>(c => c.SortOrder).ThenBy<Forum>(f => f.SortOrder);
 
                     // -- count unapproved posts
-                    var countMessagesExpression = db.Connection.From<Message>(db.Connection.TableAlias("m"));
+                    var countMessagesExpression = db.From<Message>("m");
                     countMessagesExpression.Join<Topic>(
-                        (m, t) => Sql.TableAlias(t.ID, "t") == Sql.TableAlias(m.TopicID, "m"),
-                        db.Connection.TableAlias("t"));
+                        (m, t) => Sql.Alias(t.ID, "t") == Sql.Alias(m.TopicID, "m"),
+                        "t");
 
                     countMessagesExpression.Where(
                         $@"(m.{countMessagesExpression.Column<Message>(x => x.Flags)} & 16) != 16
@@ -797,13 +795,13 @@ public static class ForumRepositoryExtensions
                                     and t.{countMessagesExpression.Column<Topic>(x => x.ForumID)}=
                                     {expression.Column<Forum>(x => x.ID, true)}");
                     var countMessagesSql = countMessagesExpression
-                        .Select(Sql.Count(countMessagesExpression.Column<Message>(x => x.ID))).ToSelectStatement();
+                        .SelectCount(countMessagesExpression.Column<Message>(x => x.ID)).ToInlineSql();
 
                     // -- count reported posts
-                    var countReportedExpression = db.Connection.From<Message>(db.Connection.TableAlias("m"));
+                    var countReportedExpression = db.From<Message>("m");
                     countReportedExpression.Join<Topic>(
-                        (m, t) => Sql.TableAlias(t.ID, "t") == Sql.TableAlias(m.TopicID, "m"),
-                        db.Connection.TableAlias("t"));
+                        (m, t) => Sql.Alias(t.ID, "t") == Sql.Alias(m.TopicID, "m"),
+                        "t");
 
                     countReportedExpression.Where(
                         $@"(m.{countReportedExpression.Column<Message>(x => x.Flags)} & 128) = 128
@@ -812,7 +810,7 @@ public static class ForumRepositoryExtensions
                                     and t.{countReportedExpression.Column<Topic>(x => x.ForumID)}=
                                     {expression.Column<Forum>(x => x.ID, true)}");
                     var countReportedSql = countReportedExpression
-                        .Select(Sql.Count(countReportedExpression.Column<Message>(x => x.ID))).ToSelectStatement();
+                        .SelectCount(countReportedExpression.Column<Message>(x => x.ID)).ToInlineSql();
 
                     expression.Select<Category, Forum>(
                         (c, f) => new
@@ -822,11 +820,11 @@ public static class ForumRepositoryExtensions
                                           f.Name,
                                           f.ParentID,
                                           ForumID = f.ID,
-                                          ReportedCount = Sql.Custom($"({countReportedSql})"),
-                                          MessageCount = Sql.Custom($"({countMessagesSql})")
+                                          ReportedCount = Sql.Raw<int>($"({countReportedSql})"),
+                                          MessageCount = Sql.Raw<int>($"({countMessagesSql})")
                                       });
 
-                    return db.Connection.Select<ModerateForum>(expression);
+                    return db.Select<ModerateForum>(expression);
                 });
 
         // Remove all forums with no reports. Would be better to do it in query...
@@ -844,7 +842,7 @@ public static class ForumRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+        var expression = repository.DbAccess.From<Topic>();
 
         expression.Join<Forum>((t, f) => f.ID == t.ForumID)
             .Where<Topic, Forum>((t, f) =>
@@ -853,7 +851,7 @@ public static class ForumRepositoryExtensions
                 (t, f) => new { PostsCount = Sql.Sum(t.NumPosts), TopicsCount = Sql.Count(t.ID) });
 
         var (postsCount, topicsCount) = repository.DbAccess
-            .Execute(db => db.Connection.Single<(int postsCount, int topicsCount)>(expression));
+            .Execute(db => db.Single<(int postsCount, int topicsCount)>(expression));
 
         repository.UpdateOnly(
             () => new Forum { NumPosts = postsCount, NumTopics = topicsCount },
@@ -869,13 +867,13 @@ public static class ForumRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+        var expression = repository.DbAccess.From<Topic>();
 
         expression.Join<Message>((t, m) => m.TopicID == t.ID)
             .Where<Topic, Message>((t, m) => t.ForumID == forumId && (t.Flags & 8) != 8 && (m.Flags & 24) == 16)
             .OrderByDescending<Message>(m => m.Posted).Take(1);
 
-        var message = repository.DbAccess.Execute(db => db.Connection.Single<Message>(expression));
+        var message = repository.DbAccess.Execute(db => db.Single<Message>(expression));
 
         if (message != null)
         {

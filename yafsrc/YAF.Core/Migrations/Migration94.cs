@@ -23,7 +23,7 @@ using YAF.Types.Models.Identity;
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 /// <summary>
 /// Version 94 Migrations
@@ -36,7 +36,7 @@ public class Migration94 : MigrationBase
     /// </summary>
     public override void Up()
     {
-        if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+        if (this.Db.GetDialect().Kind == DatabaseKind.Sqlite)
         {
             return;
         }

@@ -21,7 +21,7 @@
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using System.Data;
 
@@ -45,17 +45,14 @@ public class Migration82 : IRepositoryMigration, IHaveServiceLocator
     public void MigrateDatabase(IDbAccess dbAccess)
     {
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                UpgradeTable(this.GetRepository<ActiveAccess>(), dbCommand);
+                UpgradeTable(this.GetRepository<ActiveAccess>(), db);
                 UpgradeTable(this.GetRepository<Group>());
 
                 ///////////////////////////////////////////////////////////
 
-                if (dbCommand.Connection.TableExists(new TableRef("FavoriteTopic")))
-                {
-                    dbCommand.Connection.DropTable("FavoriteTopic");
-                }
+                db.DropTable(db.GetTableName("FavoriteTopic"));
 
                 return true;
             });
@@ -63,19 +60,19 @@ public class Migration82 : IRepositoryMigration, IHaveServiceLocator
 
     /// <summary>Upgrades the Active Access table.</summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<ActiveAccess> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<ActiveAccess> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnExists<ActiveAccess>("DownloadAccess"))
+        if (db.ColumnExists<ActiveAccess>("DownloadAccess"))
         {
-            dbCommand.Connection.DropColumn<ActiveAccess>("DownloadAccess");
+            db.DropColumn<ActiveAccess>("DownloadAccess");
         }
 
-        if (dbCommand.Connection.ColumnExists<ActiveAccess>("UploadAccess"))
+        if (db.ColumnExists<ActiveAccess>("UploadAccess"))
         {
-            dbCommand.Connection.DropColumn<ActiveAccess>("UploadAccess");
+            db.DropColumn<ActiveAccess>("UploadAccess");
         }
     }
 

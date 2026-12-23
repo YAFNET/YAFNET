@@ -41,14 +41,14 @@
     <PackageReference Include="NSubstitute" Version="6.2.0" />
     <PackageReference Include="NUnit" Version="5.0.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
-    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <PackageReference Include="System.Data.SQLite" Version="2.0.5" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\yafsrc\ServiceStack\ServiceStack.OrmLite.MySql\ServiceStack.OrmLite.MySql.csproj" />
-    <ProjectReference Include="..\..\yafsrc\ServiceStack\ServiceStack.OrmLite.PostgreSQL\ServiceStack.OrmLite.PostgreSQL.csproj" />
-    <ProjectReference Include="..\..\yafsrc\ServiceStack\ServiceStack.OrmLite.SqlServer\ServiceStack.OrmLite.SqlServer.csproj" />
     <ProjectReference Include="..\..\yafsrc\YAF.Configuration\YAF.Configuration.csproj" />
     <ProjectReference Include="..\..\yafsrc\YAF.Core\YAF.Core.csproj" />
+    <ProjectReference Include="..\..\yafsrc\YAF.Data\YAF.Data.MySql\YAF.Data.MySql.csproj" />
+    <ProjectReference Include="..\..\yafsrc\YAF.Data\YAF.Data.PostgreSQL\YAF.Data.PostgreSQL.csproj" />
+    <ProjectReference Include="..\..\yafsrc\YAF.Data\YAF.Data.SqlServer\YAF.Data.SqlServer.csproj" />
     <ProjectReference Include="..\..\yafsrc\YAF.Data\YAF.Data.Sqlite\YAF.Data.Sqlite.csproj" />
     <ProjectReference Include="..\..\yafsrc\YAF.Types\YAF.Types.csproj" />
     <ProjectReference Include="..\..\yafsrc\YAF.Web\YAF.Web.csproj" />

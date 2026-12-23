@@ -21,7 +21,7 @@
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using System.Data;
 using System.Diagnostics.CodeAnalysis;
@@ -57,114 +57,96 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     public void MigrateDatabase(IDbAccess dbAccess)
     {
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                RemoveLegacyFullTextSearch(dbCommand);
+                RemoveLegacyFullTextSearch(db);
 
                 return true;
             });
 
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                UpgradeTable(this.GetRepository<Board>(), dbCommand);
+                UpgradeTable(this.GetRepository<Board>(), db);
 
-                UpgradeTable(this.GetRepository<BBCode>(), dbCommand);
+                UpgradeTable(this.GetRepository<BBCode>(), db);
 
-                UpgradeTable(this.GetRepository<Active>(), dbCommand);
+                UpgradeTable(this.GetRepository<Active>(), db);
 
-                UpgradeTable(this.GetRepository<ActiveAccess>(), dbCommand);
+                UpgradeTable(this.GetRepository<ActiveAccess>(), db);
 
-                UpgradeTable(this.GetRepository<TopicTag>(), dbCommand);
+                UpgradeTable(this.GetRepository<TopicTag>(), db);
 
-                UpgradeTable(this.GetRepository<BannedIP>(), dbCommand);
+                UpgradeTable(this.GetRepository<BannedIP>(), db);
 
-                UpgradeTable(this.GetRepository<Category>(), dbCommand);
+                UpgradeTable(this.GetRepository<Category>(), db);
 
-                UpgradeTable(this.GetRepository<EventLog>(), dbCommand);
+                UpgradeTable(this.GetRepository<EventLog>(), db);
 
-                UpgradeTable(this.GetRepository<ForumReadTracking>(), dbCommand);
+                UpgradeTable(this.GetRepository<ForumReadTracking>(), db);
 
-                UpgradeTable(this.GetRepository<UserPMessage>(), dbCommand);
+                UpgradeTable(this.GetRepository<UserPMessage>(), db);
 
-                UpgradeTable(this.GetRepository<Topic>(), dbCommand);
+                UpgradeTable(this.GetRepository<Topic>(), db);
 
-                UpgradeTable(this.GetRepository<TopicReadTracking>(), dbCommand);
+                UpgradeTable(this.GetRepository<TopicReadTracking>(), db);
 
-                UpgradeTable(this.GetRepository<User>(), dbCommand);
+                UpgradeTable(this.GetRepository<User>(), db);
 
-                UpgradeTable(this.GetRepository<Forum>(), dbCommand);
+                UpgradeTable(this.GetRepository<Forum>(), db);
 
-                UpgradeTable(this.GetRepository<Group>(), dbCommand);
+                UpgradeTable(this.GetRepository<Group>(), db);
 
-                UpgradeTable(this.GetRepository<UserMedal>(), dbCommand);
+                UpgradeTable(this.GetRepository<UserMedal>(), db);
 
-                UpgradeTable(this.GetRepository<GroupMedal>(), dbCommand);
+                UpgradeTable(this.GetRepository<GroupMedal>(), db);
 
-                UpgradeTable(this.GetRepository<AccessMask>(), dbCommand);
+                UpgradeTable(this.GetRepository<AccessMask>(), db);
 
-                UpgradeTable(this.GetRepository<Replace_Words>(), dbCommand);
+                UpgradeTable(this.GetRepository<Replace_Words>(), db);
 
-                UpgradeTable(this.GetRepository<Registry>(), dbCommand);
+                UpgradeTable(this.GetRepository<Registry>(), db);
 
-                UpgradeTable(this.GetRepository<Medal>(), dbCommand);
+                UpgradeTable(this.GetRepository<Medal>(), db);
 
-                UpgradeTable(this.GetRepository<Message>(), dbCommand);
+                UpgradeTable(this.GetRepository<Message>(), db);
 
-                UpgradeTable(this.GetRepository<MessageHistory>(), dbCommand);
+                UpgradeTable(this.GetRepository<MessageHistory>(), db);
 
-                UpgradeTable(this.GetRepository<MessageReported>(), dbCommand);
+                UpgradeTable(this.GetRepository<MessageReported>(), db);
 
-                UpgradeTable(this.GetRepository<MessageReportedAudit>(), dbCommand);
+                UpgradeTable(this.GetRepository<MessageReportedAudit>(), db);
 
-                UpgradeTable(this.GetRepository<PMessage>(), dbCommand);
+                UpgradeTable(this.GetRepository<PMessage>(), db);
 
-                UpgradeTable(this.GetRepository<Rank>(), dbCommand);
+                UpgradeTable(this.GetRepository<Rank>(), db);
 
-                UpgradeTable(this.GetRepository<CheckEmail>(), dbCommand);
+                UpgradeTable(this.GetRepository<CheckEmail>(), db);
 
-                UpgradeTable(this.GetRepository<Attachment>(), dbCommand);
+                UpgradeTable(this.GetRepository<Attachment>(), db);
 
-                UpgradeTable(this.GetRepository<PollVote>(), dbCommand);
+                UpgradeTable(this.GetRepository<PollVote>(), db);
 
                 ///////////////////////////////////////////////////////////
 
                 // Remove old Stuff
-                this.UpgradeTablesPolls(dbCommand);
+                this.UpgradeTablesPolls(db);
 
-                if (dbCommand.Connection.TableExists(new TableRef("EventLogGroupAccess")))
-                {
-                    dbCommand.Connection.DropTable("EventLogGroupAccess");
-                }
+                db.DropTable(db.GetTableName("EventLogGroupAccess"));
 
-                if (dbCommand.Connection.TableExists(new TableRef("TopicStatus")))
-                {
-                    dbCommand.Connection.DropTable("TopicStatus");
-                }
+                db.DropTable(db.GetTableName("TopicStatus"));
 
-                if (dbCommand.Connection.TableExists(new TableRef("ShoutboxMessage")))
-                {
-                    dbCommand.Connection.DropTable("ShoutboxMessage");
-                }
+                db.DropTable(db.GetTableName("ShoutboxMessage"));
 
-                if (dbCommand.Connection.TableExists(new TableRef("Mail")))
-                {
-                    dbCommand.Connection.DropTable("Mail");
-                }
+                db.DropTable(db.GetTableName("Mail"));
 
-                if (dbCommand.Connection.TableExists(new TableRef("Extension")))
-                {
-                    dbCommand.Connection.DropTable("Extension");
-                }
+                db.DropTable(db.GetTableName("Extension"));
 
-                if (dbCommand.Connection.TableExists(new TableRef("UserProfile")))
-                {
-                    dbCommand.Connection.DropTable("UserProfile");
-                }
+                db.DropTable(db.GetTableName("UserProfile"));
 
                 // FileExtension is obsolete, it is only used to migrate the old table
 #pragma warning disable CS0618
-                if (dbCommand.Connection.TableExists<FileExtension>())
+                if (db.TableExists<FileExtension>())
                 {
                     // Migrate File Extensions
                     var extensions = this.GetRepository<FileExtension>().Get(
@@ -174,7 +156,7 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
                         "allowedfileextensions",
                         extensions.Select(x => x.Extension).ToDelimitedString(","));
 
-                    dbCommand.Connection.DropTable<FileExtension>();
+                    db.DropTable<FileExtension>();
                 }
 #pragma warning restore CS0618
 
@@ -182,44 +164,44 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
             });
 
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                DeleteStoredProcedures(dbCommand);
+                DeleteStoredProcedures(db);
 
-                DeleteTriggers(dbCommand);
+                DeleteTriggers(db);
 
                 return true;
             });
 
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
                 // display names upgrade routine can run really for ages on large forums
-                InitDisplayNames(dbCommand);
+                InitDisplayNames(db);
 
                 return true;
             });
 
         // Upgrade Views
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                DropIndexViews(dbCommand);
+                DropIndexViews(db);
 
-                DropViews(dbCommand);
+                DropViews(db);
 
-                dbAccess.Information.CreateViews(dbAccess, dbCommand);
+                dbAccess.Information.CreateViews(dbAccess, db);
 
-                dbAccess.Information.CreateIndexViews(dbAccess, dbCommand);
+                dbAccess.Information.CreateIndexViews(dbAccess, db);
 
                 return true;
             });
 
         // Upgrade Functions
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                DropFunctions(dbCommand);
+                DropFunctions(db);
 
                 return true;
             });
@@ -228,1253 +210,1249 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     /// <summary>
     /// The upgrade table active.
     /// </summary>
-    /// <param name="dbCommand">The db command.</param>
-    private static void UpgradeTable(IRepository<Active> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<Active> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnMaxLength<Active>(x => x.Location) < 255)
+        if (db.ColumnMaxLength<Active>(x => x.Location) < 255)
         {
-            dbCommand.Connection.AlterColumn<Active>(x => x.Location);
+            db.AlterColumn<Active>(x => x.Location);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Active>(x => x.ForumPage))
+        if (!db.ColumnExists<Active>(x => x.ForumPage))
         {
-            dbCommand.Connection.AddColumn<Active>(x => x.ForumPage);
+            db.AddColumn<Active>(x => x.ForumPage);
         }
         else
         {
-            if (dbCommand.Connection.ColumnMaxLength<Active>(x => x.ForumPage) < 1024)
+            if (db.ColumnMaxLength<Active>(x => x.ForumPage) < 1024)
             {
-                dbCommand.Connection.AlterColumn<Active>(x => x.ForumPage);
+                db.AlterColumn<Active>(x => x.ForumPage);
             }
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<Active>(x => x.IP) < 39)
+        if (db.ColumnMaxLength<Active>(x => x.IP) < 39)
         {
-            dbCommand.Connection.AlterColumn<Active>(x => x.IP);
+            db.AlterColumn<Active>(x => x.IP);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Active>(x => x.Flags))
+        if (!db.ColumnExists<Active>(x => x.Flags))
         {
-            dbCommand.Connection.AddColumn<Active>(x => x.Flags);
+            db.AddColumn<Active>(x => x.Flags);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<Active>(x => x.SessionID) < 50)
+        if (db.ColumnMaxLength<Active>(x => x.SessionID) < 50)
         {
-            dbCommand.Connection.DropPrimaryKey<Active>(string.Empty);
+            db.DropPrimaryKey<Active>();
 
-            dbCommand.Connection.AlterColumn<Active>(x => x.SessionID);
+            db.AlterColumn<Active>(x => x.SessionID);
 
-            dbCommand.Connection.AddCompositePrimaryKey<Active>(x => x.SessionID, x => x.BoardID);
+            db.AddCompositePrimaryKey<Active>(x => new { x.SessionID, x.BoardID });
         }
 
         repository.DeleteAll();
     }
 
-    private static void UpgradeTable(IRepository<ActiveAccess> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<ActiveAccess> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<ActiveAccess>(x => x.LastActive))
+        if (!db.ColumnExists<ActiveAccess>(x => x.LastActive))
         {
-            dbCommand.Connection.AddColumn<ActiveAccess>(x => x.LastActive);
+            db.AddColumn<ActiveAccess>(x => x.LastActive);
         }
 
-        if (dbCommand.Connection.ColumnIsNullable<ActiveAccess>(x => x.ForumID))
+        if (db.ColumnIsNullable<ActiveAccess>(x => x.ForumID))
         {
-            dbCommand.Connection.AlterColumn<ActiveAccess>(x => x.ForumID);
+            db.AlterColumn<ActiveAccess>(x => x.ForumID);
         }
 
-        if (!dbCommand.Connection.ColumnExists<ActiveAccess>(x => x.IsGuestX))
+        if (!db.ColumnExists<ActiveAccess>(x => x.IsGuestX))
         {
-            dbCommand.Connection.DeleteAll<ActiveAccess>();
+            db.DeleteAll<ActiveAccess>();
 
-            dbCommand.Connection.AddColumn<ActiveAccess>(x => x.IsGuestX);
+            db.AddColumn<ActiveAccess>(x => x.IsGuestX);
         }
 
         // -- drop the old contrained just in case
-        dbCommand.Connection.DropIndex<ActiveAccess>();
+        db.DropIndex<ActiveAccess>($"IX_{db.GetTableName<ActiveAccess>()}");
     }
 
-    private static void UpgradeTable(IRepository<TopicTag> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<TopicTag> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        dbCommand.Connection.DropIndex<TopicTag>($"UC_{Config.DatabaseObjectQualifier}TopicTag_TopicID_TagID");
+        db.DropIndex<TopicTag>($"UC_{Config.DatabaseObjectQualifier}TopicTag_TopicID_TagID");
     }
 
-    private static void UpgradeTable(IRepository<User> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<User> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.NotificationType))
+        if (!db.ColumnExists<User>(x => x.NotificationType))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.NotificationType);
+            db.AddColumn<User>(x => x.NotificationType);
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.ProviderUserKey))
+        if (!db.ColumnExists<User>(x => x.ProviderUserKey))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.ProviderUserKey);
+            db.AddColumn<User>(x => x.ProviderUserKey);
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.AvatarImageType))
+        if (!db.ColumnExists<User>(x => x.AvatarImageType))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.AvatarImageType);
+            db.AddColumn<User>(x => x.AvatarImageType);
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.Culture))
+        if (!db.ColumnExists<User>(x => x.Culture))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.Culture);
+            db.AddColumn<User>(x => x.Culture);
         }
         else
         {
-            if (dbCommand.Connection.ColumnMaxLength<User>(x => x.Culture) < 10)
+            if (db.ColumnMaxLength<User>(x => x.Culture) < 10)
             {
-                dbCommand.Connection.AlterColumn<User>(x => x.Culture);
+                db.AlterColumn<User>(x => x.Culture);
             }
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<User>(x => x.IP) < 39)
+        if (db.ColumnMaxLength<User>(x => x.IP) < 39)
         {
-            dbCommand.Connection.AlterColumn<User>(x => x.IP);
+            db.AlterColumn<User>(x => x.IP);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<User>(x => x.Name) < 255)
+        if (db.ColumnMaxLength<User>(x => x.Name) < 255)
         {
-            dbCommand.Connection.AlterColumn<User>(x => x.Name);
+            db.AlterColumn<User>(x => x.Name);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<User>(x => x.Email) < 255)
+        if (db.ColumnMaxLength<User>(x => x.Email) < 255)
         {
-            dbCommand.Connection.AlterColumn<User>(x => x.Email);
+            db.AlterColumn<User>(x => x.Email);
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.UserStyle))
+        if (!db.ColumnExists<User>(x => x.UserStyle))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.UserStyle);
+            db.AddColumn<User>(x => x.UserStyle);
         }
 
-        if (dbCommand.Connection.ColumnDataType<User>(x => x.Signature) == "ntext")
+        if (db.ColumnDataType<User>(x => x.Signature) == "ntext")
         {
-            dbCommand.Connection.AlterColumn<User>(x => x.Signature);
+            db.AlterColumn<User>(x => x.Signature);
         }
 
-        var timeZoneType = dbCommand.Connection.ColumnDataType<User>(x => x.TimeZone);
+        var timeZoneType = db.ColumnDataType<User>(x => x.TimeZone);
 
         if (timeZoneType is "ntext" or "int")
         {
-            dbCommand.Connection.AlterColumn<User>(x => x.TimeZone);
+            db.AlterColumn<User>(x => x.TimeZone);
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.SuspendedReason))
+        if (!db.ColumnExists<User>(x => x.SuspendedReason))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.SuspendedReason);
-            dbCommand.Connection.AddColumn<User>(x => x.SuspendedBy);
+            db.AddColumn<User>(x => x.SuspendedReason);
+            db.AddColumn<User>(x => x.SuspendedBy);
         }
         else
         {
-            if (dbCommand.Connection.ColumnDataType<User>(x => x.SuspendedReason) == "ntext")
+            if (db.ColumnDataType<User>(x => x.SuspendedReason) == "ntext")
             {
-                dbCommand.Connection.AlterColumn<User>(x => x.SuspendedReason);
+                db.AlterColumn<User>(x => x.SuspendedReason);
             }
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.BlockFlags))
+        if (!db.ColumnExists<User>(x => x.BlockFlags))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.BlockFlags);
+            db.AddColumn<User>(x => x.BlockFlags);
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.Activity))
+        if (!db.ColumnExists<User>(x => x.Activity))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.Activity);
+            db.AddColumn<User>(x => x.Activity);
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.PageSize))
+        if (!db.ColumnExists<User>(x => x.PageSize))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.PageSize);
+            db.AddColumn<User>(x => x.PageSize);
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.PageSize))
+        if (!db.ColumnExists<User>(x => x.PageSize))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.PageSize);
+            db.AddColumn<User>(x => x.PageSize);
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.DisplayName))
+        if (!db.ColumnExists<User>(x => x.DisplayName))
         {
-            dbCommand.Connection.AddColumnWithCommand<User>("DisplayName nvarchar(255)");
+            var expression = db.From<User>();
 
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            db.Execute($"ALTER TABLE {expression.Table<User>()} ADD DisplayName nvarchar(255)");
 
-            dbCommand.Connection.ExecuteSql($@" update {expression.Table<User>()} set DisplayName = Name");
+            db.Execute($@" update {expression.Table<User>()} set DisplayName = Name");
 
-            dbCommand.Connection.AlterColumn<User>(x => x.DisplayName);
+            db.AlterColumn<User>(x => x.DisplayName);
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.AutoWatchTopics))
+        if (!db.ColumnExists<User>(x => x.AutoWatchTopics))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.AutoWatchTopics);
+            db.AddColumn<User>(x => x.AutoWatchTopics);
         }
 
-        if (!dbCommand.Connection.ColumnExists<User>(x => x.DailyDigest))
+        if (!db.ColumnExists<User>(x => x.DailyDigest))
         {
-            dbCommand.Connection.AddColumn<User>(x => x.DailyDigest);
-        }
-    }
-
-    private static void UpgradeTable(IRepository<Topic> repository, IDbCommand dbCommand)
-    {
-        CodeContracts.ThrowIfNull(repository);
-
-        if (!dbCommand.Connection.ColumnExists<Topic>(x => x.AnswerMessageId))
-        {
-            dbCommand.Connection.AddColumn<Topic>(x => x.AnswerMessageId);
-        }
-
-        if (!dbCommand.Connection.ColumnExists<Topic>(x => x.TopicImage))
-        {
-            dbCommand.Connection.AddColumn<Topic>(x => x.TopicImage);
-        }
-
-        if (dbCommand.Connection.ColumnMaxLength<Topic>(x => x.UserName) < 255)
-        {
-            dbCommand.Connection.AlterColumn<Topic>(x => x.UserName);
-        }
-
-        if (dbCommand.Connection.ColumnMaxLength<Topic>(x => x.LastUserName) < 255)
-        {
-            dbCommand.Connection.AlterColumn<Topic>(x => x.LastUserName);
-        }
-
-        if (!dbCommand.Connection.ColumnExists<Topic>(x => x.UserDisplayName))
-        {
-            dbCommand.Connection.AddColumn<Topic>(x => x.UserDisplayName);
-        }
-
-        if (!dbCommand.Connection.ColumnExists<Topic>(x => x.LastUserDisplayName))
-        {
-            dbCommand.Connection.AddColumn<Topic>(x => x.LastUserDisplayName);
-        }
-
-        if (!dbCommand.Connection.ColumnExists<Topic>(x => x.Description))
-        {
-            dbCommand.Connection.AddColumn<Topic>(x => x.Description);
-        }
-
-        if (!dbCommand.Connection.ColumnExists<Topic>(x => x.LinkDate))
-        {
-            dbCommand.Connection.AddColumn<Topic>(x => x.LinkDate);
-        }
-
-        if (!dbCommand.Connection.ColumnExists<Topic>(x => x.Status))
-        {
-            dbCommand.Connection.AddColumn<Topic>(x => x.Status);
-        }
-
-        if (!dbCommand.Connection.ColumnExists<Topic>(x => x.Styles))
-        {
-            dbCommand.Connection.AddColumn<Topic>(x => x.Styles);
-        }
-
-        if (!dbCommand.Connection.ColumnExists<Topic>(x => x.LastMessageFlags))
-        {
-            dbCommand.Connection.AddColumn<Topic>(x => x.LastMessageFlags);
+            db.AddColumn<User>(x => x.DailyDigest);
         }
     }
 
-    private static void UpgradeTable(IRepository<TopicReadTracking> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<Topic> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        dbCommand.Connection.DropPrimaryKey<TopicReadTracking>($"{Config.DatabaseObjectQualifier}TopicTracking");
-
-        if (dbCommand.Connection.ColumnExists<TopicReadTracking>("TrackingID"))
+        if (!db.ColumnExists<Topic>(x => x.AnswerMessageId))
         {
-            dbCommand.Connection.DropColumn<TopicReadTracking>("TrackingID");
+            db.AddColumn<Topic>(x => x.AnswerMessageId);
+        }
+
+        if (!db.ColumnExists<Topic>(x => x.TopicImage))
+        {
+            db.AddColumn<Topic>(x => x.TopicImage);
+        }
+
+        if (db.ColumnMaxLength<Topic>(x => x.UserName) < 255)
+        {
+            db.AlterColumn<Topic>(x => x.UserName);
+        }
+
+        if (db.ColumnMaxLength<Topic>(x => x.LastUserName) < 255)
+        {
+            db.AlterColumn<Topic>(x => x.LastUserName);
+        }
+
+        if (!db.ColumnExists<Topic>(x => x.UserDisplayName))
+        {
+            db.AddColumn<Topic>(x => x.UserDisplayName);
+        }
+
+        if (!db.ColumnExists<Topic>(x => x.LastUserDisplayName))
+        {
+            db.AddColumn<Topic>(x => x.LastUserDisplayName);
+        }
+
+        if (!db.ColumnExists<Topic>(x => x.Description))
+        {
+            db.AddColumn<Topic>(x => x.Description);
+        }
+
+        if (!db.ColumnExists<Topic>(x => x.LinkDate))
+        {
+            db.AddColumn<Topic>(x => x.LinkDate);
+        }
+
+        if (!db.ColumnExists<Topic>(x => x.Status))
+        {
+            db.AddColumn<Topic>(x => x.Status);
+        }
+
+        if (!db.ColumnExists<Topic>(x => x.Styles))
+        {
+            db.AddColumn<Topic>(x => x.Styles);
+        }
+
+        if (!db.ColumnExists<Topic>(x => x.LastMessageFlags))
+        {
+            db.AddColumn<Topic>(x => x.LastMessageFlags);
+        }
+    }
+
+    private static void UpgradeTable(IRepository<TopicReadTracking> repository, IDbConnection db)
+    {
+        CodeContracts.ThrowIfNull(repository);
+
+        // only the key of the old versions, the key of the model stays
+        db.DropConstraint<TopicReadTracking>(
+            $"PK_{db.GetTableName<TopicReadTracking>()}_{Config.DatabaseObjectQualifier}TopicTracking");
+
+        if (db.ColumnExists<TopicReadTracking>("TrackingID"))
+        {
+            db.DropColumn<TopicReadTracking>("TrackingID");
         }
     }
 
     [SuppressMessage("Security Hotspot", "S2077:Formatting SQL queries is security-sensitive", Justification = "Only table names of the models are formatted into the query (no user input).")]
-    private static void UpgradeTable(IRepository<Attachment> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<Attachment> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
-
-        var foreignKeyName = dbCommand.Connection.SqlScalar<string>(
-            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{expression.TableName<Attachment>()}' and CONSTRAINT_NAME like '%Message'");
+        var foreignKeyName = db.Scalar<string>(
+            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{db.GetTableName<Attachment>()}' and CONSTRAINT_NAME like '%Message'");
 
         if (foreignKeyName.IsSet())
         {
-            dbCommand.Connection.DropForeignKey<Attachment>(foreignKeyName);
+            db.DropForeignKey<Attachment>(foreignKeyName);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<Attachment>(x => x.ContentType) < 255)
+        if (db.ColumnMaxLength<Attachment>(x => x.ContentType) < 255)
         {
-            dbCommand.Connection.AlterColumn<Attachment>(x => x.ContentType);
+            db.AlterColumn<Attachment>(x => x.ContentType);
         }
 
-        if (dbCommand.Connection.ColumnExists<Attachment>("FileID"))
+        if (db.ColumnExists<Attachment>("FileID"))
         {
-            dbCommand.Connection.DropColumn<Attachment>("FileID");
+            db.DropColumn<Attachment>("FileID");
         }
 
-        if (!dbCommand.Connection.ColumnExists<Attachment>(x => x.UserID))
+        if (!db.ColumnExists<Attachment>(x => x.UserID))
         {
-            dbCommand.Connection.AddColumn<Attachment>(x => x.UserID);
-        }
-    }
-
-    private static void UpgradeTable(IRepository<BannedIP> repository, IDbCommand dbCommand)
-    {
-        CodeContracts.ThrowIfNull(repository);
-
-        if (!dbCommand.Connection.ColumnExists<BannedIP>(x => x.Reason))
-        {
-            dbCommand.Connection.AddColumn<BannedIP>(x => x.Reason);
-        }
-
-        if (!dbCommand.Connection.ColumnExists<BannedIP>(x => x.UserID))
-        {
-            dbCommand.Connection.AddColumn<BannedIP>(x => x.UserID);
-        }
-
-        if (dbCommand.Connection.ColumnMaxLength<BannedIP>(x => x.Mask) < 56)
-        {
-            dbCommand.Connection.AlterColumn<BannedIP>(x => x.Mask);
+            db.AddColumn<Attachment>(x => x.UserID);
         }
     }
 
-    private static void UpgradeTable(IRepository<BBCode> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<BannedIP> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<BBCode>(x => x.UseModule))
+        if (!db.ColumnExists<BannedIP>(x => x.Reason))
         {
-            dbCommand.Connection.AddColumn<BBCode>(x => x.UseModule);
-            dbCommand.Connection.AddColumn<BBCode>(x => x.ModuleClass);
+            db.AddColumn<BannedIP>(x => x.Reason);
         }
 
-        if (!dbCommand.Connection.ColumnExists<BBCode>(x => x.UseToolbar))
+        if (!db.ColumnExists<BannedIP>(x => x.UserID))
         {
-            dbCommand.Connection.AddColumn<BBCode>(x => x.UseToolbar);
+            db.AddColumn<BannedIP>(x => x.UserID);
         }
 
-        if (dbCommand.Connection.ColumnDataType<BBCode>(x => x.DisplayJS) == "ntext")
+        if (db.ColumnMaxLength<BannedIP>(x => x.Mask) < 56)
         {
-            dbCommand.Connection.AlterColumn<BBCode>(x => x.DisplayJS);
-        }
-
-        if (dbCommand.Connection.ColumnDataType<BBCode>(x => x.EditJS) == "ntext")
-        {
-            dbCommand.Connection.AlterColumn<BBCode>(x => x.EditJS);
-        }
-
-        if (dbCommand.Connection.ColumnDataType<BBCode>(x => x.DisplayCSS) == "ntext")
-        {
-            dbCommand.Connection.AlterColumn<BBCode>(x => x.DisplayCSS);
-        }
-
-        if (dbCommand.Connection.ColumnDataType<BBCode>(x => x.SearchRegex) == "ntext")
-        {
-            dbCommand.Connection.AlterColumn<BBCode>(x => x.SearchRegex);
-        }
-
-        if (dbCommand.Connection.ColumnDataType<BBCode>(x => x.ReplaceRegex) == "ntext")
-        {
-            dbCommand.Connection.AlterColumn<BBCode>(x => x.ReplaceRegex);
+            db.AlterColumn<BannedIP>(x => x.Mask);
         }
     }
 
-    private static void UpgradeTable(IRepository<Board> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<BBCode> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnExists<Board>("BoardUID"))
+        if (!db.ColumnExists<BBCode>(x => x.UseModule))
         {
-            dbCommand.Connection.DropColumn<Board>("BoardUID");
+            db.AddColumn<BBCode>(x => x.UseModule);
+            db.AddColumn<BBCode>(x => x.ModuleClass);
         }
 
-        if (dbCommand.Connection.ColumnExists<Board>("MembershipAppName"))
+        if (!db.ColumnExists<BBCode>(x => x.UseToolbar))
         {
-            dbCommand.Connection.DropColumn<Board>("MembershipAppName");
+            db.AddColumn<BBCode>(x => x.UseToolbar);
         }
 
-        if (dbCommand.Connection.ColumnExists<Board>("RolesAppName"))
+        if (db.ColumnDataType<BBCode>(x => x.DisplayJS) == "ntext")
         {
-            dbCommand.Connection.DropColumn<Board>("RolesAppName");
+            db.AlterColumn<BBCode>(x => x.DisplayJS);
         }
 
-        if (dbCommand.Connection.ColumnExists<Board>("AllowThreaded"))
+        if (db.ColumnDataType<BBCode>(x => x.EditJS) == "ntext")
         {
-            dbCommand.Connection.DropColumn<Board>("AllowThreaded");
+            db.AlterColumn<BBCode>(x => x.EditJS);
+        }
+
+        if (db.ColumnDataType<BBCode>(x => x.DisplayCSS) == "ntext")
+        {
+            db.AlterColumn<BBCode>(x => x.DisplayCSS);
+        }
+
+        if (db.ColumnDataType<BBCode>(x => x.SearchRegex) == "ntext")
+        {
+            db.AlterColumn<BBCode>(x => x.SearchRegex);
+        }
+
+        if (db.ColumnDataType<BBCode>(x => x.ReplaceRegex) == "ntext")
+        {
+            db.AlterColumn<BBCode>(x => x.ReplaceRegex);
         }
     }
 
-    private static void UpgradeTable(IRepository<Category> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<Board> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<Category>(x => x.CategoryImage))
+        if (db.ColumnExists<Board>("BoardUID"))
         {
-            dbCommand.Connection.AddColumn<Category>(x => x.CategoryImage);
+            db.DropColumn<Board>("BoardUID");
+        }
+
+        if (db.ColumnExists<Board>("MembershipAppName"))
+        {
+            db.DropColumn<Board>("MembershipAppName");
+        }
+
+        if (db.ColumnExists<Board>("RolesAppName"))
+        {
+            db.DropColumn<Board>("RolesAppName");
+        }
+
+        if (db.ColumnExists<Board>("AllowThreaded"))
+        {
+            db.DropColumn<Board>("AllowThreaded");
         }
     }
 
-    private static void UpgradeTable(IRepository<Rank> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<Category> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<Rank>(x => x.PMLimit))
+        if (!db.ColumnExists<Category>(x => x.CategoryImage))
         {
-            dbCommand.Connection.AddColumn<Rank>(x => x.PMLimit);
+            db.AddColumn<Category>(x => x.CategoryImage);
+        }
+    }
+
+    private static void UpgradeTable(IRepository<Rank> repository, IDbConnection db)
+    {
+        CodeContracts.ThrowIfNull(repository);
+
+        if (!db.ColumnExists<Rank>(x => x.PMLimit))
+        {
+            db.AddColumn<Rank>(x => x.PMLimit);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Rank>(x => x.Flags))
+        if (!db.ColumnExists<Rank>(x => x.Flags))
         {
-            dbCommand.Connection.AddColumn<Rank>(x => x.Flags);
+            db.AddColumn<Rank>(x => x.Flags);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Rank>(x => x.Style))
+        if (!db.ColumnExists<Rank>(x => x.Style))
         {
-            dbCommand.Connection.AddColumn<Rank>(x => x.Style);
+            db.AddColumn<Rank>(x => x.Style);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Rank>(x => x.SortOrder))
+        if (!db.ColumnExists<Rank>(x => x.SortOrder))
         {
-            dbCommand.Connection.AddColumn<Rank>(x => x.SortOrder);
+            db.AddColumn<Rank>(x => x.SortOrder);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Rank>(x => x.Description))
+        if (!db.ColumnExists<Rank>(x => x.Description))
         {
-            dbCommand.Connection.AddColumn<Rank>(x => x.Description);
+            db.AddColumn<Rank>(x => x.Description);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Rank>(x => x.UsrSigChars))
+        if (!db.ColumnExists<Rank>(x => x.UsrSigChars))
         {
-            dbCommand.Connection.AddColumn<Rank>(x => x.UsrSigChars);
+            db.AddColumn<Rank>(x => x.UsrSigChars);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Rank>(x => x.UsrSigBBCodes))
+        if (!db.ColumnExists<Rank>(x => x.UsrSigBBCodes))
         {
-            dbCommand.Connection.AddColumn<Rank>(x => x.UsrSigBBCodes);
+            db.AddColumn<Rank>(x => x.UsrSigBBCodes);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Rank>(x => x.UsrAlbums))
+        if (!db.ColumnExists<Rank>(x => x.UsrAlbums))
         {
-            dbCommand.Connection.AddColumn<Rank>(x => x.UsrAlbums);
+            db.AddColumn<Rank>(x => x.UsrAlbums);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Rank>(x => x.UsrAlbumImages))
+        if (!db.ColumnExists<Rank>(x => x.UsrAlbumImages))
         {
-            dbCommand.Connection.AddColumn<Rank>(x => x.UsrAlbumImages);
+            db.AddColumn<Rank>(x => x.UsrAlbumImages);
         }
 
-        if (dbCommand.Connection.ColumnExists<Rank>("RankImage"))
+        if (db.ColumnExists<Rank>("RankImage"))
         {
-            dbCommand.Connection.DropColumn<Rank>("RankImage");
+            db.DropColumn<Rank>("RankImage");
         }
 
-        if (dbCommand.Connection.ColumnExists<Rank>("IsStart"))
+        if (db.ColumnExists<Rank>("IsStart"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Rank>();
+            var expression = db.From<Rank>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<Rank>()} set Flags = Flags | 1 where IsStart<>0");
 
-            dbCommand.Connection.DropColumn<Rank>("IsStart");
+            db.DropColumn<Rank>("IsStart");
         }
 
-        if (dbCommand.Connection.ColumnExists<Rank>("IsLadder"))
+        if (db.ColumnExists<Rank>("IsLadder"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Rank>();
+            var expression = db.From<Rank>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<Rank>()} set Flags = Flags | 2 where IsLadder<>0");
 
-            dbCommand.Connection.DropColumn<Rank>("IsLadder");
+            db.DropColumn<Rank>("IsLadder");
         }
 
-        if (dbCommand.Connection.ColumnExists<Rank>("UsrSigHTMLTags"))
+        if (db.ColumnExists<Rank>("UsrSigHTMLTags"))
         {
-            dbCommand.Connection.DropColumn<Rank>("UsrSigHTMLTags");
-        }
-    }
-
-    private static void UpgradeTable(IRepository<Registry> repository, IDbCommand dbCommand)
-    {
-        CodeContracts.ThrowIfNull(repository);
-
-        if (!dbCommand.Connection.ColumnExists<Registry>(x => x.BoardID))
-        {
-            dbCommand.Connection.AddColumn<Registry>(x => x.BoardID);
-        }
-
-        if (dbCommand.Connection.ColumnDataType<Registry>(x => x.Value) == "ntext")
-        {
-            dbCommand.Connection.AlterColumn<Registry>(x => x.Value);
+            db.DropColumn<Rank>("UsrSigHTMLTags");
         }
     }
 
-    private static void UpgradeTable(IRepository<Replace_Words> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<Registry> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnMaxLength<Replace_Words>(x => x.BadWord) < 255)
+        if (!db.ColumnExists<Registry>(x => x.BoardID))
         {
-            dbCommand.Connection.AlterColumn<Replace_Words>(x => x.BadWord);
+            db.AddColumn<Registry>(x => x.BoardID);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<Replace_Words>(x => x.GoodWord) < 255)
+        if (db.ColumnDataType<Registry>(x => x.Value) == "ntext")
         {
-            dbCommand.Connection.AlterColumn<Replace_Words>(x => x.GoodWord);
-        }
-
-        if (!dbCommand.Connection.ColumnExists<Replace_Words>(x => x.BoardID))
-        {
-            dbCommand.Connection.AddColumn<Replace_Words>(x => x.BoardID);
+            db.AlterColumn<Registry>(x => x.Value);
         }
     }
 
-    private static void UpgradeTable(IRepository<CheckEmail> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<Replace_Words> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        dbCommand.Connection.DropIndex<CheckEmail>();
-
-        if (dbCommand.Connection.ColumnMaxLength<CheckEmail>(x => x.Email) < 255)
+        if (db.ColumnMaxLength<Replace_Words>(x => x.BadWord) < 255)
         {
-            dbCommand.Connection.AlterColumn<CheckEmail>(x => x.Email);
+            db.AlterColumn<Replace_Words>(x => x.BadWord);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<CheckEmail>(x => x.Email) == 64)
+        if (db.ColumnMaxLength<Replace_Words>(x => x.GoodWord) < 255)
         {
-            dbCommand.Connection.AlterColumn<CheckEmail>(x => x.Hash);
+            db.AlterColumn<Replace_Words>(x => x.GoodWord);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<CheckEmail>(x => x.Hash) < 255)
+        if (!db.ColumnExists<Replace_Words>(x => x.BoardID))
         {
-            dbCommand.Connection.AlterColumn<CheckEmail>(x => x.Hash);
+            db.AddColumn<Replace_Words>(x => x.BoardID);
         }
     }
 
-    private static void UpgradeTable(IRepository<EventLog> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<CheckEmail> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<EventLog>(x => x.Description) == "ntext")
+        db.DropIndex<CheckEmail>($"IX_{db.GetTableName<CheckEmail>()}");
+
+        if (db.ColumnMaxLength<CheckEmail>(x => x.Email) < 255)
         {
-            dbCommand.Connection.AlterColumn<EventLog>(x => x.Description);
+            db.AlterColumn<CheckEmail>(x => x.Email);
         }
 
-        if (!dbCommand.Connection.ColumnIsNullable<EventLog>(x => x.UserID))
+        if (db.ColumnMaxLength<CheckEmail>(x => x.Email) == 64)
         {
-            dbCommand.Connection.AlterColumn<EventLog>(x => x.UserID);
+            db.AlterColumn<CheckEmail>(x => x.Hash);
         }
 
-        if (!dbCommand.Connection.ColumnExists<EventLog>(x => x.Type))
+        if (db.ColumnMaxLength<CheckEmail>(x => x.Hash) < 255)
         {
-            dbCommand.Connection.AddColumn<EventLog>(x => x.Type);
+            db.AlterColumn<CheckEmail>(x => x.Hash);
         }
     }
 
-    private static void UpgradeTable(IRepository<Forum> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<EventLog> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<Forum>(x => x.RemoteURL))
+        if (db.ColumnDataType<EventLog>(x => x.Description) == "ntext")
         {
-            dbCommand.Connection.AddColumn<Forum>(x => x.RemoteURL);
+            db.AlterColumn<EventLog>(x => x.Description);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Forum>(x => x.ModeratedPostCount))
+        if (!db.ColumnIsNullable<EventLog>(x => x.UserID))
         {
-            dbCommand.Connection.AddColumn<Forum>(x => x.ModeratedPostCount);
+            db.AlterColumn<EventLog>(x => x.UserID);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Forum>(x => x.IsModeratedNewTopicOnly))
+        if (!db.ColumnExists<EventLog>(x => x.Type))
         {
-            dbCommand.Connection.AddColumn<Forum>(x => x.IsModeratedNewTopicOnly);
+            db.AddColumn<EventLog>(x => x.Type);
+        }
+    }
+
+    private static void UpgradeTable(IRepository<Forum> repository, IDbConnection db)
+    {
+        CodeContracts.ThrowIfNull(repository);
+
+        if (!db.ColumnExists<Forum>(x => x.RemoteURL))
+        {
+            db.AddColumn<Forum>(x => x.RemoteURL);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Forum>(x => x.Flags))
+        if (!db.ColumnExists<Forum>(x => x.ModeratedPostCount))
         {
-            dbCommand.Connection.AddColumn<Forum>(x => x.Flags);
+            db.AddColumn<Forum>(x => x.ModeratedPostCount);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Forum>(x => x.ThemeURL))
+        if (!db.ColumnExists<Forum>(x => x.IsModeratedNewTopicOnly))
         {
-            dbCommand.Connection.AddColumn<Forum>(x => x.ThemeURL);
+            db.AddColumn<Forum>(x => x.IsModeratedNewTopicOnly);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Forum>(x => x.ImageURL))
+        if (!db.ColumnExists<Forum>(x => x.Flags))
         {
-            dbCommand.Connection.AddColumn<Forum>(x => x.ImageURL);
+            db.AddColumn<Forum>(x => x.Flags);
         }
 
-        if (dbCommand.Connection.ColumnExists<Forum>("Locked"))
+        if (!db.ColumnExists<Forum>(x => x.ThemeURL))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+            db.AddColumn<Forum>(x => x.ThemeURL);
+        }
 
-            dbCommand.Connection.ExecuteSql(
+        if (!db.ColumnExists<Forum>(x => x.ImageURL))
+        {
+            db.AddColumn<Forum>(x => x.ImageURL);
+        }
+
+        if (db.ColumnExists<Forum>("Locked"))
+        {
+            var expression = db.From<Forum>();
+
+            db.Execute(
                 $@" update {expression.Table<Forum>()} set Flags = Flags | 1 where Locked<>0");
 
-            dbCommand.Connection.DropColumn<Forum>("Locked");
+            db.DropColumn<Forum>("Locked");
         }
 
-        if (dbCommand.Connection.ColumnExists<Forum>("Hidden"))
+        if (db.ColumnExists<Forum>("Hidden"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+            var expression = db.From<Forum>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<Forum>()} set Flags = Flags | 2 where Hidden<>0");
 
-            dbCommand.Connection.DropColumn<Forum>("Hidden");
+            db.DropColumn<Forum>("Hidden");
         }
 
-        if (dbCommand.Connection.ColumnExists<Forum>("IsTest"))
+        if (db.ColumnExists<Forum>("IsTest"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+            var expression = db.From<Forum>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<Forum>()} set Flags = Flags | 4 where IsTest<>0");
 
-            dbCommand.Connection.DropColumn<Forum>("IsTest");
+            db.DropColumn<Forum>("IsTest");
         }
 
-        if (dbCommand.Connection.ColumnExists<Forum>("Moderated"))
+        if (db.ColumnExists<Forum>("Moderated"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+            var expression = db.From<Forum>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<Forum>()} set Flags = Flags | 8 where Moderated<>0");
 
-            dbCommand.Connection.DropColumn<Forum>("Moderated");
+            db.DropColumn<Forum>("Moderated");
         }
 
-        if (!dbCommand.Connection.ColumnExists<Forum>(x => x.Styles))
+        if (!db.ColumnExists<Forum>(x => x.Styles))
         {
-            dbCommand.Connection.AddColumn<Forum>(x => x.Styles);
+            db.AddColumn<Forum>(x => x.Styles);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<Forum>(x => x.LastUserName) < 255)
+        if (db.ColumnMaxLength<Forum>(x => x.LastUserName) < 255)
         {
-            dbCommand.Connection.AlterColumn<Forum>(x => x.LastUserName);
+            db.AlterColumn<Forum>(x => x.LastUserName);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Forum>(x => x.LastUserDisplayName))
+        if (!db.ColumnExists<Forum>(x => x.LastUserDisplayName))
         {
-            dbCommand.Connection.AddColumn<Forum>(x => x.LastUserDisplayName);
+            db.AddColumn<Forum>(x => x.LastUserDisplayName);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Forum>(x => x.UserID))
+        if (!db.ColumnExists<Forum>(x => x.UserID))
         {
-            dbCommand.Connection.AddColumn<Forum>(x => x.UserID);
+            db.AddColumn<Forum>(x => x.UserID);
         }
 
-        if (!dbCommand.Connection.ColumnIsNullable<Forum>(x => x.Description))
+        if (!db.ColumnIsNullable<Forum>(x => x.Description))
         {
-            dbCommand.Connection.AlterColumn<Forum>(x => x.Description);
-        }
-    }
-
-    private static void UpgradeTable(IRepository<ForumReadTracking> repository, IDbCommand dbCommand)
-    {
-        CodeContracts.ThrowIfNull(repository);
-
-        dbCommand.Connection.DropPrimaryKey<ForumReadTracking>(
-            $"{Config.DatabaseObjectQualifier}ForumReadTracking");
-    }
-
-    private static void UpgradeTable(IRepository<UserPMessage> repository, IDbCommand dbCommand)
-    {
-        CodeContracts.ThrowIfNull(repository);
-
-        if (!dbCommand.Connection.ColumnExists<UserPMessage>(x => x.Flags))
-        {
-            dbCommand.Connection.AddColumn<UserPMessage>(x => x.Flags);
-        }
-
-        if (!dbCommand.Connection.ColumnExists<UserPMessage>(x => x.IsReply))
-        {
-            dbCommand.Connection.AddColumn<UserPMessage>(x => x.IsReply);
+            db.AlterColumn<Forum>(x => x.Description);
         }
     }
 
-    private static void UpgradeTable(IRepository<Group> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<ForumReadTracking> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnMaxLength<Group>(x => x.Name) < 255)
-        {
-            dbCommand.Connection.DropIndex<Group>();
+        // only the key of the old versions, the key of the model stays
+        db.DropConstraint<ForumReadTracking>(
+            $"PK_{db.GetTableName<ForumReadTracking>()}_{Config.DatabaseObjectQualifier}ForumReadTracking");
+    }
 
-            dbCommand.Connection.AlterColumn<Group>(x => x.Name);
+    private static void UpgradeTable(IRepository<UserPMessage> repository, IDbConnection db)
+    {
+        CodeContracts.ThrowIfNull(repository);
+
+        if (!db.ColumnExists<UserPMessage>(x => x.Flags))
+        {
+            db.AddColumn<UserPMessage>(x => x.Flags);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Group>(x => x.Flags))
+        if (!db.ColumnExists<UserPMessage>(x => x.IsReply))
         {
-            dbCommand.Connection.AddColumn<Group>(x => x.Flags);
+            db.AddColumn<UserPMessage>(x => x.IsReply);
+        }
+    }
+
+    private static void UpgradeTable(IRepository<Group> repository, IDbConnection db)
+    {
+        CodeContracts.ThrowIfNull(repository);
+
+        if (db.ColumnMaxLength<Group>(x => x.Name) < 255)
+        {
+            db.DropIndex<Group>($"IX_{db.GetTableName<Group>()}");
+
+            db.AlterColumn<Group>(x => x.Name);
         }
 
-        if (dbCommand.Connection.ColumnExists<Group>("IsAmin"))
+        if (!db.ColumnExists<Group>(x => x.Flags))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Group>();
+            db.AddColumn<Group>(x => x.Flags);
+        }
 
-            dbCommand.Connection.ExecuteSql(
+        if (db.ColumnExists<Group>("IsAmin"))
+        {
+            var expression = db.From<Group>();
+
+            db.Execute(
                 $@" update {expression.Table<Group>()} set Flags = Flags | 1 where IsAdmin<>0");
 
-            dbCommand.Connection.DropColumn<Group>("IsAdmin");
+            db.DropColumn<Group>("IsAdmin");
         }
 
-        if (dbCommand.Connection.ColumnExists<Group>("IsGuest"))
+        if (db.ColumnExists<Group>("IsGuest"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Group>();
+            var expression = db.From<Group>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<Group>()} set Flags = Flags | 2 where IsGuest<>0");
 
-            dbCommand.Connection.DropColumn<Group>("IsGuest");
+            db.DropColumn<Group>("IsGuest");
         }
 
-        if (dbCommand.Connection.ColumnExists<Group>("IsStart"))
+        if (db.ColumnExists<Group>("IsStart"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Group>();
+            var expression = db.From<Group>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<Group>()} set Flags = Flags | 4 where IsStart<>0");
 
-            dbCommand.Connection.DropColumn<Group>("IsStart");
+            db.DropColumn<Group>("IsStart");
         }
 
-        if (dbCommand.Connection.ColumnExists<Group>("IsModerator"))
+        if (db.ColumnExists<Group>("IsModerator"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Group>();
+            var expression = db.From<Group>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<Group>()} set Flags = Flags | 8 where IsModerator<>0");
 
-            dbCommand.Connection.DropColumn<Group>("IsModerator");
+            db.DropColumn<Group>("IsModerator");
         }
 
-        if (!dbCommand.Connection.ColumnExists<Group>(x => x.PMLimit))
+        if (!db.ColumnExists<Group>(x => x.PMLimit))
         {
-            dbCommand.Connection.AddColumn<Group>(x => x.PMLimit);
+            db.AddColumn<Group>(x => x.PMLimit);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Group>(x => x.Style))
+        if (!db.ColumnExists<Group>(x => x.Style))
         {
-            dbCommand.Connection.AddColumn<Group>(x => x.Style);
+            db.AddColumn<Group>(x => x.Style);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Group>(x => x.SortOrder))
+        if (!db.ColumnExists<Group>(x => x.SortOrder))
         {
-            dbCommand.Connection.AddColumn<Group>(x => x.SortOrder);
+            db.AddColumn<Group>(x => x.SortOrder);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Group>(x => x.Description))
+        if (!db.ColumnExists<Group>(x => x.Description))
         {
-            dbCommand.Connection.AddColumn<Group>(x => x.Description);
+            db.AddColumn<Group>(x => x.Description);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Group>(x => x.UsrSigChars))
+        if (!db.ColumnExists<Group>(x => x.UsrSigChars))
         {
-            dbCommand.Connection.AddColumn<Group>(x => x.UsrSigChars);
+            db.AddColumn<Group>(x => x.UsrSigChars);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Group>(x => x.UsrSigBBCodes))
+        if (!db.ColumnExists<Group>(x => x.UsrSigBBCodes))
         {
-            dbCommand.Connection.AddColumn<Group>(x => x.UsrSigBBCodes);
+            db.AddColumn<Group>(x => x.UsrSigBBCodes);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Group>(x => x.UsrAlbums))
+        if (!db.ColumnExists<Group>(x => x.UsrAlbums))
         {
-            dbCommand.Connection.AddColumn<Group>(x => x.UsrAlbums);
+            db.AddColumn<Group>(x => x.UsrAlbums);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Group>(x => x.UsrAlbumImages))
+        if (!db.ColumnExists<Group>(x => x.UsrAlbumImages))
         {
-            dbCommand.Connection.AddColumn<Group>(x => x.UsrAlbumImages);
+            db.AddColumn<Group>(x => x.UsrAlbumImages);
         }
 
-        if (dbCommand.Connection.ColumnExists<Group>("UsrSigHTMLTags"))
+        if (db.ColumnExists<Group>("UsrSigHTMLTags"))
         {
-            dbCommand.Connection.DropColumn<Group>("UsrSigHTMLTags");
+            db.DropColumn<Group>("UsrSigHTMLTags");
         }
     }
 
-    private static void UpgradeTable(IRepository<UserMedal> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<UserMedal> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnExists<UserMedal>("OnlyRibbon"))
+        if (db.ColumnExists<UserMedal>("OnlyRibbon"))
         {
-            dbCommand.Connection.DropConstraint<UserMedal>(
+            db.DropConstraint<UserMedal>(
                 $"DF_{Config.DatabaseObjectQualifier}{nameof(UserMedal)}_OnlyRibbon");
 
-            dbCommand.Connection.DropColumn<UserMedal>("OnlyRibbon");
+            db.DropColumn<UserMedal>("OnlyRibbon");
         }
     }
 
-    private static void UpgradeTable(IRepository<GroupMedal> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<GroupMedal> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnExists<GroupMedal>("OnlyRibbon"))
+        if (db.ColumnExists<GroupMedal>("OnlyRibbon"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<GroupMedal>();
+            var expression = db.From<GroupMedal>();
 
             // delete any old medals without valid groups.
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@"DELETE FROM {expression.Table<GroupMedal>()} WHERE GroupID NOT IN (SELECT GroupID FROM {expression.Table<Group>()})");
 
-            dbCommand.Connection.DropConstraint<GroupMedal>(
+            db.DropConstraint<GroupMedal>(
                 $"DF_{Config.DatabaseObjectQualifier}{nameof(GroupMedal)}_OnlyRibbon");
 
-            dbCommand.Connection.DropColumn<GroupMedal>("OnlyRibbon");
+            db.DropColumn<GroupMedal>("OnlyRibbon");
         }
     }
 
-    private static void UpgradeTable(IRepository<Medal> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<Medal> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<Medal>(x => x.Description) == "ntext")
+        if (db.ColumnDataType<Medal>(x => x.Description) == "ntext")
         {
-            dbCommand.Connection.AlterColumn<Medal>(x => x.Description);
+            db.AlterColumn<Medal>(x => x.Description);
         }
 
-        if (dbCommand.Connection.ColumnExists<Medal>("SmallMedalWidth"))
+        if (db.ColumnExists<Medal>("SmallMedalWidth"))
         {
-            dbCommand.Connection.DropColumn<Medal>("SmallMedalWidth");
-            dbCommand.Connection.DropColumn<Medal>("SmallMedalHeight");
-            dbCommand.Connection.DropColumn<Medal>("SmallRibbonWidth");
-            dbCommand.Connection.DropColumn<Medal>("SmallRibbonHeight");
-            dbCommand.Connection.DropColumn<Medal>("RibbonURL");
-            dbCommand.Connection.DropColumn<Medal>("SmallMedalURL");
-            dbCommand.Connection.DropColumn<Medal>("SmallRibbonURL");
+            db.DropColumn<Medal>("SmallMedalWidth");
+            db.DropColumn<Medal>("SmallMedalHeight");
+            db.DropColumn<Medal>("SmallRibbonWidth");
+            db.DropColumn<Medal>("SmallRibbonHeight");
+            db.DropColumn<Medal>("RibbonURL");
+            db.DropColumn<Medal>("SmallMedalURL");
+            db.DropColumn<Medal>("SmallRibbonURL");
 
-            dbCommand.Connection.DropConstraint<Medal>(
+            db.DropConstraint<Medal>(
                 $"DF_{Config.DatabaseObjectQualifier}{nameof(Medal)}_DefaultOrder");
-            dbCommand.Connection.DropColumn<Medal>("SortOrder");
+            db.DropColumn<Medal>("SortOrder");
         }
     }
 
-    private static void UpgradeTable(IRepository<Message> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<Message> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<Message>(x => x.Flags))
+        if (!db.ColumnExists<Message>(x => x.Flags))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+            var expression = db.From<Message>();
 
-            dbCommand.Connection.AddColumn<Message>(x => x.Flags);
+            db.AddColumn<Message>(x => x.Flags);
 
-            dbCommand.Connection.ExecuteSql($@" update {expression.Table<Message>()} set Flags = Flags & 7");
+            db.Execute($@" update {expression.Table<Message>()} set Flags = Flags & 7");
         }
 
-        if (dbCommand.Connection.ColumnDataType<Message>(x => x.MessageText) == "ntext")
+        if (db.ColumnDataType<Message>(x => x.MessageText) == "ntext")
         {
-            dbCommand.Connection.AlterColumn<Message>(x => x.MessageText);
+            db.AlterColumn<Message>(x => x.MessageText);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Message>(x => x.UserDisplayName))
+        if (!db.ColumnExists<Message>(x => x.UserDisplayName))
         {
-            dbCommand.Connection.AddColumn<Message>(x => x.UserDisplayName);
+            db.AddColumn<Message>(x => x.UserDisplayName);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Message>(x => x.EditReason))
+        if (!db.ColumnExists<Message>(x => x.EditReason))
         {
-            dbCommand.Connection.AddColumn<Message>(x => x.EditReason);
+            db.AddColumn<Message>(x => x.EditReason);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Message>(x => x.IsModeratorChanged))
+        if (!db.ColumnExists<Message>(x => x.IsModeratorChanged))
         {
-            dbCommand.Connection.AddColumn<Message>(x => x.IsModeratorChanged);
+            db.AddColumn<Message>(x => x.IsModeratorChanged);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Message>(x => x.DeleteReason))
+        if (!db.ColumnExists<Message>(x => x.DeleteReason))
         {
-            dbCommand.Connection.AddColumn<Message>(x => x.DeleteReason);
+            db.AddColumn<Message>(x => x.DeleteReason);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Message>(x => x.EditedBy))
+        if (!db.ColumnExists<Message>(x => x.EditedBy))
         {
-            dbCommand.Connection.AddColumn<Message>(x => x.EditedBy);
+            db.AddColumn<Message>(x => x.EditedBy);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Message>(x => x.ExternalMessageId))
+        if (!db.ColumnExists<Message>(x => x.ExternalMessageId))
         {
-            dbCommand.Connection.AddColumn<Message>(x => x.ExternalMessageId);
+            db.AddColumn<Message>(x => x.ExternalMessageId);
         }
         else
         {
-            if (dbCommand.Connection.ColumnMaxLength<Message>(x => x.ExternalMessageId) < 255)
+            if (db.ColumnMaxLength<Message>(x => x.ExternalMessageId) < 255)
             {
-                dbCommand.Connection.AlterColumn<Message>(x => x.ExternalMessageId);
+                db.AlterColumn<Message>(x => x.ExternalMessageId);
             }
         }
 
-        if (!dbCommand.Connection.ColumnExists<Message>(x => x.ReferenceMessageId))
+        if (!db.ColumnExists<Message>(x => x.ReferenceMessageId))
         {
-            dbCommand.Connection.AddColumn<Message>(x => x.ReferenceMessageId);
+            db.AddColumn<Message>(x => x.ReferenceMessageId);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<Message>(x => x.IP) < 39)
+        if (db.ColumnMaxLength<Message>(x => x.IP) < 39)
         {
-            dbCommand.Connection.AlterColumn<Message>(x => x.IP);
+            db.AlterColumn<Message>(x => x.IP);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<Message>(x => x.UserName) < 255)
+        if (db.ColumnMaxLength<Message>(x => x.UserName) < 255)
         {
-            dbCommand.Connection.AlterColumn<Message>(x => x.UserName);
+            db.AlterColumn<Message>(x => x.UserName);
         }
 
-        if (dbCommand.Connection.ColumnExists<Message>("Approved"))
+        if (db.ColumnExists<Message>("Approved"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+            var expression = db.From<Message>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<Message>()} set Flags = Flags | 16 where Approved <> 0");
 
-            dbCommand.Connection.DropColumn<Message>("Approved");
+            db.DropColumn<Message>("Approved");
         }
     }
 
-    private static void UpgradeTable(IRepository<MessageHistory> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<MessageHistory> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<MessageHistory>(x => x.Message) == "ntext")
+        if (db.ColumnDataType<MessageHistory>(x => x.Message) == "ntext")
         {
-            dbCommand.Connection.AlterColumn<MessageHistory>(x => x.Message);
+            db.AlterColumn<MessageHistory>(x => x.Message);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<MessageHistory>(x => x.IP) < 39)
+        if (db.ColumnMaxLength<MessageHistory>(x => x.IP) < 39)
         {
-            dbCommand.Connection.AlterColumn<MessageHistory>(x => x.IP);
+            db.AlterColumn<MessageHistory>(x => x.IP);
         }
 
-        if (dbCommand.Connection.ColumnIsNullable<MessageHistory>(x => x.Edited))
+        if (db.ColumnIsNullable<MessageHistory>(x => x.Edited))
         {
             // the dependency should be dropped first
-            dbCommand.Connection.DropIndex<MessageHistory>();
+            db.DropIndex<MessageHistory>($"IX_{db.GetTableName<MessageHistory>()}");
 
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<MessageHistory>();
+            var expression = db.From<MessageHistory>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<MessageHistory>()} set Edited = GETDATE() WHERE Edited IS NULL");
 
-            dbCommand.Connection.AlterColumn<MessageHistory>(x => x.Edited);
+            db.AlterColumn<MessageHistory>(x => x.Edited);
         }
 
-        if (dbCommand.Connection.ColumnExists<MessageHistory>("MessageHistoryID"))
+        if (db.ColumnExists<MessageHistory>("MessageHistoryID"))
         {
-            dbCommand.Connection.DropConstraint<MessageHistory>(
+            db.DropConstraint<MessageHistory>(
                 $"DF_{Config.DatabaseObjectQualifier}{nameof(MessageHistory)}_MessageHistoryID");
 
-            dbCommand.Connection.DropColumn<MessageHistory>("MessageHistoryID");
+            db.DropColumn<MessageHistory>("MessageHistoryID");
         }
     }
 
-    private static void UpgradeTable(IRepository<MessageReported> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<MessageReported> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<MessageReported>(x => x.Message) == "ntext")
+        if (db.ColumnDataType<MessageReported>(x => x.Message) == "ntext")
         {
-            dbCommand.Connection.AlterColumn<MessageReported>(x => x.Message);
+            db.AlterColumn<MessageReported>(x => x.Message);
         }
     }
 
     private static void UpgradeTable(
         IRepository<MessageReportedAudit> repository,
-        IDbCommand dbCommand)
+        IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<MessageReportedAudit>(x => x.ReportedNumber))
+        if (!db.ColumnExists<MessageReportedAudit>(x => x.ReportedNumber))
         {
-            dbCommand.Connection.AddColumn<MessageReportedAudit>(x => x.ReportedNumber);
+            db.AddColumn<MessageReportedAudit>(x => x.ReportedNumber);
         }
 
-        if (!dbCommand.Connection.ColumnExists<MessageReportedAudit>(x => x.ReportText))
+        if (!db.ColumnExists<MessageReportedAudit>(x => x.ReportText))
         {
-            dbCommand.Connection.AddColumn<MessageReportedAudit>(x => x.ReportText);
+            db.AddColumn<MessageReportedAudit>(x => x.ReportText);
         }
 
-        if (dbCommand.Connection.ColumnIsNullable<MessageReportedAudit>(x => x.MessageID))
+        if (db.ColumnIsNullable<MessageReportedAudit>(x => x.MessageID))
         {
-            dbCommand.Connection.AlterColumn<MessageReportedAudit>(x => x.MessageID);
+            db.AlterColumn<MessageReportedAudit>(x => x.MessageID);
         }
     }
 
-    private static void UpgradeTable(IRepository<PMessage> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<PMessage> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnDataType<PMessage>(x => x.Body) == "ntext")
+        if (db.ColumnDataType<PMessage>(x => x.Body) == "ntext")
         {
-            dbCommand.Connection.AlterColumn<PMessage>(x => x.Body);
+            db.AlterColumn<PMessage>(x => x.Body);
         }
 
-        if (!dbCommand.Connection.ColumnExists<PMessage>(x => x.Flags))
+        if (!db.ColumnExists<PMessage>(x => x.Flags))
         {
-            dbCommand.Connection.AddColumn<PMessage>(x => x.Flags);
+            db.AddColumn<PMessage>(x => x.Flags);
         }
 
-        if (!dbCommand.Connection.ColumnExists<PMessage>(x => x.ReplyTo))
+        if (!db.ColumnExists<PMessage>(x => x.ReplyTo))
         {
-            dbCommand.Connection.AddColumn<PMessage>(x => x.ReplyTo);
+            db.AddColumn<PMessage>(x => x.ReplyTo);
         }
     }
 
-    private static void UpgradeTable(IRepository<PollVote> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<PollVote> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<PollVote>(x => x.ChoiceID))
+        if (!db.ColumnExists<PollVote>(x => x.ChoiceID))
         {
-            dbCommand.Connection.AddColumn<PollVote>(x => x.ChoiceID);
+            db.AddColumn<PollVote>(x => x.ChoiceID);
         }
     }
 
-    private static void UpgradeTable(IRepository<AccessMask> repository, IDbCommand dbCommand)
+    private static void UpgradeTable(IRepository<AccessMask> repository, IDbConnection db)
     {
         CodeContracts.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<AccessMask>(x => x.Flags))
+        if (!db.ColumnExists<AccessMask>(x => x.Flags))
         {
-            dbCommand.Connection.AddColumn<AccessMask>(x => x.Flags);
+            db.AddColumn<AccessMask>(x => x.Flags);
         }
 
-        if (dbCommand.Connection.ColumnExists<AccessMask>("ReadAccess"))
+        if (db.ColumnExists<AccessMask>("ReadAccess"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<AccessMask>();
+            var expression = db.From<AccessMask>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<AccessMask>()} set Flags = Flags | 1 where ReadAccess<>0");
 
-            dbCommand.Connection.DropColumn<AccessMask>("ReadAccess");
+            db.DropColumn<AccessMask>("ReadAccess");
         }
 
-        if (dbCommand.Connection.ColumnExists<AccessMask>("PostAccess"))
+        if (db.ColumnExists<AccessMask>("PostAccess"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<AccessMask>();
+            var expression = db.From<AccessMask>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<AccessMask>()} set Flags = Flags | 2 where PostAccess<>0");
 
-            dbCommand.Connection.DropColumn<AccessMask>("PostAccess");
+            db.DropColumn<AccessMask>("PostAccess");
         }
 
-        if (dbCommand.Connection.ColumnExists<AccessMask>("ReplyAccess"))
+        if (db.ColumnExists<AccessMask>("ReplyAccess"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<AccessMask>();
+            var expression = db.From<AccessMask>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<AccessMask>()} set Flags = Flags | 4 where ReplyAccess<>0");
 
-            dbCommand.Connection.DropColumn<AccessMask>("ReplyAccess");
+            db.DropColumn<AccessMask>("ReplyAccess");
         }
 
-        if (dbCommand.Connection.ColumnExists<AccessMask>("PriorityAccess"))
+        if (db.ColumnExists<AccessMask>("PriorityAccess"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<AccessMask>();
+            var expression = db.From<AccessMask>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<AccessMask>()} set Flags = Flags | 8 where PriorityAccess<>0");
 
-            dbCommand.Connection.DropColumn<AccessMask>("PriorityAccess");
+            db.DropColumn<AccessMask>("PriorityAccess");
         }
 
-        if (dbCommand.Connection.ColumnExists<AccessMask>("PollAccess"))
+        if (db.ColumnExists<AccessMask>("PollAccess"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<AccessMask>();
+            var expression = db.From<AccessMask>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<AccessMask>()} set Flags = Flags | 16 where PollAccess<>0");
 
-            dbCommand.Connection.DropColumn<AccessMask>("PollAccess");
+            db.DropColumn<AccessMask>("PollAccess");
         }
 
-        if (dbCommand.Connection.ColumnExists<AccessMask>("VoteAccess"))
+        if (db.ColumnExists<AccessMask>("VoteAccess"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<AccessMask>();
+            var expression = db.From<AccessMask>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<AccessMask>()} set Flags = Flags | 32 where VoteAccess<>0");
 
-            dbCommand.Connection.DropColumn<AccessMask>("VoteAccess");
+            db.DropColumn<AccessMask>("VoteAccess");
         }
 
-        if (dbCommand.Connection.ColumnExists<AccessMask>("ModeratorAccess"))
+        if (db.ColumnExists<AccessMask>("ModeratorAccess"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<AccessMask>();
+            var expression = db.From<AccessMask>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<AccessMask>()} set Flags = Flags | 64 where ModeratorAccess<>0");
 
-            dbCommand.Connection.DropColumn<AccessMask>("ModeratorAccess");
+            db.DropColumn<AccessMask>("ModeratorAccess");
         }
 
-        if (dbCommand.Connection.ColumnExists<AccessMask>("EditAccess"))
+        if (db.ColumnExists<AccessMask>("EditAccess"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<AccessMask>();
+            var expression = db.From<AccessMask>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<AccessMask>()} set Flags = Flags | 128 where EditAccess<>0");
 
-            dbCommand.Connection.DropColumn<AccessMask>("EditAccess");
+            db.DropColumn<AccessMask>("EditAccess");
         }
 
-        if (dbCommand.Connection.ColumnExists<AccessMask>("DeleteAccess"))
+        if (db.ColumnExists<AccessMask>("DeleteAccess"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<AccessMask>();
+            var expression = db.From<AccessMask>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<AccessMask>()} set Flags = Flags | 256 where DeleteAccess<>0");
 
-            dbCommand.Connection.DropColumn<AccessMask>("DeleteAccess");
+            db.DropColumn<AccessMask>("DeleteAccess");
         }
 
-        if (dbCommand.Connection.ColumnExists<AccessMask>("UploadAccess"))
+        if (db.ColumnExists<AccessMask>("UploadAccess"))
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<AccessMask>();
+            var expression = db.From<AccessMask>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $@" update {expression.Table<AccessMask>()} set Flags = Flags | 512 where UploadAccess<>0");
 
-            dbCommand.Connection.DropColumn<AccessMask>("UploadAccess");
+            db.DropColumn<AccessMask>("UploadAccess");
         }
 
-        if (!dbCommand.Connection.ColumnExists<AccessMask>(x => x.SortOrder))
+        if (!db.ColumnExists<AccessMask>(x => x.SortOrder))
         {
-            dbCommand.Connection.AddColumn<AccessMask>(x => x.SortOrder);
+            db.AddColumn<AccessMask>(x => x.SortOrder);
         }
     }
 
     [SuppressMessage("Minor Code Smell", "S2325:Methods and properties that don't access instance data should be static", Justification = "Public api is kept.")]
     [SuppressMessage("Security Hotspot", "S2077:Formatting SQL queries is security-sensitive", Justification = "Only table names of the models are formatted into the query (no user input).")]
-    public void UpgradeTablesPolls(IDbCommand dbCommand)
+    public void UpgradeTablesPolls(IDbConnection db)
     {
         // should drop it else error
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
-
-        var foreignKeyName = dbCommand.Connection.SqlScalar<string>(
-            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{expression.TableName<Topic>()}' and CONSTRAINT_NAME like '%Poll'");
+        var foreignKeyName = db.Scalar<string>(
+            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{db.GetTableName<Topic>()}' and CONSTRAINT_NAME like '%Poll'");
 
         if (foreignKeyName.IsSet())
         {
-            dbCommand.Connection.DropForeignKey<Topic>(foreignKeyName);
+            db.DropForeignKey<Topic>(foreignKeyName);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Choice>(x => x.ObjectPath))
+        if (!db.ColumnExists<Choice>(x => x.ObjectPath))
         {
-            dbCommand.Connection.AddColumn<Choice>(x => x.ObjectPath);
+            db.AddColumn<Choice>(x => x.ObjectPath);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Poll>(x => x.Closes))
+        if (!db.ColumnExists<Poll>(x => x.Closes))
         {
-            dbCommand.Connection.AddColumn<Poll>(x => x.Closes);
+            db.AddColumn<Poll>(x => x.Closes);
         }
 
-        if (dbCommand.Connection.ColumnMaxLength<Poll>(x => x.Question) < 256)
+        if (db.ColumnMaxLength<Poll>(x => x.Question) < 256)
         {
-            dbCommand.Connection.AlterColumn<Poll>(x => x.Question);
+            db.AlterColumn<Poll>(x => x.Question);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Poll>(x => x.UserID))
+        if (!db.ColumnExists<Poll>(x => x.UserID))
         {
-            dbCommand.Connection.AddColumn<Poll>(x => x.UserID);
+            db.AddColumn<Poll>(x => x.UserID);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Poll>(x => x.ObjectPath))
+        if (!db.ColumnExists<Poll>(x => x.ObjectPath))
         {
-            dbCommand.Connection.AddColumn<Poll>(x => x.ObjectPath);
+            db.AddColumn<Poll>(x => x.ObjectPath);
         }
 
-        if (!dbCommand.Connection.ColumnExists<Poll>(x => x.Flags))
+        if (!db.ColumnExists<Poll>(x => x.Flags))
         {
-            dbCommand.Connection.AddColumn<Poll>(x => x.Flags);
+            db.AddColumn<Poll>(x => x.Flags);
         }
 
-        if (dbCommand.Connection.ColumnExists<Poll>("MimeType"))
+        if (db.ColumnExists<Poll>("MimeType"))
         {
-            dbCommand.Connection.DropColumn<Poll>("MimeType");
+            db.DropColumn<Poll>("MimeType");
         }
 
-        if (dbCommand.Connection.ColumnExists<Choice>("MimeType"))
+        if (db.ColumnExists<Choice>("MimeType"))
         {
-            dbCommand.Connection.DropColumn<Choice>("MimeType");
+            db.DropColumn<Choice>("MimeType");
         }
 
-        var foreignTopicKeyName = dbCommand.Connection.SqlScalar<string>(
-            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{expression.TableName<Topic>()}' and CONSTRAINT_NAME like '%PollGroupCluster'");
+        var foreignTopicKeyName = db.Scalar<string>(
+            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{db.GetTableName<Topic>()}' and CONSTRAINT_NAME like '%PollGroupCluster'");
 
         if (foreignTopicKeyName.IsSet())
         {
-            dbCommand.Connection.DropForeignKey<Topic>(foreignTopicKeyName);
+            db.DropForeignKey<Topic>(foreignTopicKeyName);
         }
 
-        var foreignPollKeyName = dbCommand.Connection.SqlScalar<string>(
-            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{expression.TableName<Poll>()}' and CONSTRAINT_NAME like '%PollGroupCluster'");
+        var foreignPollKeyName = db.Scalar<string>(
+            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{db.GetTableName<Poll>()}' and CONSTRAINT_NAME like '%PollGroupCluster'");
 
         if (foreignPollKeyName.IsSet())
         {
-            dbCommand.Connection.DropForeignKey<Poll>(foreignPollKeyName);
+            db.DropForeignKey<Poll>(foreignPollKeyName);
         }
 
-        var foreignForumKeyName = dbCommand.Connection.SqlScalar<string>(
-            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{expression.TableName<Forum>()}' and CONSTRAINT_NAME like '%PollGroupCluster'");
+        var foreignForumKeyName = db.Scalar<string>(
+            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{db.GetTableName<Forum>()}' and CONSTRAINT_NAME like '%PollGroupCluster'");
 
         if (foreignForumKeyName.IsSet())
         {
-            dbCommand.Connection.DropForeignKey<Forum>(foreignForumKeyName);
+            db.DropForeignKey<Forum>(foreignForumKeyName);
         }
 
-        var foreignCategoryKeyName = dbCommand.Connection.SqlScalar<string>(
-            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{expression.TableName<Category>()}' and CONSTRAINT_NAME like '%PollGroupCluster'");
+        var foreignCategoryKeyName = db.Scalar<string>(
+            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{db.GetTableName<Category>()}' and CONSTRAINT_NAME like '%PollGroupCluster'");
 
         if (foreignCategoryKeyName.IsSet())
         {
-            dbCommand.Connection.DropForeignKey<Category>(foreignCategoryKeyName);
+            db.DropForeignKey<Category>(foreignCategoryKeyName);
         }
 
         // PollGroupCluster is obsolete, it is only used to drop the old table
 #pragma warning disable CS0618
-        var foreignClusterKeyName = dbCommand.Connection.SqlScalar<string>(
-            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{expression.TableName<PollGroupCluster>()}' and CONSTRAINT_NAME like '%PollGroupCluster'");
+        var foreignClusterKeyName = db.Scalar<string>(
+            $"SELECT CONSTRAINT_NAME FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME='{db.GetTableName<PollGroupCluster>()}' and CONSTRAINT_NAME like '%PollGroupCluster'");
 
         if (foreignClusterKeyName.IsSet())
         {
-            dbCommand.Connection.DropForeignKey<PollGroupCluster>(foreignClusterKeyName);
+            db.DropForeignKey<PollGroupCluster>(foreignClusterKeyName);
         }
 
-        if (dbCommand.Connection.TableExists(new TableRef("PollVoteRefuse")))
-        {
-            dbCommand.Connection.DropTable("PollVoteRefuse");
-        }
+        db.DropTable(db.GetTableName("PollVoteRefuse"));
 
         // Drop Columns first
-        if (dbCommand.Connection.ColumnExists<Poll>("PollGroupID"))
+        if (db.ColumnExists<Poll>("PollGroupID"))
         {
-            dbCommand.Connection.DropColumn<Poll>("PollGroupID");
+            db.DropColumn<Poll>("PollGroupID");
         }
 
-        if (dbCommand.Connection.ColumnExists<Category>("PollGroupID"))
+        if (db.ColumnExists<Category>("PollGroupID"))
         {
-            dbCommand.Connection.DropColumn<Category>("PollGroupID");
+            db.DropColumn<Category>("PollGroupID");
         }
 
-        if (dbCommand.Connection.ColumnExists<Forum>("PollGroupID"))
+        if (db.ColumnExists<Forum>("PollGroupID"))
         {
-            dbCommand.Connection.DropColumn<Forum>("PollGroupID");
+            db.DropColumn<Forum>("PollGroupID");
         }
 
-        if (dbCommand.Connection.TableExists<PollGroupCluster>())
+        if (db.TableExists<PollGroupCluster>())
         {
-            dbCommand.Connection.DropTable<PollGroupCluster>();
+            db.DropTable<PollGroupCluster>();
         }
 #pragma warning restore CS0618
     }
@@ -1482,11 +1460,11 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     /// <summary>
     /// Deletes all the stored procedures.
     /// </summary>
-    /// <param name="dbCommand">The database command.</param>
+    /// <param name="db">The database connection.</param>
     [SuppressMessage("Security Hotspot", "S2077:Formatting SQL queries is security-sensitive", Justification = "Only the configured database object qualifier is formatted into the query (no user input).")]
-    private static void DeleteStoredProcedures(IDbCommand dbCommand)
+    private static void DeleteStoredProcedures(IDbConnection db)
     {
-        var list = dbCommand.Connection.SqlList<string>(
+        var list = db.Column<string>(
             $"""
              DECLARE @DropScript varchar(max)
              
@@ -1500,18 +1478,18 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
 
         if (list.Any())
         {
-            list.ForEach(drop => dbCommand.Connection.ExecuteSql(drop));
+            list.ForEach(drop => db.Execute(drop));
         }
     }
 
     /// <summary>
     /// Deletes the triggers.
     /// </summary>
-    /// <param name="dbCommand">The database command.</param>
+    /// <param name="db">The database connection.</param>
     [SuppressMessage("Security Hotspot", "S2077:Formatting SQL queries is security-sensitive", Justification = "Only the configured database object qualifier is formatted into the query (no user input).")]
-    private static void DeleteTriggers(IDbCommand dbCommand)
+    private static void DeleteTriggers(IDbConnection db)
     {
-        var list = dbCommand.Connection.SqlList<string>(
+        var list = db.Column<string>(
             $"""
              DECLARE @DropScript varchar(max)
              
@@ -1524,7 +1502,7 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
 
         if (list.Any())
         {
-            list.ForEach(drop => dbCommand.Connection.ExecuteSql(drop));
+            list.ForEach(drop => db.Execute(drop));
         }
     }
 
@@ -1532,13 +1510,13 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
     /// Fills the missing display names of the last posters of the forums and of the messages: the display name of the
     /// member, or the name the guest entered.
     /// </summary>
-    /// <param name="dbCommand">The database command.</param>
-    private static void InitDisplayNames(IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void InitDisplayNames(IDbConnection db)
     {
-        var expression = dbCommand.Connection.From<Message>().Where(x => x.UserDisplayName == null)
-            .Select(Sql.Count("*"));
+        var expression = db.From<Message>().Where(x => x.UserDisplayName == null)
+            .SelectCount("*");
 
-        if (dbCommand.Connection.SqlScalar<int>(expression) > 0)
+        if (db.Scalar<int>(expression) > 0)
         {
             // the posts of guests all belong to the guest user (flag 4), their name is the one the guest entered
             var sql = $"""
@@ -1555,19 +1533,19 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
                        where d.UserDisplayName is null;
                        """;
 
-            dbCommand.Connection.ExecuteSql(sql);
+            db.Execute(sql);
         }
     }
 
     /// <summary>
     /// Removes the legacy full text search.
     /// </summary>
-    /// <param name="dbCommand">The database command.</param>
-    private static void RemoveLegacyFullTextSearch(IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void RemoveLegacyFullTextSearch(IDbConnection db)
     {
         var sb = new StringBuilder();
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+        var expression = db.From<Message>();
 
         sb.Append(
             $"if exists (select top 1 * from sys.fulltext_index_columns where object_id = object_id('{expression.Table<Message>()}'))");
@@ -1577,7 +1555,7 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
 
         sb.AppendLine("end");
 
-        dbCommand.Connection.ExecuteSql(sb.ToString());
+        db.Execute(sb.ToString());
 
         sb.Clear();
 
@@ -1589,52 +1567,60 @@ public class Migration80 : IRepositoryMigration, IHaveServiceLocator
 
         sb.AppendLine("end");
 
-        dbCommand.Connection.ExecuteSql(sb.ToString());
+        db.Execute(sb.ToString());
     }
 
     /// <summary>
     /// Drop indexes on views here
     /// </summary>
-    /// <param name="dbCommand">The database command.</param>
-    private static void DropIndexViews(IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void DropIndexViews(IDbConnection db)
     {
-        dbCommand.Connection.DropViewIndex<vaccess_user>("UserForum_PK");
-        dbCommand.Connection.DropViewIndex<vaccess_null>("UserForum_PK");
-        dbCommand.Connection.DropViewIndex<vaccess_group>("UserForum_PK");
+        db.DropViewIndex<vaccess_user>("UserForum_PK");
+        db.DropViewIndex<vaccess_null>("UserForum_PK");
+        db.DropViewIndex<vaccess_group>("UserForum_PK");
     }
 
     /// <summary>
     /// Drops the views.
     /// </summary>
-    /// <param name="dbCommand">The database command.</param>
-    private static void DropViews(IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void DropViews(IDbConnection db)
     {
-        dbCommand.Connection.DropView<VAccess>();
-        dbCommand.Connection.DropView<vaccessfull>();
-        dbCommand.Connection.DropView<vaccess_group>();
-        dbCommand.Connection.DropView<vaccess_null>();
-        dbCommand.Connection.DropView<vaccess_user>();
+        db.DropView<VAccess>();
+        db.DropView<vaccessfull>();
+        db.DropView<vaccess_group>();
+        db.DropView<vaccess_null>();
+        db.DropView<vaccess_user>();
     }
 
     /// <summary>
     /// Drops the scalar functions.
     /// </summary>
-    /// <param name="dbCommand">The database command.</param>
-    private static void DropFunctions(IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void DropFunctions(IDbConnection db)
     {
-        dbCommand.Connection.DropFunction("registry_value");
-        dbCommand.Connection.DropFunction("bitset");
-        dbCommand.Connection.DropFunction("forum_posts");
-        dbCommand.Connection.DropFunction("forum_topics");
-        dbCommand.Connection.DropFunction("forum_subforums");
-        dbCommand.Connection.DropFunction("forum_lasttopic");
-        dbCommand.Connection.DropFunction("forum_lastposted");
-        dbCommand.Connection.DropFunction("medal_getribbonsetting");
-        dbCommand.Connection.DropFunction("medal_getsortorder");
-        dbCommand.Connection.DropFunction("medal_gethide");
-        dbCommand.Connection.DropFunction("get_userstyle");
-        dbCommand.Connection.DropFunction("message_getthanksinfo");
-        dbCommand.Connection.DropFunction("forum_save_parentschecker");
-        dbCommand.Connection.DropFunction("Split");
+        string[] functions =
+        [
+            "registry_value",
+            "bitset",
+            "forum_posts",
+            "forum_topics",
+            "forum_subforums",
+            "forum_lasttopic",
+            "forum_lastposted",
+            "medal_getribbonsetting",
+            "medal_getsortorder",
+            "medal_gethide",
+            "get_userstyle",
+            "message_getthanksinfo",
+            "forum_save_parentschecker",
+            "Split"
+        ];
+
+        foreach (var function in functions)
+        {
+            db.DropFunction(db.GetTableName(function));
+        }
     }
 }

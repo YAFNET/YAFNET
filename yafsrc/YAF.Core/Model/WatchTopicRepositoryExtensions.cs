@@ -104,11 +104,11 @@ public static class WatchTopicRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<WatchTopic>();
+        var expression = repository.DbAccess.From<WatchTopic>();
 
         expression.Where<WatchTopic>(b => b.UserID == userId)
             .OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
 
-        return repository.DbAccess.Execute(db => db.Connection.LoadSelect(expression));
+        return repository.DbAccess.Execute(db => db.LoadSelect<WatchTopic>(expression));
     }
 }

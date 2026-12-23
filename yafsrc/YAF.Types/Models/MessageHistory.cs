@@ -37,7 +37,7 @@ public class MessageHistory : IEntity
     /// <summary>
     /// Gets or sets the message.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Message { get; set; }
 
     /// <summary>

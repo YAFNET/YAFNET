@@ -210,7 +210,7 @@ public static class BuddyRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+        var expression = repository.DbAccess.From<User>();
 
         expression.Join<Rank>((u, r) => r.ID == u.RankID)
             .Join<Buddy>((u, b) => b.ToUserID == u.ID && b.FromUserID == fromUserId && (u.Flags & 2) == 2)
@@ -234,7 +234,7 @@ public static class BuddyRepositoryExtensions
                                      a.AvatarImage
                                  });
 
-        var expression2 = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+        var expression2 = repository.DbAccess.From<User>();
 
         // the requests of the other users (a friend of the user is in the approved requests of the user)
         expression2.Join<Rank>((u, r) => r.ID == u.RankID)
@@ -260,6 +260,6 @@ public static class BuddyRepositoryExtensions
                                  });
 
         return repository.DbAccess.Execute(
-            db => db.Connection.Select<BuddyUser>(expression.UnionAll(expression2)));
+            db => db.Select<BuddyUser>(expression.UnionAll(expression2)));
     }
 }

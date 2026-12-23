@@ -36,7 +36,7 @@ public class MySqlModule : Module
     /// </param>
     protected override void Load(ContainerBuilder builder)
     {
-        builder.RegisterInstance<DbProviderFactory>(MySqlClientFactory.Instance);
+        builder.RegisterInstance<DbProviderFactory>(MySqlConnectorFactory.Instance);
 
         builder.RegisterType<MySqlDbAccess>()
             .Named<IDbAccess>(MySqlDbAccess.ProviderTypeName)

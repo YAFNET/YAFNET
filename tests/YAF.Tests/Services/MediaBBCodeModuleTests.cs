@@ -28,7 +28,7 @@ using NSubstitute;
 using OEmbed.Core;
 using OEmbed.Core.Interfaces;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.BBCode;
 using YAF.Tests.TestInfrastructure;

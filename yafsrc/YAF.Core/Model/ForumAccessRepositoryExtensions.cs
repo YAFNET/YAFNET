@@ -48,13 +48,13 @@ public static class ForumAccessRepositoryExtensions
         int groupId,
         int accessMaskId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+        var expression = repository.DbAccess.From<Forum>();
 
         expression.Join<Category>((f, c) => c.ID == f.CategoryID)
             .Where<Category>(c => c.BoardID == repository.BoardID);
 
         var forums = repository.DbAccess.Execute(
-            db => db.Connection.Select(expression));
+            db => db.Select(expression));
 
         var accessList = new List<ForumAccess>();
 
@@ -86,7 +86,7 @@ public static class ForumAccessRepositoryExtensions
     {
         try
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();
+            var expression = repository.DbAccess.From<ForumAccess>();
 
             expression.Join<Group>((a, b) => b.ID == a.GroupID)
                 .Where<ForumAccess, Group>((a, b) => b.BoardID == boardId && (b.Flags & 4) == 4)
@@ -94,7 +94,7 @@ public static class ForumAccessRepositoryExtensions
                     a => new { a.ForumID, AccessMaskID = Sql.Min(a.AccessMaskID) });
 
             var list = repository.DbAccess.Execute(
-                db => db.Connection.Select(expression));
+                db => db.Select(expression));
 
             // -- the new group gets the access of the start group(s)
             var forumAccessList = list.Select(
@@ -142,7 +142,7 @@ public static class ForumAccessRepositoryExtensions
         this IRepository<ForumAccess> repository,
         int groupId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();
+        var expression = repository.DbAccess.From<ForumAccess>();
 
         expression.Join<Forum>((access, forum) => forum.ID == access.ForumID)
             .Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
@@ -156,7 +156,7 @@ public static class ForumAccessRepositoryExtensions
                               });
 
         var list = repository.DbAccess.Execute(
-            db => db.Connection
+            db => db
                 .Select<(int ForumID, string ForumName, int? ParentID, int AccessMaskID)>(expression));
 
         return list;
@@ -223,13 +223,12 @@ public static class ForumAccessRepositoryExtensions
         this IRepository<ForumAccess> repository,
         int forumId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();
+        var expression = repository.DbAccess.From<ForumAccess>();
 
         expression.Join<ForumAccess, Group>((access, group) => group.ID == access.GroupID)
-            .Where<ForumAccess, Group>((access, group) => access.ForumID == forumId)
-            .Select<ForumAccess, Group>((access, group) => new { access, GroupName = group.Name });
+            .Where<ForumAccess, Group>((access, group) => access.ForumID == forumId);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<ForumAccess, Group>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<ForumAccess, Group>(expression).ToTuples());
     }
 
     /// <summary>
@@ -248,12 +247,12 @@ public static class ForumAccessRepositoryExtensions
         this IRepository<ForumAccess> repository,
         int forumId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();
+        var expression = repository.DbAccess.From<ForumAccess>();
 
         expression.Join<AccessMask>((fa, am) => am.ID == fa.AccessMaskID)
             .Join<Group>((fa, group) => group.ID == fa.GroupID)
             .Where(fa => fa.ForumID == forumId);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<ForumAccess, AccessMask, Group>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<ForumAccess, AccessMask, Group>(expression).ToTuples());
     }
 }

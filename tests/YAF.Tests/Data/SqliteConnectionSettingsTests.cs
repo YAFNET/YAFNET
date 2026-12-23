@@ -115,7 +115,7 @@ public class SqliteConnectionSettingsTests
             var dbAccess = new SqliteDbAccess(_ => SQLiteFactory.Instance);
             dbAccess.Information.ConnectionString = () => SqliteDbInformation.WithConcurrencySettings(connectionString);
 
-            new SetSqliteDialectEvent().Handle(
+            new SetSqliteJournalModeEvent().Handle(
                 new YAF.Core.Events.InitDatabaseProviderEvent(SqliteDbAccess.ProviderTypeName, dbAccess));
 
             using var connection = new SQLiteConnection(connectionString);
@@ -140,6 +140,7 @@ public class SqliteConnectionSettingsTests
     }
 
     [Test]
+
     [Description("An operation that fails with 'database is locked' (SQLITE_BUSY) is tried again")]
     public void Busy_Operation_Is_Retried()
     {
@@ -205,9 +206,6 @@ public class SqliteConnectionSettingsTests
 
     private static SqliteDbAccess CreateDbAccess()
     {
-        // the OrmLite dialect, as at the start of the application
-        new SetSqliteDialectEvent().Handle(new YAF.Core.Events.InitDatabaseProviderEvent(SqliteDbAccess.ProviderTypeName, null));
-
         var dbAccess = new SqliteDbAccess(_ => SQLiteFactory.Instance);
 
         dbAccess.Information.ConnectionString = () => $"FullUri=file:yaf_retry_{Guid.NewGuid():N}?mode=memory&cache=shared;";

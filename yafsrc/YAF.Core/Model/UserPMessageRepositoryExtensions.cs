@@ -95,21 +95,21 @@ public static class UserPMessageRepositoryExtensions
         {
             case PmView.Outbox:
             {
-                var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserPMessage>();
+                var expression = repository.DbAccess.From<UserPMessage>();
 
                 expression.Join<PMessage>((a, b) => a.PMessageID == b.ID)
                     .Where<UserPMessage, PMessage>((a, b) => b.FromUserID == userId && (a.Flags & 2) == 2);
 
-                return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+                return repository.DbAccess.Execute(db => db.Select(expression));
             }
             case PmView.Inbox:
             {
-                var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserPMessage>();
+                var expression = repository.DbAccess.From<UserPMessage>();
 
                 expression.Join<PMessage>((a, b) => a.PMessageID == b.ID)
                     .Where<UserPMessage, PMessage>((a, b) => a.UserID == userId && (a.Flags & 8) != 8);
 
-                return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+                return repository.DbAccess.Execute(db => db.Select(expression));
             }
             default:
                 throw new ArgumentOutOfRangeException(nameof(view), view, null);

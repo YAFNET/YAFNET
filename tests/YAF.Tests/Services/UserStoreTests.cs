@@ -33,7 +33,7 @@ using YAF.Types.Interfaces;
 using YAF.Types.Models.Identity;
 
 /// <summary>
-/// The OrmLite backed ASP.NET Identity <see cref="UserStore"/>.
+/// The ASP.NET Identity <see cref="UserStore"/> with the repositories of the forum.
 /// </summary>
 [TestFixture]
 [NonParallelizable]
@@ -57,6 +57,7 @@ public class UserStoreTests
     }
 
     [Test]
+
     [Description("Claims keep their type and can be removed again")]
     public async Task Claims_Test()
     {

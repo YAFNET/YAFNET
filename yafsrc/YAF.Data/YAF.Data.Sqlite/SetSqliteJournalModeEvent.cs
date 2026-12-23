@@ -18,13 +18,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 namespace YAF.Data.Sqlite;
 
 /// <summary>
-/// Set the MS SQL dialect event.
+/// Switches the database to the WAL journal mode when the application starts.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerDependency, new[] { typeof(IHandleEvent<InitDatabaseProviderEvent>) })]
-public class SetSqliteDialectEvent : IHandleEvent<InitDatabaseProviderEvent>
+public class SetSqliteJournalModeEvent : IHandleEvent<InitDatabaseProviderEvent>
 {
     /// <summary>
     ///     Gets the order.
@@ -35,7 +36,7 @@ public class SetSqliteDialectEvent : IHandleEvent<InitDatabaseProviderEvent>
     /// The handle.
     /// </summary>
     /// <param name="event">
-    /// The event.
+    ///     The event.
     /// </param>
     public void Handle(InitDatabaseProviderEvent @event)
     {
@@ -43,13 +44,6 @@ public class SetSqliteDialectEvent : IHandleEvent<InitDatabaseProviderEvent>
         {
             return;
         }
-
-        // set the OrmLite dialect provider...
-        OrmLiteConfig.DialectProvider = YafSqliteOrmLiteDialectProvider.Instance;
-
-        OrmLiteConfig.DialectProvider.GetDateTimeConverter().DateStyle = DateTimeKind.Utc;
-        OrmLiteConfig.DialectProvider.GetStringConverter().UseUnicode = true;
-        OrmLiteConfig.CommandTimeout = Config.SqlCommandTimeout;
 
         // once per start, before the database access is used by anything else (no other connection is open)
         try

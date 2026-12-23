@@ -19,13 +19,16 @@
  * limitations under the License.
  */
 
-using ServiceStack.OrmLite.Base.Text;
-
 namespace YAF.Core.Services;
 
 using System;
+using System.Collections.Generic;
 using System.Dynamic;
+using System.IO;
 using System.Net;
+
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 /// <summary>
 /// LatestInformation service class
@@ -68,18 +71,19 @@ public class LatestInformation : IHaveServiceLocator, ILatestInformation
 
             // releases/latest returns the newest release of any line (e.g. 4.x),
             // this branch has to compare itself with the newest release of its own major version
-            var releasesJson = "https://api.github.com/repos/YAFNET/YAFNET/releases?per_page=100".GetJsonFromUrl(
-                x => x.UserAgent = "YAF.NET");
+#pragma warning disable S1075 // the fixed address of the releases of the project
+            var releases = GetReleases("https://api.github.com/repos/YAFNET/YAFNET/releases?per_page=100");
+#pragma warning restore S1075
 
             var tagPrefix = $"v{MajorVersion}.";
 
-            var release = JsonArrayObjects.Parse(releasesJson)
-                .Where(r => r.Child("tag_name")?.StartsWith(tagPrefix, StringComparison.OrdinalIgnoreCase) == true
-                            && r.Child("draft") != "true" && r.Child("prerelease") != "true")
+            var release = releases
+                .Where(r => ((string)r["tag_name"])?.StartsWith(tagPrefix, StringComparison.OrdinalIgnoreCase) == true
+                            && (bool?)r["draft"] != true && (bool?)r["prerelease"] != true)
                 .Select(r => new
                                  {
-                                     Tag = r.Child("tag_name"),
-                                     Date = DateTime.Parse(r.Child("published_at"), CultureInfo.InvariantCulture)
+                                     Tag = (string)r["tag_name"],
+                                     Date = DateTime.Parse((string)r["published_at"], CultureInfo.InvariantCulture)
                                  })
                 .OrderByDescending(r => r.Date)
                 .First();
@@ -99,5 +103,25 @@ public class LatestInformation : IHaveServiceLocator, ILatestInformation
         }
 
         return version;
+    }
+
+    /// <summary>
+    /// Reads the list of the releases.
+    /// </summary>
+    /// <param name="url">The address of the list.</param>
+    /// <returns>The releases, the dates are texts.</returns>
+    private static IEnumerable<JToken> GetReleases(string url)
+    {
+        var request = (HttpWebRequest)WebRequest.Create(url);
+
+        request.UserAgent = "YAF.NET";
+        request.Accept = "application/json";
+
+        using var response = request.GetResponse();
+        using var reader = new JsonTextReader(new StreamReader(response.GetResponseStream()));
+
+        reader.DateParseHandling = DateParseHandling.None;
+
+        return JArray.Load(reader);
     }
 }

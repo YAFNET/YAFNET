@@ -24,8 +24,9 @@ namespace YAF.Tests.Data;
 using System.Data;
 using System.Dynamic;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
+using YAF.Core.Data;
 using YAF.Core.Extensions;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Extensions.Data;
@@ -94,9 +95,9 @@ public class DbAccessExtensionsTests
     [Description("Table and column checks find the tables of the board (with the table prefix), used by the migrations")]
     public void Table_And_Column_Exist_Test()
     {
-        this.db.Execute(c => c.Connection.TableExists<User>()).Should().BeTrue();
-        this.db.Execute(c => c.Connection.ColumnExists<User>(u => u.DisplayName)).Should().BeTrue();
-        this.db.Execute(c => c.Connection.TableExists(new TableRef("NoSuchTable"))).Should().BeFalse();
+        this.db.Execute(c => c.TableExists<User>()).Should().BeTrue();
+        this.db.Execute(c => c.ColumnExists<User>(u => u.DisplayName)).Should().BeTrue();
+        this.db.Execute(c => c.TableExists<NoSuchTable>()).Should().BeFalse();
     }
 
     [Test]
@@ -114,8 +115,8 @@ public class DbAccessExtensionsTests
     public void Change_Recovery_Mode_Test()
     {
         var statements = new List<string>();
-        var previous = OrmLiteConfig.BeforeExecFilter;
-        OrmLiteConfig.BeforeExecFilter = cmd => statements.Add(cmd.CommandText);
+        var previous = DbAccessBase.BeforeExecute;
+        DbAccessBase.BeforeExecute = cmd => statements.Add(cmd.CommandText);
 
         try
         {
@@ -124,7 +125,7 @@ public class DbAccessExtensionsTests
         }
         finally
         {
-            OrmLiteConfig.BeforeExecFilter = previous;
+            DbAccessBase.BeforeExecute = previous;
         }
 
         statements.Should().BeEmpty();
@@ -135,8 +136,8 @@ public class DbAccessExtensionsTests
     public void ReIndex_And_Shrink_Statements_Test()
     {
         var statements = new List<string>();
-        var previous = OrmLiteConfig.BeforeExecFilter;
-        OrmLiteConfig.BeforeExecFilter = cmd => statements.Add(cmd.CommandText);
+        var previous = DbAccessBase.BeforeExecute;
+        DbAccessBase.BeforeExecute = cmd => statements.Add(cmd.CommandText);
 
         try
         {
@@ -145,10 +146,10 @@ public class DbAccessExtensionsTests
         }
         finally
         {
-            OrmLiteConfig.BeforeExecFilter = previous;
+            DbAccessBase.BeforeExecute = previous;
         }
 
-        statements.Should().Contain("REINDEX;").And.Contain("VACUUM;");
+        statements.Should().Contain(s => s.Contains("REINDEX")).And.Contain(s => s.Contains("VACUUM"));
         statements.Should().NotContain(s => s.Contains("auto_vacuum"));
     }
 
@@ -168,7 +169,7 @@ public class DbAccessExtensionsTests
             "test.sql",
             30);
 
-        this.db.Execute(c => c.Connection.Scalar<int>("select count(*) from script_test")).Should().Be(1);
+        this.db.Execute(c => c.Scalar<int>("select count(*) from script_test")).Should().Be(1);
 
         this.db.Invoking(
                 d => d.SystemInitializeExecuteScripts(
@@ -177,7 +178,7 @@ public class DbAccessExtensionsTests
                     30))
             .Should().Throw<Exception>().WithMessage("*broken.sql*");
 
-        this.db.Execute(c => c.Connection.Scalar<int>("select count(*) from script_test"))
+        this.db.Execute(c => c.Scalar<int>("select count(*) from script_test"))
             .Should().Be(1, "the failing script is rolled back");
     }
 
@@ -206,5 +207,11 @@ public class DbAccessExtensionsTests
         parameters[3].Value.Should().Be(guid.ToString());
         parameters[4].Value.Should().Be(7);
         parameters[5].ParameterName.Should().Be("5");
+    }
+
+    private class NoSuchTable
+    {
+        [SlimRow.Attributes.PrimaryKey]
+        public int ID { get; set; }
     }
 }

@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -21,51 +21,59 @@
 
 namespace YAF.Tests.Extensions;
 
-using ServiceStack.OrmLite;
+using SlimRow;
+using SlimRow.SqlServer;
 
 using YAF.Core.Extensions;
 using YAF.Types.Models;
 
 /// <summary>
-/// Tests for SqlExpressionExtensions
+/// Tests for QueryExtensions
 /// </summary>
 [TestFixture]
-public class SqlExpressionExtensionsTests
+public class QueryExtensionsTests
 {
     [Test]
     [Description("Page sets the offset and the rows of the page")]
     public void Page_Test()
     {
-        var expression = SqliteDialect.Provider.SqlExpression<Topic>().Page(3, 20);
-
-        expression.Offset.Should().Be(40);
-        expression.Rows.Should().Be(20);
+        PageSql(3, 20).Should().EndWith("OFFSET 40 ROWS FETCH NEXT 20 ROWS ONLY");
     }
 
     [Test]
     [Description("A page of 0 or less (from the url) is the first page")]
     public void Page_Not_Positive_Test()
     {
-        SqliteDialect.Provider.SqlExpression<Topic>().Page(0, 20).Offset.Should().Be(0);
-        SqliteDialect.Provider.SqlExpression<Topic>().Page(-5, 20).Offset.Should().Be(0);
+        PageSql(0, 20).Should().Be(PageSql(1, 20));
+        PageSql(-5, 20).Should().Be(PageSql(1, 20));
     }
 
     [Test]
     [Description("A huge page number (from the url) does not overflow to a negative offset")]
     public void Page_Huge_Page_Number_Test()
     {
-        var expression = SqliteDialect.Provider.SqlExpression<Topic>().Page(int.MaxValue, 100);
-
-        expression.Offset.Should().Be(int.MaxValue);
-        expression.Rows.Should().Be(100);
+        PageSql(int.MaxValue, 100).Should().EndWith($"OFFSET {int.MaxValue} ROWS FETCH NEXT 100 ROWS ONLY");
     }
 
     [Test]
     [Description("The page size must be greater than 0")]
     public void Page_Size_Not_Positive_Test()
     {
-        var action = () => SqliteDialect.Provider.SqlExpression<Topic>().Page(1, 0);
+        var action = () => PageSql(1, 0);
 
         action.Should().Throw<ArgumentOutOfRangeException>();
+    }
+
+    [Test]
+    [Description("SelectCount counts the rows without their order")]
+    public void Select_Count_Test()
+    {
+        new SqlServerDialect().From<Topic>().Where(t => t.ForumID == 5).SelectCount().ToInlineSql()
+            .Should().Contain("COUNT(1)").And.EndWith("= 5");
+    }
+
+    private static string PageSql(int page, int size)
+    {
+        return new SqlServerDialect().From<Topic>().OrderBy(t => t.ID).Page(page, size).ToInlineSql();
     }
 }

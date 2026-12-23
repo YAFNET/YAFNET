@@ -38,13 +38,13 @@ public static class CategoryRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Category>();
+        var expression = repository.DbAccess.From<Category>();
 
         expression.Where(x => x.BoardID == repository.BoardID)
             .Select(c => Sql.Max(c.SortOrder));
 
         return repository.DbAccess.Execute(
-            db => db.Connection.Scalar<int>(expression));
+            db => db.Scalar<int>(expression));
     }
 
     /// <summary>

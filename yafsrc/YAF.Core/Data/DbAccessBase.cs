@@ -26,21 +26,26 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 
-using YAF.Types.Extensions.Data;
 
 /// <summary>
-///     The DB access base.
+///     The base class of the database access of the data providers: creates commands and runs them on an open
+///     connection.
 /// </summary>
 public abstract class DbAccessBase : IDbAccess
 {
     /// <summary>
+    /// The database, see <see cref="Database"/>.
+    /// </summary>
+    private Database database;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="DbAccessBase"/> class.
     /// </summary>
     /// <param name="dbProviderFactory">
-    /// The db provider factory.
+    /// The function that returns the db provider factory for a provider name.
     /// </param>
     /// <param name="information">
-    /// The information.
+    /// The database information (provider name, connection string).
     /// </param>
     protected DbAccessBase(
         Func<string, DbProviderFactory> dbProviderFactory, IDbInformation information)
@@ -50,77 +55,117 @@ public abstract class DbAccessBase : IDbAccess
     }
 
     /// <summary>
-    ///     Gets or sets ConnectionString.
+    ///     Gets or sets the database information (provider name, connection string).
     /// </summary>
     public virtual IDbInformation Information { get; protected set; }
 
     /// <summary>
-    ///     Gets or sets DbProviderFactory.
+    ///     Gets or sets the db provider factory of the provider.
     /// </summary>
     public virtual DbProviderFactory DbProviderFactory { get; protected set; }
 
     /// <summary>
-    /// The execute.
+    ///     Gets or sets the action that is called before each command of the repositories (e.g. to trace the statements).
     /// </summary>
-    /// <param name="execFunc">
-    /// The exec func.
-    /// </param>
-    /// <param name="cmd">
-    /// The cmd.
-    /// </param>
-    /// <param name="dbTransaction">
-    /// The db transaction.
-    /// </param>
-    /// <typeparam name="T">
-    /// </typeparam>
-    /// <returns>
-    /// The <see cref="T"/>.
-    /// </returns>
-    public virtual T Execute<T>(Func<IDbCommand, T> execFunc, IDbCommand cmd = null, IDbTransaction dbTransaction = null)
+    public static Action<DbCommand> BeforeExecute { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the action that is called after each command of the repositories (e.g. to measure the time).
+    /// </summary>
+    public static Action<DbCommand> AfterExecute { get; set; }
+
+    /// <summary>
+    ///     Gets the SQL dialect of the database, with the table names of the forum.
+    /// </summary>
+    public abstract Dialect Dialect { get; }
+
+    /// <summary>
+    ///     Gets the action that is called with each new connection after it was opened (optional).
+    /// </summary>
+    protected virtual Action<DatabaseConnection> AfterOpen => null;
+
+    /// <summary>
+    ///     Gets the database, created again when the connection string or the command timeout changes.
+    /// </summary>
+    public Database Database
     {
-        var command = cmd ?? this.GetCommand(string.Empty, CommandType.Text);
-
-        T result;
-
-        if (dbTransaction is null)
+        get
         {
-            if (command.Connection is { State: ConnectionState.Open })
+            var connectionString = this.Information.ConnectionString();
+            var current = this.database;
+
+            if (current?.ConnectionString != connectionString || current.CommandTimeout != Config.SqlCommandTimeout)
             {
-                result = execFunc(command);
+                current = new Database(this.Dialect, connectionString)
+                {
+                    CommandTimeout = Config.SqlCommandTimeout,
+                    BeforeExecute = command => BeforeExecute?.Invoke(command),
+                    AfterExecute = command => AfterExecute?.Invoke(command),
+                    AfterOpen = this.AfterOpen
+                };
+
+                this.database = current;
             }
-            else
-            {
-                using var connection = this.CreateConnectionOpen();
-                // get an open connection
-                command.Connection = connection;
 
-                result = execFunc(command);
-
-                connection.Close();
-            }
+            return current;
         }
-        else
-        {
-            command.Populate(dbTransaction);
-
-            result = execFunc(command);
-        }
-
-        return result;
     }
 
     /// <summary>
-    /// The get command.
+    /// Opens a new connection with the connection string of the forum.
+    /// </summary>
+    /// <returns>
+    /// The open connection; the caller has to dispose it.
+    /// </returns>
+    public virtual DatabaseConnection CreateConnectionOpen()
+    {
+        return this.Database.Open();
+    }
+
+    /// <summary>
+    /// Runs a function with an open connection. Without a transaction a new connection is opened for the call and
+    /// closed after it.
+    /// </summary>
+    /// <param name="execFunc">
+    /// The function to run with the connection.
+    /// </param>
+    /// <param name="dbTransaction">
+    /// The transaction the function joins (optional).
+    /// </param>
+    /// <typeparam name="T">
+    /// The type of the result.
+    /// </typeparam>
+    /// <returns>
+    /// The result of <paramref name="execFunc"/>.
+    /// </returns>
+    public virtual T Execute<T>(Func<IDbConnection, T> execFunc, IDbTransaction dbTransaction = null)
+    {
+        if (dbTransaction != null)
+        {
+            // does not close the connection of the transaction
+            using var joined = this.Database.Wrap(dbTransaction.Connection, dbTransaction);
+
+            return execFunc(joined);
+        }
+
+        using var connection = this.CreateConnectionOpen();
+
+        return execFunc(connection);
+    }
+
+    /// <summary>
+    /// Creates a command with the configured command timeout and the parameters; <c>{databaseOwner}</c> and
+    /// <c>{objectQualifier}</c> in the command text are replaced with the configured values.
     /// </summary>
     /// <param name="sql">
-    /// The sql.
+    /// The command text.
     /// </param>
-    /// <param name="commandType"></param>
+    /// <param name="commandType">The command type.</param>
     /// <param name="parameters">
-    /// The parameters.
+    /// The parameters (optional).
     /// </param>
     /// <returns>
-    /// The <see cref="DbCommand"/> .
+    /// The command (without connection).
     /// </returns>
     public virtual IDbCommand GetCommand(
         string sql, CommandType commandType, IEnumerable<KeyValuePair<string, object>> parameters = null)
@@ -140,13 +185,13 @@ public abstract class DbAccessBase : IDbAccess
     }
 
     /// <summary>
-    /// The map parameters.
+    /// Adds the parameters to the command.
     /// </summary>
     /// <param name="cmd">
-    /// The cmd.
+    /// The command.
     /// </param>
     /// <param name="parameters">
-    /// The parameters.
+    /// The parameters (name and value).
     /// </param>
     protected virtual void MapParameters(IDbCommand cmd, IEnumerable<KeyValuePair<string, object>> parameters)
     {

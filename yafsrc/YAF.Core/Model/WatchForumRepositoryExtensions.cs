@@ -110,11 +110,11 @@ public static class WatchForumRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<WatchForum>();
+        var expression = repository.DbAccess.From<WatchForum>();
 
         expression.Join<Forum>((a, b) => b.ID == a.ForumID).Where<WatchForum>(b => b.UserID == userId)
             .OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
 
-        return repository.DbAccess.Execute(db => db.Connection.LoadSelect(expression));
+        return repository.DbAccess.Execute(db => db.LoadSelect<WatchForum>(expression));
     }
 }

@@ -25,8 +25,8 @@
     <Compile Include="..\..\GlobalAssemblyInfo.cs" Link="Properties\GlobalAssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite.PostgreSQL\ServiceStack.OrmLite.PostgreSQL.csproj" />
-    <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite\ServiceStack.OrmLite.csproj" />
+    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow.PostgreSQL\SlimRow.PostgreSQL.csproj" />
+    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow\SlimRow.csproj" />
     <ProjectReference Include="..\..\YAF.Configuration\YAF.Configuration.csproj" />
     <ProjectReference Include="..\..\YAF.Core\YAF.Core.csproj" />
     <ProjectReference Include="..\..\YAF.Types\YAF.Types.csproj" />

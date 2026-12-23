@@ -69,13 +69,13 @@ public static class ThanksRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Thanks>();
+        var expression = repository.DbAccess.From<Thanks>();
 
         expression.Where<Thanks>(t => t.ThanksToUserID == thanksToUserId).Select(
             u => new { ThankesPosts = Sql.CountDistinct(u.MessageID), ThankesReceived = Sql.Count("*") });
 
         return repository.DbAccess
-            .Execute(db => db.Connection.Single<(int Posts, string ThanksReceived)>(expression));
+            .Execute(db => db.Single<(int Posts, string ThanksReceived)>(expression));
     }
 
     /// <summary>
@@ -134,11 +134,11 @@ public static class ThanksRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Thanks>();
+        var expression = repository.DbAccess.From<Thanks>();
 
         expression.Join<User>((a, b) => a.ThanksFromUserID == b.ID).Where<Thanks>(b => b.MessageID == messageId);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Thanks, User>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<Thanks, User>(expression).ToTuples());
     }
 
     /// <summary>

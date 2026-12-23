@@ -56,7 +56,7 @@ public class PMessage : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the body.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Body { get; set; }
 
     /// <summary>

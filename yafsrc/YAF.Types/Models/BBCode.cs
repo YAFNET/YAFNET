@@ -62,31 +62,31 @@ public class BBCode : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the display JS.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string DisplayJS { get; set; }
 
     /// <summary>
     /// Gets or sets the edit JS.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string EditJS { get; set; }
 
     /// <summary>
     /// Gets or sets the display CSS.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string DisplayCSS { get; set; }
 
     /// <summary>
     /// Gets or sets the search regex.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string SearchRegex { get; set; }
 
     /// <summary>
     /// Gets or sets the replace regex.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string ReplaceRegex { get; set; }
 
     /// <summary>

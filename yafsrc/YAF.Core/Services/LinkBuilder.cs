@@ -19,9 +19,9 @@
  * limitations under the License.
  */
 
-using ServiceStack.OrmLite.Base.Text;
-
 namespace YAF.Core.Services;
+
+using System.Web.Routing;
 
 using YAF.Types.Constants;
 using YAF.Types.Models;
@@ -334,7 +334,7 @@ public class LinkBuilder : IHaveServiceLocator
     {
         var queryString = string.Empty;
 
-        var parameters = values.ToObjectDictionary();
+        var parameters = new RouteValueDictionary(values);
 
         queryString = parameters.Aggregate(
             queryString,

@@ -18,6 +18,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 namespace YAF.Types.Interfaces.Data;
 
 using System.Collections.Generic;
@@ -25,7 +26,7 @@ using System.Data;
 using System.Data.Common;
 
 /// <summary>
-///     DBAccess Interface
+///     Gives access to the database of a data provider (connections and commands).
 /// </summary>
 public interface IDbAccess
 {
@@ -35,32 +36,47 @@ public interface IDbAccess
     IDbInformation Information { get; }
 
     /// <summary>
-    ///     Gets the current Database provider factory
+    ///     Gets the ADO.NET provider factory of the database.
     /// </summary>
-    /// <returns> </returns>
     DbProviderFactory DbProviderFactory { get; }
 
     /// <summary>
-    /// The execute.
+    ///     Gets the SQL dialect of the database, with the table names of the forum.
     /// </summary>
-    /// <param name="execFunc">
-    /// The exec func.
-    /// </param>
-    /// <param name="cmd">
-    /// The cmd.
-    /// </param>
-    /// <param name="dbTransaction">
-    /// The db transaction.
-    /// </param>
-    /// <typeparam name="T">
-    /// </typeparam>
-    /// <returns>
-    /// The <see cref="T"/>.
-    /// </returns>
-    T Execute<T>(Func<IDbCommand, T> execFunc, IDbCommand cmd = null, IDbTransaction dbTransaction = null);
+    Dialect Dialect { get; }
 
     /// <summary>
-    /// The get command.
+    ///     Gets the database with the current connection string (e.g. for the database migrations).
+    /// </summary>
+    Database Database { get; }
+
+    /// <summary>
+    /// Opens a new connection with the connection string of the forum.
+    /// </summary>
+    /// <returns>
+    /// The open connection; the caller has to dispose it.
+    /// </returns>
+    DatabaseConnection CreateConnectionOpen();
+
+    /// <summary>
+    /// Runs a function with an open connection. Without a transaction the connection is closed after the call.
+    /// </summary>
+    /// <param name="execFunc">
+    /// The function that is run with the connection.
+    /// </param>
+    /// <param name="dbTransaction">
+    /// The transaction (its connection is used), or <c>null</c>.
+    /// </param>
+    /// <typeparam name="T">
+    /// The type of the result.
+    /// </typeparam>
+    /// <returns>
+    /// The result of <paramref name="execFunc"/>.
+    /// </returns>
+    T Execute<T>(Func<IDbConnection, T> execFunc, IDbTransaction dbTransaction = null);
+
+    /// <summary>
+    /// Creates a command (without connection) with the command timeout of the configuration and the parameters.
     /// </summary>
     /// <param name="sql">
     /// The SQL Command.
@@ -69,10 +85,10 @@ public interface IDbAccess
     /// The command type.
     /// </param>
     /// <param name="parameters">
-    /// The parameters.
+    /// The parameters (name and value), or <c>null</c>.
     /// </param>
     /// <returns>
-    /// The <see cref="IDbCommand"/>.
+    /// The new command.
     /// </returns>
     IDbCommand GetCommand(
         string sql,

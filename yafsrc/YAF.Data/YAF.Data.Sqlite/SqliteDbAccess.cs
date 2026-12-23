@@ -31,6 +31,11 @@ public class SqliteDbAccess : DbAccessBase
     public const string ProviderTypeName = "System.Data.SQLite";
 
     /// <summary>
+    /// The dialect of all connections, it keeps the prepared parts of the statements.
+    /// </summary>
+    private readonly static SqliteDialect ForumDialect = new(new DialectOptions { Naming = new ForumNamingStrategy() });
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="SqliteDbAccess"/> class.
     /// </summary>
     /// <param name="dbProviderFactory">
@@ -40,6 +45,11 @@ public class SqliteDbAccess : DbAccessBase
         : base(dbProviderFactory, new SqliteDbInformation())
     {
     }
+
+    /// <summary>
+    /// Gets the SQL dialect with the table names of the forum.
+    /// </summary>
+    public override Dialect Dialect => ForumDialect;
 
     /// <summary>
     /// The waits before the retries of an operation that failed with "database is locked" (in milliseconds).
@@ -52,15 +62,14 @@ public class SqliteDbAccess : DbAccessBase
     /// </summary>
     /// <typeparam name="T">The result type.</typeparam>
     /// <param name="execFunc">The function.</param>
-    /// <param name="cmd">The command.</param>
     /// <param name="dbTransaction">The transaction.</param>
     /// <returns>The result of the function.</returns>
-    public override T Execute<T>(Func<IDbCommand, T> execFunc, IDbCommand cmd = null, IDbTransaction dbTransaction = null)
+    public override T Execute<T>(Func<IDbConnection, T> execFunc, IDbTransaction dbTransaction = null)
     {
         // inside a transaction the whole transaction would have to be repeated
         if (dbTransaction != null)
         {
-            return base.Execute(execFunc, cmd, dbTransaction);
+            return base.Execute(execFunc, dbTransaction);
         }
 
         var attempt = 0;
@@ -69,7 +78,7 @@ public class SqliteDbAccess : DbAccessBase
         {
             try
             {
-                return base.Execute(execFunc, cmd, dbTransaction);
+                return base.Execute(execFunc, dbTransaction);
             }
             catch (SQLiteException ex) when (IsBusy(ex) && attempt < BusyRetryDelays.Length)
             {

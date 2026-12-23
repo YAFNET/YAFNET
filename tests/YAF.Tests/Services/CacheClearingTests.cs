@@ -26,7 +26,7 @@ using System.Text;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Events;
 using YAF.Core.Events.Cache;

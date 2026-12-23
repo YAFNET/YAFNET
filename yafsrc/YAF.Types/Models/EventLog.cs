@@ -58,7 +58,7 @@ public class EventLog : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the description.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Description { get; set; }
 
     /// <summary>

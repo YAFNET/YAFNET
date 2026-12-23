@@ -21,7 +21,7 @@
 
 namespace YAF.Tests.Data;
 
-using ServiceStack.OrmLite;
+using YAF.Data.SqlServer;
 
 /// <summary>
 /// The maintenance statements of SQL Server (database names that need quotes).
@@ -29,14 +29,16 @@ using ServiceStack.OrmLite;
 [TestFixture]
 public class SqlServerMaintenanceSqlTests
 {
+    private readonly SqlServerDbInformation information = new();
+
     [Test]
     [Description("The name of the database is quoted when the recovery mode is changed (a name with a - failed)")]
     public void Change_Recovery_Mode_Quotes_The_Database_Test()
     {
-        SqlServerDialect.Instance.ChangeRecoveryMode("yaf-forum", "SIMPLE")
+        this.information.GetChangeRecoveryModeSql("yaf-forum", "SIMPLE")
             .Should().Be("ALTER DATABASE [yaf-forum] SET RECOVERY SIMPLE");
 
-        SqlServerDialect.Instance.ChangeRecoveryMode("odd]name", "FULL")
+        this.information.GetChangeRecoveryModeSql("odd]name", "FULL")
             .Should().Be("ALTER DATABASE [odd]]name] SET RECOVERY FULL");
     }
 
@@ -44,6 +46,13 @@ public class SqlServerMaintenanceSqlTests
     [Description("The name of the database is a string when the database is shrunk")]
     public void Shrink_Quotes_The_Database_Test()
     {
-        SqlServerDialect.Instance.ShrinkDatabase("o'forum").Should().Be("DBCC SHRINKDATABASE(N'o''forum')");
+        this.information.GetShrinkDatabaseSql("o'forum").Should().Be("DBCC SHRINKDATABASE(N'o''forum')");
+    }
+
+    [Test]
+    [Description("The indexes are built again for the tables with the qualifier of the forum, as a text")]
+    public void ReIndex_Quotes_The_Qualifier_Test()
+    {
+        this.information.GetReIndexDatabaseSql("forum", "o'_").Should().Contain("LEFT(name, 3) = N'o''_'");
     }
 }

@@ -74,11 +74,11 @@ public static class PollVoteRepositoryExtensions
     {
         
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<PollVote>();
+        var expression = repository.DbAccess.From<PollVote>();
 
         expression.Join<User>((p, u) => u.ID == p.UserID).Where<PollVote>(p => p.PollID == pollId);
 
-        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<PollVote, User>(expression));
+        return repository.DbAccess.Execute(db => db.SelectMulti<PollVote, User>(expression).ToTuples());
     }
 
     /// <summary>

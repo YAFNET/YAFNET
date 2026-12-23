@@ -24,7 +24,7 @@ namespace YAF.Types.Models;
 /// A class which represents the Replace_Words table.
 /// </summary>
 [Serializable]
-#pragma warning disable S101 // OrmLite model: the class name is the table name
+#pragma warning disable S101 // model: the class name is the table name
 public class Replace_Words : IEntity, IHaveBoardID, IHaveID
 #pragma warning restore S101
 {

@@ -135,11 +135,6 @@ module.exports = function (grunt) {
 			            flatten: true,
 			            src: ['../GlobalAssemblyInfo.cs'],
 			            dest: '../'
-		            }, {
-			            expand: true,
-			            flatten: true,
-			            src: ['../ServiceStack/Directory.Build.props'],
-			            dest: '../ServiceStack/'
 		            }
 	            ]
             }

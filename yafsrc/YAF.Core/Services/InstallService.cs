@@ -20,7 +20,6 @@
  */
 
 using YAF.Core.Migrations;
-using YAF.Types.Extensions.Data;
 
 namespace YAF.Core.Services;
 
@@ -186,9 +185,9 @@ public class InstallService : IHaveServiceLocator
     /// </returns>
     public bool InitializeDatabase()
     {
-        var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration01));
+        var migrator = new Migrator(this.DbAccess.Database, typeof(Migration01));
 
-        migrator.Run();
+        migrator.Run(throwIfError: true);
 
         this.CreateViews();
 
@@ -208,21 +207,21 @@ public class InstallService : IHaveServiceLocator
         // the views of a database that was already initialized (an install that is continued) are created again:
         // SQLite, MySQL and PostgreSQL failed with "view already exists" and the install could not be finished
         this.DbAccess.Execute(
-            dbCommand =>
+            db =>
                 {
-                    dbCommand.Connection.DropView<VAccess>();
-                    dbCommand.Connection.DropView<vaccessfull>();
-                    dbCommand.Connection.DropView<vaccess_group>();
-                    dbCommand.Connection.DropView<vaccess_null>();
-                    dbCommand.Connection.DropView<vaccess_user>();
+                    db.DropView<VAccess>();
+                    db.DropView<vaccessfull>();
+                    db.DropView<vaccess_group>();
+                    db.DropView<vaccess_null>();
+                    db.DropView<vaccess_user>();
 
                     return true;
                 });
 
         // Run other
-        this.DbAccess.Execute(dbCommand => this.DbAccess.Information.CreateViews(this.DbAccess, dbCommand));
+        this.DbAccess.Execute(db => this.DbAccess.Information.CreateViews(this.DbAccess, db));
 
-        this.DbAccess.Execute(dbCommand => this.DbAccess.Information.CreateIndexViews(this.DbAccess, dbCommand));
+        this.DbAccess.Execute(db => this.DbAccess.Information.CreateIndexViews(this.DbAccess, db));
     }
 
     /// <summary>

@@ -21,7 +21,7 @@
 
 namespace YAF.Tests.Data;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Events;
 using YAF.Core.Extensions;
@@ -354,10 +354,7 @@ public class ForumRepositoryTests
         var locked = this.db.AddForum("Locked", this.category, f => f.Flags = 1);
         var hidden = this.db.AddForum("Hidden", this.category, f => f.Flags = 2);
 
-        using (var connection = this.db.Open())
-        {
-            new Migration95 { Db = connection }.Up();
-        }
+        this.db.RunMigration<Migration95>();
 
         this.Forums.GetById(plain).Flags.Should().Be(2);
         this.Forums.GetById(locked).Flags.Should().Be(3, "the other flags are kept");

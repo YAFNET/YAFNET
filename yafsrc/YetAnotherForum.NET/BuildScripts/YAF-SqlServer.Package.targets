@@ -5,29 +5,36 @@
   </Target>
   <Target Name="Resources" Condition=" ('$(PublishProfileName)' == '' And '$(WebPublishProfileFile)' == '') ">
 
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\ServiceStack.OrmLite.MySql.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\ServiceStack.OrmLite.PostgreSQL.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\ServiceStack.OrmLite.Sqlite.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\SQLite.Interop.dll" />
+	  <!-- the files of the other databases, and of older versions (bin is not empty when another solution was built before) -->
+	  <Delete Files="$(MSBuildProjectDirectory)\bin\SlimRow.MySql.dll" />
+	  <Delete Files="$(MSBuildProjectDirectory)\bin\SlimRow.PostgreSQL.dll" />
+	  <Delete Files="$(MSBuildProjectDirectory)\bin\SlimRow.Sqlite.dll" />
 	  
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\YAF.Data.MySql.dll" />
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\YAF.Data.PostgreSQL.dll" />
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\YAF.Data.Sqlite.dll" />
 	  
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\BouncyCastle.Crypto.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\Google.Protobuf.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\K4os.Compression.LZ4.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\K4os.Compression.LZ4.Streams.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\K4os.Hash.xxHash.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\MySql.Data.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\Ubiety.Dns.Core.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\ZstdSharp.dll" />
-	  
+	  <Delete Files="$(MSBuildProjectDirectory)\bin\MySqlConnector.dll" />
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\Npgsql.dll" />
+	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Data.SQLite.dll" />
+	  <Delete Files="$(MSBuildProjectDirectory)\bin\e_sqlite3.dll" />
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Threading.Channels.dll" />
 	  
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Data.SQLite.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Threading.Channels.dll" />
+	  <ItemGroup>
+	    <OldLibrary Include="$(MSBuildProjectDirectory)\bin\ServiceStack.OrmLite*.dll" />
+	    <OldLibrary Include="$(MSBuildProjectDirectory)\bin\BouncyCastle.Crypto.dll" />
+	    <OldLibrary Include="$(MSBuildProjectDirectory)\bin\BouncyCastle.Cryptography.dll" />
+	    <OldLibrary Include="$(MSBuildProjectDirectory)\bin\Google.Protobuf.dll" />
+	    <OldLibrary Include="$(MSBuildProjectDirectory)\bin\K4os.Compression.LZ4.dll" />
+	    <OldLibrary Include="$(MSBuildProjectDirectory)\bin\K4os.Compression.LZ4.Streams.dll" />
+	    <OldLibrary Include="$(MSBuildProjectDirectory)\bin\K4os.Hash.xxHash.dll" />
+	    <OldLibrary Include="$(MSBuildProjectDirectory)\bin\MySql.Data.dll" />
+	    <OldLibrary Include="$(MSBuildProjectDirectory)\bin\SQLite.Interop.dll" />
+	    <OldLibrary Include="$(MSBuildProjectDirectory)\bin\Ubiety.Dns.Core.dll" />
+	    <OldLibrary Include="$(MSBuildProjectDirectory)\bin\ZstdSharp.dll" />
+	  </ItemGroup>
+	  <Delete Files="@(OldLibrary)" />
+
 
       <RemoveDir Directories ="$(MSBuildProjectDirectory)\bin\bin\" ContinueOnError="True" />
   </Target>

@@ -4,7 +4,8 @@ global using System.Globalization;
 global using System.Linq;
 global using System.Web;
 
-global using ServiceStack.OrmLite;
+global using SlimRow;
+global using SlimRow.Migrations;
 
 global using YAF.Configuration;
 global using YAF.Core.Context;
@@ -15,6 +16,7 @@ global using YAF.Types;
 global using YAF.Types.Attributes;
 global using YAF.Types.EventProxies;
 global using YAF.Types.Extensions;
+global using YAF.Types.Extensions.Data;
 global using YAF.Types.Flags;
 global using YAF.Types.Interfaces;
 global using YAF.Types.Interfaces.Data;

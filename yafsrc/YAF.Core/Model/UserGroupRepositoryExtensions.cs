@@ -44,12 +44,12 @@ public static class UserGroupRepositoryExtensions
     /// </returns>
     public static List<Group> List(this IRepository<UserGroup> repository, int userId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserGroup>();
+        var expression = repository.DbAccess.From<UserGroup>();
 
         expression.Join<Group>((a, b) => b.ID == a.GroupID).Where<UserGroup>((a) => a.UserID == userId)
             .Select<Group>(b => b);
 
-        return repository.DbAccess.Execute(db => db.Connection.Select<Group>(expression));
+        return repository.DbAccess.Execute(db => db.Select<Group>(expression));
     }
 
     /// <summary>
@@ -173,13 +173,13 @@ public static class UserGroupRepositoryExtensions
         this IRepository<UserGroup> repository,
         int userId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserGroup>();
+        var expression = repository.DbAccess.From<UserGroup>();
 
         expression.Join<Group>((userGroup, group) => group.ID == userGroup.GroupID)
             .Where<UserGroup, Group>((userGroup, group) => group.Style != null && userGroup.UserID == userId)
             .OrderBy<Group>(group => group.SortOrder).Take(1);
 
-        var groups = repository.DbAccess.Execute(db => db.Connection.Single<Group>(expression));
+        var groups = repository.DbAccess.Execute(db => db.Single<Group>(expression));
 
         return groups?.Style;
     }
