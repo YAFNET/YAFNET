@@ -40,7 +40,6 @@ public class AspNetUserLogins<TKey> : IEntity
     /// Gets or sets the user id.
     /// </summary>
     [StringLength(56)]
-    [Index(NonClustered = true)]
     [ForeignKey(typeof(AspNetUsers), OnDelete = "CASCADE")]
     [Required]
     public TKey UserId { get; set; }

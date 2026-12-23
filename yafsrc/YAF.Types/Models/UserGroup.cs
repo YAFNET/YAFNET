@@ -32,7 +32,6 @@ public class UserGroup : IEntity
     /// </summary>
     [References(typeof(User))]
     [Required]
-    [Index]
     public int UserID { get; set; }
 
     /// <summary>
