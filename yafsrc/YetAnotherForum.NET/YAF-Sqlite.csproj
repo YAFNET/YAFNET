@@ -2973,11 +2973,6 @@
   </PropertyGroup>
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\TypeScript\Microsoft.TypeScript.targets')" />
-  <PropertyGroup>
-    <PreBuildEvent>
-    </PreBuildEvent>
-    <PostBuildEvent>xcopy "$(SolutionDir)YAF.Data\YAF.Data.Sqlite\bin\Release\net481\x64\SQLite.Interop.dll" "$(OutputDir)" /y /f</PostBuildEvent>
-  </PropertyGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\WebApplications\Microsoft.WebApplication.targets" Condition="Exists('$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\WebApplications\Microsoft.WebApplication.targets')" />
   <PropertyGroup>
     <Extension>zip</Extension>
@@ -2986,6 +2981,13 @@
     <CreatePackages>false</CreatePackages>
   </PropertyGroup>
   <Import Project="BuildScripts\YAF-Sqlite.Package.Targets" />
+  <!-- The native library of SQLite: System.Data.SQLite loads the one of the processor below Bin\runtimes -->
+  <Target Name="CopySqliteNativeLibrary" AfterTargets="CopyFilesToOutputDirectory">
+    <ItemGroup>
+      <SqliteNativeLibrary Include="$(MSBuildProjectDirectory)\..\YAF.Data\YAF.Data.Sqlite\bin\$(Configuration)\net481\runtimes\**\e_sqlite3.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(SqliteNativeLibrary)" DestinationFolder="$(OutputPath)runtimes\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
   <Target Name="AfterBuild" DependsOnTargets="Resources;PackageModule">
   </Target>
   <PropertyGroup>

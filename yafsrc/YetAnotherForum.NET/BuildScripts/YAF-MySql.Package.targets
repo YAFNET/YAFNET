@@ -13,7 +13,7 @@
 	  
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\Npgsql.dll" />
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Data.SQLite.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\e_sqlite3.dll" />
+	  <RemoveDir Directories="$(MSBuildProjectDirectory)\bin\runtimes" ContinueOnError="True" />
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\System.Threading.Channels.dll" />
 	  
 	  <ItemGroup>
