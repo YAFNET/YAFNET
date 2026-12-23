@@ -229,9 +229,6 @@ public static class ActiveRepositoryExtensions
                                              a.TopicID,
                                              ForumName = Sql.Raw<string>($"({forumSql})"),
                                              TopicName = Sql.Raw<string>($"({topicSql})"),
-                                             IsGuest =
-                                                 Sql.Raw<bool>(
-                                                     $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
                                              IsActiveExcluded =
                                                  Sql.Raw<bool>(
                                                      $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&16")})"),

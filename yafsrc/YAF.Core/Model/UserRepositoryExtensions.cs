@@ -1455,10 +1455,8 @@ public static class UserRepositoryExtensions
                                      UserID = u.ID,
                                      UserName = u.Name,
                                      UserDisplayName = u.DisplayName,
-                                     IsCrawler = 0,
                                      UserCount = 1,
                                      IsActiveExcluded = Sql.Raw<bool>($"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&16")})"),
-                                     IsGuest = Sql.Raw<bool>($"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
                                      u.UserStyle,
                                      u.Suspended,
                                      u.LastVisit

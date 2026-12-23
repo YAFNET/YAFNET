@@ -630,10 +630,8 @@ public class DataBroker : IHaveServiceLocator
                     x => new {
                         ActiveUpdate = activeUpdate,
                         PreviousVisit = previousVisit,
-                        x.BoardID,
                         x.DeleteAccess,
                         x.EditAccess,
-                        x.ForumID,
                         x.IsAdmin,
                         x.IsForumModerator,
                         x.IsGuestX,
