@@ -1,19 +1,26 @@
 # Only in the upgraded database (differences to the models)
+AlterColumn: Column yaf_AccessMask.SortOrder is SMALLINT NOT NULL in the database, INT NOT NULL in AccessMask
 AlterColumn: Column yaf_Active.IP is VARCHAR(39) NOT NULL in the database, NVARCHAR(39) NOT NULL in Active
-AlterColumn: Column yaf_Attachment.FileData is IMAGE(MAX) NULL in the database, VARBINARY(MAX) NULL in Attachment
+AlterColumn: Column yaf_Attachment.FileData is IMAGE NULL in the database, VARBINARY(MAX) NULL in Attachment
+AlterColumn: Column yaf_Category.SortOrder is SMALLINT NOT NULL in the database, INT NOT NULL in Category
 AlterColumn: Column yaf_CheckEmail.Email is NVARCHAR(255) NOT NULL in the database, NVARCHAR(255) NULL in CheckEmail
 AlterColumn: Column yaf_EventLog.Description is NVARCHAR(MAX) NOT NULL in the database, NVARCHAR(MAX) NULL in EventLog
+AlterColumn: Column yaf_Forum.SortOrder is SMALLINT NOT NULL in the database, INT NOT NULL in Forum
+AlterColumn: Column yaf_Group.SortOrder is SMALLINT NOT NULL in the database, INT NOT NULL in Group
 AlterColumn: Column yaf_GroupMedal.SortOrder is TINYINT NOT NULL in the database, INT NOT NULL in GroupMedal
 AlterColumn: Column yaf_Medal.Description is NVARCHAR(MAX) NOT NULL in the database, NVARCHAR(MAX) NULL in Medal
 AlterColumn: Column yaf_Message.IP is VARCHAR(39) NOT NULL in the database, NVARCHAR(39) NOT NULL in Message
 AlterColumn: Column yaf_Message.Message is NVARCHAR(MAX) NOT NULL in the database, NVARCHAR(MAX) NULL in Message
 AlterColumn: Column yaf_MessageHistory.IP is VARCHAR(39) NOT NULL in the database, NVARCHAR(39) NOT NULL in MessageHistory
 AlterColumn: Column yaf_MessageHistory.Message is NVARCHAR(MAX) NOT NULL in the database, NVARCHAR(MAX) NULL in MessageHistory
+AlterColumn: Column yaf_Rank.SortOrder is SMALLINT NOT NULL in the database, INT NOT NULL in Rank
 AlterColumn: Column yaf_Registry.Name is NVARCHAR(50) NOT NULL in the database, NVARCHAR(100) NOT NULL in Registry
 AlterColumn: Column yaf_Thanks.ThanksDate is SMALLDATETIME NOT NULL in the database, DATETIME NOT NULL in Thanks
-AlterColumn: Column yaf_User.AvatarImage is IMAGE(MAX) NULL in the database, VARBINARY(MAX) NULL in User
+AlterColumn: Column yaf_Topic.Priority is SMALLINT NOT NULL in the database, INT NOT NULL in Topic
+AlterColumn: Column yaf_User.AvatarImage is IMAGE NULL in the database, VARBINARY(MAX) NULL in User
 AlterColumn: Column yaf_User.Culture is VARCHAR(10) NULL in the database, NVARCHAR(10) NULL in User
 AlterColumn: Column yaf_User.ProviderUserKey is NVARCHAR(64) NULL in the database, NVARCHAR(255) NULL in User
+AlterColumn: Column yaf_User.TimeZone is NVARCHAR(MAX) NULL in the database, NVARCHAR(4000) NULL in User
 AlterColumn: Column yaf_User.UserStyle is VARCHAR(510) NULL in the database, NVARCHAR(510) NULL in User
 AlterColumn: Column yaf_UserMedal.SortOrder is TINYINT NOT NULL in the database, INT NOT NULL in UserMedal
 AlterDefault: Default of yaf_ActiveAccess.IsGuestX is no default in the database, DEFAULT ((1)) in ActiveAccess
@@ -95,31 +102,31 @@ DropForeignKey: Foreign key FK_yaf_Forum_yaf_Topic of yaf_Forum isn't in Forum: 
 DropForeignKey: Foreign key FK_yaf_Message_yaf_Message of yaf_Message isn't in Message: (ReplyTo) REFERENCES yaf_Message (MessageID)
 DropForeignKey: Foreign key FK_yaf_Topic_yaf_Message of yaf_Topic isn't in Topic: (LastMessageID) REFERENCES yaf_Message (MessageID)
 DropIndex: Index IX_yaf_PollVote_RemoteIP of yaf_PollVote isn't in PollVote: (RemoteIP)
-IndexNotInModel: Index IX_yaf_Buddy_UserID of yaf_Buddy isn't in Buddy: (FromUserID, ToUserID). It's kept, add [CompositeIndex("FromUserID", "ToUserID", Name = "IX_yaf_Buddy_UserID")] to Buddy so the model has it
-IndexNotInModel: Index IX_yaf_Category_BoardID of yaf_Category isn't in Category: (BoardID). It's kept, add [Index(Name = "IX_yaf_Category_BoardID")] to Category.BoardID so the model has it
-IndexNotInModel: Index IX_yaf_Category_Name of yaf_Category isn't in Category: (Name). It's kept, add [Index(Name = "IX_yaf_Category_Name")] to Category.Name so the model has it
-IndexNotInModel: Index IX_yaf_Forum_CategoryID of yaf_Forum isn't in Forum: (CategoryID). It's kept, add [Index(Name = "IX_yaf_Forum_CategoryID")] to Forum.CategoryID so the model has it
-IndexNotInModel: Index IX_yaf_Forum_Flags of yaf_Forum isn't in Forum: (Flags). It's kept, add [Index(Name = "IX_yaf_Forum_Flags")] to Forum.Flags so the model has it
-IndexNotInModel: Index IX_yaf_Forum_ParentID of yaf_Forum isn't in Forum: (ParentID). It's kept, add [Index(Name = "IX_yaf_Forum_ParentID")] to Forum.ParentID so the model has it
-IndexNotInModel: Index IX_yaf_ForumAccess_ForumID of yaf_ForumAccess isn't in ForumAccess: (ForumID). It's kept, add [Index(Name = "IX_yaf_ForumAccess_ForumID")] to ForumAccess.ForumID so the model has it
-IndexNotInModel: Index IX_yaf_Group_SortOrder of yaf_Group isn't in Group: (SortOrder). It's kept, add [Index(Name = "IX_yaf_Group_SortOrder")] to Group.SortOrder so the model has it
-IndexNotInModel: Index IX_yaf_Group_Style of yaf_Group isn't in Group: (Style). It's kept, add [Index(Name = "IX_yaf_Group_Style")] to Group.Style so the model has it
-IndexNotInModel: Index IX_yaf_Message_Flags of yaf_Message isn't in Message: (Flags). It's kept, add [Index(Name = "IX_yaf_Message_Flags")] to Message.Flags so the model has it
-IndexNotInModel: Index IX_yaf_Message_Posted_Desc of yaf_Message isn't in Message: (Posted). It's kept, add [Index(Name = "IX_yaf_Message_Posted_Desc")] to Message.Posted so the model has it
-IndexNotInModel: Index IX_yaf_Message_TopicID of yaf_Message isn't in Message: (TopicID). It's kept, add [Index(Name = "IX_yaf_Message_TopicID")] to Message.TopicID so the model has it
-IndexNotInModel: Index IX_yaf_Message_UserID of yaf_Message isn't in Message: (UserID). It's kept, add [Index(Name = "IX_yaf_Message_UserID")] to Message.UserID so the model has it
-IndexNotInModel: Index IX_yaf_PollVote_PollID of yaf_PollVote isn't in PollVote: (PollID). It's kept, add [Index(Name = "IX_yaf_PollVote_PollID")] to PollVote.PollID so the model has it
-IndexNotInModel: Index IX_yaf_PollVote_UserID of yaf_PollVote isn't in PollVote: (UserID). It's kept, add [Index(Name = "IX_yaf_PollVote_UserID")] to PollVote.UserID so the model has it
-IndexNotInModel: Index IX_yaf_Registry_Name of yaf_Registry isn't in Registry: (BoardID, Name). It's kept, add [CompositeIndex("BoardID", "Name", Name = "IX_yaf_Registry_Name")] to Registry so the model has it
-IndexNotInModel: Index IX_yaf_Thanks_MessageID of yaf_Thanks isn't in Thanks: (MessageID). It's kept, add [Index(Name = "IX_yaf_Thanks_MessageID")] to Thanks.MessageID so the model has it
-IndexNotInModel: Index IX_yaf_Thanks_ThanksFromUserID of yaf_Thanks isn't in Thanks: (ThanksFromUserID). It's kept, add [Index(Name = "IX_yaf_Thanks_ThanksFromUserID")] to Thanks.ThanksFromUserID so the model has it
-IndexNotInModel: Index IX_yaf_Thanks_ThanksToUserID of yaf_Thanks isn't in Thanks: (ThanksToUserID). It's kept, add [Index(Name = "IX_yaf_Thanks_ThanksToUserID")] to Thanks.ThanksToUserID so the model has it
-IndexNotInModel: Index IX_yaf_Topic_Flags of yaf_Topic isn't in Topic: (Flags). It's kept, add [Index(Name = "IX_yaf_Topic_Flags")] to Topic.Flags so the model has it
-IndexNotInModel: Index IX_yaf_Topic_ForumID of yaf_Topic isn't in Topic: (ForumID). It's kept, add [Index(Name = "IX_yaf_Topic_ForumID")] to Topic.ForumID so the model has it
-IndexNotInModel: Index IX_yaf_Topic_LastPosted_Desc of yaf_Topic isn't in Topic: (LastPosted). It's kept, add [Index(Name = "IX_yaf_Topic_LastPosted_Desc")] to Topic.LastPosted so the model has it
-IndexNotInModel: Index IX_yaf_Topic_UserID of yaf_Topic isn't in Topic: (UserID). It's kept, add [Index(Name = "IX_yaf_Topic_UserID")] to Topic.UserID so the model has it
-IndexNotInModel: Index IX_yaf_User_Flags of yaf_User isn't in User: (Flags). It's kept, add [Index(Name = "IX_yaf_User_Flags")] to User.Flags so the model has it
-IndexNotInModel: Index IX_yaf_User_FlagsNJoinded of yaf_User isn't in User: (BoardID) INCLUDE (UserID, Joined, Flags). It's kept, add [Index(Name = "IX_yaf_User_FlagsNJoinded", Include = ["ID", "Joined", "Flags"])] to User.BoardID so the model has it
-IndexNotInModel: Index IX_yaf_UserAlbumImage_AlbumID of yaf_UserAlbumImage isn't in UserAlbumImage: (AlbumID). It's kept, add [Index(Name = "IX_yaf_UserAlbumImage_AlbumID")] to UserAlbumImage.AlbumID so the model has it
-IndexNotInModel: Index IX_yaf_UserGroup_UserID of yaf_UserGroup isn't in UserGroup: (UserID). It's kept, add [Index(Name = "IX_yaf_UserGroup_UserID")] to UserGroup.UserID so the model has it
+IndexNotInModel: Index IX_yaf_Buddy_UserID of yaf_Buddy isn't in Buddy: (FromUserID, ToUserID). It's kept, it can be an index of the owner of the database
+IndexNotInModel: Index IX_yaf_Category_BoardID of yaf_Category isn't in Category: (BoardID). It has the columns of idx_category_boardid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Category_Name of yaf_Category isn't in Category: (Name). It has the columns of idx_category_name, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Forum_CategoryID of yaf_Forum isn't in Forum: (CategoryID). It has the columns of idx_forum_categoryid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Forum_Flags of yaf_Forum isn't in Forum: (Flags). It has the columns of idx_forum_flags, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Forum_ParentID of yaf_Forum isn't in Forum: (ParentID). It has the columns of idx_forum_parentid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_ForumAccess_ForumID of yaf_ForumAccess isn't in ForumAccess: (ForumID). It has the columns of idx_forumaccess_forumid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Group_SortOrder of yaf_Group isn't in Group: (SortOrder). It has the columns of idx_group_sortorder, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Group_Style of yaf_Group isn't in Group: (Style). It has the columns of idx_group_style, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Message_Flags of yaf_Message isn't in Message: (Flags). It has the columns of idx_message_flags, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Message_Posted_Desc of yaf_Message isn't in Message: (Posted). It's kept, it can be an index of the owner of the database
+IndexNotInModel: Index IX_yaf_Message_TopicID of yaf_Message isn't in Message: (TopicID). It has the columns of idx_message_topicid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Message_UserID of yaf_Message isn't in Message: (UserID). It has the columns of idx_message_userid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_PollVote_PollID of yaf_PollVote isn't in PollVote: (PollID). It has the columns of idx_pollvote_pollid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_PollVote_UserID of yaf_PollVote isn't in PollVote: (UserID). It has the columns of idx_pollvote_userid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Registry_Name of yaf_Registry isn't in Registry: (BoardID, Name). It's kept, it can be an index of the owner of the database
+IndexNotInModel: Index IX_yaf_Thanks_MessageID of yaf_Thanks isn't in Thanks: (MessageID). It has the columns of idx_thanks_messageid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Thanks_ThanksFromUserID of yaf_Thanks isn't in Thanks: (ThanksFromUserID). It has the columns of idx_thanks_thanksfromuserid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Thanks_ThanksToUserID of yaf_Thanks isn't in Thanks: (ThanksToUserID). It has the columns of idx_thanks_thankstouserid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Topic_Flags of yaf_Topic isn't in Topic: (Flags). It has the columns of idx_topic_flags, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_Topic_ForumID of yaf_Topic isn't in Topic: (ForumID). It's kept, it can be an index of the owner of the database
+IndexNotInModel: Index IX_yaf_Topic_LastPosted_Desc of yaf_Topic isn't in Topic: (LastPosted). It's kept, it can be an index of the owner of the database
+IndexNotInModel: Index IX_yaf_Topic_UserID of yaf_Topic isn't in Topic: (UserID). It has the columns of idx_topic_userid, CreateMissingIndexes replaces it
+IndexNotInModel: Index IX_yaf_User_Flags of yaf_User isn't in User: (Flags). It's kept, it can be an index of the owner of the database
+IndexNotInModel: Index IX_yaf_User_FlagsNJoinded of yaf_User isn't in User: (BoardID). It's kept, it can be an index of the owner of the database
+IndexNotInModel: Index IX_yaf_UserAlbumImage_AlbumID of yaf_UserAlbumImage isn't in UserAlbumImage: (AlbumID). It's kept, it can be an index of the owner of the database
+IndexNotInModel: Index IX_yaf_UserGroup_UserID of yaf_UserGroup isn't in UserGroup: (UserID). It's kept, it can be an index of the owner of the database
 # Only in a new install (differences to the models)

@@ -1,4 +1,7 @@
 # Only in the upgraded database (differences to the models)
+AlterColumn: Column yaf_Active.UserAgent is NVARCHAR(500) NULL in the database, NVARCHAR(300) NULL in Active
+AlterColumn: Column yaf_MessageReportedAudit.ReportText is NVARCHAR(4000) NULL in the database, NVARCHAR(1000000) NULL in MessageReportedAudit
+AlterColumn: Column yaf_Tag.TagName is NVARCHAR(8000) NOT NULL in the database, NVARCHAR(1000000) NOT NULL in Tag
 DropColumn: Column yaf_AspNetUsers.Profile_Facebook isn't in AspNetUsers: NVARCHAR(400) NULL
 DropColumn: Column yaf_AspNetUsers.Profile_XMPP isn't in AspNetUsers: NVARCHAR(255) NULL
 DropColumn: Column yaf_Message.ReferenceMessageId isn't in Message: NVARCHAR(255) NULL
