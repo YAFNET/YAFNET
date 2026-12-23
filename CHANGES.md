@@ -13,6 +13,7 @@ YetAnotherForum.NET Changelog
 * [CHANGES] Admin > Database: the statements for the size, the fragmentation and the re-indexing of the database are new; SQL Server rebuilds the indexes with ALTER INDEX instead of the outdated DBCC DBREINDEX
 * [FIXED] Search: the update of the search index in the background (every night, after an upgrade, and when it is forced in Admin > Host Settings) stopped with an error before it indexed a post ("An exception was thrown while activating FormatMessage" in the event log): the removal of the hidden content needed the web request, which a background task does not have
 * [FIXED] SQL Server: a new install and an upgrade failed when the login of the forum has another default schema than the tables (e.g. on a hosting server); the names of the tables have the schema of the configuration (DatabaseOwner) now
+* [FIXED] MySQL: the install and upgrade packages missed all svg images (the logo of the forum and the flags of the countries)
 
 # YetAnotherForum.NET v3.2.21
 * [FIXED] Upgrade: when the forum was opened by several visitors (or the page was reloaded) while the database was upgraded, every request started the upgrade again and it stopped with errors, e.g. "ALTER TABLE DROP COLUMN failed because column ... does not exist" or "Transaction was deadlocked"; only one request upgrades the database now, the others wait for it
