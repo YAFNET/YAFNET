@@ -131,7 +131,7 @@ public static class TopicRepositoryExtensions
         /// Only topics with a last post after this date.
         /// </param>
         /// <param name="toDate">
-        /// Only topics with a last post before this date.
+        /// Only topics with a last post until this date (MySQL has whole seconds, a topic of the current second is in the list too).
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -158,7 +158,7 @@ public static class TopicRepositoryExtensions
                 pageSize,
                 findLastRead,
                 (t, x, c) => x.UserID == pageUserId && x.ReadAccess && (t.Flags & 8) != 8 && t.TopicMovedID == null &&
-                             t.LastPosted != null && t.LastPosted > sinceDate && t.LastPosted < toDate &&
+                             t.LastPosted != null && t.LastPosted > sinceDate && t.LastPosted <= toDate &&
                              t.NumPosts == 1);
         }
 
@@ -173,7 +173,7 @@ public static class TopicRepositoryExtensions
         /// Only topics with a last post after this date.
         /// </param>
         /// <param name="toDate">
-        /// Only topics with a last post before this date.
+        /// Only topics with a last post until this date (MySQL has whole seconds, a topic of the current second is in the list too).
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -200,7 +200,7 @@ public static class TopicRepositoryExtensions
                 pageSize,
                 findLastRead,
                 (t, x, c) => x.UserID == pageUserId && x.ReadAccess &&
-                             (t.Flags & 8) != 8 && t.TopicMovedID == null && t.LastPosted != null && t.LastPosted > sinceDate && t.LastPosted < toDate);
+                             (t.Flags & 8) != 8 && t.TopicMovedID == null && t.LastPosted != null && t.LastPosted > sinceDate && t.LastPosted <= toDate);
         }
 
         /// <summary>
@@ -214,7 +214,7 @@ public static class TopicRepositoryExtensions
         /// Only topics with a last post after this date.
         /// </param>
         /// <param name="toDate">
-        /// Only topics with a last post before this date.
+        /// Only topics with a last post until this date (MySQL has whole seconds, a topic of the current second is in the list too).
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -241,7 +241,7 @@ public static class TopicRepositoryExtensions
                 pageSize,
                 findLastRead,
                 (t, x, c) => x.UserID == pageUserId && x.ReadAccess &&
-                             (t.Flags & 8) != 8 && t.TopicMovedID == null && t.LastPosted != null && t.LastPosted > sinceDate && t.LastPosted < toDate,
+                             (t.Flags & 8) != 8 && t.TopicMovedID == null && t.LastPosted != null && t.LastPosted > sinceDate && t.LastPosted <= toDate,
                 true);
         }
 
@@ -255,7 +255,7 @@ public static class TopicRepositoryExtensions
         /// Only topics with a last post after this date.
         /// </param>
         /// <param name="toDate">
-        /// Only topics with a last post before this date.
+        /// Only topics with a last post until this date (MySQL has whole seconds, a topic of the current second is in the list too).
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -278,7 +278,7 @@ public static class TopicRepositoryExtensions
         {
             Expression<Func<Topic, bool>> whereCriteria = t =>
                 (t.Flags & 8) != 8 && t.TopicMovedID == null && t.LastPosted != null && t.LastPosted > sinceDate
-                && t.LastPosted < toDate;
+                && t.LastPosted <= toDate;
 
             var expression = repository.DbAccess.From<WatchTopic>();
 
@@ -436,7 +436,7 @@ public static class TopicRepositoryExtensions
         /// Only topics with a last post after this date.
         /// </param>
         /// <param name="toDate">
-        /// Only topics with a last post before this date.
+        /// Only topics with a last post until this date (MySQL has whole seconds, a topic of the current second is in the list too).
         /// </param>
         /// <param name="pageIndex">
         /// The page Index.
@@ -463,7 +463,7 @@ public static class TopicRepositoryExtensions
                 pageSize,
                 findLastRead,
                 (t, x, c) => x.UserID == pageUserId && x.ReadAccess && (t.Flags & 8) != 8 && t.TopicMovedID == null &&
-                             t.LastPosted != null && t.LastPosted > sinceDate && t.LastPosted < toDate &&
+                             t.LastPosted != null && t.LastPosted > sinceDate && t.LastPosted <= toDate &&
                              t.UserID == pageUserId);
         }
 
