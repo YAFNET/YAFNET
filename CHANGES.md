@@ -5,6 +5,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Admin > Event Log: an error only showed the message and the stack trace of the outer exception, the inner exceptions (often the real cause, e.g. the error of the database) were missing; the whole exception with its inner exceptions is saved now
 * [FIXED] Admin > Event Log and Spam Log: the details of an entry without an exception (e.g. an information, a warning or a spam entry) were shown as raw json text instead of the message with the IP address, the url and the user agent; they are shown like the details of the errors now
 * [CHANGES] Licenses: a NOTICE file with the copyright holders and the licenses of the third-party components that are part of YAF.NET; it is included in the install and upgrade packages
+* [FIXED] Upgrade from YAF.NET 1.x and 2.x: a missing file of an old attachment stopped the upgrade with "Invalid column name BoardID" (the event log of the old database can not be written yet); the errors are written into the event log when the database is upgraded now
 
 # YetAnotherForum.NET v3.2.21
 * [FIXED] Upgrade: when the forum was opened by several visitors (or the page was reloaded) while the database was upgraded, every request started the upgrade again and it stopped with errors, e.g. "ALTER TABLE DROP COLUMN failed because column ... does not exist" or "Transaction was deadlocked"; only one request upgrades the database now, the others wait for it

@@ -22,6 +22,7 @@
 namespace YAF.Core.Services;
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Web.Configuration;
@@ -125,6 +126,10 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
             this.GetRepository<Registry>().Save("baseurlmask", BaseUrlBuilder.GetBaseUrlFromVariables());
         }
 
+        // the errors of the upgrade steps, logged when the database is upgraded (the event log of an old database can
+        // not be written before)
+        var errors = new List<Exception>();
+
         if (prevVersion < 80)
         {
             if (!Config.IsAnyPortal)
@@ -140,7 +145,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
                 this.DbAccess.Information.IdentityUpgradeScripts.ForEach(this.ExecuteScript);
             }
 
-            this.MigrateAttachments();
+            this.MigrateAttachments(errors);
 
             // Delete old registry Settings
             this.GetRepository<Registry>().DeleteLegacy();
@@ -283,6 +288,8 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         this.Get<CurrentBoardSettings>().Reset();
 
         this.Get<ILoggerService>().Info($"YAF.NET Upgraded to Version {BoardInfo.AppVersionName}");
+
+        errors.ForEach(error => this.Get<ILoggerService>().Log(null, this, error));
 
         if (BoardContext.Current is {IsAdmin: true}){
             BoardContext.Current.Notify(
@@ -529,7 +536,8 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     /// <summary>
     /// Migrate old attachments from message to user attachments.
     /// </summary>
-    private void MigrateAttachments()
+    /// <param name="errors">Gets the errors, e.g. of missing files.</param>
+    private void MigrateAttachments(List<Exception> errors)
     {
         // attempt to run the migration code...
         var messages = this.GetRepository<Attachment>().GetMessageAttachments().DistinctBy(x => x.ID).ToList();
@@ -570,7 +578,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
                                     }
                                     catch (Exception ex)
                                     {
-                                        this.Get<ILoggerService>().Log(null, this, ex);
+                                        errors.Add(ex);
                                     }
                                 }
 
