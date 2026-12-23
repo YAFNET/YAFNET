@@ -230,9 +230,6 @@ public static class ActiveRepositoryExtensions
                             a.Flags,
                             ForumName = Sql.Raw<string>($"({forumSql})"),
                             TopicName = Sql.Raw<string>($"({topicSql})"),
-                            IsGuest =
-                                Sql.Raw<bool>(
-                                    $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
                             IsActiveExcluded =
                                 Sql.Raw<bool>(
                                     $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&16")})"),
@@ -376,10 +373,6 @@ public static class ActiveRepositoryExtensions
                             a.Flags,
                             ForumName = Sql.Raw<string>($"({forumSql})"),
                             TopicName = Sql.Raw<string>($"({topicSql})"),
-                            IsGuest =
-                                Sql.Raw<bool>(
-                                    $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(user => user.Flags, true)}&4")})"),
-                            IsCrawler = a.Flags & 8,
                             IsActiveExcluded =
                                 Sql.Raw<bool>(
                                     $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(user => user.Flags, true)}&16")})"),

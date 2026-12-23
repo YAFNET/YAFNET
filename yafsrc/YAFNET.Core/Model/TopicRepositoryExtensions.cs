@@ -405,7 +405,6 @@ public static class TopicRepositoryExtensions
                             LastUserStyle = Sql.Raw<string>($"({lastUserStyleSql})"),
                             c.LastMessageFlags,
                             c.LastMessageID,
-                            LastTopicID = c.ID,
                             c.LinkDate,
                             TopicFlags = c.Flags,
                             c.Priority,
@@ -701,7 +700,7 @@ public static class TopicRepositoryExtensions
                                 t.LastPosted,
                                 t.ForumID,
                                 Forum = f.Name,
-                                t.TopicName,
+                                Topic = t.TopicName,
                                 t.Status,
                                 t.Styles,
                                 TopicID = t.ID,
@@ -732,7 +731,7 @@ public static class TopicRepositoryExtensions
                                 t.LastPosted,
                                 t.ForumID,
                                 Forum = f.Name,
-                                t.TopicName,
+                                Topic = t.TopicName,
                                 t.Status,
                                 t.Styles,
                                 TopicID = t.ID,
@@ -935,17 +934,6 @@ public static class TopicRepositoryExtensions
                     var lastMessageSql = lastMessageExpression.Select(
                         $"{lastMessageExpression.Column<Message>(x => x.MessageText)}").Limit(1).ToInlineSql();
 
-                    // -- first message
-                    var firstMessageExpression = db.From<Message>("fm");
-                    firstMessageExpression.Where(
-                        $"""
-                         fm.{firstMessageExpression.Column<Message>(x => x.TopicID)}=
-                                                            {repository.DbAccess.Dialect.IsNull(expression.Column<Topic>(x => x.TopicMovedID, true),expression.Column<Topic>(x => x.ID, true))}
-                                                            and fm.{firstMessageExpression.Column<Message>(x => x.Position)} = 0
-                         """);
-                    var firstMessageSql = firstMessageExpression.Select(
-                        $"{firstMessageExpression.Column<Message>(x => x.MessageText)}").Limit(1).ToInlineSql();
-
                     expression.Select<Topic, User, Forum>(
                         (c, b, d) => new
                         {
@@ -973,14 +961,12 @@ public static class TopicRepositoryExtensions
                             LastMessage = Sql.Raw<string>($"({lastMessageSql})"),
                             c.LastMessageFlags,
                             c.LastMessageID,
-                            LastTopicID = c.ID,
                             c.LinkDate,
                             TopicFlags = c.Flags,
                             c.Priority,
                             c.PollID,
                             ForumFlags = d.Flags,
                             ForumName = d.Name,
-                            FirstMessage = Sql.Raw<string>($"({firstMessageSql})"),
                             StarterStyle = b.UserStyle,
                             StarterSuspended = b.Suspended,
                             LastForumAccess = Sql.Raw<DateTime?>($"({lastForumAccessSql})"),
@@ -1674,7 +1660,6 @@ public static class TopicRepositoryExtensions
                     topic.LastUserID,
                     topic.LastMessageFlags,
                     topic.LastMessageID,
-                    LastTopicID = topic.ID,
                     topic.LinkDate,
                     TopicFlags = topic.Flags,
                     topic.Priority,

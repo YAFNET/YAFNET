@@ -76,6 +76,13 @@ public abstract class DbAccessBase : IDbAccess
     public static Action<DbCommand> AfterExecute { get; set; }
 
     /// <summary>
+    ///     Gets or sets the action that is called for a column of a result that no property of the class takes: its value
+    ///     is lost, e.g. a column TopicName of a class with the property Topic. The tests throw an exception in it. It has
+    ///     to be set before the database is used.
+    /// </summary>
+    public static Action<UnusedColumn> OnUnusedColumn { get; set; }
+
+    /// <summary>
     ///     Gets the SQL dialect of the database, with the table names of the forum.
     /// </summary>
     public abstract Dialect Dialect { get; }
@@ -102,6 +109,7 @@ public abstract class DbAccessBase : IDbAccess
                     CommandTimeout = Config.SqlCommandTimeout,
                     BeforeExecute = command => BeforeExecute?.Invoke(command),
                     AfterExecute = command => AfterExecute?.Invoke(command),
+                    OnUnusedColumn = OnUnusedColumn,
                     AfterOpen = this.AfterOpen
                 };
 

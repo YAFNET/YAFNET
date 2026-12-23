@@ -409,6 +409,12 @@ public class TopicListTests
         this.Topics.Latest(TestDatabase.BoardId, 0, 10, this.alice, false, false)
             .Select(t => t.TopicID).Should().Equal(a, b);
 
+        foreach (var findLastRead in new[] { false, true })
+        {
+            this.Topics.Latest(TestDatabase.BoardId, 0, 10, this.alice, false, findLastRead)
+                .Select(t => t.Topic).Should().Equal("In A", "In B");
+        }
+
         this.Topics.Latest(TestDatabase.BoardId, 0, 10, this.alice, true, false)
             .Select(t => t.TopicID).Should().Equal(test, a, b);
 

@@ -19,6 +19,7 @@
   </ItemGroup>
   <ItemGroup>
     <!-- the helpers of the host integration tests: sending the forms of the pages, the sent mails -->
+    <Compile Include="..\YAFNET.Tests\TestInfrastructure\UnusedColumnCheck.cs" Link="Infrastructure\UnusedColumnCheck.cs" />
     <Compile Include="..\YAFNET.Tests.HostIntegration\TestInfrastructure\HtmlForms.cs" Link="Infrastructure\HtmlForms.cs" />
     <Compile Include="..\YAFNET.Tests.HostIntegration\TestInfrastructure\RecordingMailService.cs" Link="Infrastructure\RecordingMailService.cs" />
   </ItemGroup>

@@ -25,6 +25,9 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\YAFNET.Tests\TestInfrastructure\UnusedColumnCheck.cs" Link="TestInfrastructure\UnusedColumnCheck.cs" />
+  </ItemGroup>
+  <ItemGroup>
     <!-- the forum pages of the application the CI build tests, with the SQLite data provider -->
     <ProjectReference Include="..\..\YetAnotherForum.NET\YAF-SqlServer.csproj" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" Condition="'$(SqliteProvider)' != 'Microsoft.Data.Sqlite'" />
