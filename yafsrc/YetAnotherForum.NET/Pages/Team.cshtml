@@ -158,7 +158,7 @@
                             <div class="card-body">
                                 <div class="d-flex gap-3 align-items-center mb-3">
                                     <img class="team-avatar rounded" alt="" aria-hidden="true"
-                                         src="@Html.Raw(Model.Get<IAvatars>().GetAvatarUrlForUser(mod.ModeratorID, mod.Avatar, mod.AvatarImage != null))" />
+                                         src="@Html.Raw(Model.Get<IAvatars>().GetAvatarUrlForUser(mod.ModeratorID, mod.Avatar, mod.HasAvatarImage))" />
                                     <div class="flex-grow-1 min-w-0">
                                         <div class="fw-semibold text-break">@Html.UserLink(mod.ModeratorID, modName, mod.Suspended, mod.Style)</div>
                                     </div>

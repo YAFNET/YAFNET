@@ -192,7 +192,7 @@ public class TeamModel : ForumPage
                                     ModeratorBlockFlags = mod.ModeratorBlockFlags,
                                     UserBlockFlags = mod.UserBlockFlags,
                                     Avatar = mod.Avatar,
-                                    AvatarImage = mod.AvatarImage,
+                                    HasAvatarImage = mod.HasAvatarImage,
                                     DisplayName = mod.DisplayName,
                                     Style = mod.Style,
                                     Suspended = mod.Suspended,

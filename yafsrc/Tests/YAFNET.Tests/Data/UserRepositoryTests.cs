@@ -535,6 +535,24 @@ public class UserRepositoryTests
     }
 
     [Test]
+    [Description("The team page shows the uploaded avatar image of a moderator")]
+    public async Task GetForumModeratorsAsync_Avatar_Image_Test()
+    {
+        var forum = this.db.AddForum("Moderated forum of the avatars");
+
+        var withImage = this.db.AddUser("Moderator with an image", u => u.AvatarImage = [1, 2, 3]);
+        var withoutImage = this.db.AddUser("Moderator without an image");
+
+        this.db.AddForumAccess(withImage, forum, TestDatabase.MemberAccess | AccessFlags.Flags.ModeratorAccess);
+        this.db.AddForumAccess(withoutImage, forum, TestDatabase.MemberAccess | AccessFlags.Flags.ModeratorAccess);
+
+        var moderators = await this.Users.GetForumModeratorsAsync();
+
+        moderators.Should().ContainSingle(m => m.ModeratorID == withImage).Which.HasAvatarImage.Should().BeTrue();
+        moderators.Should().ContainSingle(m => m.ModeratorID == withoutImage).Which.HasAvatarImage.Should().BeFalse();
+    }
+
+    [Test]
     [Description("Recent users are approved members who visited within 30 days")]
     public async Task GetRecentUsersAsync_Test()
     {

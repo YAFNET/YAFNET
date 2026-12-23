@@ -101,12 +101,9 @@ public class SimpleModerator
     public string Avatar { get; set; }
 
     /// <summary>
-    /// Gets or sets the uploaded avatar image.
+    /// Gets or sets a value indicating whether the moderator has an uploaded avatar image.
     /// </summary>
-    /// <value>
-    ///   The image data, or <see langword="null"/> if there is none.
-    /// </value>
-    public byte[] AvatarImage { get; set; }
+    public bool HasAvatarImage { get; set; }
 
     /// <summary>
     /// Gets or sets Display Name.
