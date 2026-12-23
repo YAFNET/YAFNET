@@ -5,6 +5,8 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
+if not exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}AspNetUsers]') and type in (N'U'))
+begin
 CREATE TABLE [{databaseOwner}].[{objectQualifier}AspNetUsers](
     [Id]            NVARCHAR (128) NOT NULL,
     [UserName]      NVARCHAR (MAX) NULL,
@@ -57,7 +59,7 @@ CREATE TABLE [{databaseOwner}].[{objectQualifier}AspNetUsers](
     CONSTRAINT [PK_{databaseOwner}.AspNetUsers] PRIMARY KEY CLUSTERED ([Id] ASC)
     /*FOREIGN KEY ([ApplicationId]) REFERENCES [{databaseOwner}].[aspnet_Applications] ([ApplicationId]),*/
 );
-
+end
 GO
 
 /* Create missing profile columns first if not exist */
@@ -330,6 +332,8 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
+if not exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}AspNetRoles]') and type in (N'U'))
+begin
 CREATE TABLE [{databaseOwner}].[{objectQualifier}AspNetRoles](
   [Id] [nvarchar](128) NOT NULL,
   [Name] [nvarchar](256) NOT NULL,
@@ -338,7 +342,7 @@ CREATE TABLE [{databaseOwner}].[{objectQualifier}AspNetRoles](
   [Id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON)
 )
-
+end
 GO
 
 /* Create AspNetUserLogins Table */
@@ -348,6 +352,8 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
+if not exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}AspNetUserLogins]') and type in (N'U'))
+begin
 CREATE TABLE [{databaseOwner}].[{objectQualifier}AspNetUserLogins](
   [LoginProvider] [nvarchar](128) NOT NULL,
   [ProviderKey] [nvarchar](128) NOT NULL,
@@ -359,12 +365,15 @@ CREATE TABLE [{databaseOwner}].[{objectQualifier}AspNetUserLogins](
   [UserId] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON)
 )
-
+end
 GO
 
+if not exists (select top 1 1 from sys.foreign_keys where name = N'FK_AspNetUserLogins_AspNetUsers_UserId' and schema_id = schema_id(N'{databaseOwner}'))
+begin
 ALTER TABLE [{databaseOwner}].[{objectQualifier}AspNetUserLogins]  WITH CHECK ADD  CONSTRAINT [FK_AspNetUserLogins_AspNetUsers_UserId] FOREIGN KEY([UserId])
 REFERENCES [{databaseOwner}].[{objectQualifier}AspNetUsers] ([Id])
 ON DELETE CASCADE
+end
 GO
 
 ALTER TABLE [{databaseOwner}].[{objectQualifier}AspNetUserLogins] CHECK CONSTRAINT [FK_AspNetUserLogins_AspNetUsers_UserId]
@@ -377,6 +386,8 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
+if not exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}AspNetUserClaims]') and type in (N'U'))
+begin
 CREATE TABLE [{databaseOwner}].[{objectQualifier}AspNetUserClaims](
   [Id] [int] IDENTITY(1,1) NOT NULL,
   [UserId] [nvarchar](128) NOT NULL,
@@ -387,12 +398,15 @@ CREATE TABLE [{databaseOwner}].[{objectQualifier}AspNetUserClaims](
   [Id] ASC
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON)
 )
-
+end
 GO
 
+if not exists (select top 1 1 from sys.foreign_keys where name = N'FK_AspNetUserClaims_AspNetUsers_UserId' and schema_id = schema_id(N'{databaseOwner}'))
+begin
 ALTER TABLE [{databaseOwner}].[{objectQualifier}AspNetUserClaims]  WITH CHECK ADD  CONSTRAINT [FK_AspNetUserClaims_AspNetUsers_UserId] FOREIGN KEY([UserId])
 REFERENCES [{databaseOwner}].[{objectQualifier}AspNetUsers] ([Id])
 ON DELETE CASCADE
+end
 GO
 
 ALTER TABLE [{databaseOwner}].[{objectQualifier}AspNetUserClaims] CHECK CONSTRAINT [FK_AspNetUserClaims_AspNetUsers_UserId]
@@ -404,14 +418,16 @@ GO
 if exists (select top 1 1 from sys.objects WHERE object_id = OBJECT_ID(N'[{databaseOwner}].[aspnet_Roles]') and type in (N'U'))
 begin
 INSERT INTO [{databaseOwner}].[{objectQualifier}AspNetRoles](Id,Name)
-SELECT RoleId,RoleName
-FROM [{databaseOwner}].[aspnet_Roles]
+SELECT r.RoleId,r.RoleName
+FROM [{databaseOwner}].[aspnet_Roles] r
+WHERE not exists (select 1 from [{databaseOwner}].[{objectQualifier}AspNetRoles] n where n.Id = CAST(r.RoleId as nvarchar(128)))
 end
 GO
 
 INSERT INTO [{databaseOwner}].[{objectQualifier}AspNetRoles](Id,Name)
-SELECT RoleId,RoleName
-FROM [{databaseOwner}].[{objectQualifier}prov_Role]
+SELECT r.RoleId,r.RoleName
+FROM [{databaseOwner}].[{objectQualifier}prov_Role] r
+WHERE not exists (select 1 from [{databaseOwner}].[{objectQualifier}AspNetRoles] n where n.Id = CAST(r.RoleId as nvarchar(128)))
 GO
 
 /* Create AspNetUserRoles Table */
@@ -421,25 +437,29 @@ GO
 SET QUOTED_IDENTIFIER ON
 GO
 
+if not exists (select top 1 1 from sys.objects where object_id = object_id(N'[{databaseOwner}].[{objectQualifier}AspNetUserRoles]') and type in (N'U'))
+begin
 CREATE TABLE [{databaseOwner}].[{objectQualifier}AspNetUserRoles] (
     [UserId] NVARCHAR (128) NOT NULL,
     [RoleId] NVARCHAR (128) NOT NULL
 );
-
+end
 GO
 
 -- Import User Roles
 if exists (select top 1 1 from sys.objects WHERE object_id = OBJECT_ID(N'[{databaseOwner}].[aspnet_usersInRoles]') and type in (N'U'))
 begin
    INSERT INTO [{databaseOwner}].[{objectQualifier}AspNetUserRoles](UserId,RoleId)
-   SELECT UserId,RoleId
-   FROM [{databaseOwner}].[aspnet_UsersInRoles]
+   SELECT m.UserId,m.RoleId
+   FROM [{databaseOwner}].[aspnet_UsersInRoles] m
+   WHERE not exists (select 1 from [{databaseOwner}].[{objectQualifier}AspNetUserRoles] n where n.UserId = CAST(m.UserId as nvarchar(128)) and n.RoleId = CAST(m.RoleId as nvarchar(128)))
 end
 GO
 
 INSERT INTO [{databaseOwner}].[{objectQualifier}AspNetUserRoles](UserId,RoleId)
-SELECT UserId,RoleId
-FROM [{databaseOwner}].[{objectQualifier}prov_RoleMembership]
+SELECT m.UserId,m.RoleId
+FROM [{databaseOwner}].[{objectQualifier}prov_RoleMembership] m
+WHERE not exists (select 1 from [{databaseOwner}].[{objectQualifier}AspNetUserRoles] n where n.UserId = CAST(m.UserId as nvarchar(128)) and n.RoleId = CAST(m.RoleId as nvarchar(128)))
 GO
 
 
@@ -449,5 +469,8 @@ declare @ApplicationID uniqueidentifier;
 set @ApplicationID = (select top 1 ApplicationId from [{databaseOwner}].[{objectQualifier}AspNetUsers])
 
 -- Import Application Id
-insert into [{databaseOwner}].[{objectQualifier}Registry](Name,Value) values('applicationid',@ApplicationID)
+if not exists (select top 1 1 from [{databaseOwner}].[{objectQualifier}Registry] where Name = 'applicationid')
+begin
+    insert into [{databaseOwner}].[{objectQualifier}Registry](Name,Value) values('applicationid',@ApplicationID)
+end
 go
