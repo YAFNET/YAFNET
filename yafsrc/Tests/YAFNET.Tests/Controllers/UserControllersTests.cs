@@ -32,7 +32,7 @@ using Microsoft.Extensions.Options;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Controllers;
 using YAF.Core.Helpers;
@@ -182,7 +182,7 @@ public class UserControllersTests
     {
         using (var connection = this.db.Open())
         {
-            connection.UpdateOnly(
+            await connection.UpdateOnlyAsync(
                 () => new YAF.Types.Models.User { Flags = (int)UserFlags.Flags.IsDeleted },
                 u => u.ID == this.bob);
         }
@@ -207,10 +207,10 @@ public class UserControllersTests
 
         using (var connection = this.db.Open())
         {
-            connection.UpdateOnly(
+            await connection.UpdateOnlyAsync(
                 () => new AspNetUsers { Profile_Country = "<img src=x onerror=alert(1)>", Profile_Region = "<b>" },
                 u => u.Id == "bob-key");
-            connection.UpdateOnly(
+            await connection.UpdateOnlyAsync(
                 () => new AspNetUsers { Profile_Country = "DE", Profile_Region = "<svg onload=alert(1)>" },
                 u => u.Id == "alice-key");
         }
@@ -222,7 +222,7 @@ public class UserControllersTests
 
         using (var connection = this.db.Open())
         {
-            connection.UpdateOnly(
+            await connection.UpdateOnlyAsync(
                 () => new AspNetUsers { Profile_Country = null, Profile_Region = null, Profile_Location = "<i>Berlin</i>" },
                 u => u.Id == "alice-key");
         }

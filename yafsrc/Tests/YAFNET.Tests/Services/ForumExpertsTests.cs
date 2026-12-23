@@ -26,7 +26,7 @@ using System.Linq;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;

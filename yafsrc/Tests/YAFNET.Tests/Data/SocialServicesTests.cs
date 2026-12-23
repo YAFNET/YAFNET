@@ -27,7 +27,7 @@ using Autofac;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -567,8 +567,8 @@ public class SocialServicesTests
     private static int CountQueries(Action action)
     {
         var count = 0;
-        var previous = OrmLiteConfig.BeforeExecFilter;
-        OrmLiteConfig.BeforeExecFilter = _ => count++;
+        var previous = DbAccessBase.BeforeExecute;
+        DbAccessBase.BeforeExecute = _ => count++;
 
         try
         {
@@ -576,7 +576,7 @@ public class SocialServicesTests
         }
         finally
         {
-            OrmLiteConfig.BeforeExecFilter = previous;
+            DbAccessBase.BeforeExecute = previous;
         }
 
         return count;

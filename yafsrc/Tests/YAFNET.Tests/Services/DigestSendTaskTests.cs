@@ -29,7 +29,7 @@ using MimeKit;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
@@ -162,9 +162,9 @@ public class DigestSendTaskTests
     {
         using (var connection = this.db.Open())
         {
-            connection.Insert(new Board { ID = SecondBoard, Name = "Second" });
-            connection.Insert(new Registry { BoardID = SecondBoard, Name = "allowdigestemail", Value = "true" });
-            connection.Insert(new Registry { BoardID = SecondBoard, Name = "forcedigestsend", Value = "true" });
+            await connection.InsertAsync(new Board { ID = SecondBoard, Name = "Second" });
+            await connection.InsertAsync(new Registry { BoardID = SecondBoard, Name = "allowdigestemail", Value = "true" });
+            await connection.InsertAsync(new Registry { BoardID = SecondBoard, Name = "forcedigestsend", Value = "true" });
         }
 
         this.EnableDigest();

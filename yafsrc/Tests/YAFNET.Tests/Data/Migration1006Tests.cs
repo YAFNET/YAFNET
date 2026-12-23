@@ -21,7 +21,7 @@
 
 namespace YAF.Tests.Data;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Migrations;
 using YAF.Tests.TestInfrastructure;
@@ -55,7 +55,7 @@ public class Migration1006Tests
     {
         using var connection = this.db.Open();
 
-        FluentActions.Invoking(() => new Migration1006 { Db = connection }.Up()).Should().NotThrow();
+        FluentActions.Invoking(() => this.db.RunMigration<Migration1006>()).Should().NotThrow();
 
         connection.ColumnExists<Thanks>(x => x.Reaction).Should().BeTrue();
     }
@@ -70,10 +70,10 @@ public class Migration1006Tests
         using var connection = this.db.Open();
 
         connection.DropColumn<Thanks>("Reaction");
-        connection.ExecuteSql(
-            $"INSERT INTO {connection.GetQuotedTableName<Thanks>()} (ThanksFromUserID, ThanksToUserID, MessageID, ThanksDate) VALUES ({bob}, {alice}, 1, '2020-05-01 10:00:00')");
+        connection.Execute(
+            $"INSERT INTO {connection.GetDialect().QuoteTable<Thanks>()} (ThanksFromUserID, ThanksToUserID, MessageID, ThanksDate) VALUES ({bob}, {alice}, 1, '2020-05-01 10:00:00')");
 
-        new Migration1006 { Db = connection }.Up();
+        this.db.RunMigration<Migration1006>();
 
         connection.ColumnExists<Thanks>(x => x.Reaction).Should().BeTrue();
         connection.Single<Thanks>(t => t.ThanksFromUserID == bob).Reaction.Should().Be((int)ReactionType.Love);

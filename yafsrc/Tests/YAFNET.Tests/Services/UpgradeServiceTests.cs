@@ -33,7 +33,7 @@ using Microsoft.Extensions.Options;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
@@ -179,15 +179,15 @@ public class UpgradeServiceTests
 
         using (var db = this.board.Database.Open())
         {
-            db.DropTable<Thanks>();
+            await db.DropTableAsync<Thanks>();
 
-            db.CreateTable<PMessage>();
-            db.CreateTable<UserPMessage>();
+            await db.CreateTableAsync<PMessage>();
+            await db.CreateTableAsync<UserPMessage>();
 
-            var message = (int)db.Insert(
+            var message = (int)await db.InsertAsync(
                 new PMessage { FromUserID = alice, Created = DateTime.UtcNow, Subject = "Hi", Body = "old message" },
                 selectIdentity: true);
-            db.Insert(new UserPMessage { UserID = bob, PMessageID = message });
+            await db.InsertAsync(new UserPMessage { UserID = bob, PMessageID = message });
         }
 
         this.Registry.Save("version", "1000");
@@ -198,7 +198,7 @@ public class UpgradeServiceTests
         {
             (await db.TableExistsAsync<Thanks>()).Should().BeTrue();
             (await db.TableExistsAsync<PMessage>()).Should().BeFalse();
-            db.Select<PrivateMessage>().Should().ContainSingle(m => m.FromUserId == alice && m.ToUserId == bob);
+            (await db.SelectAsync<PrivateMessage>()).Should().ContainSingle(m => m.FromUserId == alice && m.ToUserId == bob);
         }
     }
 
@@ -247,11 +247,11 @@ public class UpgradeServiceTests
 
         using (var db = this.board.Database.Open())
         {
-            db.Insert(new AspNetUsers { Id = "alice", UserName = "alice", Email = "alice@example.com" });
-            db.Insert(new AspNetUsers { Id = "bob", UserName = "bob", Email = "bob@example.com" });
-            db.Insert(new AspNetUserRoles { UserId = "alice", RoleId = "r1" });
-            db.Insert(new AspNetUserRoles { UserId = "bob", RoleId = "r1" });
-            db.Insert(new AspNetUserRoles { UserId = "bob", RoleId = "r2" });
+            await db.InsertAsync(new AspNetUsers { Id = "alice", UserName = "alice", Email = "alice@example.com" });
+            await db.InsertAsync(new AspNetUsers { Id = "bob", UserName = "bob", Email = "bob@example.com" });
+            await db.InsertAsync(new AspNetUserRoles { UserId = "alice", RoleId = "r1" });
+            await db.InsertAsync(new AspNetUserRoles { UserId = "bob", RoleId = "r1" });
+            await db.InsertAsync(new AspNetUserRoles { UserId = "bob", RoleId = "r2" });
         }
 
         this.Registry.Save("version", "1004");

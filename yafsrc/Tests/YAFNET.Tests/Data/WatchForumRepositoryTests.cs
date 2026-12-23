@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -111,7 +111,7 @@ public class WatchForumRepositoryTests
 
         using (var db = this.board.Database.Open())
         {
-            db.DeleteById<Forum>(deleted);
+            await db.DeleteByIdAsync<Forum>(deleted);
         }
 
         (await this.Repository.ListAsync(this.alice)).Select(w => w.ForumID).Should().Equal(kept);

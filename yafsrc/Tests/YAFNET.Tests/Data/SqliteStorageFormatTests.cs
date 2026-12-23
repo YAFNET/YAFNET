@@ -24,10 +24,13 @@ namespace YAF.Tests.Data;
 
 using System.Data;
 
-using ServiceStack.DataAnnotations;
-using ServiceStack.OrmLite;
+using SlimRow.Attributes;
+using SlimRow;
 
+using YAF.Core.Extensions;
 using YAF.Tests.TestInfrastructure;
+
+using DescriptionAttribute = NUnit.Framework.DescriptionAttribute;
 
 /// <summary>
 /// How SQLite stores dates and Guids. Both providers (System.Data.SQLite and Microsoft.Data.Sqlite, see
@@ -89,7 +92,7 @@ public class SqliteStorageFormatTests
     /// <summary>
     /// A table for the tests.
     /// </summary>
-    public class StorageFormatRow
+    public class StorageFormatRow : YAF.Types.Interfaces.Data.IEntity
     {
         [AutoIncrement]
         public int ID { get; set; }

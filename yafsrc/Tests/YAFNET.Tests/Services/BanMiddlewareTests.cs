@@ -31,7 +31,7 @@ using Microsoft.Extensions.Logging;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Middleware;
 using YAF.Tests.TestInfrastructure;
@@ -116,13 +116,13 @@ public class BanMiddlewareTests
             switch (ban)
             {
                 case Ban.Ip:
-                    db.DropTable<BannedIP>();
+                    await db.DropTableAsync<BannedIP>();
                     break;
                 case Ban.Country:
-                    db.DropTable<BannedCountry>();
+                    await db.DropTableAsync<BannedCountry>();
                     break;
                 default:
-                    db.DropTable<BannedUserAgent>();
+                    await db.DropTableAsync<BannedUserAgent>();
                     break;
             }
         }

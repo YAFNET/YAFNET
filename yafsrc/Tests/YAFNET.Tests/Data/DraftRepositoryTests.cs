@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Migrations;
@@ -121,7 +121,7 @@ public class DraftRepositoryTests
 
         using (var db = this.board.Database.Open())
         {
-            db.UpdateOnly(() => new Draft { Updated = DateTime.UtcNow.AddHours(-1) }, d => d.TopicID == this.topic);
+            await db.UpdateOnlyAsync(() => new Draft { Updated = DateTime.UtcNow.AddHours(-1) }, d => d.TopicID == this.topic);
         }
 
         this.Repository.ListByUser(this.alice).Select(d => d.MessageText).Should().Equal("newer", "older");
@@ -194,7 +194,7 @@ public class DraftRepositoryTests
         db.DropTable<Draft>();
         db.TableExists<Draft>().Should().BeFalse();
 
-        new Migration1008 { Db = db }.Up();
+        this.board.Database.RunMigration<Migration1008>();
 
         db.TableExists<Draft>().Should().BeTrue();
     }

@@ -40,8 +40,8 @@ public static class SqliteTestProvider
 {
     /// <summary>
     /// The connection string of a private in-memory database, which lives as long as a connection to it is open.
-    /// Microsoft.Data.Sqlite: the foreign keys are off, as with System.Data.SQLite (and as the forum connects, see
-    /// SqliteDbInformation.WithConcurrencySettings). The database is opened by its URI, VACUUM INTO (the backup)
+    /// The foreign keys are off, as the forum connects (see SqliteDbInformation.WithConcurrencySettings).
+    /// Microsoft.Data.Sqlite: the database is opened by its URI, VACUUM INTO (the backup)
     /// doesn't write a file for a database opened with Mode=Memory.
     /// </summary>
     /// <param name="name">The unique name of the database.</param>
@@ -51,7 +51,7 @@ public static class SqliteTestProvider
 #if MICROSOFT_DATA_SQLITE
         return $"Data Source=file:{name}?mode=memory&cache=shared;Foreign Keys=False";
 #else
-        return $"FullUri=file:{name}?mode=memory&cache=shared;";
+        return $"FullUri=file:{name}?mode=memory&cache=shared;Foreign Keys=False";
 #endif
     }
 

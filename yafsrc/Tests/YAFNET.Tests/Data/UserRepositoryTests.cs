@@ -26,7 +26,7 @@ using System.Threading.Tasks;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -450,11 +450,11 @@ public class UserRepositoryTests
         {
             foreach (var user in new[] { this.alice, this.bob, noMails, pending })
             {
-                connection.Insert(new WatchTopic { UserID = user, TopicID = topic, Created = this.now });
+                await connection.InsertAsync(new WatchTopic { UserID = user, TopicID = topic, Created = this.now });
             }
 
-            connection.Insert(new WatchForum { UserID = this.bob, ForumID = forum, Created = this.now });
-            connection.Insert(new WatchForum { UserID = carol, ForumID = forum, Created = this.now });
+            await connection.InsertAsync(new WatchForum { UserID = this.bob, ForumID = forum, Created = this.now });
+            await connection.InsertAsync(new WatchForum { UserID = carol, ForumID = forum, Created = this.now });
         }
 
         var list = await this.Users.WatchMailListAsync(topic, this.alice);
@@ -482,13 +482,13 @@ public class UserRepositoryTests
 
         using (var connection = this.db.Open())
         {
-            connection.Insert(new UserGroup { UserID = disabled, GroupID = memberGroup });
-            connection.Insert(new UserGroup { UserID = unapproved, GroupID = memberGroup });
-            connection.Insert(new UserGroup { UserID = noEmail, GroupID = memberGroup });
+            await connection.InsertAsync(new UserGroup { UserID = disabled, GroupID = memberGroup });
+            await connection.InsertAsync(new UserGroup { UserID = unapproved, GroupID = memberGroup });
+            await connection.InsertAsync(new UserGroup { UserID = noEmail, GroupID = memberGroup });
 
             // disabled and not approved admins
-            connection.Insert(new UserGroup { UserID = disabled, GroupID = adminGroup });
-            connection.Insert(new UserGroup { UserID = unapproved, GroupID = adminGroup });
+            await connection.InsertAsync(new UserGroup { UserID = disabled, GroupID = adminGroup });
+            await connection.InsertAsync(new UserGroup { UserID = unapproved, GroupID = adminGroup });
         }
 
         (await this.Users.GroupEmailsAsync(memberGroup)).Should().Equal("alice@example.com");
@@ -515,7 +515,7 @@ public class UserRepositoryTests
 
         using (var connection = this.db.Open())
         {
-            var maskId = (int)connection.Insert(
+            var maskId = (int)await connection.InsertAsync(
                 new AccessMask
                     {
                         BoardID = TestDatabase.BoardId,
@@ -525,7 +525,7 @@ public class UserRepositoryTests
                     },
                 selectIdentity: true);
 
-            connection.Insert(
+            await connection.InsertAsync(
                 new UserForum { UserID = carol, ForumID = forum, AccessMaskID = maskId, Invited = this.now, Accepted = true });
         }
 

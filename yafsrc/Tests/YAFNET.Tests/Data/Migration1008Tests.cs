@@ -21,7 +21,7 @@
 
 namespace YAF.Tests.Data;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Migrations;
 using YAF.Tests.TestInfrastructure;
@@ -58,14 +58,14 @@ public class Migration1008Tests
                 "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name = 'idx_userachievement_userid'")
             .Should().Be(1, "a new database has the index");
 
-        connection.ExecuteSql("DROP INDEX idx_userachievement_userid");
+        connection.Execute("DROP INDEX idx_userachievement_userid");
 
-        new Migration1008 { Db = connection }.Up();
+        this.db.RunMigration<Migration1008>();
 
         connection.Scalar<int>(
                 "SELECT COUNT(*) FROM sqlite_master WHERE type = 'index' AND name = 'idx_userachievement_userid'")
             .Should().Be(1);
-        connection.GetSchemaDiff<UserAchievement>().Changes.Should().BeEmpty();
+        connection.GetSchemaDiff<UserAchievement>().Should().BeEmpty();
     }
 
     [Test]
@@ -86,14 +86,14 @@ public class Migration1008Tests
         foreach (var name in added.Append("idx_user_provideruserkey"))
         {
             IndexCount(name).Should().Be(1, $"a new database has the index {name}");
-            connection.ExecuteSql($"DROP INDEX {name}");
+            connection.Execute($"DROP INDEX {name}");
         }
 
         // the index of YAF.NET 1.x
-        var userTable = connection.GetDialectProvider().GetQuotedTableName(typeof(User));
-        connection.ExecuteSql($"CREATE INDEX IX_User_ProviderUserKey ON {userTable} (ProviderUserKey)");
+        var userTable = connection.GetDialect().QuoteTable<User>();
+        connection.Execute($"CREATE INDEX IX_User_ProviderUserKey ON {userTable} (ProviderUserKey)");
 
-        new Migration1008 { Db = connection }.Up();
+        this.db.RunMigration<Migration1008>();
 
         foreach (var name in added)
         {
@@ -102,10 +102,10 @@ public class Migration1008Tests
 
         IndexCount("idx_user_provideruserkey").Should().Be(1);
         IndexCount("IX_User_ProviderUserKey").Should().Be(0, "the index is not there twice");
-        connection.GetSchemaDiff<Activity>().Changes.Should().BeEmpty();
-        connection.GetSchemaDiff<PrivateMessage>().Changes.Should().BeEmpty();
-        connection.GetSchemaDiff<Attachment>().Changes.Should().BeEmpty();
-        connection.GetSchemaDiff<User>().Changes.Should().BeEmpty();
+        connection.GetSchemaDiff<Activity>().Should().BeEmpty();
+        connection.GetSchemaDiff<PrivateMessage>().Should().BeEmpty();
+        connection.GetSchemaDiff<Attachment>().Should().BeEmpty();
+        connection.GetSchemaDiff<User>().Should().BeEmpty();
     }
 
     [Test]
@@ -116,7 +116,7 @@ public class Migration1008Tests
 
         connection.DropTable<MailQueue>();
 
-        new Migration1008 { Db = connection }.Up();
+        this.db.RunMigration<Migration1008>();
 
         connection.TableExists<MailQueue>().Should().BeTrue();
         connection.Insert(
@@ -144,7 +144,7 @@ public class Migration1008Tests
                 new Buddy { FromUserID = 6, ToUserID = 7, Approved = false, Requested = requested }
             ]);
 
-        new Migration1008 { Db = connection }.Up();
+        this.db.RunMigration<Migration1008>();
 
         connection.Select<Buddy>().Select(b => (b.FromUserID, b.ToUserID)).Should().BeEquivalentTo(
             [(2, 3), (3, 2), (6, 7)]);
@@ -158,7 +158,7 @@ public class Migration1008Tests
 
         connection.Insert(new PollVote { PollID = 1, UserID = 2, ChoiceID = 3 });
 
-        new Migration1008 { Db = connection }.Up();
+        this.db.RunMigration<Migration1008>();
 
         connection.Select<PollVote>().Should().ContainSingle(v => v.ChoiceID == 3);
     }
@@ -169,11 +169,11 @@ public class Migration1008Tests
     {
         using var connection = this.db.Open();
 
-        var table = connection.GetQuotedTableName<PollVote>();
+        var table = connection.GetDialect().QuoteTable<PollVote>();
 
         // the table of YAF.NET 3.x
         connection.DropTable<PollVote>();
-        connection.ExecuteSql(
+        connection.Execute(
             $"""
              CREATE TABLE {table} (
                  "PollVoteID" INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -188,7 +188,7 @@ public class Migration1008Tests
         FluentActions.Invoking(() => connection.Insert(new PollVote { PollID = 1, UserID = 2, ChoiceID = 4 }))
             .Should().Throw<Exception>("the constraint of YAF.NET 3.x allows one vote of a user in a poll");
 
-        new Migration1008 { Db = connection }.Up();
+        this.db.RunMigration<Migration1008>();
 
         connection.Insert(new PollVote { PollID = 1, UserID = 2, ChoiceID = 4 });
 
@@ -217,7 +217,7 @@ public class Migration1008Tests
 
         for (var run = 0; run < 2; run++)
         {
-            new Migration1008 { Db = connection }.Up();
+            this.db.RunMigration<Migration1008>();
 
             connection.Count<Registry>(r => r.Name == OldName).Should().Be(0, "the old name is deleted");
 

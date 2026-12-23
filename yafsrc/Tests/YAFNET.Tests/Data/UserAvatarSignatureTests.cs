@@ -30,7 +30,7 @@ using Microsoft.AspNetCore.Hosting;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -191,7 +191,7 @@ public class UserAvatarSignatureTests
 
         using (var connection = this.db.Open())
         {
-            connection.Insert(new MessageReportedAudit { MessageID = message, UserID = bob, ReportedNumber = 1, ReportText = "spam" });
+            await connection.InsertAsync(new MessageReportedAudit { MessageID = message, UserID = bob, ReportedNumber = 1, ReportText = "spam" });
         }
 
         (await this.Users.MessageReportersAsync(message)).Should().ContainSingle().Which.Item2.ID.Should().Be(bob);

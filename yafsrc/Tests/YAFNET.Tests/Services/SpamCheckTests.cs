@@ -25,7 +25,7 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Events;
 using YAF.Core.Services;
@@ -234,6 +234,7 @@ public class SpamCheckTests
     }
 
     private void Insert<T>(T entity)
+        where T : class
     {
         using var connection = this.board.Database.Open();
         connection.Insert(entity);

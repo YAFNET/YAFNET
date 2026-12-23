@@ -24,7 +24,7 @@ namespace YAF.Tests.Data;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -95,7 +95,7 @@ public class VAccessRepositoryTests
             var view = (await repository.GetAsync(v => v.UserID == userId)).OrderBy(v => v.ForumID).ToList();
 
             var statements = new List<string>();
-            OrmLiteConfig.BeforeExecFilter = cmd => statements.Add(cmd.CommandText);
+            DbAccessBase.BeforeExecute = cmd => statements.Add(cmd.CommandText);
 
             try
             {
@@ -104,7 +104,7 @@ public class VAccessRepositoryTests
             }
             finally
             {
-                OrmLiteConfig.BeforeExecFilter = null;
+                DbAccessBase.BeforeExecute = null;
             }
 
             statements.Should().NotContain(s => Regex.IsMatch(s, "vaccess\\W*\\s+WHERE", RegexOptions.IgnoreCase), "the view of all users is not read");

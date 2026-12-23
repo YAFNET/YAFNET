@@ -27,7 +27,7 @@ using Autofac;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Middleware;
 using YAF.Tests.TestInfrastructure;

@@ -150,7 +150,7 @@ public class SqliteConnectionSettingsTests
             var dbAccess = new SqliteDbAccess(_ => SQLiteFactory.Instance);
             dbAccess.Information.ConnectionString = () => SqliteDbInformation.WithConcurrencySettings(connectionString);
 
-            new SetSqliteDialectEvent().Handle(
+            new SetSqliteJournalModeEvent().Handle(
                 new YAF.Core.Events.InitDatabaseProviderEvent(SqliteDbAccess.ProviderTypeName, dbAccess));
 
             using var connection = new SQLiteConnection(SqliteDbInformation.WithConcurrencySettings(connectionString));
@@ -175,7 +175,7 @@ public class SqliteConnectionSettingsTests
     }
 
     [Test]
-    [Description("The connections of the forum (of the provider and of OrmLite) don't sync every commit to the disk (synchronous NORMAL, with WAL a write took about 2.5 ms); a setting of the connection string is kept")]
+    [Description("The connections of the forum (synchronous and asynchronous) don't sync every commit to the disk (synchronous NORMAL, with WAL a write took about 2.5 ms); a setting of the connection string is kept")]
     public async Task Synchronous_Is_Normal_Test()
     {
         var file = Path.Combine(Path.GetTempPath(), $"yaf-sync-{Guid.NewGuid():N}.db");
@@ -187,7 +187,7 @@ public class SqliteConnectionSettingsTests
             var dbAccess = new SqliteDbAccess(_ => SQLiteFactory.Instance);
             dbAccess.Information.ConnectionString = () => SqliteDbInformation.WithConcurrencySettings(connectionString);
 
-            new SetSqliteDialectEvent().Handle(
+            new SetSqliteJournalModeEvent().Handle(
                 new YAF.Core.Events.InitDatabaseProviderEvent(SqliteDbAccess.ProviderTypeName, dbAccess));
 
             static long Synchronous(System.Data.IDbConnection connection)
@@ -298,9 +298,6 @@ public class SqliteConnectionSettingsTests
 
     private static SqliteDbAccess CreateDbAccess()
     {
-        // the OrmLite dialect, as at the start of the application
-        new SetSqliteDialectEvent().Handle(new YAF.Core.Events.InitDatabaseProviderEvent(SqliteDbAccess.ProviderTypeName, null));
-
         var dbAccess = new SqliteDbAccess(_ => SQLiteFactory.Instance);
 
         dbAccess.Information.ConnectionString = () => SqliteTestProvider.InMemoryConnectionString($"yaf_retry_{Guid.NewGuid():N}");

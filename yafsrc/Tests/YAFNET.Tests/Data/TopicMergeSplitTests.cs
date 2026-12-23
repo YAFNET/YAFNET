@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -126,20 +126,20 @@ public class TopicMergeSplitTests
 
         using (var db = this.board.Database.Open())
         {
-            db.Insert(new WatchTopic { TopicID = target, UserID = this.alice, Created = DateTime.UtcNow });
-            db.Insert(new WatchTopic { TopicID = source, UserID = this.alice, Created = DateTime.UtcNow });
-            db.Insert(new WatchTopic { TopicID = source, UserID = this.bob, Created = DateTime.UtcNow });
+            await db.InsertAsync(new WatchTopic { TopicID = target, UserID = this.alice, Created = DateTime.UtcNow });
+            await db.InsertAsync(new WatchTopic { TopicID = source, UserID = this.alice, Created = DateTime.UtcNow });
+            await db.InsertAsync(new WatchTopic { TopicID = source, UserID = this.bob, Created = DateTime.UtcNow });
 
-            var shared = (int)db.Insert(new Tag { BoardID = TestDatabase.BoardId, TagName = "shared" }, selectIdentity: true);
-            var own = (int)db.Insert(new Tag { BoardID = TestDatabase.BoardId, TagName = "own" }, selectIdentity: true);
+            var shared = (int)await db.InsertAsync(new Tag { BoardID = TestDatabase.BoardId, TagName = "shared" }, selectIdentity: true);
+            var own = (int)await db.InsertAsync(new Tag { BoardID = TestDatabase.BoardId, TagName = "own" }, selectIdentity: true);
 
-            db.Insert(new TopicTag { TopicID = target, TagID = shared });
-            db.Insert(new TopicTag { TopicID = source, TagID = shared });
-            db.Insert(new TopicTag { TopicID = source, TagID = own });
+            await db.InsertAsync(new TopicTag { TopicID = target, TagID = shared });
+            await db.InsertAsync(new TopicTag { TopicID = source, TagID = shared });
+            await db.InsertAsync(new TopicTag { TopicID = source, TagID = own });
 
-            var poll = (int)db.Insert(new Poll { Question = "Why?", UserID = this.bob }, selectIdentity: true);
+            var poll = (int)await db.InsertAsync(new Poll { Question = "Why?", UserID = this.bob }, selectIdentity: true);
 
-            db.UpdateOnly(() => new Topic { PollID = poll, AnswerMessageId = answer }, t => t.ID == source);
+            await db.UpdateOnlyAsync(() => new Topic { PollID = poll, AnswerMessageId = answer }, t => t.ID == source);
         }
 
         await this.board.Current.GetRepository<Draft>().SaveDraftAsync(this.alice, null, target, null, null, "alice target");
@@ -152,9 +152,9 @@ public class TopicMergeSplitTests
 
         using (var db = this.board.Database.Open())
         {
-            db.Select<WatchTopic>(w => w.TopicID == target).Select(w => w.UserID).Should().BeEquivalentTo([this.alice, this.bob]);
-            db.Count<WatchTopic>(w => w.TopicID == source).Should().Be(0);
-            db.Count<TopicTag>(t => t.TopicID == target).Should().Be(2);
+            (await db.SelectAsync<WatchTopic>(w => w.TopicID == target)).Select(w => w.UserID).Should().BeEquivalentTo([this.alice, this.bob]);
+            (await db.CountAsync<WatchTopic>(w => w.TopicID == source)).Should().Be(0);
+            (await db.CountAsync<TopicTag>(t => t.TopicID == target)).Should().Be(2);
         }
 
         var drafts = this.board.Current.GetRepository<Draft>();
@@ -201,8 +201,8 @@ public class TopicMergeSplitTests
 
         using (var db = this.board.Database.Open())
         {
-            db.UpdateOnly(() => new Topic { ForumID = otherForum }, t => t.ID == target);
-            oldLink = (int)db.Insert(new Topic { ForumID = this.forum, TopicName = "link", UserID = this.bob, Posted = DateTime.UtcNow, TopicMovedID = source }, selectIdentity: true);
+            await db.UpdateOnlyAsync(() => new Topic { ForumID = otherForum }, t => t.ID == target);
+            oldLink = (int)await db.InsertAsync(new Topic { ForumID = this.forum, TopicName = "link", UserID = this.bob, Posted = DateTime.UtcNow, TopicMovedID = source }, selectIdentity: true);
         }
 
         await this.Topics.MergeAsync(this.Topic(source), this.Topic(target), true, 3);

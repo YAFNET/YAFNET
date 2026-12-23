@@ -25,7 +25,7 @@ using System.Data;
 using System.Dynamic;
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Tests.TestInfrastructure;
@@ -96,9 +96,9 @@ public class DbAccessExtensionsTests
     [Description("Table and column checks find the tables of the board (with the table prefix), used by the migrations")]
     public void Table_And_Column_Exist_Test()
     {
-        this.db.Execute(c => c.Connection.TableExists<User>()).Should().BeTrue();
-        this.db.Execute(c => c.Connection.ColumnExists<User>(u => u.DisplayName)).Should().BeTrue();
-        this.db.Execute(c => c.Connection.TableExists(new TableRef("NoSuchTable"))).Should().BeFalse();
+        this.db.Execute(c => c.TableExists<User>()).Should().BeTrue();
+        this.db.Execute(c => c.ColumnExists<User>(u => u.DisplayName)).Should().BeTrue();
+        this.db.Execute(c => c.TableExists<NoSuchTable>()).Should().BeFalse();
     }
 
     [Test]
@@ -119,12 +119,12 @@ public class DbAccessExtensionsTests
 
         for (var i = 0; i < 200; i++)
         {
-            this.db.Execute(c => c.Connection.Insert(new Registry { Name = $"shrink{i}", Value = text }));
+            this.db.Execute(c => c.Insert(new Registry { Name = $"shrink{i}", Value = text }));
         }
 
-        this.db.Execute(c => c.Connection.Delete<Registry>(r => r.Name.StartsWith("shrink")));
+        this.db.Execute(c => c.Delete<Registry>(r => r.Name.StartsWith("shrink")));
 
-        long FreePages() => this.db.Execute(c => c.Connection.Scalar<long>("PRAGMA freelist_count;"));
+        long FreePages() => this.db.Execute(c => c.Scalar<long>("PRAGMA freelist_count;"));
 
         FreePages().Should().BeGreaterThan(0, "the deleted rows leave unused pages");
 
@@ -138,8 +138,8 @@ public class DbAccessExtensionsTests
     public async Task ReIndex_Runs_Reindex_Test()
     {
         var statements = new List<string>();
-        var previous = OrmLiteConfig.BeforeExecFilter;
-        OrmLiteConfig.BeforeExecFilter = cmd => statements.Add(cmd.CommandText);
+        var previous = DbAccessBase.BeforeExecute;
+        DbAccessBase.BeforeExecute = cmd => statements.Add(cmd.CommandText);
 
         try
         {
@@ -147,7 +147,7 @@ public class DbAccessExtensionsTests
         }
         finally
         {
-            OrmLiteConfig.BeforeExecFilter = previous;
+            DbAccessBase.BeforeExecute = previous;
         }
 
         statements.Should().Contain(s => s.Contains("REINDEX"));
@@ -159,8 +159,8 @@ public class DbAccessExtensionsTests
     public async Task Change_Recovery_Mode_Test()
     {
         var statements = new List<string>();
-        var previous = OrmLiteConfig.BeforeExecFilter;
-        OrmLiteConfig.BeforeExecFilter = cmd => statements.Add(cmd.CommandText);
+        var previous = DbAccessBase.BeforeExecute;
+        DbAccessBase.BeforeExecute = cmd => statements.Add(cmd.CommandText);
 
         try
         {
@@ -168,7 +168,7 @@ public class DbAccessExtensionsTests
         }
         finally
         {
-            OrmLiteConfig.BeforeExecFilter = previous;
+            DbAccessBase.BeforeExecute = previous;
         }
 
         statements.Should().NotContain(s => s.Contains("auto_vacuum"), "that is the re-index statement");
@@ -261,7 +261,7 @@ public class DbAccessExtensionsTests
             "test.sql",
             30);
 
-        this.db.Execute(c => c.Connection.Scalar<int>("select count(*) from script_test")).Should().Be(1);
+        this.db.Execute(c => c.Scalar<int>("select count(*) from script_test")).Should().Be(1);
 
         this.db.Invoking(
                 d => d.SystemInitializeExecuteScripts(
@@ -270,7 +270,7 @@ public class DbAccessExtensionsTests
                     30))
             .Should().Throw<FormatException>().WithMessage("*broken.sql*");
 
-        this.db.Execute(c => c.Connection.Scalar<int>("select count(*) from script_test"))
+        this.db.Execute(c => c.Scalar<int>("select count(*) from script_test"))
             .Should().Be(1, "the failing script is rolled back");
     }
 
@@ -299,5 +299,11 @@ public class DbAccessExtensionsTests
         parameters[3].Value.Should().Be(guid.ToString());
         parameters[4].Value.Should().Be(7);
         parameters[5].ParameterName.Should().Be("5");
+    }
+
+    private class NoSuchTable
+    {
+        [SlimRow.Attributes.PrimaryKey]
+        public int ID { get; set; }
     }
 }

@@ -1,0 +1,73 @@
+﻿/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * See the NOTICE file distributed with this work for additional
+ * information regarding copyright ownership.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+namespace YAF.Tests.Data;
+
+using SlimRow;
+using SlimRow.MySql;
+using SlimRow.PostgreSQL;
+using SlimRow.SqlServer;
+
+using YAF.Types.Models;
+
+/// <summary>
+/// The SQL of a query with its values in the text (the sub queries of the topic, forum and member lists).
+/// </summary>
+[TestFixture]
+public class InlineSqlTests
+{
+    private readonly static string[] Values = ["x @0 y", "x @p1 y", ":p0", "$1 $$ $&", "it's", "''"];
+
+    private readonly static Dialect[] Dialects = [new SqlServerDialect(), new MySqlDialect(), new PostgreSqlDialect()];
+
+    [Test]
+    [Description("Every value is written as it is, also when it has the name of a parameter, a $ or a quote in it")]
+    public void Values_Are_Literals_Test()
+    {
+        foreach (var dialect in Dialects)
+        {
+            foreach (var value in Values)
+            {
+                var sql = dialect.From<User>().Where(u => u.Name == value && u.Email == "z" && u.BoardID == 7).ToInlineSql();
+
+                sql.Should().Contain($"= {dialect.QuoteValue(value)}").And.Contain($"= {dialect.QuoteValue("z")}").And.Contain("= 7");
+            }
+        }
+    }
+
+    [Test]
+    [Description("A cast of PostgreSQL (::) in the text of a condition stays")]
+    public void Cast_Test()
+    {
+        new PostgreSqlDialect().From<User>().Where("\"Name\"::text = 'a'").And(u => u.BoardID == 5).ToInlineSql()
+            .Should().Contain("\"Name\"::text = 'a'").And.Contain("= 5");
+    }
+
+    [Test]
+    [Description("MySQL: a quote in a text value is doubled; \\' doesn't escape it in the sql_mode NO_BACKSLASH_ESCAPES, the string ended there")]
+    public void MySql_Quote_In_Text_Value_Test()
+    {
+        var dialect = new MySqlDialect();
+
+        dialect.QuoteValue("O'Brien").Should().Be("'O''Brien'");
+        dialect.QuoteValue(@"a\'").Should().Be(@"'a\\'''");
+    }
+}

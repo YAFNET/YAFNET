@@ -31,7 +31,7 @@ using Microsoft.AspNetCore.Routing;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.BBCode;
 using YAF.Core.Extensions;
@@ -183,10 +183,10 @@ public class SendNotificationTests
 
         using (var connection = this.db.Open())
         {
-            connection.Insert(new WatchTopic { UserID = this.alice, TopicID = this.topic, Created = DateTime.UtcNow });
-            connection.Insert(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
-            connection.Insert(new WatchForum { UserID = this.carol, ForumID = this.forum, Created = DateTime.UtcNow });
-            connection.Insert(new WatchForum { UserID = this.bob, ForumID = this.forum, Created = DateTime.UtcNow });
+            await connection.InsertAsync(new WatchTopic { UserID = this.alice, TopicID = this.topic, Created = DateTime.UtcNow });
+            await connection.InsertAsync(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
+            await connection.InsertAsync(new WatchForum { UserID = this.carol, ForumID = this.forum, Created = DateTime.UtcNow });
+            await connection.InsertAsync(new WatchForum { UserID = this.bob, ForumID = this.forum, Created = DateTime.UtcNow });
         }
 
         await this.Notifications.ToWatchingUsersAsync(message);
@@ -217,7 +217,7 @@ public class SendNotificationTests
 
         using (var connection = this.db.Open())
         {
-            connection.Insert(new WatchForum { UserID = this.carol, ForumID = this.forum, Created = DateTime.UtcNow });
+            await connection.InsertAsync(new WatchForum { UserID = this.carol, ForumID = this.forum, Created = DateTime.UtcNow });
         }
 
         await this.Notifications.ToWatchingUsersAsync(this.Repository<Message>().GetMessage(message), true);
@@ -236,9 +236,9 @@ public class SendNotificationTests
 
         using (var connection = this.db.Open())
         {
-            connection.Insert(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
-            connection.Insert(new WatchTopic { UserID = this.carol, TopicID = this.topic, Created = DateTime.UtcNow });
-            connection.Insert(new WatchForum { UserID = this.carol, ForumID = this.forum, Created = DateTime.UtcNow });
+            await connection.InsertAsync(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
+            await connection.InsertAsync(new WatchTopic { UserID = this.carol, TopicID = this.topic, Created = DateTime.UtcNow });
+            await connection.InsertAsync(new WatchForum { UserID = this.carol, ForumID = this.forum, Created = DateTime.UtcNow });
         }
 
         await this.Notifications.ToWatchingUsersAsync(message);
@@ -256,9 +256,9 @@ public class SendNotificationTests
 
         using (var connection = this.db.Open())
         {
-            connection.UpdateOnly(() => new User { Email = "no address" }, u => u.ID == this.bob);
-            connection.Insert(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
-            connection.Insert(new WatchTopic { UserID = this.carol, TopicID = this.topic, Created = DateTime.UtcNow });
+            await connection.UpdateOnlyAsync(() => new User { Email = "no address" }, u => u.ID == this.bob);
+            await connection.InsertAsync(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
+            await connection.InsertAsync(new WatchTopic { UserID = this.carol, TopicID = this.topic, Created = DateTime.UtcNow });
         }
 
         await this.Notifications.ToWatchingUsersAsync(message);
@@ -330,7 +330,7 @@ public class SendNotificationTests
 
         using (var connection = this.db.Open())
         {
-            connection.Insert(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
+            await connection.InsertAsync(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
         }
 
         await this.Notifications.ToWatchingUsersAsync(message);
@@ -611,7 +611,7 @@ public class SendNotificationTests
 
         using (var connection = this.db.Open())
         {
-            connection.Insert(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
+            await connection.InsertAsync(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
         }
 
         var user = await this.board.Current.GetRepository<User>().GetByIdAsync(this.bob);

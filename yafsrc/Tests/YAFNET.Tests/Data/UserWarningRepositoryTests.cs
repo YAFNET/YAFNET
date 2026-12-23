@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 using System;
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Migrations;
@@ -193,7 +193,7 @@ public class UserWarningRepositoryTests
         db.DropTable<UserWarning>();
         db.TableExists<UserWarning>().Should().BeFalse();
 
-        new Migration1008 { Db = db }.Up();
+        this.board.Database.RunMigration<Migration1008>();
 
         db.TableExists<UserWarning>().Should().BeTrue();
     }

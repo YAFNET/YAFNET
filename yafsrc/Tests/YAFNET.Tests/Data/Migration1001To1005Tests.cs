@@ -21,7 +21,7 @@
 
 namespace YAF.Tests.Data;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Migrations;
 using YAF.Tests.TestInfrastructure;
@@ -59,11 +59,11 @@ public class Migration1001To1005Tests
         FluentActions.Invoking(
             () =>
             {
-                new Migration1001 { Db = connection }.Up();
-                new Migration1002 { Db = connection }.Up();
-                new Migration1003 { Db = connection }.Up();
-                new Migration1004 { Db = connection }.Up();
-                new Migration1005 { Db = connection }.Up();
+                this.db.RunMigration<Migration1001>();
+                this.db.RunMigration<Migration1002>();
+                this.db.RunMigration<Migration1003>();
+                this.db.RunMigration<Migration1004>();
+                this.db.RunMigration<Migration1005>();
             }).Should().NotThrow();
 
         connection.TableExists<PMessage>().Should().BeFalse();
@@ -95,7 +95,7 @@ public class Migration1001To1005Tests
         connection.Insert(new UserPMessage { UserID = carol, PMessageID = toBoth });
         connection.Insert(new UserPMessage { UserID = alice, PMessageID = toAlice });
 
-        new Migration1001 { Db = connection }.Up();
+        this.db.RunMigration<Migration1001>();
 
         var messages = connection.Select<PrivateMessage>().OrderBy(m => m.ToUserId).ToList();
 
@@ -115,9 +115,9 @@ public class Migration1001To1005Tests
         using var connection = this.db.Open();
 
         connection.DropColumn<Active>("Path");
-        connection.ExecuteSql($"ALTER TABLE {connection.GetQuotedTableName<Active>()} ADD COLUMN Location TEXT NULL");
+        connection.Execute($"ALTER TABLE {connection.GetDialect().QuoteTable<Active>()} ADD COLUMN Location TEXT NULL");
 
-        new Migration1002 { Db = connection }.Up();
+        this.db.RunMigration<Migration1002>();
 
         connection.ColumnExists<Active>(x => x.Path).Should().BeTrue();
         connection.ColumnExists<Active>("Location").Should().BeFalse();
@@ -132,7 +132,7 @@ public class Migration1001To1005Tests
         connection.DropTable<DeviceSubscription>();
         connection.DropTable<BannedCountry>();
 
-        new Migration1003 { Db = connection }.Up();
+        this.db.RunMigration<Migration1003>();
 
         connection.TableExists<DeviceSubscription>().Should().BeTrue();
         connection.TableExists<BannedCountry>().Should().BeTrue();
@@ -149,7 +149,7 @@ public class Migration1001To1005Tests
             connection.Insert(new Registry { Name = name, Value = "x", BoardID = TestDatabase.BoardId });
         }
 
-        new Migration1004 { Db = connection }.Up();
+        this.db.RunMigration<Migration1004>();
 
         connection.Select<Registry>(r => r.Value == "x").Select(r => r.Name).Should().Equal("keepme");
     }

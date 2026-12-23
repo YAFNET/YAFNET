@@ -31,7 +31,7 @@ using Microsoft.AspNetCore.Identity;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
@@ -140,7 +140,7 @@ public class InstallServiceTests
 
         // the views are created too
         using var db = this.board.Resolve<IDbAccess>().CreateConnectionOpen();
-        db.SqlScalar<int>("SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'").Should().BePositive();
+        db.Scalar<int>("SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'").Should().BePositive();
     }
 
     [Test]
@@ -152,11 +152,11 @@ public class InstallServiceTests
         install.InitializeDatabase().Should().BeTrue();
 
         using var db = this.board.Resolve<IDbAccess>().CreateConnectionOpen();
-        var views = db.SqlScalar<int>("SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'");
+        var views = db.Scalar<int>("SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'");
 
         install.Invoking(i => i.InitializeDatabase()).Should().NotThrow();
 
-        db.SqlScalar<int>("SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'").Should().Be(views, "the views are created again");
+        db.Scalar<int>("SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'").Should().Be(views, "the views are created again");
     }
 
     [Test]

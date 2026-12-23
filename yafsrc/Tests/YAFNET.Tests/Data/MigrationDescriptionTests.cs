@@ -24,8 +24,8 @@ namespace YAF.Tests.Data;
 using System;
 using System.Linq;
 
-using ServiceStack;
-using ServiceStack.OrmLite;
+using SlimRow;
+using SlimRow.Migrations;
 
 using YAF.Core.Migrations;
 using YAF.Tests.TestInfrastructure;
@@ -46,8 +46,8 @@ public class MigrationDescriptionTests
 
         migrations.Should().NotBeEmpty();
 
-        migrations.Where(type => AppTasks.GetDesc(type)?.Length > 4000)
-            .Select(type => $"{type.Name} ({AppTasks.GetDesc(type)!.Length})")
+        migrations.Where(type => GetDescription(type)?.Length > 4000)
+            .Select(type => $"{type.Name} ({GetDescription(type)!.Length})")
             .Should().BeEmpty("the descriptions are a short summary of the migration");
     }
 
@@ -58,17 +58,22 @@ public class MigrationDescriptionTests
         using var board = new TestBoardContext(useDatabase: true);
         using var db = board.Database.Open();
 
-        db.DropTable<Migration>();
+        db.DropTable<MigrationRecord>();
 
         MigrationLogTable.Prepare(db).Should().BeFalse("SQLite has no length limit");
         MigrationLogTable.Prepare(db).Should().BeFalse("a second call changes nothing");
 
-        db.TableExists<Migration>().Should().BeTrue();
+        db.TableExists<MigrationRecord>().Should().BeTrue();
 
         var description = new string('x', 1000);
 
-        db.Insert(new Migration { Name = "Long", Description = description, CreatedDate = DateTime.UtcNow });
+        db.Insert(new MigrationRecord { Name = "Long", Description = description, CreatedDate = DateTime.UtcNow });
 
-        db.Single<Migration>(m => m.Name == "Long").Description.Should().Be(description);
+        db.Single<MigrationRecord>(m => m.Name == "Long").Description.Should().Be(description);
+    }
+
+    private static string GetDescription(Type type)
+    {
+        return ((SlimRow.Attributes.DescriptionAttribute)Attribute.GetCustomAttribute(type, typeof(SlimRow.Attributes.DescriptionAttribute)))?.Text;
     }
 }

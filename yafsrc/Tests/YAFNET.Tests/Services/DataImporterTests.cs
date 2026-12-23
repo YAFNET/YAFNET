@@ -27,7 +27,7 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Services.Import;
@@ -257,6 +257,7 @@ public class DataImporterTests
     }
 
     private void Insert<T>(T entity)
+        where T : class
     {
         using var connection = this.board.Database.Open();
         connection.Insert(entity);

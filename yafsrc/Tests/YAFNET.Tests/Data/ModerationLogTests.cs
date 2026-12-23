@@ -25,7 +25,7 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -216,7 +216,7 @@ public class ModerationLogTests
     public async Task Decide_Accept_Undoes_Test()
     {
         // the deleted post
-        this.db.Open().UpdateOnly(
+        await this.db.Open().UpdateOnlyAsync(
             () => new Message { Flags = new MessageFlags { IsApproved = true, IsBBCode = true, IsDeleted = true }.BitValue },
             m => m.ID == this.message);
 
@@ -251,7 +251,7 @@ public class ModerationLogTests
         this.Topic().TopicFlags.IsLocked.Should().BeFalse();
 
         // the warning
-        var warning = this.db.Open().Insert(
+        var warning = await this.db.Open().InsertAsync(
             new UserWarning
                 {
                     UserID = this.member, MessageID = this.message, WarnedBy = this.moderator, Reason = "Rude",
@@ -371,7 +371,7 @@ public class ModerationLogTests
         var first = (await this.board.Current.GetRepository<Message>().GetSingleAsync(m => m.TopicID == this.topic && m.Position == 0)).ID;
 
         await DeleteTopic();
-        this.db.Open().UpdateOnly(
+        await this.db.Open().UpdateOnlyAsync(
             () => new Message { Flags = new MessageFlags { IsApproved = true, IsBBCode = true, IsDeleted = true }.BitValue },
             m => m.ID == first);
 

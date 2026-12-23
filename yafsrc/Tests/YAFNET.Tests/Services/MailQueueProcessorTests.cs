@@ -30,7 +30,7 @@ using Microsoft.Extensions.Options;
 
 using MimeKit;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -307,7 +307,7 @@ public class MailQueueProcessorTests
 
         using (var connection = this.board.Database.Open())
         {
-            connection.UpdateOnly(() => new MailQueue { Message = string.Empty }, m => m.ID == id);
+            await connection.UpdateOnlyAsync(() => new MailQueue { Message = string.Empty }, m => m.ID == id);
         }
 
         this.Queue("other@example.com");
@@ -358,13 +358,13 @@ public class MailQueueProcessorTests
         {
             var now = this.clock.UtcNow.UtcDateTime;
 
-            connection.UpdateOnly(
+            await connection.UpdateOnlyAsync(
                 () => new MailQueue { Status = (int)MailQueueStatus.Sent, SentOn = now.AddDays(-3) },
                 m => m.ToEmail == "sent-old@example.com");
-            connection.UpdateOnly(
+            await connection.UpdateOnlyAsync(
                 () => new MailQueue { Status = (int)MailQueueStatus.Sent, SentOn = now.AddDays(-1) },
                 m => m.ToEmail == "sent-new@example.com");
-            connection.UpdateOnly(
+            await connection.UpdateOnlyAsync(
                 () => new MailQueue { Status = (int)MailQueueStatus.Failed },
                 m => m.ToEmail.StartsWith("failed"));
         }

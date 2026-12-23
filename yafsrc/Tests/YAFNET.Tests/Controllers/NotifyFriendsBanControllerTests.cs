@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Mvc;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Controllers;
 using YAF.Core.Controllers.Modals;
@@ -458,7 +458,7 @@ public class NotifyFriendsBanControllerTests
         {
             foreach (var id in new[] { 5, 6 })
             {
-                connection.Insert(
+                await connection.InsertAsync(
                     new Activity
                     {
                         UserID = this.alice,

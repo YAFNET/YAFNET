@@ -27,7 +27,7 @@ using Autofac;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -157,11 +157,11 @@ public class DataBrokerTests
         var parallelRowInserted = false;
 
         // the filter runs right before the insert of the page load, after its check for the session
-        OrmLiteConfig.InsertFilter = (_, row) =>
+        DbAccessBase.BeforeExecute = command =>
         {
-            if (row is Active)
+            if (command.CommandText.StartsWith("INSERT INTO \"yaf_Active\" "))
             {
-                OrmLiteConfig.InsertFilter = null;
+                DbAccessBase.BeforeExecute = null;
                 parallelRowInserted = true;
 
                 this.Repository<Active>().Insert(
@@ -186,7 +186,7 @@ public class DataBrokerTests
         }
         finally
         {
-            OrmLiteConfig.InsertFilter = null;
+            DbAccessBase.BeforeExecute = null;
         }
 
         parallelRowInserted.Should().BeTrue("the session row was inserted while loading");
@@ -485,7 +485,7 @@ public class DataBrokerTests
 
         using (var connection = failingBoard.Database.Open())
         {
-            connection.ExecuteSql($"DROP TABLE {connection.GetQuotedTableName<Forum>()}");
+            await connection.ExecuteAsync($"DROP TABLE {connection.GetDialect().QuoteTable<Forum>()}");
         }
 
         (await failingBoard.Resolve<DataBroker>().BoardLayoutAsync(TestDatabase.BoardId, 1, 0, 10, null, null))

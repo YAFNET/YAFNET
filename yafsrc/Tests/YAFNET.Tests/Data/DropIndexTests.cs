@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 
 using System.Linq;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Models;
@@ -55,9 +55,9 @@ public class DropIndexTests
     {
         using var connection = this.db.Open();
 
-        var table = connection.GetQuotedTableName<PollVote>();
+        var table = connection.GetDialect().QuoteTable<PollVote>();
 
-        connection.ExecuteSql($"CREATE UNIQUE INDEX \"UC_Test_PollVote\" ON {table} (\"PollID\", \"UserID\")");
+        connection.Execute($"CREATE UNIQUE INDEX \"UC_Test_PollVote\" ON {table} (\"PollID\", \"UserID\")");
 
         connection.DropIndex<PollVote>("UC_Test_PollVote");
 
@@ -69,15 +69,5 @@ public class DropIndexTests
         connection.Insert(new PollVote { PollID = 1, UserID = 2, ChoiceID = 4 });
 
         connection.Select<PollVote>().Count(v => v.PollID == 1).Should().Be(2);
-    }
-
-    [Test]
-    [Description("Without a name the databases besides SQL Server can't find the index, the error says so")]
-    public void Without_A_Name_Throws_Test()
-    {
-        using var connection = this.db.Open();
-
-        FluentActions.Invoking(() => connection.DropIndex<PollVote>())
-            .Should().Throw<NotSupportedException>().WithMessage("*name of the index*");
     }
 }

@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Events;
 using YAF.Core.Extensions;
@@ -322,7 +322,7 @@ public class ForumRepositoryTests
 
         using (var connection = this.db.Open())
         {
-            new Migration1005 { Db = connection }.Up();
+            this.db.RunMigration<Migration1005>();
         }
 
         this.Forums.GetById(plain).Flags.Should().Be(2);
@@ -534,8 +534,8 @@ public class ForumRepositoryTests
 
         using (var connection = this.db.Open())
         {
-            connection.Insert(new UserForum { UserID = this.alice, ForumID = source, AccessMaskID = 1, Accepted = true, Invited = this.now });
-            connection.Insert(new WatchForum { UserID = this.alice, ForumID = source, Created = this.now });
+            await connection.InsertAsync(new UserForum { UserID = this.alice, ForumID = source, AccessMaskID = 1, Accepted = true, Invited = this.now });
+            await connection.InsertAsync(new WatchForum { UserID = this.alice, ForumID = source, Created = this.now });
         }
 
         (await this.Forums.MoveAsync(source, target)).Should().BeTrue();
@@ -576,9 +576,9 @@ public class ForumRepositoryTests
 
         using (var connection = this.db.Open())
         {
-            connection.Insert(new UserForum { UserID = this.alice, ForumID = source, AccessMaskID = 1, Accepted = true, Invited = this.now });
-            connection.Insert(new UserForum { UserID = this.alice, ForumID = target, AccessMaskID = 2, Accepted = true, Invited = this.now });
-            connection.Insert(new UserForum { UserID = this.bob, ForumID = source, AccessMaskID = 1, Accepted = true, Invited = this.now });
+            await connection.InsertAsync(new UserForum { UserID = this.alice, ForumID = source, AccessMaskID = 1, Accepted = true, Invited = this.now });
+            await connection.InsertAsync(new UserForum { UserID = this.alice, ForumID = target, AccessMaskID = 2, Accepted = true, Invited = this.now });
+            await connection.InsertAsync(new UserForum { UserID = this.bob, ForumID = source, AccessMaskID = 1, Accepted = true, Invited = this.now });
         }
 
         (await this.Forums.MoveAsync(source, target)).Should().BeTrue();

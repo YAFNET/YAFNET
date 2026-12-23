@@ -44,7 +44,7 @@ using YAF.Types.Models.Identity;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Roles: the OrmLite <see cref="RoleStore"/> and <see cref="AspNetRolesHelper"/>, which keeps
+/// Roles: the <see cref="RoleStore"/> and <see cref="AspNetRolesHelper"/>, which keeps
 /// identity roles and forum groups in sync.
 /// </summary>
 [TestFixture]

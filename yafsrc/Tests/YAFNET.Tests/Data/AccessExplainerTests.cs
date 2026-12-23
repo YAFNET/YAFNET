@@ -21,7 +21,7 @@
 
 namespace YAF.Tests.Data;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Tests.TestInfrastructure;
@@ -136,6 +136,7 @@ public class AccessExplainerTests
     }
 
     private int Insert<T>(T entity)
+        where T : class
     {
         using var connection = this.db.Open();
 

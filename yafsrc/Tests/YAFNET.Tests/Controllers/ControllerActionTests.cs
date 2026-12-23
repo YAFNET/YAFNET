@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Mvc;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Controllers;
 using YAF.Core.Controllers.Modals;

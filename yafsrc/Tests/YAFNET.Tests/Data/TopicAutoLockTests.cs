@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 using System;
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Migrations;
@@ -144,7 +144,7 @@ public class TopicAutoLockTests
         db.DropColumn<Forum>(x => x.AutoLockDays);
         db.DropColumn<Forum>(x => x.AutoLockSolvedDays);
 
-        new Migration1008 { Db = db }.Up();
+        this.board.Database.RunMigration<Migration1008>();
 
         db.ColumnExists<Forum>(x => x.AutoLockDays).Should().BeTrue();
         db.ColumnExists<Forum>(x => x.AutoLockSolvedDays).Should().BeTrue();

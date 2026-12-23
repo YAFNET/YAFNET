@@ -23,10 +23,10 @@ namespace YAF.Tests.TestInfrastructure;
 
 using System.Data;
 
-using ServiceStack.OrmLite;
+using SlimRow;
+using SlimRow.Migrations;
 
 using YAF.Configuration;
-using YAF.Core.Events;
 using YAF.Core.Migrations;
 using YAF.Data.Sqlite;
 using YAF.Types.Extensions.Data;
@@ -88,11 +88,29 @@ public sealed class TestDatabase : IDisposable
     public SqliteDbAccess DbAccess { get; }
 
     /// <summary>
-    /// Opens a new connection, e.g. to seed or inspect data with OrmLite.
+    /// Opens a new connection, e.g. to seed or inspect data.
     /// </summary>
     public IDbConnection Open()
     {
         return this.DbAccess.CreateConnectionOpen();
+    }
+
+    /// <summary>
+    /// Runs a migration as the upgrade does, also when it was run before.
+    /// </summary>
+    /// <typeparam name="T">The migration.</typeparam>
+    public void RunMigration<T>()
+        where T : MigrationBase
+    {
+        var name = typeof(T).Name;
+
+        using (var connection = this.Open())
+        {
+            connection.CreateTableIfNotExists<MigrationRecord>();
+            connection.Delete<MigrationRecord>(m => m.Name == name);
+        }
+
+        new Migrator(this.DbAccess.Database, typeof(T)).Run(throwIfError: true);
     }
 
     /// <summary>
@@ -111,6 +129,7 @@ public sealed class TestDatabase : IDisposable
             Joined = DateTime.UtcNow,
             LastVisit = DateTime.UtcNow,
             PageSize = 20,
+            NotificationType = 10,
             Flags = (int)UserFlags.Flags.IsApproved
         };
 
@@ -290,6 +309,7 @@ public sealed class TestDatabase : IDisposable
     }
 
     private int Insert<T>(T entity)
+        where T : class
     {
         using var db = this.Open();
 
@@ -302,9 +322,6 @@ public sealed class TestDatabase : IDisposable
         Config.DatabaseObjectQualifier = "yaf_";
         Config.DatabaseOwner = "dbo";
 
-        // what SetSqliteDialectEvent does at startup
-        new SetSqliteDialectEvent().Handle(new InitDatabaseProviderEvent(SqliteDbAccess.ProviderTypeName, null));
-
         var connectionString = CreateConnectionString();
 
         // kept open for the whole test run
@@ -313,10 +330,10 @@ public sealed class TestDatabase : IDisposable
 
         var dbAccess = CreateDbAccess(connectionString);
 
-        new Migrator(dbAccess.ResolveDbFactory(), typeof(Migration01)).Run(throwIfError: true);
+        new Migrator(dbAccess.Database, typeof(Migration01)).Run(throwIfError: true);
 
-        dbAccess.Execute(dbCommand => dbAccess.Information.CreateViews(dbAccess, dbCommand));
-        dbAccess.Execute(dbCommand => dbAccess.Information.CreateIndexViews(dbAccess, dbCommand));
+        dbAccess.Execute(connection => dbAccess.Information.CreateViews(dbAccess, connection));
+        dbAccess.Execute(connection => dbAccess.Information.CreateIndexViews(dbAccess, connection));
 
         using var db = dbAccess.CreateConnectionOpen();
 

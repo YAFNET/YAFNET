@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 using System;
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
@@ -216,7 +216,7 @@ public class ScheduledTopicTests
         db.DropTable<ScheduledTopic>();
         db.DropColumn<Topic>(x => x.PriorityEnd);
 
-        new Migration1008 { Db = db }.Up();
+        this.board.Database.RunMigration<Migration1008>();
 
         db.TableExists<ScheduledTopic>().Should().BeTrue();
         db.ColumnExists<Topic>(x => x.PriorityEnd).Should().BeTrue();

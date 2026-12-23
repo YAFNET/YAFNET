@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -21,9 +21,11 @@
 
 namespace YAF.Tests.Data;
 
-using ServiceStack.OrmLite;
-using ServiceStack.OrmLite.MySql;
-using ServiceStack.OrmLite.PostgreSQL;
+using SlimRow;
+using SlimRow.MySql;
+using SlimRow.PostgreSQL;
+
+using YAF.Tests.TestInfrastructure;
 
 /// <summary>
 /// The date functions of the dialects, PostgreSQL and MySQL are not covered by the database tests (they run on SQLite).
@@ -32,29 +34,33 @@ using ServiceStack.OrmLite.PostgreSQL;
 public class DialectDateDiffTests
 {
     [Test]
-    [Description("PostgreSQL: the minutes are the whole difference (EXTRACT(Minute) is only the minutes part of the interval, 2:05 hours were 5 minutes)")]
-    public void PostgreSql_Minutes_Are_Whole_Difference_Test()
+    [Description("PostgreSQL: the minutes and days are the whole difference (EXTRACT(Minute) is only the minutes part of the interval, 2:05 hours were 5 minutes)")]
+    public void PostgreSql_Whole_Difference_Test()
     {
-        var sql = PostgreSqlDialect.Provider.DateDiffFunction("minute", "a", "b");
+        var dialect = new PostgreSqlDialect();
 
-        sql.Should().Be("FLOOR(EXTRACT(EPOCH FROM (b::timestamp - a::timestamp)) / 60)::integer");
-
-        // used in where fragments (e.g. the clean up of the active users)
-        FluentActions.Invoking(() => $"{sql} > 5".SqlVerifyFragment()).Should().NotThrow();
-    }
-
-    [Test]
-    [Description("PostgreSQL: the days of an interval of two timestamps are the whole days")]
-    public void PostgreSql_Days_Test()
-    {
-        PostgreSqlDialect.Provider.DateDiffFunction("dd", "a", "b")
-            .Should().Be("EXTRACT(Day from (b::timestamp - a::timestamp))");
+        dialect.DateDiff("minute", "a", "b").Should().Be("CAST(TRUNC(EXTRACT(EPOCH FROM (b) - (a)) / 60) AS INTEGER)");
+        dialect.DateDiff("dd", "a", "b").Should().Be("CAST(TRUNC(EXTRACT(EPOCH FROM (b) - (a)) / 86400) AS INTEGER)");
     }
 
     [Test]
     [Description("MySQL: the current time is the time, not the date (UTC_DATE() is midnight: the active users of the day were never removed)")]
     public void MySql_Utc_Now_Is_Time_Test()
     {
-        MySqlDialect.Provider.GetUtcDateFunction().Should().Be("UTC_TIMESTAMP()");
+        new MySqlDialect().UtcNow.Should().Be("UTC_TIMESTAMP()");
+    }
+
+    [Test]
+    [Description("SQLite: the complete minutes and days between two dates")]
+    public void Sqlite_Difference_Test()
+    {
+        using var database = new TestDatabase();
+        using var db = database.Open();
+        var dialect = db.GetDialect();
+
+        int Difference(string part, string from, string to) => db.Scalar<int>($"SELECT {dialect.DateDiff(part, $"'{from}'", $"'{to}'")}");
+
+        Difference("minute", "2026-12-16 08:00:00", "2026-12-16 10:05:00").Should().Be(125);
+        Difference("dd", "2026-12-14 08:00:00", "2026-12-16 10:05:00").Should().Be(2);
     }
 }

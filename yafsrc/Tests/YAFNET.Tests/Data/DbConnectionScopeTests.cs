@@ -27,7 +27,7 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Http;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Data;
 using YAF.Core.Middleware;
@@ -64,21 +64,21 @@ public class DbConnectionScopeTests
         IDbConnection second = null;
         IDbConnection third = null;
 
-        this.database.DbAccess.Execute(cmd =>
+        this.database.DbAccess.Execute(db =>
         {
-            first = cmd.Connection;
-            return cmd.Connection.Select<Board>();
+            first = Inner(db);
+            return db.Select<Board>();
         }).Should().HaveCount(1);
 
-        this.database.DbAccess.Execute(cmd =>
+        this.database.DbAccess.Execute(db =>
         {
-            second = cmd.Connection;
-            return cmd.Connection.Select<Board>();
+            second = Inner(db);
+            return db.Select<Board>();
         }).Should().HaveCount(1);
 
         (await this.database.DbAccess.ExecuteAsync(db =>
         {
-            third = ((OrmLiteConnection)db).DbConnection;
+            third = Inner(db);
             return db.SelectAsync<Board>();
         })).Should().HaveCount(1);
 
@@ -92,7 +92,7 @@ public class DbConnectionScopeTests
         IsClosed(first).Should().BeTrue("the scope closes its connection");
 
         // after the scope a command opens its own connection
-        this.database.DbAccess.Execute(cmd => cmd.Connection.Select<Board>()).Should().HaveCount(1);
+        this.database.DbAccess.Execute(db => db.Select<Board>()).Should().HaveCount(1);
         scope.Opened.Should().Be(1);
     }
 
@@ -105,14 +105,14 @@ public class DbConnectionScopeTests
         IDbConnection outer = null;
         IDbConnection inner = null;
 
-        this.database.DbAccess.Execute(cmd =>
+        this.database.DbAccess.Execute(db =>
         {
-            outer = cmd.Connection;
+            outer = Inner(db);
 
-            return this.database.DbAccess.Execute(innerCmd =>
+            return this.database.DbAccess.Execute(innerDb =>
             {
-                inner = innerCmd.Connection;
-                return innerCmd.Connection.Select<Board>();
+                inner = Inner(innerDb);
+                return innerDb.Select<Board>();
             });
         }).Should().HaveCount(1);
 
@@ -121,9 +121,9 @@ public class DbConnectionScopeTests
 
         // the connection of the scope is lent again
         IDbConnection next = null;
-        this.database.DbAccess.Execute(cmd =>
+        this.database.DbAccess.Execute(db =>
         {
-            next = cmd.Connection;
+            next = Inner(db);
             return 0;
         });
 
@@ -138,11 +138,10 @@ public class DbConnectionScopeTests
 
         IDbConnection failed = null;
 
-        this.database.DbAccess.Invoking(d => d.Execute<int>(cmd =>
+        this.database.DbAccess.Invoking(d => d.Execute<int>(db =>
         {
-            failed = cmd.Connection;
-            cmd.CommandText = "select * from no_such_table";
-            return cmd.ExecuteNonQuery();
+            failed = Inner(db);
+            return db.Execute("select * from no_such_table");
         })).Should().Throw<Exception>();
 
         IsClosed(failed).Should().BeTrue();
@@ -151,15 +150,15 @@ public class DbConnectionScopeTests
 
         await this.database.DbAccess.ExecuteAsync(db =>
         {
-            withTransaction = ((OrmLiteConnection)db).DbConnection;
-            db.OpenTransaction();
+            withTransaction = Inner(db);
+            ((DatabaseConnection)db).BeginTransaction();
             return Task.FromResult(0);
         });
 
         withTransaction.Should().NotBeSameAs(failed);
         IsClosed(withTransaction).Should().BeTrue("a transaction was left open");
 
-        this.database.DbAccess.Execute(cmd => cmd.Connection.Select<Board>()).Should().HaveCount(1);
+        this.database.DbAccess.Execute(db => db.Select<Board>()).Should().HaveCount(1);
         scope.Opened.Should().Be(3);
     }
 
@@ -170,13 +169,23 @@ public class DbConnectionScopeTests
         DbConnectionScope.Current.Should().BeNull();
 
         IDbConnection used = null;
-        this.database.DbAccess.Execute(cmd =>
+        this.database.DbAccess.Execute(db =>
         {
-            used = cmd.Connection;
+            used = Inner(db);
             return 0;
         });
 
         IsClosed(used).Should().BeTrue();
+    }
+
+    /// <summary>
+    /// Gets the connection of the driver, which the commands share.
+    /// </summary>
+    /// <param name="connection">The connection of a command.</param>
+    /// <returns>The connection of the driver.</returns>
+    private static IDbConnection Inner(IDbConnection connection)
+    {
+        return ((DatabaseConnection)connection).InnerConnection;
     }
 
     /// <summary>

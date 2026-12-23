@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Identity;
 using YAF.Tests.TestInfrastructure;
@@ -37,7 +37,7 @@ using YAF.Types.Interfaces;
 using YAF.Types.Models.Identity;
 
 /// <summary>
-/// The OrmLite backed ASP.NET Identity <see cref="UserStore"/>.
+/// The ASP.NET Identity <see cref="UserStore"/> with the repositories of the forum.
 /// </summary>
 [TestFixture]
 [NonParallelizable]
@@ -105,7 +105,7 @@ public class UserStoreTests
 
         var statements = new List<string>();
 
-        OrmLiteConfig.BeforeExecFilter = cmd => statements.Add(cmd.CommandText);
+        DbAccessBase.BeforeExecute = cmd => statements.Add(cmd.CommandText);
 
         try
         {
@@ -120,7 +120,7 @@ public class UserStoreTests
         }
         finally
         {
-            OrmLiteConfig.BeforeExecFilter = null;
+            DbAccessBase.BeforeExecute = null;
         }
     }
 

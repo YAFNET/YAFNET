@@ -21,7 +21,7 @@
 
 namespace YAF.Tests.Data;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Migrations;
 using YAF.Tests.TestInfrastructure;
@@ -54,11 +54,11 @@ public class Migration1000Tests
     {
         using var connection = this.db.Open();
 
-        connection.ExecuteSql($"ALTER TABLE {connection.GetQuotedTableName<User>()} ADD COLUMN PMNotification INTEGER NOT NULL DEFAULT 1");
-        connection.ExecuteSql($"ALTER TABLE {connection.GetQuotedTableName<Rank>()} ADD COLUMN PMLimit INTEGER NOT NULL DEFAULT 0");
-        connection.ExecuteSql($"ALTER TABLE {connection.GetQuotedTableName<Group>()} ADD COLUMN PMLimit INTEGER NOT NULL DEFAULT 0");
+        connection.Execute($"ALTER TABLE {connection.GetDialect().QuoteTable<User>()} ADD COLUMN PMNotification INTEGER NOT NULL DEFAULT 1");
+        connection.Execute($"ALTER TABLE {connection.GetDialect().QuoteTable<Rank>()} ADD COLUMN PMLimit INTEGER NOT NULL DEFAULT 0");
+        connection.Execute($"ALTER TABLE {connection.GetDialect().QuoteTable<Group>()} ADD COLUMN PMLimit INTEGER NOT NULL DEFAULT 0");
 
-        new Migration1000 { Db = connection }.Up();
+        this.db.RunMigration<Migration1000>();
 
         connection.ColumnExists<User>("PMNotification").Should().BeFalse();
         connection.ColumnExists<Rank>("PMLimit").Should().BeFalse();
@@ -71,6 +71,6 @@ public class Migration1000Tests
     {
         using var connection = this.db.Open();
 
-        FluentActions.Invoking(() => new Migration1000 { Db = connection }.Up()).Should().NotThrow();
+        FluentActions.Invoking(() => this.db.RunMigration<Migration1000>()).Should().NotThrow();
     }
 }

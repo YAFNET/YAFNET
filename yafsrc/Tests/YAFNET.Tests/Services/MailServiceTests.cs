@@ -33,7 +33,7 @@ using MimeKit;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;

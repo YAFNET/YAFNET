@@ -25,7 +25,7 @@ using System.Linq;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Configuration;
 using YAF.Core.Extensions;

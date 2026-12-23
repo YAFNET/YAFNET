@@ -26,7 +26,7 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.BBCode;
 using YAF.Core.Services;
@@ -147,7 +147,7 @@ public class CustomBBCodeTests
         {
             foreach (var (name, order) in new[] { ("THIRD", 30), ("FIRST", 10), ("SECOND", 20) })
             {
-                connection.Insert(
+                await connection.InsertAsync(
                     new BBCodeModel { BoardID = TestDatabase.BoardId, Name = name, SearchRegex = "x", ExecOrder = order });
             }
         }
@@ -168,7 +168,7 @@ public class CustomBBCodeTests
     {
         using (var connection = this.board.Database.Open())
         {
-            connection.Insert(new BBCodeModel { BoardID = TestDatabase.BoardId, Name = "FIRST", SearchRegex = "x" });
+            await connection.InsertAsync(new BBCodeModel { BoardID = TestDatabase.BoardId, Name = "FIRST", SearchRegex = "x" });
         }
 
         var cache = this.board.Current.Get<YAF.Types.Interfaces.IDataCache>();

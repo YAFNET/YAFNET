@@ -34,7 +34,7 @@ using Microsoft.AspNetCore.Hosting;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
@@ -700,6 +700,7 @@ public class AspNetUsersHelperTests
     }
 
     private void Insert<T>(T entity)
+        where T : class
     {
         using var connection = this.db.Open();
         connection.Insert(entity);

@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -395,7 +395,7 @@ public class MessageEditTests
 
         using (var connection = this.db.Open())
         {
-            connection.Insert(new MessageReported { ID = message, Message = "reported" });
+            await connection.InsertAsync(new MessageReported { ID = message, Message = "reported" });
         }
 
         await this.Messages.ReportResolveAsync(message, this.bob);

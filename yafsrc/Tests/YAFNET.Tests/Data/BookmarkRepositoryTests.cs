@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Migrations;
@@ -127,7 +127,7 @@ public class BookmarkRepositoryTests
 
         using (var db = this.board.Database.Open())
         {
-            db.UpdateOnly(() => new Bookmark { Created = DateTime.UtcNow.AddHours(-1) }, b => b.MessageID == this.first);
+            await db.UpdateOnlyAsync(() => new Bookmark { Created = DateTime.UtcNow.AddHours(-1) }, b => b.MessageID == this.first);
         }
 
         var list = this.Repository.ListByUser(this.alice);
@@ -200,7 +200,7 @@ public class BookmarkRepositoryTests
         db.DropTable<Bookmark>();
         db.TableExists<Bookmark>().Should().BeFalse();
 
-        new Migration1008 { Db = db }.Up();
+        this.board.Database.RunMigration<Migration1008>();
 
         db.TableExists<Bookmark>().Should().BeTrue();
     }

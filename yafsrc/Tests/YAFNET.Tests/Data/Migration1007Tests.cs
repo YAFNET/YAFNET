@@ -21,7 +21,7 @@
 
 namespace YAF.Tests.Data;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Migrations;
 using YAF.Tests.TestInfrastructure;
@@ -54,7 +54,7 @@ public class Migration1007Tests
     {
         using var connection = this.db.Open();
 
-        FluentActions.Invoking(() => new Migration1007 { Db = connection }.Up()).Should().NotThrow();
+        FluentActions.Invoking(() => this.db.RunMigration<Migration1007>()).Should().NotThrow();
 
         connection.ColumnExists<EventLog>(x => x.BoardID).Should().BeTrue();
     }
@@ -70,15 +70,15 @@ public class Migration1007Tests
 
         connection.DropColumn<EventLog>("BoardID");
 
-        var table = connection.GetQuotedTableName<EventLog>();
+        var table = connection.GetDialect().QuoteTable<EventLog>();
 
         foreach (var user in new[] { alice.ToString(), other.ToString(), "NULL" })
         {
-            connection.ExecuteSql(
+            connection.Execute(
                 $"INSERT INTO {table} (EventTime, UserID, Source, Description, Type) VALUES ('2026-11-01 10:00:00', {user}, 'test', 'd', 0)");
         }
 
-        new Migration1007 { Db = connection }.Up();
+        this.db.RunMigration<Migration1007>();
 
         connection.ColumnExists<EventLog>(x => x.BoardID).Should().BeTrue();
         connection.Single<EventLog>(e => e.UserID == alice).BoardID.Should().Be(TestDatabase.BoardId);
@@ -97,7 +97,7 @@ public class Migration1007Tests
 
         connection.Insert(new Board { ID = TestDatabase.BoardId + 1, Name = "Second Board" });
 
-        new Migration1007 { Db = connection }.Up();
+        this.db.RunMigration<Migration1007>();
 
         connection.TableExists<Achievement>().Should().BeTrue();
         connection.TableExists<UserAchievement>().Should().BeTrue();
@@ -108,7 +108,7 @@ public class Migration1007Tests
         connection.Count<Achievement>(a => a.BoardID == TestDatabase.BoardId + 1).Should().Be(count);
 
         // a second run (e.g. an upgrade that is continued) doesn't add them again
-        new Migration1007 { Db = connection }.Up();
+        this.db.RunMigration<Migration1007>();
 
         connection.Count<Achievement>().Should().Be(count * 2);
     }
@@ -122,7 +122,7 @@ public class Migration1007Tests
         connection.Insert(
             new Achievement { BoardID = TestDatabase.BoardId, Name = "Own", Icon = "trophy", Type = 1, Threshold = 1 });
 
-        new Migration1007 { Db = connection }.Up();
+        this.db.RunMigration<Migration1007>();
 
         connection.Select<Achievement>().Select(a => a.Name).Should().Equal("Own");
     }

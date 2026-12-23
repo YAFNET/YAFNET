@@ -32,7 +32,7 @@ using Microsoft.AspNetCore.Mvc;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Controllers;
 using YAF.Core.Controllers.Modals;
@@ -221,8 +221,8 @@ public class AdminModalControllerTests
     {
         using (var connection = this.db.Open())
         {
-            connection.Insert(new BannedEmail { BoardID = TestDatabase.BoardId, Mask = "([", Since = DateTime.UtcNow });
-            connection.Insert(new BannedEmail { BoardID = TestDatabase.BoardId, Mask = @"@spam\.example$", Since = DateTime.UtcNow });
+            await connection.InsertAsync(new BannedEmail { BoardID = TestDatabase.BoardId, Mask = "([", Since = DateTime.UtcNow });
+            await connection.InsertAsync(new BannedEmail { BoardID = TestDatabase.BoardId, Mask = @"@spam\.example$", Since = DateTime.UtcNow });
         }
 
         (await new InternalCheck().IsBotAsync("198.51.100.1", "x@spam.example", "someone")).IsBot.Should().BeTrue();
@@ -278,7 +278,7 @@ public class AdminModalControllerTests
 
         using (var connection = this.db.Open())
         {
-            otherMedal = (int)connection.Insert(
+            otherMedal = (int)await connection.InsertAsync(
                 new Medal { BoardID = 2, Name = "Other", Message = "m", Category = "c", MedalURL = "other.png", Flags = 0 },
                 selectIdentity: true);
         }

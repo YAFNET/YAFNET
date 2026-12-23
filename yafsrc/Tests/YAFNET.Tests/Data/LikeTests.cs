@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -19,81 +19,47 @@
  * limitations under the License.
  */
 
-
 namespace YAF.Tests.Data;
 
-using System;
-using System.Globalization;
 using System.Linq;
 
-using ServiceStack.DataAnnotations;
-using ServiceStack.OrmLite;
-using ServiceStack.OrmLite.PostgreSQL;
-using ServiceStack.OrmLite.SqlServer;
+using SlimRow;
+using SlimRow.Attributes;
+using SlimRow.PostgreSQL;
+using SlimRow.SqlServer;
 
 using YAF.Tests.TestInfrastructure;
 
+using DescriptionAttribute = NUnit.Framework.DescriptionAttribute;
+
 /// <summary>
-/// Contains(), StartsWith() and EndsWith() of OrmLite: upper(column) like the pattern, with its wildcards escaped.
+/// Contains(), StartsWith() and EndsWith() in the condition of a query (the searches of the forum), the wildcards of the text
+/// are escaped.
 /// </summary>
 [TestFixture]
-[NonParallelizable]
-public class OrmLiteLikeTests
+public class LikeTests
 {
     [Test]
     [Description("SQL Server: a [ of the text is escaped, [SOLVED] matched every text with one of the letters S, O, L, V, E or D")]
     public void SqlServer_Escapes_The_Bracket_Test()
     {
-        var q = SqlServerDialect.Provider.SqlExpression<LikeRow>().Where(x => x.Name.Contains("[SOLVED]"));
+        var sql = new SqlServerDialect().From<LikeRow>().Where(x => x.Name.Contains("[SOLVED]")).ToInlineSql();
 
-        q.ToSelectStatement().Should().Contain("escape '^'");
-        q.Params[0].Value.Should().Be("%^[SOLVED]%");
+        sql.Should().MatchRegex(@"LIKE N'%(.)\[SOLVED\]%' ESCAPE '\1'");
     }
-
-    [TearDown]
-    public void TearDown() => OrmLiteConfig.StripUpperInLike = true;
 
     [Test]
     [Description("PostgreSQL: ILIKE, its LIKE is case sensitive (Contains(\"admin\") didn't find \"Admin\" as on the other databases)")]
     public void PostgreSql_Ignores_The_Case_Test()
     {
-        PostgreSqlDialect.Provider.SqlExpression<LikeRow>().Where(x => x.Name.Contains("admin")).ToSelectStatement()
-            .Should().Contain("\"name\" ilike ");
-        SqlServerDialect.Provider.SqlExpression<LikeRow>().Where(x => x.Name.Contains("admin")).ToSelectStatement()
-            .Should().Contain("\"Name\" like ");
+        new PostgreSqlDialect().From<LikeRow>().Where(x => x.Name.Contains("admin")).ToInlineSql().Should().Contain(" ILIKE ");
+        new SqlServerDialect().From<LikeRow>().Where(x => x.Name.Contains("admin")).ToInlineSql().Should().Contain(" LIKE ");
     }
 
     [Test]
-    [Description("With OrmLiteConfig.StripUpperInLike off, the pattern is upper-cased with the invariant culture, not the culture of the request (Turkish i)")]
-    public void Pattern_Is_Upper_Case_Invariant_Test()
+    [Description("SQLite: a text with a non-ASCII letter finds itself, the case of the letters a-z does not matter, [ and % are literal")]
+    public void Sqlite_Finds_Non_Ascii_And_Wildcards_Test()
     {
-        var culture = CultureInfo.CurrentCulture;
-        try
-        {
-            CultureInfo.CurrentCulture = new CultureInfo("tr-TR");
-            OrmLiteConfig.StripUpperInLike = false;
-
-            var q = SqlServerDialect.Provider.SqlExpression<LikeRow>().Where(x => x.Name.StartsWith("admin"));
-            q.Params[0].Value.Should().Be("ADMIN%");
-
-            using var db = new TestDatabase();
-            using var connection = db.Open();
-            connection.CreateTable<LikeRow>();
-            connection.Insert(new LikeRow { Name = "Admin" });
-
-            connection.Select<LikeRow>(x => x.Name.Contains("admin")).Should().ContainSingle();
-        }
-        finally
-        {
-            CultureInfo.CurrentCulture = culture;
-        }
-    }
-
-    [Test]
-    [Description("SQLite: a text with a non-ASCII letter finds itself (upper() of SQLite only changes a-z), [ and % are literal")]
-    public void Sqlite_Finds_Non_Ascii_And_Wildcards_Test([Values(true, false)] bool stripUpper)
-    {
-        OrmLiteConfig.StripUpperInLike = stripUpper;
         using var db = new TestDatabase();
         using var connection = db.Open();
         connection.CreateTable<LikeRow>();
@@ -111,7 +77,7 @@ public class OrmLiteLikeTests
         Names(connection.Select<LikeRow>(x => x.Name.Contains("0%"))).Should().Equal("100% sure");
     }
 
-    private static string[] Names(System.Collections.Generic.List<LikeRow> rows) => rows.Select(r => r.Name).ToArray();
+    private static string[] Names(List<LikeRow> rows) => [.. rows.Select(r => r.Name)];
 
     [Alias("LikeRow")]
     public class LikeRow
