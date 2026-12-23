@@ -266,24 +266,27 @@ public sealed partial class HostDatabase
 
         sql = TableInfoRegex().Replace(
             sql,
-            m => $"select {m.Groups[1].Value}(column_name) from information_schema.columns where table_name = '{m.Groups[2].Value}' and column_name");
+            m => $"select {m.Groups[1].Value}(column_name) from information_schema.columns where table_schema = {Schema} and table_name = '{m.Groups[2].Value}' and column_name");
 
         return string.Join(";", SplitTopLevel(sql, ';').Select(this.Statement));
     }
 
+    /// <summary>
+    /// The schema of the tables in the information schema (MySQL: the other databases of the server are in it too).
+    /// </summary>
+    private static string Schema => Kind switch
+    {
+        HostDatabaseKind.SqlServer => "'dbo'",
+        HostDatabaseKind.MySql => "DATABASE()",
+        _ => "'public'"
+    };
+
     private static ILookup<string, (string Table, string Column, bool IsBool)> ReadColumns(DbConnection connection)
     {
-        var schema = Kind switch
-        {
-            HostDatabaseKind.SqlServer => "'dbo'",
-            HostDatabaseKind.MySql => "DATABASE()",
-            _ => "'public'"
-        };
-
         using var command = connection.CreateCommand();
 
         command.CommandText =
-            $"select TABLE_NAME, COLUMN_NAME, DATA_TYPE from INFORMATION_SCHEMA.COLUMNS where TABLE_SCHEMA = {schema}";
+            $"select TABLE_NAME, COLUMN_NAME, DATA_TYPE from INFORMATION_SCHEMA.COLUMNS where TABLE_SCHEMA = {Schema}";
 
         using var reader = command.ExecuteReader();
 

@@ -45,8 +45,6 @@ public partial class ScenarioTests
 
         using var member = await this.SignInAsync("TopicLister");
 
-        await SavedDateIsPastAsync();
-
         // the tabs (posted)
         var form = await AntiforgeryAsync(member, "/MyTopics");
 
@@ -85,6 +83,7 @@ public partial class ScenarioTests
 
         try
         {
+            await SavedDateIsPastAsync();
             await this.PostTopicAsync(HostApplication.AdminName, "Lister unread topic", "Read me");
 
             var (response, body) = await HtmlForms.GetAsync(member, "/MyTopics?mode=4");

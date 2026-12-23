@@ -168,7 +168,7 @@ public abstract class ForumHostTests
     }
 
     /// <summary>
-    /// Waits until a date saved now is in the past: MySQL saves whole seconds (and rounds them).
+    /// Waits until a date saved now is in the past: MySQL and MariaDB save whole seconds.
     /// </summary>
     protected static Task SavedDateIsPastAsync() =>
         HostDatabase.Kind == HostDatabaseKind.MySql ? Task.Delay(1000) : Task.CompletedTask;

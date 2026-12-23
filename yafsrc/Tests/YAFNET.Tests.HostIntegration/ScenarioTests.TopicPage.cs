@@ -75,6 +75,8 @@ public partial class ScenarioTests
             none.StatusCode.Should().Be(HttpStatusCode.NoContent, "there is no newer post");
         }
 
+        await SavedDateIsPastAsync();
+
         // a newer topic (of another user, a user waits between two posts): "next topic" opens it
         var next = this.TopicOf(await this.PostTopicAsync(HostApplication.AdminName, "The next live topic", "Newer"));
 

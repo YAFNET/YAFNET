@@ -38,6 +38,9 @@ public partial class ScenarioTests
 
         var firstPost = await this.PostTopicAsync(HostApplication.AdminName, "Unread marker topic", "The first post");
         var topicId = this.TopicOf(firstPost);
+
+        await SavedDateIsPastAsync();
+
         var reply = await this.ReplyAsync(HostApplication.AdminName, topicId, "The second post");
         await this.ReplyAsync(HostApplication.AdminName, topicId, "The third post");
 
