@@ -85,6 +85,7 @@
     <PackageReference Include="Lucene.Net.Queries" Version="4.8.0-beta00018" />
     <PackageReference Include="Lucene.Net.QueryParser" Version="4.8.0-beta00018" />
     <PackageReference Include="Microsoft.Bcl.Memory" Version="11.0.1" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.Primitives" Version="11.0.1" />
   </ItemGroup>
   <!-- The output of this project goes to Bin\net481, the web project copies only the assemblies its references need
