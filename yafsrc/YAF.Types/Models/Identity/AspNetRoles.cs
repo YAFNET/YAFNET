@@ -23,7 +23,6 @@ namespace YAF.Types.Models.Identity;
 
 using Microsoft.AspNet.Identity;
 
-
 /// <summary>
 /// The asp net roles.
 /// </summary>

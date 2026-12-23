@@ -26,7 +26,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Common;
 
-
 /// <summary>
 ///     The base class of the database access of the data providers: creates commands and runs them on an open
 ///     connection.

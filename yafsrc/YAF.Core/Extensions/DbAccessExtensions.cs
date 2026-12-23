@@ -22,7 +22,6 @@ namespace YAF.Core.Extensions;
 
 using System.Data.Common;
 
-
 /// <summary>
 /// The db access extensions.
 /// </summary>

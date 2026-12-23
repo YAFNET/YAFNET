@@ -951,7 +951,6 @@ public static class TopicRepositoryExtensions
                     var lastMessageSql = lastMessageExpression.Select(
                         $"{lastMessageExpression.Column<Message>(x => x.MessageText)}").Limit(1).ToInlineSql();
 
-
                     expression.Select<Topic, User, Forum>(
                         (c, b, d) => new
                                          {

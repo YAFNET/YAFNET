@@ -320,7 +320,9 @@ public partial class EditMedal : AdminPage
     /// </summary>
     private void BindData()
     {
-        var medal = this.GetRepository<Medal>().GetSingle(m => m.ID == this.CurrentMedalId.Value);
+        var medal = this.CurrentMedalId.HasValue
+                        ? this.GetRepository<Medal>().GetSingle(m => m.ID == this.CurrentMedalId.Value)
+                        : null;
 
         // load available images from images/medals folder
         var medals = new List<NamedParameter> {
