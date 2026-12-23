@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -67,7 +67,7 @@ public class Attachment : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the MIME content type of the file.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string ContentType { get; set; }
 
     /// <summary>

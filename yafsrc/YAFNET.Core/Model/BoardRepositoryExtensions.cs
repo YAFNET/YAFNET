@@ -261,6 +261,7 @@ public static class BoardRepositoryExtensions
                     TimeZone = TimeZoneInfo.Local.Id,
                     Email = boardEmail,
                     Flags = 6,
+                    NotificationType = (int)UserNotificationSetting.NoNotification,
                     PageSize = 5
                 });
 
@@ -285,6 +286,7 @@ public static class BoardRepositoryExtensions
                 TimeZone = TimeZoneInfo.Local.Id,
                 Email = userEmail,
                 Flags = userFlags,
+                NotificationType = (int)UserNotificationSetting.NoNotification,
                 PageSize = 5
             };
 
@@ -376,7 +378,7 @@ public static class BoardRepositoryExtensions
             var data = await repository.DbAccess.ExecuteAsync(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+                    var expression = repository.DbAccess.From<Message>();
 
                     expression.Join<Topic>((a, b) => b.ID == a.TopicID).Join<Topic, Forum>((b, c) => c.ID == b.ForumID)
                         .Join<Forum, Category>((c, d) => d.ID == c.CategoryID);
@@ -401,7 +403,7 @@ public static class BoardRepositoryExtensions
                     countPostsExpression.Where<Message, Topic, Category>(
                         (a, b, c) => (a.Flags & 8) != 8 && (b.Flags & 8) != 8 && c.BoardID == boardId && (c.Flags & 1) == 1);
 
-                    var countPostsSql = countPostsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                    var countPostsSql = countPostsExpression.SelectCount().ToInlineSql();
 
                     // -- count Topics
                     var countTopicsExpression = db.From<Topic>();
@@ -412,7 +414,7 @@ public static class BoardRepositoryExtensions
                     countTopicsExpression.Where<Topic, Category>(
                         (a, c) => (a.Flags & 8) != 8 && a.NumPosts > 0 && c.BoardID == boardId && (c.Flags & 1) == 1);
 
-                    var countTopicsSql = countTopicsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                    var countTopicsSql = countTopicsExpression.SelectCount().ToInlineSql();
 
                     // -- count Forums
                     var countForumsExpression = db.From<Forum>();
@@ -421,14 +423,14 @@ public static class BoardRepositoryExtensions
 
                     countForumsExpression.Where<Category>(x => x.BoardID == boardId);
 
-                    var countForumsSql = countForumsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                    var countForumsSql = countForumsExpression.SelectCount().ToInlineSql();
 
                     expression.Take(1).Select<Message>(
                         a => new
                         {
-                            Posts = Sql.Custom<int>($"({countPostsSql})"),
-                            Topics = Sql.Custom<int>($"({countTopicsSql})"),
-                            Forums = Sql.Custom<int>($"({countForumsSql})")
+                            Posts = Sql.Raw<int>($"({countPostsSql})"),
+                            Topics = Sql.Raw<int>($"({countTopicsSql})"),
+                            Forums = Sql.Raw<int>($"({countForumsSql})")
                         });
 
                     return db.SingleAsync<BoardStat>(expression);
@@ -472,7 +474,7 @@ public static class BoardRepositoryExtensions
             return repository.DbAccess.ExecuteAsync(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+                    var expression = repository.DbAccess.From<User>();
 
                     expression.Where(u => u.BoardID == boardId);
 
@@ -485,7 +487,7 @@ public static class BoardRepositoryExtensions
 
                     countPostsExpression.Where<Category>(c => c.BoardID == boardId && (c.Flags & 1) == 1);
 
-                    var countPostsSql = countPostsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                    var countPostsSql = countPostsExpression.SelectCount().ToInlineSql();
 
                     // -- count Topics
                     var countTopicsExpression = db.From<Topic>();
@@ -495,7 +497,7 @@ public static class BoardRepositoryExtensions
 
                     countTopicsExpression.Where<Category>(c => c.BoardID == boardId);
 
-                    var countTopicsSql = countTopicsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                    var countTopicsSql = countTopicsExpression.SelectCount().ToInlineSql();
 
                     // -- count Forums
                     var countForumsExpression = db.From<Forum>();
@@ -504,30 +506,30 @@ public static class BoardRepositoryExtensions
 
                     countForumsExpression.Where<Category>(x => x.BoardID == boardId);
 
-                    var countForumsSql = countForumsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                    var countForumsSql = countForumsExpression.SelectCount().ToInlineSql();
 
                     // -- count Users
                     var countUsersExpression = expression;
 
                     countUsersExpression.Where(u => (u.Flags & 4) != 4 && (u.Flags & 32) != 32 && (u.Flags & 2) == 2);
 
-                    var countUsersSql = countUsersExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                    var countUsersSql = countUsersExpression.SelectCount().ToInlineSql();
 
                     // -- count Categories
                     var countCategoriesExpression = db.From<Category>();
 
                     countCategoriesExpression.Where<Category>(x => x.BoardID == boardId);
 
-                    var countCategoriesSql = countCategoriesExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                    var countCategoriesSql = countCategoriesExpression.SelectCount().ToInlineSql();
 
                     expression.Take(1).Select<User>(
                         x => new
                         {
-                            Categories = Sql.Custom<int>($"({countCategoriesSql})"),
-                            Posts = Sql.Custom<int>($"({countPostsSql})"),
-                            Forums = Sql.Custom<int>($"({countForumsSql})"),
-                            Topics = Sql.Custom<int>($"({countTopicsSql})"),
-                            Users = Sql.Custom<int>($"({countUsersSql})"),
+                            Categories = Sql.Raw<int>($"({countCategoriesSql})"),
+                            Posts = Sql.Raw<int>($"({countPostsSql})"),
+                            Forums = Sql.Raw<int>($"({countForumsSql})"),
+                            Topics = Sql.Raw<int>($"({countTopicsSql})"),
+                            Users = Sql.Raw<int>($"({countUsersSql})"),
                             BoardStart = Sql.Min(x.Joined)
                         });
 

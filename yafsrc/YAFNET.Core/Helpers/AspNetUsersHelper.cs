@@ -1034,7 +1034,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
         int? boardId = null,
         bool includeNonApproved = false)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+        var expression = this.GetRepository<User>().DbAccess.From<User>();
 
         expression.Join<Rank>((u, r) => r.ID == u.RankID);
 
@@ -1050,7 +1050,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
         }
 
         var users = await this.GetRepository<User>().DbAccess
-            .ExecuteAsync(db => db.SelectMultiAsync<User, Rank>(expression));
+            .ExecuteAsync(db => db.SelectMultiAsync<User, Rank>(expression).ToTuplesAsync());
 
         var boardUser = users.FirstOrDefault();
 
@@ -1105,14 +1105,14 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
         return this.GetRepository<User>().DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+                    var expression = db.From<User>();
 
                     var userBoardId = boardId ?? this.GetRepository<User>().BoardID;
 
                     Expression<Func<User, bool>> whereCriteria = u => u.BoardID == userBoardId;
 
                     // -- count total
-                    var countTotalExpression = db.Connection.From<User>();
+                    var countTotalExpression = db.From<User>();
 
                     expression.Join<Rank>((u, r) => r.ID == u.RankID);
 
@@ -1178,14 +1178,14 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                     // filter by group
                     if (groupId.HasValue)
                     {
-                        countTotalExpression.UnsafeAnd(
+                        countTotalExpression.And(
                             $"""
                              exists(select 1 from {countTotalExpression.Table<UserGroup>()} x
                                                                             where x.{countTotalExpression.Column<UserGroup>(x => x.UserID)} = {countTotalExpression.Column<User>(x => x.ID, true)}
                                                                             and x.{countTotalExpression.Column<UserGroup>(x => x.GroupID)} = {groupId.Value})
                              """);
 
-                        expression.UnsafeAnd(
+                        expression.And(
                             $"""
                              exists(select 1 from {expression.Table<UserGroup>()} x
                                                                             where x.{expression.Column<UserGroup>(x => x.UserID)} = {expression.Column<User>(x => x.ID, true)}
@@ -1194,7 +1194,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                     }
 
                     var countTotalSql = countTotalExpression
-                        .Select(Sql.Count($"{countTotalExpression.Column<User>(x => x.ID)}")).ToSelectStatement();
+                        .SelectCount(countTotalExpression.Column<User>(x => x.ID)).ToInlineSql();
 
                     expression.Select<User, Rank>(
                         (u, r) => new {
@@ -1210,9 +1210,9 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                                                  u.Joined,
                                                  u.LastVisit,
                                                  u.NumPosts,
-                                                 IsGuest = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
+                                                 IsGuest = Sql.Raw<bool>($"({db.GetDialect().FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
                                                  RankName = r.Name,
-                                                 TotalRows = Sql.Custom($"({countTotalSql})")
+                                                 TotalRows = Sql.Raw<int>($"({countTotalSql})")
                                              });
 
                     expression.OrderBy(u => u.Name);
@@ -1220,7 +1220,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                     // Set Paging
                     expression.Page(pageIndex + 1, pageSize);
 
-                    return db.Connection.Select<PagedUser>(expression);
+                    return db.Select<PagedUser>(expression);
                 });
     }
 
@@ -1293,7 +1293,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
         return this.GetRepository<User>().DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+                    var expression = db.From<User>();
 
                     Expression<Func<User, bool>> whereCriteria = u => u.BoardID == (boardId ?? this.GetRepository<User>().BoardID) && (u.Flags & 2) == 2;
 
@@ -1362,7 +1362,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                     // filter by group
                     if (groupId.HasValue)
                     {
-                        expression.UnsafeAnd(
+                        expression.And(
                             $"""
                              exists(select 1 from {expression.Table<UserGroup>()} x
                                                                             where x.{expression.Column<UserGroup>(x => x.UserID)} = {expression.Column<User>(x => x.ID, true)}
@@ -1374,7 +1374,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                     var countTotalExpression2 = expression;
 
                     var countTotalSql = countTotalExpression2
-                        .Select(Sql.Count($"{countTotalExpression2.Column<User>(x => x.ID)}")).ToSelectStatement();
+                        .SelectCount(countTotalExpression2.Column<User>(x => x.ID)).ToInlineSql();
 
                     expression.Select<User, Rank>(
                         (u, r) => new {
@@ -1390,9 +1390,9 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                                                  u.Joined,
                                                  u.LastVisit,
                                                  u.NumPosts,
-                                                 IsGuest = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
+                                                 IsGuest = Sql.Raw<bool>($"({db.GetDialect().FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
                                                  RankName = r.Name,
-                                                 TotalRows = Sql.Custom($"({countTotalSql})")
+                                                 TotalRows = Sql.Raw<int>($"({countTotalSql})")
                                              });
 
                     // Set Sorting
@@ -1459,7 +1459,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                     // Set Paging
                     expression.Page(pageIndex + 1, pageSize);
 
-                    return db.Connection.Select<PagedUser>(expression);
+                    return db.Select<PagedUser>(expression);
                 });
     }
 

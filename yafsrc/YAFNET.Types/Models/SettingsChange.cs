@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -61,12 +61,12 @@ public class SettingsChange : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the value before the save.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string OldValue { get; set; }
 
     /// <summary>
     /// Gets or sets the value after the save.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string NewValue { get; set; }
 }

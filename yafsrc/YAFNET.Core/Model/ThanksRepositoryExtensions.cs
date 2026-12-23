@@ -61,13 +61,13 @@ public static class ThanksRepositoryExtensions
         /// </returns>
         public (int Posts, string ThanksReceived) ThanksToUser(int thanksToUserId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Thanks>();
+            var expression = repository.DbAccess.From<Thanks>();
 
             expression.Where<Thanks>(t => t.ThanksToUserID == thanksToUserId).Select(
                 u => new { ThankesPosts = Sql.CountDistinct(u.MessageID), ThankesReceived = Sql.Count("*") });
 
             return repository.DbAccess
-                .Execute(db => db.Connection.Single<(int Posts, string ThanksReceived)>(expression));
+                .Execute(db => db.Single<(int Posts, string ThanksReceived)>(expression));
         }
 
         /// <summary>
@@ -138,12 +138,12 @@ public static class ThanksRepositoryExtensions
                 return Enumerable.Empty<Tuple<Thanks, User>>().ToLookup(t => t.Item1.MessageID);
             }
 
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Thanks>();
+            var expression = repository.DbAccess.From<Thanks>();
 
             expression.Join<User>((a, b) => a.ThanksFromUserID == b.ID)
                 .Where<Thanks>(b => Sql.In(b.MessageID, messageIds));
 
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Thanks, User>(expression))
+            return repository.DbAccess.Execute(db => db.SelectMulti<Thanks, User>(expression).ToTuples())
                 .ToLookup(t => t.Item1.MessageID);
         }
 
@@ -158,11 +158,11 @@ public static class ThanksRepositoryExtensions
         /// </returns>
         public List<Tuple<Thanks, User>> MessageGetThanksList(int messageId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Thanks>();
+            var expression = repository.DbAccess.From<Thanks>();
 
             expression.Join<User>((a, b) => a.ThanksFromUserID == b.ID).Where<Thanks>(b => b.MessageID == messageId);
 
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Thanks, User>(expression));
+            return repository.DbAccess.Execute(db => db.SelectMulti<Thanks, User>(expression).ToTuples());
         }
 
         /// <summary>

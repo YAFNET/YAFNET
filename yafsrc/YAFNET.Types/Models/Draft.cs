@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -73,7 +73,7 @@ public class Draft : IEntity, IHaveID
     /// Gets or sets the message text.
     /// </summary>
     [Alias("Message")]
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string MessageText { get; set; }
 
     /// <summary>

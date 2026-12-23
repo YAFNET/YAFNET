@@ -216,30 +216,30 @@ public class InstallService : IHaveServiceLocator
     public bool InitializeDatabase()
     {
         // the descriptions of the migrations fit into the migration table (MySQL)
-        this.DbAccess.Execute(dbCommand => MigrationLogTable.Prepare(dbCommand.Connection));
+        this.DbAccess.Execute(db => MigrationLogTable.Prepare(db));
 
-        var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration01));
+        var migrator = new Migrator(this.DbAccess.Database, typeof(Migration01));
 
-        migrator.Run();
+        migrator.Run(throwIfError: true);
 
         // the views of a database that was already initialized (an install that is continued) are created again:
         // SQLite, MySQL and PostgreSQL failed with "view already exists" and the install could not be finished
         this.DbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                dbCommand.Connection.DropView<VAccess>();
-                dbCommand.Connection.DropView<VAccessFull>();
-                dbCommand.Connection.DropView<VaccessGroup>();
-                dbCommand.Connection.DropView<VaccessNull>();
-                dbCommand.Connection.DropView<VaccessUser>();
+                db.DropView<VAccess>();
+                db.DropView<VAccessFull>();
+                db.DropView<VaccessGroup>();
+                db.DropView<VaccessNull>();
+                db.DropView<VaccessUser>();
 
                 return true;
             });
 
         // Create views
-        this.DbAccess.Execute(dbCommand => this.DbAccess.Information.CreateViews(this.DbAccess, dbCommand));
+        this.DbAccess.Execute(db => this.DbAccess.Information.CreateViews(this.DbAccess, db));
 
-        this.DbAccess.Execute(dbCommand => this.DbAccess.Information.CreateIndexViews(this.DbAccess, dbCommand));
+        this.DbAccess.Execute(db => this.DbAccess.Information.CreateIndexViews(this.DbAccess, db));
 
         this.GetRepository<Registry>().Save("version", this.Get<BoardInfo>().AppVersion.ToString());
 

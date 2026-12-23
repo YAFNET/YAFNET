@@ -62,7 +62,7 @@ public static class MailQueueRepositoryExtensions
         /// <returns>The mails of the sender, the oldest first.</returns>
         public async Task<List<MailQueue>> ClaimDueAsync(DateTime now, DateTime lockedUntil, int count)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<MailQueue>();
+            var expression = repository.DbAccess.From<MailQueue>();
 
             expression.Where(
                     m => m.Status == Pending && m.NextAttempt <= now && (m.LockedUntil == null || m.LockedUntil < now))

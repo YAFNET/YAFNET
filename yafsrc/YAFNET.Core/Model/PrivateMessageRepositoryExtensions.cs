@@ -45,13 +45,13 @@ public static class PrivateMessageRepositoryExtensions
         public async Task<List<PrivateMessage>> GetConversationAsync(int userId,
             int toUserId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
+            var expression = repository.DbAccess.From<PrivateMessage>();
 
             // Get conversations from From user to To User
             expression.Where(p => p.FromUserId == userId && p.ToUserId == toUserId && (p.Flags & 2) != 2)
                 .Select<PrivateMessage>(p => p);
 
-            var expression2 = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
+            var expression2 = repository.DbAccess.From<PrivateMessage>();
 
             // Get conversations from To user to From User
             expression2.Where(p => p.ToUserId == userId && p.FromUserId == toUserId && (p.Flags & 4) != 4)
@@ -64,9 +64,9 @@ public static class PrivateMessageRepositoryExtensions
             await repository.DbAccess.ExecuteAsync(
                 db =>
                 {
-                    var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
+                    var updateExpression = repository.DbAccess.From<PrivateMessage>();
 
-                    return db.ExecuteSqlAsync(
+                    return db.ExecuteAsync(
                         $" update {updateExpression.Table<PrivateMessage>()} set {updateExpression.Column<PrivateMessage>(x => x.Flags)} = {updateExpression.Column<PrivateMessage>(x => x.Flags)} | 1 where {updateExpression.Column<PrivateMessage>(x => x.FromUserId)} = {toUserId} and {updateExpression.Column<PrivateMessage>(x => x.ToUserId)} = {userId}");
                 });
 
@@ -90,9 +90,9 @@ public static class PrivateMessageRepositoryExtensions
             await repository.DbAccess.ExecuteAsync(
                 db =>
                 {
-                    var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
+                    var updateExpression = repository.DbAccess.From<PrivateMessage>();
 
-                    return db.ExecuteSqlAsync(
+                    return db.ExecuteAsync(
                         $" update {updateExpression.Table<PrivateMessage>()} set {updateExpression.Column<PrivateMessage>(x => x.Flags)} = {updateExpression.Column<PrivateMessage>(x => x.Flags)} | 2 where {updateExpression.Column<PrivateMessage>(x => x.FromUserId)} = {userId} and {updateExpression.Column<PrivateMessage>(x => x.ToUserId)} = {toUserId}");
                 });
 
@@ -103,9 +103,9 @@ public static class PrivateMessageRepositoryExtensions
             await repository.DbAccess.ExecuteAsync(
                 db =>
                 {
-                    var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
+                    var updateExpression = repository.DbAccess.From<PrivateMessage>();
 
-                    return db.ExecuteSqlAsync(
+                    return db.ExecuteAsync(
                         $" update {updateExpression.Table<PrivateMessage>()} set {updateExpression.Column<PrivateMessage>(x => x.Flags)} = {updateExpression.Column<PrivateMessage>(x => x.Flags)} | 4 where {updateExpression.Column<PrivateMessage>(x => x.ToUserId)} = {userId} and {updateExpression.Column<PrivateMessage>(x => x.FromUserId)} = {toUserId}");
                 });
 
@@ -123,29 +123,29 @@ public static class PrivateMessageRepositoryExtensions
             var list = await repository.DbAccess.ExecuteAsync(
                 db =>
                 {
-                    var expression = db.From<PrivateMessage>(db.TableAlias("from"));
+                    var expression = db.From<PrivateMessage>("from");
 
                     expression.Where(
-                        from => Sql.TableAlias(from.FromUserId, "from") == userId
-                                && (Sql.TableAlias(from.Flags, "from") & 2) != 2);
+                        from => Sql.Alias(from.FromUserId, "from") == userId
+                                && (Sql.Alias(from.Flags, "from") & 2) != 2);
 
                     // Get from user friends
                     expression.Join<User>(
-                            (from, u) => u.ID == Sql.TableAlias(from.ToUserId, "from") && u.ID != userId)
+                            (from, u) => u.ID == Sql.Alias(from.ToUserId, "from") && u.ID != userId)
                         .Select<User>(u => u);
 
-                    var expression2 = db.From<PrivateMessage>(db.TableAlias("to"));
+                    var expression2 = db.From<PrivateMessage>("to");
 
                     expression2.Where(
-                        to => Sql.TableAlias(to.ToUserId, "to") == userId
-                              && (Sql.TableAlias(to.Flags, "to") & 4) != 4);
+                        to => Sql.Alias(to.ToUserId, "to") == userId
+                              && (Sql.Alias(to.Flags, "to") & 4) != 4);
 
                     // Get from user friends
                     expression2.Join<User>(
-                            (to, u) => u.ID == Sql.TableAlias(to.FromUserId, "to") && u.ID != userId)
+                            (to, u) => u.ID == Sql.Alias(to.FromUserId, "to") && u.ID != userId)
                         .Select<User>(u => u);
 
-                    return db.SelectAsync<User, PrivateMessage>(expression.UnionAll(expression2));
+                    return db.SelectAsync<User>(expression.UnionAll(expression2));
                 });
 
             return [.. list.DistinctBy(x => x.ID).OrderBy(x => x.Name)];
@@ -160,17 +160,17 @@ public static class PrivateMessageRepositoryExtensions
         {
             var list = await repository.DbAccess.ExecuteAsync(db =>
             {
-                var expression = db.From<PrivateMessage>(db.TableAlias("from"));
+                var expression = db.From<PrivateMessage>("from");
 
                 expression.Where(from =>
-                    Sql.TableAlias(from.ToUserId, "from") == userId && (Sql.TableAlias(from.Flags, "from") & 4) != 4 &&
-                    (Sql.TableAlias(from.Flags, "from") & 1) != 1);
+                    Sql.Alias(from.ToUserId, "from") == userId && (Sql.Alias(from.Flags, "from") & 4) != 4 &&
+                    (Sql.Alias(from.Flags, "from") & 1) != 1);
 
-                expression.Join<User>((from, u) => u.ID == Sql.TableAlias(from.FromUserId, "from"));
+                expression.Join<User>((from, u) => u.ID == Sql.Alias(from.FromUserId, "from"));
 
                 // the newest message last
-                expression.OrderBy(from => Sql.TableAlias(from.Created, "from"))
-                    .ThenBy(from => Sql.TableAlias(from.ID, "from"));
+                expression.OrderBy(from => Sql.Alias(from.Created, "from"))
+                    .ThenBy(from => Sql.Alias(from.ID, "from"));
 
                 expression.Select<User>(u => u);
 
@@ -197,13 +197,15 @@ public static class PrivateMessageRepositoryExtensions
                 {
                     var q = db.From<PrivateMessage>();
 
-                    q.Where(
-                        $"{OrmLiteConfig.DialectProvider.DateDiffFunction("dd", q.Column<PrivateMessage>(b1 => b1.Created, true), OrmLiteConfig.DialectProvider.GetUtcDateFunction())} > {days}");
+                    var age = repository.DbAccess.Dialect.DateDiff(
+                        "dd",
+                        q.Column<PrivateMessage>(b1 => b1.Created, true),
+                        repository.DbAccess.Dialect.UtcNow);
 
                     // only the messages of this board
-                    q.And(m => Sql.In(m.FromUserId, db.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID)));
+                    var users = db.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID);
 
-                    return db.DeleteAsync(q);
+                    return db.DeleteAsync<PrivateMessage>(m => Sql.Raw<int>(age) > days && Sql.In(m.FromUserId, users));
                 });
         }
 
@@ -217,11 +219,11 @@ public static class PrivateMessageRepositoryExtensions
             return repository.DbAccess.Execute(
                 db =>
                 {
-                    var q = db.Connection.From<PrivateMessage>()
+                    var q = db.From<PrivateMessage>()
                         .Where(m => (m.Flags & 2) != 2 || (m.Flags & 4) != 4)
-                        .And(m => Sql.In(m.FromUserId, db.Connection.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID)));
+                        .And(m => Sql.In(m.FromUserId, db.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID)));
 
-                    return db.Connection.Count(q);
+                    return db.RowCount(q);
                 });
         }
     }

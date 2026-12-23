@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 using YAF.Types.Constants;
 

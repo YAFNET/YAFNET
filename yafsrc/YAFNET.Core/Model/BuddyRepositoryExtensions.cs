@@ -21,7 +21,7 @@
 
 namespace YAF.Core.Model;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using System;
 using System.Collections.Generic;
@@ -199,7 +199,7 @@ public static class BuddyRepositoryExtensions
         /// </returns>
         public List<BuddyUser> GetAllFriends(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Buddy>();
+            var expression = repository.DbAccess.From<Buddy>();
 
             // Get from user friends
             expression.Join<User>((b, u) => u.ID == b.ToUserID && (u.Flags & 2) == 2 && (u.Flags & 32) != 32)
@@ -222,7 +222,7 @@ public static class BuddyRepositoryExtensions
             return
             [
                 .. repository.DbAccess.Execute(
-                        db => db.Connection.Select<BuddyUser>(expression))
+                        db => db.Select<BuddyUser>(expression))
                     .DistinctBy(x => x.UserID).OrderBy(x => x.Name)
             ];
         }
@@ -236,7 +236,7 @@ public static class BuddyRepositoryExtensions
         /// </returns>
         public List<BuddyUser> GetReceivedRequests(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Buddy>();
+            var expression = repository.DbAccess.From<Buddy>();
 
             expression.Join<User>((b, u) => u.ID == b.FromUserID && (u.Flags & 2) == 2 && (u.Flags & 32) != 32)
                 .Where<Buddy>(b => b.ToUserID == userId && b.Approved == false)
@@ -258,7 +258,7 @@ public static class BuddyRepositoryExtensions
 
             return
             [
-                .. repository.DbAccess.Execute(db => db.Connection.Select<BuddyUser>(expression)).DistinctBy(x => x.UserID)
+                .. repository.DbAccess.Execute(db => db.Select<BuddyUser>(expression)).DistinctBy(x => x.UserID)
                     .OrderBy(x => x.Name)
             ];
         }
@@ -272,7 +272,7 @@ public static class BuddyRepositoryExtensions
         /// </returns>
         public List<BuddyUser> GetSendRequests(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Buddy>();
+            var expression = repository.DbAccess.From<Buddy>();
 
             expression.Join<User>((b, u) => u.ID == b.ToUserID && (u.Flags & 2) == 2 && (u.Flags & 32) != 32)
                 .Where<Buddy>(b => b.FromUserID == userId && b.Approved == false)
@@ -293,7 +293,7 @@ public static class BuddyRepositoryExtensions
 
             return
             [
-                .. repository.DbAccess.Execute(db => db.Connection.Select<BuddyUser>(expression)).DistinctBy(x => x.UserID)
+                .. repository.DbAccess.Execute(db => db.Select<BuddyUser>(expression)).DistinctBy(x => x.UserID)
                     .OrderBy(x => x.Name)
             ];
         }

@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -66,7 +66,7 @@ public class EventLog : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the text of the entry.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Description { get; set; }
 
     /// <summary>

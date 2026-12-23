@@ -144,7 +144,7 @@ public class SqlServerDbBackupProvider : IDbBackupProvider
             var exists = await dbAccess.ExecuteAsync(
                 async db =>
                 {
-                    await using var command = ((DbConnection)db.ToDbConnection()).CreateCommand();
+                    await using var command = ((DatabaseConnection)db).CreateCommand();
 
                     command.CommandText = "EXEC master.dbo.xp_fileexist @path";
                     AddParameter(command, "@path", this.SqlServerPath(markerName));
@@ -180,7 +180,7 @@ public class SqlServerDbBackupProvider : IDbBackupProvider
         return dbAccess.ExecuteAsync(
             async db =>
             {
-                await using var command = ((DbConnection)db.ToDbConnection()).CreateCommand();
+                await using var command = ((DatabaseConnection)db).CreateCommand();
 
                 // COPY_ONLY: the backup doesn't change the backup chain of other (regular) backups of the database
                 command.CommandText =

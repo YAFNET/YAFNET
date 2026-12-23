@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -161,7 +161,7 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the signature.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Signature { get; set; }
 
     /// <summary>
@@ -299,7 +299,7 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the reason of the suspension.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string SuspendedReason { get; set; }
 
     /// <summary>

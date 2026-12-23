@@ -21,7 +21,7 @@
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 using YAF.Core.Helpers;
 using YAF.Types.Models;

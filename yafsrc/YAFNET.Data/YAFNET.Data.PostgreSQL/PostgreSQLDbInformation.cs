@@ -64,11 +64,13 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
-    /// <param name="dbCommand">
-    /// The database command.
+    /// <param name="db">
+    /// The database connection.
     /// </param>
-    public bool CreateViews(IDbAccess dbAccess, IDbCommand dbCommand)
+    public bool CreateViews(IDbAccess dbAccess, IDbConnection db)
     {
+        var dialect = db.GetDialect();
+
         var vaccessGroupSelect = new StringBuilder();
 
         vaccessGroupSelect.Append(" select ");
@@ -93,21 +95,21 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
 
         vaccessGroupSelect.AppendFormat(
             " {0} AS b",
-            dbCommand.Connection.GetQuotedTableName<UserGroup>());
+            dialect.QuoteTable<UserGroup>());
         vaccessGroupSelect.AppendFormat(
             " INNER JOIN {0} AS c on c.{1}=b.{1}",
-            dbCommand.Connection.GetQuotedTableName<ForumAccess>(),
-            OrmLiteConfig.DialectProvider.GetQuotedColumnName("GroupID"));
+            dialect.QuoteTable<ForumAccess>(),
+            dialect.QuoteName("GroupID"));
         vaccessGroupSelect.AppendFormat(
             " INNER JOIN {0} AS d on d.{1}=c.{1}",
-            dbCommand.Connection.GetQuotedTableName<AccessMask>(),
-            OrmLiteConfig.DialectProvider.GetQuotedColumnName("AccessMaskID"));
+            dialect.QuoteTable<AccessMask>(),
+            dialect.QuoteName("AccessMaskID"));
         vaccessGroupSelect.AppendFormat(
             " INNER JOIN {0} AS e on e.{1}=b.{1}",
-            dbCommand.Connection.GetQuotedTableName<Group>(),
-            OrmLiteConfig.DialectProvider.GetQuotedColumnName("GroupID"));
+            dialect.QuoteTable<Group>(),
+            dialect.QuoteName("GroupID"));
 
-        dbCommand.Connection.CreateView<VaccessGroup>(vaccessGroupSelect);
+        db.CreateView<VaccessGroup>(vaccessGroupSelect.ToString());
 
         var vaccessNullSelect = new StringBuilder();
 
@@ -130,9 +132,9 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
 
         vaccessNullSelect.AppendFormat(
             " {0} AS a",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("User"));
+            dialect.QuoteName(db.GetTableName("User")));
 
-        dbCommand.Connection.CreateView<VaccessNull>(vaccessNullSelect);
+        db.CreateView<VaccessNull>(vaccessNullSelect.ToString());
 
         var vaccessUserSelect = new StringBuilder();
 
@@ -155,13 +157,13 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
         vaccessUserSelect.Append(" from");
         vaccessUserSelect.AppendFormat(
             " {0} AS b",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("UserForum"));
+            dialect.QuoteName(db.GetTableName("UserForum")));
         vaccessUserSelect.AppendFormat(
             " INNER JOIN {0} AS c on c.{1}=b.{1}",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("AccessMask"),
-            OrmLiteConfig.DialectProvider.GetQuotedColumnName("AccessMaskID"));
+            dialect.QuoteName(db.GetTableName("AccessMask")),
+            dialect.QuoteName("AccessMaskID"));
 
-        dbCommand.Connection.CreateView<VaccessUser>(vaccessUserSelect);
+        db.CreateView<VaccessUser>(vaccessUserSelect.ToString());
 
         var vaccessFullSelect = new StringBuilder();
 
@@ -182,14 +184,14 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
 
         vaccessFullSelect.AppendFormat(
             "FROM {0} AS b ",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("UserForum"));
+            dialect.QuoteName(db.GetTableName("UserForum")));
 
         vaccessFullSelect.AppendFormat(
             "INNER JOIN {0} AS c ",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("AccessMask"));
+            dialect.QuoteName(db.GetTableName("AccessMask")));
 
         vaccessFullSelect.AppendFormat("ON c.{0} = b.{0} ",
-            OrmLiteConfig.DialectProvider.GetQuotedColumnName("AccessMaskID"));
+            dialect.QuoteName("AccessMaskID"));
 
         vaccessFullSelect.Append("UNION ALL ");
         vaccessFullSelect.Append(" SELECT ");
@@ -209,22 +211,22 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
 
         vaccessFullSelect.AppendFormat(
             " FROM {0} AS b",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("UserGroup"));
+            dialect.QuoteName(db.GetTableName("UserGroup")));
 
         vaccessFullSelect.AppendFormat(
             " INNER JOIN {0} AS c ON c.{1} = b.{1} ",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("ForumAccess"),
-            OrmLiteConfig.DialectProvider.GetQuotedColumnName("GroupID"));
+            dialect.QuoteName(db.GetTableName("ForumAccess")),
+            dialect.QuoteName("GroupID"));
 
         vaccessFullSelect.AppendFormat(
             " INNER JOIN {0} AS d ON d.{1} = c.{1} ",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("AccessMask"),
-            OrmLiteConfig.DialectProvider.GetQuotedColumnName("AccessMaskID"));
+            dialect.QuoteName(db.GetTableName("AccessMask")),
+            dialect.QuoteName("AccessMaskID"));
 
         vaccessFullSelect.AppendFormat(
             " INNER JOIN {0} e ON e.{1} = b.{1} ",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("Group"),
-            OrmLiteConfig.DialectProvider.GetQuotedColumnName("GroupID"));
+            dialect.QuoteName(db.GetTableName("Group")),
+            dialect.QuoteName("GroupID"));
 
         vaccessFullSelect.Append(" UNION ALL ");
         vaccessFullSelect.Append(" SELECT ");
@@ -244,9 +246,9 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
 
         vaccessFullSelect.AppendFormat(
             "FROM {0} AS a",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("User"));
+            dialect.QuoteName(db.GetTableName("User")));
 
-        dbCommand.Connection.CreateView<VAccessFull>(vaccessFullSelect);
+        db.CreateView<VAccessFull>(vaccessFullSelect.ToString());
 
         var vaccessSelect = new StringBuilder();
 
@@ -261,19 +263,19 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
 
         vaccessSelect.AppendFormat(
             "FROM {0} AS v",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("UserGroup"));
+            dialect.QuoteName(db.GetTableName("UserGroup")));
         vaccessSelect.AppendFormat(
             " INNER JOIN {0} AS w ON v.{1} = w.{1}",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("Group"),
-            OrmLiteConfig.DialectProvider.GetQuotedColumnName("GroupID"));
+            dialect.QuoteName(db.GetTableName("Group")),
+            dialect.QuoteName("GroupID"));
 
         vaccessSelect.AppendFormat(
             " CROSS JOIN  {0} AS x",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("ForumAccess"));
+            dialect.QuoteName(db.GetTableName("ForumAccess")));
 
         vaccessSelect.AppendFormat(
             " CROSS JOIN  {0} AS y",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("AccessMask"));
+            dialect.QuoteName(db.GetTableName("AccessMask")));
 
         vaccessSelect.Append(" WHERE(v.\"UserID\" = a.\"UserID\")");
         vaccessSelect.Append(" AND(x.\"GroupID\" = w.\"GroupID\")");
@@ -292,21 +294,21 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
 
         vaccessSelect.AppendFormat(
             " FROM {0} x_1 ",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("vaccessfull"));
+            dialect.QuoteName(db.GetTableName("vaccessfull")));
 
         vaccessSelect.AppendFormat(
             " INNER JOIN  {0} AS a ON a.{1} = x_1.{1} ",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("UserGroup"),
-            OrmLiteConfig.DialectProvider.GetQuotedColumnName("UserID"));
+            dialect.QuoteName(db.GetTableName("UserGroup")),
+            dialect.QuoteName("UserID"));
 
         vaccessSelect.AppendFormat(
             " INNER JOIN {0} AS b ON b.{1} = a.{1} ",
-            OrmLiteConfig.DialectProvider.GetQuotedTableName("Group"),
-            OrmLiteConfig.DialectProvider.GetQuotedColumnName("GroupID"));
+            dialect.QuoteName(db.GetTableName("Group")),
+            dialect.QuoteName("GroupID"));
 
         vaccessSelect.Append(" GROUP BY a.\"UserID\", x_1.\"ForumID\"");
 
-        dbCommand.Connection.CreateView<VAccess>(vaccessSelect);
+        db.CreateView<VAccess>(vaccessSelect.ToString());
 
         return true;
     }
@@ -317,12 +319,80 @@ public class PostgreSQLDbInformation : IDbInformation, IHaveServiceLocator
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
-    /// <param name="dbCommand">
-    /// The database command.
+    /// <param name="db">
+    /// The database connection.
     /// </param>
-    public bool CreateIndexViews(IDbAccess dbAccess, IDbCommand dbCommand)
+    public bool CreateIndexViews(IDbAccess dbAccess, IDbConnection db)
     {
         // Not Supported
         return true;
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the version of the database server.
+    /// </summary>
+    /// <returns>The SQL.</returns>
+    public string GetVersionSql()
+    {
+        return "SELECT version()";
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the size of the database.
+    /// </summary>
+    /// <returns>The SQL, it returns the size in MB.</returns>
+    public string GetDatabaseSizeSql()
+    {
+        return "SELECT CAST(pg_database_size(current_database()) / 1048576 AS integer)";
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the fragmentation of the tables or indexes.
+    /// </summary>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetFragmentationInfoSql()
+    {
+        return """
+               SELECT schemaname AS schema_name, relname AS table_name,
+                   round(pg_total_relation_size(relid) / 1048576.0, 2) AS size_mb,
+                   n_live_tup AS live_rows, n_dead_tup AS dead_rows,
+                   round(100.0 * n_dead_tup / greatest(n_live_tup + n_dead_tup, 1), 2) AS dead_percent,
+                   greatest(last_vacuum, last_autovacuum) AS last_vacuum
+               FROM pg_stat_user_tables
+               ORDER BY dead_percent DESC, relname
+               """;
+    }
+
+    /// <summary>
+    /// Gets the statement that frees the unused space of the database.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetShrinkDatabaseSql(string databaseName)
+    {
+        return "VACUUM";
+    }
+
+    /// <summary>
+    /// Gets the statement that builds the indexes again.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <param name="objectQualifier">The start of the table names of the forum.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetReIndexDatabaseSql(string databaseName, string objectQualifier)
+    {
+        return $"REINDEX DATABASE \"{databaseName.Replace("\"", "\"\"")}\"";
+    }
+
+    /// <summary>
+    /// Gets the statement that changes the recovery mode of the database.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <param name="recoveryMode">The recovery mode.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetChangeRecoveryModeSql(string databaseName, string recoveryMode)
+    {
+        // PostgreSQL has no recovery mode
+        return null;
     }
 }

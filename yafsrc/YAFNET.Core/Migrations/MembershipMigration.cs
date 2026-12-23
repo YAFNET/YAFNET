@@ -27,7 +27,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Configuration;
 using YAF.Core.Context;
@@ -99,13 +99,13 @@ public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
         dbAccess.Execute(
             db =>
             {
-                Migrate(db.Connection);
+                Migrate(db);
                 return true;
             });
 
         // the application of the imported users, a new one if there are none (1.x before the membership provider)
         var applicationId = dbAccess.Execute(
-                                db => db.Connection.Select(db.Connection.From<AspNetUsers>().Limit(1)).FirstOrDefault())
+                                db => db.Select(db.From<AspNetUsers>().Limit(1)).FirstOrDefault())
                                 ?.ApplicationId
                             ?? Guid.NewGuid();
 
@@ -126,7 +126,7 @@ public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
         db.CreateTableIfNotExists<AspNetUserRoles>();
 
         // the membership providers only existed on SQL Server
-        if (db.GetDialectProvider().Kind != DbKind.SqlServer)
+        if (db.GetDialect().Kind != DatabaseKind.SqlServer)
         {
             return;
         }
@@ -229,7 +229,7 @@ public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
             return;
         }
 
-        var users = db.GetQuotedTableName<AspNetUsers>();
+        var users = db.GetDialect().QuoteTable<AspNetUsers>();
         var columns = string.Join(", ", UserColumns.Select(c => $"[{c}]"));
 
         // all users of the providers, with the names of the columns
@@ -252,7 +252,7 @@ public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
 
         foreach (var source in sources)
         {
-            db.ExecuteSql(
+            db.Execute(
                 $"""
                  INSERT INTO {users} ({columns})
                  SELECT * FROM ({source}) s ({columns})
@@ -271,9 +271,9 @@ public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
             return;
         }
 
-        var roles = db.GetQuotedTableName<AspNetRoles>();
-        var users = db.GetQuotedTableName<AspNetUsers>();
-        var userRoles = db.GetQuotedTableName<AspNetUserRoles>();
+        var roles = db.GetDialect().QuoteTable<AspNetRoles>();
+        var users = db.GetDialect().QuoteTable<AspNetUsers>();
+        var userRoles = db.GetDialect().QuoteTable<AspNetUserRoles>();
 
         var newRoles =
             $"""
@@ -287,7 +287,7 @@ public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
 
         FitColumn(db, roles, nameof(AspNetRoles.Name), newRoles);
 
-        db.ExecuteSql($"INSERT INTO {roles} (Id, Name) SELECT Id, Name FROM ({newRoles}) n");
+        db.Execute($"INSERT INTO {roles} (Id, Name) SELECT Id, Name FROM ({newRoles}) n");
 
         if (membershipSources.Count == 0)
         {
@@ -295,7 +295,7 @@ public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
         }
 
         // the memberships of the imported users, a role of the same name in both providers is the same role
-        db.ExecuteSql(
+        db.Execute(
             $"""
              INSERT INTO {userRoles} (UserId, RoleId)
              SELECT DISTINCT m.UserId, r.Id
@@ -336,7 +336,7 @@ public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
 
         var newLength = Math.Max(length, needed);
 
-        db.ExecuteSql(
+        db.Execute(
             $"ALTER TABLE {table} ALTER COLUMN [{column}] NVARCHAR({(newLength > 4000 ? "MAX" : newLength.ToString())}) {(nullable || hasNull ? "NULL" : "NOT NULL")}");
 
         foreach (var (name, unique) in indexes)
@@ -357,7 +357,7 @@ public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
                 continue;
             }
 
-            db.ExecuteSql($"CREATE {(unique ? "UNIQUE " : string.Empty)}INDEX [{name}] ON {table} ([{column}])");
+            db.Execute($"CREATE {(unique ? "UNIQUE " : string.Empty)}INDEX [{name}] ON {table} ([{column}])");
         }
     }
 
@@ -378,7 +378,7 @@ public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
 
         foreach (var index in indexes)
         {
-            db.ExecuteSql($"DROP INDEX [{index.Name}] ON {table}");
+            db.Execute($"DROP INDEX [{index.Name}] ON {table}");
         }
 
         return indexes;

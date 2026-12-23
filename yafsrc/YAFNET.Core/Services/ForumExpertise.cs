@@ -25,7 +25,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Types.Models;
 
@@ -150,7 +150,7 @@ public class ForumExperts(IServiceLocator serviceLocator) : IHaveServiceLocator
         var answers = this.GetRepository<Topic>().DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+                    var expression = db.From<Topic>();
 
                     expression.Join<Message>((t, m) => m.ID == t.AnswerMessageId).Join<Message, User>((m, u) => u.ID == m.UserID)
                         .Where<Topic, Message>(
@@ -170,14 +170,14 @@ public class ForumExperts(IServiceLocator serviceLocator) : IHaveServiceLocator
 
                     expression.Select<Topic, Message>((t, m) => new { t.ForumID, m.UserID });
 
-                    return db.Connection.Select<(int ForumID, int UserID)>(expression);
+                    return db.Select<(int ForumID, int UserID)>(expression);
                 });
 
         // the reactions of other members
         var reactions = this.GetRepository<Thanks>().DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Thanks>();
+                    var expression = db.From<Thanks>();
 
                     expression.Join<Message>((r, m) => m.ID == r.MessageID).Join<Message, Topic>((m, t) => t.ID == m.TopicID)
                         .Join<Message, User>((m, u) => u.ID == m.UserID)
@@ -199,7 +199,7 @@ public class ForumExperts(IServiceLocator serviceLocator) : IHaveServiceLocator
 
                     expression.Select<Topic, Message>((t, m) => new { t.ForumID, m.UserID });
 
-                    return db.Connection.Select<(int ForumID, int UserID)>(expression);
+                    return db.Select<(int ForumID, int UserID)>(expression);
                 });
 
         var answerCounts = answers.GroupBy(a => a).ToDictionary(g => g.Key, g => g.Count());

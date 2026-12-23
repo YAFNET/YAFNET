@@ -17,7 +17,8 @@ global using Microsoft.AspNetCore.RateLimiting;
 
 global using SimdLinq;
 
-global using ServiceStack.OrmLite;
+global using SlimRow;
+global using SlimRow.Migrations;
 
 global using UAParser.Interfaces;
 

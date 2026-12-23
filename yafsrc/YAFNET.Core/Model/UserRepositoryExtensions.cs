@@ -174,16 +174,16 @@ public static class UserRepositoryExtensions
             return repository.DbAccess.Execute(
                 db =>
                     {
-                        SqlExpression<User> Members() =>
-                            db.Connection.From<User>().Where(
+                        Query<User> Members() =>
+                            db.From<User>().Where(
                                 u => u.BoardID == boardId && (u.Flags & 2) == 2 && u.ProviderUserKey != null &&
                                      (u.Flags & 4) != 4 && (u.Flags & 32) != 32);
 
                         // select distinct substring(...): the database returns the distinct characters only
-                        var names = db.Connection.ColumnDistinct<string>(
+                        var names = db.ColumnDistinct<string>(
                             Members().SelectDistinct(u => u.Name.Substring(0, 1)));
 
-                        var displayNames = db.Connection.ColumnDistinct<string>(
+                        var displayNames = db.ColumnDistinct<string>(
                             Members().SelectDistinct(u => u.DisplayName.Substring(0, 1)));
 
                         return names.Union(displayNames).Where(c => c.IsSet()).Distinct().ToList();
@@ -203,7 +203,7 @@ public static class UserRepositoryExtensions
         {
             return repository.DbAccess.ExecuteAsync(db =>
             {
-                var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+                var expression = repository.DbAccess.From<User>();
 
                 expression.Where<User>(u => (u.Flags & 4) != 4 && (u.Flags & 2) == 2 && u.BoardID == boardId && u.Joined >= DateTime.UtcNow.AddMonths(-6));
 
@@ -224,12 +224,12 @@ public static class UserRepositoryExtensions
         /// </returns>
         public Task<List<Tuple<MessageReportedAudit, User>>> MessageReportersAsync(int messageId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<MessageReportedAudit>();
+            var expression = repository.DbAccess.From<MessageReportedAudit>();
 
             expression.Join<User>((m, u) => u.ID == m.UserID)
                 .Where<MessageReportedAudit>(m => m.MessageID == messageId);
 
-            return repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<MessageReportedAudit, User>(expression));
+            return repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<MessageReportedAudit, User>(expression).ToTuplesAsync());
         }
 
         /// <summary>
@@ -247,12 +247,12 @@ public static class UserRepositoryExtensions
         public Task<List<Tuple<User, MessageReportedAudit>>> MessageReporterAsync(int messageId,
             int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            var expression = repository.DbAccess.From<User>();
 
             expression.Join<MessageReportedAudit>((user, m) => m.UserID == userId && m.MessageID == messageId)
                 .Where<User>(user => user.ID == userId);
 
-            return repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<User, MessageReportedAudit>(expression));
+            return repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<User, MessageReportedAudit>(expression).ToTuplesAsync());
         }
 
         /// <summary>
@@ -281,15 +281,15 @@ public static class UserRepositoryExtensions
         {
             return [.. (await repository.DbAccess.ExecuteAsync(db =>
             {
-                var provider = OrmLiteConfig.DialectProvider;
-                var expression = provider.SqlExpression<User>();
+                var provider = repository.DbAccess.Dialect;
+                var expression = db.From<User>();
 
-                expression.CustomJoin(
+                expression.RawJoin(
                         $"""
                           inner join (select m.{expression.Column<Message>(x => x.UserID)} as ID,
-                                                                          Count(m.{expression.Column<Message>(x => x.UserID)}) as {provider.GetQuotedName("NumOfPosts")}
+                                                                          Count(m.{expression.Column<Message>(x => x.UserID)}) as {provider.QuoteName("NumOfPosts")}
                                                                     from {expression.Table<Message>()} m
-                                                                    where m.{expression.Column<Message>(x => x.Posted)} >= {OrmLiteConfig.DialectProvider.GetQuotedValue(startDate, startDate.GetType())}
+                                                                    where m.{expression.Column<Message>(x => x.Posted)} >= {provider.QuoteValue(startDate)}
                                                                     and (m.{expression.Column<Message>(x => x.Flags)} & 16) = 16
                                                                     and (m.{expression.Column<Message>(x => x.Flags)} & 8) != 8
                                                                     group by m.{expression.Column<Message>(x => x.UserID)}
@@ -302,8 +302,8 @@ public static class UserRepositoryExtensions
                                                      {expression.Column<User>(u => u.DisplayName, true)},
                                                      {expression.Column<User>(u => u.Suspended, true)},
                                                      {expression.Column<User>(u => u.UserStyle, true)},
-                                                     counter.{provider.GetQuotedName("NumOfPosts")}
-                         """).OrderBy($"counter.{provider.GetQuotedName("NumOfPosts")} DESC").Take(displayNumber);
+                                                     counter.{provider.QuoteName("NumOfPosts")}
+                         """).OrderBy($"counter.{provider.QuoteName("NumOfPosts")} DESC").Take(displayNumber);
 
                 return db.SelectAsync<LastActive>(expression);
             })).OrderByDescending(x => x.NumOfPosts)];
@@ -563,6 +563,7 @@ public static class UserRepositoryExtensions
                         TimeZone = TimeZoneInfo.Local.Id,
                         Flags = approvedFlag,
                         ProviderUserKey = providerUserKey,
+                        NotificationType = (int)UserNotificationSetting.NoNotification,
                         PageSize = pageSize
                     });
             }
@@ -733,14 +734,14 @@ public static class UserRepositoryExtensions
         public async Task<List<User>> WatchMailListAsync(int topicId,
             int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<WatchTopic>();
+            var expression = repository.DbAccess.From<WatchTopic>();
 
             expression.Join<User>((a, b) => b.ID == a.UserID).Where<WatchTopic, User>((a, b) => b.ID != userId &&
                     b.NotificationType != 10 &&
                     a.TopicID == topicId && (b.Flags & 2) == 2 && (b.Flags & 4) != 4 && (b.Flags & 32) != 32)
                 .Select<User>(x => x);
 
-            var expression2 = OrmLiteConfig.DialectProvider.SqlExpression<WatchForum>();
+            var expression2 = repository.DbAccess.From<WatchForum>();
 
             expression2.Join<User>((a, b) => b.ID == a.UserID).Join<Topic>((a, c) => c.ForumID == a.ForumID)
                 .Where<WatchForum, User, Topic>((a, b, c) => b.ID != userId && b.NotificationType != 10 &&
@@ -750,7 +751,7 @@ public static class UserRepositoryExtensions
             return
             [
                 .. (await repository.DbAccess.ExecuteAsync(
-                    db => db.SelectAsync<User, WatchTopic>(expression.UnionAll(expression2))))
+                    db => db.SelectAsync<User>(expression.UnionAll(expression2))))
                 .DistinctBy(x => x.ID)
             ];
         }
@@ -763,7 +764,7 @@ public static class UserRepositoryExtensions
         /// <returns>The number of the users by the group id.</returns>
         public Dictionary<int, int> GroupEmailCounts(int boardId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            var expression = repository.DbAccess.From<User>();
 
             expression.Join<UserGroup>((u, b) => b.UserID == u.ID).Join<UserGroup, Group>((b, c) => c.ID == b.GroupID)
                 .Where<User, UserGroup, Group>(
@@ -772,7 +773,7 @@ public static class UserRepositoryExtensions
                 .GroupBy<UserGroup>(b => b.GroupID)
                 .Select<UserGroup>(b => new { b.GroupID, Count = Sql.Count(b.UserID) });
 
-            return repository.DbAccess.Execute(db => db.Connection.Dictionary<int, int>(expression));
+            return repository.DbAccess.Execute(db => db.Dictionary<int, int>(expression));
         }
 
         /// <summary>
@@ -787,7 +788,7 @@ public static class UserRepositoryExtensions
         /// </returns>
         public Task<List<string>> GroupEmailsAsync(int groupId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            var expression = repository.DbAccess.From<User>();
 
             expression.Join<UserGroup>((u, b) => b.UserID == u.ID).Join<UserGroup, Group>((b, c) => c.ID == b.GroupID)
                 .Where<User, UserGroup, Group>(
@@ -796,7 +797,7 @@ public static class UserRepositoryExtensions
                                  && (a.Flags & 2) == 2 && (a.Flags & 32) == 0)
                 .Select(u => new { u.Email });
 
-            return repository.DbAccess.ExecuteAsync(db => db.SqlListAsync<string>(expression));
+            return repository.DbAccess.ExecuteAsync(db => db.ColumnAsync<string>(expression));
         }
 
         /// <summary>
@@ -932,12 +933,12 @@ public static class UserRepositoryExtensions
         {
             return repository.DbAccess.ExecuteAsync(db =>
             {
-                var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+                var expression = repository.DbAccess.From<User>();
 
                 expression.Where<User>(u => u.ID == userId);
 
                 // -- moderate Posts
-                var moderatePostsExpression = OrmLiteConfig.DialectProvider.SqlExpression<Message>()
+                var moderatePostsExpression = repository.DbAccess.From<Message>()
                     .Join<Topic>((a, b) => b.ID == a.TopicID).Join<Topic, Forum>((b, c) => c.ID == b.ForumID)
                     .Join<Forum, Category>((c, d) => d.ID == c.CategoryID)
                     .Join<Topic, ActiveAccess>((b, access) => access.ForumID == b.ForumID);
@@ -949,71 +950,71 @@ public static class UserRepositoryExtensions
                     d.BoardID == boardId && (d.Flags & 1) == 1 && access.ModeratorAccess &&
                     access.UserID == userId);
 
-                var moderatePostsSql = moderatePostsExpression.Select(Sql.Count("1"))
-                    .ToMergedParamsSelectStatement();
+                var moderatePostsSql = moderatePostsExpression.SelectCount()
+                    .ToInlineSql();
 
                 var countAlbumsSql = "0";
 
                 if (showUserAlbums)
                 {
                     // -- count Albums
-                    var countAlbumsExpression = OrmLiteConfig.DialectProvider.SqlExpression<UserAlbum>();
+                    var countAlbumsExpression = repository.DbAccess.From<UserAlbum>();
 
                     countAlbumsExpression.Where(u => u.UserID == userId);
 
-                    countAlbumsSql = countAlbumsExpression.Select(Sql.Count("1"))
-                        .ToMergedParamsSelectStatement();
+                    countAlbumsSql = countAlbumsExpression.SelectCount()
+                        .ToInlineSql();
                 }
 
                 // -- count ReceivedThanks
-                var countThanksExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+                var countThanksExpression = repository.DbAccess.From<Activity>();
 
                 countThanksExpression.Where(a => a.UserID == userId && (a.Flags & 1024) == 1024 && a.Notification);
 
-                var countThanksSql = countThanksExpression.Select(Sql.Count("1"))
-                    .ToMergedParamsSelectStatement();
+                var countThanksSql = countThanksExpression.SelectCount()
+                    .ToInlineSql();
 
                 // -- count Mention
-                var countMentionExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+                var countMentionExpression = repository.DbAccess.From<Activity>();
 
                 countMentionExpression.Where(a => a.UserID == userId && (a.Flags & 512) == 512 && a.Notification);
 
-                var countMentionSql = countMentionExpression.Select(Sql.Count("1"))
-                    .ToMergedParamsSelectStatement();
+                var countMentionSql = countMentionExpression.SelectCount()
+                    .ToInlineSql();
 
                 // -- count Quoted
-                var countQuotedExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+                var countQuotedExpression = repository.DbAccess.From<Activity>();
 
                 countQuotedExpression.Where(a => a.UserID == userId && (a.Flags & 4096) == 4096 && a.Notification);
 
-                var countQuotedSql = countQuotedExpression.Select(Sql.Count("1"))
-                    .ToMergedParamsSelectStatement();
+                var countQuotedSql = countQuotedExpression.SelectCount()
+                    .ToInlineSql();
 
                 // -- count Unlocked Achievements
-                var countAchievementsExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+                var countAchievementsExpression = repository.DbAccess.From<Activity>();
 
                 countAchievementsExpression.Where(a => a.UserID == userId && (a.Flags & 65536) == 65536 && a.Notification);
 
-                var countAchievementsSql = countAchievementsExpression.Select(Sql.Count("1"))
-                    .ToMergedParamsSelectStatement();
+                var countAchievementsSql = countAchievementsExpression.SelectCount()
+                    .ToInlineSql();
 
                 // -- count moderation actions and decided appeals
-                var countModerationExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+                var countModerationExpression = repository.DbAccess.From<Activity>();
 
                 countModerationExpression.Where(a => a.UserID == userId && a.Notification &&
                                                      ((a.Flags & 131072) == 131072 || (a.Flags & 262144) == 262144));
 
-                var countModerationSql = countModerationExpression.Select(Sql.Count("1"))
-                    .ToMergedParamsSelectStatement();
+                var countModerationSql = countModerationExpression.SelectCount()
+                    .ToInlineSql();
 
                 // -- count Watch Topics
-                var countWatchTopicsExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+                var countWatchTopicsExpression = repository.DbAccess.From<Activity>();
 
                 countWatchTopicsExpression.Where(a => a.UserID == userId && a.Notification &&
                                                       ((a.Flags & 8192) == 8192 || (a.Flags & 16384) == 16384));
 
-                var countWatchTopicsSql = countWatchTopicsExpression.Select(Sql.Count("1"))
-                    .ToMergedParamsSelectStatement();
+                var countWatchTopicsSql = countWatchTopicsExpression.SelectCount()
+                    .ToInlineSql();
 
                 var countUnreadSql = "0";
                 var lastUnreadSql = "null";
@@ -1021,22 +1022,22 @@ public static class UserRepositoryExtensions
                 if (showUnreadPMs)
                 {
                     // -- count Unread
-                    var countUnreadExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
+                    var countUnreadExpression = repository.DbAccess.From<PrivateMessage>();
 
                     countUnreadExpression.Where(x => x.ToUserId == userId && (x.Flags & 1) != 1);
 
-                    countUnreadSql = countUnreadExpression.Select(Sql.Count("1"))
-                        .ToMergedParamsSelectStatement();
+                    countUnreadSql = countUnreadExpression.SelectCount()
+                        .ToInlineSql();
 
                     // -- last Unread
-                    var lastUnreadExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>()
+                    var lastUnreadExpression = repository.DbAccess.From<PrivateMessage>()
                         .OrderByDescending<PrivateMessage>(x => x.Created).Limit(1);
 
                     lastUnreadExpression.Where(x => x.ToUserId == userId && (x.Flags & 1) != 1);
 
                     lastUnreadSql = lastUnreadExpression
                         .Select(lastUnreadExpression.Column<PrivateMessage>(x => x.Created))
-                        .ToMergedParamsSelectStatement();
+                        .ToInlineSql();
                 }
 
                 var countBuddiesSql = "0";
@@ -1045,39 +1046,39 @@ public static class UserRepositoryExtensions
                 if (showPendingBuddies)
                 {
                     // -- count Buddies
-                    var countBuddiesExpression = OrmLiteConfig.DialectProvider.SqlExpression<Buddy>();
+                    var countBuddiesExpression = repository.DbAccess.From<Buddy>();
 
                     countBuddiesExpression.Where(x => x.ToUserID == userId && x.Approved == false);
 
-                    countBuddiesSql = countBuddiesExpression.Select(Sql.Count("1"))
-                        .ToMergedParamsSelectStatement();
+                    countBuddiesSql = countBuddiesExpression.SelectCount()
+                        .ToInlineSql();
 
                     // -- last Buddy
-                    var lastBuddyExpression = OrmLiteConfig.DialectProvider.SqlExpression<Buddy>()
+                    var lastBuddyExpression = repository.DbAccess.From<Buddy>()
                         .OrderByDescending<Buddy>(x => x.Requested).Limit(1);
 
                     lastBuddyExpression.Where(x => x.ToUserID == userId && x.Approved == false);
 
                     lastBuddySql = lastBuddyExpression
                         .Select(lastBuddyExpression.Column<Buddy>(x => x.Requested))
-                        .ToMergedParamsSelectStatement();
+                        .ToInlineSql();
                 }
 
                 // -- has Buddies
-                var hasBuddiesExpression = OrmLiteConfig.DialectProvider.SqlExpression<Buddy>();
+                var hasBuddiesExpression = repository.DbAccess.From<Buddy>();
 
                 hasBuddiesExpression.Where(x => x.FromUserID == userId || x.ToUserID == userId).Limit(1);
 
-                var hasBuddiesSql = hasBuddiesExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                var hasBuddiesSql = hasBuddiesExpression.SelectCount().ToInlineSql();
 
                 // -- has Private Messages
-                var hasPmsExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
+                var hasPmsExpression = repository.DbAccess.From<PrivateMessage>();
 
                 hasPmsExpression.Where(x =>
                         x.FromUserId == userId && (x.Flags & 2) != 2 || x.ToUserId == userId && (x.Flags & 4) != 4)
                     .Limit(1);
 
-                var hasPmsSql = hasPmsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                var hasPmsSql = hasPmsExpression.SelectCount().ToInlineSql();
 
                 expression.Take(1).Select<User>(a => new
                 {
@@ -1086,25 +1087,25 @@ public static class UserRepositoryExtensions
                     a.SuspendedReason,
                     TimeZoneUser = a.TimeZone,
                     IsGuest =
-                        Sql.Custom<bool>(
-                            $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
-                    ModeratePosts = Sql.Custom($"({moderatePostsSql})"),
-                    WatchTopic = Sql.Custom($"({countWatchTopicsSql})"),
-                    ReceivedThanks = Sql.Custom($"({countThanksSql})"),
-                    Mention = Sql.Custom($"({countMentionSql})"),
-                    Quoted = Sql.Custom($"({countQuotedSql})"),
-                    UnlockedAchievements = Sql.Custom($"({countAchievementsSql})"),
-                    Moderation = Sql.Custom($"({countModerationSql})"),
-                    UnreadPrivate = Sql.Custom($"({countUnreadSql})"),
-                    LastUnreadPrivate = Sql.Custom($"({lastUnreadSql})"),
-                    PendingBuddies = Sql.Custom($"({countBuddiesSql})"),
-                    LastPendingBuddies = Sql.Custom($"({lastBuddySql})"),
-                    NumAlbums = Sql.Custom($"({countAlbumsSql})"),
+                        Sql.Raw<bool>(
+                            $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
+                    ModeratePosts = Sql.Raw<int>($"({moderatePostsSql})"),
+                    WatchTopic = Sql.Raw<int>($"({countWatchTopicsSql})"),
+                    ReceivedThanks = Sql.Raw<int>($"({countThanksSql})"),
+                    Mention = Sql.Raw<int>($"({countMentionSql})"),
+                    Quoted = Sql.Raw<int>($"({countQuotedSql})"),
+                    UnlockedAchievements = Sql.Raw<int>($"({countAchievementsSql})"),
+                    Moderation = Sql.Raw<int>($"({countModerationSql})"),
+                    UnreadPrivate = Sql.Raw<int>($"({countUnreadSql})"),
+                    LastUnreadPrivate = Sql.Raw<DateTime?>($"({lastUnreadSql})"),
+                    PendingBuddies = Sql.Raw<int>($"({countBuddiesSql})"),
+                    LastPendingBuddies = Sql.Raw<DateTime?>($"({lastBuddySql})"),
+                    NumAlbums = Sql.Raw<int>($"({countAlbumsSql})"),
                     UserHasBuddies =
-                        Sql.Custom(
-                            $"sign({OrmLiteConfig.DialectProvider.IsNullFunction(hasBuddiesSql, 0)})"),
-                    UserHasPrivateConversations = Sql.Custom(
-                        $"sign({OrmLiteConfig.DialectProvider.IsNullFunction(hasPmsSql, 0)})")
+                        Sql.Raw<bool>(
+                            $"sign({repository.DbAccess.Dialect.IsNull($"({hasBuddiesSql})", "0")})"),
+                    UserHasPrivateConversations = Sql.Raw<bool>(
+                        $"sign({repository.DbAccess.Dialect.IsNull($"({hasPmsSql})", "0")})")
                 });
 
                 return db.SingleAsync<UserLazyData>(expression);
@@ -1333,7 +1334,7 @@ public static class UserRepositoryExtensions
         /// </returns>
         public Task<List<User>> ListAdminsAsync(int? boardId = null)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            var expression = repository.DbAccess.From<User>();
 
             expression.Join<VAccess>((u, v) => v.UserID == u.ID).Where<VAccess, User>((v, u) =>
                 u.BoardID == (boardId ?? repository.BoardID) && (u.Flags & 4) != 4 && v.IsAdmin > 0 &&
@@ -1429,7 +1430,7 @@ public static class UserRepositoryExtensions
 
             var users = await repository.DbAccess.ExecuteAsync(db =>
             {
-                var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+                var expression = repository.DbAccess.From<User>();
 
                 expression.Where<User>(u => (u.Flags & 2) == 2 && u.BoardID == repository.BoardID && (u.Flags & 4) != 4 &&
                                             timeSinceLastLogin < u.LastVisit);
@@ -1444,10 +1445,10 @@ public static class UserRepositoryExtensions
                     IsCrawler = 0,
                     UserCount = 1,
                     IsActiveExcluded =
-                        Sql.Custom<bool>(
-                            $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&16")})"),
-                    IsGuest = Sql.Custom<bool>(
-                        $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
+                        Sql.Raw<bool>(
+                            $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&16")})"),
+                    IsGuest = Sql.Raw<bool>(
+                        $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
                     u.UserStyle,
                     u.Suspended,
                     u.LastVisit
@@ -1472,7 +1473,7 @@ public static class UserRepositoryExtensions
             {
                 // the users with the moderator access of a group or of their own access mask of the forum
                 // (Moderate > Forum users, only the groups were listed and notified)
-                var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+                var expression = repository.DbAccess.From<User>();
 
                 expression
                     .Join<VAccessFull>((usr, access) => access.UserID == usr.ID)

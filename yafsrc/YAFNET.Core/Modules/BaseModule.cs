@@ -40,7 +40,7 @@ public abstract class BaseModule : Autofac.Module, IHaveSortOrder
 {
     /// <summary>
     ///     The assemblies whose types are registered: the YAF*.dll files of the application folder, the plugins and
-    ///     the loaded Autofac, FarsiLibrary and ServiceStack assemblies (without YAF.Core), sorted by their sort order.
+    ///     the loaded Autofac and FarsiLibrary assemblies (without YAF.Core), sorted by their sort order.
     /// </summary>
     protected readonly static Assembly[] ExtensionAssemblies = LoadExtensionAssemblies();
 
@@ -56,8 +56,7 @@ public abstract class BaseModule : Autofac.Module, IHaveSortOrder
                         .Concat(ForumPlugins.Assemblies)
                         .Concat(
                             AppDomain.CurrentDomain.GetAssemblies().Where(
-                                a => a.FullName.StartsWith("Autofac") || a.FullName.StartsWith("FarsiLibrary")
-                                                                      || a.FullName.StartsWith("ServiceStack.")))
+                                a => a.FullName.StartsWith("Autofac") || a.FullName.StartsWith("FarsiLibrary")))
                         .Except([Assembly.GetExecutingAssembly()]).Where(a => !a.IsDynamic).Distinct()
                         .OrderByDescending(x => x.GetAssemblySortOrder())
         ];

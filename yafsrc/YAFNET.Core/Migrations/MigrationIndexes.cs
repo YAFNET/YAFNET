@@ -23,9 +23,6 @@ namespace YAF.Core.Migrations;
 
 using System;
 using System.Data;
-using System.Linq;
-
-using ServiceStack.DataAnnotations;
 
 /// <summary>
 /// The indexes of the models for the migrations.
@@ -35,9 +32,7 @@ public static class MigrationIndexes
     /// <summary>
     /// Creates the indexes of the model that aren't in the database. An index of the database on the same columns under
     /// another name (e.g. IX_yaf_User_ProviderUserKey of YAF.NET 1.x) is replaced by the index of the model, the index
-    /// isn't there twice. The indexes are compared without the schema diff: on PostgreSQL it reads the columns with a
-    /// second connection, which waited for the lock of a table the migration changed (e.g. a new column of Activity)
-    /// until the command timed out.
+    /// isn't there twice.
     /// </summary>
     /// <typeparam name="T">The model of the table.</typeparam>
     /// <param name="db">The connection of the migration.</param>
@@ -45,35 +40,6 @@ public static class MigrationIndexes
     {
         ArgumentNullException.ThrowIfNull(db);
 
-        var dialect = db.GetDialectProvider();
-        var dbIndexes = dialect.GetTableIndexes(db, new TableRef(typeof(T)));
-
-        if (dbIndexes == null)
-        {
-            return;
-        }
-
-        foreach (var sql in dialect.ToCreateIndexStatements(typeof(T)).Distinct())
-        {
-            var modelIndex = IndexSchema.Parse(sql);
-
-            if (modelIndex?.Name == null
-                || dbIndexes.Exists(index => string.Equals(index.Name, modelIndex.Name, StringComparison.OrdinalIgnoreCase)))
-            {
-                continue;
-            }
-
-            var oldIndex = dbIndexes.Find(
-                index => index is { IsConstraint: false, IsPrimaryKey: false, Where: null } && index.Include.Count == 0
-                         && index.IsUnique == modelIndex.IsUnique
-                         && index.Columns.SequenceEqual(modelIndex.Columns, StringComparer.OrdinalIgnoreCase));
-
-            if (oldIndex != null)
-            {
-                db.DropIndex<T>(oldIndex.Name);
-            }
-
-            db.ExecuteSql(sql);
-        }
+        db.CreateMissingIndexes<T>();
     }
 }

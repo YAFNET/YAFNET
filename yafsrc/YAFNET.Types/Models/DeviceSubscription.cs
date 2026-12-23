@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -71,7 +71,7 @@ public class DeviceSubscription : IEntity, IHaveBoardID
     /// The URL of the push service.
     /// </value>
     [Required]
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string EndPoint { get; set; }
 
     /// <summary>

@@ -99,13 +99,13 @@ public static class UserWarningRepositoryExtensions
         /// <returns>The warnings and moderators (the moderator is null when the user was deleted).</returns>
         public List<Tuple<UserWarning, User>> ListByUser(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserWarning>();
+            var expression = repository.DbAccess.From<UserWarning>();
 
             expression.LeftJoin<User>((w, u) => u.ID == w.WarnedBy)
                 .Where<UserWarning>(w => w.UserID == userId)
                 .OrderByDescending(w => w.Created);
 
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<UserWarning, User>(expression))
+            return repository.DbAccess.Execute(db => db.SelectMulti<UserWarning, User>(expression).ToTuples())
                 .Select(row => Tuple.Create(row.Item1, row.Item2?.ID > 0 ? row.Item2 : null)).ToList();
         }
 
@@ -116,11 +116,11 @@ public static class UserWarningRepositoryExtensions
         /// <returns>The warnings by post.</returns>
         public Dictionary<int, List<UserWarning>> GetTopicWarnings(int topicId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserWarning>();
+            var expression = repository.DbAccess.From<UserWarning>();
 
             expression.Join<Message>((w, m) => m.ID == w.MessageID).Where<Message>(m => m.TopicID == topicId);
 
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression))
+            return repository.DbAccess.Execute(db => db.Select(expression))
                 .GroupBy(w => w.MessageID!.Value)
                 .ToDictionary(g => g.Key, g => g.OrderBy(w => w.Created).ToList());
         }

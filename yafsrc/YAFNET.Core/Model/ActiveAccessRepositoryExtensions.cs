@@ -120,22 +120,18 @@ public static class ActiveAccessRepositoryExtensions
             repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<ActiveAccess>();
+                    var expression = repository.DbAccess.From<ActiveAccess>();
 
-                    expression.Where(
-                        $"{OrmLiteConfig.DialectProvider.DateDiffFunction(
-                            "minute",
-                            expression.Column<ActiveAccess>(x => x.LastActive, true),
-                            OrmLiteConfig.DialectProvider.GetUtcDateFunction())} > {activeTime} ");
-
-                    expression.And(x => x.IsGuestX == false);
+                    var minutes = repository.DbAccess.Dialect.DateDiff(
+                        "minute",
+                        expression.Column<ActiveAccess>(x => x.LastActive, true),
+                        repository.DbAccess.Dialect.UtcNow);
 
                     // the users with a session (on any board)
-                    var active = OrmLiteConfig.DialectProvider.SqlExpression<Active>().Select(a => a.UserID);
+                    var active = repository.DbAccess.From<Active>().Select(a => a.UserID);
 
-                    expression.And(x => !Sql.In(x.UserID, active));
-
-                    return db.Connection.Delete(expression);
+                    return db.Delete<ActiveAccess>(
+                        x => Sql.Raw<int>(minutes) > activeTime && x.IsGuestX == false && !Sql.In(x.UserID, active));
                 });
         }
     }

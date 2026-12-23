@@ -76,13 +76,13 @@ public static class GroupRepositoryExtensions
             return repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Group>();
+                    var expression = repository.DbAccess.From<Group>();
 
                     expression.LeftJoin<UserGroup>((g, u) => u.UserID == userId && u.GroupID == g.ID)
                         .Where(g => g.BoardID == boardId).OrderBy<Group>(a => a.Name).Select<Group, UserGroup>(
                             (g, u) => new { GroupID = g.ID, g.Name, u.UserID });
 
-                    return db.Connection.Select<GroupMember>(expression);
+                    return db.Select<GroupMember>(expression);
                 });
         }
 

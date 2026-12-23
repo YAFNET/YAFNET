@@ -88,7 +88,7 @@ public static class IgnoreUserRepositoryExtensions
         /// </returns>
         public Task<List<User>> IgnoredUsersAsync(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<IgnoreUser>();
+            var expression = repository.DbAccess.From<IgnoreUser>();
 
             expression.Join<User>((i, u) => u.ID == i.IgnoredUserID).Where<IgnoreUser>(u => u.UserID == userId);
 

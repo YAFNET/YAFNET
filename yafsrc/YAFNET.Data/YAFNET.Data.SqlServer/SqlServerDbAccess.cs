@@ -32,6 +32,11 @@ public class SqlServerDbAccess : DbAccessBase
     public const string ProviderTypeName = "Microsoft.Data.SqlClient";
 
     /// <summary>
+    /// The dialect of all connections, it keeps the prepared parts of the statements.
+    /// </summary>
+    private readonly static SqlServerDialect ForumDialect = new(new DialectOptions { Naming = new ForumNamingStrategy() });
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="SqlServerDbAccess"/> class.
     /// </summary>
     /// <param name="dbProviderFactory">
@@ -41,4 +46,9 @@ public class SqlServerDbAccess : DbAccessBase
         : base(dbProviderFactory, new SqlServerDbInformation())
     {
     }
+
+    /// <summary>
+    /// Gets the SQL dialect with the table names of the forum.
+    /// </summary>
+    public override Dialect Dialect => ForumDialect;
 }

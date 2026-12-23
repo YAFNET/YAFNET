@@ -80,8 +80,7 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
 
         var builder = new SqliteConnectionStringBuilder(settings.ConnectionString);
 
-        // the SQLite library of Microsoft.Data.Sqlite checks foreign keys by default, System.Data.SQLite doesn't:
-        // YAF deletes rows in an order which depends on that (e.g. a board with its forums and users)
+        // the SQLite library checks foreign keys by default: YAF deletes rows in an order which does not fit to that (e.g. a board with its forums and users)
         if (!builder.ContainsKey("foreign keys") || builder.ForeignKeys == null)
         {
             builder.ForeignKeys = false;
@@ -110,6 +109,12 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
         if (!builder.ContainsKey("synchronous") && !builder.ContainsKey("journal mode"))
         {
             builder.SyncMode = SynchronizationModes.Normal;
+        }
+
+        // the SQLite library checks foreign keys by default, see above
+        if (!builder.ContainsKey("foreign keys"))
+        {
+            builder.ForeignKeys = false;
         }
 
         return builder.ConnectionString;
@@ -146,10 +151,10 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
-    /// <param name="dbCommand">
-    /// The database command.
+    /// <param name="db">
+    /// The database connection.
     /// </param>
-    public bool CreateViews(IDbAccess dbAccess, IDbCommand dbCommand)
+    public bool CreateViews(IDbAccess dbAccess, IDbConnection db)
     {
         var vaccessGroupSelect = new StringBuilder();
 
@@ -173,15 +178,15 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
 
         vaccessGroupSelect.Append(" from");
 
-        vaccessGroupSelect.Append($" {dbCommand.Connection.GetTableName<UserGroup>()} AS b");
+        vaccessGroupSelect.Append($" {db.GetTableName<UserGroup>()} AS b");
         vaccessGroupSelect.Append(
-            $" INNER JOIN {dbCommand.Connection.GetTableName<ForumAccess>()} AS c on c.GroupID=b.GroupID");
+            $" INNER JOIN {db.GetTableName<ForumAccess>()} AS c on c.GroupID=b.GroupID");
         vaccessGroupSelect.Append(
-            $" INNER JOIN {dbCommand.Connection.GetTableName<AccessMask>()} AS d on d.AccessMaskID=c.AccessMaskID");
+            $" INNER JOIN {db.GetTableName<AccessMask>()} AS d on d.AccessMaskID=c.AccessMaskID");
         vaccessGroupSelect.Append(
-            $" INNER JOIN {dbCommand.Connection.GetTableName<Group>()} AS e on e.GroupID=b.GroupID");
+            $" INNER JOIN {db.GetTableName<Group>()} AS e on e.GroupID=b.GroupID");
 
-        dbCommand.Connection.CreateView<VaccessGroup>(vaccessGroupSelect);
+        db.CreateView<VaccessGroup>(vaccessGroupSelect.ToString());
 
         var vaccessNullSelect = new StringBuilder();
 
@@ -203,9 +208,9 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
 
         vaccessNullSelect.Append(" from");
 
-        vaccessNullSelect.Append($" {dbCommand.Connection.GetTableName<User>()} AS a");
+        vaccessNullSelect.Append($" {db.GetTableName<User>()} AS a");
 
-        dbCommand.Connection.CreateView<VaccessNull>(vaccessNullSelect);
+        db.CreateView<VaccessNull>(vaccessNullSelect.ToString());
 
         var vaccessUserSelect = new StringBuilder();
 
@@ -226,11 +231,11 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
         vaccessUserSelect.Append("c.Flags & 256 AS DeleteAccess");
 
         vaccessUserSelect.Append(" from");
-        vaccessUserSelect.Append($" {dbCommand.Connection.GetTableName<UserForum>()} AS b");
+        vaccessUserSelect.Append($" {db.GetTableName<UserForum>()} AS b");
         vaccessUserSelect.Append(
-            $" INNER JOIN {dbCommand.Connection.GetTableName<AccessMask>()} AS c on c.AccessMaskID=b.AccessMaskID");
+            $" INNER JOIN {db.GetTableName<AccessMask>()} AS c on c.AccessMaskID=b.AccessMaskID");
 
-        dbCommand.Connection.CreateView<VaccessUser>(vaccessUserSelect);
+        db.CreateView<VaccessUser>(vaccessUserSelect.ToString());
 
         var vaccessFullSelect = new StringBuilder();
 
@@ -249,9 +254,9 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
         vaccessFullSelect.Append("c.Flags & 256 AS DeleteAccess,");
         vaccessFullSelect.Append("0 AS AdminGroup ");
 
-        vaccessFullSelect.Append($"FROM {dbCommand.Connection.GetTableName<UserForum>()} AS b ");
+        vaccessFullSelect.Append($"FROM {db.GetTableName<UserForum>()} AS b ");
 
-        vaccessFullSelect.Append($"INNER JOIN {dbCommand.Connection.GetTableName<AccessMask>()} AS c ");
+        vaccessFullSelect.Append($"INNER JOIN {db.GetTableName<AccessMask>()} AS c ");
 
         vaccessFullSelect.Append("ON c.AccessMaskID = b.AccessMaskID ");
 
@@ -271,16 +276,16 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
         vaccessFullSelect.Append("d.Flags & 256 AS DeleteAccess,");
         vaccessFullSelect.Append("e.Flags & 1 AS AdminGroup");
 
-        vaccessFullSelect.Append($" FROM {dbCommand.Connection.GetTableName<UserGroup>()} AS b");
+        vaccessFullSelect.Append($" FROM {db.GetTableName<UserGroup>()} AS b");
 
         vaccessFullSelect.Append(
-            $" INNER JOIN {dbCommand.Connection.GetTableName<ForumAccess>()} AS c ON c.GroupID = b.GroupID ");
+            $" INNER JOIN {db.GetTableName<ForumAccess>()} AS c ON c.GroupID = b.GroupID ");
 
         vaccessFullSelect.Append(
-            $" INNER JOIN {dbCommand.Connection.GetTableName<AccessMask>()} AS d ON d.AccessMaskID = c.AccessMaskID ");
+            $" INNER JOIN {db.GetTableName<AccessMask>()} AS d ON d.AccessMaskID = c.AccessMaskID ");
 
         vaccessFullSelect.Append(
-            $" INNER JOIN {dbCommand.Connection.GetTableName<Group>()} e ON e.GroupID = b.GroupID ");
+            $" INNER JOIN {db.GetTableName<Group>()} e ON e.GroupID = b.GroupID ");
 
         vaccessFullSelect.Append(" UNION ALL ");
         vaccessFullSelect.Append(" SELECT ");
@@ -298,9 +303,9 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
         vaccessFullSelect.Append("0 AS DeleteAccess,");
         vaccessFullSelect.Append("0 AS AdminGroup ");
 
-        vaccessFullSelect.Append($"FROM {dbCommand.Connection.GetTableName<User>()} AS a");
+        vaccessFullSelect.Append($"FROM {db.GetTableName<User>()} AS a");
 
-        dbCommand.Connection.CreateView<VAccessFull>(vaccessFullSelect);
+        db.CreateView<VAccessFull>(vaccessFullSelect.ToString());
 
         var vaccessSelect = new StringBuilder();
 
@@ -313,12 +318,12 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
         vaccessSelect.Append("MAX(b.Flags & 8) AS IsForumModerator,");
         vaccessSelect.Append("(SELECT COUNT(1) AS Expr1 ");
 
-        vaccessSelect.Append($"FROM {dbCommand.Connection.GetTableName<UserGroup>()} AS v");
-        vaccessSelect.Append($" INNER JOIN {dbCommand.Connection.GetTableName<Group>()} AS w ON v.GroupID = w.GroupID");
+        vaccessSelect.Append($"FROM {db.GetTableName<UserGroup>()} AS v");
+        vaccessSelect.Append($" INNER JOIN {db.GetTableName<Group>()} AS w ON v.GroupID = w.GroupID");
 
-        vaccessSelect.Append($" CROSS JOIN {dbCommand.Connection.GetTableName<ForumAccess>()} AS x");
+        vaccessSelect.Append($" CROSS JOIN {db.GetTableName<ForumAccess>()} AS x");
 
-        vaccessSelect.Append($" CROSS JOIN {dbCommand.Connection.GetTableName<AccessMask>()} AS y");
+        vaccessSelect.Append($" CROSS JOIN {db.GetTableName<AccessMask>()} AS y");
 
         vaccessSelect.Append(" WHERE(v.UserID = a.UserID)");
         vaccessSelect.Append(" AND(x.GroupID = w.GroupID)");
@@ -335,17 +340,17 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
         vaccessSelect.Append("MAX(x_1.EditAccess) AS EditAccess,");
         vaccessSelect.Append("MAX(x_1.DeleteAccess) AS DeleteAccess");
 
-        vaccessSelect.Append($" FROM {dbCommand.Connection.GetTableName<VAccessFull>()} x_1 ");
+        vaccessSelect.Append($" FROM {db.GetTableName<VAccessFull>()} x_1 ");
 
         vaccessSelect.Append(
-            $" INNER JOIN {dbCommand.Connection.GetTableName<UserGroup>()} AS a ON a.UserID = x_1.UserID ");
+            $" INNER JOIN {db.GetTableName<UserGroup>()} AS a ON a.UserID = x_1.UserID ");
 
         vaccessSelect.Append(
-            $" INNER JOIN {dbCommand.Connection.GetTableName<Group>()} AS b ON b.GroupID = a.GroupID ");
+            $" INNER JOIN {db.GetTableName<Group>()} AS b ON b.GroupID = a.GroupID ");
 
         vaccessSelect.Append(" GROUP BY a.UserID, x_1.ForumID");
 
-        dbCommand.Connection.CreateView<VAccess>(vaccessSelect);
+        db.CreateView<VAccess>(vaccessSelect.ToString());
 
         return true;
     }
@@ -356,11 +361,73 @@ public class SqliteDbInformation : IDbInformation, IHaveServiceLocator
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
-    /// <param name="dbCommand">
-    /// The database command.
+    /// <param name="db">
+    /// The database connection.
     /// </param>
-    public bool CreateIndexViews(IDbAccess dbAccess, IDbCommand dbCommand)
+    public bool CreateIndexViews(IDbAccess dbAccess, IDbConnection db)
     {
         return true;
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the version of the database server.
+    /// </summary>
+    /// <returns>The SQL.</returns>
+    public string GetVersionSql()
+    {
+        return "SELECT sqlite_version()";
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the size of the database.
+    /// </summary>
+    /// <returns>The SQL, it returns the size in MB.</returns>
+    public string GetDatabaseSizeSql()
+    {
+        return "SELECT CAST(ROUND(page_count * page_size / 1048576.0) AS INTEGER) FROM pragma_page_count(), pragma_page_size()";
+    }
+
+    /// <summary>
+    /// Gets the statement that reads the fragmentation of the tables or indexes.
+    /// </summary>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetFragmentationInfoSql()
+    {
+        // SQLite has no such statement
+        return null;
+    }
+
+    /// <summary>
+    /// Gets the statement that frees the unused space of the database.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetShrinkDatabaseSql(string databaseName)
+    {
+        // builds the file again without the unused pages
+        return "VACUUM";
+    }
+
+    /// <summary>
+    /// Gets the statement that builds the indexes again.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <param name="objectQualifier">The start of the table names of the forum.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetReIndexDatabaseSql(string databaseName, string objectQualifier)
+    {
+        return "REINDEX";
+    }
+
+    /// <summary>
+    /// Gets the statement that changes the recovery mode of the database.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <param name="recoveryMode">The recovery mode.</param>
+    /// <returns>The SQL, or <c>null</c> if it is not supported.</returns>
+    public string GetChangeRecoveryModeSql(string databaseName, string recoveryMode)
+    {
+        // SQLite has no recovery mode
+        return null;
     }
 }

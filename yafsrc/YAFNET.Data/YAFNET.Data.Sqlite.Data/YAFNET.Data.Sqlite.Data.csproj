@@ -26,8 +26,8 @@
     <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite.Sqlite.Data\ServiceStack.OrmLite.Sqlite.Data.Core.csproj" />
-    <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite\ServiceStack.OrmLite.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow.Sqlite.Data\SlimRow.Sqlite.Data.csproj" />
+    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow\SlimRow.csproj" />
     <ProjectReference Include="..\..\YAFNET.Configuration\YAFNET.Configuration.csproj" />
     <ProjectReference Include="..\..\YAFNET.Core\YAFNET.Core.csproj" />
     <ProjectReference Include="..\..\YAFNET.Types\YAFNET.Types.csproj" />

@@ -57,7 +57,7 @@ public class SqliteDbBackupProvider : IDbBackupProvider
         return dbAccess.ExecuteAsync(
             async db =>
             {
-                await using var command = ((DbConnection)db.ToDbConnection()).CreateCommand();
+                await using var command = ((DatabaseConnection)db).CreateCommand();
 
                 command.CommandText = "VACUUM INTO @path";
                 command.CommandTimeout = 0;

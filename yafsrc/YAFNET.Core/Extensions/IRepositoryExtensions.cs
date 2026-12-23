@@ -53,7 +53,7 @@ public static class IRepositoryExtensions
         /// </returns>
         public bool DeleteAll()
         {
-            var success = repository.DbAccess.Execute(db => db.Connection.DeleteAll<T>()) > 0;
+            var success = repository.DbAccess.Execute(db => db.DeleteAll<T>()) > 0;
 
             if (success)
             {
@@ -74,7 +74,7 @@ public static class IRepositoryExtensions
         /// </returns>
         public int Delete(Expression<Func<T, bool>> criteria)
         {
-            var deleted = repository.DbAccess.Execute(db => db.Connection.Delete(criteria));
+            var deleted = repository.DbAccess.Execute(db => db.Delete(criteria));
 
             if (deleted > 0)
             {
@@ -129,7 +129,7 @@ public static class IRepositoryExtensions
         /// </returns>
         public bool DeleteById(int id)
         {
-            var success = repository.DbAccess.Execute(db => db.Connection.DeleteById<T>(id)) == 1;
+            var success = repository.DbAccess.Execute(db => db.DeleteById<T>(id)) == 1;
             if (success)
             {
                 repository.FireDeleted();
@@ -181,7 +181,7 @@ public static class IRepositoryExtensions
     /// <typeparam name="T">
     /// The type parameter.
     /// </typeparam>
-    extension<T>(IRepository<T> repository) where T : IEntity, IHaveBoardID, new()
+    extension<T>(IRepository<T> repository) where T : class, IEntity, IHaveBoardID, new()
     {
         /// <summary>
         /// Gets all entities of the board, or of the current board if none is specified.
@@ -196,7 +196,7 @@ public static class IRepositoryExtensions
         {
             var newBoardId = boardId ?? repository.BoardID;
 
-            return repository.DbAccess.Execute(db => db.Connection.Where<T>(new { BoardID = newBoardId }));
+            return repository.DbAccess.Execute(db => db.Where<T>(new { BoardID = newBoardId }));
         }
 
         /// <summary>
@@ -237,7 +237,7 @@ public static class IRepositoryExtensions
         {
             ArgumentNullException.ThrowIfNull(entity);
 
-            var newId = repository.DbAccess.Execute(db => db.Connection.Insert(entity, selectIdentity));
+            var newId = repository.DbAccess.Execute(db => db.Insert(entity, selectIdentity));
 
             repository.FireNew();
 
@@ -274,7 +274,7 @@ public static class IRepositoryExtensions
 
     /// <param name="repository">The repository.</param>
     /// <typeparam name="T">The Model.</typeparam>
-    extension<T>(IRepository<T> repository) where T : IEntity
+    extension<T>(IRepository<T> repository) where T : class, IEntity
     {
         /// <summary>
         /// Uses the most optimal approach to bulk insert multiple rows for each RDBMS provider.
@@ -287,10 +287,7 @@ public static class IRepositoryExtensions
             repository.DbAccess.Execute(
                 db =>
                 {
-                    db.Connection.BulkInsert(insertList, new BulkInsertConfig
-                    {
-                        Mode = BulkInsertMode.Sql
-                    });
+                    db.BulkInsert(insertList);
                     return insertList.Count;
                 });
         }
@@ -306,10 +303,7 @@ public static class IRepositoryExtensions
             await repository.DbAccess.ExecuteAsync(
                 async db =>
                 {
-                    await db.BulkInsertAsync(insertList, new BulkInsertConfig
-                    {
-                        Mode = BulkInsertMode.Sql
-                    });
+                    await db.BulkInsertAsync(insertList);
                     return insertList.Count;
                 });
         }
@@ -442,7 +436,7 @@ public static class IRepositoryExtensions
         /// </returns>
         public int UpdateAdd(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null,
-            Action<IDbCommand> commandFilter = null)
+            Action<DbCommand> commandFilter = null)
         {
             return repository.DbAccess.UpdateAdd(updateFields, where, commandFilter);
         }
@@ -468,7 +462,7 @@ public static class IRepositoryExtensions
         /// </returns>
         public Task<int> UpdateAddAsync(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null,
-            Action<IDbCommand> commandFilter = null)
+            Action<DbCommand> commandFilter = null)
         {
             return repository.DbAccess.UpdateAddAsync(updateFields, where, commandFilter);
         }
@@ -562,7 +556,7 @@ public static class IRepositoryExtensions
         /// <returns>The number of rows.</returns>
         public long Count(Expression<Func<T, bool>> criteria)
         {
-            return repository.DbAccess.Execute(db => db.Connection.Count(criteria));
+            return repository.DbAccess.Execute(db => db.Count(criteria));
         }
 
         /// <summary>
@@ -576,13 +570,8 @@ public static class IRepositoryExtensions
         }
     }
 
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
-    extension<T>(IRepository<T> repository) where T : IEntity, IHaveID, new()
+    // "new(" is documented on the first block of this declaration (the compiler merges the comments of the blocks)
+    extension<T>(IRepository<T> repository) where T : class, IEntity, IHaveID, new()
     {
         /// <summary>
         /// Gets a single entity by its ID.
@@ -599,7 +588,7 @@ public static class IRepositoryExtensions
         public T GetById(int id, bool includeReference = false)
         {
             return repository.DbAccess.Execute(
-                db => includeReference ? db.Connection.LoadSingleById<T>(id) : db.Connection.SingleById<T>(id));
+                db => includeReference ? db.LoadSingleById<T>(id) : db.SingleById<T>(id));
         }
 
         /// <summary>
@@ -621,13 +610,8 @@ public static class IRepositoryExtensions
         }
     }
 
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
-    extension<T>(IRepository<T> repository) where T : IEntity, new()
+    // "new(" is documented on the first block of this declaration (the compiler merges the comments of the blocks)
+    extension<T>(IRepository<T> repository) where T : class, IEntity, new()
     {
         /// <summary>
         /// Gets the entities with the primary key ids.
@@ -640,7 +624,7 @@ public static class IRepositoryExtensions
         /// </returns>
         public List<T> GetByIds(IEnumerable idValues)
         {
-            return repository.DbAccess.Execute(db => db.Connection.SelectByIds<T>(idValues));
+            return repository.DbAccess.Execute(db => db.SelectByIds<T>(idValues));
         }
 
         /// <summary>
@@ -652,7 +636,7 @@ public static class IRepositoryExtensions
         /// </returns>
         public T GetSingle(Expression<Func<T, bool>> criteria)
         {
-            return repository.DbAccess.Execute(db => db.Connection.Single(criteria));
+            return repository.DbAccess.Execute(db => db.Single(criteria));
         }
 
         /// <summary>
@@ -681,7 +665,7 @@ public static class IRepositoryExtensions
         {
             ArgumentNullException.ThrowIfNull(criteria);
 
-            return repository.DbAccess.Execute(db => db.Connection.Select(criteria));
+            return repository.DbAccess.Execute(db => db.Select(criteria));
         }
 
         /// <summary>
@@ -705,7 +689,7 @@ public static class IRepositoryExtensions
         /// </returns>
         public List<T> GetAll()
         {
-            return repository.DbAccess.Execute(db => db.Connection.Select<T>());
+            return repository.DbAccess.Execute(db => db.Select<T>());
         }
 
         /// <summary>
@@ -738,11 +722,11 @@ public static class IRepositoryExtensions
         {
             ArgumentNullException.ThrowIfNull(criteria);
 
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<T>();
+            var expression = repository.DbAccess.From<T>();
 
             expression.Where(criteria).OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
 
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+            return repository.DbAccess.Execute(db => db.Select(expression));
         }
 
         /// <summary>
@@ -760,7 +744,7 @@ public static class IRepositoryExtensions
         {
             ArgumentNullException.ThrowIfNull(criteria);
 
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<T>();
+            var expression = repository.DbAccess.From<T>();
 
             expression.Where(criteria).OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
 

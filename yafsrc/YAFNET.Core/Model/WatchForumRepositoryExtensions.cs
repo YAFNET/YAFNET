@@ -96,12 +96,12 @@ public static class WatchForumRepositoryExtensions
             int pageIndex = 0,
             int pageSize = 10000000)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<WatchForum>();
+            var expression = repository.DbAccess.From<WatchForum>();
 
             expression.Join<Forum>((a, b) => b.ID == a.ForumID).Where<WatchForum>(b => b.UserID == userId)
                 .OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
 
-            return repository.DbAccess.ExecuteAsync(db => db.LoadSelectAsync(expression));
+            return repository.DbAccess.ExecuteAsync(db => db.LoadSelectAsync<WatchForum>(expression));
         }
     }
 }

@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -57,7 +57,7 @@ public class Medal : IEntity, IHaveBoardID, IHaveID
     /// Gets or sets the description of the medal.
     /// </summary>
     /// <value>The description of the medal.</value>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Description { get; set; }
 
     /// <summary>

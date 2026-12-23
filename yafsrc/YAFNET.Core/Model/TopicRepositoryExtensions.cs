@@ -25,6 +25,7 @@ namespace YAF.Core.Model;
 
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq.Expressions;
 
 using Microsoft.Extensions.Logging;
@@ -54,7 +55,7 @@ public static class TopicRepositoryExtensions
         /// </returns>
         public Task<Topic> GetTopicFromMessageAsync(int messageId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+            var expression = repository.DbAccess.From<Message>();
 
             expression.Join<Topic>((m, t) => t.ID == m.TopicID).Where<Message>(m => m.ID == messageId).Take(1);
 
@@ -279,7 +280,7 @@ public static class TopicRepositoryExtensions
                 (t.Flags & 8) != 8 && t.TopicMovedID == null && t.LastPosted != null && t.LastPosted > sinceDate
                 && t.LastPosted < toDate;
 
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<WatchTopic>();
+            var expression = repository.DbAccess.From<WatchTopic>();
 
             return repository.DbAccess.Execute(
                 db =>
@@ -296,7 +297,7 @@ public static class TopicRepositoryExtensions
 
                     // -- count total (the user's watched topics, same filter as the list).
                     // The parameters are inlined, otherwise they would be bound to the outer query's parameters.
-                    var countTotalExpression = db.Connection.From<WatchTopic>().Join<Topic>((w, t) => t.ID == w.TopicID)
+                    var countTotalExpression = db.From<WatchTopic>().Join<Topic>((w, t) => t.ID == w.TopicID)
                         .Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
                         .Join<Topic, ActiveAccess>((t, x) => x.ForumID == t.ForumID)
                         .Where<WatchTopic>(w => w.UserID == userId)
@@ -307,18 +308,18 @@ public static class TopicRepositoryExtensions
                     expression.OrderByDescending<Topic>(t => t.LastPosted).Page(pageIndex + 1, pageSize);
 
                     var countTotalSql = countTotalExpression
-                        .Select(Sql.Count($"{countTotalExpression.Column<Topic>(x => x.ID, true)}"))
-                        .ToMergedParamsSelectStatement();
+                        .SelectCount(countTotalExpression.Column<Topic>(x => x.ID, true))
+                        .ToInlineSql();
 
                     // -- count deleted posts
-                    var countDeletedExpression = db.Connection.From<Message>(db.Connection.TableAlias("mes"));
+                    var countDeletedExpression = db.From<Message>("mes");
                     countDeletedExpression.Where(
                         $"""
                          mes.{countDeletedExpression.Column<Message>(x => x.TopicID)}={expression.Column<Topic>(x => x.ID, true)}
                                                              and (mes.{countDeletedExpression.Column<Message>(x => x.Flags)} & 8) = 8
                                                              and mes.{countDeletedExpression.Column<Message>(x => x.UserID)}={userId}
                          """);
-                    var countDeletedSql = countDeletedExpression.Select(Sql.Count("1")).ToSelectStatement();
+                    var countDeletedSql = countDeletedExpression.SelectCount().ToInlineSql();
 
                     var lastTopicAccessSql = "NULL";
                     var lastForumAccessSql = "NULL";
@@ -326,7 +327,7 @@ public static class TopicRepositoryExtensions
                     if (findLastRead)
                     {
                         var topicAccessExpression =
-                            db.Connection.From<TopicReadTracking>(db.Connection.TableAlias("y"));
+                            db.From<TopicReadTracking>("y");
                         topicAccessExpression.Where(
                             $"""
                              y.{topicAccessExpression.Column<TopicReadTracking>(y => y.TopicID)}={expression.Column<Topic>(x => x.ID, true)}
@@ -334,10 +335,10 @@ public static class TopicRepositoryExtensions
                              """);
                         lastTopicAccessSql = topicAccessExpression.Select(
                                 $"{topicAccessExpression.Column<TopicReadTracking>(x => x.LastAccessDate)}").Limit(1)
-                            .ToSelectStatement();
+                            .ToInlineSql();
 
                         var forumAccessExpression =
-                            db.Connection.From<ForumReadTracking>(db.Connection.TableAlias("x"));
+                            db.From<ForumReadTracking>("x");
                         forumAccessExpression.Where(
                             $"""
                              x.{forumAccessExpression.Column<ForumReadTracking>(x => x.ForumID)}={expression.Column<Topic>(x => x.ForumID, true)}
@@ -345,38 +346,38 @@ public static class TopicRepositoryExtensions
                              """);
                         lastForumAccessSql = forumAccessExpression.Select(
                                 $"{forumAccessExpression.Column<ForumReadTracking>(x => x.LastAccessDate)}").Limit(1)
-                            .ToSelectStatement();
+                            .ToInlineSql();
                     }
 
                     // -- last user
-                    var lastUserNameExpression = db.Connection.From<User>(db.Connection.TableAlias("usr"));
+                    var lastUserNameExpression = db.From<User>("usr");
                     lastUserNameExpression.Where(
                         $"""
                          usr.{lastUserNameExpression.Column<User>(x => x.ID)}=
                                                             {expression.Column<Topic>(x => x.LastUserID, true)}
                          """);
                     var lastUserNameSql = lastUserNameExpression.Select(
-                        $"{lastUserNameExpression.Column<User>(x => x.Name)}").Limit(1).ToSelectStatement();
+                        $"{lastUserNameExpression.Column<User>(x => x.Name)}").Limit(1).ToInlineSql();
 
                     var lastUserDisplayNameSql = lastUserNameExpression.Select(
-                        $"{lastUserNameExpression.Column<User>(x => x.DisplayName)}").Limit(1).ToSelectStatement();
+                        $"{lastUserNameExpression.Column<User>(x => x.DisplayName)}").Limit(1).ToInlineSql();
 
                     var lastUserSuspendedSql = lastUserNameExpression.Select(
-                        $"{lastUserNameExpression.Column<User>(x => x.Suspended)}").Limit(1).ToSelectStatement();
+                        $"{lastUserNameExpression.Column<User>(x => x.Suspended)}").Limit(1).ToInlineSql();
 
                     var lastUserStyleSql = lastUserNameExpression.Select(
-                        $"{lastUserNameExpression.Column<User>(x => x.UserStyle)}").Limit(1).ToSelectStatement();
+                        $"{lastUserNameExpression.Column<User>(x => x.UserStyle)}").Limit(1).ToInlineSql();
 
                     // -- last message
-                    var lastMessageExpression = db.Connection.From<Message>(db.Connection.TableAlias("fm"));
+                    var lastMessageExpression = db.From<Message>("fm");
                     lastMessageExpression.Where(
                         $"""
                          fm.{lastMessageExpression.Column<Message>(x => x.ID)}=
-                         {OrmLiteConfig.DialectProvider.IsNullFunction(expression.Column<Topic>(x => x.TopicMovedID, true), expression.Column<Topic>(x => x.LastMessageID, true))}
+                         {repository.DbAccess.Dialect.IsNull(expression.Column<Topic>(x => x.TopicMovedID, true), expression.Column<Topic>(x => x.LastMessageID, true))}
                          """);
 
                     var lastMessageSql = lastMessageExpression.Select(
-                        $"{lastMessageExpression.Column<Message>(x => x.MessageText)}").Limit(1).ToSelectStatement();
+                        $"{lastMessageExpression.Column<Message>(x => x.MessageText)}").Limit(1).ToInlineSql();
 
                     expression.Select<Topic, User, Forum>(
                         (c, b, d) => new
@@ -396,14 +397,14 @@ public static class TopicRepositoryExtensions
                             StarterDisplay =
                                 c.UserDisplayName ?? b.DisplayName,
                             Replies = c.NumPosts - 1,
-                            NumPostsDeleted = Sql.Custom($"({countDeletedSql})"),
+                            NumPostsDeleted = Sql.Raw<int>($"({countDeletedSql})"),
                             c.Views,
                             c.LastPosted,
                             c.LastUserID,
-                            LastUserName = Sql.Custom($"({lastUserNameSql})"),
-                            LastUserDisplayName = Sql.Custom($"({lastUserDisplayNameSql})"),
-                            LastUserSuspended = Sql.Custom($"({lastUserSuspendedSql})"),
-                            LastUserStyle = Sql.Custom($"({lastUserStyleSql})"),
+                            LastUserName = Sql.Raw<string>($"({lastUserNameSql})"),
+                            LastUserDisplayName = Sql.Raw<string>($"({lastUserDisplayNameSql})"),
+                            LastUserSuspended = Sql.Raw<DateTime?>($"({lastUserSuspendedSql})"),
+                            LastUserStyle = Sql.Raw<string>($"({lastUserStyleSql})"),
                             c.LastMessageFlags,
                             c.LastMessageID,
                             LastTopicID = c.ID,
@@ -412,18 +413,18 @@ public static class TopicRepositoryExtensions
                             c.Priority,
                             c.PollID,
                             ForumFlags = d.Flags,
-                            LastMessage = Sql.Custom($"({lastMessageSql})"),
+                            LastMessage = Sql.Raw<string>($"({lastMessageSql})"),
                             StarterStyle = b.UserStyle,
                             StarterSuspended = b.Suspended,
-                            LastForumAccess = Sql.Custom($"({lastForumAccessSql})"),
-                            LastTopicAccess = Sql.Custom($"({lastTopicAccessSql})"),
+                            LastForumAccess = Sql.Raw<DateTime?>($"({lastForumAccessSql})"),
+                            LastTopicAccess = Sql.Raw<DateTime?>($"({lastTopicAccessSql})"),
                             c.TopicImage,
                             c.Version,
                             ForumVersions = d.Versions,
-                            TotalRows = Sql.Custom($"({countTotalSql})")
+                            TotalRows = Sql.Raw<int>($"({countTotalSql})")
                         });
 
-                    return db.Connection.Select<PagedTopic>(expression);
+                    return db.Select<PagedTopic>(expression);
                 });
         }
 
@@ -525,7 +526,7 @@ public static class TopicRepositoryExtensions
             int numOfPostsToRetrieve,
             int pageUserId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+            var expression = repository.DbAccess.From<Message>();
 
             expression.Join<Topic>((m, t) => m.ID == t.LastMessageID).Join<Topic, User>((t, u) => u.ID == t.LastUserID)
                 .Join<Topic, Forum>((c, d) => d.ID == c.ForumID).Join<Forum, Category>((d, e) => e.ID == d.CategoryID)
@@ -536,7 +537,7 @@ public static class TopicRepositoryExtensions
                                               (message.Flags & 8) != 8 && topic.LastPosted != null)
                 .OrderByDescending<Message>(x => x.Posted).Take(numOfPostsToRetrieve);
 
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Message, Topic, User>(expression));
+            return repository.DbAccess.Execute(db => db.SelectMulti<Message, Topic, User>(expression).ToTuples());
         }
 
         /// <summary>
@@ -559,7 +560,7 @@ public static class TopicRepositoryExtensions
             int pageUserId,
             int topicLimit)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+            var expression = repository.DbAccess.From<Topic>();
 
             return repository.DbAccess.Execute(
                 db =>
@@ -588,7 +589,7 @@ public static class TopicRepositoryExtensions
                             LastMessageFlags = m.Flags
                         });
 
-                    return db.Connection.Select<LatestTopic>(expression);
+                    return db.Select<LatestTopic>(expression);
                 });
         }
 
@@ -627,7 +628,7 @@ public static class TopicRepositoryExtensions
             bool findLastRead,
             int sortOrder = 0)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+            var expression = repository.DbAccess.From<Topic>();
 
             return repository.DbAccess.Execute(
                 db =>
@@ -635,8 +636,8 @@ public static class TopicRepositoryExtensions
                     expression.Join<Message>((t, m) => m.ID == t.LastMessageID).Join<Forum>((t, f) => f.ID == t.ForumID)
                         .Join<User>((t, u) => u.ID == t.UserID)
                         .Join<User>(
-                            (t, lastUser) => Sql.TableAlias(lastUser.ID, "lastUser") == t.LastUserID,
-                            db.Connection.TableAlias("lastUser")).Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
+                            (t, lastUser) => Sql.Alias(lastUser.ID, "lastUser") == t.LastUserID,
+                            "lastUser").Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
                         .Join<Forum, VAccess>((f, x) => x.ForumID == f.ID);
 
                     if (showNoCountPosts)
@@ -675,7 +676,7 @@ public static class TopicRepositoryExtensions
                     if (findLastRead)
                     {
                         var forumReadTrackExpression =
-                            db.Connection.From<ForumReadTracking>(db.Connection.TableAlias("x"));
+                            db.From<ForumReadTracking>("x");
                         forumReadTrackExpression.Where(
                             $"""
                              x.{forumReadTrackExpression.Column<ForumReadTracking>(x => x.ForumID)}={expression.Column<Forum>(f => f.ID, true)}
@@ -683,10 +684,10 @@ public static class TopicRepositoryExtensions
                              """);
                         var forumReadTrackSql = forumReadTrackExpression
                             .Select($"{forumReadTrackExpression.Column<ForumReadTracking>(x => x.LastAccessDate)}")
-                            .Limit(1).ToSelectStatement();
+                            .Limit(1).ToInlineSql();
 
                         var topicReadTrackExpression =
-                            db.Connection.From<TopicReadTracking>(db.Connection.TableAlias("x"));
+                            db.From<TopicReadTracking>("x");
                         topicReadTrackExpression.Where(
                             $"""
                              x.{topicReadTrackExpression.Column<TopicReadTracking>(x => x.TopicID)}={expression.Column<Topic>(t => t.ID, true)}
@@ -694,7 +695,7 @@ public static class TopicRepositoryExtensions
                              """);
                         var topicReadTrackSql = topicReadTrackExpression
                             .Select($"{topicReadTrackExpression.Column<TopicReadTracking>(x => x.LastAccessDate)}")
-                            .Limit(1).ToSelectStatement();
+                            .Limit(1).ToInlineSql();
 
                         expression.Take(numOfPostsToRetrieve).Select<Topic, Message, Forum, User, User>(
                             (t, m, f, u, lastUser) => new
@@ -717,12 +718,12 @@ public static class TopicRepositoryExtensions
                                 t.Views,
                                 t.Posted,
                                 LastMessage = m.MessageText,
-                                LastUserName = Sql.TableAlias(lastUser.Name, "lastUser"),
-                                LastUserDisplayName = Sql.TableAlias(lastUser.DisplayName, "lastUser"),
-                                LastUserStyle = Sql.TableAlias(lastUser.UserStyle, "lastUser"),
-                                LastUserSuspended = Sql.TableAlias(lastUser.Suspended, "lastUser"),
-                                LastForumAccess = Sql.Custom($"({forumReadTrackSql})"),
-                                LastTopicAccess = Sql.Custom($"({topicReadTrackSql})")
+                                LastUserName = Sql.Alias(lastUser.Name, "lastUser"),
+                                LastUserDisplayName = Sql.Alias(lastUser.DisplayName, "lastUser"),
+                                LastUserStyle = Sql.Alias(lastUser.UserStyle, "lastUser"),
+                                LastUserSuspended = Sql.Alias(lastUser.Suspended, "lastUser"),
+                                LastForumAccess = Sql.Raw<DateTime?>($"({forumReadTrackSql})"),
+                                LastTopicAccess = Sql.Raw<DateTime?>($"({topicReadTrackSql})")
                             });
                     }
                     else
@@ -748,16 +749,16 @@ public static class TopicRepositoryExtensions
                                 t.Views,
                                 t.Posted,
                                 LastMessage = m.MessageText,
-                                LastUserName = Sql.TableAlias(lastUser.Name, "lastUser"),
-                                LastUserDisplayName = Sql.TableAlias(lastUser.DisplayName, "lastUser"),
-                                LastUserStyle = Sql.TableAlias(lastUser.UserStyle, "lastUser"),
-                                LastUserSuspended = Sql.TableAlias(lastUser.Suspended, "lastUser"),
-                                LastForumAccess = Sql.Custom("(NULL)"),
-                                LastTopicAccess = Sql.Custom("(NULL)")
+                                LastUserName = Sql.Alias(lastUser.Name, "lastUser"),
+                                LastUserDisplayName = Sql.Alias(lastUser.DisplayName, "lastUser"),
+                                LastUserStyle = Sql.Alias(lastUser.UserStyle, "lastUser"),
+                                LastUserSuspended = Sql.Alias(lastUser.Suspended, "lastUser"),
+                                LastForumAccess = Sql.Raw<DateTime?>("(NULL)"),
+                                LastTopicAccess = Sql.Raw<DateTime?>("(NULL)")
                             });
                     }
 
-                    return db.Connection.Select<LatestTopic>(expression);
+                    return db.Select<LatestTopic>(expression);
                 });
         }
 
@@ -834,7 +835,7 @@ public static class TopicRepositoryExtensions
             Expression<Func<Topic, ActiveAccess, Category, bool>> whereCriteria,
             bool onlyUnread = false)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+            var expression = repository.DbAccess.From<Topic>();
 
             return repository.DbAccess.Execute(
                 db =>
@@ -846,7 +847,7 @@ public static class TopicRepositoryExtensions
                     expression.Where(whereCriteria);
 
                     // -- count total
-                    var countTotalExpression = db.Connection.From<Topic>().Join<Forum>((t, f) => f.ID == t.ForumID)
+                    var countTotalExpression = db.From<Topic>().Join<Forum>((t, f) => f.ID == t.ForumID)
                         .Join<Forum, ActiveAccess>((f, x) => x.ForumID == f.ID)
                         .Join<Forum, Category>((f, c) => c.ID == f.CategoryID);
 
@@ -859,24 +860,24 @@ public static class TopicRepositoryExtensions
                         var unreadSql = GetUnreadSql(db, expression, userId);
 
                         // a sub query (only columns and the user id, no input of the user)
-                        expression.UnsafeAnd(unreadSql);
-                        countTotalExpression.UnsafeAnd(unreadSql);
+                        expression.And(unreadSql);
+                        countTotalExpression.And(unreadSql);
                     }
 
                     expression.OrderByDescending<Topic>(t => t.LastPosted).Page(pageIndex + 1, pageSize);
 
                     var countTotalSql = countTotalExpression
-                        .Select(Sql.Count($"{countTotalExpression.Column<Topic>(x => x.ID)}")).ToSelectStatement();
+                        .SelectCount(countTotalExpression.Column<Topic>(x => x.ID)).ToInlineSql();
 
                     // -- count deleted posts
-                    var countDeletedExpression = db.Connection.From<Message>(db.Connection.TableAlias("mes"));
+                    var countDeletedExpression = db.From<Message>("mes");
                     countDeletedExpression.Where(
                         $"""
                          mes.{countDeletedExpression.Column<Message>(x => x.TopicID)}={expression.Column<Topic>(x => x.ID, true)}
                                                              and (mes.{countDeletedExpression.Column<Message>(x => x.Flags)} & 8) = 8
                                                              and mes.{countDeletedExpression.Column<Message>(x => x.UserID)}={userId}
                          """);
-                    var countDeletedSql = countDeletedExpression.Select(Sql.Count("1")).ToSelectStatement();
+                    var countDeletedSql = countDeletedExpression.SelectCount().ToInlineSql();
 
                     var lastTopicAccessSql = "NULL";
                     var lastForumAccessSql = "NULL";
@@ -884,7 +885,7 @@ public static class TopicRepositoryExtensions
                     if (findLastRead)
                     {
                         var topicAccessExpression =
-                            db.Connection.From<TopicReadTracking>(db.Connection.TableAlias("y"));
+                            db.From<TopicReadTracking>("y");
                         topicAccessExpression.Where(
                             $"""
                              y.{topicAccessExpression.Column<TopicReadTracking>(y => y.TopicID)}={expression.Column<Topic>(x => x.ID, true)}
@@ -892,10 +893,10 @@ public static class TopicRepositoryExtensions
                              """);
                         lastTopicAccessSql = topicAccessExpression.Select(
                                 $"{topicAccessExpression.Column<TopicReadTracking>(x => x.LastAccessDate)}").Limit(1)
-                            .ToSelectStatement();
+                            .ToInlineSql();
 
                         var forumAccessExpression =
-                            db.Connection.From<ForumReadTracking>(db.Connection.TableAlias("x"));
+                            db.From<ForumReadTracking>("x");
                         forumAccessExpression.Where(
                             $"""
                              x.{forumAccessExpression.Column<ForumReadTracking>(x => x.ForumID)}={expression.Column<Topic>(x => x.ForumID, true)}
@@ -903,49 +904,49 @@ public static class TopicRepositoryExtensions
                              """);
                         lastForumAccessSql = forumAccessExpression.Select(
                                 $"{forumAccessExpression.Column<ForumReadTracking>(x => x.LastAccessDate)}").Limit(1)
-                            .ToSelectStatement();
+                            .ToInlineSql();
                     }
 
                     // -- last user
-                    var lastUserNameExpression = db.Connection.From<User>(db.Connection.TableAlias("usr"));
+                    var lastUserNameExpression = db.From<User>("usr");
                     lastUserNameExpression.Where(
                         $"""
                          usr.{lastUserNameExpression.Column<User>(x => x.ID)}=
                                                             {expression.Column<Topic>(x => x.LastUserID, true)}
                          """);
                     var lastUserNameSql = lastUserNameExpression.Select(
-                        $"{lastUserNameExpression.Column<User>(x => x.Name)}").Limit(1).ToSelectStatement();
+                        $"{lastUserNameExpression.Column<User>(x => x.Name)}").Limit(1).ToInlineSql();
 
                     var lastUserDisplayNameSql = lastUserNameExpression.Select(
-                        $"{lastUserNameExpression.Column<User>(x => x.DisplayName)}").Limit(1).ToSelectStatement();
+                        $"{lastUserNameExpression.Column<User>(x => x.DisplayName)}").Limit(1).ToInlineSql();
 
                     var lastUserSuspendedSql = lastUserNameExpression.Select(
-                        $"{lastUserNameExpression.Column<User>(x => x.Suspended)}").Limit(1).ToSelectStatement();
+                        $"{lastUserNameExpression.Column<User>(x => x.Suspended)}").Limit(1).ToInlineSql();
 
                     var lastUserStyleSql = lastUserNameExpression.Select(
-                        $"{lastUserNameExpression.Column<User>(x => x.UserStyle)}").Limit(1).ToSelectStatement();
+                        $"{lastUserNameExpression.Column<User>(x => x.UserStyle)}").Limit(1).ToInlineSql();
 
                     // -- last message
-                    var lastMessageExpression = db.Connection.From<Message>(db.Connection.TableAlias("fm"));
+                    var lastMessageExpression = db.From<Message>("fm");
                     lastMessageExpression.Where(
                         $"""
                          fm.{lastMessageExpression.Column<Message>(x => x.ID)}=
-                         {OrmLiteConfig.DialectProvider.IsNullFunction(expression.Column<Topic>(x => x.TopicMovedID, true), expression.Column<Topic>(x => x.LastMessageID, true))}
+                         {repository.DbAccess.Dialect.IsNull(expression.Column<Topic>(x => x.TopicMovedID, true), expression.Column<Topic>(x => x.LastMessageID, true))}
                          """);
 
                     var lastMessageSql = lastMessageExpression.Select(
-                        $"{lastMessageExpression.Column<Message>(x => x.MessageText)}").Limit(1).ToSelectStatement();
+                        $"{lastMessageExpression.Column<Message>(x => x.MessageText)}").Limit(1).ToInlineSql();
 
                     // -- first message
-                    var firstMessageExpression = db.Connection.From<Message>(db.Connection.TableAlias("fm"));
+                    var firstMessageExpression = db.From<Message>("fm");
                     firstMessageExpression.Where(
                         $"""
                          fm.{firstMessageExpression.Column<Message>(x => x.TopicID)}=
-                                                            {OrmLiteConfig.DialectProvider.IsNullFunction(expression.Column<Topic>(x => x.TopicMovedID, true),expression.Column<Topic>(x => x.ID, true))}
+                                                            {repository.DbAccess.Dialect.IsNull(expression.Column<Topic>(x => x.TopicMovedID, true),expression.Column<Topic>(x => x.ID, true))}
                                                             and fm.{firstMessageExpression.Column<Message>(x => x.Position)} = 0
                          """);
                     var firstMessageSql = firstMessageExpression.Select(
-                        $"{firstMessageExpression.Column<Message>(x => x.MessageText)}").Limit(1).ToSelectStatement();
+                        $"{firstMessageExpression.Column<Message>(x => x.MessageText)}").Limit(1).ToInlineSql();
 
                     expression.Select<Topic, User, Forum>(
                         (c, b, d) => new
@@ -963,15 +964,15 @@ public static class TopicRepositoryExtensions
                             Starter = c.UserName ?? b.Name,
                             StarterDisplay = c.UserDisplayName ?? b.DisplayName,
                             Replies = c.NumPosts - 1,
-                            NumPostsDeleted = Sql.Custom($"({countDeletedSql})"),
+                            NumPostsDeleted = Sql.Raw<int>($"({countDeletedSql})"),
                             c.Views,
                             c.LastPosted,
                             c.LastUserID,
-                            LastUserName = Sql.Custom($"({lastUserNameSql})"),
-                            LastUserDisplayName = Sql.Custom($"({lastUserDisplayNameSql})"),
-                            LastUserSuspended = Sql.Custom($"({lastUserSuspendedSql})"),
-                            LastUserStyle = Sql.Custom($"({lastUserStyleSql})"),
-                            LastMessage = Sql.Custom($"({lastMessageSql})"),
+                            LastUserName = Sql.Raw<string>($"({lastUserNameSql})"),
+                            LastUserDisplayName = Sql.Raw<string>($"({lastUserDisplayNameSql})"),
+                            LastUserSuspended = Sql.Raw<DateTime?>($"({lastUserSuspendedSql})"),
+                            LastUserStyle = Sql.Raw<string>($"({lastUserStyleSql})"),
+                            LastMessage = Sql.Raw<string>($"({lastMessageSql})"),
                             c.LastMessageFlags,
                             c.LastMessageID,
                             LastTopicID = c.ID,
@@ -981,18 +982,18 @@ public static class TopicRepositoryExtensions
                             c.PollID,
                             ForumFlags = d.Flags,
                             ForumName = d.Name,
-                            FirstMessage = Sql.Custom($"({firstMessageSql})"),
+                            FirstMessage = Sql.Raw<string>($"({firstMessageSql})"),
                             StarterStyle = b.UserStyle,
                             StarterSuspended = b.Suspended,
-                            LastForumAccess = Sql.Custom($"({lastForumAccessSql})"),
-                            LastTopicAccess = Sql.Custom($"({lastTopicAccessSql})"),
+                            LastForumAccess = Sql.Raw<DateTime?>($"({lastForumAccessSql})"),
+                            LastTopicAccess = Sql.Raw<DateTime?>($"({lastTopicAccessSql})"),
                             c.TopicImage,
                             c.Version,
                             ForumVersions = d.Versions,
-                            TotalRows = Sql.Custom($"({countTotalSql})")
+                            TotalRows = Sql.Raw<int>($"({countTotalSql})")
                         });
 
-                    return db.Connection.Select<PagedTopic>(expression);
+                    return db.Select<PagedTopic>(expression);
                 });
         }
 
@@ -1254,7 +1255,7 @@ public static class TopicRepositoryExtensions
             var topics = repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+                    var expression = repository.DbAccess.From<Topic>();
 
                     expression.Join<Forum>((t, f) => f.ID == t.ForumID).Join<Forum, Category>((f, c) => c.ID == f.CategoryID);
 
@@ -1272,9 +1273,9 @@ public static class TopicRepositoryExtensions
                     expression.And(
                         $"""
                          ({expression.Column<Topic>(x => x.Flags, true)} & 512) = 0
-                                                                and {OrmLiteConfig.DialectProvider.DateDiffFunction("dd",
+                                                                and {repository.DbAccess.Dialect.DateDiff("dd",
                                                                     expression.Column<Topic>(x => x.LastPosted, true),
-                                                                    OrmLiteConfig.DialectProvider.GetUtcDateFunction())} > {days}
+                                                                    repository.DbAccess.Dialect.UtcNow)} > {days}
                          """);
 
                     if (!permDelete)
@@ -1283,7 +1284,7 @@ public static class TopicRepositoryExtensions
                         expression.And(t => (t.Flags & 8) != 8);
                     }
 
-                    return db.Connection.Select(expression);
+                    return db.Select(expression);
                 });
 
             foreach (var topic in topics)
@@ -1418,9 +1419,9 @@ public static class TopicRepositoryExtensions
                 await BoardContext.Current.GetRepository<Message>().DbAccess.ExecuteAsync(
                     db =>
                     {
-                        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+                        var expression = repository.DbAccess.From<Message>();
 
-                        return db.ExecuteSqlAsync(
+                        return db.ExecuteAsync(
                             $" update {expression.Table<Message>()} set {expression.Column<Message>(x => x.Flags)} = {expression.Column<Message>(x => x.Flags)} | 8 where {expression.Column<Message>(x => x.TopicID)} = {topicId}");
                     });
 
@@ -1469,14 +1470,14 @@ public static class TopicRepositoryExtensions
             var excludedId = topicId ?? 0;
             var boardId = repository.BoardID;
 
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+            var expression = repository.DbAccess.From<Topic>();
 
             expression.Join<Forum>((t, f) => f.ID == t.ForumID).Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
                 .Where<Topic, Category>(
                     (t, c) => c.BoardID == boardId && t.TopicName.ToUpper() == subject && t.TopicMovedID == null &&
                               (t.Flags & 8) != 8 && t.ID != excludedId);
 
-            return repository.DbAccess.Execute(db => db.Connection.Count(expression)) > 0;
+            return repository.DbAccess.Execute(db => db.RowCount(expression)) > 0;
         }
 
         /// <summary>
@@ -1579,10 +1580,10 @@ public static class TopicRepositoryExtensions
         public Task<List<Tuple<Forum, Topic>>> GetDeletedTopicsAsync(int boardId,
             string filter)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+            var expression = repository.DbAccess.From<Forum>();
 
             // the links of a deleted moved topic are not listed, they are restored or erased with their topic
-            var deletedTargets = OrmLiteConfig.DialectProvider.SqlExpression<Topic>().Where(x => (x.Flags & 8) == 8)
+            var deletedTargets = repository.DbAccess.From<Topic>().Where(x => (x.Flags & 8) == 8)
                 .Select(x => x.ID);
 
             if (filter.IsSet())
@@ -1601,7 +1602,7 @@ public static class TopicRepositoryExtensions
                                          (t.TopicMovedID == null || !Sql.In(t.TopicMovedID, deletedTargets)));
             }
 
-            return repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<Forum, Topic>(expression));
+            return repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<Forum, Topic>(expression).ToTuplesAsync());
         }
 
         /// <summary>
@@ -1628,10 +1629,10 @@ public static class TopicRepositoryExtensions
             int pageIndex,
             int pageSize)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+            var expression = repository.DbAccess.From<Forum>();
 
             // the links of a deleted moved topic are not listed, they are restored or erased with their topic
-            var deletedTargets = OrmLiteConfig.DialectProvider.SqlExpression<Topic>().Where(x => (x.Flags & 8) == 8)
+            var deletedTargets = repository.DbAccess.From<Topic>().Where(x => (x.Flags & 8) == 8)
                 .Select(x => x.ID);
 
             if (filter.IsSet())
@@ -1654,7 +1655,7 @@ public static class TopicRepositoryExtensions
             var countTotalExpression = expression;
 
             var countTotalSql = countTotalExpression
-                .Select(Sql.Count($"{countTotalExpression.Column<Topic>(x => x.ID)}")).ToSelectStatement();
+                .SelectCount(countTotalExpression.Column<Topic>(x => x.ID)).ToInlineSql();
 
             expression.Select<Forum, Topic>(
                 (forum, topic) => new {
@@ -1683,13 +1684,13 @@ public static class TopicRepositoryExtensions
                     ForumFlags = forum.Flags,
                     topic.TopicImage,
                     topic.NumPosts,
-                    TotalRows = Sql.Custom($"({countTotalSql})")
+                    TotalRows = Sql.Raw<int>($"({countTotalSql})")
                 });
 
             // Set Paging
             expression.Page(pageIndex + 1, pageSize);
 
-            return repository.DbAccess.Execute(db => db.Connection.Select<PagedTopic>(expression));
+            return repository.DbAccess.Execute(db => db.Select<PagedTopic>(expression));
         }
 
         /// <summary>
@@ -1702,12 +1703,12 @@ public static class TopicRepositoryExtensions
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task UpdateLastPostAsync(int topicId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+            var expression = repository.DbAccess.From<Message>();
 
             expression.Join<Topic>((m, t) => t.ID == m.TopicID).Where<Message>(m => (m.Flags & 24) == 16 && m.TopicID == topicId)
                 .OrderByDescending<Message>(m => m.Posted);
 
-            var message = repository.DbAccess.Execute(db => db.Connection.Single(expression));
+            var message = repository.DbAccess.Execute(db => db.Single(expression));
 
             if (message == null)
             {
@@ -1739,7 +1740,7 @@ public static class TopicRepositoryExtensions
         /// </returns>
         public Topic GetTopic(int topicId)
         {
-            return repository.DbAccess.Execute(db => db.Connection.LoadSelect<Topic>(t => t.ID == topicId)).FirstOrDefault();
+            return repository.DbAccess.Execute(db => db.LoadSelect<Topic>(t => t.ID == topicId)).FirstOrDefault();
         }
     }
 
@@ -1747,24 +1748,24 @@ public static class TopicRepositoryExtensions
     /// Gets the SQL condition of the unread topics: no read tracking of the user for the topic or its forum is as new as
     /// the last post of the topic.
     /// </summary>
-    /// <param name="db">The database command.</param>
+    /// <param name="db">The connection.</param>
     /// <param name="expression">The topic expression (the condition refers to its topic).</param>
     /// <param name="userId">The user id.</param>
     /// <returns>The SQL condition.</returns>
-    private static string GetUnreadSql(System.Data.IDbCommand db, SqlExpression<Topic> expression, int userId)
+    private static string GetUnreadSql(IDbConnection db, Query<Topic> expression, int userId)
     {
         var topicId = expression.Column<Topic>(t => t.ID, true);
         var forumId = expression.Column<Topic>(t => t.ForumID, true);
         var lastPosted = expression.Column<Topic>(t => t.LastPosted, true);
 
-        var topicRead = db.Connection.From<TopicReadTracking>(db.Connection.TableAlias("utr"));
+        var topicRead = db.From<TopicReadTracking>("utr");
         topicRead.Where(
             $"utr.{topicRead.Column<TopicReadTracking>(r => r.TopicID)}={topicId} and utr.{topicRead.Column<TopicReadTracking>(r => r.UserID)}={userId} and utr.{topicRead.Column<TopicReadTracking>(r => r.LastAccessDate)}>={lastPosted}");
 
-        var forumRead = db.Connection.From<ForumReadTracking>(db.Connection.TableAlias("ufr"));
+        var forumRead = db.From<ForumReadTracking>("ufr");
         forumRead.Where(
             $"ufr.{forumRead.Column<ForumReadTracking>(r => r.ForumID)}={forumId} and ufr.{forumRead.Column<ForumReadTracking>(r => r.UserID)}={userId} and ufr.{forumRead.Column<ForumReadTracking>(r => r.LastAccessDate)}>={lastPosted}");
 
-        return $"not exists ({topicRead.Select("1").ToSelectStatement()}) and not exists ({forumRead.Select("1").ToSelectStatement()})";
+        return $"not exists ({topicRead.Select("1").ToInlineSql()}) and not exists ({forumRead.Select("1").ToInlineSql()})";
     }
 }

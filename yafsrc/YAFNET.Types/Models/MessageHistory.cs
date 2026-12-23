@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -40,7 +40,7 @@ public class MessageHistory : IEntity
     /// <summary>
     /// Gets or sets the text of the post in this version.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Message { get; set; }
 
     /// <summary>

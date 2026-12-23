@@ -24,7 +24,7 @@ namespace YAF.Core.Migrations;
 using System;
 using System.Collections.Generic;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -41,7 +41,8 @@ using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
+using SlimRow.Schemas;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
@@ -60,11 +61,11 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
     public Task MigrateDatabaseAsync(IDbAccess dbAccess)
     {
         // Install Membership Scripts
-        dbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AspNetUsers>());
-        dbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AspNetRoles>());
-        dbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AspNetUserClaims>());
-        dbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AspNetUserLogins>());
-        dbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AspNetUserRoles>());
+        dbAccess.Execute(db => db.CreateTableIfNotExists<AspNetUsers>());
+        dbAccess.Execute(db => db.CreateTableIfNotExists<AspNetRoles>());
+        dbAccess.Execute(db => db.CreateTableIfNotExists<AspNetUserClaims>());
+        dbAccess.Execute(db => db.CreateTableIfNotExists<AspNetUserLogins>());
+        dbAccess.Execute(db => db.CreateTableIfNotExists<AspNetUserRoles>());
 
         return this.MigrateLegacyUsersAsync(dbAccess);
     }
@@ -79,16 +80,16 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
             db =>
             {
                 foreach (var column in new[] { "RealName", "Occupation", "Location", "HomePage", "Interests", "Weblog", "Gender" }
-                             .Where(column => db.Connection.ColumnExists<User>(column)))
+                             .Where(column => db.ColumnExists<User>(column)))
                 {
-                    var constraint = db.Connection.GetConstraint<User>(column);
+                    var constraint = db.GetConstraint<User>(column, ConstraintKind.Default)?.Name;
 
                     if (constraint.IsSet())
                     {
-                        db.Connection.DropConstraint<User>(constraint);
+                        db.DropConstraint<User>(constraint);
                     }
 
-                    db.Connection.DropColumn<User>(column);
+                    db.DropColumn<User>(column);
                 }
 
                 return true;
@@ -106,13 +107,13 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
 
         if (guests.NullOrEmpty())
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            var expression = dbAccess.From<User>();
 
             expression.Join<UserGroup>((user, userGroup) => userGroup.UserID == user.ID)
                 .Join<UserGroup, Group>((userGroup, group) => group.ID == userGroup.GroupID)
                 .Where<Group>(group => (group.Flags & 2) == 2);
 
-            var users = dbAccess.Execute(db => db.Connection.Select(expression));
+            var users = dbAccess.Execute(db => db.Select(expression));
 
             users.ForEach(
                 user =>
@@ -129,7 +130,7 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
 
         // only the ids: the board table of an old version does not have the columns of the model yet
         var boardIds = dbAccess.Execute(
-            db => db.Connection.Column<int>(db.Connection.From<Board>().Select(board => board.ID)));
+            db => db.Column<int>(db.From<Board>().Select(board => board.ID)));
 
         foreach (var boardId in boardIds)
         {

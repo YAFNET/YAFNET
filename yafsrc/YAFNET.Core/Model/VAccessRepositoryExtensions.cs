@@ -55,7 +55,7 @@ public static class VAccessRepositoryExtensions
             return repository.DbAccess.Execute(
                 db =>
                     {
-                        var groupFlags = db.Connection.Column<int>(GroupFlagsExpression(db.Connection, userId));
+                        var groupFlags = db.Column<int>(GroupFlagsExpression(db, userId));
 
                         if (groupFlags.Count == 0)
                         {
@@ -65,8 +65,8 @@ public static class VAccessRepositoryExtensions
                         return ToAccess(
                             userId,
                             groupFlags,
-                            db.Connection.Select<VAccessFull>(x => x.UserID == userId),
-                            db.Connection.Count(ModeratorExpression(db.Connection, userId)));
+                            db.Select<VAccessFull>(x => x.UserID == userId),
+                            db.RowCount(ModeratorExpression(db, userId)));
                     });
         }
 
@@ -95,7 +95,7 @@ public static class VAccessRepositoryExtensions
                             userId,
                             groupFlags,
                             await db.SelectAsync<VAccessFull>(x => x.UserID == userId),
-                            await db.CountAsync(ModeratorExpression(db, userId)));
+                            await db.RowCountAsync(ModeratorExpression(db, userId)));
                     });
         }
     }
@@ -106,7 +106,7 @@ public static class VAccessRepositoryExtensions
     /// <param name="db">The connection.</param>
     /// <param name="userId">The user.</param>
     /// <returns>The query.</returns>
-    private static SqlExpression<UserGroup> GroupFlagsExpression(IDbConnection db, int userId)
+    private static Query<UserGroup> GroupFlagsExpression(IDbConnection db, int userId)
     {
         return db.From<UserGroup>().Join<Group>((u, g) => g.ID == u.GroupID).Where(u => u.UserID == userId)
             .Select<Group>(g => g.Flags);
@@ -119,7 +119,7 @@ public static class VAccessRepositoryExtensions
     /// <param name="db">The connection.</param>
     /// <param name="userId">The user.</param>
     /// <returns>The query.</returns>
-    private static SqlExpression<UserGroup> ModeratorExpression(IDbConnection db, int userId)
+    private static Query<UserGroup> ModeratorExpression(IDbConnection db, int userId)
     {
         return db.From<UserGroup>().Join<Group>((u, g) => g.ID == u.GroupID)
             .Join<Group, ForumAccess>((g, f) => f.GroupID == g.ID)

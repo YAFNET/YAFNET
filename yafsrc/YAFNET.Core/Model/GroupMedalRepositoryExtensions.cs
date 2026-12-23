@@ -52,7 +52,7 @@ public static class GroupMedalRepositoryExtensions
         public List<Tuple<Medal, GroupMedal, Group>> List(int? groupId,
             int medalId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Medal>();
+            var expression = repository.DbAccess.From<Medal>();
 
             if (groupId.HasValue)
             {
@@ -68,7 +68,7 @@ public static class GroupMedalRepositoryExtensions
                     .Where(a => a.ID == medalId).OrderBy<Group>(x => x.Name).ThenBy<GroupMedal>(x => x.SortOrder);
             }
 
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Medal, GroupMedal, Group>(expression));
+            return repository.DbAccess.Execute(db => db.SelectMulti<Medal, GroupMedal, Group>(expression).ToTuples());
         }
 
         /// <summary>

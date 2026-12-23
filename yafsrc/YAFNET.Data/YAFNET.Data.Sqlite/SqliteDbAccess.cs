@@ -38,6 +38,11 @@ public class SqliteDbAccess : DbAccessBase
 #endif
 
     /// <summary>
+    /// The dialect of all connections, it keeps the prepared parts of the statements.
+    /// </summary>
+    private readonly static SqliteDialect ForumDialect = new(new DialectOptions { Naming = new ForumNamingStrategy() });
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="SqliteDbAccess"/> class.
     /// </summary>
     /// <param name="dbProviderFactory">
@@ -46,20 +51,69 @@ public class SqliteDbAccess : DbAccessBase
     public SqliteDbAccess(Func<string, DbProviderFactory> dbProviderFactory)
         : base(dbProviderFactory, new SqliteDbInformation())
     {
-#if MICROSOFT_DATA_SQLITE
-        // the connections don't sync every commit to the disk (System.Data.SQLite: in the connection string)
-        if (this.DbProviderFactory is SqliteFactory)
-        {
-            this.DbProviderFactory = SqliteSynchronousNormalFactory.Instance;
-        }
-#endif
     }
+
+    /// <summary>
+    /// Gets the SQL dialect with the table names of the forum.
+    /// </summary>
+    public override Dialect Dialect => ForumDialect;
 
     /// <summary>
     /// The pauses before an operation is tried again after "database is locked" (SQLITE_BUSY).
     /// </summary>
     private readonly static int[] BusyRetryDelays = [100, 300, 600];
 
+#if MICROSOFT_DATA_SQLITE
+    /// <summary>
+    /// Opens a new connection that does not sync every commit to the disk (PRAGMA synchronous=NORMAL):
+    /// System.Data.SQLite gets the setting from the connection string (<see cref="SqliteDbInformation.WithConcurrencySettings"/>),
+    /// Microsoft.Data.Sqlite has no keyword for it. With the WAL journal of the forum a write took about 2.5 ms, the
+    /// database can not get corrupted, a power loss or a crash of the system can lose the last commits.
+    /// </summary>
+    /// <returns>The open connection; the caller has to dispose it.</returns>
+    public override DatabaseConnection CreateConnectionOpen()
+    {
+        var connection = base.CreateConnectionOpen();
+
+        SetSynchronousNormal(connection);
+
+        return connection;
+    }
+
+    /// <summary>
+    /// Opens a new connection that does not sync every commit to the disk, see <see cref="CreateConnectionOpen"/>.
+    /// </summary>
+    /// <returns>The open connection; the caller has to dispose it.</returns>
+    public async override Task<DatabaseConnection> CreateConnectionOpenAsync()
+    {
+        var connection = await base.CreateConnectionOpenAsync();
+
+        SetSynchronousNormal(connection);
+
+        return connection;
+    }
+
+    /// <summary>
+    /// Sets synchronous to NORMAL (also for a connection of the pool, the setting belongs to the connection).
+    /// </summary>
+    /// <param name="connection">The open connection.</param>
+    private static void SetSynchronousNormal(DatabaseConnection connection)
+    {
+        try
+        {
+            using var command = connection.CreateCommand();
+            command.CommandText = "PRAGMA synchronous=NORMAL;";
+            command.ExecuteNonQuery();
+        }
+        catch
+        {
+            connection.Dispose();
+
+            throw;
+        }
+    }
+
+#endif
     /// <summary>
     /// Executes the command, an operation that fails with "database is locked" is tried again
     /// (parallel requests, e.g. the tabs of a page loaded at the same time, can still get SQLITE_BUSY
@@ -67,23 +121,22 @@ public class SqliteDbAccess : DbAccessBase
     /// the operations of the repositories are single statements.
     /// </summary>
     /// <param name="execFunc">The execute function.</param>
-    /// <param name="cmd">The command.</param>
     /// <param name="dbTransaction">The database transaction.</param>
     /// <typeparam name="T">The result type.</typeparam>
     /// <returns>The result.</returns>
-    public override T Execute<T>(Func<IDbCommand, T> execFunc, IDbCommand cmd = null, IDbTransaction dbTransaction = null)
+    public override T Execute<T>(Func<IDbConnection, T> execFunc, IDbTransaction dbTransaction = null)
     {
         // inside a transaction the whole transaction would have to be repeated
         if (dbTransaction != null)
         {
-            return base.Execute(execFunc, cmd, dbTransaction);
+            return base.Execute(execFunc, dbTransaction);
         }
 
         foreach (var delay in BusyRetryDelays)
         {
             try
             {
-                return base.Execute(execFunc, cmd, dbTransaction);
+                return base.Execute(execFunc, dbTransaction);
             }
             catch (DbException ex) when (IsBusy(ex))
             {
@@ -92,7 +145,7 @@ public class SqliteDbAccess : DbAccessBase
         }
 
         // the last attempt, now the exception is passed on
-        return base.Execute(execFunc, cmd, dbTransaction);
+        return base.Execute(execFunc, dbTransaction);
     }
 
     /// <summary>

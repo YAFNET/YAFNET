@@ -48,7 +48,7 @@ public sealed class DbConnectionScope : IDisposable
     /// <summary>
     /// The open connection, <see langword="null"/> before the first command and while it is lent.
     /// </summary>
-    private OrmLiteConnection connection;
+    private DatabaseConnection connection;
 
     /// <summary>
     /// Whether the connection is lent.
@@ -115,7 +115,7 @@ public sealed class DbConnectionScope : IDisposable
     /// </summary>
     public void Dispose()
     {
-        OrmLiteConnection close;
+        DatabaseConnection close;
 
         lock (this.sync)
         {
@@ -132,7 +132,7 @@ public sealed class DbConnectionScope : IDisposable
     /// </summary>
     /// <param name="returned">The connection, <see langword="null"/> if none was opened.</param>
     /// <param name="keep">Whether the connection can be used again (the command succeeded and left no transaction).</param>
-    private void Return(OrmLiteConnection returned, bool keep)
+    private void Return(DatabaseConnection returned, bool keep)
     {
         lock (this.sync)
         {
@@ -152,7 +152,7 @@ public sealed class DbConnectionScope : IDisposable
     /// Closes a connection; errors are ignored (e.g. of a broken connection).
     /// </summary>
     /// <param name="close">The connection.</param>
-    private static void Close(OrmLiteConnection close)
+    private static void Close(DatabaseConnection close)
     {
         try
         {
@@ -177,7 +177,7 @@ public sealed class DbConnectionScope : IDisposable
         /// <summary>
         /// The connection.
         /// </summary>
-        private OrmLiteConnection connection;
+        private DatabaseConnection connection;
 
         /// <summary>
         /// Whether the command succeeded.
@@ -189,7 +189,7 @@ public sealed class DbConnectionScope : IDisposable
         /// </summary>
         /// <param name="scope">The scope.</param>
         /// <param name="connection">The connection of the scope, <see langword="null"/> if none is open.</param>
-        internal Lease(DbConnectionScope scope, OrmLiteConnection connection)
+        internal Lease(DbConnectionScope scope, DatabaseConnection connection)
         {
             this.scope = scope;
             this.connection = connection;
@@ -198,9 +198,9 @@ public sealed class DbConnectionScope : IDisposable
         /// <summary>
         /// Gets the open connection, opens it if the scope has none.
         /// </summary>
-        /// <param name="factory">The factory of the connections.</param>
+        /// <param name="open">The function that opens a new connection.</param>
         /// <returns>The connection.</returns>
-        public OrmLiteConnection Open(OrmLiteConnectionFactory factory)
+        public DatabaseConnection Open(Func<DatabaseConnection> open)
         {
             if (this.connection is { State: ConnectionState.Open })
             {
@@ -209,7 +209,7 @@ public sealed class DbConnectionScope : IDisposable
 
             Close(this.connection);
             this.connection = null;
-            this.connection = (OrmLiteConnection)factory.OpenDbConnection();
+            this.connection = open();
             this.scope.Opened++;
 
             return this.connection;
@@ -218,9 +218,9 @@ public sealed class DbConnectionScope : IDisposable
         /// <summary>
         /// Gets the open connection, opens it if the scope has none.
         /// </summary>
-        /// <param name="factory">The factory of the connections.</param>
+        /// <param name="open">The function that opens a new connection.</param>
         /// <returns>The connection.</returns>
-        public async Task<OrmLiteConnection> OpenAsync(OrmLiteConnectionFactory factory)
+        public async Task<DatabaseConnection> OpenAsync(Func<Task<DatabaseConnection>> open)
         {
             if (this.connection is { State: ConnectionState.Open })
             {
@@ -229,7 +229,7 @@ public sealed class DbConnectionScope : IDisposable
 
             Close(this.connection);
             this.connection = null;
-            this.connection = (OrmLiteConnection)await factory.OpenDbConnectionAsync();
+            this.connection = await open();
             this.scope.Opened++;
 
             return this.connection;

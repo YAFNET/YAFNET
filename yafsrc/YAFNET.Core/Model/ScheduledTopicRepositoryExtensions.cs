@@ -46,12 +46,12 @@ public static class ScheduledTopicRepositoryExtensions
         /// <returns>The scheduled topics and their forums.</returns>
         public List<Tuple<ScheduledTopic, Forum>> ListByUser(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<ScheduledTopic>();
+            var expression = repository.DbAccess.From<ScheduledTopic>();
 
             expression.Join<Forum>((s, f) => f.ID == s.ForumID).Where<ScheduledTopic>(s => s.UserID == userId)
                 .OrderBy(s => s.PublishAt);
 
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<ScheduledTopic, Forum>(expression));
+            return repository.DbAccess.Execute(db => db.SelectMulti<ScheduledTopic, Forum>(expression).ToTuples());
         }
 
         /// <summary>

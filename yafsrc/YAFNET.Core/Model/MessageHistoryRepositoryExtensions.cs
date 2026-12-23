@@ -58,7 +58,7 @@ public static class MessageHistoryRepositoryExtensions
             var list = repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<MessageHistory>();
+                    var expression = repository.DbAccess.From<MessageHistory>();
 
                     expression.LeftJoin<Message>((mh, m) => mh.MessageID == m.ID)
                         .LeftJoin<Message, Topic>((m, t) => t.ID == m.TopicID)
@@ -86,7 +86,7 @@ public static class MessageHistoryRepositoryExtensions
                                 MessageIP = m.IP
                             });
 
-                    return db.Connection
+                    return db
                         .Select<MessageHistoryTopic>(expression);
                 });
 
@@ -144,12 +144,14 @@ public static class MessageHistoryRepositoryExtensions
             repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<MessageHistory>();
+                    var expression = repository.DbAccess.From<MessageHistory>();
 
-                    expression.Where(
-                        $"{OrmLiteConfig.DialectProvider.DateDiffFunction("day", expression.Column<MessageHistory>(x => x.Edited, true), OrmLiteConfig.DialectProvider.GetUtcDateFunction())} > {daysToClean}");
+                    var days = repository.DbAccess.Dialect.DateDiff(
+                        "day",
+                        expression.Column<MessageHistory>(x => x.Edited, true),
+                        repository.DbAccess.Dialect.UtcNow);
 
-                    return db.Connection.Delete(expression);
+                    return db.Delete<MessageHistory>(x => Sql.Raw<int>(days) > daysToClean);
                 });
         }
     }

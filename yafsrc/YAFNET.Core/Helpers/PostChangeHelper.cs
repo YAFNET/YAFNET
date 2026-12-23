@@ -151,8 +151,8 @@ public static partial class PostChangeHelper
         var ids = quotes.Select(q => q.MessageId).ToList();
 
         var edited = messages.DbAccess.Execute(
-            db => db.Connection.Select<Message>(
-                db.Connection.From<Message>().Where(m => Sql.In(m.ID, ids))
+            db => db.Select<Message>(
+                db.From<Message>().Where(m => Sql.In(m.ID, ids))
                     .Select(m => new { m.ID, m.Posted, m.Edited, m.Flags })));
 
         return [.. quotes.Select(q => (Quote: q, Post: edited.Find(m => m.ID == q.MessageId)))

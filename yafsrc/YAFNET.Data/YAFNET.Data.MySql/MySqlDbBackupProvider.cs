@@ -72,7 +72,7 @@ public class MySqlDbBackupProvider : IDbBackupProvider
             db => Task.Run(
                 () =>
                 {
-                    var connection = (MySqlConnection)db.ToDbConnection();
+                    var connection = (MySqlConnection)((DatabaseConnection)db).InnerConnection;
 
                     using var command = connection.CreateCommand();
 

@@ -28,7 +28,7 @@ using System.Text;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Types.Extensions;
@@ -235,19 +235,12 @@ public class ReIndexModel : AdminPage
     /// </summary>
     private async Task BindDataAsync()
     {
-        var dialect = OrmLiteConfig.DialectProvider;
+        var dbAccess = this.Get<IDbAccess>();
 
-        this.ServerName = dialect.SQLServerName();
+        this.ServerName = dbAccess.Dialect.ServerName;
 
-        try
-        {
-            // the statement is only made, not run (an empty statement: the database has no recovery mode)
-            this.SupportsRecoveryMode = dialect.ChangeRecoveryMode(string.Empty, "FULL").IsSet();
-        }
-        catch (NotImplementedException)
-        {
-            this.SupportsRecoveryMode = false;
-        }
+        // the statement is only made, not run (null: the database has no recovery mode)
+        this.SupportsRecoveryMode = dbAccess.Information.GetChangeRecoveryModeSql(string.Empty, "FULL").IsSet();
 
         try
         {

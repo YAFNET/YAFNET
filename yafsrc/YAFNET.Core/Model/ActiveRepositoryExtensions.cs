@@ -51,16 +51,16 @@ public static class ActiveRepositoryExtensions
             return repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Active>();
+                    var expression = repository.DbAccess.From<Active>();
 
-                    var countExpression = db.Connection.From<Active>(db.Connection.TableAlias("ac"));
+                    var countExpression = db.From<Active>("ac");
                     countExpression.Where(
                         $"""
                          ac.{countExpression.Column<Active>(ac => ac.UserID)}={expression.Column<Active>(a => a.UserID, true)}
                                                              and ac.{countExpression.Column<Active>(ac => ac.ForumID)}={forumId}
                          """);
-                    var countSql = countExpression.Select(Sql.Count($"{countExpression.Column<Active>(x => x.UserID)}"))
-                        .ToSelectStatement();
+                    var countSql = countExpression.SelectCount(countExpression.Column<Active>(x => x.UserID))
+                        .ToInlineSql();
 
                     // the active flags (guest, crawler) and the hidden flag of the user ("hide me")
                     expression.Join<User>((a, u) => u.ID == a.UserID).Where(a => a.ForumID == forumId)
@@ -72,11 +72,11 @@ public static class ActiveRepositoryExtensions
                                 UserDisplayName = b.DisplayName,
                                 a.Flags,
                                 IsActiveExcluded =
-                                    Sql.Custom<bool>(
-                                        $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&16")})"),
+                                    Sql.Raw<bool>(
+                                        $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&16")})"),
                                 b.UserStyle,
                                 b.Suspended,
-                                UserCount = Sql.Custom<int>($"({countSql})"),
+                                UserCount = Sql.Raw<int>($"({countSql})"),
                                 a.Browser
                             }).GroupBy<Active, User>(
                             (a, b) => new
@@ -92,7 +92,7 @@ public static class ActiveRepositoryExtensions
                                 a.Browser
                             }).OrderBy<User>(u => u.Name);
 
-                    return db.Connection.Select<ActiveUser>(expression).DistinctBy(x => x.UserID).ToList();
+                    return db.Select<ActiveUser>(expression).DistinctBy(x => x.UserID).ToList();
                 });
         }
 
@@ -111,16 +111,16 @@ public static class ActiveRepositoryExtensions
             return repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Active>();
+                    var expression = repository.DbAccess.From<Active>();
 
-                    var countExpression = db.Connection.From<Active>(db.Connection.TableAlias("ac"));
+                    var countExpression = db.From<Active>("ac");
                     countExpression.Where(
                         $"""
                          ac.{countExpression.Column<Active>(ac => ac.UserID)}={expression.Column<Active>(a => a.UserID, true)}
                                                              and ac.{countExpression.Column<Active>(ac => ac.TopicID)}={topicId}
                          """);
-                    var countSql = countExpression.Select(Sql.Count($"{countExpression.Column<Active>(x => x.UserID)}"))
-                        .ToSelectStatement();
+                    var countSql = countExpression.SelectCount(countExpression.Column<Active>(x => x.UserID))
+                        .ToInlineSql();
 
                     // the active flags (guest, crawler) and the hidden flag of the user ("hide me"), the user flags
                     // are no active flags (an approved user was a guest)
@@ -134,10 +134,10 @@ public static class ActiveRepositoryExtensions
                                 b.UserStyle,
                                 a.Flags,
                                 IsActiveExcluded =
-                                    Sql.Custom<bool>(
-                                        $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&16")})"),
+                                    Sql.Raw<bool>(
+                                        $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&16")})"),
                                 b.Suspended,
-                                UserCount = Sql.Custom<int>($"({countSql})"),
+                                UserCount = Sql.Raw<int>($"({countSql})"),
                                 a.Browser
                             }).GroupBy<Active, User>(
                             (a, b) => new
@@ -153,7 +153,7 @@ public static class ActiveRepositoryExtensions
                                 a.Browser
                             }).OrderBy<User>(u => u.Name);
 
-                    return db.Connection.Select<ActiveUser>(expression).DistinctBy(x => x.UserID).ToList();
+                    return db.Select<ActiveUser>(expression).DistinctBy(x => x.UserID).ToList();
                 });
         }
 
@@ -184,7 +184,7 @@ public static class ActiveRepositoryExtensions
             // -- we don't delete guest access
             BoardContext.Current.GetRepository<ActiveAccess>().Delete(activeTime);
 
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            var expression = repository.DbAccess.From<User>();
 
             return repository.DbAccess.Execute(
                 db =>
@@ -205,17 +205,17 @@ public static class ActiveRepositoryExtensions
 
                     expression.OrderByDescending<Active>(a => a.LastActive);
 
-                    var forumExpression = db.Connection.From<Forum>(db.Connection.TableAlias("f"));
+                    var forumExpression = db.From<Forum>("f");
                     forumExpression.Where(
                         $"f.{forumExpression.Column<Forum>(f => f.ID)}={expression.Column<Active>(a => a.ForumID, true)}");
                     var forumSql = forumExpression.Select($"{forumExpression.Column<Forum>(x => x.Name)}")
-                        .ToSelectStatement();
+                        .ToInlineSql();
 
-                    var topicExpression = db.Connection.From<Topic>(db.Connection.TableAlias("t"));
+                    var topicExpression = db.From<Topic>("t");
                     topicExpression.Where(
                         $"t.{topicExpression.Column<Topic>(f => f.ID)}={expression.Column<Active>(a => a.TopicID, true)}");
                     var topicSql = topicExpression.Select($"{topicExpression.Column<Topic>(x => x.TopicName)}")
-                        .ToSelectStatement();
+                        .ToInlineSql();
 
                     expression.Select<User, Rank, Active>(
                         (u, r, a) => new
@@ -228,14 +228,14 @@ public static class ActiveRepositoryExtensions
                             a.ForumID,
                             a.TopicID,
                             a.Flags,
-                            ForumName = Sql.Custom($"({forumSql})"),
-                            TopicName = Sql.Custom($"({topicSql})"),
+                            ForumName = Sql.Raw<string>($"({forumSql})"),
+                            TopicName = Sql.Raw<string>($"({topicSql})"),
                             IsGuest =
-                                Sql.Custom<bool>(
-                                    $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
+                                Sql.Raw<bool>(
+                                    $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
                             IsActiveExcluded =
-                                Sql.Custom<bool>(
-                                    $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&16")})"),
+                                Sql.Raw<bool>(
+                                    $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&16")})"),
                             u.UserStyle,
                             u.Suspended,
                             UserCount = 1,
@@ -244,15 +244,15 @@ public static class ActiveRepositoryExtensions
                             a.Referer,
                             a.Path,
                             a.Country,
-                            Active = Sql.Custom(
-                                $"{OrmLiteConfig.DialectProvider.DateDiffFunction("minute", expression.Column<Active>(x => x.Login, true), expression.Column<Active>(x => x.LastActive, true))}"),
+                            Active = Sql.Raw<int>(
+                                $"{repository.DbAccess.Dialect.DateDiff("minute", expression.Column<Active>(x => x.Login, true), expression.Column<Active>(x => x.LastActive, true))}"),
                             a.Browser,
                             a.Platform,
                             a.UserAgent,
                             a.ForumPage
                         });
 
-                    return db.Connection.Select<ActiveUser>(expression);
+                    return db.Select<ActiveUser>(expression);
                 });
         }
 
@@ -296,7 +296,7 @@ public static class ActiveRepositoryExtensions
             bool hiddenOnly = false,
             bool hideHidden = false)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            var expression = repository.DbAccess.From<User>();
 
             return repository.DbAccess.Execute(
                 db =>
@@ -345,22 +345,22 @@ public static class ActiveRepositoryExtensions
                     }
 
                     var countExpression = expression;
-                    var countSql = countExpression.Select(Sql.Count($"{countExpression.Column<Active>(x => x.UserID, true)}"))
-                        .ToSelectStatement();
+                    var countSql = countExpression.SelectCount(countExpression.Column<Active>(x => x.UserID, true))
+                        .ToInlineSql();
 
                     expression.OrderByDescending<Active>(a => a.LastActive).Page(pageIndex, pageSize);
 
-                    var forumExpression = db.Connection.From<Forum>(db.Connection.TableAlias("f"));
+                    var forumExpression = db.From<Forum>("f");
                     forumExpression.Where(
                         $"f.{forumExpression.Column<Forum>(f => f.ID)}={expression.Column<Active>(a => a.ForumID, true)}");
                     var forumSql = forumExpression.Select($"{forumExpression.Column<Forum>(x => x.Name)}")
-                        .ToSelectStatement();
+                        .ToInlineSql();
 
-                    var topicExpression = db.Connection.From<Topic>(db.Connection.TableAlias("t"));
+                    var topicExpression = db.From<Topic>("t");
                     topicExpression.Where(
                         $"t.{topicExpression.Column<Topic>(f => f.ID)}={expression.Column<Active>(a => a.TopicID, true)}");
                     var topicSql = topicExpression.Select($"{topicExpression.Column<Topic>(x => x.TopicName)}")
-                        .ToSelectStatement();
+                        .ToInlineSql();
 
                     expression.Select<User, Rank, Active, ActiveAccess>(
                         (u, r, a, x) => new
@@ -374,32 +374,32 @@ public static class ActiveRepositoryExtensions
                             HasForumAccess = x.ReadAccess,
                             a.TopicID,
                             a.Flags,
-                            ForumName = Sql.Custom($"({forumSql})"),
-                            TopicName = Sql.Custom($"({topicSql})"),
+                            ForumName = Sql.Raw<string>($"({forumSql})"),
+                            TopicName = Sql.Raw<string>($"({topicSql})"),
                             IsGuest =
-                                Sql.Custom<bool>(
-                                    $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(user => user.Flags, true)}&4")})"),
+                                Sql.Raw<bool>(
+                                    $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(user => user.Flags, true)}&4")})"),
                             IsCrawler = a.Flags & 8,
                             IsActiveExcluded =
-                                Sql.Custom<bool>(
-                                    $"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(user => user.Flags, true)}&16")})"),
+                                Sql.Raw<bool>(
+                                    $"({repository.DbAccess.Dialect.FlagCondition($"{expression.Column<User>(user => user.Flags, true)}&16")})"),
                             u.UserStyle,
                             u.Suspended,
-                            UserCount = Sql.Custom<int>($"({countSql})"),
+                            UserCount = Sql.Raw<int>($"({countSql})"),
                             a.Login,
                             a.LastActive,
                             a.Country,
                             a.Referer,
                             a.Path,
-                            Active = Sql.Custom(
-                                $"{OrmLiteConfig.DialectProvider.DateDiffFunction("minute", expression.Column<Active>(ac => ac.Login, true), expression.Column<Active>(ac => ac.LastActive, true))}"),
+                            Active = Sql.Raw<int>(
+                                $"{repository.DbAccess.Dialect.DateDiff("minute", expression.Column<Active>(ac => ac.Login, true), expression.Column<Active>(ac => ac.LastActive, true))}"),
                             a.Browser,
                             a.Platform,
                             a.UserAgent,
                             a.ForumPage
                         });
 
-                    return db.Connection.Select<ActiveUser>(expression);
+                    return db.Select<ActiveUser>(expression);
                 });
         }
 
@@ -418,51 +418,51 @@ public static class ActiveRepositoryExtensions
             return repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Active>();
+                    var expression = repository.DbAccess.From<Active>();
 
                     expression.Join<User>((x, u) => u.ID == x.UserID);
 
                     expression.Where<User>(u => u.BoardID == boardId && (u.Flags & 16) != 16);
 
                     // -- count Members
-                    var countMembersExpression = OrmLiteConfig.DialectProvider.SqlExpression<Active>();
+                    var countMembersExpression = repository.DbAccess.From<Active>();
 
                     countMembersExpression.Join<User>((x, u) => u.ID == x.UserID);
 
                     countMembersExpression.Where<Active, User>(
                         (x, u) => x.BoardID == boardId && (u.Flags & 16) != 16 && (u.Flags & 2) == 2 && (u.Flags & 4) != 4);
 
-                    var countMembersSql = countMembersExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                    var countMembersSql = countMembersExpression.SelectCount().ToInlineSql();
 
                     // -- count Guests
-                    var countGuestsExpression = OrmLiteConfig.DialectProvider.SqlExpression<Active>();
+                    var countGuestsExpression = repository.DbAccess.From<Active>();
 
                     countGuestsExpression.Join<User>((x, u) => u.ID == x.UserID);
 
                     countGuestsExpression.Where<Active, User>((x, u) => x.BoardID == boardId && (u.Flags & 4) == 4);
 
-                    var countGuestsSql = countGuestsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                    var countGuestsSql = countGuestsExpression.SelectCount().ToInlineSql();
 
                     // -- count Hidden
-                    var countHiddenExpression = OrmLiteConfig.DialectProvider.SqlExpression<Active>();
+                    var countHiddenExpression = repository.DbAccess.From<Active>();
 
                     countHiddenExpression.Join<User>((x, u) => u.ID == x.UserID);
 
                     countHiddenExpression.Where<Active, User>(
                         (x, u) => x.BoardID == boardId && (u.Flags & 2) == 2 && (u.Flags & 16) == 16);
 
-                    var countHiddenSql = countHiddenExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
+                    var countHiddenSql = countHiddenExpression.SelectCount().ToInlineSql();
 
                     expression.Take(1).Select<Active>(
                         x => new
                         {
                             ActiveUsers = Sql.Count("1"),
-                            ActiveMembers = Sql.Custom($"({countMembersSql})"),
-                            ActiveGuests = Sql.Custom($"({countGuestsSql})"),
-                            ActiveHidden = Sql.Custom($"({countHiddenSql})")
+                            ActiveMembers = Sql.Raw<int>($"({countMembersSql})"),
+                            ActiveGuests = Sql.Raw<int>($"({countGuestsSql})"),
+                            ActiveHidden = Sql.Raw<int>($"({countHiddenSql})")
                         });
 
-                    return db.Connection
+                    return db
                         .Single<(int ActiveUsers, int ActiveMembers, int ActiveGuests, int ActiveHidden)>(expression);
                 });
         }
@@ -478,12 +478,14 @@ public static class ActiveRepositoryExtensions
             repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Active>();
+                    var expression = repository.DbAccess.From<Active>();
 
-                    expression.Where(
-                        $"{OrmLiteConfig.DialectProvider.DateDiffFunction("minute", expression.Column<Active>(x => x.LastActive, true), OrmLiteConfig.DialectProvider.GetUtcDateFunction())} > {activeTime}");
+                    var minutes = repository.DbAccess.Dialect.DateDiff(
+                        "minute",
+                        expression.Column<Active>(x => x.LastActive, true),
+                        repository.DbAccess.Dialect.UtcNow);
 
-                    return db.Connection.Delete(expression);
+                    return db.Delete<Active>(x => Sql.Raw<int>(minutes) > activeTime);
                 });
         }
     }

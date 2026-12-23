@@ -153,12 +153,12 @@ public static class BBCodeRepositoryExtensions
             int? pageIndex = 0,
             int? pageSize = 10000000)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<BBCode>();
+            var expression = repository.DbAccess.From<BBCode>();
 
             expression.Where(x => x.BoardID == boardId).OrderBy(item => item.Name)
                 .Page(pageIndex + 1, pageSize);
 
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+            return repository.DbAccess.Execute(db => db.Select(expression));
         }
     }
 }

@@ -23,7 +23,7 @@ namespace YAF.Core.Migrations;
 
 using System.Data;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 using YAF.Types.Models;
 
@@ -40,7 +40,7 @@ public class Migration1005 : MigrationBase
     {
         HideExistingForums(this.Db);
 
-        if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+        if (this.Db.GetDialect().Kind == DatabaseKind.Sqlite)
         {
             return;
         }

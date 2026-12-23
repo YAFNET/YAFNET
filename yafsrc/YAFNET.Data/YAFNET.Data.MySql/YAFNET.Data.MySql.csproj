@@ -17,8 +17,8 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="MySql.Data" Version="26.10.0" />
-    <PackageReference Include="MySqlBackup.NET" Version="2.7.1" />
+    <PackageReference Include="MySqlBackup.NET.MySqlConnector" Version="2.7.1" />
+    <PackageReference Include="MySqlConnector" Version="3.0.0" />
     <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -26,8 +26,8 @@
     <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite.MySql\ServiceStack.OrmLite.MySql.Core.csproj" />
-    <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite\ServiceStack.OrmLite.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow.MySql\SlimRow.MySql.csproj" />
+    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow\SlimRow.csproj" />
     <ProjectReference Include="..\..\YAFNET.Configuration\YAFNET.Configuration.csproj" />
     <ProjectReference Include="..\..\YAFNET.Core\YAFNET.Core.csproj" />
     <ProjectReference Include="..\..\YAFNET.Types\YAFNET.Types.csproj" />

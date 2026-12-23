@@ -24,6 +24,7 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 using YAF.Core.Logger;
@@ -111,7 +112,7 @@ public static class EventLogRepositoryExtensions
             return repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<EventLog>();
+                    var expression = repository.DbAccess.From<EventLog>();
 
                     var guestUserId = BoardContext.Current.GuestUserID;
 
@@ -146,7 +147,7 @@ public static class EventLogRepositoryExtensions
 
                     // -- count total
                     var countTotalSql = expression
-                        .Select(Sql.Count($"{expression.Column<EventLog>(x => x.ID)}")).ToSelectStatement();
+                        .SelectCount(expression.Column<EventLog>(x => x.ID)).ToInlineSql();
 
                     expression.Select<EventLog, User>(
                         (a, b) => new
@@ -165,7 +166,7 @@ public static class EventLogRepositoryExtensions
                             a.TraceId,
                             a.Occurrences,
                             a.FirstEventTime,
-                            TotalRows = Sql.Custom($"({countTotalSql})")
+                            TotalRows = Sql.Raw<int>($"({countTotalSql})")
                         });
 
                     // the time of the last occurrence of a repeated entry
@@ -174,7 +175,7 @@ public static class EventLogRepositoryExtensions
                     // Set Paging
                     expression.Page(pageIndex + 1, pageSize);
 
-                    return db.Connection.Select<PagedEventLog>(expression);
+                    return db.Select<PagedEventLog>(expression);
                 });
         }
 
@@ -197,7 +198,7 @@ public static class EventLogRepositoryExtensions
             return repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<EventLog>();
+                    var expression = repository.DbAccess.From<EventLog>();
 
                     var guestUserId = BoardContext.Current.GuestUserID;
 
@@ -218,7 +219,7 @@ public static class EventLogRepositoryExtensions
 
                     expression.GroupBy(a => a.Type).Select(a => new { a.Type, Count = Sql.Count(a.ID) });
 
-                    return db.Connection.Dictionary<int, int>(expression);
+                    return db.Dictionary<int, int>(expression);
                 });
         }
 
@@ -241,34 +242,34 @@ public static class EventLogRepositoryExtensions
             return repository.DbAccess.ExecuteAsync(
                 db =>
                 {
-                    var q = db.From<EventLog>();
-
                     var boardUsers = db.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID);
 
-                    if (includeGlobal)
-                    {
-                        q.Where(
-                            e => e.BoardID == boardId
-                                 || (e.BoardID == null && (e.UserID == null || Sql.In(e.UserID, boardUsers))));
-                    }
-                    else
-                    {
-                        q.Where(e => e.BoardID == boardId || (e.BoardID == null && Sql.In(e.UserID, boardUsers)));
-                    }
+                    Expression<Func<EventLog, bool>> where = includeGlobal
+                        ? e => e.BoardID == boardId
+                               || (e.BoardID == null && (e.UserID == null || Sql.In(e.UserID, boardUsers)))
+                        : e => e.BoardID == boardId || (e.BoardID == null && Sql.In(e.UserID, boardUsers));
 
                     if (id.HasValue)
                     {
-                        q.And(e => e.ID == id.Value);
+                        where = where.AndAlso(e => e.ID == id.Value);
                     }
 
                     if (spamOnly)
                     {
-                        q.And(e => Sql.In(e.Type, SpamTypes));
+                        where = where.AndAlso(e => Sql.In(e.Type, SpamTypes));
                     }
 
-                    AuditFilter(q, audit);
+                    switch (audit)
+                    {
+                        case true:
+                            where = where.AndAlso(e => Sql.In(e.Type, AuditTypes));
+                            break;
+                        case false:
+                            where = where.AndAlso(e => !Sql.In(e.Type, AuditTypes));
+                            break;
+                    }
 
-                    return db.DeleteAsync(q);
+                    return db.DeleteAsync(where);
                 });
         }
 
@@ -304,24 +305,24 @@ public static class EventLogRepositoryExtensions
             deleted += DeleteOlder(repository, auditDaysByBoard, now, true);
 
             var total = repository.DbAccess.Execute(
-                db => db.Connection.Count<EventLog>(x => !Sql.In(x.Type, AuditTypes)));
+                db => db.Count<EventLog>(x => !Sql.In(x.Type, AuditTypes)));
 
             if (total < maxRows + 50)
             {
                 return deleted;
             }
 
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<EventLog>();
+            var expression = repository.DbAccess.From<EventLog>();
 
             expression.Where(x => !Sql.In(x.Type, AuditTypes)).OrderBy(x => x.EventTime).ThenBy(x => x.ID)
                 .Limit((int)(total - maxRows)).Select(x => x.ID);
 
-            var oldestIds = repository.DbAccess.Execute(db => db.Connection.Column<int>(expression));
+            var oldestIds = repository.DbAccess.Execute(db => db.Column<int>(expression));
 
             // in parts: the first run on a big table can delete many entries
             foreach (var chunk in oldestIds.Chunk(500))
             {
-                deleted += repository.DbAccess.Execute(db => db.Connection.DeleteByIds<EventLog>(chunk));
+                deleted += repository.DbAccess.Execute(db => db.DeleteByIds<EventLog>(chunk));
             }
 
             return deleted;
@@ -405,7 +406,7 @@ public static class EventLogRepositoryExtensions
         /// </summary>
         /// <param name="criteria">The entries after an id that are changed.</param>
         /// <returns>The number of changed entries.</returns>
-        private int Anonymize(Func<int, System.Linq.Expressions.Expression<Func<EventLog, bool>>> criteria)
+        private int Anonymize(Func<int, Expression<Func<EventLog, bool>>> criteria)
         {
             var changed = 0;
             var lastId = 0;
@@ -414,8 +415,8 @@ public static class EventLogRepositoryExtensions
             {
                 var id = lastId;
                 var entries = repository.DbAccess.Execute(
-                    db => db.Connection.Select(
-                        db.Connection.From<EventLog>().Where(criteria(id)).OrderBy(e => e.ID).Limit(500)));
+                    db => db.Select(
+                        db.From<EventLog>().Where(criteria(id)).OrderBy(e => e.ID).Limit(500)));
 
                 foreach (var entry in entries)
                 {
@@ -446,7 +447,7 @@ public static class EventLogRepositoryExtensions
     /// <see langword="true"/>: only the entries of the audit log, <see langword="false"/>: without them,
     /// <see langword="null"/>: all entries.
     /// </param>
-    private static void AuditFilter(SqlExpression<EventLog> expression, bool? audit)
+    private static void AuditFilter(Query<EventLog> expression, bool? audit)
     {
         switch (audit)
         {

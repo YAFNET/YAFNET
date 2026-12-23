@@ -21,7 +21,7 @@
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 /// <summary>
 /// Migration 94: increases the length of the profile field interests to 4000 characters.
@@ -34,7 +34,7 @@ public class Migration94 : MigrationBase
     /// </summary>
     public override void Up()
     {
-        if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+        if (this.Db.GetDialect().Kind == DatabaseKind.Sqlite)
         {
             return;
         }

@@ -47,13 +47,13 @@ public static class BookmarkRepositoryExtensions
             return repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Bookmark>();
+                    var expression = repository.DbAccess.From<Bookmark>();
 
                     expression.Join<Message>((b, m) => m.ID == b.MessageID)
                         .Where<Bookmark, Message>((b, m) => b.UserID == userId && m.TopicID == topicId)
                         .Select(b => b.MessageID);
 
-                    return db.Connection.Column<int>(expression).ToHashSet();
+                    return db.Column<int>(expression).ToHashSet();
                 });
         }
 
@@ -105,7 +105,7 @@ public static class BookmarkRepositoryExtensions
         /// <returns>The bookmarks.</returns>
         public List<Tuple<Bookmark, Message, Topic, Forum, User, ActiveAccess>> ListByUser(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Bookmark>();
+            var expression = repository.DbAccess.From<Bookmark>();
 
             expression.Join<Message>((b, m) => m.ID == b.MessageID)
                 .Join<Message, Topic>((m, t) => t.ID == m.TopicID)
@@ -116,7 +116,7 @@ public static class BookmarkRepositoryExtensions
                 .OrderByDescending(b => b.Created);
 
             return repository.DbAccess.Execute(
-                db => db.Connection.SelectMulti<Bookmark, Message, Topic, Forum, User, ActiveAccess>(expression));
+                db => db.SelectMulti<Bookmark, Message, Topic, Forum, User, ActiveAccess>(expression).ConvertAll(row => row.ToTuple()));
         }
     }
 }

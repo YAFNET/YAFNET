@@ -136,13 +136,13 @@ public static class TopicEventRepositoryExtensions
         /// <returns>The members.</returns>
         public List<User> ListAttendees(int eventId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            var expression = repository.DbAccess.From<User>();
 
             expression.Join<EventAttendee>((u, a) => a.UserID == u.ID)
                 .Where<EventAttendee>(a => a.TopicEventID == eventId)
                 .OrderBy<EventAttendee>(a => a.Created);
 
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+            return repository.DbAccess.Execute(db => db.Select(expression));
         }
 
         /// <summary>
@@ -156,7 +156,7 @@ public static class TopicEventRepositoryExtensions
         /// <returns>The events with their topic and forum, ordered by the start.</returns>
         public List<Tuple<TopicEvent, Topic, Forum>> ListInRange(int userId, int boardId, DateTime from, DateTime to)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<TopicEvent>();
+            var expression = repository.DbAccess.From<TopicEvent>();
 
             expression.Join<Topic>((e, t) => t.ID == e.TopicID)
                 .Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
@@ -166,7 +166,7 @@ public static class TopicEventRepositoryExtensions
                 .And<TopicEvent>(e => e.StartDate < to && (e.EndDate == null ? e.StartDate : e.EndDate) >= from)
                 .OrderBy<TopicEvent>(e => e.StartDate);
 
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<TopicEvent, Topic, Forum>(expression));
+            return repository.DbAccess.Execute(db => db.SelectMulti<TopicEvent, Topic, Forum>(expression).ToTuples());
         }
     }
 }

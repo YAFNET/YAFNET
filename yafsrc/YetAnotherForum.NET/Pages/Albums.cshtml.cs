@@ -26,7 +26,7 @@ namespace YAF.Pages;
 using System.Collections.Generic;
 using System.Linq;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using Core.Extensions;
 using Core.Model;
@@ -144,13 +144,13 @@ public class AlbumsModel : ForumPage
             this.ImageCounts = this.GetRepository<UserAlbumImage>().DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAlbumImage>();
+                    var expression = db.From<UserAlbumImage>();
 
                     expression.Where(x => Sql.In(x.AlbumID, ids))
                         .GroupBy(x => x.AlbumID)
                         .Select(x => new { x.AlbumID, Count = Sql.Count(x.ID) });
 
-                    return db.Connection.Dictionary<int, int>(expression);
+                    return db.Dictionary<int, int>(expression);
                 });
         }
         else

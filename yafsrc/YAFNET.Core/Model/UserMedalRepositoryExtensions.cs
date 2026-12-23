@@ -51,7 +51,7 @@ public static class UserMedalRepositoryExtensions
         public List<Tuple<Medal, UserMedal, User>> List(int? userId,
             int medalId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Medal>();
+            var expression = repository.DbAccess.From<Medal>();
 
             if (userId.HasValue)
             {
@@ -67,7 +67,7 @@ public static class UserMedalRepositoryExtensions
                     .OrderBy<User>(x => x.Name).ThenBy<UserMedal>(x => x.SortOrder);
             }
 
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Medal, UserMedal, User>(expression));
+            return repository.DbAccess.Execute(db => db.SelectMulti<Medal, UserMedal, User>(expression).ToTuples());
         }
 
         /// <summary>

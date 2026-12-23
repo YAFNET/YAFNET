@@ -19,11 +19,10 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models.Identity;
 
-using ServiceStack.Model;
 
 /// <summary>
 /// A class which represents the AspNetRoles table: a role of ASP.NET Core Identity (the roles have the names of the groups) with a string id.
@@ -70,7 +69,7 @@ public class AspNetRoles : AspNetRoles<string>
 /// <typeparam name="TKey">
 /// The type of the id.
 /// </typeparam>
-public class AspNetRoles<TKey> : IEntity, IHasId<TKey>
+public class AspNetRoles<TKey> : IEntity
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AspNetRoles{TKey}"/> class.

@@ -48,12 +48,12 @@ public static class UserAchievementRepositoryExtensions
             return repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAchievement>();
+                    var expression = repository.DbAccess.From<UserAchievement>();
 
                     expression.Where(u => Sql.In(u.AchievementID, achievementIds)).GroupBy(u => u.AchievementID)
                         .Select(u => new { u.AchievementID, Count = Sql.Count(u.UserID) });
 
-                    return db.Connection.Dictionary<int, int>(expression);
+                    return db.Dictionary<int, int>(expression);
                 });
         }
     }

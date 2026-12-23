@@ -25,7 +25,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Model;
 using YAF.Types.Models;
@@ -76,11 +76,11 @@ public class CommunityHealth(IServiceLocator serviceLocator) : IHaveServiceLocat
         var forums = this.GetRepository<Forum>().DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+                    var expression = db.From<Forum>();
 
                     expression.Join<Category>((f, c) => c.ID == f.CategoryID).Where<Category>(c => c.BoardID == boardId);
 
-                    return db.Connection.Select(expression);
+                    return db.Select(expression);
                 }).ToDictionary(f => f.ID);
 
         var guests = this.GetRepository<User>()
@@ -90,21 +90,21 @@ public class CommunityHealth(IServiceLocator serviceLocator) : IHaveServiceLocat
         var topics = this.GetRepository<Topic>().DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+                    var expression = db.From<Topic>();
 
                     expression.Join<Forum>((t, f) => f.ID == t.ForumID).Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
                         .Where<Topic, Category>(
                             (t, c) => c.BoardID == boardId && t.TopicMovedID == null && (t.Flags & 8) != 8
                                       && (t.Posted >= previousStart || t.NumPosts == 1));
 
-                    return db.Connection.Select(expression);
+                    return db.Select(expression);
                 });
 
         // the visible posts of both periods (as messages: the dates of a tuple would miss the date converter)
         var posts = this.GetRepository<Message>().DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+                    var expression = db.From<Message>();
 
                     expression.Join<Topic>((m, t) => t.ID == m.TopicID).Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
                         .Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
@@ -113,7 +113,7 @@ public class CommunityHealth(IServiceLocator serviceLocator) : IHaveServiceLocat
                                       && (m.Flags & 8) != 8)
                         .Select<Message>(m => new { m.TopicID, m.UserID, m.Posted, m.Position });
 
-                    return db.Connection.Select<Message>(expression);
+                    return db.Select<Message>(expression);
                 });
 
         // the first reply of another member to each topic

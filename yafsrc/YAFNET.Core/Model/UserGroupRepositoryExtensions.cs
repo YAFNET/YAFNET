@@ -49,12 +49,12 @@ public static class UserGroupRepositoryExtensions
         /// </returns>
         public List<Group> List(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserGroup>();
+            var expression = repository.DbAccess.From<UserGroup>();
 
             expression.Join<Group>((a, b) => b.ID == a.GroupID).Where<UserGroup>((a) => a.UserID == userId)
                 .Select<Group>(b => b);
 
-            return repository.DbAccess.Execute(db => db.Connection.Select<Group>(expression));
+            return repository.DbAccess.Execute(db => db.Select<Group>(expression));
         }
 
         /// <summary>
@@ -134,7 +134,7 @@ public static class UserGroupRepositoryExtensions
 
                     try
                     {
-                        var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();
+                        var expression = repository.DbAccess.From<ForumAccess>();
 
                         expression.Join<Group>((a, b) => b.ID == a.GroupID)
                             .Where<ForumAccess, Group>((a, b) => b.BoardID == boardId && (b.Flags & 4) == 4)
@@ -142,7 +142,7 @@ public static class UserGroupRepositoryExtensions
                                 a => new { a.ForumID, AccessMaskID = Sql.Min(a.AccessMaskID) });
 
                         var list = repository.DbAccess.Execute(
-                            db => db.Connection.Select(expression));
+                            db => db.Select(expression));
 
                         // -- the new group gets the access of the start group(s)
                         var forumAccessList = list.Select(
@@ -197,7 +197,7 @@ public static class UserGroupRepositoryExtensions
         /// </returns>
         public async Task<string> GetGroupStyleForUserAsync(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserGroup>();
+            var expression = repository.DbAccess.From<UserGroup>();
 
             expression.Join<Group>((userGroup, group) => group.ID == userGroup.GroupID)
                 .Where<UserGroup, Group>((userGroup, group) => group.Style != null && userGroup.UserID == userId)

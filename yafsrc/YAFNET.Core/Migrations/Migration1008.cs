@@ -24,9 +24,8 @@ namespace YAF.Core.Migrations;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
@@ -41,14 +40,6 @@ using YAF.Types.Models.Identity;
 [Description("Removes the unique poll votes of YAF.NET 3.x (a vote for each choice of a poll with multiple choices), adds the keys and unique indexes the databases of YAF.NET 1.x and 2.x (SQL Server) do not have, adds the drafts, the bookmarks, the warnings, the scheduled topics, the auto-lock of topics (forum settings), the versions of the product a forum is about and the version a topic applies to, the events of topics, the passkeys of the users and the notes of the moderators about users, the canned replies, the mail queue, the moderation log with the appeals of the members, the history of the settings, the view permission of the custom profile fields, deletes the friendships that were only removed for one of the two members, renames the board setting AllowViewPollVotesIfNoPollAcces to AllowUsersHidePollResults (the value is kept), converts the MySQL tables to the character set utf8mb4 (texts with emoji), adds the indexes of the notifications, the private messages and the attachments of a user and of the user of a sign-in (they were read through the whole table).")]
 public class Migration1008 : MigrationBase
 {
-    /// <summary>
-    /// The unique constraint (or the unique index in MySQL) of the poll votes on the poll and the user.
-    /// </summary>
-    private readonly static Regex PollVoteUnique = new(
-        @"^UNIQUE\s*\(\s*(PollID\s*,\s*UserID|UserID\s*,\s*PollID)\s*\)",
-        RegexOptions.IgnoreCase | RegexOptions.Compiled,
-        TimeSpan.FromSeconds(1));
-
     /// <summary>
     /// Runs the changes of the migration (the missing keys of old versions only on SQL Server).
     /// </summary>
@@ -120,15 +111,15 @@ public class Migration1008 : MigrationBase
             this.Db.AddColumn<ProfileDefinition>(x => x.ViewPermission);
         }
 
-        if (this.Db.GetDialectProvider().Kind == DbKind.SqlServer)
+        if (this.Db.GetDialect().Kind == DatabaseKind.SqlServer)
         {
             this.AddMissingKeysOfOldVersions();
         }
 
-        if (OrmLiteConfig.DialectProvider.SQLServerName() == "MySQL")
+        if (this.Db.GetDialect().Kind == DatabaseKind.MySql)
         {
             // the string columns were utf8mb3 (NVARCHAR), a text with an emoji could not be saved
-            Migration01.ConvertToUtf8Mb4(this.Db, this.MigrationLog);
+            Migration01.ConvertToUtf8Mb4(this.Db, this.Log);
         }
 
         // the notifications of a user (every topic view of a member), the private messages of a user, the attachments
@@ -174,12 +165,12 @@ public class Migration1008 : MigrationBase
     /// </summary>
     private void DeleteOneSidedFriendships()
     {
-        var dialect = this.Db.GetDialectProvider();
-        var buddies = this.Db.GetQuotedTableName<Buddy>();
-        var id = dialect.GetQuotedColumnName(nameof(Buddy.ID));
-        var fromUser = dialect.GetQuotedColumnName(nameof(Buddy.FromUserID));
-        var toUser = dialect.GetQuotedColumnName(nameof(Buddy.ToUserID));
-        var approved = dialect.GetQuotedColumnName(nameof(Buddy.Approved));
+        var dialect = this.Db.GetDialect();
+        var buddies = dialect.QuoteTable<Buddy>();
+        var id = dialect.QuoteName(nameof(Buddy.ID));
+        var fromUser = dialect.QuoteName(nameof(Buddy.FromUserID));
+        var toUser = dialect.QuoteName(nameof(Buddy.ToUserID));
+        var approved = dialect.QuoteName(nameof(Buddy.Approved));
 
         // selected first: MySQL does not delete from a table that its subquery reads
         var ids = this.Db.Column<int>(
@@ -211,27 +202,21 @@ public class Migration1008 : MigrationBase
     /// </summary>
     private void DropPollVoteUnique()
     {
-        var changes = this.Db.GetSchemaDiff<PollVote>().Changes
-            .Where(c => c.Type is SchemaChangeType.DropConstraint or SchemaChangeType.IndexNotInModel
-                        && c.DatabaseColumn != null
-                        && PollVoteUnique.IsMatch(c.DatabaseColumn))
+        // in MySQL the constraint is a unique index
+        var uniques = this.Db.GetIndexes<PollVote>()
+            .Where(index => index is { IsUnique: true, IsPrimaryKey: false, Columns.Count: 2 }
+                            && ColumnKey(index.Columns) == ColumnKey([nameof(PollVote.PollID), nameof(PollVote.UserID)]))
             .ToList();
 
-        foreach (var change in changes)
+        var isSqlite = this.Db.GetDialect().Kind == DatabaseKind.Sqlite;
+
+        foreach (var unique in uniques.Where(index => !isSqlite || !index.IsConstraint))
         {
-            if (change.Type == SchemaChangeType.IndexNotInModel)
-            {
-                // MySQL: the unique constraint is a unique index
-                this.Db.DropIndex<PollVote>(change.Name);
-            }
-            else if (change.Sql != null)
-            {
-                this.Db.ExecuteSql(change.Sql);
-            }
+            this.Db.DropIndex<PollVote>(unique.Name);
         }
 
         // SQLite: the constraint is a part of the table, the table is created again from the model
-        if (changes.Exists(c => c.Sql == null && c.Type == SchemaChangeType.DropConstraint))
+        if (isSqlite && uniques.Exists(index => index.IsConstraint))
         {
             this.Db.RebuildTable<PollVote>();
         }
@@ -273,7 +258,7 @@ public class Migration1008 : MigrationBase
                      WHERE ic.object_id = OBJECT_ID(N'[{aspNetUsers}]') AND c.name = 'UserName')
                  """) > 0)
         {
-            this.Db.ExecuteSql($"ALTER TABLE [{aspNetUsers}] ALTER COLUMN UserName NVARCHAR(256) NOT NULL");
+            this.Db.Execute($"ALTER TABLE [{aspNetUsers}] ALTER COLUMN UserName NVARCHAR(256) NOT NULL");
         }
 
         this.AddUnique(aspNetUsers, "uidx_aspnetusers_username", "UserName", true);
@@ -344,7 +329,7 @@ public class Migration1008 : MigrationBase
             return;
         }
 
-        this.Db.ExecuteSql(
+        this.Db.Execute(
             $"DELETE FROM [{table}] WHERE [{column}] IS NOT NULL AND [{column}] NOT IN (SELECT [{foreignColumn}] FROM [{foreignTable}])");
     }
 
@@ -384,7 +369,7 @@ public class Migration1008 : MigrationBase
                 return;
             }
 
-            this.Db.ExecuteSql(
+            this.Db.Execute(
                 $"""
                  WITH Duplicates AS (
                      SELECT ROW_NUMBER() OVER (PARTITION BY {columnList} ORDER BY {columnList}) AS RowNumber
@@ -398,7 +383,7 @@ public class Migration1008 : MigrationBase
 
         foreach (var (name, isConstraint, _) in uniques)
         {
-            this.Db.ExecuteSql(
+            this.Db.Execute(
                 isConstraint
                     ? $"ALTER TABLE [{table}] DROP CONSTRAINT [{name}]"
                     : $"DROP INDEX [{name}] ON [{table}]");
@@ -406,7 +391,7 @@ public class Migration1008 : MigrationBase
 
         // without CLUSTERED: the key is clustered, unless the table has a clustered index already (e.g. one that was
         // created by the admin), a table can only have one
-        this.Db.ExecuteSql($"ALTER TABLE [{table}] ADD CONSTRAINT [PK_{table}] PRIMARY KEY ({columnList})");
+        this.Db.Execute($"ALTER TABLE [{table}] ADD CONSTRAINT [PK_{table}] PRIMARY KEY ({columnList})");
     }
 
     /// <summary>
@@ -468,7 +453,7 @@ public class Migration1008 : MigrationBase
             return;
         }
 
-        this.Db.ExecuteSql(
+        this.Db.Execute(
             $"""
              ALTER TABLE [{table}] ADD CONSTRAINT [FK_{table}_{foreignTable}_{column}]
              FOREIGN KEY ([{column}]) REFERENCES [{foreignTable}] ([{foreignColumn}]){(onDelete != null ? $" ON DELETE {onDelete}" : string.Empty)}
@@ -496,7 +481,7 @@ public class Migration1008 : MigrationBase
             return;
         }
 
-        this.Db.ExecuteSql(
+        this.Db.Execute(
             index
                 ? $"CREATE UNIQUE INDEX [{name}] ON [{table}] ({columnList})"
                 : $"ALTER TABLE [{table}] ADD CONSTRAINT [{name}] UNIQUE ({columnList})");

@@ -43,7 +43,7 @@ public static class UserForumRepositoryExtensions
         public bool Delete(int userId, int forumId)
         {
             var success = repository.DbAccess.Execute(
-                db => db.Connection.Delete<UserForum>(x => x.UserID == userId && x.ForumID == forumId)) == 1;
+                db => db.Delete<UserForum>(x => x.UserID == userId && x.ForumID == forumId)) == 1;
 
             return success;
         }
@@ -63,7 +63,7 @@ public static class UserForumRepositoryExtensions
         public List<Tuple<User, UserForum, AccessMask>> List(int? userId,
             int forumId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            var expression = repository.DbAccess.From<User>();
 
             if (userId.HasValue)
             {
@@ -80,7 +80,7 @@ public static class UserForumRepositoryExtensions
             }
 
             return repository.DbAccess.Execute(
-                db => db.Connection.SelectMulti<User, UserForum, AccessMask>(expression));
+                db => db.SelectMulti<User, UserForum, AccessMask>(expression).ToTuples());
         }
 
         /// <summary>

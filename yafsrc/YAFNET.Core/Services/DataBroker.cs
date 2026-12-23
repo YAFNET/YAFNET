@@ -356,7 +356,7 @@ public class DataBroker : IHaveServiceLocator
         // -- checked for the forum, a forum id of another forum must not give access to the message/topic)
         if (messageId.HasValue)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+            var expression = this.GetRepository<Message>().DbAccess.From<Message>();
 
             var id = messageId;
             expression.Join<Topic>((m, t) => t.ID == m.TopicID).Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
@@ -364,7 +364,7 @@ public class DataBroker : IHaveServiceLocator
                 .Where<Message, Category>((m, c) => m.ID == id.Value && c.BoardID == boardId && (c.Flags & 1) == 1);
 
             var result = this.GetRepository<ActiveAccess>().DbAccess.Execute(
-                db => db.Connection.SelectMulti<Message, Topic, Forum, Category>(expression)).FirstOrDefault();
+                db => db.SelectMulti<Message, Topic, Forum, Category>(expression).ToTuples()).FirstOrDefault();
 
             if (result != null)
             {
@@ -383,16 +383,15 @@ public class DataBroker : IHaveServiceLocator
 
         if (topicId.HasValue && topic is null)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+            var expression = this.GetRepository<Topic>().DbAccess.From<Topic>();
 
             var id = topicId;
             expression.Join<Forum>((t, f) => f.ID == t.ForumID)
                 .Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
-                .Where<Topic, Category>((t, c) => t.ID == id.Value && c.BoardID == boardId && (c.Flags & 1) == 1)
-                .Select<Topic, Forum, Message>((t, f, m) => new { f.CategoryID, t.ForumID });
+                .Where<Topic, Category>((t, c) => t.ID == id.Value && c.BoardID == boardId && (c.Flags & 1) == 1);
 
             var result = this.GetRepository<ActiveAccess>().DbAccess
-                .Execute(db => db.Connection.SelectMulti<Topic, Forum, Category>(expression)).FirstOrDefault();
+                .Execute(db => db.SelectMulti<Topic, Forum, Category>(expression).ToTuples()).FirstOrDefault();
 
             if (result != null)
             {
@@ -412,14 +411,14 @@ public class DataBroker : IHaveServiceLocator
 
         if (forumId.HasValue && !categoryId.HasValue)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+            var expression = this.GetRepository<Forum>().DbAccess.From<Forum>();
 
             var id = forumId;
             expression.Join<Category>((f, c) => c.ID == f.CategoryID)
                 .Where<Forum, Category>((f, c) => f.ID == id.Value && c.BoardID == boardId).Take(1);
 
             var result = this.GetRepository<ActiveAccess>().DbAccess
-                .Execute(db => db.Connection.Single<Category>(expression));
+                .Execute(db => db.Single<Category>(expression));
 
             if (result != null)
             {
@@ -608,7 +607,7 @@ public class DataBroker : IHaveServiceLocator
         return this.GetRepository<ActiveAccess>().DbAccess.Execute(
             db =>
             {
-                var expression = OrmLiteConfig.DialectProvider.SqlExpression<ActiveAccess>();
+                var expression = db.From<ActiveAccess>();
 
                 if (forumId.HasValue)
                 {
@@ -620,35 +619,35 @@ public class DataBroker : IHaveServiceLocator
                 }
 
                 // -- is Moderator Any
-                var isModeratorAnyExpression = OrmLiteConfig.DialectProvider.SqlExpression<ActiveAccess>();
+                var isModeratorAnyExpression = db.From<ActiveAccess>();
 
                 isModeratorAnyExpression.Where(x => x.UserID == userId && x.ModeratorAccess);
 
-                var isModeratorAnySql = isModeratorAnyExpression.Select(Sql.Count("1"))
-                    .ToMergedParamsSelectStatement();
+                var isModeratorAnySql = isModeratorAnyExpression.SelectCount()
+                    .ToInlineSql();
 
                 // -- Upload Access
-                var uploadAccessExpression = OrmLiteConfig.DialectProvider.SqlExpression<UserGroup>();
+                var uploadAccessExpression = db.From<UserGroup>();
 
                 var uploadAccessSql = uploadAccessExpression
                     .Join<Group>((a, b) => b.ID == a.GroupID && (b.Flags & 64) == 64)
-                    .Where<UserGroup>(a => a.UserID == userId).Select(Sql.Count("1"))
-                    .ToMergedParamsSelectStatement();
+                    .Where<UserGroup>(a => a.UserID == userId).SelectCount()
+                    .ToInlineSql();
 
                 // -- Download Access
-                var downloadAccessExpression = OrmLiteConfig.DialectProvider.SqlExpression<UserGroup>();
+                var downloadAccessExpression = db.From<UserGroup>();
 
                 var downloadAccessSql = downloadAccessExpression
                     .Join<Group>((a, b) => b.ID == a.GroupID && (b.Flags & 128) == 128)
-                    .Where<UserGroup>(a => a.UserID == userId).Select(Sql.Count("1"))
-                    .ToMergedParamsSelectStatement();
+                    .Where<UserGroup>(a => a.UserID == userId).SelectCount()
+                    .ToInlineSql();
 
                 // -- Last Posted
-                var lastPostedExpression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+                var lastPostedExpression = db.From<Message>();
 
                 var lastPostedExpressionSql = lastPostedExpression
                     .Where(a => a.UserID == userId).Select(x => x.Posted).OrderByDescending(x => x.Posted).Take(1)
-                    .ToMergedParamsSelectStatement();
+                    .ToInlineSql();
 
                 expression.Take(1).Select<ActiveAccess>(
                     x => new {
@@ -671,19 +670,19 @@ public class DataBroker : IHaveServiceLocator
                         x.UserID,
                         x.VoteAccess,
                         IsModeratorAny =
-                            Sql.Custom(
-                                $"sign({OrmLiteConfig.DialectProvider.IsNullFunction(isModeratorAnySql, 0)})"),
+                            Sql.Raw<int>(
+                                $"sign({db.GetDialect().IsNull($"({isModeratorAnySql})", "0")})"),
                         IsCrawler = isCrawler,
                         GuestUserId = guestUserId,
                         UploadAccess =
-                            Sql.Custom(
-                                $"sign({OrmLiteConfig.DialectProvider.IsNullFunction(uploadAccessSql, 0)})"),
-                        DownloadAccess = Sql.Custom(
-                            $"sign({OrmLiteConfig.DialectProvider.IsNullFunction(downloadAccessSql, 0)})"),
-                        LastPosted = Sql.Custom($"({lastPostedExpressionSql})")
+                            Sql.Raw<int>(
+                                $"sign({db.GetDialect().IsNull($"({uploadAccessSql})", "0")})"),
+                        DownloadAccess = Sql.Raw<int>(
+                            $"sign({db.GetDialect().IsNull($"({downloadAccessSql})", "0")})"),
+                        LastPosted = Sql.Raw<DateTime?>($"({lastPostedExpressionSql})")
                     });
 
-                return db.Connection.Single<PageLoad>(expression);
+                return db.Single<PageLoad>(expression);
             });
     }
 

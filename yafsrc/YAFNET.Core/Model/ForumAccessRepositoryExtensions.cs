@@ -53,7 +53,7 @@ public static class ForumAccessRepositoryExtensions
         public async Task InitialAssignGroupAsync(int groupId,
             int accessMaskId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
+            var expression = repository.DbAccess.From<Forum>();
 
             expression.Join<Category>((f, c) => c.ID == f.CategoryID)
                 .Where<Category>(c => c.BoardID == repository.BoardID);
@@ -86,7 +86,7 @@ public static class ForumAccessRepositoryExtensions
         /// </returns>
         public List<(int ForumID, string ForumName, int? ParentID, int AccessMaskID)> ListByGroups(int groupId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();
+            var expression = repository.DbAccess.From<ForumAccess>();
 
             expression.Join<Forum>((access, forum) => forum.ID == access.ForumID)
                 .Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
@@ -100,7 +100,7 @@ public static class ForumAccessRepositoryExtensions
                     });
 
             var list = repository.DbAccess.Execute(
-                db => db.Connection
+                db => db
                     .Select<(int ForumID, string ForumName, int? ParentID, int AccessMaskID)>(expression));
 
             return list;
@@ -155,13 +155,12 @@ public static class ForumAccessRepositoryExtensions
         /// </returns>
         public List<Tuple<ForumAccess, Group>> GetForumAccessList(int forumId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();
+            var expression = repository.DbAccess.From<ForumAccess>();
 
             expression.Join<ForumAccess, Group>((access, group) => group.ID == access.GroupID)
-                .Where<ForumAccess, Group>((access, group) => access.ForumID == forumId)
-                .Select<ForumAccess, Group>((access, group) => new { access, GroupName = group.Name });
+                .Where<ForumAccess, Group>((access, group) => access.ForumID == forumId);
 
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<ForumAccess, Group>(expression));
+            return repository.DbAccess.Execute(db => db.SelectMulti<ForumAccess, Group>(expression).ToTuples());
         }
     }
 }

@@ -78,19 +78,19 @@ public static class AttachmentRepositoryExtensions
         int? pageIndex = 0,
         int? pageSize = 10000000)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Attachment>();
+        var expression = repository.DbAccess.From<Attachment>();
 
         expression.Join<User>((attach, user) => attach.UserID == user.ID);
 
         expression.Where<User>(u => u.BoardID == boardId);
 
-        count = repository.DbAccess.Execute(db => db.Connection.Count(expression)).ToType<int>();
+        count = repository.DbAccess.Execute(db => db.RowCount(expression)).ToType<int>();
 
         // without the file data (attachments stored in the database: the files of the whole page were loaded)
         expression.OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
         SelectWithoutFileData(expression);
 
-        var attachments = repository.DbAccess.Execute(db => db.Connection.Select(expression));
+        var attachments = repository.DbAccess.Execute(db => db.Select(expression));
 
         if (attachments.Count == 0)
         {
@@ -99,7 +99,7 @@ public static class AttachmentRepositoryExtensions
 
         var userIds = attachments.Select(a => a.UserID).Distinct().ToList();
 
-        var users = repository.DbAccess.Execute(db => db.Connection.Select<User>(u => userIds.Contains(u.ID)))
+        var users = repository.DbAccess.Execute(db => db.Select<User>(u => userIds.Contains(u.ID)))
             .ToDictionary(u => u.ID);
 
         return [.. attachments.Select(a => Tuple.Create(users[a.UserID], a))];
@@ -109,7 +109,7 @@ public static class AttachmentRepositoryExtensions
     /// Selects all columns of the attachments without the file data.
     /// </summary>
     /// <param name="expression">The expression.</param>
-    private static void SelectWithoutFileData(SqlExpression<Attachment> expression)
+    private static void SelectWithoutFileData(Query<Attachment> expression)
     {
         expression.Select(
             a => new
@@ -137,11 +137,11 @@ public static class AttachmentRepositoryExtensions
         /// </returns>
         public List<Message> GetMessageAttachments()
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+            var expression = repository.DbAccess.From<Message>();
 
             expression.Join<Attachment>((m, a) => a.MessageID == m.ID);
 
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+            return repository.DbAccess.Execute(db => db.Select(expression));
         }
 
         /// <summary>
@@ -153,12 +153,12 @@ public static class AttachmentRepositoryExtensions
         /// <returns>The attachments.</returns>
         public List<Attachment> GetByUserPaged(int userId, int pageIndex, int pageSize)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Attachment>();
+            var expression = repository.DbAccess.From<Attachment>();
 
             expression.Where(a => a.UserID == userId).OrderByDescending(a => a.ID).Page(pageIndex + 1, pageSize);
             SelectWithoutFileData(expression);
 
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+            return repository.DbAccess.Execute(db => db.Select(expression));
         }
 
         /// <summary>
@@ -177,7 +177,7 @@ public static class AttachmentRepositoryExtensions
                 return usages;
             }
 
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+            var expression = repository.DbAccess.From<Message>();
 
             expression.Join<Topic>((m, t) => t.ID == m.TopicID)
                 .Where<Message, Topic>((m, t) => (m.Flags & 8) != 8 && (t.Flags & 8) != 8);
@@ -187,10 +187,10 @@ public static class AttachmentRepositoryExtensions
             // Without "[", it is a wildcard of a like on SQL Server, in lower case: the tag can be upper case.
             // The ids are checked below.
             expression.And(
-                $"LOWER({expression.Column<Message>(m => m.MessageText, true)}) LIKE {{0}}",
-                "%attach]%");
+                $"LOWER({expression.Column<Message>(m => m.MessageText, true)}) LIKE @tag",
+                new { tag = "%attach]%" });
 
-            var messages = repository.DbAccess.Execute(db => db.Connection.SelectMulti<Message, Topic>(expression));
+            var messages = repository.DbAccess.Execute(db => db.SelectMulti<Message, Topic>(expression).ToTuples());
 
             foreach (var (message, topic) in messages)
             {

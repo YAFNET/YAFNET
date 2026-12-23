@@ -170,11 +170,11 @@ public static class RankRepositoryExtensions
         /// </returns>
         public async Task<Tuple<User, Rank>> GetUserAndRankAsync(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+            var expression = repository.DbAccess.From<User>();
 
             expression.Join<Rank>((u, r) => r.ID == u.RankID).Where<User>(u => u.ID == userId);
 
-            var results = await repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<User, Rank>(expression));
+            var results = await repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<User, Rank>(expression).ToTuplesAsync());
 
             return results.FirstOrDefault();
         }
@@ -186,7 +186,7 @@ public static class RankRepositoryExtensions
         /// <returns>The style, or <c>null</c> if the rank has no style.</returns>
         public async Task<string> GetRankStyleForUserAsync(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Rank>();
+            var expression = repository.DbAccess.From<Rank>();
 
             expression.Join<User>((rank, user) => rank.ID == user.RankID)
                 .Where<Rank, User>((rank, user) => rank.Style != null && user.ID == userId);

@@ -152,7 +152,7 @@ public class Avatars : IAvatars, IHaveServiceLocator
         var avatars = this.GetRepository<User>().DbAccess.Execute(
             db =>
             {
-                var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
+                var expression = db.From<User>();
 
                 // the conditional becomes a CASE, a bare comparison is no column for every database (like the message list)
 #pragma warning disable S1125
@@ -160,7 +160,7 @@ public class Avatars : IAvatars, IHaveServiceLocator
                     u => new { u.ID, u.Avatar, HasAvatarImage = u.AvatarImage != null ? true : false });
 #pragma warning restore S1125
 
-                return db.Connection.Select<UserAvatar>(expression);
+                return db.Select<UserAvatar>(expression);
             });
 
         return avatars.ToDictionary(

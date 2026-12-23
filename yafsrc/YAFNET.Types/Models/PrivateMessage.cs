@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -61,7 +61,7 @@ public class PrivateMessage : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the text of the message.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Body { get; set; }
 
     /// <summary>

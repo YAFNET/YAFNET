@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -48,6 +48,6 @@ public class Tag : IEntity, IHaveBoardID, IHaveID
     /// Gets or sets the tag name.
     /// </summary>
     [Required]
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string TagName { get; set; }
 }

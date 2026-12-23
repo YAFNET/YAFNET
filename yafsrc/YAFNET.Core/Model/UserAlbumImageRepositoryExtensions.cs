@@ -99,12 +99,12 @@ public static class UserAlbumImageRepositoryExtensions
         /// </returns>
         public async Task<Tuple<UserAlbumImage, UserAlbum>> GetImageAsync(int imageId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAlbumImage>();
+            var expression = repository.DbAccess.From<UserAlbumImage>();
 
             expression.Join<UserAlbumImage, UserAlbum>((image, userAlbum) => userAlbum.ID == image.AlbumID)
                 .Where<UserAlbumImage, UserAlbum>((image, userAlbum) => image.ID == imageId);
 
-            return (await repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<UserAlbumImage, UserAlbum>(expression))).FirstOrDefault();
+            return (await repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<UserAlbumImage, UserAlbum>(expression).ToTuplesAsync())).FirstOrDefault();
         }
 
         /// <summary>
@@ -120,13 +120,13 @@ public static class UserAlbumImageRepositoryExtensions
             int pageIndex = 0,
             int pageSize = 10000000)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAlbumImage>();
+            var expression = repository.DbAccess.From<UserAlbumImage>();
 
             expression.Join<UserAlbumImage, UserAlbum>((image, userAlbum) => userAlbum.ID == image.AlbumID)
                 .Where<UserAlbumImage, UserAlbum>((image, userAlbum) => userAlbum.UserID == userId)
                 .OrderByDescending<UserAlbumImage>(item => item.ID).Page(pageIndex + 1, pageSize);
 
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+            return repository.DbAccess.Execute(db => db.Select(expression));
         }
 
         /// <summary>
@@ -138,12 +138,12 @@ public static class UserAlbumImageRepositoryExtensions
         /// </returns>
         public int GetUserAlbumImageCount(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAlbumImage>();
+            var expression = repository.DbAccess.From<UserAlbumImage>();
 
             expression.Join<UserAlbumImage, UserAlbum>((image, userAlbum) => userAlbum.ID == image.AlbumID)
                 .Where<UserAlbumImage, UserAlbum>((image, userAlbum) => userAlbum.UserID == userId);
 
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression)).Count;
+            return repository.DbAccess.Execute(db => db.Select(expression)).Count;
         }
 
         /// <summary>

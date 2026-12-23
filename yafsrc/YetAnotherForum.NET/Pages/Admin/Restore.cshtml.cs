@@ -30,11 +30,12 @@ using System.Collections.Generic;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
+using YAF.Types.Extensions.Data;
 using YAF.Types.Models;
 
 /// <summary>
@@ -215,7 +216,7 @@ public class RestoreModel : AdminPage
             .Where(f => f.Item2 != null).Select(f => f.Item2.ID).ToHashSet();
 
         // the links of a deleted moved topic go with their topic (they are restored or erased with it)
-        var deletedTargets = OrmLiteConfig.DialectProvider.SqlExpression<Topic>().Where(t => (t.Flags & 8) == 8)
+        var deletedTargets = this.GetRepository<Topic>().DbAccess.From<Topic>().Where(t => (t.Flags & 8) == 8)
             .Select(t => t.ID);
 
         var deletedTopics = await this.GetRepository<Topic>().GetAsync(

@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -19,27 +19,20 @@
  * limitations under the License.
  */
 
-namespace YAF.Types.Extensions.Data;
-
-using System.Data;
+namespace YAF.Core.Data;
 
 /// <summary>
-/// Extension methods to bind database commands to a transaction.
+/// The names of the tables and views of the forum: the object qualifier (e.g. <c>yaf_</c>) and the name of the model.
 /// </summary>
-public static class IDbFunctionSessionExtensions
+public class ForumNamingStrategy : NamingStrategy
 {
     /// <summary>
-    /// Sets the connection and the transaction of the command to the ones of <paramref name="dbTransaction"/>.
+    /// Gets the name of the table or view in the database.
     /// </summary>
-    /// <param name="command">
-    /// The command.
-    /// </param>
-    /// <param name="dbTransaction">
-    /// The transaction.
-    /// </param>
-    public static void Populate(this IDbCommand command, IDbTransaction dbTransaction)
+    /// <param name="name">The name of the model.</param>
+    /// <returns>The name with the object qualifier.</returns>
+    public override string GetTableName(string name)
     {
-        command.Connection = dbTransaction.Connection;
-        command.Transaction = dbTransaction;
+        return $"{Config.DatabaseObjectQualifier}{name}";
     }
 }

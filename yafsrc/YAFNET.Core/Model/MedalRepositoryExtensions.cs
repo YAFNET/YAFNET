@@ -53,7 +53,7 @@ public static class MedalRepositoryExtensions
         public List<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int Flags, DateTime DateAwarded)>
             ListUserMedals(int userId)
         {
-            var expressionUser = OrmLiteConfig.DialectProvider.SqlExpression<Medal>();
+            var expressionUser = repository.DbAccess.From<Medal>();
 
 
             expressionUser.Join<UserMedal>((a, b) => b.MedalID == a.ID).Where<UserMedal>(b => b.UserID == userId)
@@ -72,11 +72,11 @@ public static class MedalRepositoryExtensions
                     });
 
             var userMedals = repository.DbAccess.Execute(
-                db => db.Connection
+                db => db
                     .Select<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int
                         Flags, DateTime DateAwarded)>(expressionUser));
 
-            var expressionUserGroup = OrmLiteConfig.DialectProvider.SqlExpression<Medal>();
+            var expressionUserGroup = repository.DbAccess.From<Medal>();
 
             expressionUserGroup.Join<GroupMedal>((a, b) => b.MedalID == a.ID)
                 .Join<GroupMedal, UserGroup>((b, c) => c.GroupID == b.GroupID).Where<UserGroup>(c => c.UserID == userId)
@@ -95,7 +95,7 @@ public static class MedalRepositoryExtensions
                     });
 
             var userGroupMedals = repository.DbAccess.Execute(
-                db => db.Connection
+                db => db
                     .Select<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int
                         Flags, DateTime DateAwarded)>(expressionUserGroup));
 

@@ -519,7 +519,7 @@ public partial class UserStore : IUserEmailStore<AspNetUsers>,
         }
 
         // only the users of the role are loaded (not the whole users table)
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<AspNetUsers>();
+        var expression = this.GetRepository<AspNetUsers>().DbAccess.From<AspNetUsers>();
 
         expression.Join<AspNetUserRoles>((u, r) => r.UserId == u.Id)
             .Where<AspNetUserRoles>(r => r.RoleId == role.Id);

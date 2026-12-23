@@ -29,7 +29,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Logging;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Configuration;
 using YAF.Core.Context;
@@ -678,9 +678,9 @@ public class TestDataModel : AdminPage
             await BoardContext.Current.GetRepository<PrivateMessage>().DbAccess.ExecuteAsync(
                 db =>
                 {
-                    var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
+                    var updateExpression = db.From<PrivateMessage>();
 
-                    return db.ExecuteSqlAsync(
+                    return db.ExecuteAsync(
                         $" update {updateExpression.Table<PrivateMessage>()} set {updateExpression.Column<PrivateMessage>(x => x.Flags)} = {updateExpression.Column<PrivateMessage>(x => x.Flags)} | 1 where {updateExpression.Column<PrivateMessage>(x => x.ToUserId)} = {toUserId}");
                 });
 

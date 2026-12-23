@@ -21,7 +21,8 @@
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
+using SlimRow.Schemas;
 
 using YAF.Types.Models;
 
@@ -53,7 +54,7 @@ public class Migration1000 : MigrationBase
             return;
         }
 
-        var constraintName = this.Db.GetConstraint<T>(columnName);
+        var constraintName = this.Db.GetConstraint<T>(columnName, ConstraintKind.Default)?.Name;
 
         if (constraintName.IsSet())
         {

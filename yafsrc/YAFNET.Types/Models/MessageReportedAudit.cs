@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -62,6 +62,6 @@ public class MessageReportedAudit : IEntity
     /// <summary>
     /// Gets or sets the report text (the texts of all reports of the user, every report is added).
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string ReportText { get; set; }
 }

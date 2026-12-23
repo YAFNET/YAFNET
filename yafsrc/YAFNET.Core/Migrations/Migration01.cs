@@ -26,7 +26,7 @@ using System.Data;
 using System.Linq;
 using System.Text;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 using YAF.Types.Models;
 
@@ -118,15 +118,15 @@ public class Migration01 : MigrationBase
         this.Db.CreateTable<AspNetUserPasskeys>();
 
         // define COLLATION for mysql
-        if (OrmLiteConfig.DialectProvider.SQLServerName() != "MySQL")
+        if (this.Db.GetDialect().Kind != DatabaseKind.MySql)
         {
             return;
         }
 
-        this.Db.ExecuteSql($"ALTER TABLE {this.Db.GetTableName<Topic>()} CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;");
-        this.Db.ExecuteSql($"ALTER TABLE {this.Db.GetTableName<Topic>()} MODIFY Topic TEXT CHARSET utf8mb4;");
+        this.Db.Execute($"ALTER TABLE {this.Db.GetTableName<Topic>()} CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;");
+        this.Db.Execute($"ALTER TABLE {this.Db.GetTableName<Topic>()} MODIFY Topic TEXT CHARSET utf8mb4;");
 
-        ConvertToUtf8Mb4(this.Db, this.MigrationLog);
+        ConvertToUtf8Mb4(this.Db, this.Log);
     }
 
     /// <summary>
@@ -189,20 +189,20 @@ public class Migration01 : MigrationBase
                     g.First().DeleteRule))
             .ToList();
 
-        db.ExecuteSql("SET FOREIGN_KEY_CHECKS = 0;");
+        db.Execute("SET FOREIGN_KEY_CHECKS = 0;");
 
         try
         {
             foreach (var key in keys)
             {
-                db.ExecuteSql($"ALTER TABLE `{key.Table}` DROP FOREIGN KEY `{key.Name}`;");
+                db.Execute($"ALTER TABLE `{key.Table}` DROP FOREIGN KEY `{key.Name}`;");
             }
 
             foreach (var table in tables)
             {
                 try
                 {
-                    db.ExecuteSql($"ALTER TABLE `{table}` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;");
+                    db.Execute($"ALTER TABLE `{table}` CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;");
                 }
                 catch (Exception ex)
                 {
@@ -214,7 +214,7 @@ public class Migration01 : MigrationBase
             {
                 try
                 {
-                    db.ExecuteSql(
+                    db.Execute(
                         $"ALTER TABLE `{key.Table}` ADD CONSTRAINT `{key.Name}` FOREIGN KEY ({key.Columns}) REFERENCES `{key.ReferencedTable}` ({key.ReferencedColumns}) ON UPDATE {key.UpdateRule} ON DELETE {key.DeleteRule};");
                 }
                 catch (Exception ex)
@@ -226,7 +226,7 @@ public class Migration01 : MigrationBase
         }
         finally
         {
-            db.ExecuteSql("SET FOREIGN_KEY_CHECKS = 1;");
+            db.Execute("SET FOREIGN_KEY_CHECKS = 1;");
         }
     }
 }

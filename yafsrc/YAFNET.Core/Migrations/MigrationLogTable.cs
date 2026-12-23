@@ -22,7 +22,7 @@ namespace YAF.Core.Migrations;
 
 using System.Data;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 /// <summary>
 /// The migration table of the migrator (the migrations that ran with their description).
@@ -30,36 +30,31 @@ using ServiceStack.OrmLite;
 public static class MigrationLogTable
 {
     /// <summary>
-    /// Creates the migration table if it does not exist yet and widens its Description column on MySQL: OrmLite
-    /// creates it as VARCHAR(255) there, a longer description of a migration stopped the install or the upgrade
+    /// Creates the migration table if it does not exist yet and widens its Description column on MySQL: older
+    /// versions created it as VARCHAR(255) there, a longer description of a migration stopped the install or the upgrade
     /// (SQL Server, PostgreSQL and SQLite create a long enough column).
     /// </summary>
     /// <param name="db">The database connection.</param>
     /// <returns>Whether the Description column was widened.</returns>
     public static bool Prepare(IDbConnection db)
     {
-        Migrator.Init(db);
+        db.CreateTableIfNotExists<MigrationRecord>();
 
-        var dialect = db.GetDialectProvider();
+        var dialect = db.GetDialect();
 
-        if (dialect.Kind != DbKind.MySql)
+        if (dialect.Kind != DatabaseKind.MySql)
         {
             return false;
         }
 
-        var modelDef = typeof(Migration).GetModelMetadata();
-
-        var length = db.Scalar<long?>(
-            "SELECT CHARACTER_MAXIMUM_LENGTH FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = @table AND COLUMN_NAME = @column",
-            new { table = dialect.NamingStrategy.GetTableName(modelDef), column = nameof(Migration.Description) });
-
-        if (length is null or > 255)
+        // null: unlimited
+        if (db.ColumnMaxLength<MigrationRecord>(x => x.Description) is null or > 255)
         {
             return false;
         }
 
-        db.ExecuteSql(
-            $"ALTER TABLE {dialect.GetQuotedTableName(modelDef)} MODIFY {dialect.GetQuotedColumnName(nameof(Migration.Description))} TEXT NULL");
+        db.Execute(
+            $"ALTER TABLE {dialect.QuoteTable<MigrationRecord>()} MODIFY {dialect.QuoteName(nameof(MigrationRecord.Description))} TEXT NULL");
 
         return true;
     }

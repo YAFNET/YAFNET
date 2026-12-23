@@ -26,7 +26,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using YAF.Core.Helpers;
 using YAF.Types.Models;
@@ -281,7 +281,7 @@ public partial class Conversations(IServiceLocator serviceLocator) : IHaveServic
         var messages = this.GetRepository<Message>().DbAccess.Execute(
             db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
+                    var expression = db.From<Message>();
 
                     expression.Where(m => m.TopicID == topicId && (m.Flags & 16) == 16);
 
@@ -293,7 +293,7 @@ public partial class Conversations(IServiceLocator serviceLocator) : IHaveServic
                     expression.OrderBy(m => m.Position).Limit(MaxPosts).Select(
                         m => new { m.ID, m.Position, m.ReplyTo, m.MessageText, m.UserID, m.UserName, m.UserDisplayName });
 
-                    return db.Connection.Select<Message>(expression);
+                    return db.Select<Message>(expression);
                 });
 
         return Build(messages.Select(m => (m.ID, m.Position, m.ReplyTo, m.MessageText, m.UserID, m.UserName, m.UserDisplayName)));

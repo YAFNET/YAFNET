@@ -47,13 +47,13 @@ public static class ProfileCustomRepositoryExtensions
         this IRepository<ProfileCustom> repository,
         int userId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<ProfileCustom>();
+        var expression = repository.DbAccess.From<ProfileCustom>();
 
         expression.Join<ProfileDefinition>((c, d) => d.ID == c.ProfileDefinitionID)
             .Where<ProfileCustom>(
                 c => c.UserID == userId);
 
         return repository.DbAccess.Execute(
-            db => db.Connection.SelectMulti<ProfileCustom, ProfileDefinition>(expression));
+            db => db.SelectMulti<ProfileCustom, ProfileDefinition>(expression).ToTuples());
     }
 }

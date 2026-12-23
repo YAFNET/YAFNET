@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -75,7 +75,7 @@ public class ScheduledTopic : IEntity, IHaveID
     /// Gets or sets the text of the first post.
     /// </summary>
     [Alias("Message")]
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string MessageText { get; set; }
 
     /// <summary>

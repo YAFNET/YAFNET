@@ -26,7 +26,7 @@ namespace YAF.Pages.Admin;
 using System.Collections.Generic;
 using System.Net;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
@@ -187,7 +187,7 @@ public class ProfileDefinitionsModel : AdminPage
        this.UsageCounts = await this.GetRepository<ProfileCustom>().DbAccess.ExecuteAsync(
            db =>
            {
-               var expression = OrmLiteConfig.DialectProvider.SqlExpression<ProfileCustom>()
+               var expression = db.From<ProfileCustom>()
                    .Join<ProfileDefinition>((c, d) => d.ID == c.ProfileDefinitionID)
                    .Where<ProfileDefinition>(d => d.BoardID == boardId)
                    .GroupBy(c => c.ProfileDefinitionID)

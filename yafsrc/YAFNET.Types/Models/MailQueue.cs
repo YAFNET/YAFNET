@@ -20,7 +20,7 @@
  */
 
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -89,7 +89,7 @@ public class MailQueue : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the complete mail (MIME); removed when the mail is sent.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Message { get; set; }
 
     /// <summary>

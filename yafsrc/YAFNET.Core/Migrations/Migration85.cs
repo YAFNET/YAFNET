@@ -23,7 +23,7 @@ using System;
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using System.Data;
 using System.Threading.Tasks;
@@ -47,9 +47,9 @@ public class Migration85 : IRepositoryMigration, IHaveServiceLocator
     public Task MigrateDatabaseAsync(IDbAccess dbAccess)
     {
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                UpgradeTable(this.GetRepository<Category>(), dbCommand);
+                UpgradeTable(this.GetRepository<Category>(), db);
 
                 ///////////////////////////////////////////////////////////
 
@@ -61,14 +61,14 @@ public class Migration85 : IRepositoryMigration, IHaveServiceLocator
 
     /// <summary>Upgrades the Category table: adds the Flags column.</summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<Category> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<Category> repository, IDbConnection db)
     {
         ArgumentNullException.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<Category>(x => x.Flags))
+        if (!db.ColumnExists<Category>(x => x.Flags))
         {
-            dbCommand.Connection.AddColumn<Category>(x => x.Flags);
+            db.AddColumn<Category>(x => x.Flags);
         }
     }
 

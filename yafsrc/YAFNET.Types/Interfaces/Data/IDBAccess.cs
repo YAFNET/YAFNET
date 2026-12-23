@@ -42,14 +42,37 @@ public interface IDbAccess
     DbProviderFactory DbProviderFactory { get; }
 
     /// <summary>
-    /// Runs a function with a command. Without a transaction and an open connection of the command, an
-    /// open connection is created for the call and closed after it.
+    ///     Gets the SQL dialect of the database, with the table names of the forum.
+    /// </summary>
+    Dialect Dialect { get; }
+
+    /// <summary>
+    ///     Gets the database with the current connection string (e.g. for the database migrations).
+    /// </summary>
+    Database Database { get; }
+
+    /// <summary>
+    /// Opens a new connection with the connection string of the forum.
+    /// </summary>
+    /// <returns>
+    /// The open connection; the caller has to dispose it.
+    /// </returns>
+    DatabaseConnection CreateConnectionOpen();
+
+    /// <summary>
+    /// Opens a new connection with the connection string of the forum.
+    /// </summary>
+    /// <returns>
+    /// The open connection; the caller has to dispose it.
+    /// </returns>
+    Task<DatabaseConnection> CreateConnectionOpenAsync();
+
+    /// <summary>
+    /// Runs a function with an open connection. Without a transaction the connection is closed after the call, or given
+    /// back to the request.
     /// </summary>
     /// <param name="execFunc">
-    /// The function that is run with the command.
-    /// </param>
-    /// <param name="cmd">
-    /// The command, or <c>null</c> to use a new empty text command.
+    /// The function that is run with the connection.
     /// </param>
     /// <param name="dbTransaction">
     /// The transaction (its connection is used), or <c>null</c>.
@@ -60,7 +83,7 @@ public interface IDbAccess
     /// <returns>
     /// The result of <paramref name="execFunc"/>.
     /// </returns>
-    T Execute<T>(Func<IDbCommand, T> execFunc, IDbCommand cmd = null, IDbTransaction dbTransaction = null);
+    T Execute<T>(Func<IDbConnection, T> execFunc, IDbTransaction dbTransaction = null);
 
     /// <summary>
     /// Runs an async function with a new open connection, the connection is closed after it.

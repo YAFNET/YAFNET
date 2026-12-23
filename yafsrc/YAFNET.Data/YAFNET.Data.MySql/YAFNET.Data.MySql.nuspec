@@ -21,8 +21,8 @@
 			<dependency id="YAFNET.Core" version="4.2.2" exclude="Build,Analyzers" />
 			<dependency id="YAFNET.Types" version="4.2.2" exclude="Build,Analyzers" />
 			<dependency id="Autofac" version="9.3.5" exclude="Build,Analyzers" />
-			<dependency id="MySql.Data" version="26.10.0" exclude="Build,Analyzers" />
-			<dependency id="MySqlBackup.NET" version="2.7.1" exclude="Build,Analyzers" />
+			<dependency id="MySqlBackup.NET.MySqlConnector" version="2.7.1" exclude="Build,Analyzers" />
+			<dependency id="MySqlConnector" version="3.0.0" exclude="Build,Analyzers" />
 			<dependency id="System.ComponentModel.Composition" version="11.0.1" exclude="Build,Analyzers" />
 		</group>
     </dependencies>
@@ -34,8 +34,8 @@
   </metadata>
   <files>
     <file src="bin\Release\net10.0\YAF.Data.MySql.dll" target="lib\net10.0\"/>
-    <file src="bin\Release\net10.0\ServiceStack.OrmLite.dll" target="lib\net10.0\"/>
-    <file src="bin\Release\net10.0\ServiceStack.OrmLite.MySql.dll" target="lib\net10.0\"/>
+    <file src="bin\Release\net10.0\SlimRow.dll" target="lib\net10.0\"/>
+    <file src="bin\Release\net10.0\SlimRow.MySql.dll" target="lib\net10.0\"/>
 	<file src="..\..\..\LICENSE.md" target=""/>
 	<file src="..\..\..\NOTICE" target="NOTICE"/>
     <file src="..\..\NuGet\README.md" target=""/>

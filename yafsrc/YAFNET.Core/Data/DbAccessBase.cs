@@ -35,9 +35,9 @@ using YAF.Types.Interfaces.Data;
 public abstract class DbAccessBase : IDbAccess
 {
     /// <summary>
-    /// The factories of the connections of the requests, see <see cref="GetConnectionFactories"/>.
+    /// The database, see <see cref="Database"/>.
     /// </summary>
-    private ConnectionFactories connectionFactories;
+    private Database database;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="DbAccessBase"/> class.
@@ -66,17 +66,77 @@ public abstract class DbAccessBase : IDbAccess
     public virtual DbProviderFactory DbProviderFactory { get; protected set; }
 
     /// <summary>
-    /// Runs a function with a command. Without a transaction the command uses its own connection when that is open,
-    /// otherwise a new connection that is opened for the call and closed after it.
+    ///     Gets or sets the action that is called before each command of the repositories (e.g. to trace the statements).
+    /// </summary>
+    public static Action<DbCommand> BeforeExecute { get; set; }
+
+    /// <summary>
+    ///     Gets or sets the action that is called after each command of the repositories (e.g. to measure the time).
+    /// </summary>
+    public static Action<DbCommand> AfterExecute { get; set; }
+
+    /// <summary>
+    ///     Gets the SQL dialect of the database, with the table names of the forum.
+    /// </summary>
+    public abstract Dialect Dialect { get; }
+
+    /// <summary>
+    ///     Gets the database, created again when the connection string or the command timeout changes.
+    /// </summary>
+    public Database Database
+    {
+        get
+        {
+            var connectionString = this.Information.ConnectionString();
+            var current = this.database;
+
+            if (current?.ConnectionString != connectionString || current.CommandTimeout != Config.SqlCommandTimeout)
+            {
+                current = new Database(this.Dialect, connectionString)
+                {
+                    CommandTimeout = Config.SqlCommandTimeout,
+                    BeforeExecute = command => BeforeExecute?.Invoke(command),
+                    AfterExecute = command => AfterExecute?.Invoke(command)
+                };
+
+                this.database = current;
+            }
+
+            return current;
+        }
+    }
+
+    /// <summary>
+    /// Opens a new connection with the connection string of the forum.
+    /// </summary>
+    /// <returns>
+    /// The open connection; the caller has to dispose it.
+    /// </returns>
+    public virtual DatabaseConnection CreateConnectionOpen()
+    {
+        return this.Database.Open();
+    }
+
+    /// <summary>
+    /// Opens a new connection with the connection string of the forum.
+    /// </summary>
+    /// <returns>
+    /// The open connection; the caller has to dispose it.
+    /// </returns>
+    public virtual Task<DatabaseConnection> CreateConnectionOpenAsync()
+    {
+        return this.Database.OpenAsync();
+    }
+
+    /// <summary>
+    /// Runs a function with an open connection. Without a transaction the connection of the request is used, or a new
+    /// connection that is opened for the call and closed after it.
     /// </summary>
     /// <param name="execFunc">
-    /// The function to run with the command.
-    /// </param>
-    /// <param name="cmd">
-    /// The command (<see langword="null"/>: a new empty text command).
+    /// The function to run with the connection.
     /// </param>
     /// <param name="dbTransaction">
-    /// The transaction the command joins (optional).
+    /// The transaction the function joins (optional).
     /// </param>
     /// <typeparam name="T">
     /// The type of the result.
@@ -84,59 +144,46 @@ public abstract class DbAccessBase : IDbAccess
     /// <returns>
     /// The result of <paramref name="execFunc"/>.
     /// </returns>
-    public virtual T Execute<T>(Func<IDbCommand, T> execFunc, IDbCommand cmd = null, IDbTransaction dbTransaction = null)
+    public virtual T Execute<T>(Func<IDbConnection, T> execFunc, IDbTransaction dbTransaction = null)
     {
-        var command = cmd ?? this.GetCommand(string.Empty, CommandType.Text);
-
-        T result;
-
-        if (dbTransaction == null)
+        if (dbTransaction != null)
         {
-            if (command.Connection is { State: ConnectionState.Open })
+            // does not close the connection of the transaction
+            using var joined = this.Database.Wrap(dbTransaction.Connection, dbTransaction);
+
+            return execFunc(joined);
+        }
+
+        if (DbConnectionScope.Current?.TryLend() is { } lease)
+        {
+            // the connection of the request
+            using (lease)
             {
-                result = execFunc(command);
-            }
-            else if (DbConnectionScope.Current?.TryLend() is { } lease)
-            {
-                // the connection of the request
-                try
+                var shared = lease.Open(this.CreateConnectionOpen);
+
+                // a connection of its own for the command, which does not close the connection of the request
+                using var db = this.Database.Wrap(shared);
+
+                var leaseResult = execFunc(db);
+
+                // a transaction that was left open: the connection is not used again
+                if (db.CurrentTransaction == null)
                 {
-                    command.Connection = lease.Open(this.GetConnectionFactories().Open).DbConnection;
-
-                    result = execFunc(command);
-
                     lease.Complete();
                 }
-                finally
-                {
-                    // the command does not keep the connection of the request
-                    command.Connection = null;
-                    lease.Dispose();
-                }
-            }
-            else
-            {
-                using var connection = this.CreateConnectionOpen();
-                // get an open connection
-                command.Connection = connection;
 
-                result = execFunc(command);
-
-                connection.Close();
+                return leaseResult;
             }
         }
-        else
-        {
-            command.Populate(dbTransaction);
 
-            result = execFunc(command);
-        }
+        using var connection = this.CreateConnectionOpen();
 
-        return result;
+        return execFunc(connection);
     }
 
     /// <summary>
-    /// Runs an asynchronous function with a new open connection and closes the connection after it.
+    /// Runs an asynchronous function with an open connection: the connection of the request, or a new connection that
+    /// is opened for the call and closed after it.
     /// </summary>
     /// <param name="execFunc">
     /// The function to run with the connection.
@@ -152,38 +199,28 @@ public abstract class DbAccessBase : IDbAccess
         if (DbConnectionScope.Current?.TryLend() is { } lease)
         {
             // the connection of the request
-            try
+            using (lease)
             {
-                var factories = this.GetConnectionFactories();
-                var shared = await lease.OpenAsync(factories.Open);
+                var shared = await lease.OpenAsync(this.CreateConnectionOpenAsync);
 
-                // a connection of its own for the command (its transaction, filters and items), which does not
-                // close the connection of the request
-                using var db = new OrmLiteConnection(factories.Lent, shared.DbConnection);
+                // a connection of its own for the command, which does not close the connection of the request
+                using var db = this.Database.Wrap(shared);
 
                 var leaseResult = await execFunc(db);
 
                 // a transaction that was left open: the connection is not used again
-                if (db.Transaction == null)
+                if (db.CurrentTransaction == null)
                 {
                     lease.Complete();
                 }
 
                 return leaseResult;
             }
-            finally
-            {
-                lease.Dispose();
-            }
         }
 
         using var connection = await this.CreateConnectionOpenAsync();
 
-        var result = await execFunc(connection);
-
-        connection.Close();
-
-        return result;
+        return await execFunc(connection);
     }
 
     /// <summary>
@@ -236,42 +273,4 @@ public abstract class DbAccessBase : IDbAccess
         // add all/any parameters...
         keyValuePairs.ForEach(cmd.AddParam);
     }
-
-    /// <summary>
-    /// Gets the factories of the connections of the requests (<see cref="DbConnectionScope"/>), created again when
-    /// the connection string changes.
-    /// </summary>
-    /// <returns>The factory that opens the connection of a request, and the factory of the connections that are
-    /// lent to the commands (they do not close the connection of the request).</returns>
-    private ConnectionFactories GetConnectionFactories()
-    {
-        var connectionString = this.Information.ConnectionString();
-        var factories = this.connectionFactories;
-
-        if (factories?.ConnectionString != connectionString)
-        {
-            factories = new ConnectionFactories(
-                connectionString,
-                new OrmLiteConnectionFactory(connectionString, OrmLiteConfig.DialectProvider),
-                new OrmLiteConnectionFactory(connectionString, OrmLiteConfig.DialectProvider)
-                    {
-                        AutoDisposeConnection = false
-                    });
-
-            this.connectionFactories = factories;
-        }
-
-        return factories;
-    }
-
-    /// <summary>
-    /// The factories of the connections of the requests.
-    /// </summary>
-    /// <param name="ConnectionString">The connection string.</param>
-    /// <param name="Open">The factory that opens the connection of a request.</param>
-    /// <param name="Lent">The factory of the connections that are lent to the commands.</param>
-    private sealed record ConnectionFactories(
-        string ConnectionString,
-        OrmLiteConnectionFactory Open,
-        OrmLiteConnectionFactory Lent);
 }

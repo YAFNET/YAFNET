@@ -18,7 +18,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models.Identity;
 
@@ -80,7 +80,7 @@ public class AspNetUserPasskeys : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the other data of the passkey (public key, sign count, flags, ...) as JSON.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     [Required]
     public string Data { get; set; }
 }

@@ -20,14 +20,15 @@
     <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite.Sqlite\ServiceStack.OrmLite.Sqlite.Core.csproj" />
-    <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite\ServiceStack.OrmLite.Core.csproj" />
+    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow.Sqlite\SlimRow.Sqlite.csproj" />
+    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow\SlimRow.csproj" />
     <ProjectReference Include="..\..\YAFNET.Configuration\YAFNET.Configuration.csproj" />
     <ProjectReference Include="..\..\YAFNET.Core\YAFNET.Core.csproj" />
     <ProjectReference Include="..\..\YAFNET.Types\YAFNET.Types.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Autofac" Version="9.3.5" />
-    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <PackageReference Include="SourceGear.sqlite3" Version="3.55.0" />
+    <PackageReference Include="System.Data.SQLite" Version="2.0.5" />
   </ItemGroup>
 </Project>

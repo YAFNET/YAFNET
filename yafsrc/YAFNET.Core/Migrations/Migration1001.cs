@@ -21,7 +21,7 @@
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 using YAF.Types.Models;
 
@@ -64,11 +64,11 @@ public class Migration1001 : MigrationBase
     /// </summary>
     private void ImportOldMessages()
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<PMessage>();
+        var expression = this.Db.From<PMessage>();
 
         expression.Join<UserPMessage>((a, b) => a.ID == b.PMessageID);
 
-        var oldMessages = this.Db.SelectMulti<PMessage, UserPMessage>(expression);
+        var oldMessages = this.Db.SelectMulti<PMessage, UserPMessage>(expression).ToTuples();
 
         // Import Messages
         foreach (var oldMessage in oldMessages)

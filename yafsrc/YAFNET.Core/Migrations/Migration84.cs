@@ -23,7 +23,7 @@ namespace YAF.Core.Migrations;
 
 using System;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using System.Data;
 using System.Threading.Tasks;
@@ -47,9 +47,9 @@ public class Migration84 : IRepositoryMigration, IHaveServiceLocator
     public Task MigrateDatabaseAsync(IDbAccess dbAccess)
     {
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                UpgradeTable(this.GetRepository<TopicTag>(), dbCommand);
+                UpgradeTable(this.GetRepository<TopicTag>(), db);
 
                 ///////////////////////////////////////////////////////////
 
@@ -64,45 +64,43 @@ public class Migration84 : IRepositoryMigration, IHaveServiceLocator
     /// again and the rows are copied).
     /// </summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<TopicTag> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<TopicTag> repository, IDbConnection db)
     {
         ArgumentNullException.ThrowIfNull(repository);
 
-        if (OrmLiteConfig.DialectProvider.SQLServerName() == "SQLite")
+        if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<TopicTag>();
+            var expression = repository.DbAccess.From<TopicTag>();
 
-            var oldTableName = OrmLiteConfig.DialectProvider.GetQuotedName($"{nameof(TopicTag)}_old");
+            var oldTableName = repository.DbAccess.Dialect.QuoteName($"{nameof(TopicTag)}_old");
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $"""
                  BEGIN TRANSACTION;
                                             ALTER TABLE {expression.Table<TopicTag>()} RENAME TO {oldTableName};
                                         COMMIT;
                  """);
 
-            dbCommand.Connection.CreateTable<TopicTag>();
+            db.CreateTable<TopicTag>();
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $"""
                  BEGIN TRANSACTION;
                                             INSERT INTO {expression.Table<TopicTag>()} SELECT * FROM {oldTableName};
                                         COMMIT;
                  """);
 
-            dbCommand.Connection.ExecuteSql(
+            db.Execute(
                 $"DROP TABLE {oldTableName};");
         }
         else
         {
-            var name = dbCommand.Connection.GetPrimaryKey<TopicTag>();
-
-            dbCommand.Connection.DropPrimaryKey<TopicTag>(name, x => x.TagID, x => x.TopicID);
+            db.DropPrimaryKey<TopicTag>();
 
             try
             {
-                dbCommand.Connection.AddCompositePrimaryKey<TopicTag>(x => x.TagID, x => x.TopicID);
+                db.AddCompositePrimaryKey<TopicTag>(x => new { x.TagID, x.TopicID });
             }
             catch (Exception)
             {

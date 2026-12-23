@@ -23,7 +23,7 @@ using System;
 
 namespace YAF.Core.Migrations;
 
-using ServiceStack.OrmLite;
+using SlimRow;
 
 using System.Data;
 using System.Threading.Tasks;
@@ -47,11 +47,11 @@ public class Migration81 : IRepositoryMigration, IHaveServiceLocator
     public Task MigrateDatabaseAsync(IDbAccess dbAccess)
     {
         dbAccess.Execute(
-            dbCommand =>
+            db =>
             {
-                UpgradeTable(this.GetRepository<ProfileDefinition>(), dbCommand);
+                UpgradeTable(this.GetRepository<ProfileDefinition>(), db);
 
-                UpgradeTable(this.GetRepository<User>(), dbCommand);
+                UpgradeTable(this.GetRepository<User>(), db);
 
                 ///////////////////////////////////////////////////////////
 
@@ -65,14 +65,14 @@ public class Migration81 : IRepositoryMigration, IHaveServiceLocator
     /// Upgrades the User table: drops the old Password column.
     /// </summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<User> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<User> repository, IDbConnection db)
     {
         ArgumentNullException.ThrowIfNull(repository);
 
-        if (dbCommand.Connection.ColumnExists<User>("Password"))
+        if (db.ColumnExists<User>("Password"))
         {
-            dbCommand.Connection.DropColumn<User>("Password");
+            db.DropColumn<User>("Password");
         }
     }
 
@@ -80,14 +80,14 @@ public class Migration81 : IRepositoryMigration, IHaveServiceLocator
     /// Upgrades the ProfileDefinition table: adds the ShowOnRegisterPage column.
     /// </summary>
     /// <param name="repository">The repository.</param>
-    /// <param name="dbCommand">The database command.</param>
-    private static void UpgradeTable(IRepository<ProfileDefinition> repository, IDbCommand dbCommand)
+    /// <param name="db">The database connection.</param>
+    private static void UpgradeTable(IRepository<ProfileDefinition> repository, IDbConnection db)
     {
         ArgumentNullException.ThrowIfNull(repository);
 
-        if (!dbCommand.Connection.ColumnExists<ProfileDefinition>(x => x.ShowOnRegisterPage))
+        if (!db.ColumnExists<ProfileDefinition>(x => x.ShowOnRegisterPage))
         {
-            dbCommand.Connection.AddColumn<ProfileDefinition>(x => x.ShowOnRegisterPage);
+            db.AddColumn<ProfileDefinition>(x => x.ShowOnRegisterPage);
         }
     }
 

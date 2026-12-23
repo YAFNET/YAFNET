@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -47,7 +47,7 @@ public class Registry : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the value of the setting.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Value { get; set; }
 
     /// <summary>

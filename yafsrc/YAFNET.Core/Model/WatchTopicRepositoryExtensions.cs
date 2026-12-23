@@ -87,12 +87,12 @@ public static class WatchTopicRepositoryExtensions
             int pageIndex = 0,
             int pageSize = 10000000)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<WatchTopic>();
+            var expression = repository.DbAccess.From<WatchTopic>();
 
             expression.Where<WatchTopic>(b => b.UserID == userId)
                 .OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
 
-            return repository.DbAccess.ExecuteAsync(db => db.LoadSelectAsync(expression));
+            return repository.DbAccess.ExecuteAsync(db => db.LoadSelectAsync<WatchTopic>(expression));
         }
     }
 }

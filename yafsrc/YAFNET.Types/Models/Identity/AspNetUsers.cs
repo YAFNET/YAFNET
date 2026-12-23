@@ -19,11 +19,10 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models.Identity;
 
-using ServiceStack.Model;
 
 /// <summary>
 /// A class which represents the AspNetUsers table: the login data of a user (ASP.NET Core Identity) with a string id.
@@ -92,7 +91,7 @@ public class AspNetUsers : AspNetUsers<string>
 /// The type of the id.
 /// </typeparam>
 [Serializable]
-public class AspNetUsers<TKey> : IEntity, IHasId<TKey>
+public class AspNetUsers<TKey> : IEntity
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AspNetUsers{TKey}"/> class.

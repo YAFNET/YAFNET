@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -65,31 +65,31 @@ public class BBCode : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the JavaScript that is added to the pages that show the BBCode.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string DisplayJS { get; set; }
 
     /// <summary>
     /// Gets or sets the JavaScript that is added to the pages with the editor.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string EditJS { get; set; }
 
     /// <summary>
     /// Gets or sets the CSS that is added to the pages that show the BBCode.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string DisplayCSS { get; set; }
 
     /// <summary>
     /// Gets or sets the regular expression that finds the BBCode in a post.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string SearchRegex { get; set; }
 
     /// <summary>
     /// Gets or sets the replacement (HTML) of the found BBCode.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string ReplaceRegex { get; set; }
 
     /// <summary>

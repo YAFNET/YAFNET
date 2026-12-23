@@ -138,7 +138,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
         int pageIndex,
         int pageSize)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<ModerationAction>()
+        var expression = this.GetRepository<ModerationAction>().DbAccess.From<ModerationAction>()
             .Where(a => a.BoardID == boardId);
 
         if (mine)
@@ -165,7 +165,7 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
             expression.And(a => a.AppealStatus == (int)AppealStatus.Open);
         }
 
-        var total = await this.GetRepository<ModerationAction>().DbAccess.ExecuteAsync(db => db.CountAsync(expression));
+        var total = await this.GetRepository<ModerationAction>().DbAccess.ExecuteAsync(db => db.RowCountAsync(expression));
 
         expression.OrderByDescending(a => a.Created).ThenByDescending(a => a.ID).Page(pageIndex + 1, pageSize);
 

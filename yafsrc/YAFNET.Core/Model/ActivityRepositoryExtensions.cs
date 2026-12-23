@@ -50,7 +50,7 @@ public static class ActivityRepositoryExtensions
         /// </returns>
         public List<Tuple<Activity, User, Topic>> Notifications(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+            var expression = repository.DbAccess.From<Activity>();
 
             // the notifications of another user (the user is shown) and of the unlocked achievements (no other user)
             expression.LeftJoin<User>((a, u) => u.ID == a.FromUserID).LeftJoin<Topic>((a, t) => t.ID == a.TopicID.Value)
@@ -58,7 +58,7 @@ public static class ActivityRepositoryExtensions
                                                              || (a.Flags & 131072) == 131072 || (a.Flags & 262144) == 262144))
                 .OrderByDescending(a => a.Created);
 
-            var notifications = repository.DbAccess.Execute(db => db.Connection.SelectMulti<Activity, User, Topic>(expression));
+            var notifications = repository.DbAccess.Execute(db => db.SelectMulti<Activity, User, Topic>(expression).ToTuples());
 
             // the topic name is shown: only topics the user can (still) read, the topic could have been
             // moved to another forum or deleted
@@ -97,7 +97,7 @@ public static class ActivityRepositoryExtensions
         /// </returns>
         public List<Tuple<Activity, Topic>> Timeline(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+            var expression = repository.DbAccess.From<Activity>();
 
             expression.LeftJoin<Topic>((a, t) => t.ID == a.TopicID).Where<Activity>(
                 a => a.UserID == userId && (a.Flags & 1024) != 1024 && (a.Flags & 4096) != 4096
@@ -105,7 +105,7 @@ public static class ActivityRepositoryExtensions
                      && (a.Flags & 131072) != 131072 && (a.Flags & 262144) != 262144)
             .OrderByDescending(a => a.Created);
 
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Activity, Topic>(expression));
+            return repository.DbAccess.Execute(db => db.SelectMulti<Activity, Topic>(expression).ToTuples());
         }
 
         /// <summary>
@@ -223,13 +223,13 @@ public static class ActivityRepositoryExtensions
         public int GetUnreadWatchTopics(int userId)
         {
             // -- count Watch Topics
-            var countWatchTopicsExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+            var countWatchTopicsExpression = repository.DbAccess.From<Activity>();
 
             countWatchTopicsExpression.Where(a => a.UserID == userId && a.Notification &&
-                                                  ((a.Flags & 8192) == 8192 || (a.Flags & 16384) == 16384)).Select(Sql.Count("1"));
+                                                  ((a.Flags & 8192) == 8192 || (a.Flags & 16384) == 16384)).SelectCount();
 
             return repository.DbAccess
-                .Execute(db => db.Connection.Single<int>(countWatchTopicsExpression));
+                .Execute(db => db.Single<int>(countWatchTopicsExpression));
         }
     }
 }

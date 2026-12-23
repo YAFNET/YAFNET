@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -47,6 +47,6 @@ public class ProfileCustom : IEntity
     /// <summary>
     /// Gets or sets the value the user entered.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Value { get; set; }
 }

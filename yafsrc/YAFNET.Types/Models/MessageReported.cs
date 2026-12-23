@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using SlimRow.Attributes;
 
 namespace YAF.Types.Models;
 
@@ -39,7 +39,7 @@ public class MessageReported : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the text of the post when it was (first) reported.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     public string Message { get; set; }
 
     /// <summary>

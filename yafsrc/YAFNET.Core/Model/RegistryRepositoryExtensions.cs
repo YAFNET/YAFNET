@@ -48,11 +48,11 @@ public static class RegistryRepositoryExtensions
             var count = repository.DbAccess.Execute(
                 db =>
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Active>();
+                    var expression = repository.DbAccess.From<Active>();
 
                     expression.Where(x => x.BoardID == boardId);
 
-                    return db.Connection.Scalar<int>(expression.Select(x => Sql.CountDistinct(x.IP)));
+                    return db.Scalar<int>(expression.Select(x => Sql.CountDistinct(x.IP)));
                 });
 
             var maxUsers = BoardContext.Current.BoardSettings.MaxUsers;

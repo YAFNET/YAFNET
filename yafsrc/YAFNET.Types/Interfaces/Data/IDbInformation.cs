@@ -50,13 +50,13 @@ public interface IDbInformation
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
-    /// <param name="dbCommand">
-    /// The database command (its connection is used).
+    /// <param name="db">
+    /// The open connection.
     /// </param>
     /// <returns>
     /// <c>true</c> if the views were created.
     /// </returns>
-    bool CreateViews(IDbAccess dbAccess, IDbCommand dbCommand);
+    bool CreateViews(IDbAccess dbAccess, IDbConnection db);
 
     /// <summary>
     /// Creates the indexes of the access views, if the database supports indexed views.
@@ -64,11 +64,52 @@ public interface IDbInformation
     /// <param name="dbAccess">
     /// The database access.
     /// </param>
-    /// <param name="dbCommand">
-    /// The database command (its connection is used).
+    /// <param name="db">
+    /// The open connection.
     /// </param>
     /// <returns>
     /// <c>true</c> if the indexes were created or are not needed.
     /// </returns>
-    bool CreateIndexViews(IDbAccess dbAccess, IDbCommand dbCommand);
+    bool CreateIndexViews(IDbAccess dbAccess, IDbConnection db);
+
+    /// <summary>
+    /// Gets the statement that reads the version of the database server.
+    /// </summary>
+    /// <returns>The SQL, it returns one text.</returns>
+    string GetVersionSql();
+
+    /// <summary>
+    /// Gets the statement that reads the size of the database.
+    /// </summary>
+    /// <returns>The SQL, it returns the size in MB.</returns>
+    string GetDatabaseSizeSql();
+
+    /// <summary>
+    /// Gets the statement that reads the fragmentation of the tables or indexes.
+    /// </summary>
+    /// <returns>The SQL, or <c>null</c> if the database does not support it.</returns>
+    string GetFragmentationInfoSql();
+
+    /// <summary>
+    /// Gets the statement that frees the unused space of the database.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <returns>The SQL, or <c>null</c> if the database does not support it.</returns>
+    string GetShrinkDatabaseSql(string databaseName);
+
+    /// <summary>
+    /// Gets the statement that builds the indexes again.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <param name="objectQualifier">The start of the table names of the forum (e.g. <c>yaf_</c>).</param>
+    /// <returns>The SQL, or <c>null</c> if the database does not support it.</returns>
+    string GetReIndexDatabaseSql(string databaseName, string objectQualifier);
+
+    /// <summary>
+    /// Gets the statement that changes the recovery mode of the database.
+    /// </summary>
+    /// <param name="databaseName">The name of the database.</param>
+    /// <param name="recoveryMode">The recovery mode: FULL, SIMPLE or BULK_LOGGED.</param>
+    /// <returns>The SQL, or <c>null</c> if the database has no recovery mode.</returns>
+    string GetChangeRecoveryModeSql(string databaseName, string recoveryMode);
 }
