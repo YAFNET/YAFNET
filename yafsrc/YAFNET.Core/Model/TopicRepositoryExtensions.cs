@@ -295,8 +295,7 @@ public static class TopicRepositoryExtensions
 
                     expression.Where(whereCriteria);
 
-                    // -- count total (the user's watched topics, same filter as the list).
-                    // The parameters are inlined, otherwise they would be bound to the outer query's parameters.
+                    // -- count total (the user's watched topics, same filter as the list)
                     var countTotalExpression = db.From<WatchTopic>().Join<Topic>((w, t) => t.ID == w.TopicID)
                         .Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
                         .Join<Topic, ActiveAccess>((t, x) => x.ForumID == t.ForumID)
@@ -307,9 +306,8 @@ public static class TopicRepositoryExtensions
 
                     expression.OrderByDescending<Topic>(t => t.LastPosted).Page(pageIndex + 1, pageSize);
 
-                    var countTotalSql = countTotalExpression
-                        .SelectCount(countTotalExpression.Column<Topic>(x => x.ID, true))
-                        .ToInlineSql();
+                    var countTotalQuery = countTotalExpression
+                        .SelectCount(countTotalExpression.Column<Topic>(x => x.ID, true));
 
                     // -- count deleted posts
                     var countDeletedExpression = db.From<Message>("mes");
@@ -421,7 +419,7 @@ public static class TopicRepositoryExtensions
                             c.TopicImage,
                             c.Version,
                             ForumVersions = d.Versions,
-                            TotalRows = Sql.Raw<int>($"({countTotalSql})")
+                            TotalRows = Sql.Query<int>(countTotalQuery)
                         });
 
                     return db.Select<PagedTopic>(expression);
@@ -866,8 +864,8 @@ public static class TopicRepositoryExtensions
 
                     expression.OrderByDescending<Topic>(t => t.LastPosted).Page(pageIndex + 1, pageSize);
 
-                    var countTotalSql = countTotalExpression
-                        .SelectCount(countTotalExpression.Column<Topic>(x => x.ID)).ToInlineSql();
+                    var countTotalQuery = countTotalExpression
+                        .SelectCount(countTotalExpression.Column<Topic>(x => x.ID));
 
                     // -- count deleted posts
                     var countDeletedExpression = db.From<Message>("mes");
@@ -990,7 +988,7 @@ public static class TopicRepositoryExtensions
                             c.TopicImage,
                             c.Version,
                             ForumVersions = d.Versions,
-                            TotalRows = Sql.Raw<int>($"({countTotalSql})")
+                            TotalRows = Sql.Query<int>(countTotalQuery)
                         });
 
                     return db.Select<PagedTopic>(expression);
@@ -1654,8 +1652,8 @@ public static class TopicRepositoryExtensions
             // -- count total
             var countTotalExpression = expression;
 
-            var countTotalSql = countTotalExpression
-                .SelectCount(countTotalExpression.Column<Topic>(x => x.ID)).ToInlineSql();
+            var countTotalQuery = countTotalExpression.Clone()
+                .SelectCount(countTotalExpression.Column<Topic>(x => x.ID));
 
             expression.Select<Forum, Topic>(
                 (forum, topic) => new {
@@ -1684,7 +1682,7 @@ public static class TopicRepositoryExtensions
                     ForumFlags = forum.Flags,
                     topic.TopicImage,
                     topic.NumPosts,
-                    TotalRows = Sql.Raw<int>($"({countTotalSql})")
+                    TotalRows = Sql.Query<int>(countTotalQuery)
                 });
 
             // Set Paging

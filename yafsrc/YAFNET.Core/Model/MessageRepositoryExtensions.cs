@@ -172,8 +172,8 @@ public static class MessageRepositoryExtensions
             // -- count total
             var countTotalExpression = expression;
 
-            var countTotalSql = countTotalExpression
-                .SelectCount(countTotalExpression.Column<Message>(x => x.ID)).ToInlineSql();
+            var countTotalQuery = countTotalExpression.Clone()
+                .SelectCount(countTotalExpression.Column<Message>(x => x.ID));
 
             expression.Select<Forum, Topic, Message, User>(
                 (g, d, m, u) => new {
@@ -210,7 +210,7 @@ public static class MessageRepositoryExtensions
                     d.Views,
                     d.ForumID,
                     Edited = m.Edited ?? m.Posted,
-                    TotalRows = Sql.Raw<int>($"({countTotalSql})")
+                    TotalRows = Sql.Query<int>(countTotalQuery)
                 });
 
             // Set Paging

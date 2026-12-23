@@ -579,8 +579,8 @@ public static class ForumRepositoryExtensions
                     // -- count total
                     var countTotalExpression = expression;
 
-                    var countTotalSql = countTotalExpression
-                        .SelectCount(countTotalExpression.Column<Forum>(x => x.ID, true)).ToInlineSql();
+                    var countTotalQuery = countTotalExpression.Clone()
+                        .SelectCount(countTotalExpression.Column<Forum>(x => x.ID, true));
 
                     // the ids break the ties of the sort orders, otherwise the pages can overlap and leave out forums
                     expression.OrderBy<Category>(a => a.SortOrder).ThenBy<Category>(a => a.ID).ThenBy<Forum>(b => b.SortOrder)
@@ -619,7 +619,7 @@ public static class ForumRepositoryExtensions
                             LastForumAccess = Sql.Raw<DateTime?>($"({lastForumAccessSql})"),
                             LastTopicAccess = Sql.Raw<DateTime?>($"({lastTopicAccessSql})"),
                             SubForums = Sql.Raw<int>($"({countSubForumsSql})"),
-                            Total = Sql.Raw<int>($"({countTotalSql})")
+                            Total = Sql.Query<int>(countTotalQuery)
                         });
 
                     return await db.SelectAsync<ForumRead>(expression);

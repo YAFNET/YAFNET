@@ -146,8 +146,8 @@ public static class EventLogRepositoryExtensions
                     AuditFilter(expression, audit);
 
                     // -- count total
-                    var countTotalSql = expression
-                        .SelectCount(expression.Column<EventLog>(x => x.ID)).ToInlineSql();
+                    var countTotalQuery = expression.Clone()
+                        .SelectCount(expression.Column<EventLog>(x => x.ID));
 
                     expression.Select<EventLog, User>(
                         (a, b) => new
@@ -166,7 +166,7 @@ public static class EventLogRepositoryExtensions
                             a.TraceId,
                             a.Occurrences,
                             a.FirstEventTime,
-                            TotalRows = Sql.Raw<int>($"({countTotalSql})")
+                            TotalRows = Sql.Query<int>(countTotalQuery)
                         });
 
                     // the time of the last occurrence of a repeated entry

@@ -1193,8 +1193,8 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                              """);
                     }
 
-                    var countTotalSql = countTotalExpression
-                        .SelectCount(countTotalExpression.Column<User>(x => x.ID)).ToInlineSql();
+                    var countTotalQuery = countTotalExpression
+                        .SelectCount(countTotalExpression.Column<User>(x => x.ID));
 
                     expression.Select<User, Rank>(
                         (u, r) => new {
@@ -1212,7 +1212,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                                                  u.NumPosts,
                                                  IsGuest = Sql.Raw<bool>($"({db.GetDialect().FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
                                                  RankName = r.Name,
-                                                 TotalRows = Sql.Raw<int>($"({countTotalSql})")
+                                                 TotalRows = Sql.Query<int>(countTotalQuery)
                                              });
 
                     expression.OrderBy(u => u.Name);
@@ -1373,8 +1373,8 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                     // -- count total
                     var countTotalExpression2 = expression;
 
-                    var countTotalSql = countTotalExpression2
-                        .SelectCount(countTotalExpression2.Column<User>(x => x.ID)).ToInlineSql();
+                    var countTotalQuery = countTotalExpression2.Clone()
+                        .SelectCount(countTotalExpression2.Column<User>(x => x.ID));
 
                     expression.Select<User, Rank>(
                         (u, r) => new {
@@ -1392,7 +1392,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
                                                  u.NumPosts,
                                                  IsGuest = Sql.Raw<bool>($"({db.GetDialect().FlagCondition($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
                                                  RankName = r.Name,
-                                                 TotalRows = Sql.Raw<int>($"({countTotalSql})")
+                                                 TotalRows = Sql.Query<int>(countTotalQuery)
                                              });
 
                     // Set Sorting
