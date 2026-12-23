@@ -221,6 +221,12 @@ public class Migration86 : IRepositoryMigration, IHaveServiceLocator
     {
         ArgumentNullException.ThrowIfNull(repository);
 
+        // Migration1001 deletes the table, an upgrade that failed after it runs this migration again
+        if (!db.TableExists<PMessage>())
+        {
+            return;
+        }
+
         if (db.ColumnDataType<PMessage>(x => x.Body).StartsWithIgnoreCase("varchar"))
         {
             if (repository.DbAccess.Dialect.Kind == DatabaseKind.Sqlite)
