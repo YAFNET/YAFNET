@@ -91,6 +91,9 @@ public class TopicActionsTests : ForumTestBase
 
         await this.LoginAsAdminAsync();
         await this.CreateTopicAsync(first);
+
+        // MySQL stores the time of the last post in full seconds, topics of the same second have no order
+        await Task.Delay(1100);
         await this.CreateTopicAsync(second);
 
         await this.ClickAndWaitAsync(this.Control("PrevTopic"));
