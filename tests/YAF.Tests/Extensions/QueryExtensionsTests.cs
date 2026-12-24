@@ -21,8 +21,8 @@
 
 namespace YAF.Tests.Extensions;
 
-using SlimRow;
-using SlimRow.SqlServer;
+using YAF.Orm;
+using YAF.Orm.SqlServer;
 
 using YAF.Core.Extensions;
 using YAF.Types.Models;

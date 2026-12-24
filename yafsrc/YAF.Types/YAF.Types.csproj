@@ -37,6 +37,6 @@
     <Compile Include="..\GlobalAssemblyInfo.cs" Link="Properties\GlobalAssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\SlimRow\src\SlimRow\SlimRow.csproj" />
+    <ProjectReference Include="..\..\..\YAFNET.Orm\src\YAFNET.Orm\YAFNET.Orm.csproj" />
   </ItemGroup>
 </Project>

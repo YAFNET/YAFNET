@@ -9,8 +9,8 @@ global using System.Text;
 
 global using MySqlConnector;
 
-global using SlimRow;
-global using SlimRow.MySql;
+global using YAF.Orm;
+global using YAF.Orm.MySql;
 
 global using YAF.Configuration;
 global using YAF.Core.Data;

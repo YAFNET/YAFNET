@@ -4,8 +4,8 @@ global using System.Globalization;
 global using System.Linq;
 global using System.Web;
 
-global using SlimRow;
-global using SlimRow.Migrations;
+global using YAF.Orm;
+global using YAF.Orm.Migrations;
 
 global using YAF.Configuration;
 global using YAF.Core.Context;

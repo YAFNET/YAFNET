@@ -25,7 +25,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 
-using SlimRow.Attributes;
+using YAF.Orm.Attributes;
 
 /// <summary>
 /// Extensions of the database connection.

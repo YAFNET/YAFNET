@@ -7,8 +7,8 @@ global using System.Text;
 global using System.Web;
 global using System.Xml.Serialization;
 
-global using SlimRow;
-global using SlimRow.Attributes;
+global using YAF.Orm;
+global using YAF.Orm.Attributes;
 
 global using YAF.Types.Attributes;
 global using YAF.Types.Flags;

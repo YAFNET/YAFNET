@@ -25,7 +25,7 @@ using Autofac;
 
 using NSubstitute;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.BBCode;
 using YAF.Core.Model;

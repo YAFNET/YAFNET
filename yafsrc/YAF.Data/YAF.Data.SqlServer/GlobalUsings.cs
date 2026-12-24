@@ -8,8 +8,8 @@ global using System.Data.SqlClient;
 global using System.Linq;
 global using System.Text;
 
-global using SlimRow;
-global using SlimRow.SqlServer;
+global using YAF.Orm;
+global using YAF.Orm.SqlServer;
 
 global using YAF.Configuration;
 global using YAF.Core.Data;

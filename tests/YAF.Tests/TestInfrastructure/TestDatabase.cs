@@ -24,8 +24,8 @@ namespace YAF.Tests.TestInfrastructure;
 using System.Data;
 using System.Data.SQLite;
 
-using SlimRow;
-using SlimRow.Migrations;
+using YAF.Orm;
+using YAF.Orm.Migrations;
 
 using YAF.Core.Events;
 using YAF.Core.Migrations;

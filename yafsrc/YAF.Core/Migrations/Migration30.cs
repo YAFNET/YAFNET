@@ -24,7 +24,7 @@ namespace YAF.Core.Migrations;
 using System;
 using System.Collections.Generic;
 
-using SlimRow;
+using YAF.Orm;
 
 using System.Linq;
 
@@ -43,8 +43,8 @@ using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
 
-using SlimRow.Attributes;
-using SlimRow.Schemas;
+using YAF.Orm.Attributes;
+using YAF.Orm.Schemas;
 
 /// <summary>
 /// Version 30 Migrations

@@ -24,7 +24,7 @@ namespace YAF.Tests.Data;
 using System.Data;
 using System.Dynamic;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Data;
 using YAF.Core.Extensions;
@@ -211,7 +211,7 @@ public class DbAccessExtensionsTests
 
     private class NoSuchTable
     {
-        [SlimRow.Attributes.PrimaryKey]
+        [YAF.Orm.Attributes.PrimaryKey]
         public int ID { get; set; }
     }
 }

@@ -30,8 +30,8 @@
     <Compile Include="..\..\GlobalAssemblyInfo.cs" Link="Properties\GlobalAssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow.MySql\SlimRow.MySql.csproj" />
-    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow\SlimRow.csproj" />
+    <ProjectReference Include="..\..\..\..\YAFNET.Orm\src\YAFNET.Orm.MySql\YAFNET.Orm.MySql.csproj" />
+    <ProjectReference Include="..\..\..\..\YAFNET.Orm\src\YAFNET.Orm\YAFNET.Orm.csproj" />
     <ProjectReference Include="..\..\YAF.Configuration\YAF.Configuration.csproj" />
     <ProjectReference Include="..\..\YAF.Core\YAF.Core.csproj" />
     <ProjectReference Include="..\..\YAF.Types\YAF.Types.csproj" />

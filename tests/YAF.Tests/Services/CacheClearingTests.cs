@@ -26,7 +26,7 @@ using System.Text;
 
 using Autofac;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Events;
 using YAF.Core.Events.Cache;

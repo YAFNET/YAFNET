@@ -2915,8 +2915,8 @@
     <Content Include="YetAnotherForum.NET.snk" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\SlimRow\src\SlimRow\SlimRow.csproj">
-      <Name>SlimRow</Name>
+    <ProjectReference Include="..\..\..\YAFNET.Orm\src\YAFNET.Orm\YAFNET.Orm.csproj">
+      <Name>YAFNET.Orm</Name>
     </ProjectReference>
     <ProjectReference Include="..\YAF.Configuration\YAF.Configuration.csproj">
       <Project>{ef89e4df-d79f-4e83-a703-3be176f9428e}</Project>

@@ -23,7 +23,7 @@ namespace YAF.Tests.Services;
 
 using Autofac;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Configuration;
 using YAF.Core.Extensions;

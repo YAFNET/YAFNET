@@ -6,9 +6,9 @@
   <Target Name="Resources" Condition=" ('$(PublishProfileName)' == '' And '$(WebPublishProfileFile)' == '') ">
 
 	  <!-- the files of the other databases, and of older versions (bin is not empty when another solution was built before) -->
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\SlimRow.MySql.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\SlimRow.PostgreSQL.dll" />
-	  <Delete Files="$(MSBuildProjectDirectory)\bin\SlimRow.Sqlite.dll" />
+	  <Delete Files="$(MSBuildProjectDirectory)\bin\YAF.Orm.MySql.dll" />
+	  <Delete Files="$(MSBuildProjectDirectory)\bin\YAF.Orm.PostgreSQL.dll" />
+	  <Delete Files="$(MSBuildProjectDirectory)\bin\YAF.Orm.Sqlite.dll" />
 	  
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\YAF.Data.MySql.dll" />
 	  <Delete Files="$(MSBuildProjectDirectory)\bin\YAF.Data.PostgreSQL.dll" />

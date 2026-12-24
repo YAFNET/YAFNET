@@ -23,7 +23,7 @@ using YAF.Types.Models.Identity;
 
 namespace YAF.Core.Migrations;
 
-using SlimRow.Attributes;
+using YAF.Orm.Attributes;
 
 /// <summary>
 /// Version 94 Migrations

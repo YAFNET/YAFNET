@@ -59,7 +59,7 @@ yafsrc/YAF.Types/Exceptions/InvalidResponseException.cs)
 Libraries included in the packages of YAF.NET
 -------------------------------------------------------------------------------
 
-SlimRow
+YAFNET.Orm
   Copyright (c) Ingo Herbote
   Apache License 2.0
 

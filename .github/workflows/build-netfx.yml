@@ -43,7 +43,7 @@ jobs:
           "-reports:TestResults/**/coverage.cobertura.xml" \
           "-targetdir:coveragereport" \
           "-reporttypes:Badges;MarkdownSummaryGithub" \
-          "-assemblyfilters:+YAF.*;-YAF.Tests*" \
+          "-assemblyfilters:+YAF.*;-YAF.Tests*;-YAF.Orm*" \
           "-classfilters:-System.Text.RegularExpressions.Generated*"
         cat coveragereport/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
 
