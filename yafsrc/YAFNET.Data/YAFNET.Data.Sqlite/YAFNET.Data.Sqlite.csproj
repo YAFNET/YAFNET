@@ -18,7 +18,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
-    <PackageReference Include="YAFNET.Orm.Sqlite" Version="1.0.0" />
+    <PackageReference Include="YAFNET.Orm.Sqlite" Version="1.0.1" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\YAFNET.Configuration\YAFNET.Configuration.csproj" />

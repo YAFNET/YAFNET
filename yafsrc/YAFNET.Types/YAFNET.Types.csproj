@@ -22,7 +22,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="System.Runtime.Caching" Version="11.0.1" />
-    <PackageReference Include="YAFNET.Orm" Version="1.0.0" />
+    <PackageReference Include="YAFNET.Orm" Version="1.0.1" />
   </ItemGroup>
 
 	<ItemGroup>
