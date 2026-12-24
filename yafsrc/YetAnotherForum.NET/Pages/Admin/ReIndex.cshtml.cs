@@ -28,7 +28,7 @@ using System.Text;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Extensions;
 using YAF.Types.Extensions;

@@ -33,7 +33,7 @@ using Microsoft.Extensions.Logging;
 
 using MimeKit;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Logger;
 using YAF.Core.Model;

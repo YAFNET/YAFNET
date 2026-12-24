@@ -33,7 +33,7 @@ using Microsoft.AspNetCore.Mvc;
 
 using NSubstitute;
 
-using SlimRow;
+using YAF.Orm;
 
 using SkiaSharp;
 

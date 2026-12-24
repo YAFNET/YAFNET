@@ -23,7 +23,7 @@ using System;
 
 namespace YAF.Core.Migrations;
 
-using SlimRow;
+using YAF.Orm;
 
 using System.Data;
 using System.Linq;

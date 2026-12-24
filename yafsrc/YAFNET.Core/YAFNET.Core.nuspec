@@ -51,7 +51,7 @@
   </metadata>
   <files>
 	<file src="bin\Release\net10.0\WebEssentials.AspNetCore.Pwa.dll" target="lib\net10.0\"/>
-    <file src="bin\Release\net10.0\SlimRow.dll" target="lib\net10.0\"/>
+    <file src="bin\Release\net10.0\YAF.Orm.dll" target="lib\net10.0\"/>
     <file src="bin\Release\net10.0\YAF.Core.dll" target="lib\net10.0\"/>
 	<file src="..\..\LICENSE.md" target=""/>
 	<file src="..\..\NOTICE" target="NOTICE"/>

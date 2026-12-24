@@ -26,7 +26,7 @@ namespace YAF.Pages.Admin;
 using System.Collections.Generic;
 using System.Net;
 
-using SlimRow;
+using YAF.Orm;
 
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 

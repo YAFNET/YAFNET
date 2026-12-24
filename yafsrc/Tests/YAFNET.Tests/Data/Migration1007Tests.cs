@@ -21,7 +21,7 @@
 
 namespace YAF.Tests.Data;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Migrations;
 using YAF.Tests.TestInfrastructure;

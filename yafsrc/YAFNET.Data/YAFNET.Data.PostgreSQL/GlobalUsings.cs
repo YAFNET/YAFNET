@@ -8,8 +8,8 @@ global using System.Text;
 
 global using Npgsql;
 
-global using SlimRow;
-global using SlimRow.PostgreSQL;
+global using YAF.Orm;
+global using YAF.Orm.PostgreSQL;
 
 global using YAF.Configuration;
 global using YAF.Core.Data;

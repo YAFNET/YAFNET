@@ -27,7 +27,7 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Extensions;
 using YAF.Core.Services.Import;

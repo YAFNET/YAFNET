@@ -31,7 +31,7 @@ using System.Linq;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;

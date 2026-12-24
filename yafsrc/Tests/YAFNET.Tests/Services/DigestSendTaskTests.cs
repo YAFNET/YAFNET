@@ -29,7 +29,7 @@ using MimeKit;
 
 using NSubstitute;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;

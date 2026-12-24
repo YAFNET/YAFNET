@@ -23,8 +23,8 @@ namespace YAF.Tests.TestInfrastructure;
 
 using System.Data;
 
-using SlimRow;
-using SlimRow.Migrations;
+using YAF.Orm;
+using YAF.Orm.Migrations;
 
 using YAF.Configuration;
 using YAF.Core.Migrations;

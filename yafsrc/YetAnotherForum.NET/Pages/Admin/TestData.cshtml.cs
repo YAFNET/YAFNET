@@ -29,7 +29,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Logging;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Configuration;
 using YAF.Core.Context;

@@ -32,7 +32,7 @@ using NSubstitute;
 using OEmbed.Core;
 using OEmbed.Core.Interfaces;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.BBCode;
 using YAF.Core.Services;

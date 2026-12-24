@@ -24,9 +24,9 @@ namespace YAF.Tests.Data;
 using System.Linq;
 using System.Threading.Tasks;
 
-using SlimRow;
-using SlimRow.Attributes;
-using SlimRow.SqlServer;
+using YAF.Orm;
+using YAF.Orm.Attributes;
+using YAF.Orm.SqlServer;
 
 using YAF.Tests.TestInfrastructure;
 

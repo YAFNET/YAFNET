@@ -24,8 +24,8 @@ namespace YAF.Tests.Data;
 using System;
 using System.Linq;
 
-using SlimRow;
-using SlimRow.Migrations;
+using YAF.Orm;
+using YAF.Orm.Migrations;
 
 using YAF.Core.Migrations;
 using YAF.Tests.TestInfrastructure;
@@ -74,6 +74,6 @@ public class MigrationDescriptionTests
 
     private static string GetDescription(Type type)
     {
-        return ((SlimRow.Attributes.DescriptionAttribute)Attribute.GetCustomAttribute(type, typeof(SlimRow.Attributes.DescriptionAttribute)))?.Text;
+        return ((YAF.Orm.Attributes.DescriptionAttribute)Attribute.GetCustomAttribute(type, typeof(YAF.Orm.Attributes.DescriptionAttribute)))?.Text;
     }
 }

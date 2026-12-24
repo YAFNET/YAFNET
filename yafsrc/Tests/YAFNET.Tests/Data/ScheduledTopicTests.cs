@@ -23,7 +23,7 @@ namespace YAF.Tests.Data;
 using System;
 using System.Threading.Tasks;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;

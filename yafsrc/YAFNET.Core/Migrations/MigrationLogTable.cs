@@ -22,7 +22,7 @@ namespace YAF.Core.Migrations;
 
 using System.Data;
 
-using SlimRow;
+using YAF.Orm;
 
 /// <summary>
 /// The migration table of the migrator (the migrations that ran with their description).

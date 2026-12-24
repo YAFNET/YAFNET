@@ -26,7 +26,7 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.BBCode;
 using YAF.Core.Services;

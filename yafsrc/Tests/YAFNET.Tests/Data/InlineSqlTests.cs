@@ -21,10 +21,10 @@
 
 namespace YAF.Tests.Data;
 
-using SlimRow;
-using SlimRow.MySql;
-using SlimRow.PostgreSQL;
-using SlimRow.SqlServer;
+using YAF.Orm;
+using YAF.Orm.MySql;
+using YAF.Orm.PostgreSQL;
+using YAF.Orm.SqlServer;
 
 using YAF.Types.Models;
 

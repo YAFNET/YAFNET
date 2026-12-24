@@ -27,7 +27,7 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Http;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Data;
 using YAF.Core.Middleware;

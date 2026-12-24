@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Identity;
 using YAF.Tests.TestInfrastructure;

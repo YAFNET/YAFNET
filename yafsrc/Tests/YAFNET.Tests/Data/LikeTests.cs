@@ -23,10 +23,10 @@ namespace YAF.Tests.Data;
 
 using System.Linq;
 
-using SlimRow;
-using SlimRow.Attributes;
-using SlimRow.PostgreSQL;
-using SlimRow.SqlServer;
+using YAF.Orm;
+using YAF.Orm.Attributes;
+using YAF.Orm.PostgreSQL;
+using YAF.Orm.SqlServer;
 
 using YAF.Tests.TestInfrastructure;
 

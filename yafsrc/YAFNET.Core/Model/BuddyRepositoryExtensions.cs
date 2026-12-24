@@ -21,7 +21,7 @@
 
 namespace YAF.Core.Model;
 
-using SlimRow;
+using YAF.Orm;
 
 using System;
 using System.Collections.Generic;

@@ -28,7 +28,7 @@ using Microsoft.AspNetCore.Mvc.Routing;
 
 using NSubstitute;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Events;
 using YAF.Core.Extensions;

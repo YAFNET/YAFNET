@@ -21,10 +21,10 @@
 
 namespace YAF.Tests.UpgradeTests;
 
-using SlimRow;
-using SlimRow.Attributes;
-using SlimRow.PostgreSQL;
-using SlimRow.Schemas;
+using YAF.Orm;
+using YAF.Orm.Attributes;
+using YAF.Orm.PostgreSQL;
+using YAF.Orm.Schemas;
 
 using YAF.Tests.UpgradeTests.Infrastructure;
 

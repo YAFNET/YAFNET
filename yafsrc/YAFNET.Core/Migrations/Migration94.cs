@@ -21,7 +21,7 @@
 
 namespace YAF.Core.Migrations;
 
-using SlimRow.Attributes;
+using YAF.Orm.Attributes;
 
 /// <summary>
 /// Migration 94: increases the length of the profile field interests to 4000 characters.

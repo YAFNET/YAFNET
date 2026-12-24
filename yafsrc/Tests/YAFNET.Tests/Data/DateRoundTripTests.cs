@@ -23,8 +23,8 @@ namespace YAF.Tests.Data;
 
 using System.Linq;
 
-using SlimRow;
-using SlimRow.Attributes;
+using YAF.Orm;
+using YAF.Orm.Attributes;
 
 using YAF.Tests.TestInfrastructure;
 

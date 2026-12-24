@@ -26,7 +26,7 @@ using System.Linq;
 
 using Autofac;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;

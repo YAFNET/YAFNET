@@ -27,7 +27,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Rewrite;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Helpers;
 using YAF.Core.Services;

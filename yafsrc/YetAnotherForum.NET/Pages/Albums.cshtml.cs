@@ -26,7 +26,7 @@ namespace YAF.Pages;
 using System.Collections.Generic;
 using System.Linq;
 
-using SlimRow;
+using YAF.Orm;
 
 using Core.Extensions;
 using Core.Model;

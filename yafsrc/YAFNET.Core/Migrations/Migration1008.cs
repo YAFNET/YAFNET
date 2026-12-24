@@ -25,7 +25,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-using SlimRow.Attributes;
+using YAF.Orm.Attributes;
 
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;

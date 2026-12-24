@@ -31,7 +31,7 @@ using Microsoft.Extensions.Logging;
 
 using NSubstitute;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Middleware;
 using YAF.Tests.TestInfrastructure;

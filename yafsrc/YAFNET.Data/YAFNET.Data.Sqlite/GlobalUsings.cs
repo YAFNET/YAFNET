@@ -11,8 +11,8 @@ global using System.Data.SQLite;
 #endif
 global using System.Text;
 
-global using SlimRow;
-global using SlimRow.Sqlite;
+global using YAF.Orm;
+global using YAF.Orm.Sqlite;
 
 global using YAF.Configuration;
 global using YAF.Core.Data;

@@ -6,7 +6,7 @@
         <Configuration>
           <Format>cobertura</Format>
           <Include>[YAF]*,[YAF.*]*</Include>
-          <Exclude>[YAF.Tests*]*</Exclude>
+          <Exclude>[YAF.Tests*]*,[YAF.Orm*]*</Exclude>
           <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
           <ExcludeByFile>**/EmojiOne.generated.cs,**/Characters.cs</ExcludeByFile>
         </Configuration>

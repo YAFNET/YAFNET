@@ -25,7 +25,7 @@ using System.Linq;
 
 using Autofac;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Configuration;
 using YAF.Core.Extensions;

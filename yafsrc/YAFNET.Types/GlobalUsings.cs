@@ -2,7 +2,7 @@
 
 global using System;
 
-global using SlimRow;
+global using YAF.Orm;
 
 global using YAF.Types.Attributes;
 global using YAF.Types.Flags;

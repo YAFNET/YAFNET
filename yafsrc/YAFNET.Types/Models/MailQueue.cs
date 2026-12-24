@@ -20,7 +20,7 @@
  */
 
 
-using SlimRow.Attributes;
+using YAF.Orm.Attributes;
 
 namespace YAF.Types.Models;
 

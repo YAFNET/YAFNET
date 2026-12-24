@@ -18,7 +18,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-using SlimRow.Attributes;
+using YAF.Orm.Attributes;
 
 namespace YAF.Types.Models;
 

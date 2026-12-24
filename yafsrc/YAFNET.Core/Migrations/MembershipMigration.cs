@@ -27,7 +27,7 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Configuration;
 using YAF.Core.Context;

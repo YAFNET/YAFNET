@@ -21,7 +21,7 @@
 
 namespace YAF.Types.Models;
 
-using SlimRow.Attributes;
+using YAF.Orm.Attributes;
 
 /// <summary>
 /// A class which represents the former PollGroupCluster table. Only used by the migration that drops it.

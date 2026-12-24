@@ -24,7 +24,7 @@ namespace YAF.Tests.Data;
 using System.Linq;
 using System.Threading.Tasks;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Models;

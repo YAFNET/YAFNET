@@ -20,8 +20,8 @@
     <PackageReference Include="System.ComponentModel.Composition" Version="11.0.1" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow.Sqlite\SlimRow.Sqlite.csproj" />
-    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow\SlimRow.csproj" />
+    <ProjectReference Include="..\..\..\..\YAFNET.Orm\src\YAFNET.Orm.Sqlite\YAFNET.Orm.Sqlite.csproj" />
+    <ProjectReference Include="..\..\..\..\YAFNET.Orm\src\YAFNET.Orm\YAFNET.Orm.csproj" />
     <ProjectReference Include="..\..\YAFNET.Configuration\YAFNET.Configuration.csproj" />
     <ProjectReference Include="..\..\YAFNET.Core\YAFNET.Core.csproj" />
     <ProjectReference Include="..\..\YAFNET.Types\YAFNET.Types.csproj" />

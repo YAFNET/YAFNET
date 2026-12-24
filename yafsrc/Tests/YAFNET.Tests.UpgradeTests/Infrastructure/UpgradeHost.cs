@@ -36,8 +36,8 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-using SlimRow;
-using SlimRow.Schemas;
+using YAF.Orm;
+using YAF.Orm.Schemas;
 
 using YAF.Configuration;
 using YAF.Core.Context;

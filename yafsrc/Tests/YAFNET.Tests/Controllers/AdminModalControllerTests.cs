@@ -32,7 +32,7 @@ using Microsoft.AspNetCore.Mvc;
 
 using NSubstitute;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Controllers;
 using YAF.Core.Controllers.Modals;

@@ -32,8 +32,8 @@
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" Condition="'$(SqliteProvider)' != 'Microsoft.Data.Sqlite'" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite.Data\YAFNET.Data.Sqlite.Data.csproj" Condition="'$(SqliteProvider)' == 'Microsoft.Data.Sqlite'" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.SqlServer\YAFNET.Data.SqlServer.csproj" />
-    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow.MySql\SlimRow.MySql.csproj" />
-    <ProjectReference Include="..\..\..\..\SlimRow\src\SlimRow.PostgreSQL\SlimRow.PostgreSQL.csproj" />
+    <ProjectReference Include="..\..\..\..\YAFNET.Orm\src\YAFNET.Orm.MySql\YAFNET.Orm.MySql.csproj" />
+    <ProjectReference Include="..\..\..\..\YAFNET.Orm\src\YAFNET.Orm.PostgreSQL\YAFNET.Orm.PostgreSQL.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Acornima" Version="1.9.5" />

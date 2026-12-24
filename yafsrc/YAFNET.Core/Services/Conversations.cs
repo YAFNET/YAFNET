@@ -26,7 +26,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-using SlimRow;
+using YAF.Orm;
 
 using YAF.Core.Helpers;
 using YAF.Types.Models;

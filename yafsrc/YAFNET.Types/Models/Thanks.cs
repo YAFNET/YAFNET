@@ -19,7 +19,7 @@
  * limitations under the License.
  */
 
-using SlimRow.Attributes;
+using YAF.Orm.Attributes;
 
 using YAF.Types.Constants;
 

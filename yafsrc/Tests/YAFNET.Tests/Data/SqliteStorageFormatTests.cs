@@ -24,8 +24,8 @@ namespace YAF.Tests.Data;
 
 using System.Data;
 
-using SlimRow.Attributes;
-using SlimRow;
+using YAF.Orm.Attributes;
+using YAF.Orm;
 
 using YAF.Core.Extensions;
 using YAF.Tests.TestInfrastructure;

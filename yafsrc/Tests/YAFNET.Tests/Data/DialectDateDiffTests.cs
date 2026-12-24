@@ -21,9 +21,9 @@
 
 namespace YAF.Tests.Data;
 
-using SlimRow;
-using SlimRow.MySql;
-using SlimRow.PostgreSQL;
+using YAF.Orm;
+using YAF.Orm.MySql;
+using YAF.Orm.PostgreSQL;
 
 using YAF.Tests.TestInfrastructure;
 
