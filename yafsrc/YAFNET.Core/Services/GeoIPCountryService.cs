@@ -63,7 +63,7 @@ public class GeoIpCountryService : IGeoIpCountryService, IHaveServiceLocator
     /// <summary>
     /// The country codes in the order of their numbers in the database.
     /// </summary>
-    private static readonly string[] Codes =
+    private readonly static string[] Codes =
         """
         -- AP EU AD AE AF AG AI AL AM CW AO AQ AR AS AT AU AW AZ BA
         BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BV BW BY BZ CA CC
