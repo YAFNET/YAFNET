@@ -118,7 +118,7 @@
 
                 @if (Model.CanEditVersion)
                 {
-                    @await Html.PartialAsync("_TopicVersionField", (Model.PageBoardContext.PageForum.Versions, Model.Input.Version))
+                    @await Html.PartialAsync("_TopicVersionField", (Model.PageBoardContext.PageForum.Versions, Model.Input.Version, "Input.Version"))
                 }
             </div>
 

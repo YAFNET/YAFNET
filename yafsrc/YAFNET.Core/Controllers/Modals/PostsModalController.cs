@@ -24,6 +24,7 @@ namespace YAF.Core.Controllers.Modals;
 using System;
 using System.Threading.Tasks;
 
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.BasePages;
@@ -36,7 +37,7 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The dialogs of the topic page: move topic and quick reply.
+/// The dialogs of the topic page: edit topic, move topic and quick reply.
 /// Implements the <see cref="ForumBaseController" />
 /// </summary>
 /// <seealso cref="ForumBaseController" />
@@ -96,6 +97,43 @@ public class PostsModalController : ForumBaseController
             this.Get<ILinkBuilder>().GetLink(
                 ForumPages.Topics,
                 new { f = this.PageBoardContext.PageForum.ID, name = this.PageBoardContext.PageForum.Name }));
+    }
+
+    /// <summary>
+    /// Saves the title and the options of the current topic (tags, priority, version, event, ...). Moderators of the forum
+    /// and the topic starter can call it (see <see cref="TopicEditHelper.CanEditAsync"/>).
+    /// </summary>
+    /// <param name="model">The title and the options.</param>
+    /// <returns>An empty answer (the dialog loads the page again), or an error message for the dialog.</returns>
+    [ValidateAntiForgeryToken]
+    [HttpPost("EditTopic")]
+    [Authorize]
+    public async Task<IActionResult> EditTopic([FromBody] EditTopicModal model)
+    {
+        if (!await TopicEditHelper.CanEditAsync(this.PageBoardContext))
+        {
+            return this.Ok(new MessageModalNotification(this.GetText("INFO", "TITLE_ACCESSDENIED"), MessageTypes.danger));
+        }
+
+        if (TopicEditHelper.ValidateSubject(this.PageBoardContext, model.Subject) is { } subjectError)
+        {
+            return this.Ok(new MessageModalNotification(this.GetText("POSTMESSAGE", subjectError), MessageTypes.warning));
+        }
+
+        if (TopicEventHelper.Validate(model) is { } eventError)
+        {
+            return this.Ok(new MessageModalNotification(this.GetText("CALENDAR", eventError), MessageTypes.warning));
+        }
+
+        await TopicEditHelper.SaveAsync(this.PageBoardContext, model);
+
+        // only written when the topic is the topic of another user
+        await this.Get<IModerationLog>().AddAsync(
+            ModerationActionType.EditTopic,
+            this.PageBoardContext.PageTopic.UserID,
+            this.PageBoardContext.PageTopic);
+
+        return this.Ok();
     }
 
     /// <summary>

@@ -91,6 +91,7 @@ public class ControllerActionTests
                 b.RegisterInstance(this.session).As<ISessionService>();
                 b.RegisterInstance(this.aspNetUsers).As<IAspNetUsersHelper>();
                 b.RegisterInstance(Substitute.For<IUserDisplayName>()).As<IUserDisplayName>();
+                b.RegisterInstance(Substitute.For<IPermissions>()).As<IPermissions>();
                 b.RegisterType<ActivityStream>().As<IActivityStream>();
                 b.RegisterType<ModerationLog>().As<IModerationLog>();
                 b.RegisterType<Reactions>().As<IReactions>();
@@ -420,6 +421,89 @@ public class ControllerActionTests
         Notification(await this.CreateController<PostsModalController>().MoveTopic(new MoveTopicModal { ForumListSelected = 9999 }))
             .Message.Should().Be("access denied");
         (await this.Topics.GetByIdAsync(this.topic)).ForumID.Should().Be(this.forum);
+    }
+
+    [Test]
+    [Description("A moderator edits the title and the options of a topic, it is written to the moderation log")]
+    public async Task EditTopic_Moderator_Test()
+    {
+        this.board.PageLoad.EditAccess = true;
+        this.board.PageLoad.ModeratorAccess = true;
+        this.board.PageLoad.PriorityAccess = true;
+        this.board.Localization.Add("POSTMESSAGE", "NEED_SUBJECT", "enter a subject");
+        this.board.Localization.Add("CALENDAR", "NEED_START", "enter a start");
+
+        Task<IActionResult> EditAsync(EditTopicModal model) => this.CreateController<PostsModalController>().EditTopic(model);
+
+        Notification(await EditAsync(new EditTopicModal { Subject = "<b></b>" })).Message.Should().Be("enter a subject");
+        Notification(await EditAsync(new EditTopicModal { Subject = "New title", AddEvent = true })).Message.Should().Be("enter a start");
+
+        (await this.Topics.GetByIdAsync(this.topic)).TopicName.Should().Be("Alice's question", "nothing is saved");
+
+        (await EditAsync(
+            new EditTopicModal
+            {
+                Subject = " New <i>title</i> ", Description = "About it", Priority = 7, TagsValue = "one,two", Persistent = true
+            })).Should().BeOfType<OkResult>();
+
+        var saved = await this.Topics.GetByIdAsync(this.topic);
+
+        saved.TopicName.Should().Be("New title");
+        saved.Description.Should().Be("About it");
+        saved.Priority.Should().Be(2, "it is limited to the known priorities");
+        saved.TopicFlags.IsPersistent.Should().BeTrue();
+        this.Repository<TopicTag>().List(this.topic).Select(t => t.Item2.TagName).Should().BeEquivalentTo("one", "two");
+
+        (await this.Repository<ModerationAction>().GetAsync(a => a.TopicID == this.topic)).Should().ContainSingle(
+            a => a.Action == (int)ModerationActionType.EditTopic && a.UserID == this.alice && a.ModeratorID == this.bob);
+    }
+
+    [Test]
+    [Description("The topic starter edits the title, not the options of moderators and not when the topic is locked; other members can't")]
+    public async Task EditTopic_Starter_Test()
+    {
+        this.board.Localization.Add("INFO", "TITLE_ACCESSDENIED", "access denied");
+
+        var model = new EditTopicModal { Subject = "Changed", Priority = 2, Styles = "color: red", Persistent = true };
+
+        // bob is not the starter
+        this.board.PageLoad.EditAccess = true;
+        Notification(await this.CreateController<PostsModalController>().EditTopic(model)).Message.Should().Be("access denied");
+
+        async Task<IActionResult> EditAsAliceAsync(bool editAccess = true)
+        {
+            this.board.LoginAs(this.alice);
+            this.board.SetPage(this.forum, this.topic);
+            this.board.PageLoad.ReadAccess = true;
+            this.board.PageLoad.EditAccess = editAccess;
+
+            return await this.CreateController<PostsModalController>().EditTopic(model);
+        }
+
+        Notification(await EditAsAliceAsync(false)).Message.Should().Be("access denied");
+
+        // a post older than the lock period
+        this.board.BoardSettings.LockPosts = 1;
+        await this.Messages.UpdateOnlyAsync(() => new Message { Posted = DateTime.UtcNow.AddDays(-2) }, m => m.ID == this.firstPost);
+        Notification(await EditAsAliceAsync()).Message.Should().Be("access denied");
+        this.board.BoardSettings.LockPosts = 0;
+
+        // a locked topic
+        this.Topics.Lock(this.topic, new TopicFlags { IsLocked = true }.BitValue);
+        Notification(await EditAsAliceAsync()).Message.Should().Be("access denied");
+        this.Topics.Lock(this.topic, 0);
+
+        (await this.Topics.GetByIdAsync(this.topic)).TopicName.Should().Be("Alice's question");
+
+        (await EditAsAliceAsync()).Should().BeOfType<OkResult>();
+
+        var saved = await this.Topics.GetByIdAsync(this.topic);
+
+        saved.TopicName.Should().Be("Changed");
+        saved.Priority.Should().Be(0);
+        saved.Styles.Should().NotBe("color: red");
+        saved.TopicFlags.IsPersistent.Should().BeFalse();
+        (await this.Repository<ModerationAction>().GetAsync(a => a.TopicID == this.topic)).Should().BeEmpty("the own topic");
     }
 
     [Test]

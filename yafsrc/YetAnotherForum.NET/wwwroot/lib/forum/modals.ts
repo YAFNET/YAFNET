@@ -152,6 +152,13 @@ function loadModal(modal: any, placeholderElement: HTMLDivElement) {
 	}
 
 	if (placeholderElement.querySelector('[data-bs-save="editModal"]')) {
+		// the Enter key saves like the button (the browser would leave the page and show the answer of the api)
+		placeholderElement.querySelector('form')?.addEventListener('submit', (event) => {
+			event.preventDefault();
+
+			placeholderElement.querySelector<HTMLButtonElement>('[data-bs-save="editModal"]')!.click();
+		});
+
 		placeholderElement.querySelector('[data-bs-save="editModal"]')!.addEventListener('click',
 			(event) => {
 				event.preventDefault();

@@ -1,0 +1,99 @@
+@using YAF.Core.Context
+@using YAF.Core.Helpers
+@using YAF.Types.InputModels
+@using YAF.Web.HtmlHelpers
+
+@model YAF.Types.Modals.EditTopicModal
+
+@inject BoardContext Current
+
+<!-- Modal -->
+<div class="modal fade" id="EditTopicDialog" tabindex="-1" role="dialog" aria-labelledby="EditTopicDialogTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-fullscreen-sm-down" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditTopicDialogTitle">
+                    @Html.LocalizedText("BUTTON", "BUTTON_EDITTOPIC")
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <form asp-controller="PostsModal" asp-action="EditTopic" asp-route-t="@Current.PageTopicID" asp-route-f="@Current.PageForumID" class="needs-validation">
+                    @* Enter in a field of the form saves *@
+                    <button type="submit" class="visually-hidden" tabindex="-1" aria-hidden="true"></button>
+                    <!-- Modal Content START !-->
+                    <div class="mb-3">
+                        <label asp-for="Subject" class="form-label" localized-page="POSTMESSAGE" localized-tag="SUBJECT"></label>
+                        <input asp-for="Subject" class="form-control" type="text" maxlength="100" required="required" autocomplete="off" />
+                        <div class="invalid-feedback">
+                            @Html.LocalizedText("POSTMESSAGE", "NEED_SUBJECT")
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label" localized-page="POSTMESSAGE" localized-tag="DESCRIPTION"></label>
+                        <input asp-for="Description" class="form-control" type="text" maxlength="255" autocomplete="off" />
+                    </div>
+                    <div class="mb-3">
+                        <label for="EditTopicTags" class="form-label" localized-page="POSTTOPIC" localized-tag="TAGS"></label>
+                        <select id="EditTopicTags" multiple="multiple" class="form-control"></select>
+                        <input type="hidden" asp-for="TagsValue" />
+                    </div>
+
+                    <div class="row">
+                        @if (Current.ForumPriorityAccess)
+                        {
+                            <div class="col-md-6 mb-3">
+                                <label for="Priority" class="form-label" localized-page="POSTMESSAGE" localized-tag="PRIORITY"></label>
+                                <select id="Priority" name="Priority" class="form-select">
+                                    <option value="0" selected="@(Model.Priority == 0)">@Html.LocalizedText("POSTMESSAGE", "NORMAL")</option>
+                                    <option value="1" selected="@(Model.Priority == 1)">@Html.LocalizedText("POSTMESSAGE", "STICKY")</option>
+                                    <option value="2" selected="@(Model.Priority == 2)">@Html.LocalizedText("POSTMESSAGE", "ANNOUNCEMENT")</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PriorityEnd" class="form-label" localized-page="POSTMESSAGE" localized-tag="PRIORITY_END"></label>
+                                <input asp-for="PriorityEnd" type="datetime-local" class="form-control" aria-describedby="PriorityEndHelp" />
+                                <div class="form-text" id="PriorityEndHelp">@Html.LocalizedText("POSTMESSAGE", "PRIORITY_END_HELP")</div>
+                            </div>
+                        }
+
+                        @if (TopicEditHelper.CanEditStyles(Current))
+                        {
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Styles" class="form-label" localized-page="POSTMESSAGE" localized-tag="STYLES"></label>
+                                <input asp-for="Styles" class="form-control" type="text" maxlength="100" />
+                            </div>
+                        }
+
+                        @if (ProductVersions.Parse(Current.PageForum.Versions).Count > 0)
+                        {
+                            @await Html.PartialAsync("_TopicVersionField", (Current.PageForum.Versions, Model.Version, "Version"))
+                        }
+                    </div>
+
+                    @if (Current.IsAdmin || Current.ForumModeratorAccess)
+                    {
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" role="switch" asp-for="Persistent">
+                            <label class="form-check-label" asp-for="Persistent">
+                                @Html.LocalizedText("POSTMESSAGE", "PERSISTENCY")
+                                <span class="form-text d-block mt-0">@Html.LocalizedText("POSTMESSAGE", "PERSISTENCY_INFO")</span>
+                            </label>
+                        </div>
+                    }
+
+                    @await Html.PartialAsync("_TopicEventEditor", (TopicEventInputModel)Model)
+                    <!-- Modal Content END !-->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button button-style="Primary" data-bs-save="editModal"
+                        text-localized-page="COMMON" text-localized-tag="SAVE"
+                        Icon="save">
+                </button>
+                <button type="button" button-style="Secondary" icon="xmark" data-bs-dismiss="modal" text-localized-tag="CANCEL"></button>
+            </div>
+        </div>
+    </div>
+</div>

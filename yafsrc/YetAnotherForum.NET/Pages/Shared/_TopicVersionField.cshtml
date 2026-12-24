@@ -1,10 +1,11 @@
 ﻿@using YAF.Core.Helpers
 @using YAF.Types.Extensions
 @using YAF.Web.HtmlHelpers
-@model (string Versions, string Selected)
+@model (string Versions, string Selected, string Field)
 
-@* the version of the product a topic applies to (Input.Version), the newest version first; a version the forum no longer has stays selectable *@
+@* the version of the product a topic applies to (Field: the name of the field), the newest version first; a version the forum no longer has stays selectable *@
 @{
+    var fieldId = Model.Field.Replace('.', '_');
     var versions = ProductVersions.Parse(Model.Versions);
 
     versions.Reverse();
@@ -16,8 +17,8 @@
 }
 
 <div class="col-md-6 mb-3 topic-version-field">
-    <label for="Input_Version" class="form-label">@Html.LocalizedText("VERSIONS", "APPLIES_TO")</label>
-    <select id="Input_Version" name="Input.Version" class="form-select" aria-describedby="VersionHelp">
+    <label for="@fieldId" class="form-label">@Html.LocalizedText("VERSIONS", "APPLIES_TO")</label>
+    <select id="@fieldId" name="@Model.Field" class="form-select" aria-describedby="VersionHelp">
         <option value="" selected="@(Model.Selected.IsNotSet())">@Html.LocalizedText("VERSIONS", "ANY")</option>
         @foreach (var version in versions)
         {

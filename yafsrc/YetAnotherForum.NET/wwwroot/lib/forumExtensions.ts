@@ -11,6 +11,7 @@ import './forum/hoverCard';
 import 'long-press-event';
 import './forum/paging';
 import './forum/modals';
+import './forum/topicEvent';
 import './forum/notificationHub';
 import './forum/contextMenu';
 import './forum/achievements';

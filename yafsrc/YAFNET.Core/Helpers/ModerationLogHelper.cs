@@ -47,7 +47,7 @@ public static class ModerationLogHelper
                 ModerationActionType.MoveTopic or ModerationActionType.MovePost => "right-left",
                 ModerationActionType.MergeTopic => "code-merge",
                 ModerationActionType.SplitTopic => "scissors",
-                ModerationActionType.EditPost => "pen",
+                ModerationActionType.EditPost or ModerationActionType.EditTopic => "pen",
                 ModerationActionType.Warn => "triangle-exclamation",
                 ModerationActionType.Suspend => "user-clock",
                 ModerationActionType.Unsuspend => "user-check",

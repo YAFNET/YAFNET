@@ -34,6 +34,15 @@
 		    Model.GetText("COMMON", "TT_NOTE"),
             Model.GetText("COMMON", "TT_NOTE_TYPE"))
 	    : string.Empty;
+
+    // the dialog for the title and the options of the topic (moderators and the topic starter)
+    var canEditTopic = await TopicEditHelper.CanEditAsync(Model.PageBoardContext);
+
+    var editTopicUrl = Url.Page("Posts", "EditTopic", new { name = Request.GetQueryOrRouteValue<string>("name"), t = Model.PageBoardContext.PageTopicID });
+
+    var editTopicJs = canEditTopic
+        ? $$"""if (document.getElementById("EditTopicTags") != null) { {{JavaScriptBlocks.GetBoardTagsJs("EditTopicTags", "TagsValue", Model.GetText("POSTTOPIC", "TAG_PLACEHOLDER"))}} }"""
+        : string.Empty;
 }
 
 @await Html.PartialAsync("_TopicEvent")
@@ -60,6 +69,15 @@
                         text-localized-page="POSTS"
                         text-localized-tag="MANAGE_TOPIC"></button>
                 <div class="dropdown-menu dropdown-menu-end">
+                    @if (canEditTopic)
+                    {
+                        <button class="dropdown-item"
+                                button-style="None"
+                                bs-toggle="ajax-modal"
+                                bs-target-url="@editTopicUrl"
+                                text-localized-tag="BUTTON_EDITTOPIC" title-localized-tag="BUTTON_EDITTOPIC_TT"
+                                Icon="pen"></button>
+                    }
                     <button class="dropdown-item"
                             button-style="None"
                             bs-toggle="ajax-modal"
@@ -154,6 +172,13 @@
                 {
                     <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle align-middle"
                           title="@Model.GetText("WARN_TOPIC_LOCKED")">@Html.Icon("lock")</span>
+                }
+                @if (canEditTopic)
+                {
+                    <button type="button" id="EditTopic" class="btn btn-link btn-sm p-1 align-middle"
+                            data-bs-toggle="ajax-modal" data-url="@editTopicUrl"
+                            title="@Model.GetText("BUTTON", "BUTTON_EDITTOPIC_TT")"
+                            aria-label="@Model.GetText("BUTTON", "BUTTON_EDITTOPIC")">@Html.Icon("pen", "text-secondary")</button>
                 }
             </h2>
             @if (Model.PageBoardContext.PageTopic.Description.IsSet())
@@ -446,6 +471,6 @@
 
         @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.ModalNotifyJs()));
 
-        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.DialogFunctionsJs(selectForumsLoadJs + editorJs)))
+        @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.DialogFunctionsJs(selectForumsLoadJs + editTopicJs + editorJs)))
     </script>
 }

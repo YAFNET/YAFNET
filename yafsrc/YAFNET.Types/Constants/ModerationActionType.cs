@@ -90,5 +90,10 @@ public enum ModerationActionType
     /// <summary>
     /// The suspension of the member was ended.
     /// </summary>
-    Unsuspend = 13
+    Unsuspend = 13,
+
+    /// <summary>
+    /// The title or the options of a topic of the member were edited by a moderator.
+    /// </summary>
+    EditTopic = 14
 }

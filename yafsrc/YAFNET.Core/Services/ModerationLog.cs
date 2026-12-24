@@ -61,7 +61,8 @@ public class ModerationLog(IServiceLocator serviceLocator) : IModerationLog, IHa
         return action is ModerationActionType.DeletePost or ModerationActionType.DeleteTopic
                    or ModerationActionType.LockTopic or ModerationActionType.MoveTopic or ModerationActionType.MovePost
                    or ModerationActionType.MergeTopic or ModerationActionType.SplitTopic
-                   or ModerationActionType.EditPost or ModerationActionType.Warn or ModerationActionType.Suspend;
+                   or ModerationActionType.EditPost or ModerationActionType.EditTopic or ModerationActionType.Warn
+                   or ModerationActionType.Suspend;
     }
 
     /// <summary>

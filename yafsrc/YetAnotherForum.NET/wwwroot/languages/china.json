@@ -9920,6 +9920,14 @@
             "#text": "编辑此帖子"
           },
           {
+            "@tag": "BUTTON_EDITTOPIC",
+            "#text": "编辑主题"
+          },
+          {
+            "@tag": "BUTTON_EDITTOPIC_TT",
+            "#text": "编辑此主题的标题和选项"
+          },
+          {
             "@tag": "BUTTON_EDITALBUMIMAGES",
             "#text": "上传/删除图片"
           },
@@ -13764,7 +13772,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>版主会在页头中看到<strong>[[TOOLBAR.MODERATE]]</strong>。该页面列出你所管理的论坛，以及<strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong>和<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>的数量。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>在需要审核的论坛中（以及对于帖子必须经过检查的会员），新帖子只有在版主批准后才会显示。检查帖子后，点击<strong>[[MODERATE_FORUM.APPROVE]]</strong>或将其删除。要一次处理多个帖子，请选中它们（或<strong>[[MODERATE.SELECT_ALL]]</strong>），然后点击<strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong>或<strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>。</p>\r\n<p>每个帖子旁边会显示其作者的信息：帖子数、成为会员的时间、<strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>徽章（请参阅<a href=\"[[help:newmembers]]\">新会员的限制</a>）、<a href=\"[[help:modtools]]\">版主备注</a>的数量，以及（如果你可以查看 IP 地址）帖子的 IP 地址。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>该列表显示被举报的帖子，以及举报原因和举报人。阅读帖子（如果帖子被编辑过，也请查看其历史），必要时采取措施（编辑或删除帖子、与作者沟通），然后点击<strong>[[MODERATE_FORUM.RESOLVED]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">管理主题</h3>\r\n<ul>\r\n<li>在主题中，<strong>[[POSTS.MANAGE_TOPIC]]</strong>提供<strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>、<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong>和<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>。被移动的主题可以在原论坛中保留一个链接若干天。</li><li><strong>[[MERGETOPIC.TITLE]]</strong> 会将主题的所有帖子移动到另一个主题（也可以是你管理的另一个论坛中的主题），按日期排序；订阅者、标签和回复草稿也会一并转移，被合并的主题可以作为指向另一个主题的链接保留若干天。</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> 会列出主题的帖子：所选帖子会被移动到新主题或另一个主题，第一个帖子保留不动。帖子菜单中的 <strong>[[SPLITTOPIC.FROM_HERE]]</strong> 会选择该帖子及其后的所有帖子。</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong>列出论坛的所有主题：选中多个主题，即可一次性锁定、移动或删除它们。</li>\r\n<li>置顶主题和公告在编辑第一个帖子时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>设置，永久主题（不会被自动清理删除）则通过<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>设置。新主题可以稍后发布，请参阅<a href=\"[[help:drafts]]\">草稿与计划主题</a>。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">管理帖子</h3>\r\n<ul>\r\n<li>你可以编辑和删除其他会员的帖子。删除帖子时，<strong>[[DELETEMESSAGE.DELETE_ALL]]</strong>会同时删除对该帖子的回复。</li>\r\n<li>帖子菜单中的<strong>[[BUTTON.BUTTON_MOVE]]</strong>可以将帖子移动到另一个主题，或将其拆分为一个新主题（<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>、<strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>）。</li>\r\n<li>帖子菜单中的<strong>[[WARNUSER.TITLE]]</strong>会警告其作者，请参阅<a href=\"[[help:warnings]]\">警告</a>。</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong>可让所有能回复的会员编辑该帖子，请参阅<a href=\"[[help:wiki]]\">Wiki 帖子</a>。</li>\r\n<li>在<a href=\"[[help:history]]\">帖子历史</a>中，你可以恢复帖子以前的版本。</li>\r\n<li>你可以在已锁定的主题中回复和编辑，并且你的帖子不会接受垃圾信息检查。</li>\r\n</ul>\r\n<p>常用回复和会员备注的说明，请参阅<a href=\"[[help:modtools]]\">预设回复与版主备注</a>。</p>\r\n<p class=\"text-body-secondary small\">根据设置，版主还可以看到帖子的 IP 地址。会员的编辑、暂停和封禁由管理员负责。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>你对其他会员的帖子、主题和账户所做的决定会记录在<a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>中，该会员会收到通知。会员可以对此提出申诉。待处理的申诉位于<a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a>（数量显示在<strong>[[TOOLBAR.MODERATE]]</strong>页面上）。申诉由该论坛的另一位版主处理，而不是作出决定的版主；停权申诉由管理员处理。接受或驳回时请给会员写下答复（驳回时必须填写）。</p>"
+            "#text": "<p>版主会在页头中看到<strong>[[TOOLBAR.MODERATE]]</strong>。该页面列出你所管理的论坛，以及<strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong>和<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>的数量。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>在需要审核的论坛中（以及对于帖子必须经过检查的会员），新帖子只有在版主批准后才会显示。检查帖子后，点击<strong>[[MODERATE_FORUM.APPROVE]]</strong>或将其删除。要一次处理多个帖子，请选中它们（或<strong>[[MODERATE.SELECT_ALL]]</strong>），然后点击<strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong>或<strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>。</p>\r\n<p>每个帖子旁边会显示其作者的信息：帖子数、成为会员的时间、<strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>徽章（请参阅<a href=\"[[help:newmembers]]\">新会员的限制</a>）、<a href=\"[[help:modtools]]\">版主备注</a>的数量，以及（如果你可以查看 IP 地址）帖子的 IP 地址。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>该列表显示被举报的帖子，以及举报原因和举报人。阅读帖子（如果帖子被编辑过，也请查看其历史），必要时采取措施（编辑或删除帖子、与作者沟通），然后点击<strong>[[MODERATE_FORUM.RESOLVED]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">管理主题</h3>\r\n<ul>\r\n<li>在主题中，<strong>[[POSTS.MANAGE_TOPIC]]</strong>提供<strong>[[BUTTON.BUTTON_EDITTOPIC]]</strong>, <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>、<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong>和<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>。被移动的主题可以在原论坛中保留一个链接若干天。</li><li><strong>[[MERGETOPIC.TITLE]]</strong> 会将主题的所有帖子移动到另一个主题（也可以是你管理的另一个论坛中的主题），按日期排序；订阅者、标签和回复草稿也会一并转移，被合并的主题可以作为指向另一个主题的链接保留若干天。</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> 会列出主题的帖子：所选帖子会被移动到新主题或另一个主题，第一个帖子保留不动。帖子菜单中的 <strong>[[SPLITTOPIC.FROM_HERE]]</strong> 会选择该帖子及其后的所有帖子。</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong>列出论坛的所有主题：选中多个主题，即可一次性锁定、移动或删除它们。</li>\r\n<li>置顶主题和公告在编辑第一个帖子时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>设置，永久主题（不会被自动清理删除）则通过<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>设置。新主题可以稍后发布，请参阅<a href=\"[[help:drafts]]\">草稿与计划主题</a>。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">管理帖子</h3>\r\n<ul>\r\n<li>你可以编辑和删除其他会员的帖子。删除帖子时，<strong>[[DELETEMESSAGE.DELETE_ALL]]</strong>会同时删除对该帖子的回复。</li>\r\n<li>帖子菜单中的<strong>[[BUTTON.BUTTON_MOVE]]</strong>可以将帖子移动到另一个主题，或将其拆分为一个新主题（<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>、<strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>）。</li>\r\n<li>帖子菜单中的<strong>[[WARNUSER.TITLE]]</strong>会警告其作者，请参阅<a href=\"[[help:warnings]]\">警告</a>。</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong>可让所有能回复的会员编辑该帖子，请参阅<a href=\"[[help:wiki]]\">Wiki 帖子</a>。</li>\r\n<li>在<a href=\"[[help:history]]\">帖子历史</a>中，你可以恢复帖子以前的版本。</li>\r\n<li>你可以在已锁定的主题中回复和编辑，并且你的帖子不会接受垃圾信息检查。</li>\r\n</ul>\r\n<p>常用回复和会员备注的说明，请参阅<a href=\"[[help:modtools]]\">预设回复与版主备注</a>。</p>\r\n<p class=\"text-body-secondary small\">根据设置，版主还可以看到帖子的 IP 地址。会员的编辑、暂停和封禁由管理员负责。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>你对其他会员的帖子、主题和账户所做的决定会记录在<a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>中，该会员会收到通知。会员可以对此提出申诉。待处理的申诉位于<a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a>（数量显示在<strong>[[TOOLBAR.MODERATE]]</strong>页面上）。申诉由该论坛的另一位版主处理，而不是作出决定的版主；停权申诉由管理员处理。接受或驳回时请给会员写下答复（驳回时必须填写）。</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -15148,6 +15156,10 @@
           {
             "@tag": "ACTION_EDITPOST",
             "#text": "编辑了 {0} 中的一个帖子"
+          },
+          {
+            "@tag": "ACTION_EDITTOPIC",
+            "#text": "编辑了主题 {0}"
           },
           {
             "@tag": "ACTION_LOCKTOPIC",

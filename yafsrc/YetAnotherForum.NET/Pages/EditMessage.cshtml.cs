@@ -130,24 +130,11 @@ public class EditMessageModel : ForumPage
         }
 
         // the subject field is only shown (and saved) when the user can edit the topic
-        if (this.CanEditTopic)
+        if (this.CanEditTopic
+            && TopicEditHelper.ValidateSubject(this.PageBoardContext, this.Input.TopicSubject) is { } subjectError)
         {
-            if (this.Input.TopicSubject.IsNotSet())
-            {
-                this.PageBoardContext.Notify(this.GetText("NEED_SUBJECT"), MessageTypes.warning);
-                return false;
-            }
-
-            // a changed subject must not be the subject of another topic (the same check as for a new topic)
-            var subject = HtmlTagHelper.StripHtml(this.Input.TopicSubject).Trim();
-
-            if (!this.Get<IPermissions>().Check(this.PageBoardContext.BoardSettings.AllowCreateTopicsSameName)
-                && !subject.Equals(this.PageBoardContext.PageTopic.TopicName.Trim(), StringComparison.OrdinalIgnoreCase)
-                && this.GetRepository<Topic>().CheckForDuplicate(subject, this.PageBoardContext.PageTopicID))
-            {
-                this.PageBoardContext.Notify(this.GetText("SUBJECT_EXISTS"), MessageTypes.warning);
-                return false;
-            }
+            this.PageBoardContext.Notify(this.GetText("POSTMESSAGE", subjectError), MessageTypes.warning);
+            return false;
         }
 
         return true;
@@ -263,8 +250,7 @@ public class EditMessageModel : ForumPage
             descriptionSave = HtmlTagHelper.StripHtml(this.Input.TopicDescription);
         }
 
-        if (this.PageBoardContext.BoardSettings.UseStyledTopicTitles
-            && (this.PageBoardContext.ForumModeratorAccess || this.PageBoardContext.IsAdmin))
+        if (TopicEditHelper.CanEditStyles(this.PageBoardContext))
         {
             stylesSave = HtmlTagHelper.StripHtml(this.Input.TopicStyles);
         }
@@ -326,11 +312,10 @@ public class EditMessageModel : ForumPage
         // the end of the priority (sticky or announcement), with the priority field
         if (this.PageBoardContext.ForumPriorityAccess)
         {
-            DateTime? priorityEnd = this.Input.Priority > 0 && this.Input.PriorityEnd.HasValue
-                                        ? DateTimeHelper.UserTimeToUtc(
-                                            this.Input.PriorityEnd.Value,
-                                            this.PageBoardContext.PageUser.TimeZoneInfo)
-                                        : null;
+            var priorityEnd = TopicEditHelper.ToPriorityEndUtc(
+                this.PageBoardContext,
+                this.Input.Priority,
+                this.Input.PriorityEnd);
 
             await this.GetRepository<Topic>().UpdateOnlyAsync(
                 () => new Topic { PriorityEnd = priorityEnd },
@@ -340,12 +325,7 @@ public class EditMessageModel : ForumPage
         // the version of the product the topic applies to (a version the forum no longer has is kept)
         if (this.CanEditVersion)
         {
-            var topicVersion = this.PageBoardContext.PageTopic.Version;
-
-            var version = ProductVersions.Find(this.Input.Version, this.PageBoardContext.PageForum.Versions)
-                          ?? (topicVersion.IsSet() && string.Equals(this.Input.Version, topicVersion, StringComparison.OrdinalIgnoreCase)
-                                  ? topicVersion
-                                  : null);
+            var version = TopicEditHelper.FindVersion(this.PageBoardContext, this.Input.Version);
 
             await this.GetRepository<Topic>().UpdateOnlyAsync(
                 () => new Topic { Version = version },
@@ -365,12 +345,7 @@ public class EditMessageModel : ForumPage
         // otherwise editing a reply would remove the tags of the topic
         if (this.CanEditTopic)
         {
-            await this.GetRepository<TopicTag>().DeleteAsync(x => x.TopicID == this.PageBoardContext.PageTopicID);
-
-            await this.GetRepository<TopicTag>().AddTagsToTopicAsync(this.Input.TagsValue, this.PageBoardContext.PageTopicID);
-
-            // the search finds the topic with the changed tags
-            await this.GetRepository<Message>().UpdateSearchIndexOfTopicAsync(this.PageBoardContext.PageTopicID);
+            await TopicEditHelper.SaveTagsAsync(this.PageBoardContext, this.Input.TagsValue);
         }
 
         await this.UpdateWatchTopicAsync(this.PageBoardContext.PageUserID, this.PageBoardContext.PageTopicID);
@@ -551,13 +526,7 @@ public class EditMessageModel : ForumPage
 
         this.Input.Priority = this.PageBoardContext.PageTopic.Priority;
 
-        // the end of the priority in the time zone of the user (minutes, the field has no seconds)
-        if (this.PageBoardContext.PageTopic.PriorityEnd is { } priorityEnd)
-        {
-            var userTime = this.Get<IDateTimeService>().GetUserDateTime(priorityEnd, this.PageBoardContext.PageUser.TimeZoneInfo);
-
-            this.Input.PriorityEnd = userTime.AddSeconds(-userTime.Second).AddMilliseconds(-userTime.Millisecond);
-        }
+        this.Input.PriorityEnd = TopicEditHelper.GetPriorityEnd(this.PageBoardContext);
 
         if (this.CanEditEvent)
         {

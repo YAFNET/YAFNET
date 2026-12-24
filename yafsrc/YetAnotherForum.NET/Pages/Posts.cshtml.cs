@@ -619,6 +619,26 @@ public class PostsModel : ForumPage
     }
 
     /// <summary>
+    /// Gets the dialog to edit the title and the options of the topic.
+    /// </summary>
+    /// <returns>The dialog, or 403 if the user can not edit the topic.</returns>
+    public async Task<IActionResult> OnGetEditTopicAsync()
+    {
+        if (!await TopicEditHelper.CanEditAsync(this.PageBoardContext))
+        {
+            return this.StatusCode(Microsoft.AspNetCore.Http.StatusCodes.Status403Forbidden);
+        }
+
+        return new PartialViewResult
+               {
+                   ViewName = "Dialogs/EditTopic",
+                   ViewData = new ViewDataDictionary<EditTopicModal>(
+                       this.ViewData,
+                       TopicEditHelper.CreateModal(this.PageBoardContext))
+               };
+    }
+
+    /// <summary>
     /// Called when [get move topic dialog].
     /// </summary>
     /// <returns>PartialViewResult.</returns>

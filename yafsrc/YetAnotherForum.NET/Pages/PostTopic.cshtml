@@ -119,7 +119,7 @@
 
                 @if (ProductVersions.Parse(Model.PageBoardContext.PageForum.Versions).Count > 0)
                 {
-                    @await Html.PartialAsync("_TopicVersionField", (Model.PageBoardContext.PageForum.Versions, Model.Input.Version))
+                    @await Html.PartialAsync("_TopicVersionField", (Model.PageBoardContext.PageForum.Versions, Model.Input.Version, "Input.Version"))
                 }
             </div>
 
