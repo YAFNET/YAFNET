@@ -29,6 +29,7 @@ YetAnotherForum.NET Changelog
 * Upgrade from 2.x: the passwords of a forum whose YAF membership provider had useSalt="false" did not work (the provider hashed the password without salt, e.g. with SHA1 of the recommended web.config, 4.x only tried MD5 for a hash without salt); a hash without salt is now verified with the algorithm of its length (MD5, SHA1, SHA256, SHA384, SHA512), as hex or base64, also when the user has an old salt that was not used; a missing salt (NULL) no longer empties the migrated password
 * GeoIP: visitors from South Sudan and the Caribbean Netherlands had no country, the ones from Curaçao and Sint Maarten were shown as "Netherlands Antilles" and "France, Metropolitan" (the list of countries was older than the database), so a ban of these countries did not work; the country lookup is a new implementation of our own under the Apache License (before it was based on code of MaxMind under the GPL)
 * Team page: the uploaded avatar images of the moderators were not shown (only the default avatar)
+* Admin > Event Log: the stack trace of an error was hardly readable in dark mode (the types of the parameters were not visible at all), its colors were made for a light background; in dark mode it has the lighter colors of the theme now
 
 # YetAnotherForum.NET v4.2.2
 ## 💫 New Features

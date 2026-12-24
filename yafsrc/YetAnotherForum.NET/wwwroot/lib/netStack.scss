@@ -30,3 +30,31 @@
         color: $info;
     }
 }
+
+/* dark mode: the colors above are too dark for the dark background */
+[data-bs-theme=dark] .stacktrace {
+    .st-type,
+    .st-frame-params {
+        color: var(--bs-secondary-text-emphasis);
+    }
+
+    .st-method {
+        color: var(--bs-primary-text-emphasis);
+    }
+
+    .st-param-type {
+        color: var(--bs-body-color);
+    }
+
+    .st-param-name {
+        color: var(--bs-success-text-emphasis);
+    }
+
+    .st-file {
+        color: var(--bs-warning-text-emphasis);
+    }
+
+    .st-line {
+        color: var(--bs-info-text-emphasis);
+    }
+}
