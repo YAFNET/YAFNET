@@ -25,7 +25,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="System.Data.DataSetExtensions" Version="4.6.0-preview3.19128.7" />
-    <PackageReference Include="YAFNET.Orm" Version="1.0.0" />
+    <PackageReference Include="YAFNET.Orm" Version="1.0.1" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.Data.Linq" />

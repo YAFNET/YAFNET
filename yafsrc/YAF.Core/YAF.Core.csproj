@@ -58,7 +58,7 @@
     <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3">
       <TreatAsUsed>true</TreatAsUsed>
     </PackageReference>
-    <PackageReference Include="YAFNET.Orm" Version="1.0.0" />
+    <PackageReference Include="YAFNET.Orm" Version="1.0.1" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.configuration" />
@@ -93,9 +93,6 @@
        Microsoft.Extensions.Primitives 8.0.0.0, the package is 11.0.0.0): the site and the install packages
        missed it and the search failed. All the package assemblies are copied into Bin. -->
   <Target Name="CopyPackageAssembliesToSiteBin" AfterTargets="CopyFilesToOutputDirectory">
-    <Copy SourceFiles="@(ReferenceCopyLocalPaths)"
-          Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll'"
-          DestinationFolder="$(MSBuildProjectDirectory)\..\YetAnotherForum.NET\Bin\"
-          SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.Extension)' == '.dll'" DestinationFolder="$(MSBuildProjectDirectory)\..\YetAnotherForum.NET\Bin\" SkipUnchangedFiles="true" />
   </Target>
 </Project>
