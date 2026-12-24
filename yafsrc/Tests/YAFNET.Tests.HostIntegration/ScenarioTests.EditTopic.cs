@@ -121,4 +121,44 @@ public partial class ScenarioTests
         this.Scalar($"select count(*) from yaf_TopicEvent where TopicID = {topicId}").Should().Be(1);
         this.Scalar($"select count(*) from yaf_ModerationAction where TopicID = {topicId} and Action = 14").Should().Be(1);
     }
+
+    /// <summary>
+    /// The persistent option of the edit page: the first post changes the topic (the prune checks it), a reply does not.
+    /// </summary>
+    [Test]
+    public async Task Persistent_Option_Of_The_First_Post_Changes_The_Topic()
+    {
+        var messageId = await this.PostTopicAsync(HostApplication.AdminName, "A topic to keep", "The first text");
+        var topicId = this.TopicOf(messageId);
+        var reply = await this.ReplyAsync(HostApplication.AdminName, topicId, "A reply");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        async Task<long> SaveAsync(long message, string persistent)
+        {
+            var (response, body) = await HtmlForms.SubmitAsync(
+                                       admin,
+                                       $"/EditMessage/{message}",
+                                       "PostReply",
+                                       new Dictionary<string, string> { ["Input.Editor"] = "Edited", ["Input.Persistent"] = persistent });
+
+            OkPage(response, body);
+
+            return this.Scalar($"select Flags & 512 from yaf_Topic where TopicID = {topicId}");
+        }
+
+        // the topic of an admin is persistent by default
+        (await SaveAsync(reply, "false")).Should().Be(512, "a reply does not change the topic");
+        (await SaveAsync(messageId, "false")).Should().Be(0);
+        (await SaveAsync(reply, "true")).Should().Be(0, "a reply does not change the topic");
+        (await SaveAsync(messageId, "true")).Should().Be(512);
+
+        // the option is changed in the dialog only: the edit page shows the one of the topic
+        this.Scalar($"update yaf_Topic set Flags = Flags & ~512 where TopicID = {topicId}; select 1");
+
+        var (_, page) = await HtmlForms.GetAsync(admin, $"/EditMessage/{messageId}");
+
+        page.Should().NotMatchRegex("<input[^>]*checked[^>]*name=\"Input.Persistent\"");
+
+    }
 }

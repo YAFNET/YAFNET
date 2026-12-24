@@ -322,6 +322,21 @@ public class EditMessageModel : ForumPage
                 t => t.ID == this.PageBoardContext.PageTopicID);
         }
 
+        // the first post: the topic is persistent too (the prune checks the topic, not its posts)
+        if (this.PageBoardContext.PageMessage.Position == 0
+            && (this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess))
+        {
+            var topicFlags = this.PageBoardContext.PageTopic.TopicFlags;
+
+            topicFlags.IsPersistent = this.Input.Persistent;
+
+            var flags = topicFlags.BitValue;
+
+            await this.GetRepository<Topic>().UpdateOnlyAsync(
+                () => new Topic { Flags = flags },
+                t => t.ID == this.PageBoardContext.PageTopicID);
+        }
+
         // the version of the product the topic applies to (a version the forum no longer has is kept)
         if (this.CanEditVersion)
         {
@@ -536,7 +551,11 @@ public class EditMessageModel : ForumPage
         }
 
         this.Input.ReasonEditor = HttpUtility.HtmlDecode(this.PageBoardContext.PageMessage.EditReason);
-        this.Input.Persistent = this.PageBoardContext.PageMessage.MessageFlags.IsPersistent;
+
+        // the first post shows the option of the topic (it can be changed in the edit topic dialog too)
+        this.Input.Persistent = this.PageBoardContext.PageMessage.Position == 0
+                                    ? this.PageBoardContext.PageTopic.TopicFlags.IsPersistent
+                                    : this.PageBoardContext.PageMessage.MessageFlags.IsPersistent;
 
         var topicsList = this.GetRepository<TopicTag>().List(this.PageBoardContext.PageTopicID);
 
