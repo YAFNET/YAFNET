@@ -190,6 +190,9 @@
       <Name>System.XML</Name>
     </Reference>
     <Reference Include="System.Xml.Linq" />
+    <Reference Include="YAF.Orm, Version=1.0.0.0, Culture=neutral, PublicKeyToken=a753a4667d3f632b, processorArchitecture=MSIL">
+      <HintPath>..\packages\YAFNET.Orm.1.0.0\lib\net481\YAF.Orm.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\GlobalAssemblyInfo.cs">
@@ -2931,9 +2934,6 @@
     <Content Include="YetAnotherForum.NET.snk" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\YAFNET.Orm\src\YAFNET.Orm\YAFNET.Orm.csproj">
-      <Name>YAFNET.Orm</Name>
-    </ProjectReference>
     <ProjectReference Include="..\YAF.Configuration\YAF.Configuration.csproj">
       <Project>{ef89e4df-d79f-4e83-a703-3be176f9428e}</Project>
       <Name>YAF.Configuration</Name>

@@ -58,6 +58,7 @@
     <PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3">
       <TreatAsUsed>true</TreatAsUsed>
     </PackageReference>
+    <PackageReference Include="YAFNET.Orm" Version="1.0.0" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System.configuration" />
@@ -71,7 +72,6 @@
     <Compile Include="..\GlobalAssemblyInfo.cs" Link="Properties\GlobalAssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\YAFNET.Orm\src\YAFNET.Orm\YAFNET.Orm.csproj" />
     <ProjectReference Include="..\YAF.Configuration\YAF.Configuration.csproj" />
     <ProjectReference Include="..\YAF.Types\YAF.Types.csproj" />
   </ItemGroup>
