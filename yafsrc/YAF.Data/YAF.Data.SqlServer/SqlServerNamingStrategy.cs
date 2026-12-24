@@ -28,6 +28,17 @@ namespace YAF.Data.SqlServer;
 public class SqlServerNamingStrategy : ForumNamingStrategy
 {
     /// <summary>
+    /// Gets the name of the table or view in the database. The roles of DNN (<c>Roles</c> and <c>UserRoles</c>, used by the
+    /// models of the DNN module) are not tables of the forum, they have no object qualifier.
+    /// </summary>
+    /// <param name="name">The name of the model.</param>
+    /// <returns>The name with the object qualifier.</returns>
+    public override string GetTableName(string name)
+    {
+        return name is "UserRoles" or "Roles" ? name : base.GetTableName(name);
+    }
+
+    /// <summary>
     /// Gets the schema of the table or view.
     /// </summary>
     /// <param name="tableName">The name of the model.</param>
