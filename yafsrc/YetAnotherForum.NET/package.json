@@ -50,7 +50,7 @@
 		"build": "grunt",
 		"build-codemirror": "webpack",
 		"webp": "simple-webp-converter",
-		"updatePackages": "set npm_config_allow_scripts=&& npm-check -y",
+		"updatePackages": "set npm_config_allow_scripts=&& npm-check -y -ignore ['sass']",
 		"syncLanguages": "@echo off && yaf-langmgr %CD%\\languages\\ -sync"
 	},
 	"simple-webp-converter": {
