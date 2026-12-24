@@ -18,6 +18,7 @@
     <dependencies>
 		<group targetFramework="net10.0">
 			<dependency id="YAFNET.Configuration" version="4.2.2" exclude="Build,Analyzers" />
+			<dependency id="YAFNET.Orm" version="1.0.0" exclude="Build,Analyzers" />
 			<dependency id="YAFNET.Types" version="4.2.2" exclude="Build,Analyzers" />
 			<dependency id="Autofac" version="9.3.5" exclude="Build,Analyzers" />
 			<dependency id="Autofac.Extensions.DependencyInjection" version="11.0.3" exclude="Build,Analyzers" />
@@ -51,7 +52,6 @@
   </metadata>
   <files>
 	<file src="bin\Release\net10.0\WebEssentials.AspNetCore.Pwa.dll" target="lib\net10.0\"/>
-    <file src="bin\Release\net10.0\YAF.Orm.dll" target="lib\net10.0\"/>
     <file src="bin\Release\net10.0\YAF.Core.dll" target="lib\net10.0\"/>
 	<file src="..\..\LICENSE.md" target=""/>
 	<file src="..\..\NOTICE" target="NOTICE"/>

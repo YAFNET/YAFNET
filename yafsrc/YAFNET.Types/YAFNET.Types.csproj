@@ -22,15 +22,12 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="System.Runtime.Caching" Version="11.0.1" />
+    <PackageReference Include="YAFNET.Orm" Version="1.0.0" />
   </ItemGroup>
 
 	<ItemGroup>
 		<FrameworkReference Include="Microsoft.AspNetCore.App" />
 	</ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\..\..\YAFNET.Orm\src\YAFNET.Orm\YAFNET.Orm.csproj" />
-  </ItemGroup>
 
 
 </Project>

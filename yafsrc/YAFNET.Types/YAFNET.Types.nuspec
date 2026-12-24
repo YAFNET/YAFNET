@@ -17,6 +17,7 @@
     <repository type="git" url="https://github.com/YAFNET/YAFNET" />
     <dependencies>
 		<group targetFramework="net10.0">
+			<dependency id="YAFNET.Orm" version="1.0.0" exclude="Build,Analyzers" />
 			<dependency id="GoogleAuthenticator" version="3.2.0" exclude="Build,Analyzers" />
 			<dependency id="MailKit" version="4.18.2" exclude="Build,Analyzers" />
 			<dependency id="System.Runtime.Caching" version="11.0.1" exclude="Build,Analyzers" />
@@ -29,7 +30,6 @@
     </frameworkReferences>
   </metadata>
   <files>
-    <file src="bin\Release\net10.0\YAF.Orm.dll" target="lib\net10.0\"/>
     <file src="bin\Release\net10.0\YAF.Types.dll" target="lib\net10.0\"/>
     <file src="..\..\LICENSE.md" target=""/>
     <file src="..\..\NOTICE" target="NOTICE"/>

@@ -19,6 +19,7 @@
 		<group targetFramework="net10.0">
 			<dependency id="YAFNET.Configuration" version="4.2.2" exclude="Build,Analyzers" />
 			<dependency id="YAFNET.Core" version="4.2.2" exclude="Build,Analyzers" />
+			<dependency id="YAFNET.Orm.PostgreSQL" version="1.0.0" exclude="Build,Analyzers" />
 			<dependency id="YAFNET.Types" version="4.2.2" exclude="Build,Analyzers" />
 			<dependency id="Autofac" version="9.3.5" exclude="Build,Analyzers" />
 			<dependency id="Npgsql" version="11.0.0" exclude="Build,Analyzers" />
@@ -33,8 +34,6 @@
   </metadata>
   <files>
     <file src="bin\Release\net10.0\YAF.Data.PostgreSQL.dll" target="lib\net10.0\"/>
-    <file src="bin\Release\net10.0\YAF.Orm.dll" target="lib\net10.0\"/>
-    <file src="bin\Release\net10.0\YAF.Orm.PostgreSQL.dll" target="lib\net10.0\"/>
 	<file src="..\..\..\LICENSE.md" target=""/>
 	<file src="..\..\..\NOTICE" target="NOTICE"/>
     <file src="..\..\NuGet\README.md" target=""/>
