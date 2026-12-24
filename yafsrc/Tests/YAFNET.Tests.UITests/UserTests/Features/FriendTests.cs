@@ -60,6 +60,8 @@ public class FriendTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                     await page.GotoAsync($"{this.TestSettings.TestForumUrl}MyFriends");
 
+                    pageSource = await page.ContentAsync();
+
                     Assert.That(
                         pageSource, Does.Contain("Friend List"),
                         "My Friends function is not available for that User, or is disabled for that Forum");

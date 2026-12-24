@@ -835,7 +835,7 @@ public class CrawlTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
         await page.SubmitAndWaitAsync(page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save Settings" }));
 
         await page.GotoAsync($"{this.TestSettings.TestForumUrl}MyAccount");
-        await page.GetByText("Edit Albums").First.ClickAsync();
+        await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
         await page.GetByText("Add New Album").ClickAsync();
 
         await page.Locator("#AlbumTitle").FillAsync($"Crawl album & \"q\" {Canary}");

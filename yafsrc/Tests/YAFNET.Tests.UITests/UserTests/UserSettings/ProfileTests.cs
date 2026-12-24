@@ -348,9 +348,10 @@ public class ProfileTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                     await page.Locator("//div[contains(@data-value,'BER')]").Last.ClickAsync();
 
                     // Save the Profile Changes
-                    await page.Locator("//button[contains(@formaction,'UpdateProfile') and not(@aria-hidden)]").ClickAsync();
+                    await page.SubmitAndWaitAsync(page.Locator("//button[contains(@formaction,'UpdateProfile') and not(@aria-hidden)]"));
 
-                    await page.GetByText("View Profile").First.ClickAsync();
+                    // the button of the page, the closed user menu has a link with the same text
+                    await page.SubmitAndWaitAsync(page.Locator(".profile-page").GetByText("View Profile"));
 
                     pageSource = await page.ContentAsync();
 
@@ -389,7 +390,7 @@ public class ProfileTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                     Assert.That(await page.Locator("#Input_City").InputValueAsync(), Is.EqualTo(city), "The edit form shows the city encoded");
 
-                    await page.SubmitAndWaitAsync(page.GetByText("View Profile").First);
+                    await page.SubmitAndWaitAsync(page.Locator(".profile-page").GetByText("View Profile"));
 
                     var shown = await page.Locator("body").InnerTextAsync();
 

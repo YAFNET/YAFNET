@@ -160,7 +160,7 @@ public class MaintenanceTests(ComposeScenario scenario) : DatabaseTestBase(scena
     }
 
     /// <summary>
-    /// A chip of the event types filters the event log by its type.
+    /// A chip of the event types filters the list by its type (the audit log and the event log have the same list).
     /// </summary>
     [Test]
     public async Task EventLogTypeChipFiltersTheListTest()
@@ -169,8 +169,8 @@ public class MaintenanceTests(ComposeScenario scenario) : DatabaseTestBase(scena
             this.TestSettings.TestForumUrl,
             async page =>
             {
-                // a failed login is logged, so there is at least one type (a fresh board has an empty event log,
-                // a successful login is not logged); the login after it resets the failed count.
+                // a failed login is listed in the audit log, so there is at least one type (the event log does not list it,
+                // it can be empty; a successful login is not logged); the login after it resets the failed count.
                 // The context can still be logged in from a test before
                 if (await page.Locator("//li[contains(@class,'dropdown-notify')]").IsVisibleAsync())
                 {
@@ -181,7 +181,7 @@ public class MaintenanceTests(ComposeScenario scenario) : DatabaseTestBase(scena
 
                 Assert.That(await page.LoginUserAsync(this.TestSettings, this.TestSettings.AdminUserName, this.TestSettings.AdminPassword), Is.True, "Login failed");
 
-                await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/EventLog");
+                await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/AuditLog");
 
                 var chip = page.Locator(".event-type:not([data-type='-1'])").First;
                 var type = await chip.GetAttributeAsync("data-type");

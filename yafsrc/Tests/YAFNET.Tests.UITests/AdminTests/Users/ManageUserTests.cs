@@ -817,7 +817,8 @@ public class ManageUserTests(ComposeScenario scenario) : DatabaseTestBase(scenar
                 // the profile of the user
                 await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/EditUser/{userId}");
 
-                var profileUrl = await page.Locator("a[href*='/user/']", new PageLocatorOptions { HasText = "View profile" }).GetAttributeAsync("href");
+                // the button of the page, the user menu has a link to the profile of the admin with the same text
+                var profileUrl = await page.Locator("a[role='button'][href*='/user/']", new PageLocatorOptions { HasText = "View profile" }).GetAttributeAsync("href");
 
                 await page.GotoAsync(new Uri(new Uri(this.TestSettings.TestForumUrl), profileUrl).ToString());
 

@@ -71,9 +71,9 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                     var pageSource = await page.ContentAsync();
 
-                    Assert.That(pageSource, Does.Contain("Edit Albums"), "Albums Feature is not available for that User");
+                    Assert.That(pageSource, Does.Contain("My Albums"), "Albums Feature is not available for that User");
 
-                    await page.GetByText("Edit Albums").First.ClickAsync();
+                    await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
 
                     // Add New Album
                     var addAlbumButton = page.GetByText("Add New Album");
@@ -126,9 +126,9 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                     var pageSource = await page.ContentAsync();
 
-                    Assert.That(pageSource, Does.Contain("Edit Albums"), "Albums Feature is not available for that User");
+                    Assert.That(pageSource, Does.Contain("My Albums"), "Albums Feature is not available for that User");
 
-                    await page.GetByText("Edit Albums").First.ClickAsync();
+                    await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
 
                     pageSource = await page.ContentAsync();
 
@@ -181,9 +181,9 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                     var pageSource = await page.ContentAsync();
 
-                    Assert.That(pageSource, Does.Contain("Edit Albums"), "Albums Feature is not available for that User");
+                    Assert.That(pageSource, Does.Contain("My Albums"), "Albums Feature is not available for that User");
 
-                    await page.GetByText("Edit Albums").First.ClickAsync();
+                    await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
 
                     pageSource = await page.ContentAsync();
 
@@ -237,9 +237,9 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                     var pageSource = await page.ContentAsync();
 
-                    Assert.That(pageSource, Does.Contain("Edit Albums"), "Albums Feature is not available for that User");
+                    Assert.That(pageSource, Does.Contain("My Albums"), "Albums Feature is not available for that User");
 
-                    await page.GetByText("Edit Albums").First.ClickAsync();
+                    await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
 
                     pageSource = await page.ContentAsync();
 
@@ -295,9 +295,9 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                     var pageSource = await page.ContentAsync();
 
-                    Assert.That(pageSource, Does.Contain("Edit Albums"), "Albums Feature is not available for that User");
+                    Assert.That(pageSource, Does.Contain("My Albums"), "Albums Feature is not available for that User");
 
-                    await page.GetByText("Edit Albums").First.ClickAsync();
+                    await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
 
                     pageSource = await page.ContentAsync();
 
@@ -362,9 +362,9 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 var pageSource = await page.ContentAsync();
 
-                Assert.That(pageSource, Does.Contain("Edit Albums"), "Albums Feature is not available for that User");
+                Assert.That(pageSource, Does.Contain("My Albums"), "Albums Feature is not available for that User");
 
-                await page.GetByText("Edit Albums").First.ClickAsync();
+                await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
 
                 pageSource = await page.ContentAsync();
 
@@ -420,9 +420,9 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 var pageSource = await page.ContentAsync();
 
-                Assert.That(pageSource, Does.Contain("Edit Albums"), "Albums Feature is not available for that User");
+                Assert.That(pageSource, Does.Contain("My Albums"), "Albums Feature is not available for that User");
 
-                await page.GetByText("Edit Albums").First.ClickAsync();
+                await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
 
                 pageSource = await page.ContentAsync();
 
@@ -476,9 +476,9 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 var pageSource = await page.ContentAsync();
 
-                Assert.That(pageSource, Does.Contain("Edit Albums"), "Albums Feature is not available for that User");
+                Assert.That(pageSource, Does.Contain("My Albums"), "Albums Feature is not available for that User");
 
-                await page.GetByText("Edit Albums").First.ClickAsync();
+                await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
 
                 await page.Locator(".album-card a[href*='EditAlbumImages']").First.ClickAsync();
 
@@ -498,9 +498,9 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 pageSource = await page.ContentAsync();
 
-                Assert.That(pageSource, Does.Contain("Edit Albums"), "Albums Feature is not available for that User");
+                Assert.That(pageSource, Does.Contain("My Albums"), "Albums Feature is not available for that User");
 
-                await page.GetByText("Edit Albums").First.ClickAsync();
+                await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
 
                 pageSource = await page.ContentAsync();
 
@@ -526,7 +526,7 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                         "Login failed");
 
                     await page.GotoAsync($"{this.TestSettings.TestForumUrl}MyAccount");
-                    await page.SubmitAndWaitAsync(page.GetByText("Edit Albums").First);
+                    await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
 
                     var albumsUrl = page.Url;
 
@@ -921,7 +921,7 @@ public class AlbumTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                 await page.RegisterNewTestUserAsync(this.TestSettings, this.Fixture.SmtpServer);
 
                 await page.GotoAsync($"{this.TestSettings.TestForumUrl}MyAccount");
-                await page.GetByText("Edit Albums").First.ClickAsync();
+                await page.SubmitAndWaitAsync(page.Locator("#ProfileMenu").GetByText("My Albums"));
                 await page.WaitForLoadStateAsync();
 
                 var albumsUrl = page.Url;
