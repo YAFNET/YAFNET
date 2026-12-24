@@ -31,6 +31,7 @@ YetAnotherForum.NET Changelog
 * Team page: the uploaded avatar images of the moderators were not shown (only the default avatar)
 * Admin > Event Log: the stack trace of an error was hardly readable in dark mode (the types of the parameters were not visible at all), its colors were made for a light background; in dark mode it has the lighter colors of the theme now
 
+
 # YetAnotherForum.NET v4.2.2
 ## 💫 New Features
 * Search: the results can be sorted by relevance (the default, a match in the title counts more) or by date (newest first, as before)
