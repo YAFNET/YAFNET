@@ -30,6 +30,7 @@ YetAnotherForum.NET Changelog
 * GeoIP: visitors from South Sudan and the Caribbean Netherlands had no country, the ones from Curaçao and Sint Maarten were shown as "Netherlands Antilles" and "France, Metropolitan" (the list of countries was older than the database), so a ban of these countries did not work; the country lookup is a new implementation of our own under the Apache License (before it was based on code of MaxMind under the GPL)
 * Team page: the uploaded avatar images of the moderators were not shown (only the default avatar)
 * Admin > Event Log: the stack trace of an error was hardly readable in dark mode (the types of the parameters were not visible at all), its colors were made for a light background; in dark mode it has the lighter colors of the theme now
+* Host > Mail Queue: "Send now" and "Send all now" did not send the mails at once on SQL Server and PostgreSQL, they waited up to a minute for the next run of the background task
 
 
 # YetAnotherForum.NET v4.2.2

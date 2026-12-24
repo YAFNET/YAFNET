@@ -345,6 +345,19 @@ public class MailQueueProcessorTests
     }
 
     [Test]
+    [Description("Send now: the mails are due in the same second (the sender uses whole seconds, with a fraction they waited for the next run of the task on SQL Server and PostgreSQL)")]
+    public async Task Retry_Now_Is_Due_In_The_Same_Second_Test()
+    {
+        this.Queue("waiting@example.com", nextAttempt: this.clock.UtcNow.AddHours(2));
+
+        var second = new DateTime(2026, 12, 24, 12, 0, 5, DateTimeKind.Utc);
+
+        (await this.board.Current.GetRepository<MailQueue>().RetryNowAsync(null, second.AddMilliseconds(700))).Should().Be(1);
+
+        this.Mail("waiting@example.com").NextAttempt.Should().Be(second);
+    }
+
+    [Test]
     [Description("The sent mails are deleted after two days, the failed mails after 30 days, the waiting mails stay")]
     public async Task Clean_Up_Test()
     {
