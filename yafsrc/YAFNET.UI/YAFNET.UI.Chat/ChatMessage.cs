@@ -21,13 +21,11 @@
 
 using System;
 
-using ServiceStack.DataAnnotations;
-using ServiceStack.OrmLite;
-
 using YAF.Configuration;
 using YAF.Core.Context;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
+using YAF.Orm.Attributes;
 using YAF.Types.Constants;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
@@ -69,7 +67,7 @@ public class ChatMessage : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the text of the message (without HTML).
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    [MaxText]
     [Required]
     public string Message { get; set; }
 

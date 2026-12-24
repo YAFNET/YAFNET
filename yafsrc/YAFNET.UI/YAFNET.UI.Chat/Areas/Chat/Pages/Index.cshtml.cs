@@ -25,10 +25,11 @@ using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-using ServiceStack.OrmLite;
-
 using YAF.Core.Context;
+using YAF.Core.Extensions;
+using YAF.Orm;
 using YAF.Types.Constants;
+using YAF.Types.Extensions.Data;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Services;
@@ -73,9 +74,11 @@ public class ChatModel : PageModel, IHaveServiceLocator
         this.CanSend = ChatRules.CanSendMessages(BoardContext.Current.IsGuest, BoardContext.Current.IsSuspendedNow);
 
         // Inject Table
-        this.Get<IDbAccess>().Execute(db => db.Connection.CreateTableIfNotExists<ChatMessage>());
+        this.Get<IDbAccess>().Execute(db => db.CreateTableIfNotExists<ChatMessage>());
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<ChatMessage>();
+        var dbAccess = this.GetRepository<ChatMessage>().DbAccess;
+
+        var expression = dbAccess.From<ChatMessage>();
 
         // the latest messages (all messages of all years were loaded, in the order of the database)
         expression.Join<ChatMessage, User>((msg, usr) => msg.UserId == usr.ID)
@@ -83,8 +86,7 @@ public class ChatModel : PageModel, IHaveServiceLocator
             .OrderByDescending<ChatMessage>(msg => msg.Created)
             .Limit(ChatRules.MessagesShown);
 
-        var latest = this.GetRepository<ChatMessage>().DbAccess.Execute(
-            db => db.Connection.SelectMulti<ChatMessage, User>(expression));
+        var latest = dbAccess.Execute(db => db.SelectMulti<ChatMessage, User>(expression).ToTuples());
 
         latest.Reverse();
 
