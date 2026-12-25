@@ -43,6 +43,8 @@ using YAF.Types.Flags;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Events;
+using YAF.Types.EventProxies;
+using YAF.Core.Events;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -129,7 +131,34 @@ public sealed class TestBoardContext : IDisposable
         GlobalContainer.AutoFacContainer = this.container;
         ServiceLocatorAccess.CurrentServiceProvider = this.container.Resolve<IServiceLocator>();
 
+        this.Events.Handler = this.RunHandlers;
+
         this.SetPageData();
+    }
+
+    /// <summary>
+    /// Runs the handlers of the search index and the attachment files, the repositories only raise the events.
+    /// </summary>
+    /// <param name="raised">The raised event.</param>
+    private void RunHandlers(object raised)
+    {
+        var locator = this.container.Resolve<IServiceLocator>();
+
+        switch (raised)
+        {
+            case MessageSavedEvent saved:
+                new UpdateSearchIndex(locator).Handle(saved);
+                break;
+            case MessageDeletedEvent deleted:
+                new UpdateSearchIndex(locator).Handle(deleted);
+                break;
+            case TopicDeletedEvent topicDeleted:
+                new UpdateSearchIndex(locator).Handle(topicDeleted);
+                break;
+            case AttachmentDeletedEvent attachmentDeleted:
+                new DeleteAttachmentFile(locator).Handle(attachmentDeleted);
+                break;
+        }
     }
 
     /// <summary>
@@ -159,7 +188,7 @@ public sealed class TestBoardContext : IDisposable
 
     /// <summary>
     /// Gets the event raiser registered as <see cref="IRaiseEvent"/> and <see cref="IRaiseEventAsync"/>.
-    /// No handlers run, raised events are recorded.
+    /// Raised events are recorded, only the handlers of the search index and the attachment files run.
     /// </summary>
     public RecordingEventRaiser Events { get; } = new();
 

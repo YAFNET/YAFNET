@@ -28,9 +28,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq.Expressions;
 
-using Microsoft.Extensions.Logging;
-
-using YAF.Types.Constants;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
@@ -1419,16 +1416,8 @@ public static class TopicRepositoryExtensions
                 }
             }
 
-            BoardContext.Current.Get<ISearch>().DeleteSearchIndexRecordByTopicId(topicId);
-
-            if (BoardContext.Current.CurrentForumPage != null)
-            {
-                BoardContext.Current.Get<ILogger<IRepository<Topic>>>().Log(
-                    BoardContext.Current.PageUserID,
-                    "YAF",
-                    BoardContext.Current.Get<ILocalization>().GetTextFormatted("DELETED_TOPIC", topicId),
-                    EventLogTypes.Information);
-            }
+            // the search index and the event log
+            repository.DbEvent.Raise(new TopicDeletedEvent(topicId));
 
             repository.DbEvent.Raise(new UpdateForumStatsEvent(forumId));
         }

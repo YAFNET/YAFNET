@@ -25,6 +25,7 @@ using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
+using YAF.Core.Extensions;
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
@@ -136,5 +137,24 @@ public partial class ScenarioTests
             .Select(r => r.GetProperty("forumName").GetString()).Should().NotContain("Hidden search forum");
 
         (await SearchAsync(member, string.Empty)).GetProperty("totalRecords").GetInt32().Should().Be(0);
+
+        // an erased topic is removed from the search index, the event log has the topic and its post
+        var visibleTopic = this.Scalar($"select TopicID from yaf_Topic where Topic = 'Visible {Word}'");
+        var visiblePost = this.Scalar($"select MessageID from yaf_Message where TopicID = {visibleTopic}");
+
+        using (var content = new FormUrlEncodedContent(await AntiforgeryAsync(admin, "/Admin/Restore")))
+        using (var erased = await admin.PostAsync($"/Admin/Restore/1/1/DeleteTopic?topicId={visibleTopic}&forumId={firstForum}", content))
+        {
+            erased.StatusCode.Should().Be(HttpStatusCode.OK);
+        }
+
+        YAF.Core.Services.Search.WaitForPendingWrites(TimeSpan.FromSeconds(10)).Should().BeTrue();
+
+        Topics(await SearchAsync(admin, Word)).Should().NotContain($"Visible {Word}").And.Contain($"Hidden {Word}");
+
+        this.Host.App.Services.FlushEventLog(TimeSpan.FromSeconds(10));
+
+        this.Scalar($"select count(*) from yaf_EventLog where Description like '%Topic with ID: {visibleTopic} Deleted%'").Should().BeGreaterThan(0);
+        this.Scalar($"select count(*) from yaf_EventLog where Description like '%Message with ID: {visiblePost} Deleted%'").Should().Be(1);
     }
 }

@@ -1,0 +1,108 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * See the NOTICE file distributed with this work for additional
+ * information regarding copyright ownership.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+namespace YAF.Core.Events;
+
+using System;
+
+using Microsoft.Extensions.Logging;
+
+using YAF.Core.Logger;
+using YAF.Types.Attributes;
+
+/// <summary>
+/// Keeps the search index up to date when posts and topics are saved or deleted. An error is logged, the post is
+/// saved anyway.
+/// </summary>
+/// <param name="serviceLocator">The service locator.</param>
+[ExportService(ServiceLifetimeScope.OwnedByContainer)]
+public class UpdateSearchIndex(IServiceLocator serviceLocator) : IHaveServiceLocator, IHandleEvent<MessageSavedEvent>, IHandleEvent<MessageDeletedEvent>, IHandleEvent<TopicDeletedEvent>
+{
+    /// <summary>
+    ///   Gets or sets ServiceLocator.
+    /// </summary>
+    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
+
+    /// <summary>
+    ///     Gets the order in which the handler runs (handlers with lower values run first).
+    /// </summary>
+    public int Order => 10000;
+
+    /// <summary>
+    /// Adds the post to the search index or updates its entry.
+    /// </summary>
+    /// <param name="event">
+    ///     The event.
+    /// </param>
+    public void Handle(MessageSavedEvent @event)
+    {
+        this.Execute(
+            search =>
+            {
+                if (@event.IsNew)
+                {
+                    search.AddSearchIndexItem(@event.Message);
+                }
+                else
+                {
+                    search.UpdateSearchIndexItem(@event.Message, true);
+                }
+            });
+    }
+
+    /// <summary>
+    /// Removes the post from the search index.
+    /// </summary>
+    /// <param name="event">
+    ///     The event.
+    /// </param>
+    public void Handle(MessageDeletedEvent @event)
+    {
+        this.Execute(search => search.DeleteSearchIndexRecordByMessageId(@event.MessageId));
+    }
+
+    /// <summary>
+    /// Removes the posts of the topic from the search index.
+    /// </summary>
+    /// <param name="event">
+    ///     The event.
+    /// </param>
+    public void Handle(TopicDeletedEvent @event)
+    {
+        this.Execute(search => search.DeleteSearchIndexRecordByTopicId(@event.TopicId));
+    }
+
+    /// <summary>
+    /// Changes the search index and logs an error.
+    /// </summary>
+    /// <param name="action">The change.</param>
+    private void Execute(Action<ISearch> action)
+    {
+        try
+        {
+            action(this.Get<ISearch>());
+        }
+        catch (Exception ex)
+        {
+            this.Get<ILogger<UpdateSearchIndex>>().Failure(ex, ex.Message);
+        }
+    }
+}

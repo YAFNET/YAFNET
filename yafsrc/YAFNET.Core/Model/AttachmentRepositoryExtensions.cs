@@ -28,9 +28,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-using Microsoft.Extensions.Logging;
-
-using YAF.Core.Logger;
 using YAF.Types.Models;
 
 /// <summary>
@@ -221,20 +218,13 @@ public static class AttachmentRepositoryExtensions
         {
             var attachment = repository.GetById(attachmentId);
 
+            repository.DeleteById(attachmentId);
+
             if (attachment != null)
             {
-                try
-                {
-                    attachment.DeleteFile();
-                }
-                catch (Exception e)
-                {
-                    // error deleting that file...
-                    BoardContext.Current.Get<ILogger<IRepository<Attachment>>>().AttachmentDeleteFailed(e);
-                }
+                // the handler deletes the file
+                repository.DbEvent.Raise(new AttachmentDeletedEvent(attachment));
             }
-
-            repository.DeleteById(attachmentId);
         }
 
         /// <summary>

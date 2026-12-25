@@ -26,7 +26,7 @@ using System.Threading.Tasks;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// An <see cref="IRaiseEvent"/> / <see cref="IRaiseEventAsync"/> that runs no handlers and
+/// An <see cref="IRaiseEvent"/> / <see cref="IRaiseEventAsync"/> that runs only the handlers of <see cref="Handler"/> and
 /// records every raised event, so tests can assert e.g. cache invalidation events.
 /// </summary>
 public class RecordingEventRaiser : IRaiseEvent, IRaiseEventAsync
@@ -44,6 +44,11 @@ public class RecordingEventRaiser : IRaiseEvent, IRaiseEventAsync
     public Action<object> OnRaise { get; set; }
 
     /// <summary>
+    /// Gets or sets an action that runs the handlers of the events that need them (see <see cref="TestBoardContext"/>).
+    /// </summary>
+    public Action<object> Handler { get; set; }
+
+    /// <summary>
     /// Gets the raised events of the given type.
     /// </summary>
     public IEnumerable<T> OfType<T>()
@@ -55,6 +60,7 @@ public class RecordingEventRaiser : IRaiseEvent, IRaiseEventAsync
         where T : IAmEvent
     {
         this.events.Add(eventObject);
+        this.Handler?.Invoke(eventObject);
         this.OnRaise?.Invoke(eventObject);
     }
 
@@ -62,6 +68,7 @@ public class RecordingEventRaiser : IRaiseEvent, IRaiseEventAsync
         where T : IAmEvent
     {
         this.events.Add(eventObject);
+        this.Handler?.Invoke(eventObject);
         this.OnRaise?.Invoke(eventObject);
     }
 
@@ -69,6 +76,7 @@ public class RecordingEventRaiser : IRaiseEvent, IRaiseEventAsync
         where T : IAmEventAsync
     {
         this.events.Add(eventObject);
+        this.Handler?.Invoke(eventObject);
         this.OnRaise?.Invoke(eventObject);
         return Task.CompletedTask;
     }
@@ -77,6 +85,7 @@ public class RecordingEventRaiser : IRaiseEvent, IRaiseEventAsync
         where T : IAmEventAsync
     {
         this.events.Add(eventObject);
+        this.Handler?.Invoke(eventObject);
         this.OnRaise?.Invoke(eventObject);
         return Task.CompletedTask;
     }

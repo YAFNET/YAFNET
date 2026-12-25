@@ -29,8 +29,6 @@ using System.Collections.Generic;
 using System.Dynamic;
 using System.IO;
 
-using Microsoft.AspNetCore.Hosting;
-
 using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Objects.Model;

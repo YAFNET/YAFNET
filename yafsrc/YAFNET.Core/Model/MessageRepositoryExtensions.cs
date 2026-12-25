@@ -26,10 +26,6 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
-using Microsoft.Extensions.Logging;
-
-using YAF.Core.Logger;
-using YAF.Types.Constants;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
@@ -1137,14 +1133,7 @@ public static class MessageRepositoryExtensions
                 Description = topic.Description
             };
 
-            try
-            {
-                BoardContext.Current.Get<ISearch>().AddSearchIndexItem(newSearchMessage);
-            }
-            catch (Exception ex)
-            {
-                BoardContext.Current.Get<ILogger<IRepository<Message>>>().Failure(ex, ex.Message);
-            }
+            repository.DbEvent.Raise(new MessageSavedEvent(newSearchMessage, true));
 
             if (flags.IsApproved)
             {
@@ -1360,7 +1349,7 @@ public static class MessageRepositoryExtensions
                 TopicTags = repository.GetRepository<TopicTag>().ListAsDelimitedString(originalMessage.TopicID)
             };
 
-            BoardContext.Current.Get<ISearch>().UpdateSearchIndexItem(updateMessage, true);
+            repository.DbEvent.Raise(new MessageSavedEvent(updateMessage, false));
 
             if (forum.ForumFlags.IsModerated)
             {
@@ -1458,16 +1447,6 @@ public static class MessageRepositoryExtensions
                 }
             }
 
-            // Ederon : erase message for good
-            if (eraseMessages && BoardContext.Current.CurrentForumPage != null)
-            {
-                BoardContext.Current.Get<ILogger<IRepository<Message>>>().Log(
-                    BoardContext.Current.PageUserID,
-                    "YAF",
-                    BoardContext.Current.Get<ILocalization>().GetTextFormatted("DELETED_MESSAGE", message.ID),
-                    EventLogTypes.Information);
-            }
-
             await repository.DeleteInternalAsync(
                 forum,
                 topicId,
@@ -1477,8 +1456,8 @@ public static class MessageRepositoryExtensions
                 eraseMessages,
                 isTopicDeleteAction);
 
-            // Delete Message from Search Index
-            BoardContext.Current.Get<ISearch>().DeleteSearchIndexRecordByMessageId(message.ID);
+            // the search index and the event log
+            repository.DbEvent.Raise(new MessageDeletedEvent(message.ID, eraseMessages));
         }
 
         /// <summary>
@@ -1577,7 +1556,7 @@ public static class MessageRepositoryExtensions
         }
 
         /// <summary>
-        /// Adds or updates the message in the search index (errors are logged).
+        /// Raises the event that adds or updates the message in the search index.
         /// </summary>
         /// <param name="message">The message.</param>
         /// <param name="forumId">The forum identifier.</param>
@@ -1594,32 +1573,25 @@ public static class MessageRepositoryExtensions
                 return;
             }
 
-            try
+            var searchMessage = new SearchMessage
             {
-                BoardContext.Current.Get<ISearch>().UpdateSearchIndexItem(
-                    new SearchMessage
-                    {
-                        MessageId = message.ID,
-                        Message = message.MessageText,
-                        Flags = flags,
-                        Posted = message.Posted.ToString(CultureInfo.InvariantCulture),
-                        UserName = user.Name,
-                        UserDisplayName = user.DisplayName,
-                        UserStyle = user.UserStyle,
-                        UserId = message.UserID,
-                        TopicId = message.TopicID,
-                        Topic = topic.TopicName,
-                        ForumId = forum.ID,
-                        ForumName = forum.Name,
-                        Description = topic.Description,
-                        TopicTags = repository.GetRepository<TopicTag>().ListAsDelimitedString(message.TopicID)
-                    },
-                    true);
-            }
-            catch (Exception ex)
-            {
-                BoardContext.Current.Get<ILogger<IRepository<Message>>>().Failure(ex, ex.Message);
-            }
+                MessageId = message.ID,
+                Message = message.MessageText,
+                Flags = flags,
+                Posted = message.Posted.ToString(CultureInfo.InvariantCulture),
+                UserName = user.Name,
+                UserDisplayName = user.DisplayName,
+                UserStyle = user.UserStyle,
+                UserId = message.UserID,
+                TopicId = message.TopicID,
+                Topic = topic.TopicName,
+                ForumId = forum.ID,
+                ForumName = forum.Name,
+                Description = topic.Description,
+                TopicTags = repository.GetRepository<TopicTag>().ListAsDelimitedString(message.TopicID)
+            };
+
+            repository.DbEvent.Raise(new MessageSavedEvent(searchMessage, false));
         }
 
         /// <summary>

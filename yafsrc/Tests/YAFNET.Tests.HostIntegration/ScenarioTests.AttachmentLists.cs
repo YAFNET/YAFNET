@@ -20,6 +20,7 @@
  */
 namespace YAF.Tests.HostIntegration;
 
+using System.IO;
 using System.Net;
 
 using YAF.Tests.HostIntegration.TestInfrastructure;
@@ -66,6 +67,15 @@ public partial class ScenarioTests
         OkPage(response, body);
         body.Should().Contain("photo.png").And.Contain("fa-file-pdf").And.Contain("fa-file-zipper").And.Contain("2 KB");
 
+        // the file of an attachment that is stored in the file system
+        var archiveFile = Path.Combine(
+            this.Host.App.Environment.WebRootPath,
+            "uploads",
+            $"u{userId}-{archive}.archive.zip.yafupload");
+
+        Directory.CreateDirectory(Path.GetDirectoryName(archiveFile)!);
+        await File.WriteAllTextAsync(archiveFile, "archive");
+
         var form = await AntiforgeryAsync(admin, "/Admin/Attachments");
 
         using (var deleted = await admin.PostAsync($"/Admin/Attachments/1/Delete?id={archive}", new FormUrlEncodedContent(form)))
@@ -74,6 +84,7 @@ public partial class ScenarioTests
         }
 
         Exists(archive).Should().Be(0, "the attachment is deleted");
+        File.Exists(archiveFile).Should().BeFalse("the file is deleted with the attachment");
 
         // Admin > Edit User > Attachments: nothing selected, the selected one (the one of another user stays)
         var tab = $"/Admin/EditUser/UsersAttachments?userId={userId}";
