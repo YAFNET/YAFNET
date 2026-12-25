@@ -42,24 +42,38 @@ using YAF.Types.Models;
 /// <summary>
 /// Imports data from files: BB code extensions, banned emails, IPs, names and user agents, spam words and users.
 /// </summary>
-public class DataImporter : IHaveServiceLocator, IDataImporter
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="boardInfo">The board info.</param>
+/// <param name="boardFolders">The board folders.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="aspNetUsersHelper">Gets the asp net users helper.</param>
+/// <param name="aspNetRolesHelper">Gets the asp net roles helper.</param>
+/// <param name="sendNotification">The send notification.</param>
+/// <param name="bbCodeRepository">The BB code repository.</param>
+/// <param name="registryRepository">The registry repository.</param>
+/// <param name="bannedEmailRepository">The banned email repository.</param>
+/// <param name="bannedIPRepository">The banned ip repository.</param>
+/// <param name="bannedNameRepository">The banned name repository.</param>
+/// <param name="bannedUserAgentRepository">The banned user agent repository.</param>
+/// <param name="spamWordsRepository">The spam words repository.</param>
+/// <param name="userRepository">The user repository.</param>
+public class DataImporter(
+    BoardContext boardContext,
+    BoardInfo boardInfo,
+    BoardFolders boardFolders,
+    ILogger<DataImporter> logger,
+    Func<IAspNetUsersHelper> aspNetUsersHelper,
+    Func<IAspNetRolesHelper> aspNetRolesHelper,
+    ISendNotification sendNotification,
+    IRepository<BBCode> bbCodeRepository,
+    IRepository<Registry> registryRepository,
+    IRepository<BannedEmail> bannedEmailRepository,
+    IRepository<BannedIP> bannedIPRepository,
+    IRepository<BannedName> bannedNameRepository,
+    IRepository<BannedUserAgent> bannedUserAgentRepository,
+    IRepository<SpamWords> spamWordsRepository,
+    IRepository<User> userRepository) : IDataImporter
 {
-    /// <summary>
-    ///     Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="DataImporter"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public DataImporter(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
     /// <summary>
     /// Imports the BB code extensions of an xml file.
     /// </summary>
@@ -130,8 +144,8 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     private FileStream OpenDefaultBBCodeExtensions()
     {
         var file = Path.Combine(
-            this.Get<BoardInfo>().WebRootPath,
-            this.Get<BoardFolders>().Resources,
+            boardInfo.WebRootPath,
+            boardFolders.Resources,
             "BBCodeExtensions.xml");
 
         return File.Exists(file) ? File.OpenRead(file) : null;
@@ -154,7 +168,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
         var importedCount = 0;
         var found = false;
 
-        var repository = this.GetRepository<BBCode>();
+        var repository = bbCodeRepository;
 
         // import extensions...
         var dsBBCode = new DataSet();
@@ -221,7 +235,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
                     // installed one (the hash of the last installed version) is updated, a changed one is kept
                     if (isDefaultFile && restoreName is null && this.IsChangedByAdmin(boardId, bbCodeExtension))
                     {
-                        this.Get<ILogger<DataImporter>>().BBCodeExtensionNotUpdated(name);
+                        logger.BBCodeExtensionNotUpdated(name);
 
                         continue;
                     }
@@ -316,7 +330,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     /// <param name="code">The code.</param>
     private void SaveDefaultHash(int boardId, BBCode code)
     {
-        this.GetRepository<Registry>().Save(DefaultHashName(code.Name), DefinitionHash(code), boardId);
+        registryRepository.Save(DefaultHashName(code.Name), DefinitionHash(code), boardId);
     }
 
     /// <summary>
@@ -330,7 +344,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     {
         var name = DefaultHashName(code.Name);
 
-        var installed = this.GetRepository<Registry>()
+        var installed = registryRepository
             .GetSingle(r => r.Name == name && r.BoardID == boardId)?.Value;
 
         return installed.IsSet() && installed != DefinitionHash(code);
@@ -351,7 +365,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     {
         var importedCount = 0;
 
-        var repository = this.GetRepository<BannedEmail>();
+        var repository = bannedEmailRepository;
         var existingBannedEmailList = await repository.GetAsync(x => x.BoardID == boardId);
 
         using var streamReader = new StreamReader(inputStream);
@@ -394,7 +408,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     {
         var importedCount = 0;
 
-        var repository = this.GetRepository<BannedIP>();
+        var repository = bannedIPRepository;
         var existingBannedIpList = await repository.GetAsync(x => x.BoardID == boardId);
 
         using var streamReader = new StreamReader(inputStream);
@@ -434,7 +448,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     {
         var importedCount = 0;
 
-        var repository = this.GetRepository<BannedIP>();
+        var repository = bannedIPRepository;
         var existingBannedIpList = await repository.GetAsync(x => x.BoardID == boardId);
 
         foreach (var data in blackListData)
@@ -473,7 +487,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     {
         var importedCount = 0;
 
-        var repository = this.GetRepository<BannedName>();
+        var repository = bannedNameRepository;
         var existingBannedNameList = await repository.GetAsync(x => x.BoardID == boardId);
 
         using var streamReader = new StreamReader(inputStream);
@@ -515,7 +529,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     {
         var importedCount = 0;
 
-        var repository = this.GetRepository<BannedUserAgent>();
+        var repository = bannedUserAgentRepository;
         var existingBannedNameList = await repository.GetAsync(x => x.BoardID == boardId);
 
         using var streamReader = new StreamReader(inputStream);
@@ -550,7 +564,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
     /// <returns>Returns the Number of Imported Items.</returns>
     public int SpamWordsImport(int boardId, Stream inputStream)
     {
-        var repository = this.GetRepository<SpamWords>();
+        var repository = spamWordsRepository;
 
         // import spam words...
         var spamWords = new DataSet();
@@ -607,7 +621,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
             {
                 foreach (DataRow row in usersDataSet.Tables["User"].Rows)
                 {
-                    if (await this.Get<IAspNetUsersHelper>().GetUserByNameAsync(Value(row, "Name")) == null)
+                    if (await aspNetUsersHelper().GetUserByNameAsync(Value(row, "Name")) == null)
                     {
                         importedCount = await this.ImportUserAsync(row, importedCount);
                     }
@@ -663,7 +677,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
 
             foreach (DataRow row in usersTable.Rows)
             {
-                if (await this.Get<IAspNetUsersHelper>().GetUserByNameAsync(Value(row, "Name")) == null)
+                if (await aspNetUsersHelper().GetUserByNameAsync(Value(row, "Name")) == null)
                 {
                     importedCount = await this.ImportUserAsync(row, importedCount);
                 }
@@ -694,7 +708,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
         }
 
         // Also Check if the Email is unique and exists
-        if (await this.Get<IAspNetUsersHelper>().GetUserByEmailAsync(Value(row, "Email")) != null)
+        if (await aspNetUsersHelper().GetUserByEmailAsync(Value(row, "Email")) != null)
         {
             return importCount;
         }
@@ -749,7 +763,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
         var user = new AspNetUsers
         {
             Id = Guid.NewGuid().ToString(),
-            ApplicationId = BoardContext.Current.BoardSettings.ApplicationId,
+            ApplicationId = boardContext.BoardSettings.ApplicationId,
             UserName = Value(row, "Name"),
             LoweredUserName = Value(row, "Name").ToLower(),
             Email = Value(row, "Email"),
@@ -768,21 +782,21 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
             Profile_RealName = userProfile.RealName
         };
 
-        var result = await this.Get<IAspNetUsersHelper>().CreateUserAsync(user, pass);
+        var result = await aspNetUsersHelper().CreateUserAsync(user, pass);
 
         // refused by the identity (e.g. a name with characters that are not allowed or an invalid e-mail)
         if (!result.Succeeded)
         {
-            this.Get<ILogger<DataImporter>>().UserNotImported(user.UserName, result.Errors.Select(e => e.Description).ToDelimitedString(", "));
+            logger.UserNotImported(user.UserName, result.Errors.Select(e => e.Description).ToDelimitedString(", "));
 
             return importCount;
         }
 
         // setup initial roles (if any) for this user
-        await this.Get<IAspNetRolesHelper>().SetupUserRolesAsync(BoardContext.Current.PageBoardID, user);
+        await aspNetRolesHelper().SetupUserRolesAsync(boardContext.PageBoardID, user);
 
         // create the user in the YAF DB as well as sync roles...
-        var userId = await this.Get<IAspNetRolesHelper>().CreateForumUserAsync(user, BoardContext.Current.PageBoardID);
+        var userId = await aspNetRolesHelper().CreateForumUserAsync(user, boardContext.PageBoardID);
 
         if (userId == null)
         {
@@ -791,13 +805,13 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
         }
 
         // send user register notification to the new users
-        await this.Get<ISendNotification>().SendRegistrationNotificationToUserAsync(
+        await sendNotification.SendRegistrationNotificationToUserAsync(
             user, pass, "NOTIFICATION_ON_REGISTER");
 
-        var autoWatchTopicsEnabled = BoardContext.Current.BoardSettings.DefaultNotificationSetting
+        var autoWatchTopicsEnabled = boardContext.BoardSettings.DefaultNotificationSetting
                                      == UserNotificationSetting.TopicsIPostToOrSubscribeTo;
 
-        var newUser = await this.GetRepository<User>().GetByIdAsync(userId.Value);
+        var newUser = await userRepository.GetByIdAsync(userId.Value);
 
         // the time zone id of the export (e.g. "W. Europe Standard Time"), otherwise the default of the new user
         var timeZone = newUser.TimeZone;
@@ -808,7 +822,7 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
             timeZone = timeZoneInfo.Id;
         }
 
-        await this.GetRepository<User>().SaveAsync(
+        await userRepository.SaveAsync(
             userId.Value,
             newUser.UserFlags,
             timeZone,
@@ -820,11 +834,11 @@ public class DataImporter : IHaveServiceLocator, IDataImporter
             5);
 
         // save the settings...
-        await this.GetRepository<User>().SaveNotificationAsync(
+        await userRepository.SaveNotificationAsync(
             userId.Value,
             autoWatchTopicsEnabled,
-            BoardContext.Current.BoardSettings.DefaultNotificationSetting.ToInt(),
-            BoardContext.Current.BoardSettings.DefaultSendDigestEmail);
+            boardContext.BoardSettings.DefaultNotificationSetting.ToInt(),
+            boardContext.BoardSettings.DefaultSendDigestEmail);
 
         importCount++;
 

@@ -409,9 +409,6 @@ public class InstallServiceTests
             },
             useDatabase: true);
 
-        return new InstallService(
-            this.board.Resolve<IServiceLocator>(),
-            this.board.Events,
-            this.board.Resolve<IDbAccess>());
+        return this.board.Create<InstallService>();
     }
 }

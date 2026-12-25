@@ -335,9 +335,6 @@ public class UpgradeServiceTests
         this.board.HttpContext.Request.Scheme = "https";
         this.board.HttpContext.Request.Host = new Microsoft.AspNetCore.Http.HostString("forum.example.com");
 
-        return new UpgradeService(
-            this.board.Resolve<IServiceLocator>(),
-            this.board.Events,
-            this.board.Resolve<IDbAccess>());
+        return this.board.Create<UpgradeService>();
     }
 }

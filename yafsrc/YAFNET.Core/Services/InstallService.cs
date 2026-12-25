@@ -46,7 +46,33 @@ using YAF.Types.Models;
 ///     Installs the forum: creates the database tables and views, the first board with its admin and the
 ///     default BB code extensions and spam words.
 /// </summary>
-public class InstallService : IHaveServiceLocator
+/// <param name="raiseEvent">The event raiser.</param>
+/// <param name="access">The database access.</param>
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="httpContextAccessor">The http context accessor.</param>
+/// <param name="boardSettingsService">The board settings service.</param>
+/// <param name="boardInfo">The board info.</param>
+/// <param name="webHostEnvironment">The web host environment.</param>
+/// <param name="boardFolders">The board folders.</param>
+/// <param name="dataImporter">Gets the data importer.</param>
+/// <param name="aspNetUsersHelper">Gets the asp net users helper.</param>
+/// <param name="aspNetRolesHelper">Gets the asp net roles helper.</param>
+/// <param name="boardRepository">The board repository.</param>
+/// <param name="registryRepository">The registry repository.</param>
+public class InstallService(
+    IRaiseEvent raiseEvent,
+    IDbAccess access,
+    BoardContext boardContext,
+    IHttpContextAccessor httpContextAccessor,
+    BoardSettingsService boardSettingsService,
+    BoardInfo boardInfo,
+    IWebHostEnvironment webHostEnvironment,
+    BoardFolders boardFolders,
+    Func<IDataImporter> dataImporter,
+    Func<IAspNetUsersHelper> aspNetUsersHelper,
+    Func<IAspNetRolesHelper> aspNetRolesHelper,
+    IRepository<Board> boardRepository,
+    IRepository<Registry> registryRepository)
 {
     /// <summary>
     ///     The BBCode extensions import xml file.
@@ -59,33 +85,14 @@ public class InstallService : IHaveServiceLocator
     private const string SpamWordsImport = "SpamWords.xml";
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="InstallService"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    /// <param name="raiseEvent">
-    /// The event raiser.
-    /// </param>
-    /// <param name="access">
-    /// The database access.
-    /// </param>
-    public InstallService(IServiceLocator serviceLocator, IRaiseEvent raiseEvent, IDbAccess access)
-    {
-        this.RaiseEvent = raiseEvent;
-        this.DbAccess = access;
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
     ///     Gets a value indicating whether the forum is installed (the board table exists and has a board).
     /// </summary>
-    public bool IsForumInstalled => this.GetRepository<Board>().TableExists() && this.GetRepository<Board>().Exists(b => b.ID > 0);
+    public bool IsForumInstalled => boardRepository.TableExists() && boardRepository.Exists(b => b.ID > 0);
 
     /// <summary>
     ///     Gets or sets the event raiser.
     /// </summary>
-    public IRaiseEvent RaiseEvent { get; set; }
+    public IRaiseEvent RaiseEvent { get; set; } = raiseEvent;
 
     /// <summary>
     /// Gets or sets the database access.
@@ -93,12 +100,7 @@ public class InstallService : IHaveServiceLocator
     /// <value>
     /// The database access.
     /// </value>
-    public IDbAccess DbAccess { get; set; }
-
-    /// <summary>
-    ///     Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
+    public IDbAccess DbAccess { get; set; } = access;
 
     /// <summary>
     /// Creates the first board: saves the registry settings, creates the board with its admin, the uploads folder
@@ -164,17 +166,17 @@ public class InstallService : IHaveServiceLocator
         var langFile = languageFromCulture != null ? languageFromCulture.CultureFile : "english.json";
 
         // -- initialize required 'registry' settings
-        this.GetRepository<Registry>().Save("applicationid", applicationId.ToString());
+        registryRepository.Save("applicationid", applicationId.ToString());
 
         if (forumEmail.IsSet())
         {
-            this.GetRepository<Registry>().Save("forumemail", forumEmail);
+            registryRepository.Save("forumemail", forumEmail);
         }
 
-        this.GetRepository<Registry>().Save("forumlogo", forumLogo);
-        this.GetRepository<Registry>().Save("baseurlmask", forumBaseUrlMask);
+        registryRepository.Save("forumlogo", forumLogo);
+        registryRepository.Save("baseurlmask", forumBaseUrlMask);
 
-        var boardId = await this.GetRepository<Board>().CreateAsync(
+        var boardId = await boardRepository.CreateAsync(
             forumName,
             forumDescription,
             forumEmail,
@@ -185,10 +187,10 @@ public class InstallService : IHaveServiceLocator
             adminProviderUserKey,
             true,
             string.Empty,
-            this.Get<IHttpContextAccessor>().HttpContext.GetUserRealIPAddress());
+            httpContextAccessor.HttpContext.GetUserRealIPAddress());
 
         // reload the board settings...
-        BoardContext.Current.BoardSettings = this.Get<BoardSettingsService>().LoadBoardSettings(boardId, null);
+        boardContext.BoardSettings = boardSettingsService.LoadBoardSettings(boardId, null);
 
         this.CreateUploadsFolder();
 
@@ -243,7 +245,7 @@ public class InstallService : IHaveServiceLocator
 
         this.DbAccess.Execute(db => this.DbAccess.Information.CreateIndexViews(this.DbAccess, db));
 
-        this.GetRepository<Registry>().Save("version", this.Get<BoardInfo>().AppVersion.ToString());
+        registryRepository.Save("version", boardInfo.AppVersion.ToString());
 
         return true;
     }
@@ -254,8 +256,8 @@ public class InstallService : IHaveServiceLocator
     private void CreateUploadsFolder()
     {
         var uploadFolder = Path.Combine(
-            this.Get<IWebHostEnvironment>().WebRootPath,
-            this.Get<BoardFolders>().Uploads);
+            webHostEnvironment.WebRootPath,
+            boardFolders.Uploads);
 
         if (!Directory.Exists(uploadFolder))
         {
@@ -269,14 +271,14 @@ public class InstallService : IHaveServiceLocator
     /// <param name="boardId">The board id.</param>
     private async Task AddExtensionsAsync(int boardId)
     {
-        this.Get<IRaiseEvent>().Raise(new ImportStaticDataEvent(boardId));
+        this.RaiseEvent.Raise(new ImportStaticDataEvent(boardId));
 
         // load default bbcode if available...
         await using (var stream = this.OpenResource(BbcodeImport))
         {
             if (stream != null)
             {
-                await this.Get<IDataImporter>().BBCodeExtensionImportAsync(boardId, stream, true);
+                await dataImporter().BBCodeExtensionImportAsync(boardId, stream, true);
             }
         }
 
@@ -285,7 +287,7 @@ public class InstallService : IHaveServiceLocator
         {
             if (stream != null)
             {
-                this.Get<IDataImporter>().SpamWordsImport(boardId, stream);
+                dataImporter().SpamWordsImport(boardId, stream);
             }
         }
     }
@@ -315,7 +317,7 @@ public class InstallService : IHaveServiceLocator
         var applicationId = Guid.NewGuid();
 
         // fake the board settings
-        BoardContext.Current.BoardSettings ??= new BoardSettings();
+        boardContext.BoardSettings ??= new BoardSettings();
 
         // create the admin user...
         AspNetUsers user = new() {
@@ -331,7 +333,7 @@ public class InstallService : IHaveServiceLocator
             EmailConfirmed = true
         };
 
-        var result = await this.Get<IAspNetUsersHelper>().CreateUserAsync(user, password);
+        var result = await aspNetUsersHelper().CreateUserAsync(user, password);
 
         if (!result.Succeeded)
         {
@@ -341,19 +343,19 @@ public class InstallService : IHaveServiceLocator
         try
         {
             // add administrators and registered if they don't already exist...
-            if (!await this.Get<IAspNetRolesHelper>().RoleNameExistsAsync("Administrators"))
+            if (!await aspNetRolesHelper().RoleNameExistsAsync("Administrators"))
             {
-                await this.Get<IAspNetRolesHelper>().CreateRoleAsync("Administrators");
+                await aspNetRolesHelper().CreateRoleAsync("Administrators");
             }
 
-            if (!await this.Get<IAspNetRolesHelper>().RoleNameExistsAsync("Registered Users"))
+            if (!await aspNetRolesHelper().RoleNameExistsAsync("Registered Users"))
             {
-                await this.Get<IAspNetRolesHelper>().CreateRoleAsync("Registered Users");
+                await aspNetRolesHelper().CreateRoleAsync("Registered Users");
             }
 
-            if (!await this.Get<IAspNetUsersHelper>().IsUserInRoleAsync(user, "Administrators"))
+            if (!await aspNetUsersHelper().IsUserInRoleAsync(user, "Administrators"))
             {
-                this.Get<IAspNetRolesHelper>().AddUserToRole(user, "Administrators");
+                aspNetRolesHelper().AddUserToRole(user, "Administrators");
             }
 
             // init forum...
@@ -435,7 +437,7 @@ public class InstallService : IHaveServiceLocator
     /// <returns>The stream, or <see langword="null"/> if the file does not exist.</returns>
     private FileStream OpenResource(string file)
     {
-        var fullFile = Path.Combine(this.Get<BoardInfo>().WebRootPath, this.Get<BoardFolders>().Resources, file);
+        var fullFile = Path.Combine(boardInfo.WebRootPath, boardFolders.Resources, file);
 
         return File.Exists(fullFile) ? File.OpenRead(fullFile) : null;
     }

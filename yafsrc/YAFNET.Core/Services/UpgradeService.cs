@@ -41,19 +41,65 @@ using YAF.Types.Models;
 ///     Upgrades the database of an older version: creates missing tables, runs the migrations, updates the
 ///     BB code extensions and spam words and saves the new version.
 /// </summary>
-/// <remarks>
-/// Initializes a new instance of the <see cref="UpgradeService"/> class.
-/// </remarks>
-/// <param name="serviceLocator">
-/// The service locator.
-/// </param>
-/// <param name="raiseEvent">
-/// The event raiser.
-/// </param>
-/// <param name="access">
-/// The database access.
-/// </param>
-public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEvent, IDbAccess access) : IHaveServiceLocator
+/// <param name="raiseEvent">The event raiser.</param>
+/// <param name="access">The database access.</param>
+/// <param name="httpContextAccessor">The http context accessor.</param>
+/// <param name="migration80">Gets the migration of the version 8.0 (only created when it is needed).</param>
+/// <param name="membershipMigration">Gets the membership migration.</param>
+/// <param name="migration81">Gets the migration of the version 8.1 (only created when it is needed).</param>
+/// <param name="migration82">Gets the migration of the version 8.2 (only created when it is needed).</param>
+/// <param name="aspNetUsersHelper">Gets the asp net users helper.</param>
+/// <param name="aspNetRolesHelper">Gets the asp net roles helper.</param>
+/// <param name="migration30">Gets the migration of the version 3.0 (only created when it is needed).</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="boardInfo">The board info.</param>
+/// <param name="currentBoardSettings">The current board settings.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="aspNetRoleManager">Gets the asp net role manager.</param>
+/// <param name="aspNetUsersManager">Gets the asp net users manager.</param>
+/// <param name="migration84">Gets the migration of the version 8.4 (only created when it is needed).</param>
+/// <param name="migration85">Gets the migration of the version 8.5 (only created when it is needed).</param>
+/// <param name="migration86">Gets the migration of the version 8.6 (only created when it is needed).</param>
+/// <param name="migration87">Gets the migration of the version 8.7 (only created when it is needed).</param>
+/// <param name="dataImporter">Gets the data importer.</param>
+/// <param name="boardFolders">The board folders.</param>
+/// <param name="webHostEnvironment">The web host environment.</param>
+/// <param name="registryRepository">The registry repository.</param>
+/// <param name="userRepository">The user repository.</param>
+/// <param name="topicRepository">The topic repository.</param>
+/// <param name="boardRepository">The board repository.</param>
+/// <param name="attachmentRepository">The attachment repository.</param>
+/// <param name="messageRepository">The message repository.</param>
+public class UpgradeService(
+    IRaiseEvent raiseEvent,
+    IDbAccess access,
+    IHttpContextAccessor httpContextAccessor,
+    Func<Migration80> migration80,
+    Func<MembershipMigration> membershipMigration,
+    Func<Migration81> migration81,
+    Func<Migration82> migration82,
+    Func<IAspNetUsersHelper> aspNetUsersHelper,
+    Func<IAspNetRolesHelper> aspNetRolesHelper,
+    Func<Migration30> migration30,
+    IDataCache dataCache,
+    BoardInfo boardInfo,
+    CurrentBoardSettings currentBoardSettings,
+    ILogger<UpgradeService> logger,
+    Func<IAspNetRoleManager> aspNetRoleManager,
+    Func<AspNetUsersManager> aspNetUsersManager,
+    Func<Migration84> migration84,
+    Func<Migration85> migration85,
+    Func<Migration86> migration86,
+    Func<Migration87> migration87,
+    Func<IDataImporter> dataImporter,
+    BoardFolders boardFolders,
+    IWebHostEnvironment webHostEnvironment,
+    IRepository<Registry> registryRepository,
+    IRepository<User> userRepository,
+    IRepository<Topic> topicRepository,
+    IRepository<Board> boardRepository,
+    IRepository<Attachment> attachmentRepository,
+    IRepository<Message> messageRepository)
 {
     /// <summary>
     ///     The BBCode extensions import xml file.
@@ -79,11 +125,6 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     public IDbAccess DbAccess { get; set; } = access;
 
     /// <summary>
-    ///     Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
-
-    /// <summary>
     /// Upgrades the database to the current version. The errors of single upgrade steps are logged at the end.
     /// </summary>
     /// <returns>
@@ -93,14 +134,14 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     {
         this.CreateTablesIfNotExists();
 
-        var prevVersion = this.GetRepository<Registry>().GetDbVersion();
+        var prevVersion = registryRepository.GetDbVersion();
 
         // Check if BaseUrlMask is set and if not automatically write it
-        if (!await this.GetRepository<Registry>().ExistsAsync(r => r.Name == "baseurlmask"))
+        if (!await registryRepository.ExistsAsync(r => r.Name == "baseurlmask"))
         {
-            this.GetRepository<Registry>().Save(
+            registryRepository.Save(
                 "baseurlmask",
-                this.Get<IHttpContextAccessor>().HttpContext?.Request.BaseUrl());
+                httpContextAccessor.HttpContext?.Request.BaseUrl());
         }
 
         // 1.x: the passwords of the users, Migration81 drops the column before Migration30 creates the identity users
@@ -116,46 +157,46 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
         if (prevVersion < 80)
         {
-            await this.Get<Migration80>().MigrateDatabaseAsync(this.DbAccess);
+            await migration80().MigrateDatabaseAsync(this.DbAccess);
 
             // Upgrade to ASP.NET Identity: the users and roles of the membership providers
-            await this.Get<MembershipMigration>().MigrateDatabaseAsync(this.DbAccess);
+            await membershipMigration().MigrateDatabaseAsync(this.DbAccess);
 
             this.MigrateAttachments(errors);
 
             // Delete old registry Settings
-            this.GetRepository<Registry>().DeleteLegacy();
+            registryRepository.DeleteLegacy();
 
             // update default points from 0 to 1
-            await this.GetRepository<User>().UpdateOnlyAsync(() => new User { Points = 1 }, u => u.Points == 0);
+            await userRepository.UpdateOnlyAsync(() => new User { Points = 1 }, u => u.Points == 0);
         }
 
         if (prevVersion < 81)
         {
-            await this.Get<Migration81>().MigrateDatabaseAsync(this.DbAccess);
+            await migration81().MigrateDatabaseAsync(this.DbAccess);
         }
 
         if (prevVersion < 82)
         {
-            await this.Get<Migration82>().MigrateDatabaseAsync(this.DbAccess);
+            await migration82().MigrateDatabaseAsync(this.DbAccess);
         }
 
         await this.RenameRegisteredRoleAsync();
 
         if (prevVersion is >= 80 and <= 84)
         {
-            var users = this.Get<IAspNetUsersHelper>().GetAllUsers();
+            var users = aspNetUsersHelper().GetAllUsers();
 
             foreach (var user in users)
             {
-                var roles = await this.Get<IAspNetRolesHelper>().GetRolesForUserAsync(user);
+                var roles = await aspNetRolesHelper().GetRolesForUserAsync(user);
 
-                var yafUser = await this.Get<IAspNetUsersHelper>().GetUserFromProviderUserKeyAsync(user.Id);
+                var yafUser = await aspNetUsersHelper().GetUserFromProviderUserKeyAsync(user.Id);
 
                 if (roles.NullOrEmpty())
                 {
                     // FIX initial roles (if any) for this user
-                    await this.Get<IAspNetRolesHelper>().SetupUserRolesAsync(yafUser.BoardID, user);
+                    await aspNetRolesHelper().SetupUserRolesAsync(yafUser.BoardID, user);
                 }
             }
         }
@@ -169,33 +210,33 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         if (prevVersion < 30)
         {
             // the users of the forum tables (1.x before the membership provider) get an identity user
-            var migration30 = this.Get<Migration30>();
+            var legacyMigration = migration30();
 
-            migration30.LegacyPasswords = legacyPasswords;
+            legacyMigration.LegacyPasswords = legacyPasswords;
 
-            await migration30.MigrateDatabaseAsync(this.DbAccess);
+            await legacyMigration.MigrateDatabaseAsync(this.DbAccess);
         }
 
         if (prevVersion < 42)
         {
             // un-html encode all topic subject names...
-            this.GetRepository<Topic>().UnEncodeAllTopicsSubjects(HttpUtility.HtmlDecode);
+            topicRepository.UnEncodeAllTopicsSubjects(HttpUtility.HtmlDecode);
         }
 
         await this.AddOrUpdateExtensionsAsync();
 
         await this.ForceMissingSearchIndexesAsync();
 
-        this.Get<IDataCache>().Remove(Constants.Cache.Version);
+        dataCache.Remove(Constants.Cache.Version);
 
-        this.GetRepository<Registry>().Save("version", this.Get<BoardInfo>().AppVersion.ToString());
+        registryRepository.Save("version", boardInfo.AppVersion.ToString());
 
         // the migrations read the board settings, the cached settings are the ones from before the upgrade
-        this.Get<CurrentBoardSettings>().Reset();
+        currentBoardSettings.Reset();
 
-        this.Get<ILogger<UpgradeService>>().ForumUpgraded(this.Get<BoardInfo>().AppVersionName);
+        logger.ForumUpgraded(boardInfo.AppVersionName);
 
-        errors.ForEach(error => this.Get<ILogger<UpgradeService>>().Log(null, this, error));
+        errors.ForEach(error => logger.Log(null, this, error));
 
         return true;
     }
@@ -288,7 +329,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     /// <returns>A Task representing the asynchronous operation.</returns>
     private async Task RenameRegisteredRoleAsync()
     {
-        var roles = this.Get<IAspNetRoleManager>();
+        var roles = aspNetRoleManager();
 
         var registeredRole = await roles.FindByRoleNameAsync("Registered");
 
@@ -306,7 +347,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
             return;
         }
 
-        var users = this.Get<AspNetUsersManager>();
+        var users = aspNetUsersManager();
 
         foreach (var user in await users.GetUsersInRoleAsync(registeredRole.Name))
         {
@@ -330,17 +371,17 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     {
         if (prevVersion < 84)
         {
-            await this.Get<Migration84>().MigrateDatabaseAsync(this.DbAccess);
+            await migration84().MigrateDatabaseAsync(this.DbAccess);
         }
 
         if (prevVersion < 85)
         {
-            await this.Get<Migration85>().MigrateDatabaseAsync(this.DbAccess);
+            await migration85().MigrateDatabaseAsync(this.DbAccess);
         }
 
         if (prevVersion < 86)
         {
-            await this.Get<Migration86>().MigrateDatabaseAsync(this.DbAccess);
+            await migration86().MigrateDatabaseAsync(this.DbAccess);
         }
 
         // Execute before 87
@@ -353,7 +394,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
         if (prevVersion < 87)
         {
-            await this.Get<Migration87>().MigrateDatabaseAsync(this.DbAccess);
+            await migration87().MigrateDatabaseAsync(this.DbAccess);
         }
 
         if (prevVersion < 91)
@@ -392,11 +433,11 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     /// <returns>A Task representing the asynchronous operation.</returns>
     private async Task ForceMissingSearchIndexesAsync()
     {
-        var registry = this.GetRepository<Registry>();
+        var registry = registryRepository;
 
         await registry.DeleteAsync(r => r.Name.ToLower() == "forceupdatesearchindex" && r.BoardID == null);
 
-        var boardIds = await this.GetRepository<Board>().GetAllBoardIdsAsync();
+        var boardIds = await boardRepository.GetAllBoardIdsAsync();
 
         boardIds.Where(
             boardId => !registry.List(boardId).Exists(
@@ -411,19 +452,19 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     private async Task AddOrUpdateExtensionsAsync()
     {
         // get all boards...
-        var boardIds = await this.GetRepository<Board>().GetAllBoardIdsAsync();
+        var boardIds = await boardRepository.GetAllBoardIdsAsync();
 
         // Upgrade all Boards
         foreach (var boardId in boardIds)
         {
-            this.Get<IRaiseEvent>().Raise(new ImportStaticDataEvent(boardId));
+            this.RaiseEvent.Raise(new ImportStaticDataEvent(boardId));
 
             // load default bbcode if available...
             await using (var stream = this.OpenResource(BbcodeImport))
             {
                 if (stream != null)
                 {
-                    await this.Get<IDataImporter>().BBCodeExtensionImportAsync(boardId, stream, true);
+                    await dataImporter().BBCodeExtensionImportAsync(boardId, stream, true);
                 }
             }
 
@@ -432,7 +473,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
             {
                 if (stream != null)
                 {
-                    this.Get<IDataImporter>().SpamWordsImport(boardId, stream);
+                    dataImporter().SpamWordsImport(boardId, stream);
                 }
             }
         }
@@ -445,7 +486,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     /// <returns>The stream, or <see langword="null"/> if the file does not exist.</returns>
     private FileStream OpenResource(string file)
     {
-        var fullFile = Path.Combine(this.Get<BoardInfo>().WebRootPath, this.Get<BoardFolders>().Resources, file);
+        var fullFile = Path.Combine(boardInfo.WebRootPath, boardFolders.Resources, file);
 
         return File.Exists(fullFile) ? File.OpenRead(fullFile) : null;
     }
@@ -532,7 +573,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     private void MigrateAttachments(List<Exception> errors)
     {
         // attempt to run the migration code...
-        var messages = this.GetRepository<Attachment>().GetMessageAttachments().DistinctBy(x => x.ID).ToList();
+        var messages = attachmentRepository.GetMessageAttachments().DistinctBy(x => x.ID).ToList();
 
         if (messages.NullOrEmpty())
         {
@@ -542,7 +583,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         messages.ForEach(
             message =>
                 {
-                    var attachments = this.GetRepository<Attachment>().Get(a => a.MessageID == message.ID);
+                    var attachments = attachmentRepository.Get(a => a.MessageID == message.ID);
 
                     var updatedMessage = new StringBuilder();
 
@@ -558,16 +599,16 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
                                 // Rename filename
                                 if (attach.FileData == null)
                                 {
-                                    var webRootPath = this.Get<IWebHostEnvironment>().WebRootPath;
+                                    var webRootPath = webHostEnvironment.WebRootPath;
 
                                     var oldFilePath = Path.Combine(
                                         webRootPath,
-                                        this.Get<BoardFolders>().Uploads,
+                                        boardFolders.Uploads,
                                         $"{attach.MessageID}.{attach.FileName}.yafupload");
 
                                     var newFilePath = Path.Combine(
                                         webRootPath,
-                                        this.Get<BoardFolders>().Uploads,
+                                        boardFolders.Uploads,
                                         $"u{message.UserID}-{attach.ID}.{attach.FileName}.yafupload");
 
                                     try
@@ -582,11 +623,11 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
                                 attach.MessageID = 0;
 
-                                this.GetRepository<Attachment>().Update(attach);
+                                attachmentRepository.Update(attach);
                             });
 
                     // Update Message
-                    this.GetRepository<Message>().UpdateOnly(
+                    messageRepository.UpdateOnly(
                         () => new Message { MessageText = updatedMessage.ToString() },
                         m => m.ID == message.ID);
                 });

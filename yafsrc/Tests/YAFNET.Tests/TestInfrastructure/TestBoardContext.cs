@@ -132,6 +132,10 @@ public sealed class TestBoardContext : IDisposable
         builder.RegisterInstance(Substitute.For<YAF.Types.Interfaces.Identity.IAspNetRolesHelper>())
             .As<YAF.Types.Interfaces.Identity.IAspNetRolesHelper>();
         builder.RegisterType<DataBroker>().AsSelf().InstancePerLifetimeScope();
+        builder.RegisterType<YAF.Core.Services.Import.DataImporter>().As<IDataImporter>();
+        builder.RegisterType<YAF.Core.Identity.AspNetUsersManager>().AsSelf();
+        builder.RegisterInstance(Substitute.For<YAF.Types.Interfaces.Identity.IAspNetRoleManager>()).As<YAF.Types.Interfaces.Identity.IAspNetRoleManager>();
+        builder.RegisterAssemblyTypes(typeof(BoardContext).Assembly).AssignableTo<IRepositoryMigration>().AsSelf();
         builder.RegisterType<BoardFolders>().AsSelf().SingleInstance();
         builder.RegisterType<BoardInfo>().AsSelf().InstancePerLifetimeScope();
         builder.RegisterType<DefaultUserDisplayName>().As<IUserDisplayName>().InstancePerLifetimeScope();
