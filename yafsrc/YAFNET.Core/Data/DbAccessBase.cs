@@ -40,6 +40,11 @@ public abstract class DbAccessBase : IDbAccess
     private Database database;
 
     /// <summary>
+    /// The number of connections the requests can keep.
+    /// </summary>
+    private int keptLimit;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="DbAccessBase"/> class.
     /// </summary>
     /// <param name="dbProviderFactory">
@@ -113,6 +118,7 @@ public abstract class DbAccessBase : IDbAccess
                     AfterOpen = this.AfterOpen
                 };
 
+                this.keptLimit = DbConnectionScope.GetKeptLimit(connectionString);
                 this.database = current;
             }
 
@@ -183,7 +189,7 @@ public abstract class DbAccessBase : IDbAccess
                 // a transaction that was left open: the connection is not used again
                 if (db.CurrentTransaction == null)
                 {
-                    lease.Complete();
+                    lease.Complete(this.keptLimit);
                 }
 
                 return leaseResult;
@@ -225,7 +231,7 @@ public abstract class DbAccessBase : IDbAccess
                 // a transaction that was left open: the connection is not used again
                 if (db.CurrentTransaction == null)
                 {
-                    lease.Complete();
+                    lease.Complete(this.keptLimit);
                 }
 
                 return leaseResult;

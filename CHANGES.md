@@ -41,6 +41,7 @@ YetAnotherForum.NET Changelog
 * Admin > Event Log: the stack trace of an error was hardly readable in dark mode (the types of the parameters were not visible at all), its colors were made for a light background; in dark mode it has the lighter colors of the theme now
 * Host > Mail Queue: "Send now" and "Send all now" did not send the mails at once on SQL Server and PostgreSQL, they waited up to a minute for the next run of the background task
 * Deleting a topic permanently: the topic was deleted twice (again with its last post) and the event log had two entries for it
+* With more than about 100 simultaneous requests (e.g. a wave of crawlers) the forum hardly answered anymore, pages took up to a minute or failed with "The connection pool has been exhausted": since v4.2.0 every request kept its database connection until its end, so the requests could use up the whole connection pool; they keep only half of it now, further requests open a connection for each command
 
 
 # YetAnotherForum.NET v4.2.2

@@ -32,6 +32,9 @@ using System.Threading.Tasks;
 /// each command (a topic page ran 33 commands). The connection is opened with the first command and closed with the
 /// scope. It is lent to one command at a time: a command while it is lent (nested or parallel) opens its own
 /// connection as before, so a connection never runs two commands at once.
+/// Only a part of the connection pool is kept by requests (<see cref="GetKeptLimit"/>), the other requests open a
+/// connection for each command: when the requests kept the whole pool, the threads were blocked by the ones that waited
+/// for a connection, the requests with a connection could not go on and the forum hardly answered anymore.
 /// </summary>
 public sealed class DbConnectionScope : IDisposable
 {
@@ -39,6 +42,16 @@ public sealed class DbConnectionScope : IDisposable
     /// The scope of the current request (flows with the async calls of the request).
     /// </summary>
     private static readonly AsyncLocal<DbConnectionScope> CurrentScope = new();
+
+    /// <summary>
+    /// The size of the connection pool without a setting in the connection string (SqlClient, Npgsql and MySqlConnector).
+    /// </summary>
+    private const int DefaultPoolSize = 100;
+
+    /// <summary>
+    /// The number of connections that are kept by all scopes.
+    /// </summary>
+    private static int keptConnections;
 
     /// <summary>
     /// Synchronizes the lending.
@@ -54,6 +67,11 @@ public sealed class DbConnectionScope : IDisposable
     /// Whether the connection is lent.
     /// </summary>
     private bool lent;
+
+    /// <summary>
+    /// Whether the scope counts in the kept connections.
+    /// </summary>
+    private bool keeps;
 
     /// <summary>
     /// Whether the scope has ended.
@@ -86,6 +104,36 @@ public sealed class DbConnectionScope : IDisposable
         var scope = new DbConnectionScope();
         CurrentScope.Value = scope;
         return scope;
+    }
+
+    /// <summary>
+    /// Gets how many connections the requests can keep at the same time: half of the connection pool.
+    /// </summary>
+    /// <param name="connectionString">The connection string.</param>
+    /// <returns>The number of connections.</returns>
+    public static int GetKeptLimit(string connectionString)
+    {
+        var poolSize = DefaultPoolSize;
+
+        try
+        {
+            var builder = new System.Data.Common.DbConnectionStringBuilder { ConnectionString = connectionString };
+
+            foreach (string key in builder.Keys)
+            {
+                if (key.Replace(" ", string.Empty).ToLowerInvariant() is "maxpoolsize" or "maximumpoolsize"
+                    && int.TryParse(builder[key].ToString(), out var size) && size > 0)
+                {
+                    poolSize = size;
+                }
+            }
+        }
+        catch (ArgumentException)
+        {
+            // the provider reports the invalid connection string
+        }
+
+        return poolSize / 2;
     }
 
     /// <summary>
@@ -122,6 +170,7 @@ public sealed class DbConnectionScope : IDisposable
             this.disposed = true;
             close = this.connection;
             this.connection = null;
+            this.StopKeeping();
         }
 
         Close(close);
@@ -132,20 +181,61 @@ public sealed class DbConnectionScope : IDisposable
     /// </summary>
     /// <param name="returned">The connection, <see langword="null"/> if none was opened.</param>
     /// <param name="keep">Whether the connection can be used again (the command succeeded and left no transaction).</param>
-    private void Return(DatabaseConnection returned, bool keep)
+    /// <param name="keptLimit">The number of connections all scopes can keep.</param>
+    private void Return(DatabaseConnection returned, bool keep, int keptLimit)
     {
         lock (this.sync)
         {
             this.lent = false;
 
-            if (keep && !this.disposed && returned is { State: ConnectionState.Open })
+            if (keep && !this.disposed && returned is { State: ConnectionState.Open }
+                && this.TryKeep(keptLimit))
             {
                 this.connection = returned;
                 return;
             }
+
+            this.StopKeeping();
         }
 
         Close(returned);
+    }
+
+    /// <summary>
+    /// Counts the scope in the kept connections, if the limit is not reached.
+    /// </summary>
+    /// <param name="keptLimit">The number of connections all scopes can keep.</param>
+    /// <returns><see langword="true"/> if the scope can keep its connection.</returns>
+    private bool TryKeep(int keptLimit)
+    {
+        if (this.keeps)
+        {
+            return true;
+        }
+
+        if (Interlocked.Increment(ref keptConnections) > keptLimit)
+        {
+            Interlocked.Decrement(ref keptConnections);
+            return false;
+        }
+
+        this.keeps = true;
+
+        return true;
+    }
+
+    /// <summary>
+    /// Removes the scope from the kept connections.
+    /// </summary>
+    private void StopKeeping()
+    {
+        if (!this.keeps)
+        {
+            return;
+        }
+
+        this.keeps = false;
+        Interlocked.Decrement(ref keptConnections);
     }
 
     /// <summary>
@@ -183,6 +273,11 @@ public sealed class DbConnectionScope : IDisposable
         /// Whether the command succeeded.
         /// </summary>
         private bool completed;
+
+        /// <summary>
+        /// The number of connections all scopes can keep.
+        /// </summary>
+        private int limit;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="Lease"/> class.
@@ -236,10 +331,12 @@ public sealed class DbConnectionScope : IDisposable
         }
 
         /// <summary>
-        /// Marks the command as done: the connection is used again.
+        /// Marks the command as done: the connection is used again, if the requests do not keep too many connections.
         /// </summary>
-        public void Complete()
+        /// <param name="keptLimit">The number of connections all requests can keep, see <see cref="GetKeptLimit"/>.</param>
+        public void Complete(int keptLimit)
         {
+            this.limit = keptLimit;
             this.completed = true;
         }
 
@@ -248,7 +345,7 @@ public sealed class DbConnectionScope : IDisposable
         /// </summary>
         public void Dispose()
         {
-            this.scope.Return(this.connection, this.completed);
+            this.scope.Return(this.connection, this.completed, this.limit);
         }
     }
 }

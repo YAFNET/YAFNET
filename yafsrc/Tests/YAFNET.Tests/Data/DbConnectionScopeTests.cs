@@ -163,6 +163,58 @@ public class DbConnectionScopeTests
     }
 
     [Test]
+    [Description("Only a part of the connections is kept: when the requests kept the whole pool, the forum hardly answered with more than 100 simultaneous requests")]
+    public void Requests_Keep_Only_A_Part_Of_The_Connections_Test()
+    {
+        using var first = DbConnectionScope.Begin();
+        using var second = DbConnectionScope.Begin();
+        using var third = DbConnectionScope.Begin();
+
+        this.Run(first, 2);
+        this.Run(second, 2);
+
+        // the limit is reached: a connection for each command
+        IsClosed(this.Run(third, 2)).Should().BeTrue();
+        IsClosed(this.Run(third, 2)).Should().BeTrue();
+        third.Opened.Should().Be(2);
+
+        // the others still have their connection
+        this.Run(first, 2);
+        first.Opened.Should().Be(1);
+
+        // a request has ended, its place is free (only once)
+        first.Dispose();
+        first.Dispose();
+
+        this.Run(third, 2).State.Should().Be(ConnectionState.Open);
+        this.Run(third, 2);
+        third.Opened.Should().Be(3);
+
+        using var fourth = DbConnectionScope.Begin();
+
+        IsClosed(this.Run(fourth, 2)).Should().BeTrue();
+
+        // a failed command gives the place back too
+        this.Run(third, 2, false);
+
+        this.Run(fourth, 2).State.Should().Be(ConnectionState.Open);
+    }
+
+    [TestCase("Server=localhost;Database=yafnet;", 50)]
+    [TestCase("Host=localhost;Maximum Pool Size=400", 200)]
+    [TestCase("Data Source=(local);max pool size=20;Integrated Security=True", 10)]
+    [TestCase("Server=localhost;MaxPoolSize=30", 15)]
+    [TestCase("Server=localhost;Max Pool Size=1", 0)]
+    [TestCase("Server=localhost;Max Pool Size=many", 50)]
+    [TestCase("not a connection string", 50)]
+    [TestCase("", 50)]
+    [Description("The requests keep half of the connection pool")]
+    public void Kept_Limit_Is_Half_Of_The_Pool_Test(string connectionString, int expected)
+    {
+        DbConnectionScope.GetKeptLimit(connectionString).Should().Be(expected);
+    }
+
+    [Test]
     [Description("Outside of a scope every command opens its own connection")]
     public void Without_Scope_Test()
     {
@@ -176,6 +228,27 @@ public class DbConnectionScopeTests
         });
 
         IsClosed(used).Should().BeTrue();
+    }
+
+    /// <summary>
+    /// Runs a command with the connection of a scope.
+    /// </summary>
+    /// <param name="scope">The scope.</param>
+    /// <param name="limit">The number of connections all scopes can keep.</param>
+    /// <param name="succeeds">Whether the command succeeds.</param>
+    /// <returns>The connection of the driver.</returns>
+    private IDbConnection Run(DbConnectionScope scope, int limit, bool succeeds = true)
+    {
+        using var lease = scope.TryLend();
+
+        var connection = lease.Open(((DbAccessBase)this.database.DbAccess).CreateConnectionOpen);
+
+        if (succeeds)
+        {
+            lease.Complete(limit);
+        }
+
+        return connection.InnerConnection;
     }
 
     /// <summary>
