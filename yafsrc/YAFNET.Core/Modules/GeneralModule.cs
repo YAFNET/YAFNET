@@ -117,10 +117,11 @@ public class GeneralModule : BaseModule
 
         // cache bindings.
         builder.RegisterType<StaticLockObject>().As<IHaveLockObject>().SingleInstance().PreserveExistingDefaults();
-        builder.RegisterType<HttpRuntimeCache>().As<IDataCache>().SingleInstance().PreserveExistingDefaults();
+        builder.RegisterType<ForumMemoryCache>().AsSelf().SingleInstance().PreserveExistingDefaults();
 
-        // Shared object store -- used for objects local only
-        builder.RegisterType<HttpRuntimeCache>().As<IObjectStore>().SingleInstance().PreserveExistingDefaults();
+        // the object store (used for objects local only) is the same cache
+        builder.RegisterType<HttpRuntimeCache>().As<IDataCache>().As<IObjectStore>().SingleInstance()
+            .PreserveExistingDefaults();
     }
 
     /// <summary>

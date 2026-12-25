@@ -22,12 +22,13 @@
 
 namespace YAF.Tests.Helpers;
 
-using System.Runtime.Caching;
+using Microsoft.Extensions.Caching.Memory;
 
 using NSubstitute;
 
 using YAF.Configuration;
 using YAF.Core.Helpers;
+using YAF.Core.Services.Cache;
 using YAF.Types.Interfaces;
 
 /// <summary>
@@ -36,6 +37,8 @@ using YAF.Types.Interfaces;
 [TestFixture]
 public class CurrentBoardSettingsTests
 {
+    private ForumMemoryCache memoryCache;
+
     private string key;
 
     private ITreatCacheKey treatCacheKey;
@@ -45,6 +48,7 @@ public class CurrentBoardSettingsTests
     [SetUp]
     public void SetUp()
     {
+        this.memoryCache = new ForumMemoryCache();
         this.key = $"CurrentBoardSettingsTests{Guid.NewGuid():N}";
         this.treatCacheKey = Substitute.For<ITreatCacheKey>();
         this.treatCacheKey.Treat(Arg.Any<string>()).Returns(this.key);
@@ -55,7 +59,7 @@ public class CurrentBoardSettingsTests
     [TearDown]
     public void TearDown()
     {
-        MemoryCache.Default.Remove(this.key);
+        this.memoryCache.Dispose();
     }
 
     [Test]
@@ -86,8 +90,8 @@ public class CurrentBoardSettingsTests
         provider.Instance = first;
         provider.Instance.Should().BeSameAs(first);
 
-        // a clear of the data cache removes the entry directly
-        MemoryCache.Default.Remove(this.key);
+        // the entry is removed directly
+        this.memoryCache.Remove(this.key);
 
         var second = new BoardSettings();
         this.NewProvider().Instance = second;
@@ -112,7 +116,7 @@ public class CurrentBoardSettingsTests
 
         provider.Instance = null;
 
-        MemoryCache.Default.Contains(this.key).Should().BeFalse();
+        this.memoryCache.TryGetValue(this.key, out _).Should().BeFalse();
     }
 
     [Test]
@@ -125,21 +129,14 @@ public class CurrentBoardSettingsTests
 
         var otherKey = $"{this.key}-2";
         var otherSettings = new BoardSettings();
-        MemoryCache.Default.Set(otherKey, otherSettings, new CacheItemPolicy());
+        this.memoryCache.Set(otherKey, otherSettings);
 
-        try
-        {
-            this.haveBoardId.BoardID.Returns(2);
-            this.treatCacheKey.Treat(Arg.Any<string>()).Returns(otherKey);
+        this.haveBoardId.BoardID.Returns(2);
+        this.treatCacheKey.Treat(Arg.Any<string>()).Returns(otherKey);
 
-            provider.Instance.Should().BeSameAs(otherSettings);
-        }
-        finally
-        {
-            MemoryCache.Default.Remove(otherKey);
-        }
+        provider.Instance.Should().BeSameAs(otherSettings);
     }
 
     private CurrentBoardSettings NewProvider() =>
-        new(Substitute.For<IInjectServices>(), this.haveBoardId, this.treatCacheKey);
+        new(Substitute.For<IInjectServices>(), this.haveBoardId, this.treatCacheKey, this.memoryCache);
 }

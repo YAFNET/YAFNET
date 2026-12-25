@@ -99,6 +99,7 @@ public sealed class TestBoardContext : IDisposable
 
         builder.RegisterInstance(this.Localization).As<ILocalization>();
         builder.RegisterInstance(this.Cache).As<IDataCache>().As<IObjectStore>();
+        builder.RegisterType<YAF.Core.Services.Cache.ForumMemoryCache>().AsSelf().SingleInstance();
         builder.RegisterInstance(this.BoardSettings);
         builder.RegisterInstance(this.ControlSettings);
         builder.RegisterInstance(this.Configuration);

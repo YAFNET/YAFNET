@@ -21,25 +21,23 @@
 
 namespace YAF.Tests.Services;
 
+using System.Threading;
 using System.Threading.Tasks;
+
+using Autofac;
 
 using NSubstitute;
 
 using YAF.Core.Services.Cache;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
 using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The production <see cref="HttpRuntimeCache"/> (MemoryCache.Default, keys per board).
-/// MemoryCache.Default is process wide, so every test uses its own key prefix.
+/// The production <see cref="HttpRuntimeCache"/> (keys per board).
 /// </summary>
 [TestFixture]
-[NonParallelizable]
 public class HttpRuntimeCacheTests
 {
-    private RecordingEventRaiser events;
+    private ForumMemoryCache memoryCache;
 
     private HttpRuntimeCache cache;
 
@@ -48,15 +46,15 @@ public class HttpRuntimeCacheTests
     [SetUp]
     public void SetUp()
     {
-        this.events = new RecordingEventRaiser();
-        this.cache = CreateCache(1, this.events);
+        this.memoryCache = new ForumMemoryCache();
+        this.cache = this.CreateCache(1);
         this.prefix = $"t{Guid.NewGuid():N}";
     }
 
     [TearDown]
     public void TearDown()
     {
-        this.cache.Remove(k => k.StartsWith(this.prefix));
+        this.memoryCache.Dispose();
     }
 
     [Test]
@@ -154,15 +152,66 @@ public class HttpRuntimeCacheTests
     }
 
     [Test]
-    [Description("Removing a cached item raises CacheItemRemovedEvent")]
-    public void Remove_Raises_Event_Test()
+    [Description("An expired item is not returned and is loaded again, a timeout of 0 does not cache")]
+    public async Task Expired_Test()
     {
-        var key = this.Key("a");
-        this.cache.GetOrSet(key, () => "value");
+        var calls = 0;
 
-        this.cache.Remove(key);
+        this.cache.GetOrSet(this.Key("zero"), () => ++calls, TimeSpan.Zero).Should().Be(1);
+        this.cache.GetOrSet(this.Key("zero"), () => ++calls, TimeSpan.Zero).Should().Be(2);
 
-        this.events.OfType<CacheItemRemovedEvent>().Should().NotBeEmpty();
+        this.cache.Set(this.Key("a"), "value", TimeSpan.FromMilliseconds(50));
+        await Task.Delay(200);
+
+        this.cache.Get(this.Key("a")).Should().BeNull();
+        this.cache.GetAll<object>().Should().BeEmpty();
+    }
+
+    [Test]
+    [Description("The cached value is the same instance (e.g. the lists of the active discussions are added to a cached dictionary)")]
+    public void Same_Instance_Test()
+    {
+        var value = new List<string>();
+
+        this.cache.Set(this.Key("a"), value);
+        this.cache.Get<List<string>>(this.Key("a")).Should().BeSameAs(value);
+    }
+
+    [Test]
+    [Description("Many requests at the same time load a value once")]
+    public void GetOrSet_Parallel_Test()
+    {
+        var calls = 0;
+
+        Parallel.For(
+            0,
+            100,
+            _ => this.cache.GetOrSet(
+                this.Key("a"),
+                () =>
+                {
+                    SpinWait.SpinUntil(() => false, 20);
+                    return Interlocked.Increment(ref calls);
+                }).Should().Be(1));
+
+        calls.Should().Be(1);
+    }
+
+    [Test]
+    [Description("The data cache and the object store of the application are the same cache")]
+    public void Same_Cache_In_The_Container_Test()
+    {
+        var builder = new ContainerBuilder();
+        builder.RegisterModule<YAF.Core.Modules.GeneralModule>();
+        var haveBoardId = Substitute.For<IHaveBoardID>();
+        haveBoardId.BoardID.Returns(1);
+        builder.RegisterInstance<ITreatCacheKey>(new TreatCacheKeyWithBoard(haveBoardId));
+
+        using var container = builder.Build();
+
+        container.Resolve<IDataCache>().Set("a", "value");
+
+        container.Resolve<IObjectStore>().Get("a").Should().Be("value");
     }
 
     [Test]
@@ -170,7 +219,7 @@ public class HttpRuntimeCacheTests
     public void Keys_Per_Board_Test()
     {
         var key = this.Key("a");
-        var otherBoard = CreateCache(2, new RecordingEventRaiser());
+        var otherBoard = this.CreateCache(2);
 
         this.cache.Set(key, "board 1");
 
@@ -186,7 +235,7 @@ public class HttpRuntimeCacheTests
     [Description("Clear removes the items of the current board only, ClearAllBoards the items of every board")]
     public void Clear_Current_Board_And_All_Boards_Test()
     {
-        var otherBoard = CreateCache(2, new RecordingEventRaiser());
+        var otherBoard = this.CreateCache(2);
 
         this.cache.Set(this.Key("a"), "board 1");
         this.cache.Set(this.Key("b"), "board 1", TimeSpan.FromMinutes(5));
@@ -259,12 +308,12 @@ public class HttpRuntimeCacheTests
         locks.Invoking(l => l.Get(null)).Should().Throw<ArgumentNullException>();
     }
 
-    private static HttpRuntimeCache CreateCache(int boardId, IRaiseEvent events)
+    private HttpRuntimeCache CreateCache(int boardId)
     {
         var haveBoardId = Substitute.For<IHaveBoardID>();
         haveBoardId.BoardID.Returns(boardId);
 
-        return new HttpRuntimeCache(events, new StaticLockObject(), new TreatCacheKeyWithBoard(haveBoardId));
+        return new HttpRuntimeCache(this.memoryCache, new StaticLockObject(), new TreatCacheKeyWithBoard(haveBoardId));
     }
 
     private string Key(string name)

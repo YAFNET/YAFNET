@@ -23,21 +23,21 @@ namespace YAF.Core.Services.Cache;
 
 using System;
 using System.Collections.Generic;
-using System.Runtime.Caching;
 using System.Threading;
 using System.Threading.Tasks;
 
+using Microsoft.Extensions.Caching.Memory;
+
 /// <summary>
-/// The data cache of the forum, it stores the items in <see cref="MemoryCache.Default"/>. The keys are board
-/// specific (see <see cref="ITreatCacheKey"/>); removing an item that was added with an expiration or by
-/// <c>GetOrSet</c> raises a <see cref="CacheItemRemovedEvent"/>.
+/// The data cache of the forum, it stores the items in the <see cref="ForumMemoryCache"/> of the application. The
+/// keys are board specific (see <see cref="ITreatCacheKey"/>).
 /// </summary>
 public class HttpRuntimeCache : IDataCache
 {
     /// <summary>
-    ///   The event raiser.
+    ///   The memory of the cache.
     /// </summary>
-    private readonly IRaiseEvent _eventRaiser;
+    private readonly ForumMemoryCache _memoryCache;
 
     /// <summary>
     ///   The provider of the lock objects of the keys.
@@ -53,8 +53,8 @@ public class HttpRuntimeCache : IDataCache
     /// Initializes a new instance of the <see cref="HttpRuntimeCache"></see>
     ///   class.
     /// </summary>
-    /// <param name="eventRaiser">
-    /// The event raiser.
+    /// <param name="memoryCache">
+    /// The memory of the cache.
     /// </param>
     /// <param name="haveLockObject">
     /// The provider of the lock objects of the keys.
@@ -63,11 +63,15 @@ public class HttpRuntimeCache : IDataCache
     /// The service that makes the keys board specific.
     /// </param>
     public HttpRuntimeCache(
-        IRaiseEvent eventRaiser,
+        ForumMemoryCache memoryCache,
         IHaveLockObject haveLockObject,
         ITreatCacheKey treatCacheKey)
     {
-        this._eventRaiser = eventRaiser;
+        ArgumentNullException.ThrowIfNull(memoryCache);
+        ArgumentNullException.ThrowIfNull(haveLockObject);
+        ArgumentNullException.ThrowIfNull(treatCacheKey);
+
+        this._memoryCache = memoryCache;
         this._haveLockObject = haveLockObject;
         this._treatCacheKey = treatCacheKey;
     }
@@ -95,24 +99,19 @@ public class HttpRuntimeCache : IDataCache
     /// </returns>
     public IEnumerable<KeyValuePair<string, T>> GetAll<T>()
     {
-        var isObject = typeof(T) == typeof(object);
-
-        foreach (var item in MemoryCache.Default)
+        foreach (var item in this._memoryCache.Keys.OfType<string>()
+                     .Where(key => key.StartsWith($"{Constants.Cache.YafCacheKey}$", StringComparison.Ordinal)))
         {
-            if (!item.Key.StartsWith($"{Constants.Cache.YafCacheKey}$"))
-            {
-                continue;
-            }
-
-            if (!isObject && item.Value is not T)
+            // the item can be removed or expired in the meantime
+            if (!this._memoryCache.TryGetValue(item, out var value) || value is not T typedValue)
             {
                 continue;
             }
 
             // key parts are YAFCACHE$[Provided Name]$[Possibily More]"
-            var key = item.Key.Split('$')[1];
+            var key = item.Split('$')[1];
 
-            yield return new KeyValuePair<string, T>(key, (T)item.Value);
+            yield return new KeyValuePair<string, T>(key, typedValue);
         }
     }
 
@@ -138,19 +137,7 @@ public class HttpRuntimeCache : IDataCache
         return this.GetOrSetInternal(
             key,
             getValue,
-            c =>
-            {
-                var cacheItemPolicy = new CacheItemPolicy
-                {
-                    AbsoluteExpiration = ObjectCache.InfiniteAbsoluteExpiration,
-                    SlidingExpiration = ObjectCache.NoSlidingExpiration,
-                    Priority = CacheItemPriority.Default,
-                    RemovedCallback = k => this._eventRaiser.Raise(new CacheItemRemovedEvent(k))
-                };
-                MemoryCache.Default.Add(
-                    new CacheItem(this.CreateKey(key)) { Value = c },
-                    cacheItemPolicy);
-            });
+            c => this.Add(key, c, null));
     }
 
     /// <summary>
@@ -177,16 +164,7 @@ public class HttpRuntimeCache : IDataCache
             getValue,
             c =>
             {
-                var cacheItemPolicy = new CacheItemPolicy
-                {
-                    AbsoluteExpiration = ObjectCache.InfiniteAbsoluteExpiration,
-                    SlidingExpiration = ObjectCache.NoSlidingExpiration,
-                    Priority = CacheItemPriority.Default,
-                    RemovedCallback = k => this._eventRaiser.Raise(new CacheItemRemovedEvent(k))
-                };
-                MemoryCache.Default.Add(
-                    new CacheItem(this.CreateKey(key)) { Value = c },
-                    cacheItemPolicy);
+                this.Add(key, c, null);
 
                 this.RemoveWhenFailed(key, c);
             });
@@ -217,18 +195,7 @@ public class HttpRuntimeCache : IDataCache
         return this.GetOrSetInternal(
             key,
             getValue,
-            c =>
-                {
-                    var cacheItemPolicy = new CacheItemPolicy
-                                              {
-                                                  AbsoluteExpiration = DateTime.UtcNow + timeout,
-                                                  Priority = CacheItemPriority.Default,
-                                                  RemovedCallback = k => this._eventRaiser.Raise(new CacheItemRemovedEvent(k))
-                                              };
-                    MemoryCache.Default.Add(
-                        new CacheItem(this.CreateKey(key)) { Value = c },
-                        cacheItemPolicy);
-                });
+            c => this.Add(key, c, DateTimeOffset.UtcNow + timeout));
     }
 
     /// <summary>
@@ -250,15 +217,7 @@ public class HttpRuntimeCache : IDataCache
             getValue,
             c =>
             {
-                var cacheItemPolicy = new CacheItemPolicy
-                {
-                    AbsoluteExpiration = DateTime.UtcNow + timeout,
-                    Priority = CacheItemPriority.Default,
-                    RemovedCallback = k => this._eventRaiser.Raise(new CacheItemRemovedEvent(k))
-                };
-                MemoryCache.Default.Add(
-                    new CacheItem(this.CreateKey(key)) { Value = c },
-                    cacheItemPolicy);
+                this.Add(key, c, DateTimeOffset.UtcNow + timeout);
 
                 this.RemoveWhenFailed(key, c);
             });
@@ -275,7 +234,10 @@ public class HttpRuntimeCache : IDataCache
     /// </param>
     public void Set(string key, object value)
     {
-       MemoryCache.Default[this.CreateKey(key)] = value;
+        ArgumentNullException.ThrowIfNull(key);
+        ArgumentNullException.ThrowIfNull(value);
+
+        this._memoryCache.Set(this.CreateKey(key), value);
     }
 
     /// <summary>
@@ -293,26 +255,9 @@ public class HttpRuntimeCache : IDataCache
     public void Set(string key, object value, TimeSpan timeout)
     {
         ArgumentNullException.ThrowIfNull(key);
+        ArgumentNullException.ThrowIfNull(value);
 
-        var actualKey = this.CreateKey(key);
-
-        lock (this._haveLockObject.Get(actualKey))
-        {
-            if (MemoryCache.Default.Contains(actualKey))
-            {
-                MemoryCache.Default.Remove(actualKey);
-            }
-
-            var cacheItemPolicy = new CacheItemPolicy
-                                      {
-                                          AbsoluteExpiration = DateTime.UtcNow + timeout,
-                                          SlidingExpiration = ObjectCache.NoSlidingExpiration,
-                                          Priority = CacheItemPriority.Default,
-                                          RemovedCallback = k => this._eventRaiser.Raise(new CacheItemRemovedEvent(k))
-                                      };
-
-            MemoryCache.Default.Add(new CacheItem(actualKey) { Value = value }, cacheItemPolicy);
-        }
+        this._memoryCache.Set(this.CreateKey(key), value, DateTimeOffset.UtcNow + timeout);
     }
 
     /// <summary>
@@ -328,7 +273,7 @@ public class HttpRuntimeCache : IDataCache
     {
         ArgumentNullException.ThrowIfNull(originalKey);
 
-        return MemoryCache.Default[this.CreateKey(originalKey)];
+        return this._memoryCache.Get(this.CreateKey(originalKey));
     }
 
     /// <summary>
@@ -339,7 +284,7 @@ public class HttpRuntimeCache : IDataCache
     /// </param>
     public void Remove(string key)
     {
-        MemoryCache.Default.Remove(this.CreateKey(key));
+        this._memoryCache.Remove(this.CreateKey(key));
     }
 
     /// <summary>
@@ -347,10 +292,10 @@ public class HttpRuntimeCache : IDataCache
     /// </summary>
     public void ClearAllBoards()
     {
-        var keys = MemoryCache.Default.Select(item => item.Key)
-            .Where(key => key.StartsWith($"{Constants.Cache.YafCacheKey}$")).ToList();
+        var keys = this._memoryCache.Keys.OfType<string>()
+            .Where(key => key.StartsWith($"{Constants.Cache.YafCacheKey}$", StringComparison.Ordinal)).ToList();
 
-        keys.ForEach(key => MemoryCache.Default.Remove(key));
+        keys.ForEach(key => this._memoryCache.Remove(key));
     }
 
     /// <summary>
@@ -370,6 +315,24 @@ public class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
+    /// Adds an item; an existing item (e.g. a value of another type) is kept.
+    /// </summary>
+    /// <param name="key">The key.</param>
+    /// <param name="value">The value.</param>
+    /// <param name="expiration">The time the item expires, <see langword="null"/> for no expiration.</param>
+    private void Add(string key, object value, DateTimeOffset? expiration)
+    {
+        var actualKey = this.CreateKey(key);
+
+        if (this._memoryCache.TryGetValue(actualKey, out _))
+        {
+            return;
+        }
+
+        this._memoryCache.Set(actualKey, value, new MemoryCacheEntryOptions { AbsoluteExpiration = expiration });
+    }
+
+    /// <summary>
     /// Removes a cached task again when it fails, so the next call loads the value again
     /// instead of getting the cached exception.
     /// </summary>
@@ -383,9 +346,9 @@ public class HttpRuntimeCache : IDataCache
             t =>
             {
                 // only remove this task, not a newer value cached in the meantime
-                if (ReferenceEquals(MemoryCache.Default.Get(actualKey), t))
+                if (ReferenceEquals(this._memoryCache.Get(actualKey), t))
                 {
-                    MemoryCache.Default.Remove(actualKey);
+                    this._memoryCache.Remove(actualKey);
                 }
             },
             CancellationToken.None,

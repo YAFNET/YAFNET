@@ -51,7 +51,6 @@
 	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="StackTraceBeautify" />
-    <PackageReference Include="System.Runtime.Caching" />
     <PackageReference Include="System.ServiceModel.Syndication" />
     <PackageReference Include="UAParser.Core" />
   </ItemGroup>

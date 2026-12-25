@@ -21,7 +21,6 @@
 
 namespace YAF.Tests.Services;
 
-using System.Runtime.Caching;
 using System.Threading.Tasks;
 
 using NSubstitute;
@@ -39,7 +38,7 @@ using YAF.Types.Models;
 
 /// <summary>
 /// The default user display name lookup, the user (un)suspend task and small helpers
-/// (<see cref="MemoryCache"/> / <see cref="IDateTimeService"/> extensions, <see cref="TypeDictionary"/>).
+/// (<see cref="IDateTimeService"/> extensions, <see cref="TypeDictionary"/>).
 /// </summary>
 [TestFixture]
 [NonParallelizable]
@@ -115,27 +114,6 @@ public class DisplayNameCleanUpAndCacheTests
         // the user is told that the suspension ended (it was only told when visiting the forum before the task ran)
         await this.board.Notifications.Received(1).SendUserSuspensionEndedNotificationAsync(Arg.Is<User>(u => u.ID == expired));
         await this.board.Notifications.DidNotReceive().SendUserSuspensionEndedNotificationAsync(Arg.Is<User>(u => u.ID == running));
-    }
-
-    [Test]
-    [Description("MemoryCache.GetOrSet only calls the factory when the key is missing, Set overwrites")]
-    public void Memory_Cache_Test()
-    {
-        using var cache = new MemoryCache($"test-{Guid.NewGuid():N}");
-        var calls = 0;
-
-        cache.GetOrSet("key", () => ++calls).Should().Be(1);
-        cache.GetOrSet("key", () => ++calls).Should().Be(1);
-        calls.Should().Be(1);
-
-        cache.Set("key", 42);
-        cache.GetOrSet("key", () => ++calls).Should().Be(42);
-
-        cache.Invoking(c => c.GetOrSet<string>(null, () => "x")).Should().Throw<ArgumentNullException>();
-        cache.Invoking(c => c.GetOrSet<string>("x", null)).Should().Throw<ArgumentNullException>();
-        FluentActions.Invoking(() => ((MemoryCache)null).Set("x", 1)).Should().Throw<ArgumentNullException>();
-
-        cache.Invoking(c => c.Set<string>("key", null)).Should().NotThrow("errors on set are ignored");
     }
 
     [Test]

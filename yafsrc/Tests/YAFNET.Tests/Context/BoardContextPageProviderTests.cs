@@ -174,6 +174,7 @@ public class BoardContextPageProviderTests
         cacheKey.Treat(Arg.Any<string>()).Returns(key);
         builder.RegisterInstance(cacheKey);
         builder.RegisterInstance(Substitute.For<IHaveBoardID>());
+        builder.RegisterType<YAF.Core.Services.Cache.ForumMemoryCache>().AsSelf().SingleInstance();
         builder.RegisterType<CurrentBoardSettings>().AsSelf().InstancePerLifetimeScope();
 
         var resolves = 0;
@@ -184,23 +185,16 @@ public class BoardContextPageProviderTests
         using var withProvider = builder.Build();
         var context = withProvider.Resolve<BoardContextPageProvider>().Instance;
 
-        try
-        {
-            var first = new BoardSettings();
-            context.BoardSettings = first;
+        var first = new BoardSettings();
+        context.BoardSettings = first;
 
-            context.BoardSettings.Should().BeSameAs(first);
+        context.BoardSettings.Should().BeSameAs(first);
 
-            var second = new BoardSettings();
-            withProvider.Resolve<CurrentBoardSettings>().Instance = second;
+        var second = new BoardSettings();
+        withProvider.Resolve<CurrentBoardSettings>().Instance = second;
 
-            context.BoardSettings.Should().BeSameAs(second);
-            resolves.Should().Be(0);
-        }
-        finally
-        {
-            System.Runtime.Caching.MemoryCache.Default.Remove(key);
-        }
+        context.BoardSettings.Should().BeSameAs(second);
+        resolves.Should().Be(0);
 
         // a registration of its own (e.g. of a test)
         var own = new BoardSettings();

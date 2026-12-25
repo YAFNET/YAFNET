@@ -23,8 +23,11 @@ using System;
 
 namespace YAF.Core.Helpers;
 
-using System.Runtime.Caching;
 using System.Threading;
+
+using Microsoft.Extensions.Caching.Memory;
+
+using YAF.Core.Services.Cache;
 
 /// <summary>
 ///     Provides the settings of the current board, loaded from the database and kept in the memory cache.
@@ -42,13 +45,18 @@ public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
     private readonly IInjectServices injectServices;
 
     /// <summary>
+    ///     The memory of the forum caches.
+    /// </summary>
+    private readonly ForumMemoryCache memoryCache;
+
+    /// <summary>
     ///     Makes the cache key specific to the board.
     /// </summary>
     private readonly ITreatCacheKey treatCacheKey;
 
     /// <summary>
     ///     The version of the cached settings of all boards: it changes when settings are removed from the cache
-    ///     or replaced (a reset, a clear of the cache, a new instance, the memory of the cache was trimmed).
+    ///     or replaced (a reset, a new instance).
     /// </summary>
     private static long version;
 
@@ -69,18 +77,24 @@ public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
     /// <param name="treatCacheKey">
     /// The treat Cache Key.
     /// </param>
+    /// <param name="memoryCache">
+    /// The memory of the forum caches.
+    /// </param>
     public CurrentBoardSettings(
         IInjectServices injectServices,
         IHaveBoardID haveBoardId,
-        ITreatCacheKey treatCacheKey)
+        ITreatCacheKey treatCacheKey,
+        ForumMemoryCache memoryCache)
     {
         ArgumentNullException.ThrowIfNull(injectServices);
         ArgumentNullException.ThrowIfNull(haveBoardId);
         ArgumentNullException.ThrowIfNull(treatCacheKey);
+        ArgumentNullException.ThrowIfNull(memoryCache);
 
         this.injectServices = injectServices;
         this.haveBoardId = haveBoardId;
         this.treatCacheKey = treatCacheKey;
+        this.memoryCache = memoryCache;
     }
 
     /// <summary>
@@ -104,14 +118,14 @@ public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
 
             var key = this.treatCacheKey.Treat(Constants.Cache.BoardSettings);
 
-            if (MemoryCache.Default[key] is not BoardSettings boardSettings)
+            if (!this.memoryCache.TryGetValue(key, out BoardSettings boardSettings))
             {
                 boardSettings = BoardContext.Current.Get<BoardSettingsService>().LoadBoardSettings(boardId, null);
 
                 // inject
                 this.injectServices.Inject(boardSettings);
 
-                MemoryCache.Default.Set(key, boardSettings, CreatePolicy());
+                this.Store(key, boardSettings);
             }
 
             this.snapshot = new Snapshot(boardSettings, boardId, currentVersion);
@@ -128,7 +142,7 @@ public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
                 return;
             }
 
-            MemoryCache.Default.Set(this.treatCacheKey.Treat(Constants.Cache.BoardSettings), value, CreatePolicy());
+            this.Store(this.treatCacheKey.Treat(Constants.Cache.BoardSettings), value);
             this.snapshot = null;
         }
     }
@@ -138,18 +152,25 @@ public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
     /// </summary>
     public void Reset()
     {
-        MemoryCache.Default.Remove(this.treatCacheKey.Treat(Constants.Cache.BoardSettings));
+        this.memoryCache.Remove(this.treatCacheKey.Treat(Constants.Cache.BoardSettings));
+        Interlocked.Increment(ref version);
         this.snapshot = null;
     }
 
     /// <summary>
-    /// Creates the policy of cached settings: their removal (also by a clear of the cache or a trim of its memory)
-    /// changes the version, the instances read the cache again.
+    /// Caches the settings. The version changes at once, so the other instances read the cache again (the removed
+    /// callback of the memory cache runs later on another thread, it only covers a removal by others).
     /// </summary>
-    /// <returns>The policy.</returns>
-    private static CacheItemPolicy CreatePolicy()
+    /// <param name="key">The key.</param>
+    /// <param name="settings">The settings.</param>
+    private void Store(string key, BoardSettings settings)
     {
-        return new CacheItemPolicy { RemovedCallback = _ => Interlocked.Increment(ref version) };
+        this.memoryCache.Set(
+            key,
+            settings,
+            new MemoryCacheEntryOptions().RegisterPostEvictionCallback((_, _, _, _) => Interlocked.Increment(ref version)));
+
+        Interlocked.Increment(ref version);
     }
 
     /// <summary>

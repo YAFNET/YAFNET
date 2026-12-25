@@ -21,6 +21,9 @@
 
 namespace YAF.Tests.HostIntegration;
 
+using Microsoft.Extensions.DependencyInjection;
+
+using YAF.Core.Services.Cache;
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
@@ -38,7 +41,7 @@ public partial class ScenarioTests
             this.Scalar("delete from yaf_Registry where Name = 'adpost' and BoardID = 1; insert into yaf_Registry (Name, Value, BoardID) values ('adpost', 'Visit our sponsor', 1); select 1");
 
             // the settings of the board are cached in the process of the host
-            System.Runtime.Caching.MemoryCache.Default.Remove("BoardSettings$1");
+            this.Host.App.Services.GetRequiredService<ForumMemoryCache>().Remove("BoardSettings$1");
 
             using var guest = this.Host.CreateBrowser();
 
@@ -65,7 +68,7 @@ public partial class ScenarioTests
         finally
         {
             this.Scalar("delete from yaf_Registry where Name = 'adpost' and BoardID = 1; select 1");
-            System.Runtime.Caching.MemoryCache.Default.Remove("BoardSettings$1");
+            this.Host.App.Services.GetRequiredService<ForumMemoryCache>().Remove("BoardSettings$1");
         }
     }
 }

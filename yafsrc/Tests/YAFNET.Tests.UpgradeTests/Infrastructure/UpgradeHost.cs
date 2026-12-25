@@ -23,7 +23,6 @@ namespace YAF.Tests.UpgradeTests.Infrastructure;
 
 using System.Data.Common;
 using System.Net.Http.Json;
-using System.Runtime.Caching;
 
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
@@ -99,8 +98,6 @@ public sealed class UpgradeHost : IAsyncDisposable
     /// <param name="prepareWebRoot">Called with the web root before the forum starts, e.g. to add uploaded files.</param>
     public async static Task<UpgradeHost> StartAsync(TestDatabase database, Func<string, Task> prepareWebRoot = null)
     {
-        ClearProcessCache();
-
         var contentRoot = Directory.CreateTempSubdirectory("yaf-upgrade-").FullName;
         var webRoot = CreateWebRoot(contentRoot);
 
@@ -280,18 +277,6 @@ public sealed class UpgradeHost : IAsyncDisposable
         catch (IOException)
         {
             // a file can still be locked
-        }
-    }
-
-    /// <summary>
-    /// The forum caches in the cache of the process (e.g. the database version and the board settings),
-    /// the next application of the test process has another database.
-    /// </summary>
-    private static void ClearProcessCache()
-    {
-        foreach (var key in MemoryCache.Default.Select(item => item.Key).ToList())
-        {
-            MemoryCache.Default.Remove(key);
         }
     }
 

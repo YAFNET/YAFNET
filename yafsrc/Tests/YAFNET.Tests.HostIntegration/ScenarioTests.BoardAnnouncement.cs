@@ -22,6 +22,9 @@ namespace YAF.Tests.HostIntegration;
 
 using System.Globalization;
 
+using Microsoft.Extensions.DependencyInjection;
+
+using YAF.Core.Services.Cache;
 using YAF.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
@@ -100,7 +103,7 @@ public partial class ScenarioTests
             // the end has passed: the announcement is removed
             this.Scalar("update yaf_Registry set Value = '01/01/2020 00:00:00' where Name = 'boardannouncementuntil' and BoardID = 1; select 1");
             // the settings of the board are cached in the process of the host
-            System.Runtime.Caching.MemoryCache.Default.Remove("BoardSettings$1");
+            this.Host.App.Services.GetRequiredService<ForumMemoryCache>().Remove("BoardSettings$1");
 
             (index, indexBody) = await HtmlForms.GetAsync(guest, "/");
 

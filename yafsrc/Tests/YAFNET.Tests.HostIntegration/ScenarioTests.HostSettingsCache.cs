@@ -22,6 +22,9 @@ namespace YAF.Tests.HostIntegration;
 
 using Microsoft.Extensions.DependencyInjection;
 
+using Microsoft.Extensions.Caching.Memory;
+
+using YAF.Core.Services.Cache;
 using YAF.Tests.HostIntegration.TestInfrastructure;
 using YAF.Types.Constants;
 using YAF.Types.Interfaces;
@@ -65,6 +68,7 @@ public partial class ScenarioTests
         const string Page = "/Admin/HostSettings";
 
         var cache = this.Host.App.Services.GetRequiredService<IDataCache>();
+        var memoryCache = this.Host.App.Services.GetRequiredService<ForumMemoryCache>();
 
         // an entry of another board (the keys end with $boardId)
         const string OtherBoardKey = $"{Constants.Cache.YafCacheKey}$HostSettingsCacheTest$999";
@@ -80,7 +84,7 @@ public partial class ScenarioTests
 
             OkPage(index, indexBody);
 
-            System.Runtime.Caching.MemoryCache.Default[OtherBoardKey] = "other board";
+            memoryCache.Set(OtherBoardKey, "other board");
 
             cache.Count().Should().BeGreaterThan(0, handler);
 
@@ -89,7 +93,7 @@ public partial class ScenarioTests
             OkPage(response, body);
             body.Should().Contain(message, handler);
 
-            System.Runtime.Caching.MemoryCache.Default.Contains(OtherBoardKey).Should().Be(otherBoardKept, handler);
+            memoryCache.TryGetValue(OtherBoardKey, out _).Should().Be(otherBoardKept, handler);
         }
     }
 
