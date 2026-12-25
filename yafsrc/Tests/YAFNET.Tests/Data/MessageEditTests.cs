@@ -295,6 +295,25 @@ public class MessageEditTests
     }
 
     [Test]
+    [Description("The topic is erased with the last visible post, a deleted reply after it does not stop the move")]
+    public async Task MoveAsync_With_Deleted_Reply_Test()
+    {
+        var root = this.AddPost(this.alice, "root", 0);
+        var reply = this.AddPost(this.bob, "reply", 10, replyTo: root);
+        this.AddPost(this.bob, "deleted reply", 20, replyTo: root, flags: new MessageFlags { IsBBCode = true, IsApproved = true, IsDeleted = true });
+        this.AddPost(this.bob, "deleted reply 2", 30, replyTo: root, flags: new MessageFlags { IsBBCode = true, IsApproved = true, IsDeleted = true });
+
+        var target = this.db.AddTopic(this.forum, this.bob, "Target");
+        this.db.AddMessage(target, this.bob, "target", posted: this.start.AddMinutes(-10));
+
+        await this.Messages.MoveAsync(await this.Repository<Topic>().GetByIdAsync(this.topic), await this.Messages.GetByIdAsync(root), target, true);
+
+        new[] { root, reply }.Should().OnlyContain(id => this.Messages.GetById(id).TopicID == target);
+        (await this.Repository<Topic>().GetByIdAsync(this.topic)).Should().BeNull("the empty topic is erased");
+        (await this.Repository<Topic>().GetByIdAsync(target)).NumPosts.Should().Be(3);
+    }
+
+    [Test]
     [Description("Create and move: the post becomes the first post of the new topic, its replies follow")]
     public async Task MoveAsync_To_New_Topic_Test()
     {
