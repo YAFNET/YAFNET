@@ -54,7 +54,7 @@ public class BoardInfo(
     /// <summary>
     /// Gets or sets the build date of YAF.NET.
     /// </summary>
-    public DateTime AppVersionDate { get; set; } = new (2026, 12, 21, 06, 06, 06, DateTimeKind.Utc);
+    public DateTime AppVersionDate { get; set; } = new (2026, 12, 25, 06, 06, 06, DateTimeKind.Utc);
 
     /// <summary>
     /// Creates the version name of YAF.NET (e.g. <c>4.2.0 BETA 202612050656</c>; for a pre-release without a number
