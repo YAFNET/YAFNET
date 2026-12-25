@@ -18,6 +18,7 @@
 
 
 # Normalise endings to CRLF
+*.sh              eol=lf
 *.cs              eol=crlf
 *.xml             eol=crlf
 *.xaml            eol=crlf

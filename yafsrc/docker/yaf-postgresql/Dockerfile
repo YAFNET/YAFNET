@@ -44,4 +44,9 @@ RUN apt-get update \
 
 WORKDIR /app
 COPY --from=publish /app/publish .
+
+# asks /health (the database answers), the state is shown by "docker ps"
+COPY docker/healthcheck.sh /healthcheck.sh
+HEALTHCHECK --interval=30s --timeout=15s --start-period=60s --retries=3 CMD ["bash", "/healthcheck.sh"]
+
 ENTRYPOINT ["dotnet", "YAF.dll"]

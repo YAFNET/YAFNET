@@ -417,6 +417,9 @@ public sealed class HostApplication : IAsyncDisposable
         }
         else
         {
+            // like the Program.cs of the forum
+            app.UseHealthChecks("/health");
+
             app.UseYafCore(BoardContext.Current.ServiceLocator);
         }
 

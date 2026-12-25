@@ -62,6 +62,9 @@ else
 
 app.RegisterAutofac();
 
+// before the pipeline of the forum: no session, no bans, no rate limit, no redirect to the install and no upgrade
+app.UseHealthChecks("/health");
+
 app.UseYafCore(BoardContext.Current.ServiceLocator);
 
 app.UseRobotsTxt(app.Environment);

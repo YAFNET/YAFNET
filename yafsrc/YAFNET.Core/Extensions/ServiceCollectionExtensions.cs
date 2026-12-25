@@ -305,6 +305,12 @@ public static class ServiceCollectionExtensionsExtensions
 
             services.AddYafInstallLanguages();
 
+            // the clock for the classes that get it with their constructor
+            services.TryAddSingleton(TimeProvider.System);
+
+            // the application maps the address of the health checks (e.g. /health)
+            services.AddHealthChecks().AddCheck<DatabaseHealthCheck>(DatabaseHealthCheck.Name, timeout: TimeSpan.FromSeconds(10));
+
             // starts and stops the background tasks with the application
             services.AddHostedService<BackgroundTaskService>();
 
