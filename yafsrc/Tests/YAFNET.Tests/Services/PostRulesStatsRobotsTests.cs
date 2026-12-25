@@ -326,7 +326,7 @@ public class PostRulesStatsRobotsTests
         var context = new DefaultHttpContext();
         context.Request.Path = "/forum";
 
-        await new RobotsTxtMiddleware(_ => { next = true; return Task.CompletedTask; }, "Production", this.board.Resolve<IServiceLocator>())
+        await this.board.Create<RobotsTxtMiddleware>((Microsoft.AspNetCore.Http.RequestDelegate)(_ => { next = true; return Task.CompletedTask; }), "Production")
             .InvokeAsync(context);
 
         next.Should().BeTrue();
@@ -391,7 +391,7 @@ public class PostRulesStatsRobotsTests
         context.Request.Path = "/robots.txt";
         context.Response.Body = new MemoryStream();
 
-        await new RobotsTxtMiddleware(_ => Task.CompletedTask, "Production", this.board.Resolve<IServiceLocator>())
+        await this.board.Create<RobotsTxtMiddleware>((Microsoft.AspNetCore.Http.RequestDelegate)(_ => Task.CompletedTask), "Production")
             .InvokeAsync(context);
 
         context.Response.Body.Position = 0;

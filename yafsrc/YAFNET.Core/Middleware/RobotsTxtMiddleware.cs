@@ -31,42 +31,20 @@ using System.Threading.Tasks;
 /// resources folder, or a default that allows everything. The sample domain <c>https://www.mydomain.com</c> in the file
 /// is replaced with the base URL of the forum.
 /// </summary>
-public class RobotsTxtMiddleware : IHaveServiceLocator
+/// <param name="next">The next middleware.</param>
+/// <param name="environmentName">The name of the environment (e.g. Production).</param>
+/// <param name="boardInfo">The board info.</param>
+/// <param name="boardFolders">The board folders.</param>
+public class RobotsTxtMiddleware(
+    RequestDelegate next,
+    string environmentName,
+    BoardInfo boardInfo,
+    BoardFolders boardFolders)
 {
     /// <summary>
     /// The default robots.txt content
     /// </summary>
     private const string Default = "User-Agent: *\nAllow: /";
-
-    /// <summary>
-    /// The name of the hosting environment (e.g. <c>Development</c>).
-    /// </summary>
-    private readonly string environmentName;
-
-    /// <summary>
-    /// The next middleware.
-    /// </summary>
-    private readonly RequestDelegate next;
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="RobotsTxtMiddleware"/> class.
-    /// </summary>
-    /// <param name="next">The next middleware.</param>
-    /// <param name="environmentName">Name of the environment.</param>
-    /// <param name="serviceLocator">The service locator.</param>
-    public RobotsTxtMiddleware(RequestDelegate next,
-        string environmentName,
-        IServiceLocator serviceLocator)
-    {
-        this.next = next;
-        this.environmentName = environmentName;
-        this.ServiceLocator = serviceLocator;
-    }
 
     /// <summary>
     /// Writes the robots.txt for a <c>/robots.txt</c> request, otherwise calls the next middleware.
@@ -77,10 +55,10 @@ public class RobotsTxtMiddleware : IHaveServiceLocator
     {
         if (context.Request.Path.StartsWithSegments("/robots.txt"))
         {
-            var generalRobotsTxt = Path.Combine(BoardContext.Current.Get<BoardInfo>().WebRootPath,
-                BoardContext.Current.Get<BoardFolders>().Resources, "robots.txt");
-            var environmentRobotsTxt = Path.Combine(BoardContext.Current.Get<BoardInfo>().WebRootPath,
-                BoardContext.Current.Get<BoardFolders>().Resources, $"robots.{this.environmentName}.txt");
+            var generalRobotsTxt = Path.Combine(boardInfo.WebRootPath,
+                boardFolders.Resources, "robots.txt");
+            var environmentRobotsTxt = Path.Combine(boardInfo.WebRootPath,
+                boardFolders.Resources, $"robots.{environmentName}.txt");
 
             string output;
 
@@ -103,7 +81,7 @@ public class RobotsTxtMiddleware : IHaveServiceLocator
             // replace default sitemap url
             if (output.Contains("https://www.mydomain.com/", StringComparison.CurrentCultureIgnoreCase))
             {
-                output = output.Replace("https://www.mydomain.com", $"{this.Get<BoardInfo>().ForumBaseUrl}");
+                output = output.Replace("https://www.mydomain.com", $"{boardInfo.ForumBaseUrl}");
             }
 
             context.Response.ContentType = "text/plain";
@@ -111,7 +89,7 @@ public class RobotsTxtMiddleware : IHaveServiceLocator
         }
         else
         {
-            await this.next(context);
+            await next(context);
         }
     }
 }

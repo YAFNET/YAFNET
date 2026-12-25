@@ -338,13 +338,12 @@ public class BannedIpAndAlbumImagesTests
     {
         var nextCalled = false;
 
-        await new CheckBannedIps(
-            _ =>
+        await this.board.Create<CheckBannedIps>(
+            (Microsoft.AspNetCore.Http.RequestDelegate)(_ =>
             {
                 nextCalled = true;
                 return Task.CompletedTask;
-            },
-            this.board.Resolve<IServiceLocator>()).InvokeAsync(this.board.HttpContext);
+            })).InvokeAsync(this.board.HttpContext);
 
         return (nextCalled, this.board.HttpContext.Response.StatusCode);
     }

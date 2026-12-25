@@ -33,33 +33,20 @@ using YAF.Types.Models;
 /// Middleware that blocks the requests from banned countries with <c>403 Forbidden</c> (only if the GeoIP country
 /// database exists).
 /// </summary>
-public class CheckBannedCountries : IHaveServiceLocator
+/// <param name="next">The next middleware.</param>
+/// <param name="boardContext">Gets the current board context.</param>
+/// <param name="geoIpCountryService">The geo ip country service.</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="bannedCountryRepository">Gets the banned country repository.</param>
+public class CheckBannedCountries(
+    RequestDelegate next,
+    Func<BoardContext> boardContext,
+    IGeoIpCountryService geoIpCountryService,
+    IDataCache dataCache,
+    ILogger<CheckBannedCountries> logger,
+    Func<IRepository<BannedCountry>> bannedCountryRepository)
 {
-    /// <summary>
-    /// The next middleware.
-    /// </summary>
-    private readonly RequestDelegate requestDelegate;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="CheckBannedCountries"/> class.
-    /// </summary>
-    /// <param name="next">
-    /// The next middleware.
-    /// </param>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public CheckBannedCountries(RequestDelegate next, IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.requestDelegate = next;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Looks up the country of the client IP address and responds with <c>403 Forbidden</c> if the country is banned
     /// (logged if <see cref="BoardSettings.LogBannedIP"/> is on), otherwise calls the next middleware. If the banned
@@ -69,9 +56,9 @@ public class CheckBannedCountries : IHaveServiceLocator
     /// <returns>A task that represents the processing of the request.</returns>
     public async Task InvokeAsync(HttpContext context)
     {
-        if (!this.Get<IGeoIpCountryService>().DatabaseExists())
+        if (!geoIpCountryService.DatabaseExists())
         {
-            await this.requestDelegate(context);
+            await next(context);
 
             return;
         }
@@ -80,25 +67,30 @@ public class CheckBannedCountries : IHaveServiceLocator
 
         try
         {
-            bannedCountries = this.Get<IDataCache>().GetOrSet(
+            bannedCountries = dataCache.GetOrSet(
                 Constants.Cache.BannedCountry,
-                () => this.GetRepository<BannedCountry>().Get(x => x.BoardID == BoardContext.Current.PageBoardID)
-                    .Select(x => x.Country.Trim()).ToList());
+                () =>
+                    {
+                        var boardId = boardContext().PageBoardID;
+
+                        return bannedCountryRepository().Get(x => x.BoardID == boardId)
+                            .Select(x => x.Country.Trim()).ToList();
+                    });
         }
         catch (Exception)
         {
-            await this.requestDelegate(context);
+            await next(context);
 
             return;
         }
 
         var ipAddress = context.GetUserRealIPAddress();
 
-        var country = this.Get<IGeoIpCountryService>().GetCountry(ipAddress).CountryCode;
+        var country = geoIpCountryService.GetCountry(ipAddress).CountryCode;
 
         if (country.IsNotSet())
         {
-            await this.requestDelegate(context);
+            await next(context);
 
             return;
         }
@@ -106,14 +98,14 @@ public class CheckBannedCountries : IHaveServiceLocator
         // check for this user in the list...
         if (!bannedCountries.Exists(row => row.Equals(country, StringComparison.InvariantCultureIgnoreCase)))
         {
-            await this.requestDelegate(context);
+            await next(context);
 
             return;
         }
 
-        if (BoardContext.Current.BoardSettings.LogBannedIP)
+        if (boardContext().BoardSettings.LogBannedIP)
         {
-            this.Get<ILogger<CheckBannedCountries>>().Log(
+            logger.Log(
                 null,
                 "Banned Country Blocked",
                 $"""

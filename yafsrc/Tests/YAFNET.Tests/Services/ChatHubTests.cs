@@ -293,6 +293,10 @@ public class ChatHubTests
         hubClients.Client(Arg.Any<string>()).Returns(c => this.clients.TryGetValue(c.Arg<string>(), out var p) ? p : Substitute.For<ISingleClientProxy>());
         hubClients.Caller.Returns(proxy);
 
-        return new ChatHub(this.board.Current.ServiceLocator) { Context = context, Clients = hubClients };
+        var hub = this.board.Create<ChatHub>();
+        hub.Context = context;
+        hub.Clients = hubClients;
+
+        return hub;
     }
 }

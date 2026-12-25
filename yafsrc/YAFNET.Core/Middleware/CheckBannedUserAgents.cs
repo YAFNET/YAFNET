@@ -35,33 +35,18 @@ using YAF.Types.Models;
 /// Middleware that blocks the requests of banned user agents, and requests without a user agent, with
 /// <c>403 Forbidden</c>.
 /// </summary>
-public class CheckBannedUserAgents : IHaveServiceLocator
+/// <param name="next">The next middleware.</param>
+/// <param name="boardContext">Gets the current board context.</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="bannedUserAgentRepository">Gets the banned user agent repository.</param>
+public class CheckBannedUserAgents(
+    RequestDelegate next,
+    Func<BoardContext> boardContext,
+    IDataCache dataCache,
+    ILogger<CheckBannedUserAgents> logger,
+    Func<IRepository<BannedUserAgent>> bannedUserAgentRepository)
 {
-    /// <summary>
-    /// The next middleware.
-    /// </summary>
-    private readonly RequestDelegate requestDelegate;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="CheckBannedUserAgents"/> class.
-    /// </summary>
-    /// <param name="next">
-    /// The next middleware.
-    /// </param>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public CheckBannedUserAgents(RequestDelegate next, IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.requestDelegate = next;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Responds with <c>403 Forbidden</c> if the request has no user agent or its user agent matches a banned
     /// pattern (logged if <see cref="BoardSettings.LogBannedIP"/> is on), otherwise calls the next middleware.
@@ -79,14 +64,19 @@ public class CheckBannedUserAgents : IHaveServiceLocator
 
         try
         {
-            bannedUserAgents = this.Get<IDataCache>().GetOrSet(
+            bannedUserAgents = dataCache.GetOrSet(
                 Constants.Cache.BannedUserAgent,
-                () => this.GetRepository<BannedUserAgent>().Get(x => x.BoardID == BoardContext.Current.PageBoardID)
-                    .Select(x => x.UserAgent.Trim()).ToList());
+                () =>
+                    {
+                        var boardId = boardContext().PageBoardID;
+
+                        return bannedUserAgentRepository().Get(x => x.BoardID == boardId)
+                            .Select(x => x.UserAgent.Trim()).ToList();
+                    });
         }
         catch (Exception)
         {
-            await this.requestDelegate(context);
+            await next(context);
 
             return;
         }
@@ -102,14 +92,14 @@ public class CheckBannedUserAgents : IHaveServiceLocator
         // check for this user in the list...
         if (bannedUserAgents == null || !bannedUserAgents.Exists(row => MachUserAgent(userAgent, row)))
         {
-            await this.requestDelegate(context);
+            await next(context);
 
             return;
         }
 
-        if (BoardContext.Current.BoardSettings.LogBannedIP)
+        if (boardContext().BoardSettings.LogBannedIP)
         {
-            this.Get<ILogger<CheckBannedUserAgents>>().Log(
+            logger.Log(
                 null,
                 "Banned UserAgent Blocked",
                 $"""
@@ -136,7 +126,7 @@ public class CheckBannedUserAgents : IHaveServiceLocator
         catch (Exception ex) when (ex is ArgumentException or RegexMatchTimeoutException)
         {
             // an invalid or too slow pattern must not break every request
-            this.Get<ILogger<CheckBannedUserAgents>>().BannedUserAgentPatternInvalid(ex, pattern);
+            logger.BannedUserAgentPatternInvalid(ex, pattern);
 
             return false;
         }

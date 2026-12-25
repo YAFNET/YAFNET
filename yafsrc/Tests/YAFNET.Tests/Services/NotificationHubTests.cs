@@ -222,6 +222,10 @@ public class NotificationHubTests
         context.ConnectionId.Returns("connection");
         context.User.Returns(user);
 
-        return new NotificationHub(this.board.Current.ServiceLocator) { Context = context, Groups = this.groups };
+        var hub = this.board.Create<NotificationHub>();
+        hub.Context = context;
+        hub.Groups = this.groups;
+
+        return hub;
     }
 }

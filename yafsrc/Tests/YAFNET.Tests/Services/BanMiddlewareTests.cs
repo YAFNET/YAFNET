@@ -183,18 +183,16 @@ public class BanMiddlewareTests
             return Task.CompletedTask;
         };
 
-        var locator = this.board.Resolve<IServiceLocator>();
-
         switch (ban)
         {
             case Ban.Ip:
-                await new CheckBannedIps(next, locator).InvokeAsync(this.board.HttpContext);
+                await this.board.Create<CheckBannedIps>(next).InvokeAsync(this.board.HttpContext);
                 break;
             case Ban.Country:
-                await new CheckBannedCountries(next, locator).InvokeAsync(this.board.HttpContext);
+                await this.board.Create<CheckBannedCountries>(next).InvokeAsync(this.board.HttpContext);
                 break;
             default:
-                await new CheckBannedUserAgents(next, locator).InvokeAsync(this.board.HttpContext);
+                await this.board.Create<CheckBannedUserAgents>(next).InvokeAsync(this.board.HttpContext);
                 break;
         }
 

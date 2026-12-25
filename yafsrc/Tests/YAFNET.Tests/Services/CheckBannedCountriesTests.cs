@@ -96,13 +96,12 @@ public class CheckBannedCountriesTests
     {
         var nextCalled = false;
 
-        await new CheckBannedCountries(
-            _ =>
+        await this.board.Create<CheckBannedCountries>(
+            (Microsoft.AspNetCore.Http.RequestDelegate)(_ =>
             {
                 nextCalled = true;
                 return Task.CompletedTask;
-            },
-            this.board.Resolve<IServiceLocator>()).InvokeAsync(this.board.HttpContext);
+            })).InvokeAsync(this.board.HttpContext);
 
         return (nextCalled, this.board.HttpContext.Response.StatusCode);
     }

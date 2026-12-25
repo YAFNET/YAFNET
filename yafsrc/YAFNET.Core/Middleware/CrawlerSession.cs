@@ -40,29 +40,14 @@ using YAF.Core.Helpers;
 /// without a session cookie gets a session that only lives for the request, nothing is stored and no session
 /// cookie is sent (like the abandoned sessions of YAF.NET v3). A crawler that keeps the cookie has its session.
 /// </summary>
-public class CrawlerSession : IHaveServiceLocator
+/// <param name="next">The next middleware.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="options">The options of the session (the name of the cookie).</param>
+public class CrawlerSession(
+    RequestDelegate next,
+    Func<BoardSettings> boardSettings,
+    IOptions<SessionOptions> options)
 {
-    /// <summary>
-    /// The next middleware.
-    /// </summary>
-    private readonly RequestDelegate requestDelegate;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="CrawlerSession"/> class.
-    /// </summary>
-    /// <param name="next">The next middleware.</param>
-    /// <param name="serviceLocator">The service locator.</param>
-    public CrawlerSession(RequestDelegate next, IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.requestDelegate = next;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Gives a new crawler session a session that only lives for the request, then calls the next middleware.
     /// </summary>
@@ -75,7 +60,7 @@ public class CrawlerSession : IHaveServiceLocator
             context.Features.Set<ISessionFeature>(new SessionFeature { Session = new RequestSession() });
         }
 
-        return this.requestDelegate(context);
+        return next(context);
     }
 
     /// <summary>
@@ -93,7 +78,7 @@ public class CrawlerSession : IHaveServiceLocator
 
         try
         {
-            if (!this.Get<BoardSettings>().AbandonSessionsForDontTrack)
+            if (!boardSettings().AbandonSessionsForDontTrack)
             {
                 return false;
             }
@@ -104,7 +89,7 @@ public class CrawlerSession : IHaveServiceLocator
             return false;
         }
 
-        var cookieName = this.Get<IOptions<SessionOptions>>().Value.Cookie.Name;
+        var cookieName = options.Value.Cookie.Name;
 
         return !context.Request.Cookies.ContainsKey(cookieName)
                && UserAgentHelper.SearchEngineSpiderName(context.Request.Headers.UserAgent.ToString());

@@ -33,13 +33,8 @@ using System;
 /// <seealso cref="Microsoft.AspNetCore.Mvc.Filters.IAuthorizationFilter" />
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = true)]
-public class AuthorizationAttribute : AuthorizeAttribute, IAuthorizationFilter, IHaveServiceLocator
+public class AuthorizationAttribute : AuthorizeAttribute, IAuthorizationFilter
 {
-    /// <summary>
-    /// Gets the service locator of the current board context.
-    /// </summary>
-    public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
-
     /// <summary>
     /// The access the user needs.
     /// </summary>

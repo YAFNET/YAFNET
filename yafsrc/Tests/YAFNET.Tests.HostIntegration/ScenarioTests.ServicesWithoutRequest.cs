@@ -56,14 +56,15 @@ public partial class ScenarioTests
 
         var services = container.ComponentRegistry.Registrations
             .Where(r => (r.Activator.LimitType.Namespace?.StartsWith("YAF.Core.Services", StringComparison.Ordinal) == true
-                         || r.Activator.LimitType.Namespace?.StartsWith("YAF.Core.Events", StringComparison.Ordinal) == true)
+                         || r.Activator.LimitType.Namespace?.StartsWith("YAF.Core.Events", StringComparison.Ordinal) == true
+                         || r.Activator.LimitType.Namespace == "YAF.Core.Hubs")
                         && !r.Activator.LimitType.IsGenericType
                         && !needRequest.Contains(r.Activator.LimitType))
             .Select(r => (Type: r.Activator.LimitType, Service: r.Services.OfType<TypedService>().FirstOrDefault()))
             .Where(x => x.Service is not null)
             .ToList();
 
-        services.Select(x => x.Type.Name).Should().Contain(["Friends", "Reactions", "MailService", "BoardSettingsService", "UpdateSearchIndex"]);
+        services.Select(x => x.Type.Name).Should().Contain(["Friends", "Reactions", "MailService", "BoardSettingsService", "UpdateSearchIndex", "ChatHub"]);
 
         var errors = new List<string>();
 

@@ -133,13 +133,12 @@ public class CrawlerSessionTests
 
         ISession seen = null;
 
-        await new CrawlerSession(
-            c =>
+        await this.board.Create<CrawlerSession>(
+            (Microsoft.AspNetCore.Http.RequestDelegate)(c =>
             {
                 seen = c.Session;
                 return Task.CompletedTask;
-            },
-            this.board.Resolve<IServiceLocator>()).InvokeAsync(context);
+            })).InvokeAsync(context);
 
         return seen;
     }

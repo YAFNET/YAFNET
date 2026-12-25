@@ -21,6 +21,7 @@
 
 namespace YAF.Core.Hubs;
 
+using System;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.SignalR;
 
@@ -34,23 +35,23 @@ using YAF.Types.Models;
 /// The Notification Hub: the activity notifications of a user and the real-time updates of the pages
 /// (guests connect too, for the real-time updates).
 /// </summary>
+/// <remarks>
+/// The board context and the services that use it are functions: the hub is created before the request of the connection
+/// is set (<see cref="HubHttpContextFilter"/>, e.g. with long polling), they must not be created with the hub.
+/// </remarks>
 /// <seealso cref="Hub" />
-public class NotificationHub : Hub<INotificationClient>, IHaveServiceLocator
+/// <param name="boardContext">Gets the current board context.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="userManager">Gets the user manager.</param>
+/// <param name="vAccessRepository">The vaccess repository.</param>
+/// <param name="userRepository">The user repository.</param>
+public class NotificationHub(
+    Func<BoardContext> boardContext,
+    Func<BoardSettings> boardSettings,
+    Func<UserManager<AspNetUsers>> userManager,
+    IRepository<VAccess> vAccessRepository,
+    IRepository<User> userRepository) : Hub<INotificationClient>
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="NotificationHub"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">The service locator.</param>
-    public NotificationHub(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Gets the name of the group with the connections that can read a forum.
     /// </summary>
@@ -77,12 +78,12 @@ public class NotificationHub : Hub<INotificationClient>, IHaveServiceLocator
     /// <returns>A task that represents the subscription.</returns>
     public async Task SubscribeAsync()
     {
-        if (!this.Get<BoardSettings>().EnableLiveUpdates)
+        if (!boardSettings().EnableLiveUpdates)
         {
             return;
         }
 
-        // not BoardContext.Current.PageUserID: that loads the page of the request and would set the
+        // not boardContext().PageUserID: that loads the page of the request and would set the
         // location of the user (who is online) to the hub
         var userId = await this.GetUserIdAsync();
 
@@ -91,7 +92,7 @@ public class NotificationHub : Hub<INotificationClient>, IHaveServiceLocator
             return;
         }
 
-        var forums = (await this.GetRepository<VAccess>().GetUserAccessAsync(userId.Value)).Where(v => v.ReadAccess > 0)
+        var forums = (await vAccessRepository.GetUserAccessAsync(userId.Value)).Where(v => v.ReadAccess > 0)
             .Select(v => v.ForumID).Distinct();
 
         foreach (var forumId in forums)
@@ -108,12 +109,12 @@ public class NotificationHub : Hub<INotificationClient>, IHaveServiceLocator
     {
         // only repositories and the user manager here: a hub method has no web request scope, the
         // services of the request (e.g. IAspNetUsersHelper) can't be resolved
-        var boardId = BoardContext.Current.PageBoardID;
+        var boardId = boardContext().PageBoardID;
         var principal = this.Context.User;
 
         if (principal?.Identity is not { IsAuthenticated: true })
         {
-            var guest = await this.GetRepository<User>().GetSingleAsync(u => u.BoardID == boardId && (u.Flags & 4) == 4);
+            var guest = await userRepository.GetSingleAsync(u => u.BoardID == boardId && (u.Flags & 4) == 4);
 
             return guest?.ID;
         }
@@ -122,7 +123,7 @@ public class NotificationHub : Hub<INotificationClient>, IHaveServiceLocator
 
         if (providerUserKey.IsNotSet() && principal.Identity.Name.IsSet())
         {
-            providerUserKey = (await this.Get<UserManager<AspNetUsers>>().FindByNameAsync(principal.Identity.Name))?.Id;
+            providerUserKey = (await userManager().FindByNameAsync(principal.Identity.Name))?.Id;
         }
 
         if (providerUserKey.IsNotSet())
@@ -130,6 +131,6 @@ public class NotificationHub : Hub<INotificationClient>, IHaveServiceLocator
             return null;
         }
 
-        return (await this.GetRepository<User>().GetUserByProviderKeyAsync(boardId, providerUserKey))?.ID;
+        return (await userRepository.GetUserByProviderKeyAsync(boardId, providerUserKey))?.ID;
     }
 }

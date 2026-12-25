@@ -36,7 +36,7 @@ using YAF.Types.Models;
 /// <seealso cref="Microsoft.AspNetCore.Mvc.Filters.IAuthorizationFilter" />
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = true)]
-public class AdminAuthorizationAttribute : AuthorizeAttribute, IAuthorizationFilter, IHaveServiceLocator
+public class AdminAuthorizationAttribute : AuthorizeAttribute, IAuthorizationFilter
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AdminAuthorizationAttribute"/> class (any admin).
@@ -59,11 +59,6 @@ public class AdminAuthorizationAttribute : AuthorizeAttribute, IAuthorizationFil
     /// Gets the admin page whose access is needed (null for any admin).
     /// </summary>
     public ForumPages? Page { get; }
-
-    /// <summary>
-    /// Gets the service locator of the current board context.
-    /// </summary>
-    public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
 
     /// <summary>
     /// Sets the result to <c>403 Forbidden</c> if the signed-in user is no admin or has no access to the admin page.

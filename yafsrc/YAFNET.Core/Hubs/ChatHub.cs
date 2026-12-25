@@ -38,9 +38,31 @@ using YAF.Types.Objects;
 /// The chat hub of the private messages: loads a conversation and sends the private messages to the open pages
 /// of the recipient in real time. Only for signed-in users and only if private messages are allowed.
 /// </summary>
+/// <remarks>
+/// The board context and the services that use it are functions: the hub is created before the request of the connection
+/// is set (<see cref="HubHttpContextFilter"/>, e.g. with long polling), they must not be created with the hub.
+/// </remarks>
 /// <seealso cref="Hub" />
+/// <param name="boardContext">Gets the current board context.</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="avatars">Gets the avatars.</param>
+/// <param name="dateTimeService">Gets the date time service.</param>
+/// <param name="formatMessage">Gets the format message.</param>
+/// <param name="privateMessageRepository">The private message repository.</param>
+/// <param name="userRepository">The user repository.</param>
+/// <param name="buddyRepository">The buddy repository.</param>
+/// <param name="ignoreUserRepository">The ignore user repository.</param>
 [Authorize]
-public class ChatHub : Hub, IHaveServiceLocator
+public class ChatHub(
+    Func<BoardContext> boardContext,
+    Func<BoardSettings> boardSettings,
+    Func<IAvatars> avatars,
+    Func<IDateTimeService> dateTimeService,
+    Func<IFormatMessage> formatMessage,
+    IRepository<PrivateMessage> privateMessageRepository,
+    IRepository<User> userRepository,
+    IRepository<Buddy> buddyRepository,
+    IRepository<IgnoreUser> ignoreUserRepository) : Hub
 {
     /// <summary>
     /// The connected users, keyed by SignalR connection id.
@@ -51,22 +73,6 @@ public class ChatHub : Hub, IHaveServiceLocator
     /// The user of the conversation that is open in a connection, keyed by SignalR connection id.
     /// </summary>
     private readonly static ConcurrentDictionary<string, int> OpenConversations = new();
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="ChatHub"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public ChatHub(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
     /// Registers the connection of the current user with the conversation that is open in it and sends the messages
@@ -82,10 +88,10 @@ public class ChatHub : Hub, IHaveServiceLocator
     {
         var id = this.Context.ConnectionId;
 
-        var user = BoardContext.Current.PageUser;
-        var userId = BoardContext.Current.PageUserID;
+        var user = boardContext().PageUser;
+        var userId = boardContext().PageUserID;
 
-        if (!this.Get<BoardSettings>().AllowPrivateMessages || BoardContext.Current.IsGuest)
+        if (!boardSettings().AllowPrivateMessages || boardContext().IsGuest)
         {
             return;
         }
@@ -100,7 +106,7 @@ public class ChatHub : Hub, IHaveServiceLocator
                     UserId = userId,
 
                     // the recipient shows it in the message html, a value of the client could inject script
-                    Avatar = HttpUtility.HtmlEncode(this.Get<IAvatars>().GetAvatarUrlForUser(user))
+                    Avatar = HttpUtility.HtmlEncode(avatars().GetAvatarUrlForUser(user))
                 });
 
         OpenConversations[id] = toUserId;
@@ -112,13 +118,13 @@ public class ChatHub : Hub, IHaveServiceLocator
         }
 
         // Load existing conversations form db
-        var conversation = await this.GetRepository<PrivateMessage>().GetConversationAsync(userId, toUserId);
+        var conversation = await privateMessageRepository.GetConversationAsync(userId, toUserId);
 
         foreach (var message in conversation)
         {
-            message.DateTime = this.Get<BoardSettings>().ShowRelativeTime
+            message.DateTime = boardSettings().ShowRelativeTime
                                    ? message.Created.ToRelativeTime()
-                                   : this.Get<IDateTimeService>().Format(DateTimeFormat.Both, message.Created);
+                                   : dateTimeService().Format(DateTimeFormat.Both, message.Created);
 
             message.Body = await this.FormatMessageAsync(message.Body, message.FromUserId);
         }
@@ -162,9 +168,9 @@ public class ChatHub : Hub, IHaveServiceLocator
         ConnectedUsers.TryGetValue(fromUserId, out var fromConnectUser);
         var currentDateTime = DateTime.UtcNow;
 
-        var dateTimeFormatted = this.Get<BoardSettings>().ShowRelativeTime
+        var dateTimeFormatted = boardSettings().ShowRelativeTime
                                     ? currentDateTime.ToRelativeTime()
-                                    : this.Get<IDateTimeService>().Format(DateTimeFormat.Both, currentDateTime);
+                                    : dateTimeService().Format(DateTimeFormat.Both, currentDateTime);
 
         if (fromConnectUser == null)
         {
@@ -173,7 +179,7 @@ public class ChatHub : Hub, IHaveServiceLocator
 
         // a suspended user can't send messages (the forum pages send the user to the info page),
         // the sender is told that the message was not sent (the text was removed without a message)
-        if (BoardContext.Current.IsSuspendedNow || !await this.CanSendToAsync(fromConnectUser.UserId, toUserId))
+        if (boardContext().IsSuspendedNow || !await this.CanSendToAsync(fromConnectUser.UserId, toUserId))
         {
             await this.Clients.Caller.SendAsync("privateMessageNotSent", toUserId);
             return;
@@ -215,7 +221,7 @@ public class ChatHub : Hub, IHaveServiceLocator
                 createdUtc);
         }
 
-        await this.GetRepository<PrivateMessage>().InsertAsync(
+        await privateMessageRepository.InsertAsync(
             new PrivateMessage
                 {
                     Body = body,
@@ -259,7 +265,7 @@ public class ChatHub : Hub, IHaveServiceLocator
         int toUserId)
     {
         // Delete from sender
-        return this.GetRepository<PrivateMessage>().DeleteConversationAsync(BoardContext.Current.PageUserID, toUserId);
+        return privateMessageRepository.DeleteConversationAsync(boardContext().PageUserID, toUserId);
     }
 
     /// <summary>
@@ -272,38 +278,38 @@ public class ChatHub : Hub, IHaveServiceLocator
     /// <returns><see langword="true"/> if the message can be sent.</returns>
     private async Task<bool> CanSendToAsync(int fromUserId, int toUserId)
     {
-        if (!this.Get<BoardSettings>().AllowPrivateMessages || fromUserId == toUserId)
+        if (!boardSettings().AllowPrivateMessages || fromUserId == toUserId)
         {
             return false;
         }
 
-        var toUser = await this.GetRepository<User>().GetByIdAsync(toUserId);
+        var toUser = await userRepository.GetByIdAsync(toUserId);
 
-        if (toUser is null || toUser.BoardID != BoardContext.Current.PageBoardID || toUser.UserFlags.IsGuest
+        if (toUser is null || toUser.BoardID != boardContext().PageBoardID || toUser.UserFlags.IsGuest
             || !toUser.UserFlags.IsApproved || toUser.UserFlags.IsDeleted)
         {
             return false;
         }
 
-        if (BoardContext.Current.IsAdmin)
+        if (boardContext().IsAdmin)
         {
             return true;
         }
 
         // a new member can not send private messages (when the forum says so)
-        if (NewMemberHelper.PrivateMessagesBlocked(BoardContext.Current))
+        if (NewMemberHelper.PrivateMessagesBlocked(boardContext()))
         {
             return false;
         }
 
         if (toUser.Block.BlockPMs
-            && !await this.GetRepository<Buddy>().ExistsAsync(
+            && !await buddyRepository.ExistsAsync(
                 b => b.FromUserID == toUserId && b.ToUserID == fromUserId && b.Approved))
         {
             return false;
         }
 
-        return !await this.GetRepository<IgnoreUser>()
+        return !await ignoreUserRepository
                    .ExistsAsync(i => i.UserID == toUserId && i.IgnoredUserID == fromUserId);
     }
 
@@ -315,7 +321,7 @@ public class ChatHub : Hub, IHaveServiceLocator
     /// <returns>The formatted html of the message.</returns>
     private Task<string> FormatMessageAsync(string inputMessage, int authorId)
     {
-        return this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
+        return formatMessage().FormatMessageWithAllBBCodesAsync(
             inputMessage, 0, authorId);
     }
 }

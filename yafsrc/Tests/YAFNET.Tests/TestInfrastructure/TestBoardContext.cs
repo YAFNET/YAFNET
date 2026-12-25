@@ -131,6 +131,9 @@ public sealed class TestBoardContext : IDisposable
             .As<YAF.Types.Interfaces.Identity.IAspNetUsersHelper>();
         builder.RegisterInstance(Substitute.For<YAF.Types.Interfaces.Identity.IAspNetRolesHelper>())
             .As<YAF.Types.Interfaces.Identity.IAspNetRolesHelper>();
+        builder.RegisterInstance(Microsoft.Extensions.Options.Options.Create(new Microsoft.AspNetCore.Builder.SessionOptions()))
+            .As<Microsoft.Extensions.Options.IOptions<Microsoft.AspNetCore.Builder.SessionOptions>>();
+        builder.RegisterInstance(Substitute.For<IAvatars>()).As<IAvatars>();
         builder.RegisterType<DataBroker>().AsSelf().InstancePerLifetimeScope();
         builder.RegisterType<YAF.Core.Services.Import.DataImporter>().As<IDataImporter>();
         builder.RegisterType<YAF.Core.Identity.AspNetUsersManager>().AsSelf();

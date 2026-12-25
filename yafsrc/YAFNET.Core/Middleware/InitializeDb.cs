@@ -25,6 +25,7 @@ using Microsoft.Extensions.Logging;
 
 namespace YAF.Core.Middleware;
 
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -37,13 +38,30 @@ using YAF.Types.Objects;
 /// configuration, redirects to the install wizard when the forum is not installed, shows the error page when the
 /// database can't be reached or belongs to a newer version, and upgrades the database when it is older.
 /// </summary>
-public class InitializeDb : IHaveServiceLocator
+/// <param name="next">The next middleware.</param>
+/// <param name="boardContext">Gets the current board context.</param>
+/// <param name="moduleManager">Gets the module manager.</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="boardConfiguration">The board configuration.</param>
+/// <param name="appConfiguration">The configuration of the application.</param>
+/// <param name="dbAccess">Gets the database access.</param>
+/// <param name="boardInfo">The board info.</param>
+/// <param name="installServiceFactory">Gets the install service.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="registryRepository">Gets the registry repository.</param>
+public class InitializeDb(
+    RequestDelegate next,
+    Func<BoardContext> boardContext,
+    Func<IModuleManager<IBaseForumModule>> moduleManager,
+    IDataCache dataCache,
+    BoardConfiguration boardConfiguration,
+    IConfiguration appConfiguration,
+    Func<IDbAccess> dbAccess,
+    BoardInfo boardInfo,
+    Func<InstallService> installServiceFactory,
+    ILogger<InitializeDb> logger,
+    Func<IRepository<Registry>> registryRepository)
 {
-    /// <summary>
-    /// The next middleware.
-    /// </summary>
-    private readonly RequestDelegate requestDelegate;
-
     /// <summary>
     /// A board exists (checked once, a board is never removed again).
     /// The middleware is created once for the app.
@@ -66,26 +84,6 @@ public class InitializeDb : IHaveServiceLocator
     private readonly static SemaphoreSlim UpgradeLock = new(1, 1);
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="InitializeDb"/> class.
-    /// </summary>
-    /// <param name="next">
-    /// The next middleware.
-    /// </param>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public InitializeDb(RequestDelegate next, IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.requestDelegate = next;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
-    /// <summary>
     /// Initializes the forum modules, then checks the installation and the database (not for the install and error
     /// pages): redirects to the install wizard, to the error page or upgrades the database as needed, otherwise
     /// calls the next middleware.
@@ -99,7 +97,7 @@ public class InitializeDb : IHaveServiceLocator
     public async Task InvokeAsync(HttpContext context)
     {
         // init the modules and run them immediately...
-        var baseModules = this.Get<IModuleManager<IBaseForumModule>>();
+        var baseModules = moduleManager();
         baseModules.GetAll().ForEach(module => module.Init());
 
         var response = context.Response;
@@ -117,26 +115,26 @@ public class InitializeDb : IHaveServiceLocator
 
         if (!path.Contains("/Install") && !path.Contains("/Error"))
         {
-            if (this.Get<IDataCache>().Get("Install") != null)
+            if (dataCache.Get("Install") != null)
             {
-                response.Redirect(this.Get<BoardConfiguration>().Area.IsSet()
-                    ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
+                response.Redirect(boardConfiguration.Area.IsSet()
+                    ? $"/{boardConfiguration.Area}/Install/Install"
                     : "/Install/Install");
 
                 return;
             }
 
-            if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection") == null)
+            if (appConfiguration.GetConnectionString("DefaultConnection") == null)
             {
                 // attempt to create a connection string...
-                response.Redirect(this.Get<BoardConfiguration>().Area.IsSet() ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
+                response.Redirect(boardConfiguration.Area.IsSet() ? $"/{boardConfiguration.Area}/Install/Install"
                     : "/Install/Install");
 
                 return;
             }
 
             // attempt to init the db...
-            if (!this.Get<IDbAccess>().TestConnection(out var errorString))
+            if (!dbAccess().TestConnection(out var errorString))
             {
                 // unable to connect to the DB...
                 context.Session.SetString("StartupException", errorString);
@@ -146,7 +144,7 @@ public class InitializeDb : IHaveServiceLocator
             }
 
             // step 2: validate the database version...
-            var versionType = this.GetRepository<Registry>().ValidateVersion(this.Get<IDataCache>(), this.Get<BoardInfo>().AppVersion);
+            var versionType = registryRepository().ValidateVersion(dataCache, boardInfo.AppVersion);
 
             switch (versionType)
             {
@@ -156,16 +154,16 @@ public class InitializeDb : IHaveServiceLocator
                     break;
                 case DbVersionType.NewInstall:
                     // fake the board settings
-                    BoardContext.Current.BoardSettings = new BoardSettings();
-                    response.Redirect(this.Get<BoardConfiguration>().Area.IsSet()
-                        ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
+                    boardContext().BoardSettings = new BoardSettings();
+                    response.Redirect(boardConfiguration.Area.IsSet()
+                        ? $"/{boardConfiguration.Area}/Install/Install"
                         : "/Install/Install");
                     return;
                 case DbVersionType.Newer:
                     // the pages failed with sql errors of missing or changed columns, an upgrade can't be undone
                     context.Session.SetString(
                         "StartupException",
-                        $"The database belongs to a newer version of YAF.NET (database version {this.GetRepository<Registry>().GetCurrentVersion(this.Get<IDataCache>())}, this YAF.NET {this.Get<BoardInfo>().AppVersionName} needs version {this.Get<BoardInfo>().AppVersion}). This version can't use it: run the forum with the version the database was upgraded to, or restore a backup of the database from before the upgrade.");
+                        $"The database belongs to a newer version of YAF.NET (database version {registryRepository().GetCurrentVersion(dataCache)}, this YAF.NET {boardInfo.AppVersionName} needs version {boardInfo.AppVersion}). This version can't use it: run the forum with the version the database was upgraded to, or restore a backup of the database from before the upgrade.");
 
                     response.Redirect(ForumPages.Error.GetPageName());
                     return;
@@ -175,11 +173,11 @@ public class InitializeDb : IHaveServiceLocator
             // "No data for board ID: 1", the install is continued
             if (!this.boardExists)
             {
-                if (!this.Get<InstallService>().IsForumInstalled)
+                if (!installServiceFactory().IsForumInstalled)
                 {
-                    BoardContext.Current.BoardSettings = new BoardSettings();
-                    response.Redirect(this.Get<BoardConfiguration>().Area.IsSet()
-                        ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
+                    boardContext().BoardSettings = new BoardSettings();
+                    response.Redirect(boardConfiguration.Area.IsSet()
+                        ? $"/{boardConfiguration.Area}/Install/Install"
                         : "/Install/Install");
                     return;
                 }
@@ -188,7 +186,7 @@ public class InitializeDb : IHaveServiceLocator
             }
         }
 
-        await this.requestDelegate(context);
+        await next(context);
     }
 
     /// <summary>
@@ -204,17 +202,17 @@ public class InitializeDb : IHaveServiceLocator
         try
         {
             // upgraded by the request that had the lock before (the cached version can be the old one)
-            this.Get<IDataCache>().Remove(Constants.Cache.Version);
+            dataCache.Remove(Constants.Cache.Version);
 
-            if (this.GetRepository<Registry>().ValidateVersion(this.Get<IDataCache>(), this.Get<BoardInfo>().AppVersion)
+            if (registryRepository().ValidateVersion(dataCache, boardInfo.AppVersion)
                 != DbVersionType.Upgrade)
             {
                 return;
             }
 
             // from the scope of the request: the upgrade uses the identity services of the request
-            // (e.g. the role manager), the middleware has the service locator of the application
-            await BoardContext.Current.ServiceLocator.Get<UpgradeService>().UpgradeAsync();
+            // (e.g. the role manager), the services of the middleware are the ones of the application
+            await boardContext().ServiceLocator.Get<UpgradeService>().UpgradeAsync();
         }
         finally
         {
@@ -230,7 +228,7 @@ public class InitializeDb : IHaveServiceLocator
     /// <returns><see langword="true"/> if the forum was installed by this request.</returns>
     private async Task<bool> InstallFromConfigurationAsync(HttpContext context)
     {
-        var configuration = this.Get<IConfiguration>().GetSection(InstallConfiguration.SectionName)
+        var configuration = appConfiguration.GetSection(InstallConfiguration.SectionName)
             .Get<InstallConfiguration>();
 
         if (configuration is not { IsSet: true })
@@ -241,8 +239,8 @@ public class InitializeDb : IHaveServiceLocator
         }
 
         // without a database the request shows the error (the next request tries again)
-        if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection") == null
-            || !this.Get<IDbAccess>().TestConnection(out _))
+        if (appConfiguration.GetConnectionString("DefaultConnection") == null
+            || !dbAccess().TestConnection(out _))
         {
             return false;
         }
@@ -258,7 +256,7 @@ public class InitializeDb : IHaveServiceLocator
             }
 
             // from the scope of the request: the admin is created with the user manager of the request
-            var installService = BoardContext.Current.ServiceLocator.Get<InstallService>();
+            var installService = boardContext().ServiceLocator.Get<InstallService>();
 
             if (installService.IsForumInstalled)
             {
@@ -267,15 +265,13 @@ public class InitializeDb : IHaveServiceLocator
             }
 
             // fake the board settings
-            BoardContext.Current.BoardSettings = new BoardSettings();
+            boardContext().BoardSettings = new BoardSettings();
 
             var (result, message) =
                 await installService.InstallFromConfigurationAsync(configuration, context.Request.BaseUrl());
 
             // the install is tried once, after an error the wizard is shown
             this.configurationInstallChecked = true;
-
-            var logger = this.Get<ILogger<InitializeDb>>();
 
             if (result)
             {

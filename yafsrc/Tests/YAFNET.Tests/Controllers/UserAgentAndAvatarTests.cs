@@ -306,13 +306,12 @@ public class UserAgentAndAvatarTests
 
         var nextCalled = false;
 
-        await new CheckBannedUserAgents(
-            _ =>
+        await this.board.Create<CheckBannedUserAgents>(
+            (Microsoft.AspNetCore.Http.RequestDelegate)(_ =>
             {
                 nextCalled = true;
                 return Task.CompletedTask;
-            },
-            this.board.Resolve<IServiceLocator>()).InvokeAsync(context);
+            })).InvokeAsync(context);
 
         return (nextCalled, context.Response.StatusCode);
     }

@@ -32,33 +32,18 @@ using YAF.Types.Models;
 /// <summary>
 /// Middleware that blocks the requests from banned IP addresses with <c>403 Forbidden</c>.
 /// </summary>
-public class CheckBannedIps : IHaveServiceLocator
+/// <param name="next">The next middleware.</param>
+/// <param name="boardContext">Gets the current board context.</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="bannedIPRepository">Gets the banned ip repository.</param>
+public class CheckBannedIps(
+    RequestDelegate next,
+    Func<BoardContext> boardContext,
+    IDataCache dataCache,
+    ILogger<CheckBannedIps> logger,
+    Func<IRepository<BannedIP>> bannedIPRepository)
 {
-    /// <summary>
-    /// The next middleware.
-    /// </summary>
-    private readonly RequestDelegate requestDelegate;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="CheckBannedIps"/> class.
-    /// </summary>
-    /// <param name="next">
-    /// The next middleware.
-    /// </param>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public CheckBannedIps(RequestDelegate next, IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.requestDelegate = next;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Responds with <c>403 Forbidden</c> if the client IP address (also behind a reverse proxy) matches a banned
     /// IP mask (logged if <see cref="BoardSettings.LogBannedIP"/> is on), otherwise calls the next middleware.
@@ -76,14 +61,19 @@ public class CheckBannedIps : IHaveServiceLocator
 
         try
         {
-            bannedIPs = this.Get<IDataCache>().GetOrSet(
+            bannedIPs = dataCache.GetOrSet(
                 Constants.Cache.BannedIP,
-                () => this.GetRepository<BannedIP>().Get(x => x.BoardID == BoardContext.Current.PageBoardID)
-                    .Select(x => x.Mask.Trim()).ToList());
+                () =>
+                    {
+                        var boardId = boardContext().PageBoardID;
+
+                        return bannedIPRepository().Get(x => x.BoardID == boardId)
+                            .Select(x => x.Mask.Trim()).ToList();
+                    });
         }
         catch (Exception)
         {
-            await this.requestDelegate(context);
+            await next(context);
 
             return;
         }
@@ -94,14 +84,14 @@ public class CheckBannedIps : IHaveServiceLocator
         // check for this user in the list...
         if (bannedIPs is null || ipToCheck.IsNotSet() || !bannedIPs.Exists(row => IPHelper.IsBanned(row, ipToCheck)))
         {
-            await this.requestDelegate(context);
+            await next(context);
 
             return;
         }
 
-        if (BoardContext.Current.BoardSettings.LogBannedIP)
+        if (boardContext().BoardSettings.LogBannedIP)
         {
-            this.Get<ILogger<CheckBannedIps>>().Log(
+            logger.Log(
                 null,
                 "Banned IP Blocked",
                 $"""
