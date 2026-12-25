@@ -83,6 +83,7 @@ public class NotifyFriendsBanControllerTests
             {
                 b.RegisterInstance(this.displayName).As<IUserDisplayName>();
                 b.RegisterType<Friends>().As<IFriends>();
+                b.RegisterInstance(Substitute.For<IActivityStream>()).As<IActivityStream>();
                 b.RegisterInstance(Substitute.For<ISessionService>()).As<ISessionService>();
                 b.RegisterType<ServiceLocatorEventRaiser>().As<IRaiseEvent>();
                 b.RegisterType<ClearCacheOnEvents>().AsImplementedInterfaces();

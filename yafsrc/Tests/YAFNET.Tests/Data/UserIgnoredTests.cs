@@ -165,6 +165,9 @@ public class UserIgnoredTests
 
     private UserIgnored CreateService()
     {
-        return new UserIgnored(this.board.Resolve<IHttpContextAccessor>(), this.board.Resolve<IServiceLocator>());
+        return new UserIgnored(
+            this.board.Resolve<IHttpContextAccessor>(),
+            this.board.Current,
+            this.board.Current.GetRepository<IgnoreUser>());
     }
 }

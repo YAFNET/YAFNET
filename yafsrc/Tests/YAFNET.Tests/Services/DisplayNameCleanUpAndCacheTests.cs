@@ -70,7 +70,7 @@ public class DisplayNameCleanUpAndCacheTests
         this.db.AddUser("bob", u => u.DisplayName = "Bob Builder");
         this.db.AddUser("other-board", u => u.BoardID = 2);
 
-        var names = new DefaultUserDisplayName(this.board.Current.ServiceLocator);
+        var names = new DefaultUserDisplayName(() => this.board.BoardSettings, this.board.Current.GetRepository<User>());
 
         this.board.BoardSettings.EnableDisplayName = false;
         names.FindUserByName("alice").ID.Should().Be(alice);

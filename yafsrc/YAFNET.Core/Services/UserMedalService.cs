@@ -31,24 +31,14 @@ using YAF.Types.Models;
 /// <summary>
 /// Class to get the User Medals
 /// </summary>
-public class UserMedalService : IUserMedalService, IHaveServiceLocator
+/// <param name="medalRepository">The medal repository.</param>
+/// <param name="dataCache">The data cache.</param>
+/// <param name="boardFolders">The folders of the board.</param>
+public class UserMedalService(
+    IRepository<Medal> medalRepository,
+    IDataCache dataCache,
+    BoardFolders boardFolders) : IUserMedalService
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="UserMedalService"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public UserMedalService(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Gets the HTML of the medals of a user (a list of the medal images, without the hidden medals). The medals are
     /// cached for 10 minutes.
@@ -60,9 +50,9 @@ public class UserMedalService : IUserMedalService, IHaveServiceLocator
         var key = string.Format(Constants.Cache.UserMedals, userId);
 
         // get the medals cached...
-        var userMedals = this.Get<IDataCache>().GetOrSet(
+        var userMedals = dataCache.GetOrSet(
             key,
-            () => this.GetRepository<Medal>().ListUserMedals(userId),
+            () => medalRepository.ListUserMedals(userId),
             TimeSpan.FromMinutes(10));
 
         if (userMedals.Count == 0)
@@ -90,7 +80,7 @@ public class UserMedalService : IUserMedalService, IHaveServiceLocator
                     "<li class=\"list-inline-item\"><img src=\"/{2}/{0}\" alt=\"{1}\" title=\"{1}\" data-bs-toggle=\"tooltip\"></li>",
                     HttpUtility.HtmlAttributeEncode(medal.MedalURL),
                     HttpUtility.HtmlAttributeEncode(title),
-                    this.Get<BoardFolders>().Medals);
+                    boardFolders.Medals);
             });
 
        return $"<ul class=\"list-inline d-inline\">{ribbonBar}{medals}</ul>";

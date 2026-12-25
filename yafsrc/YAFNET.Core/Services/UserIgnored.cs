@@ -31,7 +31,13 @@ using YAF.Types.Models;
 /// <summary>
 /// The users the current user ignores (the list is kept in the session).
 /// </summary>
-public class UserIgnored : IUserIgnored, IHaveServiceLocator
+/// <param name="contextAccessor">The context accessor.</param>
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="ignoreUserRepository">The ignored user repository.</param>
+public class UserIgnored(
+    IHttpContextAccessor contextAccessor,
+    BoardContext boardContext,
+    IRepository<IgnoreUser> ignoreUserRepository) : IUserIgnored
 {
     /// <summary>
     ///   The ids of the users the current user ignores, loaded on first use.
@@ -39,25 +45,9 @@ public class UserIgnored : IUserIgnored, IHaveServiceLocator
     private List<int> _userIgnoreList;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="UserIgnored"/> class.
-    /// </summary>
-    /// <param name="contextAccessor">The context accessor.</param>
-    /// <param name="serviceLocator">The service locator.</param>
-    public UserIgnored(IHttpContextAccessor contextAccessor, IServiceLocator serviceLocator)
-    {
-        this.SessionState = contextAccessor.HttpContext.Session;
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
     /// Gets or sets the session of the current request.
     /// </summary>
-    public ISession SessionState { get; set; }
-
-    /// <summary>
-    ///     Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
+    public ISession SessionState { get; set; } = contextAccessor.HttpContext.Session;
 
     /// <summary>
     /// Adds a user to the users the current user ignores (not the current user itself).
@@ -69,12 +59,12 @@ public class UserIgnored : IUserIgnored, IHaveServiceLocator
     public async Task AddIgnoredAsync(int ignoredUserId)
     {
         // nobody can ignore themselves
-        if (ignoredUserId == BoardContext.Current.PageUserID)
+        if (ignoredUserId == boardContext.PageUserID)
         {
             return;
         }
 
-        await this.GetRepository<IgnoreUser>().AddIgnoredUserAsync(BoardContext.Current.PageUserID, ignoredUserId);
+        await ignoreUserRepository.AddIgnoredUserAsync(boardContext.PageUserID, ignoredUserId);
         this.ClearIgnoreCache();
     }
 
@@ -84,7 +74,7 @@ public class UserIgnored : IUserIgnored, IHaveServiceLocator
     public void ClearIgnoreCache()
     {
         // clear for the session
-        this.SessionState.Remove(string.Format(Constants.Cache.UserIgnoreList, BoardContext.Current.PageUserID));
+        this.SessionState.Remove(string.Format(Constants.Cache.UserIgnoreList, boardContext.PageUserID));
     }
 
     /// <summary>
@@ -98,7 +88,7 @@ public class UserIgnored : IUserIgnored, IHaveServiceLocator
     /// </returns>
     public async Task<bool> IsIgnoredAsync(int ignoredUserId)
     {
-        this._userIgnoreList ??= await this.UserIgnoredListAsync(BoardContext.Current.PageUserID);
+        this._userIgnoreList ??= await this.UserIgnoredListAsync(boardContext.PageUserID);
 
         return this._userIgnoreList.Count > 0 && this._userIgnoreList.Contains(ignoredUserId);
     }
@@ -112,7 +102,7 @@ public class UserIgnored : IUserIgnored, IHaveServiceLocator
     /// <returns>A task that completes when the user was removed.</returns>
     public async Task RemoveIgnoredAsync(int ignoredUserId)
     {
-        await this.GetRepository<IgnoreUser>().DeleteAsync(BoardContext.Current.PageUserID, ignoredUserId);
+        await ignoreUserRepository.DeleteAsync(boardContext.PageUserID, ignoredUserId);
         this.ClearIgnoreCache();
     }
 
@@ -140,7 +130,7 @@ public class UserIgnored : IUserIgnored, IHaveServiceLocator
         }
 
         // get fresh values
-        var users = await this.GetRepository<IgnoreUser>().GetAsync(i => i.UserID == userId);
+        var users = await ignoreUserRepository.GetAsync(i => i.UserID == userId);
 
         users
             .ForEach(user => userList.Add(user.IgnoredUserID));

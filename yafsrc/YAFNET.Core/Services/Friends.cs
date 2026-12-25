@@ -31,28 +31,22 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The friends (buddies) of the current user and the friend requests.
 /// </summary>
-public class Friends : IFriends, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="buddyRepository">The buddy repository.</param>
+/// <param name="userDisplayName">The names of the users.</param>
+/// <param name="activityStream">The activity stream.</param>
+/// <param name="raiseEvent">The event raiser.</param>
+public class Friends(
+    BoardContext boardContext,
+    IRepository<Buddy> buddyRepository,
+    IUserDisplayName userDisplayName,
+    IActivityStream activityStream,
+    IRaiseEvent raiseEvent) : IFriends
 {
     /// <summary>
     /// The users of the buddy list of the page user, see <see cref="IsBuddy"/>.
     /// </summary>
     private (int UserId, HashSet<int> BuddyIds)? buddyUserIds;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Friends"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public Friends(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
     /// Adds a buddy request.
@@ -69,8 +63,8 @@ public class Friends : IFriends, IHaveServiceLocator
     {
         this.ClearCache(toUserId);
 
-        return this.GetRepository<Buddy>().AddRequest(
-            BoardContext.Current.PageUserID,
+        return buddyRepository.AddRequest(
+            boardContext.PageUserID,
             toUserId);
     }
 
@@ -79,7 +73,7 @@ public class Friends : IFriends, IHaveServiceLocator
     /// </summary>
     public void ApproveAllRequests()
     {
-        var users = this.GetRepository<Buddy>().GetReceivedRequests(BoardContext.Current.PageUserID);
+        var users = buddyRepository.GetReceivedRequests(boardContext.PageUserID);
 
         users.ForEach(user => this.ApproveRequest(user));
     }
@@ -97,25 +91,25 @@ public class Friends : IFriends, IHaveServiceLocator
     {
         this.ClearCache(toUser.UserID);
 
-        var currentUser = BoardContext.Current.PageUser;
+        var currentUser = boardContext.PageUser;
 
         // the other user is already a friend of the current user: only the approval is new
-        var isFriend = this.GetRepository<Buddy>().Exists(
+        var isFriend = buddyRepository.Exists(
             x => x.FromUserID == currentUser.ID && x.ToUserID == toUser.UserID);
 
-        if (!this.GetRepository<Buddy>().ApproveRequest(toUser, currentUser))
+        if (!buddyRepository.ApproveRequest(toUser, currentUser))
         {
             return false;
         }
 
         if (currentUser.Activity)
         {
-            this.Get<IActivityStream>().AddBecomeFriendsToStream(currentUser.ID, toUser.UserID);
+            activityStream.AddBecomeFriendsToStream(currentUser.ID, toUser.UserID);
         }
 
         if (!isFriend && toUser.Activity)
         {
-            this.Get<IActivityStream>().AddBecomeFriendsToStream(toUser.UserID, currentUser.ID);
+            activityStream.AddBecomeFriendsToStream(toUser.UserID, currentUser.ID);
         }
 
         return true;
@@ -129,8 +123,8 @@ public class Friends : IFriends, IHaveServiceLocator
     {
         this.buddyUserIds = null;
 
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(BoardContext.Current.PageUserID));
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
+        raiseEvent.Raise(new UpdateUserEvent(boardContext.PageUserID));
+        raiseEvent.Raise(new UpdateUserEvent(userId));
     }
 
     /// <summary>
@@ -138,7 +132,7 @@ public class Friends : IFriends, IHaveServiceLocator
     /// </summary>
     public void DenyAllRequests()
     {
-        var users = this.GetRepository<Buddy>().GetReceivedRequests(BoardContext.Current.PageUserID)
+        var users = buddyRepository.GetReceivedRequests(boardContext.PageUserID)
             .Where(x => Convert.ToDateTime(x.Requested).AddDays(14) < DateTime.UtcNow);
 
         users.ForEach(user => this.DenyRequest(user.UserID));
@@ -154,9 +148,9 @@ public class Friends : IFriends, IHaveServiceLocator
     {
         this.ClearCache(fromUserId);
 
-        this.GetRepository<Buddy>().DenyRequest(
+        buddyRepository.DenyRequest(
             fromUserId,
-            BoardContext.Current.PageUserID);
+            boardContext.PageUserID);
     }
 
     /// <summary>
@@ -170,18 +164,18 @@ public class Friends : IFriends, IHaveServiceLocator
     /// </returns>
     public bool IsBuddy(int buddyUserId)
     {
-        if (buddyUserId == BoardContext.Current.PageUserID)
+        if (buddyUserId == boardContext.PageUserID)
         {
             return true;
         }
 
         // the users of the buddy list (also the requests), loaded once: a topic page asks for every post twice
-        var userId = BoardContext.Current.PageUserID;
+        var userId = boardContext.PageUserID;
 
         if (this.buddyUserIds?.UserId != userId)
         {
             this.buddyUserIds = (userId,
-                [.. this.GetRepository<Buddy>().Get(x => x.FromUserID == userId).Select(x => x.ToUserID)]);
+                [.. buddyRepository.Get(x => x.FromUserID == userId).Select(x => x.ToUserID)]);
         }
 
         return this.buddyUserIds.Value.BuddyIds.Contains(buddyUserId);
@@ -200,8 +194,8 @@ public class Friends : IFriends, IHaveServiceLocator
     {
         this.ClearCache(toUserId);
 
-        this.GetRepository<Buddy>().Remove(BoardContext.Current.PageUserID, toUserId);
+        buddyRepository.Remove(boardContext.PageUserID, toUserId);
 
-        return this.Get<IUserDisplayName>().GetNameById(toUserId);
+        return userDisplayName.GetNameById(toUserId);
     }
 }

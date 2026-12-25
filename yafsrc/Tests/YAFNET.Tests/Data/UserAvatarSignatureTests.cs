@@ -76,6 +76,7 @@ public class UserAvatarSignatureTests
                 b.RegisterInstance(environment).As<IWebHostEnvironment>();
                 b.RegisterType<BoardFolders>().AsSelf();
                 b.RegisterType<Avatars>().As<IAvatars>();
+                b.RegisterInstance(Substitute.For<Microsoft.AspNetCore.Mvc.IUrlHelper>());
                 b.RegisterInstance(new BoardConfiguration());
             },
             useDatabase: true);

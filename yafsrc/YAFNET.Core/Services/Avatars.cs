@@ -37,33 +37,20 @@ using YAF.Types.Objects.Model;
 /// Gets the urls of the avatars of the users: the uploaded image (if the board allows uploads), a local avatar path,
 /// or the generated text avatar.
 /// </summary>
-public class Avatars : IAvatars, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="userRepository">The user repository.</param>
+/// <param name="urlHelper">Gets the url helper (it needs a request, a local avatar path does not).</param>
+/// <param name="environment">The web host environment.</param>
+/// <param name="boardFolders">The folders of the board.</param>
+public class Avatars(
+    BoardContext boardContext,
+    Func<BoardSettings> boardSettings,
+    IRepository<User> userRepository,
+    Func<IUrlHelper> urlHelper,
+    IWebHostEnvironment environment,
+    BoardFolders boardFolders) : IAvatars
 {
-    /// <summary>
-    /// The board settings.
-    /// </summary>
-    private readonly BoardSettings boardSettings;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Avatars"/> class.
-    /// </summary>
-    /// <param name="boardSettings">
-    /// The board settings.
-    /// </param>
-    /// <param name="serviceLocator">
-    /// The service Locator.
-    /// </param>
-    public Avatars(BoardSettings boardSettings, IServiceLocator serviceLocator)
-    {
-        this.boardSettings = boardSettings;
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Gets the avatar url of the current user.
     /// </summary>
@@ -72,7 +59,7 @@ public class Avatars : IAvatars, IHaveServiceLocator
     /// </returns>
     public string GetAvatarUrlForCurrentUser()
     {
-        return this.GetAvatarUrlForUser(BoardContext.Current.PageUser);
+        return this.GetAvatarUrlForUser(boardContext.PageUser);
     }
 
     /// <summary>
@@ -111,9 +98,9 @@ public class Avatars : IAvatars, IHaveServiceLocator
     {
         var avatarUrl = string.Empty;
 
-        if (this.boardSettings.AvatarUpload && hasAvatarImage)
+        if (boardSettings().AvatarUpload && hasAvatarImage)
         {
-            avatarUrl = this.Get<IUrlHelper>().Action(
+            avatarUrl = urlHelper().Action(
                 "GetResponseLocalAvatar",
                 "Avatar",
                 new { userId });
@@ -127,7 +114,7 @@ public class Avatars : IAvatars, IHaveServiceLocator
         // Return NoAvatar Image is no Avatar available for that user.
         if (avatarUrl.IsNotSet())
         {
-            avatarUrl = this.Get<IUrlHelper>().Action(
+            avatarUrl = urlHelper().Action(
                 "GetTextAvatar",
                 "Avatar",
                 new { userId });
@@ -155,7 +142,7 @@ public class Avatars : IAvatars, IHaveServiceLocator
         }
 
         // only the columns of the avatar, not the uploaded images
-        var avatars = this.GetRepository<User>().DbAccess.Execute(
+        var avatars = userRepository.DbAccess.Execute(
             db =>
             {
                 var expression = db.From<User>();
@@ -185,15 +172,15 @@ public class Avatars : IAvatars, IHaveServiceLocator
     /// </returns>
     public async Task DeleteAvatarAsync(int userId)
     {
-        var user = await this.GetRepository<User>().GetByIdAsync(userId);
+        var user = await userRepository.GetByIdAsync(userId);
 
         // Delete File if Avatar was uploaded, only files inside the uploads folder
         if (user.Avatar.IsSet() && user.Avatar.StartsWith('/'))
         {
-            var webRootPath = this.Get<IWebHostEnvironment>().WebRootPath;
+            var webRootPath = environment.WebRootPath;
 
             var uploadsFolder = Path.GetFullPath(
-                Path.Combine(webRootPath, this.Get<BoardFolders>().Uploads))
+                Path.Combine(webRootPath, boardFolders.Uploads))
                 .TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
 
             var filePath = Path.GetFullPath(
@@ -205,6 +192,6 @@ public class Avatars : IAvatars, IHaveServiceLocator
             }
         }
 
-        await this.GetRepository<User>().ClearAvatarAsync(userId);
+        await userRepository.ClearAvatarAsync(userId);
     }
 }

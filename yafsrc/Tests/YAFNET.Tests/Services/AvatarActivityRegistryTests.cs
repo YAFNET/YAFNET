@@ -70,6 +70,8 @@ public class AvatarActivityRegistryTests
             b =>
             {
                 b.RegisterType<Avatars>().As<IAvatars>();
+                b.RegisterInstance(Substitute.For<Microsoft.AspNetCore.Hosting.IWebHostEnvironment>());
+                b.RegisterType<BoardFolders>().AsSelf();
                 b.RegisterType<SessionService>().As<ISessionService>();
                 b.RegisterInstance(urlHelper).As<IUrlHelper>();
             },

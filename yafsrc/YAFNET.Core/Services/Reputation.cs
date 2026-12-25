@@ -24,24 +24,12 @@ namespace YAF.Core.Services;
 /// <summary>
 /// Creates the reputation bar of the users and checks if a user can vote again.
 /// </summary>
-public class Reputation : IReputation, IHaveServiceLocator
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="localization">Gets the texts in the language of the current user.</param>
+public class Reputation(
+    System.Func<BoardSettings> boardSettings,
+    System.Func<ILocalization> localization) : IReputation
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Reputation"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public Reputation(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Checks if a user can vote for the reputation of a user again: the last vote is more than 24 hours ago.
     /// </summary>
@@ -76,17 +64,15 @@ public class Reputation : IReputation, IHaveServiceLocator
     /// </returns>
     public string GenerateReputationBar(int points, int userId)
     {
-        var reputation = this.Get<IReputation>();
-
-        var percentage = reputation.ConvertPointsToPercentage(points);
+        var percentage = this.ConvertPointsToPercentage(points);
 
         var percentageText = percentage.ToString("0.#", CultureInfo.InvariantCulture);
 
-        var text = reputation.GetReputationBarText(percentage);
+        var text = this.GetReputationBarText(percentage);
 
         return $"""
                 <div class="progress" role="progressbar" aria-label="{text}" aria-valuenow="{percentageText}" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar progress-bar-striped{reputation.GetReputationBarColor(percentage)}" style="width:{percentageText}%;"></div>
+                    <div class="progress-bar progress-bar-striped{this.GetReputationBarColor(percentage)}" style="width:{percentageText}%;"></div>
                 </div>
                 <div class="small text-body-secondary mt-1">{percentageText}% ({text})</div>
                 """;
@@ -111,7 +97,7 @@ public class Reputation : IReputation, IHaveServiceLocator
                 _ => "EXALTED"
             };
 
-        return this.Get<ILocalization>().GetText("REPUTATION_VALUES", name);
+        return localization().GetText("REPUTATION_VALUES", name);
     }
 
     /// <summary>
@@ -142,7 +128,7 @@ public class Reputation : IReputation, IHaveServiceLocator
     /// <returns>The percentage (0 to 100).</returns>
     public float ConvertPointsToPercentage(int points)
     {
-        var settings = this.Get<BoardSettings>();
+        var settings = boardSettings();
 
         var maxValue = System.Math.Max(settings.ReputationMaxPositive, 1);
 
@@ -170,7 +156,7 @@ public class Reputation : IReputation, IHaveServiceLocator
     /// <returns>The level, -3 to 3.</returns>
     private int GetReputationLevel(float percentage)
     {
-        var neutral = this.Get<BoardSettings>().ReputationAllowNegative ? 50f : 0f;
+        var neutral = boardSettings().ReputationAllowNegative ? 50f : 0f;
 
         if (percentage > neutral)
         {

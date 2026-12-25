@@ -33,7 +33,17 @@ using YAF.Types.Objects.Model;
 /// <summary>
 ///  Creates the reactions box of the posts (the reactions are stored as thanks).
 /// </summary>
-public class Reactions : IReactions, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="localization">Gets the texts in the language of the current user.</param>
+/// <param name="thanksRepository">The thanks repository.</param>
+/// <param name="dateTimeService">The date and time service.</param>
+public class Reactions(
+    BoardContext boardContext,
+    Func<BoardSettings> boardSettings,
+    Func<ILocalization> localization,
+    IRepository<Thanks> thanksRepository,
+    IDateTimeService dateTimeService) : IReactions
 {
     /// <summary>
     /// The emojis of the reactions (as HTML entities).
@@ -58,22 +68,6 @@ public class Reactions : IReactions, IHaveServiceLocator
     private ILookup<int, Tuple<Thanks, User>> loadedReactions;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="Reactions"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public Reactions(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
-    /// <summary>
     /// Creates the reaction info of the message for the current user.
     /// </summary>
     /// <param name="messageId">
@@ -84,12 +78,12 @@ public class Reactions : IReactions, IHaveServiceLocator
     /// </returns>
     public ReactionInfo GetReactionInfo(int messageId)
     {
-        var reactions = this.GetRepository<Thanks>().MessageGetThanksList(messageId);
+        var reactions = thanksRepository.MessageGetThanksList(messageId);
 
         return new ReactionInfo
                    {
                        MessageID = messageId,
-                       UserReaction = UserReaction(reactions),
+                       UserReaction = this.UserReaction(reactions),
                        ReactionsHtml = this.CreateHtml(messageId, reactions, true)
                    };
     }
@@ -111,7 +105,7 @@ public class Reactions : IReactions, IHaveServiceLocator
     {
         var reactions = this.loadedReactions is not null && this.loadedMessageIds.Contains(messageId)
                             ? [.. this.loadedReactions[messageId]]
-                            : this.GetRepository<Thanks>().MessageGetThanksList(messageId);
+                            : thanksRepository.MessageGetThanksList(messageId);
 
         return this.CreateHtml(messageId, reactions, canReact);
     }
@@ -123,7 +117,7 @@ public class Reactions : IReactions, IHaveServiceLocator
 
         // the messages without reactions need no query
         this.loadedMessageIds = [.. page.Select(m => m.MessageID)];
-        this.loadedReactions = this.GetRepository<Thanks>()
+        this.loadedReactions = thanksRepository
             .MessagesGetThanksList([.. page.Where(m => m.ThanksNumber > 0).Select(m => m.MessageID)]);
     }
 
@@ -136,9 +130,9 @@ public class Reactions : IReactions, IHaveServiceLocator
     /// <returns>
     /// The reaction, or 0 if the user has not reacted.
     /// </returns>
-    private static int UserReaction(List<Tuple<Thanks, User>> reactions)
+    private int UserReaction(List<Tuple<Thanks, User>> reactions)
     {
-        var userId = BoardContext.Current.PageUserID;
+        var userId = boardContext.PageUserID;
 
         return reactions.Find(r => r.Item1.ThanksFromUserID == userId)?.Item1.Reaction ?? 0;
     }
@@ -162,8 +156,8 @@ public class Reactions : IReactions, IHaveServiceLocator
     /// </returns>
     private string CreateHtml(int messageId, List<Tuple<Thanks, User>> reactions, bool canReact)
     {
-        var showNames = !BoardContext.Current.IsGuest;
-        var userReaction = UserReaction(reactions);
+        var showNames = !boardContext.IsGuest;
+        var userReaction = this.UserReaction(reactions);
 
         var html = new StringBuilder();
 
@@ -203,7 +197,7 @@ public class Reactions : IReactions, IHaveServiceLocator
         if (canReact)
         {
             // a dropdown toggle can't have a tooltip too, the tooltip is on the content of the button
-            var reactTitle = WebUtility.HtmlEncode(this.Get<ILocalization>().GetText("BUTTON", "BUTTON_REACT_TT"));
+            var reactTitle = WebUtility.HtmlEncode(localization().GetText("BUTTON", "BUTTON_REACT_TT"));
 
             html.Append(
                 $"""<span class="dropup"><button type="button" class="btn btn-link p-0 reaction-picker" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{reactTitle}"><span class="d-inline-block px-2 py-1" data-bs-toggle="tooltip" data-bs-animation="false" data-bs-trigger="hover" title="{reactTitle}"><i class="far fa-face-smile"></i></span></button><span class="dropdown-menu reaction-picker-menu"><span class="reaction-picker-bar">""");
@@ -236,7 +230,7 @@ public class Reactions : IReactions, IHaveServiceLocator
     /// </returns>
     private string ReactionName(ReactionType reaction)
     {
-        return this.Get<ILocalization>().GetText("BUTTON", $"REACTION_{reaction.ToString().ToUpperInvariant()}");
+        return localization().GetText("BUTTON", $"REACTION_{reaction.ToString().ToUpperInvariant()}");
     }
 
     /// <summary>
@@ -255,10 +249,10 @@ public class Reactions : IReactions, IHaveServiceLocator
     {
         var name = new UnicodeEncoder().XSSEncode(user.DisplayOrUserName());
 
-        return this.Get<BoardSettings>().ShowThanksDate
-                   ? $"{name} {this.Get<ILocalization>().GetTextFormatted(
+        return boardSettings().ShowThanksDate
+                   ? $"{name} {localization().GetTextFormatted(
                        "ONDATE",
-                       this.Get<IDateTimeService>().FormatDateShort(thanks.ThanksDate))}"
+                       dateTimeService.FormatDateShort(thanks.ThanksDate))}"
                    : name;
     }
 }

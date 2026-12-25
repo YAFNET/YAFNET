@@ -75,6 +75,7 @@ public class PollForumTaskFriendTests
                 b.RegisterInstance(this.tasks).As<ITaskModuleManager>();
                 b.RegisterInstance(this.session).As<ISessionService>();
                 b.RegisterType<Friends>().As<IFriends>();
+                b.RegisterInstance(Substitute.For<IActivityStream>()).As<IActivityStream>();
                 b.RegisterInstance(Substitute.For<IUserDisplayName>()).As<IUserDisplayName>();
             },
             useDatabase: true);

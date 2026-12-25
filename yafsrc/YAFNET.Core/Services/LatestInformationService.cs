@@ -37,7 +37,13 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// Latest Information service class
 /// </summary>
-public class LatestInformationService : IHaveServiceLocator, ILatestInformationService
+/// <param name="httpClientFactory">The factory of the http clients.</param>
+/// <param name="dbAccess">Gets the database access (it fails for an unknown data provider).</param>
+/// <param name="logger">The logger.</param>
+public class LatestInformationService(
+    IHttpClientFactory httpClientFactory,
+    Func<IDbAccess> dbAccess,
+    ILogger<LatestInformationService> logger) : ILatestInformationService
 {
     /// <summary>
     /// The release package name for each database provider.
@@ -52,22 +58,6 @@ public class LatestInformationService : IHaveServiceLocator, ILatestInformationS
     };
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="LatestInformationService"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public LatestInformationService(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
-    /// <summary>
     /// Gets the latest 4.x release of YAF.NET from GitHub: <c>Version</c>, <c>VersionDate</c> and <c>UpgradeUrl</c>.
     /// An error is logged.
     /// </summary>
@@ -78,7 +68,7 @@ public class LatestInformationService : IHaveServiceLocator, ILatestInformationS
 
         try
         {
-            var client = this.Get<IHttpClientFactory>().CreateClient();
+            var client = httpClientFactory.CreateClient();
 
             client.DefaultRequestHeaders.UserAgent.ParseAdd("YAF.NET");
 
@@ -96,7 +86,7 @@ public class LatestInformationService : IHaveServiceLocator, ILatestInformationS
         }
         catch (Exception x)
         {
-            this.Get<ILogger<LatestInformationService>>().LatestInformationFailed(x);
+            logger.LatestInformationFailed(x);
         }
 
         return version;
@@ -114,11 +104,11 @@ public class LatestInformationService : IHaveServiceLocator, ILatestInformationS
 
         try
         {
-            providerName = this.Get<IDbAccess>().Information.ProviderName;
+            providerName = dbAccess().Information.ProviderName;
         }
         catch (Exception x)
         {
-            this.Get<ILogger<LatestInformationService>>().DatabaseProviderUnknown(x);
+            logger.DatabaseProviderUnknown(x);
         }
 
         if (providerName != null && PackageNames.TryGetValue(providerName, out var packageName))

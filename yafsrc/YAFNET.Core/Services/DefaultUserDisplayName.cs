@@ -21,6 +21,7 @@
 
 namespace YAF.Core.Services;
 
+using System;
 using System.Collections.Generic;
 
 using YAF.Types.Models;
@@ -29,22 +30,12 @@ using YAF.Types.Models;
 /// Finds users by their name and gets their names: the display name if the board uses display names, otherwise
 /// the user name.
 /// </summary>
-public class DefaultUserDisplayName : IUserDisplayName, IHaveServiceLocator
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+/// <param name="userRepository">The user repository.</param>
+public class DefaultUserDisplayName(
+    Func<BoardSettings> boardSettings,
+    IRepository<User> userRepository) : IUserDisplayName
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="DefaultUserDisplayName"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">The service locator.</param>
-    public DefaultUserDisplayName(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Finds the users of the board whose (display) name contains a text.
     /// </summary>
@@ -54,12 +45,15 @@ public class DefaultUserDisplayName : IUserDisplayName, IHaveServiceLocator
     /// </returns>
     public IList<User> FindUserContainsName(string contains)
     {
-        return this.Get<BoardSettings>().EnableDisplayName
-                   ? this.GetRepository<User>().Get(
+        var settings = boardSettings();
+        var boardId = settings.BoardId;
+
+        return settings.EnableDisplayName
+                   ? userRepository.Get(
                        u => u.DisplayName.Contains(contains) &&
-                            u.BoardID == this.Get<BoardSettings>().BoardId)
-                   : this.GetRepository<User>().Get(
-                       u => u.Name.Contains(contains) && u.BoardID == this.Get<BoardSettings>().BoardId);
+                            u.BoardID == boardId)
+                   : userRepository.Get(
+                       u => u.Name.Contains(contains) && u.BoardID == boardId);
     }
 
     /// <summary>
@@ -73,12 +67,15 @@ public class DefaultUserDisplayName : IUserDisplayName, IHaveServiceLocator
     /// </returns>
     public User FindUserByName(string name)
     {
-        return this.Get<BoardSettings>().EnableDisplayName
-                   ? this.GetRepository<User>().GetSingle(
+        var settings = boardSettings();
+        var boardId = settings.BoardId;
+
+        return settings.EnableDisplayName
+                   ? userRepository.GetSingle(
                        u => u.DisplayName == name &&
-                            u.BoardID == this.Get<BoardSettings>().BoardId)
-                   : this.GetRepository<User>().GetSingle(
-                       u => u.Name == name && u.BoardID == this.Get<BoardSettings>().BoardId);
+                            u.BoardID == boardId)
+                   : userRepository.GetSingle(
+                       u => u.Name == name && u.BoardID == boardId);
     }
 
     /// <summary>
@@ -92,7 +89,7 @@ public class DefaultUserDisplayName : IUserDisplayName, IHaveServiceLocator
     /// </returns>
     public string GetNameById(int userId)
     {
-        var user = this.GetRepository<User>().GetById(userId);
+        var user = userRepository.GetById(userId);
 
         return user?.DisplayOrUserName();
     }
