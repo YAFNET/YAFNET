@@ -68,7 +68,8 @@ public class PrintTopicModel : ForumPage
     /// <param name="t">The topic Id.</param>
     public async Task<IActionResult> OnGetAsync(int? t = null)
     {
-        if (!t.HasValue || !this.PageBoardContext.ForumReadAccess)
+        // without a topic (unknown, or in a disabled category) the read access is the access to the forum of the address
+        if (!t.HasValue || this.PageBoardContext.PageTopic is null || !this.PageBoardContext.ForumReadAccess)
         {
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }

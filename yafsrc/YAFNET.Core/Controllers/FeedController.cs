@@ -123,7 +123,7 @@ public class Feed : ForumBaseController
     /// Gets the feed of the posts of a topic. Needs the feed links to be on, read access to the forum and the
     /// feed access permission of the board settings.
     /// </summary>
-    /// <param name="t">The topic identifier.</param>
+    /// <param name="t">The topic identifier (must be the topic of the page, a post in the address can be of another one).</param>
     /// <returns>The feed, or not found when the feed is off, the user lacks the permission or the feed could not be created.</returns>
     [Produces("application/atom+xml")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
@@ -135,6 +135,13 @@ public class Feed : ForumBaseController
             !this.Get<BoardSettings>().ShowAtomLink || !(this.PageBoardContext.ForumReadAccess && this
                 .Get<IPermissions>()
                 .Check(this.Get<BoardSettings>().PostsFeedAccess)))
+        {
+            return this.NotFound();
+        }
+
+        // the read access is the access to the forum of the page topic, with a post id (m) in the address that is the
+        // topic of the post and not the requested topic
+        if (this.PageBoardContext.PageTopic?.ID != t)
         {
             return this.NotFound();
         }

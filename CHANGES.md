@@ -58,6 +58,7 @@ YetAnotherForum.NET Changelog
 * Event Log, Audit Log and Spam Log: an entry that was written after its user was deleted was not listed, e.g. "User ... was deleted by the automatic spam check system"; it is listed without a user now
 * Admin > Edit User: the tab "Kill User" failed when the editor was open for a longer time (the cached user was gone), it opens the editor again now like the other tabs
 * My Account: the page failed for a member who had thanked a member that was deleted with an old version (before March 2023 the activities with a user were kept when the user was deleted); these activities are skipped now
+* Security: a member could read the topics of a forum without access with the Atom feed of the posts, if the address also had the id of a post the member can read (with the feed open for everyone also guests; only with "Show Atom link" turned on, GHSA-3xm6-vr7h-vch9), the topic must be the topic the access was checked for now
 
 
 # YetAnotherForum.NET v4.2.2
