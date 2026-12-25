@@ -208,7 +208,7 @@ public class SubscriptionsModel : ProfilePage
     /// </param>
     public async Task<IActionResult> OnPostUnsubscribeForumsAsync(int forums = 0, int topics = 0)
     {
-        var items = this.Input.Forums.Where(x => x.Selected).Select(x => x.ID).ToList();
+        var items = (this.Input.Forums ?? []).Where(x => x.Selected).Select(x => x.ID).ToList();
 
         if (items.Count != 0)
         {
@@ -238,7 +238,7 @@ public class SubscriptionsModel : ProfilePage
     /// </param>
     public async Task<IActionResult> OnPostUnsubscribeTopicsAsync(int forums = 0, int topics = 0)
     {
-        var items = this.Input.Topics.Where(x => x.Selected).Select(x => x.ID).ToList();
+        var items = (this.Input.Topics ?? []).Where(x => x.Selected).Select(x => x.ID).ToList();
 
         if (items.Count != 0)
         {

@@ -199,15 +199,17 @@ public class PollEditModel : ForumPage
             return denied;
         }
 
-        if (this.Input?.Question is null || this.Input.Question.Trim().Length == 0)
+        this.Input ??= new PollEditInputModel();
+
+        // the form has as many fields as choices are allowed, more can only be posted directly
+        this.Input.Choices = [.. (this.Input.Choices ?? []).Take(this.PageBoardContext.BoardSettings.AllowedPollChoiceNumber)];
+
+        if (this.Input.Question is null || this.Input.Question.Trim().Length == 0)
         {
             return this.PageBoardContext.Notify(this.GetText("POLLEDIT", "NEED_QUESTION"), MessageTypes.warning);
         }
 
         this.Input.Question = HtmlTagHelper.StripHtml(this.Input.Question);
-
-        // the form has as many fields as choices are allowed, more can only be posted directly
-        this.Input.Choices = [.. (this.Input.Choices ?? []).Take(this.PageBoardContext.BoardSettings.AllowedPollChoiceNumber)];
 
         var count = this.Input.Choices.Count(choice => choice.ChoiceName.IsSet());
 
@@ -342,6 +344,12 @@ public class PollEditModel : ForumPage
     /// </summary>
     private IActionResult ReturnToPage()
     {
+        // the topic was erased in the meantime (e.g. by a moderator)
+        if (!this.TopicUnapproved && this.PageBoardContext.PageTopic is null)
+        {
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
+
         return this.TopicUnapproved
                    ?
                    // Tell user that his message will have to be approved by a moderator

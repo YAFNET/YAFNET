@@ -179,6 +179,12 @@ public class DeleteMessageModel : ForumPage
     /// </summary>
     public async Task<IActionResult> OnPostDeleteAsync()
     {
+        // the post was erased in the meantime (e.g. by a moderator)
+        if (this.PageBoardContext.PageMessage is null)
+        {
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
+
         if (!this.CanDeletePost)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
@@ -224,6 +230,12 @@ public class DeleteMessageModel : ForumPage
     /// </summary>
     public async Task<IActionResult> OnPostRestoreAsync()
     {
+        // the post was erased in the meantime (e.g. by a moderator)
+        if (this.PageBoardContext.PageMessage is null)
+        {
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
+
         if (!this.CanUnDeletePost)
         {
             return this.Get<ILinkBuilder>().AccessDenied();

@@ -116,6 +116,12 @@ public class MessageHistoryModel : ForumPageRegistered
     /// </summary>
     public IActionResult OnPostReturn()
     {
+        // the post was erased in the meantime (e.g. by a moderator)
+        if (this.PageBoardContext.PageMessage is null)
+        {
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
+
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Post,
             new {m = this.PageBoardContext.PageMessage.ID, name = this.PageBoardContext.PageTopic.TopicName});
