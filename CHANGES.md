@@ -14,6 +14,7 @@ YetAnotherForum.NET Changelog
 * [FIXED] Search: the update of the search index in the background (every night, after an upgrade, and when it is forced in Admin > Host Settings) stopped with an error before it indexed a post ("An exception was thrown while activating FormatMessage" in the event log): the removal of the hidden content needed the web request, which a background task does not have
 * [FIXED] SQL Server: a new install and an upgrade failed when the login of the forum has another default schema than the tables (e.g. on a hosting server); the names of the tables have the schema of the configuration (DatabaseOwner) now
 * [FIXED] MySQL: the install and upgrade packages missed all svg images (the logo of the forum and the flags of the countries)
+* [FIXED] Security: a member could read the topics of a forum without access with the Atom feed of the posts, if the address also had the id of a post the member can read (with the feed open for everyone also guests; only with "Show Atom link" turned on, GHSA-3xm6-vr7h-vch9), and the topics of a disabled category with the feed and the print view; the topic must be the topic the access was checked for now
 
 # YetAnotherForum.NET v3.2.21
 * [FIXED] Upgrade: when the forum was opened by several visitors (or the page was reloaded) while the database was upgraded, every request started the upgrade again and it stopped with errors, e.g. "ALTER TABLE DROP COLUMN failed because column ... does not exist" or "Transaction was deadlocked"; only one request upgrades the database now, the others wait for it

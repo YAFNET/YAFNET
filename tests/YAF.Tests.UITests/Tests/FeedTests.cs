@@ -23,6 +23,8 @@ namespace YAF.Tests.UITests.Tests;
 
 using System.Threading.Tasks;
 
+using Microsoft.Playwright;
+
 using YAF.Tests.UITests.Infrastructure;
 
 /// <summary>
@@ -71,6 +73,83 @@ public class FeedTests : ForumTestBase
         // turned off
         await this.GotoAsync("Feed?feed=0");
         this.Page.Url.Should().Contain("Info");
+    }
+
+    [Test]
+    [Description("The posts feed and the print view show no topic of a forum without access, whatever other post or forum is in the address")]
+    public async Task Posts_Feed_Of_Private_Forum_Test()
+    {
+        var name = $"Closed feed {System.DateTime.UtcNow:HHmmssfff}";
+        const string Secret = "The secret text of the closed feed.";
+
+        await this.LoginAsAdminAsync();
+        await this.SetAtomLinkAsync(true);
+
+        try
+        {
+            await this.GotoAsync("Admin/EditForum");
+            await this.Control("Name").FillAsync(name);
+            await this.Control("Description").FillAsync("A closed forum of the feed test");
+            await this.Control("CategoryList").SelectOptionAsync(new SelectOptionValue { Label = "Test Category" });
+            await this.Control("SortOrder").FillAsync("1");
+
+            foreach (var role in new[] { "Registered Users", "Guests" })
+            {
+                await this.Page.GetByLabel(role, new PageGetByLabelOptions { Exact = true }).SelectOptionAsync(
+                    new SelectOptionValue { Label = "No Access" },
+                    new LocatorSelectOptionOptions { Force = true });
+            }
+
+            await this.ClickAndWaitAsync(this.Control("Save"));
+
+            await this.GotoAsync($"PostTopic?f={ForumId(name)}");
+            await this.Control("TopicSubjectTextBox").FillAsync(name);
+            await this.Control("YafTextEditor").FillAsync(Secret);
+            await this.ClickAndWaitAsync(this.Control("PostReply"));
+
+            var topic = Scalar("select TopicID from yaf_Topic where Topic = @name", name);
+
+            (await this.GetTextAsync($"Feed?feed=1&t={topic}")).Should().Contain(Secret, "the admin can read the forum");
+
+            await this.LoginAsUserAsync(TestConfig.TestUserName);
+
+            (await this.GetTextAsync("Feed?feed=1&t=1&m=1")).Should().Contain("<entry", "the topic of the post can be read");
+
+            foreach (var url in new[]
+                     {
+                         $"Feed?feed=1&t={topic}", $"Feed?feed=1&t={topic}&f=1", $"Feed?feed=1&t={topic}&m=1", $"PrintTopic?t={topic}",
+                         $"PrintTopic?t={topic}&m=1"
+                     })
+            {
+                (await this.GetTextAsync(url)).Should().NotContain(Secret, url);
+            }
+
+            // a topic in a disabled category is not found: the access is the access to the forum of the address
+            ExecuteSql("insert into yaf_Category (BoardID, Name, SortOrder, Flags) values (1, @name, 99, 0)", name);
+            ExecuteSql(
+                "update yaf_Forum set CategoryID = (select CategoryID from yaf_Category where Name = @name) where Name = @name",
+                name);
+
+            foreach (var url in new[] { $"Feed?feed=1&t={topic}&f=1", $"PrintTopic?t={topic}&f=1" })
+            {
+                (await this.GetTextAsync(url)).Should().NotContain(Secret, url);
+            }
+        }
+        finally
+        {
+            await this.LoginAsAdminAsync();
+            await this.SetAtomLinkAsync(false);
+        }
+    }
+
+    /// <summary>
+    /// The content of an address for the current user.
+    /// </summary>
+    private async Task<string> GetTextAsync(string url)
+    {
+        var response = await this.Page.APIRequest.GetAsync($"{TestConfig.BaseUrl}{url}");
+
+        return await response.TextAsync();
     }
 
     /// <summary>

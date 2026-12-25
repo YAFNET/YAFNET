@@ -98,7 +98,12 @@ public class SyndicationFeeds : IHaveServiceLocator
                 {
                     var topicId = this.Get<HttpRequestBase>().QueryString.GetFirstOrDefaultAsInt("t");
 
-                    feed = this.GetPostsFeed(feedType, topicId.Value);
+                    // the read access is the access to the forum of the page topic, with a post id (m) in the address
+                    // that is the topic of the post and not the requested topic (without a feed the access is denied)
+                    if (topicId.HasValue && topicId.Value == BoardContext.Current.PageTopic?.ID)
+                    {
+                        feed = this.GetPostsFeed(feedType, topicId.Value);
+                    }
                 }
 
                 break;

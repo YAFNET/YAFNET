@@ -84,7 +84,9 @@ public partial class PrintTopic : ForumPage
     /// </param>
     protected void Page_Load(object sender, EventArgs e)
     {
-        if (!this.Get<HttpRequestBase>().QueryString.Exists("t") || !this.PageBoardContext.ForumReadAccess)
+        // without a topic (e.g. a topic in a disabled category) the read access is the access to the forum of the address
+        if (!this.Get<HttpRequestBase>().QueryString.Exists("t") || this.PageBoardContext.PageTopic is null
+                                                                 || !this.PageBoardContext.ForumReadAccess)
         {
             this.Get<LinkBuilder>().AccessDenied();
         }
