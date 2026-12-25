@@ -35,17 +35,17 @@ public static class Config
     /// <summary>
     /// Gets or sets the database schema the PostgreSQL provider uses for the forum tables.
     /// </summary>
-    public static string DatabaseSchema { get; set; }
+    public static string? DatabaseSchema { get; set; }
 
     /// <summary>
     ///     Gets or sets the prefix of the forum's database tables (e.g. <c>yaf_</c>).
     /// </summary>
-    public static string DatabaseObjectQualifier { get; set; }
+    public static string? DatabaseObjectQualifier { get; set; }
 
     /// <summary>
     ///     Gets or sets the owner of the forum's database objects (e.g. <c>dbo</c>).
     /// </summary>
-    public static string DatabaseOwner { get; set; }
+    public static string? DatabaseOwner { get; set; }
 
     /// <summary>
     ///     Gets or sets the id of the board the application shows (default <c>1</c>).
@@ -62,7 +62,7 @@ public static class Config
     /// <c>Translit</c> transliterates them to ASCII characters, any other value replaces non-ASCII characters with dashes.
     /// </summary>
     /// <value>The URL rewriting mode.</value>
-    public static string UrlRewritingMode { get; set; }
+    public static string? UrlRewritingMode { get; set; }
 
     /// <summary>
     /// Gets or sets the hash algorithm of the passwords of users migrated from the old ASP.NET membership (YAF.NET 2.x).
@@ -85,7 +85,7 @@ public static class Config
     /// (set when the static files come from the NuGet package).
     /// </summary>
     /// <value>The web root path.</value>
-    public static string WebRootPath { get; set; }
+    public static string? WebRootPath { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether the rate limiter middleware is used.

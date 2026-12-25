@@ -24,7 +24,7 @@ namespace YAF.Configuration.Pattern;
 /// <summary>
 ///     Holds settings as name/value pairs (names ignore the case) and converts the values to the requested type.
 /// </summary>
-public class RegistryDictionary : Dictionary<string, object>
+public class RegistryDictionary : Dictionary<string, object?>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="RegistryDictionary"/> class.
@@ -67,7 +67,7 @@ public class RegistryDictionary : Dictionary<string, object>
 
         if (objectType.BaseType == typeof(Enum))
         {
-            return (T)Enum.Parse(objectType, value.ToString());
+            return (T)Enum.Parse(objectType, value.ToString()!);
         }
 
         // special handling for boolean...
@@ -84,7 +84,7 @@ public class RegistryDictionary : Dictionary<string, object>
             return (T)Convert.ChangeType(value.ToType<int>(CultureInfo.InvariantCulture), typeof(T));
         }
 
-        return this[name].ToType<T>(CultureInfo.InvariantCulture);
+        return value.ToType<T>(CultureInfo.InvariantCulture);
     }
 
     /// <summary>

@@ -4,6 +4,7 @@
     <!-- the XML comments of the API docs (docs/docfx.json): a public member without one fails the build -->
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
     <AssemblyName>YAF.Configuration</AssemblyName>
 	<RootNamespace>YAF.Configuration</RootNamespace>
 	<NuspecFile>YAFNET.Configuration.nuspec</NuspecFile>

@@ -126,9 +126,9 @@ public class BoardSettings
     /// Gets or sets the base URL mask used to build absolute links when there is no
     /// current HTTP request to derive the host/scheme from (e.g. digest task).
     /// </summary>
-    public string BaseUrlMask
+    public string? BaseUrlMask
     {
-        get => this.Registry.GetValue<string>("baseurlmask", null);
+        get => this.Registry.GetValue<string?>("baseurlmask", null);
 
         // saved for the board (the value of the install is used until the board has its own value)
         set => this.Registry.SetValue("baseurlmask", value, true);
@@ -388,9 +388,9 @@ public class BoardSettings
     /// <summary>
     /// Gets or sets the email addresses (separated by <c>;</c>) that are notified when a new user registers.
     /// </summary>
-    public string NotificationOnUserRegisterEmailList
+    public string? NotificationOnUserRegisterEmailList
     {
-        get => this.RegistryBoard.GetValue<string>("NotificationOnUserRegisterEmailList", null);
+        get => this.RegistryBoard.GetValue<string?>("NotificationOnUserRegisterEmailList", null);
 
         set => this.RegistryBoard.SetValue("NotificationOnUserRegisterEmailList", value);
     }
@@ -1146,9 +1146,9 @@ public class BoardSettings
     /// Gets or sets when (UTC, invariant round-trip format) the last mail with the errors and warnings of the event
     /// log was sent.
     /// </summary>
-    public string LastEventLogDigestSend
+    public string? LastEventLogDigestSend
     {
-        get => this.RegistryBoard.GetValue<string>("LastEventLogDigestSend", null);
+        get => this.RegistryBoard.GetValue<string?>("LastEventLogDigestSend", null);
 
         set => this.RegistryBoard.SetValue("LastEventLogDigestSend", value);
     }
@@ -2033,9 +2033,9 @@ public class BoardSettings
     /// <summary>
     /// Gets or sets the HTML code of the ad that is shown after the first post of a topic (empty: no ad).
     /// </summary>
-    public string AdPost
+    public string? AdPost
     {
-        get => this.Registry.GetValue<string>("AdPost", null);
+        get => this.Registry.GetValue<string?>("AdPost", null);
 
         set => this.Registry.SetValue("AdPost", value);
     }
@@ -2146,9 +2146,9 @@ public class BoardSettings
     /// <summary>
     /// Gets or sets when the last digest was sent (invariant culture date string).
     /// </summary>
-    public string LastDigestSend
+    public string? LastDigestSend
     {
-        get => this.RegistryBoard.GetValue<string>("LastDigestSend", null);
+        get => this.RegistryBoard.GetValue<string?>("LastDigestSend", null);
 
         set => this.RegistryBoard.SetValue("LastDigestSend", value);
     }
@@ -2156,9 +2156,9 @@ public class BoardSettings
     /// <summary>
     /// Gets or sets when (UTC) the search index was last updated (invariant culture date string).
     /// </summary>
-    public string LastSearchIndexUpdated
+    public string? LastSearchIndexUpdated
     {
-        get => this.RegistryBoard.GetValue<string>("LastSearchIndexUpdated", null);
+        get => this.RegistryBoard.GetValue<string?>("LastSearchIndexUpdated", null);
 
         set => this.RegistryBoard.SetValue("LastSearchIndexUpdated", value);
     }
@@ -2186,9 +2186,9 @@ public class BoardSettings
     /// <summary>
     /// Gets or sets the time (UTC, round-trip format) of the last database backup.
     /// </summary>
-    public string LastDatabaseBackup
+    public string? LastDatabaseBackup
     {
-        get => this.Registry.GetValue<string>("LastDatabaseBackup", null);
+        get => this.Registry.GetValue<string?>("LastDatabaseBackup", null);
 
         set => this.Registry.SetValue("LastDatabaseBackup", value);
     }
@@ -2217,9 +2217,9 @@ public class BoardSettings
     /// Gets or sets the format of the search index the posts of the board were indexed with (the version and the
     /// language), all posts are indexed again if it is not the current one.
     /// </summary>
-    public string SearchIndexFormat
+    public string? SearchIndexFormat
     {
-        get => this.RegistryBoard.GetValue<string>("SearchIndexFormat", null);
+        get => this.RegistryBoard.GetValue<string?>("SearchIndexFormat", null);
 
         set => this.RegistryBoard.SetValue("SearchIndexFormat", value);
     }

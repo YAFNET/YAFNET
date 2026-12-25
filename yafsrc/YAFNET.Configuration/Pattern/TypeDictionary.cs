@@ -109,7 +109,7 @@ public class TypeDictionary : Dictionary<string, object>
     /// <returns>
     /// The as string.
     /// </returns>
-    public string AsString(string key)
+    public string? AsString(string key)
     {
         return !this.ContainsKey(key) ? null : this.AsType<string>(key);
     }

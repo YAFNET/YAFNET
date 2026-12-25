@@ -22,7 +22,7 @@ public class RegistryDictionaryOverride : RegistryDictionary
     /// <summary>
     ///     Gets or sets the dictionary whose values override the values of this dictionary.
     /// </summary>
-    public RegistryDictionary OverrideDictionary { get; set; }
+    public RegistryDictionary? OverrideDictionary { get; set; }
 
     /// <summary>
     ///     Gets the value of a setting; uses the override value if <see cref="DefaultGetOverride"/> is set.
