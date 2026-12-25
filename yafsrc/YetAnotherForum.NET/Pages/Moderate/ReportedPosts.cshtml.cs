@@ -93,7 +93,7 @@ public class ReportedPostsModel : ModerateForumPage
     public Task<IActionResult> OnGetAsync(int f)
     {
         // bind data
-        return this.BindDataAsync(f);
+        return this.BindDataAsync();
     }
 
     /// <summary>
@@ -115,7 +115,7 @@ public class ReportedPostsModel : ModerateForumPage
         await this.GetRepository<MessageReported>().ReportCopyOverAsync(message);
 
         // bind data
-        return await this.BindDataAsync(this.PageBoardContext.PageForumID);
+        return await this.BindDataAsync();
     }
 
     /// <summary>
@@ -223,13 +223,13 @@ public class ReportedPostsModel : ModerateForumPage
     /// <summary>
     /// Bind data for this control.
     /// </summary>
-    /// <param name="f">
-    /// The forum Id.
-    /// </param>
-    private async Task<IActionResult> BindDataAsync(int f)
+    private async Task<IActionResult> BindDataAsync()
     {
+        // the forum the moderator access was checked for (the forum id of the address can be another one)
+        var forumId = this.PageBoardContext.PageForumID;
+
         // get reported posts for this forum
-        var reported = await this.GetRepository<MessageReported>().ListReportedAsync(f);
+        var reported = await this.GetRepository<MessageReported>().ListReportedAsync(forumId);
 
         if (reported.Count == 0)
         {

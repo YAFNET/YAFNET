@@ -59,6 +59,7 @@ YetAnotherForum.NET Changelog
 * Admin > Edit User: the tab "Kill User" failed when the editor was open for a longer time (the cached user was gone), it opens the editor again now like the other tabs
 * My Account: the page failed for a member who had thanked a member that was deleted with an old version (before March 2023 the activities with a user were kept when the user was deleted); these activities are skipped now
 * Security: a member could read the topics of a forum without access with the Atom feed of the posts, if the address also had the id of a post the member can read (with the feed open for everyone also guests; only with "Show Atom link" turned on, GHSA-3xm6-vr7h-vch9), the topic must be the topic the access was checked for now
+* Security: Moderate > Reported Posts and Unapproved Posts: a moderator of one forum could see the reported and unapproved posts of other forums, if the address also had the id of a post, topic or forum the moderator has access to; only the posts of the forum the access was checked for are shown now
 
 
 # YetAnotherForum.NET v4.2.2

@@ -116,6 +116,69 @@ public partial class ScenarioTests
         }
     }
 
+    [Test]
+    public async Task Moderator_Sees_No_Queue_Of_Another_Forum()
+    {
+        var userId = await this.RegisterAsync("OneForumModerator");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        var otherForum = await this.CreatePrivateForumAsync(admin, "Private queue forum");
+        var ownForum = this.Scalar("select min(ForumID) from yaf_Forum");
+
+        var ownPost = await this.PostTopicInForumAsync(HostApplication.AdminName, ownForum, "Own queue topic");
+        var reported = await this.PostTopicInForumAsync(HostApplication.AdminName, otherForum, "Private reported topic");
+        var unapproved = await this.PostTopicInForumAsync(HostApplication.AdminName, otherForum, "Private unapproved topic");
+
+        var (response, body) = await HtmlForms.SubmitAsync(
+            admin,
+            $"/ReportPost/{reported}",
+            "Report",
+            new Dictionary<string, string> { ["Report"] = "Private report" });
+
+        OkPage(response, body);
+
+        this.Scalar($"update yaf_Message set Flags = Flags - 16 where MessageID = {unapproved} and (Flags & 16) = 16; select 1");
+
+        // the member moderates one forum
+        var maskId = this.Scalar("select AccessMaskID from yaf_AccessMask where BoardID = 1 and Name = 'Moderator Access'");
+
+        (response, body) = await HtmlForms.SubmitDialogAsync(
+            admin,
+            $"/Moderate/Forums/{ownForum}/AddUser",
+            new Dictionary<string, string> { ["UserID"] = userId.ToString(), ["AccessMaskID"] = maskId.ToString() });
+
+        response.StatusCode.Should().Be(HttpStatusCode.OK, body);
+
+        using var moderator = await this.SignInAsync("OneForumModerator");
+
+        (response, body) = await HtmlForms.GetAsync(moderator, $"/Moderate/Forums/{ownForum}");
+
+        OkPage(response, body);
+        response.RequestMessage!.RequestUri!.AbsolutePath.Should().StartWith("/Moderate/Forums", "the member moderates the forum");
+
+        var leaks = new List<string>();
+
+        foreach (var (page, text) in new[] { ("ReportedPosts", "Private report"), ("UnapprovedPosts", "Private unapproved topic") })
+        {
+            (response, body) = await HtmlForms.GetAsync(admin, $"/Moderate/{page}/{otherForum}");
+
+            body.Should().Contain(text, $"the admin sees the queue of {page}");
+
+            foreach (var query in new[] { string.Empty, $"?m={ownPost}", $"?f={ownForum}", $"?t={this.TopicOf((int)ownPost)}" })
+            {
+                (response, body) = await HtmlForms.GetAsync(moderator, $"/Moderate/{page}/{otherForum}{query}");
+
+                if (body.Contains(text))
+                {
+                    leaks.Add($"{page}{query}");
+                }
+            }
+        }
+
+        string.Join(", ", leaks).Should().BeEmpty("the member does not moderate the forum");
+    }
+
     /// <summary>
     /// Creates a forum the guests and the registered users can't read.
     /// </summary>

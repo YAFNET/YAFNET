@@ -89,7 +89,7 @@ public class UnapprovedPostsModel : ModerateForumPage
     public Task<IActionResult> OnGetAsync(int f)
     {
         // bind data
-        return this.BindDataAsync(f);
+        return this.BindDataAsync();
     }
 
     /// <summary>
@@ -311,13 +311,13 @@ public class UnapprovedPostsModel : ModerateForumPage
     /// <summary>
     /// Bind data for this control.
     /// </summary>
-    /// <param name="f">
-    /// The forum Id.
-    /// </param>
-    private async Task<IActionResult> BindDataAsync(int f)
+    private async Task<IActionResult> BindDataAsync()
     {
+        // the forum the moderator access was checked for (the forum id of the address can be another one)
+        var forumId = this.PageBoardContext.PageForumID;
+
         // get reported posts for this forum
-        var messages = await this.GetRepository<Message>().UnapprovedAsync(f);
+        var messages = await this.GetRepository<Message>().UnapprovedAsync(forumId);
 
         if (messages.NullOrEmpty())
         {
