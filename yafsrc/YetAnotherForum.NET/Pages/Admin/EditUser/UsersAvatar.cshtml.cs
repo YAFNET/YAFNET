@@ -124,7 +124,7 @@ public class UsersAvatarModel : AdminPage
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
         }
 
-        await this.GetRepository<User>().DeleteAvatarAsync(this.Input.UserId);
+        await this.Get<IAvatars>().DeleteAvatarAsync(this.Input.UserId);
 
         // clear the cache for this user...
         this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.Input.UserId));
@@ -217,7 +217,7 @@ public class UsersAvatarModel : AdminPage
             }
 
             // Delete old first...
-            await this.GetRepository<User>().DeleteAvatarAsync(this.Input.UserId);
+            await this.Get<IAvatars>().DeleteAvatarAsync(this.Input.UserId);
 
             if (this.PageBoardContext.BoardSettings.UseFileTable)
             {

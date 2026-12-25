@@ -22,11 +22,12 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 using YAF.Types.Models;
 
 /// <summary>
-/// Gets the avatar URLs of users.
+/// Gets the avatar URLs of users and deletes avatars.
 /// </summary>
 public interface IAvatars
 {
@@ -77,4 +78,15 @@ public interface IAvatars
     /// The avatar url of each user id (users that do not exist are left out).
     /// </returns>
     IReadOnlyDictionary<int, string> GetAvatarUrlsForUsers(IEnumerable<int> userIds);
+
+    /// <summary>
+    /// Removes the avatar of the user; an uploaded avatar file in the uploads folder is deleted.
+    /// </summary>
+    /// <param name="userId">
+    /// The user id.
+    /// </param>
+    /// <returns>
+    /// A <see cref="Task"/> representing the asynchronous operation.
+    /// </returns>
+    Task DeleteAvatarAsync(int userId);
 }

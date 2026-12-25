@@ -74,6 +74,9 @@ public static class BoardRepositoryExtensions
         /// <param name="rolePrefix">
         /// The prefix of the names of the administrators and registered users groups.
         /// </param>
+        /// <param name="ipAddress">
+        /// The IP address of the welcome topic.
+        /// </param>
         /// <returns>
         /// The id of the new board.
         /// </returns>
@@ -86,7 +89,8 @@ public static class BoardRepositoryExtensions
             string userEmail,
             string userKey,
             bool isHostAdmin,
-            string rolePrefix)
+            string rolePrefix,
+            string ipAddress)
         {
             // -- Board
             var newBoardId = await repository.InsertAsync(new Board { Name = boardName, Description = boardDescription });
@@ -353,7 +357,7 @@ public static class BoardRepositoryExtensions
                 0,
                 userName,
                 userName,
-                BoardContext.Current.Get<IHttpContextAccessor>().HttpContext.GetUserRealIPAddress(),
+                ipAddress,
                 DateTime.UtcNow,
                 messageFlags);
 

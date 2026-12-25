@@ -25,14 +25,18 @@ using System.Threading.Tasks;
 
 using YAF.Orm;
 
+using Autofac;
+
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Migrations;
 using YAF.Core.Model;
+using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Flags;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
+using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 
 /// <summary>
@@ -54,7 +58,9 @@ public class ScheduledTopicTests
     [SetUp]
     public void SetUp()
     {
-        this.board = new TestBoardContext(useDatabase: true);
+        this.board = new TestBoardContext(
+            b => b.RegisterType<ScheduledTopicPublisher>().As<IScheduledTopicPublisher>(),
+            useDatabase: true);
 
         this.moderator = this.board.Database.AddUser("Moderator", u => u.Activity = false);
         this.member = this.board.Database.AddUser("Member", u => u.Activity = false);
@@ -100,7 +106,7 @@ public class ScheduledTopicTests
         this.Schedule(this.moderator, DateTime.UtcNow.AddMinutes(-1), 2, end, "Due");
         this.Schedule(this.moderator, DateTime.UtcNow.AddHours(1), subject: "Later");
 
-        (await this.Repository.PublishDueAsync(DateTime.UtcNow)).Should().Be(1);
+        (await this.board.Resolve<IScheduledTopicPublisher>().PublishDueAsync(DateTime.UtcNow)).Should().Be(1);
 
         var topic = await this.board.Current.GetRepository<Topic>().GetSingleAsync(t => t.TopicName == "Due");
 
@@ -127,8 +133,8 @@ public class ScheduledTopicTests
         var id = this.Schedule(this.moderator, DateTime.UtcNow.AddMinutes(-1));
         var scheduled = await this.Repository.GetByIdAsync(id);
 
-        (await this.Repository.PublishAsync(scheduled)).Should().NotBeNull();
-        (await this.Repository.PublishAsync(scheduled)).Should().BeNull();
+        (await this.board.Resolve<IScheduledTopicPublisher>().PublishAsync(scheduled)).Should().NotBeNull();
+        (await this.board.Resolve<IScheduledTopicPublisher>().PublishAsync(scheduled)).Should().BeNull();
 
         (await this.board.Current.GetRepository<Topic>().CountAsync(t => t.TopicName == "Scheduled")).Should().Be(1);
     }
@@ -142,7 +148,7 @@ public class ScheduledTopicTests
         var stranger = this.board.Database.AddUser("Stranger", u => u.Activity = false);
         this.Schedule(stranger, DateTime.UtcNow.AddMinutes(-1), subject: "Stranger topic");
 
-        (await this.Repository.PublishDueAsync(DateTime.UtcNow)).Should().Be(1);
+        (await this.board.Resolve<IScheduledTopicPublisher>().PublishDueAsync(DateTime.UtcNow)).Should().Be(1);
 
         (await this.board.Current.GetRepository<Topic>().GetSingleAsync(t => t.TopicName == "Member topic")).Priority.Should().Be(0);
         (await this.board.Current.GetRepository<Topic>().ExistsAsync(t => t.TopicName == "Stranger topic")).Should().BeFalse();

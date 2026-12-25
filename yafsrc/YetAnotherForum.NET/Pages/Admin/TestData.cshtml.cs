@@ -369,7 +369,8 @@ public class TestDataModel : AdminPage
                 this.PageBoardContext.PageUser.Email,
                 this.PageBoardContext.PageUser.ProviderUserKey,
                 this.PageBoardContext.PageUser.UserFlags.IsHostAdmin,
-                string.Empty);
+                string.Empty,
+                this.HttpContext.GetUserRealIPAddress());
 
             await this.CreateUsersAsync(newBoardId, usersNumber);
         }

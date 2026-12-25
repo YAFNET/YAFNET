@@ -227,7 +227,10 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
 
         await this.Get<AspNetUsersManager>().UpdateUsrAsync(user);
 
-        await this.GetRepository<User>().ApproveAsync(yafUser);
+        if (await this.GetRepository<User>().ApproveAsync(yafUser))
+        {
+            await this.Get<ISendNotification>().SendUserWelcomeNotificationAsync(yafUser);
+        }
 
         var checkEmail = await this.GetRepository<CheckEmail>().GetSingleAsync(m => m.UserID == userId);
 

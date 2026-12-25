@@ -444,7 +444,10 @@ public class PostTopicModel : ForumPage
         // Add tags (also to a topic that needs the approval and without the activity stream of the user)
         if (this.Input.TagsValue.IsSet())
         {
-            await this.GetRepository<TopicTag>().AddTagsToTopicAsync(this.Input.TagsValue, newMessage.TopicID);
+            await this.GetRepository<TopicTag>().AddTagsToTopicAsync(
+                this.Input.TagsValue,
+                newMessage.TopicID,
+                this.Get<ILocalization>().GetText("COMMON", "COMMON_WORDS").StringToList(','));
 
             // the post was added to the search index before the tags were saved
             await this.GetRepository<Message>().UpdateSearchIndexOfTopicAsync(newMessage.TopicID);

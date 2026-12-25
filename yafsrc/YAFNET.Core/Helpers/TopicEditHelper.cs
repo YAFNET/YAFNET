@@ -199,7 +199,10 @@ public static class TopicEditHelper
 
         await context.GetRepository<TopicTag>().DeleteAsync(x => x.TopicID == topicId);
 
-        await context.GetRepository<TopicTag>().AddTagsToTopicAsync(tags, topicId);
+        await context.GetRepository<TopicTag>().AddTagsToTopicAsync(
+            tags,
+            topicId,
+            context.Get<ILocalization>().GetText("COMMON", "COMMON_WORDS").StringToList(','));
 
         // the search finds the topic with the changed title and tags
         await context.GetRepository<Message>().UpdateSearchIndexOfTopicAsync(topicId);

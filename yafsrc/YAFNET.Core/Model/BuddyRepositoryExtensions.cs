@@ -97,8 +97,8 @@ public static class BuddyRepositoryExtensions
         }
 
         /// <summary>
-        /// Approves a buddy request and adds the friendship for the other user too (with the "become friends"
-        /// activity of the users who have the activity stream enabled).
+        /// Approves a buddy request and adds the friendship for the other user too. The activities of the users are
+        /// added by <see cref="IFriends.ApproveRequest"/>.
         /// </summary>
         /// <param name="fromUser">
         /// The user who sent the request.
@@ -121,11 +121,6 @@ public static class BuddyRepositoryExtensions
                 () => new Buddy { Approved = true },
                 b => b.FromUserID == fromUser.UserID && b.ToUserID == toUser.ID);
 
-            if (toUser.Activity)
-            {
-                BoardContext.Current.Get<IActivityStream>().AddBecomeFriendsToStream(toUser.ID, fromUser.UserID);
-            }
-
             if (repository.Exists(x => x.FromUserID == toUser.ID && x.ToUserID == fromUser.UserID))
             {
                 return true;
@@ -136,11 +131,6 @@ public static class BuddyRepositoryExtensions
                 {
                     FromUserID = toUser.ID, ToUserID = fromUser.UserID, Approved = true, Requested = DateTime.UtcNow
                 });
-
-            if (fromUser.Activity)
-            {
-                BoardContext.Current.Get<IActivityStream>().AddBecomeFriendsToStream(fromUser.UserID, toUser.ID);
-            }
 
             return true;
         }

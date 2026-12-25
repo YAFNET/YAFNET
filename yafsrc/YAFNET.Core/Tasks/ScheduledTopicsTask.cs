@@ -64,7 +64,7 @@ public class ScheduledTopicsTask : IntermittentBackgroundTask
             var now = DateTime.UtcNow;
 
             await this.GetRepository<Topic>().EndPrioritiesAsync(now);
-            await this.GetRepository<ScheduledTopic>().PublishDueAsync(now);
+            await this.Get<IScheduledTopicPublisher>().PublishDueAsync(now);
         }
         catch (Exception x)
         {

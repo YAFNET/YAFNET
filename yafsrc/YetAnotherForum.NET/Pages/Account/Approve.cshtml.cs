@@ -144,7 +144,12 @@ public class ApproveModel : AccountPage
 
             await this.Get<IAspNetUsersHelper>().UpdateUserAsync(user);
 
-            await this.GetRepository<User>().ApproveAsync(userEmail.UserID);
+            var forumUser = await this.GetRepository<User>().GetByIdAsync(userEmail.UserID);
+
+            if (await this.GetRepository<User>().ApproveAsync(forumUser))
+            {
+                await this.Get<ISendNotification>().SendUserWelcomeNotificationAsync(forumUser);
+            }
 
             await this.GetRepository<CheckEmail>().DeleteByIdAsync(userEmail.ID);
 

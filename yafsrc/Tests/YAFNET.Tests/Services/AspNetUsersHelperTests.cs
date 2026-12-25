@@ -214,6 +214,10 @@ public class AspNetUsersHelperTests
         (await this.helper.GetUserAsync("bob-key")).IsApproved.Should().BeTrue();
         (await this.Repository<User>().GetByIdAsync(userId)).UserFlags.IsApproved.Should().BeTrue();
         (await this.Repository<CheckEmail>().CountAsync(c => c.UserID == userId)).Should().Be(0);
+
+        // the welcome notification is sent once
+        await this.helper.ApproveUserAsync(userId);
+        await this.board.Notifications.Received(1).SendUserWelcomeNotificationAsync(Arg.Is<User>(u => u.ID == userId));
     }
 
     [Test]

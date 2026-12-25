@@ -26,6 +26,7 @@ using YAF.Core.Migrations;
 namespace YAF.Core.Services;
 
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 
 using System;
 using System.IO;
@@ -183,7 +184,8 @@ public class InstallService : IHaveServiceLocator
             adminEmail,
             adminProviderUserKey,
             true,
-            string.Empty);
+            string.Empty,
+            this.Get<IHttpContextAccessor>().HttpContext.GetUserRealIPAddress());
 
         // reload the board settings...
         BoardContext.Current.BoardSettings = this.Get<BoardSettingsService>().LoadBoardSettings(boardId, null);

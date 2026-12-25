@@ -62,8 +62,11 @@ public static class TopicTagRepositoryExtensions
         /// <param name="topicId">
         /// The topic id.
         /// </param>
+        /// <param name="commonWords">
+        /// The common words of the language, they are not added as tags.
+        /// </param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public async Task AddTagsToTopicAsync(string tagsString, int topicId)
+        public async Task AddTagsToTopicAsync(string tagsString, int topicId, ICollection<string> commonWords)
         {
             if (tagsString.IsNotSet())
             {
@@ -88,9 +91,6 @@ public static class TopicTagRepositoryExtensions
                     }
 
                     // Filter common words
-                    var commonWords = BoardContext.Current.Get<ILocalization>().GetText("COMMON", "COMMON_WORDS")
-                        .StringToList(',');
-
                     if (commonWords.Contains(tag))
                     {
                         return;

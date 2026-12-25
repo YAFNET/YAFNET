@@ -189,7 +189,7 @@ public class MessageEditTests
     public async Task UpdateAsync_Search_Keeps_Tags_Test()
     {
         var message = this.AddPost(this.alice, "text", 0);
-        await this.Repository<TopicTag>().AddTagsToTopicAsync("astronomy", this.topic);
+        await this.Repository<TopicTag>().AddTagsToTopicAsync("astronomy", this.topic, []);
 
         await this.EditAsync(message, "new text", "reason");
 

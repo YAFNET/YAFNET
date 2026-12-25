@@ -117,7 +117,7 @@ public class EditAvatarModel : ProfilePage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteAvatarAsync()
     {
-        await this.GetRepository<User>().DeleteAvatarAsync(this.PageBoardContext.PageUserID);
+        await this.Get<IAvatars>().DeleteAvatarAsync(this.PageBoardContext.PageUserID);
 
         // clear the cache for this user...
         this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.PageBoardContext.PageUserID));
@@ -208,7 +208,7 @@ public class EditAvatarModel : ProfilePage
             }
 
             // Delete old first...
-            await this.GetRepository<User>().DeleteAvatarAsync(this.PageBoardContext.PageUserID);
+            await this.Get<IAvatars>().DeleteAvatarAsync(this.PageBoardContext.PageUserID);
 
             if (this.PageBoardContext.BoardSettings.UseFileTable)
             {

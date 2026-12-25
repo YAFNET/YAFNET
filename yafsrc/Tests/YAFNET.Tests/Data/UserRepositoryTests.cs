@@ -135,16 +135,15 @@ public class UserRepositoryTests
     }
 
     [Test]
-    [Description("Approving a user sets the flag and sends the welcome notification once")]
+    [Description("Approving a user sets the flag and tells the caller once that the user was approved")]
     public async Task ApproveAsync_Test()
     {
         var pending = this.db.AddUser("Pending", u => u.Flags = 0);
 
-        await this.Users.ApproveAsync(pending);
-        await this.Users.ApproveAsync(pending);
+        (await this.Users.ApproveAsync(pending)).Should().BeTrue();
+        (await this.Users.ApproveAsync(pending)).Should().BeFalse("the caller sends the welcome notification once");
 
         (await this.Users.GetByIdAsync(pending)).UserFlags.IsApproved.Should().BeTrue();
-        await this.board.Notifications.Received(1).SendUserWelcomeNotificationAsync(Arg.Is<User>(u => u.ID == pending));
     }
 
     [Test]
@@ -319,7 +318,7 @@ public class UserRepositoryTests
         user.Avatar.Should().Be("https://example.com/a.png");
         user.AvatarImage.Should().BeNull();
 
-        await this.Users.DeleteAvatarAsync(this.alice);
+        await this.Users.ClearAvatarAsync(this.alice);
         (await this.Users.GetByIdAsync(this.alice)).Avatar.Should().BeNull();
     }
 

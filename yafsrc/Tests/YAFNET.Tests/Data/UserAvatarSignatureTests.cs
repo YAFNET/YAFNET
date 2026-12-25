@@ -38,6 +38,7 @@ using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
+using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 
@@ -74,6 +75,7 @@ public class UserAvatarSignatureTests
             {
                 b.RegisterInstance(environment).As<IWebHostEnvironment>();
                 b.RegisterType<BoardFolders>().AsSelf();
+                b.RegisterType<Avatars>().As<IAvatars>();
                 b.RegisterInstance(new BoardConfiguration());
             },
             useDatabase: true);
@@ -97,7 +99,7 @@ public class UserAvatarSignatureTests
         await File.WriteAllTextAsync(file, "image");
         this.SetAvatar("/uploads/alice.webp");
 
-        await this.Users.DeleteAvatarAsync(this.alice);
+        await this.board.Resolve<IAvatars>().DeleteAvatarAsync(this.alice);
 
         File.Exists(file).Should().BeFalse();
         var user = await this.Users.GetByIdAsync(this.alice);
@@ -116,7 +118,7 @@ public class UserAvatarSignatureTests
         await File.WriteAllTextAsync(file, "important");
         this.SetAvatar(avatar);
 
-        await this.Users.DeleteAvatarAsync(this.alice);
+        await this.board.Resolve<IAvatars>().DeleteAvatarAsync(this.alice);
 
         File.Exists(file).Should().BeTrue($"the avatar {avatar} must not delete {protectedFile}");
         (await this.Users.GetByIdAsync(this.alice)).Avatar.Should().BeNull("the avatar is cleared anyway");

@@ -97,9 +97,28 @@ public class Friends : IFriends, IHaveServiceLocator
     {
         this.ClearCache(toUser.UserID);
 
-        return this.GetRepository<Buddy>().ApproveRequest(
-            toUser,
-            BoardContext.Current.PageUser);
+        var currentUser = BoardContext.Current.PageUser;
+
+        // the other user is already a friend of the current user: only the approval is new
+        var isFriend = this.GetRepository<Buddy>().Exists(
+            x => x.FromUserID == currentUser.ID && x.ToUserID == toUser.UserID);
+
+        if (!this.GetRepository<Buddy>().ApproveRequest(toUser, currentUser))
+        {
+            return false;
+        }
+
+        if (currentUser.Activity)
+        {
+            this.Get<IActivityStream>().AddBecomeFriendsToStream(currentUser.ID, toUser.UserID);
+        }
+
+        if (!isFriend && toUser.Activity)
+        {
+            this.Get<IActivityStream>().AddBecomeFriendsToStream(toUser.UserID, currentUser.ID);
+        }
+
+        return true;
     }
 
     /// <summary>

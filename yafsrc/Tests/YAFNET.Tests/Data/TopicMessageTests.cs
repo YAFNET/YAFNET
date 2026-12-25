@@ -188,7 +188,7 @@ public class TopicMessageTests
         var (topic, _) = await this.PostTopicAsync("Topic", "first");
 
         await this.Topics.UpdateOnlyAsync(() => new Topic { Description = "The description" }, t => t.ID == topic.ID);
-        await this.board.Current.GetRepository<TopicTag>().AddTagsToTopicAsync("astronomy,stars", topic.ID);
+        await this.board.Current.GetRepository<TopicTag>().AddTagsToTopicAsync("astronomy,stars", topic.ID, []);
 
         var user = await this.Users.GetByIdAsync(this.board.PageUser.ID);
 

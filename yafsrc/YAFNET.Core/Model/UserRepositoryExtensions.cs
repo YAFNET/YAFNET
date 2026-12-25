@@ -403,35 +403,37 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Approves the user and sends the welcome notification, if the user is not approved yet.
+        /// Approves the user, if the user is not approved yet. The caller sends the welcome notification
+        /// (<see cref="ISendNotification.SendUserWelcomeNotificationAsync"/>).
         /// </summary>
         /// <param name="userId">
         /// The user Id.
         /// </param>
         /// <returns>
-        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// <see langword="true"/> if the user was approved; <see langword="false"/> if the user was approved before.
         /// </returns>
-        public async Task ApproveAsync(int userId)
+        public async Task<bool> ApproveAsync(int userId)
         {
-            await repository.ApproveAsync(await repository.GetByIdAsync(userId));
+            return await repository.ApproveAsync(await repository.GetByIdAsync(userId));
         }
 
         /// <summary>
-        /// Approves the user and sends the welcome notification, if the user is not approved yet.
+        /// Approves the user, if the user is not approved yet. The caller sends the welcome notification
+        /// (<see cref="ISendNotification.SendUserWelcomeNotificationAsync"/>).
         /// </summary>
         /// <param name="user">
         /// The user.
         /// </param>
         /// <returns>
-        /// A <see cref="Task"/> representing the asynchronous operation.
+        /// <see langword="true"/> if the user was approved; <see langword="false"/> if the user was approved before.
         /// </returns>
-        public async Task ApproveAsync(User user)
+        public async Task<bool> ApproveAsync(User user)
         {
             var userFlags = user.UserFlags;
 
             if (userFlags.IsApproved)
             {
-                return;
+                return false;
             }
 
             userFlags.IsApproved = true;
@@ -441,8 +443,7 @@ public static class UserRepositoryExtensions
             // the letters of the members page
             repository.DbEvent.Raise(new MemberInitialsChangedEvent());
 
-            // Send welcome mail/pm to user
-            await BoardContext.Current.Get<ISendNotification>().SendUserWelcomeNotificationAsync(user);
+            return true;
         }
 
         /// <summary>
@@ -684,7 +685,8 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
-        /// Removes the avatar of the user; an uploaded avatar file in the uploads folder is deleted.
+        /// Clears the avatar of the user in the database. An uploaded file is not deleted, that does
+        /// <see cref="IAvatars.DeleteAvatarAsync"/>.
         /// </summary>
         /// <param name="userId">
         /// The user id.
@@ -692,28 +694,8 @@ public static class UserRepositoryExtensions
         /// <returns>
         /// A <see cref="Task"/> representing the asynchronous operation.
         /// </returns>
-        public async Task DeleteAvatarAsync(int userId)
+        public async Task ClearAvatarAsync(int userId)
         {
-            var user = await repository.GetByIdAsync(userId);
-
-            // Delete File if Avatar was uploaded, only files inside the uploads folder
-            if (user.Avatar.IsSet() && user.Avatar.StartsWith('/'))
-            {
-                var webRootPath = BoardContext.Current.Get<IWebHostEnvironment>().WebRootPath;
-
-                var uploadsFolder = Path.GetFullPath(
-                    Path.Combine(webRootPath, BoardContext.Current.Get<BoardFolders>().Uploads))
-                    .TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-
-                var filePath = Path.GetFullPath(
-                    Path.Combine(webRootPath, user.Avatar.TrimStart('/').Replace('/', Path.DirectorySeparatorChar)));
-
-                if (filePath.StartsWith(uploadsFolder, StringComparison.OrdinalIgnoreCase) && File.Exists(filePath))
-                {
-                    File.Delete(filePath);
-                }
-            }
-
             await repository.UpdateOnlyAsync(
                 () => new User { AvatarImage = null, Avatar = null, AvatarImageType = null },
                 u => u.ID == userId);

@@ -24,6 +24,12 @@ using System.Collections.Generic;
 
 namespace YAF.Core.Services;
 
+using System.IO;
+using System.Threading.Tasks;
+
+using Microsoft.AspNetCore.Hosting;
+
+using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
@@ -166,5 +172,39 @@ public class Avatars : IAvatars, IHaveServiceLocator
         return avatars.ToDictionary(
             avatar => avatar.ID,
             avatar => this.GetAvatarUrlForUser(avatar.ID, avatar.Avatar, avatar.HasAvatarImage));
+    }
+
+    /// <summary>
+    /// Removes the avatar of the user; an uploaded avatar file in the uploads folder is deleted.
+    /// </summary>
+    /// <param name="userId">
+    /// The user id.
+    /// </param>
+    /// <returns>
+    /// A <see cref="Task"/> representing the asynchronous operation.
+    /// </returns>
+    public async Task DeleteAvatarAsync(int userId)
+    {
+        var user = await this.GetRepository<User>().GetByIdAsync(userId);
+
+        // Delete File if Avatar was uploaded, only files inside the uploads folder
+        if (user.Avatar.IsSet() && user.Avatar.StartsWith('/'))
+        {
+            var webRootPath = this.Get<IWebHostEnvironment>().WebRootPath;
+
+            var uploadsFolder = Path.GetFullPath(
+                Path.Combine(webRootPath, this.Get<BoardFolders>().Uploads))
+                .TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+
+            var filePath = Path.GetFullPath(
+                Path.Combine(webRootPath, user.Avatar.TrimStart('/').Replace('/', Path.DirectorySeparatorChar)));
+
+            if (filePath.StartsWith(uploadsFolder, StringComparison.OrdinalIgnoreCase) && File.Exists(filePath))
+            {
+                File.Delete(filePath);
+            }
+        }
+
+        await this.GetRepository<User>().ClearAvatarAsync(userId);
     }
 }

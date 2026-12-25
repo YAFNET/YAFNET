@@ -337,7 +337,8 @@ public class EditBoardModel : AdminPage
             newAdmin.Email,
             newAdmin.Id,
             this.PageBoardContext.PageUser.UserFlags.IsHostAdmin,
-            string.Empty);
+            string.Empty,
+            this.HttpContext.GetUserRealIPAddress());
 
         var loadWrapper = new Action<string, Action<Stream>>(
             (file, streamAction) =>

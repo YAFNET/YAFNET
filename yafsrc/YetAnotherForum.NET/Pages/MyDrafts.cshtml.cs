@@ -110,7 +110,7 @@ public class MyDraftsModel : ForumPageRegistered
         var scheduled = await this.GetRepository<ScheduledTopic>().GetSingleAsync(
             s => s.ID == id && s.UserID == this.PageBoardContext.PageUserID);
 
-        var message = scheduled is null ? null : await this.GetRepository<ScheduledTopic>().PublishAsync(scheduled);
+        var message = scheduled is null ? null : await this.Get<IScheduledTopicPublisher>().PublishAsync(scheduled);
 
         if (message is null)
         {

@@ -168,10 +168,10 @@ public class MedalTagRepositoryTests
     [Description("Tags are created once per board and reused, html is stripped")]
     public async Task AddTagsToTopic_Test()
     {
-        await this.TopicTags.AddTagsToTopicAsync("csharp,<b>sql</b>", this.topic);
+        await this.TopicTags.AddTagsToTopicAsync("csharp,<b>sql</b>", this.topic, this.board.Localization.GetText("COMMON", "COMMON_WORDS").StringToList(','));
 
         var otherTopic = this.db.AddTopic(this.db.AddForum(), this.alice);
-        await this.TopicTags.AddTagsToTopicAsync("csharp", otherTopic);
+        await this.TopicTags.AddTagsToTopicAsync("csharp", otherTopic, this.board.Localization.GetText("COMMON", "COMMON_WORDS").StringToList(','));
 
         (await this.Repository<Tag>().GetAsync(t => true)).Select(t => t.TagName).Should().BeEquivalentTo("csharp", "sql");
         this.TopicTags.ListAsDelimitedString(this.topic).Split(',').Should().BeEquivalentTo("csharp", "sql");
@@ -182,7 +182,7 @@ public class MedalTagRepositoryTests
     [Description("A tag that is entered twice (also a new one, and with spaces around it) is added once: the second insert of the topic tag failed (primary key) and the post could not be saved")]
     public async Task AddTagsToTopic_Duplicate_Test()
     {
-        await this.TopicTags.AddTagsToTopicAsync("news,news, news ,csharp", this.topic);
+        await this.TopicTags.AddTagsToTopicAsync("news,news, news ,csharp", this.topic, this.board.Localization.GetText("COMMON", "COMMON_WORDS").StringToList(','));
 
         (await this.Repository<Tag>().GetAsync(t => true)).Select(t => t.TagName).Should().BeEquivalentTo("news", "csharp");
         this.TopicTags.ListAsDelimitedString(this.topic).Split(',').Should().BeEquivalentTo("news", "csharp");
@@ -190,7 +190,7 @@ public class MedalTagRepositoryTests
         // an existing tag twice
         var otherTopic = this.db.AddTopic(this.db.AddForum(), this.alice);
 
-        await FluentActions.Awaiting(() => this.TopicTags.AddTagsToTopicAsync("csharp,csharp", otherTopic)).Should().NotThrowAsync();
+        await FluentActions.Awaiting(() => this.TopicTags.AddTagsToTopicAsync("csharp,csharp", otherTopic, this.board.Localization.GetText("COMMON", "COMMON_WORDS").StringToList(','))).Should().NotThrowAsync();
 
         this.TopicTags.List(otherTopic).Should().ContainSingle().Which.Item2.TagName.Should().Be("csharp");
     }
@@ -203,7 +203,7 @@ public class MedalTagRepositoryTests
     [TestCase("the,and")]
     public async Task AddTagsToTopic_Ignored_Test(string tags)
     {
-        await this.TopicTags.AddTagsToTopicAsync(tags, this.topic);
+        await this.TopicTags.AddTagsToTopicAsync(tags, this.topic, this.board.Localization.GetText("COMMON", "COMMON_WORDS").StringToList(','));
 
         (await this.Repository<Tag>().CountAsync(_ => true)).Should().Be(0);
         (await this.TopicTags.CountAsync(_ => true)).Should().Be(0);
@@ -214,8 +214,8 @@ public class MedalTagRepositoryTests
     public async Task ListAll_Test()
     {
         var otherTopic = this.db.AddTopic(this.db.AddForum(), this.alice);
-        await this.TopicTags.AddTagsToTopicAsync("a,b", this.topic);
-        await this.TopicTags.AddTagsToTopicAsync("c", otherTopic);
+        await this.TopicTags.AddTagsToTopicAsync("a,b", this.topic, this.board.Localization.GetText("COMMON", "COMMON_WORDS").StringToList(','));
+        await this.TopicTags.AddTagsToTopicAsync("c", otherTopic, this.board.Localization.GetText("COMMON", "COMMON_WORDS").StringToList(','));
 
         var all = this.TopicTags.ListAll();
 

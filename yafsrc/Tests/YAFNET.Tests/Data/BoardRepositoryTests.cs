@@ -352,6 +352,7 @@ public class BoardRepositoryTests
             "admin2@example.com",
             "key-2",
             isHostAdmin,
-            rolePrefix);
+            rolePrefix,
+            "127.0.0.1");
     }
 }
