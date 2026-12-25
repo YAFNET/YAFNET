@@ -1734,7 +1734,9 @@ public static class MessageRepositoryExtensions
                 // -- finally delete the message we want to delete
                 await repository.DeleteByIdAsync(message.ID);
 
-                if (await repository.CountAsync(x => x.TopicID == topicId && (x.Flags & 8) != 8) == 0)
+                // (the topic is already being deleted when its posts are erased with it)
+                if (!isTopicDeleteAction
+                    && await repository.CountAsync(x => x.TopicID == topicId && (x.Flags & 8) != 8) == 0)
                 {
                     await repository.GetRepository<Topic>().DeleteAsync(
                         forum.ID,

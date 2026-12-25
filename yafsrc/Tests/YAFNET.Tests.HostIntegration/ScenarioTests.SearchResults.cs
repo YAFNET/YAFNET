@@ -154,7 +154,7 @@ public partial class ScenarioTests
 
         this.Host.App.Services.FlushEventLog(TimeSpan.FromSeconds(10));
 
-        this.Scalar($"select count(*) from yaf_EventLog where Description like '%Topic with ID: {visibleTopic} Deleted%'").Should().BeGreaterThan(0);
+        this.Scalar($"select count(*) from yaf_EventLog where Description like '%Topic with ID: {visibleTopic} Deleted%'").Should().Be(1);
         this.Scalar($"select count(*) from yaf_EventLog where Description like '%Message with ID: {visiblePost} Deleted%'").Should().Be(1);
     }
 }
