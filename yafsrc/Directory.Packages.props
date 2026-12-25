@@ -7,7 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Acornima" Version="1.9.6" />
-    <PackageVersion Include="AngleSharp" Version="1.11.3" />
+    <PackageVersion Include="AngleSharp" Version="1.11.4" />
     <PackageVersion Include="Autofac" Version="9.3.5" />
     <PackageVersion Include="Autofac.Extensions.DependencyInjection" Version="11.0.3" />
     <PackageVersion Include="AwesomeAssertions" Version="9.6.0" />
@@ -35,7 +35,7 @@
     <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
     <PackageVersion Include="MimeKit" Version="4.18.2" />
     <PackageVersion Include="MySqlBackup.NET.MySqlConnector" Version="2.7.1" />
-    <PackageVersion Include="MySqlConnector" Version="3.0.0" />
+    <PackageVersion Include="MySqlConnector" Version="3.1.0" />
     <PackageVersion Include="Npgsql" Version="11.0.0" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
     <PackageVersion Include="NUnit" Version="5.0.0" />
