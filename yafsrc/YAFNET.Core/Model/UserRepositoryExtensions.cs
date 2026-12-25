@@ -396,7 +396,7 @@ public static class UserRepositoryExtensions
                 u => u.ID == userId);
 
             // the letters of the members page
-            ClearMemberInitials();
+            repository.DbEvent.Raise(new MemberInitialsChangedEvent());
 
             // the style of the rank
             await repository.UpdateStyleAsync(userId);
@@ -439,7 +439,7 @@ public static class UserRepositoryExtensions
             await repository.UpdateOnlyAsync(() => new User { Flags = userFlags.BitValue }, u => u.ID == user.ID);
 
             // the letters of the members page
-            ClearMemberInitials();
+            repository.DbEvent.Raise(new MemberInitialsChangedEvent());
 
             // Send welcome mail/pm to user
             await BoardContext.Current.Get<ISendNotification>().SendUserWelcomeNotificationAsync(user);
@@ -569,7 +569,7 @@ public static class UserRepositoryExtensions
             }
 
             // the letters of the members page
-            ClearMemberInitials();
+            repository.DbEvent.Raise(new MemberInitialsChangedEvent());
 
             return userId;
         }
@@ -1220,7 +1220,7 @@ public static class UserRepositoryExtensions
                 u => u.ID == user.ID);
 
             // the letters of the members page
-            ClearMemberInitials();
+            repository.DbEvent.Raise(new MemberInitialsChangedEvent());
 
             // -- here we sync a new display name everywhere
             await repository.GetRepository<Forum>().UpdateOnlyAsync(
@@ -1514,14 +1514,5 @@ public static class UserRepositoryExtensions
         {
             return repository.GetAsync(a => a.BoardID == boardId && a.Joined > DateTime.UtcNow - TimeSpan.FromDays(730));
         }
-    }
-
-    /// <summary>
-    /// Removes the cached first characters of the member names (the enabled letters of the members page), after a
-    /// member was added, approved, renamed or changed by an admin.
-    /// </summary>
-    private static void ClearMemberInitials()
-    {
-        BoardContext.Current?.Get<IDataCache>().Remove(Constants.Cache.MemberInitials);
     }
 }

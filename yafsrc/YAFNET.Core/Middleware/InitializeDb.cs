@@ -146,7 +146,7 @@ public class InitializeDb : IHaveServiceLocator
             }
 
             // step 2: validate the database version...
-            var versionType = this.GetRepository<Registry>().ValidateVersion(this.Get<BoardInfo>().AppVersion);
+            var versionType = this.GetRepository<Registry>().ValidateVersion(this.Get<IDataCache>(), this.Get<BoardInfo>().AppVersion);
 
             switch (versionType)
             {
@@ -165,7 +165,7 @@ public class InitializeDb : IHaveServiceLocator
                     // the pages failed with sql errors of missing or changed columns, an upgrade can't be undone
                     context.Session.SetString(
                         "StartupException",
-                        $"The database belongs to a newer version of YAF.NET (database version {this.GetRepository<Registry>().GetCurrentVersion()}, this YAF.NET {this.Get<BoardInfo>().AppVersionName} needs version {this.Get<BoardInfo>().AppVersion}). This version can't use it: run the forum with the version the database was upgraded to, or restore a backup of the database from before the upgrade.");
+                        $"The database belongs to a newer version of YAF.NET (database version {this.GetRepository<Registry>().GetCurrentVersion(this.Get<IDataCache>())}, this YAF.NET {this.Get<BoardInfo>().AppVersionName} needs version {this.Get<BoardInfo>().AppVersion}). This version can't use it: run the forum with the version the database was upgraded to, or restore a backup of the database from before the upgrade.");
 
                     response.Redirect(ForumPages.Error.GetPageName());
                     return;
@@ -206,7 +206,7 @@ public class InitializeDb : IHaveServiceLocator
             // upgraded by the request that had the lock before (the cached version can be the old one)
             this.Get<IDataCache>().Remove(Constants.Cache.Version);
 
-            if (this.GetRepository<Registry>().ValidateVersion(this.Get<BoardInfo>().AppVersion)
+            if (this.GetRepository<Registry>().ValidateVersion(this.Get<IDataCache>(), this.Get<BoardInfo>().AppVersion)
                 != DbVersionType.Upgrade)
             {
                 return;

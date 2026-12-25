@@ -410,7 +410,7 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
         }
 
         // Update Anti SPAM Stats
-        this.GetRepository<Registry>().IncrementBannedUsers();
+        this.GetRepository<Registry>().IncrementBannedUsers(this.Get<BoardSettings>());
 
         // Ban IP ?
         if (this.Get<BoardSettings>().BanBotIpOnDetection)

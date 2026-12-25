@@ -379,6 +379,12 @@ public static class ForumRepositoryExtensions
         /// Gets the forums the user can read whose name contains the search term, grouped by category and ordered
         /// as a tree (for a forum select). The forum list is cached per user for 5 minutes.
         /// </summary>
+        /// <param name="dataCache">
+        /// The data cache.
+        /// </param>
+        /// <param name="linkBuilder">
+        /// The link builder.
+        /// </param>
         /// <param name="boardId">
         /// The board id.
         /// </param>
@@ -391,16 +397,18 @@ public static class ForumRepositoryExtensions
         /// <returns>
         /// The matching forums grouped by category.
         /// </returns>
-        public List<SelectGroup> ListAllSorted(int boardId,
+        public List<SelectGroup> ListAllSorted(IDataCache dataCache,
+            ILinkBuilder linkBuilder,
+            int boardId,
             int userId,
             string searchTerm)
         {
-            var list = BoardContext.Current.Get<IDataCache>().GetOrSet(
+            var list = dataCache.GetOrSet(
                 string.Format(Constants.Cache.ForumJump, userId),
                 () => repository.ListAllWithAccess(boardId, userId),
                 TimeSpan.FromMinutes(5));
 
-            return repository.SortList(OrderAsTree(list).Where(x =>
+            return SortList(linkBuilder, OrderAsTree(list).Where(x =>
                 x.Item.Item1.Name.Contains(searchTerm, StringComparison.InvariantCultureIgnoreCase)));
         }
 
@@ -408,6 +416,12 @@ public static class ForumRepositoryExtensions
         /// Gets a forum the user can read as a select group of its category (for a forum select). The forum list is
         /// cached per user for 5 minutes.
         /// </summary>
+        /// <param name="dataCache">
+        /// The data cache.
+        /// </param>
+        /// <param name="linkBuilder">
+        /// The link builder.
+        /// </param>
         /// <param name="boardId">
         /// The board id.
         /// </param>
@@ -420,22 +434,30 @@ public static class ForumRepositoryExtensions
         /// <returns>
         /// The forum in the group of its category, or an empty list if the user can't read the forum.
         /// </returns>
-        public List<SelectGroup> ListAllSorted(int boardId,
+        public List<SelectGroup> ListAllSorted(IDataCache dataCache,
+            ILinkBuilder linkBuilder,
+            int boardId,
             int userId,
             int forumId)
         {
-            var list = BoardContext.Current.Get<IDataCache>().GetOrSet(
+            var list = dataCache.GetOrSet(
                 string.Format(Constants.Cache.ForumJump, userId),
                 () => repository.ListAllWithAccess(boardId, userId),
                 TimeSpan.FromMinutes(5));
 
-            return repository.SortList(OrderAsTree(list).Where(x => x.Item.Item1.ID == forumId));
+            return SortList(linkBuilder, OrderAsTree(list).Where(x => x.Item.Item1.ID == forumId));
         }
 
         /// <summary>
         /// Gets one page of the forums the user can read, grouped by category and ordered as a tree (for a forum
         /// select). The forum list is cached per user for 5 minutes.
         /// </summary>
+        /// <param name="dataCache">
+        /// The data cache.
+        /// </param>
+        /// <param name="linkBuilder">
+        /// The link builder.
+        /// </param>
         /// <param name="boardId">
         /// The board id.
         /// </param>
@@ -454,7 +476,9 @@ public static class ForumRepositoryExtensions
         /// <returns>
         /// The forums of the page grouped by category.
         /// </returns>
-        public List<SelectGroup> ListAllSorted(int boardId,
+        public List<SelectGroup> ListAllSorted(IDataCache dataCache,
+            ILinkBuilder linkBuilder,
+            int boardId,
             int userId,
             int pageIndex,
             int pageSize,
@@ -462,7 +486,7 @@ public static class ForumRepositoryExtensions
         {
             pager = new Paging { CurrentPageIndex = pageIndex, PageSize = pageSize };
 
-            var forums = BoardContext.Current.Get<IDataCache>().GetOrSet(
+            var forums = dataCache.GetOrSet(
                 string.Format(Constants.Cache.ForumJump, userId),
                 () => repository.ListAllWithAccess(boardId, userId),
                 TimeSpan.FromMinutes(5));
@@ -470,7 +494,7 @@ public static class ForumRepositoryExtensions
             // the pages of the tree (a sub forum follows its parent)
             var list = OrderAsTree(forums).GetPaged(pager);
 
-            return repository.SortList(list);
+            return SortList(linkBuilder, list);
         }
 
         /// <summary>
@@ -957,13 +981,16 @@ public static class ForumRepositoryExtensions
         /// Converts the forums of a moderator to sorted forum items with category, link and icon; a sub forum
         /// name gets a leading dash.
         /// </summary>
+        /// <param name="linkBuilder">
+        /// The link builder.
+        /// </param>
         /// <param name="listSource">
         /// The forums of the moderator.
         /// </param>
         /// <returns>
         /// The forum items in the order of the source.
         /// </returns>
-        public List<ForumSorted> SortModeratorList(IEnumerable<ModeratorsForums> listSource)
+        public List<ForumSorted> SortModeratorList(ILinkBuilder linkBuilder, IEnumerable<ModeratorsForums> listSource)
         {
             return [.. listSource.Select(
                 forum => new ForumSorted
@@ -973,7 +1000,7 @@ public static class ForumRepositoryExtensions
                     Forum = forum.ParentID.HasValue ? $" - {forum.ForumName}" : forum.ForumName,
                     ForumID = forum.ForumID,
                     Icon = "layer-group",
-                    ForumLink = BoardContext.Current.Get<ILinkBuilder>().GetForumLink(forum.ForumID, forum.ForumName)
+                    ForumLink = linkBuilder.GetForumLink(forum.ForumID, forum.ForumName)
                 })];
         }
 
@@ -981,13 +1008,16 @@ public static class ForumRepositoryExtensions
         /// Groups the forums (ordered as a tree) by category as select groups; the names are html encoded and sub
         /// forums are indented per level.
         /// </summary>
+        /// <param name="linkBuilder">
+        /// The link builder.
+        /// </param>
         /// <param name="listSource">
         /// The forums with their depth in the tree.
         /// </param>
         /// <returns>
         /// One select group per category with its forums.
         /// </returns>
-        private List<SelectGroup> SortList(IEnumerable<(Tuple<Forum, Category, ActiveAccess> Item, int Depth)> listSource)
+        private static List<SelectGroup> SortList(ILinkBuilder linkBuilder, IEnumerable<(Tuple<Forum, Category, ActiveAccess> Item, int Depth)> listSource)
         {
             var enumerable = listSource.ToList();
             var categories = enumerable.Select(x => x.Item.Item2).DistinctBy(x => x.ID);
@@ -1014,7 +1044,7 @@ public static class ForumRepositoryExtensions
                                 text = x.Depth > 0
                                     ? $"{string.Concat(Enumerable.Repeat("&nbsp;&nbsp;&nbsp;", x.Depth - 1))} - {HttpUtility.HtmlEncode(x.Item.Item1.Name)}"
                                     : HttpUtility.HtmlEncode(x.Item.Item1.Name),
-                                url = BoardContext.Current.Get<ILinkBuilder>().GetForumLink(x.Item.Item1)
+                                url = linkBuilder.GetForumLink(x.Item.Item1)
                             })]
                     };
 

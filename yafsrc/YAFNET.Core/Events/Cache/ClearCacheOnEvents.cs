@@ -36,6 +36,7 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
                                   IHandleEvent<UpdateUserEvent>,
                                   IHandleEvent<UserLogoutEvent>,
                                   IHandleEvent<ClearMedalsCacheEvent>,
+                                  IHandleEvent<MemberInitialsChangedEvent>,
                                   IHandleEvent<RepositoryEvent<User>>,
                                   IHandleEvent<RepositoryEvent<BannedIP>>,
                                   IHandleEvent<RepositoryEvent<BannedUserAgent>>,
@@ -146,6 +147,17 @@ public class ClearCacheOnEvents : IHaveServiceLocator,
     void IHandleEvent<ClearMedalsCacheEvent>.Handle(ClearMedalsCacheEvent @event)
     {
         this.ClearMedalsCache();
+    }
+
+    /// <summary>
+    /// Clears the cached first characters of the member names (the letters of the members page).
+    /// </summary>
+    /// <param name="event">
+    ///     The event.
+    /// </param>
+    public void Handle(MemberInitialsChangedEvent @event)
+    {
+        this.DataCache.Remove(Constants.Cache.MemberInitials);
     }
 
     /// <summary>

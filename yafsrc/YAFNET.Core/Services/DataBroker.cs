@@ -555,7 +555,7 @@ public class DataBroker : IHaveServiceLocator
                 }
 
                 // -- update max user stats
-                this.GetRepository<Registry>().UpdateMaxStats(boardId);
+                this.GetRepository<Registry>().UpdateMaxStats(boardId, this.BoardSettings.MaxUsers);
 
                 // -- parameter to update active users cache if this is a new user
                 if (!isGuest)

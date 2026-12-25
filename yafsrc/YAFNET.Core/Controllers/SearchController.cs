@@ -126,6 +126,8 @@ public class SearchController : ForumBaseController
         var forums = searchTopic.SearchTerm.IsSet()
                          ? this.GetRepository<Forum>()
                              .ListAllSorted(
+                                 this.Get<IDataCache>(),
+                                 this.Get<ILinkBuilder>(),
                                  this.PageBoardContext.PageBoardID,
                                  this.PageBoardContext.PageUserID,
                                  searchTopic.SearchTerm.Trim())

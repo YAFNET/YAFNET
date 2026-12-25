@@ -310,7 +310,7 @@ public class RegisterModel : AccountPage
             // Flag user as spambot
             this.IsPossibleSpamBot = true;
 
-            this.GetRepository<Registry>().IncrementDeniedRegistrations();
+            this.GetRepository<Registry>().IncrementDeniedRegistrations(this.PageBoardContext.BoardSettings);
 
             this.Get<ILogger<RegisterModel>>().Log(
                 null,
@@ -332,7 +332,7 @@ public class RegisterModel : AccountPage
                 return true;
             }
 
-            this.GetRepository<Registry>().IncrementBannedUsers();
+            this.GetRepository<Registry>().IncrementBannedUsers(this.PageBoardContext.BoardSettings);
 
             this.PageBoardContext.Notify(
                 this.GetText("BOT_MESSAGE"),

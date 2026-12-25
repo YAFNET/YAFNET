@@ -199,7 +199,7 @@ public class ForumRepositoryTests
         this.board.GrantAccess(this.alice, parent);
         this.board.GrantAccess(this.alice, child);
 
-        var groups = this.Forums.ListAllSorted(TestDatabase.BoardId, this.alice, "support");
+        var groups = this.Forums.ListAllSorted(this.board.Cache, this.board.LinkBuilder, TestDatabase.BoardId, this.alice, "support");
 
         var group = groups.Should().ContainSingle().Subject;
         group.id.Should().Be(-this.category);
@@ -207,10 +207,10 @@ public class ForumRepositoryTests
         group.children.Select(c => c.text).Should().Equal("Support", " - Support &lt;old&gt;");
         group.children[0].url.Should().Be($"/forum/{parent}");
 
-        this.Forums.ListAllSorted(TestDatabase.BoardId, this.alice, general).Single().children.Single().id
+        this.Forums.ListAllSorted(this.board.Cache, this.board.LinkBuilder, TestDatabase.BoardId, this.alice, general).Single().children.Single().id
             .Should().Be(general.ToString());
 
-        this.Forums.ListAllSorted(TestDatabase.BoardId, this.alice, 1, 2, out var pager).Single().children.Single().id
+        this.Forums.ListAllSorted(this.board.Cache, this.board.LinkBuilder, TestDatabase.BoardId, this.alice, 1, 2, out var pager).Single().children.Single().id
             .Should().Be(child.ToString());
         pager.PageSize.Should().Be(2);
     }
@@ -224,7 +224,7 @@ public class ForumRepositoryTests
 
         this.board.GrantAccess(this.bob, forum);
 
-        this.Forums.ListAllSorted(TestDatabase.BoardId, this.bob, 0, 20, out _).Single().text
+        this.Forums.ListAllSorted(this.board.Cache, this.board.LinkBuilder, TestDatabase.BoardId, this.bob, 0, 20, out _).Single().text
             .Should().Be("&lt;img src=x onerror=alert(1)&gt;");
     }
 

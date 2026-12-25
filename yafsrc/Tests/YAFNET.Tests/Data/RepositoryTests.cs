@@ -277,15 +277,15 @@ public class RepositoryTests
         repository.Save("version", 90);
 
         repository.GetDbVersion().Should().Be(90);
-        repository.ValidateVersion(100).Should().Be(DbVersionType.Upgrade);
+        repository.ValidateVersion(this.board.Cache, 100).Should().Be(DbVersionType.Upgrade);
 
         // GetCurrentVersion caches the value
         this.board.Cache.Remove(Constants.Cache.Version);
-        repository.ValidateVersion(90).Should().Be(DbVersionType.Current);
+        repository.ValidateVersion(this.board.Cache, 90).Should().Be(DbVersionType.Current);
 
         // a database of a newer version
         this.board.Cache.Remove(Constants.Cache.Version);
-        repository.ValidateVersion(80).Should().Be(DbVersionType.Newer);
+        repository.ValidateVersion(this.board.Cache, 80).Should().Be(DbVersionType.Newer);
     }
 
     [Test]
@@ -294,8 +294,8 @@ public class RepositoryTests
     {
         var repository = this.Repository<Registry>();
 
-        repository.IncrementBannedUsers();
-        repository.IncrementBannedUsers();
+        repository.IncrementBannedUsers(this.board.BoardSettings);
+        repository.IncrementBannedUsers(this.board.BoardSettings);
 
         this.board.BoardSettings.BannedUsers.Should().Be(2);
         repository.GetSingle(r => r.Name == "bannedusers").Value.Should().Be("2");

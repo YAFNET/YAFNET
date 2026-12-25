@@ -43,7 +43,10 @@ public static class RegistryRepositoryExtensions
         /// <param name="boardId">
         /// The board id.
         /// </param>
-        public void UpdateMaxStats(int boardId)
+        /// <param name="maxUsers">
+        /// The saved maximum.
+        /// </param>
+        public void UpdateMaxStats(int boardId, int maxUsers)
         {
             var count = repository.DbAccess.Execute(
                 db =>
@@ -54,8 +57,6 @@ public static class RegistryRepositoryExtensions
 
                     return db.Scalar<int>(expression.Select(x => Sql.CountDistinct(x.IP)));
                 });
-
-            var maxUsers = BoardContext.Current.BoardSettings.MaxUsers;
 
             if (count <= maxUsers)
             {
@@ -69,39 +70,42 @@ public static class RegistryRepositoryExtensions
         /// <summary>
         /// Increments the number of denied registrations of the current board and saves it.
         /// </summary>
-        public void IncrementDeniedRegistrations()
+        /// <param name="boardSettings">The settings of the board.</param>
+        public void IncrementDeniedRegistrations(BoardSettings boardSettings)
         {
-            BoardContext.Current.BoardSettings.DeniedRegistrations++;
+            boardSettings.DeniedRegistrations++;
 
             repository.Save(
-                nameof(BoardContext.Current.BoardSettings.DeniedRegistrations),
-                BoardContext.Current.BoardSettings.DeniedRegistrations,
+                nameof(BoardSettings.DeniedRegistrations),
+                boardSettings.DeniedRegistrations,
                 repository.BoardID);
         }
 
         /// <summary>
         /// Increments the number of banned users of the current board and saves it.
         /// </summary>
-        public void IncrementBannedUsers()
+        /// <param name="boardSettings">The settings of the board.</param>
+        public void IncrementBannedUsers(BoardSettings boardSettings)
         {
-            BoardContext.Current.BoardSettings.BannedUsers++;
+            boardSettings.BannedUsers++;
 
             repository.Save(
                 "BannedUsers",
-                BoardContext.Current.BoardSettings.BannedUsers,
+                boardSettings.BannedUsers,
                 repository.BoardID);
         }
 
         /// <summary>
         /// Increments the number of reported spammers of the current board and saves it.
         /// </summary>
-        public void IncrementReportedSpammers()
+        /// <param name="boardSettings">The settings of the board.</param>
+        public void IncrementReportedSpammers(BoardSettings boardSettings)
         {
-            BoardContext.Current.BoardSettings.ReportedSpammers++;
+            boardSettings.ReportedSpammers++;
 
             repository.Save(
                 "ReportedSpammers",
-                BoardContext.Current.BoardSettings.ReportedSpammers,
+                boardSettings.ReportedSpammers,
                 repository.BoardID);
         }
 
@@ -184,6 +188,9 @@ public static class RegistryRepositoryExtensions
         /// <summary>
         /// Compares the version of the database with the version of the application.
         /// </summary>
+        /// <param name="dataCache">
+        /// The data cache.
+        /// </param>
         /// <param name="appVersion">
         ///     The app version.
         /// </param>
@@ -192,11 +199,11 @@ public static class RegistryRepositoryExtensions
         /// database, <see cref="DbVersionType.NewInstall"/> if the version can't be read and
         /// <see cref="DbVersionType.Current"/> otherwise.
         /// </returns>
-        public DbVersionType ValidateVersion(int appVersion)
+        public DbVersionType ValidateVersion(IDataCache dataCache, int appVersion)
         {
             try
             {
-                var registryVersion = repository.GetCurrentVersion();
+                var registryVersion = repository.GetCurrentVersion(dataCache);
 
                 if (registryVersion < appVersion)
                 {
@@ -222,10 +229,11 @@ public static class RegistryRepositoryExtensions
         /// <summary>
         /// Gets the version of the database (cached).
         /// </summary>
+        /// <param name="dataCache">The data cache.</param>
         /// <returns>The version; throws if there is no version.</returns>
-        public int GetCurrentVersion()
+        public int GetCurrentVersion(IDataCache dataCache)
         {
-            return BoardContext.Current.Get<IDataCache>().GetOrSet(
+            return dataCache.GetOrSet(
                 Constants.Cache.Version,
                 () => repository.GetSingle(r => r.Name == "version").Value.ToType<int>());
         }

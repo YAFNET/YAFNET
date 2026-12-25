@@ -56,6 +56,8 @@ public class ForumController : ForumBaseController
         if (searchTopic.SearchTerm.IsSet())
         {
             var forums = this.GetRepository<Forum>().ListAllSorted(
+                this.Get<IDataCache>(),
+                this.Get<ILinkBuilder>(),
                 this.PageBoardContext.PageBoardID,
                 this.PageBoardContext.PageUserID,
                 searchTopic.SearchTerm.ToLower());
@@ -67,6 +69,8 @@ public class ForumController : ForumBaseController
         else
         {
             var forums = this.GetRepository<Forum>().ListAllSorted(
+                this.Get<IDataCache>(),
+                this.Get<ILinkBuilder>(),
                 this.PageBoardContext.PageBoardID,
                 this.PageBoardContext.PageUserID,
                 searchTopic.Page,

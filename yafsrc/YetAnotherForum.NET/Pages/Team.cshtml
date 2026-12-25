@@ -142,7 +142,7 @@
 
                     var forums = mod.ForumIDs.Select(forumsItem => forumsItem);
 
-                    var sortedForums = Model.GetRepository<Types.Models.Forum>().SortModeratorList(forums);
+                    var sortedForums = Model.GetRepository<Types.Models.Forum>().SortModeratorList(Model.Get<ILinkBuilder>(), forums);
 
                     var modForums = new SelectList(sortedForums, nameof(ForumSorted.ForumID), nameof(ForumSorted.Forum), null, nameof(ForumSorted.Category))
                         .ToList();

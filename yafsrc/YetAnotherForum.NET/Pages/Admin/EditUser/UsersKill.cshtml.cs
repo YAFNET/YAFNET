@@ -191,7 +191,7 @@ public class UsersKillModel : AdminPage
 
                 if (await stopForumSpam.ReportUserAsBotAsync(this.IpAddresses.FirstOrDefault(), user.Item1.Email, user.Item1.Name).ConfigureAwait(false))
                 {
-                    this.GetRepository<Registry>().IncrementReportedSpammers();
+                    this.GetRepository<Registry>().IncrementReportedSpammers(this.PageBoardContext.BoardSettings);
 
                     this.Get<ILogger<UsersKillModel>>().Log(
                         this.PageBoardContext.PageUserID,

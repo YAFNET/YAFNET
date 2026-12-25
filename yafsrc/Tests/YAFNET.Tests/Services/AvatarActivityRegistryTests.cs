@@ -232,10 +232,10 @@ public class AvatarActivityRegistryTests
     [Description("The spam statistics counters are increased and stored for the board")]
     public void Registry_Counters_Test()
     {
-        this.Registry.IncrementDeniedRegistrations();
-        this.Registry.IncrementDeniedRegistrations();
-        this.Registry.IncrementBannedUsers();
-        this.Registry.IncrementReportedSpammers();
+        this.Registry.IncrementDeniedRegistrations(this.board.BoardSettings);
+        this.Registry.IncrementDeniedRegistrations(this.board.BoardSettings);
+        this.Registry.IncrementBannedUsers(this.board.BoardSettings);
+        this.Registry.IncrementReportedSpammers(this.board.BoardSettings);
 
         this.board.BoardSettings.DeniedRegistrations.Should().Be(2);
         this.Value("deniedregistrations").Should().Be("2");
@@ -251,14 +251,14 @@ public class AvatarActivityRegistryTests
         this.board.Cache.Remove(Constants.Cache.Version);
 
         this.Registry.GetDbVersion().Should().Be(-1);
-        this.Registry.ValidateVersion(100).Should().Be(DbVersionType.NewInstall);
+        this.Registry.ValidateVersion(this.board.Cache, 100).Should().Be(DbVersionType.NewInstall);
 
         this.Registry.Save("version", 90);
         this.board.Cache.Remove(Constants.Cache.Version);
 
         this.Registry.GetDbVersion().Should().Be(90);
-        this.Registry.ValidateVersion(100).Should().Be(DbVersionType.Upgrade);
-        this.Registry.ValidateVersion(90).Should().Be(DbVersionType.Current);
+        this.Registry.ValidateVersion(this.board.Cache, 100).Should().Be(DbVersionType.Upgrade);
+        this.Registry.ValidateVersion(this.board.Cache, 90).Should().Be(DbVersionType.Current);
     }
 
     [Test]
