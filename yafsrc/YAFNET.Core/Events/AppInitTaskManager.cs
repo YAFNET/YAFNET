@@ -69,7 +69,7 @@ public class AppInitTaskManager(
     /// </param>
     /// <returns>
     /// <see langword="true"/> if the task was started; <see langword="false"/> if the application stops or a task
-    /// with this name exists already.
+    /// with this name is running already. A finished task that was not cleaned up yet is replaced.
     /// </returns>
     public override bool StartTask(string instanceName, Func<IBackgroundTask> startTask)
     {
@@ -78,7 +78,8 @@ public class AppInitTaskManager(
 
         lock (this.startLock)
         {
-            if (this.isStopping || this.TaskExists(instanceName))
+            // a finished task stays in the list until the clean up task removes it, it does not block a new one
+            if (this.isStopping || (this.TryGetTask(instanceName, out var finished) && finished.IsRunning))
             {
                 return false;
             }
@@ -90,7 +91,11 @@ public class AppInitTaskManager(
             // added when it runs: the clean up task removes the tasks that are not running
             task.Run();
 
-            return this.TaskManager.TryAdd(instanceName, task);
+            this.TaskManager[instanceName] = task;
+
+            finished?.Dispose();
+
+            return true;
         }
     }
 

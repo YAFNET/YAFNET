@@ -77,20 +77,14 @@ public class CleanUpTask : IntermittentBackgroundTask, ICriticalBackgroundTask
         taskListKeys.ForEach(
             instanceName =>
                 {
-                    if (this.TaskManager.TryGetTask(instanceName, out var task))
+                    if (!this.TaskManager.TryGetTask(instanceName, out var task) || task.IsRunning)
                     {
-                        if (task.IsRunning)
-                        {
-                            return;
-                        }
+                        return;
+                    }
 
-                        this.TaskManager.TryRemoveTask(instanceName);
-                        task.Dispose();
-                    }
-                    else
-                    {
-                        this.TaskManager.TryRemoveTask(instanceName);
-                    }
+                    // only this task: a new one with the same name may have replaced it in the meantime
+                    this.TaskManager.TryRemoveTask(instanceName, task);
+                    task.Dispose();
                 });
 
         return Task.CompletedTask;

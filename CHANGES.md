@@ -62,6 +62,7 @@ YetAnotherForum.NET Changelog
 * Security: a member could read the topics of a forum without access with the Atom feed of the posts, if the address also had the id of a post the member can read (with the feed open for everyone also guests; only with "Show Atom link" turned on, GHSA-3xm6-vr7h-vch9), the topic must be the topic the access was checked for now
 * Security: Moderate > Reported Posts and Unapproved Posts: a moderator of one forum could see the reported and unapproved posts of other forums, if the address also had the id of a post, topic or forum the moderator has access to; only the posts of the forum the access was checked for are shown now
 * Real-time updates: the page of a post (/post/..., the page a member gets to after posting a reply or a quick reply) did not show new replies without reloading, only the page of the topic did; so two members who replied to each other did not see the next reply
+* Admin > Delete Forum: deleting a forum could be refused with "You can't delete forum while blocking ForumDeleteTask tasks are running" right after another forum was deleted, although that was finished already
 
 
 # YetAnotherForum.NET v4.2.2

@@ -278,6 +278,35 @@ public class BackgroundTaskTests
     }
 
     [Test]
+    [Description("A finished task that is not cleaned up yet does not block a new one with the same name, and only the finished one is removed by the clean up")]
+    public async Task Finished_Task_Is_Replaced_Test()
+    {
+        var manager = this.NewManager();
+        var release = new TaskCompletionSource();
+
+        var first = new LongTask(Task.CompletedTask);
+        var second = new LongTask(release.Task);
+
+        manager.StartTask("test-long", () => first).Should().BeTrue();
+        await WaitUntil(() => !first.IsRunning);
+
+        manager.TaskExists("test-long").Should().BeTrue("no clean up task runs");
+        manager.StartTask("test-long", () => second).Should().BeTrue("the first task is finished");
+
+        manager.TryRemoveTask("test-long", first).Should().BeFalse("it was replaced");
+        manager.TryGetTask("test-long", out var current).Should().BeTrue();
+        current.Should().BeSameAs(second);
+        manager.StartTask("test-long", () => new LongTask(release.Task)).Should().BeFalse("the second task is running");
+
+        release.SetResult();
+        await WaitUntil(() => !second.IsRunning);
+        second.Runs.Should().Be(1);
+
+        manager.TryRemoveTask("test-long", second).Should().BeTrue();
+        manager.TaskCount.Should().Be(0);
+    }
+
+    [Test]
     [Description("When the application stops the task manager waits for the runs in progress and starts no more tasks")]
     public async Task Stop_Waits_For_Runs_Test()
     {

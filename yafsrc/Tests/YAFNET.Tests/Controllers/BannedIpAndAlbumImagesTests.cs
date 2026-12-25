@@ -276,7 +276,7 @@ public class BannedIpAndAlbumImagesTests
     }
 
     [Test]
-    [Description("The clean up task removes finished and missing tasks and keeps running ones")]
+    [Description("The clean up task removes finished tasks and keeps running ones; a name without a task is skipped (a new task could have the name in the meantime)")]
     public async Task CleanUp_Task_Test()
     {
         await new CleanUpTask().Invoking(t => t.RunOnceAsync()).Should().NotThrowAsync("without a task manager nothing happens");
@@ -307,11 +307,12 @@ public class BannedIpAndAlbumImagesTests
 
         await task.RunOnceAsync();
 
-        manager.DidNotReceive().TryRemoveTask("running");
+        manager.DidNotReceive().TryRemoveTask("running", Arg.Any<IBackgroundTask>());
         running.DidNotReceive().Dispose();
-        manager.Received(1).TryRemoveTask("finished");
+        manager.Received(1).TryRemoveTask("finished", finished);
         finished.Received(1).Dispose();
-        manager.Received(1).TryRemoveTask("missing");
+        manager.DidNotReceive().TryRemoveTask("missing", Arg.Any<IBackgroundTask>());
+        manager.DidNotReceive().TryRemoveTask(Arg.Any<string>());
     }
 
     private static MessageModalNotification Notification(IActionResult result)

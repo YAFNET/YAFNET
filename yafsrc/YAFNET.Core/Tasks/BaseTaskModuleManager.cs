@@ -160,4 +160,21 @@ public abstract class BaseTaskModuleManager : ITaskModuleManager
     {
         return TaskManager.TryRemove(instanceName, out _);
     }
+
+    /// <summary>
+    /// Removes a task from the task manager, unless another task has replaced it (the task is not stopped or disposed).
+    /// </summary>
+    /// <param name="instanceName">
+    /// The name of the task.
+    /// </param>
+    /// <param name="task">
+    /// The task to remove.
+    /// </param>
+    /// <returns>
+    /// <see langword="true"/> if the task was removed.
+    /// </returns>
+    public virtual bool TryRemoveTask(string instanceName, IBackgroundTask task)
+    {
+        return TaskManager.TryRemove(new KeyValuePair<string, IBackgroundTask>(instanceName, task));
+    }
 }

@@ -69,7 +69,7 @@ public interface ITaskModuleManager
     bool AreTasksRunning(string[] instanceName);
 
     /// <summary>
-    /// Starts a task, if no task with the name exists yet.
+    /// Starts a task, if no task with the name is running yet (a finished one is replaced).
     /// </summary>
     /// <param name="instanceName">
     /// Unique name of this task
@@ -78,7 +78,7 @@ public interface ITaskModuleManager
     /// The function that creates the task.
     /// </param>
     /// <returns>
-    /// <c>true</c> if the task was started; <c>false</c> if a task with the name exists or the application stops.
+    /// <c>true</c> if the task was started; <c>false</c> if a task with the name is running or the application stops.
     /// </returns>
     bool StartTask(string instanceName, Func<IBackgroundTask> startTask);
 
@@ -107,4 +107,18 @@ public interface ITaskModuleManager
     /// <c>true</c> if the task was removed.
     /// </returns>
     bool TryRemoveTask(string instanceName);
+
+    /// <summary>
+    /// Removes a task from the list, unless another task has replaced it (does not stop it).
+    /// </summary>
+    /// <param name="instanceName">
+    /// The instance name.
+    /// </param>
+    /// <param name="task">
+    /// The task to remove.
+    /// </param>
+    /// <returns>
+    /// <c>true</c> if the task was removed.
+    /// </returns>
+    bool TryRemoveTask(string instanceName, IBackgroundTask task);
 }
