@@ -38,8 +38,12 @@
             <p>
                 <strong>@Html.LocalizedText("PROFILE","SUSPEND_REASON")</strong>
                 @Model.EditUser.Item1.SuspendedReason
-                <strong>@Html.LocalizedText("PROFILE","SUSPEND_BY")</strong>
-                @Html.UserLink(suspendedByUser)
+                @* the admin can be deleted, "Kill User" did not save who suspended the user *@
+                @if (suspendedByUser is not null)
+                {
+                    <strong>@Html.LocalizedText("PROFILE","SUSPEND_BY")</strong>
+                    @Html.UserLink(suspendedByUser)
+                }
                 <strong>@Html.LocalizedText("PROFILE","ENDS")</strong>
                 @Html.Raw(suspendedTo)
             </p>

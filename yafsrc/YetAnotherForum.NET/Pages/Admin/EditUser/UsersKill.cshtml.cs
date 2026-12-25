@@ -236,7 +236,8 @@ public class UsersKillModel : AdminPage
                 {
                     await this.GetRepository<User>().SuspendAsync(
                         this.Input.UserId,
-                        DateTime.UtcNow.AddYears(5));
+                        DateTime.UtcNow.AddYears(5),
+                        suspendBy: this.PageBoardContext.PageUserID);
 
                     // the cached data of the user (otherwise the suspension works only after the cache expires)
                     this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.Input.UserId));

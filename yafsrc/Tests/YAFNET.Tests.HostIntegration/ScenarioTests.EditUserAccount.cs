@@ -75,6 +75,40 @@ public partial class ScenarioTests
     }
 
     [Test]
+    public async Task Suspension_Without_A_Suspender_Can_Be_Removed()
+    {
+        var userId = await this.RegisterAsync("KillSuspended");
+        var page = $"/Admin/EditUser/UsersSuspend?userId={userId}";
+
+        // "Kill User" with "suspend" saved no suspender
+        using (var admin = await this.OpenEditUserAsync(userId))
+        {
+            var (response, body) = await HtmlForms.SubmitAsync(
+                admin,
+                $"/Admin/EditUser/UsersKill?userId={userId}",
+                "Kill",
+                new Dictionary<string, string> { ["Input.SuspendOrDelete"] = "suspend" });
+
+            OkPage(response, body);
+        }
+
+        this.Value($"select Suspended from yaf_User where UserID = {userId}").Should().NotBeOfType<DBNull>();
+        this.Scalar($"select SuspendedBy from yaf_User where UserID = {userId}").Should().BePositive("the admin suspended the user");
+
+        // the suspender was deleted
+        this.Scalar($"update yaf_User set SuspendedBy = 987654 where UserID = {userId}; select 1");
+
+        using (var admin = await this.OpenEditUserAsync(userId))
+        {
+            var (response, body) = await HtmlForms.SubmitAsync(admin, page, "RemoveSuspension");
+
+            OkPage(response, body);
+        }
+
+        this.Value($"select Suspended from yaf_User where UserID = {userId}").Should().BeOfType<DBNull>("the suspension is removed");
+    }
+
+    [Test]
     public async Task Admin_Suspends_A_User_In_Days_And_Minutes()
     {
         var userId = await this.RegisterAsync("Suspendable");
