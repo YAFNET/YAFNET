@@ -60,6 +60,8 @@ public partial class ScenarioTests
         {
             using (var page = await admin.GetAsync($"/Admin/EditUser/{tab}?userId={userId}"))
             {
+                // (the lists of the attachments and of the roles are shown without the editor)
+                page.StatusCode.Should().BeOneOf([HttpStatusCode.OK, HttpStatusCode.Redirect], tab);
                 page.Headers.Location?.OriginalString.Should().BeEquivalentTo(editor, $"{tab} needs the editor");
             }
 

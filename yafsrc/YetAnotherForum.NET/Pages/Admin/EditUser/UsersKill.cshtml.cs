@@ -108,9 +108,7 @@ public class UsersKillModel : AdminPage
                          UserId = userId
                      };
 
-        this.BindData(userId);
-
-        return this.Page();
+        return this.BindData(userId);
     }
 
     /// <summary>
@@ -253,11 +251,13 @@ public class UsersKillModel : AdminPage
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private void BindData(int userId)
+    private IActionResult BindData(int userId)
     {
-        var user =
-            this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] as
-                Tuple<User, AspNetUsers, Rank, VAccess>;
+        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not
+            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = userId });
+        }
 
         this.EditUser = user.Item1;
 
@@ -272,6 +272,8 @@ public class UsersKillModel : AdminPage
                     "SUSPEND_ACCOUNT_USER"),
                 "suspend")
         ];
+
+        return this.Page();
     }
 
     /// <summary>
