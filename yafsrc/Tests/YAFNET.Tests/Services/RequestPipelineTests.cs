@@ -224,7 +224,11 @@ public class RequestPipelineTests
     [Description("View permissions: everyone, registered users (guests are sent to the login) and admins")]
     public void Permissions_Test()
     {
-        var permissions = new Permissions(this.board.Current.ServiceLocator);
+        var permissions = new Permissions(
+            this.board.Current,
+            this.board.LinkBuilder,
+            this.configuration,
+            this.board.Resolve<IHttpContextAccessor>());
         var denied = new ForbidResult();
         var login = new RedirectResult("/Account/Login");
         this.board.LinkBuilder.AccessDenied().Returns(denied);
@@ -254,7 +258,11 @@ public class RequestPipelineTests
     [Description("When the host application manages the accounts, the login redirect passes the requested page as ReturnUrl")]
     public void Permissions_Host_Manages_Accounts_Test()
     {
-        var permissions = new Permissions(this.board.Current.ServiceLocator);
+        var permissions = new Permissions(
+            this.board.Current,
+            this.board.LinkBuilder,
+            this.configuration,
+            this.board.Resolve<IHttpContextAccessor>());
         var login = new RedirectResult("/Account/Login?ReturnUrl=x");
         object values = null;
         this.board.LinkBuilder.Redirect(ForumPages.Account_Login, Arg.Do<object>(v => values = v)).Returns(login);

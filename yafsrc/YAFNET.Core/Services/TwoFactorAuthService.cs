@@ -32,25 +32,13 @@ using YAF.Types.Models;
 /// of a PIN.
 /// </summary>
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
-public class TwoFactorAuthService : IHaveServiceLocator, ITwoFactorAuthService
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="boardSettings">Gets the current settings of the board (they change when an administrator saves them).</param>
+public class TwoFactorAuthService(
+    BoardContext boardContext,
+    Func<BoardSettings> boardSettings) : ITwoFactorAuthService
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="TwoFactorAuthService"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">The service locator.</param>
-    public TwoFactorAuthService(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-
-        this.twoFactorAuthenticator = new TwoFactorAuthenticator();
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
-    private readonly TwoFactorAuthenticator twoFactorAuthenticator;
+    private readonly TwoFactorAuthenticator twoFactorAuthenticator = new();
 
     /// <summary>
     /// Creates the setup code of the authenticator app for the current user (the QR code and the manual entry key).
@@ -62,8 +50,8 @@ public class TwoFactorAuthService : IHaveServiceLocator, ITwoFactorAuthService
     public SetupCode GenerateSetupCode(string twoFactorKey)
     {
         return this.twoFactorAuthenticator.GenerateSetupCode(
-            this.Get<BoardSettings>().Name,
-            BoardContext.Current.PageUser.Email,
+            boardSettings().Name,
+            boardContext.PageUser.Email,
             twoFactorKey,
             false,
             10);

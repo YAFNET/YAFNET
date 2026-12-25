@@ -26,24 +26,16 @@ using YAF.Types.Objects;
 /// <summary>
 /// Checks the view permissions of the board settings (everyone, registered users, admins) for the current user.
 /// </summary>
-public class Permissions : IPermissions, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="linkBuilder">The link builder.</param>
+/// <param name="boardConfiguration">The board configuration.</param>
+/// <param name="httpContextAccessor">The http context accessor.</param>
+public class Permissions(
+    BoardContext boardContext,
+    ILinkBuilder linkBuilder,
+    BoardConfiguration boardConfiguration,
+    IHttpContextAccessor httpContextAccessor) : IPermissions
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Permissions"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public Permissions(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Checks if the current user has a view permission.
     /// </summary>
@@ -58,8 +50,8 @@ public class Permissions : IPermissions, IHaveServiceLocator
         return permission switch
             {
                 ViewPermissions.Everyone => true,
-                ViewPermissions.RegisteredUsers => !BoardContext.Current.IsGuest,
-                _ => BoardContext.Current.IsAdmin
+                ViewPermissions.RegisteredUsers => !boardContext.IsGuest,
+                _ => boardContext.IsAdmin
             };
     }
 
@@ -82,23 +74,23 @@ public class Permissions : IPermissions, IHaveServiceLocator
 
         if (permission != ViewPermissions.RegisteredUsers)
         {
-            return this.Get<ILinkBuilder>().AccessDenied();
+            return linkBuilder.AccessDenied();
         }
 
-        if (!this.Get<BoardConfiguration>().AllowLoginAndLogoff)
+        if (!boardConfiguration.AllowLoginAndLogoff)
         {
             // fall-through with no access...
-            return this.Get<ILinkBuilder>().AccessDenied();
+            return linkBuilder.AccessDenied();
         }
 
         // the login page of the host application returns to the requested page
-        if (this.Get<BoardConfiguration>().HostManagesAccounts && this.Get<IHttpContextAccessor>().HttpContext is { } context)
+        if (boardConfiguration.HostManagesAccounts && httpContextAccessor.HttpContext is { } context)
         {
-            return this.Get<ILinkBuilder>().Redirect(
+            return linkBuilder.Redirect(
                 ForumPages.Account_Login,
                 new { ReturnUrl = $"{context.Request.PathBase}{context.Request.Path}{context.Request.QueryString}" });
         }
 
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Account_Login);
+        return linkBuilder.Redirect(ForumPages.Account_Login);
     }
 }

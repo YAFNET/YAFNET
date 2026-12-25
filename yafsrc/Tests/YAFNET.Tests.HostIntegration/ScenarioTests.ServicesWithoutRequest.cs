@@ -44,6 +44,16 @@ public partial class ScenarioTests
         context.Get<IReactions>().Should().BeOfType<YAF.Core.Services.Reactions>();
         context.Get<IReputation>().ConvertPointsToPercentage(0).Should().BeInRange(0, 100);
 
+        context.Get<IPermissions>().Should().BeOfType<YAF.Core.Services.Permissions>();
+        context.Get<IAlbum>().Should().BeOfType<YAF.Core.Services.Album>();
+        context.Get<ITwoFactorAuthService>().Should().BeOfType<YAF.Core.Services.TwoFactorAuthService>();
+        context.Get<YAF.Core.Services.PollService>().Should().NotBeNull();
+        context.Get<YAF.Core.Services.CommunityHealth>().Should().NotBeNull();
+        context.Get<YAF.Core.Services.ForumExperts>().Should().NotBeNull();
+        context.Get<YAF.Core.Services.Conversations>().Should().NotBeNull();
+        context.Get<IBadWordReplace>().Replace("word").Should().NotBeNull();
+        context.Get<ISpamWordCheck>().Should().BeOfType<YAF.Core.Services.SpamWordCheck>();
+
         // a local avatar needs no request (the url helper does)
         context.Get<IAvatars>().GetAvatarUrlForUser(1, "/images/avatars/cat.png", false)
             .Should().Be("/images/avatars/cat.png");

@@ -30,22 +30,8 @@ using YAF.Types.Models;
 /// Helpers of the polls: the remaining days, whether a poll is closed and the width of the bar of a choice.
 /// </summary>
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
-public class PollService : IHaveServiceLocator
+public class PollService
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="PollService"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">The service locator.</param>
-    public PollService(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Gets the number of days until a poll closes.
     /// </summary>
@@ -92,7 +78,7 @@ public class PollService : IHaveServiceLocator
     /// </returns>
     public bool IsPollClosed(Poll poll)
     {
-        var dtr = this.Get<PollService>().DaysToRun(poll, out _);
+        var dtr = this.DaysToRun(poll, out _);
         return dtr == 0;
     }
 

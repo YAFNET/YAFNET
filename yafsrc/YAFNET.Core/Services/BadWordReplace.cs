@@ -35,7 +35,13 @@ using YAF.Types.Objects;
 /// <summary>
 /// Replaces the bad words (regular expressions defined by the admin) with their good words.
 /// </summary>
-public class BadWordReplace : IBadWordReplace, IHaveServiceLocator
+/// <param name="objectStore">The object store.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="replaceWordsRepository">Gets the replace words repository.</param>
+public class BadWordReplace(
+    IObjectStore objectStore,
+    ILogger<BadWordReplace> logger,
+    Func<IRepository<ReplaceWords>> replaceWordsRepository) : IBadWordReplace
 {
     /// <summary>
     ///   The options of the regular expressions of the bad words.
@@ -43,35 +49,14 @@ public class BadWordReplace : IBadWordReplace, IHaveServiceLocator
     private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.Compiled;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="BadWordReplace" /> class.
-    /// </summary>
-    /// <param name="objectStore">The object Store.</param>
-    /// <param name="logger">The logger.</param>
-    /// <param name="serviceLocator">The service locator.</param>
-    public BadWordReplace(
-        IObjectStore objectStore,
-        ILogger<BadWordReplace> logger,
-        IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.ObjectStore = objectStore;
-        this.Logger = logger;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
-    /// <summary>
     /// Gets or sets the logger.
     /// </summary>
-    public ILogger Logger { get; set; }
+    public ILogger Logger { get; set; } = logger;
 
     /// <summary>
     /// Gets or sets the object store the replace items are cached in.
     /// </summary>
-    public IObjectStore ObjectStore { get; set; }
+    public IObjectStore ObjectStore { get; set; } = objectStore;
 
     /// <summary>
     ///   Gets the replace items of the board (cached).
@@ -83,7 +68,7 @@ public class BadWordReplace : IBadWordReplace, IHaveServiceLocator
             var replaceItems = this.ObjectStore.GetOrSet(
                 Constants.Cache.ReplaceWords, () =>
                 {
-                    var replaceWords = this.GetRepository<ReplaceWords>().GetByBoardId();
+                    var replaceWords = replaceWordsRepository().GetByBoardId();
 
                     // move to collection...
                     return replaceWords.Select(

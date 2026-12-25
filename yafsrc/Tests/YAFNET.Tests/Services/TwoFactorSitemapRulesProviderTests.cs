@@ -61,7 +61,7 @@ public class TwoFactorSitemapRulesProviderTests
     [Description("The setup code is for the board and the user, the current pin of the key is valid, others are not")]
     public void Two_Factor_Test()
     {
-        var service = new TwoFactorAuthService(this.board.Current.ServiceLocator);
+        var service = new TwoFactorAuthService(this.board.Current, () => this.board.BoardSettings);
 
         var key = service.CreateAccountSecretKey(new User { Email = "alice@example.com" });
         key.Should().EndWith("+alice@example.com");

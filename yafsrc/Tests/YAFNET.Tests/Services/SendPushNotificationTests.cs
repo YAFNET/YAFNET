@@ -56,7 +56,7 @@ public class SendPushNotificationTests
             b =>
             {
                 b.RegisterInstance(displayName).As<IUserDisplayName>();
-                b.Register(c => new BadWordReplace(this.board.Cache, NullLogger<BadWordReplace>.Instance, c.Resolve<IServiceLocator>()))
+                b.Register(c => new BadWordReplace(this.board.Cache, NullLogger<BadWordReplace>.Instance, () => c.Resolve<YAF.Types.Interfaces.Data.IRepository<YAF.Types.Models.ReplaceWords>>()))
                     .As<IBadWordReplace>();
             });
 

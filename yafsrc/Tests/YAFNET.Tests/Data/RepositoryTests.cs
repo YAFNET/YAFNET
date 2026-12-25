@@ -310,7 +310,7 @@ public class RepositoryTests
         var service = new BadWordReplace(
             this.board.Cache,
             NullLogger<BadWordReplace>.Instance,
-            this.board.Resolve<IServiceLocator>());
+            () => this.board.Resolve<YAF.Types.Interfaces.Data.IRepository<YAF.Types.Models.ReplaceWords>>());
 
         service.Replace("darn it").Should().Be("**** it");
         this.board.Cache[Constants.Cache.ReplaceWords].Should().NotBeNull("the word list is cached");
@@ -326,7 +326,7 @@ public class RepositoryTests
         var service = new SpamWordCheck(
             this.board.Cache,
             NullLogger<SpamWordCheck>.Instance,
-            this.board.Resolve<IServiceLocator>());
+            () => this.board.Resolve<YAF.Types.Interfaces.Data.IRepository<YAF.Types.Models.SpamWords>>());
 
         service.CheckForSpamWord("best casino", out var spamWord).Should().BeTrue();
         spamWord.Should().Be("casino");

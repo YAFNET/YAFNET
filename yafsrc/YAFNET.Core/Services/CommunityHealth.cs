@@ -34,7 +34,15 @@ using YAF.Types.Models;
 /// Computes the health of the community of a board: the topics waiting for a reply, the time to the first reply, the
 /// activity compared with the period before and the regular posters who stopped posting.
 /// </summary>
-public class CommunityHealth(IServiceLocator serviceLocator) : IHaveServiceLocator
+/// <param name="forumRepository">The forum repository.</param>
+/// <param name="userRepository">The user repository.</param>
+/// <param name="topicRepository">The topic repository.</param>
+/// <param name="messageRepository">The message repository.</param>
+public class CommunityHealth(
+    IRepository<Forum> forumRepository,
+    IRepository<User> userRepository,
+    IRepository<Topic> topicRepository,
+    IRepository<Message> messageRepository)
 {
     /// <summary>
     /// The upper limits (in days) of the age buckets of the unanswered topics, the last bucket is older.
@@ -57,11 +65,6 @@ public class CommunityHealth(IServiceLocator serviceLocator) : IHaveServiceLocat
     private const int LapsingMembers = 20;
 
     /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
-
-    /// <summary>
     /// Computes the report.
     /// </summary>
     /// <param name="boardId">The board.</param>
@@ -73,7 +76,7 @@ public class CommunityHealth(IServiceLocator serviceLocator) : IHaveServiceLocat
         var start = now.AddDays(-days);
         var previousStart = start.AddDays(-days);
 
-        var forums = this.GetRepository<Forum>().DbAccess.Execute(
+        var forums = forumRepository.DbAccess.Execute(
             db =>
                 {
                     var expression = db.From<Forum>();
@@ -83,11 +86,11 @@ public class CommunityHealth(IServiceLocator serviceLocator) : IHaveServiceLocat
                     return db.Select(expression);
                 }).ToDictionary(f => f.ID);
 
-        var guests = this.GetRepository<User>()
+        var guests = userRepository
             .Get(u => u.BoardID == boardId && (u.Flags & 4) == 4).Select(u => u.ID).ToHashSet();
 
         // the visible topics of the board, the new topics of both periods
-        var topics = this.GetRepository<Topic>().DbAccess.Execute(
+        var topics = topicRepository.DbAccess.Execute(
             db =>
                 {
                     var expression = db.From<Topic>();
@@ -101,7 +104,7 @@ public class CommunityHealth(IServiceLocator serviceLocator) : IHaveServiceLocat
                 });
 
         // the visible posts of both periods (as messages: the dates of a tuple would miss the date converter)
-        var posts = this.GetRepository<Message>().DbAccess.Execute(
+        var posts = messageRepository.DbAccess.Execute(
             db =>
                 {
                     var expression = db.From<Message>();
@@ -123,7 +126,7 @@ public class CommunityHealth(IServiceLocator serviceLocator) : IHaveServiceLocat
             .GroupBy(p => p.TopicID)
             .ToDictionary(g => g.Key, g => g.Min(p => p.Posted));
 
-        var newMembers = this.GetRepository<User>()
+        var newMembers = userRepository
             .Get(u => u.BoardID == boardId && u.Joined >= previousStart && (u.Flags & 4) != 4 && (u.Flags & 32) != 32);
 
         PeriodHealth Period(DateTime from, DateTime to)
@@ -182,7 +185,7 @@ public class CommunityHealth(IServiceLocator serviceLocator) : IHaveServiceLocat
 
         var users = regulars.Count == 0
                         ? []
-                        : this.GetRepository<User>().GetByIds(regulars.Select(r => r.UserID)).Where(u => !u.UserFlags.IsDeleted)
+                        : userRepository.GetByIds(regulars.Select(r => r.UserID)).Where(u => !u.UserFlags.IsDeleted)
                             .ToDictionary(u => u.ID);
 
         var lapsing = regulars.Where(r => users.ContainsKey(r.UserID))

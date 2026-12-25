@@ -176,7 +176,7 @@ public class WordFilterTests
         return new BadWordReplace(
             this.board.Cache,
             NullLogger<BadWordReplace>.Instance,
-            this.board.Resolve<IServiceLocator>());
+            () => this.board.Resolve<YAF.Types.Interfaces.Data.IRepository<YAF.Types.Models.ReplaceWords>>());
     }
 
     private SpamWordCheck CreateSpamWordCheck()
@@ -184,6 +184,6 @@ public class WordFilterTests
         return new SpamWordCheck(
             this.board.Cache,
             NullLogger<SpamWordCheck>.Instance,
-            this.board.Resolve<IServiceLocator>());
+            () => this.board.Resolve<YAF.Types.Interfaces.Data.IRepository<YAF.Types.Models.SpamWords>>());
     }
 }

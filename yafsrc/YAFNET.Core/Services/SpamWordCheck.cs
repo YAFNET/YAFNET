@@ -34,7 +34,13 @@ using YAF.Types.Objects;
 /// <summary>
 /// Checks texts for the spam words of the board (regular expressions defined by the admin).
 /// </summary>
-public class SpamWordCheck : ISpamWordCheck, IHaveServiceLocator
+/// <param name="objectStore">The object store.</param>
+/// <param name="logger">The logger.</param>
+/// <param name="spamWordsRepository">Gets the spam words repository.</param>
+public class SpamWordCheck(
+    IObjectStore objectStore,
+    ILogger<SpamWordCheck> logger,
+    Func<IRepository<SpamWords>> spamWordsRepository) : ISpamWordCheck
 {
     /// <summary>
     ///   The options of the regular expressions of the spam words.
@@ -42,32 +48,14 @@ public class SpamWordCheck : ISpamWordCheck, IHaveServiceLocator
     private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.Compiled;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="SpamWordCheck" /> class.
-    /// </summary>
-    /// <param name="objectStore">The object Store.</param>
-    /// <param name="logger">The logger.</param>
-    /// <param name="serviceLocator">The service locator.</param>
-    public SpamWordCheck(IObjectStore objectStore, ILogger<SpamWordCheck> logger, IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-        this.ObjectStore = objectStore;
-        this.Logger = logger;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
-    /// <summary>
     /// Gets or sets the logger.
     /// </summary>
-    public ILogger Logger { get; set; }
+    public ILogger Logger { get; set; } = logger;
 
     /// <summary>
     /// Gets or sets the object store the spam word items are cached in.
     /// </summary>
-    public IObjectStore ObjectStore { get; set; }
+    public IObjectStore ObjectStore { get; set; } = objectStore;
 
     /// <summary>
     /// Gets the spam word items of the board (cached).
@@ -83,8 +71,10 @@ public class SpamWordCheck : ISpamWordCheck, IHaveServiceLocator
                 Constants.Cache.SpamWords,
                 () =>
                     {
-                        var spamWords = this.GetRepository<SpamWords>().Get(
-                            x => x.BoardID == this.GetRepository<SpamWords>().BoardID);
+                        var repository = spamWordsRepository();
+                        var boardId = repository.BoardID;
+
+                        var spamWords = repository.Get(x => x.BoardID == boardId);
 
                         // move to collection...
                         return

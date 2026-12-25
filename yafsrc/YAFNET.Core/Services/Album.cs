@@ -32,24 +32,14 @@ using Types.Models;
 /// <summary>
 /// Changes and deletes the albums and album images of the users.
 /// </summary>
-public class Album : IAlbum, IHaveServiceLocator
+/// <param name="boardContext">The board context (the current user).</param>
+/// <param name="userAlbumRepository">The user album repository.</param>
+/// <param name="userAlbumImageRepository">The user album image repository.</param>
+public class Album(
+    BoardContext boardContext,
+    IRepository<UserAlbum> userAlbumRepository,
+    IRepository<UserAlbumImage> userAlbumImageRepository) : IAlbum
 {
-    /// <summary>
-    /// Initializes a new instance of the <see cref="Album"/> class.
-    /// </summary>
-    /// <param name="serviceLocator">
-    /// The service locator.
-    /// </param>
-    public Album(IServiceLocator serviceLocator)
-    {
-        this.ServiceLocator = serviceLocator;
-    }
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; }
-
     /// <summary>
     /// Deletes an album with all its images, only the owner's albums.
     /// </summary>
@@ -60,7 +50,7 @@ public class Album : IAlbum, IHaveServiceLocator
         int albumId,
         int userId)
     {
-        var album = await this.GetRepository<UserAlbum>().GetByIdAsync(albumId);
+        var album = await userAlbumRepository.GetByIdAsync(albumId);
 
         // unknown album or not the own one
         if (album is null || album.UserID != userId)
@@ -68,15 +58,15 @@ public class Album : IAlbum, IHaveServiceLocator
             return;
         }
 
-        foreach (var image in this.GetRepository<UserAlbumImage>().List(albumId))
+        foreach (var image in userAlbumImageRepository.List(albumId))
         {
             DeleteFile($"{uploadFolder}/{userId}.{albumId}.{image.FileName}.yafalbum");
 
-            await this.GetRepository<UserAlbum>().DeleteCoverAsync(image.ID);
+            await userAlbumRepository.DeleteCoverAsync(image.ID);
         }
 
-        await this.GetRepository<UserAlbumImage>().DeleteAsync(a => a.AlbumID == albumId);
-        await this.GetRepository<UserAlbum>().DeleteAsync(a => a.ID == albumId);
+        await userAlbumImageRepository.DeleteAsync(a => a.AlbumID == albumId);
+        await userAlbumRepository.DeleteAsync(a => a.ID == albumId);
     }
 
     /// <summary>
@@ -89,7 +79,7 @@ public class Album : IAlbum, IHaveServiceLocator
         int imageId,
         int userId)
     {
-        var image = await this.GetRepository<UserAlbumImage>().GetByIdAsync(imageId, true).ConfigureAwait(false);
+        var image = await userAlbumImageRepository.GetByIdAsync(imageId, true).ConfigureAwait(false);
 
         // unknown image or not in an own album
         if (image?.UserAlbum is null || image.UserAlbum.UserID != userId)
@@ -99,8 +89,8 @@ public class Album : IAlbum, IHaveServiceLocator
 
         DeleteFile($"{uploadFolder}/{userId}.{image.AlbumID}.{image.FileName}.yafalbum");
 
-        await this.GetRepository<UserAlbumImage>().DeleteByIdAsync(imageId);
-        await this.GetRepository<UserAlbum>().DeleteCoverAsync(imageId);
+        await userAlbumImageRepository.DeleteByIdAsync(imageId);
+        await userAlbumRepository.DeleteCoverAsync(imageId);
     }
 
     /// <summary>
@@ -114,17 +104,17 @@ public class Album : IAlbum, IHaveServiceLocator
     /// </param>
     public void ChangeAlbumTitle(int imageId, string newTitle)
     {
-        var album = this.GetRepository<UserAlbum>().GetById(imageId);
+        var album = userAlbumRepository.GetById(imageId);
 
         // unknown album or not the own one
-        if (album is null || album.UserID != BoardContext.Current.PageUserID)
+        if (album is null || album.UserID != boardContext.PageUserID)
         {
             return;
         }
 
         album.Title = newTitle;
 
-        this.GetRepository<UserAlbum>().Update(album);
+        userAlbumRepository.Update(album);
     }
 
     /// <summary>
@@ -138,17 +128,17 @@ public class Album : IAlbum, IHaveServiceLocator
     /// </param>
     public void ChangeImageCaption(int imageId, string newCaption)
     {
-        var image = this.GetRepository<UserAlbumImage>().GetById(imageId, true);
+        var image = userAlbumImageRepository.GetById(imageId, true);
 
         // unknown image or not in an own album
-        if (image?.UserAlbum is null || image.UserAlbum.UserID != BoardContext.Current.PageUserID)
+        if (image?.UserAlbum is null || image.UserAlbum.UserID != boardContext.PageUserID)
         {
             return;
         }
 
         image.Caption = newCaption;
 
-        this.GetRepository<UserAlbumImage>().Update(image);
+        userAlbumImageRepository.Update(image);
     }
 
     /// <summary>

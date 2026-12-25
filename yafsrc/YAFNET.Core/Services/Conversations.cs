@@ -28,7 +28,7 @@ using System.Text.RegularExpressions;
 
 using YAF.Orm;
 
-using YAF.Core.Helpers;
+using YAF.Core.Helpers;
 using YAF.Types.Models;
 
 /// <summary>
@@ -69,17 +69,16 @@ public record ConversationIndex(Dictionary<int, ConversationPost> Graph, Diction
 /// the posts connected that way are a conversation. The first post is not part of a conversation (every reply answers
 /// it).
 /// </summary>
-public partial class Conversations(IServiceLocator serviceLocator) : IHaveServiceLocator
+/// <param name="dataCache">The data cache.</param>
+/// <param name="messageRepository">The message repository.</param>
+public partial class Conversations(
+    IDataCache dataCache,
+    IRepository<Message> messageRepository)
 {
     /// <summary>
     /// The most posts of a topic that are read for the graph (the first ones).
     /// </summary>
     public const int MaxPosts = 5000;
-
-    /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
 
     /// <summary>
     /// The posts of a topic with the posts they reply to or quote (the shown posts: approved, not deleted unless
@@ -90,7 +89,7 @@ public partial class Conversations(IServiceLocator serviceLocator) : IHaveServic
     /// <returns>The graph and the sizes of the conversations.</returns>
     public ConversationIndex GetIndex(Topic topic, bool showDeleted)
     {
-        return this.Get<IDataCache>().GetOrSet(
+        return dataCache.GetOrSet(
             $"Conversations{topic.ID}_{topic.LastMessageID}_{topic.NumPosts}_{showDeleted}",
             () =>
                 {
@@ -278,7 +277,7 @@ public partial class Conversations(IServiceLocator serviceLocator) : IHaveServic
     /// <returns>The graph.</returns>
     private Dictionary<int, ConversationPost> Load(int topicId, bool showDeleted)
     {
-        var messages = this.GetRepository<Message>().DbAccess.Execute(
+        var messages = messageRepository.DbAccess.Execute(
             db =>
                 {
                     var expression = db.From<Message>();

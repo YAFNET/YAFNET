@@ -48,7 +48,15 @@ public record ForumExpertise(int UserID, int ForumID, int Answers, int Reactions
 /// <summary>
 /// The experts of the forums: the members with the most accepted answers and reactions in a forum in the last year.
 /// </summary>
-public class ForumExperts(IServiceLocator serviceLocator) : IHaveServiceLocator
+/// <param name="dataCache">The data cache.</param>
+/// <param name="activeAccessRepository">The active access repository.</param>
+/// <param name="topicRepository">The topic repository.</param>
+/// <param name="thanksRepository">The thanks repository.</param>
+public class ForumExperts(
+    IDataCache dataCache,
+    IRepository<ActiveAccess> activeAccessRepository,
+    IRepository<Topic> topicRepository,
+    IRepository<Thanks> thanksRepository)
 {
     /// <summary>
     /// The reactions an accepted answer counts.
@@ -76,18 +84,13 @@ public class ForumExperts(IServiceLocator serviceLocator) : IHaveServiceLocator
     private const string CacheKey = "ForumExperts{0}";
 
     /// <summary>
-    /// Gets or sets the service locator.
-    /// </summary>
-    public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
-
-    /// <summary>
     /// The experts of a forum, the best first (cached for an hour).
     /// </summary>
     /// <param name="forumId">The forum.</param>
     /// <returns>The experts.</returns>
     public List<ForumExpertise> GetExperts(int forumId)
     {
-        return this.Get<IDataCache>().GetOrSet(
+        return dataCache.GetOrSet(
             string.Format(CacheKey, forumId),
             () => this.Compute(forumId, null, DateTime.UtcNow)
                 .Where(e => e.Score >= MinScore)
@@ -103,7 +106,7 @@ public class ForumExperts(IServiceLocator serviceLocator) : IHaveServiceLocator
     /// <param name="forumId">The forum.</param>
     public void Reset(int forumId)
     {
-        this.Get<IDataCache>().Remove(string.Format(CacheKey, forumId));
+        dataCache.Remove(string.Format(CacheKey, forumId));
     }
 
     /// <summary>
@@ -126,7 +129,7 @@ public class ForumExperts(IServiceLocator serviceLocator) : IHaveServiceLocator
     /// <returns>The expertise by forum.</returns>
     public List<ForumExpertise> GetKnownFor(int userId, int readerId)
     {
-        var readable = this.GetRepository<ActiveAccess>().Get(a => a.UserID == readerId && a.ReadAccess)
+        var readable = activeAccessRepository.Get(a => a.UserID == readerId && a.ReadAccess)
             .Select(a => a.ForumID).ToHashSet();
 
         return [.. this.Compute(null, userId, DateTime.UtcNow)
@@ -147,7 +150,7 @@ public class ForumExperts(IServiceLocator serviceLocator) : IHaveServiceLocator
         var since = now.AddDays(-Days);
 
         // the accepted answers: a reply of another member than the starter
-        var answers = this.GetRepository<Topic>().DbAccess.Execute(
+        var answers = topicRepository.DbAccess.Execute(
             db =>
                 {
                     var expression = db.From<Topic>();
@@ -174,7 +177,7 @@ public class ForumExperts(IServiceLocator serviceLocator) : IHaveServiceLocator
                 });
 
         // the reactions of other members
-        var reactions = this.GetRepository<Thanks>().DbAccess.Execute(
+        var reactions = thanksRepository.DbAccess.Execute(
             db =>
                 {
                     var expression = db.From<Thanks>();
